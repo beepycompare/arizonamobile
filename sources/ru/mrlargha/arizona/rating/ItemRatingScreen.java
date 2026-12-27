@@ -40,9 +40,7 @@ import ru.mrlargha.feature.arizona.item.rating.R;
 import ru.mrlargha.feature.arizona.item.rating.databinding.RatingFullscreenItemBinding;
 import ru.mrlargha.feature.arizona.item.rating.databinding.RatingScreenBinding;
 import ru.mrlargha.feature.arizona.item.rating.databinding.RatingTopbarBinding;
-/* compiled from: ItemRatingScreen.kt */
 @Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0002FGB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020\u001fH\u0016J\u0018\u00101\u001a\u00020/2\u0006\u00102\u001a\u00020\u001d2\u0006\u00103\u001a\u00020\u0005H\u0016J\b\u00104\u001a\u00020/H\u0002J\u0010\u00105\u001a\u00020/2\u0006\u00106\u001a\u00020\u001dH\u0002J\b\u00107\u001a\u00020/H\u0002J\b\u00108\u001a\u00020/H\u0002J\u0016\u00109\u001a\u00020/2\f\u00102\u001a\b\u0012\u0004\u0012\u00020\u001b0\u0016H\u0002J\b\u0010:\u001a\u00020/H\u0002J\b\u0010;\u001a\u00020/H\u0002J\u0010\u0010<\u001a\u00020/2\u0006\u0010=\u001a\u00020\u0005H\u0002J\u0010\u0010>\u001a\u00020/2\u0006\u0010=\u001a\u00020\u0005H\u0002J\u0010\u0010?\u001a\u00020/2\u0006\u0010@\u001a\u00020\u001bH\u0002J\u0010\u0010A\u001a\u00020/2\u0006\u0010B\u001a\u00020\u0005H\u0002J\u0010\u0010C\u001a\u00020/2\u0006\u0010D\u001a\u00020EH\u0002R\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00190\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001b0\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010 \u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\"R\u0014\u0010#\u001a\u00020\u0005X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\"R\u0011\u0010%\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b&\u0010\"R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006H"}, d2 = {"Lru/mrlargha/arizona/rating/ItemRatingScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "scene", "Lru/mrlargha/commonui/elements/items3d/ItemScene;", "getScene", "()Lru/mrlargha/commonui/elements/items3d/ItemScene;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/arizona/rating/RatingApi;", "qualityTypeList", "", "Lru/mrlargha/arizona/rating/QualityType;", "bonusType", "Lru/mrlargha/arizona/rating/BonusType;", "apiData", "Lru/mrlargha/arizona/rating/RatingItem;", "topbarState", "", "sortOrder", "", "colorCard", "getColorCard", "()I", "gradientColor1", "getGradientColor1", "gradientColor2", "getGradientColor2", "binding", "Lru/mrlargha/feature/arizona/item/rating/databinding/RatingScreenBinding;", "itemsAdapter", "Lru/mrlargha/arizona/rating/ItemsAdapter;", "zoomMultipler", "", "isCars", "setVisibility", "", "visible", "onBackendMessageHandled", "data", "subId", "setupNavigation", FirebaseAnalytics.Event.SEARCH, "text", "setupAdapters", "clearAdapters", "addData", "loadCars", "loadAccs", "topbarNavigation", TtmlNode.ATTR_ID, "setTopbarState", "setFullscreenItem", "item", "loadNextPage", "page", "navigateTo", "nav", "Lru/mrlargha/arizona/rating/ItemRatingScreen$Navigation;", "Navigation", "Spawner", "item-rating"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ItemRatingScreen extends SAMPUIElement {
     private final RatingApi api;
     private List<RatingItem> apiData;
@@ -61,11 +59,9 @@ public final class ItemRatingScreen extends SAMPUIElement {
     private String topbarState;
     private float zoomMultipler;
 
-    /* compiled from: ItemRatingScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Navigation.values().length];
@@ -81,11 +77,9 @@ public final class ItemRatingScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ItemRatingScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -106,13 +100,13 @@ public final class ItemRatingScreen extends SAMPUIElement {
         RatingScreenBinding bind = RatingScreenBinding.bind(screen);
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.binding = bind;
-        this.itemsAdapter = new ItemsAdapter(new Function1() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.itemsAdapter = new ItemsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ItemRatingScreen.itemsAdapter$lambda$0(ItemRatingScreen.this, (RatingItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ItemRatingScreen.itemsAdapter$lambda$1(ItemRatingScreen.this, ((Integer) obj).intValue());
             }
@@ -145,26 +139,24 @@ public final class ItemRatingScreen extends SAMPUIElement {
         return this.gradientColor2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit itemsAdapter$lambda$0(ItemRatingScreen itemRatingScreen, RatingItem it) {
+    static final Unit itemsAdapter$lambda$0(ItemRatingScreen itemRatingScreen, RatingItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         itemRatingScreen.setFullscreenItem(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit itemsAdapter$lambda$1(ItemRatingScreen itemRatingScreen, int i) {
+    static final Unit itemsAdapter$lambda$1(ItemRatingScreen itemRatingScreen, int i) {
         itemRatingScreen.loadNextPage(i);
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         this.binding.list.topbar.editText.setText("");
         super.setVisibility(z);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -178,91 +170,91 @@ public final class ItemRatingScreen extends SAMPUIElement {
 
     private final void setupNavigation() {
         final RatingScreenBinding ratingScreenBinding = this.binding;
-        ratingScreenBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        ratingScreenBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$0(view);
             }
         });
         final RatingTopbarBinding ratingTopbarBinding = ratingScreenBinding.list.topbar;
-        ratingTopbarBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda15
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$1$0(RatingTopbarBinding.this, view);
             }
         });
-        ratingScreenBinding.filterOverlay.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda16
-            @Override // android.view.View.OnClickListener
+        ratingScreenBinding.filterOverlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$1$1(RatingScreenBinding.this, view);
             }
         });
-        ratingTopbarBinding.filter.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda17
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.filter.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$1$2(RatingScreenBinding.this, view);
             }
         });
-        ratingScreenBinding.filter1.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        ratingScreenBinding.filter1.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$1$3(ItemRatingScreen.this, ratingScreenBinding, view);
             }
         });
-        ratingScreenBinding.filter2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        ratingScreenBinding.filter2.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$1$4(ItemRatingScreen.this, ratingScreenBinding, view);
             }
         });
-        ratingTopbarBinding.card1.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.card1.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.this.topbarNavigation(0);
             }
         });
-        ratingTopbarBinding.card2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.card2.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.this.topbarNavigation(1);
             }
         });
-        ratingTopbarBinding.card3.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.card3.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.this.topbarNavigation(2);
             }
         });
-        ratingTopbarBinding.card4.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.card4.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.this.topbarNavigation(3);
             }
         });
-        ratingTopbarBinding.editText.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda11
-            @Override // android.widget.TextView.OnEditorActionListener
+        ratingTopbarBinding.editText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 boolean z;
                 z = ItemRatingScreen.setupNavigation$lambda$0$1$9(ItemRatingScreen.this, ratingTopbarBinding, textView, i, keyEvent);
                 return z;
             }
         });
-        ratingTopbarBinding.search.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda12
-            @Override // android.view.View.OnClickListener
+        ratingTopbarBinding.search.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$1$10(RatingTopbarBinding.this, this, view);
             }
         });
-        ratingTopbarBinding.editText.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$setupNavigation$1$2$12
-            @Override // android.text.TextWatcher
+        ratingTopbarBinding.editText.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 Editable editable2 = editable;
                 if (editable2 == null || editable2.length() == 0) {
@@ -271,38 +263,34 @@ public final class ItemRatingScreen extends SAMPUIElement {
             }
         });
         final RatingFullscreenItemBinding ratingFullscreenItemBinding = ratingScreenBinding.fullscreen;
-        ratingFullscreenItemBinding.qualityButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda13
-            @Override // android.view.View.OnClickListener
+        ratingFullscreenItemBinding.qualityButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$2$0(RatingFullscreenItemBinding.this, view);
             }
         });
-        ratingFullscreenItemBinding.overlay.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda14
-            @Override // android.view.View.OnClickListener
+        ratingFullscreenItemBinding.overlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setupNavigation$lambda$0$2$1(RatingFullscreenItemBinding.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$1$0(RatingTopbarBinding ratingTopbarBinding, View view) {
         ratingTopbarBinding.editText.clearFocus();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$1$1(RatingScreenBinding ratingScreenBinding, View view) {
         ratingScreenBinding.filterLayout.setVisibility(8);
         ratingScreenBinding.filterOverlay.setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$1$2(RatingScreenBinding ratingScreenBinding, View view) {
         ratingScreenBinding.filterLayout.setVisibility(0);
         ratingScreenBinding.filterOverlay.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$1$3(ItemRatingScreen itemRatingScreen, RatingScreenBinding ratingScreenBinding, View view) {
         itemRatingScreen.clearAdapters();
         ratingScreenBinding.filter1ic.setImageResource(R.drawable.rating_ic_filter2);
@@ -311,7 +299,6 @@ public final class ItemRatingScreen extends SAMPUIElement {
         itemRatingScreen.loadNextPage(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$1$4(ItemRatingScreen itemRatingScreen, RatingScreenBinding ratingScreenBinding, View view) {
         itemRatingScreen.clearAdapters();
         ratingScreenBinding.filter1ic.setImageResource(R.drawable.rating_ic_filter1);
@@ -320,7 +307,6 @@ public final class ItemRatingScreen extends SAMPUIElement {
         itemRatingScreen.loadNextPage(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupNavigation$lambda$0$1$9(ItemRatingScreen itemRatingScreen, RatingTopbarBinding ratingTopbarBinding, TextView textView, int i, KeyEvent keyEvent) {
         Object systemService = itemRatingScreen.getTargetActivity().getSystemService("input_method");
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.view.inputmethod.InputMethodManager");
@@ -331,7 +317,6 @@ public final class ItemRatingScreen extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$1$10(RatingTopbarBinding ratingTopbarBinding, ItemRatingScreen itemRatingScreen, View view) {
         String obj = ratingTopbarBinding.editText.getText().toString();
         if (obj.length() > 0) {
@@ -343,13 +328,11 @@ public final class ItemRatingScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$2$0(RatingFullscreenItemBinding ratingFullscreenItemBinding, View view) {
         ratingFullscreenItemBinding.cardInfo.setVisibility(0);
         ratingFullscreenItemBinding.overlay.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$0$2$1(RatingFullscreenItemBinding ratingFullscreenItemBinding, View view) {
         ratingFullscreenItemBinding.cardInfo.setVisibility(8);
         ratingFullscreenItemBinding.overlay.setVisibility(8);
@@ -378,7 +361,6 @@ public final class ItemRatingScreen extends SAMPUIElement {
         this.itemsAdapter.clearList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addData(List<RatingItem> list) {
         this.binding.loaderBar.setVisibility(8);
         if (list.isEmpty()) {
@@ -421,7 +403,6 @@ public final class ItemRatingScreen extends SAMPUIElement {
         navigateTo(Navigation.List);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void topbarNavigation(int i) {
         clearAdapters();
         this.topbarState = String.valueOf(i);
@@ -506,8 +487,8 @@ public final class ItemRatingScreen extends SAMPUIElement {
             e.printStackTrace();
         }
         this.binding.title.setText(ratingItem.getName());
-        this.binding.close.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        this.binding.close.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemRatingScreen.setFullscreenItem$lambda$1(ItemRatingScreen.this, view);
             }
@@ -581,8 +562,7 @@ public final class ItemRatingScreen extends SAMPUIElement {
         this.binding.fullscreen.textBonus.setText(UtilsKt.buildSpannableList(CollectionsKt.toList(arrayList), -16777216, true, Integer.valueOf(Color.parseColor((qualityType3 == null || (colors = qualityType3.getColors()) == null || (r3 = (String) CollectionsKt.getOrNull(colors, 0)) == null) ? "#9A9A9A" : "#9A9A9A")), true));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setFullscreenItem$lambda$1(ItemRatingScreen itemRatingScreen, View view) {
+    static final void setFullscreenItem$lambda$1(ItemRatingScreen itemRatingScreen, View view) {
         itemRatingScreen.scene.closeScene();
         itemRatingScreen.navigateTo(Navigation.List);
     }
@@ -614,8 +594,8 @@ public final class ItemRatingScreen extends SAMPUIElement {
         } else {
             this.binding.bg.setAlpha(1.0f);
             this.binding.bg.animate().alpha(1.0f).setStartDelay(400L).setDuration(600L).start();
-            this.binding.close.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemRatingScreen$$ExternalSyntheticLambda8
-                @Override // android.view.View.OnClickListener
+            this.binding.close.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     r0.getNotifier().setUIElementVisible(ItemRatingScreen.this.getBackendID(), false);
                 }
@@ -631,18 +611,14 @@ public final class ItemRatingScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: ItemRatingScreen.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lru/mrlargha/arizona/rating/ItemRatingScreen$Navigation;", "", "<init>", "(Ljava/lang/String;I)V", "FullScreen", "List", "item-rating"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Navigation {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Navigation[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Navigation[] $VALUES;
         public static final Navigation FullScreen = new Navigation("FullScreen", 0);
         public static final Navigation List = new Navigation("List", 1);
 
-        private static final /* synthetic */ Navigation[] $values() {
+        private static final Navigation[] $values() {
             return new Navigation[]{FullScreen, List};
         }
 
@@ -668,19 +644,17 @@ public final class ItemRatingScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: ItemRatingScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/arizona/rating/ItemRatingScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "item-rating"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_RATING);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new ItemRatingScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

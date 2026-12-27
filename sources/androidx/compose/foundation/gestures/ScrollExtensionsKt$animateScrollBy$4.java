@@ -15,40 +15,35 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ScrollExtensions.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/Scroll2DScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.ScrollExtensionsKt$animateScrollBy$4", f = "ScrollExtensions.kt", i = {}, l = {63}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class ScrollExtensionsKt$animateScrollBy$4 extends SuspendLambda implements Function2<Scroll2DScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ AnimationSpec<Offset> $animationSpec;
-    final /* synthetic */ Ref.LongRef $previousValue;
-    final /* synthetic */ long $value;
-    private /* synthetic */ Object L$0;
+final class ScrollExtensionsKt$animateScrollBy$4 extends SuspendLambda implements Function2<Scroll2DScope, Continuation<? super Unit>, Object> {
+    final AnimationSpec<Offset> $animationSpec;
+    final Ref.LongRef $previousValue;
+    final long $value;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ScrollExtensionsKt$animateScrollBy$4(long j, AnimationSpec<Offset> animationSpec, Ref.LongRef longRef, Continuation<? super ScrollExtensionsKt$animateScrollBy$4> continuation) {
+    ScrollExtensionsKt$animateScrollBy$4(long j, AnimationSpec<Offset> animationSpec, Ref.LongRef longRef, Continuation<? super ScrollExtensionsKt$animateScrollBy$4> continuation) {
         super(2, continuation);
         this.$value = j;
         this.$animationSpec = animationSpec;
         this.$previousValue = longRef;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ScrollExtensionsKt$animateScrollBy$4 scrollExtensionsKt$animateScrollBy$4 = new ScrollExtensionsKt$animateScrollBy$4(this.$value, this.$animationSpec, this.$previousValue, continuation);
         scrollExtensionsKt$animateScrollBy$4.L$0 = obj;
         return scrollExtensionsKt$animateScrollBy$4;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(Scroll2DScope scroll2DScope, Continuation<? super Unit> continuation) {
         return ((ScrollExtensionsKt$animateScrollBy$4) create(scroll2DScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -61,8 +56,8 @@ public final class ScrollExtensionsKt$animateScrollBy$4 extends SuspendLambda im
             AnimationSpec<Offset> animationSpec = this.$animationSpec;
             final Ref.LongRef longRef = this.$previousValue;
             this.label = 1;
-            if (SuspendAnimationKt.animate$default(vectorConverter, m5092boximpl, m5092boximpl2, null, animationSpec, new Function2() { // from class: androidx.compose.foundation.gestures.ScrollExtensionsKt$animateScrollBy$4$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            if (SuspendAnimationKt.animate$default(vectorConverter, m5092boximpl, m5092boximpl2, null, animationSpec, new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return ScrollExtensionsKt$animateScrollBy$4.invokeSuspend$lambda$0(Ref.LongRef.this, scroll2DScope, (Offset) obj2, (Offset) obj3);
                 }
@@ -77,8 +72,7 @@ public final class ScrollExtensionsKt$animateScrollBy$4 extends SuspendLambda im
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(Ref.LongRef longRef, Scroll2DScope scroll2DScope, Offset offset, Offset offset2) {
+    static final Unit invokeSuspend$lambda$0(Ref.LongRef longRef, Scroll2DScope scroll2DScope, Offset offset, Offset offset2) {
         longRef.element = Offset.m5108plusMKHz9U(longRef.element, scroll2DScope.mo476scrollByMKHz9U(Offset.m5107minusMKHz9U(offset.m5113unboximpl(), longRef.element)));
         return Unit.INSTANCE;
     }

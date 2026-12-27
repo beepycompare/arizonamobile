@@ -25,18 +25,14 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.flow.Flow;
 import timber.log.Timber;
-/* compiled from: ObserveExternalNavigationActions.kt */
 @Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u001b\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u0002H\u0007b\u0002\b\u0005¢\u0006\u0002\u0010\u0004\u001a5\u0010\u0006\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0007*\b\u0012\u0004\u0012\u0002H\u00070\u00022\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u0002H\u0007\u0012\u0004\u0012\u00020\u00010\tH\u0003b\u0002\b\u0005¢\u0006\u0002\u0010\n¨\u0006\u000b²\u0006\u001c\u0010\f\u001a\u000e\u0012\u0004\u0012\u0002H\u0007\u0012\u0004\u0012\u00020\u00010\t\"\u0004\b\u0000\u0010\u0007X\u008a\u0084\u0002"}, d2 = {"observeExternalNavigationActions", "", "Lkotlinx/coroutines/flow/Flow;", "Lcom/miami/game/core/external/navigation/model/ExternalNavigationAction;", "(Lkotlinx/coroutines/flow/Flow;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "collectWithLifecycle", ExifInterface.GPS_DIRECTION_TRUE, "onEvent", "Lkotlin/Function1;", "(Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "external-navigation", "currentOnEvent"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ObserveExternalNavigationActionsKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit collectWithLifecycle$lambda$2(Flow flow, Function1 function1, int i, Composer composer, int i2) {
+    static final Unit collectWithLifecycle$lambda$2(Flow flow, Function1 function1, int i, Composer composer, int i2) {
         collectWithLifecycle(flow, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit observeExternalNavigationActions$lambda$1(Flow flow, int i, Composer composer, int i2) {
+    static final Unit observeExternalNavigationActions$lambda$1(Flow flow, int i, Composer composer, int i2) {
         observeExternalNavigationActions(flow, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -65,8 +61,8 @@ public final class ObserveExternalNavigationActionsKt {
             boolean changedInstance = startRestartGroup.changedInstance(context);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.miami.game.core.external.navigation.ui.ObserveExternalNavigationActionsKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit observeExternalNavigationActions$lambda$0$0;
                         observeExternalNavigationActions$lambda$0$0 = ObserveExternalNavigationActionsKt.observeExternalNavigationActions$lambda$0$0(context, (ExternalNavigationAction) obj);
@@ -83,8 +79,8 @@ public final class ObserveExternalNavigationActionsKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.core.external.navigation.ui.ObserveExternalNavigationActionsKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ObserveExternalNavigationActionsKt.observeExternalNavigationActions$lambda$1(Flow.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -92,7 +88,6 @@ public final class ObserveExternalNavigationActionsKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit observeExternalNavigationActions$lambda$0$0(Context context, ExternalNavigationAction event) {
         Intrinsics.checkNotNullParameter(event, "event");
         Activity activity = context instanceof Activity ? (Activity) context : null;
@@ -163,8 +158,8 @@ public final class ObserveExternalNavigationActionsKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.core.external.navigation.ui.ObserveExternalNavigationActionsKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ObserveExternalNavigationActionsKt.collectWithLifecycle$lambda$2(Flow.this, function1, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -172,7 +167,6 @@ public final class ObserveExternalNavigationActionsKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final <T> Function1<T, Unit> collectWithLifecycle$lambda$0(State<? extends Function1<? super T, Unit>> state) {
         return (Function1) ((Function1<? super T, Unit>) state.getValue());
     }

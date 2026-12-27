@@ -4,25 +4,21 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzbl implements IInterface {
     private final IBinder zza;
     private final String zzb;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzbl(IBinder iBinder, String str) {
+    protected zzbl(IBinder iBinder, String str) {
         this.zza = iBinder;
         this.zzb = str;
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Parcel zzP(int i, Parcel parcel) throws RemoteException {
+    protected final Parcel zzP(int i, Parcel parcel) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             try {
@@ -38,15 +34,13 @@ public class zzbl implements IInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Parcel zza() {
+    protected final Parcel zza() {
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken(this.zzb);
         return obtain;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzc(int i, Parcel parcel) throws RemoteException {
+    protected final void zzc(int i, Parcel parcel) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             this.zza.transact(i, parcel, obtain, 0);
@@ -57,8 +51,7 @@ public class zzbl implements IInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzd(int i, Parcel parcel) throws RemoteException {
+    protected final void zzd(int i, Parcel parcel) throws RemoteException {
         try {
             this.zza.transact(2, parcel, null, 1);
         } finally {

@@ -11,7 +11,6 @@ import com.bumptech.glide.load.data.StreamAssetPathFetcher;
 import com.bumptech.glide.load.model.ModelLoader;
 import com.bumptech.glide.signature.ObjectKey;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class AssetUriLoader<Data> implements ModelLoader<Uri, Data> {
     private static final String ASSET_PATH_SEGMENT = "android_asset";
     private static final String ASSET_PREFIX = "file:///android_asset/";
@@ -19,7 +18,6 @@ public class AssetUriLoader<Data> implements ModelLoader<Uri, Data> {
     private final AssetManager assetManager;
     private final AssetFetcherFactory<Data> factory;
 
-    /* loaded from: classes4.dex */
     public interface AssetFetcherFactory<Data> {
         DataFetcher<Data> buildFetcher(AssetManager assetManager, String str);
     }
@@ -29,21 +27,20 @@ public class AssetUriLoader<Data> implements ModelLoader<Uri, Data> {
         this.factory = assetFetcherFactory;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(Uri uri, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(uri), this.factory.buildFetcher(this.assetManager, uri.toString().substring(ASSET_PREFIX_LENGTH)));
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Uri uri) {
         return UtilsKt.SCHEME_FILE.equals(uri.getScheme()) && !uri.getPathSegments().isEmpty() && "android_asset".equals(uri.getPathSegments().get(0));
     }
 
-    /* loaded from: classes4.dex */
     public static class StreamFactory implements ModelLoaderFactory<Uri, InputStream>, AssetFetcherFactory<InputStream> {
         private final AssetManager assetManager;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -51,22 +48,21 @@ public class AssetUriLoader<Data> implements ModelLoader<Uri, Data> {
             this.assetManager = assetManager;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Uri, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new AssetUriLoader(this.assetManager, this);
         }
 
-        @Override // com.bumptech.glide.load.model.AssetUriLoader.AssetFetcherFactory
+        @Override
         public DataFetcher<InputStream> buildFetcher(AssetManager assetManager, String str) {
             return new StreamAssetPathFetcher(assetManager, str);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class FileDescriptorFactory implements ModelLoaderFactory<Uri, AssetFileDescriptor>, AssetFetcherFactory<AssetFileDescriptor> {
         private final AssetManager assetManager;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -74,12 +70,12 @@ public class AssetUriLoader<Data> implements ModelLoader<Uri, Data> {
             this.assetManager = assetManager;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Uri, AssetFileDescriptor> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new AssetUriLoader(this.assetManager, this);
         }
 
-        @Override // com.bumptech.glide.load.model.AssetUriLoader.AssetFetcherFactory
+        @Override
         public DataFetcher<AssetFileDescriptor> buildFetcher(AssetManager assetManager, String str) {
             return new FileDescriptorAssetPathFetcher(assetManager, str);
         }

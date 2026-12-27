@@ -4,7 +4,6 @@ import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.SequentialDisposable;
-/* loaded from: classes5.dex */
 public final class ObservableSwitchIfEmpty<T> extends AbstractObservableWithUpstream<T, T> {
     final ObservableSource<? extends T> other;
 
@@ -13,14 +12,13 @@ public final class ObservableSwitchIfEmpty<T> extends AbstractObservableWithUpst
         this.other = observableSource2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SwitchIfEmptyObserver switchIfEmptyObserver = new SwitchIfEmptyObserver(observer, this.other);
         observer.onSubscribe(switchIfEmptyObserver.arbiter);
         this.source.subscribe(switchIfEmptyObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class SwitchIfEmptyObserver<T> implements Observer<T> {
         final Observer<? super T> downstream;
         final ObservableSource<? extends T> other;
@@ -32,12 +30,12 @@ public final class ObservableSwitchIfEmpty<T> extends AbstractObservableWithUpst
             this.other = observableSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.arbiter.update(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.empty) {
                 this.empty = false;
@@ -45,12 +43,12 @@ public final class ObservableSwitchIfEmpty<T> extends AbstractObservableWithUpst
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.empty) {
                 this.empty = false;

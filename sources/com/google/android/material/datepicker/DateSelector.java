@@ -12,7 +12,6 @@ import androidx.core.util.Pair;
 import com.google.android.material.internal.ViewUtils;
 import java.text.SimpleDateFormat;
 import java.util.Collection;
-/* loaded from: classes4.dex */
 public interface DateSelector<S> extends Parcelable {
     int getDefaultThemeResId(Context context);
 
@@ -44,8 +43,8 @@ public interface DateSelector<S> extends Parcelable {
         if (editTextArr.length == 0) {
             return;
         }
-        View.OnFocusChangeListener onFocusChangeListener = new View.OnFocusChangeListener() { // from class: com.google.android.material.datepicker.DateSelector$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnFocusChangeListener
+        View.OnFocusChangeListener onFocusChangeListener = new View.OnFocusChangeListener() {
+            @Override
             public final void onFocusChange(View view, boolean z) {
                 DateSelector.lambda$showKeyboardWithAutoHideBehavior$0(editTextArr, view, z);
             }
@@ -54,15 +53,15 @@ public interface DateSelector<S> extends Parcelable {
             editText.setOnFocusChangeListener(onFocusChangeListener);
         }
         final EditText editText2 = editTextArr[0];
-        editText2.postDelayed(new Runnable() { // from class: com.google.android.material.datepicker.DateSelector$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        editText2.postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 ViewUtils.requestFocusAndShowKeyboard(editText2, false);
             }
         }, 100L);
     }
 
-    static /* synthetic */ void lambda$showKeyboardWithAutoHideBehavior$0(EditText[] editTextArr, View view, boolean z) {
+    static void lambda$showKeyboardWithAutoHideBehavior$0(EditText[] editTextArr, View view, boolean z) {
         for (EditText editText : editTextArr) {
             if (editText.hasFocus()) {
                 return;

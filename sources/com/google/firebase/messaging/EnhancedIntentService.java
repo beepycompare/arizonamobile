@@ -12,7 +12,6 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.messaging.WithinAppServiceBinder;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes4.dex */
 public abstract class EnhancedIntentService extends Service {
     static final long MESSAGE_TIMEOUT_S = 20;
     private static final String TAG = "EnhancedIntentService";
@@ -32,14 +31,14 @@ public abstract class EnhancedIntentService extends Service {
         return false;
     }
 
-    @Override // android.app.Service
+    @Override
     public final synchronized IBinder onBind(Intent intent) {
         if (Log.isLoggable(TAG, 3)) {
             Log.d(TAG, "Service received bind request");
         }
         if (this.binder == null) {
-            this.binder = new WithinAppServiceBinder(new WithinAppServiceBinder.IntentHandler() { // from class: com.google.firebase.messaging.EnhancedIntentService.1
-                @Override // com.google.firebase.messaging.WithinAppServiceBinder.IntentHandler
+            this.binder = new WithinAppServiceBinder(new WithinAppServiceBinder.IntentHandler() {
+                @Override
                 public Task<Void> handle(Intent intent2) {
                     return EnhancedIntentService.this.processIntent(intent2);
                 }
@@ -48,24 +47,21 @@ public abstract class EnhancedIntentService extends Service {
         return this.binder;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Task<Void> processIntent(final Intent intent) {
         if (handleIntentOnMainThread(intent)) {
             return Tasks.forResult(null);
         }
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.executor.execute(new Runnable() { // from class: com.google.firebase.messaging.EnhancedIntentService$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.executor.execute(new Runnable() {
+            @Override
             public final void run() {
-                EnhancedIntentService.this.m9786x624ce8b2(intent, taskCompletionSource);
+                EnhancedIntentService.this.m9787x624ce8b2(intent, taskCompletionSource);
             }
         });
         return taskCompletionSource.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$processIntent$0$com-google-firebase-messaging-EnhancedIntentService  reason: not valid java name */
-    public /* synthetic */ void m9786x624ce8b2(Intent intent, TaskCompletionSource taskCompletionSource) {
+    void m9787x624ce8b2(Intent intent, TaskCompletionSource taskCompletionSource) {
         try {
             handleIntent(intent);
         } finally {
@@ -73,7 +69,7 @@ public abstract class EnhancedIntentService extends Service {
         }
     }
 
-    @Override // android.app.Service
+    @Override
     public final int onStartCommand(final Intent intent, int i, int i2) {
         synchronized (this.lock) {
             this.lastStartId = i2;
@@ -89,22 +85,20 @@ public abstract class EnhancedIntentService extends Service {
             finishTask(intent);
             return 2;
         }
-        processIntent.addOnCompleteListener(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OnCompleteListener() { // from class: com.google.firebase.messaging.EnhancedIntentService$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.OnCompleteListener
+        processIntent.addOnCompleteListener(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OnCompleteListener() {
+            @Override
             public final void onComplete(Task task) {
-                EnhancedIntentService.this.m9785x83fa35aa(intent, task);
+                EnhancedIntentService.this.m9786x83fa35aa(intent, task);
             }
         });
         return 3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onStartCommand$1$com-google-firebase-messaging-EnhancedIntentService  reason: not valid java name */
-    public /* synthetic */ void m9785x83fa35aa(Intent intent, Task task) {
+    void m9786x83fa35aa(Intent intent, Task task) {
         finishTask(intent);
     }
 
-    @Override // android.app.Service
+    @Override
     public void onDestroy() {
         this.executor.shutdown();
         super.onDestroy();

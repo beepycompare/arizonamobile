@@ -31,19 +31,20 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Sets {
     private Sets() {
     }
 
-    /* loaded from: classes4.dex */
     static abstract class ImprovedAbstractSet<E> extends AbstractSet<E> {
-        @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        ImprovedAbstractSet() {
+        }
+
+        @Override
         public boolean removeAll(Collection<?> c) {
             return Sets.removeAllImpl(this, c);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean retainAll(Collection<?> c) {
             return super.retainAll((Collection) Preconditions.checkNotNull(c));
         }
@@ -196,9 +197,8 @@ public final class Sets {
         return Collections.newSetFromMap(map);
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class SetView<E> extends AbstractSet<E> {
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public abstract UnmodifiableIterator<E> iterator();
 
         private SetView() {
@@ -213,37 +213,37 @@ public final class Sets {
             return set;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         @Deprecated
         public final boolean add(@ParametricNullness E e) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         @Deprecated
         public final boolean remove(@CheckForNull Object object) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         @Deprecated
         public final boolean addAll(Collection<? extends E> newElements) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         @Deprecated
         public final boolean removeAll(Collection<?> oldElements) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         @Deprecated
         public final boolean retainAll(Collection<?> elementsToKeep) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         @Deprecated
         public final void clear() {
             throw new UnsupportedOperationException();
@@ -253,13 +253,12 @@ public final class Sets {
     public static <E> SetView<E> union(final Set<? extends E> set1, final Set<? extends E> set2) {
         Preconditions.checkNotNull(set1, "set1");
         Preconditions.checkNotNull(set2, "set2");
-        return new SetView<E>() { // from class: com.google.common.collect.Sets.1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new SetView<E>() {
             {
                 super();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 int size = set1.size();
                 for (E e : set2) {
@@ -270,14 +269,14 @@ public final class Sets {
                 return size;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean isEmpty() {
                 return set1.isEmpty() && set2.isEmpty();
             }
 
-            @Override // com.google.common.collect.Sets.SetView, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public UnmodifiableIterator<E> iterator() {
-                return new AbstractIterator<E>() { // from class: com.google.common.collect.Sets.1.1
+                return new AbstractIterator<E>() {
                     final Iterator<? extends E> itr1;
                     final Iterator<? extends E> itr2;
 
@@ -286,7 +285,7 @@ public final class Sets {
                         this.itr2 = set2.iterator();
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected E computeNext() {
                         if (this.itr1.hasNext()) {
@@ -303,19 +302,19 @@ public final class Sets {
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object object) {
                 return set1.contains(object) || set2.contains(object);
             }
 
-            @Override // com.google.common.collect.Sets.SetView
+            @Override
             public <S extends Set<E>> S copyInto(S set) {
                 set.addAll(set1);
                 set.addAll(set2);
                 return set;
             }
 
-            @Override // com.google.common.collect.Sets.SetView
+            @Override
             public ImmutableSet<E> immutableCopy() {
                 return new ImmutableSet.Builder().addAll((Iterable) set1).addAll((Iterable) set2).build();
             }
@@ -325,22 +324,21 @@ public final class Sets {
     public static <E> SetView<E> intersection(final Set<E> set1, final Set<?> set2) {
         Preconditions.checkNotNull(set1, "set1");
         Preconditions.checkNotNull(set2, "set2");
-        return new SetView<E>() { // from class: com.google.common.collect.Sets.2
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new SetView<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.Sets.SetView, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public UnmodifiableIterator<E> iterator() {
-                return new AbstractIterator<E>() { // from class: com.google.common.collect.Sets.2.1
+                return new AbstractIterator<E>() {
                     final Iterator<E> itr;
 
                     {
                         this.itr = set1.iterator();
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected E computeNext() {
                         while (this.itr.hasNext()) {
@@ -354,7 +352,7 @@ public final class Sets {
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 int i = 0;
                 for (E e : set1) {
@@ -365,17 +363,17 @@ public final class Sets {
                 return i;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean isEmpty() {
                 return Collections.disjoint(set2, set1);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object object) {
                 return set1.contains(object) && set2.contains(object);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean containsAll(Collection<?> collection) {
                 return set1.containsAll(collection) && set2.containsAll(collection);
             }
@@ -385,22 +383,21 @@ public final class Sets {
     public static <E> SetView<E> difference(final Set<E> set1, final Set<?> set2) {
         Preconditions.checkNotNull(set1, "set1");
         Preconditions.checkNotNull(set2, "set2");
-        return new SetView<E>() { // from class: com.google.common.collect.Sets.3
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new SetView<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.Sets.SetView, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public UnmodifiableIterator<E> iterator() {
-                return new AbstractIterator<E>() { // from class: com.google.common.collect.Sets.3.1
+                return new AbstractIterator<E>() {
                     final Iterator<E> itr;
 
                     {
                         this.itr = set1.iterator();
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected E computeNext() {
                         while (this.itr.hasNext()) {
@@ -414,7 +411,7 @@ public final class Sets {
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 int i = 0;
                 for (E e : set1) {
@@ -425,12 +422,12 @@ public final class Sets {
                 return i;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean isEmpty() {
                 return set2.containsAll(set1);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object element) {
                 return set1.contains(element) && !set2.contains(element);
             }
@@ -440,24 +437,23 @@ public final class Sets {
     public static <E> SetView<E> symmetricDifference(final Set<? extends E> set1, final Set<? extends E> set2) {
         Preconditions.checkNotNull(set1, "set1");
         Preconditions.checkNotNull(set2, "set2");
-        return new SetView<E>() { // from class: com.google.common.collect.Sets.4
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new SetView<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.Sets.SetView, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public UnmodifiableIterator<E> iterator() {
                 final Iterator<E> it = set1.iterator();
                 final Iterator<E> it2 = set2.iterator();
-                return new AbstractIterator<E>(this) { // from class: com.google.common.collect.Sets.4.1
-                    final /* synthetic */ AnonymousClass4 this$0;
+                return new AbstractIterator<E>(this) {
+                    final AnonymousClass4 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     public E computeNext() {
                         while (it.hasNext()) {
@@ -477,7 +473,7 @@ public final class Sets {
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 int i = 0;
                 for (E e : set1) {
@@ -493,12 +489,12 @@ public final class Sets {
                 return i;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean isEmpty() {
                 return set1.equals(set2);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object element) {
                 return set2.contains(element) ^ set1.contains(element);
             }
@@ -532,59 +528,54 @@ public final class Sets {
         return new FilteredNavigableSet((NavigableSet) Preconditions.checkNotNull(unfiltered), (Predicate) Preconditions.checkNotNull(predicate));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class FilteredSet<E> extends Collections2.FilteredCollection<E> implements Set<E> {
+    private static class FilteredSet<E> extends Collections2.FilteredCollection<E> implements Set<E> {
         FilteredSet(Set<E> unfiltered, Predicate<? super E> predicate) {
             super(unfiltered, predicate);
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object object) {
             return Sets.equalsImpl(this, object);
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             return Sets.hashCodeImpl(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class FilteredSortedSet<E> extends FilteredSet<E> implements SortedSet<E> {
+    private static class FilteredSortedSet<E> extends FilteredSet<E> implements SortedSet<E> {
         FilteredSortedSet(SortedSet<E> unfiltered, Predicate<? super E> predicate) {
             super(unfiltered, predicate);
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @CheckForNull
         public Comparator<? super E> comparator() {
             return ((SortedSet) this.unfiltered).comparator();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         public SortedSet<E> subSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
             return new FilteredSortedSet(((SortedSet) this.unfiltered).subSet(fromElement, toElement), this.predicate);
         }
 
-        @Override // java.util.SortedSet
+        @Override
         public SortedSet<E> headSet(@ParametricNullness E toElement) {
             return new FilteredSortedSet(((SortedSet) this.unfiltered).headSet(toElement), this.predicate);
         }
 
-        @Override // java.util.SortedSet
+        @Override
         public SortedSet<E> tailSet(@ParametricNullness E fromElement) {
             return new FilteredSortedSet(((SortedSet) this.unfiltered).tailSet(fromElement), this.predicate);
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public E first() {
             return (E) Iterators.find(this.unfiltered.iterator(), this.predicate);
         }
 
-        /* JADX WARN: Type inference failed for: r1v0, types: [E, java.lang.Object] */
         @ParametricNullness
         public E last() {
             SortedSet sortedSet = (SortedSet) this.unfiltered;
@@ -598,9 +589,7 @@ public final class Sets {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class FilteredNavigableSet<E> extends FilteredSortedSet<E> implements NavigableSet<E> {
+    private static class FilteredNavigableSet<E> extends FilteredSortedSet<E> implements NavigableSet<E> {
         FilteredNavigableSet(NavigableSet<E> unfiltered, Predicate<? super E> predicate) {
             super(unfiltered, predicate);
         }
@@ -609,69 +598,69 @@ public final class Sets {
             return (NavigableSet) this.unfiltered;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E lower(@ParametricNullness E e) {
             return (E) Iterators.find(unfiltered().headSet(e, false).descendingIterator(), this.predicate, null);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E floor(@ParametricNullness E e) {
             return (E) Iterators.find(unfiltered().headSet(e, true).descendingIterator(), this.predicate, null);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E ceiling(@ParametricNullness E e) {
             return (E) Iterables.find(unfiltered().tailSet(e, true), this.predicate, null);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E higher(@ParametricNullness E e) {
             return (E) Iterables.find(unfiltered().tailSet(e, false), this.predicate, null);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollFirst() {
             return (E) Iterables.removeFirstMatching(unfiltered(), this.predicate);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollLast() {
             return (E) Iterables.removeFirstMatching(unfiltered().descendingSet(), this.predicate);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> descendingSet() {
             return Sets.filter((NavigableSet) unfiltered().descendingSet(), (Predicate) this.predicate);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public Iterator<E> descendingIterator() {
             return Iterators.filter(unfiltered().descendingIterator(), this.predicate);
         }
 
-        @Override // com.google.common.collect.Sets.FilteredSortedSet, java.util.SortedSet
+        @Override
         @ParametricNullness
         public E last() {
             return (E) Iterators.find(unfiltered().descendingIterator(), this.predicate);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> subSet(@ParametricNullness E fromElement, boolean fromInclusive, @ParametricNullness E toElement, boolean toInclusive) {
             return Sets.filter((NavigableSet) unfiltered().subSet(fromElement, fromInclusive, toElement, toInclusive), (Predicate) this.predicate);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> headSet(@ParametricNullness E toElement, boolean inclusive) {
             return Sets.filter((NavigableSet) unfiltered().headSet(toElement, inclusive), (Predicate) this.predicate);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> tailSet(@ParametricNullness E fromElement, boolean inclusive) {
             return Sets.filter((NavigableSet) unfiltered().tailSet(fromElement, inclusive), (Predicate) this.predicate);
         }
@@ -686,9 +675,7 @@ public final class Sets {
         return cartesianProduct(Arrays.asList(sets));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class CartesianSet<E> extends ForwardingCollection<List<E>> implements Set<List<E>> {
+    private static final class CartesianSet<E> extends ForwardingCollection<List<E>> implements Set<List<E>> {
         private final transient ImmutableList<ImmutableSet<E>> axes;
         private final transient CartesianList<E> delegate;
 
@@ -702,26 +689,24 @@ public final class Sets {
                 builder.add((ImmutableList.Builder) copyOf);
             }
             final ImmutableList<E> build = builder.build();
-            return new CartesianSet(build, new CartesianList(new ImmutableList<List<E>>() { // from class: com.google.common.collect.Sets.CartesianSet.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.ImmutableCollection
-                public boolean isPartialView() {
+            return new CartesianSet(build, new CartesianList(new ImmutableList<List<E>>() {
+                @Override
+                boolean isPartialView() {
                     return true;
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+                @Override
                 public int size() {
                     return ImmutableList.this.size();
                 }
 
-                @Override // java.util.List
+                @Override
                 public List<E> get(int index) {
                     return ((ImmutableSet) ImmutableList.this.get(index)).asList();
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-                public Object writeReplace() {
+                @Override
+                Object writeReplace() {
                     return super.writeReplace();
                 }
             }));
@@ -732,13 +717,12 @@ public final class Sets {
             this.delegate = delegate;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Collection<List<E>> delegate() {
             return this.delegate;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             if (object instanceof List) {
                 List<E> list = (List) object;
@@ -757,7 +741,7 @@ public final class Sets {
             return false;
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof CartesianSet) {
                 return this.axes.equals(((CartesianSet) object).axes);
@@ -771,7 +755,7 @@ public final class Sets {
             return false;
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             int i = 1;
             int size = size() - 1;
@@ -791,9 +775,7 @@ public final class Sets {
         return new PowerSet(set);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class SubSet<E> extends AbstractSet<E> {
+    private static final class SubSet<E> extends AbstractSet<E> {
         private final ImmutableMap<E, Integer> inputSet;
         private final int mask;
 
@@ -802,9 +784,9 @@ public final class Sets {
             this.mask = mask;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<E> iterator() {
-            return new UnmodifiableIterator<E>() { // from class: com.google.common.collect.Sets.SubSet.1
+            return new UnmodifiableIterator<E>() {
                 final ImmutableList<E> elements;
                 int remainingSetBits;
 
@@ -813,12 +795,12 @@ public final class Sets {
                     this.remainingSetBits = SubSet.this.mask;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     return this.remainingSetBits != 0;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public E next() {
                     int numberOfTrailingZeros = Integer.numberOfTrailingZeros(this.remainingSetBits);
                     if (numberOfTrailingZeros == 32) {
@@ -830,24 +812,22 @@ public final class Sets {
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return Integer.bitCount(this.mask);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             Integer num = this.inputSet.get(o);
             return (num == null || (this.mask & (1 << num.intValue())) == 0) ? false : true;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class PowerSet<E> extends AbstractSet<Set<E>> {
+    private static final class PowerSet<E> extends AbstractSet<Set<E>> {
         final ImmutableMap<E, Integer> inputSet;
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -857,23 +837,22 @@ public final class Sets {
             this.inputSet = Maps.indexMap(input);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return 1 << this.inputSet.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Set<E>> iterator() {
-            return new AbstractIndexedListIterator<Set<E>>(size()) { // from class: com.google.common.collect.Sets.PowerSet.1
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.AbstractIndexedListIterator
+            return new AbstractIndexedListIterator<Set<E>>(size()) {
+                @Override
                 public Set<E> get(final int setBits) {
                     return new SubSet(PowerSet.this.inputSet, setBits);
                 }
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object obj) {
             if (obj instanceof Set) {
                 return this.inputSet.keySet().containsAll((Set) obj);
@@ -881,7 +860,7 @@ public final class Sets {
             return false;
         }
 
-        @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof PowerSet) {
                 return this.inputSet.keySet().equals(((PowerSet) obj).inputSet.keySet());
@@ -889,12 +868,12 @@ public final class Sets {
             return super.equals(obj);
         }
 
-        @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             return this.inputSet.keySet().hashCode() << (this.inputSet.size() - 1);
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return "powerSet(" + this.inputSet + ")";
         }
@@ -913,20 +892,16 @@ public final class Sets {
         return new AnonymousClass5(size, indexMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX INFO: Add missing generic type declarations: [E] */
-    /* renamed from: com.google.common.collect.Sets$5  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public class AnonymousClass5<E> extends AbstractSet<Set<E>> {
-        final /* synthetic */ ImmutableMap val$index;
-        final /* synthetic */ int val$size;
+    class AnonymousClass5<E> extends AbstractSet<Set<E>> {
+        final ImmutableMap val$index;
+        final int val$size;
 
         AnonymousClass5(final int val$size, final ImmutableMap val$index) {
             this.val$size = val$size;
             this.val$index = val$index;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Set) {
                 Set set = (Set) o;
@@ -937,8 +912,6 @@ public final class Sets {
             return false;
         }
 
-        /* renamed from: com.google.common.collect.Sets$5$1  reason: invalid class name */
-        /* loaded from: classes4.dex */
         class AnonymousClass1 extends AbstractIterator<Set<E>> {
             final BitSet bits;
 
@@ -946,8 +919,7 @@ public final class Sets {
                 this.bits = new BitSet(AnonymousClass5.this.val$index.size());
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.AbstractIterator
+            @Override
             @CheckForNull
             public Set<E> computeNext() {
                 boolean isEmpty = this.bits.isEmpty();
@@ -966,25 +938,25 @@ public final class Sets {
                     this.bits.set(nextClearBit);
                 }
                 final BitSet bitSet2 = (BitSet) this.bits.clone();
-                return new AbstractSet<E>(this) { // from class: com.google.common.collect.Sets.5.1.1
-                    final /* synthetic */ AnonymousClass1 this$1;
+                return new AbstractSet<E>(this) {
+                    final AnonymousClass1 this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+                    @Override
                     public boolean contains(@CheckForNull Object o) {
                         Integer num = (Integer) AnonymousClass5.this.val$index.get(o);
                         return num != null && bitSet2.get(num.intValue());
                     }
 
-                    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                    @Override
                     public Iterator<E> iterator() {
-                        return new AbstractIterator<E>() { // from class: com.google.common.collect.Sets.5.1.1.1
+                        return new AbstractIterator<E>() {
                             int i = -1;
 
-                            @Override // com.google.common.collect.AbstractIterator
+                            @Override
                             @CheckForNull
                             protected E computeNext() {
                                 int nextSetBit2 = bitSet2.nextSetBit(this.i + 1);
@@ -997,7 +969,7 @@ public final class Sets {
                         };
                     }
 
-                    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+                    @Override
                     public int size() {
                         return AnonymousClass5.this.val$size;
                     }
@@ -1005,24 +977,23 @@ public final class Sets {
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Set<E>> iterator() {
             return new AnonymousClass1();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return IntMath.binomial(this.val$index.size(), this.val$size);
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return "Sets.combinations(" + this.val$index.keySet() + ", " + this.val$size + ")";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int hashCodeImpl(Set<?> s) {
+    static int hashCodeImpl(Set<?> s) {
         Iterator<?> it = s.iterator();
         int i = 0;
         while (it.hasNext()) {
@@ -1032,8 +1003,7 @@ public final class Sets {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean equalsImpl(Set<?> s, @CheckForNull Object object) {
+    static boolean equalsImpl(Set<?> s, @CheckForNull Object object) {
         if (s == object) {
             return true;
         }
@@ -1055,9 +1025,7 @@ public final class Sets {
         return ((set instanceof ImmutableCollection) || (set instanceof UnmodifiableNavigableSet)) ? set : new UnmodifiableNavigableSet(set);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class UnmodifiableNavigableSet<E> extends ForwardingSortedSet<E> implements NavigableSet<E>, Serializable {
+    static final class UnmodifiableNavigableSet<E> extends ForwardingSortedSet<E> implements NavigableSet<E>, Serializable {
         private static final long serialVersionUID = 0;
         private final NavigableSet<E> delegate;
         @CheckForNull
@@ -1070,49 +1038,48 @@ public final class Sets {
             this.unmodifiableDelegate = Collections.unmodifiableSortedSet(delegate);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSortedSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public SortedSet<E> delegate() {
             return this.unmodifiableDelegate;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E lower(@ParametricNullness E e) {
             return this.delegate.lower(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E floor(@ParametricNullness E e) {
             return this.delegate.floor(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E ceiling(@ParametricNullness E e) {
             return this.delegate.ceiling(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E higher(@ParametricNullness E e) {
             return this.delegate.higher(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollFirst() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollLast() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> descendingSet() {
             UnmodifiableNavigableSet<E> unmodifiableNavigableSet = this.descendingSet;
             if (unmodifiableNavigableSet == null) {
@@ -1124,22 +1091,22 @@ public final class Sets {
             return unmodifiableNavigableSet;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public Iterator<E> descendingIterator() {
             return Iterators.unmodifiableIterator(this.delegate.descendingIterator());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> subSet(@ParametricNullness E fromElement, boolean fromInclusive, @ParametricNullness E toElement, boolean toInclusive) {
             return Sets.unmodifiableNavigableSet(this.delegate.subSet(fromElement, fromInclusive, toElement, toInclusive));
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> headSet(@ParametricNullness E toElement, boolean inclusive) {
             return Sets.unmodifiableNavigableSet(this.delegate.headSet(toElement, inclusive));
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> tailSet(@ParametricNullness E fromElement, boolean inclusive) {
             return Sets.unmodifiableNavigableSet(this.delegate.tailSet(fromElement, inclusive));
         }
@@ -1149,8 +1116,7 @@ public final class Sets {
         return Synchronized.navigableSet(navigableSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean removeAllImpl(Set<?> set, Iterator<?> iterator) {
+    static boolean removeAllImpl(Set<?> set, Iterator<?> iterator) {
         boolean z = false;
         while (iterator.hasNext()) {
             z |= set.remove(iterator.next());
@@ -1158,8 +1124,7 @@ public final class Sets {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean removeAllImpl(Set<?> set, Collection<?> collection) {
+    static boolean removeAllImpl(Set<?> set, Collection<?> collection) {
         Preconditions.checkNotNull(collection);
         if (collection instanceof Multiset) {
             collection = ((Multiset) collection).elementSet();
@@ -1170,98 +1135,95 @@ public final class Sets {
         return removeAllImpl(set, collection.iterator());
     }
 
-    /* loaded from: classes4.dex */
     static class DescendingSet<E> extends ForwardingNavigableSet<E> {
         private final NavigableSet<E> forward;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public DescendingSet(NavigableSet<E> forward) {
+        DescendingSet(NavigableSet<E> forward) {
             this.forward = forward;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingNavigableSet, com.google.common.collect.ForwardingSortedSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public NavigableSet<E> delegate() {
             return this.forward;
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         @CheckForNull
         public E lower(@ParametricNullness E e) {
             return this.forward.higher(e);
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         @CheckForNull
         public E floor(@ParametricNullness E e) {
             return this.forward.ceiling(e);
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         @CheckForNull
         public E ceiling(@ParametricNullness E e) {
             return this.forward.floor(e);
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         @CheckForNull
         public E higher(@ParametricNullness E e) {
             return this.forward.lower(e);
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollFirst() {
             return this.forward.pollLast();
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollLast() {
             return this.forward.pollFirst();
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         public NavigableSet<E> descendingSet() {
             return this.forward;
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         public Iterator<E> descendingIterator() {
             return this.forward.iterator();
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         public NavigableSet<E> subSet(@ParametricNullness E fromElement, boolean fromInclusive, @ParametricNullness E toElement, boolean toInclusive) {
             return this.forward.subSet(toElement, toInclusive, fromElement, fromInclusive).descendingSet();
         }
 
-        @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+        @Override
         public SortedSet<E> subSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
             return standardSubSet(fromElement, toElement);
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         public NavigableSet<E> headSet(@ParametricNullness E toElement, boolean inclusive) {
             return this.forward.tailSet(toElement, inclusive).descendingSet();
         }
 
-        @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+        @Override
         public SortedSet<E> headSet(@ParametricNullness E toElement) {
             return standardHeadSet(toElement);
         }
 
-        @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+        @Override
         public NavigableSet<E> tailSet(@ParametricNullness E fromElement, boolean inclusive) {
             return this.forward.headSet(fromElement, inclusive).descendingSet();
         }
 
-        @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+        @Override
         public SortedSet<E> tailSet(@ParametricNullness E fromElement) {
             return standardTailSet(fromElement);
         }
 
-        @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+        @Override
         public Comparator<? super E> comparator() {
             Comparator<? super E> comparator = this.forward.comparator();
             if (comparator == null) {
@@ -1274,34 +1236,34 @@ public final class Sets {
             return Ordering.from(forward).reverse();
         }
 
-        @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+        @Override
         @ParametricNullness
         public E first() {
             return this.forward.last();
         }
 
-        @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+        @Override
         @ParametricNullness
         public E last() {
             return this.forward.first();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<E> iterator() {
             return this.forward.descendingIterator();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public Object[] toArray() {
             return standardToArray();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) standardToArray(array);
         }
 
-        @Override // com.google.common.collect.ForwardingObject
+        @Override
         public String toString() {
             return standardToString();
         }

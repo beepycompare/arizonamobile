@@ -22,16 +22,12 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class Synchronized {
+final class Synchronized {
     private Synchronized() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedObject implements Serializable {
+    static class SynchronizedObject implements Serializable {
         private static final long serialVersionUID = 0;
         final Object delegate;
         final Object mutex;
@@ -60,27 +56,23 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> Collection<E> collection(Collection<E> collection, @CheckForNull Object mutex) {
         return new SynchronizedCollection(collection, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedCollection<E> extends SynchronizedObject implements Collection<E> {
+    static class SynchronizedCollection<E> extends SynchronizedObject implements Collection<E> {
         private static final long serialVersionUID = 0;
 
         private SynchronizedCollection(Collection<E> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Collection<E> delegate() {
             return (Collection) super.delegate();
         }
 
-        @Override // java.util.Collection
+        @Override
         public boolean add(E e) {
             boolean add;
             synchronized (this.mutex) {
@@ -89,7 +81,7 @@ public final class Synchronized {
             return add;
         }
 
-        @Override // java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends E> c) {
             boolean addAll;
             synchronized (this.mutex) {
@@ -98,7 +90,7 @@ public final class Synchronized {
             return addAll;
         }
 
-        @Override // java.util.Collection
+        @Override
         public void clear() {
             synchronized (this.mutex) {
                 delegate().clear();
@@ -121,7 +113,7 @@ public final class Synchronized {
             return containsAll;
         }
 
-        @Override // java.util.Collection
+        @Override
         public boolean isEmpty() {
             boolean isEmpty;
             synchronized (this.mutex) {
@@ -158,7 +150,7 @@ public final class Synchronized {
             return retainAll;
         }
 
-        @Override // java.util.Collection
+        @Override
         public int size() {
             int size;
             synchronized (this.mutex) {
@@ -188,17 +180,14 @@ public final class Synchronized {
         return new SynchronizedSet(set, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedSet<E> extends SynchronizedCollection<E> implements Set<E> {
+    static class SynchronizedSet<E> extends SynchronizedCollection<E> implements Set<E> {
         private static final long serialVersionUID = 0;
 
         SynchronizedSet(Set<E> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Set<E> delegate() {
             return (Set) super.delegate();
         }
@@ -214,7 +203,7 @@ public final class Synchronized {
             return equals;
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -224,27 +213,23 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> SortedSet<E> sortedSet(SortedSet<E> set, @CheckForNull Object mutex) {
         return new SynchronizedSortedSet(set, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedSortedSet<E> extends SynchronizedSet<E> implements SortedSet<E> {
+    static class SynchronizedSortedSet<E> extends SynchronizedSet<E> implements SortedSet<E> {
         private static final long serialVersionUID = 0;
 
         SynchronizedSortedSet(SortedSet<E> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSet, com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public SortedSet<E> delegate() {
             return (SortedSet) super.delegate();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @CheckForNull
         public Comparator<? super E> comparator() {
             Comparator<? super E> comparator;
@@ -278,7 +263,7 @@ public final class Synchronized {
             return sortedSet;
         }
 
-        @Override // java.util.SortedSet
+        @Override
         public E first() {
             E first;
             synchronized (this.mutex) {
@@ -287,7 +272,7 @@ public final class Synchronized {
             return first;
         }
 
-        @Override // java.util.SortedSet
+        @Override
         public E last() {
             E last;
             synchronized (this.mutex) {
@@ -297,7 +282,6 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> List<E> list(List<E> list, @CheckForNull Object mutex) {
         if (list instanceof RandomAccess) {
             return new SynchronizedRandomAccessList(list, mutex);
@@ -305,29 +289,26 @@ public final class Synchronized {
         return new SynchronizedList(list, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedList<E> extends SynchronizedCollection<E> implements List<E> {
+    static class SynchronizedList<E> extends SynchronizedCollection<E> implements List<E> {
         private static final long serialVersionUID = 0;
 
         SynchronizedList(List<E> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public List<E> delegate() {
             return (List) super.delegate();
         }
 
-        @Override // java.util.List
+        @Override
         public void add(int index, E element) {
             synchronized (this.mutex) {
                 delegate().add(index, element);
             }
         }
 
-        @Override // java.util.List
+        @Override
         public boolean addAll(int index, Collection<? extends E> c) {
             boolean addAll;
             synchronized (this.mutex) {
@@ -336,7 +317,7 @@ public final class Synchronized {
             return addAll;
         }
 
-        @Override // java.util.List
+        @Override
         public E get(int index) {
             E e;
             synchronized (this.mutex) {
@@ -345,7 +326,7 @@ public final class Synchronized {
             return e;
         }
 
-        @Override // java.util.List
+        @Override
         public int indexOf(@CheckForNull Object o) {
             int indexOf;
             synchronized (this.mutex) {
@@ -354,7 +335,7 @@ public final class Synchronized {
             return indexOf;
         }
 
-        @Override // java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object o) {
             int lastIndexOf;
             synchronized (this.mutex) {
@@ -363,17 +344,17 @@ public final class Synchronized {
             return lastIndexOf;
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<E> listIterator() {
             return delegate().listIterator();
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<E> listIterator(int index) {
             return delegate().listIterator(index);
         }
 
-        @Override // java.util.List
+        @Override
         public E remove(int index) {
             E remove;
             synchronized (this.mutex) {
@@ -382,7 +363,7 @@ public final class Synchronized {
             return remove;
         }
 
-        @Override // java.util.List
+        @Override
         public E set(int index, E element) {
             E e;
             synchronized (this.mutex) {
@@ -391,7 +372,7 @@ public final class Synchronized {
             return e;
         }
 
-        @Override // java.util.List
+        @Override
         public List<E> subList(int fromIndex, int toIndex) {
             List<E> list;
             synchronized (this.mutex) {
@@ -400,7 +381,7 @@ public final class Synchronized {
             return list;
         }
 
-        @Override // java.util.Collection, java.util.List
+        @Override
         public boolean equals(@CheckForNull Object o) {
             boolean equals;
             if (o == this) {
@@ -412,7 +393,7 @@ public final class Synchronized {
             return equals;
         }
 
-        @Override // java.util.Collection, java.util.List
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -422,9 +403,7 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedRandomAccessList<E> extends SynchronizedList<E> implements RandomAccess {
+    static final class SynchronizedRandomAccessList<E> extends SynchronizedList<E> implements RandomAccess {
         private static final long serialVersionUID = 0;
 
         SynchronizedRandomAccessList(List<E> list, @CheckForNull Object mutex) {
@@ -436,9 +415,7 @@ public final class Synchronized {
         return ((multiset instanceof SynchronizedMultiset) || (multiset instanceof ImmutableMultiset)) ? multiset : new SynchronizedMultiset(multiset, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedMultiset<E> extends SynchronizedCollection<E> implements Multiset<E> {
+    static final class SynchronizedMultiset<E> extends SynchronizedCollection<E> implements Multiset<E> {
         private static final long serialVersionUID = 0;
         @CheckForNull
         transient Set<E> elementSet;
@@ -449,13 +426,12 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Multiset<E> delegate() {
             return (Multiset) super.delegate();
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int count(@CheckForNull Object o) {
             int count;
             synchronized (this.mutex) {
@@ -464,7 +440,7 @@ public final class Synchronized {
             return count;
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int add(@ParametricNullness E e, int n) {
             int add;
             synchronized (this.mutex) {
@@ -473,7 +449,7 @@ public final class Synchronized {
             return add;
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int remove(@CheckForNull Object o, int n) {
             int remove;
             synchronized (this.mutex) {
@@ -482,7 +458,7 @@ public final class Synchronized {
             return remove;
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int setCount(@ParametricNullness E element, int count) {
             int count2;
             synchronized (this.mutex) {
@@ -491,7 +467,7 @@ public final class Synchronized {
             return count2;
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public boolean setCount(@ParametricNullness E element, int oldCount, int newCount) {
             boolean count;
             synchronized (this.mutex) {
@@ -500,7 +476,7 @@ public final class Synchronized {
             return count;
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public Set<E> elementSet() {
             Set<E> set;
             synchronized (this.mutex) {
@@ -512,7 +488,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public Set<Multiset.Entry<E>> entrySet() {
             Set<Multiset.Entry<E>> set;
             synchronized (this.mutex) {
@@ -524,7 +500,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // java.util.Collection, com.google.common.collect.Multiset
+        @Override
         public boolean equals(@CheckForNull Object o) {
             boolean equals;
             if (o == this) {
@@ -536,7 +512,7 @@ public final class Synchronized {
             return equals;
         }
 
-        @Override // java.util.Collection, com.google.common.collect.Multiset
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -546,14 +522,11 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> Multimap<K, V> multimap(Multimap<K, V> multimap, @CheckForNull Object mutex) {
+    static <K, V> Multimap<K, V> multimap(Multimap<K, V> multimap, @CheckForNull Object mutex) {
         return ((multimap instanceof SynchronizedMultimap) || (multimap instanceof BaseImmutableMultimap)) ? multimap : new SynchronizedMultimap(multimap, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedMultimap<K, V> extends SynchronizedObject implements Multimap<K, V> {
+    static class SynchronizedMultimap<K, V> extends SynchronizedObject implements Multimap<K, V> {
         private static final long serialVersionUID = 0;
         @CheckForNull
         transient Map<K, Collection<V>> asMap;
@@ -566,8 +539,7 @@ public final class Synchronized {
         @CheckForNull
         transient Collection<V> valuesCollection;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Multimap<K, V> delegate() {
             return (Multimap) super.delegate();
         }
@@ -576,7 +548,7 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public int size() {
             int size;
             synchronized (this.mutex) {
@@ -585,7 +557,7 @@ public final class Synchronized {
             return size;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean isEmpty() {
             boolean isEmpty;
             synchronized (this.mutex) {
@@ -594,7 +566,7 @@ public final class Synchronized {
             return isEmpty;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             boolean containsKey;
             synchronized (this.mutex) {
@@ -603,7 +575,7 @@ public final class Synchronized {
             return containsKey;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean containsValue(@CheckForNull Object value) {
             boolean containsValue;
             synchronized (this.mutex) {
@@ -612,7 +584,7 @@ public final class Synchronized {
             return containsValue;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
             boolean containsEntry;
             synchronized (this.mutex) {
@@ -629,7 +601,7 @@ public final class Synchronized {
             return typePreservingCollection;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean put(@ParametricNullness K key, @ParametricNullness V value) {
             boolean put;
             synchronized (this.mutex) {
@@ -638,7 +610,7 @@ public final class Synchronized {
             return put;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean putAll(@ParametricNullness K key, Iterable<? extends V> values) {
             boolean putAll;
             synchronized (this.mutex) {
@@ -647,7 +619,7 @@ public final class Synchronized {
             return putAll;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean putAll(Multimap<? extends K, ? extends V> multimap) {
             boolean putAll;
             synchronized (this.mutex) {
@@ -664,7 +636,7 @@ public final class Synchronized {
             return replaceValues;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
             boolean remove;
             synchronized (this.mutex) {
@@ -681,14 +653,14 @@ public final class Synchronized {
             return removeAll;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public void clear() {
             synchronized (this.mutex) {
                 delegate().clear();
             }
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public Set<K> keySet() {
             Set<K> set;
             synchronized (this.mutex) {
@@ -700,7 +672,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public Collection<V> values() {
             Collection<V> collection;
             synchronized (this.mutex) {
@@ -712,7 +684,7 @@ public final class Synchronized {
             return collection;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public Collection<Map.Entry<K, V>> entries() {
             Collection<Map.Entry<K, V>> collection;
             synchronized (this.mutex) {
@@ -724,7 +696,7 @@ public final class Synchronized {
             return collection;
         }
 
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Map<K, Collection<V>> asMap() {
             Map<K, Collection<V>> map;
             synchronized (this.mutex) {
@@ -736,7 +708,7 @@ public final class Synchronized {
             return map;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public Multiset<K> keys() {
             Multiset<K> multiset;
             synchronized (this.mutex) {
@@ -748,7 +720,7 @@ public final class Synchronized {
             return multiset;
         }
 
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public boolean equals(@CheckForNull Object o) {
             boolean equals;
             if (o == this) {
@@ -760,7 +732,7 @@ public final class Synchronized {
             return equals;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -770,24 +742,20 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> ListMultimap<K, V> listMultimap(ListMultimap<K, V> multimap, @CheckForNull Object mutex) {
+    static <K, V> ListMultimap<K, V> listMultimap(ListMultimap<K, V> multimap, @CheckForNull Object mutex) {
         return ((multimap instanceof SynchronizedListMultimap) || (multimap instanceof BaseImmutableMultimap)) ? multimap : new SynchronizedListMultimap(multimap, mutex);
     }
 
-    /* loaded from: classes4.dex */
     static final class SynchronizedListMultimap<K, V> extends SynchronizedMultimap<K, V> implements ListMultimap<K, V> {
         private static final long serialVersionUID = 0;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(Object key) {
+        @Override
+        public Collection get(Object key) {
             return get((SynchronizedListMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(Object key, Iterable values) {
             return replaceValues((SynchronizedListMultimap<K, V>) key, values);
         }
 
@@ -795,13 +763,12 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public ListMultimap<K, V> delegate() {
             return (ListMultimap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V> get(K key) {
             List<V> list;
             synchronized (this.mutex) {
@@ -810,7 +777,7 @@ public final class Synchronized {
             return list;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V> removeAll(@CheckForNull Object key) {
             List<V> removeAll;
             synchronized (this.mutex) {
@@ -819,7 +786,7 @@ public final class Synchronized {
             return removeAll;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V> replaceValues(K key, Iterable<? extends V> values) {
             List<V> replaceValues;
             synchronized (this.mutex) {
@@ -829,27 +796,22 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> SetMultimap<K, V> setMultimap(SetMultimap<K, V> multimap, @CheckForNull Object mutex) {
+    static <K, V> SetMultimap<K, V> setMultimap(SetMultimap<K, V> multimap, @CheckForNull Object mutex) {
         return ((multimap instanceof SynchronizedSetMultimap) || (multimap instanceof BaseImmutableMultimap)) ? multimap : new SynchronizedSetMultimap(multimap, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedSetMultimap<K, V> extends SynchronizedMultimap<K, V> implements SetMultimap<K, V> {
+    static class SynchronizedSetMultimap<K, V> extends SynchronizedMultimap<K, V> implements SetMultimap<K, V> {
         private static final long serialVersionUID = 0;
         @CheckForNull
         transient Set<Map.Entry<K, V>> entrySet;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(Object key) {
+        @Override
+        public Collection get(Object key) {
             return get((SynchronizedSetMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(Object key, Iterable values) {
             return replaceValues((SynchronizedSetMultimap<K, V>) key, values);
         }
 
@@ -857,13 +819,12 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public SetMultimap<K, V> delegate() {
             return (SetMultimap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> get(K key) {
             Set<V> set;
             synchronized (this.mutex) {
@@ -872,7 +833,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> removeAll(@CheckForNull Object key) {
             Set<V> removeAll;
             synchronized (this.mutex) {
@@ -881,7 +842,7 @@ public final class Synchronized {
             return removeAll;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> replaceValues(K key, Iterable<? extends V> values) {
             Set<V> replaceValues;
             synchronized (this.mutex) {
@@ -890,7 +851,7 @@ public final class Synchronized {
             return replaceValues;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap
+        @Override
         public Set<Map.Entry<K, V>> entries() {
             Set<Map.Entry<K, V>> set;
             synchronized (this.mutex) {
@@ -903,36 +864,30 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> SortedSetMultimap<K, V> sortedSetMultimap(SortedSetMultimap<K, V> multimap, @CheckForNull Object mutex) {
+    static <K, V> SortedSetMultimap<K, V> sortedSetMultimap(SortedSetMultimap<K, V> multimap, @CheckForNull Object mutex) {
         return multimap instanceof SynchronizedSortedSetMultimap ? multimap : new SynchronizedSortedSetMultimap(multimap, mutex);
     }
 
-    /* loaded from: classes4.dex */
     static final class SynchronizedSortedSetMultimap<K, V> extends SynchronizedSetMultimap<K, V> implements SortedSetMultimap<K, V> {
         private static final long serialVersionUID = 0;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(Object key) {
+        @Override
+        public Collection get(Object key) {
             return get((SynchronizedSortedSetMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Set get(Object key) {
+        @Override
+        public Set get(Object key) {
             return get((SynchronizedSortedSetMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(Object key, Iterable values) {
             return replaceValues((SynchronizedSortedSetMultimap<K, V>) key, values);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Set replaceValues(Object key, Iterable values) {
+        @Override
+        public Set replaceValues(Object key, Iterable values) {
             return replaceValues((SynchronizedSortedSetMultimap<K, V>) key, values);
         }
 
@@ -940,13 +895,12 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public SortedSetMultimap<K, V> delegate() {
             return (SortedSetMultimap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public SortedSet<V> get(K key) {
             SortedSet<V> sortedSet;
             synchronized (this.mutex) {
@@ -955,7 +909,7 @@ public final class Synchronized {
             return sortedSet;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public SortedSet<V> removeAll(@CheckForNull Object key) {
             SortedSet<V> removeAll;
             synchronized (this.mutex) {
@@ -964,7 +918,7 @@ public final class Synchronized {
             return removeAll;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSetMultimap, com.google.common.collect.Synchronized.SynchronizedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public SortedSet<V> replaceValues(K key, Iterable<? extends V> values) {
             SortedSet<V> replaceValues;
             synchronized (this.mutex) {
@@ -973,7 +927,7 @@ public final class Synchronized {
             return replaceValues;
         }
 
-        @Override // com.google.common.collect.SortedSetMultimap
+        @Override
         @CheckForNull
         public Comparator<? super V> valueComparator() {
             Comparator<? super V> valueComparator;
@@ -984,7 +938,6 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> Collection<E> typePreservingCollection(Collection<E> collection, @CheckForNull Object mutex) {
         if (collection instanceof SortedSet) {
             return sortedSet((SortedSet) collection, mutex);
@@ -998,7 +951,6 @@ public final class Synchronized {
         return collection(collection, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> Set<E> typePreservingSet(Set<E> set, @CheckForNull Object mutex) {
         if (set instanceof SortedSet) {
             return sortedSet((SortedSet) set, mutex);
@@ -1006,39 +958,35 @@ public final class Synchronized {
         return set(set, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedAsMapEntries<K, V> extends SynchronizedSet<Map.Entry<K, Collection<V>>> {
+    static final class SynchronizedAsMapEntries<K, V> extends SynchronizedSet<Map.Entry<K, Collection<V>>> {
         private static final long serialVersionUID = 0;
 
         SynchronizedAsMapEntries(Set<Map.Entry<K, Collection<V>>> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, Collection<V>>> iterator() {
-            return new TransformedIterator<Map.Entry<K, Collection<V>>, Map.Entry<K, Collection<V>>>(super.iterator()) { // from class: com.google.common.collect.Synchronized.SynchronizedAsMapEntries.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.TransformedIterator
-                public /* bridge */ /* synthetic */ Object transform(final Object entry) {
+            return new TransformedIterator<Map.Entry<K, Collection<V>>, Map.Entry<K, Collection<V>>>(super.iterator()) {
+                @Override
+                Object transform(final Object entry) {
                     return transform((Map.Entry) ((Map.Entry) entry));
                 }
 
                 Map.Entry<K, Collection<V>> transform(final Map.Entry<K, Collection<V>> entry) {
-                    return new ForwardingMapEntry<K, Collection<V>>(this) { // from class: com.google.common.collect.Synchronized.SynchronizedAsMapEntries.1.1
-                        final /* synthetic */ AnonymousClass1 this$1;
+                    return new ForwardingMapEntry<K, Collection<V>>(this) {
+                        final AnonymousClass1 this$1;
 
                         {
                             this.this$1 = this;
                         }
 
-                        /* JADX INFO: Access modifiers changed from: protected */
-                        @Override // com.google.common.collect.ForwardingMapEntry, com.google.common.collect.ForwardingObject
+                        @Override
                         public Map.Entry<K, Collection<V>> delegate() {
                             return entry;
                         }
 
-                        @Override // com.google.common.collect.ForwardingMapEntry, java.util.Map.Entry
+                        @Override
                         public Collection<V> getValue() {
                             return Synchronized.typePreservingCollection((Collection) entry.getValue(), SynchronizedAsMapEntries.this.mutex);
                         }
@@ -1047,7 +995,7 @@ public final class Synchronized {
             };
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public Object[] toArray() {
             Object[] arrayImpl;
             synchronized (this.mutex) {
@@ -1056,7 +1004,7 @@ public final class Synchronized {
             return arrayImpl;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public <T> T[] toArray(T[] array) {
             T[] tArr;
             synchronized (this.mutex) {
@@ -1065,7 +1013,7 @@ public final class Synchronized {
             return tArr;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             boolean containsEntryImpl;
             synchronized (this.mutex) {
@@ -1074,7 +1022,7 @@ public final class Synchronized {
             return containsEntryImpl;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean containsAll(Collection<?> c) {
             boolean containsAllImpl;
             synchronized (this.mutex) {
@@ -1083,7 +1031,7 @@ public final class Synchronized {
             return containsAllImpl;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSet, java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object o) {
             boolean equalsImpl;
             if (o == this) {
@@ -1095,7 +1043,7 @@ public final class Synchronized {
             return equalsImpl;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             boolean removeEntryImpl;
             synchronized (this.mutex) {
@@ -1104,7 +1052,7 @@ public final class Synchronized {
             return removeEntryImpl;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean removeAll(Collection<?> c) {
             boolean removeAll;
             synchronized (this.mutex) {
@@ -1113,7 +1061,7 @@ public final class Synchronized {
             return removeAll;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean retainAll(Collection<?> c) {
             boolean retainAll;
             synchronized (this.mutex) {
@@ -1127,9 +1075,7 @@ public final class Synchronized {
         return new SynchronizedMap(map, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedMap<K, V> extends SynchronizedObject implements Map<K, V> {
+    static class SynchronizedMap<K, V> extends SynchronizedObject implements Map<K, V> {
         private static final long serialVersionUID = 0;
         @CheckForNull
         transient Set<Map.Entry<K, V>> entrySet;
@@ -1142,20 +1088,19 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Map<K, V> delegate() {
             return (Map) super.delegate();
         }
 
-        @Override // java.util.Map
+        @Override
         public void clear() {
             synchronized (this.mutex) {
                 delegate().clear();
             }
         }
 
-        @Override // java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             boolean containsKey;
             synchronized (this.mutex) {
@@ -1192,7 +1137,7 @@ public final class Synchronized {
             return v;
         }
 
-        @Override // java.util.Map
+        @Override
         public boolean isEmpty() {
             boolean isEmpty;
             synchronized (this.mutex) {
@@ -1201,7 +1146,7 @@ public final class Synchronized {
             return isEmpty;
         }
 
-        @Override // java.util.Map
+        @Override
         public Set<K> keySet() {
             Set<K> set;
             synchronized (this.mutex) {
@@ -1213,7 +1158,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // java.util.Map
+        @Override
         @CheckForNull
         public V put(K key, V value) {
             V put;
@@ -1223,14 +1168,14 @@ public final class Synchronized {
             return put;
         }
 
-        @Override // java.util.Map
+        @Override
         public void putAll(Map<? extends K, ? extends V> map) {
             synchronized (this.mutex) {
                 delegate().putAll(map);
             }
         }
 
-        @Override // java.util.Map
+        @Override
         @CheckForNull
         public V remove(@CheckForNull Object key) {
             V remove;
@@ -1240,7 +1185,7 @@ public final class Synchronized {
             return remove;
         }
 
-        @Override // java.util.Map
+        @Override
         public int size() {
             int size;
             synchronized (this.mutex) {
@@ -1260,7 +1205,7 @@ public final class Synchronized {
             return collection;
         }
 
-        @Override // java.util.Map
+        @Override
         public boolean equals(@CheckForNull Object o) {
             boolean equals;
             if (o == this) {
@@ -1272,7 +1217,7 @@ public final class Synchronized {
             return equals;
         }
 
-        @Override // java.util.Map
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -1286,22 +1231,19 @@ public final class Synchronized {
         return new SynchronizedSortedMap(sortedMap, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedSortedMap<K, V> extends SynchronizedMap<K, V> implements SortedMap<K, V> {
+    static class SynchronizedSortedMap<K, V> extends SynchronizedMap<K, V> implements SortedMap<K, V> {
         private static final long serialVersionUID = 0;
 
         SynchronizedSortedMap(SortedMap<K, V> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public SortedMap<K, V> delegate() {
             return (SortedMap) super.delegate();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             Comparator<? super K> comparator;
@@ -1311,7 +1253,7 @@ public final class Synchronized {
             return comparator;
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public K firstKey() {
             K firstKey;
             synchronized (this.mutex) {
@@ -1328,7 +1270,7 @@ public final class Synchronized {
             return sortedMap;
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public K lastKey() {
             K lastKey;
             synchronized (this.mutex) {
@@ -1354,14 +1296,11 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> BiMap<K, V> biMap(BiMap<K, V> bimap, @CheckForNull Object mutex) {
+    static <K, V> BiMap<K, V> biMap(BiMap<K, V> bimap, @CheckForNull Object mutex) {
         return ((bimap instanceof SynchronizedBiMap) || (bimap instanceof ImmutableBiMap)) ? bimap : new SynchronizedBiMap(bimap, mutex, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedBiMap<K, V> extends SynchronizedMap<K, V> implements BiMap<K, V>, Serializable {
+    static final class SynchronizedBiMap<K, V> extends SynchronizedMap<K, V> implements BiMap<K, V>, Serializable {
         private static final long serialVersionUID = 0;
         @CheckForNull
         private transient BiMap<V, K> inverse;
@@ -1373,13 +1312,12 @@ public final class Synchronized {
             this.inverse = inverse;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public BiMap<K, V> delegate() {
             return (BiMap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, java.util.Map
+        @Override
         public Set<V> values() {
             Set<V> set;
             synchronized (this.mutex) {
@@ -1391,7 +1329,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         @CheckForNull
         public V forcePut(@ParametricNullness K key, @ParametricNullness V value) {
             V forcePut;
@@ -1401,7 +1339,7 @@ public final class Synchronized {
             return forcePut;
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         public BiMap<V, K> inverse() {
             BiMap<V, K> biMap;
             synchronized (this.mutex) {
@@ -1414,7 +1352,6 @@ public final class Synchronized {
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class SynchronizedAsMap<K, V> extends SynchronizedMap<K, Collection<V>> {
         private static final long serialVersionUID = 0;
         @CheckForNull
@@ -1426,7 +1363,7 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> get(@CheckForNull Object key) {
             Collection<V> typePreservingCollection;
@@ -1437,7 +1374,7 @@ public final class Synchronized {
             return typePreservingCollection;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, java.util.Map
+        @Override
         public Set<Map.Entry<K, Collection<V>>> entrySet() {
             Set<Map.Entry<K, Collection<V>>> set;
             synchronized (this.mutex) {
@@ -1449,7 +1386,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, java.util.Map
+        @Override
         public Collection<Collection<V>> values() {
             Collection<Collection<V>> collection;
             synchronized (this.mutex) {
@@ -1461,27 +1398,24 @@ public final class Synchronized {
             return collection;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, java.util.Map
+        @Override
         public boolean containsValue(@CheckForNull Object o) {
             return values().contains(o);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedAsMapValues<V> extends SynchronizedCollection<Collection<V>> {
+    static final class SynchronizedAsMapValues<V> extends SynchronizedCollection<Collection<V>> {
         private static final long serialVersionUID = 0;
 
         SynchronizedAsMapValues(Collection<Collection<V>> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Collection<V>> iterator() {
-            return new TransformedIterator<Collection<V>, Collection<V>>(super.iterator()) { // from class: com.google.common.collect.Synchronized.SynchronizedAsMapValues.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.TransformedIterator
-                public /* bridge */ /* synthetic */ Object transform(Object from) {
+            return new TransformedIterator<Collection<V>, Collection<V>>(super.iterator()) {
+                @Override
+                Object transform(Object from) {
                     return transform((Collection) ((Collection) from));
                 }
 
@@ -1492,9 +1426,7 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedNavigableSet<E> extends SynchronizedSortedSet<E> implements NavigableSet<E> {
+    static final class SynchronizedNavigableSet<E> extends SynchronizedSortedSet<E> implements NavigableSet<E> {
         private static final long serialVersionUID = 0;
         @CheckForNull
         transient NavigableSet<E> descendingSet;
@@ -1503,13 +1435,12 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedSet, com.google.common.collect.Synchronized.SynchronizedSet, com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public NavigableSet<E> delegate() {
             return (NavigableSet) super.delegate();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E ceiling(E e) {
             E ceiling;
@@ -1519,12 +1450,12 @@ public final class Synchronized {
             return ceiling;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public Iterator<E> descendingIterator() {
             return delegate().descendingIterator();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> descendingSet() {
             synchronized (this.mutex) {
                 NavigableSet<E> navigableSet = this.descendingSet;
@@ -1537,7 +1468,7 @@ public final class Synchronized {
             }
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E floor(E e) {
             E floor;
@@ -1547,7 +1478,7 @@ public final class Synchronized {
             return floor;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> headSet(E toElement, boolean inclusive) {
             NavigableSet<E> navigableSet;
             synchronized (this.mutex) {
@@ -1556,12 +1487,12 @@ public final class Synchronized {
             return navigableSet;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedSet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public SortedSet<E> headSet(E toElement) {
             return headSet(toElement, false);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E higher(E e) {
             E higher;
@@ -1571,7 +1502,7 @@ public final class Synchronized {
             return higher;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E lower(E e) {
             E lower;
@@ -1581,7 +1512,7 @@ public final class Synchronized {
             return lower;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollFirst() {
             E pollFirst;
@@ -1591,7 +1522,7 @@ public final class Synchronized {
             return pollFirst;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public E pollLast() {
             E pollLast;
@@ -1601,7 +1532,7 @@ public final class Synchronized {
             return pollLast;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> subSet(E fromElement, boolean fromInclusive, E toElement, boolean toInclusive) {
             NavigableSet<E> navigableSet;
             synchronized (this.mutex) {
@@ -1610,12 +1541,12 @@ public final class Synchronized {
             return navigableSet;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedSet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public SortedSet<E> subSet(E fromElement, E toElement) {
             return subSet(fromElement, true, toElement, false);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<E> tailSet(E fromElement, boolean inclusive) {
             NavigableSet<E> navigableSet;
             synchronized (this.mutex) {
@@ -1624,7 +1555,7 @@ public final class Synchronized {
             return navigableSet;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedSet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public SortedSet<E> tailSet(E fromElement) {
             return tailSet(fromElement, true);
         }
@@ -1634,13 +1565,11 @@ public final class Synchronized {
         return new SynchronizedNavigableSet(navigableSet, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> NavigableSet<E> navigableSet(NavigableSet<E> navigableSet) {
+    static <E> NavigableSet<E> navigableSet(NavigableSet<E> navigableSet) {
         return navigableSet(navigableSet, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> NavigableMap<K, V> navigableMap(NavigableMap<K, V> navigableMap) {
+    static <K, V> NavigableMap<K, V> navigableMap(NavigableMap<K, V> navigableMap) {
         return navigableMap(navigableMap, null);
     }
 
@@ -1648,9 +1577,7 @@ public final class Synchronized {
         return new SynchronizedNavigableMap(navigableMap, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedNavigableMap<K, V> extends SynchronizedSortedMap<K, V> implements NavigableMap<K, V> {
+    static final class SynchronizedNavigableMap<K, V> extends SynchronizedSortedMap<K, V> implements NavigableMap<K, V> {
         private static final long serialVersionUID = 0;
         @CheckForNull
         transient NavigableSet<K> descendingKeySet;
@@ -1663,13 +1590,12 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedMap, com.google.common.collect.Synchronized.SynchronizedMap, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public NavigableMap<K, V> delegate() {
             return (NavigableMap) super.delegate();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> ceilingEntry(K key) {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1679,7 +1605,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K ceilingKey(K key) {
             K ceilingKey;
@@ -1689,7 +1615,7 @@ public final class Synchronized {
             return ceilingKey;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> descendingKeySet() {
             synchronized (this.mutex) {
                 NavigableSet<K> navigableSet = this.descendingKeySet;
@@ -1702,7 +1628,7 @@ public final class Synchronized {
             }
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> descendingMap() {
             synchronized (this.mutex) {
                 NavigableMap<K, V> navigableMap = this.descendingMap;
@@ -1715,7 +1641,7 @@ public final class Synchronized {
             }
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> firstEntry() {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1725,7 +1651,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> floorEntry(K key) {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1735,7 +1661,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K floorKey(K key) {
             K floorKey;
@@ -1745,7 +1671,7 @@ public final class Synchronized {
             return floorKey;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> headMap(K toKey, boolean inclusive) {
             NavigableMap<K, V> navigableMap;
             synchronized (this.mutex) {
@@ -1754,12 +1680,12 @@ public final class Synchronized {
             return navigableMap;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public SortedMap<K, V> headMap(K toKey) {
             return headMap(toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> higherEntry(K key) {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1769,7 +1695,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K higherKey(K key) {
             K higherKey;
@@ -1779,7 +1705,7 @@ public final class Synchronized {
             return higherKey;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> lastEntry() {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1789,7 +1715,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> lowerEntry(K key) {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1799,7 +1725,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K lowerKey(K key) {
             K lowerKey;
@@ -1809,12 +1735,12 @@ public final class Synchronized {
             return lowerKey;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return navigableKeySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
             synchronized (this.mutex) {
                 NavigableSet<K> navigableSet = this.navigableKeySet;
@@ -1827,7 +1753,7 @@ public final class Synchronized {
             }
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> pollFirstEntry() {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1837,7 +1763,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> pollLastEntry() {
             Map.Entry<K, V> nullableSynchronizedEntry;
@@ -1847,7 +1773,7 @@ public final class Synchronized {
             return nullableSynchronizedEntry;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive) {
             NavigableMap<K, V> navigableMap;
             synchronized (this.mutex) {
@@ -1856,12 +1782,12 @@ public final class Synchronized {
             return navigableMap;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public SortedMap<K, V> subMap(K fromKey, K toKey) {
             return subMap(fromKey, true, toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> tailMap(K fromKey, boolean inclusive) {
             NavigableMap<K, V> navigableMap;
             synchronized (this.mutex) {
@@ -1870,13 +1796,12 @@ public final class Synchronized {
             return navigableMap;
         }
 
-        @Override // com.google.common.collect.Synchronized.SynchronizedSortedMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public SortedMap<K, V> tailMap(K fromKey) {
             return tailMap(fromKey, true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @CheckForNull
     public static <K, V> Map.Entry<K, V> nullableSynchronizedEntry(@CheckForNull Map.Entry<K, V> entry, @CheckForNull Object mutex) {
         if (entry == null) {
@@ -1885,22 +1810,19 @@ public final class Synchronized {
         return new SynchronizedEntry(entry, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedEntry<K, V> extends SynchronizedObject implements Map.Entry<K, V> {
+    static final class SynchronizedEntry<K, V> extends SynchronizedObject implements Map.Entry<K, V> {
         private static final long serialVersionUID = 0;
 
         SynchronizedEntry(Map.Entry<K, V> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Map.Entry<K, V> delegate() {
             return (Map.Entry) super.delegate();
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             boolean equals;
             synchronized (this.mutex) {
@@ -1909,7 +1831,7 @@ public final class Synchronized {
             return equals;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -1918,7 +1840,7 @@ public final class Synchronized {
             return hashCode;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public K getKey() {
             K key;
             synchronized (this.mutex) {
@@ -1927,7 +1849,7 @@ public final class Synchronized {
             return key;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V getValue() {
             V value;
             synchronized (this.mutex) {
@@ -1936,7 +1858,7 @@ public final class Synchronized {
             return value;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V setValue(V value) {
             V value2;
             synchronized (this.mutex) {
@@ -1946,27 +1868,23 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> Queue<E> queue(Queue<E> queue, @CheckForNull Object mutex) {
+    static <E> Queue<E> queue(Queue<E> queue, @CheckForNull Object mutex) {
         return queue instanceof SynchronizedQueue ? queue : new SynchronizedQueue(queue, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SynchronizedQueue<E> extends SynchronizedCollection<E> implements Queue<E> {
+    static class SynchronizedQueue<E> extends SynchronizedCollection<E> implements Queue<E> {
         private static final long serialVersionUID = 0;
 
         SynchronizedQueue(Queue<E> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Queue<E> delegate() {
             return (Queue) super.delegate();
         }
 
-        @Override // java.util.Queue
+        @Override
         public E element() {
             E element;
             synchronized (this.mutex) {
@@ -1975,7 +1893,7 @@ public final class Synchronized {
             return element;
         }
 
-        @Override // java.util.Queue
+        @Override
         public boolean offer(E e) {
             boolean offer;
             synchronized (this.mutex) {
@@ -1984,7 +1902,7 @@ public final class Synchronized {
             return offer;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public E peek() {
             E peek;
@@ -1994,7 +1912,7 @@ public final class Synchronized {
             return peek;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public E poll() {
             E poll;
@@ -2004,7 +1922,7 @@ public final class Synchronized {
             return poll;
         }
 
-        @Override // java.util.Queue
+        @Override
         public E remove() {
             E remove;
             synchronized (this.mutex) {
@@ -2014,12 +1932,10 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> Deque<E> deque(Deque<E> deque, @CheckForNull Object mutex) {
+    static <E> Deque<E> deque(Deque<E> deque, @CheckForNull Object mutex) {
         return new SynchronizedDeque(deque, mutex);
     }
 
-    /* loaded from: classes4.dex */
     static final class SynchronizedDeque<E> extends SynchronizedQueue<E> implements Deque<E> {
         private static final long serialVersionUID = 0;
 
@@ -2027,27 +1943,26 @@ public final class Synchronized {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedQueue, com.google.common.collect.Synchronized.SynchronizedCollection, com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Deque<E> delegate() {
             return (Deque) super.delegate();
         }
 
-        @Override // java.util.Deque
+        @Override
         public void addFirst(E e) {
             synchronized (this.mutex) {
                 delegate().addFirst(e);
             }
         }
 
-        @Override // java.util.Deque
+        @Override
         public void addLast(E e) {
             synchronized (this.mutex) {
                 delegate().addLast(e);
             }
         }
 
-        @Override // java.util.Deque
+        @Override
         public boolean offerFirst(E e) {
             boolean offerFirst;
             synchronized (this.mutex) {
@@ -2056,7 +1971,7 @@ public final class Synchronized {
             return offerFirst;
         }
 
-        @Override // java.util.Deque
+        @Override
         public boolean offerLast(E e) {
             boolean offerLast;
             synchronized (this.mutex) {
@@ -2065,7 +1980,7 @@ public final class Synchronized {
             return offerLast;
         }
 
-        @Override // java.util.Deque
+        @Override
         public E removeFirst() {
             E removeFirst;
             synchronized (this.mutex) {
@@ -2074,7 +1989,7 @@ public final class Synchronized {
             return removeFirst;
         }
 
-        @Override // java.util.Deque
+        @Override
         public E removeLast() {
             E removeLast;
             synchronized (this.mutex) {
@@ -2083,7 +1998,7 @@ public final class Synchronized {
             return removeLast;
         }
 
-        @Override // java.util.Deque
+        @Override
         @CheckForNull
         public E pollFirst() {
             E pollFirst;
@@ -2093,7 +2008,7 @@ public final class Synchronized {
             return pollFirst;
         }
 
-        @Override // java.util.Deque
+        @Override
         @CheckForNull
         public E pollLast() {
             E pollLast;
@@ -2103,7 +2018,7 @@ public final class Synchronized {
             return pollLast;
         }
 
-        @Override // java.util.Deque
+        @Override
         public E getFirst() {
             E first;
             synchronized (this.mutex) {
@@ -2112,7 +2027,7 @@ public final class Synchronized {
             return first;
         }
 
-        @Override // java.util.Deque
+        @Override
         public E getLast() {
             E last;
             synchronized (this.mutex) {
@@ -2121,7 +2036,7 @@ public final class Synchronized {
             return last;
         }
 
-        @Override // java.util.Deque
+        @Override
         @CheckForNull
         public E peekFirst() {
             E peekFirst;
@@ -2131,7 +2046,7 @@ public final class Synchronized {
             return peekFirst;
         }
 
-        @Override // java.util.Deque
+        @Override
         @CheckForNull
         public E peekLast() {
             E peekLast;
@@ -2141,7 +2056,7 @@ public final class Synchronized {
             return peekLast;
         }
 
-        @Override // java.util.Deque
+        @Override
         public boolean removeFirstOccurrence(@CheckForNull Object o) {
             boolean removeFirstOccurrence;
             synchronized (this.mutex) {
@@ -2150,7 +2065,7 @@ public final class Synchronized {
             return removeFirstOccurrence;
         }
 
-        @Override // java.util.Deque
+        @Override
         public boolean removeLastOccurrence(@CheckForNull Object o) {
             boolean removeLastOccurrence;
             synchronized (this.mutex) {
@@ -2159,14 +2074,14 @@ public final class Synchronized {
             return removeLastOccurrence;
         }
 
-        @Override // java.util.Deque
+        @Override
         public void push(E e) {
             synchronized (this.mutex) {
                 delegate().push(e);
             }
         }
 
-        @Override // java.util.Deque
+        @Override
         public E pop() {
             E pop;
             synchronized (this.mutex) {
@@ -2175,7 +2090,7 @@ public final class Synchronized {
             return pop;
         }
 
-        @Override // java.util.Deque
+        @Override
         public Iterator<E> descendingIterator() {
             Iterator<E> descendingIterator;
             synchronized (this.mutex) {
@@ -2185,25 +2100,21 @@ public final class Synchronized {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <R, C, V> Table<R, C, V> table(Table<R, C, V> table, @CheckForNull Object mutex) {
+    static <R, C, V> Table<R, C, V> table(Table<R, C, V> table, @CheckForNull Object mutex) {
         return new SynchronizedTable(table, mutex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SynchronizedTable<R, C, V> extends SynchronizedObject implements Table<R, C, V> {
+    static final class SynchronizedTable<R, C, V> extends SynchronizedObject implements Table<R, C, V> {
         SynchronizedTable(Table<R, C, V> delegate, @CheckForNull Object mutex) {
             super(delegate, mutex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Synchronized.SynchronizedObject
+        @Override
         public Table<R, C, V> delegate() {
             return (Table) super.delegate();
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
             boolean contains;
             synchronized (this.mutex) {
@@ -2212,7 +2123,7 @@ public final class Synchronized {
             return contains;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public boolean containsRow(@CheckForNull Object rowKey) {
             boolean containsRow;
             synchronized (this.mutex) {
@@ -2221,7 +2132,7 @@ public final class Synchronized {
             return containsRow;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public boolean containsColumn(@CheckForNull Object columnKey) {
             boolean containsColumn;
             synchronized (this.mutex) {
@@ -2230,7 +2141,7 @@ public final class Synchronized {
             return containsColumn;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public boolean containsValue(@CheckForNull Object value) {
             boolean containsValue;
             synchronized (this.mutex) {
@@ -2239,7 +2150,7 @@ public final class Synchronized {
             return containsValue;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
             V v;
@@ -2249,7 +2160,7 @@ public final class Synchronized {
             return v;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public boolean isEmpty() {
             boolean isEmpty;
             synchronized (this.mutex) {
@@ -2258,7 +2169,7 @@ public final class Synchronized {
             return isEmpty;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public int size() {
             int size;
             synchronized (this.mutex) {
@@ -2267,14 +2178,14 @@ public final class Synchronized {
             return size;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public void clear() {
             synchronized (this.mutex) {
                 delegate().clear();
             }
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         @CheckForNull
         public V put(@ParametricNullness R rowKey, @ParametricNullness C columnKey, @ParametricNullness V value) {
             V put;
@@ -2284,14 +2195,14 @@ public final class Synchronized {
             return put;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public void putAll(Table<? extends R, ? extends C, ? extends V> table) {
             synchronized (this.mutex) {
                 delegate().putAll(table);
             }
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         @CheckForNull
         public V remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
             V remove;
@@ -2301,7 +2212,7 @@ public final class Synchronized {
             return remove;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Map<C, V> row(@ParametricNullness R rowKey) {
             Map<C, V> map;
             synchronized (this.mutex) {
@@ -2310,7 +2221,7 @@ public final class Synchronized {
             return map;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Map<R, V> column(@ParametricNullness C columnKey) {
             Map<R, V> map;
             synchronized (this.mutex) {
@@ -2319,7 +2230,7 @@ public final class Synchronized {
             return map;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Set<Table.Cell<R, C, V>> cellSet() {
             Set<Table.Cell<R, C, V>> set;
             synchronized (this.mutex) {
@@ -2328,7 +2239,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Set<R> rowKeySet() {
             Set<R> set;
             synchronized (this.mutex) {
@@ -2337,7 +2248,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Set<C> columnKeySet() {
             Set<C> set;
             synchronized (this.mutex) {
@@ -2346,7 +2257,7 @@ public final class Synchronized {
             return set;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Collection<V> values() {
             Collection<V> collection;
             synchronized (this.mutex) {
@@ -2355,13 +2266,13 @@ public final class Synchronized {
             return collection;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Map<R, Map<C, V>> rowMap() {
             Map<R, Map<C, V>> map;
             synchronized (this.mutex) {
-                map = Synchronized.map(Maps.transformValues(delegate().rowMap(), new Function<Map<C, V>, Map<C, V>>() { // from class: com.google.common.collect.Synchronized.SynchronizedTable.1
-                    @Override // com.google.common.base.Function
-                    public /* bridge */ /* synthetic */ Object apply(Object t) {
+                map = Synchronized.map(Maps.transformValues(delegate().rowMap(), new Function<Map<C, V>, Map<C, V>>() {
+                    @Override
+                    public Object apply(Object t) {
                         return apply((Map) ((Map) t));
                     }
 
@@ -2373,13 +2284,13 @@ public final class Synchronized {
             return map;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public Map<C, Map<R, V>> columnMap() {
             Map<C, Map<R, V>> map;
             synchronized (this.mutex) {
-                map = Synchronized.map(Maps.transformValues(delegate().columnMap(), new Function<Map<R, V>, Map<R, V>>() { // from class: com.google.common.collect.Synchronized.SynchronizedTable.2
-                    @Override // com.google.common.base.Function
-                    public /* bridge */ /* synthetic */ Object apply(Object t) {
+                map = Synchronized.map(Maps.transformValues(delegate().columnMap(), new Function<Map<R, V>, Map<R, V>>() {
+                    @Override
+                    public Object apply(Object t) {
                         return apply((Map) ((Map) t));
                     }
 
@@ -2391,7 +2302,7 @@ public final class Synchronized {
             return map;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public int hashCode() {
             int hashCode;
             synchronized (this.mutex) {
@@ -2400,7 +2311,7 @@ public final class Synchronized {
             return hashCode;
         }
 
-        @Override // com.google.common.collect.Table
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             boolean equals;
             if (this == obj) {

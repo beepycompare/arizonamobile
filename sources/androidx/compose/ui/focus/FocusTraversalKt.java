@@ -17,17 +17,13 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FocusTraversal.kt */
 @Metadata(d1 = {"\u0000.\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\u001a#\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¢\u0006\u0004\b\u0007\u0010\b\u001aC\u0010\t\u001a\u0004\u0018\u00010\n*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\b\u0010\u000b\u001a\u0004\u0018\u00010\f2\u0012\u0010\r\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\n0\u000eH\u0000¢\u0006\u0004\b\u000f\u0010\u0010\u001a\f\u0010\u0011\u001a\u00020\f*\u00020\u0002H\u0000\u001a\u000e\u0010\u0017\u001a\u0004\u0018\u00010\u0002*\u00020\u0002H\u0000\u001a\u000e\u0010\u0018\u001a\u0004\u0018\u00010\u0002*\u00020\u0002H\u0002\"\u0018\u0010\u0012\u001a\u00020\n*\u00020\u00028@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013\"\u001a\u0010\u0014\u001a\u0004\u0018\u00010\u0002*\u00020\u00028@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016¨\u0006\u0019"}, d2 = {"customFocusSearch", "Landroidx/compose/ui/focus/FocusRequester;", "Landroidx/compose/ui/focus/FocusTargetNode;", "focusDirection", "Landroidx/compose/ui/focus/FocusDirection;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "customFocusSearch--OM-vw8", "(Landroidx/compose/ui/focus/FocusTargetNode;ILandroidx/compose/ui/unit/LayoutDirection;)Landroidx/compose/ui/focus/FocusRequester;", "focusSearch", "", "previouslyFocusedRect", "Landroidx/compose/ui/geometry/Rect;", "onFound", "Lkotlin/Function1;", "focusSearch-0X8WOeE", "(Landroidx/compose/ui/focus/FocusTargetNode;ILandroidx/compose/ui/unit/LayoutDirection;Landroidx/compose/ui/geometry/Rect;Lkotlin/jvm/functions/Function1;)Ljava/lang/Boolean;", "focusRect", "isEligibleForFocusSearch", "(Landroidx/compose/ui/focus/FocusTargetNode;)Z", "activeChild", "getActiveChild", "(Landroidx/compose/ui/focus/FocusTargetNode;)Landroidx/compose/ui/focus/FocusTargetNode;", "findActiveFocusNode", "findNonDeactivatedParent", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class FocusTraversalKt {
 
-    /* compiled from: FocusTraversal.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[LayoutDirection.values().length];
@@ -61,7 +57,6 @@ public final class FocusTraversalKt {
         }
     }
 
-    /* renamed from: customFocusSearch--OM-vw8  reason: not valid java name */
     public static final FocusRequester m5027customFocusSearchOMvw8(FocusTargetNode focusTargetNode, int i, LayoutDirection layoutDirection) {
         FocusRequester end;
         FocusRequester focusRequester;
@@ -122,7 +117,6 @@ public final class FocusTraversalKt {
         }
     }
 
-    /* renamed from: focusSearch-0X8WOeE  reason: not valid java name */
     public static final Boolean m5028focusSearch0X8WOeE(FocusTargetNode focusTargetNode, int i, LayoutDirection layoutDirection, Rect rect, Function1<? super FocusTargetNode, Boolean> function1) {
         int m4988getRightdhqQ8s;
         if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4986getNextdhqQ8s()) || FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4987getPreviousdhqQ8s())) {
@@ -179,86 +173,16 @@ public final class FocusTraversalKt {
         return (coordinator$ui2 == null || (layoutNode = coordinator$ui2.getLayoutNode()) == null || !layoutNode.isPlaced() || (coordinator$ui = focusTargetNode.getCoordinator$ui()) == null || (layoutNode2 = coordinator$ui.getLayoutNode()) == null || !layoutNode2.isAttached()) ? false : true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x0043, code lost:
-        continue;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final FocusTargetNode getActiveChild(FocusTargetNode focusTargetNode) {
-        if (focusTargetNode.getNode().isAttached()) {
-            FocusTargetNode focusTargetNode2 = focusTargetNode;
-            int m7135constructorimpl = NodeKind.m7135constructorimpl(1024);
-            if (!focusTargetNode2.getNode().isAttached()) {
-                InlineClassHelperKt.throwIllegalStateException("visitChildren called on an unattached node");
-            }
-            MutableVector mutableVector = new MutableVector(new Modifier.Node[16], 0);
-            Modifier.Node child$ui = focusTargetNode2.getNode().getChild$ui();
-            if (child$ui == null) {
-                DelegatableNodeKt.addLayoutNodeChildren(mutableVector, focusTargetNode2.getNode(), false);
-            } else {
-                mutableVector.add(child$ui);
-            }
-            while (mutableVector.getSize() != 0) {
-                Modifier.Node node = (Modifier.Node) mutableVector.removeAt(mutableVector.getSize() - 1);
-                if ((node.getAggregateChildKindSet$ui() & m7135constructorimpl) == 0) {
-                    DelegatableNodeKt.addLayoutNodeChildren(mutableVector, node, false);
-                } else {
-                    while (true) {
-                        if (node == null) {
-                            break;
-                        } else if ((node.getKindSet$ui() & m7135constructorimpl) != 0) {
-                            MutableVector mutableVector2 = null;
-                            while (node != null) {
-                                if (node instanceof FocusTargetNode) {
-                                    FocusTargetNode focusTargetNode3 = (FocusTargetNode) node;
-                                    if (focusTargetNode3.getNode().isAttached()) {
-                                        int i = WhenMappings.$EnumSwitchMapping$1[focusTargetNode3.getFocusState().ordinal()];
-                                        if (i == 1 || i == 2 || i == 3) {
-                                            return focusTargetNode3;
-                                        }
-                                        if (i != 4) {
-                                            throw new NoWhenBranchMatchedException();
-                                        }
-                                    }
-                                } else if ((node.getKindSet$ui() & m7135constructorimpl) != 0 && (node instanceof DelegatingNode)) {
-                                    int i2 = 0;
-                                    for (Modifier.Node delegate$ui = ((DelegatingNode) node).getDelegate$ui(); delegate$ui != null; delegate$ui = delegate$ui.getChild$ui()) {
-                                        if ((delegate$ui.getKindSet$ui() & m7135constructorimpl) != 0) {
-                                            i2++;
-                                            if (i2 == 1) {
-                                                node = delegate$ui;
-                                            } else {
-                                                if (mutableVector2 == null) {
-                                                    mutableVector2 = new MutableVector(new Modifier.Node[16], 0);
-                                                }
-                                                if (node != null) {
-                                                    if (mutableVector2 != null) {
-                                                        mutableVector2.add(node);
-                                                    }
-                                                    node = null;
-                                                }
-                                                if (mutableVector2 != null) {
-                                                    mutableVector2.add(delegate$ui);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    if (i2 == 1) {
-                                    }
-                                }
-                                node = DelegatableNodeKt.pop(mutableVector2);
-                            }
-                            continue;
-                        } else {
-                            node = node.getChild$ui();
-                        }
-                    }
-                }
-            }
-            return null;
-        }
-        return null;
+    public static final androidx.compose.ui.focus.FocusTargetNode getActiveChild(androidx.compose.ui.focus.FocusTargetNode r10) {
+        /*
+            Method dump skipped, instructions count: 231
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.focus.FocusTraversalKt.getActiveChild(androidx.compose.ui.focus.FocusTargetNode):androidx.compose.ui.focus.FocusTargetNode");
     }
 
     public static final FocusTargetNode findActiveFocusNode(FocusTargetNode focusTargetNode) {

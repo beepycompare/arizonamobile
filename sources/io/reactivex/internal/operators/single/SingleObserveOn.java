@@ -7,7 +7,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleObserveOn<T> extends Single<T> {
     final Scheduler scheduler;
     final SingleSource<T> source;
@@ -17,12 +16,11 @@ public final class SingleObserveOn<T> extends Single<T> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new ObserveOnSingleObserver(singleObserver, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class ObserveOnSingleObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T>, Disposable, Runnable {
         private static final long serialVersionUID = 3528003840217436037L;
         final SingleObserver<? super T> downstream;
@@ -35,26 +33,26 @@ public final class SingleObserveOn<T> extends Single<T> {
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.value = t;
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this));
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this));
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Throwable th = this.error;
             SingleObserver<? super T> singleObserver = this.downstream;
@@ -65,12 +63,12 @@ public final class SingleObserveOn<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

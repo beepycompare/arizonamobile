@@ -11,9 +11,11 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class CacheLoader<K, V> {
     public abstract V load(K key) throws Exception;
+
+    protected CacheLoader() {
+    }
 
     public ListenableFuture<V> reload(K key, V oldValue) throws Exception {
         Preconditions.checkNotNull(key);
@@ -33,7 +35,6 @@ public abstract class CacheLoader<K, V> {
         return new SupplierToCacheLoader(supplier);
     }
 
-    /* loaded from: classes4.dex */
     private static final class FunctionToCacheLoader<K, V> extends CacheLoader<K, V> implements Serializable {
         private static final long serialVersionUID = 0;
         private final Function<K, V> computingFunction;
@@ -42,8 +43,7 @@ public abstract class CacheLoader<K, V> {
             this.computingFunction = (Function) Preconditions.checkNotNull(computingFunction);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.cache.CacheLoader
+        @Override
         public V load(K key) {
             return (V) this.computingFunction.apply(Preconditions.checkNotNull(key));
         }
@@ -55,25 +55,23 @@ public abstract class CacheLoader<K, V> {
         return new AnonymousClass1(executor);
     }
 
-    /* renamed from: com.google.common.cache.CacheLoader$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
     class AnonymousClass1 extends CacheLoader<K, V> {
-        final /* synthetic */ Executor val$executor;
+        final Executor val$executor;
 
         AnonymousClass1(final Executor val$executor) {
             this.val$executor = val$executor;
         }
 
-        @Override // com.google.common.cache.CacheLoader
+        @Override
         public V load(K key) throws Exception {
             return (V) CacheLoader.this.load(key);
         }
 
-        @Override // com.google.common.cache.CacheLoader
+        @Override
         public ListenableFuture<V> reload(final K key, final V oldValue) {
             final CacheLoader cacheLoader = CacheLoader.this;
-            ListenableFutureTask create = ListenableFutureTask.create(new Callable() { // from class: com.google.common.cache.CacheLoader$1$$ExternalSyntheticLambda0
-                @Override // java.util.concurrent.Callable
+            ListenableFutureTask create = ListenableFutureTask.create(new Callable() {
+                @Override
                 public final Object call() {
                     Object obj;
                     obj = CacheLoader.this.reload(key, oldValue).get();
@@ -84,13 +82,12 @@ public abstract class CacheLoader<K, V> {
             return create;
         }
 
-        @Override // com.google.common.cache.CacheLoader
+        @Override
         public Map<K, V> loadAll(Iterable<? extends K> keys) throws Exception {
             return CacheLoader.this.loadAll(keys);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SupplierToCacheLoader<V> extends CacheLoader<Object, V> implements Serializable {
         private static final long serialVersionUID = 0;
         private final Supplier<V> computingSupplier;
@@ -99,20 +96,18 @@ public abstract class CacheLoader<K, V> {
             this.computingSupplier = (Supplier) Preconditions.checkNotNull(computingSupplier);
         }
 
-        @Override // com.google.common.cache.CacheLoader
+        @Override
         public V load(Object key) {
             Preconditions.checkNotNull(key);
             return this.computingSupplier.get();
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class UnsupportedLoadingOperationException extends UnsupportedOperationException {
         UnsupportedLoadingOperationException() {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class InvalidCacheLoadException extends RuntimeException {
         public InvalidCacheLoadException(String message) {
             super(message);

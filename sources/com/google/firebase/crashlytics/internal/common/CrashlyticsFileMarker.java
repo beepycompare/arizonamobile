@@ -4,9 +4,7 @@ import com.google.firebase.crashlytics.internal.Logger;
 import com.google.firebase.crashlytics.internal.persistence.FileStore;
 import java.io.File;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class CrashlyticsFileMarker {
+class CrashlyticsFileMarker {
     private final FileStore fileStore;
     private final String markerName;
 

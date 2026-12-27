@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.RatingBar;
 import androidx.appcompat.R;
-/* loaded from: classes.dex */
 public class AppCompatRatingBar extends RatingBar {
     private final AppCompatProgressBarHelper mAppCompatProgressBarHelper;
 
@@ -26,7 +25,7 @@ public class AppCompatRatingBar extends RatingBar {
         appCompatProgressBarHelper.loadFromAttributes(attributeSet, i);
     }
 
-    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    @Override
     protected synchronized void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         Bitmap sampleTile = this.mAppCompatProgressBarHelper.getSampleTile();

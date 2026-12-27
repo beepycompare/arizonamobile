@@ -8,10 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzacu extends zzacv {
+final class zzacu extends zzacv {
     private final InputStream zze;
     private final byte[] zzf;
     private int zzg;
@@ -21,8 +18,7 @@ public final class zzacu extends zzacv {
     private int zzk;
     private int zzl;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzacu(InputStream inputStream, int i, byte[] bArr) {
+    zzacu(InputStream inputStream, int i, byte[] bArr) {
         super(null);
         this.zzl = Integer.MAX_VALUE;
         this.zze = inputStream;
@@ -214,13 +210,13 @@ public final class zzacu extends zzacv {
         return bArr[i];
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final void zzE(int i) {
         this.zzl = i;
         zzB();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzF() {
         int i = this.zzl;
         if (i == Integer.MAX_VALUE) {
@@ -229,17 +225,17 @@ public final class zzacu extends zzacv {
         return i - (this.zzk + this.zzi);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final boolean zzG() throws IOException {
         return this.zzi == this.zzg && !zzI(1);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzH() {
         return this.zzk + this.zzi;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzK(byte[] bArr, int i, int i2) throws IOException {
         zzacv.zzT(bArr, i, i2);
         if (i2 == 0) {
@@ -270,7 +266,7 @@ public final class zzacu extends zzacv {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final void zzL(int i) throws IOException {
         int i2 = this.zzg;
         int i3 = this.zzi;
@@ -339,7 +335,7 @@ public final class zzacu extends zzacv {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zza() throws IOException {
         if (zzG()) {
             this.zzj = 0;
@@ -353,54 +349,54 @@ public final class zzacu extends zzacv {
         throw new zzaeh("Protocol message contained an invalid tag (zero).");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final void zzb(int i) throws zzaeh {
         if (this.zzj != i) {
             throw new zzaeh("Protocol message end-group tag did not match expected tag.");
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final double zzd() throws IOException {
         return Double.longBitsToDouble(zzy());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final float zze() throws IOException {
         return Float.intBitsToFloat(zzw());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final long zzf() throws IOException {
         return zzz();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final long zzg() throws IOException {
         return zzz();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzh() throws IOException {
         return zzx();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final long zzi() throws IOException {
         return zzy();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzj() throws IOException {
         return zzw();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final boolean zzk() throws IOException {
         return zzz() != 0;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final String zzl() throws IOException {
         int zzx = zzx();
         if (zzx > 0) {
@@ -427,7 +423,7 @@ public final class zzacu extends zzacv {
         throw new zzaeh("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final String zzm() throws IOException {
         byte[] zzJ;
         int zzx = zzx();
@@ -454,7 +450,7 @@ public final class zzacu extends zzacv {
         return zzagl.zzd(zzJ, i, zzx);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final zzacr zzn() throws IOException {
         int zzx = zzx();
         int i = this.zzg;
@@ -496,7 +492,7 @@ public final class zzacu extends zzacv {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final byte[] zzo() throws IOException {
         int zzx = zzx();
         int i = this.zzg;
@@ -512,32 +508,32 @@ public final class zzacu extends zzacv {
         return copyOfRange;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzp() throws IOException {
         return zzx();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzq() throws IOException {
         return zzx();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzr() throws IOException {
         return zzw();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final long zzs() throws IOException {
         return zzy();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzt() throws IOException {
         return zzR(zzx());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final long zzu() throws IOException {
         return zzS(zzz());
     }
@@ -579,7 +575,7 @@ public final class zzacu extends zzacv {
         return ((bArr[i + 6] & 255) << 48) | (j & 255) | ((bArr[i + 1] & 255) << 8) | ((j2 & 255) << 16) | ((j3 & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 7] & 255) << 56);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzD(int i) throws zzaeh {
         if (i >= 0) {
             int i2 = i + this.zzk + this.zzi;
@@ -597,7 +593,7 @@ public final class zzacu extends zzacv {
         throw new zzaeh("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final int zzx() throws IOException {
         int i;
         int i2 = this.zzi;
@@ -661,7 +657,7 @@ public final class zzacu extends zzacv {
         return (int) zzv();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final boolean zzc(int i) throws IOException {
         int i2 = i & 7;
         int i3 = 0;
@@ -705,7 +701,7 @@ public final class zzacu extends zzacv {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacv
+    @Override
     public final long zzz() throws IOException {
         long j;
         long j2;

@@ -8,8 +8,6 @@ import java.util.Formatter;
 import java.util.Locale;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzzh {
     static final Locale zza = Locale.ROOT;
 
@@ -71,8 +69,7 @@ public final class zzzh {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzc(StringBuilder sb, Number number, zzza zzzaVar) {
+    static void zzc(StringBuilder sb, Number number, zzza zzzaVar) {
         boolean zzk = zzzaVar.zzk();
         long longValue = number.longValue();
         if (number instanceof Long) {

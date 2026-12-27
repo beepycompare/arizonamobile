@@ -9,16 +9,14 @@ import java.util.NoSuchElementException;
 import java.util.SortedMap;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K, V> implements NavigableMap<K, V> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingSortedMap, com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+    @Override
     public abstract NavigableMap<K, V> delegate();
 
     protected ForwardingNavigableMap() {
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> lowerEntry(@ParametricNullness K key) {
         return delegate().lowerEntry(key);
@@ -29,7 +27,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return headMap(key, false).lastEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K lowerKey(@ParametricNullness K key) {
         return delegate().lowerKey(key);
@@ -40,7 +38,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return (K) Maps.keyOrNull(lowerEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> floorEntry(@ParametricNullness K key) {
         return delegate().floorEntry(key);
@@ -51,7 +49,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return headMap(key, true).lastEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K floorKey(@ParametricNullness K key) {
         return delegate().floorKey(key);
@@ -62,7 +60,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return (K) Maps.keyOrNull(floorEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> ceilingEntry(@ParametricNullness K key) {
         return delegate().ceilingEntry(key);
@@ -73,7 +71,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return tailMap(key, true).firstEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K ceilingKey(@ParametricNullness K key) {
         return delegate().ceilingKey(key);
@@ -84,7 +82,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return (K) Maps.keyOrNull(ceilingEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> higherEntry(@ParametricNullness K key) {
         return delegate().higherEntry(key);
@@ -95,7 +93,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return tailMap(key, false).firstEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K higherKey(@ParametricNullness K key) {
         return delegate().higherKey(key);
@@ -106,7 +104,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return (K) Maps.keyOrNull(higherEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> firstEntry() {
         return delegate().firstEntry();
@@ -125,7 +123,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return firstEntry.getKey();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> lastEntry() {
         return delegate().lastEntry();
@@ -144,7 +142,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return lastEntry.getKey();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> pollFirstEntry() {
         return delegate().pollFirstEntry();
@@ -155,7 +153,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return (Map.Entry) Iterators.pollNext(entrySet().iterator());
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> pollLastEntry() {
         return delegate().pollLastEntry();
@@ -166,25 +164,23 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return (Map.Entry) Iterators.pollNext(descendingMap().entrySet().iterator());
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public NavigableMap<K, V> descendingMap() {
         return delegate().descendingMap();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public class StandardDescendingMap extends Maps.DescendingMap<K, V> {
+    protected class StandardDescendingMap extends Maps.DescendingMap<K, V> {
         public StandardDescendingMap() {
         }
 
-        @Override // com.google.common.collect.Maps.DescendingMap
+        @Override
         NavigableMap<K, V> forward() {
             return ForwardingNavigableMap.this;
         }
 
-        @Override // com.google.common.collect.Maps.DescendingMap
+        @Override
         protected Iterator<Map.Entry<K, V>> entryIterator() {
-            return new Iterator<Map.Entry<K, V>>() { // from class: com.google.common.collect.ForwardingNavigableMap.StandardDescendingMap.1
+            return new Iterator<Map.Entry<K, V>>() {
                 @CheckForNull
                 private Map.Entry<K, V> nextOrNull;
                 @CheckForNull
@@ -194,12 +190,12 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
                     this.nextOrNull = StandardDescendingMap.this.forward().lastEntry();
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     return this.nextOrNull != null;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public Map.Entry<K, V> next() {
                     Map.Entry<K, V> entry = this.nextOrNull;
                     if (entry == null) {
@@ -210,7 +206,7 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
                     return entry;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public void remove() {
                     if (this.toRemove == null) {
                         throw new IllegalStateException("no calls to next() since the last call to remove()");
@@ -222,19 +218,18 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         }
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public NavigableSet<K> navigableKeySet() {
         return delegate().navigableKeySet();
     }
 
-    /* loaded from: classes4.dex */
     protected class StandardNavigableKeySet extends Maps.NavigableKeySet<K, V> {
         public StandardNavigableKeySet() {
             super(ForwardingNavigableMap.this);
         }
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public NavigableSet<K> descendingKeySet() {
         return delegate().descendingKeySet();
     }
@@ -243,22 +238,22 @@ public abstract class ForwardingNavigableMap<K, V> extends ForwardingSortedMap<K
         return descendingMap().navigableKeySet();
     }
 
-    @Override // com.google.common.collect.ForwardingSortedMap
+    @Override
     protected SortedMap<K, V> standardSubMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
         return subMap(fromKey, true, toKey, false);
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public NavigableMap<K, V> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
         return delegate().subMap(fromKey, fromInclusive, toKey, toInclusive);
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public NavigableMap<K, V> headMap(@ParametricNullness K toKey, boolean inclusive) {
         return delegate().headMap(toKey, inclusive);
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public NavigableMap<K, V> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
         return delegate().tailMap(fromKey, inclusive);
     }

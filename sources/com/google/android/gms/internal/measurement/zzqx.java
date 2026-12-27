@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzqx extends zzadu implements zzafd {
     private static final zzqx zzh;
     private static volatile zzafj zzi;
@@ -54,34 +52,34 @@ public final class zzqx extends zzadu implements zzafd {
         return this.zze == 6 ? (zzacr) this.zzf : zzacr.zza;
     }
 
-    public final /* synthetic */ void zzi(String str) {
+    final void zzi(String str) {
         str.getClass();
         this.zzb |= 1;
         this.zzg = str;
     }
 
-    public final /* synthetic */ void zzj(long j) {
+    final void zzj(long j) {
         this.zze = 2;
         this.zzf = Long.valueOf(j);
     }
 
-    public final /* synthetic */ void zzk(boolean z) {
+    final void zzk(boolean z) {
         this.zze = 3;
         this.zzf = Boolean.valueOf(z);
     }
 
-    public final /* synthetic */ void zzl(double d) {
+    final void zzl(double d) {
         this.zze = 4;
         this.zzf = Double.valueOf(d);
     }
 
-    public final /* synthetic */ void zzm(String str) {
+    final void zzm(String str) {
         str.getClass();
         this.zze = 5;
         this.zzf = str;
     }
 
-    public final /* synthetic */ void zzn(zzacr zzacrVar) {
+    final void zzn(zzacr zzacrVar) {
         zzacrVar.getClass();
         this.zze = 6;
         this.zzf = zzacrVar;
@@ -107,8 +105,8 @@ public final class zzqx extends zzadu implements zzafd {
         return 6;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

@@ -15,7 +15,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassTasksLayoutBinding implements ViewBinding {
     public final LinearLayout azBattlepassLayoutTasksContainer;
     public final TextView btnBuyPremiumLock;
@@ -95,7 +94,7 @@ public final class WinterBattlepassTasksLayoutBinding implements ViewBinding {
         this.tasksTimeText = textView14;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

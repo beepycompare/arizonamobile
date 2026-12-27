@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzqv extends zzadu implements zzafd {
     private static final zzqv zzj;
     private static volatile zzafj zzk;
@@ -54,35 +52,30 @@ public final class zzqv extends zzadu implements zzafd {
         return this.zzi.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzj(String str) {
+    final void zzj(String str) {
         str.getClass();
         this.zzb |= 1;
         this.zze = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzk(zzacr zzacrVar) {
+    final void zzk(zzacr zzacrVar) {
         zzacrVar.getClass();
         this.zzb |= 2;
         this.zzf = zzacrVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzl(String str) {
+    final void zzl(String str) {
         str.getClass();
         this.zzb |= 4;
         this.zzg = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzm(long j) {
+    final void zzm(long j) {
         this.zzb |= 8;
         this.zzh = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzn(zzqx zzqxVar) {
+    final void zzn(zzqx zzqxVar) {
         zzqxVar.getClass();
         zzaef zzaefVar = this.zzi;
         if (!zzaefVar.zza()) {
@@ -91,9 +84,8 @@ public final class zzqv extends zzadu implements zzafd {
         this.zzi.add(zzqxVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

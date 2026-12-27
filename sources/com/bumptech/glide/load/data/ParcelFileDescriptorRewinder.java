@@ -7,11 +7,10 @@ import android.system.Os;
 import android.system.OsConstants;
 import com.bumptech.glide.load.data.DataRewinder;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public final class ParcelFileDescriptorRewinder implements DataRewinder<ParcelFileDescriptor> {
     private final InternalRewinder rewinder;
 
-    @Override // com.bumptech.glide.load.data.DataRewinder
+    @Override
     public void cleanup() {
     }
 
@@ -23,28 +22,24 @@ public final class ParcelFileDescriptorRewinder implements DataRewinder<ParcelFi
         this.rewinder = new InternalRewinder(parcelFileDescriptor);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.load.data.DataRewinder
+    @Override
     public ParcelFileDescriptor rewindAndGet() throws IOException {
         return this.rewinder.rewind();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Factory implements DataRewinder.Factory<ParcelFileDescriptor> {
-        @Override // com.bumptech.glide.load.data.DataRewinder.Factory
+        @Override
         public DataRewinder<ParcelFileDescriptor> build(ParcelFileDescriptor parcelFileDescriptor) {
             return new ParcelFileDescriptorRewinder(parcelFileDescriptor);
         }
 
-        @Override // com.bumptech.glide.load.data.DataRewinder.Factory
+        @Override
         public Class<ParcelFileDescriptor> getDataClass() {
             return ParcelFileDescriptor.class;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class InternalRewinder {
+    private static final class InternalRewinder {
         private final ParcelFileDescriptor parcelFileDescriptor;
 
         InternalRewinder(ParcelFileDescriptor parcelFileDescriptor) {

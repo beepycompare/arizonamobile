@@ -10,17 +10,14 @@ import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class ShapeStrokeParser {
+class ShapeStrokeParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "c", "w", "o", "lc", "lj", "ml", "hd", "d");
     private static final JsonReader.Options DASH_PATTERN_NAMES = JsonReader.Options.of("n", "v");
 
     private ShapeStrokeParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ShapeStroke parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static ShapeStroke parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         ArrayList arrayList = new ArrayList();
         String str = null;
         ShapeStroke.LineCapType lineCapType = null;

@@ -1,10 +1,7 @@
 package androidx.emoji2.text.flatbuffer;
 
 import androidx.emoji2.text.flatbuffer.Utf8;
-import androidx.media3.extractor.ts.PsExtractor;
-import androidx.window.core.layout.WindowSizeClass;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Utf8Safe extends Utf8 {
     private static int computeEncodedLength(CharSequence charSequence) {
         int length = charSequence.length();
@@ -177,12 +174,12 @@ public final class Utf8Safe extends Utf8 {
         return new String(cArr, 0, i5);
     }
 
-    @Override // androidx.emoji2.text.flatbuffer.Utf8
+    @Override
     public int encodedLength(CharSequence charSequence) {
         return computeEncodedLength(charSequence);
     }
 
-    @Override // androidx.emoji2.text.flatbuffer.Utf8
+    @Override
     public String decodeUtf8(ByteBuffer byteBuffer, int i, int i2) throws IllegalArgumentException {
         if (byteBuffer.hasArray()) {
             return decodeUtf8Array(byteBuffer.array(), byteBuffer.arrayOffset() + i, i2);
@@ -218,7 +215,7 @@ public final class Utf8Safe extends Utf8 {
             } else if (charAt2 < 2048) {
                 int i2 = position + 1;
                 try {
-                    byteBuffer.put(position, (byte) ((charAt2 >>> 6) | PsExtractor.AUDIO_STREAM));
+                    byteBuffer.put(position, (byte) ((charAt2 >>> 6) | 192));
                     byteBuffer.put(i2, (byte) ((charAt2 & '?') | 128));
                     position = i2;
                 } catch (IndexOutOfBoundsException unused2) {
@@ -272,71 +269,19 @@ public final class Utf8Safe extends Utf8 {
         byteBuffer.position(position);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001d, code lost:
-        return r9 + r0;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static int encodeUtf8Array(CharSequence charSequence, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        char charAt;
-        int length = charSequence.length();
-        int i5 = i2 + i;
-        int i6 = 0;
-        while (i6 < length && (i4 = i6 + i) < i5 && (charAt = charSequence.charAt(i6)) < 128) {
-            bArr[i4] = (byte) charAt;
-            i6++;
-        }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = charSequence.charAt(i6);
-            if (charAt2 < 128 && i7 < i5) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i5 - 2) {
-                int i8 = i7 + 1;
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                i7 += 2;
-                bArr[i8] = (byte) ((charAt2 & '?') | 128);
-            } else if ((charAt2 >= 55296 && 57343 >= charAt2) || i7 > i5 - 3) {
-                if (i7 <= i5 - 4) {
-                    int i9 = i6 + 1;
-                    if (i9 != charSequence.length()) {
-                        char charAt3 = charSequence.charAt(i9);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | 240);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            int i10 = i7 + 3;
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i10] = (byte) ((codePoint & 63) | 128);
-                            i6 = i9;
-                        } else {
-                            i6 = i9;
-                        }
-                    }
-                    throw new UnpairedSurrogateException(i6 - 1, length);
-                } else if (55296 <= charAt2 && charAt2 <= 57343 && ((i3 = i6 + 1) == charSequence.length() || !Character.isSurrogatePair(charAt2, charSequence.charAt(i3)))) {
-                    throw new UnpairedSurrogateException(i6, length);
-                } else {
-                    throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt2 + " at index " + i7);
-                }
-            } else {
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND);
-                int i11 = i7 + 2;
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                i7 += 3;
-                bArr[i11] = (byte) ((charAt2 & '?') | 128);
-            }
-            i6++;
-        }
-        return i7;
+    private static int encodeUtf8Array(java.lang.CharSequence r7, byte[] r8, int r9, int r10) {
+        /*
+            Method dump skipped, instructions count: 254
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.emoji2.text.flatbuffer.Utf8Safe.encodeUtf8Array(java.lang.CharSequence, byte[], int, int):int");
     }
 
-    @Override // androidx.emoji2.text.flatbuffer.Utf8
+    @Override
     public void encodeUtf8(CharSequence charSequence, ByteBuffer byteBuffer) {
         if (byteBuffer.hasArray()) {
             int arrayOffset = byteBuffer.arrayOffset();
@@ -346,9 +291,7 @@ public final class Utf8Safe extends Utf8 {
         encodeUtf8Buffer(charSequence, byteBuffer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class UnpairedSurrogateException extends IllegalArgumentException {
+    static class UnpairedSurrogateException extends IllegalArgumentException {
         UnpairedSurrogateException(int i, int i2) {
             super("Unpaired surrogate at index " + i + " of " + i2);
         }

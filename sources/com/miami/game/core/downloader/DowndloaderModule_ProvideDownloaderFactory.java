@@ -4,7 +4,6 @@ import android.content.Context;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class DowndloaderModule_ProvideDownloaderFactory implements Factory<Downloader> {
     private final Provider<Context> contextProvider;
     private final DowndloaderModule module;
@@ -14,7 +13,7 @@ public final class DowndloaderModule_ProvideDownloaderFactory implements Factory
         this.contextProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Downloader get() {
         return provideDownloader(this.module, this.contextProvider.get());
     }

@@ -9,19 +9,18 @@ import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Map;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 abstract class BinaryReader implements Reader {
     private static final int FIXED32_MULTIPLE_MASK = 3;
     private static final int FIXED64_MULTIPLE_MASK = 7;
 
     public abstract int getTotalBytesRead();
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public boolean shouldDiscardUnknownFields() {
         return false;
     }
 
-    /* synthetic */ BinaryReader(AnonymousClass1 anonymousClass1) {
+    BinaryReader(AnonymousClass1 anonymousClass1) {
         this();
     }
 
@@ -35,7 +34,6 @@ abstract class BinaryReader implements Reader {
     private BinaryReader() {
     }
 
-    /* loaded from: classes2.dex */
     private static final class SafeHeapReader extends BinaryReader {
         private final byte[] buffer;
         private final boolean bufferIsImmutable;
@@ -59,12 +57,12 @@ abstract class BinaryReader implements Reader {
             return this.pos == this.limit;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryReader
+        @Override
         public int getTotalBytesRead() {
             return this.pos - this.initialPos;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int getFieldNumber() throws IOException {
             if (isAtEnd()) {
                 return Integer.MAX_VALUE;
@@ -77,12 +75,12 @@ abstract class BinaryReader implements Reader {
             return WireFormat.getTagFieldNumber(readVarint32);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int getTag() {
             return this.tag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public boolean skipField() throws IOException {
             int i;
             if (isAtEnd() || (i = this.tag) == this.endGroupTag) {
@@ -109,60 +107,60 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public double readDouble() throws IOException {
             requireWireType(1);
             return Double.longBitsToDouble(readLittleEndian64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public float readFloat() throws IOException {
             requireWireType(5);
             return Float.intBitsToFloat(readLittleEndian32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public long readUInt64() throws IOException {
             requireWireType(0);
             return readVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public long readInt64() throws IOException {
             requireWireType(0);
             return readVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int readInt32() throws IOException {
             requireWireType(0);
             return readVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public long readFixed64() throws IOException {
             requireWireType(1);
             return readLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int readFixed32() throws IOException {
             requireWireType(5);
             return readLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public boolean readBool() throws IOException {
             requireWireType(0);
             return readVarint32() != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public String readString() throws IOException {
             return readStringInternal(false);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public String readStringRequireUtf8() throws IOException {
             return readStringInternal(true);
         }
@@ -186,13 +184,13 @@ abstract class BinaryReader implements Reader {
             return str;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <T> T readMessage(Class<T> clazz, ExtensionRegistryLite extensionRegistry) throws IOException {
             requireWireType(2);
             return (T) readMessage(Protobuf.getInstance().schemaFor((Class) clazz), extensionRegistry);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <T> T readMessageBySchemaWithCheck(Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
             requireWireType(2);
             return (T) readMessage(schema, extensionRegistry);
@@ -205,7 +203,7 @@ abstract class BinaryReader implements Reader {
             return newInstance;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <T> void mergeMessageField(T target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
             int readVarint32 = readVarint32();
             requireBytes(readVarint32);
@@ -223,14 +221,14 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         @Deprecated
         public <T> T readGroup(Class<T> clazz, ExtensionRegistryLite extensionRegistry) throws IOException {
             requireWireType(3);
             return (T) readGroup(Protobuf.getInstance().schemaFor((Class) clazz), extensionRegistry);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         @Deprecated
         public <T> T readGroupBySchemaWithCheck(Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
             requireWireType(3);
@@ -244,7 +242,7 @@ abstract class BinaryReader implements Reader {
             return newInstance;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <T> void mergeGroupField(T target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
             int i = this.endGroupTag;
             this.endGroupTag = WireFormat.makeTag(WireFormat.getTagFieldNumber(this.tag), 4);
@@ -259,7 +257,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public ByteString readBytes() throws IOException {
             ByteString copyFrom;
             requireWireType(2);
@@ -279,43 +277,43 @@ abstract class BinaryReader implements Reader {
             return copyFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int readUInt32() throws IOException {
             requireWireType(0);
             return readVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int readEnum() throws IOException {
             requireWireType(0);
             return readVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int readSFixed32() throws IOException {
             requireWireType(5);
             return readLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public long readSFixed64() throws IOException {
             requireWireType(1);
             return readLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public int readSInt32() throws IOException {
             requireWireType(0);
             return CodedInputStream.decodeZigZag32(readVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public long readSInt64() throws IOException {
             requireWireType(0);
             return CodedInputStream.decodeZigZag64(readVarint64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readDoubleList(List<Double> target) throws IOException {
             int i;
             int i2;
@@ -366,7 +364,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readFloatList(List<Float> target) throws IOException {
             int i;
             int i2;
@@ -417,7 +415,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readUInt64List(List<Long> target) throws IOException {
             int i;
             int i2;
@@ -466,7 +464,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readInt64List(List<Long> target) throws IOException {
             int i;
             int i2;
@@ -515,7 +513,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readInt32List(List<Integer> target) throws IOException {
             int i;
             int i2;
@@ -564,7 +562,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readFixed64List(List<Long> target) throws IOException {
             int i;
             int i2;
@@ -615,7 +613,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readFixed32List(List<Integer> target) throws IOException {
             int i;
             int i2;
@@ -666,7 +664,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readBoolList(List<Boolean> target) throws IOException {
             int i;
             int i2;
@@ -716,12 +714,12 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readStringList(List<String> target) throws IOException {
             readStringListInternal(target, false);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readStringListRequireUtf8(List<String> target) throws IOException {
             readStringListInternal(target, true);
         }
@@ -754,13 +752,12 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <T> void readMessageList(List<T> target, Class<T> targetType, ExtensionRegistryLite extensionRegistry) throws IOException {
             readMessageList(target, Protobuf.getInstance().schemaFor((Class) targetType), extensionRegistry);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <T> void readMessageList(List<T> target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
             int i;
             if (WireFormat.getTagWireType(this.tag) != 2) {
@@ -777,14 +774,13 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         @Deprecated
         public <T> void readGroupList(List<T> target, Class<T> targetType, ExtensionRegistryLite extensionRegistry) throws IOException {
             readGroupList(target, Protobuf.getInstance().schemaFor((Class) targetType), extensionRegistry);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         @Deprecated
         public <T> void readGroupList(List<T> target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
             int i;
@@ -802,7 +798,7 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readBytesList(List<ByteString> target) throws IOException {
             int i;
             if (WireFormat.getTagWireType(this.tag) != 2) {
@@ -818,7 +814,7 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readUInt32List(List<Integer> target) throws IOException {
             int i;
             int i2;
@@ -866,7 +862,7 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readEnumList(List<Integer> target) throws IOException {
             int i;
             int i2;
@@ -914,7 +910,7 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readSFixed32List(List<Integer> target) throws IOException {
             int i;
             int i2;
@@ -965,7 +961,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readSFixed64List(List<Long> target) throws IOException {
             int i;
             int i2;
@@ -1016,7 +1012,7 @@ abstract class BinaryReader implements Reader {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readSInt32List(List<Integer> target) throws IOException {
             int i;
             int i2;
@@ -1064,7 +1060,7 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public void readSInt64List(List<Long> target) throws IOException {
             int i;
             int i2;
@@ -1112,8 +1108,7 @@ abstract class BinaryReader implements Reader {
             this.pos = i;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.datastore.preferences.protobuf.Reader
+        @Override
         public <K, V> void readMap(Map<K, V> target, MapEntryLite.Metadata<K, V> metadata, ExtensionRegistryLite extensionRegistry) throws IOException {
             requireWireType(2);
             int readVarint32 = readVarint32();
@@ -1462,11 +1457,8 @@ abstract class BinaryReader implements Reader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.BinaryReader$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];

@@ -7,32 +7,29 @@ import io.appmetrica.analytics.modulesapi.internal.client.ClientContext;
 import io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.AdRevenueCollector;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public class IronSourceClientModuleEntryPoint extends ModuleClientEntryPoint<Object> {
-
-    /* renamed from: a  reason: collision with root package name */
-    private ClientContext f236a = null;
+    private ClientContext f235a = null;
     private final AtomicBoolean b = new AtomicBoolean(false);
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public AdRevenueCollector getAdRevenueCollector() {
         return new a(this);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public String getIdentifier() {
         return "ad-revenue-ironsource-v7";
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public void initClientSide(ClientContext clientContext) {
-        this.f236a = clientContext;
+        this.f235a = clientContext;
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public void onActivated() {
         ClientContext clientContext;
-        if (!ReflectionUtils.detectClassExists("com.ironsource.mediationsdk.IronSource") || (clientContext = this.f236a) == null) {
+        if (!ReflectionUtils.detectClassExists("com.ironsource.mediationsdk.IronSource") || (clientContext = this.f235a) == null) {
             return;
         }
         IronSource.addImpressionDataListener(new c(clientContext));

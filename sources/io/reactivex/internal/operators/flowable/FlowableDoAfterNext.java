@@ -7,7 +7,6 @@ import io.reactivex.internal.fuseable.ConditionalSubscriber;
 import io.reactivex.internal.subscribers.BasicFuseableConditionalSubscriber;
 import io.reactivex.internal.subscribers.BasicFuseableSubscriber;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T, T> {
     final Consumer<? super T> onAfterNext;
 
@@ -16,7 +15,7 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
         this.onAfterNext = consumer;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         if (subscriber instanceof ConditionalSubscriber) {
             this.source.subscribe((FlowableSubscriber) new DoAfterConditionalSubscriber((ConditionalSubscriber) subscriber, this.onAfterNext));
@@ -25,7 +24,6 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DoAfterSubscriber<T> extends BasicFuseableSubscriber<T, T> {
         final Consumer<? super T> onAfterNext;
 
@@ -34,7 +32,7 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
             this.onAfterNext = consumer;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -49,12 +47,12 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll = this.qs.poll();
             if (poll != null) {
@@ -64,7 +62,6 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DoAfterConditionalSubscriber<T> extends BasicFuseableConditionalSubscriber<T, T> {
         final Consumer<? super T> onAfterNext;
 
@@ -73,7 +70,7 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
             this.onAfterNext = consumer;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
             if (this.sourceMode == 0) {
@@ -85,7 +82,7 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             boolean tryOnNext = this.downstream.tryOnNext(t);
             try {
@@ -97,12 +94,12 @@ public final class FlowableDoAfterNext<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll = this.qs.poll();
             if (poll != null) {

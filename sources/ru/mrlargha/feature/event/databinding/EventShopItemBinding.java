@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventShopItemBinding implements ViewBinding {
     public final ImageView bg;
     public final LinearLayout btnSelect;
@@ -34,7 +33,7 @@ public final class EventShopItemBinding implements ViewBinding {
         this.tvTitle = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

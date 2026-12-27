@@ -5,7 +5,6 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import com.androidplot.Plot;
 import com.androidplot.PlotListener;
-/* loaded from: classes3.dex */
 public class PlotStatistics implements PlotListener {
     private boolean annotatePlotEnabled;
     long lastAnnotation;
@@ -57,12 +56,12 @@ public class PlotStatistics implements PlotListener {
         }
     }
 
-    @Override // com.androidplot.PlotListener
+    @Override
     public void onBeforeDraw(Plot plot, Canvas canvas) {
         this.lastStart = System.currentTimeMillis();
     }
 
-    @Override // com.androidplot.PlotListener
+    @Override
     public void onAfterDraw(Plot plot, Canvas canvas) {
         long currentTimeMillis = System.currentTimeMillis() - this.lastStart;
         this.lastLatency = currentTimeMillis;

@@ -9,9 +9,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class FlexBuffersBuilder {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     public static final int BUILDER_FLAG_NONE = 0;
     public static final int BUILDER_FLAG_SHARE_ALL = 7;
     public static final int BUILDER_FLAG_SHARE_KEYS = 1;
@@ -48,8 +47,8 @@ public class FlexBuffersBuilder {
         this.keyPool = new HashMap<>();
         this.stringPool = new HashMap<>();
         this.finished = false;
-        this.keyComparator = new Comparator<Value>() { // from class: androidx.emoji2.text.flatbuffer.FlexBuffersBuilder.1
-            @Override // java.util.Comparator
+        this.keyComparator = new Comparator<Value>() {
+            @Override
             public int compare(Value value, Value value2) {
                 byte b;
                 byte b2;
@@ -415,10 +414,8 @@ public class FlexBuffersBuilder {
         return new Value(-1, FlexBuffers.toTypedVector(4, 0), max, writePosition);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Value {
-        static final /* synthetic */ boolean $assertionsDisabled = false;
+    private static class Value {
+        static final boolean $assertionsDisabled = false;
         final double dValue;
         long iValue;
         int key;
@@ -429,7 +426,6 @@ public class FlexBuffersBuilder {
             return (byte) (i | (i2 << 2));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static int paddingBytes(int i, int i2) {
             return ((~i) + 1) & (i2 - 1);
         }
@@ -498,12 +494,10 @@ public class FlexBuffersBuilder {
             return new Value(i, 3, 3, d);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public byte storedPackedType() {
             return storedPackedType(0);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public byte storedPackedType(int i) {
             return packedType(storedWidth(i), this.type);
         }
@@ -514,12 +508,10 @@ public class FlexBuffersBuilder {
             return isTypeInline ? Math.max(i2, i) : i2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public int elemWidth(int i, int i2) {
             return elemWidth(this.type, this.minBitWidth, this.iValue, i, i2);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static int elemWidth(int i, int i2, long j, int i3, int i4) {
             if (FlexBuffers.isTypeInline(i)) {
                 return i2;

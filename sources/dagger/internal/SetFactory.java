@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-/* loaded from: classes5.dex */
 public final class SetFactory<T> implements Factory<Set<T>> {
     private static final Factory<Set<Object>> EMPTY_FACTORY = InstanceFactory.create(Collections.emptySet());
     private final List<Provider<Collection<T>>> collectionProviders;
@@ -20,9 +19,8 @@ public final class SetFactory<T> implements Factory<Set<T>> {
         return new Builder<>(individualProviderSize, collectionProviderSize);
     }
 
-    /* loaded from: classes5.dex */
     public static final class Builder<T> {
-        static final /* synthetic */ boolean $assertionsDisabled = false;
+        static final boolean $assertionsDisabled = false;
         private final List<Provider<Collection<T>>> collectionProviders;
         private final List<Provider<T>> individualProviders;
 
@@ -61,7 +59,7 @@ public final class SetFactory<T> implements Factory<Set<T>> {
         this.collectionProviders = collectionProviders;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Set<T> get() {
         int size = this.individualProviders.size();
         ArrayList arrayList = new ArrayList(this.collectionProviders.size());

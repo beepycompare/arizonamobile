@@ -14,7 +14,6 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-/* loaded from: classes2.dex */
 public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V> {
     static final AtomicHelper ATOMIC_HELPER;
     private static final Object NULL;
@@ -47,9 +46,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         NULL = new Object();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Waiter {
+    private static final class Waiter {
         static final Waiter TOMBSTONE = new Waiter(false);
         volatile Waiter next;
         volatile Thread thread;
@@ -100,9 +97,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Listener {
+    private static final class Listener {
         static final Listener TOMBSTONE = new Listener(null, null);
         final Executor executor;
         Listener next;
@@ -114,11 +109,9 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Failure {
-        static final Failure FALLBACK_INSTANCE = new Failure(new Throwable("Failure occurred while trying to finish a future.") { // from class: androidx.concurrent.futures.AbstractResolvableFuture.Failure.1
-            @Override // java.lang.Throwable
+    private static final class Failure {
+        static final Failure FALLBACK_INSTANCE = new Failure(new Throwable("Failure occurred while trying to finish a future.") {
+            @Override
             public synchronized Throwable fillInStackTrace() {
                 return this;
             }
@@ -130,9 +123,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Cancellation {
+    private static final class Cancellation {
         static final Cancellation CAUSELESS_CANCELLED;
         static final Cancellation CAUSELESS_INTERRUPTED;
         final Throwable cause;
@@ -154,9 +145,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class SetFuture<V> implements Runnable {
+    private static final class SetFuture<V> implements Runnable {
         final ListenableFuture<? extends V> future;
         final AbstractResolvableFuture<V> owner;
 
@@ -165,7 +154,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
             this.future = listenableFuture;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.owner.value != this) {
                 return;
@@ -176,7 +165,10 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    @Override // java.util.concurrent.Future
+    protected AbstractResolvableFuture() {
+    }
+
+    @Override
     public final V get(long j, TimeUnit timeUnit) throws InterruptedException, TimeoutException, ExecutionException {
         long nanos = timeUnit.toNanos(j);
         if (Thread.interrupted()) {
@@ -253,7 +245,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         throw new TimeoutException(str + " for " + abstractResolvableFuture);
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final V get() throws InterruptedException, ExecutionException {
         Object obj;
         if (Thread.interrupted()) {
@@ -286,7 +278,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return getDoneValue(this.value);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private V getDoneValue(Object obj) throws ExecutionException {
         if (obj instanceof Cancellation) {
             throw cancellationExceptionWithCause("Task was cancelled.", ((Cancellation) obj).cause);
@@ -300,75 +291,101 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return obj;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final boolean isDone() {
         Object obj = this.value;
         return (!(obj instanceof SetFuture)) & (obj != null);
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final boolean isCancelled() {
         return this.value instanceof Cancellation;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0056, code lost:
-        return true;
-     */
-    @Override // java.util.concurrent.Future
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean cancel(boolean z) {
-        Cancellation cancellation;
-        Object obj = this.value;
-        if (!(obj == null) && !(obj instanceof SetFuture)) {
-            return false;
-        }
-        if (GENERATE_CANCELLATION_CAUSES) {
-            cancellation = new Cancellation(z, new CancellationException("Future.cancel() was called."));
-        } else if (z) {
-            cancellation = Cancellation.CAUSELESS_INTERRUPTED;
-        } else {
-            cancellation = Cancellation.CAUSELESS_CANCELLED;
-        }
-        boolean z2 = false;
-        while (true) {
-            if (ATOMIC_HELPER.casValue(this, obj, cancellation)) {
-                if (z) {
-                    this.interruptTask();
-                }
-                complete(this);
-                if (!(obj instanceof SetFuture)) {
-                    break;
-                }
-                ListenableFuture<? extends V> listenableFuture = ((SetFuture) obj).future;
-                if (listenableFuture instanceof AbstractResolvableFuture) {
-                    this = (AbstractResolvableFuture) listenableFuture;
-                    obj = this.value;
-                    if (!(obj == null) && !(obj instanceof SetFuture)) {
-                        break;
-                    }
-                    z2 = true;
-                } else {
-                    listenableFuture.cancel(z);
-                    break;
-                }
-            } else {
-                obj = this.value;
-                if (!(obj instanceof SetFuture)) {
-                    return z2;
-                }
-            }
-        }
+    public final boolean cancel(boolean r7) {
+        /*
+            r6 = this;
+            java.lang.Object r0 = r6.value
+            r1 = 1
+            r2 = 0
+            if (r0 != 0) goto L8
+            r3 = r1
+            goto L9
+        L8:
+            r3 = r2
+        L9:
+            boolean r4 = r0 instanceof androidx.concurrent.futures.AbstractResolvableFuture.SetFuture
+            r3 = r3 | r4
+            if (r3 == 0) goto L5e
+            boolean r3 = androidx.concurrent.futures.AbstractResolvableFuture.GENERATE_CANCELLATION_CAUSES
+            if (r3 == 0) goto L1f
+            androidx.concurrent.futures.AbstractResolvableFuture$Cancellation r3 = new androidx.concurrent.futures.AbstractResolvableFuture$Cancellation
+            java.util.concurrent.CancellationException r4 = new java.util.concurrent.CancellationException
+            java.lang.String r5 = "Future.cancel() was called."
+            r4.<init>(r5)
+            r3.<init>(r7, r4)
+            goto L26
+        L1f:
+            if (r7 == 0) goto L24
+            androidx.concurrent.futures.AbstractResolvableFuture$Cancellation r3 = androidx.concurrent.futures.AbstractResolvableFuture.Cancellation.CAUSELESS_INTERRUPTED
+            goto L26
+        L24:
+            androidx.concurrent.futures.AbstractResolvableFuture$Cancellation r3 = androidx.concurrent.futures.AbstractResolvableFuture.Cancellation.CAUSELESS_CANCELLED
+        L26:
+            r4 = r2
+        L27:
+            androidx.concurrent.futures.AbstractResolvableFuture$AtomicHelper r5 = androidx.concurrent.futures.AbstractResolvableFuture.ATOMIC_HELPER
+            boolean r5 = r5.casValue(r6, r0, r3)
+            if (r5 == 0) goto L57
+            if (r7 == 0) goto L34
+            r6.interruptTask()
+        L34:
+            complete(r6)
+            boolean r6 = r0 instanceof androidx.concurrent.futures.AbstractResolvableFuture.SetFuture
+            if (r6 == 0) goto L56
+            androidx.concurrent.futures.AbstractResolvableFuture$SetFuture r0 = (androidx.concurrent.futures.AbstractResolvableFuture.SetFuture) r0
+            com.google.common.util.concurrent.ListenableFuture<? extends V> r6 = r0.future
+            boolean r0 = r6 instanceof androidx.concurrent.futures.AbstractResolvableFuture
+            if (r0 == 0) goto L53
+            androidx.concurrent.futures.AbstractResolvableFuture r6 = (androidx.concurrent.futures.AbstractResolvableFuture) r6
+            java.lang.Object r0 = r6.value
+            if (r0 != 0) goto L4b
+            r4 = r1
+            goto L4c
+        L4b:
+            r4 = r2
+        L4c:
+            boolean r5 = r0 instanceof androidx.concurrent.futures.AbstractResolvableFuture.SetFuture
+            r4 = r4 | r5
+            if (r4 == 0) goto L56
+            r4 = r1
+            goto L27
+        L53:
+            r6.cancel(r7)
+        L56:
+            return r1
+        L57:
+            java.lang.Object r0 = r6.value
+            boolean r5 = r0 instanceof androidx.concurrent.futures.AbstractResolvableFuture.SetFuture
+            if (r5 != 0) goto L27
+            return r4
+        L5e:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.concurrent.futures.AbstractResolvableFuture.cancel(boolean):boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean wasInterrupted() {
+    protected final boolean wasInterrupted() {
         Object obj = this.value;
         return (obj instanceof Cancellation) && ((Cancellation) obj).wasInterrupted;
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
+    @Override
     public final void addListener(Runnable runnable, Executor executor) {
         checkNotNull(runnable);
         checkNotNull(executor);
@@ -387,7 +404,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         executeListener(runnable, executor);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public boolean set(V v) {
         if (v == null) {
             v = (V) NULL;
@@ -399,7 +415,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public boolean setException(Throwable th) {
         if (ATOMIC_HELPER.casValue(this, null, new Failure((Throwable) checkNotNull(th)))) {
             complete(this);
@@ -408,8 +423,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean setFuture(ListenableFuture<? extends V> listenableFuture) {
+    protected boolean setFuture(ListenableFuture<? extends V> listenableFuture) {
         Failure failure;
         checkNotNull(listenableFuture);
         Object obj = this.value;
@@ -493,11 +507,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return v;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0, types: [androidx.concurrent.futures.AbstractResolvableFuture$AtomicHelper] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [androidx.concurrent.futures.AbstractResolvableFuture<?>] */
-    /* JADX WARN: Type inference failed for: r4v1, types: [androidx.concurrent.futures.AbstractResolvableFuture] */
-    /* JADX WARN: Type inference failed for: r4v6, types: [androidx.concurrent.futures.AbstractResolvableFuture, androidx.concurrent.futures.AbstractResolvableFuture<V>] */
     static void complete(AbstractResolvableFuture<?> abstractResolvableFuture) {
         Listener listener = null;
         while (true) {
@@ -621,9 +630,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class AtomicHelper {
+    private static abstract class AtomicHelper {
         abstract boolean casListeners(AbstractResolvableFuture<?> abstractResolvableFuture, Listener listener, Listener listener2);
 
         abstract boolean casValue(AbstractResolvableFuture<?> abstractResolvableFuture, Object obj, Object obj2);
@@ -638,7 +645,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class SafeAtomicHelper extends AtomicHelper {
         final AtomicReferenceFieldUpdater<AbstractResolvableFuture, Listener> listenersUpdater;
         final AtomicReferenceFieldUpdater<AbstractResolvableFuture, Object> valueUpdater;
@@ -655,49 +661,48 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
             this.valueUpdater = atomicReferenceFieldUpdater5;
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         void putThread(Waiter waiter, Thread thread) {
             this.waiterThreadUpdater.lazySet(waiter, thread);
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         void putNext(Waiter waiter, Waiter waiter2) {
             this.waiterNextUpdater.lazySet(waiter, waiter2);
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         boolean casWaiters(AbstractResolvableFuture<?> abstractResolvableFuture, Waiter waiter, Waiter waiter2) {
             return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.waitersUpdater, abstractResolvableFuture, waiter, waiter2);
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         boolean casListeners(AbstractResolvableFuture<?> abstractResolvableFuture, Listener listener, Listener listener2) {
             return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.listenersUpdater, abstractResolvableFuture, listener, listener2);
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         boolean casValue(AbstractResolvableFuture<?> abstractResolvableFuture, Object obj, Object obj2) {
             return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.valueUpdater, abstractResolvableFuture, obj, obj2);
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class SynchronizedHelper extends AtomicHelper {
         SynchronizedHelper() {
             super();
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         void putThread(Waiter waiter, Thread thread) {
             waiter.thread = thread;
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         void putNext(Waiter waiter, Waiter waiter2) {
             waiter.next = waiter2;
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         boolean casWaiters(AbstractResolvableFuture<?> abstractResolvableFuture, Waiter waiter, Waiter waiter2) {
             synchronized (abstractResolvableFuture) {
                 if (abstractResolvableFuture.waiters == waiter) {
@@ -708,7 +713,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
             }
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         boolean casListeners(AbstractResolvableFuture<?> abstractResolvableFuture, Listener listener, Listener listener2) {
             synchronized (abstractResolvableFuture) {
                 if (abstractResolvableFuture.listeners == listener) {
@@ -719,7 +724,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
             }
         }
 
-        @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
+        @Override
         boolean casValue(AbstractResolvableFuture<?> abstractResolvableFuture, Object obj, Object obj2) {
             synchronized (abstractResolvableFuture) {
                 if (abstractResolvableFuture.value == obj) {

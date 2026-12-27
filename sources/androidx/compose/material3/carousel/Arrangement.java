@@ -2,10 +2,7 @@ package androidx.compose.material3.carousel;
 
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.ranges.RangesKt;
-/* compiled from: Arrangement.kt */
 @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0001\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0005\u0012\u0006\u0010\n\u001a\u00020\u0003¢\u0006\u0004\b\u000b\u0010\fJ\b\u0010\u0015\u001a\u00020\u0016H\u0002J\u0010\u0010\u0017\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\u0005H\u0002J\u0006\u0010\u0019\u001a\u00020\u0003R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000eR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u0011\u0010\t\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u000eR\u0011\u0010\n\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0010¨\u0006\u001b"}, d2 = {"Landroidx/compose/material3/carousel/Arrangement;", "", "priority", "", "smallSize", "", "smallCount", "mediumSize", "mediumCount", "largeSize", "largeCount", "<init>", "(IFIFIFI)V", "getSmallSize", "()F", "getSmallCount", "()I", "getMediumSize", "getMediumCount", "getLargeSize", "getLargeCount", "isValid", "", "cost", "targetLargeSize", "itemCount", "Companion", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class Arrangement {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -62,7 +59,6 @@ public final class Arrangement {
         return f > f2 && f2 > this.smallSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final float cost(float f) {
         if (isValid()) {
             return Math.abs(f - this.largeSize) * this.priority;
@@ -74,11 +70,9 @@ public final class Arrangement {
         return this.largeCount + this.mediumCount + this.smallCount;
     }
 
-    /* compiled from: Arrangement.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0015\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\b\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003JX\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u00052\u0006\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0010\u001a\u00020\u000e2\u0006\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0012\u001a\u00020\u000eJ`\u0010\u0013\u001a\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\u00052\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u00052\u0006\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\u00152\u0006\u0010\u0019\u001a\u00020\u00052\u0006\u0010\u001a\u001a\u00020\u00152\u0006\u0010\u001b\u001a\u00020\u0005H\u0002J0\u0010\u001c\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00052\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u0015H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Landroidx/compose/material3/carousel/Arrangement$Companion;", "", "<init>", "()V", "MediumItemFlexPercentage", "", "findLowestCostArrangement", "Landroidx/compose/material3/carousel/Arrangement;", "availableSpace", "itemSpacing", "targetSmallSize", "minSmallSize", "maxSmallSize", "smallCounts", "", "targetMediumSize", "mediumCounts", "targetLargeSize", "largeCounts", "fit", "priority", "", "smallCount", "smallSize", "mediumCount", "mediumSize", "largeCount", "largeSize", "calculateLargeSize", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -138,60 +132,99 @@ public final class Arrangement {
             return arrangement;
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:13:0x003e  */
-        /* JADX WARN: Removed duplicated region for block: B:14:0x0040  */
-        /* JADX WARN: Removed duplicated region for block: B:22:0x0068  */
-        /* JADX WARN: Removed duplicated region for block: B:23:0x006e  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private final Arrangement fit(int i, float f, float f2, int i2, float f3, float f4, float f5, int i3, float f6, int i4, float f7) {
-            float max;
-            float calculateLargeSize;
-            float f8;
-            float f9;
-            float f10 = f - ((((i4 + i3) + i2) - 1) * f2);
-            float coerceIn = RangesKt.coerceIn(f3, f4, f5);
-            float f11 = i4;
-            float f12 = i3;
-            float f13 = i2;
-            float f14 = f10 - (((f7 * f11) + (f6 * f12)) + (coerceIn * f13));
-            if (i2 > 0 && f14 > 0.0f) {
-                max = Math.min(f14 / f13, f5 - coerceIn);
-            } else {
-                if (i2 > 0 && f14 < 0.0f) {
-                    max = Math.max(f14 / f13, f4 - coerceIn);
-                }
-                float f15 = i2 <= 0 ? coerceIn : 0.0f;
-                calculateLargeSize = calculateLargeSize(f10, i2, f15, i3, i4);
-                float f16 = f15;
-                f8 = (calculateLargeSize + f16) / 2.0f;
-                if (i3 > 0 && calculateLargeSize != f7) {
-                    f9 = (f7 - calculateLargeSize) * f11;
-                    float min = Math.min(Math.abs(f9), 0.1f * f8 * f12);
-                    if (f9 <= 0.0f) {
-                        f8 -= min / f12;
-                        calculateLargeSize += min / f11;
-                    } else {
-                        f8 += min / f12;
-                        calculateLargeSize -= min / f11;
-                    }
-                }
-                return new Arrangement(i, f16, i2, f8, i3, calculateLargeSize, i4);
-            }
-            coerceIn += max;
-            if (i2 <= 0) {
-            }
-            calculateLargeSize = calculateLargeSize(f10, i2, f15, i3, i4);
-            float f162 = f15;
-            f8 = (calculateLargeSize + f162) / 2.0f;
-            if (i3 > 0) {
-                f9 = (f7 - calculateLargeSize) * f11;
-                float min2 = Math.min(Math.abs(f9), 0.1f * f8 * f12);
-                if (f9 <= 0.0f) {
-                }
-            }
-            return new Arrangement(i, f162, i2, f8, i3, calculateLargeSize, i4);
+        private final androidx.compose.material3.carousel.Arrangement fit(int r9, float r10, float r11, int r12, float r13, float r14, float r15, int r16, float r17, int r18, float r19) {
+            /*
+                r8 = this;
+                r4 = r16
+                r5 = r18
+                int r0 = r5 + r4
+                int r0 = r0 + r12
+                int r0 = r0 + (-1)
+                float r0 = (float) r0
+                float r0 = r0 * r11
+                float r1 = r10 - r0
+                float r10 = kotlin.ranges.RangesKt.coerceIn(r13, r14, r15)
+                float r11 = (float) r5
+                float r0 = r19 * r11
+                float r6 = (float) r4
+                float r2 = r17 * r6
+                float r0 = r0 + r2
+                float r2 = (float) r12
+                float r3 = r10 * r2
+                float r0 = r0 + r3
+                float r0 = r1 - r0
+                r7 = 0
+                if (r12 <= 0) goto L2e
+                int r3 = (r0 > r7 ? 1 : (r0 == r7 ? 0 : -1))
+                if (r3 <= 0) goto L2e
+                float r0 = r0 / r2
+                float r2 = r15 - r10
+                float r0 = java.lang.Math.min(r0, r2)
+            L2c:
+                float r10 = r10 + r0
+                goto L3c
+            L2e:
+                if (r12 <= 0) goto L3c
+                int r3 = (r0 > r7 ? 1 : (r0 == r7 ? 0 : -1))
+                if (r3 >= 0) goto L3c
+                float r0 = r0 / r2
+                float r2 = r14 - r10
+                float r0 = java.lang.Math.max(r0, r2)
+                goto L2c
+            L3c:
+                if (r12 <= 0) goto L40
+                r3 = r10
+                goto L41
+            L40:
+                r3 = r7
+            L41:
+                r0 = r8
+                r2 = r12
+                float r8 = r0.calculateLargeSize(r1, r2, r3, r4, r5)
+                r2 = r3
+                float r3 = r8 + r2
+                r10 = 1073741824(0x40000000, float:2.0)
+                float r3 = r3 / r10
+                if (r16 <= 0) goto L73
+                int r10 = (r8 > r19 ? 1 : (r8 == r19 ? 0 : -1))
+                if (r10 != 0) goto L54
+                goto L73
+            L54:
+                float r10 = r19 - r8
+                float r10 = r10 * r11
+                r0 = 1036831949(0x3dcccccd, float:0.1)
+                float r0 = r0 * r3
+                float r0 = r0 * r6
+                float r1 = java.lang.Math.abs(r10)
+                float r0 = java.lang.Math.min(r1, r0)
+                int r10 = (r10 > r7 ? 1 : (r10 == r7 ? 0 : -1))
+                if (r10 <= 0) goto L6e
+                float r10 = r0 / r6
+                float r3 = r3 - r10
+                float r0 = r0 / r11
+                float r8 = r8 + r0
+                goto L73
+            L6e:
+                float r10 = r0 / r6
+                float r3 = r3 + r10
+                float r0 = r0 / r11
+                float r8 = r8 - r0
+            L73:
+                r6 = r8
+                r4 = r3
+                androidx.compose.material3.carousel.Arrangement r0 = new androidx.compose.material3.carousel.Arrangement
+                r1 = r9
+                r3 = r12
+                r5 = r16
+                r7 = r18
+                r0.<init>(r1, r2, r3, r4, r5, r6, r7)
+                return r0
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.carousel.Arrangement.Companion.fit(int, float, float, int, float, float, float, int, float, int, float):androidx.compose.material3.carousel.Arrangement");
         }
     }
 }

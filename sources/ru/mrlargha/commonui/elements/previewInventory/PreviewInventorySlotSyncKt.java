@@ -13,9 +13,7 @@ import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.utils.ConstantsKt;
-/* compiled from: PreviewInventorySlotSync.kt */
 @Metadata(d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\u001aB\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u0006\u0010\u0007\u001a\u00020\u00012\u0006\u0010\b\u001a\u00020\u00012\u0006\u0010\t\u001a\u00020\u0001H\u0000\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"ARIZONA_PREVIEW_GUN_SLOT_COUNT", "", "mergePreviewSlotItems", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "currentItems", "incomingItems", "inventoryType", "requiredSlotCount", "backendMaxSlot", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class PreviewInventorySlotSyncKt {
     public static final int ARIZONA_PREVIEW_GUN_SLOT_COUNT = 6;
 

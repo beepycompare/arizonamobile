@@ -1,19 +1,18 @@
 package androidx.arch.core.executor;
 
 import java.util.concurrent.Executor;
-/* loaded from: classes.dex */
 public class ArchTaskExecutor extends TaskExecutor {
     private static volatile ArchTaskExecutor sInstance;
     private final TaskExecutor mDefaultTaskExecutor;
     private TaskExecutor mDelegate;
-    private static final Executor sMainThreadExecutor = new Executor() { // from class: androidx.arch.core.executor.ArchTaskExecutor$$ExternalSyntheticLambda0
-        @Override // java.util.concurrent.Executor
+    private static final Executor sMainThreadExecutor = new Executor() {
+        @Override
         public final void execute(Runnable runnable) {
             ArchTaskExecutor.getInstance().postToMainThread(runnable);
         }
     };
-    private static final Executor sIOThreadExecutor = new Executor() { // from class: androidx.arch.core.executor.ArchTaskExecutor$$ExternalSyntheticLambda1
-        @Override // java.util.concurrent.Executor
+    private static final Executor sIOThreadExecutor = new Executor() {
+        @Override
         public final void execute(Runnable runnable) {
             ArchTaskExecutor.getInstance().executeOnDiskIO(runnable);
         }
@@ -44,12 +43,12 @@ public class ArchTaskExecutor extends TaskExecutor {
         this.mDelegate = taskExecutor;
     }
 
-    @Override // androidx.arch.core.executor.TaskExecutor
+    @Override
     public void executeOnDiskIO(Runnable runnable) {
         this.mDelegate.executeOnDiskIO(runnable);
     }
 
-    @Override // androidx.arch.core.executor.TaskExecutor
+    @Override
     public void postToMainThread(Runnable runnable) {
         this.mDelegate.postToMainThread(runnable);
     }
@@ -62,7 +61,7 @@ public class ArchTaskExecutor extends TaskExecutor {
         return sIOThreadExecutor;
     }
 
-    @Override // androidx.arch.core.executor.TaskExecutor
+    @Override
     public boolean isMainThread() {
         return this.mDelegate.isMainThread();
     }

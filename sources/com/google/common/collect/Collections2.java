@@ -18,7 +18,6 @@ import java.util.Objects;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Collections2 {
     private Collections2() {
     }
@@ -30,8 +29,7 @@ public final class Collections2 {
         return new FilteredCollection((Collection) Preconditions.checkNotNull(unfiltered), (Predicate) Preconditions.checkNotNull(predicate));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean safeContains(Collection<?> collection, @CheckForNull Object object) {
+    static boolean safeContains(Collection<?> collection, @CheckForNull Object object) {
         Preconditions.checkNotNull(collection);
         try {
             return collection.contains(object);
@@ -40,8 +38,7 @@ public final class Collections2 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean safeRemove(Collection<?> collection, @CheckForNull Object object) {
+    static boolean safeRemove(Collection<?> collection, @CheckForNull Object object) {
         Preconditions.checkNotNull(collection);
         try {
             return collection.remove(object);
@@ -50,14 +47,11 @@ public final class Collections2 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class FilteredCollection<E> extends AbstractCollection<E> {
+    static class FilteredCollection<E> extends AbstractCollection<E> {
         final Predicate<? super E> predicate;
         final Collection<E> unfiltered;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FilteredCollection(Collection<E> unfiltered, Predicate<? super E> predicate) {
+        FilteredCollection(Collection<E> unfiltered, Predicate<? super E> predicate) {
             this.unfiltered = unfiltered;
             this.predicate = predicate;
         }
@@ -66,13 +60,13 @@ public final class Collections2 {
             return new FilteredCollection<>(this.unfiltered, Predicates.and(this.predicate, newPredicate));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean add(@ParametricNullness E element) {
             Preconditions.checkArgument(this.predicate.apply(element));
             return this.unfiltered.add(element);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends E> collection) {
             for (E e : collection) {
                 Preconditions.checkArgument(this.predicate.apply(e));
@@ -80,12 +74,12 @@ public final class Collections2 {
             return this.unfiltered.addAll(collection);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             Iterables.removeIf(this.unfiltered, this.predicate);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object element) {
             if (Collections2.safeContains(this.unfiltered, element)) {
                 return this.predicate.apply(element);
@@ -93,27 +87,27 @@ public final class Collections2 {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean containsAll(Collection<?> collection) {
             return Collections2.containsAllImpl(this, collection);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return !Iterables.any(this.unfiltered, this.predicate);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<E> iterator() {
             return Iterators.filter(this.unfiltered.iterator(), this.predicate);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(@CheckForNull Object element) {
             return contains(element) && this.unfiltered.remove(element);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean removeAll(final Collection<?> collection) {
             Iterator<E> it = this.unfiltered.iterator();
             boolean z = false;
@@ -127,7 +121,7 @@ public final class Collections2 {
             return z;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean retainAll(final Collection<?> collection) {
             Iterator<E> it = this.unfiltered.iterator();
             boolean z = false;
@@ -141,7 +135,7 @@ public final class Collections2 {
             return z;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             int i = 0;
             for (E e : this.unfiltered) {
@@ -152,12 +146,12 @@ public final class Collections2 {
             return i;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public Object[] toArray() {
             return Lists.newArrayList(iterator()).toArray();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) Lists.newArrayList(iterator()).toArray(array);
         }
@@ -167,9 +161,7 @@ public final class Collections2 {
         return new TransformedCollection(fromCollection, function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class TransformedCollection<F, T> extends AbstractCollection<T> {
+    static class TransformedCollection<F, T> extends AbstractCollection<T> {
         final Collection<F> fromCollection;
         final Function<? super F, ? extends T> function;
 
@@ -178,29 +170,28 @@ public final class Collections2 {
             this.function = (Function) Preconditions.checkNotNull(function);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             this.fromCollection.clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.fromCollection.isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<T> iterator() {
             return Iterators.transform(this.fromCollection.iterator(), this.function);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return this.fromCollection.size();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean containsAllImpl(Collection<?> self, Collection<?> c) {
+    static boolean containsAllImpl(Collection<?> self, Collection<?> c) {
         Iterator<?> it = c.iterator();
         while (it.hasNext()) {
             if (!self.contains(it.next())) {
@@ -210,8 +201,7 @@ public final class Collections2 {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String toStringImpl(final Collection<?> collection) {
+    static String toStringImpl(final Collection<?> collection) {
         StringBuilder append = newStringBuilderForCollection(collection.size()).append(AbstractJsonLexerKt.BEGIN_LIST);
         boolean z = true;
         for (Object obj : collection) {
@@ -228,8 +218,7 @@ public final class Collections2 {
         return append.append(AbstractJsonLexerKt.END_LIST).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static StringBuilder newStringBuilderForCollection(int size) {
+    static StringBuilder newStringBuilderForCollection(int size) {
         CollectPreconditions.checkNonnegative(size, "size");
         return new StringBuilder((int) Math.min(size * 8, (long) LauncherApkDownloader.DEFAULT_MAX_APK_BYTES));
     }
@@ -242,14 +231,12 @@ public final class Collections2 {
         return new OrderedPermutationCollection(elements, comparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class OrderedPermutationCollection<E> extends AbstractCollection<List<E>> {
+    private static final class OrderedPermutationCollection<E> extends AbstractCollection<List<E>> {
         final Comparator<? super E> comparator;
         final ImmutableList<E> inputList;
         final int size;
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -279,17 +266,17 @@ public final class Collections2 {
             return IntMath.saturatedMultiply(i2, IntMath.binomial(i, i3));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return this.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<List<E>> iterator() {
             return new OrderedPermutationIterator(this.inputList, this.comparator);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object obj) {
             if (obj instanceof List) {
                 return Collections2.isPermutation(this.inputList, (List) obj);
@@ -297,13 +284,12 @@ public final class Collections2 {
             return false;
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return "orderedPermutationCollection(" + this.inputList + ")";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class OrderedPermutationIterator<E> extends AbstractIterator<List<E>> {
         final Comparator<? super E> comparator;
         @CheckForNull
@@ -314,8 +300,7 @@ public final class Collections2 {
             this.comparator = comparator;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractIterator
+        @Override
         @CheckForNull
         public List<E> computeNext() {
             List<E> list = this.nextPermutation;
@@ -364,11 +349,10 @@ public final class Collections2 {
         return new PermutationCollection(ImmutableList.copyOf((Collection) elements));
     }
 
-    /* loaded from: classes4.dex */
     private static final class PermutationCollection<E> extends AbstractCollection<List<E>> {
         final ImmutableList<E> inputList;
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -377,17 +361,17 @@ public final class Collections2 {
             this.inputList = input;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return IntMath.factorial(this.inputList.size());
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<List<E>> iterator() {
             return new PermutationIterator(this.inputList);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object obj) {
             if (obj instanceof List) {
                 return Collections2.isPermutation(this.inputList, (List) obj);
@@ -395,13 +379,12 @@ public final class Collections2 {
             return false;
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return "permutations(" + this.inputList + ")";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class PermutationIterator<E> extends AbstractIterator<List<E>> {
         final int[] c;
         int j;
@@ -420,8 +403,7 @@ public final class Collections2 {
             this.j = Integer.MAX_VALUE;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractIterator
+        @Override
         @CheckForNull
         public List<E> computeNext() {
             if (this.j <= 0) {
@@ -467,7 +449,6 @@ public final class Collections2 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isPermutation(List<?> first, List<?> second) {
         if (first.size() != second.size()) {
             return false;

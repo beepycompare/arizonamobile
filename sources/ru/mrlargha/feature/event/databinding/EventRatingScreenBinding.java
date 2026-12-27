@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventRatingScreenBinding implements ViewBinding {
     public final CustomCardView back;
     private final LinearLayout rootView;
@@ -28,7 +27,7 @@ public final class EventRatingScreenBinding implements ViewBinding {
         this.timedesc = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

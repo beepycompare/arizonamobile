@@ -12,12 +12,9 @@ import com.google.android.gms.dynamic.ObjectWrapper;
 import com.google.android.gms.dynamite.DynamiteModule;
 import java.security.MessageDigest;
 import java.util.concurrent.Callable;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzo {
+final class zzo {
     static volatile com.google.android.gms.common.internal.zzad zzg;
-    public static final /* synthetic */ int zzh = 0;
+    public static final int zzh = 0;
     private static Context zzj;
     static final zzm zza = new zzd(zzj.zzf("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"));
     static final zzm zzb = new zze(zzj.zzf("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"));
@@ -27,8 +24,7 @@ public final class zzo {
     static final zzm zzf = new zzi(zzj.zzf("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"));
     private static final Object zzi = new Object();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static synchronized void zza(Context context) {
+    static synchronized void zza(Context context) {
         synchronized (zzo.class) {
             if (zzj != null) {
                 Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
@@ -38,8 +34,7 @@ public final class zzo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzb() throws DynamiteModule.LoadingException {
+    static void zzb() throws DynamiteModule.LoadingException {
         if (zzg != null) {
             return;
         }
@@ -51,8 +46,7 @@ public final class zzo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzy zzc(zzw zzwVar) {
+    static zzy zzc(zzw zzwVar) {
         zzy zzd2;
         zzr zzh2;
         StrictMode.ThreadPolicy allowThreadDiskReads = StrictMode.allowThreadDiskReads();
@@ -94,9 +88,8 @@ public final class zzo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public static zzy zzd(String str, zzj zzjVar, boolean z, boolean z2) {
+    static zzy zzd(String str, zzj zzjVar, boolean z, boolean z2) {
         StrictMode.ThreadPolicy allowThreadDiskReads = StrictMode.allowThreadDiskReads();
         try {
             return zzf(str, zzjVar, z, z2);
@@ -105,8 +98,7 @@ public final class zzo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String zze(boolean z, String str, zzj zzjVar) {
+    static String zze(boolean z, String str, zzj zzjVar) {
         String str2;
         if (z || !zzf(str, zzjVar, true, false).zza) {
             str2 = "not allowed";
@@ -124,9 +116,9 @@ public final class zzo {
             zzb();
             Preconditions.checkNotNull(zzj);
             try {
-                return zzg.zze(new zzt(str, zzjVar, z, z2), ObjectWrapper.wrap(zzj.getPackageManager())) ? zzy.zzb() : new zzx(new Callable() { // from class: com.google.android.gms.common.zzl
-                    @Override // java.util.concurrent.Callable
-                    public final /* synthetic */ Object call() {
+                return zzg.zze(new zzt(str, zzjVar, z, z2), ObjectWrapper.wrap(zzj.getPackageManager())) ? zzy.zzb() : new zzx(new Callable() {
+                    @Override
+                    public final Object call() {
                         return zzo.zze(z, str, zzjVar);
                     }
                 }, null);

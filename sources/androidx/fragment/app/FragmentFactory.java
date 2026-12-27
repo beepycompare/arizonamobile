@@ -3,7 +3,6 @@ package androidx.fragment.app;
 import androidx.collection.SimpleArrayMap;
 import androidx.fragment.app.Fragment;
 import java.lang.reflect.InvocationTargetException;
-/* loaded from: classes2.dex */
 public class FragmentFactory {
     private static final SimpleArrayMap<ClassLoader, SimpleArrayMap<String, Class<?>>> sClassCacheMap = new SimpleArrayMap<>();
 
@@ -23,8 +22,7 @@ public class FragmentFactory {
         return cls;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isFragmentClass(ClassLoader classLoader, String str) {
+    static boolean isFragmentClass(ClassLoader classLoader, String str) {
         try {
             return Fragment.class.isAssignableFrom(loadClass(classLoader, str));
         } catch (ClassNotFoundException unused) {

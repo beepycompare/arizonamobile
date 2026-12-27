@@ -43,9 +43,7 @@ import okio.ByteString;
 import okio.Sink;
 import okio.Socket;
 import okio.Source;
-/* compiled from: RealWebSocket.kt */
 @Metadata(d1 = {"\u0000²\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 f2\u00020\u00012\u00020\u00022\u00020\u0003:\u0004cdefBI\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\u0006\u0010\u0010\u001a\u00020\r\u0012\u0006\u0010\u0011\u001a\u00020\r¢\u0006\u0004\b\u0012\u0010\u0013J\b\u00109\u001a\u00020\u0007H\u0016J\b\u0010.\u001a\u00020\rH\u0016J\b\u0010:\u001a\u00020;H\u0016J\u000e\u0010<\u001a\u00020;2\u0006\u0010=\u001a\u00020>J\f\u0010?\u001a\u000200*\u00020\u000fH\u0002J\u0015\u0010@\u001a\u00020(2\u0006\u0010A\u001a\u00020BH\u0000¢\u0006\u0002\bCJ\u001e\u0010D\u001a\u00020;2\u0006\u0010&\u001a\u00020\u00172\u0006\u0010'\u001a\u00020E2\u0006\u0010=\u001a\u000200J\u000e\u0010F\u001a\u00020;2\u0006\u0010A\u001a\u00020BJ\u0006\u0010G\u001a\u000200J\u0006\u0010H\u001a\u00020;J\u0006\u0010I\u001a\u00020;J\u0006\u00105\u001a\u000202J\u0006\u00106\u001a\u000202J\u0006\u00107\u001a\u000202J\u0010\u0010J\u001a\u00020;2\u0006\u0010K\u001a\u00020\u0017H\u0016J\u0010\u0010J\u001a\u00020;2\u0006\u0010L\u001a\u00020+H\u0016J\u0010\u0010M\u001a\u00020;2\u0006\u0010N\u001a\u00020+H\u0016J\u0010\u0010O\u001a\u00020;2\u0006\u0010N\u001a\u00020+H\u0016J\u0018\u0010P\u001a\u00020;2\u0006\u0010Q\u001a\u0002022\u0006\u0010R\u001a\u00020\u0017H\u0016J\u0010\u0010S\u001a\u0002002\u0006\u0010K\u001a\u00020\u0017H\u0016J\u0010\u0010S\u001a\u0002002\u0006\u0010L\u001a\u00020+H\u0016J\u0018\u0010S\u001a\u0002002\u0006\u0010T\u001a\u00020+2\u0006\u0010U\u001a\u000202H\u0002J\u000e\u0010V\u001a\u0002002\u0006\u0010N\u001a\u00020+J\u001a\u0010W\u001a\u0002002\u0006\u0010Q\u001a\u0002022\b\u0010R\u001a\u0004\u0018\u00010\u0017H\u0016J \u0010W\u001a\u0002002\u0006\u0010Q\u001a\u0002022\b\u0010R\u001a\u0004\u0018\u00010\u00172\u0006\u0010X\u001a\u00020\rJ\b\u0010Y\u001a\u00020;H\u0002J\r\u0010Z\u001a\u000200H\u0000¢\u0006\u0002\b[J\r\u0010\\\u001a\u00020;H\u0000¢\u0006\u0002\b]J(\u0010^\u001a\u00020;2\n\u0010_\u001a\u00060`j\u0002`a2\n\b\u0002\u0010A\u001a\u0004\u0018\u00010B2\b\b\u0002\u0010b\u001a\u000200R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\u00020\tX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010&\u001a\u0004\u0018\u00010\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010'\u001a\u0004\u0018\u00010(X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010)\u001a\b\u0012\u0004\u0012\u00020+0*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010,\u001a\b\u0012\u0004\u0012\u00020-0*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00103\u001a\u0004\u0018\u00010\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000200X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u000202X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u000202X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u000202X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u000200X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006g"}, d2 = {"Lokhttp3/internal/ws/RealWebSocket;", "Lokhttp3/WebSocket;", "Lokhttp3/internal/ws/WebSocketReader$FrameCallback;", "Lokhttp3/internal/concurrent/Lockable;", "taskRunner", "Lokhttp3/internal/concurrent/TaskRunner;", "originalRequest", "Lokhttp3/Request;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lokhttp3/WebSocketListener;", "random", "Ljava/util/Random;", "pingIntervalMillis", "", "extensions", "Lokhttp3/internal/ws/WebSocketExtensions;", "minimumDeflateSize", "webSocketCloseTimeout", "<init>", "(Lokhttp3/internal/concurrent/TaskRunner;Lokhttp3/Request;Lokhttp3/WebSocketListener;Ljava/util/Random;JLokhttp3/internal/ws/WebSocketExtensions;JJ)V", "getListener$okhttp", "()Lokhttp3/WebSocketListener;", "key", "", NotificationCompat.CATEGORY_CALL, "Lokhttp3/Call;", "getCall$okhttp", "()Lokhttp3/Call;", "setCall$okhttp", "(Lokhttp3/Call;)V", "writerTask", "Lokhttp3/internal/concurrent/Task;", "reader", "Lokhttp3/internal/ws/WebSocketReader;", "writer", "Lokhttp3/internal/ws/WebSocketWriter;", "taskQueue", "Lokhttp3/internal/concurrent/TaskQueue;", "name", "socket", "Lokio/Socket;", "pongQueue", "Ljava/util/ArrayDeque;", "Lokio/ByteString;", "messageAndCloseQueue", "", "queueSize", "enqueuedClose", "", "receivedCloseCode", "", "receivedCloseReason", "failed", "sentPingCount", "receivedPingCount", "receivedPongCount", "awaitingPong", "request", "cancel", "", "connect", "client", "Lokhttp3/OkHttpClient;", "isValid", "checkUpgradeSuccess", "response", "Lokhttp3/Response;", "checkUpgradeSuccess$okhttp", "initReaderAndWriter", "Lokhttp3/internal/connection/BufferedSocket;", "loopReader", "processNextFrame", "finishReader", "tearDown", "onReadMessage", "text", "bytes", "onReadPing", "payload", "onReadPong", "onReadClose", "code", "reason", "send", "data", "formatOpcode", "pong", "close", "cancelAfterCloseMillis", "runWriter", "writeOneFrame", "writeOneFrame$okhttp", "writePingFrame", "writePingFrame$okhttp", "failWebSocket", "e", "Ljava/lang/Exception;", "Lkotlin/Exception;", "isWriter", "Message", "Close", "WriterTask", "Companion", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCallback, Lockable {
     public static final long CANCEL_AFTER_CLOSE_MILLIS = 60000;
     public static final long DEFAULT_MINIMUM_DEFLATE_SIZE = 1024;
@@ -117,17 +115,17 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         this.call = call;
     }
 
-    @Override // okhttp3.WebSocket
+    @Override
     public Request request() {
         return this.originalRequest;
     }
 
-    @Override // okhttp3.WebSocket
+    @Override
     public synchronized long queueSize() {
         return this.queueSize;
     }
 
-    @Override // okhttp3.WebSocket
+    @Override
     public void cancel() {
         Call call = this.call;
         Intrinsics.checkNotNull(call);
@@ -145,8 +143,8 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         RealCall realCall = new RealCall(build, build2, true);
         this.call = realCall;
         Intrinsics.checkNotNull(realCall);
-        realCall.enqueue(new Callback() { // from class: okhttp3.internal.ws.RealWebSocket$connect$1
-            @Override // okhttp3.Callback
+        realCall.enqueue(new Callback() {
+            @Override
             public void onResponse(Call call, Response response) {
                 Source source;
                 Sink sink;
@@ -184,7 +182,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
                 }
             }
 
-            @Override // okhttp3.Callback
+            @Override
             public void onFailure(Call call, IOException e) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(e, "e");
@@ -193,7 +191,6 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isValid(WebSocketExtensions webSocketExtensions) {
         if (!webSocketExtensions.unknownValues && webSocketExtensions.clientMaxWindowBits == null) {
             if (webSocketExtensions.serverMaxWindowBits != null) {
@@ -242,8 +239,8 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
             this.writerTask = new WriterTask();
             if (this.pingIntervalMillis != 0) {
                 final long nanos = TimeUnit.MILLISECONDS.toNanos(this.pingIntervalMillis);
-                this.taskQueue.schedule(name + " ping", nanos, new Function0() { // from class: okhttp3.internal.ws.RealWebSocket$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                this.taskQueue.schedule(name + " ping", nanos, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Long.valueOf(RealWebSocket.initReaderAndWriter$lambda$0$0(RealWebSocket.this, nanos));
                     }
@@ -257,10 +254,6 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         this.reader = new WebSocketReader(z, socket.getSource(), this, webSocketExtensions.perMessageDeflate, webSocketExtensions.noContextTakeover(!z));
     }
 
-    /*  JADX ERROR: NullPointerException in pass: MarkMethodsForInline
-        java.lang.NullPointerException
-        */
-    /* JADX INFO: Access modifiers changed from: private */
     public static final long initReaderAndWriter$lambda$0$0(okhttp3.internal.ws.RealWebSocket r0, long r1) {
         /*
             r0.writePingFrame$okhttp()
@@ -325,8 +318,8 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
                 final WebSocketWriter webSocketWriter = this.writer;
                 if (webSocketWriter != null) {
                     this.writer = null;
-                    TaskQueue.execute$default(this.taskQueue, this.name + " writer close", 0L, false, new Function0() { // from class: okhttp3.internal.ws.RealWebSocket$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function0
+                    TaskQueue.execute$default(this.taskQueue, this.name + " writer close", 0L, false, new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit finishReader$lambda$0$0;
                             finishReader$lambda$0$0 = RealWebSocket.finishReader$lambda$0$0(WebSocketWriter.this);
@@ -348,7 +341,6 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit finishReader$lambda$0$0(WebSocketWriter webSocketWriter) {
         _UtilCommonKt.closeQuietly(webSocketWriter);
         return Unit.INSTANCE;
@@ -371,19 +363,19 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         return this.receivedPongCount;
     }
 
-    @Override // okhttp3.internal.ws.WebSocketReader.FrameCallback
+    @Override
     public void onReadMessage(String text) throws IOException {
         Intrinsics.checkNotNullParameter(text, "text");
         this.listener.onMessage(this, text);
     }
 
-    @Override // okhttp3.internal.ws.WebSocketReader.FrameCallback
+    @Override
     public void onReadMessage(ByteString bytes) throws IOException {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         this.listener.onMessage(this, bytes);
     }
 
-    @Override // okhttp3.internal.ws.WebSocketReader.FrameCallback
+    @Override
     public synchronized void onReadPing(ByteString payload) {
         Intrinsics.checkNotNullParameter(payload, "payload");
         if (!this.failed && (!this.enqueuedClose || !this.messageAndCloseQueue.isEmpty())) {
@@ -393,14 +385,14 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    @Override // okhttp3.internal.ws.WebSocketReader.FrameCallback
+    @Override
     public synchronized void onReadPong(ByteString payload) {
         Intrinsics.checkNotNullParameter(payload, "payload");
         this.receivedPongCount++;
         this.awaitingPong = false;
     }
 
-    @Override // okhttp3.internal.ws.WebSocketReader.FrameCallback
+    @Override
     public void onReadClose(int i, String reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         if (i == -1) {
@@ -417,13 +409,13 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         this.listener.onClosing(this, i, reason);
     }
 
-    @Override // okhttp3.WebSocket
+    @Override
     public boolean send(String text) {
         Intrinsics.checkNotNullParameter(text, "text");
         return send(ByteString.Companion.encodeUtf8(text), 1);
     }
 
-    @Override // okhttp3.WebSocket
+    @Override
     public boolean send(ByteString bytes) {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         return send(bytes, 2);
@@ -453,7 +445,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         return false;
     }
 
-    @Override // okhttp3.WebSocket
+    @Override
     public boolean close(int i, String str) {
         return close(i, str, this.webSocketCloseTimeout);
     }
@@ -516,8 +508,8 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
                         }
                         this.taskQueue.shutdown();
                     } else {
-                        TaskQueue.execute$default(this.taskQueue, this.name + " cancel", TimeUnit.MILLISECONDS.toNanos(((Close) poll2).getCancelAfterCloseMillis()), false, new Function0() { // from class: okhttp3.internal.ws.RealWebSocket$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function0
+                        TaskQueue.execute$default(this.taskQueue, this.name + " cancel", TimeUnit.MILLISECONDS.toNanos(((Close) poll2).getCancelAfterCloseMillis()), false, new Function0() {
+                            @Override
                             public final Object invoke() {
                                 Unit writeOneFrame$lambda$0$0;
                                 writeOneFrame$lambda$0$0 = RealWebSocket.writeOneFrame$lambda$0$0(RealWebSocket.this);
@@ -574,7 +566,6 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit writeOneFrame$lambda$0$0(RealWebSocket realWebSocket) {
         realWebSocket.cancel();
         return Unit.INSTANCE;
@@ -605,7 +596,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    public static /* synthetic */ void failWebSocket$default(RealWebSocket realWebSocket, Exception exc, Response response, boolean z, int i, Object obj) {
+    public static void failWebSocket$default(RealWebSocket realWebSocket, Exception exc, Response response, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             response = null;
         }
@@ -615,7 +606,6 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         realWebSocket.failWebSocket(exc, response, z);
     }
 
-    /* JADX WARN: Type inference failed for: r0v4, types: [T, okhttp3.internal.ws.WebSocketWriter] */
     public final void failWebSocket(Exception e, Response response, boolean z) {
         WebSocketWriter webSocketWriter;
         WebSocketWriter webSocketWriter2;
@@ -630,8 +620,8 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
             objectRef.element = this.writer;
             this.writer = null;
             if (!z && objectRef.element != 0) {
-                TaskQueue.execute$default(this.taskQueue, this.name + " writer close", 0L, false, new Function0() { // from class: okhttp3.internal.ws.RealWebSocket$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                TaskQueue.execute$default(this.taskQueue, this.name + " writer close", 0L, false, new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit failWebSocket$lambda$0$0;
                         failWebSocket$lambda$0$0 = RealWebSocket.failWebSocket$lambda$0$0(Ref.ObjectRef.this);
@@ -662,15 +652,12 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit failWebSocket$lambda$0$0(Ref.ObjectRef objectRef) {
         _UtilCommonKt.closeQuietly((Closeable) objectRef.element);
         return Unit.INSTANCE;
     }
 
-    /* compiled from: RealWebSocket.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\f"}, d2 = {"Lokhttp3/internal/ws/RealWebSocket$Message;", "", "formatOpcode", "", "data", "Lokio/ByteString;", "<init>", "(ILokio/ByteString;)V", "getFormatOpcode", "()I", "getData", "()Lokio/ByteString;", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Message {
         private final ByteString data;
         private final int formatOpcode;
@@ -690,9 +677,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    /* compiled from: RealWebSocket.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\t\b\u0000\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, d2 = {"Lokhttp3/internal/ws/RealWebSocket$Close;", "", "code", "", "reason", "Lokio/ByteString;", "cancelAfterCloseMillis", "", "<init>", "(ILokio/ByteString;J)V", "getCode", "()I", "getReason", "()Lokio/ByteString;", "getCancelAfterCloseMillis", "()J", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Close {
         private final long cancelAfterCloseMillis;
         private final int code;
@@ -717,15 +702,13 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    /* compiled from: RealWebSocket.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0004\u001a\u00020\u0005H\u0016¨\u0006\u0006"}, d2 = {"Lokhttp3/internal/ws/RealWebSocket$WriterTask;", "Lokhttp3/internal/concurrent/Task;", "<init>", "(Lokhttp3/internal/ws/RealWebSocket;)V", "runOnce", "", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private final class WriterTask extends Task {
         public WriterTask() {
             super(RealWebSocket.this.name + " writer", false, 2, null);
         }
 
-        @Override // okhttp3.internal.concurrent.Task
+        @Override
         public long runOnce() {
             try {
                 return RealWebSocket.this.writeOneFrame$okhttp() ? 0L : -1L;
@@ -736,11 +719,9 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
         }
     }
 
-    /* compiled from: RealWebSocket.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lokhttp3/internal/ws/RealWebSocket$Companion;", "", "<init>", "()V", "ONLY_HTTP1", "", "Lokhttp3/Protocol;", "MAX_QUEUE_SIZE", "", "CANCEL_AFTER_CLOSE_MILLIS", "DEFAULT_MINIMUM_DEFLATE_SIZE", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

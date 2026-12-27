@@ -4,27 +4,23 @@ import android.util.Log;
 import androidx.core.util.Pools;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class FactoryPools {
     private static final int DEFAULT_POOL_SIZE = 20;
-    private static final Resetter<Object> EMPTY_RESETTER = new Resetter<Object>() { // from class: com.bumptech.glide.util.pool.FactoryPools.1
-        @Override // com.bumptech.glide.util.pool.FactoryPools.Resetter
+    private static final Resetter<Object> EMPTY_RESETTER = new Resetter<Object>() {
+        @Override
         public void reset(Object obj) {
         }
     };
     private static final String TAG = "FactoryPools";
 
-    /* loaded from: classes4.dex */
     public interface Factory<T> {
         T create();
     }
 
-    /* loaded from: classes4.dex */
     public interface Poolable {
         StateVerifier getVerifier();
     }
 
-    /* loaded from: classes4.dex */
     public interface Resetter<T> {
         void reset(T t);
     }
@@ -49,14 +45,14 @@ public final class FactoryPools {
     }
 
     public static <T> Pools.Pool<List<T>> threadSafeList(int i) {
-        return build(new Pools.SynchronizedPool(i), new Factory<List<T>>() { // from class: com.bumptech.glide.util.pool.FactoryPools.2
-            @Override // com.bumptech.glide.util.pool.FactoryPools.Factory
+        return build(new Pools.SynchronizedPool(i), new Factory<List<T>>() {
+            @Override
             public List<T> create() {
                 return new ArrayList();
             }
-        }, new Resetter<List<T>>() { // from class: com.bumptech.glide.util.pool.FactoryPools.3
-            @Override // com.bumptech.glide.util.pool.FactoryPools.Resetter
-            public /* bridge */ /* synthetic */ void reset(Object obj) {
+        }, new Resetter<List<T>>() {
+            @Override
+            public void reset(Object obj) {
                 reset((List) ((List) obj));
             }
 
@@ -78,9 +74,7 @@ public final class FactoryPools {
         return (Resetter<T>) EMPTY_RESETTER;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FactoryPool<T> implements Pools.Pool<T> {
+    private static final class FactoryPool<T> implements Pools.Pool<T> {
         private final Factory<T> factory;
         private final Pools.Pool<T> pool;
         private final Resetter<T> resetter;
@@ -91,7 +85,7 @@ public final class FactoryPools {
             this.resetter = resetter;
         }
 
-        @Override // androidx.core.util.Pools.Pool
+        @Override
         public T acquire() {
             T acquire = this.pool.acquire();
             if (acquire == null) {
@@ -106,7 +100,7 @@ public final class FactoryPools {
             return acquire;
         }
 
-        @Override // androidx.core.util.Pools.Pool
+        @Override
         public boolean release(T t) {
             if (t instanceof Poolable) {
                 ((Poolable) t).getVerifier().setRecycled(true);

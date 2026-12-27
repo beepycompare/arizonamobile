@@ -4,24 +4,19 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Select.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.selects.SelectImplementation", f = "Select.kt", i = {}, l = {450, 453}, m = "doSelectSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes5.dex */
-public final class SelectImplementation$doSelectSuspend$1 extends ContinuationImpl {
+final class SelectImplementation$doSelectSuspend$1 extends ContinuationImpl {
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ SelectImplementation<R> this$0;
+    Object result;
+    final SelectImplementation<R> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SelectImplementation$doSelectSuspend$1(SelectImplementation<R> selectImplementation, Continuation<? super SelectImplementation$doSelectSuspend$1> continuation) {
+    SelectImplementation$doSelectSuspend$1(SelectImplementation<R> selectImplementation, Continuation<? super SelectImplementation$doSelectSuspend$1> continuation) {
         super(continuation);
         this.this$0 = selectImplementation;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object doSelectSuspend;
         this.result = obj;

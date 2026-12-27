@@ -12,7 +12,6 @@ import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.util.Preconditions;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ResourceDrawableDecoder implements ResourceDecoder<Uri, Drawable> {
     private static final String ANDROID_PACKAGE_NAME = "android";
     private static final int ID_PATH_SEGMENTS = 1;
@@ -28,13 +27,13 @@ public class ResourceDrawableDecoder implements ResourceDecoder<Uri, Drawable> {
         this.context = context.getApplicationContext();
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(Uri uri, Options options) {
         String scheme = uri.getScheme();
         return scheme != null && scheme.equals("android.resource");
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<Drawable> decode(Uri uri, int i, int i2, Options options) {
         Drawable drawable;
         String authority = uri.getAuthority();

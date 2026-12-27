@@ -12,11 +12,8 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SelectionLayout.kt */
 @Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\t\n\u0000\b\u0002\u0018\u00002\u00020\u0001B?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\b\u0010\f\u001a\u0004\u0018\u00010\r¢\u0006\u0004\b\u000e\u0010\u000fJ\u001c\u0010+\u001a\u00020,2\u0012\u0010-\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020,0.H\u0016J\u0012\u0010/\u001a\u00020\u000b2\b\u00100\u001a\u0004\u0018\u00010\u0001H\u0016J\u0010\u00101\u001a\u00020\u000b2\u0006\u00100\u001a\u00020\u0000H\u0002J\u0016\u00102\u001a\b\u0012\u0004\u0012\u00020\r032\u0006\u00104\u001a\u00020\rH\u0016J2\u00105\u001a\u00020,*\b\u0012\u0004\u0012\u00020\r062\u0006\u00104\u001a\u00020\r2\u0006\u00107\u001a\u00020\u00062\u0006\u00108\u001a\u00020\b2\u0006\u00109\u001a\u00020\bH\u0002J\b\u0010:\u001a\u00020;H\u0016J\u0018\u0010<\u001a\u00020\b2\u0006\u0010=\u001a\u00020\b2\u0006\u0010>\u001a\u00020\u000bH\u0002J\u0018\u0010?\u001a\u00020\b2\u0006\u0010=\u001a\u00020\b2\u0006\u0010@\u001a\u00020\u000bH\u0002J\u0010\u0010A\u001a\u00020\b2\u0006\u0010B\u001a\u00020CH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\t\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0015R\u0014\u0010\n\u001a\u00020\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u0017R\u0016\u0010\f\u001a\u0004\u0018\u00010\rX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0014\u0010\u001a\u001a\u00020\b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u0015R\u0014\u0010\u001c\u001a\u00020\u001d8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001fR\u0014\u0010 \u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\"R\u0014\u0010#\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b$\u0010\"R\u0014\u0010%\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b&\u0010\"R\u0014\u0010'\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b(\u0010\"R\u0014\u0010)\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b*\u0010\"¨\u0006D"}, d2 = {"Landroidx/compose/foundation/text/selection/MultiSelectionLayout;", "Landroidx/compose/foundation/text/selection/SelectionLayout;", "selectableIdToInfoListIndex", "Landroidx/collection/LongIntMap;", "infoList", "", "Landroidx/compose/foundation/text/selection/SelectableInfo;", "startSlot", "", "endSlot", "isStartHandle", "", "previousSelection", "Landroidx/compose/foundation/text/selection/Selection;", "<init>", "(Landroidx/collection/LongIntMap;Ljava/util/List;IIZLandroidx/compose/foundation/text/selection/Selection;)V", "getSelectableIdToInfoListIndex", "()Landroidx/collection/LongIntMap;", "getInfoList", "()Ljava/util/List;", "getStartSlot", "()I", "getEndSlot", "()Z", "getPreviousSelection", "()Landroidx/compose/foundation/text/selection/Selection;", "size", "getSize", "crossStatus", "Landroidx/compose/foundation/text/selection/CrossStatus;", "getCrossStatus", "()Landroidx/compose/foundation/text/selection/CrossStatus;", "startInfo", "getStartInfo", "()Landroidx/compose/foundation/text/selection/SelectableInfo;", "endInfo", "getEndInfo", "currentInfo", "getCurrentInfo", "firstInfo", "getFirstInfo", "lastInfo", "getLastInfo", "forEachMiddleInfo", "", "block", "Lkotlin/Function1;", "shouldRecomputeSelection", "other", "shouldAnyInfoRecomputeSelection", "createSubSelections", "Landroidx/collection/LongObjectMap;", "selection", "createAndPutSubSelection", "Landroidx/collection/MutableLongObjectMap;", "info", "minOffset", "maxOffset", "toString", "", "startOrEndSlotToIndex", "slot", "isStartSlot", "slotToIndex", "isMinimumSlot", "getInfoListIndexBySelectableId", TtmlNode.ATTR_ID, "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class MultiSelectionLayout implements SelectionLayout {
+final class MultiSelectionLayout implements SelectionLayout {
     private final int endSlot;
     private final List<SelectableInfo> infoList;
     private final boolean isStartHandle;
@@ -24,11 +21,9 @@ public final class MultiSelectionLayout implements SelectionLayout {
     private final LongIntMap selectableIdToInfoListIndex;
     private final int startSlot;
 
-    /* compiled from: SelectionLayout.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[CrossStatus.values().length];
@@ -69,62 +64,62 @@ public final class MultiSelectionLayout implements SelectionLayout {
         return this.infoList;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public int getStartSlot() {
         return this.startSlot;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public int getEndSlot() {
         return this.endSlot;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public boolean isStartHandle() {
         return this.isStartHandle;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public Selection getPreviousSelection() {
         return this.previousSelection;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public int getSize() {
         return this.infoList.size();
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public CrossStatus getCrossStatus() {
         return getStartSlot() < getEndSlot() ? CrossStatus.NOT_CROSSED : getStartSlot() > getEndSlot() ? CrossStatus.CROSSED : this.infoList.get(getStartSlot() / 2).getRawCrossStatus();
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public SelectableInfo getStartInfo() {
         return this.infoList.get(startOrEndSlotToIndex(getStartSlot(), true));
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public SelectableInfo getEndInfo() {
         return this.infoList.get(startOrEndSlotToIndex(getEndSlot(), false));
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public SelectableInfo getCurrentInfo() {
         return isStartHandle() ? getStartInfo() : getEndInfo();
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public SelectableInfo getFirstInfo() {
         return getCrossStatus() == CrossStatus.CROSSED ? getEndInfo() : getStartInfo();
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public SelectableInfo getLastInfo() {
         return getCrossStatus() == CrossStatus.CROSSED ? getStartInfo() : getEndInfo();
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public void forEachMiddleInfo(Function1<? super SelectableInfo, Unit> function1) {
         int infoListIndexBySelectableId = getInfoListIndexBySelectableId(getFirstInfo().getSelectableId());
         int infoListIndexBySelectableId2 = getInfoListIndexBySelectableId(getLastInfo().getSelectableId());
@@ -138,7 +133,7 @@ public final class MultiSelectionLayout implements SelectionLayout {
         }
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public boolean shouldRecomputeSelection(SelectionLayout selectionLayout) {
         if (getPreviousSelection() == null || selectionLayout == null || !(selectionLayout instanceof MultiSelectionLayout)) {
             return true;
@@ -160,7 +155,7 @@ public final class MultiSelectionLayout implements SelectionLayout {
         return false;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionLayout
+    @Override
     public LongObjectMap<Selection> createSubSelections(final Selection selection) {
         if (selection.getStart().getSelectableId() == selection.getEnd().getSelectableId()) {
             if (!((selection.getHandlesCrossed() && selection.getStart().getOffset() >= selection.getEnd().getOffset()) || (!selection.getHandlesCrossed() && selection.getStart().getOffset() <= selection.getEnd().getOffset()))) {
@@ -170,8 +165,8 @@ public final class MultiSelectionLayout implements SelectionLayout {
         }
         final MutableLongObjectMap<Selection> mutableLongObjectMapOf = LongObjectMapKt.mutableLongObjectMapOf();
         createAndPutSubSelection(mutableLongObjectMapOf, selection, getFirstInfo(), (selection.getHandlesCrossed() ? selection.getEnd() : selection.getStart()).getOffset(), getFirstInfo().getTextLength());
-        forEachMiddleInfo(new Function1() { // from class: androidx.compose.foundation.text.selection.MultiSelectionLayout$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        forEachMiddleInfo(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit createSubSelections$lambda$1$1;
                 createSubSelections$lambda$1$1 = MultiSelectionLayout.createSubSelections$lambda$1$1(MultiSelectionLayout.this, mutableLongObjectMapOf, selection, (SelectableInfo) obj);
@@ -182,7 +177,6 @@ public final class MultiSelectionLayout implements SelectionLayout {
         return mutableLongObjectMapOf;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit createSubSelections$lambda$1$1(MultiSelectionLayout multiSelectionLayout, MutableLongObjectMap mutableLongObjectMap, Selection selection, SelectableInfo selectableInfo) {
         multiSelectionLayout.createAndPutSubSelection(mutableLongObjectMap, selection, selectableInfo, 0, selectableInfo.getTextLength());
         return Unit.INSTANCE;

@@ -6,23 +6,20 @@ import io.appmetrica.analytics.billinginterface.internal.library.UtilsProvider;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
 import java.util.List;
 import kotlin.jvm.functions.Function0;
-/* loaded from: classes5.dex */
 public final class e extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ f f298a;
-    public final /* synthetic */ BillingResult b;
-    public final /* synthetic */ List c;
+    public final f f297a;
+    public final BillingResult b;
+    public final List c;
 
     public e(f fVar, BillingResult billingResult, List list) {
-        this.f298a = fVar;
+        this.f297a = fVar;
         this.b = billingResult;
         this.c = list;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
-        f fVar = this.f298a;
+        f fVar = this.f297a;
         BillingResult billingResult = this.b;
         List list = this.c;
         fVar.getClass();
@@ -34,7 +31,7 @@ public final class e extends SafeRunnable {
             k kVar = new k(utilsProvider, function0, list2, list, dVar, fVar.g);
             dVar.b.add(kVar);
             if (fVar.b.isReady()) {
-                fVar.b.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(fVar.f299a).build(), kVar);
+                fVar.b.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(fVar.f298a).build(), kVar);
             } else {
                 fVar.f.a(kVar);
                 fVar.g.onUpdateFinished();
@@ -42,7 +39,7 @@ public final class e extends SafeRunnable {
         } else {
             fVar.g.onUpdateFinished();
         }
-        f fVar2 = this.f298a;
+        f fVar2 = this.f297a;
         fVar2.f.a(fVar2);
     }
 }

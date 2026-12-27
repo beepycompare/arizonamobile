@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Paint;
 import com.androidplot.ui.SeriesRenderer;
 import com.androidplot.util.PixelUtils;
-/* loaded from: classes3.dex */
 public class BubbleFormatter extends XYSeriesFormatter<XYRegionFormatter> {
     private static final int DEFAULT_FILL_COLOR = -256;
     private static final int DEFAULT_STROKE_COLOR = -16777216;
@@ -23,8 +22,8 @@ public class BubbleFormatter extends XYSeriesFormatter<XYRegionFormatter> {
         this.fillPaint = paint2;
         paint2.setAntiAlias(true);
         this.fillPaint.setColor(-256);
-        setPointLabeler(new PointLabeler<BubbleSeries>() { // from class: com.androidplot.xy.BubbleFormatter.1
-            @Override // com.androidplot.xy.PointLabeler
+        setPointLabeler(new PointLabeler<BubbleSeries>() {
+            @Override
             public String getLabel(BubbleSeries bubbleSeries, int i) {
                 return String.valueOf(bubbleSeries.getZ(i));
             }
@@ -47,8 +46,8 @@ public class BubbleFormatter extends XYSeriesFormatter<XYRegionFormatter> {
         this.fillPaint = paint2;
         paint2.setAntiAlias(true);
         this.fillPaint.setColor(-256);
-        setPointLabeler(new PointLabeler<BubbleSeries>() { // from class: com.androidplot.xy.BubbleFormatter.1
-            @Override // com.androidplot.xy.PointLabeler
+        setPointLabeler(new PointLabeler<BubbleSeries>() {
+            @Override
             public String getLabel(BubbleSeries bubbleSeries, int i3) {
                 return String.valueOf(bubbleSeries.getZ(i3));
             }
@@ -57,12 +56,12 @@ public class BubbleFormatter extends XYSeriesFormatter<XYRegionFormatter> {
         this.strokePaint.setColor(i2);
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public Class<? extends SeriesRenderer> getRendererClass() {
         return BubbleRenderer.class;
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public BubbleRenderer doGetRendererInstance(XYPlot xYPlot) {
         return new BubbleRenderer(xYPlot);
     }

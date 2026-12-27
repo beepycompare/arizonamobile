@@ -8,7 +8,6 @@ import io.reactivex.functions.Consumer;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class DisposableLambdaObserver<T> implements Observer<T>, Disposable {
     final Observer<? super T> downstream;
     final Action onDispose;
@@ -21,7 +20,7 @@ public final class DisposableLambdaObserver<T> implements Observer<T>, Disposabl
         this.onDispose = action;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         try {
             this.onSubscribe.accept(disposable);
@@ -37,12 +36,12 @@ public final class DisposableLambdaObserver<T> implements Observer<T>, Disposabl
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         this.downstream.onNext(t);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         if (this.upstream != DisposableHelper.DISPOSED) {
             this.upstream = DisposableHelper.DISPOSED;
@@ -52,7 +51,7 @@ public final class DisposableLambdaObserver<T> implements Observer<T>, Disposabl
         RxJavaPlugins.onError(th);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (this.upstream != DisposableHelper.DISPOSED) {
             this.upstream = DisposableHelper.DISPOSED;
@@ -60,7 +59,7 @@ public final class DisposableLambdaObserver<T> implements Observer<T>, Disposabl
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         Disposable disposable = this.upstream;
         if (disposable != DisposableHelper.DISPOSED) {
@@ -75,7 +74,7 @@ public final class DisposableLambdaObserver<T> implements Observer<T>, Disposabl
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.upstream.isDisposed();
     }

@@ -53,9 +53,7 @@ import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentAdMod
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentFilterContainerModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentFilterModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentRealEstateModel;
-/* compiled from: ArizonaRentPage.kt */
 @Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0000\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 >2\u00020\u0001:\u0001>B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0016J\u0016\u0010!\u001a\u00020\"2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013H\u0002J\b\u0010#\u001a\u00020\u001cH\u0002J\b\u0010$\u001a\u00020\u001cH\u0002J\u0010\u0010%\u001a\u00020\u001c2\u0006\u0010&\u001a\u00020\u000fH\u0002J\b\u0010'\u001a\u00020\u001cH\u0002J\b\u0010(\u001a\u00020\u001cH\u0002J\b\u0010)\u001a\u00020\u001cH\u0002J\b\u0010*\u001a\u00020\u001cH\u0002J\b\u0010+\u001a\u00020\u001cH\u0002J\b\u0010,\u001a\u00020\u001cH\u0002J\b\u0010-\u001a\u00020\u001cH\u0002J\b\u0010.\u001a\u00020/H\u0002J\b\u00100\u001a\u00020\u001cH\u0002J\b\u00101\u001a\u00020\u001cH\u0002J\b\u00102\u001a\u00020\u001cH\u0002J\b\u00103\u001a\u00020\u001cH\u0002J\u0012\u00104\u001a\u00020\u001c2\b\u00105\u001a\u0004\u0018\u00010\u0018H\u0002J \u00106\u001a\u00020\u001c2\u0006\u00107\u001a\u00020\u000f2\u000e\u00108\u001a\n\u0012\u0004\u0012\u00020\u0014\u0018\u00010\u0013H\u0002J\u0018\u00109\u001a\u00020\u001c2\u0006\u0010:\u001a\u00020;2\u0006\u00105\u001a\u00020\u0014H\u0002J\b\u0010<\u001a\u00020\u001cH\u0016J\b\u0010=\u001a\u00020\u001cH\u0016R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n\u0012\u0004\u0012\u00020\u0014\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0015\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00180\u00170\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006?"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent/ArizonaRentPage;", "Lru/mrlargha/feature/mobile/presentation/MobilePage;", "<init>", "()V", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "binding", "Lru/mrlargha/feature/mobile/databinding/MpArizonaRentPageBinding;", "adAdapter", "Lru/mrlargha/feature/mobile/presentation/page/rent/adapters/ArizonaRentAdAdapter;", "currentToolbar", "Lru/mrlargha/feature/mobile/presentation/page/rent/ArizonaRentToolbarType;", "isOpenFilter", "", "retrofitClient", "Lru/mrlargha/feature/mobile/data/remote/MobileRetrofitClient;", "adList", "", "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentAdModel;", "adState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/commonui/elements/donate/presentation/UiState;", "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentFilterContainerModel;", "isHasHoses", "isUpdate", "sendEvent", "", "subId", "Lru/mrlargha/feature/mobile/presentation/MobilePhoneGetSubIds;", "data", "", "setAdList", "", "notAd", "notMyAd", "filterNotFound", "isNotFound", "setupListeners", "setDefaultScreen", "initialize", "selectToolbarAll", "selectToolbarMy", "closeFilter", "openFilter", "setUpCollectors", "Lkotlinx/coroutines/Job;", "getAds", "checkUpdate", "hasUpdate", "update", "setFilterData", CommonUrlParts.MODEL, "setList", "isHasFilter", "filterAdList", "onAdClick", "event", "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentAdClickEvent;", "hidePage", "renderPage", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ArizonaRentPage extends MobilePage {
     public static final Companion Companion = new Companion(null);
     public static final long FIVE_SECONDS = 5000;
@@ -70,12 +68,10 @@ public final class ArizonaRentPage extends MobilePage {
     private final MobileRetrofitClient retrofitClient;
     private final View view;
 
-    /* compiled from: ArizonaRentPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[MobilePhoneGetSubIds.values().length];
@@ -125,12 +121,12 @@ public final class ArizonaRentPage extends MobilePage {
         getAds();
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public View getView() {
         return this.view;
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public void sendEvent(MobilePhoneGetSubIds subId, String data) {
         Intrinsics.checkNotNullParameter(subId, "subId");
         Intrinsics.checkNotNullParameter(data, "data");
@@ -152,7 +148,6 @@ public final class ArizonaRentPage extends MobilePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object setAdList(List<ArizonaRentAdModel> list) {
         Job launch$default;
         MpArizonaRentPageBinding mpArizonaRentPageBinding = this.binding;
@@ -174,7 +169,6 @@ public final class ArizonaRentPage extends MobilePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void notAd() {
         MpArizonaRentPageBinding mpArizonaRentPageBinding = this.binding;
         LinearLayout adContainer = mpArizonaRentPageBinding.adContainer;
@@ -249,8 +243,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         CustomCardView toolbarAll = mpArizonaRentPageBinding.toolbarAll;
         Intrinsics.checkNotNullExpressionValue(toolbarAll, "toolbarAll");
-        EasyAnimation.animateClick$default(easyAnimation, toolbarAll, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, toolbarAll, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$0(ArizonaRentPage.this);
@@ -260,8 +254,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation2 = EasyAnimation.INSTANCE;
         CustomCardView toolbarMy = mpArizonaRentPageBinding.toolbarMy;
         Intrinsics.checkNotNullExpressionValue(toolbarMy, "toolbarMy");
-        EasyAnimation.animateClick$default(easyAnimation2, toolbarMy, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation2, toolbarMy, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$1(ArizonaRentPage.this);
@@ -271,8 +265,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation3 = EasyAnimation.INSTANCE;
         CustomCardView btnFilter = mpArizonaRentPageBinding.btnFilter;
         Intrinsics.checkNotNullExpressionValue(btnFilter, "btnFilter");
-        EasyAnimation.animateClick$default(easyAnimation3, btnFilter, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation3, btnFilter, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$2(ArizonaRentPage.this);
@@ -282,8 +276,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation4 = EasyAnimation.INSTANCE;
         ImageView btnBack = mpArizonaRentPageBinding.topBar.btnBack;
         Intrinsics.checkNotNullExpressionValue(btnBack, "btnBack");
-        EasyAnimation.animateClick$default(easyAnimation4, btnBack, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation4, btnBack, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$3(ArizonaRentPage.this);
@@ -293,8 +287,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation5 = EasyAnimation.INSTANCE;
         ImageView btnAdd = mpArizonaRentPageBinding.topBar.btnAdd;
         Intrinsics.checkNotNullExpressionValue(btnAdd, "btnAdd");
-        EasyAnimation.animateClick$default(easyAnimation5, btnAdd, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation5, btnAdd, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$4(ArizonaRentPage.this);
@@ -304,8 +298,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation6 = EasyAnimation.INSTANCE;
         CustomCardView btnCreateAd = mpArizonaRentPageBinding.btnCreateAd;
         Intrinsics.checkNotNullExpressionValue(btnCreateAd, "btnCreateAd");
-        EasyAnimation.animateClick$default(easyAnimation6, btnCreateAd, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation6, btnCreateAd, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$5(ArizonaRentPage.this);
@@ -315,8 +309,8 @@ public final class ArizonaRentPage extends MobilePage {
         EasyAnimation easyAnimation7 = EasyAnimation.INSTANCE;
         CustomCardView btnUpdate = mpArizonaRentPageBinding.btnUpdate;
         Intrinsics.checkNotNullExpressionValue(btnUpdate, "btnUpdate");
-        EasyAnimation.animateClick$default(easyAnimation7, btnUpdate, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation7, btnUpdate, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentPage.setupListeners$lambda$0$6(ArizonaRentPage.this);
@@ -325,7 +319,6 @@ public final class ArizonaRentPage extends MobilePage {
         }, 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$0(ArizonaRentPage arizonaRentPage) {
         if (arizonaRentPage.currentToolbar == ArizonaRentToolbarType.MY) {
             arizonaRentPage.selectToolbarAll();
@@ -333,7 +326,6 @@ public final class ArizonaRentPage extends MobilePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$1(ArizonaRentPage arizonaRentPage) {
         if (arizonaRentPage.currentToolbar == ArizonaRentToolbarType.ALL) {
             arizonaRentPage.selectToolbarMy();
@@ -341,7 +333,6 @@ public final class ArizonaRentPage extends MobilePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$2(ArizonaRentPage arizonaRentPage) {
         if (arizonaRentPage.isOpenFilter) {
             arizonaRentPage.closeFilter();
@@ -351,13 +342,11 @@ public final class ArizonaRentPage extends MobilePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$3(ArizonaRentPage arizonaRentPage) {
         arizonaRentPage.closeApp();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$4(ArizonaRentPage arizonaRentPage) {
         if (arizonaRentPage.isHasHoses) {
             arizonaRentPage.navigateTo(MobilePhonePage.ARIZONA_RENT_ADD.getId());
@@ -367,7 +356,6 @@ public final class ArizonaRentPage extends MobilePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$5(ArizonaRentPage arizonaRentPage) {
         if (arizonaRentPage.isHasHoses) {
             arizonaRentPage.navigateTo(MobilePhonePage.ARIZONA_RENT_ADD.getId());
@@ -377,7 +365,6 @@ public final class ArizonaRentPage extends MobilePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$6(ArizonaRentPage arizonaRentPage) {
         arizonaRentPage.update();
         return Unit.INSTANCE;
@@ -470,8 +457,8 @@ public final class ArizonaRentPage extends MobilePage {
             MpArizonaRentFilterBinding filterContainer = mpArizonaRentPageBinding.filterContainer;
             Intrinsics.checkNotNullExpressionValue(filterContainer, "filterContainer");
             ArizonaRentFilterContainerModel arizonaRentFilterContainerModel = (ArizonaRentFilterContainerModel) ((UiState.Successful) value).getData();
-            arizonaRentFilterPage.setVisibleFilter(true, filterContainer, arizonaRentFilterContainerModel != null ? arizonaRentFilterContainerModel.getFilter() : null, new Function2() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            arizonaRentFilterPage.setVisibleFilter(true, filterContainer, arizonaRentFilterContainerModel != null ? arizonaRentFilterContainerModel.getFilter() : null, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit openFilter$lambda$0$0;
                     openFilter$lambda$0$0 = ArizonaRentPage.openFilter$lambda$0$0(ArizonaRentPage.this, value, ((Boolean) obj).booleanValue(), (ArizonaRentFilterModel) obj2);
@@ -481,7 +468,6 @@ public final class ArizonaRentPage extends MobilePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit openFilter$lambda$0$0(ArizonaRentPage arizonaRentPage, UiState uiState, boolean z, ArizonaRentFilterModel arizonaRentFilterModel) {
         if (z) {
             BuildersKt__Builders_commonKt.launch$default(arizonaRentPage.retrofitClient.getRetrofit().getScope(), Dispatchers.getMain(), null, new ArizonaRentPage$openFilter$1$1$1(uiState, arizonaRentFilterModel, arizonaRentPage, null), 2, null);
@@ -496,17 +482,14 @@ public final class ArizonaRentPage extends MobilePage {
         return launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void getAds() {
         BuildersKt__Builders_commonKt.launch$default(this.retrofitClient.getRetrofit().getScope(), Dispatchers.getMain(), null, new ArizonaRentPage$getAds$1(this, null), 2, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkUpdate() {
         BuildersKt__Builders_commonKt.launch$default(this.retrofitClient.getRetrofit().getScope(), Dispatchers.getMain(), null, new ArizonaRentPage$checkUpdate$1(this, null), 2, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void hasUpdate() {
         MpArizonaRentPageBinding mpArizonaRentPageBinding = this.binding;
         if (!this.isUpdate) {
@@ -528,7 +511,6 @@ public final class ArizonaRentPage extends MobilePage {
         getAds();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setFilterData(ArizonaRentFilterContainerModel arizonaRentFilterContainerModel) {
         if ((arizonaRentFilterContainerModel != null ? arizonaRentFilterContainerModel.getFilter() : null) != null) {
             CustomCardView btnFilter = this.binding.btnFilter;
@@ -566,15 +548,15 @@ public final class ArizonaRentPage extends MobilePage {
             }
             if (filter.isCostSortUp() != null) {
                 if (filter.isCostSortUp().booleanValue()) {
-                    data = CollectionsKt.sortedWith(data, new Comparator() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$setFilterData$$inlined$sortedBy$1
-                        @Override // java.util.Comparator
+                    data = CollectionsKt.sortedWith(data, new Comparator() {
+                        @Override
                         public final int compare(T t, T t2) {
                             return ComparisonsKt.compareValues(Long.valueOf(((ArizonaRentAdModel) t).getCost()), Long.valueOf(((ArizonaRentAdModel) t2).getCost()));
                         }
                     });
                 } else {
-                    data = CollectionsKt.sortedWith(data, new Comparator() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$setFilterData$$inlined$sortedByDescending$1
-                        @Override // java.util.Comparator
+                    data = CollectionsKt.sortedWith(data, new Comparator() {
+                        @Override
                         public final int compare(T t, T t2) {
                             return ComparisonsKt.compareValues(Long.valueOf(((ArizonaRentAdModel) t2).getCost()), Long.valueOf(((ArizonaRentAdModel) t).getCost()));
                         }
@@ -583,15 +565,15 @@ public final class ArizonaRentPage extends MobilePage {
             }
             if (filter.isRatingSortUp() != null) {
                 if (filter.isRatingSortUp().booleanValue()) {
-                    data = CollectionsKt.sortedWith(data, new Comparator() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$setFilterData$$inlined$sortedBy$2
-                        @Override // java.util.Comparator
+                    data = CollectionsKt.sortedWith(data, new Comparator() {
+                        @Override
                         public final int compare(T t, T t2) {
                             return ComparisonsKt.compareValues(Integer.valueOf(((ArizonaRentAdModel) t).getNumber()), Integer.valueOf(((ArizonaRentAdModel) t2).getNumber()));
                         }
                     });
                 } else {
-                    data = CollectionsKt.sortedWith(data, new Comparator() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$setFilterData$$inlined$sortedByDescending$2
-                        @Override // java.util.Comparator
+                    data = CollectionsKt.sortedWith(data, new Comparator() {
+                        @Override
                         public final int compare(T t, T t2) {
                             return ComparisonsKt.compareValues(Integer.valueOf(((ArizonaRentAdModel) t2).getNumber()), Integer.valueOf(((ArizonaRentAdModel) t).getNumber()));
                         }
@@ -624,7 +606,6 @@ public final class ArizonaRentPage extends MobilePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onAdClick(ArizonaRentAdClickEvent arizonaRentAdClickEvent, ArizonaRentAdModel arizonaRentAdModel) {
         ArizonaRentAdIds arizonaRentAdIds = new ArizonaRentAdIds(arizonaRentAdModel.getId(), arizonaRentAdModel.getListId(), arizonaRentAdModel.getHouseNumber());
         int i = WhenMappings.$EnumSwitchMapping$1[arizonaRentAdClickEvent.ordinal()];
@@ -639,7 +620,7 @@ public final class ArizonaRentPage extends MobilePage {
         }
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public void hidePage() {
         super.hidePage();
         FrameLayout root = this.binding.getRoot();
@@ -647,7 +628,7 @@ public final class ArizonaRentPage extends MobilePage {
         root.setVisibility(8);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage, ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         super.renderPage();
         FrameLayout root = this.binding.getRoot();
@@ -656,11 +637,9 @@ public final class ArizonaRentPage extends MobilePage {
         setDefaultScreen();
     }
 
-    /* compiled from: ArizonaRentPage.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent/ArizonaRentPage$Companion;", "", "<init>", "()V", "FIVE_SECONDS", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

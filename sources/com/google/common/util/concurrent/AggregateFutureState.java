@@ -10,7 +10,6 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.logging.Level;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFuture<OutputT> {
     private static final AtomicHelper ATOMIC_HELPER;
     private static final LazyLogger log = new LazyLogger(AggregateFutureState.class);
@@ -20,7 +19,7 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
 
     abstract void addInitialException(Set<Throwable> seen);
 
-    static /* synthetic */ int access$306(AggregateFutureState aggregateFutureState) {
+    static int access$306(AggregateFutureState aggregateFutureState) {
         int i = aggregateFutureState.remaining - 1;
         aggregateFutureState.remaining = i;
         return i;
@@ -41,13 +40,11 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AggregateFutureState(int remainingFutures) {
+    AggregateFutureState(int remainingFutures) {
         this.remaining = remainingFutures;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set<Throwable> getOrInitSeenExceptions() {
+    final Set<Throwable> getOrInitSeenExceptions() {
         Set<Throwable> set = this.seenExceptions;
         if (set == null) {
             Set<Throwable> newConcurrentHashSet = Sets.newConcurrentHashSet();
@@ -58,17 +55,14 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int decrementRemainingAndGet() {
+    final int decrementRemainingAndGet() {
         return ATOMIC_HELPER.decrementAndGetRemainingCount(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void clearSeenExceptions() {
+    final void clearSeenExceptions() {
         this.seenExceptions = null;
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class AtomicHelper {
         abstract void compareAndSetSeenExceptions(AggregateFutureState<?> state, @CheckForNull Set<Throwable> expect, Set<Throwable> update);
 
@@ -78,7 +72,6 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SafeAtomicHelper extends AtomicHelper {
         final AtomicIntegerFieldUpdater<? super AggregateFutureState<?>> remainingCountUpdater;
         final AtomicReferenceFieldUpdater<? super AggregateFutureState<?>, ? super Set<Throwable>> seenExceptionsUpdater;
@@ -89,24 +82,23 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
             this.remainingCountUpdater = remainingCountUpdater;
         }
 
-        @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper
+        @Override
         void compareAndSetSeenExceptions(AggregateFutureState<?> state, @CheckForNull Set<Throwable> expect, Set<Throwable> update) {
             AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.seenExceptionsUpdater, state, expect, update);
         }
 
-        @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper
+        @Override
         int decrementAndGetRemainingCount(AggregateFutureState<?> state) {
             return this.remainingCountUpdater.decrementAndGet(state);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SynchronizedAtomicHelper extends AtomicHelper {
         private SynchronizedAtomicHelper() {
             super();
         }
 
-        @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper
+        @Override
         void compareAndSetSeenExceptions(AggregateFutureState<?> state, @CheckForNull Set<Throwable> expect, Set<Throwable> update) {
             synchronized (state) {
                 if (((AggregateFutureState) state).seenExceptions == expect) {
@@ -115,7 +107,7 @@ abstract class AggregateFutureState<OutputT> extends AbstractFuture.TrustedFutur
             }
         }
 
-        @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper
+        @Override
         int decrementAndGetRemainingCount(AggregateFutureState<?> state) {
             int access$306;
             synchronized (state) {

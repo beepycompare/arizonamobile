@@ -9,7 +9,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableRepeatUntil<T> extends AbstractFlowableWithUpstream<T, T> {
     final BooleanSupplier until;
 
@@ -18,14 +17,13 @@ public final class FlowableRepeatUntil<T> extends AbstractFlowableWithUpstream<T
         this.until = booleanSupplier;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         SubscriptionArbiter subscriptionArbiter = new SubscriptionArbiter(false);
         subscriber.onSubscribe(subscriptionArbiter);
         new RepeatSubscriber(subscriber, this.until, subscriptionArbiter, this.source).subscribeNext();
     }
 
-    /* loaded from: classes5.dex */
     static final class RepeatSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -7098360935104053232L;
         final Subscriber<? super T> downstream;
@@ -41,23 +39,23 @@ public final class FlowableRepeatUntil<T> extends AbstractFlowableWithUpstream<T
             this.stop = booleanSupplier;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             this.sa.setSubscription(subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.produced++;
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             try {
                 if (this.stop.getAsBoolean()) {

@@ -1,9 +1,9 @@
 package io.appmetrica.analytics.profile;
 
-import io.appmetrica.analytics.impl.C0319ic;
-import io.appmetrica.analytics.impl.C0599t8;
-import io.appmetrica.analytics.impl.C0744yn;
-import io.appmetrica.analytics.impl.C0770zn;
+import io.appmetrica.analytics.impl.C0320ic;
+import io.appmetrica.analytics.impl.C0600t8;
+import io.appmetrica.analytics.impl.C0745yn;
+import io.appmetrica.analytics.impl.C0771zn;
 import io.appmetrica.analytics.impl.D4;
 import io.appmetrica.analytics.impl.Dl;
 import io.appmetrica.analytics.impl.Ho;
@@ -12,15 +12,11 @@ import io.appmetrica.analytics.impl.L6;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.ArrayList;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public class FirstPartyDataPhoneSha256Attribute {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final L6 f1418a = new L6("appmetrica_1pd_phone_sha256", new C0599t8(), new C0319ic(new D4(100)));
+    private final L6 f1417a = new L6("appmetrica_1pd_phone_sha256", new C0600t8(), new C0320ic(new D4(100)));
     private final Dl b;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FirstPartyDataPhoneSha256Attribute(Dl dl) {
+    FirstPartyDataPhoneSha256Attribute(Dl dl) {
         this.b = dl;
     }
 
@@ -29,10 +25,10 @@ public class FirstPartyDataPhoneSha256Attribute {
     }
 
     public UserProfileUpdate<? extends Ho> withPhoneValues(Iterable<String> iterable) {
-        String str = this.f1418a.c;
+        String str = this.f1417a.c;
         ArrayList a2 = this.b.a(iterable);
-        C0770zn c0770zn = new C0770zn(200, "First party data phones attribute", PublicLogger.getAnonymousInstance());
-        L6 l6 = this.f1418a;
-        return new UserProfileUpdate<>(new C0744yn(str, a2, 10, c0770zn, l6.f647a, new J4(l6.b)));
+        C0771zn c0771zn = new C0771zn(200, "First party data phones attribute", PublicLogger.getAnonymousInstance());
+        L6 l6 = this.f1417a;
+        return new UserProfileUpdate<>(new C0745yn(str, a2, 10, c0771zn, l6.f646a, new J4(l6.b)));
     }
 }

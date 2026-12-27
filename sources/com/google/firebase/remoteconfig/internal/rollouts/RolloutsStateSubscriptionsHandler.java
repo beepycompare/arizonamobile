@@ -13,7 +13,6 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
-/* loaded from: classes5.dex */
 public class RolloutsStateSubscriptionsHandler {
     private ConfigCacheClient activatedConfigsCache;
     private Executor executor;
@@ -29,23 +28,21 @@ public class RolloutsStateSubscriptionsHandler {
     public void registerRolloutsStateSubscriber(final RolloutsStateSubscriber rolloutsStateSubscriber) {
         this.subscribers.add(rolloutsStateSubscriber);
         final Task<ConfigContainer> task = this.activatedConfigsCache.get();
-        task.addOnSuccessListener(this.executor, new OnSuccessListener() { // from class: com.google.firebase.remoteconfig.internal.rollouts.RolloutsStateSubscriptionsHandler$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.OnSuccessListener
+        task.addOnSuccessListener(this.executor, new OnSuccessListener() {
+            @Override
             public final void onSuccess(Object obj) {
-                RolloutsStateSubscriptionsHandler.this.m9818x4e3578e1(task, rolloutsStateSubscriber, (ConfigContainer) obj);
+                RolloutsStateSubscriptionsHandler.this.m9819x4e3578e1(task, rolloutsStateSubscriber, (ConfigContainer) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$registerRolloutsStateSubscriber$1$com-google-firebase-remoteconfig-internal-rollouts-RolloutsStateSubscriptionsHandler  reason: not valid java name */
-    public /* synthetic */ void m9818x4e3578e1(Task task, final RolloutsStateSubscriber rolloutsStateSubscriber, ConfigContainer configContainer) {
+    void m9819x4e3578e1(Task task, final RolloutsStateSubscriber rolloutsStateSubscriber, ConfigContainer configContainer) {
         try {
             ConfigContainer configContainer2 = (ConfigContainer) task.getResult();
             if (configContainer2 != null) {
                 final RolloutsState activeRolloutsState = this.rolloutsStateFactory.getActiveRolloutsState(configContainer2);
-                this.executor.execute(new Runnable() { // from class: com.google.firebase.remoteconfig.internal.rollouts.RolloutsStateSubscriptionsHandler$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                this.executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         RolloutsStateSubscriber.this.onRolloutsStateChanged(activeRolloutsState);
                     }
@@ -60,8 +57,8 @@ public class RolloutsStateSubscriptionsHandler {
         try {
             final RolloutsState activeRolloutsState = this.rolloutsStateFactory.getActiveRolloutsState(configContainer);
             for (final RolloutsStateSubscriber rolloutsStateSubscriber : this.subscribers) {
-                this.executor.execute(new Runnable() { // from class: com.google.firebase.remoteconfig.internal.rollouts.RolloutsStateSubscriptionsHandler$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                this.executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         RolloutsStateSubscriber.this.onRolloutsStateChanged(activeRolloutsState);
                     }

@@ -1,16 +1,13 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class T4 implements R2 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ L4 f775a;
+    public final L4 f774a;
 
     public T4(L4 l4) {
-        this.f775a = l4;
+        this.f774a = l4;
     }
 
-    @Override // io.appmetrica.analytics.impl.R2
-    public final boolean a(Object obj, C0235f6 c0235f6) {
-        return ((Q4) obj).a(c0235f6, this.f775a);
+    @Override
+    public final boolean a(Object obj, C0236f6 c0236f6) {
+        return ((Q4) obj).a(c0236f6, this.f774a);
     }
 }

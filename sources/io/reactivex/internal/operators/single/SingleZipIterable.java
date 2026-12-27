@@ -11,7 +11,6 @@ import io.reactivex.internal.operators.single.SingleMap;
 import io.reactivex.internal.operators.single.SingleZipArray;
 import java.util.Arrays;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class SingleZipIterable<T, R> extends Single<R> {
     final Iterable<? extends SingleSource<? extends T>> sources;
     final Function<? super Object[], ? extends R> zipper;
@@ -21,7 +20,7 @@ public final class SingleZipIterable<T, R> extends Single<R> {
         this.zipper = function;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         SingleSource[] singleSourceArr = new SingleSource[8];
         try {
@@ -55,12 +54,11 @@ public final class SingleZipIterable<T, R> extends Single<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return (R) ObjectHelper.requireNonNull(SingleZipIterable.this.zipper.apply(new Object[]{t}), "The zipper returned a null value");
         }

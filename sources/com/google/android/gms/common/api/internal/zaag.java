@@ -8,8 +8,6 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BaseImplementation;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaag implements zaba {
     private final zabd zaa;
     private boolean zab = false;
@@ -18,17 +16,17 @@ public final class zaag implements zaba {
         this.zaa = zabdVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zaa() {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final BaseImplementation.ApiMethodImpl zab(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         zac(apiMethodImpl);
         return apiMethodImpl;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final BaseImplementation.ApiMethodImpl zac(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         try {
             zabd zabdVar = this.zaa;
@@ -48,7 +46,7 @@ public final class zaag implements zaba {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final boolean zad() {
         if (this.zab) {
             return false;
@@ -66,7 +64,7 @@ public final class zaag implements zaba {
         return false;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zae() {
         if (this.zab) {
             this.zab = false;
@@ -74,23 +72,22 @@ public final class zaag implements zaba {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zaf(Bundle bundle) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zag(ConnectionResult connectionResult, Api api, boolean z) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zah(int i) {
         zabd zabdVar = this.zaa;
         zabdVar.zaq(null);
         zabdVar.zah.zac(i, this.zab);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zai() {
+    final void zai() {
         if (this.zab) {
             this.zab = false;
             this.zaa.zag.zai.zab();
@@ -98,8 +95,7 @@ public final class zaag implements zaba {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zabd zaj() {
+    final zabd zaj() {
         return this.zaa;
     }
 }

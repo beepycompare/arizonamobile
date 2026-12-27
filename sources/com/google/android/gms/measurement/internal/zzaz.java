@@ -2,17 +2,13 @@ package com.google.android.gms.measurement.internal;
 
 import android.os.Handler;
 import com.google.android.gms.common.internal.Preconditions;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public abstract class zzaz {
+abstract class zzaz {
     private static volatile Handler zzb;
     private final zzjg zza;
     private final Runnable zzc;
     private volatile long zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaz(zzjg zzjgVar) {
+    zzaz(zzjg zzjgVar) {
         Preconditions.checkNotNull(zzjgVar);
         this.zza = zzjgVar;
         this.zzc = new zzay(this, zzjgVar);
@@ -50,14 +46,12 @@ public abstract class zzaz {
         return this.zzd != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzd() {
+    final void zzd() {
         this.zzd = 0L;
         zzf().removeCallbacks(this.zzc);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zze(long j) {
+    final void zze(long j) {
         this.zzd = 0L;
     }
 }

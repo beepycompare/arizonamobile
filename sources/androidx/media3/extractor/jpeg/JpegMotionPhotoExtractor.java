@@ -17,7 +17,6 @@ import androidx.media3.extractor.text.SubtitleParser;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 final class JpegMotionPhotoExtractor implements Extractor {
     private static final String HEADER_XMP_APP1 = "http://ns.adobe.com/xap/1.0/";
     private static final int MARKER_APP1 = 65505;
@@ -42,41 +41,57 @@ final class JpegMotionPhotoExtractor implements Extractor {
     private final ParsableByteArray scratch = new ParsableByteArray(2);
     private long mp4StartPosition = -1;
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001d, code lost:
-        return false;
-     */
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean sniff(ExtractorInput extractorInput) throws IOException {
-        int peekSegmentLength;
-        if (peekMarker(extractorInput) != MARKER_SOI) {
-            return false;
-        }
-        while (true) {
-            int peekMarker = peekMarker(extractorInput);
-            this.marker = peekMarker;
-            if (peekMarker != MARKER_SOS && (peekSegmentLength = peekSegmentLength(extractorInput)) >= 0) {
-                if (this.marker != MARKER_APP1) {
-                    extractorInput.advancePeekPosition(peekSegmentLength);
-                } else {
-                    this.scratch.reset(peekSegmentLength);
-                    extractorInput.peekFully(this.scratch.getData(), 0, peekSegmentLength);
-                    if (isMotionPhotoXmp(this.scratch)) {
-                        return true;
-                    }
-                }
-            }
-        }
+    public boolean sniff(androidx.media3.extractor.ExtractorInput r5) throws java.io.IOException {
+        /*
+            r4 = this;
+            int r0 = r4.peekMarker(r5)
+            r1 = 65496(0xffd8, float:9.178E-41)
+            r2 = 0
+            if (r0 == r1) goto Lb
+            return r2
+        Lb:
+            int r0 = r4.peekMarker(r5)
+            r4.marker = r0
+            r1 = 65498(0xffda, float:9.1782E-41)
+            if (r0 != r1) goto L17
+            goto L1d
+        L17:
+            int r0 = r4.peekSegmentLength(r5)
+            if (r0 >= 0) goto L1e
+        L1d:
+            return r2
+        L1e:
+            int r1 = r4.marker
+            r3 = 65505(0xffe1, float:9.1792E-41)
+            if (r1 == r3) goto L29
+            r5.advancePeekPosition(r0)
+            goto Lb
+        L29:
+            androidx.media3.common.util.ParsableByteArray r1 = r4.scratch
+            r1.reset(r0)
+            androidx.media3.common.util.ParsableByteArray r1 = r4.scratch
+            byte[] r1 = r1.getData()
+            r5.peekFully(r1, r2, r0)
+            androidx.media3.common.util.ParsableByteArray r0 = r4.scratch
+            boolean r0 = r4.isMotionPhotoXmp(r0)
+            if (r0 == 0) goto Lb
+            r4 = 1
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.jpeg.JpegMotionPhotoExtractor.sniff(androidx.media3.extractor.ExtractorInput):boolean");
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int i = this.state;
         if (i == 0) {
@@ -115,7 +130,7 @@ final class JpegMotionPhotoExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         if (j == 0) {
             this.state = 0;
@@ -125,7 +140,7 @@ final class JpegMotionPhotoExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
         Mp4Extractor mp4Extractor = this.mp4Extractor;
         if (mp4Extractor != null) {

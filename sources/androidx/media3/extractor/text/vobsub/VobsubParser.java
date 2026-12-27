@@ -18,7 +18,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.zip.Inflater;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class VobsubParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
     public static final CuesWithTiming EMPTY_CUES = new CuesWithTiming(ImmutableList.of(), C.TIME_UNSET, C.TIME_UNSET);
@@ -28,7 +27,7 @@ public final class VobsubParser implements SubtitleParser {
     private final ParsableByteArray scratch = new ParsableByteArray();
     private final ParsableByteArray inflatedScratch = new ParsableByteArray();
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 2;
     }
@@ -39,7 +38,7 @@ public final class VobsubParser implements SubtitleParser {
         cueBuilder.parseIdx(new String(list.get(0), StandardCharsets.UTF_8));
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         this.scratch.reset(bArr, i2 + i);
         this.scratch.setPosition(i);
@@ -68,9 +67,7 @@ public final class VobsubParser implements SubtitleParser {
         return new CuesWithTiming(build != null ? ImmutableList.of(build) : ImmutableList.of(), this.cueBuilder.startTimeUs, j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CueBuilder {
+    private static final class CueBuilder {
         private static final int CMD_ALPHA = 4;
         private static final int CMD_AREA = 5;
         private static final int CMD_COLORS = 3;
@@ -130,7 +127,6 @@ public final class VobsubParser implements SubtitleParser {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void parseSpuControlSequenceTable(ParsableByteArray parsableByteArray) {
             if (this.palette == null) {
                 Log.w(VobsubParser.TAG, "Skipping SPU (no palette)");
@@ -167,7 +163,6 @@ public final class VobsubParser implements SubtitleParser {
             return z;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         @RequiresNonNull({"this.palette"})
         private boolean parseCommand(long j, ParsableByteArray parsableByteArray) {
             int readUnsignedByte = parsableByteArray.readUnsignedByte();
@@ -336,9 +331,7 @@ public final class VobsubParser implements SubtitleParser {
             this.dataOffset1 = -1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class Run {
+        private static final class Run {
             public int colorIndex;
             public int length;
 

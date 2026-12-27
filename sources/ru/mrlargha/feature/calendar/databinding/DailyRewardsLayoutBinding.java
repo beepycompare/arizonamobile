@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.calendar.R;
-/* loaded from: classes6.dex */
 public final class DailyRewardsLayoutBinding implements ViewBinding {
     public final ConstraintLayout dailyRewardsLayout;
     public final TextView description;
@@ -50,7 +49,7 @@ public final class DailyRewardsLayoutBinding implements ViewBinding {
         this.tvTips = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

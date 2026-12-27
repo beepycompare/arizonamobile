@@ -11,8 +11,6 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import java.util.Objects;
-/* loaded from: classes3.dex */
 public class PlaybackException extends Exception {
     public static final int CUSTOM_ERROR_CODE_BASE = 1000000;
     public static final int ERROR_CODE_AUDIO_TRACK_INIT_FAILED = 5001;
@@ -82,7 +80,6 @@ public class PlaybackException extends Exception {
     @Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.LOCAL_VARIABLE, ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ErrorCode {
     }
 
@@ -95,23 +92,23 @@ public class PlaybackException extends Exception {
                             if (i != 7000) {
                                 if (i != 7001) {
                                     switch (i) {
-                                        case ERROR_CODE_CONTENT_ALREADY_PLAYING /* -110 */:
+                                        case ERROR_CODE_CONTENT_ALREADY_PLAYING:
                                             return "ERROR_CODE_CONTENT_ALREADY_PLAYING";
-                                        case ERROR_CODE_END_OF_PLAYLIST /* -109 */:
+                                        case ERROR_CODE_END_OF_PLAYLIST:
                                             return "ERROR_CODE_END_OF_PLAYLIST";
-                                        case ERROR_CODE_SETUP_REQUIRED /* -108 */:
+                                        case ERROR_CODE_SETUP_REQUIRED:
                                             return "ERROR_CODE_SETUP_REQUIRED";
-                                        case ERROR_CODE_SKIP_LIMIT_REACHED /* -107 */:
+                                        case ERROR_CODE_SKIP_LIMIT_REACHED:
                                             return "ERROR_CODE_SKIP_LIMIT_REACHED";
-                                        case ERROR_CODE_NOT_AVAILABLE_IN_REGION /* -106 */:
+                                        case ERROR_CODE_NOT_AVAILABLE_IN_REGION:
                                             return "ERROR_CODE_NOT_AVAILABLE_IN_REGION";
-                                        case ERROR_CODE_PARENTAL_CONTROL_RESTRICTED /* -105 */:
+                                        case ERROR_CODE_PARENTAL_CONTROL_RESTRICTED:
                                             return "ERROR_CODE_PARENTAL_CONTROL_RESTRICTED";
-                                        case ERROR_CODE_CONCURRENT_STREAM_LIMIT /* -104 */:
+                                        case ERROR_CODE_CONCURRENT_STREAM_LIMIT:
                                             return "ERROR_CODE_CONCURRENT_STREAM_LIMIT";
-                                        case ERROR_CODE_PREMIUM_ACCOUNT_REQUIRED /* -103 */:
+                                        case ERROR_CODE_PREMIUM_ACCOUNT_REQUIRED:
                                             return "ERROR_CODE_PREMIUM_ACCOUNT_REQUIRED";
-                                        case ERROR_CODE_AUTHENTICATION_EXPIRED /* -102 */:
+                                        case ERROR_CODE_AUTHENTICATION_EXPIRED:
                                             return "ERROR_CODE_AUTHENTICATION_EXPIRED";
                                         default:
                                             switch (i) {
@@ -129,75 +126,75 @@ public class PlaybackException extends Exception {
                                                     switch (i) {
                                                         case 2000:
                                                             return "ERROR_CODE_IO_UNSPECIFIED";
-                                                        case ERROR_CODE_IO_NETWORK_CONNECTION_FAILED /* 2001 */:
+                                                        case ERROR_CODE_IO_NETWORK_CONNECTION_FAILED:
                                                             return "ERROR_CODE_IO_NETWORK_CONNECTION_FAILED";
-                                                        case ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT /* 2002 */:
+                                                        case ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT:
                                                             return "ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT";
-                                                        case ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE /* 2003 */:
+                                                        case ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE:
                                                             return "ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE";
-                                                        case ERROR_CODE_IO_BAD_HTTP_STATUS /* 2004 */:
+                                                        case ERROR_CODE_IO_BAD_HTTP_STATUS:
                                                             return "ERROR_CODE_IO_BAD_HTTP_STATUS";
-                                                        case ERROR_CODE_IO_FILE_NOT_FOUND /* 2005 */:
+                                                        case ERROR_CODE_IO_FILE_NOT_FOUND:
                                                             return "ERROR_CODE_IO_FILE_NOT_FOUND";
-                                                        case ERROR_CODE_IO_NO_PERMISSION /* 2006 */:
+                                                        case ERROR_CODE_IO_NO_PERMISSION:
                                                             return "ERROR_CODE_IO_NO_PERMISSION";
-                                                        case ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED /* 2007 */:
+                                                        case ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED:
                                                             return "ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED";
                                                         case 2008:
                                                             return "ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE";
                                                         default:
                                                             switch (i) {
-                                                                case ERROR_CODE_PARSING_CONTAINER_MALFORMED /* 3001 */:
+                                                                case ERROR_CODE_PARSING_CONTAINER_MALFORMED:
                                                                     return "ERROR_CODE_PARSING_CONTAINER_MALFORMED";
-                                                                case ERROR_CODE_PARSING_MANIFEST_MALFORMED /* 3002 */:
+                                                                case ERROR_CODE_PARSING_MANIFEST_MALFORMED:
                                                                     return "ERROR_CODE_PARSING_MANIFEST_MALFORMED";
-                                                                case ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED /* 3003 */:
+                                                                case ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED:
                                                                     return "ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED";
-                                                                case ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED /* 3004 */:
+                                                                case ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED:
                                                                     return "ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED";
                                                                 default:
                                                                     switch (i) {
-                                                                        case ERROR_CODE_DECODER_INIT_FAILED /* 4001 */:
+                                                                        case ERROR_CODE_DECODER_INIT_FAILED:
                                                                             return "ERROR_CODE_DECODER_INIT_FAILED";
-                                                                        case ERROR_CODE_DECODER_QUERY_FAILED /* 4002 */:
+                                                                        case ERROR_CODE_DECODER_QUERY_FAILED:
                                                                             return "ERROR_CODE_DECODER_QUERY_FAILED";
-                                                                        case ERROR_CODE_DECODING_FAILED /* 4003 */:
+                                                                        case ERROR_CODE_DECODING_FAILED:
                                                                             return "ERROR_CODE_DECODING_FAILED";
-                                                                        case ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES /* 4004 */:
+                                                                        case ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES:
                                                                             return "ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES";
-                                                                        case ERROR_CODE_DECODING_FORMAT_UNSUPPORTED /* 4005 */:
+                                                                        case ERROR_CODE_DECODING_FORMAT_UNSUPPORTED:
                                                                             return "ERROR_CODE_DECODING_FORMAT_UNSUPPORTED";
-                                                                        case ERROR_CODE_DECODING_RESOURCES_RECLAIMED /* 4006 */:
+                                                                        case ERROR_CODE_DECODING_RESOURCES_RECLAIMED:
                                                                             return "ERROR_CODE_DECODING_RESOURCES_RECLAIMED";
                                                                         default:
                                                                             switch (i) {
-                                                                                case ERROR_CODE_AUDIO_TRACK_INIT_FAILED /* 5001 */:
+                                                                                case ERROR_CODE_AUDIO_TRACK_INIT_FAILED:
                                                                                     return "ERROR_CODE_AUDIO_TRACK_INIT_FAILED";
-                                                                                case ERROR_CODE_AUDIO_TRACK_WRITE_FAILED /* 5002 */:
+                                                                                case ERROR_CODE_AUDIO_TRACK_WRITE_FAILED:
                                                                                     return "ERROR_CODE_AUDIO_TRACK_WRITE_FAILED";
-                                                                                case ERROR_CODE_AUDIO_TRACK_OFFLOAD_WRITE_FAILED /* 5003 */:
+                                                                                case ERROR_CODE_AUDIO_TRACK_OFFLOAD_WRITE_FAILED:
                                                                                     return "ERROR_CODE_AUDIO_TRACK_OFFLOAD_WRITE_FAILED";
-                                                                                case ERROR_CODE_AUDIO_TRACK_OFFLOAD_INIT_FAILED /* 5004 */:
+                                                                                case ERROR_CODE_AUDIO_TRACK_OFFLOAD_INIT_FAILED:
                                                                                     return "ERROR_CODE_AUDIO_TRACK_OFFLOAD_INIT_FAILED";
                                                                                 default:
                                                                                     switch (i) {
                                                                                         case 6000:
                                                                                             return "ERROR_CODE_DRM_UNSPECIFIED";
-                                                                                        case ERROR_CODE_DRM_SCHEME_UNSUPPORTED /* 6001 */:
+                                                                                        case ERROR_CODE_DRM_SCHEME_UNSUPPORTED:
                                                                                             return "ERROR_CODE_DRM_SCHEME_UNSUPPORTED";
-                                                                                        case ERROR_CODE_DRM_PROVISIONING_FAILED /* 6002 */:
+                                                                                        case ERROR_CODE_DRM_PROVISIONING_FAILED:
                                                                                             return "ERROR_CODE_DRM_PROVISIONING_FAILED";
-                                                                                        case ERROR_CODE_DRM_CONTENT_ERROR /* 6003 */:
+                                                                                        case ERROR_CODE_DRM_CONTENT_ERROR:
                                                                                             return "ERROR_CODE_DRM_CONTENT_ERROR";
-                                                                                        case ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED /* 6004 */:
+                                                                                        case ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED:
                                                                                             return "ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED";
-                                                                                        case ERROR_CODE_DRM_DISALLOWED_OPERATION /* 6005 */:
+                                                                                        case ERROR_CODE_DRM_DISALLOWED_OPERATION:
                                                                                             return "ERROR_CODE_DRM_DISALLOWED_OPERATION";
-                                                                                        case ERROR_CODE_DRM_SYSTEM_ERROR /* 6006 */:
+                                                                                        case ERROR_CODE_DRM_SYSTEM_ERROR:
                                                                                             return "ERROR_CODE_DRM_SYSTEM_ERROR";
-                                                                                        case ERROR_CODE_DRM_DEVICE_REVOKED /* 6007 */:
+                                                                                        case ERROR_CODE_DRM_DEVICE_REVOKED:
                                                                                             return "ERROR_CODE_DRM_DEVICE_REVOKED";
-                                                                                        case ERROR_CODE_DRM_LICENSE_EXPIRED /* 6008 */:
+                                                                                        case ERROR_CODE_DRM_LICENSE_EXPIRED:
                                                                                             return "ERROR_CODE_DRM_LICENSE_EXPIRED";
                                                                                         default:
                                                                                             if (i >= 1000000) {
@@ -243,38 +240,67 @@ public class PlaybackException extends Exception {
         this(bundle.getString(FIELD_STRING_MESSAGE), getCauseFromBundle(bundle), bundle.getInt(FIELD_INT_ERROR_CODE, 1000), getExtrasFromBundle(bundle), bundle.getLong(FIELD_LONG_TIMESTAMP_MS, SystemClock.elapsedRealtime()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public PlaybackException(String str, Throwable th, int i, Bundle bundle, long j) {
+    protected PlaybackException(String str, Throwable th, int i, Bundle bundle, long j) {
         super(str, th);
         this.errorCode = i;
         this.extras = bundle;
         this.timestampMs = j;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x003e, code lost:
-        if (r3 == null) goto L18;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean errorInfoEquals(PlaybackException playbackException) {
-        if (this == playbackException) {
-            return true;
-        }
-        if (playbackException != null && getClass() == playbackException.getClass()) {
-            Throwable cause = getCause();
-            Throwable cause2 = playbackException.getCause();
-            if (cause == null || cause2 == null) {
-                if (cause == null) {
-                }
-            } else if (!Objects.equals(cause.getMessage(), cause2.getMessage()) || !Objects.equals(cause.getClass(), cause2.getClass())) {
-                return false;
-            }
-            if (this.errorCode == playbackException.errorCode && Objects.equals(getMessage(), playbackException.getMessage()) && this.timestampMs == playbackException.timestampMs) {
-                return true;
-            }
-        }
-        return false;
+    public boolean errorInfoEquals(androidx.media3.common.PlaybackException r7) {
+        /*
+            r6 = this;
+            r0 = 1
+            if (r6 != r7) goto L4
+            return r0
+        L4:
+            r1 = 0
+            if (r7 == 0) goto L5e
+            java.lang.Class r2 = r6.getClass()
+            java.lang.Class r3 = r7.getClass()
+            if (r2 == r3) goto L12
+            goto L5e
+        L12:
+            java.lang.Throwable r2 = r6.getCause()
+            java.lang.Throwable r3 = r7.getCause()
+            if (r2 == 0) goto L3c
+            if (r3 == 0) goto L3c
+            java.lang.String r4 = r2.getMessage()
+            java.lang.String r5 = r3.getMessage()
+            boolean r4 = java.util.Objects.equals(r4, r5)
+            if (r4 != 0) goto L2d
+            return r1
+        L2d:
+            java.lang.Class r2 = r2.getClass()
+            java.lang.Class r3 = r3.getClass()
+            boolean r2 = java.util.Objects.equals(r2, r3)
+            if (r2 != 0) goto L41
+            return r1
+        L3c:
+            if (r2 != 0) goto L5e
+            if (r3 == 0) goto L41
+            goto L5e
+        L41:
+            int r2 = r6.errorCode
+            int r3 = r7.errorCode
+            if (r2 != r3) goto L5e
+            java.lang.String r2 = r6.getMessage()
+            java.lang.String r3 = r7.getMessage()
+            boolean r2 = java.util.Objects.equals(r2, r3)
+            if (r2 == 0) goto L5e
+            long r2 = r6.timestampMs
+            long r6 = r7.timestampMs
+            int r6 = (r2 > r6 ? 1 : (r2 == r6 ? 0 : -1))
+            if (r6 != 0) goto L5e
+            return r0
+        L5e:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.common.PlaybackException.errorInfoEquals(androidx.media3.common.PlaybackException):boolean");
     }
 
     public static boolean areErrorInfosEqual(PlaybackException playbackException, PlaybackException playbackException2) {

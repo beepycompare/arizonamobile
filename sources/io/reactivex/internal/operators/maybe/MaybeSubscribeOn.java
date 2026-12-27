@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeSubscribeOn<T> extends AbstractMaybeWithUpstream<T, T> {
     final Scheduler scheduler;
 
@@ -16,14 +15,13 @@ public final class MaybeSubscribeOn<T> extends AbstractMaybeWithUpstream<T, T> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         SubscribeOnMaybeObserver subscribeOnMaybeObserver = new SubscribeOnMaybeObserver(maybeObserver);
         maybeObserver.onSubscribe(subscribeOnMaybeObserver);
         subscribeOnMaybeObserver.task.replace(this.scheduler.scheduleDirect(new SubscribeTask(subscribeOnMaybeObserver, this.source)));
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscribeTask<T> implements Runnable {
         final MaybeObserver<? super T> observer;
         final MaybeSource<T> source;
@@ -33,13 +31,12 @@ public final class MaybeSubscribeOn<T> extends AbstractMaybeWithUpstream<T, T> {
             this.source = maybeSource;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.source.subscribe(this.observer);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscribeOnMaybeObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable {
         private static final long serialVersionUID = 8571289934935992137L;
         final MaybeObserver<? super T> downstream;
@@ -49,33 +46,33 @@ public final class MaybeSubscribeOn<T> extends AbstractMaybeWithUpstream<T, T> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
             this.task.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

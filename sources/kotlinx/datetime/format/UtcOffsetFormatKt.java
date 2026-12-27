@@ -11,16 +11,14 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.datetime.format.DateTimeFormatBuilder;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: UtcOffsetFormat.kt */
 @Metadata(d1 = {"\u0000<\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\u001a<\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003*\u0002H\u00022\u0006\u0010\u0004\u001a\u00020\u00052\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00010\u0007¢\u0006\u0002\b\bH\u0000¢\u0006\u0002\u0010\t\u001a,\u0010\n\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0010\u001a\u00020\u0005H\u0000\"\u001b\u0010\u0011\u001a\u00020\u00128@X\u0080\u0084\u0002¢\u0006\f\n\u0004\b\u0015\u0010\u0016\u001a\u0004\b\u0013\u0010\u0014\"\u001b\u0010\u0017\u001a\u00020\u00128@X\u0080\u0084\u0002¢\u0006\f\n\u0004\b\u0019\u0010\u0016\u001a\u0004\b\u0018\u0010\u0014\"\u001b\u0010\u001a\u001a\u00020\u00128@X\u0080\u0084\u0002¢\u0006\f\n\u0004\b\u001c\u0010\u0016\u001a\u0004\b\u001b\u0010\u0014\"\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"outputIfNeeded", "", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/datetime/format/DateTimeFormatBuilder;", "whenToOutput", "Lkotlinx/datetime/format/WhenToOutput;", "format", "Lkotlin/Function1;", "Lkotlin/ExtensionFunctionType;", "(Lkotlinx/datetime/format/DateTimeFormatBuilder;Lkotlinx/datetime/format/WhenToOutput;Lkotlin/jvm/functions/Function1;)V", "isoOffset", "Lkotlinx/datetime/format/DateTimeFormatBuilder$WithUtcOffset;", "zOnZero", "", "useSeparator", "outputMinute", "outputSecond", "ISO_OFFSET", "Lkotlinx/datetime/format/UtcOffsetFormat;", "getISO_OFFSET", "()Lkotlinx/datetime/format/UtcOffsetFormat;", "ISO_OFFSET$delegate", "Lkotlin/Lazy;", "ISO_OFFSET_BASIC", "getISO_OFFSET_BASIC", "ISO_OFFSET_BASIC$delegate", "FOUR_DIGIT_OFFSET", "getFOUR_DIGIT_OFFSET", "FOUR_DIGIT_OFFSET$delegate", "emptyIncompleteUtcOffset", "Lkotlinx/datetime/format/IncompleteUtcOffset;", "kotlinx-datetime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class UtcOffsetFormatKt {
-    private static final Lazy ISO_OFFSET$delegate = LazyKt.lazy(new Function0() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda5
-        @Override // kotlin.jvm.functions.Function0
+    private static final Lazy ISO_OFFSET$delegate = LazyKt.lazy(new Function0() {
+        @Override
         public final Object invoke() {
             UtcOffsetFormat build;
-            build = UtcOffsetFormat.Companion.build(new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda19
-                @Override // kotlin.jvm.functions.Function1
+            build = UtcOffsetFormat.Companion.build(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return UtcOffsetFormatKt.ISO_OFFSET_delegate$lambda$12$lambda$11((DateTimeFormatBuilder.WithUtcOffset) obj);
                 }
@@ -28,12 +26,12 @@ public final class UtcOffsetFormatKt {
             return build;
         }
     });
-    private static final Lazy ISO_OFFSET_BASIC$delegate = LazyKt.lazy(new Function0() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda6
-        @Override // kotlin.jvm.functions.Function0
+    private static final Lazy ISO_OFFSET_BASIC$delegate = LazyKt.lazy(new Function0() {
+        @Override
         public final Object invoke() {
             UtcOffsetFormat build;
-            build = UtcOffsetFormat.Companion.build(new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            build = UtcOffsetFormat.Companion.build(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return UtcOffsetFormatKt.ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18((DateTimeFormatBuilder.WithUtcOffset) obj);
                 }
@@ -41,12 +39,12 @@ public final class UtcOffsetFormatKt {
             return build;
         }
     });
-    private static final Lazy FOUR_DIGIT_OFFSET$delegate = LazyKt.lazy(new Function0() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda7
-        @Override // kotlin.jvm.functions.Function0
+    private static final Lazy FOUR_DIGIT_OFFSET$delegate = LazyKt.lazy(new Function0() {
+        @Override
         public final Object invoke() {
             UtcOffsetFormat build;
-            build = UtcOffsetFormat.Companion.build(new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda20
-                @Override // kotlin.jvm.functions.Function1
+            build = UtcOffsetFormat.Companion.build(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return UtcOffsetFormatKt.FOUR_DIGIT_OFFSET_delegate$lambda$21$lambda$20((DateTimeFormatBuilder.WithUtcOffset) obj);
                 }
@@ -56,11 +54,9 @@ public final class UtcOffsetFormatKt {
     });
     private static final IncompleteUtcOffset emptyIncompleteUtcOffset = new IncompleteUtcOffset(null, null, null, null, 15, null);
 
-    /* compiled from: UtcOffsetFormat.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[WhenToOutput.values().length];
@@ -87,8 +83,8 @@ public final class UtcOffsetFormatKt {
         int i = WhenMappings.$EnumSwitchMapping$0[whenToOutput.ordinal()];
         if (i != 1) {
             if (i == 2) {
-                DateTimeFormatBuilderKt.optional$default(t, null, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                DateTimeFormatBuilderKt.optional$default(t, null, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return UtcOffsetFormatKt.outputIfNeeded$lambda$0(Function1.this, (DateTimeFormatBuilder) obj);
                     }
@@ -101,8 +97,7 @@ public final class UtcOffsetFormatKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit outputIfNeeded$lambda$0(Function1 function1, DateTimeFormatBuilder optional) {
+    static final Unit outputIfNeeded$lambda$0(Function1 function1, DateTimeFormatBuilder optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
         function1.invoke(optional);
         return Unit.INSTANCE;
@@ -116,8 +111,8 @@ public final class UtcOffsetFormatKt {
             throw new IllegalArgumentException("Seconds cannot be included without minutes".toString());
         }
         if (z) {
-            DateTimeFormatBuilderKt.optional(withUtcOffset, "Z", new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function1
+            DateTimeFormatBuilderKt.optional(withUtcOffset, "Z", new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return UtcOffsetFormatKt.isoOffset$lambda$6(WhenToOutput.this, z2, outputSecond, (DateTimeFormatBuilder.WithUtcOffset) obj);
                 }
@@ -129,23 +124,22 @@ public final class UtcOffsetFormatKt {
 
     private static final void isoOffset$appendIsoOffsetWithoutZOnZero(DateTimeFormatBuilder.WithUtcOffset withUtcOffset, WhenToOutput whenToOutput, final boolean z, final WhenToOutput whenToOutput2) {
         DateTimeFormatBuilder.WithUtcOffset.offsetHours$default(withUtcOffset, null, 1, null);
-        outputIfNeeded(withUtcOffset, whenToOutput, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function1
+        outputIfNeeded(withUtcOffset, whenToOutput, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.isoOffset$appendIsoOffsetWithoutZOnZero$lambda$3(z, whenToOutput2, (DateTimeFormatBuilder.WithUtcOffset) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit isoOffset$appendIsoOffsetWithoutZOnZero$lambda$3(final boolean z, WhenToOutput whenToOutput, DateTimeFormatBuilder.WithUtcOffset outputIfNeeded) {
+    static final Unit isoOffset$appendIsoOffsetWithoutZOnZero$lambda$3(final boolean z, WhenToOutput whenToOutput, DateTimeFormatBuilder.WithUtcOffset outputIfNeeded) {
         Intrinsics.checkNotNullParameter(outputIfNeeded, "$this$outputIfNeeded");
         if (z) {
-            DateTimeFormatBuilderKt.m11602char(outputIfNeeded, AbstractJsonLexerKt.COLON);
+            DateTimeFormatBuilderKt.m11603char(outputIfNeeded, AbstractJsonLexerKt.COLON);
         }
         DateTimeFormatBuilder.WithUtcOffset.offsetMinutesOfHour$default(outputIfNeeded, null, 1, null);
-        outputIfNeeded(outputIfNeeded, whenToOutput, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda16
-            @Override // kotlin.jvm.functions.Function1
+        outputIfNeeded(outputIfNeeded, whenToOutput, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.isoOffset$appendIsoOffsetWithoutZOnZero$lambda$3$lambda$2(z, (DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -153,26 +147,24 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit isoOffset$appendIsoOffsetWithoutZOnZero$lambda$3$lambda$2(boolean z, DateTimeFormatBuilder.WithUtcOffset outputIfNeeded) {
+    static final Unit isoOffset$appendIsoOffsetWithoutZOnZero$lambda$3$lambda$2(boolean z, DateTimeFormatBuilder.WithUtcOffset outputIfNeeded) {
         Intrinsics.checkNotNullParameter(outputIfNeeded, "$this$outputIfNeeded");
         if (z) {
-            DateTimeFormatBuilderKt.m11602char(outputIfNeeded, AbstractJsonLexerKt.COLON);
+            DateTimeFormatBuilderKt.m11603char(outputIfNeeded, AbstractJsonLexerKt.COLON);
         }
         DateTimeFormatBuilder.WithUtcOffset.offsetSecondsOfMinute$default(outputIfNeeded, null, 1, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit isoOffset$lambda$6(final WhenToOutput whenToOutput, final boolean z, final WhenToOutput whenToOutput2, DateTimeFormatBuilder.WithUtcOffset optional) {
+    static final Unit isoOffset$lambda$6(final WhenToOutput whenToOutput, final boolean z, final WhenToOutput whenToOutput2, DateTimeFormatBuilder.WithUtcOffset optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
-        DateTimeFormatBuilderKt.alternativeParsing(optional, new Function1[]{new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.alternativeParsing(optional, new Function1[]{new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.isoOffset$lambda$6$lambda$4((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
-        }}, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }}, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.isoOffset$lambda$6$lambda$5(WhenToOutput.this, z, whenToOutput2, (DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -180,15 +172,13 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit isoOffset$lambda$6$lambda$4(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
+    static final Unit isoOffset$lambda$6$lambda$4(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
         Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
-        DateTimeFormatBuilderKt.m11602char(alternativeParsing, 'z');
+        DateTimeFormatBuilderKt.m11603char(alternativeParsing, 'z');
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit isoOffset$lambda$6$lambda$5(WhenToOutput whenToOutput, boolean z, WhenToOutput whenToOutput2, DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
+    static final Unit isoOffset$lambda$6$lambda$5(WhenToOutput whenToOutput, boolean z, WhenToOutput whenToOutput2, DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
         Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
         isoOffset$appendIsoOffsetWithoutZOnZero(alternativeParsing, whenToOutput, z, whenToOutput2);
         return Unit.INSTANCE;
@@ -198,16 +188,15 @@ public final class UtcOffsetFormatKt {
         return (UtcOffsetFormat) ISO_OFFSET$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11(DateTimeFormatBuilder.WithUtcOffset build) {
+    static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11(DateTimeFormatBuilder.WithUtcOffset build) {
         Intrinsics.checkNotNullParameter(build, "$this$build");
-        DateTimeFormatBuilderKt.alternativeParsing(build, new Function1[]{new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.alternativeParsing(build, new Function1[]{new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$7((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
-        }}, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function1
+        }}, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -215,18 +204,16 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$7(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
+    static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$7(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
         Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
         alternativeParsing.chars("z");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
+    static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
         Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
-        DateTimeFormatBuilderKt.optional(alternativeParsing, "Z", new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.optional(alternativeParsing, "Z", new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10$lambda$9((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -234,15 +221,14 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10$lambda$9(DateTimeFormatBuilder.WithUtcOffset optional) {
+    static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10$lambda$9(DateTimeFormatBuilder.WithUtcOffset optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
         DateTimeFormatBuilder.WithUtcOffset.offsetHours$default(optional, null, 1, null);
         DateTimeFormatBuilder.WithUtcOffset withUtcOffset = optional;
-        DateTimeFormatBuilderKt.m11602char(withUtcOffset, AbstractJsonLexerKt.COLON);
+        DateTimeFormatBuilderKt.m11603char(withUtcOffset, AbstractJsonLexerKt.COLON);
         DateTimeFormatBuilder.WithUtcOffset.offsetMinutesOfHour$default(optional, null, 1, null);
-        DateTimeFormatBuilderKt.optional$default(withUtcOffset, null, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.optional$default(withUtcOffset, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10$lambda$9$lambda$8((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -250,10 +236,9 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10$lambda$9$lambda$8(DateTimeFormatBuilder.WithUtcOffset optional) {
+    static final Unit ISO_OFFSET_delegate$lambda$12$lambda$11$lambda$10$lambda$9$lambda$8(DateTimeFormatBuilder.WithUtcOffset optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
-        DateTimeFormatBuilderKt.m11602char(optional, AbstractJsonLexerKt.COLON);
+        DateTimeFormatBuilderKt.m11603char(optional, AbstractJsonLexerKt.COLON);
         DateTimeFormatBuilder.WithUtcOffset.offsetSecondsOfMinute$default(optional, null, 1, null);
         return Unit.INSTANCE;
     }
@@ -262,16 +247,15 @@ public final class UtcOffsetFormatKt {
         return (UtcOffsetFormat) ISO_OFFSET_BASIC$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18(DateTimeFormatBuilder.WithUtcOffset build) {
+    static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18(DateTimeFormatBuilder.WithUtcOffset build) {
         Intrinsics.checkNotNullParameter(build, "$this$build");
-        DateTimeFormatBuilderKt.alternativeParsing(build, new Function1[]{new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda17
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.alternativeParsing(build, new Function1[]{new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$13((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
-        }}, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda18
-            @Override // kotlin.jvm.functions.Function1
+        }}, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -279,18 +263,16 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$13(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
+    static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$13(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
         Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
         alternativeParsing.chars("z");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
+    static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17(DateTimeFormatBuilder.WithUtcOffset alternativeParsing) {
         Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
-        DateTimeFormatBuilderKt.optional(alternativeParsing, "Z", new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.optional(alternativeParsing, "Z", new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -298,12 +280,11 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16(DateTimeFormatBuilder.WithUtcOffset optional) {
+    static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16(DateTimeFormatBuilder.WithUtcOffset optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
         DateTimeFormatBuilder.WithUtcOffset.offsetHours$default(optional, null, 1, null);
-        DateTimeFormatBuilderKt.optional$default(optional, null, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.optional$default(optional, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16$lambda$15((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -311,12 +292,11 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16$lambda$15(DateTimeFormatBuilder.WithUtcOffset optional) {
+    static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16$lambda$15(DateTimeFormatBuilder.WithUtcOffset optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
         DateTimeFormatBuilder.WithUtcOffset.offsetMinutesOfHour$default(optional, null, 1, null);
-        DateTimeFormatBuilderKt.optional$default(optional, null, new Function1() { // from class: kotlinx.datetime.format.UtcOffsetFormatKt$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function1
+        DateTimeFormatBuilderKt.optional$default(optional, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtcOffsetFormatKt.ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16$lambda$15$lambda$14((DateTimeFormatBuilder.WithUtcOffset) obj);
             }
@@ -324,8 +304,7 @@ public final class UtcOffsetFormatKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16$lambda$15$lambda$14(DateTimeFormatBuilder.WithUtcOffset optional) {
+    static final Unit ISO_OFFSET_BASIC_delegate$lambda$19$lambda$18$lambda$17$lambda$16$lambda$15$lambda$14(DateTimeFormatBuilder.WithUtcOffset optional) {
         Intrinsics.checkNotNullParameter(optional, "$this$optional");
         DateTimeFormatBuilder.WithUtcOffset.offsetSecondsOfMinute$default(optional, null, 1, null);
         return Unit.INSTANCE;
@@ -335,8 +314,7 @@ public final class UtcOffsetFormatKt {
         return (UtcOffsetFormat) FOUR_DIGIT_OFFSET$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit FOUR_DIGIT_OFFSET_delegate$lambda$21$lambda$20(DateTimeFormatBuilder.WithUtcOffset build) {
+    static final Unit FOUR_DIGIT_OFFSET_delegate$lambda$21$lambda$20(DateTimeFormatBuilder.WithUtcOffset build) {
         Intrinsics.checkNotNullParameter(build, "$this$build");
         DateTimeFormatBuilder.WithUtcOffset.offsetHours$default(build, null, 1, null);
         DateTimeFormatBuilder.WithUtcOffset.offsetMinutesOfHour$default(build, null, 1, null);

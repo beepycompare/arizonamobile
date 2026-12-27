@@ -15,7 +15,6 @@ import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieValueCallback;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PolystarContent implements PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
     private static final float POLYGON_MAGIC_NUMBER = 0.25f;
     private static final float POLYSTAR_MAGIC_NUMBER = 0.47829f;
@@ -82,7 +81,7 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
         }
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         invalidate();
     }
@@ -92,7 +91,7 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         for (int i = 0; i < list.size(); i++) {
             Content content = list.get(i);
@@ -106,7 +105,7 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         boolean z = this.isPathValid;
         Path path = this.path;
@@ -130,10 +129,8 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
         return this.path;
     }
 
-    /* renamed from: com.airbnb.lottie.animation.content.PolystarContent$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$PolystarShape$Type;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$content$PolystarShape$Type;
 
         static {
             int[] iArr = new int[PolystarShape.Type.values().length];
@@ -149,7 +146,7 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
@@ -335,7 +332,7 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
                     float cos3 = (float) Math.cos(atan2);
                     float sin3 = (float) Math.sin(atan2);
                     double atan22 = (float) (Math.atan2(sin2, cos2) - 1.5707963267948966d);
-                    float f4 = floatValue2 * f * POLYGON_MAGIC_NUMBER;
+                    float f4 = floatValue2 * f * 0.25f;
                     float f5 = f4 * cos3;
                     float f6 = f4 * sin3;
                     float cos4 = ((float) Math.cos(atan22)) * f4;
@@ -389,12 +386,12 @@ public class PolystarContent implements PathContent, BaseKeyframeAnimation.Anima
         }
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         BaseKeyframeAnimation<?, Float> baseKeyframeAnimation;
         BaseKeyframeAnimation<?, Float> baseKeyframeAnimation2;

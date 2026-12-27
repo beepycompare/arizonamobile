@@ -17,24 +17,19 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
-/* compiled from: SelectionController.kt */
 @Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u001a$\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u000e\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0006H\u0000¨\u0006\b"}, d2 = {"makeDefaultSelectionModifier", "Landroidx/compose/ui/Modifier;", "Landroidx/compose/foundation/text/selection/SelectionRegistrar;", "selectableId", "", "layoutCoordinates", "Lkotlin/Function0;", "Landroidx/compose/ui/layout/LayoutCoordinates;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SelectionControllerKt {
-    /* JADX WARN: Type inference failed for: r0v0, types: [java.lang.Object, androidx.compose.foundation.text.modifiers.SelectionControllerKt$makeDefaultSelectionModifier$longPressDragObserver$1] */
-    /* JADX WARN: Type inference failed for: r1v0, types: [androidx.compose.foundation.text.modifiers.SelectionControllerKt$makeDefaultSelectionModifier$mouseSelectionObserver$1, java.lang.Object] */
     public static final Modifier makeDefaultSelectionModifier(final SelectionRegistrar selectionRegistrar, final long j, final Function0<? extends LayoutCoordinates> function0) {
-        final ?? r0 = new TextDragObserver() { // from class: androidx.compose.foundation.text.modifiers.SelectionControllerKt$makeDefaultSelectionModifier$longPressDragObserver$1
+        final ?? r0 = new TextDragObserver() {
             private long lastPosition = Offset.Companion.m5119getZeroF1C5BW0();
             private long dragTotalDistance = Offset.Companion.m5119getZeroF1C5BW0();
             private SelectionAdjustment selectionAdjustmentMode = SelectionAdjustment.Companion.getNone();
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDown-k-4lQ0M */
+            @Override
             public void mo1641onDownk4lQ0M(long j2) {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onUp() {
             }
 
@@ -62,8 +57,7 @@ public final class SelectionControllerKt {
                 this.selectionAdjustmentMode = selectionAdjustment;
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onStart-3MmeM6k */
+            @Override
             public void mo1643onStart3MmeM6k(long j2, SelectionAdjustment selectionAdjustment) {
                 this.selectionAdjustmentMode = selectionAdjustment;
                 LayoutCoordinates invoke = function0.invoke();
@@ -80,8 +74,7 @@ public final class SelectionControllerKt {
                 }
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDrag-k-4lQ0M */
+            @Override
             public void mo1642onDragk4lQ0M(long j2) {
                 LayoutCoordinates invoke = function0.invoke();
                 if (invoke != null) {
@@ -99,21 +92,21 @@ public final class SelectionControllerKt {
                 }
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onStop() {
                 if (SelectionRegistrarKt.hasSelection(selectionRegistrar, j)) {
                     selectionRegistrar.notifySelectionUpdateEnd();
                 }
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onCancel() {
                 if (SelectionRegistrarKt.hasSelection(selectionRegistrar, j)) {
                     selectionRegistrar.notifySelectionUpdateEnd();
                 }
             }
         };
-        final ?? r1 = new MouseSelectionObserver() { // from class: androidx.compose.foundation.text.modifiers.SelectionControllerKt$makeDefaultSelectionModifier$mouseSelectionObserver$1
+        final ?? r1 = new MouseSelectionObserver() {
             private long lastPosition = Offset.Companion.m5119getZeroF1C5BW0();
 
             public final long getLastPosition() {
@@ -124,8 +117,7 @@ public final class SelectionControllerKt {
                 this.lastPosition = j2;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onExtend-k-4lQ0M */
+            @Override
             public boolean mo1947onExtendk4lQ0M(long j2) {
                 LayoutCoordinates invoke = function0.invoke();
                 if (invoke != null) {
@@ -142,8 +134,7 @@ public final class SelectionControllerKt {
                 return false;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onExtendDrag-k-4lQ0M */
+            @Override
             public boolean mo1948onExtendDragk4lQ0M(long j2) {
                 LayoutCoordinates invoke = function0.invoke();
                 if (invoke != null) {
@@ -161,8 +152,7 @@ public final class SelectionControllerKt {
                 return true;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onStart-9KIMszo */
+            @Override
             public boolean mo1949onStart9KIMszo(long j2, SelectionAdjustment selectionAdjustment, int i) {
                 LayoutCoordinates invoke = function0.invoke();
                 if (invoke != null) {
@@ -178,8 +168,7 @@ public final class SelectionControllerKt {
                 return false;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onDrag-3MmeM6k */
+            @Override
             public boolean mo1946onDrag3MmeM6k(long j2, SelectionAdjustment selectionAdjustment) {
                 LayoutCoordinates invoke = function0.invoke();
                 if (invoke != null) {
@@ -197,13 +186,13 @@ public final class SelectionControllerKt {
                 return true;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
+            @Override
             public void onDragDone() {
                 selectionRegistrar.notifySelectionUpdateEnd();
             }
         };
-        return SuspendingPointerInputFilterKt.pointerInput(Modifier.Companion, (Object) r1, (Object) r0, new PointerInputEventHandler() { // from class: androidx.compose.foundation.text.modifiers.SelectionControllerKt$makeDefaultSelectionModifier$1
-            @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+        return SuspendingPointerInputFilterKt.pointerInput(Modifier.Companion, (Object) r1, (Object) r0, new PointerInputEventHandler() {
+            @Override
             public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                 Object awaitSelectionGestures = SelectionGesturesKt.awaitSelectionGestures(pointerInputScope, SelectionControllerKt$makeDefaultSelectionModifier$mouseSelectionObserver$1.this, r0, continuation);
                 return awaitSelectionGestures == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitSelectionGestures : Unit.INSTANCE;

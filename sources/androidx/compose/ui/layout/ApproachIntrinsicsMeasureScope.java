@@ -9,114 +9,98 @@ import java.util.Map;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* compiled from: Layout.kt */
 @Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u00012\u00020\u0002B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J`\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\r2\u0012\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\r0\u00102\u0019\u0010\u0012\u001a\u0015\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u0013¢\u0006\u0002\b\u00162\u0017\u0010\u0017\u001a\u0013\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u00150\u0013¢\u0006\u0002\b\u0016H\u0016J\u0014\u0010\u0019\u001a\u00020\r*\u00020\u001aH\u0097\u0001¢\u0006\u0004\b\u001b\u0010\u001cJ\u0014\u0010\u0019\u001a\u00020\r*\u00020\u001dH\u0097\u0001¢\u0006\u0004\b\u001e\u0010\u001fJ\u0014\u0010 \u001a\u00020\u001a*\u00020\rH\u0097\u0001¢\u0006\u0004\b!\u0010\"J\u0014\u0010 \u001a\u00020\u001a*\u00020#H\u0097\u0001¢\u0006\u0004\b!\u0010$J\u0014\u0010 \u001a\u00020\u001a*\u00020\u001dH\u0097\u0001¢\u0006\u0004\b%\u0010&J\u0014\u0010'\u001a\u00020(*\u00020)H\u0097\u0001¢\u0006\u0004\b*\u0010+J\u0014\u0010,\u001a\u00020#*\u00020\u001aH\u0097\u0001¢\u0006\u0004\b-\u0010$J\u0014\u0010,\u001a\u00020#*\u00020\u001dH\u0097\u0001¢\u0006\u0004\b.\u0010&J\r\u0010/\u001a\u000200*\u000201H\u0097\u0001J\u0014\u00102\u001a\u00020)*\u00020(H\u0097\u0001¢\u0006\u0004\b3\u0010+J\u0014\u00104\u001a\u00020\u001d*\u00020\rH\u0097\u0001¢\u0006\u0004\b5\u00106J\u0014\u00104\u001a\u00020\u001d*\u00020#H\u0097\u0001¢\u0006\u0004\b5\u00107J\u0014\u00104\u001a\u00020\u001d*\u00020\u001aH\u0097\u0001¢\u0006\u0004\b8\u00107R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u00109\u001a\u00020#8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\b:\u0010;R\u0014\u0010<\u001a\u00020#8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\b=\u0010;R\u0014\u0010>\u001a\u00020?8VX\u0096\u0005¢\u0006\u0006\u001a\u0004\b>\u0010@R\u0012\u0010A\u001a\u00020BX\u0096\u0005¢\u0006\u0006\u001a\u0004\bC\u0010DR\u0012\u0010E\u001a\u00020FX\u0096\u0005¢\u0006\u0006\u001a\u0004\bG\u0010D¨\u0006H"}, d2 = {"Landroidx/compose/ui/layout/ApproachIntrinsicsMeasureScope;", "Landroidx/compose/ui/layout/ApproachMeasureScope;", "Landroidx/compose/ui/layout/ApproachIntrinsicMeasureScope;", "intrinsicMeasureScope", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "<init>", "(Landroidx/compose/ui/layout/ApproachIntrinsicMeasureScope;Landroidx/compose/ui/unit/LayoutDirection;)V", "getLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "layout", "Landroidx/compose/ui/layout/MeasureResult;", "width", "", "height", "alignmentLines", "", "Landroidx/compose/ui/layout/AlignmentLine;", "rulers", "Lkotlin/Function1;", "Landroidx/compose/ui/layout/RulerScope;", "", "Lkotlin/ExtensionFunctionType;", "placementBlock", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "roundToPx", "Landroidx/compose/ui/unit/Dp;", "roundToPx-0680j_4", "(F)I", "Landroidx/compose/ui/unit/TextUnit;", "roundToPx--R2X_6o", "(J)I", "toDp", "toDp-u2uoSUM", "(I)F", "", "(F)F", "toDp-GaN1DYA", "(J)F", "toDpSize", "Landroidx/compose/ui/unit/DpSize;", "Landroidx/compose/ui/geometry/Size;", "toDpSize-k-rfVVM", "(J)J", "toPx", "toPx-0680j_4", "toPx--R2X_6o", "toRect", "Landroidx/compose/ui/geometry/Rect;", "Landroidx/compose/ui/unit/DpRect;", "toSize", "toSize-XkaWNTQ", "toSp", "toSp-kPz2Gy4", "(I)J", "(F)J", "toSp-0xMU5do", "density", "getDensity", "()F", "fontScale", "getFontScale", "isLookingAhead", "", "()Z", "lookaheadConstraints", "Landroidx/compose/ui/unit/Constraints;", "getLookaheadConstraints-msEJaDk", "()J", "lookaheadSize", "Landroidx/compose/ui/unit/IntSize;", "getLookaheadSize-YbymL2g", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ApproachIntrinsicsMeasureScope implements ApproachMeasureScope, ApproachIntrinsicMeasureScope {
     public static final int $stable = 0;
-    private final /* synthetic */ ApproachIntrinsicMeasureScope $$delegate_0;
+    private final ApproachIntrinsicMeasureScope $$delegate_0;
     private final LayoutDirection layoutDirection;
 
-    @Override // androidx.compose.ui.unit.Density
+    @Override
     public float getDensity() {
         return this.$$delegate_0.getDensity();
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
+    @Override
     public float getFontScale() {
         return this.$$delegate_0.getFontScale();
     }
 
-    @Override // androidx.compose.ui.layout.ApproachIntrinsicMeasureScope
-    /* renamed from: getLookaheadConstraints-msEJaDk */
+    @Override
     public long mo6795getLookaheadConstraintsmsEJaDk() {
         return this.$$delegate_0.mo6795getLookaheadConstraintsmsEJaDk();
     }
 
-    @Override // androidx.compose.ui.layout.ApproachIntrinsicMeasureScope
-    /* renamed from: getLookaheadSize-YbymL2g */
+    @Override
     public long mo6796getLookaheadSizeYbymL2g() {
         return this.$$delegate_0.mo6796getLookaheadSizeYbymL2g();
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasureScope
+    @Override
     public boolean isLookingAhead() {
         return this.$$delegate_0.isLookingAhead();
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: roundToPx--R2X_6o */
+    @Override
     public int mo427roundToPxR2X_6o(long j) {
         return this.$$delegate_0.mo427roundToPxR2X_6o(j);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: roundToPx-0680j_4 */
+    @Override
     public int mo428roundToPx0680j_4(float f) {
         return this.$$delegate_0.mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
-    /* renamed from: toDp-GaN1DYA */
+    @Override
     public float mo429toDpGaN1DYA(long j) {
         return this.$$delegate_0.mo429toDpGaN1DYA(j);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toDp-u2uoSUM */
+    @Override
     public float mo430toDpu2uoSUM(float f) {
         return this.$$delegate_0.mo430toDpu2uoSUM(f);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toDp-u2uoSUM */
+    @Override
     public float mo431toDpu2uoSUM(int i) {
         return this.$$delegate_0.mo431toDpu2uoSUM(i);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toDpSize-k-rfVVM */
+    @Override
     public long mo432toDpSizekrfVVM(long j) {
         return this.$$delegate_0.mo432toDpSizekrfVVM(j);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toPx--R2X_6o */
+    @Override
     public float mo433toPxR2X_6o(long j) {
         return this.$$delegate_0.mo433toPxR2X_6o(j);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toPx-0680j_4 */
+    @Override
     public float mo434toPx0680j_4(float f) {
         return this.$$delegate_0.mo434toPx0680j_4(f);
     }
 
-    @Override // androidx.compose.ui.unit.Density
+    @Override
     public Rect toRect(DpRect dpRect) {
         return this.$$delegate_0.toRect(dpRect);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toSize-XkaWNTQ */
+    @Override
     public long mo435toSizeXkaWNTQ(long j) {
         return this.$$delegate_0.mo435toSizeXkaWNTQ(j);
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
-    /* renamed from: toSp-0xMU5do */
+    @Override
     public long mo436toSp0xMU5do(float f) {
         return this.$$delegate_0.mo436toSp0xMU5do(f);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toSp-kPz2Gy4 */
+    @Override
     public long mo437toSpkPz2Gy4(float f) {
         return this.$$delegate_0.mo437toSpkPz2Gy4(f);
     }
 
-    @Override // androidx.compose.ui.unit.Density
-    /* renamed from: toSp-kPz2Gy4 */
+    @Override
     public long mo438toSpkPz2Gy4(int i) {
         return this.$$delegate_0.mo438toSpkPz2Gy4(i);
     }
@@ -126,12 +110,12 @@ public final class ApproachIntrinsicsMeasureScope implements ApproachMeasureScop
         this.layoutDirection = layoutDirection;
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasureScope
+    @Override
     public LayoutDirection getLayoutDirection() {
         return this.layoutDirection;
     }
 
-    @Override // androidx.compose.ui.layout.MeasureScope
+    @Override
     public MeasureResult layout(final int i, final int i2, final Map<AlignmentLine, Integer> map, final Function1<? super RulerScope, Unit> function1, Function1<? super Placeable.PlacementScope, Unit> function12) {
         boolean z = false;
         if (i < 0) {
@@ -146,27 +130,27 @@ public final class ApproachIntrinsicsMeasureScope implements ApproachMeasureScop
         if (!z) {
             InlineClassHelperKt.throwIllegalStateException("Size(" + i + " x " + i2 + ") is out of range. Each dimension must be between 0 and 16777215.");
         }
-        return new MeasureResult() { // from class: androidx.compose.ui.layout.ApproachIntrinsicsMeasureScope$layout$1
-            @Override // androidx.compose.ui.layout.MeasureResult
+        return new MeasureResult() {
+            @Override
             public void placeChildren() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getWidth() {
                 return i;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getHeight() {
                 return i2;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public Map<AlignmentLine, Integer> getAlignmentLines() {
                 return map;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public Function1<RulerScope, Unit> getRulers() {
                 return function1;
             }

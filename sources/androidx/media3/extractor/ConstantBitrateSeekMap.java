@@ -2,7 +2,6 @@ package androidx.media3.extractor;
 
 import androidx.media3.common.C;
 import androidx.media3.extractor.SeekMap;
-/* loaded from: classes3.dex */
 public class ConstantBitrateSeekMap implements SeekMap {
     private final boolean allowSeeksIfLengthUnknown;
     private final int bitrate;
@@ -21,8 +20,7 @@ public class ConstantBitrateSeekMap implements SeekMap {
         this(j, j2, i, i2, z, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public ConstantBitrateSeekMap(long j, long j2, int i, int i2, boolean z, boolean z2) {
+    protected ConstantBitrateSeekMap(long j, long j2, int i, int i2, boolean z, boolean z2) {
         this.inputLength = j;
         this.firstFrameBytePosition = j2;
         this.frameSize = i2 == -1 ? 1 : i2;
@@ -38,12 +36,12 @@ public class ConstantBitrateSeekMap implements SeekMap {
         this.durationUs = getTimeUsAtPosition(j, j2, i);
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return this.dataSize != -1 || this.allowSeeksIfLengthUnknown;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         if (this.dataSize == -1 && !this.allowSeeksIfLengthUnknown) {
             return new SeekMap.SeekPoints(new SeekPoint(0L, this.firstFrameBytePosition));
@@ -61,12 +59,12 @@ public class ConstantBitrateSeekMap implements SeekMap {
         return new SeekMap.SeekPoints(seekPoint);
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isEstimated() {
         return this.isEstimated;
     }

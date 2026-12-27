@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.business.R;
-/* loaded from: classes6.dex */
 public final class MyBusinessItemBinding implements ViewBinding {
     public final ConstraintLayout bizIcContainer;
     public final ConstraintLayout bizIcNStatusContainer;
@@ -67,7 +66,7 @@ public final class MyBusinessItemBinding implements ViewBinding {
         this.titleContainer = linearLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

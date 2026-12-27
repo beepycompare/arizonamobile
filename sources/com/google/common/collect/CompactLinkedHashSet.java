@@ -6,10 +6,8 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class CompactLinkedHashSet<E> extends CompactHashSet<E> {
+class CompactLinkedHashSet<E> extends CompactHashSet<E> {
     private static final int ENDPOINT = -2;
     private transient int firstEntry;
     private transient int lastEntry;
@@ -46,26 +44,23 @@ public class CompactLinkedHashSet<E> extends CompactHashSet<E> {
         super(expectedSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashSet
-    public void init(int expectedSize) {
+    @Override
+    void init(int expectedSize) {
         super.init(expectedSize);
         this.firstEntry = -2;
         this.lastEntry = -2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashSet
-    public int allocArrays() {
+    @Override
+    int allocArrays() {
         int allocArrays = super.allocArrays();
         this.predecessor = new int[allocArrays];
         this.successor = new int[allocArrays];
         return allocArrays;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashSet
-    public Set<E> convertToHashFloodingResistantImplementation() {
+    @Override
+    Set<E> convertToHashFloodingResistantImplementation() {
         Set<E> convertToHashFloodingResistantImplementation = super.convertToHashFloodingResistantImplementation();
         this.predecessor = null;
         this.successor = null;
@@ -76,7 +71,7 @@ public class CompactLinkedHashSet<E> extends CompactHashSet<E> {
         return requirePredecessors()[entry] - 1;
     }
 
-    @Override // com.google.common.collect.CompactHashSet
+    @Override
     int getSuccessor(int entry) {
         return requireSuccessors()[entry] - 1;
     }
@@ -102,17 +97,15 @@ public class CompactLinkedHashSet<E> extends CompactHashSet<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashSet
-    public void insertEntry(int entryIndex, @ParametricNullness E object, int hash, int mask) {
+    @Override
+    void insertEntry(int entryIndex, @ParametricNullness E object, int hash, int mask) {
         super.insertEntry(entryIndex, object, hash, mask);
         setSucceeds(this.lastEntry, entryIndex);
         setSucceeds(entryIndex, -2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashSet
-    public void moveLastEntry(int dstIndex, int mask) {
+    @Override
+    void moveLastEntry(int dstIndex, int mask) {
         int size = size() - 1;
         super.moveLastEntry(dstIndex, mask);
         setSucceeds(getPredecessor(dstIndex), getSuccessor(dstIndex));
@@ -124,35 +117,34 @@ public class CompactLinkedHashSet<E> extends CompactHashSet<E> {
         requireSuccessors()[size] = 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashSet
-    public void resizeEntries(int newCapacity) {
+    @Override
+    void resizeEntries(int newCapacity) {
         super.resizeEntries(newCapacity);
         this.predecessor = Arrays.copyOf(requirePredecessors(), newCapacity);
         this.successor = Arrays.copyOf(requireSuccessors(), newCapacity);
     }
 
-    @Override // com.google.common.collect.CompactHashSet
+    @Override
     int firstEntryIndex() {
         return this.firstEntry;
     }
 
-    @Override // com.google.common.collect.CompactHashSet
+    @Override
     int adjustAfterRemove(int indexBeforeRemove, int indexRemoved) {
         return indexBeforeRemove >= size() ? indexRemoved : indexBeforeRemove;
     }
 
-    @Override // com.google.common.collect.CompactHashSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public Object[] toArray() {
         return ObjectArrays.toArrayImpl(this);
     }
 
-    @Override // com.google.common.collect.CompactHashSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public <T> T[] toArray(T[] a2) {
         return (T[]) ObjectArrays.toArrayImpl(this, a2);
     }
 
-    @Override // com.google.common.collect.CompactHashSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public void clear() {
         if (needsAllocArrays()) {
             return;

@@ -19,16 +19,12 @@ import kotlin.sequences.Sequence;
 import kotlin.sequences.SequencesKt;
 import kotlin.text.StringsKt;
 import okhttp3.internal.url._UrlKt;
-/* compiled from: TypesJVM.kt */
 @Metadata(d1 = {"\u0000D\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\u001a\u001c\u0010\f\u001a\u00020\u0001*\u00020\u00022\b\b\u0002\u0010\r\u001a\u00020\u000eH\u0083\u0080\u0004b\u0002\b\n\u001a(\u0010\u000f\u001a\u00020\u00012\n\u0010\u0010\u001a\u0006\u0012\u0002\b\u00030\u00112\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013H\u0083\u0080\u0004b\u0002\b\n\u001a\u0012\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u0001H\u0082\u0080\u0004\"5\u0010\u0000\u001a\u00020\u0001*\u00020\u00028FX\u0087\u0084\br\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\tr\u0002\b\nr\u0002\b\u000b¢\u0006\f\u0012\u0004\b\u0003\u0010\u0004\u001a\u0004\b\u0005\u0010\u0006\"#\u0010\u0000\u001a\u00020\u0001*\u00020\u00148BX\u0083\u0084\br\u0002\b\n¢\u0006\f\u0012\u0004\b\u0003\u0010\u0015\u001a\u0004\b\u0005\u0010\u0016¨\u0006\u001a"}, d2 = {"javaType", "Ljava/lang/reflect/Type;", "Lkotlin/reflect/KType;", "getJavaType$annotations", "(Lkotlin/reflect/KType;)V", "getJavaType", "(Lkotlin/reflect/KType;)Ljava/lang/reflect/Type;", "Lkotlin/SinceKotlin;", "version", "1.4", "Lkotlin/ExperimentalStdlibApi;", "Lkotlin/internal/LowPriorityInOverloadResolution;", "computeJavaType", "forceWrapper", "", "createPossiblyInnerType", "jClass", "Ljava/lang/Class;", "arguments", "", "Lkotlin/reflect/KTypeProjection;", "(Lkotlin/reflect/KTypeProjection;)V", "(Lkotlin/reflect/KTypeProjection;)Ljava/lang/reflect/Type;", "typeToString", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "kotlin-stdlib"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class TypesJVMKt {
 
-    /* compiled from: TypesJVM.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[KVariance.values().length];
@@ -48,10 +44,10 @@ public final class TypesJVMKt {
         }
     }
 
-    public static /* synthetic */ void getJavaType$annotations(KType kType) {
+    public static void getJavaType$annotations(KType kType) {
     }
 
-    private static /* synthetic */ void getJavaType$annotations(KTypeProjection kTypeProjection) {
+    private static void getJavaType$annotations(KTypeProjection kTypeProjection) {
     }
 
     public static final Type getJavaType(KType kType) {
@@ -60,14 +56,13 @@ public final class TypesJVMKt {
         return (!(kType instanceof KTypeBase) || (javaType = ((KTypeBase) kType).getJavaType()) == null) ? computeJavaType$default(kType, false, 1, null) : javaType;
     }
 
-    static /* synthetic */ Type computeJavaType$default(KType kType, boolean z, int i, Object obj) {
+    static Type computeJavaType$default(KType kType, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
         return computeJavaType(kType, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Type computeJavaType(KType kType, boolean z) {
         TypeVariable<?>[] typeVariableArr;
         KClassifier classifier = kType.getClassifier();
@@ -181,7 +176,6 @@ public final class TypesJVMKt {
         return new WildcardTypeImpl(null, computeJavaType(type, true));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String typeToString(Type type) {
         if (type instanceof Class) {
             Class cls = (Class) type;

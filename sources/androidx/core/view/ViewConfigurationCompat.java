@@ -12,7 +12,6 @@ import androidx.core.util.Supplier;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
 import java.lang.reflect.Method;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class ViewConfigurationCompat {
     private static final int NO_FLING_MAX_VELOCITY = Integer.MIN_VALUE;
     private static final int NO_FLING_MIN_VELOCITY = Integer.MAX_VALUE;
@@ -97,8 +96,8 @@ public final class ViewConfigurationCompat {
             Resources resources = context.getResources();
             int preApi34MinimumFlingVelocityResId = getPreApi34MinimumFlingVelocityResId(resources, i3, i2);
             Objects.requireNonNull(viewConfiguration);
-            return getCompatFlingVelocityThreshold(resources, preApi34MinimumFlingVelocityResId, new Supplier() { // from class: androidx.core.view.ViewConfigurationCompat$$ExternalSyntheticLambda1
-                @Override // androidx.core.util.Supplier
+            return getCompatFlingVelocityThreshold(resources, preApi34MinimumFlingVelocityResId, new Supplier() {
+                @Override
                 public final Object get() {
                     int scaledMinimumFlingVelocity;
                     scaledMinimumFlingVelocity = viewConfiguration.getScaledMinimumFlingVelocity();
@@ -117,8 +116,8 @@ public final class ViewConfigurationCompat {
             Resources resources = context.getResources();
             int preApi34MaximumFlingVelocityResId = getPreApi34MaximumFlingVelocityResId(resources, i3, i2);
             Objects.requireNonNull(viewConfiguration);
-            return getCompatFlingVelocityThreshold(resources, preApi34MaximumFlingVelocityResId, new Supplier() { // from class: androidx.core.view.ViewConfigurationCompat$$ExternalSyntheticLambda0
-                @Override // androidx.core.util.Supplier
+            return getCompatFlingVelocityThreshold(resources, preApi34MaximumFlingVelocityResId, new Supplier() {
+                @Override
                 public final Object get() {
                     int scaledMaximumFlingVelocity;
                     scaledMaximumFlingVelocity = viewConfiguration.getScaledMaximumFlingVelocity();
@@ -132,7 +131,6 @@ public final class ViewConfigurationCompat {
     private ViewConfigurationCompat() {
     }
 
-    /* loaded from: classes2.dex */
     static class Api26Impl {
         private Api26Impl() {
         }
@@ -146,7 +144,6 @@ public final class ViewConfigurationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api28Impl {
         private Api28Impl() {
         }
@@ -160,7 +157,6 @@ public final class ViewConfigurationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api34Impl {
         private Api34Impl() {
         }

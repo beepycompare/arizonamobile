@@ -17,11 +17,8 @@ import io.appmetrica.analytics.impl.Q5;
 import io.appmetrica.analytics.impl.R5;
 import io.appmetrica.analytics.logger.appmetrica.internal.ImportantLogger;
 import java.util.concurrent.CountDownLatch;
-/* loaded from: classes5.dex */
 public class PreloadInfoContentProvider extends ContentProvider {
-
-    /* renamed from: a  reason: collision with root package name */
-    private boolean f1331a = false;
+    private boolean f1330a = false;
     private final UriMatcher b = new UriMatcher(-1);
 
     private void a(R5 r5, ContentValues contentValues) {
@@ -29,7 +26,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
         Context applicationContext = context == null ? null : context.getApplicationContext();
         if (applicationContext != null) {
             try {
-                Object invoke = r5.f746a.invoke(contentValues);
+                Object invoke = r5.f745a.invoke(contentValues);
                 if (invoke != null) {
                     r5.c.b(applicationContext);
                     if (((Boolean) r5.b.invoke(invoke)).booleanValue()) {
@@ -44,25 +41,25 @@ public class PreloadInfoContentProvider extends ContentProvider {
         }
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String str, String[] strArr) {
         Gj.a("Deleting is not supported", new Object[0]);
         return -1;
     }
 
     public synchronized void disable() {
-        this.f1331a = true;
+        this.f1330a = true;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues contentValues) {
         synchronized (this) {
-            if (this.f1331a) {
+            if (this.f1330a) {
                 return null;
             }
             if (contentValues != null) {
@@ -75,7 +72,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
                     a(new R5(new G3(), new H3(), Ba.d, "clids"), contentValues);
                 }
             }
-            CountDownLatch countDownLatch = Q5.f731a;
+            CountDownLatch countDownLatch = Q5.f730a;
             if (countDownLatch != null) {
                 countDownLatch.countDown();
             }
@@ -83,7 +80,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
         }
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         String str;
         Context context = getContext();
@@ -96,18 +93,18 @@ public class PreloadInfoContentProvider extends ContentProvider {
         String str2 = str + ".appmetrica.preloadinfo.retail";
         this.b.addURI(str2, "preloadinfo", 1);
         this.b.addURI(str2, "clids", 2);
-        Q5.f731a = new CountDownLatch(1);
+        Q5.f730a = new CountDownLatch(1);
         Q5.b = this;
         return true;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
         Gj.a("Query is not supported", new Object[0]);
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
         Gj.a("Updating is not supported", new Object[0]);
         return -1;

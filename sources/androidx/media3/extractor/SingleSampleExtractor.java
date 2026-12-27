@@ -7,7 +7,6 @@ import androidx.media3.common.util.ParsableByteArray;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class SingleSampleExtractor implements Extractor {
     private static final int FIXED_READ_LENGTH = 1024;
     public static final int IMAGE_TRACK_ID = 1024;
@@ -21,7 +20,7 @@ public final class SingleSampleExtractor implements Extractor {
     private int state;
     private TrackOutput trackOutput;
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
@@ -31,7 +30,7 @@ public final class SingleSampleExtractor implements Extractor {
         this.sampleMimeType = str;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         Preconditions.checkState((this.fileSignature == -1 || this.fileSignatureLength == -1) ? false : true);
         ParsableByteArray parsableByteArray = new ParsableByteArray(this.fileSignatureLength);
@@ -39,13 +38,13 @@ public final class SingleSampleExtractor implements Extractor {
         return parsableByteArray.readUnsignedShort() == this.fileSignature;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
         outputImageTrackAndSeekMap(this.sampleMimeType);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int i = this.state;
         if (i == 1) {
@@ -58,7 +57,7 @@ public final class SingleSampleExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         if (j == 0 || this.state == 1) {
             this.state = 1;

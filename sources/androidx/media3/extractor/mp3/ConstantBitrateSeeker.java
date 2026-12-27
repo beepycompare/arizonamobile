@@ -2,7 +2,6 @@ package androidx.media3.extractor.mp3;
 
 import androidx.media3.extractor.ConstantBitrateSeekMap;
 import androidx.media3.extractor.MpegAudioUtil;
-/* loaded from: classes3.dex */
 final class ConstantBitrateSeeker extends ConstantBitrateSeekMap implements Seeker {
     private final boolean allowSeeksIfLengthUnknown;
     private final int bitrate;
@@ -27,22 +26,22 @@ final class ConstantBitrateSeeker extends ConstantBitrateSeekMap implements Seek
         this.dataEndPosition = j == -1 ? -1L : j;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getTimeUs(long j) {
         return getTimeUsAtPosition(j);
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataStartPosition() {
         return this.firstFramePosition;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataEndPosition() {
         return this.dataEndPosition;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public int getAverageBitrate() {
         return this.bitrate;
     }

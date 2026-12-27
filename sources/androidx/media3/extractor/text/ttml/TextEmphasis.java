@@ -3,15 +3,12 @@ package androidx.media3.extractor.text.ttml;
 import android.text.TextUtils;
 import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Iterables;
-import com.google.common.collect.Sets;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 final class TextEmphasis {
     public static final int MARK_SHAPE_AUTO = -1;
     public static final int POSITION_OUTSIDE = -2;
@@ -27,7 +24,6 @@ final class TextEmphasis {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Position {
     }
 
@@ -48,84 +44,15 @@ final class TextEmphasis {
         return parseWords(ImmutableSet.copyOf(TextUtils.split(lowerCase, WHITESPACE_PATTERN)));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x00e0, code lost:
-        if (r7.equals(androidx.media3.extractor.text.ttml.TtmlNode.TEXT_EMPHASIS_MARK_DOT) == false) goto L46;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00cf  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00ee  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static TextEmphasis parseWords(ImmutableSet<String> immutableSet) {
-        int i;
-        Sets.SetView intersection;
-        int i2;
-        int hashCode;
-        String str = (String) Iterables.getFirst(Sets.intersection(POSITION_VALUES, immutableSet), TtmlNode.ANNOTATION_POSITION_OUTSIDE);
-        int hashCode2 = str.hashCode();
-        int i3 = 2;
-        if (hashCode2 != -1392885889) {
-            if (hashCode2 != -1106037339) {
-                if (hashCode2 == 92734940 && str.equals(TtmlNode.ANNOTATION_POSITION_AFTER)) {
-                    i = 2;
-                }
-            } else if (str.equals(TtmlNode.ANNOTATION_POSITION_OUTSIDE)) {
-                i = -2;
-            }
-            intersection = Sets.intersection(SINGLE_STYLE_VALUES, immutableSet);
-            int i4 = -1;
-            if (intersection.isEmpty()) {
-                String str2 = (String) intersection.iterator().next();
-                int hashCode3 = str2.hashCode();
-                if (hashCode3 == 3005871) {
-                    str2.equals("auto");
-                } else if (hashCode3 == 3387192 && str2.equals("none")) {
-                    i4 = 0;
-                }
-                return new TextEmphasis(i4, 0, i);
-            }
-            Sets.SetView intersection2 = Sets.intersection(MARK_FILL_VALUES, immutableSet);
-            Sets.SetView intersection3 = Sets.intersection(MARK_SHAPE_VALUES, immutableSet);
-            if (intersection2.isEmpty() && intersection3.isEmpty()) {
-                return new TextEmphasis(-1, 0, i);
-            }
-            String str3 = (String) Iterables.getFirst(intersection2, TtmlNode.TEXT_EMPHASIS_MARK_FILLED);
-            int hashCode4 = str3.hashCode();
-            if (hashCode4 == -1274499742) {
-                str3.equals(TtmlNode.TEXT_EMPHASIS_MARK_FILLED);
-            } else if (hashCode4 == 3417674 && str3.equals(TtmlNode.TEXT_EMPHASIS_MARK_OPEN)) {
-                i2 = 2;
-                String str4 = (String) Iterables.getFirst(intersection3, TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
-                hashCode = str4.hashCode();
-                if (hashCode != -1360216880) {
-                    str4.equals(TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
-                } else {
-                    if (hashCode != -905816648) {
-                        if (hashCode == 99657) {
-                        }
-                    } else if (str4.equals(TtmlNode.TEXT_EMPHASIS_MARK_SESAME)) {
-                        i3 = 3;
-                    }
-                    return new TextEmphasis(i3, i2, i);
-                }
-                i3 = 1;
-                return new TextEmphasis(i3, i2, i);
-            }
-            i2 = 1;
-            String str42 = (String) Iterables.getFirst(intersection3, TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
-            hashCode = str42.hashCode();
-            if (hashCode != -1360216880) {
-            }
-            i3 = 1;
-            return new TextEmphasis(i3, i2, i);
-        }
-        str.equals(TtmlNode.ANNOTATION_POSITION_BEFORE);
-        i = 1;
-        intersection = Sets.intersection(SINGLE_STYLE_VALUES, immutableSet);
-        int i42 = -1;
-        if (intersection.isEmpty()) {
-        }
+    private static androidx.media3.extractor.text.ttml.TextEmphasis parseWords(com.google.common.collect.ImmutableSet<java.lang.String> r7) {
+        /*
+            Method dump skipped, instructions count: 249
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.ttml.TextEmphasis.parseWords(com.google.common.collect.ImmutableSet):androidx.media3.extractor.text.ttml.TextEmphasis");
     }
 }

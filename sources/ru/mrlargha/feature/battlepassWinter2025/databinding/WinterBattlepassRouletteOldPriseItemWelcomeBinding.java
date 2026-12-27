@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassRouletteOldPriseItemWelcomeBinding implements ViewBinding {
     public final FrameLayout bg;
     public final ImageView imagePrise;
@@ -30,7 +29,7 @@ public final class WinterBattlepassRouletteOldPriseItemWelcomeBinding implements
         this.timerContainer = frameLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

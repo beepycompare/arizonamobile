@@ -8,7 +8,6 @@ import io.reactivex.internal.util.ExceptionHelper;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class ListCompositeDisposable implements Disposable, DisposableContainer {
     volatile boolean disposed;
     List<Disposable> resources;
@@ -34,7 +33,7 @@ public final class ListCompositeDisposable implements Disposable, DisposableCont
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         if (this.disposed) {
             return;
@@ -50,12 +49,12 @@ public final class ListCompositeDisposable implements Disposable, DisposableCont
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.disposed;
     }
 
-    @Override // io.reactivex.internal.disposables.DisposableContainer
+    @Override
     public boolean add(Disposable disposable) {
         ObjectHelper.requireNonNull(disposable, "d is null");
         if (!this.disposed) {
@@ -99,7 +98,7 @@ public final class ListCompositeDisposable implements Disposable, DisposableCont
         return false;
     }
 
-    @Override // io.reactivex.internal.disposables.DisposableContainer
+    @Override
     public boolean remove(Disposable disposable) {
         if (delete(disposable)) {
             disposable.dispose();
@@ -108,7 +107,7 @@ public final class ListCompositeDisposable implements Disposable, DisposableCont
         return false;
     }
 
-    @Override // io.reactivex.internal.disposables.DisposableContainer
+    @Override
     public boolean delete(Disposable disposable) {
         ObjectHelper.requireNonNull(disposable, "Disposable item is null");
         if (this.disposed) {

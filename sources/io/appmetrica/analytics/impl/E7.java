@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class E7 extends MessageNano {
     public static volatile E7[] k;
-
-    /* renamed from: a  reason: collision with root package name */
-    public int f528a;
+    public int f527a;
     public double b;
     public double c;
     public int d;
@@ -39,7 +36,7 @@ public final class E7 extends MessageNano {
     }
 
     public final E7 a() {
-        this.f528a = -1;
+        this.f527a = -1;
         this.b = -1.0d;
         this.c = -1.0d;
         this.d = -1;
@@ -53,10 +50,10 @@ public final class E7 extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f528a;
+        int i = this.f527a;
         if (i != -1) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(1, i);
         }
@@ -92,9 +89,9 @@ public final class E7 extends MessageNano {
         return !this.j.equals("") ? CodedOutputByteBufferNano.computeStringSize(10, this.j) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f528a;
+        int i = this.f527a;
         if (i != -1) {
             codedOutputByteBufferNano.writeInt32(1, i);
         }
@@ -137,8 +134,7 @@ public final class E7 extends MessageNano {
         return new E7().mergeFrom(codedInputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final E7 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -150,7 +146,7 @@ public final class E7 extends MessageNano {
                     if (readInt32 != -1 && readInt32 != 0 && readInt32 != 1) {
                         break;
                     } else {
-                        this.f528a = readInt32;
+                        this.f527a = readInt32;
                         break;
                     }
                 case 17:

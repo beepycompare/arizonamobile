@@ -1,14 +1,8 @@
 package io.appmetrica.analytics.impl;
 
-import io.appmetrica.analytics.BuildConfig;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import kotlin.text.StringsKt;
-/* loaded from: classes5.dex */
-public final class Dm extends C0184d6 {
+public final class Dm extends C0185d6 {
     public List d;
     public List e;
     public String f;
@@ -66,44 +60,89 @@ public final class Dm extends C0184d6 {
         return this.o;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0052, code lost:
-        if (r3 != null) goto L26;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final List<String> k() {
-        ArrayList arrayList;
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        if (!Oo.a((Collection) this.d)) {
-            linkedHashSet.addAll(this.d);
-        }
-        if (!Oo.a((Collection) this.e)) {
-            linkedHashSet.addAll(this.e);
-        }
-        String[] strArr = (String[]) this.p.f873a.a();
-        if (strArr != null) {
-            arrayList = new ArrayList();
-            for (String str : strArr) {
-                str = (str == null || StringsKt.isBlank(str)) ? null : null;
-                if (str != null) {
-                    arrayList.add(str);
-                }
-            }
-            if (arrayList.isEmpty()) {
-                arrayList = null;
-            }
-        }
-        String[] strArr2 = BuildConfig.DEFAULT_HOSTS;
-        arrayList = new ArrayList();
-        for (String str2 : strArr2) {
-            str2 = (str2 == null || StringsKt.isBlank(str2)) ? null : null;
-            if (str2 != null) {
-                arrayList.add(str2);
-            }
-        }
-        linkedHashSet.addAll(arrayList);
-        return new ArrayList(linkedHashSet);
+    public final java.util.List<java.lang.String> k() {
+        /*
+            r8 = this;
+            java.util.LinkedHashSet r0 = new java.util.LinkedHashSet
+            r0.<init>()
+            java.util.List r1 = r8.d
+            boolean r1 = io.appmetrica.analytics.impl.Oo.a(r1)
+            if (r1 != 0) goto L12
+            java.util.List r1 = r8.d
+            r0.addAll(r1)
+        L12:
+            java.util.List r1 = r8.e
+            boolean r1 = io.appmetrica.analytics.impl.Oo.a(r1)
+            if (r1 != 0) goto L1f
+            java.util.List r1 = r8.e
+            r0.addAll(r1)
+        L1f:
+            io.appmetrica.analytics.impl.Z7 r8 = r8.p
+            io.appmetrica.analytics.impl.vn r8 = r8.f872a
+            java.lang.Object r8 = r8.a()
+            java.lang.String[] r8 = (java.lang.String[]) r8
+            r1 = 0
+            r2 = 0
+            if (r8 == 0) goto L55
+            java.util.ArrayList r3 = new java.util.ArrayList
+            r3.<init>()
+            int r4 = r8.length
+            r5 = r1
+        L34:
+            if (r5 >= r4) goto L4a
+            r6 = r8[r5]
+            if (r6 == 0) goto L41
+            boolean r7 = kotlin.text.StringsKt.isBlank(r6)
+            if (r7 != 0) goto L41
+            goto L42
+        L41:
+            r6 = r2
+        L42:
+            if (r6 == 0) goto L47
+            r3.add(r6)
+        L47:
+            int r5 = r5 + 1
+            goto L34
+        L4a:
+            boolean r8 = r3.isEmpty()
+            if (r8 != 0) goto L51
+            goto L52
+        L51:
+            r3 = r2
+        L52:
+            if (r3 == 0) goto L55
+            goto L73
+        L55:
+            java.lang.String[] r8 = io.appmetrica.analytics.BuildConfig.DEFAULT_HOSTS
+            java.util.ArrayList r3 = new java.util.ArrayList
+            r3.<init>()
+            int r4 = r8.length
+        L5d:
+            if (r1 >= r4) goto L73
+            r5 = r8[r1]
+            if (r5 == 0) goto L6a
+            boolean r6 = kotlin.text.StringsKt.isBlank(r5)
+            if (r6 != 0) goto L6a
+            goto L6b
+        L6a:
+            r5 = r2
+        L6b:
+            if (r5 == 0) goto L70
+            r3.add(r5)
+        L70:
+            int r1 = r1 + 1
+            goto L5d
+        L73:
+            r0.addAll(r3)
+            java.util.ArrayList r8 = new java.util.ArrayList
+            r8.<init>(r0)
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.impl.Dm.k():java.util.List");
     }
 
     public final List<String> l() {
@@ -122,13 +161,13 @@ public final class Dm extends C0184d6 {
         return this.l;
     }
 
-    @Override // io.appmetrica.analytics.impl.C0184d6, io.appmetrica.analytics.networktasks.internal.BaseRequestConfig
+    @Override
     public final String toString() {
         return "StartupRequestConfig{mStartupHostsFromStartup=" + this.d + ", mStartupHostsFromClient=" + this.e + ", mDistributionReferrer='" + this.f + "', mInstallReferrerSource='" + this.g + "', mClidsFromClient=" + this.h + ", mNewCustomHosts=" + this.j + ", mHasNewCustomHosts=" + this.k + ", mSuccessfulStartup=" + this.l + ", mCountryInit='" + this.m + "', mFirstStartupTime=" + this.n + "} " + super.toString();
     }
 
     public Dm(Fg fg, Z7 z7) {
-        this.i = new I3(null, EnumC0392l8.d);
+        this.i = new I3(null, EnumC0393l8.d);
         this.n = 0L;
         this.o = fg;
         this.p = z7;

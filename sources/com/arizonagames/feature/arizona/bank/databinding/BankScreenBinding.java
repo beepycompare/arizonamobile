@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankScreenBinding implements ViewBinding {
     public final ImageView bankCardIssuePreviewBg;
     public final CustomCardView bankContent;
@@ -34,7 +33,7 @@ public final class BankScreenBinding implements ViewBinding {
         this.buttonClose = customCardView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

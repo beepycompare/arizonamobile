@@ -4,7 +4,6 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-/* loaded from: classes4.dex */
 class ViewOffsetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
     private int tempLeftRightOffset;
     private int tempTopBottomOffset;
@@ -21,7 +20,7 @@ class ViewOffsetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
         this.tempLeftRightOffset = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         layoutChild(coordinatorLayout, v, i);
         if (this.viewOffsetHelper == null) {
@@ -43,8 +42,7 @@ class ViewOffsetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void layoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
+    protected void layoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         coordinatorLayout.onLayoutChild(v, i);
     }
 

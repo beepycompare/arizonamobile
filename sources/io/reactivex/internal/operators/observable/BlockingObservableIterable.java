@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-/* loaded from: classes5.dex */
 public final class BlockingObservableIterable<T> implements Iterable<T> {
     final int bufferSize;
     final ObservableSource<? extends T> source;
@@ -23,14 +22,13 @@ public final class BlockingObservableIterable<T> implements Iterable<T> {
         this.bufferSize = i;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         BlockingObservableIterator blockingObservableIterator = new BlockingObservableIterator(this.bufferSize);
         this.source.subscribe(blockingObservableIterator);
         return blockingObservableIterator;
     }
 
-    /* loaded from: classes5.dex */
     static final class BlockingObservableIterator<T> extends AtomicReference<Disposable> implements Observer<T>, Iterator<T>, Disposable {
         private static final long serialVersionUID = 6695226475494099826L;
         final Condition condition;
@@ -46,7 +44,7 @@ public final class BlockingObservableIterable<T> implements Iterable<T> {
             this.condition = reentrantLock.newCondition();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             while (!isDisposed()) {
                 boolean z = this.done;
@@ -83,7 +81,7 @@ public final class BlockingObservableIterable<T> implements Iterable<T> {
             throw ExceptionHelper.wrapOrThrow(th2);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public T next() {
             if (hasNext()) {
                 return this.queue.poll();
@@ -91,25 +89,25 @@ public final class BlockingObservableIterable<T> implements Iterable<T> {
             throw new NoSuchElementException();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.queue.offer(t);
             signalConsumer();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             signalConsumer();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             signalConsumer();
@@ -124,18 +122,18 @@ public final class BlockingObservableIterable<T> implements Iterable<T> {
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException("remove");
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
             signalConsumer();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

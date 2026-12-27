@@ -6,39 +6,31 @@ import kotlin.Metadata;
 import kotlin.jvm.JvmInline;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SlotTable.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0010\u000e\n\u0000\b\u0081@\u0018\u00002\u00020\u0001B\u0011\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\r\u0010\f\u001a\u00020\r¢\u0006\u0004\b\u000e\u0010\u000fJ\r\u0010\u0010\u001a\u00020\r¢\u0006\u0004\b\u0011\u0010\u000fJ\r\u0010\u0012\u001a\u00020\t¢\u0006\u0004\b\u0013\u0010\u0014J\r\u0010\u0015\u001a\u00020\t¢\u0006\u0004\b\u0016\u0010\u0014J\r\u0010\u0017\u001a\u00020\u0007¢\u0006\u0004\b\u0018\u0010\u0019J\u0014\u0010\u001a\u001a\u00020\r2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001c\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\u001d\u001a\u00020\u001eHÖ\u0081\u0004R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\u0088\u0001\u0002\u0092\u0001\u00020\u0003¨\u0006\u001f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/PrioritySet;", "", "list", "Landroidx/collection/MutableIntList;", "constructor-impl", "(Landroidx/collection/MutableIntList;)Landroidx/collection/MutableIntList;", "add", "", "value", "", "add-impl", "(Landroidx/collection/MutableIntList;I)V", "isEmpty", "", "isEmpty-impl", "(Landroidx/collection/MutableIntList;)Z", "isNotEmpty", "isNotEmpty-impl", "peek", "peek-impl", "(Landroidx/collection/MutableIntList;)I", "takeMax", "takeMax-impl", "validateHeap", "validateHeap-impl", "(Landroidx/collection/MutableIntList;)V", "equals", "other", "hashCode", "toString", "", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
 @JvmInline
-/* loaded from: classes.dex */
 public final class PrioritySet {
     private final MutableIntList list;
 
-    /* renamed from: box-impl  reason: not valid java name */
-    public static final /* synthetic */ PrioritySet m4540boximpl(MutableIntList mutableIntList) {
+    public static final PrioritySet m4540boximpl(MutableIntList mutableIntList) {
         return new PrioritySet(mutableIntList);
     }
 
-    /* renamed from: constructor-impl  reason: not valid java name */
     public static MutableIntList m4541constructorimpl(MutableIntList mutableIntList) {
         return mutableIntList;
     }
 
-    /* renamed from: equals-impl  reason: not valid java name */
     public static boolean m4543equalsimpl(MutableIntList mutableIntList, Object obj) {
         return (obj instanceof PrioritySet) && Intrinsics.areEqual(mutableIntList, ((PrioritySet) obj).m4552unboximpl());
     }
 
-    /* renamed from: equals-impl0  reason: not valid java name */
     public static final boolean m4544equalsimpl0(MutableIntList mutableIntList, MutableIntList mutableIntList2) {
         return Intrinsics.areEqual(mutableIntList, mutableIntList2);
     }
 
-    /* renamed from: hashCode-impl  reason: not valid java name */
     public static int m4545hashCodeimpl(MutableIntList mutableIntList) {
         return mutableIntList.hashCode();
     }
 
-    /* renamed from: toString-impl  reason: not valid java name */
     public static String m4550toStringimpl(MutableIntList mutableIntList) {
         return "PrioritySet(list=" + mutableIntList + ')';
     }
@@ -55,16 +47,14 @@ public final class PrioritySet {
         return m4550toStringimpl(this.list);
     }
 
-    /* renamed from: unbox-impl  reason: not valid java name */
-    public final /* synthetic */ MutableIntList m4552unboximpl() {
+    public final MutableIntList m4552unboximpl() {
         return this.list;
     }
 
-    private /* synthetic */ PrioritySet(MutableIntList mutableIntList) {
+    private PrioritySet(MutableIntList mutableIntList) {
         this.list = mutableIntList;
     }
 
-    /* renamed from: add-impl  reason: not valid java name */
     public static final void m4539addimpl(MutableIntList mutableIntList, int i) {
         MutableIntList mutableIntList2 = mutableIntList;
         if (mutableIntList2._size == 0 || !(mutableIntList.get(0) == i || mutableIntList.get(mutableIntList2._size - 1) == i)) {
@@ -83,22 +73,18 @@ public final class PrioritySet {
         }
     }
 
-    /* renamed from: isEmpty-impl  reason: not valid java name */
     public static final boolean m4546isEmptyimpl(MutableIntList mutableIntList) {
         return mutableIntList._size == 0;
     }
 
-    /* renamed from: isNotEmpty-impl  reason: not valid java name */
     public static final boolean m4547isNotEmptyimpl(MutableIntList mutableIntList) {
         return mutableIntList._size != 0;
     }
 
-    /* renamed from: peek-impl  reason: not valid java name */
     public static final int m4548peekimpl(MutableIntList mutableIntList) {
         return mutableIntList.first();
     }
 
-    /* renamed from: takeMax-impl  reason: not valid java name */
     public static final int m4549takeMaximpl(MutableIntList mutableIntList) {
         int i;
         MutableIntList mutableIntList2 = mutableIntList;
@@ -131,7 +117,6 @@ public final class PrioritySet {
         return i3;
     }
 
-    /* renamed from: validateHeap-impl  reason: not valid java name */
     public static final void m4551validateHeapimpl(MutableIntList mutableIntList) {
         int i = mutableIntList._size;
         int i2 = i / 2;
@@ -153,8 +138,7 @@ public final class PrioritySet {
         }
     }
 
-    /* renamed from: constructor-impl$default  reason: not valid java name */
-    public static /* synthetic */ MutableIntList m4542constructorimpl$default(MutableIntList mutableIntList, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public static MutableIntList m4542constructorimpl$default(MutableIntList mutableIntList, int i, DefaultConstructorMarker defaultConstructorMarker) {
         if ((i & 1) != 0) {
             mutableIntList = new MutableIntList(0, 1, null);
         }

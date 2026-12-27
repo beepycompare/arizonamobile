@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutGuardBtnInventoryBinding implements ViewBinding {
     public final TextView btnGuardInventory;
     public final ConstraintLayout parentLayout;
@@ -20,7 +19,7 @@ public final class LayoutGuardBtnInventoryBinding implements ViewBinding {
         this.parentLayout = parentLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

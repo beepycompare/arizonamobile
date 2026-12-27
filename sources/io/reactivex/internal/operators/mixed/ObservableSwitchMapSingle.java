@@ -14,7 +14,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
     final boolean delayErrors;
     final Function<? super T, ? extends SingleSource<? extends R>> mapper;
@@ -26,7 +25,7 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         if (ScalarXMapZHelper.tryAsSingle(this.source, this.mapper, observer)) {
             return;
@@ -34,7 +33,6 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
         this.source.subscribe(new SwitchMapSingleMainObserver(observer, this.mapper, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class SwitchMapSingleMainObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable {
         static final SwitchMapSingleObserver<Object> INNER_DISPOSED = new SwitchMapSingleObserver<>(null);
         private static final long serialVersionUID = -5402190102429853762L;
@@ -53,7 +51,7 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -61,8 +59,7 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             SwitchMapSingleObserver<R> switchMapSingleObserver;
             SwitchMapSingleObserver<R> switchMapSingleObserver2 = this.inner.get();
@@ -87,7 +84,7 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (!this.delayErrors) {
@@ -100,13 +97,12 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void disposeInner() {
             SwitchMapSingleObserver<Object> switchMapSingleObserver = INNER_DISPOSED;
             SwitchMapSingleObserver<Object> switchMapSingleObserver2 = (SwitchMapSingleObserver) this.inner.getAndSet(switchMapSingleObserver);
@@ -116,14 +112,14 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
             switchMapSingleObserver2.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
             this.upstream.dispose();
             disposeInner();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -177,9 +173,7 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class SwitchMapSingleObserver<R> extends AtomicReference<Disposable> implements SingleObserver<R> {
+        static final class SwitchMapSingleObserver<R> extends AtomicReference<Disposable> implements SingleObserver<R> {
             private static final long serialVersionUID = 8042919737683345351L;
             volatile R item;
             final SwitchMapSingleMainObserver<?, R> parent;
@@ -188,18 +182,18 @@ public final class ObservableSwitchMapSingle<T, R> extends Observable<R> {
                 this.parent = switchMapSingleMainObserver;
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSuccess(R r) {
                 this.item = r;
                 this.parent.drain();
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(this, th);
             }

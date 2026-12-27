@@ -32,7 +32,6 @@ import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
-/* loaded from: classes2.dex */
 public final class LocationManagerCompat {
     private static final long GET_CURRENT_LOCATION_TIMEOUT_MS = 30000;
     private static final long MAX_CURRENT_LOCATION_AGE_MS = 10000;
@@ -75,8 +74,8 @@ public final class LocationManagerCompat {
         }
         final Location lastKnownLocation = locationManager.getLastKnownLocation(str);
         if (lastKnownLocation != null && SystemClock.elapsedRealtime() - LocationCompat.getElapsedRealtimeMillis(lastKnownLocation) < 10000) {
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     Consumer.this.accept(lastKnownLocation);
                 }
@@ -87,8 +86,8 @@ public final class LocationManagerCompat {
         locationManager.requestLocationUpdates(str, 0L, 0.0f, cancellableLocationListener, Looper.getMainLooper());
         if (cancellationSignal != null) {
             Objects.requireNonNull(cancellableLocationListener);
-            cancellationSignal.setOnCancelListener(new CancellationSignal.OnCancelListener() { // from class: androidx.core.location.LocationManagerCompat$$ExternalSyntheticLambda1
-                @Override // android.os.CancellationSignal.OnCancelListener
+            cancellationSignal.setOnCancelListener(new CancellationSignal.OnCancelListener() {
+                @Override
                 public final void onCancel() {
                     LocationManagerCompat.CancellableLocationListener.this.cancel();
                 }
@@ -172,9 +171,7 @@ public final class LocationManagerCompat {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class GnssListenersHolder {
+    private static class GnssListenersHolder {
         static final SimpleArrayMap<Object, Object> sGnssStatusListeners = new SimpleArrayMap<>();
         static final SimpleArrayMap<GnssMeasurementsEvent.Callback, GnssMeasurementsEvent.Callback> sGnssMeasurementListeners = new SimpleArrayMap<>();
 
@@ -299,9 +296,7 @@ public final class LocationManagerCompat {
     private LocationManagerCompat() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class LocationListenerKey {
+    private static class LocationListenerKey {
         final LocationListenerCompat mListener;
         final String mProvider;
 
@@ -323,9 +318,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class LocationListenerTransport implements LocationListener {
+    private static class LocationListenerTransport implements LocationListener {
         final Executor mExecutor;
         volatile LocationListenerKey mKey;
 
@@ -342,22 +335,20 @@ public final class LocationManagerCompat {
             this.mKey = null;
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onLocationChanged(final Location location) {
             if (this.mKey == null) {
                 return;
             }
-            this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$LocationListenerTransport$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            this.mExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.LocationListenerTransport.this.m8692xa8d50b3d(location);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onLocationChanged$0$androidx-core-location-LocationManagerCompat$LocationListenerTransport  reason: not valid java name */
-        public /* synthetic */ void m8692xa8d50b3d(Location location) {
+        void m8692xa8d50b3d(Location location) {
             LocationListenerKey locationListenerKey = this.mKey;
             if (locationListenerKey == null) {
                 return;
@@ -365,22 +356,20 @@ public final class LocationManagerCompat {
             locationListenerKey.mListener.onLocationChanged(location);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onLocationChanged(final List<Location> list) {
             if (this.mKey == null) {
                 return;
             }
-            this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$LocationListenerTransport$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            this.mExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.LocationListenerTransport.this.m8693x2b1fc01c(list);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onLocationChanged$1$androidx-core-location-LocationManagerCompat$LocationListenerTransport  reason: not valid java name */
-        public /* synthetic */ void m8693x2b1fc01c(List list) {
+        void m8693x2b1fc01c(List list) {
             LocationListenerKey locationListenerKey = this.mKey;
             if (locationListenerKey == null) {
                 return;
@@ -388,22 +377,20 @@ public final class LocationManagerCompat {
             locationListenerKey.mListener.onLocationChanged(list);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onFlushComplete(final int i) {
             if (this.mKey == null) {
                 return;
             }
-            this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$LocationListenerTransport$$ExternalSyntheticLambda4
-                @Override // java.lang.Runnable
+            this.mExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.LocationListenerTransport.this.m8691xf04cfe9d(i);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onFlushComplete$2$androidx-core-location-LocationManagerCompat$LocationListenerTransport  reason: not valid java name */
-        public /* synthetic */ void m8691xf04cfe9d(int i) {
+        void m8691xf04cfe9d(int i) {
             LocationListenerKey locationListenerKey = this.mKey;
             if (locationListenerKey == null) {
                 return;
@@ -411,22 +398,20 @@ public final class LocationManagerCompat {
             locationListenerKey.mListener.onFlushComplete(i);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onStatusChanged(final String str, final int i, final Bundle bundle) {
             if (this.mKey == null) {
                 return;
             }
-            this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$LocationListenerTransport$$ExternalSyntheticLambda5
-                @Override // java.lang.Runnable
+            this.mExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.LocationListenerTransport.this.m8696xdbe6a717(str, i, bundle);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onStatusChanged$3$androidx-core-location-LocationManagerCompat$LocationListenerTransport  reason: not valid java name */
-        public /* synthetic */ void m8696xdbe6a717(String str, int i, Bundle bundle) {
+        void m8696xdbe6a717(String str, int i, Bundle bundle) {
             LocationListenerKey locationListenerKey = this.mKey;
             if (locationListenerKey == null) {
                 return;
@@ -434,22 +419,20 @@ public final class LocationManagerCompat {
             locationListenerKey.mListener.onStatusChanged(str, i, bundle);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onProviderEnabled(final String str) {
             if (this.mKey == null) {
                 return;
             }
-            this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$LocationListenerTransport$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.mExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.LocationListenerTransport.this.m8695x5a2a7b08(str);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onProviderEnabled$4$androidx-core-location-LocationManagerCompat$LocationListenerTransport  reason: not valid java name */
-        public /* synthetic */ void m8695x5a2a7b08(String str) {
+        void m8695x5a2a7b08(String str) {
             LocationListenerKey locationListenerKey = this.mKey;
             if (locationListenerKey == null) {
                 return;
@@ -457,22 +440,20 @@ public final class LocationManagerCompat {
             locationListenerKey.mListener.onProviderEnabled(str);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onProviderDisabled(final String str) {
             if (this.mKey == null) {
                 return;
             }
-            this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$LocationListenerTransport$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.mExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.LocationListenerTransport.this.m8694x442abc92(str);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onProviderDisabled$5$androidx-core-location-LocationManagerCompat$LocationListenerTransport  reason: not valid java name */
-        public /* synthetic */ void m8694x442abc92(String str) {
+        void m8694x442abc92(String str) {
             LocationListenerKey locationListenerKey = this.mKey;
             if (locationListenerKey == null) {
                 return;
@@ -481,9 +462,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class GnssMeasurementsTransport extends GnssMeasurementsEvent.Callback {
+    private static class GnssMeasurementsTransport extends GnssMeasurementsEvent.Callback {
         final GnssMeasurementsEvent.Callback mCallback;
         volatile Executor mExecutor;
 
@@ -496,46 +475,42 @@ public final class LocationManagerCompat {
             this.mExecutor = null;
         }
 
-        @Override // android.location.GnssMeasurementsEvent.Callback
+        @Override
         public void onGnssMeasurementsReceived(final GnssMeasurementsEvent gnssMeasurementsEvent) {
             final Executor executor = this.mExecutor;
             if (executor == null) {
                 return;
             }
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$GnssMeasurementsTransport$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.GnssMeasurementsTransport.this.m8685xb1484c70(executor, gnssMeasurementsEvent);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onGnssMeasurementsReceived$0$androidx-core-location-LocationManagerCompat$GnssMeasurementsTransport  reason: not valid java name */
-        public /* synthetic */ void m8685xb1484c70(Executor executor, GnssMeasurementsEvent gnssMeasurementsEvent) {
+        void m8685xb1484c70(Executor executor, GnssMeasurementsEvent gnssMeasurementsEvent) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onGnssMeasurementsReceived(gnssMeasurementsEvent);
         }
 
-        @Override // android.location.GnssMeasurementsEvent.Callback
+        @Override
         public void onStatusChanged(final int i) {
             final Executor executor = this.mExecutor;
             if (executor == null) {
                 return;
             }
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$GnssMeasurementsTransport$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.GnssMeasurementsTransport.this.m8686xdc872524(executor, i);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onStatusChanged$1$androidx-core-location-LocationManagerCompat$GnssMeasurementsTransport  reason: not valid java name */
-        public /* synthetic */ void m8686xdc872524(Executor executor, int i) {
+        void m8686xdc872524(Executor executor, int i) {
             if (this.mExecutor != executor) {
                 return;
             }
@@ -543,9 +518,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class GnssStatusTransport extends GnssStatus.Callback {
+    private static class GnssStatusTransport extends GnssStatus.Callback {
         final GnssStatusCompat.Callback mCallback;
 
         GnssStatusTransport(GnssStatusCompat.Callback callback) {
@@ -553,30 +526,28 @@ public final class LocationManagerCompat {
             this.mCallback = callback;
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onStarted() {
             this.mCallback.onStarted();
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onStopped() {
             this.mCallback.onStopped();
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onFirstFix(int i) {
             this.mCallback.onFirstFix(i);
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onSatelliteStatusChanged(GnssStatus gnssStatus) {
             this.mCallback.onSatelliteStatusChanged(GnssStatusCompat.wrap(gnssStatus));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class PreRGnssStatusTransport extends GnssStatus.Callback {
+    private static class PreRGnssStatusTransport extends GnssStatus.Callback {
         final GnssStatusCompat.Callback mCallback;
         volatile Executor mExecutor;
 
@@ -595,92 +566,84 @@ public final class LocationManagerCompat {
             this.mExecutor = null;
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onStarted() {
             final Executor executor = this.mExecutor;
             if (executor == null) {
                 return;
             }
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$PreRGnssStatusTransport$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.PreRGnssStatusTransport.this.m8699x7ba12b9c(executor);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onStarted$0$androidx-core-location-LocationManagerCompat$PreRGnssStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8699x7ba12b9c(Executor executor) {
+        void m8699x7ba12b9c(Executor executor) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onStarted();
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onStopped() {
             final Executor executor = this.mExecutor;
             if (executor == null) {
                 return;
             }
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$PreRGnssStatusTransport$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.PreRGnssStatusTransport.this.m8700x80a5cd6f(executor);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onStopped$1$androidx-core-location-LocationManagerCompat$PreRGnssStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8700x80a5cd6f(Executor executor) {
+        void m8700x80a5cd6f(Executor executor) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onStopped();
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onFirstFix(final int i) {
             final Executor executor = this.mExecutor;
             if (executor == null) {
                 return;
             }
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$PreRGnssStatusTransport$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.PreRGnssStatusTransport.this.m8697x4191f1e(executor, i);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onFirstFix$2$androidx-core-location-LocationManagerCompat$PreRGnssStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8697x4191f1e(Executor executor, int i) {
+        void m8697x4191f1e(Executor executor, int i) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onFirstFix(i);
         }
 
-        @Override // android.location.GnssStatus.Callback
+        @Override
         public void onSatelliteStatusChanged(final GnssStatus gnssStatus) {
             final Executor executor = this.mExecutor;
             if (executor == null) {
                 return;
             }
-            executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$PreRGnssStatusTransport$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     LocationManagerCompat.PreRGnssStatusTransport.this.m8698xdecf6cdb(executor, gnssStatus);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onSatelliteStatusChanged$3$androidx-core-location-LocationManagerCompat$PreRGnssStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8698xdecf6cdb(Executor executor, GnssStatus gnssStatus) {
+        void m8698xdecf6cdb(Executor executor, GnssStatus gnssStatus) {
             if (this.mExecutor != executor) {
                 return;
             }
@@ -688,9 +651,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class GpsStatusTransport implements GpsStatus.Listener {
+    private static class GpsStatusTransport implements GpsStatus.Listener {
         final GnssStatusCompat.Callback mCallback;
         volatile Executor mExecutor;
         private final LocationManager mLocationManager;
@@ -710,7 +671,7 @@ public final class LocationManagerCompat {
             this.mExecutor = null;
         }
 
-        @Override // android.location.GpsStatus.Listener
+        @Override
         public void onGpsStatusChanged(int i) {
             GpsStatus gpsStatus;
             final Executor executor = this.mExecutor;
@@ -718,15 +679,15 @@ public final class LocationManagerCompat {
                 return;
             }
             if (i == 1) {
-                executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$GpsStatusTransport$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         LocationManagerCompat.GpsStatusTransport.this.m8687x75e92221(executor);
                     }
                 });
             } else if (i == 2) {
-                executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$GpsStatusTransport$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         LocationManagerCompat.GpsStatusTransport.this.m8688xc3a89a22(executor);
                     }
@@ -734,8 +695,8 @@ public final class LocationManagerCompat {
             } else if (i != 3) {
                 if (i == 4 && (gpsStatus = this.mLocationManager.getGpsStatus(null)) != null) {
                     final GnssStatusCompat wrap = GnssStatusCompat.wrap(gpsStatus);
-                    executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$GpsStatusTransport$$ExternalSyntheticLambda3
-                        @Override // java.lang.Runnable
+                    executor.execute(new Runnable() {
+                        @Override
                         public final void run() {
                             LocationManagerCompat.GpsStatusTransport.this.m8690x5f278a24(executor, wrap);
                         }
@@ -745,8 +706,8 @@ public final class LocationManagerCompat {
                 GpsStatus gpsStatus2 = this.mLocationManager.getGpsStatus(null);
                 if (gpsStatus2 != null) {
                     final int timeToFirstFix = gpsStatus2.getTimeToFirstFix();
-                    executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$GpsStatusTransport$$ExternalSyntheticLambda2
-                        @Override // java.lang.Runnable
+                    executor.execute(new Runnable() {
+                        @Override
                         public final void run() {
                             LocationManagerCompat.GpsStatusTransport.this.m8689x11681223(executor, timeToFirstFix);
                         }
@@ -755,36 +716,28 @@ public final class LocationManagerCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onGpsStatusChanged$0$androidx-core-location-LocationManagerCompat$GpsStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8687x75e92221(Executor executor) {
+        void m8687x75e92221(Executor executor) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onStarted();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onGpsStatusChanged$1$androidx-core-location-LocationManagerCompat$GpsStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8688xc3a89a22(Executor executor) {
+        void m8688xc3a89a22(Executor executor) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onStopped();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onGpsStatusChanged$2$androidx-core-location-LocationManagerCompat$GpsStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8689x11681223(Executor executor, int i) {
+        void m8689x11681223(Executor executor, int i) {
             if (this.mExecutor != executor) {
                 return;
             }
             this.mCallback.onFirstFix(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onGpsStatusChanged$3$androidx-core-location-LocationManagerCompat$GpsStatusTransport  reason: not valid java name */
-        public /* synthetic */ void m8690x5f278a24(Executor executor, GnssStatusCompat gnssStatusCompat) {
+        void m8690x5f278a24(Executor executor, GnssStatusCompat gnssStatusCompat) {
             if (this.mExecutor != executor) {
                 return;
             }
@@ -792,9 +745,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class CancellableLocationListener implements LocationListener {
+    private static final class CancellableLocationListener implements LocationListener {
         private Consumer<Location> mConsumer;
         private final Executor mExecutor;
         private final LocationManager mLocationManager;
@@ -802,11 +753,11 @@ public final class LocationManagerCompat {
         Runnable mTimeoutRunnable;
         private boolean mTriggered;
 
-        @Override // android.location.LocationListener
+        @Override
         public void onProviderEnabled(String str) {
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onStatusChanged(String str, int i, Bundle bundle) {
         }
 
@@ -831,8 +782,8 @@ public final class LocationManagerCompat {
                 if (this.mTriggered) {
                     return;
                 }
-                Runnable runnable = new Runnable() { // from class: androidx.core.location.LocationManagerCompat$CancellableLocationListener$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                Runnable runnable = new Runnable() {
+                    @Override
                     public final void run() {
                         LocationManagerCompat.CancellableLocationListener.this.m8684x40ccd759();
                     }
@@ -842,19 +793,17 @@ public final class LocationManagerCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$startTimeout$0$androidx-core-location-LocationManagerCompat$CancellableLocationListener  reason: not valid java name */
-        public /* synthetic */ void m8684x40ccd759() {
+        void m8684x40ccd759() {
             this.mTimeoutRunnable = null;
             onLocationChanged((Location) null);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onProviderDisabled(String str) {
             onLocationChanged((Location) null);
         }
 
-        @Override // android.location.LocationListener
+        @Override
         public void onLocationChanged(final Location location) {
             synchronized (this) {
                 if (this.mTriggered) {
@@ -862,8 +811,8 @@ public final class LocationManagerCompat {
                 }
                 this.mTriggered = true;
                 final Consumer<Location> consumer = this.mConsumer;
-                this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$CancellableLocationListener$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                this.mExecutor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         Consumer.this.accept(location);
                     }
@@ -883,7 +832,6 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class InlineHandlerExecutor implements Executor {
         private final Handler mHandler;
 
@@ -891,7 +839,7 @@ public final class LocationManagerCompat {
             this.mHandler = (Handler) Preconditions.checkNotNull(handler);
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable runnable) {
             if (Looper.myLooper() == this.mHandler.getLooper()) {
                 runnable.run();
@@ -901,7 +849,6 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api31Impl {
         private Api31Impl() {
         }
@@ -919,9 +866,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private static Class<?> sLocationRequestClass;
         private static Method sRequestLocationUpdatesExecutorMethod;
 
@@ -930,8 +875,8 @@ public final class LocationManagerCompat {
 
         static void getCurrentLocation(LocationManager locationManager, String str, android.os.CancellationSignal cancellationSignal, Executor executor, final Consumer<Location> consumer) {
             Objects.requireNonNull(consumer);
-            locationManager.getCurrentLocation(str, cancellationSignal, executor, new java.util.function.Consumer() { // from class: androidx.core.location.LocationManagerCompat$Api30Impl$$ExternalSyntheticLambda0
-                @Override // java.util.function.Consumer
+            locationManager.getCurrentLocation(str, cancellationSignal, executor, new java.util.function.Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     Consumer.this.accept((Location) obj);
                 }
@@ -975,7 +920,6 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api28Impl {
         private Api28Impl() {
         }
@@ -993,7 +937,6 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api19Impl {
         private static Class<?> sLocationRequestClass;
         private static Method sRequestLocationUpdatesLooperMethod;
@@ -1045,9 +988,7 @@ public final class LocationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 

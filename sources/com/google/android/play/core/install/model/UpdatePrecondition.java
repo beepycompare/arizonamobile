@@ -2,9 +2,7 @@ package com.google.android.play.core.install.model;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
 @Retention(RetentionPolicy.SOURCE)
-/* loaded from: classes4.dex */
 public @interface UpdatePrecondition {
     public static final int APP_VERSION_FRESH = 5;
     public static final int CANNOT_DISPLAY = 1;

@@ -26,9 +26,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMutableList;
 import kotlin.jvm.internal.markers.KMutableListIterator;
-/* compiled from: ListBuilder.kt */
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0010\u0000\n\u0002\b\u000e\n\u0002\u0010)\n\u0000\n\u0002\u0010+\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000e\n\u0002\b\u0015\b\u0000\u0018\u0000 R*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\u00060\u0003j\u0002`\u00042\b\u0012\u0004\u0012\u0002H\u00010\u00052\u00060\u0006j\u0002`\u0007:\u0003RSTB\u0013\bF\u0012\b\b\u0002\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u0010\u0010\u0012\u001a\b\u0012\u0004\u0012\u00028\u00000\u0013H\u0086\u0080\u0004J\n\u0010\u0014\u001a\u00020\u0015H\u0082\u0080\u0004J\n\u0010\u0019\u001a\u00020\u0011H\u0096\u0080\u0004J\u0017\u0010\u001a\u001a\u00028\u00002\u0006\u0010\u001b\u001a\u00020\tH\u0096\u0082\u0004¢\u0006\u0002\u0010\u001cJ\u001f\u0010\u001d\u001a\u00028\u00002\u0006\u0010\u001b\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00028\u0000H\u0096\u0082\b¢\u0006\u0002\u0010\u001fJ\u0017\u0010 \u001a\u00020\t2\u0006\u0010\u001e\u001a\u00028\u0000H\u0096\u0080\u0004¢\u0006\u0002\u0010!J\u0017\u0010\"\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00028\u0000H\u0096\u0080\u0004¢\u0006\u0002\u0010!J\u0010\u0010#\u001a\b\u0012\u0004\u0012\u00028\u00000$H\u0096\u0082\u0004J\u0010\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000&H\u0096\u0080\u0004J\u0018\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000&2\u0006\u0010\u001b\u001a\u00020\tH\u0096\u0080\u0004J\u0017\u0010'\u001a\u00020\u00112\u0006\u0010\u001e\u001a\u00028\u0000H\u0096\u0080\b¢\u0006\u0002\u0010(J\u001f\u0010'\u001a\u00020)2\u0006\u0010\u001b\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00028\u0000H\u0096\u0080\u0004¢\u0006\u0002\u0010*J\u0018\u0010+\u001a\u00020\u00112\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-H\u0096\u0080\bJ \u0010+\u001a\u00020\u00112\u0006\u0010\u001b\u001a\u00020\t2\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-H\u0096\u0080\bJ\n\u0010.\u001a\u00020)H\u0096\u0080\u0004J\u001b\u0010/\u001a\u00028\u00002\u0006\u0010\u001b\u001a\u00020\tH\u0097\u0080\bb\u0002\b0¢\u0006\u0002\u0010\u001cJ\u0017\u00101\u001a\u00020\u00112\u0006\u0010\u001e\u001a\u00028\u0000H\u0096\u0080\b¢\u0006\u0002\u0010(J\u0018\u00102\u001a\u00020\u00112\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-H\u0096\u0080\bJ\u0018\u00103\u001a\u00020\u00112\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-H\u0096\u0080\bJ \u00104\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u0006\u00105\u001a\u00020\t2\u0006\u00106\u001a\u00020\tH\u0096\u0080\u0004J'\u00107\u001a\b\u0012\u0004\u0012\u0002H80\r\"\u0004\b\u0001\u001082\f\u00109\u001a\b\u0012\u0004\u0012\u0002H80\rH\u0016¢\u0006\u0002\u0010:J\u0015\u00107\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00150\rH\u0016¢\u0006\u0002\u0010;J\u0014\u0010<\u001a\u00020\u00112\b\u0010=\u001a\u0004\u0018\u00010\u0015H\u0096\u0082\u0004J\n\u0010>\u001a\u00020\tH\u0096\u0080\u0004J\n\u0010?\u001a\u00020@H\u0096\u0080\u0004J\n\u0010A\u001a\u00020)H\u0082\u0080\u0004J\n\u0010B\u001a\u00020)H\u0082\u0080\u0004J\u0012\u0010C\u001a\u00020)2\u0006\u0010D\u001a\u00020\tH\u0082\u0080\u0004J\u0012\u0010E\u001a\u00020)2\u0006\u0010F\u001a\u00020\tH\u0082\u0080\u0004J\u0016\u0010G\u001a\u00020\u00112\n\u0010=\u001a\u0006\u0012\u0002\b\u00030\u0013H\u0082\u0080\u0004J\u001a\u0010H\u001a\u00020)2\u0006\u0010I\u001a\u00020\t2\u0006\u0010D\u001a\u00020\tH\u0082\u0080\u0004J\u001f\u0010J\u001a\u00020)2\u0006\u0010I\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00028\u0000H\u0082\u0080\u0004¢\u0006\u0002\u0010*J(\u0010K\u001a\u00020)2\u0006\u0010I\u001a\u00020\t2\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-2\u0006\u0010D\u001a\u00020\tH\u0082\u0080\u0004J\u0017\u0010L\u001a\u00028\u00002\u0006\u0010I\u001a\u00020\tH\u0082\u0080\u0004¢\u0006\u0002\u0010\u001cJ\u001a\u0010M\u001a\u00020)2\u0006\u0010N\u001a\u00020\t2\u0006\u0010O\u001a\u00020\tH\u0082\u0080\u0004J0\u0010P\u001a\u00020\t2\u0006\u0010N\u001a\u00020\t2\u0006\u0010O\u001a\u00020\t2\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-2\u0006\u0010Q\u001a\u00020\u0011H\u0082\u0080\u0004R\u0017\u0010\f\u001a\b\u0012\u0004\u0012\u00028\u00000\rX\u0082\u008e\b¢\u0006\u0004\n\u0002\u0010\u000eR\u000f\u0010\u000f\u001a\u00020\tX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0010\u001a\u00020\u0011X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u0015\u0010\u0016\u001a\u00020\t8VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018¨\u0006U"}, d2 = {"Lkotlin/collections/builders/ListBuilder;", ExifInterface.LONGITUDE_EAST, "", "Ljava/util/RandomAccess;", "Lkotlin/collections/RandomAccess;", "Lkotlin/collections/AbstractMutableList;", "Ljava/io/Serializable;", "Lkotlin/io/Serializable;", "initialCapacity", "", "<init>", "(I)V", "backing", "", "[Ljava/lang/Object;", "length", "isReadOnly", "", "build", "", "writeReplace", "", "size", "getSize", "()I", "isEmpty", "get", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "set", "element", "(ILjava/lang/Object;)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "lastIndexOf", "iterator", "", "listIterator", "", "add", "(Ljava/lang/Object;)Z", "", "(ILjava/lang/Object;)V", "addAll", "elements", "", "clear", "removeAt", "Lkotlin/IgnorableReturnValue;", "remove", "removeAll", "retainAll", "subList", "fromIndex", "toIndex", "toArray", ExifInterface.GPS_DIRECTION_TRUE, "array", "([Ljava/lang/Object;)[Ljava/lang/Object;", "()[Ljava/lang/Object;", "equals", "other", "hashCode", "toString", "", "registerModification", "checkIsMutable", "ensureExtraCapacity", "n", "ensureCapacityInternal", "minCapacity", "contentEquals", "insertAtInternal", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "addAtInternal", "addAllInternal", "removeAtInternal", "removeRangeInternal", "rangeOffset", "rangeLength", "retainOrRemoveAllInternal", "retain", "Companion", "Itr", "BuilderSubList", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ListBuilder<E> extends AbstractMutableList<E> implements List<E>, RandomAccess, Serializable, KMutableList {
     private static final Companion Companion = new Companion(null);
     private static final ListBuilder Empty;
@@ -44,15 +42,13 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         this.backing = (E[]) ListBuilderKt.arrayOfUninitializedElements(i);
     }
 
-    public /* synthetic */ ListBuilder(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public ListBuilder(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 10 : i);
     }
 
-    /* compiled from: ListBuilder.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0001\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u0015\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0084\b¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lkotlin/collections/builders/ListBuilder$Companion;", "", "<init>", "()V", "Empty", "Lkotlin/collections/builders/ListBuilder;", "", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -79,23 +75,23 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         throw new NotSerializableException("The list cannot be serialized while it is being built.");
     }
 
-    @Override // kotlin.collections.AbstractMutableList
+    @Override
     public int getSize() {
         return this.length;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean isEmpty() {
         return this.length == 0;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public E get(int i) {
         AbstractList.Companion.checkElementIndex$kotlin_stdlib(i, this.length);
         return this.backing[i];
     }
 
-    @Override // kotlin.collections.AbstractMutableList, java.util.AbstractList, java.util.List
+    @Override
     public E set(int i, E e) {
         checkIsMutable();
         AbstractList.Companion.checkElementIndex$kotlin_stdlib(i, this.length);
@@ -105,7 +101,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return e2;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(Object obj) {
         for (int i = 0; i < this.length; i++) {
             if (Intrinsics.areEqual(this.backing[i], obj)) {
@@ -115,7 +111,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return -1;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int lastIndexOf(Object obj) {
         for (int i = this.length - 1; i >= 0; i--) {
             if (Intrinsics.areEqual(this.backing[i], obj)) {
@@ -125,37 +121,37 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return -1;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    @Override
     public Iterator<E> iterator() {
         return listIterator(0);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ListIterator<E> listIterator() {
         return listIterator(0);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ListIterator<E> listIterator(int i) {
         AbstractList.Companion.checkPositionIndex$kotlin_stdlib(i, this.length);
         return new Itr(this, i);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(E e) {
         checkIsMutable();
         addAtInternal(this.length, e);
         return true;
     }
 
-    @Override // kotlin.collections.AbstractMutableList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int i, E e) {
         checkIsMutable();
         AbstractList.Companion.checkPositionIndex$kotlin_stdlib(i, this.length);
         addAtInternal(i, e);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         checkIsMutable();
@@ -164,7 +160,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return size > 0;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public boolean addAll(int i, Collection<? extends E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         checkIsMutable();
@@ -174,13 +170,13 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return size > 0;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public void clear() {
         checkIsMutable();
         removeRangeInternal(0, this.length);
     }
 
-    @Override // kotlin.collections.AbstractMutableList
+    @Override
     @IgnorableReturnValue
     public E removeAt(int i) {
         checkIsMutable();
@@ -188,7 +184,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return removeAtInternal(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean remove(Object obj) {
         checkIsMutable();
         int indexOf = indexOf(obj);
@@ -198,29 +194,27 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return indexOf >= 0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean removeAll(Collection<?> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         checkIsMutable();
         return retainOrRemoveAllInternal(0, this.length, elements, false) > 0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean retainAll(Collection<?> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         checkIsMutable();
         return retainOrRemoveAllInternal(0, this.length, elements, true) > 0;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public List<E> subList(int i, int i2) {
         AbstractList.Companion.checkRangeIndexes$kotlin_stdlib(i, i2, this.length);
         return new BuilderSubList(this.backing, i, i2 - i, null, this);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public <T> T[] toArray(T[] array) {
         Intrinsics.checkNotNullParameter(array, "array");
         int length = array.length;
@@ -235,12 +229,12 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return (T[]) CollectionsKt.terminateCollectionToArray(this.length, array);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public Object[] toArray() {
         return ArraysKt.copyOfRange(this.backing, 0, this.length);
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object obj) {
         if (obj != this) {
             return (obj instanceof List) && contentEquals((List) obj);
@@ -248,14 +242,14 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return true;
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         int subarrayContentHashCode;
         subarrayContentHashCode = ListBuilderKt.subarrayContentHashCode(this.backing, 0, this.length);
         return subarrayContentHashCode;
     }
 
-    @Override // java.util.AbstractCollection
+    @Override
     public String toString() {
         String subarrayContentToString;
         subarrayContentToString = ListBuilderKt.subarrayContentToString(this.backing, 0, this.length, this);
@@ -298,14 +292,12 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         this.length += i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addAtInternal(int i, E e) {
         registerModification();
         insertAtInternal(i, 1);
         this.backing[i] = e;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addAllInternal(int i, Collection<? extends E> collection, int i2) {
         registerModification();
         insertAtInternal(i, i2);
@@ -315,7 +307,6 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final E removeAtInternal(int i) {
         registerModification();
         E[] eArr = this.backing;
@@ -326,7 +317,6 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return e;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void removeRangeInternal(int i, int i2) {
         if (i2 > 0) {
             registerModification();
@@ -339,7 +329,6 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         this.length -= i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int retainOrRemoveAllInternal(int i, int i2, Collection<? extends E> collection, boolean z) {
         E[] eArr;
         int i3 = 0;
@@ -371,11 +360,8 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         return i6;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ListBuilder.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010+\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0006\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u001f\bF\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\n\u0010\u000b\u001a\u00020\fH\u0096\u0080\u0004J\n\u0010\r\u001a\u00020\fH\u0096\u0082\u0004J\n\u0010\u000e\u001a\u00020\u0006H\u0096\u0080\u0004J\n\u0010\u000f\u001a\u00020\u0006H\u0096\u0080\u0004J\u000f\u0010\u0010\u001a\u00028\u0001H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0011J\u000f\u0010\u0012\u001a\u00028\u0001H\u0096\u0082\u0004¢\u0006\u0002\u0010\u0011J\u0017\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00028\u0001H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0016J\u0017\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00028\u0001H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0016J\n\u0010\u0018\u001a\u00020\u0014H\u0096\u0080\u0004J\n\u0010\u0019\u001a\u00020\u0014H\u0082\u0080\u0004R\u0015\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0005\u001a\u00020\u0006X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\t\u001a\u00020\u0006X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\n\u001a\u00020\u0006X\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lkotlin/collections/builders/ListBuilder$Itr;", ExifInterface.LONGITUDE_EAST, "", "list", "Lkotlin/collections/builders/ListBuilder;", FirebaseAnalytics.Param.INDEX, "", "<init>", "(Lkotlin/collections/builders/ListBuilder;I)V", "lastIndex", "expectedModCount", "hasPrevious", "", "hasNext", "previousIndex", "nextIndex", "previous", "()Ljava/lang/Object;", "next", "set", "", "element", "(Ljava/lang/Object;)V", "add", "remove", "checkForComodification", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final class Itr<E> implements ListIterator<E>, KMutableListIterator {
+    private static final class Itr<E> implements ListIterator<E>, KMutableListIterator {
         private int expectedModCount;
         private int index;
         private int lastIndex;
@@ -389,27 +375,27 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             this.expectedModCount = list.modCount;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public boolean hasPrevious() {
             return this.index > 0;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.index < ((ListBuilder) this.list).length;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int previousIndex() {
             return this.index - 1;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int nextIndex() {
             return this.index;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public E previous() {
             checkForComodification();
             int i = this.index;
@@ -422,7 +408,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return (E) ((ListBuilder) this.list).backing[this.lastIndex];
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public E next() {
             checkForComodification();
             if (this.index >= ((ListBuilder) this.list).length) {
@@ -434,7 +420,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return (E) ((ListBuilder) this.list).backing[this.lastIndex];
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void set(E e) {
             checkForComodification();
             int i = this.lastIndex;
@@ -444,7 +430,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             this.list.set(i, e);
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void add(E e) {
             checkForComodification();
             ListBuilder<E> listBuilder = this.list;
@@ -455,7 +441,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             this.expectedModCount = this.list.modCount;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public void remove() {
             checkForComodification();
             int i = this.lastIndex;
@@ -475,9 +461,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
         }
     }
 
-    /* compiled from: ListBuilder.kt */
     @Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0010)\n\u0000\n\u0002\u0010+\n\u0002\b\u0005\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\f\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\u00060\u0003j\u0002`\u00042\b\u0012\u0004\u0012\u0002H\u00010\u00052\u00060\u0006j\u0002`\u0007:\u0001UBE\bF\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00010\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\u000b\u0012\u000e\u0010\r\u001a\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u0000\u0012\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00028\u00010\u000f¢\u0006\u0004\b\u0010\u0010\u0011J\n\u0010\u0013\u001a\u00020\u0014H\u0082\u0080\u0004J\u0012\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0082\u0080\u0004J\n\u0010\u001c\u001a\u00020\u001dH\u0096\u0080\u0004J\u0017\u0010\u001e\u001a\u00028\u00012\u0006\u0010\u001f\u001a\u00020\u000bH\u0096\u0082\u0004¢\u0006\u0002\u0010 J\u001f\u0010!\u001a\u00028\u00012\u0006\u0010\u001f\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00028\u0001H\u0096\u0082\b¢\u0006\u0002\u0010#J\u0017\u0010$\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00028\u0001H\u0096\u0080\u0004¢\u0006\u0002\u0010%J\u0017\u0010&\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00028\u0001H\u0096\u0080\u0004¢\u0006\u0002\u0010%J\u0010\u0010'\u001a\b\u0012\u0004\u0012\u00028\u00010(H\u0096\u0082\u0004J\u0010\u0010)\u001a\b\u0012\u0004\u0012\u00028\u00010*H\u0096\u0080\u0004J\u0018\u0010)\u001a\b\u0012\u0004\u0012\u00028\u00010*2\u0006\u0010\u001f\u001a\u00020\u000bH\u0096\u0080\u0004J\u0017\u0010+\u001a\u00020\u001d2\u0006\u0010\"\u001a\u00028\u0001H\u0096\u0080\b¢\u0006\u0002\u0010,J\u001f\u0010+\u001a\u00020\u00162\u0006\u0010\u001f\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00028\u0001H\u0096\u0080\u0004¢\u0006\u0002\u0010-J\u0018\u0010.\u001a\u00020\u001d2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u000100H\u0096\u0080\bJ \u0010.\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020\u000b2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u000100H\u0096\u0080\bJ\n\u00101\u001a\u00020\u0016H\u0096\u0080\u0004J\u001b\u00102\u001a\u00028\u00012\u0006\u0010\u001f\u001a\u00020\u000bH\u0097\u0080\bb\u0002\b3¢\u0006\u0002\u0010 J\u0017\u00104\u001a\u00020\u001d2\u0006\u0010\"\u001a\u00028\u0001H\u0096\u0080\b¢\u0006\u0002\u0010,J\u0018\u00105\u001a\u00020\u001d2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u000100H\u0096\u0080\bJ\u0018\u00106\u001a\u00020\u001d2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u000100H\u0096\u0080\bJ \u00107\u001a\b\u0012\u0004\u0012\u00028\u00010\u00022\u0006\u00108\u001a\u00020\u000b2\u0006\u00109\u001a\u00020\u000bH\u0096\u0080\u0004J'\u0010:\u001a\b\u0012\u0004\u0012\u0002H;0\t\"\u0004\b\u0002\u0010;2\f\u0010<\u001a\b\u0012\u0004\u0012\u0002H;0\tH\u0016¢\u0006\u0002\u0010=J\u0015\u0010:\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140\tH\u0016¢\u0006\u0002\u0010>J\u0014\u0010?\u001a\u00020\u001d2\b\u0010@\u001a\u0004\u0018\u00010\u0014H\u0096\u0082\u0004J\n\u0010A\u001a\u00020\u000bH\u0096\u0080\u0004J\n\u0010B\u001a\u00020CH\u0096\u0080\u0004J\n\u0010D\u001a\u00020\u0016H\u0082\u0080\u0004J\n\u0010E\u001a\u00020\u0016H\u0082\u0080\u0004J\n\u0010F\u001a\u00020\u0016H\u0082\u0080\u0004J\u0016\u0010I\u001a\u00020\u001d2\n\u0010@\u001a\u0006\u0012\u0002\b\u00030JH\u0082\u0080\u0004J\u001f\u0010K\u001a\u00020\u00162\u0006\u0010L\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00028\u0001H\u0082\u0080\u0004¢\u0006\u0002\u0010-J(\u0010M\u001a\u00020\u00162\u0006\u0010L\u001a\u00020\u000b2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u0001002\u0006\u0010N\u001a\u00020\u000bH\u0082\u0080\u0004J\u0017\u0010O\u001a\u00028\u00012\u0006\u0010L\u001a\u00020\u000bH\u0082\u0080\u0004¢\u0006\u0002\u0010 J\u001a\u0010P\u001a\u00020\u00162\u0006\u0010Q\u001a\u00020\u000b2\u0006\u0010R\u001a\u00020\u000bH\u0082\u0080\u0004J0\u0010S\u001a\u00020\u000b2\u0006\u0010Q\u001a\u00020\u000b2\u0006\u0010R\u001a\u00020\u000b2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u0001002\u0006\u0010T\u001a\u00020\u001dH\u0082\u0080\u0004R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00010\tX\u0082\u008e\b¢\u0006\u0004\n\u0002\u0010\u0012R\u000f\u0010\n\u001a\u00020\u000bX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\f\u001a\u00020\u000bX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u0017\u0010\r\u001a\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u0000X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u0015\u0010\u000e\u001a\b\u0012\u0004\u0012\u00028\u00010\u000fX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u0015\u0010\u0019\u001a\u00020\u000b8VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u001bR\u0015\u0010G\u001a\u00020\u001d8BX\u0082\u0084\b¢\u0006\u0006\u001a\u0004\bG\u0010H¨\u0006V"}, d2 = {"Lkotlin/collections/builders/ListBuilder$BuilderSubList;", ExifInterface.LONGITUDE_EAST, "", "Ljava/util/RandomAccess;", "Lkotlin/collections/RandomAccess;", "Lkotlin/collections/AbstractMutableList;", "Ljava/io/Serializable;", "Lkotlin/io/Serializable;", "backing", "", TypedValues.CycleType.S_WAVE_OFFSET, "", "length", "parent", "root", "Lkotlin/collections/builders/ListBuilder;", "<init>", "([Ljava/lang/Object;IILkotlin/collections/builders/ListBuilder$BuilderSubList;Lkotlin/collections/builders/ListBuilder;)V", "[Ljava/lang/Object;", "writeReplace", "", "readObject", "", "input", "Ljava/io/ObjectInputStream;", "size", "getSize", "()I", "isEmpty", "", "get", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "set", "element", "(ILjava/lang/Object;)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "lastIndexOf", "iterator", "", "listIterator", "", "add", "(Ljava/lang/Object;)Z", "(ILjava/lang/Object;)V", "addAll", "elements", "", "clear", "removeAt", "Lkotlin/IgnorableReturnValue;", "remove", "removeAll", "retainAll", "subList", "fromIndex", "toIndex", "toArray", ExifInterface.GPS_DIRECTION_TRUE, "array", "([Ljava/lang/Object;)[Ljava/lang/Object;", "()[Ljava/lang/Object;", "equals", "other", "hashCode", "toString", "", "registerModification", "checkForComodification", "checkIsMutable", "isReadOnly", "()Z", "contentEquals", "", "addAtInternal", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "addAllInternal", "n", "removeAtInternal", "removeRangeInternal", "rangeOffset", "rangeLength", "retainOrRemoveAllInternal", "retain", "Itr", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class BuilderSubList<E> extends AbstractMutableList<E> implements List<E>, RandomAccess, Serializable, KMutableList {
         private E[] backing;
         private int length;
@@ -507,26 +491,26 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             throw new InvalidObjectException("Deserialization is supported via proxy only");
         }
 
-        @Override // kotlin.collections.AbstractMutableList
+        @Override
         public int getSize() {
             checkForComodification();
             return this.length;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean isEmpty() {
             checkForComodification();
             return this.length == 0;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public E get(int i) {
             checkForComodification();
             AbstractList.Companion.checkElementIndex$kotlin_stdlib(i, this.length);
             return this.backing[this.offset + i];
         }
 
-        @Override // kotlin.collections.AbstractMutableList, java.util.AbstractList, java.util.List
+        @Override
         public E set(int i, E e) {
             checkIsMutable();
             checkForComodification();
@@ -538,7 +522,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return e2;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int indexOf(Object obj) {
             checkForComodification();
             for (int i = 0; i < this.length; i++) {
@@ -549,7 +533,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int lastIndexOf(Object obj) {
             checkForComodification();
             for (int i = this.length - 1; i >= 0; i--) {
@@ -560,24 +544,24 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return -1;
         }
 
-        @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+        @Override
         public Iterator<E> iterator() {
             return listIterator(0);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ListIterator<E> listIterator() {
             return listIterator(0);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ListIterator<E> listIterator(int i) {
             checkForComodification();
             AbstractList.Companion.checkPositionIndex$kotlin_stdlib(i, this.length);
             return new Itr(this, i);
         }
 
-        @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean add(E e) {
             checkIsMutable();
             checkForComodification();
@@ -585,7 +569,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return true;
         }
 
-        @Override // kotlin.collections.AbstractMutableList, java.util.AbstractList, java.util.List
+        @Override
         public void add(int i, E e) {
             checkIsMutable();
             checkForComodification();
@@ -593,7 +577,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             addAtInternal(this.offset + i, e);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean addAll(Collection<? extends E> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             checkIsMutable();
@@ -603,7 +587,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return size > 0;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public boolean addAll(int i, Collection<? extends E> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             checkIsMutable();
@@ -614,14 +598,14 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return size > 0;
         }
 
-        @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public void clear() {
             checkIsMutable();
             checkForComodification();
             removeRangeInternal(this.offset, this.length);
         }
 
-        @Override // kotlin.collections.AbstractMutableList
+        @Override
         @IgnorableReturnValue
         public E removeAt(int i) {
             checkIsMutable();
@@ -630,7 +614,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return removeAtInternal(this.offset + i);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean remove(Object obj) {
             checkIsMutable();
             checkForComodification();
@@ -641,8 +625,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return indexOf >= 0;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean removeAll(Collection<?> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             checkIsMutable();
@@ -650,8 +633,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return retainOrRemoveAllInternal(this.offset, this.length, elements, false) > 0;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean retainAll(Collection<?> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             checkIsMutable();
@@ -659,13 +641,13 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return retainOrRemoveAllInternal(this.offset, this.length, elements, true) > 0;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<E> subList(int i, int i2) {
             AbstractList.Companion.checkRangeIndexes$kotlin_stdlib(i, i2, this.length);
             return new BuilderSubList(this.backing, this.offset + i, i2 - i, this, this.root);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public <T> T[] toArray(T[] array) {
             Intrinsics.checkNotNullParameter(array, "array");
             checkForComodification();
@@ -683,7 +665,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return (T[]) CollectionsKt.terminateCollectionToArray(this.length, array);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public Object[] toArray() {
             checkForComodification();
             E[] eArr = this.backing;
@@ -691,7 +673,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return ArraysKt.copyOfRange(eArr, i, this.length + i);
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public boolean equals(Object obj) {
             checkForComodification();
             if (obj != this) {
@@ -700,7 +682,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return true;
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public int hashCode() {
             int subarrayContentHashCode;
             checkForComodification();
@@ -708,7 +690,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return subarrayContentHashCode;
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             String subarrayContentToString;
             checkForComodification();
@@ -807,11 +789,8 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
             return retainOrRemoveAllInternal;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: ListBuilder.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010+\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0006\b\u0002\u0018\u0000*\u0004\b\u0002\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u001f\bF\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\n\u0010\u000b\u001a\u00020\fH\u0096\u0080\u0004J\n\u0010\r\u001a\u00020\fH\u0096\u0082\u0004J\n\u0010\u000e\u001a\u00020\u0006H\u0096\u0080\u0004J\n\u0010\u000f\u001a\u00020\u0006H\u0096\u0080\u0004J\u000f\u0010\u0010\u001a\u00028\u0002H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0011J\u000f\u0010\u0012\u001a\u00028\u0002H\u0096\u0082\u0004¢\u0006\u0002\u0010\u0011J\u0017\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00028\u0002H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0016J\u0017\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00028\u0002H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0016J\n\u0010\u0018\u001a\u00020\u0014H\u0096\u0080\u0004J\n\u0010\u0019\u001a\u00020\u0014H\u0082\u0080\u0004R\u0015\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0005\u001a\u00020\u0006X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\t\u001a\u00020\u0006X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\n\u001a\u00020\u0006X\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lkotlin/collections/builders/ListBuilder$BuilderSubList$Itr;", ExifInterface.LONGITUDE_EAST, "", "list", "Lkotlin/collections/builders/ListBuilder$BuilderSubList;", FirebaseAnalytics.Param.INDEX, "", "<init>", "(Lkotlin/collections/builders/ListBuilder$BuilderSubList;I)V", "lastIndex", "expectedModCount", "hasPrevious", "", "hasNext", "previousIndex", "nextIndex", "previous", "()Ljava/lang/Object;", "next", "set", "", "element", "(Ljava/lang/Object;)V", "add", "remove", "checkForComodification", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public static final class Itr<E> implements ListIterator<E>, KMutableListIterator {
+        private static final class Itr<E> implements ListIterator<E>, KMutableListIterator {
             private int expectedModCount;
             private int index;
             private int lastIndex;
@@ -825,27 +804,27 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
                 this.expectedModCount = list.modCount;
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public boolean hasPrevious() {
                 return this.index > 0;
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.index < ((BuilderSubList) this.list).length;
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int previousIndex() {
                 return this.index - 1;
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int nextIndex() {
                 return this.index;
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public E previous() {
                 checkForComodification();
                 int i = this.index;
@@ -858,7 +837,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
                 return (E) ((BuilderSubList) this.list).backing[((BuilderSubList) this.list).offset + this.lastIndex];
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public E next() {
                 checkForComodification();
                 if (this.index >= ((BuilderSubList) this.list).length) {
@@ -870,7 +849,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
                 return (E) ((BuilderSubList) this.list).backing[((BuilderSubList) this.list).offset + this.lastIndex];
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void set(E e) {
                 checkForComodification();
                 int i = this.lastIndex;
@@ -880,7 +859,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
                 this.list.set(i, e);
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void add(E e) {
                 checkForComodification();
                 BuilderSubList<E> builderSubList = this.list;
@@ -891,7 +870,7 @@ public final class ListBuilder<E> extends AbstractMutableList<E> implements List
                 this.expectedModCount = this.list.modCount;
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public void remove() {
                 checkForComodification();
                 int i = this.lastIndex;

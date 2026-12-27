@@ -13,9 +13,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: YouTubePlayerBridge.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u0000 %2\u00020\u0001:\u0002%&B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\b\u001a\u00020\tH\u0007J\b\u0010\n\u001a\u00020\tH\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0007J\u0010\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\u000eH\u0007J\u0010\u0010\u0011\u001a\u00020\f2\u0006\u0010\u0012\u001a\u00020\u000eH\u0007J\u0010\u0010\u0013\u001a\u00020\f2\u0006\u0010\u0014\u001a\u00020\u000eH\u0007J\b\u0010\u0015\u001a\u00020\tH\u0007J\u0010\u0010\u0016\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\u000eH\u0007J\u0010\u0010\u0018\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\u000eH\u0007J\u0010\u0010\u0019\u001a\u00020\f2\u0006\u0010\u001a\u001a\u00020\u000eH\u0007J\u0010\u0010\u001b\u001a\u00020\t2\u0006\u0010\u001c\u001a\u00020\u000eH\u0007J\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\r\u001a\u00020\u000eH\u0002J\u0010\u0010\u001f\u001a\u00020 2\u0006\u0010\u0010\u001a\u00020\u000eH\u0002J\u0010\u0010!\u001a\u00020\"2\u0006\u0010\u0012\u001a\u00020\u000eH\u0002J\u0010\u0010#\u001a\u00020$2\u0006\u0010\u0014\u001a\u00020\u000eH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006'"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/YouTubePlayerBridge;", "", "youTubePlayerOwner", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/YouTubePlayerBridge$YouTubePlayerBridgeCallbacks;", "<init>", "(Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/YouTubePlayerBridge$YouTubePlayerBridgeCallbacks;)V", "mainThreadHandler", "Landroid/os/Handler;", "sendYouTubeIFrameAPIReady", "", "sendReady", "sendStateChange", "", RemoteConfigConstants.ResponseFieldKey.STATE, "", "sendPlaybackQualityChange", "quality", "sendPlaybackRateChange", "rate", "sendError", "error", "sendApiChange", "sendVideoCurrentTime", "seconds", "sendVideoDuration", "sendVideoLoadedFraction", "fraction", "sendVideoId", "videoId", "parsePlayerState", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlayerState;", "parsePlaybackQuality", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlaybackQuality;", "parsePlaybackRate", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlaybackRate;", "parsePlayerError", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlayerError;", "Companion", "YouTubePlayerBridgeCallbacks", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class YouTubePlayerBridge {
     public static final Companion Companion = new Companion(null);
     private static final String ERROR_HTML_5_PLAYER = "5";
@@ -48,9 +46,7 @@ public final class YouTubePlayerBridge {
     private final Handler mainThreadHandler;
     private final YouTubePlayerBridgeCallbacks youTubePlayerOwner;
 
-    /* compiled from: YouTubePlayerBridge.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u001e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0007\u001a\u00020\bH&J\b\u0010\t\u001a\u00020\nH&R\u0018\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000b"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/YouTubePlayerBridge$YouTubePlayerBridgeCallbacks;", "", "listeners", "", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/listeners/YouTubePlayerListener;", "getListeners", "()Ljava/util/Collection;", "getInstance", "Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/YouTubePlayer;", "onYouTubeIFrameAPIReady", "", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public interface YouTubePlayerBridgeCallbacks {
         YouTubePlayer getInstance();
 
@@ -65,11 +61,9 @@ public final class YouTubePlayerBridge {
         this.mainThreadHandler = new Handler(Looper.getMainLooper());
     }
 
-    /* compiled from: YouTubePlayerBridge.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u001b\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/YouTubePlayerBridge$Companion;", "", "<init>", "()V", "STATE_UNSTARTED", "", "STATE_ENDED", "STATE_PLAYING", "STATE_PAUSED", "STATE_BUFFERING", "STATE_CUED", "QUALITY_SMALL", "QUALITY_MEDIUM", "QUALITY_LARGE", "QUALITY_HD720", "QUALITY_HD1080", "QUALITY_HIGH_RES", "QUALITY_DEFAULT", "RATE_0_25", "RATE_0_5", "RATE_0_75", "RATE_1", "RATE_1_25", "RATE_1_5", "RATE_1_75", "RATE_2", "ERROR_INVALID_PARAMETER_IN_REQUEST", "ERROR_HTML_5_PLAYER", "ERROR_VIDEO_NOT_FOUND", "ERROR_VIDEO_NOT_PLAYABLE_IN_EMBEDDED_PLAYER1", "ERROR_VIDEO_NOT_PLAYABLE_IN_EMBEDDED_PLAYER2", "ERROR_REQUEST_MISSING_HTTP_REFERER", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -79,8 +73,8 @@ public final class YouTubePlayerBridge {
 
     @JavascriptInterface
     public final boolean sendYouTubeIFrameAPIReady() {
-        return this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        return this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.this.youTubePlayerOwner.onYouTubeIFrameAPIReady();
             }
@@ -89,16 +83,15 @@ public final class YouTubePlayerBridge {
 
     @JavascriptInterface
     public final boolean sendReady() {
-        return this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda7
-            @Override // java.lang.Runnable
+        return this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendReady$lambda$2(YouTubePlayerBridge.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendReady$lambda$2(YouTubePlayerBridge youTubePlayerBridge) {
+    static final void sendReady$lambda$2(YouTubePlayerBridge youTubePlayerBridge) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onReady(youTubePlayerBridge.youTubePlayerOwner.getInstance());
         }
@@ -108,16 +101,15 @@ public final class YouTubePlayerBridge {
     public final void sendStateChange(String state) {
         Intrinsics.checkNotNullParameter(state, "state");
         final PlayerConstants.PlayerState parsePlayerState = parsePlayerState(state);
-        this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda10
-            @Override // java.lang.Runnable
+        this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendStateChange$lambda$4(YouTubePlayerBridge.this, parsePlayerState);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendStateChange$lambda$4(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlayerState playerState) {
+    static final void sendStateChange$lambda$4(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlayerState playerState) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onStateChange(youTubePlayerBridge.youTubePlayerOwner.getInstance(), playerState);
         }
@@ -127,16 +119,15 @@ public final class YouTubePlayerBridge {
     public final void sendPlaybackQualityChange(String quality) {
         Intrinsics.checkNotNullParameter(quality, "quality");
         final PlayerConstants.PlaybackQuality parsePlaybackQuality = parsePlaybackQuality(quality);
-        this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendPlaybackQualityChange$lambda$6(YouTubePlayerBridge.this, parsePlaybackQuality);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendPlaybackQualityChange$lambda$6(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlaybackQuality playbackQuality) {
+    static final void sendPlaybackQualityChange$lambda$6(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlaybackQuality playbackQuality) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onPlaybackQualityChange(youTubePlayerBridge.youTubePlayerOwner.getInstance(), playbackQuality);
         }
@@ -146,16 +137,15 @@ public final class YouTubePlayerBridge {
     public final void sendPlaybackRateChange(String rate) {
         Intrinsics.checkNotNullParameter(rate, "rate");
         final PlayerConstants.PlaybackRate parsePlaybackRate = parsePlaybackRate(rate);
-        this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendPlaybackRateChange$lambda$8(YouTubePlayerBridge.this, parsePlaybackRate);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendPlaybackRateChange$lambda$8(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlaybackRate playbackRate) {
+    static final void sendPlaybackRateChange$lambda$8(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlaybackRate playbackRate) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onPlaybackRateChange(youTubePlayerBridge.youTubePlayerOwner.getInstance(), playbackRate);
         }
@@ -165,16 +155,15 @@ public final class YouTubePlayerBridge {
     public final void sendError(String error) {
         Intrinsics.checkNotNullParameter(error, "error");
         final PlayerConstants.PlayerError parsePlayerError = parsePlayerError(error);
-        this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda9
-            @Override // java.lang.Runnable
+        this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendError$lambda$10(YouTubePlayerBridge.this, parsePlayerError);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendError$lambda$10(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlayerError playerError) {
+    static final void sendError$lambda$10(YouTubePlayerBridge youTubePlayerBridge, PlayerConstants.PlayerError playerError) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onError(youTubePlayerBridge.youTubePlayerOwner.getInstance(), playerError);
         }
@@ -182,16 +171,15 @@ public final class YouTubePlayerBridge {
 
     @JavascriptInterface
     public final boolean sendApiChange() {
-        return this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        return this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendApiChange$lambda$12(YouTubePlayerBridge.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendApiChange$lambda$12(YouTubePlayerBridge youTubePlayerBridge) {
+    static final void sendApiChange$lambda$12(YouTubePlayerBridge youTubePlayerBridge) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onApiChange(youTubePlayerBridge.youTubePlayerOwner.getInstance());
         }
@@ -202,8 +190,8 @@ public final class YouTubePlayerBridge {
         Intrinsics.checkNotNullParameter(seconds, "seconds");
         try {
             final float parseFloat = Float.parseFloat(seconds);
-            this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.mainThreadHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     YouTubePlayerBridge.sendVideoCurrentTime$lambda$14(YouTubePlayerBridge.this, parseFloat);
                 }
@@ -213,8 +201,7 @@ public final class YouTubePlayerBridge {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendVideoCurrentTime$lambda$14(YouTubePlayerBridge youTubePlayerBridge, float f) {
+    static final void sendVideoCurrentTime$lambda$14(YouTubePlayerBridge youTubePlayerBridge, float f) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onCurrentSecond(youTubePlayerBridge.youTubePlayerOwner.getInstance(), f);
         }
@@ -228,8 +215,8 @@ public final class YouTubePlayerBridge {
                 seconds = "0";
             }
             final float parseFloat = Float.parseFloat(seconds);
-            this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            this.mainThreadHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     YouTubePlayerBridge.sendVideoDuration$lambda$16(YouTubePlayerBridge.this, parseFloat);
                 }
@@ -239,8 +226,7 @@ public final class YouTubePlayerBridge {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendVideoDuration$lambda$16(YouTubePlayerBridge youTubePlayerBridge, float f) {
+    static final void sendVideoDuration$lambda$16(YouTubePlayerBridge youTubePlayerBridge, float f) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onVideoDuration(youTubePlayerBridge.youTubePlayerOwner.getInstance(), f);
         }
@@ -251,8 +237,8 @@ public final class YouTubePlayerBridge {
         Intrinsics.checkNotNullParameter(fraction, "fraction");
         try {
             final float parseFloat = Float.parseFloat(fraction);
-            this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda8
-                @Override // java.lang.Runnable
+            this.mainThreadHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     YouTubePlayerBridge.sendVideoLoadedFraction$lambda$18(YouTubePlayerBridge.this, parseFloat);
                 }
@@ -262,8 +248,7 @@ public final class YouTubePlayerBridge {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendVideoLoadedFraction$lambda$18(YouTubePlayerBridge youTubePlayerBridge, float f) {
+    static final void sendVideoLoadedFraction$lambda$18(YouTubePlayerBridge youTubePlayerBridge, float f) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onVideoLoadedFraction(youTubePlayerBridge.youTubePlayerOwner.getInstance(), f);
         }
@@ -272,16 +257,15 @@ public final class YouTubePlayerBridge {
     @JavascriptInterface
     public final boolean sendVideoId(final String videoId) {
         Intrinsics.checkNotNullParameter(videoId, "videoId");
-        return this.mainThreadHandler.post(new Runnable() { // from class: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayerBridge$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
+        return this.mainThreadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 YouTubePlayerBridge.sendVideoId$lambda$20(YouTubePlayerBridge.this, videoId);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendVideoId$lambda$20(YouTubePlayerBridge youTubePlayerBridge, String str) {
+    static final void sendVideoId$lambda$20(YouTubePlayerBridge youTubePlayerBridge, String str) {
         for (YouTubePlayerListener youTubePlayerListener : youTubePlayerBridge.youTubePlayerOwner.getListeners()) {
             youTubePlayerListener.onVideoId(youTubePlayerBridge.youTubePlayerOwner.getInstance(), str);
         }

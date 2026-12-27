@@ -20,7 +20,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private MediaPeriod.Callback callback;
     private SequenceableLoader compositeSequenceableLoader;
@@ -33,8 +32,8 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private final IdentityHashMap<SampleStream, Integer> streamPeriodIndices = new IdentityHashMap<>();
     private MediaPeriod[] enabledPeriods = new MediaPeriod[0];
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
-    public /* bridge */ /* synthetic */ List getStreamKeys(List list) {
+    @Override
+    public List getStreamKeys(List list) {
         return getStreamKeys((List<ExoTrackSelection>) list);
     }
 
@@ -60,7 +59,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return mediaPeriodArr[i];
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         this.callback = callback;
         Collections.addAll(this.childrenPendingPreparation, this.periods);
@@ -69,24 +68,24 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() throws IOException {
         for (MediaPeriod mediaPeriod : this.periods) {
             mediaPeriod.maybeThrowPrepareError();
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public ImmutableList<StreamKey> getStreamKeys(List<ExoTrackSelection> list) {
         return ImmutableList.of();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         return (TrackGroupArray) Preconditions.checkNotNull(this.trackGroups);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         int[] iArr = new int[exoTrackSelectionArr.length];
         int[] iArr2 = new int[exoTrackSelectionArr.length];
@@ -147,8 +146,8 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         int i7 = i;
         System.arraycopy(sampleStreamArr2, i7, sampleStreamArr, i7, length);
         this.enabledPeriods = (MediaPeriod[]) arrayList.toArray(new MediaPeriod[i7]);
-        this.compositeSequenceableLoader = this.compositeSequenceableLoaderFactory.create(arrayList, Lists.transform(arrayList, new Function() { // from class: androidx.media3.exoplayer.source.MergingMediaPeriod$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        this.compositeSequenceableLoader = this.compositeSequenceableLoaderFactory.create(arrayList, Lists.transform(arrayList, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 List trackTypes;
                 trackTypes = ((MediaPeriod) obj).getTrackGroups().getTrackTypes();
@@ -158,19 +157,19 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return j2;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
         for (MediaPeriod mediaPeriod : this.enabledPeriods) {
             mediaPeriod.discardBuffer(j, z);
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         this.compositeSequenceableLoader.reevaluateBuffer(j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         if (!this.childrenPendingPreparation.isEmpty()) {
             int size = this.childrenPendingPreparation.size();
@@ -182,17 +181,17 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return this.compositeSequenceableLoader.continueLoading(loadingInfo);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return this.compositeSequenceableLoader.isLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         return this.compositeSequenceableLoader.getNextLoadPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         MediaPeriod[] mediaPeriodArr;
         MediaPeriod[] mediaPeriodArr2;
@@ -219,12 +218,12 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         return this.compositeSequenceableLoader.getBufferedPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         long seekToUs = this.enabledPeriods[0].seekToUs(j);
         int i = 1;
@@ -240,13 +239,13 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         MediaPeriod[] mediaPeriodArr = this.enabledPeriods;
         return (mediaPeriodArr.length > 0 ? mediaPeriodArr[0] : this.periods[0]).getAdjustedSeekPositionUs(j, seekParameters);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long setEndPositionUs(long j) {
         MediaPeriod[] mediaPeriodArr = this.periods;
         int length = mediaPeriodArr.length;
@@ -260,7 +259,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+    @Override
     public void onPrepared(MediaPeriod mediaPeriod) {
         this.childrenPendingPreparation.remove(mediaPeriod);
         if (!this.childrenPendingPreparation.isEmpty()) {
@@ -306,12 +305,11 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+    @Override
     public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
         ((MediaPeriod.Callback) Preconditions.checkNotNull(this.callback)).onContinueLoadingRequested(this);
     }
 
-    /* loaded from: classes3.dex */
     private static final class MergingMediaPeriodTrackSelection extends ForwardingTrackSelection {
         private final TrackGroup trackGroup;
 
@@ -320,27 +318,27 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
             this.trackGroup = trackGroup;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ForwardingTrackSelection, androidx.media3.exoplayer.trackselection.TrackSelection
+        @Override
         public TrackGroup getTrackGroup() {
             return this.trackGroup;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ForwardingTrackSelection, androidx.media3.exoplayer.trackselection.TrackSelection
+        @Override
         public Format getFormat(int i) {
             return this.trackGroup.getFormat(getWrappedInstance().getIndexInTrackGroup(i));
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ForwardingTrackSelection, androidx.media3.exoplayer.trackselection.TrackSelection
+        @Override
         public int indexOf(Format format) {
             return getWrappedInstance().indexOf(this.trackGroup.indexOf(format));
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ForwardingTrackSelection, androidx.media3.exoplayer.trackselection.ExoTrackSelection
+        @Override
         public Format getSelectedFormat() {
             return this.trackGroup.getFormat(getWrappedInstance().getSelectedIndexInTrackGroup());
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ForwardingTrackSelection
+        @Override
         public boolean equals(Object obj) {
             if (super.equals(obj) && (obj instanceof MergingMediaPeriodTrackSelection)) {
                 return this.trackGroup.equals(((MergingMediaPeriodTrackSelection) obj).trackGroup);
@@ -348,7 +346,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
             return false;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ForwardingTrackSelection
+        @Override
         public int hashCode() {
             return (super.hashCode() * 31) + this.trackGroup.hashCode();
         }

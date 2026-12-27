@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassConvertBattlecoinsLayoutBinding implements ViewBinding {
     public final TextView battlepointsAmountText;
     public final TextView battlepointsCurseInfoText;
@@ -36,7 +35,7 @@ public final class WinterBattlepassConvertBattlecoinsLayoutBinding implements Vi
         this.plusBattlepointsButton = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

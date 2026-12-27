@@ -5,12 +5,11 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class SubscriberCompletableObserver<T> implements CompletableObserver, Subscription {
     final Subscriber<? super T> subscriber;
     Disposable upstream;
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
     }
 
@@ -18,17 +17,17 @@ public final class SubscriberCompletableObserver<T> implements CompletableObserv
         this.subscriber = subscriber;
     }
 
-    @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         this.subscriber.onComplete();
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onError(Throwable th) {
         this.subscriber.onError(th);
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (DisposableHelper.validate(this.upstream, disposable)) {
             this.upstream = disposable;
@@ -36,7 +35,7 @@ public final class SubscriberCompletableObserver<T> implements CompletableObserv
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         this.upstream.dispose();
     }

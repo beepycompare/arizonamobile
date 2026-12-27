@@ -4,7 +4,6 @@ import com.google.common.base.Ascii;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public final class ExifOrientationStream extends FilterInputStream {
     private static final byte[] EXIF_SEGMENT;
     private static final int ORIENTATION_POSITION;
@@ -13,7 +12,7 @@ public final class ExifOrientationStream extends FilterInputStream {
     private final byte orientation;
     private int position;
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public boolean markSupported() {
         return false;
     }
@@ -34,12 +33,12 @@ public final class ExifOrientationStream extends FilterInputStream {
         this.orientation = (byte) i;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public void mark(int i) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read() throws IOException {
         int read;
         int i;
@@ -57,7 +56,7 @@ public final class ExifOrientationStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         int i3;
         int i4 = this.position;
@@ -80,7 +79,7 @@ public final class ExifOrientationStream extends FilterInputStream {
         return i3;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public long skip(long j) throws IOException {
         long skip = super.skip(j);
         if (skip > 0) {
@@ -89,7 +88,7 @@ public final class ExifOrientationStream extends FilterInputStream {
         return skip;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public void reset() throws IOException {
         throw new UnsupportedOperationException();
     }

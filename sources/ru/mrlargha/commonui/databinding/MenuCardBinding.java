@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class MenuCardBinding implements ViewBinding {
     public final AppCompatImageView backgorundImage;
     public final CardView card;
@@ -28,7 +27,7 @@ public final class MenuCardBinding implements ViewBinding {
         this.layout = layout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

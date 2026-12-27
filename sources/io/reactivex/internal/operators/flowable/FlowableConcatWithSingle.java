@@ -10,7 +10,6 @@ import io.reactivex.internal.subscribers.SinglePostCompleteSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableConcatWithSingle<T> extends AbstractFlowableWithUpstream<T, T> {
     final SingleSource<? extends T> other;
 
@@ -19,12 +18,11 @@ public final class FlowableConcatWithSingle<T> extends AbstractFlowableWithUpstr
         this.other = singleSource;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new ConcatWithSubscriber(subscriber, this.other));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatWithSubscriber<T> extends SinglePostCompleteSubscriber<T, T> implements SingleObserver<T> {
         private static final long serialVersionUID = -7346385463600070225L;
         SingleSource<? extends T> other;
@@ -36,28 +34,28 @@ public final class FlowableConcatWithSingle<T> extends AbstractFlowableWithUpstr
             this.otherDisposable = new AtomicReference<>();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.otherDisposable, disposable);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.produced++;
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             complete(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.upstream = SubscriptionHelper.CANCELLED;
             SingleSource<? extends T> singleSource = this.other;
@@ -65,7 +63,7 @@ public final class FlowableConcatWithSingle<T> extends AbstractFlowableWithUpstr
             singleSource.subscribe(this);
         }
 
-        @Override // io.reactivex.internal.subscribers.SinglePostCompleteSubscriber, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             DisposableHelper.dispose(this.otherDisposable);

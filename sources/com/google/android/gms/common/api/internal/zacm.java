@@ -10,8 +10,6 @@ import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.internal.ClientSettings;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zacm extends com.google.android.gms.signin.internal.zac implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener {
     private static final Api.AbstractClientBuilder zaa = com.google.android.gms.signin.zad.zac;
     private final Context zab;
@@ -31,22 +29,22 @@ public final class zacm extends com.google.android.gms.signin.internal.zac imple
         this.zad = abstractClientBuilder;
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnected(Bundle bundle) {
         this.zag.zaa(this);
     }
 
-    @Override // com.google.android.gms.common.api.internal.OnConnectionFailedListener
+    @Override
     public final void onConnectionFailed(ConnectionResult connectionResult) {
         this.zah.zaa(connectionResult);
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnectionSuspended(int i) {
         this.zah.zab(i);
     }
 
-    @Override // com.google.android.gms.signin.internal.zac, com.google.android.gms.signin.internal.zae
+    @Override
     public final void zab(com.google.android.gms.signin.internal.zak zakVar) {
         this.zac.post(new zack(this, zakVar));
     }
@@ -78,8 +76,7 @@ public final class zacm extends com.google.android.gms.signin.internal.zac imple
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zae(com.google.android.gms.signin.internal.zak zakVar) {
+    final void zae(com.google.android.gms.signin.internal.zak zakVar) {
         ConnectionResult zaa2 = zakVar.zaa();
         if (zaa2.isSuccess()) {
             com.google.android.gms.common.internal.zay zayVar = (com.google.android.gms.common.internal.zay) Preconditions.checkNotNull(zakVar.zab());
@@ -100,8 +97,7 @@ public final class zacm extends com.google.android.gms.signin.internal.zac imple
         this.zag.disconnect();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zacl zaf() {
+    final zacl zaf() {
         return this.zah;
     }
 }

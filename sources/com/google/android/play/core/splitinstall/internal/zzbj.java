@@ -1,15 +1,12 @@
 package com.google.android.play.core.splitinstall.internal;
 
 import java.lang.reflect.Field;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public class zzbj {
     private final Object zza;
     private final Field zzb;
     private final Class zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbj(Object obj, Field field, Class cls) {
+    zzbj(Object obj, Field field, Class cls) {
         this.zza = obj;
         this.zzb = field;
         this.zzc = cls;
@@ -23,8 +20,7 @@ public class zzbj {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Field zzd() {
+    protected final Field zzd() {
         return this.zzb;
     }
 

@@ -15,25 +15,20 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: WideNavigationRail.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class WideNavigationRailKt$ModalWideNavigationRailContent$5 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Arrangement.Vertical $arrangement;
-    final /* synthetic */ WideNavigationRailColors $colors;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $content;
-    final /* synthetic */ boolean $expanded;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $header;
-    final /* synthetic */ boolean $isRtl;
-    final /* synthetic */ Animatable<Float, AnimationVector1D> $predictiveBackProgress;
-    final /* synthetic */ RailPredictiveBackState $predictiveBackState;
-    final /* synthetic */ Shape $shape;
-    final /* synthetic */ WindowInsets $windowInsets;
+final class WideNavigationRailKt$ModalWideNavigationRailContent$5 implements Function2<Composer, Integer, Unit> {
+    final Arrangement.Vertical $arrangement;
+    final WideNavigationRailColors $colors;
+    final Function2<Composer, Integer, Unit> $content;
+    final boolean $expanded;
+    final Function2<Composer, Integer, Unit> $header;
+    final boolean $isRtl;
+    final Animatable<Float, AnimationVector1D> $predictiveBackProgress;
+    final RailPredictiveBackState $predictiveBackState;
+    final Shape $shape;
+    final WindowInsets $windowInsets;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public WideNavigationRailKt$ModalWideNavigationRailContent$5(Animatable<Float, AnimationVector1D> animatable, RailPredictiveBackState railPredictiveBackState, boolean z, boolean z2, WideNavigationRailColors wideNavigationRailColors, Shape shape, Function2<? super Composer, ? super Integer, Unit> function2, WindowInsets windowInsets, Arrangement.Vertical vertical, Function2<? super Composer, ? super Integer, Unit> function22) {
+    WideNavigationRailKt$ModalWideNavigationRailContent$5(Animatable<Float, AnimationVector1D> animatable, RailPredictiveBackState railPredictiveBackState, boolean z, boolean z2, WideNavigationRailColors wideNavigationRailColors, Shape shape, Function2<? super Composer, ? super Integer, Unit> function2, WindowInsets windowInsets, Arrangement.Vertical vertical, Function2<? super Composer, ? super Integer, Unit> function22) {
         this.$predictiveBackProgress = animatable;
         this.$predictiveBackState = railPredictiveBackState;
         this.$isRtl = z;
@@ -46,8 +41,8 @@ public final class WideNavigationRailKt$ModalWideNavigationRailContent$5 impleme
         this.$content = function22;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -69,8 +64,8 @@ public final class WideNavigationRailKt$ModalWideNavigationRailContent$5 impleme
         final boolean z = this.$isRtl;
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.WideNavigationRailKt$ModalWideNavigationRailContent$5$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return WideNavigationRailKt$ModalWideNavigationRailContent$5.invoke$lambda$1$lambda$0(Animatable.this, railPredictiveBackState, z, (GraphicsLayerScope) obj);
                 }
@@ -84,8 +79,7 @@ public final class WideNavigationRailKt$ModalWideNavigationRailContent$5 impleme
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(Animatable animatable, RailPredictiveBackState railPredictiveBackState, boolean z, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(Animatable animatable, RailPredictiveBackState railPredictiveBackState, boolean z, GraphicsLayerScope graphicsLayerScope) {
         float calculatePredictiveBackScaleX;
         float calculatePredictiveBackScaleY;
         float floatValue = ((Number) animatable.getValue()).floatValue();

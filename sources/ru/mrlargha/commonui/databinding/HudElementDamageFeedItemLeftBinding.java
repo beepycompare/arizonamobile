@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.StrokeTextView;
-/* loaded from: classes6.dex */
 public final class HudElementDamageFeedItemLeftBinding implements ViewBinding {
     public final CustomCardView cardId;
     public final LinearLayout container;
@@ -36,7 +35,7 @@ public final class HudElementDamageFeedItemLeftBinding implements ViewBinding {
         this.tvValueTotal = tvValueTotal;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

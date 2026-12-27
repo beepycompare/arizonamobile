@@ -4,11 +4,10 @@ import java.util.Map;
 import java.util.SortedMap;
 import java.util.SortedSet;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface RowSortedTable<R, C, V> extends Table<R, C, V> {
-    @Override // com.google.common.collect.Table
+    @Override
     SortedSet<R> rowKeySet();
 
-    @Override // com.google.common.collect.Table
+    @Override
     SortedMap<R, Map<C, V>> rowMap();
 }

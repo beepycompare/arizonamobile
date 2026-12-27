@@ -40,13 +40,11 @@ import kotlinx.coroutines.flow.SharingStarted;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
 import timber.log.Timber;
-/* compiled from: SettingsComponent.kt */
 @Metadata(d1 = {"\u0000Ð\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u00012\u00020\u0002:\u0001iB3\b\u0001\u0012\f\b\u0001\u0010\u0003\u001a\u00020\u0001:\u0002\b\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u001a\u0002\b\r¢\u0006\u0004\b\u000b\u0010\fJ\b\u0010\u001d\u001a\u00020\u001eH\u0002J\b\u0010\u001f\u001a\u00020\u001eH\u0002J\b\u0010 \u001a\u00020\u001eH\u0002J\u0014\u0010!\u001a\u00020\u001e2\n\u0010\"\u001a\u00060#j\u0002`$H\u0002J\u0006\u0010%\u001a\u00020\u001eJ\u0006\u0010&\u001a\u00020\u001eJ\u000e\u0010'\u001a\u00020\u001e2\u0006\u0010(\u001a\u00020)J\u0006\u0010*\u001a\u00020\u001eJ\u0006\u0010+\u001a\u00020\u001eJ\u000e\u0010,\u001a\u00020\u001e2\u0006\u0010-\u001a\u00020.J\u0006\u0010/\u001a\u00020\u001eJ\u000e\u00100\u001a\u00020\u001e2\u0006\u00101\u001a\u000202J\u000e\u00103\u001a\u00020\u001e2\u0006\u00104\u001a\u000202J\u0006\u00105\u001a\u00020\u001eJ\u0006\u00106\u001a\u00020\u001eJ\u000e\u00107\u001a\u00020\u001e2\u0006\u00104\u001a\u000202J\b\u00108\u001a\u00020\u001eH\u0002J$\u00109\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=2\u0006\u0010?\u001a\u00020>J\u001c\u0010@\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020A0=J$\u0010B\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=2\u0006\u0010?\u001a\u00020>J\u001c\u0010C\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020A0=J\u001c\u0010D\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020A0=J$\u0010E\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=2\u0006\u0010?\u001a\u00020>J$\u0010F\u001a\u00020\u001e2\u0006\u0010:\u001a\u00020;2\f\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=2\u0006\u0010?\u001a\u00020>J\u0006\u0010G\u001a\u00020\u001eJ\u0010\u0010H\u001a\u00020\u001e2\u0006\u0010I\u001a\u00020\u0017H\u0002J\u0006\u0010J\u001a\u00020\u001eJ\u0006\u0010K\u001a\u00020\u001eJ\u0006\u0010L\u001a\u00020\u001eJ\u0006\u0010M\u001a\u00020\u001eJ\u0006\u0010N\u001a\u00020\u001eJ\u0006\u0010O\u001a\u00020\u001eJ\u0010\u0010P\u001a\u00020\u001e2\u0006\u0010I\u001a\u00020\u001bH\u0002R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00100\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0017\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0017\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001b0\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0019R\u0012\u0010Q\u001a\u00020RX\u0096\u0005¢\u0006\u0006\u001a\u0004\bS\u0010TR\u0018\u0010U\u001a\b\u0012\u0004\u0012\u00020\u00010VX\u0096\u0005¢\u0006\u0006\u001a\u0004\bW\u0010XR\u0012\u0010Y\u001a\u00020ZX\u0096\u0005¢\u0006\u0006\u001a\u0004\b[\u0010\\R\u0012\u0010]\u001a\u00020^X\u0096\u0005¢\u0006\u0006\u001a\u0004\b_\u0010`R\u0012\u0010a\u001a\u00020bX\u0096\u0005¢\u0006\u0006\u001a\u0004\bc\u0010dR\u0012\u0010e\u001a\u00020fX\u0096\u0005¢\u0006\u0006\u001a\u0004\bg\u0010hÊ\u0001\f\bk\u0012\b\bl\u0012\u0004\b\u0003\u0010\u0000¨\u0006j"}, d2 = {"Lcom/miami/game/feature/settings/ui/SettingsComponent;", "Lcom/arkivanov/decompose/ComponentContext;", "Lcom/miami/game/core/decompose/utils/CoroutineFeature;", "componentContext", "Ldagger/assisted/Assisted;", "filesUpdaterInteractor", "Lcom/miami/game/core/files/updater/domain/FilesUpdaterInteractor;", "buildConfig", "Lcom/miami/game/core/build/config/BuildConfigRepository;", "settingsInteractor", "Lcom/miami/game/core/settings/SettingsInteractor;", "<init>", "(Lcom/arkivanov/decompose/ComponentContext;Lcom/miami/game/core/files/updater/domain/FilesUpdaterInteractor;Lcom/miami/game/core/build/config/BuildConfigRepository;Lcom/miami/game/core/settings/SettingsInteractor;)V", "Ldagger/assisted/AssistedInject;", "stateStore", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/miami/game/feature/settings/ui/model/SettingsUiState;", "uiState", "Lkotlinx/coroutines/flow/StateFlow;", "getUiState", "()Lkotlinx/coroutines/flow/StateFlow;", "uiAction", "Lcom/miami/game/core/decompose/utils/SharedEventFlow;", "Lcom/miami/game/feature/settings/ui/model/SettingsUiAction;", "getUiAction", "()Lcom/miami/game/core/decompose/utils/SharedEventFlow;", "externalNavigationAction", "Lcom/miami/game/core/external/navigation/model/ExternalNavigationAction;", "getExternalNavigationAction", "initVmState", "", "observeLifecycle", "observeSettingsState", "handleError", "exception", "Ljava/lang/Exception;", "Lkotlin/Exception;", "onRepairGameClick", "onRepairGameStart", "onConnectGame", "connectionData", "Lcom/miami/game/feature/download/dialog/ui/connection/ConnectionData;", "onDebugAutoConnectTestServer", "onDebugAutoRunTestScript", "onImportGameTestScript", "uri", "Landroid/net/Uri;", "onUseBundledGameTestScript", "onSelectImportedGameTestScript", "fileName", "", "onUpdateGameTestScreenshotPullPath", "path", "onDebugScreenshotButton", "onDebugLogShareButton", "onUpdateGameTestScreenshotDeviceDir", "repairGame", "onPageSize", "prefs", "Landroid/content/SharedPreferences;", "value", "Landroidx/compose/runtime/MutableState;", "", "newValue", "onFullScreen", "", "onFontSize", "onShowFPS", "onShowChatTime", "onKeyBoard", "onStreamer", "onNotifications", "emitUiAction", "action", "onBugsReport", "onShareLogs", "onLongShareLogs", "onPrivacyPolicy", "onTech", "closeTech", "emitExternalNavigationAction", "backHandler", "Lcom/arkivanov/essenty/backhandler/BackHandler;", "getBackHandler", "()Lcom/arkivanov/essenty/backhandler/BackHandler;", "componentContextFactory", "Lcom/arkivanov/decompose/ComponentContextFactory;", "getComponentContextFactory", "()Lcom/arkivanov/decompose/ComponentContextFactory;", "instanceKeeper", "Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;", "getInstanceKeeper", "()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;", "lifecycle", "Lcom/arkivanov/essenty/lifecycle/Lifecycle;", "getLifecycle", "()Lcom/arkivanov/essenty/lifecycle/Lifecycle;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "stateKeeper", "Lcom/arkivanov/essenty/statekeeper/StateKeeper;", "getStateKeeper", "()Lcom/arkivanov/essenty/statekeeper/StateKeeper;", "Factory", "settings", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SettingsComponent implements ComponentContext, CoroutineFeature {
     public static final int $stable = 8;
-    private final /* synthetic */ ComponentContext $$delegate_0;
-    private final /* synthetic */ CoroutineFeatureImpl $$delegate_1;
+    private final ComponentContext $$delegate_0;
+    private final CoroutineFeatureImpl $$delegate_1;
     private final BuildConfigRepository buildConfig;
     private final SharedEventFlow<ExternalNavigationAction> externalNavigationAction;
     private final FilesUpdaterInteractor filesUpdaterInteractor;
@@ -55,40 +53,38 @@ public final class SettingsComponent implements ComponentContext, CoroutineFeatu
     private final SharedEventFlow<SettingsUiAction> uiAction;
     private final StateFlow<SettingsUiState> uiState;
 
-    /* compiled from: SettingsComponent.kt */
     @AssistedFactory
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\bç\u0080\u0001\u0018\u00002\u00020\u0001J\u0011\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H¦\u0002Ê\u0001\u0002\b\u0007¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/miami/game/feature/settings/ui/SettingsComponent$Factory;", "", "invoke", "Lcom/miami/game/feature/settings/ui/SettingsComponent;", "componentContext", "Lcom/arkivanov/decompose/ComponentContext;", "settings", "Ldagger/assisted/AssistedFactory;"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public interface Factory {
         SettingsComponent invoke(ComponentContext componentContext);
     }
 
-    @Override // com.arkivanov.essenty.backhandler.BackHandlerOwner
+    @Override
     public BackHandler getBackHandler() {
         return this.$$delegate_0.getBackHandler();
     }
 
-    @Override // com.arkivanov.decompose.ComponentContextFactoryOwner
+    @Override
     public ComponentContextFactory<ComponentContext> getComponentContextFactory() {
         return this.$$delegate_0.getComponentContextFactory();
     }
 
-    @Override // com.arkivanov.essenty.instancekeeper.InstanceKeeperOwner
+    @Override
     public InstanceKeeper getInstanceKeeper() {
         return this.$$delegate_0.getInstanceKeeper();
     }
 
-    @Override // com.arkivanov.essenty.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         return this.$$delegate_0.getLifecycle();
     }
 
-    @Override // com.miami.game.core.decompose.utils.CoroutineFeature
+    @Override
     public CoroutineScope getScope() {
         return this.$$delegate_1.getScope();
     }
 
-    @Override // com.arkivanov.essenty.statekeeper.StateKeeperOwner
+    @Override
     public StateKeeper getStateKeeper() {
         return this.$$delegate_0.getStateKeeper();
     }
@@ -132,33 +128,33 @@ public final class SettingsComponent implements ComponentContext, CoroutineFeatu
     }
 
     private final void observeLifecycle() {
-        getLifecycle().subscribe(new Lifecycle.Callbacks() { // from class: com.miami.game.feature.settings.ui.SettingsComponent$observeLifecycle$1
-            @Override // com.arkivanov.essenty.lifecycle.Lifecycle.Callbacks
-            public /* bridge */ void onCreate() {
+        getLifecycle().subscribe(new Lifecycle.Callbacks() {
+            @Override
+            public void onCreate() {
                 Lifecycle.Callbacks.DefaultImpls.onCreate(this);
             }
 
-            @Override // com.arkivanov.essenty.lifecycle.Lifecycle.Callbacks
-            public /* bridge */ void onDestroy() {
+            @Override
+            public void onDestroy() {
                 Lifecycle.Callbacks.DefaultImpls.onDestroy(this);
             }
 
-            @Override // com.arkivanov.essenty.lifecycle.Lifecycle.Callbacks
-            public /* bridge */ void onPause() {
+            @Override
+            public void onPause() {
                 Lifecycle.Callbacks.DefaultImpls.onPause(this);
             }
 
-            @Override // com.arkivanov.essenty.lifecycle.Lifecycle.Callbacks
-            public /* bridge */ void onStart() {
+            @Override
+            public void onStart() {
                 Lifecycle.Callbacks.DefaultImpls.onStart(this);
             }
 
-            @Override // com.arkivanov.essenty.lifecycle.Lifecycle.Callbacks
-            public /* bridge */ void onStop() {
+            @Override
+            public void onStop() {
                 Lifecycle.Callbacks.DefaultImpls.onStop(this);
             }
 
-            @Override // com.arkivanov.essenty.lifecycle.Lifecycle.Callbacks
+            @Override
             public void onResume() {
                 SettingsInteractor settingsInteractor;
                 settingsInteractor = SettingsComponent.this.settingsInteractor;
@@ -171,7 +167,6 @@ public final class SettingsComponent implements ComponentContext, CoroutineFeatu
         FlowKt.launchIn(FlowKt.onEach(this.settingsInteractor.getInteractorStateFlow(), new SettingsComponent$observeSettingsState$1(this, null)), getScope());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleError(Exception exc) {
         Timber.Forest.e(exc);
     }

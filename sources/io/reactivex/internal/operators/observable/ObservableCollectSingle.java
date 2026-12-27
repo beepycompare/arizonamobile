@@ -13,7 +13,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.fuseable.FuseToObservable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableCollectSingle<T, U> extends Single<U> implements FuseToObservable<U> {
     final BiConsumer<? super U, ? super T> collector;
     final Callable<? extends U> initialSupplier;
@@ -25,7 +24,7 @@ public final class ObservableCollectSingle<T, U> extends Single<U> implements Fu
         this.collector = biConsumer;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super U> singleObserver) {
         try {
             this.source.subscribe(new CollectObserver(singleObserver, ObjectHelper.requireNonNull(this.initialSupplier.call(), "The initialSupplier returned a null value"), this.collector));
@@ -34,12 +33,11 @@ public final class ObservableCollectSingle<T, U> extends Single<U> implements Fu
         }
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToObservable
+    @Override
     public Observable<U> fuseToObservable() {
         return RxJavaPlugins.onAssembly(new ObservableCollect(this.source, this.initialSupplier, this.collector));
     }
 
-    /* loaded from: classes5.dex */
     static final class CollectObserver<T, U> implements Observer<T>, Disposable {
         final BiConsumer<? super U, ? super T> collector;
         boolean done;
@@ -53,7 +51,7 @@ public final class ObservableCollectSingle<T, U> extends Single<U> implements Fu
             this.u = u;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -61,17 +59,17 @@ public final class ObservableCollectSingle<T, U> extends Single<U> implements Fu
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -84,7 +82,7 @@ public final class ObservableCollectSingle<T, U> extends Single<U> implements Fu
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -94,7 +92,7 @@ public final class ObservableCollectSingle<T, U> extends Single<U> implements Fu
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

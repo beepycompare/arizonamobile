@@ -4,20 +4,17 @@ import android.content.ComponentName;
 import android.content.ServiceConnection;
 import android.os.IBinder;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhj implements ServiceConnection {
-    final /* synthetic */ zzhk zza;
+    final zzhk zza;
     private final String zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzhj(zzhk zzhkVar, String str) {
+    zzhj(zzhk zzhkVar, String str) {
         Objects.requireNonNull(zzhkVar);
         this.zza = zzhkVar;
         this.zzb = str;
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         if (iBinder != null) {
             try {
@@ -39,13 +36,12 @@ public final class zzhj implements ServiceConnection {
         this.zza.zza.zzaW().zze().zza("Install Referrer connection returned with null binder");
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
         this.zza.zza.zzaW().zzk().zza("Install Referrer Service disconnected");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ String zza() {
+    final String zza() {
         return this.zzb;
     }
 }

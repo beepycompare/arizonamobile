@@ -28,7 +28,6 @@ import java.util.Formatter;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes3.dex */
 public class LegacyPlayerControlView extends FrameLayout {
     public static final int DEFAULT_REPEAT_TOGGLE_MODES = 0;
     public static final int DEFAULT_SHOW_TIMEOUT_MS = 5000;
@@ -91,12 +90,10 @@ public class LegacyPlayerControlView extends FrameLayout {
     private final View vrButton;
     private final Timeline.Window window;
 
-    /* loaded from: classes3.dex */
     public interface ProgressUpdateListener {
         void onProgressUpdate(long j, long j2);
     }
 
-    /* loaded from: classes3.dex */
     public interface VisibilityListener {
         void onVisibilityChange(int i);
     }
@@ -162,14 +159,14 @@ public class LegacyPlayerControlView extends FrameLayout {
         this.extraPlayedAdGroups = new boolean[0];
         ComponentListener componentListener = new ComponentListener();
         this.componentListener = componentListener;
-        this.updateProgressAction = new Runnable() { // from class: androidx.media3.ui.LegacyPlayerControlView$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.updateProgressAction = new Runnable() {
+            @Override
             public final void run() {
                 LegacyPlayerControlView.this.updateProgress();
             }
         };
-        this.hideAction = new Runnable() { // from class: androidx.media3.ui.LegacyPlayerControlView$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.hideAction = new Runnable() {
+            @Override
             public final void run() {
                 LegacyPlayerControlView.this.hide();
             }
@@ -459,7 +456,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         updateTimeline();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePlayPauseButton() {
         boolean z;
         boolean z2;
@@ -493,7 +489,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateNavigation() {
         boolean z;
         boolean z2;
@@ -526,7 +521,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateRepeatModeButton() {
         ImageView imageView;
         if (isVisible() && this.isAttachedToWindow && (imageView = this.repeatToggleButton) != null) {
@@ -557,7 +551,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateShuffleButton() {
         ImageView imageView;
         String str;
@@ -583,7 +576,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateTimeline() {
         int i;
         Player player = this.player;
@@ -683,7 +675,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         updateProgress();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateProgress() {
         long j;
         long j2;
@@ -762,7 +753,6 @@ public class LegacyPlayerControlView extends FrameLayout {
         view.setVisibility(z ? 0 : 8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void seekToTimeBarPosition(Player player, long j) {
         int currentMediaItemIndex;
         Timeline currentTimeline = player.getCurrentTimeline();
@@ -792,7 +782,7 @@ public class LegacyPlayerControlView extends FrameLayout {
         player.seekTo(i, j);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.isAttachedToWindow = true;
@@ -810,7 +800,7 @@ public class LegacyPlayerControlView extends FrameLayout {
         updateAll();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.isAttachedToWindow = false;
@@ -818,7 +808,7 @@ public class LegacyPlayerControlView extends FrameLayout {
         removeCallbacks(this.hideAction);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0) {
             removeCallbacks(this.hideAction);
@@ -828,7 +818,7 @@ public class LegacyPlayerControlView extends FrameLayout {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return dispatchMediaKeyEvent(keyEvent) || super.dispatchKeyEvent(keyEvent);
     }
@@ -892,12 +882,11 @@ public class LegacyPlayerControlView extends FrameLayout {
         return typedArray.getInt(R.styleable.LegacyPlayerControlView_repeat_toggle_modes, i);
     }
 
-    /* loaded from: classes3.dex */
     private final class ComponentListener implements Player.Listener, TimeBar.OnScrubListener, View.OnClickListener {
         private ComponentListener() {
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onEvents(Player player, Player.Events events) {
             if (events.containsAny(4, 5)) {
                 LegacyPlayerControlView.this.updatePlayPauseButton();
@@ -919,7 +908,7 @@ public class LegacyPlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.media3.ui.TimeBar.OnScrubListener
+        @Override
         public void onScrubStart(TimeBar timeBar, long j) {
             LegacyPlayerControlView.this.scrubbing = true;
             if (LegacyPlayerControlView.this.positionView != null) {
@@ -927,14 +916,14 @@ public class LegacyPlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.media3.ui.TimeBar.OnScrubListener
+        @Override
         public void onScrubMove(TimeBar timeBar, long j) {
             if (LegacyPlayerControlView.this.positionView != null) {
                 LegacyPlayerControlView.this.positionView.setText(Util.getStringForTime(LegacyPlayerControlView.this.formatBuilder, LegacyPlayerControlView.this.formatter, j));
             }
         }
 
-        @Override // androidx.media3.ui.TimeBar.OnScrubListener
+        @Override
         public void onScrubStop(TimeBar timeBar, long j, boolean z) {
             LegacyPlayerControlView.this.scrubbing = false;
             if (z || LegacyPlayerControlView.this.player == null) {
@@ -944,7 +933,7 @@ public class LegacyPlayerControlView extends FrameLayout {
             legacyPlayerControlView.seekToTimeBarPosition(legacyPlayerControlView.player, j);
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             Player player = LegacyPlayerControlView.this.player;
             if (player == null) {

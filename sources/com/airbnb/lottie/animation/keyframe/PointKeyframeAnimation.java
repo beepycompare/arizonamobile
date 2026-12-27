@@ -3,17 +3,16 @@ package com.airbnb.lottie.animation.keyframe;
 import android.graphics.PointF;
 import com.airbnb.lottie.value.Keyframe;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PointKeyframeAnimation extends KeyframeAnimation<PointF> {
     private final PointF point;
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
-    public /* bridge */ /* synthetic */ Object getValue(Keyframe keyframe, float f) {
+    @Override
+    public Object getValue(Keyframe keyframe, float f) {
         return getValue((Keyframe<PointF>) keyframe, f);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
-    protected /* bridge */ /* synthetic */ Object getValue(Keyframe keyframe, float f, float f2, float f3) {
+    @Override
+    protected Object getValue(Keyframe keyframe, float f, float f2, float f3) {
         return getValue((Keyframe<PointF>) keyframe, f, f2, f3);
     }
 
@@ -22,12 +21,12 @@ public class PointKeyframeAnimation extends KeyframeAnimation<PointF> {
         this.point = new PointF();
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public PointF getValue(Keyframe<PointF> keyframe, float f) {
         return getValue(keyframe, f, f, f);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     protected PointF getValue(Keyframe<PointF> keyframe, float f, float f2, float f3) {
         PointF pointF;
         if (keyframe.startValue == null || keyframe.endValue == null) {

@@ -8,37 +8,34 @@ import okhttp3.CacheControl;
 import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class NetworkRequestHandler extends RequestHandler {
+class NetworkRequestHandler extends RequestHandler {
     private static final String SCHEME_HTTP = "http";
     private static final String SCHEME_HTTPS = "https";
     private final Downloader downloader;
     private final Stats stats;
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     int getRetryCount() {
         return 2;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     boolean supportsReplay() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NetworkRequestHandler(Downloader downloader, Stats stats) {
+    NetworkRequestHandler(Downloader downloader, Stats stats) {
         this.downloader = downloader;
         this.stats = stats;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         String scheme = request.uri.getScheme();
         return SCHEME_HTTP.equals(scheme) || "https".equals(scheme);
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         Response load = this.downloader.load(createRequest(request, i));
         ResponseBody body = load.body();
@@ -57,7 +54,7 @@ public class NetworkRequestHandler extends RequestHandler {
         return new RequestHandler.Result(body.source(), loadedFrom);
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     boolean shouldRetry(boolean z, NetworkInfo networkInfo) {
         return networkInfo == null || networkInfo.isConnected();
     }
@@ -85,15 +82,12 @@ public class NetworkRequestHandler extends RequestHandler {
         return url.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static class ContentLengthException extends IOException {
+    static class ContentLengthException extends IOException {
         ContentLengthException(String str) {
             super(str);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ResponseException extends IOException {
         final int code;
         final int networkPolicy;

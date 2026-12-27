@@ -5,10 +5,8 @@ import java.util.Iterator;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface Multiset<E> extends Collection<E> {
 
-    /* loaded from: classes4.dex */
     public interface Entry<E> {
         boolean equals(@CheckForNull Object o);
 
@@ -24,13 +22,13 @@ public interface Multiset<E> extends Collection<E> {
 
     int add(@ParametricNullness E element, int occurrences);
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     boolean add(@ParametricNullness E element);
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     boolean contains(@CheckForNull Object element);
 
-    @Override // java.util.Collection
+    @Override
     boolean containsAll(Collection<?> elements);
 
     int count(@CheckForNull Object element);
@@ -39,31 +37,31 @@ public interface Multiset<E> extends Collection<E> {
 
     Set<Entry<E>> entrySet();
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     boolean equals(@CheckForNull Object object);
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     int hashCode();
 
-    @Override // java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+    @Override
     Iterator<E> iterator();
 
     int remove(@CheckForNull Object element, int occurrences);
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     boolean remove(@CheckForNull Object element);
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     boolean removeAll(Collection<?> c);
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     boolean retainAll(Collection<?> c);
 
     int setCount(@ParametricNullness E element, int count);
 
     boolean setCount(@ParametricNullness E element, int oldCount, int newCount);
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     int size();
 
     String toString();

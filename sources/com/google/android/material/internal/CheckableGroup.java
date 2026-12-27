@@ -9,7 +9,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class CheckableGroup<T extends MaterialCheckable<T>> {
     private final Map<Integer, T> checkables = new HashMap();
     private final Set<Integer> checkedIds = new HashSet();
@@ -17,7 +16,6 @@ public class CheckableGroup<T extends MaterialCheckable<T>> {
     private boolean selectionRequired;
     private boolean singleSelection;
 
-    /* loaded from: classes4.dex */
     public interface OnCheckedStateChangeListener {
         void onCheckedStateChanged(Set<Integer> set);
     }
@@ -45,16 +43,14 @@ public class CheckableGroup<T extends MaterialCheckable<T>> {
         this.onCheckedStateChangeListener = onCheckedStateChangeListener;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void addCheckable(T t) {
         this.checkables.put(Integer.valueOf(t.getId()), t);
         if (t.isChecked()) {
             checkInternal(t);
         }
-        t.setInternalOnCheckedChangeListener(new MaterialCheckable.OnCheckedChangeListener<T>() { // from class: com.google.android.material.internal.CheckableGroup.1
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.android.material.internal.MaterialCheckable.OnCheckedChangeListener
-            public /* bridge */ /* synthetic */ void onCheckedChanged(Object obj, boolean z) {
+        t.setInternalOnCheckedChangeListener(new MaterialCheckable.OnCheckedChangeListener<T>() {
+            @Override
+            public void onCheckedChanged(Object obj, boolean z) {
                 onCheckedChanged((AnonymousClass1) ((MaterialCheckable) obj), z);
             }
 
@@ -126,7 +122,6 @@ public class CheckableGroup<T extends MaterialCheckable<T>> {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean checkInternal(MaterialCheckable<T> materialCheckable) {
         int id = materialCheckable.getId();
         if (this.checkedIds.contains(Integer.valueOf(id))) {
@@ -143,7 +138,6 @@ public class CheckableGroup<T extends MaterialCheckable<T>> {
         return add;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean uncheckInternal(MaterialCheckable<T> materialCheckable, boolean z) {
         int id = materialCheckable.getId();
         if (this.checkedIds.contains(Integer.valueOf(id))) {
@@ -160,7 +154,6 @@ public class CheckableGroup<T extends MaterialCheckable<T>> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onCheckedStateChanged() {
         OnCheckedStateChangeListener onCheckedStateChangeListener = this.onCheckedStateChangeListener;
         if (onCheckedStateChangeListener != null) {

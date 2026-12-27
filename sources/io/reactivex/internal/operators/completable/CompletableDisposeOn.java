@@ -7,7 +7,6 @@ import io.reactivex.Scheduler;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class CompletableDisposeOn extends Completable {
     final Scheduler scheduler;
     final CompletableSource source;
@@ -17,12 +16,11 @@ public final class CompletableDisposeOn extends Completable {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.source.subscribe(new DisposeOnObserver(completableObserver, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class DisposeOnObserver implements CompletableObserver, Disposable, Runnable {
         volatile boolean disposed;
         final CompletableObserver downstream;
@@ -34,7 +32,7 @@ public final class CompletableDisposeOn extends Completable {
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.disposed) {
                 return;
@@ -42,7 +40,7 @@ public final class CompletableDisposeOn extends Completable {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             if (this.disposed) {
                 RxJavaPlugins.onError(th);
@@ -51,7 +49,7 @@ public final class CompletableDisposeOn extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -59,18 +57,18 @@ public final class CompletableDisposeOn extends Completable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.scheduler.scheduleDirect(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;

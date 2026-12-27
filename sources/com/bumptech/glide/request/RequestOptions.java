@@ -9,7 +9,6 @@ import com.bumptech.glide.load.Option;
 import com.bumptech.glide.load.Transformation;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy;
-/* loaded from: classes4.dex */
 public class RequestOptions extends BaseRequestOptions<RequestOptions> {
     private static RequestOptions centerCropOptions;
     private static RequestOptions centerInsideOptions;
@@ -151,12 +150,12 @@ public class RequestOptions extends BaseRequestOptions<RequestOptions> {
         return noAnimationOptions;
     }
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
+    @Override
     public boolean equals(Object obj) {
         return (obj instanceof RequestOptions) && super.equals(obj);
     }
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
+    @Override
     public int hashCode() {
         return super.hashCode();
     }

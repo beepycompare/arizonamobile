@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.io.File;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzyb extends zzyc {
     private int zzf = 0;
     private final String zzb = "com/google/android/libraries/phenotype/client/Phlogger";
@@ -10,8 +8,7 @@ final class zzyb extends zzyc {
     private final int zzd = 44;
     private final String zze = "Phlogger.java";
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzyb(String str, String str2, int i, String str3, byte[] bArr) {
+    zzyb(String str, String str2, int i, String str3, byte[] bArr) {
     }
 
     public final boolean equals(Object obj) {
@@ -47,28 +44,28 @@ final class zzyb extends zzyc {
         return i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyc
+    @Override
     public final String zza() {
         return this.zzb.replace('/', '.');
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyc
+    @Override
     public final String zzb() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyc
+    @Override
     public final int zzc() {
         return 44;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyc
+    @Override
     public final String zzd() {
         String str = this.zze;
         return str.substring(str.lastIndexOf(File.separatorChar) + 1);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyc
+    @Override
     public final String zze() {
         return this.zze;
     }

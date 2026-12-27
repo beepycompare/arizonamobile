@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.business.R;
-/* loaded from: classes6.dex */
 public final class MyBusinessChildMenuItemBinding implements ViewBinding {
     public final ConstraintLayout myBusinessChildMenuItem;
     private final ConstraintLayout rootView;
@@ -20,7 +19,7 @@ public final class MyBusinessChildMenuItemBinding implements ViewBinding {
         this.title = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -3,23 +3,21 @@ package io.reactivex.internal.operators.observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
-/* loaded from: classes5.dex */
 public final class ObservableIgnoreElements<T> extends AbstractObservableWithUpstream<T, T> {
     public ObservableIgnoreElements(ObservableSource<T> observableSource) {
         super(observableSource);
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new IgnoreObservable(observer));
     }
 
-    /* loaded from: classes5.dex */
     static final class IgnoreObservable<T> implements Observer<T>, Disposable {
         final Observer<? super T> downstream;
         Disposable upstream;
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
         }
 
@@ -27,28 +25,28 @@ public final class ObservableIgnoreElements<T> extends AbstractObservableWithUps
             this.downstream = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream = disposable;
             this.downstream.onSubscribe(this);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

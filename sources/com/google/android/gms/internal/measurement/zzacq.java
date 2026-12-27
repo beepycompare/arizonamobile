@@ -2,52 +2,45 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzacq extends zzacp {
+final class zzacq extends zzacp {
     private final byte[] zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzacq(byte[] bArr) {
+    zzacq(byte[] bArr) {
         super(null);
         bArr.getClass();
         this.zzb = bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zzacr
-    public final byte zza(int i) {
+    @Override
+    final byte zza(int i) {
         return this.zzb[i];
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacr
+    @Override
     public final int zzb() {
         return this.zzb.length;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacr
+    @Override
     public final zzacr zzc(int i, int i2) {
         byte[] bArr = this.zzb;
         int zzn = zzn(0, i2, bArr.length);
         return zzn == 0 ? zzacr.zza : new zzacm(bArr, 0, zzn);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacr
+    @Override
     protected final void zzd(byte[] bArr, int i, int i2, int i3) {
         System.arraycopy(this.zzb, 0, bArr, 0, i3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zzacr
-    public final void zze(zzacj zzacjVar) throws IOException {
+    @Override
+    final void zze(zzacj zzacjVar) throws IOException {
         byte[] bArr = this.zzb;
         zzacjVar.zza(bArr, 0, bArr.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzacr
-    public final boolean zzf(zzacr zzacrVar) {
+    @Override
+    protected final boolean zzf(zzacr zzacrVar) {
         boolean z = zzacrVar instanceof zzacq;
         if (z) {
             return Arrays.equals(this.zzb, ((zzacq) zzacrVar).zzb);
@@ -85,13 +78,12 @@ public final class zzacq extends zzacp {
         return zzacrVar.zzf(this);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacr
+    @Override
     protected final int zzg(int i, int i2, int i3) {
         return zzaed.zzb(i, this.zzb, 0, i3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ byte[] zzh() {
+    final byte[] zzh() {
         return this.zzb;
     }
 }

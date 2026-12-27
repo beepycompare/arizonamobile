@@ -14,16 +14,12 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.functions.Function6;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ChildPages.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$ChildPagesKt {
     public static final ComposableSingletons$ChildPagesKt INSTANCE = new ComposableSingletons$ChildPagesKt();
-
-    /* renamed from: lambda-1  reason: not valid java name */
-    private static Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> f46lambda1 = ComposableLambdaKt.composableLambdaInstance(1649886492, false, new Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.pages.ComposableSingletons$ChildPagesKt$lambda-1$1
-        @Override // kotlin.jvm.functions.Function6
-        public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier, PagerState pagerState, Function1<? super Integer, ? extends Object> function1, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit> function4, Composer composer, Integer num) {
+    private static Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> f46lambda1 = ComposableLambdaKt.composableLambdaInstance(1649886492, false, new Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Modifier modifier, PagerState pagerState, Function1<? super Integer, ? extends Object> function1, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit> function4, Composer composer, Integer num) {
             invoke(modifier, pagerState, function1, (Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>) function4, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -63,11 +59,9 @@ public final class ComposableSingletons$ChildPagesKt {
             composer.skipToGroupEnd();
         }
     });
-
-    /* renamed from: lambda-2  reason: not valid java name */
-    private static Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> f47lambda2 = ComposableLambdaKt.composableLambdaInstance(-896049490, false, new Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.pages.ComposableSingletons$ChildPagesKt$lambda-2$1
-        @Override // kotlin.jvm.functions.Function6
-        public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier, PagerState pagerState, Function1<? super Integer, ? extends Object> function1, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit> function4, Composer composer, Integer num) {
+    private static Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> f47lambda2 = ComposableLambdaKt.composableLambdaInstance(-896049490, false, new Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Modifier modifier, PagerState pagerState, Function1<? super Integer, ? extends Object> function1, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, ? extends Unit> function4, Composer composer, Integer num) {
             invoke(modifier, pagerState, function1, (Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>) function4, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -108,13 +102,11 @@ public final class ComposableSingletons$ChildPagesKt {
         }
     });
 
-    /* renamed from: getLambda-1$extensions_compose_release  reason: not valid java name */
-    public final Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> m9519getLambda1$extensions_compose_release() {
+    public final Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> m9520getLambda1$extensions_compose_release() {
         return f46lambda1;
     }
 
-    /* renamed from: getLambda-2$extensions_compose_release  reason: not valid java name */
-    public final Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> m9520getLambda2$extensions_compose_release() {
+    public final Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> m9521getLambda2$extensions_compose_release() {
         return f47lambda2;
     }
 }

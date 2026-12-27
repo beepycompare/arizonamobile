@@ -7,7 +7,6 @@ import androidx.core.util.Preconditions;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class NotificationChannelGroupCompat {
     private boolean mBlocked;
     private List<NotificationChannelCompat> mChannels;
@@ -15,7 +14,6 @@ public class NotificationChannelGroupCompat {
     final String mId;
     CharSequence mName;
 
-    /* loaded from: classes2.dex */
     public static class Builder {
         final NotificationChannelGroupCompat mGroup;
 
@@ -43,13 +41,11 @@ public class NotificationChannelGroupCompat {
         this.mId = (String) Preconditions.checkNotNull(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationChannelGroupCompat(NotificationChannelGroup notificationChannelGroup) {
+    NotificationChannelGroupCompat(NotificationChannelGroup notificationChannelGroup) {
         this(notificationChannelGroup, Collections.emptyList());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationChannelGroupCompat(NotificationChannelGroup notificationChannelGroup, List<NotificationChannel> list) {
+    NotificationChannelGroupCompat(NotificationChannelGroup notificationChannelGroup, List<NotificationChannel> list) {
         this(Api26Impl.getId(notificationChannelGroup));
         this.mName = Api26Impl.getName(notificationChannelGroup);
         if (Build.VERSION.SDK_INT >= 28) {
@@ -73,8 +69,7 @@ public class NotificationChannelGroupCompat {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationChannelGroup getNotificationChannelGroup() {
+    NotificationChannelGroup getNotificationChannelGroup() {
         if (Build.VERSION.SDK_INT < 26) {
             return null;
         }
@@ -109,9 +104,7 @@ public class NotificationChannelGroupCompat {
         return this.mChannels;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -136,7 +129,6 @@ public class NotificationChannelGroupCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api28Impl {
         private Api28Impl() {
         }

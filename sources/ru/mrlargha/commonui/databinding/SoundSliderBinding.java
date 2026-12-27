@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.slider.Slider;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class SoundSliderBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final Slider slider;
@@ -23,7 +22,7 @@ public final class SoundSliderBinding implements ViewBinding {
         this.sliderValue = sliderValue;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.io.InputStream;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzacv {
     private static volatile int zze = 100;
     int zza;
@@ -14,12 +12,10 @@ public abstract class zzacv {
     private zzacv() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzacv(byte[] bArr) {
+    zzacv(byte[] bArr) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzacv zzN(byte[] bArr, int i, int i2, boolean z) {
+    static zzacv zzN(byte[] bArr, int i, int i2, boolean z) {
         zzact zzactVar = new zzact(bArr, 0, 0, false, null);
         try {
             zzactVar.zzD(0);
@@ -37,8 +33,7 @@ public abstract class zzacv {
         return (j >>> 1) ^ (-(1 & j));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void zzT(byte[] bArr, int i, int i2) {
+    static void zzT(byte[] bArr, int i, int i2) {
         if ((bArr.length - i) - i2 < 0 || (i | i2) < 0) {
             throw new IndexOutOfBoundsException();
         }

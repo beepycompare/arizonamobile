@@ -20,7 +20,6 @@ import com.airbnb.lottie.utils.OffscreenLayer;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class CompositionLayer extends BaseLayer {
     private boolean clipToCompositionBounds;
     private DropShadowKeyframeAnimation dropShadowAnimation;
@@ -90,10 +89,8 @@ public class CompositionLayer extends BaseLayer {
         }
     }
 
-    /* renamed from: com.airbnb.lottie.model.layer.CompositionLayer$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType;
 
         static {
             int[] iArr = new int[Layer.MatteType.values().length];
@@ -113,7 +110,7 @@ public class CompositionLayer extends BaseLayer {
         this.clipToCompositionBounds = z;
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     public void setOutlineMasksAndMattes(boolean z) {
         super.setOutlineMasksAndMattes(z);
         for (BaseLayer baseLayer : this.layers) {
@@ -121,7 +118,7 @@ public class CompositionLayer extends BaseLayer {
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     void drawLayer(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         Canvas canvas2;
         if (L.isTraceEnabled()) {
@@ -173,7 +170,7 @@ public class CompositionLayer extends BaseLayer {
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         super.getBounds(rectF, matrix, z);
         for (int size = this.layers.size() - 1; size >= 0; size--) {
@@ -183,7 +180,7 @@ public class CompositionLayer extends BaseLayer {
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     public void setProgress(float f) {
         if (L.isTraceEnabled()) {
             L.beginSection("CompositionLayer#setProgress");
@@ -247,14 +244,14 @@ public class CompositionLayer extends BaseLayer {
         return this.hasMatte.booleanValue();
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     protected void resolveChildKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         for (int i2 = 0; i2 < this.layers.size(); i2++) {
             this.layers.get(i2).resolveKeyPath(keyPath, i, list, keyPath2);
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation;
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation2;

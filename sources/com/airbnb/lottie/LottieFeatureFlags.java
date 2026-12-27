@@ -3,9 +3,11 @@ package com.airbnb.lottie;
 import android.os.Build;
 import com.airbnb.lottie.utils.Logger;
 import java.util.HashSet;
-/* loaded from: classes3.dex */
 class LottieFeatureFlags {
     private final HashSet<LottieFeatureFlag> enabledFlags = new HashSet<>();
+
+    LottieFeatureFlags() {
+    }
 
     public boolean enableFlag(LottieFeatureFlag lottieFeatureFlag, boolean z) {
         if (z) {

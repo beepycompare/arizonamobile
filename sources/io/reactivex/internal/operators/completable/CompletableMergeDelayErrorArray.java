@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class CompletableMergeDelayErrorArray extends Completable {
     final CompletableSource[] sources;
 
@@ -16,7 +15,7 @@ public final class CompletableMergeDelayErrorArray extends Completable {
         this.sources = completableSourceArr;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         CompletableSource[] completableSourceArr;
         CompositeDisposable compositeDisposable = new CompositeDisposable();
@@ -44,27 +43,25 @@ public final class CompletableMergeDelayErrorArray extends Completable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class MergeInnerCompletableObserver implements CompletableObserver {
         final CompletableObserver downstream;
         final AtomicThrowable error;
         final CompositeDisposable set;
         final AtomicInteger wip;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public MergeInnerCompletableObserver(CompletableObserver completableObserver, CompositeDisposable compositeDisposable, AtomicThrowable atomicThrowable, AtomicInteger atomicInteger) {
+        MergeInnerCompletableObserver(CompletableObserver completableObserver, CompositeDisposable compositeDisposable, AtomicThrowable atomicThrowable, AtomicInteger atomicInteger) {
             this.downstream = completableObserver;
             this.set = compositeDisposable;
             this.error = atomicThrowable;
             this.wip = atomicInteger;
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.set.add(disposable);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 tryTerminate();
@@ -73,7 +70,7 @@ public final class CompletableMergeDelayErrorArray extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             tryTerminate();
         }

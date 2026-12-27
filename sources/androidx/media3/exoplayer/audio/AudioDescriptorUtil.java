@@ -5,7 +5,6 @@ import android.os.Build;
 import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.Util;
-import androidx.media3.extractor.ts.PsExtractor;
 import com.arizona.launcher.MessagingService;
 import com.google.android.material.internal.ViewUtils;
 import com.google.common.base.Ascii;
@@ -17,9 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
 import java.util.function.Function;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class AudioDescriptorUtil {
+final class AudioDescriptorUtil {
     static final String TAG = "AudioDescriptorUtil";
 
     private AudioDescriptorUtil() {
@@ -29,8 +26,8 @@ public final class AudioDescriptorUtil {
         if (Build.VERSION.SDK_INT < 31 || list == null) {
             return ImmutableList.of();
         }
-        TreeSet treeSet = new TreeSet(Comparator.comparing(new Function() { // from class: androidx.media3.exoplayer.audio.AudioDescriptorUtil$$ExternalSyntheticLambda1
-            @Override // java.util.function.Function
+        TreeSet treeSet = new TreeSet(Comparator.comparing(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 int bitCount;
                 bitCount = Integer.bitCount(((Integer) obj).intValue());
@@ -69,8 +66,8 @@ public final class AudioDescriptorUtil {
                 }
             }
         }
-        arrayList.sort(new Comparator() { // from class: androidx.media3.exoplayer.audio.AudioDescriptorUtil$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+        arrayList.sort(new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return AudioDescriptorUtil.lambda$getAllChannelMasksFromSadbs$0((Integer) obj, (Integer) obj2);
             }
@@ -78,8 +75,7 @@ public final class AudioDescriptorUtil {
         return ImmutableList.copyOf((Collection) arrayList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$getAllChannelMasksFromSadbs$0(Integer num, Integer num2) {
+    static int lambda$getAllChannelMasksFromSadbs$0(Integer num, Integer num2) {
         return Integer.bitCount(num2.intValue()) - Integer.bitCount(num.intValue());
     }
 
@@ -94,7 +90,7 @@ public final class AudioDescriptorUtil {
                 r2 |= 16;
             }
             if ((b & 8) != 0) {
-                r2 |= PsExtractor.AUDIO_STREAM;
+                r2 |= 192;
             }
             if ((b & Ascii.DLE) != 0) {
                 r2 |= 1024;

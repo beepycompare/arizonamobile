@@ -8,7 +8,6 @@ import android.text.TextUtils;
 import android.view.Display;
 import androidx.core.util.Preconditions;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class DisplayCompat {
     private static final int DISPLAY_SIZE_4K_HEIGHT = 2160;
     private static final int DISPLAY_SIZE_4K_WIDTH = 3840;
@@ -109,9 +108,7 @@ public final class DisplayCompat {
         return DisplayShapeCompat.create(currentDisplaySizeFromWorkarounds.x, currentDisplaySizeFromWorkarounds.y, false, roundedCorner != null ? roundedCorner.getRadius() : 0, roundedCorner2 != null ? roundedCorner2.getRadius() : 0, roundedCorner3 != null ? roundedCorner3.getRadius() : 0, roundedCorner4 != null ? roundedCorner4.getRadius() : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api23Impl {
+    static class Api23Impl {
         private Api23Impl() {
         }
 
@@ -170,7 +167,6 @@ public final class DisplayCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class ModeCompat {
         private final boolean mIsNative;
         private final Display.Mode mMode;

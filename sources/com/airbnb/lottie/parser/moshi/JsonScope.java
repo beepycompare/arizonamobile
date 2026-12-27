@@ -1,7 +1,6 @@
 package com.airbnb.lottie.parser.moshi;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 final class JsonScope {
     static final int CLOSED = 8;
     static final int DANGLING_NAME = 4;
@@ -15,8 +14,7 @@ final class JsonScope {
     private JsonScope() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getPath(int i, int[] iArr, String[] strArr, int[] iArr2) {
+    static String getPath(int i, int[] iArr, String[] strArr, int[] iArr2) {
         StringBuilder sb = new StringBuilder("$");
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = iArr[i2];

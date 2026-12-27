@@ -4,12 +4,8 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.TextView;
 import androidx.preference.Preference;
-/* loaded from: classes3.dex */
 public abstract class TwoStatePreference extends Preference {
     protected boolean mChecked;
     private boolean mCheckedSet;
@@ -33,9 +29,8 @@ public abstract class TwoStatePreference extends Preference {
         this(context, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onClick() {
+    @Override
+    protected void onClick() {
         super.onClick();
         boolean z = !isChecked();
         if (callChangeListener(Boolean.valueOf(z))) {
@@ -60,7 +55,7 @@ public abstract class TwoStatePreference extends Preference {
         }
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public boolean shouldDisableDependents() {
         boolean z = this.mDisableDependentsState;
         boolean z2 = this.mChecked;
@@ -109,12 +104,12 @@ public abstract class TwoStatePreference extends Preference {
         this.mDisableDependentsState = z;
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected Object onGetDefaultValue(TypedArray typedArray, int i) {
         return Boolean.valueOf(typedArray.getBoolean(i, false));
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected void onSetInitialValue(Object obj) {
         if (obj == null) {
             obj = false;
@@ -122,58 +117,68 @@ public abstract class TwoStatePreference extends Preference {
         setChecked(getPersistedBoolean(((Boolean) obj).booleanValue()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void syncSummaryView(PreferenceViewHolder preferenceViewHolder) {
+    protected void syncSummaryView(PreferenceViewHolder preferenceViewHolder) {
         syncSummaryView(preferenceViewHolder.findViewById(16908304));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0030  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void syncSummaryView(View view) {
-        boolean z;
-        int i;
-        if (!(view instanceof TextView)) {
-            return;
-        }
-        TextView textView = (TextView) view;
-        if (this.mChecked && !TextUtils.isEmpty(this.mSummaryOn)) {
-            textView.setText(this.mSummaryOn);
-        } else if (!this.mChecked && !TextUtils.isEmpty(this.mSummaryOff)) {
-            textView.setText(this.mSummaryOff);
-        } else {
-            z = true;
-            if (z) {
-                CharSequence summary = getSummary();
-                if (!TextUtils.isEmpty(summary)) {
-                    textView.setText(summary);
-                    z = false;
-                }
-            }
-            i = z ? 8 : 0;
-            if (i == textView.getVisibility()) {
-                textView.setVisibility(i);
-                return;
-            }
-            return;
-        }
-        z = false;
-        if (z) {
-        }
-        if (z) {
-        }
-        if (i == textView.getVisibility()) {
-        }
+    protected void syncSummaryView(android.view.View r4) {
+        /*
+            r3 = this;
+            boolean r0 = r4 instanceof android.widget.TextView
+            if (r0 != 0) goto L5
+            goto L4c
+        L5:
+            android.widget.TextView r4 = (android.widget.TextView) r4
+            boolean r0 = r3.mChecked
+            r1 = 0
+            if (r0 == 0) goto L1b
+            java.lang.CharSequence r0 = r3.mSummaryOn
+            boolean r0 = android.text.TextUtils.isEmpty(r0)
+            if (r0 != 0) goto L1b
+            java.lang.CharSequence r0 = r3.mSummaryOn
+            r4.setText(r0)
+        L19:
+            r0 = r1
+            goto L2e
+        L1b:
+            boolean r0 = r3.mChecked
+            if (r0 != 0) goto L2d
+            java.lang.CharSequence r0 = r3.mSummaryOff
+            boolean r0 = android.text.TextUtils.isEmpty(r0)
+            if (r0 != 0) goto L2d
+            java.lang.CharSequence r0 = r3.mSummaryOff
+            r4.setText(r0)
+            goto L19
+        L2d:
+            r0 = 1
+        L2e:
+            if (r0 == 0) goto L3e
+            java.lang.CharSequence r3 = r3.getSummary()
+            boolean r2 = android.text.TextUtils.isEmpty(r3)
+            if (r2 != 0) goto L3e
+            r4.setText(r3)
+            r0 = r1
+        L3e:
+            if (r0 != 0) goto L41
+            goto L43
+        L41:
+            r1 = 8
+        L43:
+            int r3 = r4.getVisibility()
+            if (r1 == r3) goto L4c
+            r4.setVisibility(r1)
+        L4c:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.preference.TwoStatePreference.syncSummaryView(android.view.View):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         Parcelable onSaveInstanceState = super.onSaveInstanceState();
         if (isPersistent()) {
             return onSaveInstanceState;
@@ -183,9 +188,8 @@ public abstract class TwoStatePreference extends Preference {
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable == null || !parcelable.getClass().equals(SavedState.class)) {
             super.onRestoreInstanceState(parcelable);
             return;
@@ -195,18 +199,14 @@ public abstract class TwoStatePreference extends Preference {
         setChecked(savedState.mChecked);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends Preference.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.preference.TwoStatePreference.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState extends Preference.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -222,7 +222,7 @@ public abstract class TwoStatePreference extends Preference {
             super(parcelable);
         }
 
-        @Override // android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.mChecked ? 1 : 0);

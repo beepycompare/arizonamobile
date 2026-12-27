@@ -10,20 +10,17 @@ import android.util.Log;
 import androidx.concurrent.futures.ResolvableFuture;
 import androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback;
 import androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportService;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class UnusedAppRestrictionsBackportServiceConnection implements ServiceConnection {
+class UnusedAppRestrictionsBackportServiceConnection implements ServiceConnection {
     private final Context mContext;
     ResolvableFuture<Integer> mResultFuture;
     IUnusedAppRestrictionsBackportService mUnusedAppRestrictionsService = null;
     private boolean mHasBoundService = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnusedAppRestrictionsBackportServiceConnection(Context context) {
+    UnusedAppRestrictionsBackportServiceConnection(Context context) {
         this.mContext = context;
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         IUnusedAppRestrictionsBackportService asInterface = IUnusedAppRestrictionsBackportService.Stub.asInterface(iBinder);
         this.mUnusedAppRestrictionsService = asInterface;
@@ -34,7 +31,7 @@ public class UnusedAppRestrictionsBackportServiceConnection implements ServiceCo
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public void onServiceDisconnected(ComponentName componentName) {
         this.mUnusedAppRestrictionsService = null;
     }
@@ -57,13 +54,13 @@ public class UnusedAppRestrictionsBackportServiceConnection implements ServiceCo
     }
 
     private IUnusedAppRestrictionsBackportCallback getBackportCallback() {
-        return new IUnusedAppRestrictionsBackportCallback.Stub() { // from class: androidx.core.content.UnusedAppRestrictionsBackportServiceConnection.1
-            @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback
+        return new IUnusedAppRestrictionsBackportCallback.Stub() {
+            @Override
             public int getInterfaceVersion() {
                 return 1;
             }
 
-            @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback
+            @Override
             public void onIsPermissionRevocationEnabledForAppResult(boolean z, boolean z2) throws RemoteException {
                 if (z) {
                     UnusedAppRestrictionsBackportServiceConnection unusedAppRestrictionsBackportServiceConnection = UnusedAppRestrictionsBackportServiceConnection.this;

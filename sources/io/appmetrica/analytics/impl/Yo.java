@@ -4,7 +4,6 @@ import io.appmetrica.analytics.coreapi.internal.servicecomponents.applicationsta
 import io.appmetrica.analytics.coreapi.internal.servicecomponents.applicationstate.ApplicationStateObserver;
 import io.appmetrica.analytics.coreutils.internal.toggle.SimpleThreadSafeToggle;
 import kotlin.Unit;
-/* loaded from: classes5.dex */
 public final class Yo extends SimpleThreadSafeToggle implements ApplicationStateObserver {
     public Yo() {
         super(false, "[VisibleAppStateOnlyTrackingStatusToggle]");
@@ -18,7 +17,7 @@ public final class Yo extends SimpleThreadSafeToggle implements ApplicationState
         updateState(applicationState == ApplicationState.VISIBLE);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.servicecomponents.applicationstate.ApplicationStateObserver
+    @Override
     public final synchronized void onApplicationStateChanged(ApplicationState applicationState) {
         a(applicationState);
     }

@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: TimePickerTokens.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\ba\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0011\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0007R\u0011\u0010\u0013\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0007R\u0011\u0010\u0015\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u0019\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u001a\u0010\u000bR\u0011\u0010\u001b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0007R\u0011\u0010\u001d\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0018R\u0013\u0010\u001f\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b \u0010\u000bR\u0011\u0010!\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0007R\u0013\u0010#\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b$\u0010\u000bR\u0011\u0010%\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b&\u0010\u0018R\u0011\u0010'\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0007R\u0011\u0010)\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b*\u0010\u0007R\u0013\u0010+\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b,\u0010\u000bR\u0011\u0010-\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b.\u0010\u0018R\u0011\u0010/\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b0\u0010\u0007R\u0011\u00101\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b2\u0010\u0010R\u0011\u00103\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b4\u0010\u0018R\u0013\u00105\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b6\u0010\u000bR\u0013\u00107\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b8\u0010\u000bR\u0011\u00109\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b:\u0010\u0010R\u0011\u0010;\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b<\u0010\u0007R\u0013\u0010=\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b>\u0010\u000bR\u0011\u0010?\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b@\u0010\u0007R\u0011\u0010A\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bB\u0010\u0007R\u0011\u0010C\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bD\u0010\u0007R\u0011\u0010E\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bF\u0010\u0007R\u0011\u0010G\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bH\u0010\u0007R\u0011\u0010I\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bJ\u0010\u0007R\u0011\u0010K\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bL\u0010\u0007R\u0011\u0010M\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bN\u0010\u0007R\u0011\u0010O\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bP\u0010\u0007R\u0013\u0010Q\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bR\u0010\u000bR\u0013\u0010S\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bT\u0010\u000bR\u0013\u0010U\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bV\u0010\u000bR\u0013\u0010W\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bX\u0010\u000bR\u0011\u0010Y\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\bZ\u0010\u0018R\u0013\u0010[\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\\\u0010\u000bR\u0011\u0010]\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b^\u0010\u0010R\u0011\u0010_\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b`\u0010\u0007R\u0011\u0010a\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bb\u0010\u0007R\u0011\u0010c\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bd\u0010\u0007R\u0011\u0010e\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bf\u0010\u0007R\u0011\u0010g\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bh\u0010\u0007R\u0011\u0010i\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bj\u0010\u0007R\u0011\u0010k\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\bl\u0010\u0010R\u0011\u0010m\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bn\u0010\u0007R\u0011\u0010o\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bp\u0010\u0007R\u0011\u0010q\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\br\u0010\u0007R\u0011\u0010s\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bt\u0010\u0007R\u0011\u0010u\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bv\u0010\u0007¨\u0006w"}, d2 = {"Landroidx/compose/material3/tokens/TimePickerTokens;", "", "<init>", "()V", "ClockDialColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getClockDialColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "ClockDialContainerSize", "Landroidx/compose/ui/unit/Dp;", "getClockDialContainerSize-D9Ej5fM", "()F", "F", "ClockDialLabelTextFont", "Landroidx/compose/material3/tokens/TypographyKeyTokens;", "getClockDialLabelTextFont", "()Landroidx/compose/material3/tokens/TypographyKeyTokens;", "ClockDialSelectedLabelTextColor", "getClockDialSelectedLabelTextColor", "ClockDialSelectorCenterContainerColor", "getClockDialSelectorCenterContainerColor", "ClockDialSelectorCenterContainerShape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getClockDialSelectorCenterContainerShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "ClockDialSelectorCenterContainerSize", "getClockDialSelectorCenterContainerSize-D9Ej5fM", "ClockDialSelectorHandleContainerColor", "getClockDialSelectorHandleContainerColor", "ClockDialSelectorHandleContainerShape", "getClockDialSelectorHandleContainerShape", "ClockDialSelectorHandleContainerSize", "getClockDialSelectorHandleContainerSize-D9Ej5fM", "ClockDialSelectorTrackContainerColor", "getClockDialSelectorTrackContainerColor", "ClockDialSelectorTrackContainerWidth", "getClockDialSelectorTrackContainerWidth-D9Ej5fM", "ClockDialShape", "getClockDialShape", "ClockDialUnselectedLabelTextColor", "getClockDialUnselectedLabelTextColor", "ContainerColor", "getContainerColor", "ContainerElevation", "getContainerElevation-D9Ej5fM", "ContainerShape", "getContainerShape", "HeadlineColor", "getHeadlineColor", "HeadlineFont", "getHeadlineFont", "PeriodSelectorContainerShape", "getPeriodSelectorContainerShape", "PeriodSelectorHorizontalContainerHeight", "getPeriodSelectorHorizontalContainerHeight-D9Ej5fM", "PeriodSelectorHorizontalContainerWidth", "getPeriodSelectorHorizontalContainerWidth-D9Ej5fM", "PeriodSelectorLabelTextFont", "getPeriodSelectorLabelTextFont", "PeriodSelectorOutlineColor", "getPeriodSelectorOutlineColor", "PeriodSelectorOutlineWidth", "getPeriodSelectorOutlineWidth-D9Ej5fM", "PeriodSelectorSelectedContainerColor", "getPeriodSelectorSelectedContainerColor", "PeriodSelectorSelectedFocusLabelTextColor", "getPeriodSelectorSelectedFocusLabelTextColor", "PeriodSelectorSelectedHoverLabelTextColor", "getPeriodSelectorSelectedHoverLabelTextColor", "PeriodSelectorSelectedLabelTextColor", "getPeriodSelectorSelectedLabelTextColor", "PeriodSelectorSelectedPressedLabelTextColor", "getPeriodSelectorSelectedPressedLabelTextColor", "PeriodSelectorUnselectedFocusLabelTextColor", "getPeriodSelectorUnselectedFocusLabelTextColor", "PeriodSelectorUnselectedHoverLabelTextColor", "getPeriodSelectorUnselectedHoverLabelTextColor", "PeriodSelectorUnselectedLabelTextColor", "getPeriodSelectorUnselectedLabelTextColor", "PeriodSelectorUnselectedPressedLabelTextColor", "getPeriodSelectorUnselectedPressedLabelTextColor", "PeriodSelectorVerticalContainerHeight", "getPeriodSelectorVerticalContainerHeight-D9Ej5fM", "PeriodSelectorVerticalContainerWidth", "getPeriodSelectorVerticalContainerWidth-D9Ej5fM", "TimeSelector24HVerticalContainerWidth", "getTimeSelector24HVerticalContainerWidth-D9Ej5fM", "TimeSelectorContainerHeight", "getTimeSelectorContainerHeight-D9Ej5fM", "TimeSelectorContainerShape", "getTimeSelectorContainerShape", "TimeSelectorContainerWidth", "getTimeSelectorContainerWidth-D9Ej5fM", "TimeSelectorLabelTextFont", "getTimeSelectorLabelTextFont", "TimeSelectorSelectedContainerColor", "getTimeSelectorSelectedContainerColor", "TimeSelectorSelectedFocusLabelTextColor", "getTimeSelectorSelectedFocusLabelTextColor", "TimeSelectorSelectedHoverLabelTextColor", "getTimeSelectorSelectedHoverLabelTextColor", "TimeSelectorSelectedLabelTextColor", "getTimeSelectorSelectedLabelTextColor", "TimeSelectorSelectedPressedLabelTextColor", "getTimeSelectorSelectedPressedLabelTextColor", "TimeSelectorSeparatorColor", "getTimeSelectorSeparatorColor", "TimeSelectorSeparatorFont", "getTimeSelectorSeparatorFont", "TimeSelectorUnselectedContainerColor", "getTimeSelectorUnselectedContainerColor", "TimeSelectorUnselectedFocusLabelTextColor", "getTimeSelectorUnselectedFocusLabelTextColor", "TimeSelectorUnselectedHoverLabelTextColor", "getTimeSelectorUnselectedHoverLabelTextColor", "TimeSelectorUnselectedLabelTextColor", "getTimeSelectorUnselectedLabelTextColor", "TimeSelectorUnselectedPressedLabelTextColor", "getTimeSelectorUnselectedPressedLabelTextColor", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TimePickerTokens {
     public static final int $stable = 0;
     public static final TimePickerTokens INSTANCE = new TimePickerTokens();
@@ -69,7 +67,6 @@ public final class TimePickerTokens {
         return ClockDialColor;
     }
 
-    /* renamed from: getClockDialContainerSize-D9Ej5fM  reason: not valid java name */
     public final float m4257getClockDialContainerSizeD9Ej5fM() {
         return ClockDialContainerSize;
     }
@@ -90,7 +87,6 @@ public final class TimePickerTokens {
         return ClockDialSelectorCenterContainerShape;
     }
 
-    /* renamed from: getClockDialSelectorCenterContainerSize-D9Ej5fM  reason: not valid java name */
     public final float m4258getClockDialSelectorCenterContainerSizeD9Ej5fM() {
         return ClockDialSelectorCenterContainerSize;
     }
@@ -103,7 +99,6 @@ public final class TimePickerTokens {
         return ClockDialSelectorHandleContainerShape;
     }
 
-    /* renamed from: getClockDialSelectorHandleContainerSize-D9Ej5fM  reason: not valid java name */
     public final float m4259getClockDialSelectorHandleContainerSizeD9Ej5fM() {
         return ClockDialSelectorHandleContainerSize;
     }
@@ -112,7 +107,6 @@ public final class TimePickerTokens {
         return ClockDialSelectorTrackContainerColor;
     }
 
-    /* renamed from: getClockDialSelectorTrackContainerWidth-D9Ej5fM  reason: not valid java name */
     public final float m4260getClockDialSelectorTrackContainerWidthD9Ej5fM() {
         return ClockDialSelectorTrackContainerWidth;
     }
@@ -129,7 +123,6 @@ public final class TimePickerTokens {
         return ContainerColor;
     }
 
-    /* renamed from: getContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4261getContainerElevationD9Ej5fM() {
         return ContainerElevation;
     }
@@ -150,12 +143,10 @@ public final class TimePickerTokens {
         return PeriodSelectorContainerShape;
     }
 
-    /* renamed from: getPeriodSelectorHorizontalContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m4262getPeriodSelectorHorizontalContainerHeightD9Ej5fM() {
         return PeriodSelectorHorizontalContainerHeight;
     }
 
-    /* renamed from: getPeriodSelectorHorizontalContainerWidth-D9Ej5fM  reason: not valid java name */
     public final float m4263getPeriodSelectorHorizontalContainerWidthD9Ej5fM() {
         return PeriodSelectorHorizontalContainerWidth;
     }
@@ -168,7 +159,6 @@ public final class TimePickerTokens {
         return PeriodSelectorOutlineColor;
     }
 
-    /* renamed from: getPeriodSelectorOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4264getPeriodSelectorOutlineWidthD9Ej5fM() {
         return PeriodSelectorOutlineWidth;
     }
@@ -209,22 +199,18 @@ public final class TimePickerTokens {
         return PeriodSelectorUnselectedPressedLabelTextColor;
     }
 
-    /* renamed from: getPeriodSelectorVerticalContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m4265getPeriodSelectorVerticalContainerHeightD9Ej5fM() {
         return PeriodSelectorVerticalContainerHeight;
     }
 
-    /* renamed from: getPeriodSelectorVerticalContainerWidth-D9Ej5fM  reason: not valid java name */
     public final float m4266getPeriodSelectorVerticalContainerWidthD9Ej5fM() {
         return PeriodSelectorVerticalContainerWidth;
     }
 
-    /* renamed from: getTimeSelector24HVerticalContainerWidth-D9Ej5fM  reason: not valid java name */
     public final float m4267getTimeSelector24HVerticalContainerWidthD9Ej5fM() {
         return TimeSelector24HVerticalContainerWidth;
     }
 
-    /* renamed from: getTimeSelectorContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m4268getTimeSelectorContainerHeightD9Ej5fM() {
         return TimeSelectorContainerHeight;
     }
@@ -233,7 +219,6 @@ public final class TimePickerTokens {
         return TimeSelectorContainerShape;
     }
 
-    /* renamed from: getTimeSelectorContainerWidth-D9Ej5fM  reason: not valid java name */
     public final float m4269getTimeSelectorContainerWidthD9Ej5fM() {
         return TimeSelectorContainerWidth;
     }

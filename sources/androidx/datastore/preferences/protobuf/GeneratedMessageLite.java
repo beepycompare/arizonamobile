@@ -20,7 +20,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-/* loaded from: classes2.dex */
 public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> extends AbstractMessageLite<MessageType, BuilderType> {
     private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
     private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
@@ -30,7 +29,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     private int memoizedSerializedSize = -1;
     protected UnknownFieldSetLite unknownFields = UnknownFieldSetLite.getDefaultInstance();
 
-    /* loaded from: classes2.dex */
     public interface ExtendableMessageOrBuilder<MessageType extends ExtendableMessage<MessageType, BuilderType>, BuilderType extends ExtendableBuilder<MessageType, BuilderType>> extends MessageLiteOrBuilder {
         <Type> Type getExtension(ExtensionLite<MessageType, Type> extension);
 
@@ -41,7 +39,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         <Type> boolean hasExtension(ExtensionLite<MessageType, Type> extension);
     }
 
-    /* loaded from: classes2.dex */
     public enum MethodToInvoke {
         GET_MEMOIZED_IS_INITIALIZED,
         SET_MEMOIZED_IS_INITIALIZED,
@@ -54,13 +51,11 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
     protected abstract Object dynamicMethod(MethodToInvoke method, Object arg0, Object arg1);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isMutable() {
+    boolean isMutable() {
         return (this.memoizedSerializedSize & Integer.MIN_VALUE) != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void markImmutable() {
+    void markImmutable() {
         this.memoizedSerializedSize &= Integer.MAX_VALUE;
     }
 
@@ -72,8 +67,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         this.memoizedHashCode = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearMemoizedHashCode() {
+    void clearMemoizedHashCode() {
         this.memoizedHashCode = 0;
     }
 
@@ -81,23 +75,22 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return getMemoizedHashCode() == 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public final Parser<MessageType> getParserForType() {
         return (Parser) dynamicMethod(MethodToInvoke.GET_PARSER);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLiteOrBuilder
+    @Override
     public final MessageType getDefaultInstanceForType() {
         return (MessageType) dynamicMethod(MethodToInvoke.GET_DEFAULT_INSTANCE);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public final BuilderType newBuilderForType() {
         return (BuilderType) dynamicMethod(MethodToInvoke.NEW_BUILDER);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MessageType newMutableInstance() {
+    MessageType newMutableInstance() {
         return (MessageType) dynamicMethod(MethodToInvoke.NEW_MUTABLE_INSTANCE);
     }
 
@@ -153,28 +146,25 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         this.unknownFields.mergeLengthDelimitedField(fieldNumber, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void makeImmutable() {
+    protected void makeImmutable() {
         Protobuf.getInstance().schemaFor((Protobuf) this).makeImmutable(this);
         markImmutable();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final <MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> BuilderType createBuilder() {
+    protected final <MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> BuilderType createBuilder() {
         return (BuilderType) dynamicMethod(MethodToInvoke.NEW_BUILDER);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final <MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> BuilderType createBuilder(MessageType prototype) {
+    protected final <MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> BuilderType createBuilder(MessageType prototype) {
         return (BuilderType) createBuilder().mergeFrom(prototype);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLiteOrBuilder
+    @Override
     public final boolean isInitialized() {
         return isInitialized(this, true);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public final BuilderType toBuilder() {
         return (BuilderType) ((Builder) dynamicMethod(MethodToInvoke.NEW_BUILDER)).mergeFrom((Builder) this);
     }
@@ -187,17 +177,16 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return dynamicMethod(method, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearMemoizedSerializedSize() {
+    void clearMemoizedSerializedSize() {
         setMemoizedSerializedSize(Integer.MAX_VALUE);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite
+    @Override
     int getMemoizedSerializedSize() {
         return this.memoizedSerializedSize & Integer.MAX_VALUE;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite
+    @Override
     void setMemoizedSerializedSize(int size) {
         if (size < 0) {
             throw new IllegalStateException("serialized size must be non-negative, was " + size);
@@ -205,12 +194,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         this.memoizedSerializedSize = (size & Integer.MAX_VALUE) | (this.memoizedSerializedSize & Integer.MIN_VALUE);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public void writeTo(CodedOutputStream output) throws IOException {
         Protobuf.getInstance().schemaFor((Protobuf) this).writeTo(this, CodedOutputStreamWriter.forCodedOutput(output));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite
+    @Override
     int getSerializedSize(Schema schema) {
         if (isMutable()) {
             int computeSerializedSize = computeSerializedSize(schema);
@@ -227,7 +216,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public int getSerializedSize() {
         return getSerializedSize(null);
     }
@@ -239,13 +228,11 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return nullableSchema.getSerializedSize(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object buildMessageInfo() throws Exception {
+    Object buildMessageInfo() throws Exception {
         return dynamicMethod(MethodToInvoke.BUILD_MESSAGE_INFO);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T extends GeneratedMessageLite<?, ?>> T getDefaultInstance(Class<T> clazz) {
+    static <T extends GeneratedMessageLite<?, ?>> T getDefaultInstance(Class<T> clazz) {
         T t = (T) defaultInstanceMap.get(clazz);
         if (t == null) {
             try {
@@ -266,14 +253,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return t;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<?, ?>> void registerDefaultInstance(Class<T> clazz, T defaultInstance) {
+    protected static <T extends GeneratedMessageLite<?, ?>> void registerDefaultInstance(Class<T> clazz, T defaultInstance) {
         defaultInstance.markImmutable();
         defaultInstanceMap.put(clazz, defaultInstance);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static Object newMessageInfo(MessageLite defaultInstance, String info, Object[] objects) {
+    protected static Object newMessageInfo(MessageLite defaultInstance, String info, Object[] objects) {
         return new RawMessageInfo(defaultInstance, info, objects);
     }
 
@@ -281,19 +266,16 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         this.unknownFields = UnknownFieldSetLite.mutableCopyOf(this.unknownFields, unknownFields);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Builder<MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> extends AbstractMessageLite.Builder<MessageType, BuilderType> {
         private final MessageType defaultInstance;
         protected MessageType instance;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite.Builder
-        protected /* bridge */ /* synthetic */ AbstractMessageLite.Builder internalMergeFrom(AbstractMessageLite message) {
+        @Override
+        protected AbstractMessageLite.Builder internalMergeFrom(AbstractMessageLite message) {
             return internalMergeFrom((Builder<MessageType, BuilderType>) ((GeneratedMessageLite) message));
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Builder(MessageType defaultInstance) {
+        protected Builder(MessageType defaultInstance) {
             this.defaultInstance = defaultInstance;
             if (defaultInstance.isMutable()) {
                 throw new IllegalArgumentException("Default instance must be immutable.");
@@ -305,8 +287,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return (MessageType) this.defaultInstance.newMutableInstance();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public final void copyOnWrite() {
+        protected final void copyOnWrite() {
             if (this.instance.isMutable()) {
                 return;
             }
@@ -319,12 +300,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             this.instance = newMutableInstance;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             return GeneratedMessageLite.isInitialized(this.instance, false);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public final BuilderType clear() {
             if (this.defaultInstance.isMutable()) {
                 throw new IllegalArgumentException("Default instance must be immutable.");
@@ -333,15 +314,14 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite.Builder
-        /* renamed from: clone */
+        @Override
         public BuilderType mo8733clone() {
             BuilderType buildertype = (BuilderType) getDefaultInstanceForType().newBuilderForType();
             buildertype.instance = buildPartial();
             return buildertype;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public MessageType buildPartial() {
             boolean isMutable = this.instance.isMutable();
             MessageType messagetype = this.instance;
@@ -352,7 +332,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return messagetype;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public final MessageType build() {
             MessageType buildPartial = buildPartial();
             if (buildPartial.isInitialized()) {
@@ -378,12 +358,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             Protobuf.getInstance().schemaFor((Protobuf) dest).mergeFrom(dest, src);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLiteOrBuilder
+        @Override
         public MessageType getDefaultInstanceForType() {
             return this.defaultInstance;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite.Builder, androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(byte[] input, int offset, int length, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             copyOnWrite();
             try {
@@ -398,12 +378,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite.Builder, androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(byte[] input, int offset, int length) throws InvalidProtocolBufferException {
             return mergeFrom(input, offset, length, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AbstractMessageLite.Builder, androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws IOException {
             copyOnWrite();
             try {
@@ -418,22 +398,21 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class ExtendableMessage<MessageType extends ExtendableMessage<MessageType, BuilderType>, BuilderType extends ExtendableBuilder<MessageType, BuilderType>> extends GeneratedMessageLite<MessageType, BuilderType> implements ExtendableMessageOrBuilder<MessageType, BuilderType> {
         protected FieldSet<ExtensionDescriptor> extensions = FieldSet.emptySet();
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite, androidx.datastore.preferences.protobuf.MessageLiteOrBuilder
-        public /* bridge */ /* synthetic */ MessageLite getDefaultInstanceForType() {
+        @Override
+        public MessageLite getDefaultInstanceForType() {
             return super.getDefaultInstanceForType();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite, androidx.datastore.preferences.protobuf.MessageLite
-        public /* bridge */ /* synthetic */ MessageLite.Builder newBuilderForType() {
+        @Override
+        public MessageLite.Builder newBuilderForType() {
             return super.newBuilderForType();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite, androidx.datastore.preferences.protobuf.MessageLite
-        public /* bridge */ /* synthetic */ MessageLite.Builder toBuilder() {
+        @Override
+        public MessageLite.Builder toBuilder() {
             return super.toBuilder();
         }
 
@@ -449,83 +428,16 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return parseExtension(input, extensionRegistry, extensionRegistry.findLiteExtensionByNumber(defaultInstance, tagFieldNumber), tag, tagFieldNumber);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:16:0x003a  */
-        /* JADX WARN: Removed duplicated region for block: B:18:0x003f  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private boolean parseExtension(CodedInputStream input, ExtensionRegistryLite extensionRegistry, GeneratedExtension<?, ?> extension, int tag, int fieldNumber) throws IOException {
-            boolean z;
-            boolean z2;
-            Object build;
-            MessageLite messageLite;
-            int tagWireType = WireFormat.getTagWireType(tag);
-            if (extension != null) {
-                if (tagWireType == FieldSet.getWireFormatForFieldType(extension.descriptor.getLiteType(), false)) {
-                    z2 = false;
-                    z = false;
-                } else if (extension.descriptor.isRepeated && extension.descriptor.type.isPackable() && tagWireType == FieldSet.getWireFormatForFieldType(extension.descriptor.getLiteType(), true)) {
-                    z = true;
-                    z2 = false;
-                }
-                if (!z2) {
-                    return parseUnknownField(tag, input);
-                }
-                ensureExtensionsAreMutable();
-                if (z) {
-                    int pushLimit = input.pushLimit(input.readRawVarint32());
-                    if (extension.descriptor.getLiteType() == WireFormat.FieldType.ENUM) {
-                        while (input.getBytesUntilLimit() > 0) {
-                            Object findValueByNumber = extension.descriptor.getEnumType().findValueByNumber(input.readEnum());
-                            if (findValueByNumber == null) {
-                                return true;
-                            }
-                            this.extensions.addRepeatedField(extension.descriptor, extension.singularToFieldSetType(findValueByNumber));
-                        }
-                    } else {
-                        while (input.getBytesUntilLimit() > 0) {
-                            this.extensions.addRepeatedField(extension.descriptor, FieldSet.readPrimitiveField(input, extension.descriptor.getLiteType(), false));
-                        }
-                    }
-                    input.popLimit(pushLimit);
-                } else {
-                    int i = AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[extension.descriptor.getLiteJavaType().ordinal()];
-                    if (i == 1) {
-                        MessageLite.Builder builder = (extension.descriptor.isRepeated() || (messageLite = (MessageLite) this.extensions.getField(extension.descriptor)) == null) ? null : messageLite.toBuilder();
-                        if (builder == null) {
-                            builder = extension.getMessageDefaultInstance().newBuilderForType();
-                        }
-                        if (extension.descriptor.getLiteType() == WireFormat.FieldType.GROUP) {
-                            input.readGroup(extension.getNumber(), builder, extensionRegistry);
-                        } else {
-                            input.readMessage(builder, extensionRegistry);
-                        }
-                        build = builder.build();
-                    } else if (i == 2) {
-                        int readEnum = input.readEnum();
-                        Object findValueByNumber2 = extension.descriptor.getEnumType().findValueByNumber(readEnum);
-                        if (findValueByNumber2 == null) {
-                            mergeVarintField(fieldNumber, readEnum);
-                            return true;
-                        }
-                        build = findValueByNumber2;
-                    } else {
-                        build = FieldSet.readPrimitiveField(input, extension.descriptor.getLiteType(), false);
-                    }
-                    boolean isRepeated = extension.descriptor.isRepeated();
-                    FieldSet<ExtensionDescriptor> fieldSet = this.extensions;
-                    if (isRepeated) {
-                        fieldSet.addRepeatedField(extension.descriptor, extension.singularToFieldSetType(build));
-                    } else {
-                        fieldSet.setField(extension.descriptor, extension.singularToFieldSetType(build));
-                    }
-                }
-                return true;
-            }
-            z2 = true;
-            z = false;
-            if (!z2) {
-            }
+        private boolean parseExtension(androidx.datastore.preferences.protobuf.CodedInputStream r5, androidx.datastore.preferences.protobuf.ExtensionRegistryLite r6, androidx.datastore.preferences.protobuf.GeneratedMessageLite.GeneratedExtension<?, ?> r7, int r8, int r9) throws java.io.IOException {
+            /*
+                Method dump skipped, instructions count: 293
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessage.parseExtension(androidx.datastore.preferences.protobuf.CodedInputStream, androidx.datastore.preferences.protobuf.ExtensionRegistryLite, androidx.datastore.preferences.protobuf.GeneratedMessageLite$GeneratedExtension, int, int):boolean");
         }
 
         protected <MessageType extends MessageLite> boolean parseUnknownFieldAsMessageSet(MessageType defaultInstance, CodedInputStream input, ExtensionRegistryLite extensionRegistry, int tag) throws IOException {
@@ -588,8 +500,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             ensureExtensionsAreMutable().setField(extension.descriptor, extension.singularToFieldSetType(builder.build()));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FieldSet<ExtensionDescriptor> ensureExtensionsAreMutable() {
+        FieldSet<ExtensionDescriptor> ensureExtensionsAreMutable() {
             if (this.extensions.isImmutable()) {
                 this.extensions = this.extensions.m8734clone();
             }
@@ -602,21 +513,21 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> boolean hasExtension(final ExtensionLite<MessageType, Type> extension) {
             GeneratedExtension<MessageType, ?> checkIsLite = GeneratedMessageLite.checkIsLite(extension);
             verifyExtensionContainingType(checkIsLite);
             return this.extensions.hasField(checkIsLite.descriptor);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> int getExtensionCount(final ExtensionLite<MessageType, List<Type>> extension) {
             GeneratedExtension<MessageType, ?> checkIsLite = GeneratedMessageLite.checkIsLite(extension);
             verifyExtensionContainingType(checkIsLite);
             return this.extensions.getRepeatedFieldCount(checkIsLite.descriptor);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(final ExtensionLite<MessageType, Type> extension) {
             GeneratedExtension<MessageType, ?> checkIsLite = GeneratedMessageLite.checkIsLite(extension);
             verifyExtensionContainingType(checkIsLite);
@@ -627,7 +538,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return (Type) checkIsLite.fromFieldSetType(field);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(final ExtensionLite<MessageType, List<Type>> extension, final int index) {
             GeneratedExtension<MessageType, ?> checkIsLite = GeneratedMessageLite.checkIsLite(extension);
             verifyExtensionContainingType(checkIsLite);
@@ -638,13 +549,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return this.extensions.isInitialized();
         }
 
-        /* loaded from: classes2.dex */
         protected class ExtensionWriter {
             private final Iterator<Map.Entry<ExtensionDescriptor, Object>> iter;
             private final boolean messageSetWireFormat;
             private Map.Entry<ExtensionDescriptor, Object> next;
 
-            /* synthetic */ ExtensionWriter(ExtendableMessage extendableMessage, boolean z, AnonymousClass1 anonymousClass1) {
+            ExtensionWriter(ExtendableMessage extendableMessage, boolean z, AnonymousClass1 anonymousClass1) {
                 this(z);
             }
 
@@ -695,11 +605,8 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.GeneratedMessageLite$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
         static {
             int[] iArr = new int[WireFormat.JavaType.values().length];
@@ -715,10 +622,8 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class ExtendableBuilder<MessageType extends ExtendableMessage<MessageType, BuilderType>, BuilderType extends ExtendableBuilder<MessageType, BuilderType>> extends Builder<MessageType, BuilderType> implements ExtendableMessageOrBuilder<MessageType, BuilderType> {
-        /* JADX INFO: Access modifiers changed from: protected */
-        public ExtendableBuilder(MessageType defaultInstance) {
+        protected ExtendableBuilder(MessageType defaultInstance) {
             super(defaultInstance);
         }
 
@@ -727,7 +632,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             ((ExtendableMessage) this.instance).extensions = extensions;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.Builder
+        @Override
         protected void copyOnWriteInternal() {
             super.copyOnWriteInternal();
             if (((ExtendableMessage) this.instance).extensions != FieldSet.emptySet()) {
@@ -745,7 +650,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return fieldSet;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.Builder, androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public final MessageType buildPartial() {
             if (!((ExtendableMessage) this.instance).isMutable()) {
                 return (MessageType) this.instance;
@@ -760,22 +665,22 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> boolean hasExtension(final ExtensionLite<MessageType, Type> extension) {
             return ((ExtendableMessage) this.instance).hasExtension(extension);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> int getExtensionCount(final ExtensionLite<MessageType, List<Type>> extension) {
             return ((ExtendableMessage) this.instance).getExtensionCount(extension);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(final ExtensionLite<MessageType, Type> extension) {
             return (Type) ((ExtendableMessage) this.instance).getExtension(extension);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(final ExtensionLite<MessageType, List<Type>> extension, final int index) {
             return (Type) ((ExtendableMessage) this.instance).getExtension(extension, index);
         }
@@ -821,9 +726,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return new GeneratedExtension<>(containingTypeDefaultInstance, Collections.emptyList(), messageDefaultInstance, new ExtensionDescriptor(enumTypeMap, number, type, true, isPacked), singularType);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class ExtensionDescriptor implements FieldSet.FieldDescriptorLite<ExtensionDescriptor> {
+    static final class ExtensionDescriptor implements FieldSet.FieldDescriptorLite<ExtensionDescriptor> {
         final Internal.EnumLiteMap<?> enumTypeMap;
         final boolean isPacked;
         final boolean isRepeated;
@@ -838,43 +741,42 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             this.isPacked = isPacked;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public int getNumber() {
             return this.number;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public WireFormat.FieldType getLiteType() {
             return this.type;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public WireFormat.JavaType getLiteJavaType() {
             return this.type.getJavaType();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public boolean isRepeated() {
             return this.isRepeated;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public boolean isPacked() {
             return this.isPacked;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public Internal.EnumLiteMap<?> getEnumType() {
             return this.enumTypeMap;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public MessageLite.Builder internalMergeFrom(MessageLite.Builder to, MessageLite from) {
             return ((Builder) to).mergeFrom((Builder) ((GeneratedMessageLite) from));
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(ExtensionDescriptor other) {
             return this.number - other.number;
         }
@@ -888,8 +790,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object invokeOrDie(java.lang.reflect.Method method, Object object, Object... params) {
+    static Object invokeOrDie(java.lang.reflect.Method method, Object object, Object... params) {
         try {
             return method.invoke(object, params);
         } catch (IllegalAccessException e) {
@@ -906,7 +807,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class GeneratedExtension<ContainingType extends MessageLite, Type> extends ExtensionLite<ContainingType, Type> {
         final ContainingType containingTypeDefaultInstance;
         final Type defaultValue;
@@ -930,12 +830,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return this.containingTypeDefaultInstance;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ExtensionLite
+        @Override
         public int getNumber() {
             return this.descriptor.getNumber();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ExtensionLite
+        @Override
         public MessageLite getMessageDefaultInstance() {
             return this.messageDefaultInstance;
         }
@@ -976,23 +876,22 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             return this.descriptor.getLiteJavaType() == WireFormat.JavaType.ENUM ? Integer.valueOf(((Internal.EnumLite) value).getNumber()) : value;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ExtensionLite
+        @Override
         public WireFormat.FieldType getLiteType() {
             return this.descriptor.getLiteType();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ExtensionLite
+        @Override
         public boolean isRepeated() {
             return this.descriptor.isRepeated;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ExtensionLite
+        @Override
         public Type getDefaultValue() {
             return this.defaultValue;
         }
     }
 
-    /* loaded from: classes2.dex */
     protected static final class SerializedForm implements Serializable {
         private static final long serialVersionUID = 0;
         private final byte[] asBytes;
@@ -1033,7 +932,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <MessageType extends ExtendableMessage<MessageType, BuilderType>, BuilderType extends ExtendableBuilder<MessageType, BuilderType>, T> GeneratedExtension<MessageType, T> checkIsLite(ExtensionLite<MessageType, T> extension) {
         if (!extension.isLite()) {
             throw new IllegalArgumentException("Expected a lite extension.");
@@ -1056,14 +954,11 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return isInitialized;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static Internal.IntList emptyIntList() {
+    protected static Internal.IntList emptyIntList() {
         return IntArrayList.emptyList();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Type inference failed for: r1v1, types: [androidx.datastore.preferences.protobuf.Internal$IntList] */
-    public static Internal.IntList mutableCopy(Internal.IntList list) {
+    protected static Internal.IntList mutableCopy(Internal.IntList list) {
         int size = list.size();
         return list.mutableCopyWithCapacity2(size == 0 ? 10 : size * 2);
     }
@@ -1072,7 +967,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return LongArrayList.emptyList();
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [androidx.datastore.preferences.protobuf.Internal$LongList] */
     protected static Internal.LongList mutableCopy(Internal.LongList list) {
         int size = list.size();
         return list.mutableCopyWithCapacity2(size == 0 ? 10 : size * 2);
@@ -1082,7 +976,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return FloatArrayList.emptyList();
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [androidx.datastore.preferences.protobuf.Internal$FloatList] */
     protected static Internal.FloatList mutableCopy(Internal.FloatList list) {
         int size = list.size();
         return list.mutableCopyWithCapacity2(size == 0 ? 10 : size * 2);
@@ -1092,7 +985,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return DoubleArrayList.emptyList();
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [androidx.datastore.preferences.protobuf.Internal$DoubleList] */
     protected static Internal.DoubleList mutableCopy(Internal.DoubleList list) {
         int size = list.size();
         return list.mutableCopyWithCapacity2(size == 0 ? 10 : size * 2);
@@ -1102,24 +994,20 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return BooleanArrayList.emptyList();
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [androidx.datastore.preferences.protobuf.Internal$BooleanList] */
     protected static Internal.BooleanList mutableCopy(Internal.BooleanList list) {
         int size = list.size();
         return list.mutableCopyWithCapacity2(size == 0 ? 10 : size * 2);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <E> Internal.ProtobufList<E> emptyProtobufList() {
+    protected static <E> Internal.ProtobufList<E> emptyProtobufList() {
         return ProtobufArrayList.emptyList();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <E> Internal.ProtobufList<E> mutableCopy(Internal.ProtobufList<E> list) {
+    protected static <E> Internal.ProtobufList<E> mutableCopy(Internal.ProtobufList<E> list) {
         int size = list.size();
         return list.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
     }
 
-    /* loaded from: classes2.dex */
     protected static class DefaultInstanceBasedParser<T extends GeneratedMessageLite<T, ?>> extends AbstractParser<T> {
         private final T defaultInstance;
 
@@ -1127,12 +1015,12 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             this.defaultInstance = defaultInstance;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Parser
+        @Override
         public T parsePartialFrom(CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             return (T) GeneratedMessageLite.parsePartialFrom(this.defaultInstance, input, extensionRegistry);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AbstractParser, androidx.datastore.preferences.protobuf.Parser
+        @Override
         public T parsePartialFrom(byte[] input, int offset, int length, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             return (T) GeneratedMessageLite.parsePartialFrom(this.defaultInstance, input, offset, length, extensionRegistry);
         }
@@ -1166,7 +1054,6 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T extends GeneratedMessageLite<T, ?>> T parsePartialFrom(T defaultInstance, byte[] input, int offset, int length, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         if (length == 0) {
             return defaultInstance;
@@ -1206,23 +1093,19 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         throw message.newUninitializedMessageException().asInvalidProtocolBufferException().setUnfinishedMessage(message);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteBuffer data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteBuffer data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parseFrom(defaultInstance, CodedInputStream.newInstance(data), extensionRegistry));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteBuffer data) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteBuffer data) throws InvalidProtocolBufferException {
         return (T) parseFrom(defaultInstance, data, ExtensionRegistryLite.getEmptyRegistry());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteString data) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteString data) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parseFrom(defaultInstance, data, ExtensionRegistryLite.getEmptyRegistry()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteString data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, ByteString data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialFrom(defaultInstance, data, extensionRegistry));
     }
 
@@ -1237,43 +1120,35 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, byte[] data) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, byte[] data) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialFrom(defaultInstance, data, 0, data.length, ExtensionRegistryLite.getEmptyRegistry()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, byte[] data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, byte[] data, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialFrom(defaultInstance, data, 0, data.length, extensionRegistry));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, InputStream input) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, InputStream input) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialFrom(defaultInstance, CodedInputStream.newInstance(input), ExtensionRegistryLite.getEmptyRegistry()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, InputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, InputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialFrom(defaultInstance, CodedInputStream.newInstance(input), extensionRegistry));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, CodedInputStream input) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, CodedInputStream input) throws InvalidProtocolBufferException {
         return (T) parseFrom(defaultInstance, input, ExtensionRegistryLite.getEmptyRegistry());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseFrom(T defaultInstance, CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialFrom(defaultInstance, input, extensionRegistry));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseDelimitedFrom(T defaultInstance, InputStream input) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseDelimitedFrom(T defaultInstance, InputStream input) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialDelimitedFrom(defaultInstance, input, ExtensionRegistryLite.getEmptyRegistry()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T extends GeneratedMessageLite<T, ?>> T parseDelimitedFrom(T defaultInstance, InputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
+    protected static <T extends GeneratedMessageLite<T, ?>> T parseDelimitedFrom(T defaultInstance, InputStream input, ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
         return (T) checkMessageInitialized(parsePartialDelimitedFrom(defaultInstance, input, extensionRegistry));
     }
 

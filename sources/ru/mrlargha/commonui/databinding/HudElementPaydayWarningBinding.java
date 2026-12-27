@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudElementPaydayWarningBinding implements ViewBinding {
     public final FrameLayout root;
     private final FrameLayout rootView;
@@ -20,7 +19,7 @@ public final class HudElementPaydayWarningBinding implements ViewBinding {
         this.text = text;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

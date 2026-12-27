@@ -8,8 +8,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmb extends zzg {
     protected zzlu zza;
     private volatile zzlu zzb;
@@ -63,7 +61,7 @@ public final class zzmb extends zzg {
         return this.zzg != null ? this.zzg : zzluVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzg
+    @Override
     protected final boolean zze() {
         return false;
     }
@@ -179,91 +177,16 @@ public final class zzmb extends zzg {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00d1, code lost:
-        if (r14 != 0) goto L48;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x003a  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00e5  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x00f0  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzm(zzlu zzluVar, zzlu zzluVar2, long j, boolean z, Bundle bundle) {
-        boolean z2;
-        long j2;
-        zzg();
-        boolean z3 = false;
-        if (zzluVar2 != null) {
-            if (zzluVar2.zzc == zzluVar.zzc && Objects.equals(zzluVar2.zzb, zzluVar.zzb) && Objects.equals(zzluVar2.zza, zzluVar.zza)) {
-                z2 = false;
-                if (z && this.zza != null) {
-                    z3 = true;
-                }
-                if (z2) {
-                    Bundle bundle2 = bundle != null ? new Bundle(bundle) : new Bundle();
-                    zzpp.zzay(zzluVar, bundle2, true);
-                    if (zzluVar2 != null) {
-                        String str = zzluVar2.zza;
-                        if (str != null) {
-                            bundle2.putString("_pn", str);
-                        }
-                        String str2 = zzluVar2.zzb;
-                        if (str2 != null) {
-                            bundle2.putString("_pc", str2);
-                        }
-                        bundle2.putLong("_pi", zzluVar2.zzc);
-                    }
-                    if (z3) {
-                        zzoa zzoaVar = this.zzu.zzh().zzb;
-                        long j3 = j - zzoaVar.zzb;
-                        zzoaVar.zzb = j;
-                        if (j3 > 0) {
-                            this.zzu.zzk().zzan(bundle2, j3);
-                        }
-                    }
-                    zzic zzicVar = this.zzu;
-                    if (!zzicVar.zzc().zzv()) {
-                        bundle2.putLong("_mst", 1L);
-                    }
-                    boolean z4 = zzluVar.zze;
-                    String str3 = true != z4 ? "auto" : "app";
-                    long currentTimeMillis = zzicVar.zzba().currentTimeMillis();
-                    if (z4) {
-                        long j4 = zzluVar.zzf;
-                        if (j4 != 0) {
-                            currentTimeMillis = j4;
-                        }
-                    }
-                    long elapsedRealtime = zzicVar.zzc().zzp(null, zzfy.zzbe) ? zzicVar.zzba().elapsedRealtime() : 0L;
-                    if (z4) {
-                        j2 = zzluVar.zzg;
-                    }
-                    j2 = elapsedRealtime;
-                    this.zzu.zzj().zzF(str3, "_vs", currentTimeMillis, j2, bundle2);
-                }
-                if (z3) {
-                    zzy(this.zza, true, j);
-                }
-                this.zza = zzluVar;
-                if (zzluVar.zze) {
-                    this.zzh = zzluVar;
-                }
-                this.zzu.zzt().zzG(zzluVar);
-            }
-        }
-        z2 = true;
-        if (z) {
-            z3 = true;
-        }
-        if (z2) {
-        }
-        if (z3) {
-        }
-        this.zza = zzluVar;
-        if (zzluVar.zze) {
-        }
-        this.zzu.zzt().zzG(zzluVar);
+    final void zzm(com.google.android.gms.measurement.internal.zzlu r18, com.google.android.gms.measurement.internal.zzlu r19, long r20, boolean r22, android.os.Bundle r23) {
+        /*
+            Method dump skipped, instructions count: 252
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzmb.zzm(com.google.android.gms.measurement.internal.zzlu, com.google.android.gms.measurement.internal.zzlu, long, boolean, android.os.Bundle):void");
     }
 
     public final void zzn(com.google.android.gms.internal.measurement.zzdd zzddVar, Bundle bundle) {
@@ -343,18 +266,15 @@ public final class zzmb extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzu(zzlu zzluVar, boolean z, long j) {
+    final void zzu(zzlu zzluVar, boolean z, long j) {
         zzy(zzluVar, false, j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzlu zzv() {
+    final zzlu zzv() {
         return this.zzh;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzw(zzlu zzluVar) {
+    final void zzw(zzlu zzluVar) {
         this.zzh = null;
     }
 }

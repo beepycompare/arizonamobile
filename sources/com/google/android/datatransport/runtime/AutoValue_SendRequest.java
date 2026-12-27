@@ -4,7 +4,6 @@ import com.google.android.datatransport.Encoding;
 import com.google.android.datatransport.Event;
 import com.google.android.datatransport.Transformer;
 import com.google.android.datatransport.runtime.SendRequest;
-/* loaded from: classes4.dex */
 final class AutoValue_SendRequest extends SendRequest {
     private final Encoding encoding;
     private final Event<?> event;
@@ -20,27 +19,27 @@ final class AutoValue_SendRequest extends SendRequest {
         this.encoding = encoding;
     }
 
-    @Override // com.google.android.datatransport.runtime.SendRequest
+    @Override
     public TransportContext getTransportContext() {
         return this.transportContext;
     }
 
-    @Override // com.google.android.datatransport.runtime.SendRequest
+    @Override
     public String getTransportName() {
         return this.transportName;
     }
 
-    @Override // com.google.android.datatransport.runtime.SendRequest
+    @Override
     Event<?> getEvent() {
         return this.event;
     }
 
-    @Override // com.google.android.datatransport.runtime.SendRequest
+    @Override
     Transformer<?, byte[]> getTransformer() {
         return this.transformer;
     }
 
-    @Override // com.google.android.datatransport.runtime.SendRequest
+    @Override
     public Encoding getEncoding() {
         return this.encoding;
     }
@@ -66,7 +65,6 @@ final class AutoValue_SendRequest extends SendRequest {
         return this.encoding.hashCode() ^ ((((((((this.transportContext.hashCode() ^ 1000003) * 1000003) ^ this.transportName.hashCode()) * 1000003) ^ this.event.hashCode()) * 1000003) ^ this.transformer.hashCode()) * 1000003);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends SendRequest.Builder {
         private Encoding encoding;
         private Event<?> event;
@@ -74,7 +72,10 @@ final class AutoValue_SendRequest extends SendRequest {
         private TransportContext transportContext;
         private String transportName;
 
-        @Override // com.google.android.datatransport.runtime.SendRequest.Builder
+        Builder() {
+        }
+
+        @Override
         public SendRequest.Builder setTransportContext(TransportContext transportContext) {
             if (transportContext == null) {
                 throw new NullPointerException("Null transportContext");
@@ -83,7 +84,7 @@ final class AutoValue_SendRequest extends SendRequest {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.SendRequest.Builder
+        @Override
         public SendRequest.Builder setTransportName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null transportName");
@@ -92,7 +93,7 @@ final class AutoValue_SendRequest extends SendRequest {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.SendRequest.Builder
+        @Override
         SendRequest.Builder setEvent(Event<?> event) {
             if (event == null) {
                 throw new NullPointerException("Null event");
@@ -101,7 +102,7 @@ final class AutoValue_SendRequest extends SendRequest {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.SendRequest.Builder
+        @Override
         SendRequest.Builder setTransformer(Transformer<?, byte[]> transformer) {
             if (transformer == null) {
                 throw new NullPointerException("Null transformer");
@@ -110,7 +111,7 @@ final class AutoValue_SendRequest extends SendRequest {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.SendRequest.Builder
+        @Override
         SendRequest.Builder setEncoding(Encoding encoding) {
             if (encoding == null) {
                 throw new NullPointerException("Null encoding");
@@ -119,7 +120,7 @@ final class AutoValue_SendRequest extends SendRequest {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.SendRequest.Builder
+        @Override
         public SendRequest build() {
             String str;
             if (this.transportContext != null) {

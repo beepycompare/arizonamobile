@@ -2,45 +2,41 @@ package io.appmetrica.analytics.impl;
 
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes5.dex */
-public final class Jl implements InterfaceC0625u8 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0297hg f622a;
-    public final C0737yg b;
+public final class Jl implements InterfaceC0626u8 {
+    public final C0298hg f621a;
+    public final C0738yg b;
 
     public Jl() {
-        this(new C0297hg(), new C0737yg());
+        this(new C0298hg(), new C0738yg());
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final List<Xi> fromModel(Il il) {
         Xi xi;
         N8 n8 = new N8();
-        n8.f685a = 3;
+        n8.f684a = 3;
         n8.d = new L8();
-        Xi fromModel = this.f622a.fromModel(il.f603a);
-        n8.d.f648a = (G8) fromModel.f844a;
+        Xi fromModel = this.f621a.fromModel(il.f602a);
+        n8.d.f647a = (G8) fromModel.f843a;
         Ng ng = il.b;
         if (ng != null) {
             xi = this.b.fromModel(ng);
-            n8.d.b = (I8) xi.f844a;
+            n8.d.b = (I8) xi.f843a;
         } else {
             xi = null;
         }
-        return Collections.singletonList(new Xi(n8, new C0517q3(C0517q3.b(fromModel, xi))));
+        return Collections.singletonList(new Xi(n8, new C0518q3(C0518q3.b(fromModel, xi))));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object toModel(Object obj) {
         List list = (List) obj;
         throw new UnsupportedOperationException();
     }
 
-    public Jl(C0297hg c0297hg, C0737yg c0737yg) {
-        this.f622a = c0297hg;
-        this.b = c0737yg;
+    public Jl(C0298hg c0298hg, C0738yg c0738yg) {
+        this.f621a = c0298hg;
+        this.b = c0738yg;
     }
 
     public final Il a(List<Xi> list) {

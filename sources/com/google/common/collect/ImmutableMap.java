@@ -23,7 +23,6 @@ import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @DoNotMock("Use ImmutableMap.of or another implementation")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
     static final Map.Entry<?, ?>[] EMPTY_ENTRY_ARRAY = new Map.Entry[0];
     private static final long serialVersionUID = 912559;
@@ -46,17 +45,15 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
 
     abstract ImmutableCollection<V> createValues();
 
-    @Override // java.util.Map
+    @Override
     @CheckForNull
     public abstract V get(@CheckForNull Object key);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isHashCodeFast() {
+    boolean isHashCodeFast() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean isPartialView();
+    abstract boolean isPartialView();
 
     public static <T, K, V> Collector<T, ?, ImmutableMap<K, V>> toImmutableMap(Function<? super T, ? extends K> keyFunction, Function<? super T, ? extends V> valueFunction) {
         return CollectCollectors.toImmutableMap(keyFunction, valueFunction);
@@ -170,8 +167,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return copyOf(Arrays.asList(entries));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> Map.Entry<K, V> entryOf(K key, V value) {
+    static <K, V> Map.Entry<K, V> entryOf(K key, V value) {
         CollectPreconditions.checkEntryNotNull(key, value);
         return new AbstractMap.SimpleImmutableEntry(key, value);
     }
@@ -185,8 +181,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return new Builder<>(expectedSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkNoConflict(boolean safe, String conflictDescription, Object entry1, Object entry2) {
+    static void checkNoConflict(boolean safe, String conflictDescription, Object entry1, Object entry2) {
         if (!safe) {
             throw conflictException(conflictDescription, entry1, entry2);
         }
@@ -197,7 +192,6 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
     }
 
     @DoNotMock
-    /* loaded from: classes4.dex */
     public static class Builder<K, V> {
         Object[] alternatingKeysAndValues;
         DuplicateKey duplicateKey;
@@ -210,8 +204,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             this(4);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(int initialCapacity) {
+        Builder(int initialCapacity) {
             this.alternatingKeysAndValues = new Object[initialCapacity * 2];
             this.size = 0;
             this.entriesUsed = false;
@@ -261,8 +254,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder<K, V> combine(Builder<K, V> other) {
+        Builder<K, V> combine(Builder<K, V> other) {
             Preconditions.checkNotNull(other);
             ensureCapacity(this.size + other.size);
             System.arraycopy(other.alternatingKeysAndValues, 0, this.alternatingKeysAndValues, this.size * 2, other.size * 2);
@@ -313,8 +305,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             return build(false);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static <V> void sortEntries(Object[] alternatingKeysAndValues, int size, Comparator<? super V> valueComparator) {
+        static <V> void sortEntries(Object[] alternatingKeysAndValues, int size, Comparator<? super V> valueComparator) {
             Map.Entry[] entryArr = new Map.Entry[size];
             for (int i = 0; i < size; i++) {
                 int i2 = i * 2;
@@ -357,22 +348,18 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             return objArr;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static final class DuplicateKey {
+        static final class DuplicateKey {
             private final Object key;
             private final Object value1;
             private final Object value2;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            public DuplicateKey(Object key, Object value1, Object value2) {
+            DuplicateKey(Object key, Object value1, Object value2) {
                 this.key = key;
                 this.value1 = value1;
                 this.value2 = value2;
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            public IllegalArgumentException exception() {
+            IllegalArgumentException exception() {
                 return new IllegalArgumentException("Multiple entries with same key: " + this.key + "=" + this.value1 + " and " + this.key + "=" + this.value2);
             }
         }
@@ -394,113 +381,115 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return builder.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class IteratorBasedImmutableMap<K, V> extends ImmutableMap<K, V> {
+    static abstract class IteratorBasedImmutableMap<K, V> extends ImmutableMap<K, V> {
         abstract UnmodifiableIterator<Map.Entry<K, V>> entryIterator();
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map
-        public /* bridge */ /* synthetic */ Set entrySet() {
+        IteratorBasedImmutableMap() {
+        }
+
+        @Override
+        public Set entrySet() {
             return super.entrySet();
         }
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map
-        public /* bridge */ /* synthetic */ Set keySet() {
+        @Override
+        public Set keySet() {
             return super.keySet();
         }
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map, com.google.common.collect.BiMap
-        public /* bridge */ /* synthetic */ Collection values() {
+        @Override
+        public Collection values() {
             return super.values();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap
-        public ImmutableSet<K> createKeySet() {
+        @Override
+        ImmutableSet<K> createKeySet() {
             return new ImmutableMapKeySet(this);
         }
 
-        @Override // com.google.common.collect.ImmutableMap
+        @Override
         ImmutableSet<Map.Entry<K, V>> createEntrySet() {
-            return new ImmutableMapEntrySet<K, V>() { // from class: com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap.1EntrySetImpl
-                @Override // com.google.common.collect.ImmutableMapEntrySet
+            return new ImmutableMapEntrySet<K, V>() {
+                @Override
                 ImmutableMap<K, V> map() {
                     return IteratorBasedImmutableMap.this;
                 }
 
-                @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+                @Override
                 public UnmodifiableIterator<Map.Entry<K, V>> iterator() {
                     return IteratorBasedImmutableMap.this.entryIterator();
                 }
 
-                @Override // com.google.common.collect.ImmutableMapEntrySet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
+                @Override
                 Object writeReplace() {
                     return super.writeReplace();
                 }
             };
         }
 
-        @Override // com.google.common.collect.ImmutableMap
+        @Override
         ImmutableCollection<V> createValues() {
             return new ImmutableMapValues(this);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // java.util.Map
+    ImmutableMap() {
+    }
+
+    @Override
     @CheckForNull
     @Deprecated
     public final V put(K k, V v) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map
+    @Override
     @CheckForNull
     @Deprecated
     public final V remove(@CheckForNull Object o) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map
+    @Override
     @Deprecated
     public final void putAll(Map<? extends K, ? extends V> map) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map
+    @Override
     @Deprecated
     public final void clear() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map
+    @Override
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    @Override // java.util.Map
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return get(key) != null;
     }
 
-    @Override // java.util.Map
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         return values().contains(value);
     }
 
-    @Override // java.util.Map
+    @Override
     @CheckForNull
     public final V getOrDefault(@CheckForNull Object key, @CheckForNull V defaultValue) {
         V v = get(key);
         return v != null ? v : defaultValue;
     }
 
-    @Override // java.util.Map
+    @Override
     public ImmutableSet<Map.Entry<K, V>> entrySet() {
         ImmutableSet<Map.Entry<K, V>> immutableSet = this.entrySet;
         if (immutableSet == null) {
@@ -511,7 +500,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return immutableSet;
     }
 
-    @Override // java.util.Map
+    @Override
     public ImmutableSet<K> keySet() {
         ImmutableSet<K> immutableSet = this.keySet;
         if (immutableSet == null) {
@@ -522,29 +511,28 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return immutableSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnmodifiableIterator<K> keyIterator() {
+    UnmodifiableIterator<K> keyIterator() {
         final UnmodifiableIterator<Map.Entry<K, V>> it = entrySet().iterator();
-        return new UnmodifiableIterator<K>(this) { // from class: com.google.common.collect.ImmutableMap.1
-            final /* synthetic */ ImmutableMap this$0;
+        return new UnmodifiableIterator<K>(this) {
+            final ImmutableMap this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return it.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public K next() {
                 return (K) ((Map.Entry) it.next()).getKey();
             }
         };
     }
 
-    @Override // java.util.Map, com.google.common.collect.BiMap
+    @Override
     public ImmutableCollection<V> values() {
         ImmutableCollection<V> immutableCollection = this.values;
         if (immutableCollection == null) {
@@ -568,28 +556,26 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return immutableSetMultimap;
     }
 
-    /* loaded from: classes4.dex */
     private final class MapViewOfValuesAsSingletonSets extends IteratorBasedImmutableMap<K, ImmutableSet<V>> {
         private MapViewOfValuesAsSingletonSets() {
         }
 
-        @Override // java.util.Map
+        @Override
         public int size() {
             return ImmutableMap.this.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-        public ImmutableSet<K> createKeySet() {
+        @Override
+        ImmutableSet<K> createKeySet() {
             return ImmutableMap.this.keySet();
         }
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return ImmutableMap.this.containsKey(key);
         }
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map
+        @Override
         @CheckForNull
         public ImmutableSet<V> get(@CheckForNull Object key) {
             Object obj = ImmutableMap.this.get(key);
@@ -599,52 +585,52 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             return ImmutableSet.of(obj);
         }
 
-        @Override // com.google.common.collect.ImmutableMap
+        @Override
         boolean isPartialView() {
             return ImmutableMap.this.isPartialView();
         }
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map
+        @Override
         public int hashCode() {
             return ImmutableMap.this.hashCode();
         }
 
-        @Override // com.google.common.collect.ImmutableMap
+        @Override
         boolean isHashCodeFast() {
             return ImmutableMap.this.isHashCodeFast();
         }
 
-        @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap
+        @Override
         UnmodifiableIterator<Map.Entry<K, ImmutableSet<V>>> entryIterator() {
             final UnmodifiableIterator<Map.Entry<K, V>> it = ImmutableMap.this.entrySet().iterator();
-            return new UnmodifiableIterator<Map.Entry<K, ImmutableSet<V>>>(this) { // from class: com.google.common.collect.ImmutableMap.MapViewOfValuesAsSingletonSets.1
-                final /* synthetic */ MapViewOfValuesAsSingletonSets this$1;
+            return new UnmodifiableIterator<Map.Entry<K, ImmutableSet<V>>>(this) {
+                final MapViewOfValuesAsSingletonSets this$1;
 
                 {
                     this.this$1 = this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     return it.hasNext();
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public Map.Entry<K, ImmutableSet<V>> next() {
                     final Map.Entry entry = (Map.Entry) it.next();
-                    return new AbstractMapEntry<K, ImmutableSet<V>>(this) { // from class: com.google.common.collect.ImmutableMap.MapViewOfValuesAsSingletonSets.1.1
-                        final /* synthetic */ AnonymousClass1 this$2;
+                    return new AbstractMapEntry<K, ImmutableSet<V>>(this) {
+                        final AnonymousClass1 this$2;
 
                         {
                             this.this$2 = this;
                         }
 
-                        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+                        @Override
                         public K getKey() {
                             return (K) entry.getKey();
                         }
 
-                        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+                        @Override
                         public ImmutableSet<V> getValue() {
                             return ImmutableSet.of(entry.getValue());
                         }
@@ -653,19 +639,18 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             };
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // java.util.Map
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return Maps.equalsImpl(this, object);
     }
 
-    @Override // java.util.Map
+    @Override
     public int hashCode() {
         return Sets.hashCodeImpl(entrySet());
     }
@@ -674,16 +659,13 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return Maps.toStringImpl(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SerializedForm<K, V> implements Serializable {
+    static class SerializedForm<K, V> implements Serializable {
         private static final boolean USE_LEGACY_SERIALIZATION = true;
         private static final long serialVersionUID = 0;
         private final Object keys;
         private final Object values;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SerializedForm(ImmutableMap<K, V> map) {
+        SerializedForm(ImmutableMap<K, V> map) {
             Object[] objArr = new Object[map.size()];
             Object[] objArr2 = new Object[map.size()];
             UnmodifiableIterator<Map.Entry<K, V>> it = map.entrySet().iterator();
@@ -728,8 +710,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object writeReplace() {
+    Object writeReplace() {
         return new SerializedForm(this);
     }
 

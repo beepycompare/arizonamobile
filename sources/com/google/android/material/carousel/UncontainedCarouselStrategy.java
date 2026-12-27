@@ -5,11 +5,10 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.carousel.CarouselStrategy;
 import com.google.android.material.carousel.KeylineState;
-/* loaded from: classes4.dex */
 public final class UncontainedCarouselStrategy extends CarouselStrategy {
     private static final float MEDIUM_LARGE_ITEM_PERCENTAGE_THRESHOLD = 0.85f;
 
-    @Override // com.google.android.material.carousel.CarouselStrategy
+    @Override
     public KeylineState onFirstChildMeasuredWithMargins(Carousel carousel, View view) {
         float f;
         int containerWidth = carousel.isHorizontal() ? carousel.getContainerWidth() : carousel.getContainerHeight();
@@ -75,9 +74,8 @@ public final class UncontainedCarouselStrategy extends CarouselStrategy {
         return addKeylineRange.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.carousel.CarouselStrategy
-    public CarouselStrategy.StrategyType getStrategyType() {
+    @Override
+    CarouselStrategy.StrategyType getStrategyType() {
         return CarouselStrategy.StrategyType.UNCONTAINED;
     }
 }

@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public class DecodePath<DataType, ResourceType, Transcode> {
     private static final String TAG = "DecodePath";
     private final Class<DataType> dataClass;
@@ -20,9 +19,7 @@ public class DecodePath<DataType, ResourceType, Transcode> {
     private final Pools.Pool<List<Throwable>> listPool;
     private final ResourceTranscoder<ResourceType, Transcode> transcoder;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface DecodeCallback<ResourceType> {
+    interface DecodeCallback<ResourceType> {
         Resource<ResourceType> onResourceDecoded(Resource<ResourceType> resource);
     }
 

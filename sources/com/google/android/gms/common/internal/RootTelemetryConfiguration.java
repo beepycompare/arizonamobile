@@ -4,8 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class RootTelemetryConfiguration extends AbstractSafeParcelable {
     public static final Parcelable.Creator<RootTelemetryConfiguration> CREATOR = new zzag();
     private final int zza;
@@ -42,7 +40,7 @@ public class RootTelemetryConfiguration extends AbstractSafeParcelable {
         return this.zza;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, getVersion());

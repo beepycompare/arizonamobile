@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzadq extends zzacd {
     private final zzadu zza;
 
@@ -10,8 +8,8 @@ public final class zzadq extends zzacd {
         this.zza = zzaduVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafj
-    public final /* synthetic */ Object zzb(zzacv zzacvVar, zzadf zzadfVar) throws zzaeh {
+    @Override
+    public final Object zzb(zzacv zzacvVar, zzadf zzadfVar) throws zzaeh {
         int i = zzadu.zzd;
         zzadu zzck = this.zza.zzck();
         try {

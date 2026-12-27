@@ -6,7 +6,6 @@ import com.google.android.material.R;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Objects;
-/* loaded from: classes4.dex */
 public class LinearProgressIndicator extends BaseProgressIndicator<LinearProgressIndicatorSpec> {
     public static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_LinearProgressIndicator;
     public static final int INDETERMINATE_ANIMATION_TYPE_CONTIGUOUS = 0;
@@ -17,12 +16,10 @@ public class LinearProgressIndicator extends BaseProgressIndicator<LinearProgres
     public static final int INDICATOR_DIRECTION_START_TO_END = 2;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface IndeterminateAnimationType {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface IndicatorDirection {
     }
 
@@ -40,13 +37,12 @@ public class LinearProgressIndicator extends BaseProgressIndicator<LinearProgres
         this.initialized = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator
+    @Override
     public LinearProgressIndicatorSpec createSpec(Context context, AttributeSet attributeSet) {
         return new LinearProgressIndicatorSpec(context, attributeSet);
     }
 
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         LinearProgressIndicatorSpec linearProgressIndicatorSpec = (LinearProgressIndicatorSpec) this.spec;
@@ -57,7 +53,7 @@ public class LinearProgressIndicator extends BaseProgressIndicator<LinearProgres
         linearProgressIndicatorSpec.drawHorizontallyInverse = z2;
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         int paddingLeft = i - (getPaddingLeft() + getPaddingRight());
         int paddingTop = i2 - (getPaddingTop() + getPaddingBottom());
@@ -77,13 +73,13 @@ public class LinearProgressIndicator extends BaseProgressIndicator<LinearProgres
         setProgressDrawable(DeterminateDrawable.createLinearDrawable(getContext(), (LinearProgressIndicatorSpec) this.spec, linearDrawingDelegate));
     }
 
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator
+    @Override
     public void setIndicatorColor(int... iArr) {
         super.setIndicatorColor(iArr);
         ((LinearProgressIndicatorSpec) this.spec).validateSpec();
     }
 
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator
+    @Override
     public void setTrackCornerRadius(int i) {
         super.setTrackCornerRadius(i);
         ((LinearProgressIndicatorSpec) this.spec).validateSpec();
@@ -175,7 +171,7 @@ public class LinearProgressIndicator extends BaseProgressIndicator<LinearProgres
         invalidate();
     }
 
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator
+    @Override
     public void setProgressCompat(int i, boolean z) {
         if (this.spec != 0 && ((LinearProgressIndicatorSpec) this.spec).indeterminateAnimationType == 0 && isIndeterminate()) {
             return;

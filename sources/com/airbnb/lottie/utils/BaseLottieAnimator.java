@@ -6,64 +6,62 @@ import android.animation.ValueAnimator;
 import android.os.Build;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
-/* loaded from: classes3.dex */
 public abstract class BaseLottieAnimator extends ValueAnimator {
     private final Set<ValueAnimator.AnimatorUpdateListener> updateListeners = new CopyOnWriteArraySet();
     private final Set<Animator.AnimatorListener> listeners = new CopyOnWriteArraySet();
     private final Set<Animator.AnimatorPauseListener> pauseListeners = new CopyOnWriteArraySet();
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public long getStartDelay() {
         throw new UnsupportedOperationException("LottieAnimator does not support getStartDelay.");
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public void setStartDelay(long j) {
         throw new UnsupportedOperationException("LottieAnimator does not support setStartDelay.");
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public ValueAnimator setDuration(long j) {
         throw new UnsupportedOperationException("LottieAnimator does not support setDuration.");
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public void setInterpolator(TimeInterpolator timeInterpolator) {
         throw new UnsupportedOperationException("LottieAnimator does not support setInterpolator.");
     }
 
-    @Override // android.animation.ValueAnimator
+    @Override
     public void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
         this.updateListeners.add(animatorUpdateListener);
     }
 
-    @Override // android.animation.ValueAnimator
+    @Override
     public void removeUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
         this.updateListeners.remove(animatorUpdateListener);
     }
 
-    @Override // android.animation.ValueAnimator
+    @Override
     public void removeAllUpdateListeners() {
         this.updateListeners.clear();
     }
 
-    @Override // android.animation.Animator
+    @Override
     public void addListener(Animator.AnimatorListener animatorListener) {
         this.listeners.add(animatorListener);
     }
 
-    @Override // android.animation.Animator
+    @Override
     public void removeListener(Animator.AnimatorListener animatorListener) {
         this.listeners.remove(animatorListener);
     }
 
-    @Override // android.animation.Animator
+    @Override
     public void removeAllListeners() {
         this.listeners.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyStart(boolean z) {
+    void notifyStart(boolean z) {
         for (Animator.AnimatorListener animatorListener : this.listeners) {
             if (Build.VERSION.SDK_INT >= 26) {
                 animatorListener.onAnimationStart(this, z);
@@ -73,25 +71,23 @@ public abstract class BaseLottieAnimator extends ValueAnimator {
         }
     }
 
-    @Override // android.animation.Animator
+    @Override
     public void addPauseListener(Animator.AnimatorPauseListener animatorPauseListener) {
         this.pauseListeners.add(animatorPauseListener);
     }
 
-    @Override // android.animation.Animator
+    @Override
     public void removePauseListener(Animator.AnimatorPauseListener animatorPauseListener) {
         this.pauseListeners.remove(animatorPauseListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyRepeat() {
+    void notifyRepeat() {
         for (Animator.AnimatorListener animatorListener : this.listeners) {
             animatorListener.onAnimationRepeat(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyEnd(boolean z) {
+    void notifyEnd(boolean z) {
         for (Animator.AnimatorListener animatorListener : this.listeners) {
             if (Build.VERSION.SDK_INT >= 26) {
                 animatorListener.onAnimationEnd(this, z);
@@ -101,29 +97,25 @@ public abstract class BaseLottieAnimator extends ValueAnimator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyCancel() {
+    void notifyCancel() {
         for (Animator.AnimatorListener animatorListener : this.listeners) {
             animatorListener.onAnimationCancel(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyUpdate() {
+    void notifyUpdate() {
         for (ValueAnimator.AnimatorUpdateListener animatorUpdateListener : this.updateListeners) {
             animatorUpdateListener.onAnimationUpdate(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyPause() {
+    void notifyPause() {
         for (Animator.AnimatorPauseListener animatorPauseListener : this.pauseListeners) {
             animatorPauseListener.onAnimationPause(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyResume() {
+    void notifyResume() {
         for (Animator.AnimatorPauseListener animatorPauseListener : this.pauseListeners) {
             animatorPauseListener.onAnimationResume(this);
         }

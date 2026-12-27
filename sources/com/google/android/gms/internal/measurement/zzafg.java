@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzafg implements zzafp {
     private final zzafc zza;
     private final zzafz zzb;
@@ -18,18 +16,17 @@ final class zzafg implements zzafp {
         this.zza = zzafcVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzafg zzh(zzafz zzafzVar, zzadg zzadgVar, zzafc zzafcVar) {
+    static zzafg zzh(zzafz zzafzVar, zzadg zzadgVar, zzafc zzafcVar) {
         return new zzafg(zzafzVar, zzadgVar, zzafcVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final Object zza() {
         zzafc zzafcVar = this.zza;
         return zzafcVar instanceof zzadu ? ((zzadu) zzafcVar).zzck() : zzafcVar.zzcI().zzbg();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final boolean zzb(Object obj, Object obj2) {
         if (((zzadu) obj).zzc.equals(((zzadu) obj2).zzc)) {
             if (this.zzc) {
@@ -40,13 +37,13 @@ final class zzafg implements zzafp {
         return false;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final int zzc(Object obj) {
         int hashCode = ((zzadu) obj).zzc.hashCode();
         return this.zzc ? (hashCode * 53) + ((zzadr) obj).zzb.zza.hashCode() : hashCode;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final void zzd(Object obj, Object obj2) {
         zzafq.zzE(this.zzb, obj, obj2);
         if (this.zzc) {
@@ -54,13 +51,13 @@ final class zzafg implements zzafp {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final int zze(Object obj) {
         int zzh = ((zzadu) obj).zzc.zzh();
         return this.zzc ? zzh + ((zzadr) obj).zzb.zzg() : zzh;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final void zzf(Object obj, zzago zzagoVar) throws IOException {
         Iterator zzc = ((zzadr) obj).zzb.zzc();
         while (zzc.hasNext()) {
@@ -78,14 +75,14 @@ final class zzafg implements zzafp {
         ((zzadu) obj).zzc.zzf(zzagoVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final void zzg(Object obj, zzafo zzafoVar, zzadf zzadfVar) throws IOException {
         this.zzb.zzh(obj);
         zzadr zzadrVar = (zzadr) obj;
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final void zzj(Object obj, byte[] bArr, int i, int i2, zzacg zzacgVar) throws IOException {
         zzadu zzaduVar = (zzadu) obj;
         if (zzaduVar.zzc == zzaga.zza()) {
@@ -95,13 +92,13 @@ final class zzafg implements zzafp {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final void zzk(Object obj) {
         this.zzb.zzj(obj);
         this.zzd.zza(obj);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafp
+    @Override
     public final boolean zzl(Object obj) {
         return ((zzadr) obj).zzb.zze();
     }

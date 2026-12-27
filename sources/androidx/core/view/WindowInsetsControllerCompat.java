@@ -10,7 +10,6 @@ import android.view.WindowInsetsController;
 import android.view.animation.Interpolator;
 import androidx.collection.SimpleArrayMap;
 import androidx.core.view.WindowInsetsControllerCompat;
-/* loaded from: classes2.dex */
 public final class WindowInsetsControllerCompat {
     public static final int BEHAVIOR_DEFAULT = 1;
     @Deprecated
@@ -20,7 +19,6 @@ public final class WindowInsetsControllerCompat {
     public static final int BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE = 2;
     private final Impl mImpl;
 
-    /* loaded from: classes2.dex */
     public interface OnControllableInsetsChangedListener {
         void onControllableInsetsChanged(WindowInsetsControllerCompat windowInsetsControllerCompat, int i);
     }
@@ -96,9 +94,7 @@ public final class WindowInsetsControllerCompat {
         this.mImpl.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl {
+    private static class Impl {
         static final int KEY_BEHAVIOR = 356039078;
 
         void addOnControllableInsetsChangedListener(OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
@@ -141,20 +137,19 @@ public final class WindowInsetsControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl20 extends Impl {
         private final SoftwareKeyboardControllerCompat mSoftwareKeyboardControllerCompat;
         protected final Window mWindow;
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void addOnControllableInsetsChangedListener(OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void controlWindowInsetsAnimation(int i, long j, Interpolator interpolator, CancellationSignal cancellationSignal, WindowInsetsAnimationControlListenerCompat windowInsetsAnimationControlListenerCompat) {
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void removeOnControllableInsetsChangedListener(OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
         }
 
@@ -163,7 +158,7 @@ public final class WindowInsetsControllerCompat {
             this.mSoftwareKeyboardControllerCompat = softwareKeyboardControllerCompat;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void show(int i) {
             for (int i2 = 1; i2 <= 512; i2 <<= 1) {
                 if ((i & i2) != 0) {
@@ -184,7 +179,7 @@ public final class WindowInsetsControllerCompat {
             }
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void hide(int i) {
             for (int i2 = 1; i2 <= 512; i2 <<= 1) {
                 if ((i & i2) != 0) {
@@ -222,7 +217,7 @@ public final class WindowInsetsControllerCompat {
             this.mWindow.clearFlags(i);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void setSystemBarsBehavior(int i) {
             this.mWindow.getDecorView().setTag(356039078, Integer.valueOf(i));
             if (i == 0) {
@@ -237,7 +232,7 @@ public final class WindowInsetsControllerCompat {
             }
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         int getSystemBarsBehavior() {
             Object tag = this.mWindow.getDecorView().getTag(356039078);
             if (tag != null) {
@@ -247,18 +242,17 @@ public final class WindowInsetsControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl23 extends Impl20 {
         Impl23(Window window, SoftwareKeyboardControllerCompat softwareKeyboardControllerCompat) {
             super(window, softwareKeyboardControllerCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public boolean isAppearanceLightStatusBars() {
             return (this.mWindow.getDecorView().getSystemUiVisibility() & 8192) != 0;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public void setAppearanceLightStatusBars(boolean z) {
             if (z) {
                 unsetWindowFlag(67108864);
@@ -270,18 +264,17 @@ public final class WindowInsetsControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl26 extends Impl23 {
         Impl26(Window window, SoftwareKeyboardControllerCompat softwareKeyboardControllerCompat) {
             super(window, softwareKeyboardControllerCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public boolean isAppearanceLightNavigationBars() {
             return (this.mWindow.getDecorView().getSystemUiVisibility() & 16) != 0;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public void setAppearanceLightNavigationBars(boolean z) {
             if (z) {
                 unsetWindowFlag(134217728);
@@ -293,9 +286,7 @@ public final class WindowInsetsControllerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl30 extends Impl {
+    private static class Impl30 extends Impl {
         final WindowInsetsControllerCompat mCompatController;
         final WindowInsetsController mInsetsController;
         private final SimpleArrayMap<OnControllableInsetsChangedListener, WindowInsetsController.OnControllableInsetsChangedListener> mListeners;
@@ -314,7 +305,7 @@ public final class WindowInsetsControllerCompat {
             this.mSoftwareKeyboardControllerCompat = softwareKeyboardControllerCompat;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void show(int i) {
             if ((i & 8) != 0) {
                 this.mSoftwareKeyboardControllerCompat.show();
@@ -322,7 +313,7 @@ public final class WindowInsetsControllerCompat {
             this.mInsetsController.show(i & (-9));
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void hide(int i) {
             if ((i & 8) != 0) {
                 this.mSoftwareKeyboardControllerCompat.hide();
@@ -339,12 +330,12 @@ public final class WindowInsetsControllerCompat {
             return (this.mInsetsController.getSystemBarsAppearance() & i2) != 0;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public boolean isAppearanceLightStatusBars() {
             return isAppearanceLight(8192, 8);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public boolean isAppearanceLightNavigationBars() {
             return isAppearanceLight(16, 16);
         }
@@ -367,41 +358,41 @@ public final class WindowInsetsControllerCompat {
             }
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public void setAppearanceLightStatusBars(boolean z) {
             setAppearanceLight(z, 8192, 8);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public void setAppearanceLightNavigationBars(boolean z) {
             setAppearanceLight(z, 16, 16);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void controlWindowInsetsAnimation(int i, long j, Interpolator interpolator, CancellationSignal cancellationSignal, final WindowInsetsAnimationControlListenerCompat windowInsetsAnimationControlListenerCompat) {
-            this.mInsetsController.controlWindowInsetsAnimation(i, j, interpolator, cancellationSignal, new WindowInsetsAnimationControlListener() { // from class: androidx.core.view.WindowInsetsControllerCompat.Impl30.1
+            this.mInsetsController.controlWindowInsetsAnimation(i, j, interpolator, cancellationSignal, new WindowInsetsAnimationControlListener() {
                 private WindowInsetsAnimationControllerCompat mCompatAnimController = null;
 
-                @Override // android.view.WindowInsetsAnimationControlListener
+                @Override
                 public void onReady(WindowInsetsAnimationController windowInsetsAnimationController, int i2) {
                     WindowInsetsAnimationControllerCompat windowInsetsAnimationControllerCompat = new WindowInsetsAnimationControllerCompat(windowInsetsAnimationController);
                     this.mCompatAnimController = windowInsetsAnimationControllerCompat;
                     windowInsetsAnimationControlListenerCompat.onReady(windowInsetsAnimationControllerCompat, i2);
                 }
 
-                @Override // android.view.WindowInsetsAnimationControlListener
+                @Override
                 public void onFinished(WindowInsetsAnimationController windowInsetsAnimationController) {
                     windowInsetsAnimationControlListenerCompat.onFinished(this.mCompatAnimController);
                 }
 
-                @Override // android.view.WindowInsetsAnimationControlListener
+                @Override
                 public void onCancelled(WindowInsetsAnimationController windowInsetsAnimationController) {
                     windowInsetsAnimationControlListenerCompat.onCancelled(windowInsetsAnimationController == null ? null : this.mCompatAnimController);
                 }
             });
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void setSystemBarsBehavior(int i) {
             Window window = this.mWindow;
             if (window != null) {
@@ -424,7 +415,7 @@ public final class WindowInsetsControllerCompat {
             this.mInsetsController.setSystemBarsBehavior(i);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         int getSystemBarsBehavior() {
             Window window = this.mWindow;
             if (window != null) {
@@ -437,13 +428,13 @@ public final class WindowInsetsControllerCompat {
             return this.mInsetsController.getSystemBarsBehavior();
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void addOnControllableInsetsChangedListener(final OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
             if (this.mListeners.containsKey(onControllableInsetsChangedListener)) {
                 return;
             }
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener2 = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: androidx.core.view.WindowInsetsControllerCompat$Impl30$$ExternalSyntheticLambda0
-                @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener2 = new WindowInsetsController.OnControllableInsetsChangedListener() {
+                @Override
                 public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController, int i) {
                     WindowInsetsControllerCompat.Impl30.this.m8703xe96d8c51(onControllableInsetsChangedListener, windowInsetsController, i);
                 }
@@ -452,13 +443,11 @@ public final class WindowInsetsControllerCompat {
             this.mInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener2);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$addOnControllableInsetsChangedListener$0$androidx-core-view-WindowInsetsControllerCompat$Impl30  reason: not valid java name */
-        public /* synthetic */ void m8703xe96d8c51(OnControllableInsetsChangedListener onControllableInsetsChangedListener, WindowInsetsController windowInsetsController, int i) {
+        void m8703xe96d8c51(OnControllableInsetsChangedListener onControllableInsetsChangedListener, WindowInsetsController windowInsetsController, int i) {
             onControllableInsetsChangedListener.onControllableInsetsChanged(this.mCompatController, i);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void removeOnControllableInsetsChangedListener(OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
             WindowInsetsController.OnControllableInsetsChangedListener remove = this.mListeners.remove(onControllableInsetsChangedListener);
             if (remove != null) {
@@ -477,7 +466,6 @@ public final class WindowInsetsControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl31 extends Impl30 {
         Impl31(Window window, WindowInsetsControllerCompat windowInsetsControllerCompat, SoftwareKeyboardControllerCompat softwareKeyboardControllerCompat) {
             super(window, windowInsetsControllerCompat, softwareKeyboardControllerCompat);
@@ -487,18 +475,17 @@ public final class WindowInsetsControllerCompat {
             super(windowInsetsController, windowInsetsControllerCompat, softwareKeyboardControllerCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl30, androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         void setSystemBarsBehavior(int i) {
             this.mInsetsController.setSystemBarsBehavior(i);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl30, androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         int getSystemBarsBehavior() {
             return this.mInsetsController.getSystemBarsBehavior();
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl35 extends Impl31 {
         Impl35(Window window, WindowInsetsControllerCompat windowInsetsControllerCompat, SoftwareKeyboardControllerCompat softwareKeyboardControllerCompat) {
             super(window, windowInsetsControllerCompat, softwareKeyboardControllerCompat);
@@ -508,22 +495,22 @@ public final class WindowInsetsControllerCompat {
             super(windowInsetsController, windowInsetsControllerCompat, softwareKeyboardControllerCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl30, androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public boolean isAppearanceLightStatusBars() {
             return (this.mInsetsController.getSystemBarsAppearance() & 8) != 0;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl30, androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public boolean isAppearanceLightNavigationBars() {
             return (this.mInsetsController.getSystemBarsAppearance() & 16) != 0;
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl30, androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public void setAppearanceLightStatusBars(boolean z) {
             this.mInsetsController.setSystemBarsAppearance(z ? 8 : 0, 8);
         }
 
-        @Override // androidx.core.view.WindowInsetsControllerCompat.Impl30, androidx.core.view.WindowInsetsControllerCompat.Impl
+        @Override
         public void setAppearanceLightNavigationBars(boolean z) {
             this.mInsetsController.setSystemBarsAppearance(z ? 16 : 0, 16);
         }

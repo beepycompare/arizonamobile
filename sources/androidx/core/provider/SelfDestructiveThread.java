@@ -10,7 +10,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 @Deprecated
-/* loaded from: classes2.dex */
 public class SelfDestructiveThread {
     private static final int MSG_DESTRUCTION = 0;
     private static final int MSG_INVOKE_RUNNABLE = 1;
@@ -20,8 +19,8 @@ public class SelfDestructiveThread {
     private HandlerThread mThread;
     private final String mThreadName;
     private final Object mLock = new Object();
-    private Handler.Callback mCallback = new Handler.Callback() { // from class: androidx.core.provider.SelfDestructiveThread.1
-        @Override // android.os.Handler.Callback
+    private Handler.Callback mCallback = new Handler.Callback() {
+        @Override
         public boolean handleMessage(Message message) {
             int i = message.what;
             if (i == 0) {
@@ -37,7 +36,6 @@ public class SelfDestructiveThread {
     };
     private int mGeneration = 0;
 
-    /* loaded from: classes2.dex */
     public interface ReplyCallback<T> {
         void onReply(T t);
     }
@@ -81,8 +79,8 @@ public class SelfDestructiveThread {
 
     public <T> void postAndReply(final Callable<T> callable, final ReplyCallback<T> replyCallback) {
         final Handler create = CalleeHandler.create();
-        post(new Runnable() { // from class: androidx.core.provider.SelfDestructiveThread.2
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public void run() {
                 final Object obj;
                 try {
@@ -90,8 +88,8 @@ public class SelfDestructiveThread {
                 } catch (Exception unused) {
                     obj = null;
                 }
-                create.post(new Runnable() { // from class: androidx.core.provider.SelfDestructiveThread.2.1
-                    @Override // java.lang.Runnable
+                create.post(new Runnable() {
+                    @Override
                     public void run() {
                         replyCallback.onReply(obj);
                     }
@@ -105,8 +103,8 @@ public class SelfDestructiveThread {
         final Condition newCondition = reentrantLock.newCondition();
         final AtomicReference atomicReference = new AtomicReference();
         final AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        post(new Runnable() { // from class: androidx.core.provider.SelfDestructiveThread.3
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public void run() {
                 try {
                     atomicReference.set(callable.call());

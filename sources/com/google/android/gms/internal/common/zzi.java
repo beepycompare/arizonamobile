@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.common;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class zzi {
     private final Class zza;
     private final Object zzb;
@@ -10,8 +8,7 @@ public class zzi {
         this.zzb = obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzi(Class cls, Object obj, byte[] bArr) {
+    zzi(Class cls, Object obj, byte[] bArr) {
         this(cls, obj);
     }
 

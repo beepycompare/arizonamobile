@@ -5,25 +5,17 @@ import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.paging.LoadState;
 import androidx.paging.PageEvent;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Separators.kt */
 @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0002\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u0002H\u00012\u00020\u0002B]\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012L\u0010\u0006\u001aH\b\u0001\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\u000b\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\f\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0007¢\u0006\u0004\b\r\u0010\u000eJ\"\u0010;\u001a\b\u0012\u0004\u0012\u00028\u00000<2\f\u0010=\u001a\b\u0012\u0004\u0012\u00028\u00010<H\u0086@¢\u0006\u0002\u0010>J\u0016\u0010?\u001a\b\u0012\u0004\u0012\u00028\u00000@*\b\u0012\u0004\u0012\u00028\u00010@J\"\u0010A\u001a\u00020\u001a\"\b\b\u0002\u0010\u0003*\u00020\u0002*\b\u0012\u0004\u0012\u0002H\u00030@2\u0006\u0010\u0004\u001a\u00020\u0005J\"\u0010B\u001a\u00020\u001a\"\b\b\u0002\u0010\u0003*\u00020\u0002*\b\u0012\u0004\u0012\u0002H\u00030@2\u0006\u0010\u0004\u001a\u00020\u0005J\"\u0010C\u001a\b\u0012\u0004\u0012\u00028\u00000@2\f\u0010=\u001a\b\u0012\u0004\u0012\u00028\u00010@H\u0086@¢\u0006\u0002\u0010DJ\u001a\u0010E\u001a\b\u0012\u0004\u0012\u00028\u00000F2\f\u0010=\u001a\b\u0012\u0004\u0012\u00028\u00010FJ\"\u0010G\u001a\b\u0012\u0004\u0012\u00028\u00000<2\f\u0010=\u001a\b\u0012\u0004\u0012\u00028\u00010HH\u0086@¢\u0006\u0002\u0010IJ\"\u0010J\u001a\b\u0012\u0004\u0012\u00028\u00000<2\f\u0010=\u001a\b\u0012\u0004\u0012\u00028\u00010KH\u0086@¢\u0006\u0002\u0010LJ&\u0010M\u001a\b\u0012\u0004\u0012\u0002H\u00030\u0016\"\b\b\u0002\u0010\u0003*\u00020\u00022\f\u0010N\u001a\b\u0012\u0004\u0012\u0002H\u00030\u0016H\u0002R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010RY\u0010\u0006\u001aH\b\u0001\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\u000b\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\f\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0007¢\u0006\n\n\u0002\u0010\u0013\u001a\u0004\b\u0011\u0010\u0012R\u001d\u0010\u0014\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00160\u0015¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001a\u0010\u0019\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR\u001a\u0010\u001f\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010\u001c\"\u0004\b!\u0010\u001eR\u0011\u0010\"\u001a\u00020#¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u001c\u0010&\u001a\u0004\u0018\u00010'X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010)\"\u0004\b*\u0010+R\u001a\u0010,\u001a\u00020-X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010/\"\u0004\b0\u00101R\u001a\u00102\u001a\u00020-X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b3\u0010/\"\u0004\b4\u00101R\u001a\u00105\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u0010\u001c\"\u0004\b7\u0010\u001eR\u001a\u00108\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b9\u0010\u001c\"\u0004\b:\u0010\u001e¨\u0006O"}, d2 = {"Landroidx/paging/SeparatorState;", "R", "", ExifInterface.GPS_DIRECTION_TRUE, "terminalSeparatorType", "Landroidx/paging/TerminalSeparatorType;", "generator", "Lkotlin/Function3;", "Lkotlin/ParameterName;", "name", TtmlNode.ANNOTATION_POSITION_BEFORE, TtmlNode.ANNOTATION_POSITION_AFTER, "Lkotlin/coroutines/Continuation;", "<init>", "(Landroidx/paging/TerminalSeparatorType;Lkotlin/jvm/functions/Function3;)V", "getTerminalSeparatorType", "()Landroidx/paging/TerminalSeparatorType;", "getGenerator", "()Lkotlin/jvm/functions/Function3;", "Lkotlin/jvm/functions/Function3;", "pageStash", "", "Landroidx/paging/TransformablePage;", "getPageStash", "()Ljava/util/List;", "endTerminalSeparatorDeferred", "", "getEndTerminalSeparatorDeferred", "()Z", "setEndTerminalSeparatorDeferred", "(Z)V", "startTerminalSeparatorDeferred", "getStartTerminalSeparatorDeferred", "setStartTerminalSeparatorDeferred", "sourceStates", "Landroidx/paging/MutableLoadStateCollection;", "getSourceStates", "()Landroidx/paging/MutableLoadStateCollection;", "mediatorStates", "Landroidx/paging/LoadStates;", "getMediatorStates", "()Landroidx/paging/LoadStates;", "setMediatorStates", "(Landroidx/paging/LoadStates;)V", "placeholdersBefore", "", "getPlaceholdersBefore", "()I", "setPlaceholdersBefore", "(I)V", "placeholdersAfter", "getPlaceholdersAfter", "setPlaceholdersAfter", "footerAdded", "getFooterAdded", "setFooterAdded", "headerAdded", "getHeaderAdded", "setHeaderAdded", "onEvent", "Landroidx/paging/PageEvent;", "event", "(Landroidx/paging/PageEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "asRType", "Landroidx/paging/PageEvent$Insert;", "terminatesStart", "terminatesEnd", "onInsert", "(Landroidx/paging/PageEvent$Insert;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onDrop", "Landroidx/paging/PageEvent$Drop;", "onLoadStateUpdate", "Landroidx/paging/PageEvent$LoadStateUpdate;", "(Landroidx/paging/PageEvent$LoadStateUpdate;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onStaticList", "Landroidx/paging/PageEvent$StaticList;", "(Landroidx/paging/PageEvent$StaticList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "transformablePageToStash", "originalPage", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
-public final class SeparatorState<R, T extends R> {
+final class SeparatorState<R, T extends R> {
     private boolean endTerminalSeparatorDeferred;
     private boolean footerAdded;
     private final Function3<T, T, Continuation<? super R>, Object> generator;
@@ -36,11 +28,9 @@ public final class SeparatorState<R, T extends R> {
     private boolean startTerminalSeparatorDeferred;
     private final TerminalSeparatorType terminalSeparatorType;
 
-    /* compiled from: Separators.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[TerminalSeparatorType.values().length];
@@ -56,13 +46,11 @@ public final class SeparatorState<R, T extends R> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final PageEvent.Insert<R> asRType(PageEvent.Insert<T> insert) {
         Intrinsics.checkNotNullParameter(insert, "<this>");
         return insert;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public SeparatorState(TerminalSeparatorType terminalSeparatorType, Function3<? super T, ? super T, ? super Continuation<? super R>, ? extends Object> generator) {
         Intrinsics.checkNotNullParameter(terminalSeparatorType, "terminalSeparatorType");
         Intrinsics.checkNotNullParameter(generator, "generator");
@@ -144,80 +132,128 @@ public final class SeparatorState<R, T extends R> {
         this.headerAdded = z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x004f, code lost:
-        if (r8 == r1) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x006f, code lost:
-        if (r8 == r1) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0081, code lost:
-        if (r8 == r1) goto L37;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0040  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object onEvent(PageEvent<T> pageEvent, Continuation<? super PageEvent<R>> continuation) {
-        SeparatorState$onEvent$1 separatorState$onEvent$1;
-        int i;
-        PageEvent.Drop<R> onDrop;
-        if (continuation instanceof SeparatorState$onEvent$1) {
-            separatorState$onEvent$1 = (SeparatorState$onEvent$1) continuation;
-            if ((separatorState$onEvent$1.label & Integer.MIN_VALUE) != 0) {
-                separatorState$onEvent$1.label -= Integer.MIN_VALUE;
-                Object obj = separatorState$onEvent$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = separatorState$onEvent$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (pageEvent instanceof PageEvent.Insert) {
-                        separatorState$onEvent$1.label = 1;
-                        obj = onInsert((PageEvent.Insert) pageEvent, separatorState$onEvent$1);
-                    } else if (pageEvent instanceof PageEvent.Drop) {
-                        onDrop = onDrop((PageEvent.Drop) pageEvent);
-                    } else if (pageEvent instanceof PageEvent.LoadStateUpdate) {
-                        separatorState$onEvent$1.label = 2;
-                        obj = onLoadStateUpdate((PageEvent.LoadStateUpdate) pageEvent, separatorState$onEvent$1);
-                    } else if (!(pageEvent instanceof PageEvent.StaticList)) {
-                        throw new NoWhenBranchMatchedException();
-                    } else {
-                        separatorState$onEvent$1.label = 3;
-                        obj = onStaticList((PageEvent.StaticList) pageEvent, separatorState$onEvent$1);
-                    }
-                    return coroutine_suspended;
-                } else if (i == 1) {
-                    ResultKt.throwOnFailure(obj);
-                    onDrop = (PageEvent) obj;
-                } else if (i == 2) {
-                    ResultKt.throwOnFailure(obj);
-                    onDrop = (PageEvent) obj;
-                } else if (i != 3) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                    onDrop = (PageEvent) obj;
-                }
-                if (this.endTerminalSeparatorDeferred || this.pageStash.isEmpty()) {
-                    if (this.startTerminalSeparatorDeferred || this.pageStash.isEmpty()) {
-                        return onDrop;
-                    }
-                    throw new IllegalStateException("deferred startTerm, page stash should be empty".toString());
-                }
-                throw new IllegalStateException("deferred endTerm, page stash should be empty".toString());
-            }
-        }
-        separatorState$onEvent$1 = new SeparatorState$onEvent$1(this, continuation);
-        Object obj2 = separatorState$onEvent$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = separatorState$onEvent$1.label;
-        if (i != 0) {
-        }
-        if (this.endTerminalSeparatorDeferred) {
-        }
-        if (this.startTerminalSeparatorDeferred) {
-        }
-        return onDrop;
+    public final java.lang.Object onEvent(androidx.paging.PageEvent<T> r7, kotlin.coroutines.Continuation<? super androidx.paging.PageEvent<R>> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof androidx.paging.SeparatorState$onEvent$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            androidx.paging.SeparatorState$onEvent$1 r0 = (androidx.paging.SeparatorState$onEvent$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            androidx.paging.SeparatorState$onEvent$1 r0 = new androidx.paging.SeparatorState$onEvent$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 3
+            r4 = 2
+            r5 = 1
+            if (r2 == 0) goto L40
+            if (r2 == r5) goto L3c
+            if (r2 == r4) goto L38
+            if (r2 != r3) goto L30
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L84
+        L30:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L38:
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L72
+        L3c:
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L52
+        L40:
+            kotlin.ResultKt.throwOnFailure(r8)
+            boolean r8 = r7 instanceof androidx.paging.PageEvent.Insert
+            if (r8 == 0) goto L55
+            androidx.paging.PageEvent$Insert r7 = (androidx.paging.PageEvent.Insert) r7
+            r0.label = r5
+            java.lang.Object r8 = r6.onInsert(r7, r0)
+            if (r8 != r1) goto L52
+            goto L83
+        L52:
+            androidx.paging.PageEvent r8 = (androidx.paging.PageEvent) r8
+            goto L86
+        L55:
+            boolean r8 = r7 instanceof androidx.paging.PageEvent.Drop
+            if (r8 == 0) goto L63
+            androidx.paging.PageEvent$Drop r7 = (androidx.paging.PageEvent.Drop) r7
+            androidx.paging.PageEvent$Drop r7 = r6.onDrop(r7)
+            r8 = r7
+            androidx.paging.PageEvent r8 = (androidx.paging.PageEvent) r8
+            goto L86
+        L63:
+            boolean r8 = r7 instanceof androidx.paging.PageEvent.LoadStateUpdate
+            if (r8 == 0) goto L75
+            androidx.paging.PageEvent$LoadStateUpdate r7 = (androidx.paging.PageEvent.LoadStateUpdate) r7
+            r0.label = r4
+            java.lang.Object r8 = r6.onLoadStateUpdate(r7, r0)
+            if (r8 != r1) goto L72
+            goto L83
+        L72:
+            androidx.paging.PageEvent r8 = (androidx.paging.PageEvent) r8
+            goto L86
+        L75:
+            boolean r8 = r7 instanceof androidx.paging.PageEvent.StaticList
+            if (r8 == 0) goto Lb9
+            androidx.paging.PageEvent$StaticList r7 = (androidx.paging.PageEvent.StaticList) r7
+            r0.label = r3
+            java.lang.Object r8 = r6.onStaticList(r7, r0)
+            if (r8 != r1) goto L84
+        L83:
+            return r1
+        L84:
+            androidx.paging.PageEvent r8 = (androidx.paging.PageEvent) r8
+        L86:
+            boolean r7 = r6.endTerminalSeparatorDeferred
+            if (r7 == 0) goto L9f
+            java.util.List<androidx.paging.TransformablePage<T extends R>> r7 = r6.pageStash
+            boolean r7 = r7.isEmpty()
+            if (r7 == 0) goto L93
+            goto L9f
+        L93:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "deferred endTerm, page stash should be empty"
+            java.lang.String r7 = r7.toString()
+            r6.<init>(r7)
+            throw r6
+        L9f:
+            boolean r7 = r6.startTerminalSeparatorDeferred
+            if (r7 == 0) goto Lb8
+            java.util.List<androidx.paging.TransformablePage<T extends R>> r6 = r6.pageStash
+            boolean r6 = r6.isEmpty()
+            if (r6 == 0) goto Lac
+            goto Lb8
+        Lac:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "deferred startTerm, page stash should be empty"
+            java.lang.String r7 = r7.toString()
+            r6.<init>(r7)
+            throw r6
+        Lb8:
+            return r8
+        Lb9:
+            kotlin.NoWhenBranchMatchedException r6 = new kotlin.NoWhenBranchMatchedException
+            r6.<init>()
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SeparatorState.onEvent(androidx.paging.PageEvent, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public final <T> boolean terminatesStart(PageEvent.Insert<T> insert, TerminalSeparatorType terminalSeparatorType) {
@@ -262,1137 +298,18 @@ public final class SeparatorState<R, T extends R> {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:202:0x0692, code lost:
-        if (r2 == r4) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x029d, code lost:
-        if (r2 == r4) goto L30;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x030f  */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x036f  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x03d2  */
-    /* JADX WARN: Removed duplicated region for block: B:128:0x03de  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x03f2  */
-    /* JADX WARN: Removed duplicated region for block: B:134:0x0401  */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x0449  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:149:0x04b5  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:150:0x04c0  */
-    /* JADX WARN: Removed duplicated region for block: B:156:0x0504  */
-    /* JADX WARN: Removed duplicated region for block: B:159:0x052b  */
-    /* JADX WARN: Removed duplicated region for block: B:162:0x053b  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:170:0x0596  */
-    /* JADX WARN: Removed duplicated region for block: B:171:0x059b  */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x05a9  */
-    /* JADX WARN: Removed duplicated region for block: B:178:0x05c3  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00c3  */
-    /* JADX WARN: Removed duplicated region for block: B:187:0x05fe  */
-    /* JADX WARN: Removed duplicated region for block: B:191:0x0628  */
-    /* JADX WARN: Removed duplicated region for block: B:194:0x0638  */
-    /* JADX WARN: Removed duplicated region for block: B:195:0x063a  */
-    /* JADX WARN: Removed duplicated region for block: B:197:0x0643  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x011a  */
-    /* JADX WARN: Removed duplicated region for block: B:213:0x06d2  */
-    /* JADX WARN: Removed duplicated region for block: B:217:0x070d  */
-    /* JADX WARN: Removed duplicated region for block: B:220:0x0713  */
-    /* JADX WARN: Removed duplicated region for block: B:221:0x0717  */
-    /* JADX WARN: Removed duplicated region for block: B:222:0x071f  */
-    /* JADX WARN: Removed duplicated region for block: B:226:0x072b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x014d  */
-    /* JADX WARN: Removed duplicated region for block: B:230:0x0734  */
-    /* JADX WARN: Removed duplicated region for block: B:231:0x073d  */
-    /* JADX WARN: Removed duplicated region for block: B:235:0x076c  */
-    /* JADX WARN: Removed duplicated region for block: B:238:0x077a  */
-    /* JADX WARN: Removed duplicated region for block: B:239:0x0785  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0180  */
-    /* JADX WARN: Removed duplicated region for block: B:243:0x07a2  */
-    /* JADX WARN: Removed duplicated region for block: B:244:0x07a8  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x01ba  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x01c5  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0251  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x025f  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0267  */
-    /* JADX WARN: Type inference failed for: r1v75, types: [java.util.List] */
-    /* JADX WARN: Type inference failed for: r6v15, types: [java.util.List] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:137:0x0435 -> B:138:0x043b). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:191:0x0628 -> B:192:0x0629). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:217:0x070d -> B:218:0x070e). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object onInsert(PageEvent.Insert<T> insert, Continuation<? super PageEvent.Insert<R>> continuation) {
-        SeparatorState$onInsert$1 separatorState$onInsert$1;
-        boolean terminatesEnd;
-        int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        TransformablePage<T> transformablePage;
-        Integer num;
-        TransformablePage<T> transformablePage2;
-        Integer num2;
-        PageEvent.Insert<T> insert2;
-        TransformablePage<T> transformablePage3;
-        int i2;
-        TransformablePage<T> transformablePage4;
-        ArrayList arrayList3;
-        Object obj;
-        Integer num3;
-        TransformablePage<T> transformablePage5;
-        boolean z;
-        ArrayList arrayList4;
-        Integer num4;
-        boolean z2;
-        boolean z3;
-        int intValue;
-        Integer num5;
-        Integer num6;
-        boolean z4;
-        TransformablePage<T> transformablePage6;
-        int i3;
-        Integer num7;
-        int i4;
-        TransformablePage<T> transformablePage7;
-        ArrayList arrayList5;
-        ArrayList arrayList6;
-        PageEvent.Insert<T> insert3;
-        Object obj2;
-        TransformablePage transformablePage8;
-        Integer num8;
-        boolean z5;
-        ArrayList arrayList7;
-        TransformablePage<T> transformablePage9;
-        TransformablePage<T> transformablePage10;
-        ArrayList arrayList8;
-        Integer num9;
-        ArrayList arrayList9;
-        Iterator it;
-        TransformablePage next;
-        Integer num10;
-        TransformablePage<T> transformablePage11;
-        Iterator it2;
-        TransformablePage transformablePage12;
-        TransformablePage<T> transformablePage13;
-        ArrayList arrayList10;
-        TransformablePage<T> transformablePage14;
-        Integer num11;
-        Iterator it3;
-        TransformablePage<T> transformablePage15;
-        TransformablePage transformablePage16;
-        ArrayList arrayList11;
-        PageEvent.Insert<T> insert4;
-        ArrayList arrayList12;
-        PageEvent.Insert<T> insert5;
-        int hintOriginalPageOffset;
-        int i5;
-        int intValue2;
-        TransformablePage transformablePage17;
-        SeparatorState$onInsert$1 separatorState$onInsert$12;
-        PageEvent.Insert<T> insert6;
-        int intValue3;
-        int lastIndex;
-        boolean z6;
-        ArrayList arrayList13;
-        PageEvent.Insert<T> insert7;
-        int i6;
-        int i7;
-        ArrayList arrayList14;
-        TransformablePage<T> transformablePage18;
-        int i8;
-        TransformablePage<T> transformablePage19;
-        Object invoke;
-        Object obj3;
-        TransformablePage<T> transformablePage20;
-        ArrayList arrayList15;
-        ArrayList arrayList16;
-        ArrayList arrayList17;
-        LoadType loadType;
-        LoadType loadType2;
-        PageEvent.Insert<T> insert8 = insert;
-        if (continuation instanceof SeparatorState$onInsert$1) {
-            separatorState$onInsert$1 = (SeparatorState$onInsert$1) continuation;
-            if ((separatorState$onInsert$1.label & Integer.MIN_VALUE) != 0) {
-                separatorState$onInsert$1.label -= Integer.MIN_VALUE;
-                Object obj4 = separatorState$onInsert$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                switch (separatorState$onInsert$1.label) {
-                    case 0:
-                        ResultKt.throwOnFailure(obj4);
-                        boolean terminatesStart = terminatesStart(insert8, this.terminalSeparatorType);
-                        terminatesEnd = terminatesEnd(insert8, this.terminalSeparatorType);
-                        List<TransformablePage<T>> pages = insert8.getPages();
-                        if (!(pages instanceof Collection) || !pages.isEmpty()) {
-                            Iterator it4 = pages.iterator();
-                            while (it4.hasNext()) {
-                                if (!((TransformablePage) it4.next()).getData().isEmpty()) {
-                                    i = 0;
-                                    if (!this.headerAdded && insert8.getLoadType() == LoadType.PREPEND && i == 0) {
-                                        throw new IllegalArgumentException("Additional prepend event after prepend state is done".toString());
-                                    }
-                                    if (!this.footerAdded && insert8.getLoadType() == LoadType.APPEND && i == 0) {
-                                        throw new IllegalArgumentException("Additional append event after append state is done".toString());
-                                    }
-                                    this.sourceStates.set(insert8.getSourceLoadStates());
-                                    this.mediatorStates = insert8.getMediatorLoadStates();
-                                    if (insert8.getLoadType() != LoadType.APPEND) {
-                                        this.placeholdersBefore = insert8.getPlaceholdersBefore();
-                                    }
-                                    if (insert8.getLoadType() != LoadType.PREPEND) {
-                                        this.placeholdersAfter = insert8.getPlaceholdersAfter();
-                                    }
-                                    if (i != 0) {
-                                        if (!terminatesStart && !terminatesEnd) {
-                                            return asRType(insert);
-                                        }
-                                        if (this.headerAdded && this.footerAdded) {
-                                            return asRType(insert);
-                                        }
-                                        if (this.pageStash.isEmpty()) {
-                                            if (terminatesStart && terminatesEnd && !this.headerAdded && !this.footerAdded) {
-                                                Function3<T, T, Continuation<? super R>, Object> function3 = this.generator;
-                                                separatorState$onInsert$1.L$0 = insert8;
-                                                z3 = true;
-                                                separatorState$onInsert$1.label = 1;
-                                                obj4 = function3.invoke(null, null, separatorState$onInsert$1);
-                                                break;
-                                            } else {
-                                                if (!terminatesEnd || this.footerAdded) {
-                                                    z2 = true;
-                                                } else {
-                                                    z2 = true;
-                                                    this.endTerminalSeparatorDeferred = true;
-                                                }
-                                                if (terminatesStart && !this.headerAdded) {
-                                                    this.startTerminalSeparatorDeferred = z2;
-                                                }
-                                                return asRType(insert);
-                                            }
-                                        }
-                                    }
-                                    arrayList = new ArrayList(insert8.getPages().size());
-                                    arrayList2 = new ArrayList(insert8.getPages().size());
-                                    if (i != 0) {
-                                        int i9 = 0;
-                                        while (i9 < CollectionsKt.getLastIndex(insert8.getPages()) && insert8.getPages().get(i9).getData().isEmpty()) {
-                                            i9++;
-                                        }
-                                        num = Boxing.boxInt(i9);
-                                        transformablePage = insert8.getPages().get(i9);
-                                        int lastIndex2 = CollectionsKt.getLastIndex(insert8.getPages());
-                                        while (lastIndex2 > 0 && insert8.getPages().get(lastIndex2).getData().isEmpty()) {
-                                            lastIndex2--;
-                                        }
-                                        num2 = Boxing.boxInt(lastIndex2);
-                                        transformablePage2 = insert8.getPages().get(lastIndex2);
-                                    } else {
-                                        transformablePage = null;
-                                        num = null;
-                                        transformablePage2 = null;
-                                        num2 = null;
-                                    }
-                                    if (!terminatesStart && !this.headerAdded) {
-                                        this.headerAdded = true;
-                                        if (i != 0) {
-                                            transformablePage3 = (TransformablePage) CollectionsKt.first((List<? extends Object>) this.pageStash);
-                                        } else {
-                                            Intrinsics.checkNotNull(transformablePage);
-                                            transformablePage3 = transformablePage;
-                                        }
-                                        ArrayList arrayList18 = arrayList;
-                                        Object first = CollectionsKt.first((List<? extends Object>) transformablePage3.getData());
-                                        separatorState$onInsert$1.L$0 = insert8;
-                                        separatorState$onInsert$1.L$1 = arrayList;
-                                        separatorState$onInsert$1.L$2 = arrayList2;
-                                        separatorState$onInsert$1.L$3 = transformablePage;
-                                        separatorState$onInsert$1.L$4 = num;
-                                        separatorState$onInsert$1.L$5 = transformablePage2;
-                                        separatorState$onInsert$1.L$6 = num2;
-                                        separatorState$onInsert$1.L$7 = transformablePage3;
-                                        separatorState$onInsert$1.L$8 = arrayList18;
-                                        separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                        separatorState$onInsert$1.I$0 = i;
-                                        separatorState$onInsert$1.label = 2;
-                                        Object invoke2 = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(null, first, separatorState$onInsert$1);
-                                        if (invoke2 != coroutine_suspended) {
-                                            i2 = i;
-                                            transformablePage4 = transformablePage;
-                                            arrayList3 = arrayList;
-                                            obj = invoke2;
-                                            insert2 = insert;
-                                            num3 = num;
-                                            transformablePage5 = transformablePage3;
-                                            z = terminatesEnd;
-                                            arrayList4 = arrayList18;
-                                            num4 = num2;
-                                            ArrayList arrayList19 = arrayList2;
-                                            TransformablePage<T> transformablePage21 = transformablePage2;
-                                            int hintOriginalPageOffset2 = transformablePage5.getHintOriginalPageOffset();
-                                            List<Integer> hintOriginalIndices = transformablePage5.getHintOriginalIndices();
-                                            SeparatorsKt.addSeparatorPage(arrayList4, obj, null, transformablePage5, hintOriginalPageOffset2, hintOriginalIndices == null ? ((Number) CollectionsKt.first((List<? extends Object>) hintOriginalIndices)).intValue() : 0);
-                                            i = i2;
-                                            terminatesEnd = z;
-                                            num2 = num4;
-                                            transformablePage2 = transformablePage21;
-                                            num = num3;
-                                            transformablePage = transformablePage4;
-                                            arrayList2 = arrayList19;
-                                            arrayList = arrayList3;
-                                            if (i == 0) {
-                                            }
-                                            separatorState$onInsert$12 = separatorState$onInsert$1;
-                                            insert6 = insert2;
-                                            if (terminatesEnd) {
-                                            }
-                                            this.endTerminalSeparatorDeferred = false;
-                                            this.startTerminalSeparatorDeferred = false;
-                                            loadType = insert6.getLoadType();
-                                            loadType2 = LoadType.APPEND;
-                                            List<TransformablePage<T>> list = this.pageStash;
-                                            if (loadType == loadType2) {
-                                            }
-                                            LoadType loadType3 = insert6.getLoadType();
-                                            insert6.getPages();
-                                            return new PageEvent.Insert(loadType3, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                                        }
-                                        return coroutine_suspended;
-                                    }
-                                    insert2 = insert;
-                                    if (i == 0) {
-                                        Intrinsics.checkNotNull(num);
-                                        intValue = num.intValue();
-                                        Integer num12 = num2;
-                                        num5 = num;
-                                        num6 = num12;
-                                        z4 = terminatesEnd;
-                                        transformablePage6 = transformablePage;
-                                        i3 = 0;
-                                        if (i3 < intValue) {
-                                            Function3<T, T, Continuation<? super R>, Object> function32 = this.generator;
-                                            separatorState$onInsert$1.L$0 = insert2;
-                                            separatorState$onInsert$1.L$1 = arrayList;
-                                            separatorState$onInsert$1.L$2 = arrayList2;
-                                            separatorState$onInsert$1.L$3 = transformablePage6;
-                                            separatorState$onInsert$1.L$4 = num5;
-                                            separatorState$onInsert$1.L$5 = transformablePage2;
-                                            separatorState$onInsert$1.L$6 = num6;
-                                            separatorState$onInsert$1.L$7 = arrayList;
-                                            num8 = num6;
-                                            separatorState$onInsert$1.L$8 = null;
-                                            separatorState$onInsert$1.Z$0 = z4;
-                                            separatorState$onInsert$1.I$0 = i;
-                                            separatorState$onInsert$1.I$1 = i3;
-                                            separatorState$onInsert$1.I$2 = intValue;
-                                            separatorState$onInsert$1.label = 3;
-                                            Object insertInternalSeparators = SeparatorsKt.insertInternalSeparators(insert2.getPages().get(i3), function32, separatorState$onInsert$1);
-                                            if (insertInternalSeparators != coroutine_suspended) {
-                                                z5 = z4;
-                                                obj4 = insertInternalSeparators;
-                                                arrayList7 = arrayList;
-                                                transformablePage9 = transformablePage6;
-                                                transformablePage10 = transformablePage2;
-                                                arrayList8 = arrayList7;
-                                                arrayList8.add(obj4);
-                                                i3++;
-                                                z4 = z5;
-                                                transformablePage2 = transformablePage10;
-                                                transformablePage6 = transformablePage9;
-                                                arrayList = arrayList7;
-                                                num6 = num8;
-                                                if (i3 < intValue) {
-                                                    Integer num13 = num6;
-                                                    if (insert2.getLoadType() == LoadType.APPEND && !this.pageStash.isEmpty()) {
-                                                        TransformablePage transformablePage22 = (TransformablePage) CollectionsKt.last((List<? extends Object>) this.pageStash);
-                                                        Object last = CollectionsKt.last((List<? extends Object>) transformablePage22.getData());
-                                                        Intrinsics.checkNotNull(transformablePage6);
-                                                        Object first2 = CollectionsKt.first((List<? extends Object>) transformablePage6.getData());
-                                                        separatorState$onInsert$1.L$0 = insert2;
-                                                        separatorState$onInsert$1.L$1 = arrayList;
-                                                        separatorState$onInsert$1.L$2 = arrayList2;
-                                                        separatorState$onInsert$1.L$3 = transformablePage6;
-                                                        separatorState$onInsert$1.L$4 = num5;
-                                                        separatorState$onInsert$1.L$5 = transformablePage2;
-                                                        num7 = num13;
-                                                        separatorState$onInsert$1.L$6 = num7;
-                                                        separatorState$onInsert$1.L$7 = transformablePage22;
-                                                        separatorState$onInsert$1.L$8 = null;
-                                                        separatorState$onInsert$1.Z$0 = z4;
-                                                        separatorState$onInsert$1.I$0 = i;
-                                                        separatorState$onInsert$1.label = 4;
-                                                        Object invoke3 = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(last, first2, separatorState$onInsert$1);
-                                                        if (invoke3 != coroutine_suspended) {
-                                                            int i10 = i;
-                                                            obj2 = invoke3;
-                                                            i4 = i10;
-                                                            transformablePage8 = transformablePage22;
-                                                            TransformablePage<T> transformablePage23 = transformablePage6;
-                                                            PageEvent.Insert<T> insert9 = insert2;
-                                                            TransformablePage<T> transformablePage24 = transformablePage2;
-                                                            ArrayList arrayList20 = arrayList;
-                                                            ArrayList arrayList21 = arrayList2;
-                                                            Integer num14 = num5;
-                                                            ArrayList arrayList22 = arrayList20;
-                                                            int hintOriginalPageOffset3 = transformablePage23.getHintOriginalPageOffset();
-                                                            List<Integer> hintOriginalIndices2 = transformablePage23.getHintOriginalIndices();
-                                                            SeparatorsKt.addSeparatorPage(arrayList22, obj2, transformablePage8, transformablePage23, hintOriginalPageOffset3, hintOriginalIndices2 == null ? ((Number) CollectionsKt.first((List<? extends Object>) hintOriginalIndices2)).intValue() : 0);
-                                                            terminatesEnd = z4;
-                                                            transformablePage7 = transformablePage23;
-                                                            transformablePage2 = transformablePage24;
-                                                            num5 = num14;
-                                                            arrayList5 = arrayList21;
-                                                            arrayList6 = arrayList20;
-                                                            insert3 = insert9;
-                                                            num9 = num7;
-                                                            Intrinsics.checkNotNull(transformablePage7);
-                                                            arrayList5.add(transformablePageToStash(transformablePage7));
-                                                            Function3<T, T, Continuation<? super R>, Object> function33 = this.generator;
-                                                            separatorState$onInsert$1.L$0 = insert3;
-                                                            separatorState$onInsert$1.L$1 = arrayList6;
-                                                            separatorState$onInsert$1.L$2 = arrayList5;
-                                                            separatorState$onInsert$1.L$3 = num5;
-                                                            separatorState$onInsert$1.L$4 = transformablePage2;
-                                                            separatorState$onInsert$1.L$5 = num9;
-                                                            separatorState$onInsert$1.L$6 = arrayList6;
-                                                            separatorState$onInsert$1.L$7 = null;
-                                                            separatorState$onInsert$1.L$8 = null;
-                                                            separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                            separatorState$onInsert$1.I$0 = i4;
-                                                            separatorState$onInsert$1.label = 5;
-                                                            obj4 = SeparatorsKt.insertInternalSeparators(transformablePage7, function33, separatorState$onInsert$1);
-                                                            if (obj4 != coroutine_suspended) {
-                                                            }
-                                                        }
-                                                    } else {
-                                                        num7 = num13;
-                                                        terminatesEnd = z4;
-                                                        i4 = i;
-                                                        transformablePage7 = transformablePage6;
-                                                        arrayList5 = arrayList2;
-                                                        arrayList6 = arrayList;
-                                                        insert3 = insert2;
-                                                        num9 = num7;
-                                                        Intrinsics.checkNotNull(transformablePage7);
-                                                        arrayList5.add(transformablePageToStash(transformablePage7));
-                                                        Function3<T, T, Continuation<? super R>, Object> function332 = this.generator;
-                                                        separatorState$onInsert$1.L$0 = insert3;
-                                                        separatorState$onInsert$1.L$1 = arrayList6;
-                                                        separatorState$onInsert$1.L$2 = arrayList5;
-                                                        separatorState$onInsert$1.L$3 = num5;
-                                                        separatorState$onInsert$1.L$4 = transformablePage2;
-                                                        separatorState$onInsert$1.L$5 = num9;
-                                                        separatorState$onInsert$1.L$6 = arrayList6;
-                                                        separatorState$onInsert$1.L$7 = null;
-                                                        separatorState$onInsert$1.L$8 = null;
-                                                        separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                        separatorState$onInsert$1.I$0 = i4;
-                                                        separatorState$onInsert$1.label = 5;
-                                                        obj4 = SeparatorsKt.insertInternalSeparators(transformablePage7, function332, separatorState$onInsert$1);
-                                                        if (obj4 != coroutine_suspended) {
-                                                            arrayList9 = arrayList6;
-                                                            arrayList6.add(obj4);
-                                                            List<TransformablePage<T>> pages2 = insert3.getPages();
-                                                            int intValue4 = num5.intValue();
-                                                            Intrinsics.checkNotNull(num9);
-                                                            it = pages2.subList(intValue4, num9.intValue() + 1).iterator();
-                                                            if (it.hasNext()) {
-                                                                throw new UnsupportedOperationException("Empty collection can't be reduced.");
-                                                            }
-                                                            next = it.next();
-                                                            num10 = num9;
-                                                            insert2 = insert3;
-                                                            arrayList = arrayList9;
-                                                            arrayList2 = arrayList5;
-                                                            transformablePage11 = transformablePage2;
-                                                            it2 = it;
-                                                            if (it2.hasNext()) {
-                                                                transformablePage13 = (TransformablePage) it2.next();
-                                                                TransformablePage transformablePage25 = (TransformablePage) next;
-                                                                if (!transformablePage13.getData().isEmpty()) {
-                                                                    Object last2 = CollectionsKt.last((List<? extends Object>) transformablePage25.getData());
-                                                                    Object first3 = CollectionsKt.first((List<? extends Object>) transformablePage13.getData());
-                                                                    separatorState$onInsert$1.L$0 = insert2;
-                                                                    separatorState$onInsert$1.L$1 = arrayList;
-                                                                    separatorState$onInsert$1.L$2 = arrayList2;
-                                                                    separatorState$onInsert$1.L$3 = transformablePage11;
-                                                                    separatorState$onInsert$1.L$4 = num10;
-                                                                    separatorState$onInsert$1.L$5 = it2;
-                                                                    separatorState$onInsert$1.L$6 = transformablePage13;
-                                                                    separatorState$onInsert$1.L$7 = transformablePage25;
-                                                                    separatorState$onInsert$1.L$8 = null;
-                                                                    separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                                    separatorState$onInsert$1.I$0 = i4;
-                                                                    separatorState$onInsert$1.label = 6;
-                                                                    obj4 = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(last2, first3, separatorState$onInsert$1);
-                                                                    if (obj4 != coroutine_suspended) {
-                                                                        transformablePage12 = transformablePage25;
-                                                                        Object obj5 = obj4;
-                                                                        boolean z7 = terminatesEnd;
-                                                                        ArrayList arrayList23 = arrayList;
-                                                                        insert5 = insert2;
-                                                                        TransformablePage<T> transformablePage26 = transformablePage11;
-                                                                        ArrayList arrayList24 = arrayList2;
-                                                                        Iterator it5 = it2;
-                                                                        Integer num15 = num10;
-                                                                        ArrayList arrayList25 = arrayList23;
-                                                                        if (insert5.getLoadType() != LoadType.PREPEND) {
-                                                                            hintOriginalPageOffset = transformablePage12.getHintOriginalPageOffset();
-                                                                        } else {
-                                                                            hintOriginalPageOffset = transformablePage13.getHintOriginalPageOffset();
-                                                                        }
-                                                                        int i11 = i4;
-                                                                        if (insert5.getLoadType() == LoadType.PREPEND) {
-                                                                            List<Integer> hintOriginalIndices3 = transformablePage12.getHintOriginalIndices();
-                                                                            intValue2 = hintOriginalIndices3 != null ? ((Number) CollectionsKt.last((List<? extends Object>) hintOriginalIndices3)).intValue() : CollectionsKt.getLastIndex(transformablePage12.getData());
-                                                                        } else {
-                                                                            List<Integer> hintOriginalIndices4 = transformablePage13.getHintOriginalIndices();
-                                                                            if (hintOriginalIndices4 != null) {
-                                                                                intValue2 = ((Number) CollectionsKt.first((List<? extends Object>) hintOriginalIndices4)).intValue();
-                                                                            } else {
-                                                                                i5 = 0;
-                                                                                SeparatorsKt.addSeparatorPage(arrayList25, obj5, transformablePage12, transformablePage13, hintOriginalPageOffset, i5);
-                                                                                i4 = i11;
-                                                                                terminatesEnd = z7;
-                                                                                transformablePage16 = transformablePage12;
-                                                                                arrayList11 = arrayList23;
-                                                                                arrayList10 = arrayList24;
-                                                                                transformablePage14 = transformablePage26;
-                                                                                num11 = num15;
-                                                                                it3 = it5;
-                                                                                transformablePage15 = transformablePage13;
-                                                                                insert4 = insert5;
-                                                                                if (!transformablePage15.getData().isEmpty()) {
-                                                                                    arrayList10.add(transformablePageToStash(transformablePage15));
-                                                                                }
-                                                                                Function3<T, T, Continuation<? super R>, Object> function34 = this.generator;
-                                                                                separatorState$onInsert$1.L$0 = insert4;
-                                                                                separatorState$onInsert$1.L$1 = arrayList11;
-                                                                                separatorState$onInsert$1.L$2 = arrayList10;
-                                                                                separatorState$onInsert$1.L$3 = transformablePage14;
-                                                                                separatorState$onInsert$1.L$4 = num11;
-                                                                                separatorState$onInsert$1.L$5 = it3;
-                                                                                separatorState$onInsert$1.L$6 = transformablePage15;
-                                                                                separatorState$onInsert$1.L$7 = transformablePage16;
-                                                                                separatorState$onInsert$1.L$8 = arrayList11;
-                                                                                separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                                                separatorState$onInsert$1.I$0 = i4;
-                                                                                separatorState$onInsert$1.label = 7;
-                                                                                obj4 = SeparatorsKt.insertInternalSeparators(transformablePage15, function34, separatorState$onInsert$1);
-                                                                                if (obj4 != coroutine_suspended) {
-                                                                                    arrayList12 = arrayList11;
-                                                                                    arrayList11.add(obj4);
-                                                                                    next = transformablePage15.getData().isEmpty() ? transformablePage15 : transformablePage16;
-                                                                                    it2 = it3;
-                                                                                    num10 = num11;
-                                                                                    transformablePage11 = transformablePage14;
-                                                                                    arrayList2 = arrayList10;
-                                                                                    arrayList = arrayList12;
-                                                                                    insert2 = insert4;
-                                                                                    if (it2.hasNext()) {
-                                                                                        if (insert2.getLoadType() == LoadType.PREPEND && !this.pageStash.isEmpty()) {
-                                                                                            transformablePage17 = (TransformablePage) CollectionsKt.first((List<? extends Object>) this.pageStash);
-                                                                                            Intrinsics.checkNotNull(transformablePage11);
-                                                                                            Object last3 = CollectionsKt.last((List<? extends Object>) transformablePage11.getData());
-                                                                                            Object first4 = CollectionsKt.first((List<? extends Object>) transformablePage17.getData());
-                                                                                            separatorState$onInsert$1.L$0 = insert2;
-                                                                                            separatorState$onInsert$1.L$1 = arrayList;
-                                                                                            separatorState$onInsert$1.L$2 = arrayList2;
-                                                                                            separatorState$onInsert$1.L$3 = transformablePage11;
-                                                                                            separatorState$onInsert$1.L$4 = num10;
-                                                                                            separatorState$onInsert$1.L$5 = transformablePage17;
-                                                                                            separatorState$onInsert$1.L$6 = null;
-                                                                                            separatorState$onInsert$1.L$7 = null;
-                                                                                            separatorState$onInsert$1.L$8 = null;
-                                                                                            separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                                                            separatorState$onInsert$1.I$0 = i4;
-                                                                                            separatorState$onInsert$1.label = 8;
-                                                                                            obj4 = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(last3, first4, separatorState$onInsert$1);
-                                                                                            break;
-                                                                                        } else {
-                                                                                            transformablePage2 = transformablePage11;
-                                                                                            i = i4;
-                                                                                            intValue3 = num10.intValue() + 1;
-                                                                                            lastIndex = CollectionsKt.getLastIndex(insert2.getPages());
-                                                                                            if (intValue3 <= lastIndex) {
-                                                                                                z6 = terminatesEnd;
-                                                                                                arrayList13 = arrayList;
-                                                                                                insert7 = insert2;
-                                                                                                i6 = intValue3;
-                                                                                                i7 = lastIndex;
-                                                                                                arrayList14 = arrayList2;
-                                                                                                transformablePage18 = transformablePage2;
-                                                                                                i8 = i;
-                                                                                                Function3<T, T, Continuation<? super R>, Object> function35 = this.generator;
-                                                                                                separatorState$onInsert$1.L$0 = insert7;
-                                                                                                separatorState$onInsert$1.L$1 = arrayList13;
-                                                                                                separatorState$onInsert$1.L$2 = arrayList14;
-                                                                                                separatorState$onInsert$1.L$3 = transformablePage18;
-                                                                                                separatorState$onInsert$1.L$4 = arrayList13;
-                                                                                                separatorState$onInsert$1.L$5 = null;
-                                                                                                separatorState$onInsert$1.L$6 = null;
-                                                                                                separatorState$onInsert$1.L$7 = null;
-                                                                                                separatorState$onInsert$1.L$8 = null;
-                                                                                                separatorState$onInsert$1.Z$0 = z6;
-                                                                                                separatorState$onInsert$1.I$0 = i8;
-                                                                                                separatorState$onInsert$1.I$1 = i6;
-                                                                                                separatorState$onInsert$1.I$2 = i7;
-                                                                                                separatorState$onInsert$1.label = 9;
-                                                                                                obj4 = SeparatorsKt.insertInternalSeparators(insert7.getPages().get(i6), function35, separatorState$onInsert$1);
-                                                                                                if (obj4 != coroutine_suspended) {
-                                                                                                    arrayList17 = arrayList13;
-                                                                                                    arrayList13.add(obj4);
-                                                                                                    if (i6 == i7) {
-                                                                                                        i6++;
-                                                                                                        arrayList13 = arrayList17;
-                                                                                                        Function3<T, T, Continuation<? super R>, Object> function352 = this.generator;
-                                                                                                        separatorState$onInsert$1.L$0 = insert7;
-                                                                                                        separatorState$onInsert$1.L$1 = arrayList13;
-                                                                                                        separatorState$onInsert$1.L$2 = arrayList14;
-                                                                                                        separatorState$onInsert$1.L$3 = transformablePage18;
-                                                                                                        separatorState$onInsert$1.L$4 = arrayList13;
-                                                                                                        separatorState$onInsert$1.L$5 = null;
-                                                                                                        separatorState$onInsert$1.L$6 = null;
-                                                                                                        separatorState$onInsert$1.L$7 = null;
-                                                                                                        separatorState$onInsert$1.L$8 = null;
-                                                                                                        separatorState$onInsert$1.Z$0 = z6;
-                                                                                                        separatorState$onInsert$1.I$0 = i8;
-                                                                                                        separatorState$onInsert$1.I$1 = i6;
-                                                                                                        separatorState$onInsert$1.I$2 = i7;
-                                                                                                        separatorState$onInsert$1.label = 9;
-                                                                                                        obj4 = SeparatorsKt.insertInternalSeparators(insert7.getPages().get(i6), function352, separatorState$onInsert$1);
-                                                                                                        if (obj4 != coroutine_suspended) {
-                                                                                                        }
-                                                                                                    } else {
-                                                                                                        separatorState$onInsert$12 = separatorState$onInsert$1;
-                                                                                                        i = i8;
-                                                                                                        terminatesEnd = z6;
-                                                                                                        transformablePage2 = transformablePage18;
-                                                                                                        arrayList2 = arrayList14;
-                                                                                                        arrayList = arrayList17;
-                                                                                                        insert6 = insert7;
-                                                                                                        if (terminatesEnd && !this.footerAdded) {
-                                                                                                            this.footerAdded = true;
-                                                                                                            if (i == 0) {
-                                                                                                                transformablePage19 = (TransformablePage) CollectionsKt.last((List<? extends Object>) this.pageStash);
-                                                                                                            } else {
-                                                                                                                Intrinsics.checkNotNull(transformablePage2);
-                                                                                                                transformablePage19 = transformablePage2;
-                                                                                                            }
-                                                                                                            ArrayList arrayList26 = arrayList;
-                                                                                                            Object last4 = CollectionsKt.last((List<? extends Object>) transformablePage19.getData());
-                                                                                                            separatorState$onInsert$12.L$0 = insert6;
-                                                                                                            separatorState$onInsert$12.L$1 = arrayList;
-                                                                                                            separatorState$onInsert$12.L$2 = arrayList2;
-                                                                                                            separatorState$onInsert$12.L$3 = transformablePage19;
-                                                                                                            separatorState$onInsert$12.L$4 = arrayList26;
-                                                                                                            separatorState$onInsert$12.L$5 = null;
-                                                                                                            separatorState$onInsert$12.L$6 = null;
-                                                                                                            separatorState$onInsert$12.L$7 = null;
-                                                                                                            separatorState$onInsert$12.L$8 = null;
-                                                                                                            separatorState$onInsert$12.label = 10;
-                                                                                                            invoke = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(last4, null, separatorState$onInsert$12);
-                                                                                                            if (invoke != coroutine_suspended) {
-                                                                                                                obj3 = invoke;
-                                                                                                                transformablePage20 = transformablePage19;
-                                                                                                                arrayList15 = arrayList26;
-                                                                                                                arrayList16 = arrayList2;
-                                                                                                                int hintOriginalPageOffset4 = transformablePage20.getHintOriginalPageOffset();
-                                                                                                                List<Integer> hintOriginalIndices5 = transformablePage20.getHintOriginalIndices();
-                                                                                                                SeparatorsKt.addSeparatorPage(arrayList15, obj3, transformablePage20, null, hintOriginalPageOffset4, hintOriginalIndices5 == null ? ((Number) CollectionsKt.last((List<? extends Object>) hintOriginalIndices5)).intValue() : CollectionsKt.getLastIndex(transformablePage20.getData()));
-                                                                                                                arrayList2 = arrayList16;
-                                                                                                            }
-                                                                                                        }
-                                                                                                        this.endTerminalSeparatorDeferred = false;
-                                                                                                        this.startTerminalSeparatorDeferred = false;
-                                                                                                        loadType = insert6.getLoadType();
-                                                                                                        loadType2 = LoadType.APPEND;
-                                                                                                        List<TransformablePage<T>> list2 = this.pageStash;
-                                                                                                        if (loadType == loadType2) {
-                                                                                                            list2.addAll(arrayList2);
-                                                                                                        } else {
-                                                                                                            list2.addAll(0, arrayList2);
-                                                                                                        }
-                                                                                                        LoadType loadType32 = insert6.getLoadType();
-                                                                                                        insert6.getPages();
-                                                                                                        return new PageEvent.Insert(loadType32, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                        i5 = intValue2;
-                                                                        SeparatorsKt.addSeparatorPage(arrayList25, obj5, transformablePage12, transformablePage13, hintOriginalPageOffset, i5);
-                                                                        i4 = i11;
-                                                                        terminatesEnd = z7;
-                                                                        transformablePage16 = transformablePage12;
-                                                                        arrayList11 = arrayList23;
-                                                                        arrayList10 = arrayList24;
-                                                                        transformablePage14 = transformablePage26;
-                                                                        num11 = num15;
-                                                                        it3 = it5;
-                                                                        transformablePage15 = transformablePage13;
-                                                                        insert4 = insert5;
-                                                                        if (!transformablePage15.getData().isEmpty()) {
-                                                                        }
-                                                                        Function3<T, T, Continuation<? super R>, Object> function342 = this.generator;
-                                                                        separatorState$onInsert$1.L$0 = insert4;
-                                                                        separatorState$onInsert$1.L$1 = arrayList11;
-                                                                        separatorState$onInsert$1.L$2 = arrayList10;
-                                                                        separatorState$onInsert$1.L$3 = transformablePage14;
-                                                                        separatorState$onInsert$1.L$4 = num11;
-                                                                        separatorState$onInsert$1.L$5 = it3;
-                                                                        separatorState$onInsert$1.L$6 = transformablePage15;
-                                                                        separatorState$onInsert$1.L$7 = transformablePage16;
-                                                                        separatorState$onInsert$1.L$8 = arrayList11;
-                                                                        separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                                        separatorState$onInsert$1.I$0 = i4;
-                                                                        separatorState$onInsert$1.label = 7;
-                                                                        obj4 = SeparatorsKt.insertInternalSeparators(transformablePage15, function342, separatorState$onInsert$1);
-                                                                        if (obj4 != coroutine_suspended) {
-                                                                        }
-                                                                    }
-                                                                } else {
-                                                                    TransformablePage<T> transformablePage27 = transformablePage11;
-                                                                    transformablePage15 = transformablePage13;
-                                                                    insert4 = insert2;
-                                                                    transformablePage14 = transformablePage27;
-                                                                    arrayList10 = arrayList2;
-                                                                    it3 = it2;
-                                                                    arrayList11 = arrayList;
-                                                                    num11 = num10;
-                                                                    transformablePage16 = transformablePage25;
-                                                                    if (!transformablePage15.getData().isEmpty()) {
-                                                                    }
-                                                                    Function3<T, T, Continuation<? super R>, Object> function3422 = this.generator;
-                                                                    separatorState$onInsert$1.L$0 = insert4;
-                                                                    separatorState$onInsert$1.L$1 = arrayList11;
-                                                                    separatorState$onInsert$1.L$2 = arrayList10;
-                                                                    separatorState$onInsert$1.L$3 = transformablePage14;
-                                                                    separatorState$onInsert$1.L$4 = num11;
-                                                                    separatorState$onInsert$1.L$5 = it3;
-                                                                    separatorState$onInsert$1.L$6 = transformablePage15;
-                                                                    separatorState$onInsert$1.L$7 = transformablePage16;
-                                                                    separatorState$onInsert$1.L$8 = arrayList11;
-                                                                    separatorState$onInsert$1.Z$0 = terminatesEnd;
-                                                                    separatorState$onInsert$1.I$0 = i4;
-                                                                    separatorState$onInsert$1.label = 7;
-                                                                    obj4 = SeparatorsKt.insertInternalSeparators(transformablePage15, function3422, separatorState$onInsert$1);
-                                                                    if (obj4 != coroutine_suspended) {
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        return coroutine_suspended;
-                                    }
-                                    separatorState$onInsert$12 = separatorState$onInsert$1;
-                                    insert6 = insert2;
-                                    if (terminatesEnd) {
-                                        this.footerAdded = true;
-                                        if (i == 0) {
-                                        }
-                                        ArrayList arrayList262 = arrayList;
-                                        Object last42 = CollectionsKt.last((List<? extends Object>) transformablePage19.getData());
-                                        separatorState$onInsert$12.L$0 = insert6;
-                                        separatorState$onInsert$12.L$1 = arrayList;
-                                        separatorState$onInsert$12.L$2 = arrayList2;
-                                        separatorState$onInsert$12.L$3 = transformablePage19;
-                                        separatorState$onInsert$12.L$4 = arrayList262;
-                                        separatorState$onInsert$12.L$5 = null;
-                                        separatorState$onInsert$12.L$6 = null;
-                                        separatorState$onInsert$12.L$7 = null;
-                                        separatorState$onInsert$12.L$8 = null;
-                                        separatorState$onInsert$12.label = 10;
-                                        invoke = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(last42, null, separatorState$onInsert$12);
-                                        if (invoke != coroutine_suspended) {
-                                        }
-                                        return coroutine_suspended;
-                                    }
-                                    this.endTerminalSeparatorDeferred = false;
-                                    this.startTerminalSeparatorDeferred = false;
-                                    loadType = insert6.getLoadType();
-                                    loadType2 = LoadType.APPEND;
-                                    List<TransformablePage<T>> list22 = this.pageStash;
-                                    if (loadType == loadType2) {
-                                    }
-                                    LoadType loadType322 = insert6.getLoadType();
-                                    insert6.getPages();
-                                    return new PageEvent.Insert(loadType322, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                                }
-                            }
-                        }
-                        i = 1;
-                        if (!this.headerAdded) {
-                        }
-                        if (!this.footerAdded) {
-                        }
-                        this.sourceStates.set(insert8.getSourceLoadStates());
-                        this.mediatorStates = insert8.getMediatorLoadStates();
-                        if (insert8.getLoadType() != LoadType.APPEND) {
-                        }
-                        if (insert8.getLoadType() != LoadType.PREPEND) {
-                        }
-                        if (i != 0) {
-                        }
-                        arrayList = new ArrayList(insert8.getPages().size());
-                        arrayList2 = new ArrayList(insert8.getPages().size());
-                        if (i != 0) {
-                        }
-                        if (!terminatesStart) {
-                        }
-                        insert2 = insert;
-                        if (i == 0) {
-                        }
-                        separatorState$onInsert$12 = separatorState$onInsert$1;
-                        insert6 = insert2;
-                        if (terminatesEnd) {
-                        }
-                        this.endTerminalSeparatorDeferred = false;
-                        this.startTerminalSeparatorDeferred = false;
-                        loadType = insert6.getLoadType();
-                        loadType2 = LoadType.APPEND;
-                        List<TransformablePage<T>> list222 = this.pageStash;
-                        if (loadType == loadType2) {
-                        }
-                        LoadType loadType3222 = insert6.getLoadType();
-                        insert6.getPages();
-                        return new PageEvent.Insert(loadType3222, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                    case 1:
-                        insert8 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        z3 = true;
-                        this.endTerminalSeparatorDeferred = false;
-                        this.startTerminalSeparatorDeferred = false;
-                        this.headerAdded = z3;
-                        this.footerAdded = z3;
-                        if (obj4 == null) {
-                            return asRType(insert8);
-                        }
-                        LoadType loadType4 = insert8.getLoadType();
-                        insert8.getPages();
-                        return new PageEvent.Insert(loadType4, CollectionsKt.listOf(SeparatorsKt.separatorPage(obj4, new int[]{0}, 0, 0)), insert8.getPlaceholdersBefore(), insert8.getPlaceholdersAfter(), insert8.getSourceLoadStates(), insert8.getMediatorLoadStates(), null);
-                    case 2:
-                        i2 = separatorState$onInsert$1.I$0;
-                        boolean z8 = separatorState$onInsert$1.Z$0;
-                        ?? r6 = (List) separatorState$onInsert$1.L$8;
-                        transformablePage2 = (TransformablePage) separatorState$onInsert$1.L$5;
-                        arrayList2 = (ArrayList) separatorState$onInsert$1.L$2;
-                        insert2 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        obj = obj4;
-                        z = z8;
-                        arrayList4 = r6;
-                        transformablePage4 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList3 = (ArrayList) separatorState$onInsert$1.L$1;
-                        num4 = (Integer) separatorState$onInsert$1.L$6;
-                        num3 = (Integer) separatorState$onInsert$1.L$4;
-                        transformablePage5 = (TransformablePage) separatorState$onInsert$1.L$7;
-                        ArrayList arrayList192 = arrayList2;
-                        TransformablePage<T> transformablePage212 = transformablePage2;
-                        int hintOriginalPageOffset22 = transformablePage5.getHintOriginalPageOffset();
-                        List<Integer> hintOriginalIndices6 = transformablePage5.getHintOriginalIndices();
-                        SeparatorsKt.addSeparatorPage(arrayList4, obj, null, transformablePage5, hintOriginalPageOffset22, hintOriginalIndices6 == null ? ((Number) CollectionsKt.first((List<? extends Object>) hintOriginalIndices6)).intValue() : 0);
-                        i = i2;
-                        terminatesEnd = z;
-                        num2 = num4;
-                        transformablePage2 = transformablePage212;
-                        num = num3;
-                        transformablePage = transformablePage4;
-                        arrayList2 = arrayList192;
-                        arrayList = arrayList3;
-                        if (i == 0) {
-                        }
-                        separatorState$onInsert$12 = separatorState$onInsert$1;
-                        insert6 = insert2;
-                        if (terminatesEnd) {
-                        }
-                        this.endTerminalSeparatorDeferred = false;
-                        this.startTerminalSeparatorDeferred = false;
-                        loadType = insert6.getLoadType();
-                        loadType2 = LoadType.APPEND;
-                        List<TransformablePage<T>> list2222 = this.pageStash;
-                        if (loadType == loadType2) {
-                        }
-                        LoadType loadType32222 = insert6.getLoadType();
-                        insert6.getPages();
-                        return new PageEvent.Insert(loadType32222, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                    case 3:
-                        intValue = separatorState$onInsert$1.I$2;
-                        i3 = separatorState$onInsert$1.I$1;
-                        int i12 = separatorState$onInsert$1.I$0;
-                        z5 = separatorState$onInsert$1.Z$0;
-                        arrayList8 = (ArrayList) separatorState$onInsert$1.L$7;
-                        transformablePage10 = (TransformablePage) separatorState$onInsert$1.L$5;
-                        transformablePage9 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList7 = (ArrayList) separatorState$onInsert$1.L$1;
-                        ResultKt.throwOnFailure(obj4);
-                        num8 = (Integer) separatorState$onInsert$1.L$6;
-                        num5 = (Integer) separatorState$onInsert$1.L$4;
-                        arrayList2 = (ArrayList) separatorState$onInsert$1.L$2;
-                        insert2 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        i = i12;
-                        arrayList8.add(obj4);
-                        i3++;
-                        z4 = z5;
-                        transformablePage2 = transformablePage10;
-                        transformablePage6 = transformablePage9;
-                        arrayList = arrayList7;
-                        num6 = num8;
-                        if (i3 < intValue) {
-                        }
-                        return coroutine_suspended;
-                    case 4:
-                        i4 = separatorState$onInsert$1.I$0;
-                        boolean z9 = separatorState$onInsert$1.Z$0;
-                        transformablePage8 = (TransformablePage) separatorState$onInsert$1.L$7;
-                        transformablePage2 = (TransformablePage) separatorState$onInsert$1.L$5;
-                        num5 = (Integer) separatorState$onInsert$1.L$4;
-                        transformablePage6 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList2 = (ArrayList) separatorState$onInsert$1.L$2;
-                        arrayList = (ArrayList) separatorState$onInsert$1.L$1;
-                        insert2 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        obj2 = obj4;
-                        z4 = z9;
-                        num7 = (Integer) separatorState$onInsert$1.L$6;
-                        TransformablePage<T> transformablePage232 = transformablePage6;
-                        PageEvent.Insert<T> insert92 = insert2;
-                        TransformablePage<T> transformablePage242 = transformablePage2;
-                        ArrayList arrayList202 = arrayList;
-                        ArrayList arrayList212 = arrayList2;
-                        Integer num142 = num5;
-                        ArrayList arrayList222 = arrayList202;
-                        int hintOriginalPageOffset32 = transformablePage232.getHintOriginalPageOffset();
-                        List<Integer> hintOriginalIndices22 = transformablePage232.getHintOriginalIndices();
-                        SeparatorsKt.addSeparatorPage(arrayList222, obj2, transformablePage8, transformablePage232, hintOriginalPageOffset32, hintOriginalIndices22 == null ? ((Number) CollectionsKt.first((List<? extends Object>) hintOriginalIndices22)).intValue() : 0);
-                        terminatesEnd = z4;
-                        transformablePage7 = transformablePage232;
-                        transformablePage2 = transformablePage242;
-                        num5 = num142;
-                        arrayList5 = arrayList212;
-                        arrayList6 = arrayList202;
-                        insert3 = insert92;
-                        num9 = num7;
-                        Intrinsics.checkNotNull(transformablePage7);
-                        arrayList5.add(transformablePageToStash(transformablePage7));
-                        Function3<T, T, Continuation<? super R>, Object> function3322 = this.generator;
-                        separatorState$onInsert$1.L$0 = insert3;
-                        separatorState$onInsert$1.L$1 = arrayList6;
-                        separatorState$onInsert$1.L$2 = arrayList5;
-                        separatorState$onInsert$1.L$3 = num5;
-                        separatorState$onInsert$1.L$4 = transformablePage2;
-                        separatorState$onInsert$1.L$5 = num9;
-                        separatorState$onInsert$1.L$6 = arrayList6;
-                        separatorState$onInsert$1.L$7 = null;
-                        separatorState$onInsert$1.L$8 = null;
-                        separatorState$onInsert$1.Z$0 = terminatesEnd;
-                        separatorState$onInsert$1.I$0 = i4;
-                        separatorState$onInsert$1.label = 5;
-                        obj4 = SeparatorsKt.insertInternalSeparators(transformablePage7, function3322, separatorState$onInsert$1);
-                        if (obj4 != coroutine_suspended) {
-                        }
-                        return coroutine_suspended;
-                    case 5:
-                        i4 = separatorState$onInsert$1.I$0;
-                        terminatesEnd = separatorState$onInsert$1.Z$0;
-                        arrayList6 = (ArrayList) separatorState$onInsert$1.L$6;
-                        num9 = (Integer) separatorState$onInsert$1.L$5;
-                        transformablePage2 = (TransformablePage) separatorState$onInsert$1.L$4;
-                        num5 = (Integer) separatorState$onInsert$1.L$3;
-                        arrayList5 = (ArrayList) separatorState$onInsert$1.L$2;
-                        arrayList9 = (ArrayList) separatorState$onInsert$1.L$1;
-                        insert3 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        arrayList6.add(obj4);
-                        List<TransformablePage<T>> pages22 = insert3.getPages();
-                        int intValue42 = num5.intValue();
-                        Intrinsics.checkNotNull(num9);
-                        it = pages22.subList(intValue42, num9.intValue() + 1).iterator();
-                        if (it.hasNext()) {
-                        }
-                        break;
-                    case 6:
-                        i4 = separatorState$onInsert$1.I$0;
-                        terminatesEnd = separatorState$onInsert$1.Z$0;
-                        transformablePage12 = (TransformablePage) separatorState$onInsert$1.L$7;
-                        transformablePage13 = (TransformablePage) separatorState$onInsert$1.L$6;
-                        it2 = (Iterator) separatorState$onInsert$1.L$5;
-                        num10 = (Integer) separatorState$onInsert$1.L$4;
-                        transformablePage11 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList2 = (ArrayList) separatorState$onInsert$1.L$2;
-                        arrayList = (ArrayList) separatorState$onInsert$1.L$1;
-                        insert2 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        Object obj52 = obj4;
-                        boolean z72 = terminatesEnd;
-                        ArrayList arrayList232 = arrayList;
-                        insert5 = insert2;
-                        TransformablePage<T> transformablePage262 = transformablePage11;
-                        ArrayList arrayList242 = arrayList2;
-                        Iterator it52 = it2;
-                        Integer num152 = num10;
-                        ArrayList arrayList252 = arrayList232;
-                        if (insert5.getLoadType() != LoadType.PREPEND) {
-                        }
-                        int i112 = i4;
-                        if (insert5.getLoadType() == LoadType.PREPEND) {
-                        }
-                        i5 = intValue2;
-                        SeparatorsKt.addSeparatorPage(arrayList252, obj52, transformablePage12, transformablePage13, hintOriginalPageOffset, i5);
-                        i4 = i112;
-                        terminatesEnd = z72;
-                        transformablePage16 = transformablePage12;
-                        arrayList11 = arrayList232;
-                        arrayList10 = arrayList242;
-                        transformablePage14 = transformablePage262;
-                        num11 = num152;
-                        it3 = it52;
-                        transformablePage15 = transformablePage13;
-                        insert4 = insert5;
-                        if (!transformablePage15.getData().isEmpty()) {
-                        }
-                        Function3<T, T, Continuation<? super R>, Object> function34222 = this.generator;
-                        separatorState$onInsert$1.L$0 = insert4;
-                        separatorState$onInsert$1.L$1 = arrayList11;
-                        separatorState$onInsert$1.L$2 = arrayList10;
-                        separatorState$onInsert$1.L$3 = transformablePage14;
-                        separatorState$onInsert$1.L$4 = num11;
-                        separatorState$onInsert$1.L$5 = it3;
-                        separatorState$onInsert$1.L$6 = transformablePage15;
-                        separatorState$onInsert$1.L$7 = transformablePage16;
-                        separatorState$onInsert$1.L$8 = arrayList11;
-                        separatorState$onInsert$1.Z$0 = terminatesEnd;
-                        separatorState$onInsert$1.I$0 = i4;
-                        separatorState$onInsert$1.label = 7;
-                        obj4 = SeparatorsKt.insertInternalSeparators(transformablePage15, function34222, separatorState$onInsert$1);
-                        if (obj4 != coroutine_suspended) {
-                        }
-                        return coroutine_suspended;
-                    case 7:
-                        i4 = separatorState$onInsert$1.I$0;
-                        terminatesEnd = separatorState$onInsert$1.Z$0;
-                        arrayList11 = (ArrayList) separatorState$onInsert$1.L$8;
-                        transformablePage16 = (TransformablePage) separatorState$onInsert$1.L$7;
-                        transformablePage15 = (TransformablePage) separatorState$onInsert$1.L$6;
-                        it3 = (Iterator) separatorState$onInsert$1.L$5;
-                        num11 = (Integer) separatorState$onInsert$1.L$4;
-                        transformablePage14 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList10 = (ArrayList) separatorState$onInsert$1.L$2;
-                        arrayList12 = (ArrayList) separatorState$onInsert$1.L$1;
-                        insert4 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        arrayList11.add(obj4);
-                        if (transformablePage15.getData().isEmpty()) {
-                        }
-                        it2 = it3;
-                        num10 = num11;
-                        transformablePage11 = transformablePage14;
-                        arrayList2 = arrayList10;
-                        arrayList = arrayList12;
-                        insert2 = insert4;
-                        if (it2.hasNext()) {
-                        }
-                        return coroutine_suspended;
-                    case 8:
-                        i4 = separatorState$onInsert$1.I$0;
-                        terminatesEnd = separatorState$onInsert$1.Z$0;
-                        transformablePage17 = (TransformablePage) separatorState$onInsert$1.L$5;
-                        num10 = (Integer) separatorState$onInsert$1.L$4;
-                        transformablePage11 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList2 = (ArrayList) separatorState$onInsert$1.L$2;
-                        arrayList = (ArrayList) separatorState$onInsert$1.L$1;
-                        insert2 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        Object obj6 = obj4;
-                        boolean z10 = terminatesEnd;
-                        TransformablePage transformablePage28 = transformablePage17;
-                        TransformablePage<T> transformablePage29 = transformablePage11;
-                        Integer num16 = num10;
-                        ArrayList arrayList27 = arrayList;
-                        int hintOriginalPageOffset5 = transformablePage29.getHintOriginalPageOffset();
-                        List<Integer> hintOriginalIndices7 = transformablePage29.getHintOriginalIndices();
-                        SeparatorsKt.addSeparatorPage(arrayList27, obj6, transformablePage29, transformablePage28, hintOriginalPageOffset5, hintOriginalIndices7 != null ? ((Number) CollectionsKt.last((List<? extends Object>) hintOriginalIndices7)).intValue() : CollectionsKt.getLastIndex(transformablePage29.getData()));
-                        terminatesEnd = z10;
-                        transformablePage2 = transformablePage29;
-                        num10 = num16;
-                        i = i4;
-                        intValue3 = num10.intValue() + 1;
-                        lastIndex = CollectionsKt.getLastIndex(insert2.getPages());
-                        if (intValue3 <= lastIndex) {
-                        }
-                        separatorState$onInsert$12 = separatorState$onInsert$1;
-                        insert6 = insert2;
-                        if (terminatesEnd) {
-                        }
-                        this.endTerminalSeparatorDeferred = false;
-                        this.startTerminalSeparatorDeferred = false;
-                        loadType = insert6.getLoadType();
-                        loadType2 = LoadType.APPEND;
-                        List<TransformablePage<T>> list22222 = this.pageStash;
-                        if (loadType == loadType2) {
-                        }
-                        LoadType loadType322222 = insert6.getLoadType();
-                        insert6.getPages();
-                        return new PageEvent.Insert(loadType322222, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                    case 9:
-                        i7 = separatorState$onInsert$1.I$2;
-                        i6 = separatorState$onInsert$1.I$1;
-                        i8 = separatorState$onInsert$1.I$0;
-                        z6 = separatorState$onInsert$1.Z$0;
-                        arrayList13 = (ArrayList) separatorState$onInsert$1.L$4;
-                        transformablePage18 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList14 = (ArrayList) separatorState$onInsert$1.L$2;
-                        arrayList17 = (ArrayList) separatorState$onInsert$1.L$1;
-                        insert7 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        arrayList13.add(obj4);
-                        if (i6 == i7) {
-                        }
-                        break;
-                    case 10:
-                        arrayList16 = (ArrayList) separatorState$onInsert$1.L$2;
-                        insert6 = (PageEvent.Insert) separatorState$onInsert$1.L$0;
-                        ResultKt.throwOnFailure(obj4);
-                        obj3 = obj4;
-                        transformablePage20 = (TransformablePage) separatorState$onInsert$1.L$3;
-                        arrayList = (ArrayList) separatorState$onInsert$1.L$1;
-                        arrayList15 = (List) separatorState$onInsert$1.L$4;
-                        int hintOriginalPageOffset42 = transformablePage20.getHintOriginalPageOffset();
-                        List<Integer> hintOriginalIndices52 = transformablePage20.getHintOriginalIndices();
-                        SeparatorsKt.addSeparatorPage(arrayList15, obj3, transformablePage20, null, hintOriginalPageOffset42, hintOriginalIndices52 == null ? ((Number) CollectionsKt.last((List<? extends Object>) hintOriginalIndices52)).intValue() : CollectionsKt.getLastIndex(transformablePage20.getData()));
-                        arrayList2 = arrayList16;
-                        this.endTerminalSeparatorDeferred = false;
-                        this.startTerminalSeparatorDeferred = false;
-                        loadType = insert6.getLoadType();
-                        loadType2 = LoadType.APPEND;
-                        List<TransformablePage<T>> list222222 = this.pageStash;
-                        if (loadType == loadType2) {
-                        }
-                        LoadType loadType3222222 = insert6.getLoadType();
-                        insert6.getPages();
-                        return new PageEvent.Insert(loadType3222222, arrayList, insert6.getPlaceholdersBefore(), insert6.getPlaceholdersAfter(), insert6.getSourceLoadStates(), insert6.getMediatorLoadStates(), null);
-                    default:
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                }
-            }
-        }
-        separatorState$onInsert$1 = new SeparatorState$onInsert$1(this, continuation);
-        Object obj42 = separatorState$onInsert$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        switch (separatorState$onInsert$1.label) {
-        }
+    public final java.lang.Object onInsert(androidx.paging.PageEvent.Insert<T> r20, kotlin.coroutines.Continuation<? super androidx.paging.PageEvent.Insert<R>> r21) {
+        /*
+            Method dump skipped, instructions count: 2024
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SeparatorState.onInsert(androidx.paging.PageEvent$Insert, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final PageEvent.Drop<R> onDrop(PageEvent.Drop<T> event) {
         Intrinsics.checkNotNullParameter(event, "event");
         this.sourceStates.set(event.getLoadType(), LoadState.NotLoading.Companion.getIncomplete$paging_common());
@@ -1411,8 +328,8 @@ public final class SeparatorState<R, T extends R> {
             }
         }
         final IntRange intRange = new IntRange(event.getMinPageOffset(), event.getMaxPageOffset());
-        CollectionsKt.removeAll((List) this.pageStash, new Function1() { // from class: androidx.paging.SeparatorState$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        CollectionsKt.removeAll((List) this.pageStash, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(SeparatorState.onDrop$lambda$0(IntRange.this, (TransformablePage) obj));
             }
@@ -1420,8 +337,7 @@ public final class SeparatorState<R, T extends R> {
         return event;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean onDrop$lambda$0(IntRange intRange, TransformablePage stash) {
+    static final boolean onDrop$lambda$0(IntRange intRange, TransformablePage stash) {
         Intrinsics.checkNotNullParameter(stash, "stash");
         for (int i : stash.getOriginalPageOffsets()) {
             if (intRange.contains(i)) {
@@ -1431,7 +347,6 @@ public final class SeparatorState<R, T extends R> {
         return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final Object onLoadStateUpdate(PageEvent.LoadStateUpdate<T> loadStateUpdate, Continuation<? super PageEvent<R>> continuation) {
         LoadStates loadStates = this.mediatorStates;
         if (Intrinsics.areEqual(this.sourceStates.snapshot(), loadStateUpdate.getSource()) && Intrinsics.areEqual(loadStates, loadStateUpdate.getMediator())) {
@@ -1454,113 +369,112 @@ public final class SeparatorState<R, T extends R> {
         return loadStateUpdate;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0080 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0095  */
-    /* JADX WARN: Type inference failed for: r5v5, types: [java.util.List] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:20:0x0081 -> B:21:0x0084). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object onStaticList(PageEvent.StaticList<T> staticList, Continuation<? super PageEvent<R>> continuation) {
-        SeparatorState$onStaticList$1 separatorState$onStaticList$1;
-        int i;
-        int size;
-        ArrayList arrayList;
-        int i2;
-        ArrayList arrayList2;
-        Object orNull;
-        if (continuation instanceof SeparatorState$onStaticList$1) {
-            separatorState$onStaticList$1 = (SeparatorState$onStaticList$1) continuation;
-            if ((separatorState$onStaticList$1.label & Integer.MIN_VALUE) != 0) {
-                separatorState$onStaticList$1.label -= Integer.MIN_VALUE;
-                Object obj = separatorState$onStaticList$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = separatorState$onStaticList$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    ArrayList arrayList3 = new ArrayList();
-                    size = staticList.getData().size();
-                    if (size >= 0) {
-                        i2 = 0;
-                        arrayList2 = arrayList3;
-                        Object orNull2 = CollectionsKt.getOrNull(staticList.getData(), i2 - 1);
-                        orNull = CollectionsKt.getOrNull(staticList.getData(), i2);
-                        separatorState$onStaticList$1.L$0 = staticList;
-                        separatorState$onStaticList$1.L$1 = arrayList2;
-                        separatorState$onStaticList$1.L$2 = orNull;
-                        separatorState$onStaticList$1.I$0 = i2;
-                        separatorState$onStaticList$1.I$1 = size;
-                        separatorState$onStaticList$1.label = 1;
-                        obj = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(orNull2, orNull, separatorState$onStaticList$1);
-                        if (obj != coroutine_suspended) {
-                        }
-                    } else {
-                        arrayList = arrayList3;
-                        return new PageEvent.StaticList(arrayList, staticList.getSourceLoadStates(), staticList.getMediatorLoadStates(), 0, 0, 24, null);
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    int i3 = separatorState$onStaticList$1.I$1;
-                    int i4 = separatorState$onStaticList$1.I$0;
-                    Object obj2 = separatorState$onStaticList$1.L$2;
-                    ResultKt.throwOnFailure(obj);
-                    int i5 = i3;
-                    staticList = (PageEvent.StaticList) separatorState$onStaticList$1.L$0;
-                    orNull = obj2;
-                    ArrayList arrayList4 = (List) separatorState$onStaticList$1.L$1;
-                    if (obj != null) {
-                        arrayList4.add(obj);
-                    }
-                    if (orNull != null) {
-                        arrayList4.add(orNull);
-                    }
-                    if (i4 == i5) {
-                        int i6 = i4 + 1;
-                        size = i5;
-                        i2 = i6;
-                        arrayList2 = arrayList4;
-                        Object orNull22 = CollectionsKt.getOrNull(staticList.getData(), i2 - 1);
-                        orNull = CollectionsKt.getOrNull(staticList.getData(), i2);
-                        separatorState$onStaticList$1.L$0 = staticList;
-                        separatorState$onStaticList$1.L$1 = arrayList2;
-                        separatorState$onStaticList$1.L$2 = orNull;
-                        separatorState$onStaticList$1.I$0 = i2;
-                        separatorState$onStaticList$1.I$1 = size;
-                        separatorState$onStaticList$1.label = 1;
-                        obj = ((Function3<T, T, Continuation<? super R>, Object>) this.generator).invoke(orNull22, orNull, separatorState$onStaticList$1);
-                        if (obj != coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        int i7 = i2;
-                        i5 = size;
-                        i4 = i7;
-                        arrayList4 = arrayList2;
-                        if (obj != null) {
-                        }
-                        if (orNull != null) {
-                        }
-                        if (i4 == i5) {
-                            arrayList = arrayList4;
-                            return new PageEvent.StaticList(arrayList, staticList.getSourceLoadStates(), staticList.getMediatorLoadStates(), 0, 0, 24, null);
-                        }
-                    }
-                }
-            }
-        }
-        separatorState$onStaticList$1 = new SeparatorState$onStaticList$1(this, continuation);
-        Object obj3 = separatorState$onStaticList$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = separatorState$onStaticList$1.label;
-        if (i != 0) {
-        }
+    public final java.lang.Object onStaticList(androidx.paging.PageEvent.StaticList<T> r10, kotlin.coroutines.Continuation<? super androidx.paging.PageEvent<R>> r11) {
+        /*
+            r9 = this;
+            boolean r0 = r11 instanceof androidx.paging.SeparatorState$onStaticList$1
+            if (r0 == 0) goto L14
+            r0 = r11
+            androidx.paging.SeparatorState$onStaticList$1 r0 = (androidx.paging.SeparatorState$onStaticList$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r11 = r0.label
+            int r11 = r11 - r2
+            r0.label = r11
+            goto L19
+        L14:
+            androidx.paging.SeparatorState$onStaticList$1 r0 = new androidx.paging.SeparatorState$onStaticList$1
+            r0.<init>(r9, r11)
+        L19:
+            java.lang.Object r11 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L44
+            if (r2 != r3) goto L3c
+            int r10 = r0.I$1
+            int r2 = r0.I$0
+            java.lang.Object r4 = r0.L$2
+            java.lang.Object r5 = r0.L$1
+            java.util.List r5 = (java.util.List) r5
+            java.lang.Object r6 = r0.L$0
+            androidx.paging.PageEvent$StaticList r6 = (androidx.paging.PageEvent.StaticList) r6
+            kotlin.ResultKt.throwOnFailure(r11)
+            r8 = r4
+            r4 = r10
+            r10 = r6
+            r6 = r8
+            goto L84
+        L3c:
+            java.lang.IllegalStateException r9 = new java.lang.IllegalStateException
+            java.lang.String r10 = "call to 'resume' before 'invoke' with coroutine"
+            r9.<init>(r10)
+            throw r9
+        L44:
+            kotlin.ResultKt.throwOnFailure(r11)
+            java.util.ArrayList r11 = new java.util.ArrayList
+            r11.<init>()
+            java.util.List r11 = (java.util.List) r11
+            java.util.List r2 = r10.getData()
+            int r2 = r2.size()
+            if (r2 < 0) goto L97
+            r4 = 0
+            r5 = r11
+        L5a:
+            java.util.List r11 = r10.getData()
+            int r6 = r4 + (-1)
+            java.lang.Object r11 = kotlin.collections.CollectionsKt.getOrNull(r11, r6)
+            java.util.List r6 = r10.getData()
+            java.lang.Object r6 = kotlin.collections.CollectionsKt.getOrNull(r6, r4)
+            kotlin.jvm.functions.Function3<T extends R, T extends R, kotlin.coroutines.Continuation<? super R>, java.lang.Object> r7 = r9.generator
+            r0.L$0 = r10
+            r0.L$1 = r5
+            r0.L$2 = r6
+            r0.I$0 = r4
+            r0.I$1 = r2
+            r0.label = r3
+            java.lang.Object r11 = r7.invoke(r11, r6, r0)
+            if (r11 != r1) goto L81
+            return r1
+        L81:
+            r8 = r4
+            r4 = r2
+            r2 = r8
+        L84:
+            if (r11 == 0) goto L89
+            r5.add(r11)
+        L89:
+            if (r6 == 0) goto L8e
+            r5.add(r6)
+        L8e:
+            if (r2 == r4) goto L95
+            int r11 = r2 + 1
+            r2 = r4
+            r4 = r11
+            goto L5a
+        L95:
+            r1 = r5
+            goto L98
+        L97:
+            r1 = r11
+        L98:
+            androidx.paging.PageEvent$StaticList r0 = new androidx.paging.PageEvent$StaticList
+            androidx.paging.LoadStates r2 = r10.getSourceLoadStates()
+            androidx.paging.LoadStates r3 = r10.getMediatorLoadStates()
+            r6 = 24
+            r7 = 0
+            r4 = 0
+            r5 = 0
+            r0.<init>(r1, r2, r3, r4, r5, r6, r7)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SeparatorState.onStaticList(androidx.paging.PageEvent$StaticList, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final <T> TransformablePage<T> transformablePageToStash(TransformablePage<T> transformablePage) {

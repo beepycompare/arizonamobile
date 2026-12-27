@@ -9,7 +9,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 final class IcyDataSource implements DataSource {
     private int bytesUntilMetadata;
     private final Listener listener;
@@ -17,7 +16,6 @@ final class IcyDataSource implements DataSource {
     private final byte[] metadataLengthByteHolder;
     private final DataSource upstream;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onIcyMetadata(ParsableByteArray parsableByteArray);
     }
@@ -31,18 +29,18 @@ final class IcyDataSource implements DataSource {
         this.bytesUntilMetadata = i;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.upstream.addTransferListener(transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         if (this.bytesUntilMetadata == 0) {
             if (!readMetadata()) {
@@ -57,17 +55,17 @@ final class IcyDataSource implements DataSource {
         return read;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.upstream.getUri();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         return this.upstream.getResponseHeaders();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() {
         throw new UnsupportedOperationException();
     }

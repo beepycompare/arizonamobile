@@ -9,74 +9,74 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutionException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingCache<K, V> extends ForwardingObject implements Cache<K, V> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingObject
+    @Override
     public abstract Cache<K, V> delegate();
 
-    @Override // com.google.common.cache.Cache
+    protected ForwardingCache() {
+    }
+
+    @Override
     @CheckForNull
     public V getIfPresent(Object key) {
         return delegate().getIfPresent(key);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public V get(K key, Callable<? extends V> valueLoader) throws ExecutionException {
         return delegate().get(key, valueLoader);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public ImmutableMap<K, V> getAllPresent(Iterable<? extends Object> keys) {
         return delegate().getAllPresent(keys);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void put(K key, V value) {
         delegate().put(key, value);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void putAll(Map<? extends K, ? extends V> m) {
         delegate().putAll(m);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void invalidate(Object key) {
         delegate().invalidate(key);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void invalidateAll(Iterable<? extends Object> keys) {
         delegate().invalidateAll(keys);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void invalidateAll() {
         delegate().invalidateAll();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public long size() {
         return delegate().size();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public CacheStats stats() {
         return delegate().stats();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public ConcurrentMap<K, V> asMap() {
         return delegate().asMap();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void cleanUp() {
         delegate().cleanUp();
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class SimpleForwardingCache<K, V> extends ForwardingCache<K, V> {
         private final Cache<K, V> delegate;
 
@@ -84,8 +84,7 @@ public abstract class ForwardingCache<K, V> extends ForwardingObject implements 
             this.delegate = (Cache) Preconditions.checkNotNull(delegate);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.cache.ForwardingCache, com.google.common.collect.ForwardingObject
+        @Override
         public final Cache<K, V> delegate() {
             return this.delegate;
         }

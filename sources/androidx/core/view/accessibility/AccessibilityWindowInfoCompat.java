@@ -8,7 +8,6 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.os.LocaleListCompat;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public class AccessibilityWindowInfoCompat {
     public static final int TYPE_ACCESSIBILITY_OVERLAY = 4;
     public static final int TYPE_APPLICATION = 1;
@@ -22,8 +21,7 @@ public class AccessibilityWindowInfoCompat {
     public void recycle() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AccessibilityWindowInfoCompat wrapNonNullInstance(AccessibilityWindowInfo accessibilityWindowInfo) {
+    static AccessibilityWindowInfoCompat wrapNonNullInstance(AccessibilityWindowInfo accessibilityWindowInfo) {
         if (accessibilityWindowInfo != null) {
             return new AccessibilityWindowInfoCompat(accessibilityWindowInfo);
         }
@@ -211,7 +209,6 @@ public class AccessibilityWindowInfoCompat {
         return "TYPE_APPLICATION";
     }
 
-    /* loaded from: classes2.dex */
     private static class Api24Impl {
         private Api24Impl() {
         }
@@ -225,7 +222,6 @@ public class AccessibilityWindowInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api26Impl {
         private Api26Impl() {
         }
@@ -235,7 +231,6 @@ public class AccessibilityWindowInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api30Impl {
         private Api30Impl() {
         }
@@ -245,7 +240,6 @@ public class AccessibilityWindowInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api33Impl {
         private Api33Impl() {
         }
@@ -263,9 +257,7 @@ public class AccessibilityWindowInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api34Impl {
+    private static class Api34Impl {
         private Api34Impl() {
         }
 

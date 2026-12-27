@@ -21,13 +21,11 @@ import kotlin.ReplaceWith;
 import kotlin.collections.ByteIterator;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
-/* compiled from: IOStreams.kt */
 @Metadata(d1 = {"\u0000\u0084\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u000e\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0086\u0082\u0004\u001a\u001c\u0010\u0003\u001a\u00020\u0004*\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\u0088\u0004b\u0002\b\b\u001a\u0012\u0010\t\u001a\u00020\u0004*\u00020\nH\u0087\u0088\u0004b\u0002\b\b\u001a\"\u0010\t\u001a\u00020\u0004*\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\fH\u0087\u0088\u0004b\u0002\b\b\u001a\u001c\u0010\u000e\u001a\u00020\u0002*\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\fH\u0087\u0088\u0004b\u0002\b\b\u001a\u001c\u0010\u0011\u001a\u00020\u0012*\u00020\u000f2\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\u0088\u0004b\u0002\b\b\u001a\u001c\u0010\u0013\u001a\u00020\u0014*\u00020\u000f2\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\u0088\u0004b\u0002\b\b\u001a\u001c\u0010\u000e\u001a\u00020\u0015*\u00020\u00162\b\b\u0002\u0010\u0010\u001a\u00020\fH\u0087\u0088\u0004b\u0002\b\b\u001a\u001c\u0010\u0017\u001a\u00020\u0018*\u00020\u00162\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\u0088\u0004b\u0002\b\b\u001a\u001c\u0010\u0019\u001a\u00020\u001a*\u00020\u00162\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\u0088\u0004b\u0002\b\b\u001a$\u0010\u001b\u001a\u00020\u001c*\u00020\u000f2\u0006\u0010\u001d\u001a\u00020\u00162\b\b\u0002\u0010\u0010\u001a\u00020\fH\u0087\u0080\bb\u0002\b\u001e\u001af\u0010\u001f\u001a\u00020\n*\u00020\u000f2\b\b\u0002\u0010 \u001a\u00020\fH\u0087\u0080\u0004b*\b!\u0012\b\b\"\u0012\u0004\b\b(#\u0012\u001c\b$\u0012\u0018\b\u000bB\u0014\b%\u0012\b\b&\u0012\u0004\b\b('\u0012\u0006\b(\u0012\u0002\b\fb \b)\u0012\b\b*\u0012\u0004\b\b(+\u0012\b\b,\u0012\u0004\b\b(-\u0012\b\b.\u0012\u0004\b\b(/\u001a\u001c\u0010\u001f\u001a\u00020\n*\u00020\u000fH\u0087\u0080\u0004b\f\b0\u0012\b\b1\u0012\u0004\b\b(+¨\u00062"}, d2 = {"iterator", "Lkotlin/collections/ByteIterator;", "Ljava/io/BufferedInputStream;", "byteInputStream", "Ljava/io/ByteArrayInputStream;", "", "charset", "Ljava/nio/charset/Charset;", "Lkotlin/internal/InlineOnly;", "inputStream", "", TypedValues.CycleType.S_WAVE_OFFSET, "", "length", "buffered", "Ljava/io/InputStream;", "bufferSize", "reader", "Ljava/io/InputStreamReader;", "bufferedReader", "Ljava/io/BufferedReader;", "Ljava/io/BufferedOutputStream;", "Ljava/io/OutputStream;", "writer", "Ljava/io/OutputStreamWriter;", "bufferedWriter", "Ljava/io/BufferedWriter;", "copyTo", "", "out", "Lkotlin/IgnorableReturnValue;", "readBytes", "estimatedSize", "Lkotlin/Deprecated;", "message", "Use readBytes() overload without estimatedSize parameter", "replaceWith", "Lkotlin/ReplaceWith;", "expression", "readBytes()", "imports", "Lkotlin/DeprecatedSinceKotlin;", "warningSince", "1.3", "errorSince", "1.5", "hiddenSince", "2.3", "Lkotlin/SinceKotlin;", "version", "kotlin-stdlib"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ByteStreamsKt {
     public static final ByteIterator iterator(final BufferedInputStream bufferedInputStream) {
         Intrinsics.checkNotNullParameter(bufferedInputStream, "<this>");
-        return new ByteIterator() { // from class: kotlin.io.ByteStreamsKt$iterator$1
+        return new ByteIterator() {
             private boolean finished;
             private int nextByte = -1;
             private boolean nextPrepared;
@@ -66,13 +64,13 @@ public final class ByteStreamsKt {
                 this.finished = read == -1;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 prepareNext();
                 return !this.finished;
             }
 
-            @Override // kotlin.collections.ByteIterator
+            @Override
             public byte nextByte() {
                 prepareNext();
                 if (this.finished) {
@@ -93,7 +91,7 @@ public final class ByteStreamsKt {
         return new ByteArrayInputStream(bytes);
     }
 
-    static /* synthetic */ ByteArrayInputStream byteInputStream$default(String str, Charset charset, int i, Object obj) {
+    static ByteArrayInputStream byteInputStream$default(String str, Charset charset, int i, Object obj) {
         if ((i & 1) != 0) {
             charset = Charsets.UTF_8;
         }
@@ -114,7 +112,7 @@ public final class ByteStreamsKt {
         return new ByteArrayInputStream(bArr, i, i2);
     }
 
-    static /* synthetic */ BufferedInputStream buffered$default(InputStream inputStream, int i, int i2, Object obj) {
+    static BufferedInputStream buffered$default(InputStream inputStream, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 8192;
         }
@@ -133,7 +131,7 @@ public final class ByteStreamsKt {
         return new InputStreamReader(inputStream, charset);
     }
 
-    static /* synthetic */ InputStreamReader reader$default(InputStream inputStream, Charset charset, int i, Object obj) {
+    static InputStreamReader reader$default(InputStream inputStream, Charset charset, int i, Object obj) {
         if ((i & 1) != 0) {
             charset = Charsets.UTF_8;
         }
@@ -149,7 +147,7 @@ public final class ByteStreamsKt {
         return inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
     }
 
-    static /* synthetic */ BufferedReader bufferedReader$default(InputStream inputStream, Charset charset, int i, Object obj) {
+    static BufferedReader bufferedReader$default(InputStream inputStream, Charset charset, int i, Object obj) {
         if ((i & 1) != 0) {
             charset = Charsets.UTF_8;
         }
@@ -159,7 +157,7 @@ public final class ByteStreamsKt {
         return inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
     }
 
-    static /* synthetic */ BufferedOutputStream buffered$default(OutputStream outputStream, int i, int i2, Object obj) {
+    static BufferedOutputStream buffered$default(OutputStream outputStream, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 8192;
         }
@@ -178,7 +176,7 @@ public final class ByteStreamsKt {
         return new OutputStreamWriter(outputStream, charset);
     }
 
-    static /* synthetic */ OutputStreamWriter writer$default(OutputStream outputStream, Charset charset, int i, Object obj) {
+    static OutputStreamWriter writer$default(OutputStream outputStream, Charset charset, int i, Object obj) {
         if ((i & 1) != 0) {
             charset = Charsets.UTF_8;
         }
@@ -194,7 +192,7 @@ public final class ByteStreamsKt {
         return outputStreamWriter instanceof BufferedWriter ? (BufferedWriter) outputStreamWriter : new BufferedWriter(outputStreamWriter, 8192);
     }
 
-    static /* synthetic */ BufferedWriter bufferedWriter$default(OutputStream outputStream, Charset charset, int i, Object obj) {
+    static BufferedWriter bufferedWriter$default(OutputStream outputStream, Charset charset, int i, Object obj) {
         if ((i & 1) != 0) {
             charset = Charsets.UTF_8;
         }
@@ -204,7 +202,7 @@ public final class ByteStreamsKt {
         return outputStreamWriter instanceof BufferedWriter ? (BufferedWriter) outputStreamWriter : new BufferedWriter(outputStreamWriter, 8192);
     }
 
-    public static /* synthetic */ long copyTo$default(InputStream inputStream, OutputStream outputStream, int i, int i2, Object obj) {
+    public static long copyTo$default(InputStream inputStream, OutputStream outputStream, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 8192;
         }
@@ -226,7 +224,7 @@ public final class ByteStreamsKt {
         return j;
     }
 
-    public static /* synthetic */ byte[] readBytes$default(InputStream inputStream, int i, int i2, Object obj) {
+    public static byte[] readBytes$default(InputStream inputStream, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 8192;
         }
@@ -235,7 +233,7 @@ public final class ByteStreamsKt {
 
     @Deprecated(message = "Use readBytes() overload without estimatedSize parameter", replaceWith = @ReplaceWith(expression = "readBytes()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "2.3", warningSince = "1.3")
-    public static final /* synthetic */ byte[] readBytes(InputStream inputStream, int i) {
+    public static final byte[] readBytes(InputStream inputStream, int i) {
         Intrinsics.checkNotNullParameter(inputStream, "<this>");
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(i, inputStream.available()));
         copyTo$default(inputStream, byteArrayOutputStream, 0, 2, null);

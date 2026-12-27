@@ -7,8 +7,6 @@ import com.google.firebase.analytics.connector.AnalyticsConnector;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes3.dex */
 public final class zze implements zza {
     final Set zza;
     private final AnalyticsConnector.AnalyticsConnectorListener zzb;
@@ -24,12 +22,12 @@ public final class zze implements zza {
         this.zza = new HashSet();
     }
 
-    @Override // com.google.firebase.analytics.connector.internal.zza
+    @Override
     public final AnalyticsConnector.AnalyticsConnectorListener zza() {
         return this.zzb;
     }
 
-    @Override // com.google.firebase.analytics.connector.internal.zza
+    @Override
     public final void zzb(Set set) {
         Set set2 = this.zza;
         set2.clear();
@@ -84,13 +82,12 @@ public final class zze implements zza {
         set2.addAll(hashSet);
     }
 
-    @Override // com.google.firebase.analytics.connector.internal.zza
+    @Override
     public final void zzc() {
         this.zza.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ AnalyticsConnector.AnalyticsConnectorListener zzd() {
+    final AnalyticsConnector.AnalyticsConnectorListener zzd() {
         return this.zzb;
     }
 }

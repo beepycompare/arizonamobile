@@ -2,14 +2,10 @@ package com.google.android.play.core.appupdate;
 
 import android.content.Context;
 import java.io.File;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzt {
+final class zzt {
     private final Context zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzt(Context context) {
+    zzt(Context context) {
         this.zza = context;
     }
 
@@ -27,8 +23,7 @@ public final class zzt {
         return j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final long zza() {
+    final long zza() {
         return zzb(new File(this.zza.getFilesDir(), "assetpacks"));
     }
 }

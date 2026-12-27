@@ -2,7 +2,6 @@ package com.google.common.collect;
 
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 class RegularImmutableAsList<E> extends ImmutableAsList<E> {
     private final ImmutableCollection<E> delegate;
     private final ImmutableList<? extends E> delegateList;
@@ -20,7 +19,7 @@ class RegularImmutableAsList<E> extends ImmutableAsList<E> {
         this(delegate, ImmutableList.asImmutableList(array, size));
     }
 
-    @Override // com.google.common.collect.ImmutableAsList
+    @Override
     ImmutableCollection<E> delegateCollection() {
         return this.delegate;
     }
@@ -29,44 +28,39 @@ class RegularImmutableAsList<E> extends ImmutableAsList<E> {
         return this.delegateList;
     }
 
-    @Override // com.google.common.collect.ImmutableList, java.util.List
+    @Override
     public UnmodifiableListIterator<E> listIterator(int index) {
         return (UnmodifiableListIterator<? extends E>) this.delegateList.listIterator(index);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-    public int copyIntoArray(Object[] dst, int offset) {
+    @Override
+    int copyIntoArray(Object[] dst, int offset) {
         return this.delegateList.copyIntoArray(dst, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
+    @Override
     @CheckForNull
-    public Object[] internalArray() {
+    Object[] internalArray() {
         return this.delegateList.internalArray();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int internalArrayStart() {
+    @Override
+    int internalArrayStart() {
         return this.delegateList.internalArrayStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int internalArrayEnd() {
+    @Override
+    int internalArrayEnd() {
         return this.delegateList.internalArrayEnd();
     }
 
-    @Override // java.util.List
+    @Override
     public E get(int index) {
         return this.delegateList.get(index);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableAsList, com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return super.writeReplace();
     }
 }

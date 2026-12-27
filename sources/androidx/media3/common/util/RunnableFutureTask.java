@@ -6,7 +6,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes3.dex */
 public abstract class RunnableFutureTask<R, E extends Exception> implements RunnableFuture<R> {
     private boolean canceled;
     private Exception exception;
@@ -21,6 +20,9 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
 
     protected abstract R doWork() throws Exception;
 
+    protected RunnableFutureTask() {
+    }
+
     public final void blockUntilStarted() {
         this.started.blockUninterruptible();
     }
@@ -29,13 +31,13 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
         this.finished.blockUninterruptible();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final R get() throws ExecutionException, InterruptedException {
         this.finished.block();
         return getResult();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final R get(long j, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
         if (!this.finished.block(TimeUnit.MILLISECONDS.convert(j, timeUnit))) {
             throw new TimeoutException();
@@ -43,7 +45,7 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
         return getResult();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final boolean cancel(boolean z) {
         synchronized (this.cancelLock) {
             if (!this.canceled && !this.finished.isOpen()) {
@@ -62,17 +64,17 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
         }
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final boolean isDone() {
         return this.finished.isOpen();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public final boolean isCancelled() {
         return this.canceled;
     }
 
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    @Override
     public final void run() {
         synchronized (this.cancelLock) {
             if (this.canceled) {

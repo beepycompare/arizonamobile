@@ -7,7 +7,6 @@ import java.util.Collection;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ObjectArrays {
     private ObjectArrays() {
     }
@@ -40,8 +39,7 @@ public final class ObjectArrays {
         return tArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T[] toArrayImpl(Collection<?> c, T[] array) {
+    static <T> T[] toArrayImpl(Collection<?> c, T[] array) {
         int size = c.size();
         if (array.length < size) {
             array = (T[]) newArray(array, size);
@@ -53,8 +51,7 @@ public final class ObjectArrays {
         return array;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T[] toArrayImpl(Object[] src, int offset, int len, T[] dst) {
+    static <T> T[] toArrayImpl(Object[] src, int offset, int len, T[] dst) {
         Preconditions.checkPositionIndexes(offset, offset + len, src.length);
         if (dst.length < len) {
             dst = (T[]) newArray(dst, len);
@@ -65,8 +62,7 @@ public final class ObjectArrays {
         return dst;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object[] toArrayImpl(Collection<?> c) {
+    static Object[] toArrayImpl(Collection<?> c) {
         return fillArray(c, new Object[c.size()]);
     }
 
@@ -96,22 +92,19 @@ public final class ObjectArrays {
         array[j] = obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object[] checkElementsNotNull(Object... array) {
+    static Object[] checkElementsNotNull(Object... array) {
         checkElementsNotNull(array, array.length);
         return array;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object[] checkElementsNotNull(Object[] array, int length) {
+    static Object[] checkElementsNotNull(Object[] array, int length) {
         for (int i = 0; i < length; i++) {
             checkElementNotNull(array[i], i);
         }
         return array;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object checkElementNotNull(@CheckForNull Object element, int index) {
+    static Object checkElementNotNull(@CheckForNull Object element, int index) {
         if (element != null) {
             return element;
         }

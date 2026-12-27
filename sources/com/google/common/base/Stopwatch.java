@@ -4,7 +4,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import java.util.concurrent.TimeUnit;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Stopwatch {
     private long elapsedNanos;
     private boolean isRunning;
@@ -96,11 +95,8 @@ public final class Stopwatch {
         return TimeUnit.NANOSECONDS;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.base.Stopwatch$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$java$util$concurrent$TimeUnit;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$java$util$concurrent$TimeUnit;
 
         static {
             int[] iArr = new int[TimeUnit.values().length];

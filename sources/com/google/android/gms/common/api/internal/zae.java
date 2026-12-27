@@ -5,8 +5,6 @@ import android.util.Log;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BaseImplementation;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zae extends zai {
     protected final BaseImplementation.ApiMethodImpl zaa;
 
@@ -15,7 +13,7 @@ public final class zae extends zai {
         this.zaa = (BaseImplementation.ApiMethodImpl) Preconditions.checkNotNull(apiMethodImpl, "Null methods are not runnable.");
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zad(Status status) {
         try {
             this.zaa.setFailedResult(status);
@@ -24,7 +22,7 @@ public final class zae extends zai {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zae(Exception exc) {
         String simpleName = exc.getClass().getSimpleName();
         String localizedMessage = exc.getLocalizedMessage();
@@ -39,12 +37,12 @@ public final class zae extends zai {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zaf(zaaa zaaaVar, boolean z) {
         zaaaVar.zaa(this.zaa, z);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zag(zabk zabkVar) throws DeadObjectException {
         try {
             this.zaa.run(zabkVar.zaf());

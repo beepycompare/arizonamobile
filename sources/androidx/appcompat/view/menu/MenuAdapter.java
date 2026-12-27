@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import androidx.appcompat.view.menu.MenuView;
 import java.util.ArrayList;
-/* loaded from: classes.dex */
 public class MenuAdapter extends BaseAdapter {
     MenuBuilder mAdapterMenu;
     private int mExpandedIndex = -1;
@@ -15,7 +14,7 @@ public class MenuAdapter extends BaseAdapter {
     private final int mItemLayoutRes;
     private final boolean mOverflowOnly;
 
-    @Override // android.widget.Adapter
+    @Override
     public long getItemId(int i) {
         return i;
     }
@@ -36,7 +35,7 @@ public class MenuAdapter extends BaseAdapter {
         this.mForceShowIcon = z;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public int getCount() {
         boolean z = this.mOverflowOnly;
         MenuBuilder menuBuilder = this.mAdapterMenu;
@@ -51,7 +50,7 @@ public class MenuAdapter extends BaseAdapter {
         return this.mAdapterMenu;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public MenuItemImpl getItem(int i) {
         boolean z = this.mOverflowOnly;
         MenuBuilder menuBuilder = this.mAdapterMenu;
@@ -63,7 +62,7 @@ public class MenuAdapter extends BaseAdapter {
         return nonActionItems.get(i);
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (view == null) {
             view = this.mInflater.inflate(this.mItemLayoutRes, viewGroup, false);
@@ -95,7 +94,7 @@ public class MenuAdapter extends BaseAdapter {
         this.mExpandedIndex = -1;
     }
 
-    @Override // android.widget.BaseAdapter
+    @Override
     public void notifyDataSetChanged() {
         findExpandedIndex();
         super.notifyDataSetChanged();

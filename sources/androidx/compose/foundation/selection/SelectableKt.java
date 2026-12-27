@@ -19,12 +19,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
-/* compiled from: Selectable.kt */
 @Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a=\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bH\u0007¢\u0006\u0002\b\n\u001aG\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\f2\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b¢\u0006\u0002\b\r\u001aO\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u000b\u001a\u0004\u0018\u00010\f2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b¢\u0006\u0002\b\u0010¨\u0006\u0011"}, d2 = {"selectable", "Landroidx/compose/ui/Modifier;", "selected", "", "enabled", "role", "Landroidx/compose/ui/semantics/Role;", "onClick", "Lkotlin/Function0;", "", "selectable-XHw0xAI", "interactionSource", "Landroidx/compose/foundation/interaction/MutableInteractionSource;", "selectable-oSLSa3U", "indication", "Landroidx/compose/foundation/Indication;", "selectable-O2vRcR0", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SelectableKt {
-    /* renamed from: selectable-XHw0xAI$default */
-    public static /* synthetic */ Modifier m1345selectableXHw0xAI$default(Modifier modifier, boolean z, boolean z2, Role role, Function0 function0, int i, Object obj) {
+    public static Modifier m1345selectableXHw0xAI$default(Modifier modifier, boolean z, boolean z2, Role role, Function0 function0, int i, Object obj) {
         if ((i & 2) != 0) {
             z2 = true;
         }
@@ -34,7 +31,7 @@ public final class SelectableKt {
         return m1344selectableXHw0xAI(modifier, z, z2, role, function0);
     }
 
-    public static final Modifier selectable_XHw0xAI$lambda$1(boolean z, boolean z2, Role role, Function0 function0, Modifier modifier, Composer composer, int i) {
+    static final Modifier selectable_XHw0xAI$lambda$1(boolean z, boolean z2, Role role, Function0 function0, Modifier modifier, Composer composer, int i) {
         MutableInteractionSource mutableInteractionSource;
         composer.startReplaceGroup(-2124609672);
         ComposerKt.sourceInformation(composer, "C82@3691L7:Selectable.kt#gro6r2");
@@ -70,21 +67,18 @@ public final class SelectableKt {
         return m1342selectableO2vRcR0;
     }
 
-    /* renamed from: selectable-oSLSa3U$default */
-    public static /* synthetic */ Modifier m1347selectableoSLSa3U$default(Modifier modifier, boolean z, boolean z2, Role role, MutableInteractionSource mutableInteractionSource, Function0 function0, int i, Object obj) {
+    public static Modifier m1347selectableoSLSa3U$default(Modifier modifier, boolean z, boolean z2, Role role, MutableInteractionSource mutableInteractionSource, Function0 function0, int i, Object obj) {
         if ((i & 2) != 0) {
             z2 = true;
         }
         return m1346selectableoSLSa3U(modifier, z, z2, (i & 4) != 0 ? null : role, (i & 8) != 0 ? null : mutableInteractionSource, function0);
     }
 
-    /* renamed from: selectable-oSLSa3U */
     public static final Modifier m1346selectableoSLSa3U(Modifier modifier, boolean z, boolean z2, Role role, MutableInteractionSource mutableInteractionSource, Function0<Unit> function0) {
         return modifier.then(new SelectableElement(z, mutableInteractionSource, null, true, z2, role, function0, null));
     }
 
-    /* renamed from: selectable-O2vRcR0$default */
-    public static /* synthetic */ Modifier m1343selectableO2vRcR0$default(Modifier modifier, boolean z, MutableInteractionSource mutableInteractionSource, Indication indication, boolean z2, Role role, Function0 function0, int i, Object obj) {
+    public static Modifier m1343selectableO2vRcR0$default(Modifier modifier, boolean z, MutableInteractionSource mutableInteractionSource, Indication indication, boolean z2, Role role, Function0 function0, int i, Object obj) {
         if ((i & 8) != 0) {
             z2 = true;
         }
@@ -96,21 +90,18 @@ public final class SelectableKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Replaced with new overload that only supports IndicationNodeFactory instances inside LocalIndication, and does not use composed")
-    /* renamed from: selectable-XHw0xAI */
-    public static final /* synthetic */ Modifier m1344selectableXHw0xAI(Modifier modifier, final boolean z, final boolean z2, final Role role, final Function0 function0) {
-        return ComposedModifierKt.composed(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.selection.SelectableKt$selectable-XHw0xAI$$inlined$debugInspectorInfo$1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public static final Modifier m1344selectableXHw0xAI(Modifier modifier, final boolean z, final boolean z2, final Role role, final Function0 function0) {
+        return ComposedModifierKt.composed(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("selectable");
                 inspectorInfo.getProperties().set("selected", Boolean.valueOf(z));
@@ -118,15 +109,14 @@ public final class SelectableKt {
                 inspectorInfo.getProperties().set("role", role);
                 inspectorInfo.getProperties().set("onClick", function0);
             }
-        } : InspectableValueKt.getNoInspectorInfo(), new Function3() { // from class: androidx.compose.foundation.selection.SelectableKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function3
+        } : InspectableValueKt.getNoInspectorInfo(), new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SelectableKt.selectable_XHw0xAI$lambda$1(z, z2, role, function0, (Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         });
     }
 
-    /* renamed from: selectable-O2vRcR0 */
     public static final Modifier m1342selectableO2vRcR0(Modifier modifier, final boolean z, MutableInteractionSource mutableInteractionSource, final Indication indication, final boolean z2, final Role role, final Function0<Unit> function0) {
         SelectableElement composed$default;
         if (indication instanceof IndicationNodeFactory) {
@@ -136,9 +126,9 @@ public final class SelectableKt {
         } else if (mutableInteractionSource != null) {
             composed$default = IndicationKt.indication(Modifier.Companion, mutableInteractionSource, indication).then(new SelectableElement(z, mutableInteractionSource, null, false, z2, role, function0, null));
         } else {
-            composed$default = ComposedModifierKt.composed$default(Modifier.Companion, null, new Function3<Modifier, Composer, Integer, Modifier>() { // from class: androidx.compose.foundation.selection.SelectableKt$selectable-O2vRcR0$$inlined$clickableWithIndicationIfNeeded$1
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
+            composed$default = ComposedModifierKt.composed$default(Modifier.Companion, null, new Function3<Modifier, Composer, Integer, Modifier>() {
+                @Override
+                public Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
                     return invoke(modifier2, composer, num.intValue());
                 }
 

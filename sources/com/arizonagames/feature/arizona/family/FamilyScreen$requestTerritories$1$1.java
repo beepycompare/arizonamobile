@@ -1,7 +1,7 @@
 package com.arizonagames.feature.arizona.family;
 
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter;
-import com.arizonagames.feature.arizona.family.data.FamilyData;
 import com.arizonagames.feature.arizona.family.data.GangZoneItem;
 import com.arizonagames.feature.arizona.family.databinding.FamilyMainBinding;
 import com.arizonagames.feature.arizona.family.databinding.FamilyTerritoriesBinding;
@@ -18,37 +18,36 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: FamilyScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizonagames.feature.arizona.family.FamilyScreen$requestTerritories$1$1", f = "FamilyScreen.kt", i = {}, l = {558}, m = "invokeSuspend", n = {}, nl = {561}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class FamilyScreen$requestTerritories$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+@DebugMetadata(c = "com.arizonagames.feature.arizona.family.FamilyScreen$requestTerritories$1$1", f = "FamilyScreen.kt", i = {}, l = {TypedValues.MotionType.TYPE_DRAW_PATH}, m = "invokeSuspend", n = {}, nl = {TypedValues.MotionType.TYPE_QUANTIZE_INTERPOLATOR_TYPE}, s = {}, v = 2)
+final class FamilyScreen$requestTerritories$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final int $familyId;
+    final long $requestGeneration;
     int label;
-    final /* synthetic */ FamilyScreen this$0;
+    final FamilyScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FamilyScreen$requestTerritories$1$1(FamilyScreen familyScreen, Continuation<? super FamilyScreen$requestTerritories$1$1> continuation) {
+    FamilyScreen$requestTerritories$1$1(FamilyScreen familyScreen, long j, int i, Continuation<? super FamilyScreen$requestTerritories$1$1> continuation) {
         super(2, continuation);
         this.this$0 = familyScreen;
+        this.$requestGeneration = j;
+        this.$familyId = i;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-        return new FamilyScreen$requestTerritories$1$1(this.this$0, continuation);
+        return new FamilyScreen$requestTerritories$1$1(this.this$0, this.$requestGeneration, this.$familyId, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((FamilyScreen$requestTerritories$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
+        boolean isCurrentRequest;
         FamilyMainBinding familyMainBinding;
         TerritoryAdapter territoryAdapter;
-        FamilyData familyData;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -63,27 +62,30 @@ public final class FamilyScreen$requestTerritories$1$1 extends SuspendLambda imp
         } else {
             ResultKt.throwOnFailure(obj);
         }
-        FamilyScreen familyScreen = this.this$0;
-        ArrayList arrayList = new ArrayList();
-        for (Object obj2 : (List) obj) {
-            int family_id = ((GangZoneItem) obj2).getFamily_id();
-            familyData = familyScreen.familyData;
-            if (family_id == (familyData != null ? familyData.getId() : -99)) {
-                arrayList.add(obj2);
+        List list = (List) obj;
+        isCurrentRequest = this.this$0.isCurrentRequest(this.$requestGeneration);
+        if (isCurrentRequest) {
+            int i2 = this.$familyId;
+            ArrayList arrayList = new ArrayList();
+            for (Object obj2 : list) {
+                if (((GangZoneItem) obj2).getFamily_id() == i2) {
+                    arrayList.add(obj2);
+                }
             }
-        }
-        ArrayList arrayList2 = arrayList;
-        familyMainBinding = this.this$0.binding;
-        FamilyTerritoriesBinding familyTerritoriesBinding = familyMainBinding.territories;
-        familyTerritoriesBinding.loaderBar.setVisibility(8);
-        if (arrayList2.isEmpty()) {
-            familyTerritoriesBinding.empty.setVisibility(0);
-        } else {
-            familyTerritoriesBinding.empty.setVisibility(8);
-        }
-        if (!arrayList2.isEmpty()) {
-            territoryAdapter = this.this$0.territoryAdapter;
-            territoryAdapter.addAllItems(arrayList2);
+            ArrayList arrayList2 = arrayList;
+            familyMainBinding = this.this$0.binding;
+            FamilyTerritoriesBinding familyTerritoriesBinding = familyMainBinding.territories;
+            familyTerritoriesBinding.loaderBar.setVisibility(8);
+            if (arrayList2.isEmpty()) {
+                familyTerritoriesBinding.empty.setVisibility(0);
+            } else {
+                familyTerritoriesBinding.empty.setVisibility(8);
+            }
+            if (!arrayList2.isEmpty()) {
+                territoryAdapter = this.this$0.territoryAdapter;
+                territoryAdapter.addAllItems(arrayList2);
+            }
+            return Unit.INSTANCE;
         }
         return Unit.INSTANCE;
     }

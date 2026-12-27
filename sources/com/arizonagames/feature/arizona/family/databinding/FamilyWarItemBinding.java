@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyWarItemBinding implements ViewBinding {
     public final LinearLayout atk1;
     public final LinearLayout atk2;
@@ -96,7 +95,7 @@ public final class FamilyWarItemBinding implements ViewBinding {
         this.titleHint = textView25;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

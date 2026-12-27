@@ -9,7 +9,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeFlatMapBiSelector<T, U, R> extends AbstractMaybeWithUpstream<T, R> {
     final Function<? super T, ? extends MaybeSource<? extends U>> mapper;
     final BiFunction<? super T, ? super U, ? extends R> resultSelector;
@@ -20,12 +19,11 @@ public final class MaybeFlatMapBiSelector<T, U, R> extends AbstractMaybeWithUpst
         this.resultSelector = biFunction;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         this.source.subscribe(new FlatMapBiMainObserver(maybeObserver, this.mapper, this.resultSelector));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapBiMainObserver<T, U, R> implements MaybeObserver<T>, Disposable {
         final InnerObserver<T, U, R> inner;
         final Function<? super T, ? extends MaybeSource<? extends U>> mapper;
@@ -35,24 +33,24 @@ public final class MaybeFlatMapBiSelector<T, U, R> extends AbstractMaybeWithUpst
             this.mapper = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.inner);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.inner.get());
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this.inner, disposable)) {
                 this.inner.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 MaybeSource maybeSource = (MaybeSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null MaybeSource");
@@ -66,17 +64,16 @@ public final class MaybeFlatMapBiSelector<T, U, R> extends AbstractMaybeWithUpst
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.inner.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.inner.downstream.onComplete();
         }
 
-        /* loaded from: classes5.dex */
         static final class InnerObserver<T, U, R> extends AtomicReference<Disposable> implements MaybeObserver<U> {
             private static final long serialVersionUID = -2897979525538174559L;
             final MaybeObserver<? super R> downstream;
@@ -88,12 +85,12 @@ public final class MaybeFlatMapBiSelector<T, U, R> extends AbstractMaybeWithUpst
                 this.resultSelector = biFunction;
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(U u) {
                 T t = this.value;
                 this.value = null;
@@ -105,12 +102,12 @@ public final class MaybeFlatMapBiSelector<T, U, R> extends AbstractMaybeWithUpst
                 }
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 this.downstream.onError(th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.downstream.onComplete();
             }

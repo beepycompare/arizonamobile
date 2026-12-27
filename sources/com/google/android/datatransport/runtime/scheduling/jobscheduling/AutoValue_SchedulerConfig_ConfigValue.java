@@ -2,7 +2,6 @@ package com.google.android.datatransport.runtime.scheduling.jobscheduling;
 
 import com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig;
 import java.util.Set;
-/* loaded from: classes4.dex */
 final class AutoValue_SchedulerConfig_ConfigValue extends SchedulerConfig.ConfigValue {
     private final long delta;
     private final Set<SchedulerConfig.Flag> flags;
@@ -14,17 +13,17 @@ final class AutoValue_SchedulerConfig_ConfigValue extends SchedulerConfig.Config
         this.flags = set;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue
+    @Override
     long getDelta() {
         return this.delta;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue
+    @Override
     long getMaxAllowedDelay() {
         return this.maxAllowedDelay;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue
+    @Override
     Set<SchedulerConfig.Flag> getFlags() {
         return this.flags;
     }
@@ -52,25 +51,27 @@ final class AutoValue_SchedulerConfig_ConfigValue extends SchedulerConfig.Config
         return this.flags.hashCode() ^ ((((((int) (j ^ (j >>> 32))) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends SchedulerConfig.ConfigValue.Builder {
         private Long delta;
         private Set<SchedulerConfig.Flag> flags;
         private Long maxAllowedDelay;
 
-        @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue.Builder
+        Builder() {
+        }
+
+        @Override
         public SchedulerConfig.ConfigValue.Builder setDelta(long j) {
             this.delta = Long.valueOf(j);
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue.Builder
+        @Override
         public SchedulerConfig.ConfigValue.Builder setMaxAllowedDelay(long j) {
             this.maxAllowedDelay = Long.valueOf(j);
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue.Builder
+        @Override
         public SchedulerConfig.ConfigValue.Builder setFlags(Set<SchedulerConfig.Flag> set) {
             if (set == null) {
                 throw new NullPointerException("Null flags");
@@ -79,7 +80,7 @@ final class AutoValue_SchedulerConfig_ConfigValue extends SchedulerConfig.Config
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig.ConfigValue.Builder
+        @Override
         public SchedulerConfig.ConfigValue build() {
             String str;
             if (this.delta != null) {

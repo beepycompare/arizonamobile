@@ -9,7 +9,6 @@ import com.androidplot.ui.TableModel;
 import com.androidplot.ui.widget.LegendWidget;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PieLegendWidget extends LegendWidget<PieLegendItem> {
     private PieChart pieChart;
 
@@ -18,13 +17,12 @@ public class PieLegendWidget extends LegendWidget<PieLegendItem> {
         this.pieChart = pieChart;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.widget.LegendWidget
+    @Override
     public void drawIcon(Canvas canvas, RectF rectF, PieLegendItem pieLegendItem) {
         canvas.drawRect(rectF, pieLegendItem.formatter.getFillPaint());
     }
 
-    @Override // com.androidplot.ui.widget.LegendWidget
+    @Override
     protected List<PieLegendItem> getLegendItems() {
         ArrayList arrayList = new ArrayList();
         for (SeriesBundle<Segment, SegmentFormatter> seriesBundle : this.pieChart.getRegistry().getLegendEnabledItems()) {

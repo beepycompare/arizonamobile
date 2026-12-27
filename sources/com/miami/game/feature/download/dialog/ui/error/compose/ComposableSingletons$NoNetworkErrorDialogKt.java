@@ -10,27 +10,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NoNetworkErrorDialog.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$NoNetworkErrorDialogKt {
     public static final ComposableSingletons$NoNetworkErrorDialogKt INSTANCE = new ComposableSingletons$NoNetworkErrorDialogKt();
-
-    /* renamed from: lambda$-1799389996  reason: not valid java name */
-    private static Function3<BoxScope, Composer, Integer, Unit> f56lambda$1799389996 = ComposableLambdaKt.composableLambdaInstance(-1799389996, false, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.error.compose.ComposableSingletons$NoNetworkErrorDialogKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> f56lambda$1799389996 = ComposableLambdaKt.composableLambdaInstance(-1799389996, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$NoNetworkErrorDialogKt.lambda__1799389996$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    /* renamed from: getLambda$-1799389996$dialogs  reason: not valid java name */
-    public final Function3<BoxScope, Composer, Integer, Unit> m9851getLambda$1799389996$dialogs() {
+    public final Function3<BoxScope, Composer, Integer, Unit> m9852getLambda$1799389996$dialogs() {
         return f56lambda$1799389996;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1799389996$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
+    static final Unit lambda__1799389996$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C74@2788L10,74@2761L88:NoNetworkErrorDialog.kt#d3gn1w");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

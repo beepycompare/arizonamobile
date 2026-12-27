@@ -8,7 +8,6 @@ import com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkSch
 import com.google.android.datatransport.runtime.scheduling.persistence.EventStore;
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class SchedulingModule_WorkSchedulerFactory implements Factory<WorkScheduler> {
     private final Provider<Clock> clockProvider;
     private final Provider<SchedulerConfig> configProvider;
@@ -22,7 +21,7 @@ public final class SchedulingModule_WorkSchedulerFactory implements Factory<Work
         this.clockProvider = provider4;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public WorkScheduler get() {
         return workScheduler(this.contextProvider.get(), this.eventStoreProvider.get(), this.configProvider.get(), this.clockProvider.get());
     }

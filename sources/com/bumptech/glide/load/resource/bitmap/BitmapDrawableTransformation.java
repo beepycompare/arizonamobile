@@ -9,7 +9,6 @@ import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.util.Preconditions;
 import java.security.MessageDigest;
 @Deprecated
-/* loaded from: classes4.dex */
 public class BitmapDrawableTransformation implements Transformation<BitmapDrawable> {
     private final Transformation<Drawable> wrapped;
 
@@ -21,12 +20,11 @@ public class BitmapDrawableTransformation implements Transformation<BitmapDrawab
         this.wrapped = (Transformation) Preconditions.checkNotNull(new DrawableTransformation(transformation, false));
     }
 
-    @Override // com.bumptech.glide.load.Transformation
+    @Override
     public Resource<BitmapDrawable> transform(Context context, Resource<BitmapDrawable> resource, int i, int i2) {
         return convertToBitmapDrawableResource(this.wrapped.transform(context, convertToDrawableResource(resource), i, i2));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static Resource<BitmapDrawable> convertToBitmapDrawableResource(Resource<Drawable> resource) {
         if (resource.get() instanceof BitmapDrawable) {
             return resource;
@@ -34,7 +32,7 @@ public class BitmapDrawableTransformation implements Transformation<BitmapDrawab
         throw new IllegalArgumentException("Wrapped transformation unexpectedly returned a non BitmapDrawable resource: " + resource.get());
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof BitmapDrawableTransformation) {
             return this.wrapped.equals(((BitmapDrawableTransformation) obj).wrapped);
@@ -42,12 +40,12 @@ public class BitmapDrawableTransformation implements Transformation<BitmapDrawab
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return this.wrapped.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         this.wrapped.updateDiskCacheKey(messageDigest);
     }

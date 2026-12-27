@@ -2,26 +2,20 @@ package com.google.android.gms.measurement.internal;
 
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.content.res.Resources;
 import android.os.Bundle;
 import android.text.TextUtils;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.ProcessUtils;
 import com.google.android.gms.common.wrappers.Wrappers;
 import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzal extends zzje {
     private Boolean zza;
     private String zzb;
     private zzak zzc;
     private Boolean zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzal(zzic zzicVar) {
+    zzal(zzic zzicVar) {
         super(zzicVar);
         this.zzc = zzaj.zza;
     }
@@ -85,8 +79,7 @@ public final class zzal extends zzje {
         return "1".equals(this.zzc.zza(str, "measurement.event_sampling_enabled"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzE() {
+    final boolean zzE() {
         if (this.zza == null) {
             Boolean zzr = zzr("app_measurement_lite");
             this.zza = zzr;
@@ -97,13 +90,11 @@ public final class zzal extends zzje {
         return this.zza.booleanValue() || !this.zzu.zzp();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza(zzak zzakVar) {
+    final void zza(zzak zzakVar) {
         this.zzc = zzakVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzb() {
+    final String zzb() {
         this.zzu.zzaV();
         return "FA";
     }
@@ -116,21 +107,18 @@ public final class zzal extends zzje {
         return zzn(str, zzfy.zzX, 25, 100);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zze(String str, boolean z) {
+    final int zze(String str, boolean z) {
         if (z) {
             return zzn(str, zzfy.zzag, 100, 500);
         }
         return 500;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzf(String str, boolean z) {
+    final int zzf(String str, boolean z) {
         return Math.max(zze(str, z), 256);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzh(String str) {
+    final int zzh(String str) {
         return zzn(str, zzfy.zzW, 500, 2000);
     }
 
@@ -251,8 +239,7 @@ public final class zzal extends zzje {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Boolean zzr(String str) {
+    final Boolean zzr(String str) {
         Preconditions.checkNotEmpty(str);
         Bundle zzq = zzq();
         if (zzq == null) {
@@ -265,36 +252,56 @@ public final class zzal extends zzje {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x002e A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final List zzs(String str) {
-        Integer valueOf;
-        Preconditions.checkNotEmpty("analytics.safelisted_events");
-        Bundle zzq = zzq();
-        if (zzq == null) {
-            this.zzu.zzaW().zzb().zza("Failed to load metadata: Metadata bundle is null");
-        } else if (zzq.containsKey("analytics.safelisted_events")) {
-            valueOf = Integer.valueOf(zzq.getInt("analytics.safelisted_events"));
-            if (valueOf != null) {
-                try {
-                    String[] stringArray = this.zzu.zzaZ().getResources().getStringArray(valueOf.intValue());
-                    if (stringArray == null) {
-                        return null;
-                    }
-                    return Arrays.asList(stringArray);
-                } catch (Resources.NotFoundException e) {
-                    this.zzu.zzaW().zzb().zzb("Failed to load string array from metadata: resource not found", e);
-                }
-            }
-            return null;
-        }
-        valueOf = null;
-        if (valueOf != null) {
-        }
-        return null;
+    final java.util.List zzs(java.lang.String r4) {
+        /*
+            r3 = this;
+            java.lang.String r4 = "analytics.safelisted_events"
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r4)
+            android.os.Bundle r0 = r3.zzq()
+            r1 = 0
+            if (r0 != 0) goto L1d
+            com.google.android.gms.measurement.internal.zzic r4 = r3.zzu
+            com.google.android.gms.measurement.internal.zzgu r4 = r4.zzaW()
+            com.google.android.gms.measurement.internal.zzgs r4 = r4.zzb()
+            java.lang.String r0 = "Failed to load metadata: Metadata bundle is null"
+            r4.zza(r0)
+        L1b:
+            r4 = r1
+            goto L2c
+        L1d:
+            boolean r2 = r0.containsKey(r4)
+            if (r2 != 0) goto L24
+            goto L1b
+        L24:
+            int r4 = r0.getInt(r4)
+            java.lang.Integer r4 = java.lang.Integer.valueOf(r4)
+        L2c:
+            if (r4 == 0) goto L58
+            com.google.android.gms.measurement.internal.zzic r0 = r3.zzu     // Catch: android.content.res.Resources.NotFoundException -> L48
+            android.content.Context r0 = r0.zzaZ()     // Catch: android.content.res.Resources.NotFoundException -> L48
+            android.content.res.Resources r0 = r0.getResources()     // Catch: android.content.res.Resources.NotFoundException -> L48
+            int r4 = r4.intValue()     // Catch: android.content.res.Resources.NotFoundException -> L48
+            java.lang.String[] r4 = r0.getStringArray(r4)     // Catch: android.content.res.Resources.NotFoundException -> L48
+            if (r4 != 0) goto L43
+            return r1
+        L43:
+            java.util.List r3 = java.util.Arrays.asList(r4)     // Catch: android.content.res.Resources.NotFoundException -> L48
+            return r3
+        L48:
+            r4 = move-exception
+            com.google.android.gms.measurement.internal.zzic r3 = r3.zzu
+            com.google.android.gms.measurement.internal.zzgu r3 = r3.zzaW()
+            com.google.android.gms.measurement.internal.zzgs r3 = r3.zzb()
+            java.lang.String r0 = "Failed to load string array from metadata: resource not found"
+            r3.zzb(r0, r4)
+        L58:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzal.zzs(java.lang.String):java.util.List");
     }
 
     public final boolean zzt() {

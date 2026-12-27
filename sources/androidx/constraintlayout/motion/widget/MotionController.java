@@ -34,7 +34,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class MotionController {
     static final int BOUNCE = 4;
     private static final boolean DEBUG = false;
@@ -112,13 +111,11 @@ public class MotionController {
         this.mTransformPivotView = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MotionPaths getKeyFrame(int i) {
+    MotionPaths getKeyFrame(int i) {
         return this.mMotionPaths.get(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MotionController(View view) {
+    MotionController(View view) {
         setView(view);
     }
 
@@ -184,8 +181,7 @@ public class MotionController {
         this.mForceMeasure = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void buildPath(float[] fArr, int i) {
+    void buildPath(float[] fArr, int i) {
         float f;
         float f2 = 1.0f;
         float f3 = 1.0f / (i - 1);
@@ -260,8 +256,7 @@ public class MotionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double[] getPos(double d) {
+    double[] getPos(double d) {
         this.mSpline[0].getPos(d, this.mInterpolateData);
         CurveFit curveFit = this.mArcSpline;
         if (curveFit != null) {
@@ -379,8 +374,7 @@ public class MotionController {
         return f2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public KeyPositionBase getPositionKeyframe(int i, int i2, float f, float f2) {
+    KeyPositionBase getPositionKeyframe(int i, int i2, float f, float f2) {
         int i3;
         int i4;
         float f3;
@@ -421,8 +415,7 @@ public class MotionController {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int buildKeyFrames(float[] fArr, int[] iArr) {
+    int buildKeyFrames(float[] fArr, int[] iArr) {
         if (fArr != null) {
             double[] timePoints = this.mSpline[0].getTimePoints();
             if (iArr != null) {
@@ -466,8 +459,7 @@ public class MotionController {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAttributeValues(String str, float[] fArr, int i) {
+    int getAttributeValues(String str, float[] fArr, int i) {
         ViewSpline viewSpline = this.mAttributesMap.get(str);
         if (viewSpline == null) {
             return -1;
@@ -478,14 +470,12 @@ public class MotionController {
         return fArr.length;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void buildRect(float f, float[] fArr, int i) {
+    void buildRect(float f, float[] fArr, int i) {
         this.mSpline[0].getPos(getAdjustedPosition(f, null), this.mInterpolateData);
         this.mStartMotionPath.getRect(this.mInterpolateVariables, this.mInterpolateData, fArr, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void buildRectangles(float[] fArr, int i) {
+    void buildRectangles(float[] fArr, int i) {
         float f = 1.0f / (i - 1);
         for (int i2 = 0; i2 < i; i2++) {
             this.mSpline[0].getPos(getAdjustedPosition(i2 * f, null), this.mInterpolateData);
@@ -493,8 +483,7 @@ public class MotionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getKeyFrameParameter(int i, float f, float f2) {
+    float getKeyFrameParameter(int i, float f, float f2) {
         float f3 = this.mEndMotionPath.mX - this.mStartMotionPath.mX;
         float f4 = this.mEndMotionPath.mY - this.mStartMotionPath.mY;
         float f5 = this.mStartMotionPath.mX + (this.mStartMotionPath.mWidth / 2.0f);
@@ -538,8 +527,7 @@ public class MotionController {
         this.mMotionPaths.add((-binarySearch) - 1, motionPaths);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addKeys(ArrayList<Key> arrayList) {
+    void addKeys(ArrayList<Key> arrayList) {
         this.mKeyList.addAll(arrayList);
     }
 
@@ -880,8 +868,7 @@ public class MotionController {
         return this.mView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartCurrentState(View view) {
+    void setStartCurrentState(View view) {
         this.mStartMotionPath.mTime = 0.0f;
         this.mStartMotionPath.mPosition = 0.0f;
         this.mStartMotionPath.setBounds(view.getX(), view.getY(), view.getWidth(), view.getHeight());
@@ -942,8 +929,7 @@ public class MotionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartState(Rect rect, ConstraintSet constraintSet, int i, int i2) {
+    void setStartState(Rect rect, ConstraintSet constraintSet, int i, int i2) {
         MotionController motionController;
         Rect rect2;
         int i3 = constraintSet.mRotate;
@@ -973,8 +959,8 @@ public class MotionController {
         if (i != -2) {
             if (i == -1) {
                 final Easing interpolator = Easing.getInterpolator(str);
-                return new Interpolator() { // from class: androidx.constraintlayout.motion.widget.MotionController.1
-                    @Override // android.animation.TimeInterpolator
+                return new Interpolator() {
+                    @Override
                     public float getInterpolation(float f) {
                         return (float) Easing.this.get(f);
                     }
@@ -1000,8 +986,7 @@ public class MotionController {
         return AnimationUtils.loadInterpolator(context, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndState(Rect rect, ConstraintSet constraintSet, int i, int i2) {
+    void setEndState(Rect rect, ConstraintSet constraintSet, int i, int i2) {
         MotionController motionController;
         int i3 = constraintSet.mRotate;
         if (i3 != 0) {
@@ -1019,8 +1004,7 @@ public class MotionController {
         motionController.mEndPoint.setState(rect, constraintSet, i3, motionController.mId);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBothStates(View view) {
+    void setBothStates(View view) {
         this.mStartMotionPath.mTime = 0.0f;
         this.mStartMotionPath.mPosition = 0.0f;
         this.mNoMovement = true;
@@ -1072,8 +1056,7 @@ public class MotionController {
         return f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void endTrigger(boolean z) {
+    void endTrigger(boolean z) {
         if (!"button".equals(Debug.getName(this.mView)) || this.mKeyTriggers == null) {
             return;
         }
@@ -1088,8 +1071,7 @@ public class MotionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean interpolate(View view, float f, long j, KeyCache keyCache) {
+    boolean interpolate(View view, float f, long j, KeyCache keyCache) {
         ViewTimeCycle.PathRotate pathRotate;
         boolean z;
         View view2;
@@ -1267,8 +1249,7 @@ public class MotionController {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getDpDt(float f, float f2, float f3, float[] fArr) {
+    void getDpDt(float f, float f2, float f3, float[] fArr) {
         double[] dArr;
         float adjustedPosition = getAdjustedPosition(f, this.mVelocity);
         CurveFit[] curveFitArr = this.mSpline;
@@ -1307,8 +1288,7 @@ public class MotionController {
         fArr[1] = (f6 * (1.0f - f3)) + (f7 * f3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getPostLayoutDvDp(float f, int i, int i2, float f2, float f3, float[] fArr) {
+    void getPostLayoutDvDp(float f, int i, int i2, float f2, float f3, float[] fArr) {
         float adjustedPosition = getAdjustedPosition(f, this.mVelocity);
         HashMap<String, ViewSpline> hashMap = this.mAttributesMap;
         ViewSpline viewSpline = hashMap == null ? null : hashMap.get("translationX");
@@ -1400,8 +1380,7 @@ public class MotionController {
         return this.mView.getContext().getResources().getResourceEntryName(this.mView.getId());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void positionKeyframe(View view, KeyPositionBase keyPositionBase, float f, float f2, String[] strArr, float[] fArr) {
+    void positionKeyframe(View view, KeyPositionBase keyPositionBase, float f, float f2, String[] strArr, float[] fArr) {
         RectF rectF = new RectF();
         rectF.left = this.mStartMotionPath.mX;
         rectF.top = this.mStartMotionPath.mY;

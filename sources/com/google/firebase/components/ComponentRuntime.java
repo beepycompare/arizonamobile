@@ -20,10 +20,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes4.dex */
 public class ComponentRuntime implements ComponentContainer, ComponentLoader {
-    private static final Provider<Set<Object>> EMPTY_PROVIDER = new Provider() { // from class: com.google.firebase.components.ComponentRuntime$$ExternalSyntheticLambda1
-        @Override // com.google.firebase.inject.Provider
+    private static final Provider<Set<Object>> EMPTY_PROVIDER = new Provider() {
+        @Override
         public final Object get() {
             Set emptySet;
             emptySet = Collections.emptySet();
@@ -39,8 +38,7 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
     private Set<String> processedCoroutineDispatcherInterfaces;
     private final List<Provider<ComponentRegistrar>> unprocessedRegistrarProviders;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ ComponentRegistrar lambda$toProviders$1(ComponentRegistrar componentRegistrar) {
+    static ComponentRegistrar lambda$toProviders$1(ComponentRegistrar componentRegistrar) {
         return componentRegistrar;
     }
 
@@ -117,10 +115,10 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
                 CycleDetector.detect(arrayList2);
             }
             for (final Component<?> component : list) {
-                this.components.put(component, new Lazy(new Provider() { // from class: com.google.firebase.components.ComponentRuntime$$ExternalSyntheticLambda2
-                    @Override // com.google.firebase.inject.Provider
+                this.components.put(component, new Lazy(new Provider() {
+                    @Override
                     public final Object get() {
-                        return ComponentRuntime.this.m9737xc080f8d8(component);
+                        return ComponentRuntime.this.m9738xc080f8d8(component);
                     }
                 }));
             }
@@ -134,9 +132,7 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         maybeInitializeEagerComponents();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$discoverComponents$0$com-google-firebase-components-ComponentRuntime  reason: not valid java name */
-    public /* synthetic */ Object m9737xc080f8d8(Component component) {
+    Object m9738xc080f8d8(Component component) {
         return component.getFactory().create(new RestrictedComponentContainer(component, this));
     }
 
@@ -150,8 +146,8 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
     private static Iterable<Provider<ComponentRegistrar>> toProviders(Iterable<ComponentRegistrar> iterable) {
         ArrayList arrayList = new ArrayList();
         for (final ComponentRegistrar componentRegistrar : iterable) {
-            arrayList.add(new Provider() { // from class: com.google.firebase.components.ComponentRuntime$$ExternalSyntheticLambda0
-                @Override // com.google.firebase.inject.Provider
+            arrayList.add(new Provider() {
+                @Override
                 public final Object get() {
                     return ComponentRuntime.lambda$toProviders$1(ComponentRegistrar.this);
                 }
@@ -180,8 +176,8 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
                         map.put(qualified, provider);
                     } else {
                         final OptionalProvider optionalProvider = (OptionalProvider) map.get(qualified);
-                        arrayList.add(new Runnable() { // from class: com.google.firebase.components.ComponentRuntime$$ExternalSyntheticLambda3
-                            @Override // java.lang.Runnable
+                        arrayList.add(new Runnable() {
+                            @Override
                             public final void run() {
                                 OptionalProvider.this.set(provider);
                             }
@@ -216,8 +212,8 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
             } else {
                 final LazySet<?> lazySet = map.get(entry2.getKey());
                 for (final Provider provider : (Set) entry2.getValue()) {
-                    arrayList.add(new Runnable() { // from class: com.google.firebase.components.ComponentRuntime$$ExternalSyntheticLambda4
-                        @Override // java.lang.Runnable
+                    arrayList.add(new Runnable() {
+                        @Override
                         public final void run() {
                             LazySet.this.add(provider);
                         }
@@ -228,13 +224,13 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         return arrayList;
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public synchronized <T> Provider<T> getProvider(Qualified<T> qualified) {
         Preconditions.checkNotNull(qualified, "Null interface requested.");
         return (Provider<T>) this.lazyInstanceMap.get(qualified);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Deferred<T> getDeferred(Qualified<T> qualified) {
         Provider<T> provider = getProvider(qualified);
         if (provider == null) {
@@ -246,7 +242,7 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         return OptionalProvider.of(provider);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public synchronized <T> Provider<Set<T>> setOfProvider(Qualified<T> qualified) {
         LazySet<?> lazySet = this.lazySetMap.get(qualified);
         if (lazySet != null) {
@@ -276,7 +272,7 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         this.eventBus.enablePublishingAndFlushPending();
     }
 
-    @Override // com.google.firebase.dynamicloading.ComponentLoader
+    @Override
     public void discoverComponents() {
         synchronized (this) {
             if (this.unprocessedRegistrarProviders.isEmpty()) {
@@ -314,15 +310,13 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         return this.components.keySet();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private final Executor defaultExecutor;
         private final List<Provider<ComponentRegistrar>> lazyRegistrars = new ArrayList();
         private final List<Component<?>> additionalComponents = new ArrayList();
         private ComponentRegistrarProcessor componentRegistrarProcessor = ComponentRegistrarProcessor.NOOP;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ ComponentRegistrar lambda$addComponentRegistrar$0(ComponentRegistrar componentRegistrar) {
+        static ComponentRegistrar lambda$addComponentRegistrar$0(ComponentRegistrar componentRegistrar) {
             return componentRegistrar;
         }
 
@@ -336,8 +330,8 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         }
 
         public Builder addComponentRegistrar(final ComponentRegistrar componentRegistrar) {
-            this.lazyRegistrars.add(new Provider() { // from class: com.google.firebase.components.ComponentRuntime$Builder$$ExternalSyntheticLambda0
-                @Override // com.google.firebase.inject.Provider
+            this.lazyRegistrars.add(new Provider() {
+                @Override
                 public final Object get() {
                     return ComponentRuntime.Builder.lambda$addComponentRegistrar$0(ComponentRegistrar.this);
                 }

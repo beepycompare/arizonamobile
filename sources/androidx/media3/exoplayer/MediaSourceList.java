@@ -31,9 +31,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class MediaSourceList {
+final class MediaSourceList {
     private static final String TAG = "MediaSourceList";
     private final HandlerWrapper eventHandler;
     private final AnalyticsCollector eventListener;
@@ -48,7 +46,6 @@ public final class MediaSourceList {
     private final HashMap<MediaSourceHolder, MediaSourceAndListener> childSources = new HashMap<>();
     private final Set<MediaSourceHolder> enabledMediaSourceHolders = new HashSet();
 
-    /* loaded from: classes3.dex */
     public interface MediaSourceListInfoRefreshListener {
         void onPlaylistUpdateRequested();
     }
@@ -267,7 +264,6 @@ public final class MediaSourceList {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(MediaSourceHolder mediaSourceHolder, MediaSource.MediaPeriodId mediaPeriodId) {
         for (int i = 0; i < mediaSourceHolder.activeMediaPeriodIds.size(); i++) {
             if (mediaSourceHolder.activeMediaPeriodIds.get(i).windowSequenceNumber == mediaPeriodId.windowSequenceNumber) {
@@ -277,15 +273,14 @@ public final class MediaSourceList {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getWindowIndexForChildWindowIndex(MediaSourceHolder mediaSourceHolder, int i) {
         return i + mediaSourceHolder.firstWindowIndexInChild;
     }
 
     private void prepareChildSource(MediaSourceHolder mediaSourceHolder) {
         MaskingMediaSource maskingMediaSource = mediaSourceHolder.mediaSource;
-        MediaSource.MediaSourceCaller mediaSourceCaller = new MediaSource.MediaSourceCaller() { // from class: androidx.media3.exoplayer.MediaSourceList$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
+        MediaSource.MediaSourceCaller mediaSourceCaller = new MediaSource.MediaSourceCaller() {
+            @Override
             public final void onSourceInfoRefreshed(MediaSource mediaSource, Timeline timeline) {
                 MediaSourceList.this.m8858x10419188(mediaSource, timeline);
             }
@@ -297,9 +292,7 @@ public final class MediaSourceList {
         maskingMediaSource.prepareSource(mediaSourceCaller, this.mediaTransferListener, this.playerId);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$prepareChildSource$0$androidx-media3-exoplayer-MediaSourceList  reason: not valid java name */
-    public /* synthetic */ void m8858x10419188(MediaSource mediaSource, Timeline timeline) {
+    void m8858x10419188(MediaSource mediaSource, Timeline timeline) {
         this.mediaSourceListInfoListener.onPlaylistUpdateRequested();
     }
 
@@ -325,9 +318,7 @@ public final class MediaSourceList {
         return PlaylistTimeline.getConcatenatedUid(mediaSourceHolder.uid, obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class MediaSourceHolder implements MediaSourceInfoHolder {
+    static final class MediaSourceHolder implements MediaSourceInfoHolder {
         public int firstWindowIndexInChild;
         public boolean isRemoved;
         public final MaskingMediaSource mediaSource;
@@ -344,20 +335,18 @@ public final class MediaSourceList {
             this.activeMediaPeriodIds.clear();
         }
 
-        @Override // androidx.media3.exoplayer.MediaSourceInfoHolder
+        @Override
         public Object getUid() {
             return this.uid;
         }
 
-        @Override // androidx.media3.exoplayer.MediaSourceInfoHolder
+        @Override
         public Timeline getTimeline() {
             return this.mediaSource.getTimeline();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaSourceAndListener {
+    private static final class MediaSourceAndListener {
         public final MediaSource.MediaSourceCaller caller;
         public final ForwardingEventListener eventListener;
         public final MediaSource mediaSource;
@@ -369,21 +358,19 @@ public final class MediaSourceList {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class ForwardingEventListener implements MediaSourceEventListener, DrmSessionEventListener {
+    private final class ForwardingEventListener implements MediaSourceEventListener, DrmSessionEventListener {
         private final MediaSourceHolder id;
 
         public ForwardingEventListener(MediaSourceHolder mediaSourceHolder) {
             this.id = mediaSourceHolder;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadStarted(int i, MediaSource.MediaPeriodId mediaPeriodId, final LoadEventInfo loadEventInfo, final MediaLoadData mediaLoadData, final int i2) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda11
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8869x11454fa7(eventParameters, loadEventInfo, mediaLoadData, i2);
                     }
@@ -391,18 +378,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onLoadStarted$0$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8869x11454fa7(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, int i) {
+        void m8869x11454fa7(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, int i) {
             MediaSourceList.this.eventListener.onLoadStarted(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, loadEventInfo, mediaLoadData, i);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadCompleted(int i, MediaSource.MediaPeriodId mediaPeriodId, final LoadEventInfo loadEventInfo, final MediaLoadData mediaLoadData) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda9
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8867x562f44b2(eventParameters, loadEventInfo, mediaLoadData);
                     }
@@ -410,18 +395,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onLoadCompleted$1$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8867x562f44b2(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
+        void m8867x562f44b2(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
             MediaSourceList.this.eventListener.onLoadCompleted(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, loadEventInfo, mediaLoadData);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadCanceled(int i, MediaSource.MediaPeriodId mediaPeriodId, final LoadEventInfo loadEventInfo, final MediaLoadData mediaLoadData) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda3
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8866x36d40f85(eventParameters, loadEventInfo, mediaLoadData);
                     }
@@ -429,18 +412,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onLoadCanceled$2$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8866x36d40f85(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
+        void m8866x36d40f85(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
             MediaSourceList.this.eventListener.onLoadCanceled(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, loadEventInfo, mediaLoadData);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadError(int i, MediaSource.MediaPeriodId mediaPeriodId, final LoadEventInfo loadEventInfo, final MediaLoadData mediaLoadData, final IOException iOException, final boolean z) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8868x67e35871(eventParameters, loadEventInfo, mediaLoadData, iOException, z);
                     }
@@ -448,18 +429,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onLoadError$3$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8868x67e35871(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
+        void m8868x67e35871(Pair pair, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
             MediaSourceList.this.eventListener.onLoadError(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, loadEventInfo, mediaLoadData, iOException, z);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onUpstreamDiscarded(int i, MediaSource.MediaPeriodId mediaPeriodId, final MediaLoadData mediaLoadData) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8870xcc5b5192(eventParameters, mediaLoadData);
                     }
@@ -467,18 +446,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onUpstreamDiscarded$4$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8870xcc5b5192(Pair pair, MediaLoadData mediaLoadData) {
+        void m8870xcc5b5192(Pair pair, MediaLoadData mediaLoadData) {
             MediaSourceList.this.eventListener.onUpstreamDiscarded(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) Preconditions.checkNotNull((MediaSource.MediaPeriodId) pair.second), mediaLoadData);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onDownstreamFormatChanged(int i, MediaSource.MediaPeriodId mediaPeriodId, final MediaLoadData mediaLoadData) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda6
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8859xf34172ec(eventParameters, mediaLoadData);
                     }
@@ -486,18 +463,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDownstreamFormatChanged$5$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8859xf34172ec(Pair pair, MediaLoadData mediaLoadData) {
+        void m8859xf34172ec(Pair pair, MediaLoadData mediaLoadData) {
             MediaSourceList.this.eventListener.onDownstreamFormatChanged(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, mediaLoadData);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmSessionAcquired(int i, MediaSource.MediaPeriodId mediaPeriodId, final int i2) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda10
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8863xe036324f(eventParameters, i2);
                     }
@@ -505,18 +480,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDrmSessionAcquired$6$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8863xe036324f(Pair pair, int i) {
+        void m8863xe036324f(Pair pair, int i) {
             MediaSourceList.this.eventListener.onDrmSessionAcquired(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, i);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmKeysLoaded(int i, MediaSource.MediaPeriodId mediaPeriodId, final KeyRequestInfo keyRequestInfo) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8860x3f5587cb(eventParameters, keyRequestInfo);
                     }
@@ -524,18 +497,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDrmKeysLoaded$7$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8860x3f5587cb(Pair pair, KeyRequestInfo keyRequestInfo) {
+        void m8860x3f5587cb(Pair pair, KeyRequestInfo keyRequestInfo) {
             MediaSourceList.this.eventListener.onDrmKeysLoaded(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, keyRequestInfo);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmSessionManagerError(int i, MediaSource.MediaPeriodId mediaPeriodId, final Exception exc) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda5
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8864x6070cdde(eventParameters, exc);
                     }
@@ -543,18 +514,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDrmSessionManagerError$8$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8864x6070cdde(Pair pair, Exception exc) {
+        void m8864x6070cdde(Pair pair, Exception exc) {
             MediaSourceList.this.eventListener.onDrmSessionManagerError(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second, exc);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmKeysRestored(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda7
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8862x356ec9e(eventParameters);
                     }
@@ -562,18 +531,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDrmKeysRestored$9$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8862x356ec9e(Pair pair) {
+        void m8862x356ec9e(Pair pair) {
             MediaSourceList.this.eventListener.onDrmKeysRestored(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmKeysRemoved(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda4
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8861x32cca0d6(eventParameters);
                     }
@@ -581,18 +548,16 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDrmKeysRemoved$10$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8861x32cca0d6(Pair pair) {
+        void m8861x32cca0d6(Pair pair) {
             MediaSourceList.this.eventListener.onDrmKeysRemoved(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmSessionReleased(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             final Pair<Integer, MediaSource.MediaPeriodId> eventParameters = getEventParameters(i, mediaPeriodId);
             if (eventParameters != null) {
-                MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaSourceList$ForwardingEventListener$$ExternalSyntheticLambda8
-                    @Override // java.lang.Runnable
+                MediaSourceList.this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaSourceList.ForwardingEventListener.this.m8865xbda1950(eventParameters);
                     }
@@ -600,9 +565,7 @@ public final class MediaSourceList {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDrmSessionReleased$11$androidx-media3-exoplayer-MediaSourceList$ForwardingEventListener  reason: not valid java name */
-        public /* synthetic */ void m8865xbda1950(Pair pair) {
+        void m8865xbda1950(Pair pair) {
             MediaSourceList.this.eventListener.onDrmSessionReleased(((Integer) pair.first).intValue(), (MediaSource.MediaPeriodId) pair.second);
         }
 

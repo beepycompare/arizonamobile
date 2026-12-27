@@ -21,12 +21,9 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Chip.kt */
 @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J)\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000bH\u0016¢\u0006\u0004\b\f\u0010\rJ\"\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00110\b2\u0006\u0010\u0012\u001a\u00020\u000fH\u0016J\"\u0010\u0013\u001a\u00020\u000f*\u00020\u00102\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00110\b2\u0006\u0010\u0012\u001a\u00020\u000fH\u0016J\"\u0010\u0014\u001a\u00020\u000f*\u00020\u00102\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00110\b2\u0006\u0010\u0015\u001a\u00020\u000fH\u0016J\"\u0010\u0016\u001a\u00020\u000f*\u00020\u00102\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00110\b2\u0006\u0010\u0015\u001a\u00020\u000fH\u0016¨\u0006\u0017"}, d2 = {"Landroidx/compose/material3/ChipLayoutMeasurePolicy;", "Landroidx/compose/ui/layout/MeasurePolicy;", "<init>", "()V", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;", "minIntrinsicHeight", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "width", "maxIntrinsicHeight", "minIntrinsicWidth", "height", "maxIntrinsicWidth", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class ChipLayoutMeasurePolicy implements MeasurePolicy {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$3(Placeable placeable, int i, int i2, Placeable placeable2, int i3, Placeable placeable3, int i4, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$3(Placeable placeable, int i, int i2, Placeable placeable2, int i3, Placeable placeable3, int i4, Placeable.PlacementScope placementScope) {
         if (placeable != null) {
             Placeable.PlacementScope.placeRelative$default(placementScope, placeable, 0, Alignment.Companion.getCenterVertically().align(i, i2), 0.0f, 4, null);
         }
@@ -37,8 +34,7 @@ final class ChipLayoutMeasurePolicy implements MeasurePolicy {
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         Measurable measurable;
         Measurable measurable2;
@@ -84,8 +80,8 @@ final class ChipLayoutMeasurePolicy implements MeasurePolicy {
                 final Placeable mo6818measureBRTryo03 = measurable5.mo6818measureBRTryo0(ConstraintsKt.m8133offsetNN6EwU$default(j, -(widthOrZero + widthOrZero2), 0, 2, null));
                 final int max = Math.max(heightOrZero, Math.max(mo6818measureBRTryo03.getHeight(), heightOrZero2));
                 final Placeable placeable = mo6818measureBRTryo02;
-                return MeasureScope.layout$default(measureScope, mo6818measureBRTryo03.getWidth() + widthOrZero + widthOrZero2, max, null, new Function1() { // from class: androidx.compose.material3.ChipLayoutMeasurePolicy$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                return MeasureScope.layout$default(measureScope, mo6818measureBRTryo03.getWidth() + widthOrZero + widthOrZero2, max, null, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return ChipLayoutMeasurePolicy.measure_3p2s80s$lambda$3(Placeable.this, heightOrZero, max, mo6818measureBRTryo03, widthOrZero, placeable, heightOrZero2, (Placeable.PlacementScope) obj);
                     }
@@ -96,7 +92,7 @@ final class ChipLayoutMeasurePolicy implements MeasurePolicy {
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         Integer valueOf;
         if (list.isEmpty()) {
@@ -125,7 +121,7 @@ final class ChipLayoutMeasurePolicy implements MeasurePolicy {
         return 0;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         Integer valueOf;
         if (list.isEmpty()) {
@@ -154,7 +150,7 @@ final class ChipLayoutMeasurePolicy implements MeasurePolicy {
         return 0;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         int size = list.size();
         int i2 = 0;
@@ -164,7 +160,7 @@ final class ChipLayoutMeasurePolicy implements MeasurePolicy {
         return i2;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         int size = list.size();
         int i2 = 0;

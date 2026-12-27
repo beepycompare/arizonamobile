@@ -14,7 +14,6 @@ import androidx.appcompat.view.ActionMode;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewPropertyAnimatorCompat;
-/* loaded from: classes.dex */
 public class ActionBarContextView extends AbsActionBarView {
     private View mClose;
     private View mCloseButton;
@@ -29,68 +28,68 @@ public class ActionBarContextView extends AbsActionBarView {
     private int mTitleStyleRes;
     private TextView mTitleView;
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return false;
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ void animateToVisibility(int i) {
+    @Override
+    public void animateToVisibility(int i) {
         super.animateToVisibility(i);
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ boolean canShowOverflowMenu() {
+    @Override
+    public boolean canShowOverflowMenu() {
         return super.canShowOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ void dismissPopupMenus() {
+    @Override
+    public void dismissPopupMenus() {
         super.dismissPopupMenus();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ int getAnimatedVisibility() {
+    @Override
+    public int getAnimatedVisibility() {
         return super.getAnimatedVisibility();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ int getContentHeight() {
+    @Override
+    public int getContentHeight() {
         return super.getContentHeight();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ boolean isOverflowMenuShowPending() {
+    @Override
+    public boolean isOverflowMenuShowPending() {
         return super.isOverflowMenuShowPending();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ boolean isOverflowReserved() {
+    @Override
+    public boolean isOverflowReserved() {
         return super.isOverflowReserved();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView, android.view.View
-    public /* bridge */ /* synthetic */ boolean onHoverEvent(MotionEvent motionEvent) {
+    @Override
+    public boolean onHoverEvent(MotionEvent motionEvent) {
         return super.onHoverEvent(motionEvent);
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView, android.view.View
-    public /* bridge */ /* synthetic */ boolean onTouchEvent(MotionEvent motionEvent) {
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ void postShowOverflowMenu() {
+    @Override
+    public void postShowOverflowMenu() {
         super.postShowOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView, android.view.View
-    public /* bridge */ /* synthetic */ void setVisibility(int i) {
+    @Override
+    public void setVisibility(int i) {
         super.setVisibility(i);
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
-    public /* bridge */ /* synthetic */ ViewPropertyAnimatorCompat setupAnimatorToVisibility(int i, long j) {
+    @Override
+    public ViewPropertyAnimatorCompat setupAnimatorToVisibility(int i, long j) {
         return super.setupAnimatorToVisibility(i, j);
     }
 
@@ -113,7 +112,7 @@ public class ActionBarContextView extends AbsActionBarView {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         if (this.mActionMenuPresenter != null) {
@@ -122,7 +121,7 @@ public class ActionBarContextView extends AbsActionBarView {
         }
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
+    @Override
     public void setContentHeight(int i) {
         this.mContentHeight = i;
     }
@@ -204,8 +203,8 @@ public class ActionBarContextView extends AbsActionBarView {
         }
         View findViewById = this.mClose.findViewById(R.id.action_mode_close_button);
         this.mCloseButton = findViewById;
-        findViewById.setOnClickListener(new View.OnClickListener() { // from class: androidx.appcompat.widget.ActionBarContextView.1
-            @Override // android.view.View.OnClickListener
+        findViewById.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view2) {
                 actionMode.finish();
             }
@@ -240,7 +239,7 @@ public class ActionBarContextView extends AbsActionBarView {
         }
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
+    @Override
     public boolean showOverflowMenu() {
         if (this.mActionMenuPresenter != null) {
             return this.mActionMenuPresenter.showOverflowMenu();
@@ -248,7 +247,7 @@ public class ActionBarContextView extends AbsActionBarView {
         return false;
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
+    @Override
     public boolean hideOverflowMenu() {
         if (this.mActionMenuPresenter != null) {
             return this.mActionMenuPresenter.hideOverflowMenu();
@@ -256,7 +255,7 @@ public class ActionBarContextView extends AbsActionBarView {
         return false;
     }
 
-    @Override // androidx.appcompat.widget.AbsActionBarView
+    @Override
     public boolean isOverflowMenuShowing() {
         if (this.mActionMenuPresenter != null) {
             return this.mActionMenuPresenter.isOverflowMenuShowing();
@@ -264,17 +263,17 @@ public class ActionBarContextView extends AbsActionBarView {
         return false;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return new ViewGroup.MarginLayoutParams(-1, -2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new ViewGroup.MarginLayoutParams(getContext(), attributeSet);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         if (View.MeasureSpec.getMode(i) != 1073741824) {
             throw new IllegalStateException(getClass().getSimpleName() + " can only be used with android:layout_width=\"match_parent\" (or fill_parent)");
@@ -339,7 +338,7 @@ public class ActionBarContextView extends AbsActionBarView {
         setMeasuredDimension(size, size2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         boolean isLayoutRtl = ViewUtils.isLayoutRtl(this);
         int paddingRight = isLayoutRtl ? (i3 - i) - getPaddingRight() : getPaddingLeft();

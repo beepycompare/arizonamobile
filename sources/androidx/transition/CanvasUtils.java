@@ -4,14 +4,12 @@ import android.graphics.Canvas;
 import android.os.Build;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes3.dex */
 class CanvasUtils {
     private static Method sInorderBarrierMethod;
     private static boolean sOrderMethodsFetched;
     private static Method sReorderBarrierMethod;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void enableZ(Canvas canvas, boolean z) {
+    static void enableZ(Canvas canvas, boolean z) {
         Method method;
         if (Build.VERSION.SDK_INT >= 29) {
             if (z) {
@@ -56,7 +54,6 @@ class CanvasUtils {
     private CanvasUtils() {
     }
 
-    /* loaded from: classes3.dex */
     static class Api29Impl {
         private Api29Impl() {
         }

@@ -1,87 +1,92 @@
 package androidx.compose.foundation.text.selection;
 
-import androidx.compose.foundation.internal.ClipboardUtils_androidKt;
-import androidx.compose.ui.platform.ClipEntry;
-import androidx.compose.ui.platform.Clipboard;
-import androidx.compose.ui.text.AnnotatedString;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldSelectionManager.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.selection.TextFieldSelectionManager$paste$1", f = "TextFieldSelectionManager.kt", i = {}, l = {928, 928}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class TextFieldSelectionManager$paste$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class TextFieldSelectionManager$paste$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ TextFieldSelectionManager this$0;
+    final TextFieldSelectionManager this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TextFieldSelectionManager$paste$1(TextFieldSelectionManager textFieldSelectionManager, Continuation<? super TextFieldSelectionManager$paste$1> continuation) {
+    TextFieldSelectionManager$paste$1(TextFieldSelectionManager textFieldSelectionManager, Continuation<? super TextFieldSelectionManager$paste$1> continuation) {
         super(2, continuation);
         this.this$0 = textFieldSelectionManager;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new TextFieldSelectionManager$paste$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((TextFieldSelectionManager$paste$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0032, code lost:
-        if (r5 == r0) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0042, code lost:
-        if (r5 == r0) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0044, code lost:
-        return r0;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            Clipboard clipboard$foundation = this.this$0.getClipboard$foundation();
-            if (clipboard$foundation != null) {
-                this.label = 1;
-                obj = clipboard$foundation.getClipEntry(this);
-            }
-            return Unit.INSTANCE;
-        } else if (i != 1) {
-            if (i == 2) {
-                ResultKt.throwOnFailure(obj);
-                AnnotatedString annotatedString = (AnnotatedString) obj;
-                if (annotatedString != null) {
-                    this.this$0.paste$foundation(annotatedString);
-                    return Unit.INSTANCE;
-                }
-                return Unit.INSTANCE;
-            }
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            ResultKt.throwOnFailure(obj);
-        }
-        ClipEntry clipEntry = (ClipEntry) obj;
-        if (clipEntry != null) {
-            this.label = 2;
-            obj = ClipboardUtils_androidKt.readAnnotatedString(clipEntry, this);
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object invokeSuspend(java.lang.Object r5) {
+        /*
+            r4 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r4.label
+            r2 = 2
+            r3 = 1
+            if (r1 == 0) goto L1e
+            if (r1 == r3) goto L1a
+            if (r1 != r2) goto L12
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L45
+        L12:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L1a:
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L35
+        L1e:
+            kotlin.ResultKt.throwOnFailure(r5)
+            androidx.compose.foundation.text.selection.TextFieldSelectionManager r5 = r4.this$0
+            androidx.compose.ui.platform.Clipboard r5 = r5.getClipboard$foundation()
+            if (r5 == 0) goto L52
+            r1 = r4
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r4.label = r3
+            java.lang.Object r5 = r5.getClipEntry(r1)
+            if (r5 != r0) goto L35
+            goto L44
+        L35:
+            androidx.compose.ui.platform.ClipEntry r5 = (androidx.compose.ui.platform.ClipEntry) r5
+            if (r5 == 0) goto L52
+            r1 = r4
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r4.label = r2
+            java.lang.Object r5 = androidx.compose.foundation.internal.ClipboardUtils_androidKt.readAnnotatedString(r5, r1)
+            if (r5 != r0) goto L45
+        L44:
+            return r0
+        L45:
+            androidx.compose.ui.text.AnnotatedString r5 = (androidx.compose.ui.text.AnnotatedString) r5
+            if (r5 != 0) goto L4a
+            goto L52
+        L4a:
+            androidx.compose.foundation.text.selection.TextFieldSelectionManager r4 = r4.this$0
+            r4.paste$foundation(r5)
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        L52:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.TextFieldSelectionManager$paste$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

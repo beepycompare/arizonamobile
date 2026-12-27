@@ -18,7 +18,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 class WithinAppServiceConnection implements ServiceConnection {
     private WithinAppServiceBinder binder;
     private boolean connectionInProgress;
@@ -27,9 +26,7 @@ class WithinAppServiceConnection implements ServiceConnection {
     private final Queue<BindRequest> intentQueue;
     private final ScheduledExecutorService scheduledExecutorService;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class BindRequest {
+    static class BindRequest {
         final Intent intent;
         private final TaskCompletionSource<Void> taskCompletionSource = new TaskCompletionSource<>();
 
@@ -38,23 +35,21 @@ class WithinAppServiceConnection implements ServiceConnection {
         }
 
         void arrangeTimeout(ScheduledExecutorService scheduledExecutorService) {
-            final ScheduledFuture<?> schedule = scheduledExecutorService.schedule(new Runnable() { // from class: com.google.firebase.messaging.WithinAppServiceConnection$BindRequest$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            final ScheduledFuture<?> schedule = scheduledExecutorService.schedule(new Runnable() {
+                @Override
                 public final void run() {
-                    WithinAppServiceConnection.BindRequest.this.m9803x9cf97a38();
+                    WithinAppServiceConnection.BindRequest.this.m9804x9cf97a38();
                 }
             }, 20L, TimeUnit.SECONDS);
-            getTask().addOnCompleteListener(scheduledExecutorService, new OnCompleteListener() { // from class: com.google.firebase.messaging.WithinAppServiceConnection$BindRequest$$ExternalSyntheticLambda1
-                @Override // com.google.android.gms.tasks.OnCompleteListener
+            getTask().addOnCompleteListener(scheduledExecutorService, new OnCompleteListener() {
+                @Override
                 public final void onComplete(Task task) {
                     schedule.cancel(false);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$arrangeTimeout$0$com-google-firebase-messaging-WithinAppServiceConnection$BindRequest  reason: not valid java name */
-        public /* synthetic */ void m9803x9cf97a38() {
+        void m9804x9cf97a38() {
             Log.w(Constants.TAG, "Service took too long to process intent: " + this.intent.getAction() + " finishing.");
             finish();
         }
@@ -63,14 +58,12 @@ class WithinAppServiceConnection implements ServiceConnection {
             return this.taskCompletionSource.getTask();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
         public void finish() {
             this.taskCompletionSource.trySetResult(null);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WithinAppServiceConnection(Context context, String str) {
+    WithinAppServiceConnection(Context context, String str) {
         this(context, str, createScheduledThreadPoolExecutor());
     }
 
@@ -90,8 +83,7 @@ class WithinAppServiceConnection implements ServiceConnection {
         this.scheduledExecutorService = scheduledExecutorService;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized Task<Void> sendIntent(Intent intent) {
+    synchronized Task<Void> sendIntent(Intent intent) {
         BindRequest bindRequest;
         if (Log.isLoggable(Constants.TAG, 3)) {
             Log.d(Constants.TAG, "new intent queued in the bind-strategy delivery");
@@ -150,7 +142,7 @@ class WithinAppServiceConnection implements ServiceConnection {
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         if (Log.isLoggable(Constants.TAG, 3)) {
             Log.d(Constants.TAG, "onServiceConnected: " + componentName);
@@ -165,7 +157,7 @@ class WithinAppServiceConnection implements ServiceConnection {
         flushQueue();
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public void onServiceDisconnected(ComponentName componentName) {
         if (Log.isLoggable(Constants.TAG, 3)) {
             Log.d(Constants.TAG, "onServiceDisconnected: " + componentName);

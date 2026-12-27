@@ -2,8 +2,6 @@ package com.google.android.gms.common.api.internal;
 
 import com.google.android.gms.common.api.internal.ListenerHolder;
 import com.google.android.gms.common.data.DataHolder;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class DataHolderNotifier<L> implements ListenerHolder.Notifier<L> {
     private final DataHolder zaa;
 
@@ -11,14 +9,14 @@ public abstract class DataHolderNotifier<L> implements ListenerHolder.Notifier<L
         this.zaa = dataHolder;
     }
 
-    @Override // com.google.android.gms.common.api.internal.ListenerHolder.Notifier
+    @Override
     public final void notifyListener(L l) {
         notifyListener(l, this.zaa);
     }
 
     protected abstract void notifyListener(L l, DataHolder dataHolder);
 
-    @Override // com.google.android.gms.common.api.internal.ListenerHolder.Notifier
+    @Override
     public void onNotifyListenerFailed() {
         DataHolder dataHolder = this.zaa;
         if (dataHolder != null) {

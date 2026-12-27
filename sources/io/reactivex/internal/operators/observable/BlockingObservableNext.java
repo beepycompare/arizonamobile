@@ -11,7 +11,6 @@ import java.util.NoSuchElementException;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class BlockingObservableNext<T> implements Iterable<T> {
     final ObservableSource<T> source;
 
@@ -19,12 +18,11 @@ public final class BlockingObservableNext<T> implements Iterable<T> {
         this.source = observableSource;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         return new NextIterator(this.source, new NextObserver());
     }
 
-    /* loaded from: classes5.dex */
     static final class NextIterator<T> implements Iterator<T> {
         private Throwable error;
         private boolean hasNext = true;
@@ -39,7 +37,7 @@ public final class BlockingObservableNext<T> implements Iterable<T> {
             this.observer = nextObserver;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             Throwable th = this.error;
             if (th != null) {
@@ -78,7 +76,7 @@ public final class BlockingObservableNext<T> implements Iterable<T> {
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public T next() {
             Throwable th = this.error;
             if (th != null) {
@@ -91,31 +89,29 @@ public final class BlockingObservableNext<T> implements Iterable<T> {
             throw new NoSuchElementException("No more elements");
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException("Read only iterator");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class NextObserver<T> extends DisposableObserver<Notification<T>> {
+    static final class NextObserver<T> extends DisposableObserver<Notification<T>> {
         private final BlockingQueue<Notification<T>> buf = new ArrayBlockingQueue(1);
         final AtomicInteger waiting = new AtomicInteger();
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
         }
 
         NextObserver() {
         }
 
-        @Override // io.reactivex.Observer
-        public /* bridge */ /* synthetic */ void onNext(Object obj) {
+        @Override
+        public void onNext(Object obj) {
             onNext((Notification) ((Notification) obj));
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             RxJavaPlugins.onError(th);
         }

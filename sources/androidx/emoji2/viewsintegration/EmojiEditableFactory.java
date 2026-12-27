@@ -2,7 +2,6 @@ package androidx.emoji2.viewsintegration;
 
 import android.text.Editable;
 import androidx.emoji2.text.SpannableBuilder;
-/* loaded from: classes2.dex */
 final class EmojiEditableFactory extends Editable.Factory {
     private static final Object INSTANCE_LOCK = new Object();
     private static volatile Editable.Factory sInstance;
@@ -26,7 +25,7 @@ final class EmojiEditableFactory extends Editable.Factory {
         return sInstance;
     }
 
-    @Override // android.text.Editable.Factory
+    @Override
     public Editable newEditable(CharSequence charSequence) {
         Class<?> cls = sWatcherClass;
         if (cls != null) {

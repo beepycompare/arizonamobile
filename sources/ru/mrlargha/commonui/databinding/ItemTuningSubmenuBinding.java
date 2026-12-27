@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemTuningSubmenuBinding implements ViewBinding {
     public final View backView;
     public final ImageView ivSubMenuIcon;
@@ -25,7 +24,7 @@ public final class ItemTuningSubmenuBinding implements ViewBinding {
         this.tvMenuName = tvMenuName;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

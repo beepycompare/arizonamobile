@@ -16,8 +16,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-/* loaded from: classes4.dex */
 public final class CloudMessage extends AbstractSafeParcelable {
     public static final Parcelable.Creator<CloudMessage> CREATOR = new zza();
     public static final int PRIORITY_HIGH = 1;
@@ -26,10 +24,8 @@ public final class CloudMessage extends AbstractSafeParcelable {
     final Intent zza;
     private Map zzb;
 
-    /* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
     @Target({ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface MessagePriority {
     }
 
@@ -150,15 +146,14 @@ public final class CloudMessage extends AbstractSafeParcelable {
         return 0;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeParcelable(parcel, 1, this.zza, i, false);
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Integer zza() {
+    final Integer zza() {
         if (this.zza.hasExtra(Constants.MessagePayloadKeys.PRODUCT_ID)) {
             return Integer.valueOf(this.zza.getIntExtra(Constants.MessagePayloadKeys.PRODUCT_ID, 0));
         }

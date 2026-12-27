@@ -7,7 +7,6 @@ import io.reactivex.internal.subscriptions.BasicQueueSubscription;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BackpressureHelper;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableFromArray<T> extends Flowable<T> {
     final T[] array;
 
@@ -15,7 +14,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
         this.array = tArr;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         if (subscriber instanceof ConditionalSubscriber) {
             subscriber.onSubscribe(new ArrayConditionalSubscription((ConditionalSubscriber) subscriber, this.array));
@@ -24,7 +23,6 @@ public final class FlowableFromArray<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class BaseArraySubscription<T> extends BasicQueueSubscription<T> {
         private static final long serialVersionUID = -2252972430506210021L;
         final T[] array;
@@ -33,7 +31,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
 
         abstract void fastPath();
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public final int requestFusion(int i) {
             return i & 1;
         }
@@ -44,7 +42,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             this.array = tArr;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final T poll() {
             int i = this.index;
             T[] tArr = this.array;
@@ -55,17 +53,17 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             return (T) ObjectHelper.requireNonNull(tArr[i], "array element is null");
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final boolean isEmpty() {
             return this.index == this.array.length;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final void clear() {
             this.index = this.array.length;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             if (SubscriptionHelper.validate(j) && BackpressureHelper.add(this, j) == 0) {
                 if (j == Long.MAX_VALUE) {
@@ -76,13 +74,12 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             this.cancelled = true;
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ArraySubscription<T> extends BaseArraySubscription<T> {
         private static final long serialVersionUID = 2587302975077663557L;
         final Subscriber<? super T> downstream;
@@ -92,7 +89,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromArray.BaseArraySubscription
+        @Override
         void fastPath() {
             T[] tArr = this.array;
             int length = tArr.length;
@@ -114,7 +111,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             subscriber.onComplete();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromArray.BaseArraySubscription
+        @Override
         void slowPath(long j) {
             T[] tArr = this.array;
             int length = tArr.length;
@@ -153,7 +150,6 @@ public final class FlowableFromArray<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ArrayConditionalSubscription<T> extends BaseArraySubscription<T> {
         private static final long serialVersionUID = 2587302975077663557L;
         final ConditionalSubscriber<? super T> downstream;
@@ -163,7 +159,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             this.downstream = conditionalSubscriber;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromArray.BaseArraySubscription
+        @Override
         void fastPath() {
             T[] tArr = this.array;
             int length = tArr.length;
@@ -185,7 +181,7 @@ public final class FlowableFromArray<T> extends Flowable<T> {
             conditionalSubscriber.onComplete();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromArray.BaseArraySubscription
+        @Override
         void slowPath(long j) {
             T[] tArr = this.array;
             int length = tArr.length;

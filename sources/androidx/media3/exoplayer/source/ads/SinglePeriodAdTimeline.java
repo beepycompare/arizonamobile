@@ -5,7 +5,6 @@ import androidx.media3.common.C;
 import androidx.media3.common.Timeline;
 import androidx.media3.exoplayer.source.ForwardingTimeline;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class SinglePeriodAdTimeline extends ForwardingTimeline {
     private final AdPlaybackState adPlaybackState;
 
@@ -16,7 +15,7 @@ public final class SinglePeriodAdTimeline extends ForwardingTimeline {
         this.adPlaybackState = adPlaybackState;
     }
 
-    @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+    @Override
     public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
         this.timeline.getPeriod(i, period, z);
         period.set(period.id, period.uid, period.windowIndex, period.durationUs == C.TIME_UNSET ? this.adPlaybackState.contentDurationUs : period.durationUs, period.getPositionInWindowUs(), this.adPlaybackState, period.isPlaceholder);

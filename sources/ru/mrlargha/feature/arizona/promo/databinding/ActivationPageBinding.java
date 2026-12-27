@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class ActivationPageBinding implements ViewBinding {
     public final TextView detailsButton;
     public final EditText editText;
@@ -31,7 +30,7 @@ public final class ActivationPageBinding implements ViewBinding {
         this.sendButton = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

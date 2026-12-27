@@ -10,15 +10,11 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Wrapper.android.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final /* synthetic */ class Wrapper_androidKt$setContent$1 implements LifecycleRetainedValuesStoreOwner.FrameEndScheduler, FunctionAdapter {
-    final /* synthetic */ CompositionContext $tmp0;
+final class Wrapper_androidKt$setContent$1 implements LifecycleRetainedValuesStoreOwner.FrameEndScheduler, FunctionAdapter {
+    final CompositionContext $tmp0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Wrapper_androidKt$setContent$1(CompositionContext compositionContext) {
+    Wrapper_androidKt$setContent$1(CompositionContext compositionContext) {
         this.$tmp0 = compositionContext;
     }
 
@@ -29,7 +25,7 @@ public final /* synthetic */ class Wrapper_androidKt$setContent$1 implements Lif
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return new FunctionReferenceImpl(1, this.$tmp0, CompositionContext.class, "scheduleFrameEndCallback", "scheduleFrameEndCallback(Lkotlin/jvm/functions/Function0;)Landroidx/compose/runtime/CancellationHandle;", 0);
     }
@@ -38,7 +34,7 @@ public final /* synthetic */ class Wrapper_androidKt$setContent$1 implements Lif
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.compose.ui.platform.LifecycleRetainedValuesStoreOwner.FrameEndScheduler
+    @Override
     public final CancellationHandle scheduleFrameEndCallback(Function0<Unit> function0) {
         return this.$tmp0.scheduleFrameEndCallback(function0);
     }

@@ -15,7 +15,6 @@ import io.reactivex.subjects.PublishSubject;
 import io.reactivex.subjects.Subject;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableRepeatWhen<T> extends AbstractObservableWithUpstream<T, T> {
     final Function<? super Observable<Object>, ? extends ObservableSource<?>> handler;
 
@@ -24,7 +23,7 @@ public final class ObservableRepeatWhen<T> extends AbstractObservableWithUpstrea
         this.handler = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         Subject<T> serialized = PublishSubject.create().toSerialized();
         try {
@@ -39,7 +38,6 @@ public final class ObservableRepeatWhen<T> extends AbstractObservableWithUpstrea
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class RepeatWhenObserver<T> extends AtomicInteger implements Observer<T>, Disposable {
         private static final long serialVersionUID = 802743776666017014L;
         volatile boolean active;
@@ -57,35 +55,35 @@ public final class ObservableRepeatWhen<T> extends AbstractObservableWithUpstrea
             this.source = observableSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             HalfSerializer.onNext(this.downstream, t, this, this.error);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             DisposableHelper.dispose(this.inner);
             HalfSerializer.onError(this.downstream, th, this, this.error);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             DisposableHelper.replace(this.upstream, null);
             this.active = false;
             this.signaller.onNext(0);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.upstream.get());
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.upstream);
             DisposableHelper.dispose(this.inner);
@@ -119,29 +117,28 @@ public final class ObservableRepeatWhen<T> extends AbstractObservableWithUpstrea
             }
         }
 
-        /* loaded from: classes5.dex */
         final class InnerRepeatObserver extends AtomicReference<Disposable> implements Observer<Object> {
             private static final long serialVersionUID = 3254781284376480842L;
 
             InnerRepeatObserver() {
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onNext(Object obj) {
                 RepeatWhenObserver.this.innerNext();
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onError(Throwable th) {
                 RepeatWhenObserver.this.innerError(th);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onComplete() {
                 RepeatWhenObserver.this.innerComplete();
             }

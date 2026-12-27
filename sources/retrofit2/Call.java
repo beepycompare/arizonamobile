@@ -3,12 +3,10 @@ package retrofit2;
 import java.io.IOException;
 import okhttp3.Request;
 import okio.Timeout;
-/* loaded from: classes6.dex */
 public interface Call<T> extends Cloneable {
     void cancel();
 
-    /* renamed from: clone */
-    Call<T> mo9840clone();
+    Call<T> mo9841clone();
 
     void enqueue(Callback<T> callback);
 

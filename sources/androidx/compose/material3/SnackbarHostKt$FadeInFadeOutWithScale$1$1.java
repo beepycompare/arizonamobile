@@ -34,26 +34,22 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SnackbarHost.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function3<Function2<? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit> {
-    final /* synthetic */ String $a11yPaneTitle;
-    final /* synthetic */ SnackbarData $current;
-    final /* synthetic */ SnackbarData $key;
-    final /* synthetic */ FadeInFadeOutState<SnackbarData> $state;
+final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function3<Function2<? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit> {
+    final String $a11yPaneTitle;
+    final SnackbarData $current;
+    final SnackbarData $key;
+    final FadeInFadeOutState<SnackbarData> $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SnackbarHostKt$FadeInFadeOutWithScale$1$1(SnackbarData snackbarData, SnackbarData snackbarData2, FadeInFadeOutState<SnackbarData> fadeInFadeOutState, String str) {
+    SnackbarHostKt$FadeInFadeOutWithScale$1$1(SnackbarData snackbarData, SnackbarData snackbarData2, FadeInFadeOutState<SnackbarData> fadeInFadeOutState, String str) {
         this.$key = snackbarData;
         this.$current = snackbarData2;
         this.$state = fadeInFadeOutState;
         this.$a11yPaneTitle = str;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(Function2<? super Composer, ? super Integer, ? extends Unit> function2, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Function2<? super Composer, ? super Integer, ? extends Unit> function2, Composer composer, Integer num) {
         invoke((Function2<? super Composer, ? super Integer, Unit>) function2, composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -84,8 +80,8 @@ public final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function
         final FadeInFadeOutState<SnackbarData> fadeInFadeOutState = this.$state;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.SnackbarHostKt$FadeInFadeOutWithScale$1$1$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return SnackbarHostKt$FadeInFadeOutWithScale$1$1.invoke$lambda$2$lambda$1(SnackbarData.this, fadeInFadeOutState);
                 }
@@ -102,8 +98,8 @@ public final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function
         final SnackbarData snackbarData2 = this.$key;
         Object rememberedValue2 = composer.rememberedValue();
         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.material3.SnackbarHostKt$FadeInFadeOutWithScale$1$1$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return SnackbarHostKt$FadeInFadeOutWithScale$1$1.invoke$lambda$5$lambda$4(areEqual, str, snackbarData2, (SemanticsPropertyReceiver) obj);
                 }
@@ -153,11 +149,10 @@ public final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$2$lambda$1(final SnackbarData snackbarData, FadeInFadeOutState fadeInFadeOutState) {
+    static final Unit invoke$lambda$2$lambda$1(final SnackbarData snackbarData, FadeInFadeOutState fadeInFadeOutState) {
         if (!Intrinsics.areEqual(snackbarData, fadeInFadeOutState.getCurrent())) {
-            CollectionsKt.removeAll(fadeInFadeOutState.getItems(), new Function1() { // from class: androidx.compose.material3.SnackbarHostKt$FadeInFadeOutWithScale$1$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            CollectionsKt.removeAll(fadeInFadeOutState.getItems(), new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     boolean areEqual;
                     areEqual = Intrinsics.areEqual(((FadeInFadeOutAnimationItem) obj).getKey(), SnackbarData.this);
@@ -172,13 +167,12 @@ public final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$5$lambda$4(boolean z, String str, final SnackbarData snackbarData, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$5$lambda$4(boolean z, String str, final SnackbarData snackbarData, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         if (z) {
             SemanticsPropertiesKt.m7396setLiveRegionhR3wRGc(semanticsPropertyReceiver, LiveRegionMode.Companion.m7370getPolite0phEisY());
         }
-        SemanticsPropertiesKt.dismiss$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.material3.SnackbarHostKt$FadeInFadeOutWithScale$1$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        SemanticsPropertiesKt.dismiss$default(semanticsPropertyReceiver, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(SnackbarHostKt$FadeInFadeOutWithScale$1$1.invoke$lambda$5$lambda$4$lambda$3(SnackbarData.this));
             }
@@ -187,8 +181,7 @@ public final class SnackbarHostKt$FadeInFadeOutWithScale$1$1 implements Function
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$5$lambda$4$lambda$3(SnackbarData snackbarData) {
+    static final boolean invoke$lambda$5$lambda$4$lambda$3(SnackbarData snackbarData) {
         snackbarData.dismiss();
         return true;
     }

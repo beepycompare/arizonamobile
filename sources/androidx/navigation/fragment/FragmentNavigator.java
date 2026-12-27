@@ -53,10 +53,8 @@ import kotlin.jvm.internal.Reflection;
 import kotlin.sequences.SequencesKt;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: FragmentNavigator.kt */
 @Navigator.Name("fragment")
 @Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010#\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\b\u0017\u0018\u0000 D2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0004BCDEB\u001f\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\bH\u0002J\u0010\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0016J\u0018\u0010$\u001a\u00020!2\u0006\u0010%\u001a\u00020\u00192\u0006\u0010&\u001a\u00020'H\u0002J%\u0010(\u001a\u00020!2\u0006\u0010&\u001a\u00020'2\u0006\u0010%\u001a\u00020\u00192\u0006\u0010\"\u001a\u00020#H\u0000¢\u0006\u0002\b)J\u0018\u0010*\u001a\u00020!2\u0006\u0010+\u001a\u00020\u00192\u0006\u0010,\u001a\u00020\fH\u0016J\b\u0010-\u001a\u00020\u0002H\u0016J*\u0010.\u001a\u00020'2\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010/\u001a\u00020\u00102\b\u00100\u001a\u0004\u0018\u000101H\u0017J*\u00102\u001a\u00020!2\f\u00103\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\b\u00104\u001a\u0004\u0018\u0001052\b\u00106\u001a\u0004\u0018\u000107H\u0016J$\u00102\u001a\u00020!2\u0006\u0010%\u001a\u00020\u00192\b\u00104\u001a\u0004\u0018\u0001052\b\u00106\u001a\u0004\u0018\u000107H\u0002J\u0010\u00108\u001a\u00020!2\u0006\u00109\u001a\u00020\u0019H\u0016J\u001a\u0010:\u001a\u00020;2\u0006\u0010%\u001a\u00020\u00192\b\u00104\u001a\u0004\u0018\u000105H\u0002J\n\u0010<\u001a\u0004\u0018\u000101H\u0016J\u0010\u0010=\u001a\u00020!2\u0006\u0010,\u001a\u000201H\u0016J$\u0010>\u001a\u00020!2\u0006\u0010?\u001a\u00020\u00102\b\b\u0002\u0010@\u001a\u00020\f2\b\b\u0002\u0010A\u001a\u00020\fH\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\u0011\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\f0\u00130\u0012X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R \u0010\u0016\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00190\u00180\u00178@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\u001d0\u001fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006F"}, d2 = {"Landroidx/navigation/fragment/FragmentNavigator;", "Landroidx/navigation/Navigator;", "Landroidx/navigation/fragment/FragmentNavigator$Destination;", "context", "Landroid/content/Context;", "fragmentManager", "Landroidx/fragment/app/FragmentManager;", "containerId", "", "<init>", "(Landroid/content/Context;Landroidx/fragment/app/FragmentManager;I)V", "isLoggingEnabled", "", FirebaseAnalytics.Param.LEVEL, "savedIds", "", "", "pendingOps", "", "Lkotlin/Pair;", "getPendingOps$navigation_fragment_release", "()Ljava/util/List;", "backStack", "Lkotlinx/coroutines/flow/StateFlow;", "", "Landroidx/navigation/NavBackStackEntry;", "getBackStack$navigation_fragment_release", "()Lkotlinx/coroutines/flow/StateFlow;", "fragmentObserver", "Landroidx/lifecycle/LifecycleEventObserver;", "fragmentViewObserver", "Lkotlin/Function1;", "onAttach", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/navigation/NavigatorState;", "attachObservers", "entry", "fragment", "Landroidx/fragment/app/Fragment;", "attachClearViewModel", "attachClearViewModel$navigation_fragment_release", "popBackStack", "popUpTo", "savedState", "createDestination", "instantiateFragment", "className", "args", "Landroid/os/Bundle;", "navigate", RemoteConfigConstants.ResponseFieldKey.ENTRIES, "navOptions", "Landroidx/navigation/NavOptions;", "navigatorExtras", "Landroidx/navigation/Navigator$Extras;", "onLaunchSingleTop", "backStackEntry", "createFragmentTransaction", "Landroidx/fragment/app/FragmentTransaction;", "onSaveState", "onRestoreState", "addPendingOps", TtmlNode.ATTR_ID, "isPop", "deduplicate", "Destination", "Extras", "Companion", "ClearEntryStateViewModel", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class FragmentNavigator extends Navigator<Destination> {
     private static final Companion Companion = new Companion(null);
     private static final String KEY_SAVED_IDS = "androidx-nav-fragment:navigator:savedIds";
@@ -77,21 +75,20 @@ public class FragmentNavigator extends Navigator<Destination> {
         this.containerId = i;
         this.savedIds = new LinkedHashSet();
         this.pendingOps = new ArrayList();
-        this.fragmentObserver = new LifecycleEventObserver() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda0
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        this.fragmentObserver = new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 FragmentNavigator.fragmentObserver$lambda$1(FragmentNavigator.this, lifecycleOwner, event);
             }
         };
-        this.fragmentViewObserver = new Function1() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        this.fragmentViewObserver = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FragmentNavigator.fragmentViewObserver$lambda$3(FragmentNavigator.this, (NavBackStackEntry) obj);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isLoggingEnabled(int i) {
         return Log.isLoggable(FragmentManager.TAG, i) || Log.isLoggable(TAG, i);
     }
@@ -104,8 +101,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         return getState().getBackStack();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void fragmentObserver$lambda$1(FragmentNavigator fragmentNavigator, LifecycleOwner source, Lifecycle.Event event) {
+    static final void fragmentObserver$lambda$1(FragmentNavigator fragmentNavigator, LifecycleOwner source, Lifecycle.Event event) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(event, "event");
         if (event == Lifecycle.Event.ON_DESTROY) {
@@ -126,19 +122,17 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final LifecycleEventObserver fragmentViewObserver$lambda$3(final FragmentNavigator fragmentNavigator, final NavBackStackEntry entry) {
+    static final LifecycleEventObserver fragmentViewObserver$lambda$3(final FragmentNavigator fragmentNavigator, final NavBackStackEntry entry) {
         Intrinsics.checkNotNullParameter(entry, "entry");
-        return new LifecycleEventObserver() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda2
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        return new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 FragmentNavigator.fragmentViewObserver$lambda$3$lambda$2(FragmentNavigator.this, entry, lifecycleOwner, event);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void fragmentViewObserver$lambda$3$lambda$2(FragmentNavigator fragmentNavigator, NavBackStackEntry navBackStackEntry, LifecycleOwner owner, Lifecycle.Event event) {
+    static final void fragmentViewObserver$lambda$3$lambda$2(FragmentNavigator fragmentNavigator, NavBackStackEntry navBackStackEntry, LifecycleOwner owner, Lifecycle.Event event) {
         Intrinsics.checkNotNullParameter(owner, "owner");
         Intrinsics.checkNotNullParameter(event, "event");
         if (event == Lifecycle.Event.ON_RESUME && fragmentNavigator.getState().getBackStack().getValue().contains(navBackStackEntry)) {
@@ -155,25 +149,25 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public void onAttach(final NavigatorState state) {
         Intrinsics.checkNotNullParameter(state, "state");
         super.onAttach(state);
         if (isLoggingEnabled(2)) {
             Log.v(TAG, "onAttach");
         }
-        this.fragmentManager.addFragmentOnAttachListener(new FragmentOnAttachListener() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda5
-            @Override // androidx.fragment.app.FragmentOnAttachListener
+        this.fragmentManager.addFragmentOnAttachListener(new FragmentOnAttachListener() {
+            @Override
             public final void onAttachFragment(FragmentManager fragmentManager, Fragment fragment) {
                 FragmentNavigator.onAttach$lambda$5(NavigatorState.this, this, fragmentManager, fragment);
             }
         });
-        this.fragmentManager.addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() { // from class: androidx.navigation.fragment.FragmentNavigator$onAttach$2
-            @Override // androidx.fragment.app.FragmentManager.OnBackStackChangedListener
+        this.fragmentManager.addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() {
+            @Override
             public void onBackStackChanged() {
             }
 
-            @Override // androidx.fragment.app.FragmentManager.OnBackStackChangedListener
+            @Override
             public void onBackStackChangeStarted(Fragment fragment, boolean z) {
                 NavBackStackEntry navBackStackEntry;
                 boolean isLoggingEnabled;
@@ -202,7 +196,7 @@ public class FragmentNavigator extends Navigator<Destination> {
                 }
             }
 
-            @Override // androidx.fragment.app.FragmentManager.OnBackStackChangedListener
+            @Override
             public void onBackStackChangeCommitted(Fragment fragment, boolean z) {
                 Object obj;
                 Object obj2;
@@ -266,8 +260,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onAttach$lambda$5(NavigatorState navigatorState, FragmentNavigator fragmentNavigator, FragmentManager fragmentManager, Fragment fragment) {
+    static final void onAttach$lambda$5(NavigatorState navigatorState, FragmentNavigator fragmentNavigator, FragmentManager fragmentManager, Fragment fragment) {
         NavBackStackEntry navBackStackEntry;
         Intrinsics.checkNotNullParameter(fragmentManager, "<unused var>");
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -294,8 +287,8 @@ public class FragmentNavigator extends Navigator<Destination> {
     }
 
     private final void attachObservers(final NavBackStackEntry navBackStackEntry, final Fragment fragment) {
-        fragment.getViewLifecycleOwnerLiveData().observe(fragment, new FragmentNavigator$sam$androidx_lifecycle_Observer$0(new Function1() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        fragment.getViewLifecycleOwnerLiveData().observe(fragment, new FragmentNavigator$sam$androidx_lifecycle_Observer$0(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FragmentNavigator.attachObservers$lambda$7(FragmentNavigator.this, fragment, navBackStackEntry, (LifecycleOwner) obj);
             }
@@ -303,8 +296,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         fragment.getLifecycle().addObserver(this.fragmentObserver);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit attachObservers$lambda$7(FragmentNavigator fragmentNavigator, Fragment fragment, NavBackStackEntry navBackStackEntry, LifecycleOwner lifecycleOwner) {
+    static final Unit attachObservers$lambda$7(FragmentNavigator fragmentNavigator, Fragment fragment, NavBackStackEntry navBackStackEntry, LifecycleOwner lifecycleOwner) {
         List<Pair<String, Boolean>> list = fragmentNavigator.pendingOps;
         boolean z = false;
         if (!(list instanceof Collection) || !list.isEmpty()) {
@@ -334,28 +326,26 @@ public class FragmentNavigator extends Navigator<Destination> {
         ViewModelStore viewModelStore = fragment.getViewModelStore();
         Intrinsics.checkNotNullExpressionValue(viewModelStore, "<get-viewModelStore>(...)");
         InitializerViewModelFactoryBuilder initializerViewModelFactoryBuilder = new InitializerViewModelFactoryBuilder();
-        initializerViewModelFactoryBuilder.addInitializer(Reflection.getOrCreateKotlinClass(ClearEntryStateViewModel.class), new Function1() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        initializerViewModelFactoryBuilder.addInitializer(Reflection.getOrCreateKotlinClass(ClearEntryStateViewModel.class), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FragmentNavigator.attachClearViewModel$lambda$9$lambda$8((CreationExtras) obj);
             }
         });
-        ((ClearEntryStateViewModel) new ViewModelProvider(viewModelStore, initializerViewModelFactoryBuilder.build(), CreationExtras.Empty.INSTANCE).get(ClearEntryStateViewModel.class)).setCompleteTransition(new WeakReference<>(new Function0() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        ((ClearEntryStateViewModel) new ViewModelProvider(viewModelStore, initializerViewModelFactoryBuilder.build(), CreationExtras.Empty.INSTANCE).get(ClearEntryStateViewModel.class)).setCompleteTransition(new WeakReference<>(new Function0() {
+            @Override
             public final Object invoke() {
                 return FragmentNavigator.attachClearViewModel$lambda$12(NavBackStackEntry.this, state, this, fragment);
             }
         }));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final ClearEntryStateViewModel attachClearViewModel$lambda$9$lambda$8(CreationExtras initializer) {
+    static final ClearEntryStateViewModel attachClearViewModel$lambda$9$lambda$8(CreationExtras initializer) {
         Intrinsics.checkNotNullParameter(initializer, "$this$initializer");
         return new ClearEntryStateViewModel();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit attachClearViewModel$lambda$12(NavBackStackEntry navBackStackEntry, NavigatorState navigatorState, FragmentNavigator fragmentNavigator, Fragment fragment) {
+    static final Unit attachClearViewModel$lambda$12(NavBackStackEntry navBackStackEntry, NavigatorState navigatorState, FragmentNavigator fragmentNavigator, Fragment fragment) {
         for (NavBackStackEntry navBackStackEntry2 : navigatorState.getTransitionsInProgress().getValue()) {
             if (fragmentNavigator.isLoggingEnabled(2)) {
                 Log.v(TAG, "Marking transition complete for entry " + navBackStackEntry2 + " due to fragment " + fragment + " viewmodel being cleared");
@@ -365,7 +355,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public void popBackStack(NavBackStackEntry popUpTo, boolean z) {
         Intrinsics.checkNotNullParameter(popUpTo, "popUpTo");
         if (this.fragmentManager.isStateSaved()) {
@@ -384,8 +374,8 @@ public class FragmentNavigator extends Navigator<Destination> {
         ArrayList<NavBackStackEntry> arrayList = new ArrayList();
         for (Object obj : list) {
             NavBackStackEntry navBackStackEntry3 = (NavBackStackEntry) obj;
-            if (SequencesKt.contains(SequencesKt.map(CollectionsKt.asSequence(this.pendingOps), new Function1() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            if (SequencesKt.contains(SequencesKt.map(CollectionsKt.asSequence(this.pendingOps), new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return FragmentNavigator.popBackStack$lambda$14$lambda$13((Pair) obj2);
                 }
@@ -414,14 +404,12 @@ public class FragmentNavigator extends Navigator<Destination> {
         getState().popWithTransition(popUpTo, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String popBackStack$lambda$14$lambda$13(Pair it) {
+    static final String popBackStack$lambda$14$lambda$13(Pair it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return (String) it.getFirst();
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.navigation.Navigator
+    @Override
     public Destination createDestination() {
         return new Destination(this);
     }
@@ -436,7 +424,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         return instantiate;
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public void navigate(List<NavBackStackEntry> entries, NavOptions navOptions, Navigator.Extras extras) {
         Intrinsics.checkNotNullParameter(entries, "entries");
         if (this.fragmentManager.isStateSaved()) {
@@ -476,7 +464,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         getState().pushWithTransition(navBackStackEntry);
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public void onLaunchSingleTop(NavBackStackEntry backStackEntry) {
         Intrinsics.checkNotNullParameter(backStackEntry, "backStackEntry");
         if (this.fragmentManager.isStateSaved()) {
@@ -534,7 +522,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         return beginTransaction;
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public Bundle onSaveState() {
         if (this.savedIds.isEmpty()) {
             return null;
@@ -542,7 +530,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         return BundleKt.bundleOf(TuplesKt.to(KEY_SAVED_IDS, new ArrayList(this.savedIds)));
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public void onRestoreState(Bundle savedState) {
         Intrinsics.checkNotNullParameter(savedState, "savedState");
         ArrayList<String> stringArrayList = savedState.getStringArrayList(KEY_SAVED_IDS);
@@ -552,25 +540,21 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    /* compiled from: FragmentNavigator.kt */
     @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0017\u0018\u00002\u00020\u0001B\u0017\u0012\u000e\u0010\u0002\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00000\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\u0011\b\u0016\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\u0004\u0010\bJ\u0018\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0017J\u000e\u0010\u000f\u001a\u00020\u00002\u0006\u0010\u0010\u001a\u00020\u0011J\b\u0010\u0015\u001a\u00020\u0011H\u0016J\u0013\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0096\u0002J\b\u0010\u001a\u001a\u00020\u001bH\u0016R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0010\u001a\u00020\u00118F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014¨\u0006\u001c"}, d2 = {"Landroidx/navigation/fragment/FragmentNavigator$Destination;", "Landroidx/navigation/NavDestination;", "fragmentNavigator", "Landroidx/navigation/Navigator;", "<init>", "(Landroidx/navigation/Navigator;)V", "navigatorProvider", "Landroidx/navigation/NavigatorProvider;", "(Landroidx/navigation/NavigatorProvider;)V", "onInflate", "", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "setClassName", "className", "", "_className", "getClassName", "()Ljava/lang/String;", "toString", "equals", "", "other", "", "hashCode", "", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static class Destination extends NavDestination {
         private String _className;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Destination(Navigator<? extends Destination> fragmentNavigator) {
             super(fragmentNavigator);
             Intrinsics.checkNotNullParameter(fragmentNavigator, "fragmentNavigator");
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public Destination(NavigatorProvider navigatorProvider) {
             this(navigatorProvider.getNavigator(FragmentNavigator.class));
             Intrinsics.checkNotNullParameter(navigatorProvider, "navigatorProvider");
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public void onInflate(Context context, AttributeSet attrs) {
             Intrinsics.checkNotNullParameter(context, "context");
             Intrinsics.checkNotNullParameter(attrs, "attrs");
@@ -600,7 +584,7 @@ public class FragmentNavigator extends Navigator<Destination> {
             return str;
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public String toString() {
             StringBuilder sb = new StringBuilder();
             sb.append(super.toString());
@@ -616,7 +600,7 @@ public class FragmentNavigator extends Navigator<Destination> {
             return sb2;
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
@@ -624,7 +608,7 @@ public class FragmentNavigator extends Navigator<Destination> {
             return obj != null && (obj instanceof Destination) && super.equals(obj) && Intrinsics.areEqual(this._className, ((Destination) obj)._className);
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public int hashCode() {
             int hashCode = super.hashCode() * 31;
             String str = this._className;
@@ -632,9 +616,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    /* compiled from: FragmentNavigator.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0001\rB\u001d\b\u0000\u0012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0004\b\u0006\u0010\u0007R*\u0010\b\u001a\u001e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\tj\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u0005`\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001d\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u00038F¢\u0006\u0006\u001a\u0004\b\u000b\u0010\f¨\u0006\u000e"}, d2 = {"Landroidx/navigation/fragment/FragmentNavigator$Extras;", "Landroidx/navigation/Navigator$Extras;", "sharedElements", "", "Landroid/view/View;", "", "<init>", "(Ljava/util/Map;)V", "_sharedElements", "Ljava/util/LinkedHashMap;", "Lkotlin/collections/LinkedHashMap;", "getSharedElements", "()Ljava/util/Map;", "Builder", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Extras implements Navigator.Extras {
         private final LinkedHashMap<View, String> _sharedElements;
 
@@ -649,9 +631,7 @@ public class FragmentNavigator extends Navigator<Destination> {
             return MapsKt.toMap(this._sharedElements);
         }
 
-        /* compiled from: FragmentNavigator.kt */
         @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u001a\u0010\t\u001a\u00020\u00002\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u000bJ\u0016\u0010\f\u001a\u00020\u00002\u0006\u0010\r\u001a\u00020\u00062\u0006\u0010\u000e\u001a\u00020\u0007J\u0006\u0010\u000f\u001a\u00020\u0010R*\u0010\u0004\u001a\u001e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005j\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007`\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Landroidx/navigation/fragment/FragmentNavigator$Extras$Builder;", "", "<init>", "()V", "_sharedElements", "Ljava/util/LinkedHashMap;", "Landroid/view/View;", "", "Lkotlin/collections/LinkedHashMap;", "addSharedElements", "sharedElements", "", "addSharedElement", "sharedElement", "name", "build", "Landroidx/navigation/fragment/FragmentNavigator$Extras;", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Builder {
             private final LinkedHashMap<View, String> _sharedElements = new LinkedHashMap<>();
 
@@ -676,11 +656,9 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    /* compiled from: FragmentNavigator.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Landroidx/navigation/fragment/FragmentNavigator$Companion;", "", "<init>", "()V", "TAG", "", "KEY_SAVED_IDS", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -688,9 +666,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    /* compiled from: FragmentNavigator.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0006\b\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\f\u001a\u00020\u0007H\u0014R&\u0010\u0004\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u00060\u0005X\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000b¨\u0006\r"}, d2 = {"Landroidx/navigation/fragment/FragmentNavigator$ClearEntryStateViewModel;", "Landroidx/lifecycle/ViewModel;", "<init>", "()V", "completeTransition", "Ljava/lang/ref/WeakReference;", "Lkotlin/Function0;", "", "getCompleteTransition", "()Ljava/lang/ref/WeakReference;", "setCompleteTransition", "(Ljava/lang/ref/WeakReference;)V", "onCleared", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class ClearEntryStateViewModel extends ViewModel {
         public WeakReference<Function0<Unit>> completeTransition;
 
@@ -708,9 +684,8 @@ public class FragmentNavigator extends Navigator<Destination> {
             this.completeTransition = weakReference;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.lifecycle.ViewModel
-        public void onCleared() {
+        @Override
+        protected void onCleared() {
             super.onCleared();
             Function0<Unit> function0 = getCompleteTransition().get();
             if (function0 != null) {
@@ -719,7 +694,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         }
     }
 
-    static /* synthetic */ void addPendingOps$default(FragmentNavigator fragmentNavigator, String str, boolean z, boolean z2, int i, Object obj) {
+    static void addPendingOps$default(FragmentNavigator fragmentNavigator, String str, boolean z, boolean z2, int i, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: addPendingOps");
         }
@@ -734,8 +709,8 @@ public class FragmentNavigator extends Navigator<Destination> {
 
     private final void addPendingOps(final String str, boolean z, boolean z2) {
         if (z2) {
-            CollectionsKt.removeAll((List) this.pendingOps, new Function1() { // from class: androidx.navigation.fragment.FragmentNavigator$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function1
+            CollectionsKt.removeAll((List) this.pendingOps, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(FragmentNavigator.addPendingOps$lambda$16(str, (Pair) obj));
                 }
@@ -744,8 +719,7 @@ public class FragmentNavigator extends Navigator<Destination> {
         this.pendingOps.add(TuplesKt.to(str, Boolean.valueOf(z)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean addPendingOps$lambda$16(String str, Pair it) {
+    static final boolean addPendingOps$lambda$16(String str, Pair it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Intrinsics.areEqual(it.getFirst(), str);
     }

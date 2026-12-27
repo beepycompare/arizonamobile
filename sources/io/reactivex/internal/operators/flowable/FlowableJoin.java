@@ -23,7 +23,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AbstractFlowableWithUpstream<TLeft, R> {
     final Function<? super TLeft, ? extends Publisher<TLeftEnd>> leftEnd;
     final Publisher<? extends TRight> other;
@@ -38,7 +37,7 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
         this.resultSelector = biFunction;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         JoinSubscription joinSubscription = new JoinSubscription(subscriber, this.leftEnd, this.rightEnd, this.resultSelector);
         subscriber.onSubscribe(joinSubscription);
@@ -50,7 +49,6 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
         this.other.subscribe(leftRightSubscriber2);
     }
 
-    /* loaded from: classes5.dex */
     static final class JoinSubscription<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AtomicInteger implements Subscription, FlowableGroupJoin.JoinSupport {
         private static final long serialVersionUID = -6071216598687999801L;
         volatile boolean cancelled;
@@ -79,14 +77,14 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
             this.resultSelector = biFunction;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -117,7 +115,6 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
             errorAll(subscriber);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -248,7 +245,7 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
             spscLinkedArrayQueue.clear();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 this.active.decrementAndGet();
@@ -258,14 +255,14 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerComplete(FlowableGroupJoin.LeftRightSubscriber leftRightSubscriber) {
             this.disposables.delete(leftRightSubscriber);
             this.active.decrementAndGet();
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerValue(boolean z, Object obj) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_VALUE : RIGHT_VALUE, obj);
@@ -273,7 +270,7 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerClose(boolean z, FlowableGroupJoin.LeftRightEndSubscriber leftRightEndSubscriber) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_CLOSE : RIGHT_CLOSE, leftRightEndSubscriber);
@@ -281,7 +278,7 @@ public final class FlowableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends A
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerCloseError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 drain();

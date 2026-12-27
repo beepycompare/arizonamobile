@@ -11,13 +11,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public class PerformanceTracker {
     private boolean enabled = false;
     private final Set<FrameListener> frameListeners = new ArraySet();
     private final Map<String, MeanCalculator> layerRenderTimes = new HashMap();
-    private final Comparator<Pair<String, Float>> floatComparator = new Comparator<Pair<String, Float>>() { // from class: com.airbnb.lottie.PerformanceTracker.1
-        @Override // java.util.Comparator
+    private final Comparator<Pair<String, Float>> floatComparator = new Comparator<Pair<String, Float>>() {
+        @Override
         public int compare(Pair<String, Float> pair, Pair<String, Float> pair2) {
             float floatValue = pair.second.floatValue();
             float floatValue2 = pair2.second.floatValue();
@@ -28,13 +27,11 @@ public class PerformanceTracker {
         }
     };
 
-    /* loaded from: classes3.dex */
     public interface FrameListener {
         void onFrameRendered(float f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEnabled(boolean z) {
+    void setEnabled(boolean z) {
         this.enabled = z;
     }
 

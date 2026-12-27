@@ -4,7 +4,6 @@ import com.androidplot.Region;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Arrays;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class StepModelFit extends StepModel {
     private Region scale;
     private double[] steps;
@@ -39,7 +38,7 @@ public class StepModelFit extends StepModel {
         this.scale = region;
     }
 
-    @Override // com.androidplot.xy.StepModel
+    @Override
     public double getValue() {
         Region region;
         double[] dArr;

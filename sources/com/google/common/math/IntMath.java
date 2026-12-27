@@ -6,7 +6,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
 import java.math.RoundingMode;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class IntMath {
     static final int FLOOR_SQRT_MAX_INT = 46340;
     static final int MAX_POWER_OF_SQRT2_UNSIGNED = -1257966797;
@@ -42,10 +41,8 @@ public final class IntMath {
         return Integer.highestOneBit(x);
     }
 
-    /* renamed from: com.google.common.math.IntMath$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$java$math$RoundingMode;
 
         static {
             int[] iArr = new int[RoundingMode.values().length];
@@ -85,7 +82,6 @@ public final class IntMath {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static int log2(int x, RoundingMode mode) {
         MathPreconditions.checkPositive("x", x);
         switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[mode.ordinal()]) {

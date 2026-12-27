@@ -1,18 +1,15 @@
 package com.google.android.gms.common.api.internal;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zabi implements Runnable {
-    final /* synthetic */ zabj zaa;
+    final zabj zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zabi(zabj zabjVar) {
+    zabi(zabj zabjVar) {
         Objects.requireNonNull(zabjVar);
         this.zaa = zabjVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zabk zabkVar = this.zaa.zaa;
         String name = zabkVar.zaz().getClass().getName();

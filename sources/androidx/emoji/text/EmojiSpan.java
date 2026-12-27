@@ -3,7 +3,6 @@ package androidx.emoji.text;
 import android.graphics.Paint;
 import android.text.style.ReplacementSpan;
 import androidx.core.util.Preconditions;
-/* loaded from: classes2.dex */
 public abstract class EmojiSpan extends ReplacementSpan {
     private final EmojiMetadata mMetadata;
     private final Paint.FontMetricsInt mTmpFontMetrics = new Paint.FontMetricsInt();
@@ -11,13 +10,12 @@ public abstract class EmojiSpan extends ReplacementSpan {
     private short mHeight = -1;
     private float mRatio = 1.0f;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiSpan(EmojiMetadata emojiMetadata) {
+    EmojiSpan(EmojiMetadata emojiMetadata) {
         Preconditions.checkNotNull(emojiMetadata, "metadata cannot be null");
         this.mMetadata = emojiMetadata;
     }
 
-    @Override // android.text.style.ReplacementSpan
+    @Override
     public int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         paint.getFontMetricsInt(this.mTmpFontMetrics);
         this.mRatio = (Math.abs(this.mTmpFontMetrics.descent - this.mTmpFontMetrics.ascent) * 1.0f) / this.mMetadata.getHeight();
@@ -32,13 +30,11 @@ public abstract class EmojiSpan extends ReplacementSpan {
         return this.mWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final EmojiMetadata getMetadata() {
+    final EmojiMetadata getMetadata() {
         return this.mMetadata;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int getWidth() {
+    final int getWidth() {
         return this.mWidth;
     }
 

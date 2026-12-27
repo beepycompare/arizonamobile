@@ -1,41 +1,30 @@
 package com.arizona.launcher.updater.archive.orchestrator;
 
-import androidx.collection.SieveCacheKt;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.app.NotificationCompat;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import com.arizona.launcher.DownloadFailureDetails;
-import com.arizona.launcher.DownloadFailureKind;
-import com.arizona.launcher.DownloadRetryDecision;
 import com.arizona.launcher.DownloadRetryPolicy;
 import com.arizona.launcher.UpdateServiceContract;
 import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitor;
 import com.arizona.launcher.updater.archive.download.ArchiveRemoteNetworkPolicy;
 import com.arizona.launcher.updater.archive.download.SafeArchiveDns;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveRangeRetryListener;
 import com.arizona.launcher.updater.archive.range.StrongEtag;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigComponent;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.Set;
-import java.util.concurrent.CancellationException;
 import java.util.concurrent.TimeUnit;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
 import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.DebugProbesKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.io.CloseableKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
@@ -47,16 +36,12 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CancellableContinuationImpl;
-import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Dispatchers;
-import kotlinx.coroutines.JobKt;
 import okhttp3.Call;
 import okhttp3.OkHttpClient;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
-/* compiled from: ArchiveManifestResolver.kt */
 @Metadata(d1 = {"\u0000\u0094\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 <2\u00020\u0001:\u00049:;<B?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\r¢\u0006\u0004\b\u000e\u0010\u000fJ\u0016\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0096@¢\u0006\u0002\u0010\u0014J\u0006\u0010\u0015\u001a\u00020\u0016J*\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0012\u001a\u00020\u00132\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00020\u001c0\u001aH\u0086@¢\u0006\u0002\u0010\u001dJ\u0018\u0010\u001e\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u001f\u001a\u00020\rH\u0002JD\u0010 \u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010!\u001a\u00020\"2\u0014\u0010\u0019\u001a\u0010\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001a2\u000e\b\u0002\u0010#\u001a\b\u0012\u0004\u0012\u00020\u000b0$H\u0082@¢\u0006\u0002\u0010%J6\u0010&\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010!\u001a\u00020\"2\u0016\b\u0002\u0010\u0019\u001a\u0010\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001aH\u0082@¢\u0006\u0002\u0010'J6\u0010(\u001a\u00020\u00112\u0006\u0010)\u001a\u00020*2\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010!\u001a\u00020\"2\u0014\u0010\u0019\u001a\u0010\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001aH\u0002J0\u0010+\u001a\u0002H,\"\u0004\b\u0000\u0010,2\u0006\u0010-\u001a\u00020.2\u0012\u0010/\u001a\u000e\u0012\u0004\u0012\u00020*\u0012\u0004\u0012\u0002H,0\u001aH\u0082@¢\u0006\u0002\u00100J\u001a\u00101\u001a\u0004\u0018\u0001022\u0006\u00103\u001a\u00020\u001b2\u0006\u00104\u001a\u00020\"H\u0002J\u0014\u00105\u001a\u0004\u0018\u0001062\b\u00107\u001a\u0004\u0018\u000108H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b>\u0012\b\b?\u0012\u0004\b\u0003\u0010\u0000¨\u0006="}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeSource;", "retryPolicy", "Lcom/arizona/launcher/DownloadRetryPolicy;", "networkMonitor", "Lcom/arizona/launcher/updater/archive/download/ArchiveNetworkMonitor;", "retryListener", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRangeRetryListener;", "client", "Lokhttp3/OkHttpClient;", "allowInsecureLoopback", "", "callTimeoutSeconds", "", "<init>", "(Lcom/arizona/launcher/DownloadRetryPolicy;Lcom/arizona/launcher/updater/archive/download/ArchiveNetworkMonitor;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRangeRetryListener;Lokhttp3/OkHttpClient;ZJ)V", RemoteConfigComponent.FETCH_FILE_NAME, "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeResult;", "request", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeRequest;", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "asStreamer", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamer;", "stream", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamResult;", "consumer", "Lkotlin/Function1;", "Ljava/io/InputStream;", "", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "isValidRange", "rangeLength", "fetchWithRetry", "expectedBodyBytes", "", "bodyHasStarted", "Lkotlin/Function0;", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeRequest;ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "executeOnce", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeRequest;ILkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "validatePartialResponse", "response", "Lokhttp3/Response;", "executeCancellable", ExifInterface.GPS_DIRECTION_TRUE, NotificationCompat.CATEGORY_CALL, "Lokhttp3/Call;", "consume", "(Lokhttp3/Call;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "readExactly", "", "input", "expectedBytes", "parseContentRange", "Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ParsedContentRange;", "raw", "", "ArchiveHttpHop", "LimitedInputStream", "ParsedContentRange", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSource {
     @Deprecated
     public static final long CALL_TIMEOUT_SECONDS = 120;
@@ -76,8 +61,7 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
     private static final Set<Integer> REDIRECT_HTTP_STATUSES = SetsKt.setOf((Object[]) new Integer[]{300, 301, 302, 303, 307, 308});
     private static final Regex CONTENT_RANGE = new Regex("bytes ([0-9]+)-([0-9]+)/([0-9]+)");
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean fetchWithRetry$lambda$0() {
+    static final boolean fetchWithRetry$lambda$0() {
         return false;
     }
 
@@ -93,11 +77,11 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         this.client = client.newBuilder().followRedirects(false).followSslRedirects(false).callTimeout(j, TimeUnit.SECONDS).dns(new SafeArchiveDns(client.dns(), z)).build();
     }
 
-    public /* synthetic */ OkHttpArchiveByteRangeSource(DownloadRetryPolicy downloadRetryPolicy, ArchiveNetworkMonitor archiveNetworkMonitor, ArchiveRangeRetryListener.None none, OkHttpClient okHttpClient, boolean z, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public OkHttpArchiveByteRangeSource(DownloadRetryPolicy downloadRetryPolicy, ArchiveNetworkMonitor archiveNetworkMonitor, ArchiveRangeRetryListener.None none, OkHttpClient okHttpClient, boolean z, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(downloadRetryPolicy, archiveNetworkMonitor, (i & 4) != 0 ? ArchiveRangeRetryListener.None.INSTANCE : none, (i & 8) != 0 ? new OkHttpClient.Builder().connectTimeout(30L, TimeUnit.SECONDS).readTimeout(60L, TimeUnit.SECONDS).retryOnConnectionFailure(true).build() : okHttpClient, (i & 16) != 0 ? false : z, (i & 32) != 0 ? 120L : j);
     }
 
-    @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeSource
+    @Override
     public Object fetch(ArchiveByteRangeRequest archiveByteRangeRequest, Continuation<? super ArchiveByteRangeResult> continuation) {
         long endInclusive = (archiveByteRangeRequest.getEndInclusive() - archiveByteRangeRequest.getStartInclusive()) + 1;
         if (!isValidRange(archiveByteRangeRequest, endInclusive) || endInclusive > MAX_RANGE_BODY_BYTES) {
@@ -107,104 +91,27 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
     }
 
     public final ArchiveByteRangeStreamer asStreamer() {
-        return new ArchiveByteRangeStreamer() { // from class: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource$asStreamer$1
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamer
+        return new ArchiveByteRangeStreamer() {
+            @Override
             public final Object stream(ArchiveByteRangeRequest archiveByteRangeRequest, Function1<? super InputStream, Unit> function1, Continuation<? super ArchiveByteRangeStreamResult> continuation) {
                 return OkHttpArchiveByteRangeSource.this.stream(archiveByteRangeRequest, function1, continuation);
             }
         };
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object stream(ArchiveByteRangeRequest archiveByteRangeRequest, final Function1<? super InputStream, Unit> function1, Continuation<? super ArchiveByteRangeStreamResult> continuation) {
-        OkHttpArchiveByteRangeSource$stream$1 okHttpArchiveByteRangeSource$stream$1;
-        int i;
-        long j;
-        ArchiveByteRangeResult archiveByteRangeResult;
-        if (continuation instanceof OkHttpArchiveByteRangeSource$stream$1) {
-            okHttpArchiveByteRangeSource$stream$1 = (OkHttpArchiveByteRangeSource$stream$1) continuation;
-            if ((okHttpArchiveByteRangeSource$stream$1.label & Integer.MIN_VALUE) != 0) {
-                okHttpArchiveByteRangeSource$stream$1.label -= Integer.MIN_VALUE;
-                OkHttpArchiveByteRangeSource$stream$1 okHttpArchiveByteRangeSource$stream$12 = okHttpArchiveByteRangeSource$stream$1;
-                Object obj = okHttpArchiveByteRangeSource$stream$12.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = okHttpArchiveByteRangeSource$stream$12.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    long endInclusive = 1 + (archiveByteRangeRequest.getEndInclusive() - archiveByteRangeRequest.getStartInclusive());
-                    if (!isValidRange(archiveByteRangeRequest, endInclusive) || endInclusive > SieveCacheKt.NodeLinkMask) {
-                        return new ArchiveByteRangeStreamResult.Failure(ArchiveByteRangeErrorCode.INVALID_REQUEST, null, null, 6, null);
-                    }
-                    final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-                    Function1<? super InputStream, Unit> function12 = new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj2) {
-                            return OkHttpArchiveByteRangeSource.stream$lambda$0(Ref.BooleanRef.this, function1, (InputStream) obj2);
-                        }
-                    };
-                    Function0<Boolean> function0 = new Function0() { // from class: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function0
-                        public final Object invoke() {
-                            boolean z;
-                            z = Ref.BooleanRef.this.element;
-                            return Boolean.valueOf(z);
-                        }
-                    };
-                    okHttpArchiveByteRangeSource$stream$12.L$0 = SpillingKt.nullOutSpilledVariable(archiveByteRangeRequest);
-                    okHttpArchiveByteRangeSource$stream$12.L$1 = SpillingKt.nullOutSpilledVariable(function1);
-                    okHttpArchiveByteRangeSource$stream$12.L$2 = SpillingKt.nullOutSpilledVariable(booleanRef);
-                    okHttpArchiveByteRangeSource$stream$12.L$3 = SpillingKt.nullOutSpilledVariable(function12);
-                    okHttpArchiveByteRangeSource$stream$12.L$4 = SpillingKt.nullOutSpilledVariable(function0);
-                    okHttpArchiveByteRangeSource$stream$12.J$0 = endInclusive;
-                    okHttpArchiveByteRangeSource$stream$12.label = 1;
-                    obj = fetchWithRetry(archiveByteRangeRequest, (int) endInclusive, function12, function0, okHttpArchiveByteRangeSource$stream$12);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    j = endInclusive;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    j = okHttpArchiveByteRangeSource$stream$12.J$0;
-                    Function0 function02 = (Function0) okHttpArchiveByteRangeSource$stream$12.L$4;
-                    Function1 function13 = (Function1) okHttpArchiveByteRangeSource$stream$12.L$3;
-                    Ref.BooleanRef booleanRef2 = (Ref.BooleanRef) okHttpArchiveByteRangeSource$stream$12.L$2;
-                    Function1 function14 = (Function1) okHttpArchiveByteRangeSource$stream$12.L$1;
-                    ArchiveByteRangeRequest archiveByteRangeRequest2 = (ArchiveByteRangeRequest) okHttpArchiveByteRangeSource$stream$12.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                archiveByteRangeResult = (ArchiveByteRangeResult) obj;
-                if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Success)) {
-                    ArchiveByteRangeResult.Success success = (ArchiveByteRangeResult.Success) archiveByteRangeResult;
-                    return new ArchiveByteRangeStreamResult.Success(success.getResponse().getStrongEtag(), success.getResponse().getEffectiveUrl(), j);
-                } else if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Failure)) {
-                    throw new NoWhenBranchMatchedException();
-                } else {
-                    ArchiveByteRangeResult.Failure failure = (ArchiveByteRangeResult.Failure) archiveByteRangeResult;
-                    return new ArchiveByteRangeStreamResult.Failure(failure.getCode(), failure.getHttpStatus(), failure.getDetail());
-                }
-            }
-        }
-        okHttpArchiveByteRangeSource$stream$1 = new OkHttpArchiveByteRangeSource$stream$1(this, continuation);
-        OkHttpArchiveByteRangeSource$stream$1 okHttpArchiveByteRangeSource$stream$122 = okHttpArchiveByteRangeSource$stream$1;
-        Object obj2 = okHttpArchiveByteRangeSource$stream$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = okHttpArchiveByteRangeSource$stream$122.label;
-        if (i != 0) {
-        }
-        archiveByteRangeResult = (ArchiveByteRangeResult) obj2;
-        if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Success)) {
-        }
+    public final java.lang.Object stream(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest r10, final kotlin.jvm.functions.Function1<? super java.io.InputStream, kotlin.Unit> r11, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult> r12) {
+        /*
+            Method dump skipped, instructions count: 239
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource.stream(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit stream$lambda$0(Ref.BooleanRef booleanRef, Function1 function1, InputStream input) {
+    static final Unit stream$lambda$0(Ref.BooleanRef booleanRef, Function1 function1, InputStream input) {
         Intrinsics.checkNotNullParameter(input, "input");
         booleanRef.element = true;
         function1.invoke(input);
@@ -215,280 +122,23 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         return !StringsKt.isBlank(archiveByteRangeRequest.getPackageId()) && archiveByteRangeRequest.getExpectedArchiveSize() > 0 && archiveByteRangeRequest.getStartInclusive() >= 0 && archiveByteRangeRequest.getEndInclusive() >= archiveByteRangeRequest.getStartInclusive() && archiveByteRangeRequest.getEndInclusive() < archiveByteRangeRequest.getExpectedArchiveSize() && j > 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Can't wrap try/catch for region: R(8:11|12|13|14|15|16|(5:18|19|20|(2:22|(2:28|(2:30|(2:32|(7:34|12|13|14|15|16|(0))))(2:35|36)))|38)|62) */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x01a3, code lost:
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x01a4, code lost:
-        r25 = r11;
-        r11 = r2;
-        r2 = r10;
-        r10 = r8;
-        r8 = r4;
-        r4 = r25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x01d0, code lost:
-        return new com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Failure(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeErrorCode.NETWORK_FAILED, null, com.arizona.launcher.DownloadFailureClassifier.INSTANCE.classify(r0).getSubtypeSuffix(), 2, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x01d1, code lost:
-        r17 = com.arizona.launcher.DownloadFailureClassifier.INSTANCE.classify(r0);
-        r4 = r26.retryPolicy.decide(r17.getKind(), r4, r26.networkMonitor.hasValidatedNetwork(), r17.getHttpStatus());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x01f4, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r4, com.arizona.launcher.DownloadRetryDecision.WaitForValidatedNetwork.INSTANCE) != false) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0207, code lost:
-        return new com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Failure(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeErrorCode.NETWORK_FAILED, null, r17.getSubtypeSuffix(), 2, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x020a, code lost:
-        if ((r4 instanceof com.arizona.launcher.DownloadRetryDecision.Retry) != false) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x020c, code lost:
-        r6 = (com.arizona.launcher.DownloadRetryDecision.Retry) r4;
-        r7 = r6.getNextAttempt();
-        r26.retryListener.onRetry(r11.getPackageId(), r6.getNextAttempt(), r6.getAfterMs(), r17);
-        r12 = r6.getAfterMs();
-        r2.L$0 = r11;
-        r2.L$1 = r10;
-        r2.L$2 = r9;
-        r2.L$3 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r0);
-        r2.L$4 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r17);
-        r2.L$5 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r4);
-        r2.I$0 = r8;
-        r2.I$1 = r7;
-        r2.label = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x024b, code lost:
-        if (kotlinx.coroutines.DelayKt.delay(r12, r2) != r3) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x024e, code lost:
-        r4 = r8;
-        r8 = r10;
-        r10 = r2;
-        r2 = r11;
-        r11 = r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x025c, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r4, com.arizona.launcher.DownloadRetryDecision.Disabled.INSTANCE) != false) goto L60;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x026c, code lost:
-        throw new kotlin.NoWhenBranchMatchedException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0287, code lost:
-        return new com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Failure(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeErrorCode.NETWORK_FAILED, null, r17.getSubtypeSuffix(), 2, null);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x01b8  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x01d1  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:45:0x018e -> B:46:0x0193). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:65:0x024e -> B:66:0x0253). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object fetchWithRetry(ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1<? super InputStream, Unit> function1, Function0<Boolean> function0, Continuation<? super ArchiveByteRangeResult> continuation) {
-        OkHttpArchiveByteRangeSource$fetchWithRetry$1 okHttpArchiveByteRangeSource$fetchWithRetry$1;
-        int i2;
-        int i3;
-        Function1<? super InputStream, Unit> function12;
-        Function0<Boolean> function02;
-        int i4;
-        OkHttpArchiveByteRangeSource$fetchWithRetry$1 okHttpArchiveByteRangeSource$fetchWithRetry$12;
-        ArchiveByteRangeRequest archiveByteRangeRequest2;
-        ArchiveByteRangeRequest archiveByteRangeRequest3;
-        Function1<? super InputStream, Unit> function13;
-        int i5;
-        int i6;
-        ArchiveByteRangeResult archiveByteRangeResult;
-        if (continuation instanceof OkHttpArchiveByteRangeSource$fetchWithRetry$1) {
-            okHttpArchiveByteRangeSource$fetchWithRetry$1 = (OkHttpArchiveByteRangeSource$fetchWithRetry$1) continuation;
-            if ((okHttpArchiveByteRangeSource$fetchWithRetry$1.label & Integer.MIN_VALUE) != 0) {
-                okHttpArchiveByteRangeSource$fetchWithRetry$1.label -= Integer.MIN_VALUE;
-                Object obj = okHttpArchiveByteRangeSource$fetchWithRetry$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i2 = okHttpArchiveByteRangeSource$fetchWithRetry$1.label;
-                int i7 = 1;
-                if (i2 != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    i3 = i;
-                    function12 = function1;
-                    function02 = function0;
-                    i4 = 0;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12 = okHttpArchiveByteRangeSource$fetchWithRetry$1;
-                    archiveByteRangeRequest2 = archiveByteRangeRequest;
-                    JobKt.ensureActive(okHttpArchiveByteRangeSource$fetchWithRetry$12.getContext());
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$0 = archiveByteRangeRequest2;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$1 = function12;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$2 = function02;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$3 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$4 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$5 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.I$0 = i3;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.I$1 = i4;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.label = i7;
-                    obj = executeOnce(archiveByteRangeRequest2, i3, function12, okHttpArchiveByteRangeSource$fetchWithRetry$12);
-                    if (obj != coroutine_suspended) {
-                    }
-                    return coroutine_suspended;
-                } else if (i2 == 1) {
-                    i6 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$1;
-                    i5 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$0;
-                    function02 = (Function0) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$2;
-                    function13 = (Function1) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$1;
-                    archiveByteRangeRequest3 = (ArchiveByteRangeRequest) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$0;
-                    try {
-                        try {
-                            ResultKt.throwOnFailure(obj);
-                        } catch (CancellationException e) {
-                            throw e;
-                        }
-                    } catch (IOException e2) {
-                        IOException e3 = e2;
-                        if (!function02.invoke().booleanValue()) {
-                        }
-                    }
-                    archiveByteRangeResult = (ArchiveByteRangeResult) obj;
-                    if (archiveByteRangeResult instanceof ArchiveByteRangeResult.Failure) {
-                    }
-                    return archiveByteRangeResult;
-                } else if (i2 == 2) {
-                    int i8 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$1;
-                    int i9 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$0;
-                    DownloadRetryDecision downloadRetryDecision = (DownloadRetryDecision) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$5;
-                    DownloadFailureDetails downloadFailureDetails = (DownloadFailureDetails) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$4;
-                    IOException iOException = (IOException) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$3;
-                    function02 = (Function0) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$2;
-                    Function1<? super InputStream, Unit> function14 = (Function1) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$1;
-                    ResultKt.throwOnFailure(obj);
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12 = okHttpArchiveByteRangeSource$fetchWithRetry$1;
-                    archiveByteRangeRequest2 = (ArchiveByteRangeRequest) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$0;
-                    i4 = i8;
-                    i3 = i9;
-                    function12 = function14;
-                    i7 = 1;
-                    JobKt.ensureActive(okHttpArchiveByteRangeSource$fetchWithRetry$12.getContext());
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$0 = archiveByteRangeRequest2;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$1 = function12;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$2 = function02;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$3 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$4 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$5 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.I$0 = i3;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.I$1 = i4;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.label = i7;
-                    obj = executeOnce(archiveByteRangeRequest2, i3, function12, okHttpArchiveByteRangeSource$fetchWithRetry$12);
-                    if (obj != coroutine_suspended) {
-                    }
-                    return coroutine_suspended;
-                } else if (i2 == 3) {
-                    int i10 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$2;
-                    int i11 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$1;
-                    int i12 = okHttpArchiveByteRangeSource$fetchWithRetry$1.I$0;
-                    DownloadRetryDecision downloadRetryDecision2 = (DownloadRetryDecision) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$5;
-                    DownloadFailureDetails downloadFailureDetails2 = (DownloadFailureDetails) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$4;
-                    ArchiveByteRangeResult archiveByteRangeResult2 = (ArchiveByteRangeResult) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$3;
-                    function02 = (Function0) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$2;
-                    Function1<? super InputStream, Unit> function15 = (Function1) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$1;
-                    ResultKt.throwOnFailure(obj);
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12 = okHttpArchiveByteRangeSource$fetchWithRetry$1;
-                    archiveByteRangeRequest2 = (ArchiveByteRangeRequest) okHttpArchiveByteRangeSource$fetchWithRetry$1.L$0;
-                    i4 = i11;
-                    i3 = i12;
-                    function12 = function15;
-                    i7 = 1;
-                    JobKt.ensureActive(okHttpArchiveByteRangeSource$fetchWithRetry$12.getContext());
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$0 = archiveByteRangeRequest2;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$1 = function12;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$2 = function02;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$3 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$4 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.L$5 = null;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.I$0 = i3;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.I$1 = i4;
-                    okHttpArchiveByteRangeSource$fetchWithRetry$12.label = i7;
-                    obj = executeOnce(archiveByteRangeRequest2, i3, function12, okHttpArchiveByteRangeSource$fetchWithRetry$12);
-                    if (obj != coroutine_suspended) {
-                        int i13 = i4;
-                        archiveByteRangeRequest3 = archiveByteRangeRequest2;
-                        okHttpArchiveByteRangeSource$fetchWithRetry$1 = okHttpArchiveByteRangeSource$fetchWithRetry$12;
-                        function13 = function12;
-                        i5 = i3;
-                        i6 = i13;
-                        archiveByteRangeResult = (ArchiveByteRangeResult) obj;
-                        if (archiveByteRangeResult instanceof ArchiveByteRangeResult.Failure) {
-                            ArchiveByteRangeResult.Failure failure = (ArchiveByteRangeResult.Failure) archiveByteRangeResult;
-                            if (failure.getCode() == ArchiveByteRangeErrorCode.HTTP_STATUS && CollectionsKt.contains(DownloadRetryPolicy.Companion.getRETRYABLE_HTTP_STATUSES(), failure.getHttpStatus()) && !function02.invoke().booleanValue()) {
-                                Integer httpStatus = failure.getHttpStatus();
-                                if (httpStatus == null) {
-                                    throw new IllegalArgumentException("Required value was null.".toString());
-                                }
-                                int intValue = httpStatus.intValue();
-                                DownloadFailureDetails downloadFailureDetails3 = new DownloadFailureDetails("HTTP_" + intValue, Boxing.boxInt(intValue), DownloadFailureKind.HTTP);
-                                DownloadRetryDecision decide = this.retryPolicy.decide(DownloadFailureKind.HTTP, i6, this.networkMonitor.hasValidatedNetwork(), Boxing.boxInt(intValue));
-                                if (decide instanceof DownloadRetryDecision.Retry) {
-                                    DownloadRetryDecision.Retry retry = (DownloadRetryDecision.Retry) decide;
-                                    int nextAttempt = retry.getNextAttempt();
-                                    this.retryListener.onRetry(archiveByteRangeRequest3.getPackageId(), retry.getNextAttempt(), retry.getAfterMs(), downloadFailureDetails3);
-                                    long afterMs = retry.getAfterMs();
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.L$0 = archiveByteRangeRequest3;
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.L$1 = function13;
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.L$2 = function02;
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.L$3 = SpillingKt.nullOutSpilledVariable(archiveByteRangeResult);
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.L$4 = SpillingKt.nullOutSpilledVariable(downloadFailureDetails3);
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.L$5 = SpillingKt.nullOutSpilledVariable(decide);
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.I$0 = i5;
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.I$1 = nextAttempt;
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.I$2 = intValue;
-                                    okHttpArchiveByteRangeSource$fetchWithRetry$1.label = 3;
-                                    if (DelayKt.delay(afterMs, okHttpArchiveByteRangeSource$fetchWithRetry$1) != coroutine_suspended) {
-                                        i3 = i5;
-                                        function12 = function13;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12 = okHttpArchiveByteRangeSource$fetchWithRetry$1;
-                                        archiveByteRangeRequest2 = archiveByteRangeRequest3;
-                                        i4 = nextAttempt;
-                                        i7 = 1;
-                                        JobKt.ensureActive(okHttpArchiveByteRangeSource$fetchWithRetry$12.getContext());
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.L$0 = archiveByteRangeRequest2;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.L$1 = function12;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.L$2 = function02;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.L$3 = null;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.L$4 = null;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.L$5 = null;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.I$0 = i3;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.I$1 = i4;
-                                        okHttpArchiveByteRangeSource$fetchWithRetry$12.label = i7;
-                                        obj = executeOnce(archiveByteRangeRequest2, i3, function12, okHttpArchiveByteRangeSource$fetchWithRetry$12);
-                                        if (obj != coroutine_suspended) {
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        return archiveByteRangeResult;
-                    }
-                    return coroutine_suspended;
-                } else {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                }
-            }
-        }
-        okHttpArchiveByteRangeSource$fetchWithRetry$1 = new OkHttpArchiveByteRangeSource$fetchWithRetry$1(this, continuation);
-        Object obj2 = okHttpArchiveByteRangeSource$fetchWithRetry$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i2 = okHttpArchiveByteRangeSource$fetchWithRetry$1.label;
-        int i72 = 1;
-        if (i2 != 0) {
-        }
+    public final java.lang.Object fetchWithRetry(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest r27, int r28, kotlin.jvm.functions.Function1<? super java.io.InputStream, kotlin.Unit> r29, kotlin.jvm.functions.Function0<java.lang.Boolean> r30, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult> r31) {
+        /*
+            Method dump skipped, instructions count: 650
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource.fetchWithRetry(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest, int, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    static /* synthetic */ Object fetchWithRetry$default(OkHttpArchiveByteRangeSource okHttpArchiveByteRangeSource, ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1 function1, Function0 function0, Continuation continuation, int i2, Object obj) {
+    static Object fetchWithRetry$default(OkHttpArchiveByteRangeSource okHttpArchiveByteRangeSource, ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1 function1, Function0 function0, Continuation continuation, int i2, Object obj) {
         Function0 function02 = function0;
         if ((i2 & 8) != 0) {
-            function02 = new Function0() { // from class: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            function02 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(OkHttpArchiveByteRangeSource.fetchWithRetry$lambda$0());
                 }
@@ -497,20 +147,17 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         return okHttpArchiveByteRangeSource.fetchWithRetry(archiveByteRangeRequest, i, function1, function02, continuation);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ Object executeOnce$default(OkHttpArchiveByteRangeSource okHttpArchiveByteRangeSource, ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1 function1, Continuation continuation, int i2, Object obj) {
+    static Object executeOnce$default(OkHttpArchiveByteRangeSource okHttpArchiveByteRangeSource, ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1 function1, Continuation continuation, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             function1 = null;
         }
         return okHttpArchiveByteRangeSource.executeOnce(archiveByteRangeRequest, i, function1, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object executeOnce(ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1<? super InputStream, Unit> function1, Continuation<? super ArchiveByteRangeResult> continuation) {
         return BuildersKt.withContext(Dispatchers.getIO(), new OkHttpArchiveByteRangeSource$executeOnce$2(archiveByteRangeRequest, this, i, function1, null), continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ArchiveByteRangeResult validatePartialResponse(Response response, ArchiveByteRangeRequest archiveByteRangeRequest, int i, Function1<? super InputStream, Unit> function1) {
         if (response.code() != 206) {
             return new ArchiveByteRangeResult.Failure(ArchiveByteRangeErrorCode.HTTP_STATUS, Integer.valueOf(response.code()), null, 4, null);
@@ -561,21 +208,16 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveManifestResolver.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop;", "", "Redirect", "Terminal", "Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop$Redirect;", "Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop$Terminal;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface ArchiveHttpHop {
+    private interface ArchiveHttpHop {
 
-        /* compiled from: ArchiveManifestResolver.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u001f\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0083\u0004J\n\u0010\u0011\u001a\u00020\u0012HÖ\u0081\u0004J\n\u0010\u0013\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\bÊ\u0001\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0014"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop$Redirect;", "Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop;", "fromUrl", "", FirebaseAnalytics.Param.LOCATION, "<init>", "(Ljava/lang/String;Ljava/lang/String;)V", "getFromUrl", "()Ljava/lang/String;", "getLocation", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Redirect implements ArchiveHttpHop {
             public static final int $stable = 0;
             private final String fromUrl;
             private final String location;
 
-            public static /* synthetic */ Redirect copy$default(Redirect redirect, String str, String str2, int i, Object obj) {
+            public static Redirect copy$default(Redirect redirect, String str, String str2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = redirect.fromUrl;
                 }
@@ -635,14 +277,12 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
             }
         }
 
-        /* compiled from: ArchiveManifestResolver.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop$Terminal;", "Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ArchiveHttpHop;", "result", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeResult;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeResult;)V", "getResult", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeResult;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Terminal implements ArchiveHttpHop {
             public static final int $stable = 8;
             private final ArchiveByteRangeResult result;
 
-            public static /* synthetic */ Terminal copy$default(Terminal terminal, ArchiveByteRangeResult archiveByteRangeResult, int i, Object obj) {
+            public static Terminal copy$default(Terminal terminal, ArchiveByteRangeResult archiveByteRangeResult, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveByteRangeResult = terminal.result;
                 }
@@ -684,11 +324,8 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveManifestResolver.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u000b\u001a\u00020\fH\u0016J \u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\fH\u0016R\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\b\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0004@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$LimitedInputStream;", "Ljava/io/InputStream;", "delegate", "expectedBytes", "", "<init>", "(Ljava/io/InputStream;J)V", "value", "remaining", "getRemaining", "()J", "read", "", "buffer", "", TypedValues.CycleType.S_WAVE_OFFSET, "length", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class LimitedInputStream extends InputStream {
+    private static final class LimitedInputStream extends InputStream {
         private final InputStream delegate;
         private long remaining;
 
@@ -702,7 +339,7 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
             return this.remaining;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() {
             int read;
             if (this.remaining > 0 && (read = this.delegate.read()) >= 0) {
@@ -712,7 +349,7 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
             return -1;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] buffer, int i, int i2) {
             Intrinsics.checkNotNullParameter(buffer, "buffer");
             long j = this.remaining;
@@ -746,16 +383,13 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveManifestResolver.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J'\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0016HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\u0017"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$ParsedContentRange;", "", TtmlNode.START, "", TtmlNode.END, UpdateServiceContract.BundleKey.TOTAL, "<init>", "(JJJ)V", "getStart", "()J", "getEnd", "getTotal", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ParsedContentRange {
+    private static final class ParsedContentRange {
         private final long end;
         private final long start;
         private final long total;
 
-        public static /* synthetic */ ParsedContentRange copy$default(ParsedContentRange parsedContentRange, long j, long j2, long j3, int i, Object obj) {
+        public static ParsedContentRange copy$default(ParsedContentRange parsedContentRange, long j, long j2, long j3, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = parsedContentRange.start;
             }
@@ -851,12 +485,9 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveManifestResolver.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00050\u000b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OkHttpArchiveByteRangeSource$Companion;", "", "<init>", "()V", "HTTP_PARTIAL_CONTENT", "", "MAX_REDIRECT_HOPS", "MAX_RANGE_BODY_BYTES", "", "CALL_TIMEOUT_SECONDS", "REDIRECT_HTTP_STATUSES", "", "getREDIRECT_HTTP_STATUSES", "()Ljava/util/Set;", "CONTENT_RANGE", "Lkotlin/text/Regex;", "getCONTENT_RANGE", "()Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -872,19 +503,17 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final <T> Object executeCancellable(final Call call, Function1<? super Response, ? extends T> function1, Continuation<? super T> continuation) {
         CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
         cancellableContinuationImpl.initCancellability();
         CancellableContinuationImpl cancellableContinuationImpl2 = cancellableContinuationImpl;
-        cancellableContinuationImpl2.invokeOnCancellation(new Function1<Throwable, Unit>() { // from class: com.arizona.launcher.updater.archive.orchestrator.OkHttpArchiveByteRangeSource$executeCancellable$2$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+        cancellableContinuationImpl2.invokeOnCancellation(new Function1<Throwable, Unit>() {
+            @Override
+            public Unit invoke(Throwable th) {
                 invoke2(th);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Throwable th) {
                 Call.this.cancel();
             }
@@ -895,12 +524,12 @@ public final class OkHttpArchiveByteRangeSource implements ArchiveByteRangeSourc
             CloseableKt.closeFinally(execute, null);
             if (cancellableContinuationImpl2.isActive()) {
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(invoke));
+                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(invoke));
             }
         } catch (Throwable th) {
             if (cancellableContinuationImpl2.isActive()) {
                 Result.Companion companion2 = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(th)));
+                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(th)));
             }
         }
         Object result = cancellableContinuationImpl.getResult();

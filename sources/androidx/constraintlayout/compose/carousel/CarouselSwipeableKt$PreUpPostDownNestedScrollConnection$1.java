@@ -4,24 +4,16 @@ import androidx.compose.ui.geometry.Offset;
 import androidx.compose.ui.geometry.OffsetKt;
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection;
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource;
-import androidx.compose.ui.unit.Velocity;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-/* compiled from: CarouselSwipeable.kt */
 @Metadata(d1 = {"\u0000)\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0007\n\u0002\b\u0004*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J#\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0003H\u0096@ø\u0001\u0000¢\u0006\u0004\b\u0006\u0010\u0007J*\u0010\b\u001a\u00020\t2\u0006\u0010\u0004\u001a\u00020\t2\u0006\u0010\u0005\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016ø\u0001\u0000¢\u0006\u0004\b\f\u0010\rJ\u001b\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0003H\u0096@ø\u0001\u0000¢\u0006\u0004\b\u000f\u0010\u0010J\"\u0010\u0011\u001a\u00020\t2\u0006\u0010\u0005\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016ø\u0001\u0000¢\u0006\u0004\b\u0012\u0010\u0013J\u0014\u0010\u0014\u001a\u00020\u0015*\u00020\tH\u0002ø\u0001\u0000¢\u0006\u0002\u0010\u0016J\u0017\u0010\u0017\u001a\u00020\t*\u00020\u0015H\u0002ø\u0001\u0001ø\u0001\u0000¢\u0006\u0002\u0010\u0018\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0019"}, d2 = {"androidx/constraintlayout/compose/carousel/CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1", "Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "onPostFling", "Landroidx/compose/ui/unit/Velocity;", "consumed", "available", "onPostFling-RZ2iAVY", "(JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onPostScroll", "Landroidx/compose/ui/geometry/Offset;", "source", "Landroidx/compose/ui/input/nestedscroll/NestedScrollSource;", "onPostScroll-DzOQY0M", "(JJI)J", "onPreFling", "onPreFling-QWom1Mo", "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onPreScroll", "onPreScroll-OzD1aCk", "(JI)J", "toFloat", "", "(J)F", "toOffset", "(F)J", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1 implements NestedScrollConnection {
-    final /* synthetic */ CarouselSwipeableState<T> $this_PreUpPostDownNestedScrollConnection;
+    final CarouselSwipeableState<T> $this_PreUpPostDownNestedScrollConnection;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1(CarouselSwipeableState<T> carouselSwipeableState) {
+    CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1(CarouselSwipeableState<T> carouselSwipeableState) {
         this.$this_PreUpPostDownNestedScrollConnection = carouselSwipeableState;
     }
 
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPreScroll-OzD1aCk */
+    @Override
     public long mo1150onPreScrollOzD1aCk(long j, int i) {
         float f = toFloat(j);
         if (f < 0.0f && NestedScrollSource.m6542equalsimpl0(i, NestedScrollSource.Companion.m6554getUserInputWNlRxjI())) {
@@ -30,8 +22,7 @@ public final class CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1 imp
         return Offset.Companion.m5119getZeroF1C5BW0();
     }
 
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPostScroll-DzOQY0M */
+    @Override
     public long mo603onPostScrollDzOQY0M(long j, long j2, int i) {
         if (NestedScrollSource.m6542equalsimpl0(i, NestedScrollSource.Companion.m6554getUserInputWNlRxjI())) {
             return toOffset(this.$this_PreUpPostDownNestedScrollConnection.performDrag(toFloat(j2)));
@@ -39,96 +30,131 @@ public final class CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1 imp
         return Offset.Companion.m5119getZeroF1C5BW0();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0034  */
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPreFling-QWom1Mo */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object mo1149onPreFlingQWom1Mo(long j, Continuation<? super Velocity> continuation) {
-        CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1 carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1;
-        int i;
-        if (continuation instanceof CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1) {
-            carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1 = (CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1) continuation;
-            if ((carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.label & Integer.MIN_VALUE) != 0) {
-                carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.label -= Integer.MIN_VALUE;
-                Object obj = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    float f = toFloat(OffsetKt.Offset(Velocity.m8398getXimpl(j), Velocity.m8399getYimpl(j)));
-                    if (f < 0.0f && this.$this_PreUpPostDownNestedScrollConnection.getOffset().getFloatValue() > this.$this_PreUpPostDownNestedScrollConnection.getMinBound$constraintlayout_compose_release()) {
-                        CarouselSwipeableState<T> carouselSwipeableState = this.$this_PreUpPostDownNestedScrollConnection;
-                        carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.J$0 = j;
-                        carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.label = 1;
-                        if (carouselSwipeableState.performFling(f, carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } else {
-                        j = Velocity.Companion.m8409getZero9UxMQ8M();
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    j = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.J$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return Velocity.m8389boximpl(j);
-            }
-        }
-        carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1 = new CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1(this, continuation);
-        Object obj2 = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1.label;
-        if (i != 0) {
-        }
-        return Velocity.m8389boximpl(j);
+    public java.lang.Object mo1149onPreFlingQWom1Mo(long r7, kotlin.coroutines.Continuation<? super androidx.compose.ui.unit.Velocity> r9) {
+        /*
+            r6 = this;
+            boolean r0 = r9 instanceof androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1
+            if (r0 == 0) goto L14
+            r0 = r9
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1 r0 = (androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1 r0 = new androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPreFling$1
+            r0.<init>(r6, r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L34
+            if (r2 != r3) goto L2c
+            long r7 = r0.J$0
+            kotlin.ResultKt.throwOnFailure(r9)
+            goto L73
+        L2c:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L34:
+            kotlin.ResultKt.throwOnFailure(r9)
+            float r9 = androidx.compose.ui.unit.Velocity.m8398getXimpl(r7)
+            float r2 = androidx.compose.ui.unit.Velocity.m8399getYimpl(r7)
+            long r4 = androidx.compose.ui.geometry.OffsetKt.Offset(r9, r2)
+            float r9 = r6.toFloat(r4)
+            r2 = 0
+            int r2 = (r9 > r2 ? 1 : (r9 == r2 ? 0 : -1))
+            if (r2 >= 0) goto L6d
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableState<T> r2 = r6.$this_PreUpPostDownNestedScrollConnection
+            androidx.compose.runtime.FloatState r2 = r2.getOffset()
+            float r2 = r2.getFloatValue()
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableState<T> r4 = r6.$this_PreUpPostDownNestedScrollConnection
+            float r4 = r4.getMinBound$constraintlayout_compose_release()
+            int r2 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r2 <= 0) goto L6d
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableState<T> r6 = r6.$this_PreUpPostDownNestedScrollConnection
+            r0.J$0 = r7
+            r0.label = r3
+            java.lang.Object r6 = r6.performFling(r9, r0)
+            if (r6 != r1) goto L73
+            return r1
+        L6d:
+            androidx.compose.ui.unit.Velocity$Companion r6 = androidx.compose.ui.unit.Velocity.Companion
+            long r7 = r6.m8409getZero9UxMQ8M()
+        L73:
+            androidx.compose.ui.unit.Velocity r6 = androidx.compose.ui.unit.Velocity.m8389boximpl(r7)
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1.mo1149onPreFlingQWom1Mo(long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0034  */
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPostFling-RZ2iAVY */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object mo602onPostFlingRZ2iAVY(long j, long j2, Continuation<? super Velocity> continuation) {
-        CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1 carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1;
-        int i;
-        if (continuation instanceof CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1) {
-            carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1 = (CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1) continuation;
-            if ((carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.label & Integer.MIN_VALUE) != 0) {
-                carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.label -= Integer.MIN_VALUE;
-                Object obj = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    CarouselSwipeableState<T> carouselSwipeableState = this.$this_PreUpPostDownNestedScrollConnection;
-                    float f = toFloat(OffsetKt.Offset(Velocity.m8398getXimpl(j2), Velocity.m8399getYimpl(j2)));
-                    carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.J$0 = j2;
-                    carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.label = 1;
-                    if (carouselSwipeableState.performFling(f, carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    j2 = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.J$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return Velocity.m8389boximpl(j2);
-            }
-        }
-        carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1 = new CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1(this, continuation);
-        Object obj2 = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = carouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1.label;
-        if (i != 0) {
-        }
-        return Velocity.m8389boximpl(j2);
+    public java.lang.Object mo602onPostFlingRZ2iAVY(long r5, long r7, kotlin.coroutines.Continuation<? super androidx.compose.ui.unit.Velocity> r9) {
+        /*
+            r4 = this;
+            boolean r5 = r9 instanceof androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1
+            if (r5 == 0) goto L14
+            r5 = r9
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1 r5 = (androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1) r5
+            int r6 = r5.label
+            r0 = -2147483648(0xffffffff80000000, float:-0.0)
+            r6 = r6 & r0
+            if (r6 == 0) goto L14
+            int r6 = r5.label
+            int r6 = r6 - r0
+            r5.label = r6
+            goto L19
+        L14:
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1 r5 = new androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1$onPostFling$1
+            r5.<init>(r4, r9)
+        L19:
+            java.lang.Object r6 = r5.result
+            java.lang.Object r9 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r0 = r5.label
+            r1 = 1
+            if (r0 == 0) goto L34
+            if (r0 != r1) goto L2c
+            long r7 = r5.J$0
+            kotlin.ResultKt.throwOnFailure(r6)
+            goto L54
+        L2c:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L34:
+            kotlin.ResultKt.throwOnFailure(r6)
+            androidx.constraintlayout.compose.carousel.CarouselSwipeableState<T> r6 = r4.$this_PreUpPostDownNestedScrollConnection
+            float r0 = androidx.compose.ui.unit.Velocity.m8398getXimpl(r7)
+            float r2 = androidx.compose.ui.unit.Velocity.m8399getYimpl(r7)
+            long r2 = androidx.compose.ui.geometry.OffsetKt.Offset(r0, r2)
+            float r4 = r4.toFloat(r2)
+            r5.J$0 = r7
+            r5.label = r1
+            java.lang.Object r4 = r6.performFling(r4, r5)
+            if (r4 != r9) goto L54
+            return r9
+        L54:
+            androidx.compose.ui.unit.Velocity r4 = androidx.compose.ui.unit.Velocity.m8389boximpl(r7)
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.compose.carousel.CarouselSwipeableKt$PreUpPostDownNestedScrollConnection$1.mo602onPostFlingRZ2iAVY(long, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final long toOffset(float f) {

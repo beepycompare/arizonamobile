@@ -1,7 +1,5 @@
 package androidx.emoji2.text.flatbuffer;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public interface ReadBuf {
+interface ReadBuf {
     byte[] data();
 
     byte get(int i);

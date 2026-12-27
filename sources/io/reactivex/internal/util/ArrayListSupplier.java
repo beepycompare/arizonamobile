@@ -4,7 +4,6 @@ import io.reactivex.functions.Function;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public enum ArrayListSupplier implements Callable<List<Object>>, Function<Object, List<Object>> {
     INSTANCE;
 
@@ -16,12 +15,12 @@ public enum ArrayListSupplier implements Callable<List<Object>>, Function<Object
         return INSTANCE;
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public List<Object> call() throws Exception {
         return new ArrayList();
     }
 
-    @Override // io.reactivex.functions.Function
+    @Override
     public List<Object> apply(Object obj) throws Exception {
         return new ArrayList();
     }

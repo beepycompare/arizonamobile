@@ -14,8 +14,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjl extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzjl> CREATOR = new zzjm();
     public static final byte[][] zza;
@@ -153,7 +151,7 @@ public final class zzjl extends AbstractSafeParcelable {
         return sb2.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str = this.zzb;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

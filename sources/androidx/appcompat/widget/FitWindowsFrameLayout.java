@@ -5,7 +5,6 @@ import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
 import androidx.appcompat.widget.FitWindowsViewGroup;
-/* loaded from: classes.dex */
 public class FitWindowsFrameLayout extends FrameLayout implements FitWindowsViewGroup {
     private FitWindowsViewGroup.OnFitSystemWindowsListener mListener;
 
@@ -17,12 +16,12 @@ public class FitWindowsFrameLayout extends FrameLayout implements FitWindowsView
         super(context, attributeSet);
     }
 
-    @Override // androidx.appcompat.widget.FitWindowsViewGroup
+    @Override
     public void setOnFitSystemWindowsListener(FitWindowsViewGroup.OnFitSystemWindowsListener onFitSystemWindowsListener) {
         this.mListener = onFitSystemWindowsListener;
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean fitSystemWindows(Rect rect) {
         FitWindowsViewGroup.OnFitSystemWindowsListener onFitSystemWindowsListener = this.mListener;
         if (onFitSystemWindowsListener != null) {

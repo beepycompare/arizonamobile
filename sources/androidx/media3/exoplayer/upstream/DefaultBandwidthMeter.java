@@ -22,7 +22,6 @@ import androidx.media3.extractor.ts.PsExtractor;
 import androidx.media3.extractor.ts.TsExtractor;
 import com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine;
 import com.google.android.gms.dynamite.descriptors.com.google.android.gms.measurement.dynamite.ModuleDescriptor;
-import com.google.android.gms.location.LocationRequest;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -36,9 +35,9 @@ import kotlin.text.Typography;
 import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.ws.WebSocketProtocol;
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
 import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
-/* loaded from: classes3.dex */
 public final class DefaultBandwidthMeter implements BandwidthMeter, TransferListener {
     private static final int BYTES_TRANSFERRED_FOR_ESTIMATE = 524288;
     private static final int COUNTRY_GROUP_INDEX_2G = 1;
@@ -75,12 +74,12 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
     public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_WIFI = ImmutableList.of(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
     public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_2G = ImmutableList.of(1500000L, 980000L, 750000L, 520000L, 290000L);
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public TransferListener getTransferListener() {
         return this;
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public void onTransferInitializing(DataSource dataSource, DataSpec dataSpec, boolean z) {
     }
 
@@ -92,7 +91,6 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
         DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_SA = ImmutableList.of(2700000L, (long) valueOf, 1600000L, 1300000L, 1000000L);
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private Clock clock;
         private final Context context;
@@ -180,8 +178,8 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             int networkType = networkTypeObserver.getNetworkType();
             this.networkType = networkType;
             this.bitrateEstimate = getInitialBitrateEstimateForNetworkType(networkType);
-            networkTypeObserver.register(new NetworkTypeObserver.Listener() { // from class: androidx.media3.exoplayer.upstream.DefaultBandwidthMeter$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.NetworkTypeObserver.Listener
+            networkTypeObserver.register(new NetworkTypeObserver.Listener() {
+                @Override
                 public final void onNetworkTypeChanged(int i2) {
                     DefaultBandwidthMeter.this.onNetworkTypeChanged(i2);
                 }
@@ -198,24 +196,24 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
         onNetworkTypeChanged(i);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public synchronized long getBitrateEstimate() {
         return this.bitrateEstimate;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public void addEventListener(Handler handler, BandwidthMeter.EventListener eventListener) {
         Preconditions.checkNotNull(handler);
         Preconditions.checkNotNull(eventListener);
         this.eventDispatcher.addListener(handler, eventListener);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public void removeEventListener(BandwidthMeter.EventListener eventListener) {
         this.eventDispatcher.removeListener(eventListener);
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public synchronized void onTransferStart(DataSource dataSource, DataSpec dataSpec, boolean z) {
         if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
             if (this.streamCount == 0) {
@@ -225,66 +223,112 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
         }
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public synchronized void onBytesTransferred(DataSource dataSource, DataSpec dataSpec, boolean z, int i) {
         if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
             this.sampleBytesTransferred += i;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004e, code lost:
-        if (r10.totalBytesTransferred >= android.support.v4.media.session.PlaybackStateCompat.ACTION_SET_SHUFFLE_MODE_ENABLED) goto L17;
-     */
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public synchronized void onTransferEnd(DataSource dataSource, DataSpec dataSpec, boolean z) {
-        Throwable th;
-        DefaultBandwidthMeter defaultBandwidthMeter;
-        DefaultBandwidthMeter defaultBandwidthMeter2;
-        try {
-            try {
-                if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
-                    Preconditions.checkState(this.streamCount > 0);
-                    long elapsedRealtime = this.clock.elapsedRealtime();
-                    int i = (int) (elapsedRealtime - this.sampleStartTimeMs);
-                    this.totalElapsedTimeMs += i;
-                    long j = this.totalBytesTransferred;
-                    long j2 = this.sampleBytesTransferred;
-                    this.totalBytesTransferred = j + j2;
-                    if (i > 0) {
-                        this.slidingPercentile.addSample((int) Math.sqrt(j2), (((float) j2) * 8000.0f) / i);
-                        if (this.totalElapsedTimeMs < 2000) {
-                            try {
-                            } catch (Throwable th2) {
-                                th = th2;
-                                defaultBandwidthMeter = this;
-                                throw th;
-                            }
-                        }
-                        this.bitrateEstimate = this.slidingPercentile.getPercentile(0.5f);
-                        defaultBandwidthMeter2 = this;
-                        defaultBandwidthMeter2.maybeNotifyBandwidthSample(i, this.sampleBytesTransferred, this.bitrateEstimate);
-                        defaultBandwidthMeter2.sampleStartTimeMs = elapsedRealtime;
-                        defaultBandwidthMeter2.sampleBytesTransferred = 0L;
-                    } else {
-                        defaultBandwidthMeter2 = this;
-                    }
-                    defaultBandwidthMeter2.streamCount--;
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                defaultBandwidthMeter = this;
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th4) {
-            th = th4;
-        }
+    public synchronized void onTransferEnd(androidx.media3.datasource.DataSource r11, androidx.media3.datasource.DataSpec r12, boolean r13) {
+        /*
+            r10 = this;
+            monitor-enter(r10)
+            boolean r11 = isTransferAtFullNetworkSpeed(r12, r13)     // Catch: java.lang.Throwable -> L77
+            if (r11 != 0) goto L9
+            monitor-exit(r10)
+            return
+        L9:
+            int r11 = r10.streamCount     // Catch: java.lang.Throwable -> L77
+            r12 = 1
+            if (r11 <= 0) goto L10
+            r11 = r12
+            goto L11
+        L10:
+            r11 = 0
+        L11:
+            com.google.common.base.Preconditions.checkState(r11)     // Catch: java.lang.Throwable -> L77
+            androidx.media3.common.util.Clock r11 = r10.clock     // Catch: java.lang.Throwable -> L77
+            long r0 = r11.elapsedRealtime()     // Catch: java.lang.Throwable -> L77
+            long r2 = r10.sampleStartTimeMs     // Catch: java.lang.Throwable -> L77
+            long r2 = r0 - r2
+            int r5 = (int) r2     // Catch: java.lang.Throwable -> L77
+            long r2 = r10.totalElapsedTimeMs     // Catch: java.lang.Throwable -> L77
+            long r6 = (long) r5     // Catch: java.lang.Throwable -> L77
+            long r2 = r2 + r6
+            r10.totalElapsedTimeMs = r2     // Catch: java.lang.Throwable -> L77
+            long r2 = r10.totalBytesTransferred     // Catch: java.lang.Throwable -> L77
+            long r6 = r10.sampleBytesTransferred     // Catch: java.lang.Throwable -> L77
+            long r2 = r2 + r6
+            r10.totalBytesTransferred = r2     // Catch: java.lang.Throwable -> L77
+            if (r5 <= 0) goto L6f
+            float r11 = (float) r6     // Catch: java.lang.Throwable -> L77
+            r13 = 1174011904(0x45fa0000, float:8000.0)
+            float r11 = r11 * r13
+            float r13 = (float) r5     // Catch: java.lang.Throwable -> L77
+            float r11 = r11 / r13
+            androidx.media3.exoplayer.upstream.SlidingPercentile r13 = r10.slidingPercentile     // Catch: java.lang.Throwable -> L77
+            double r2 = (double) r6     // Catch: java.lang.Throwable -> L77
+            double r2 = java.lang.Math.sqrt(r2)     // Catch: java.lang.Throwable -> L77
+            int r2 = (int) r2     // Catch: java.lang.Throwable -> L77
+            r13.addSample(r2, r11)     // Catch: java.lang.Throwable -> L77
+            long r2 = r10.totalElapsedTimeMs     // Catch: java.lang.Throwable -> L77
+            r6 = 2000(0x7d0, double:9.88E-321)
+            int r11 = (r2 > r6 ? 1 : (r2 == r6 ? 0 : -1))
+            if (r11 >= 0) goto L55
+            long r2 = r10.totalBytesTransferred     // Catch: java.lang.Throwable -> L51
+            r6 = 524288(0x80000, double:2.590327E-318)
+            int r11 = (r2 > r6 ? 1 : (r2 == r6 ? 0 : -1))
+            if (r11 < 0) goto L60
+            goto L55
+        L51:
+            r0 = move-exception
+            r11 = r0
+            r4 = r10
+            goto L7a
+        L55:
+            androidx.media3.exoplayer.upstream.SlidingPercentile r11 = r10.slidingPercentile     // Catch: java.lang.Throwable -> L77
+            r13 = 1056964608(0x3f000000, float:0.5)
+            float r11 = r11.getPercentile(r13)     // Catch: java.lang.Throwable -> L77
+            long r2 = (long) r11     // Catch: java.lang.Throwable -> L77
+            r10.bitrateEstimate = r2     // Catch: java.lang.Throwable -> L77
+        L60:
+            long r6 = r10.sampleBytesTransferred     // Catch: java.lang.Throwable -> L77
+            long r8 = r10.bitrateEstimate     // Catch: java.lang.Throwable -> L77
+            r4 = r10
+            r4.maybeNotifyBandwidthSample(r5, r6, r8)     // Catch: java.lang.Throwable -> L7c
+            r4.sampleStartTimeMs = r0     // Catch: java.lang.Throwable -> L7c
+            r10 = 0
+            r4.sampleBytesTransferred = r10     // Catch: java.lang.Throwable -> L7c
+            goto L70
+        L6f:
+            r4 = r10
+        L70:
+            int r10 = r4.streamCount     // Catch: java.lang.Throwable -> L7c
+            int r10 = r10 - r12
+            r4.streamCount = r10     // Catch: java.lang.Throwable -> L7c
+            monitor-exit(r4)
+            return
+        L77:
+            r0 = move-exception
+            r4 = r10
+        L79:
+            r11 = r0
+        L7a:
+            monitor-exit(r4)     // Catch: java.lang.Throwable -> L7c
+            throw r11
+        L7c:
+            r0 = move-exception
+            goto L79
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.onTransferEnd(androidx.media3.datasource.DataSource, androidx.media3.datasource.DataSpec, boolean):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void onNetworkTypeChanged(int i) {
         Throwable th;
         DefaultBandwidthMeter defaultBandwidthMeter;
@@ -357,7 +401,6 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
         return z && !dataSpec.isFlagSet(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long getInitialBitrateEstimatesForCountry(String str, int i) {
         int[] initialBitrateCountryGroupAssignment = getInitialBitrateCountryGroupAssignment(Strings.nullToEmpty(str));
         if (i != 2) {
@@ -1831,13 +1874,13 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case '9':
             case 'q':
             case 't':
-            case ComposerKt.compositionLocalMapKey /* 202 */:
+            case ComposerKt.compositionLocalMapKey:
             case 225:
                 return new int[]{1, 2, 0, 0, 2, 2};
             case 1:
                 return new int[]{1, 4, 2, 3, 4, 1};
             case 2:
-            case ComposerKt.providerMapsKey /* 204 */:
+            case ComposerKt.providerMapsKey:
                 return new int[]{4, 4, 3, 4, 2, 2};
             case 3:
             case ')':
@@ -1865,22 +1908,22 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 'f':
             case 127:
             case 145:
-            case TsExtractor.TS_PACKET_SIZE /* 188 */:
+            case TsExtractor.TS_PACKET_SIZE:
                 return new int[]{0, 0, 0, 0, 0, 2};
             case '\f':
                 return new int[]{0, 3, 1, 1, 3, 0};
             case '\r':
                 return new int[]{2, 2, 3, 4, 2, 2};
             case 14:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG:
             case 'y':
             case 144:
-            case TsExtractor.TS_STREAM_TYPE_AC4 /* 172 */:
+            case TsExtractor.TS_STREAM_TYPE_AC4:
             case 195:
             case 224:
                 return new int[]{0, 2, 2, 2, 2, 2};
             case 15:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
             case 128:
             case 194:
                 return new int[]{4, 2, 3, 3, 2, 2};
@@ -1894,7 +1937,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{0, 0, 1, 0, 1, 2};
             case 20:
             case 187:
-            case ComposerKt.providerValuesKey /* 203 */:
+            case ComposerKt.providerValuesKey:
             case 206:
                 return new int[]{4, 3, 4, 4, 2, 2};
             case 21:
@@ -1905,7 +1948,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 3, 1, 3, 4, 2};
             case 23:
             case 'T':
-            case '\\':
+            case ExpressTestRenderer.CLICK_CLOSE:
             case 154:
             case 226:
             case 234:
@@ -1944,8 +1987,8 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case '&':
                 return new int[]{4, 2, 4, 2, 2, 2};
             case '\'':
-            case RectListKt.BitOffsetForGesturable /* 62 */:
-            case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO /* 134 */:
+            case RectListKt.BitOffsetForGesturable:
+            case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO:
                 return new int[]{3, 4, 3, 3, 2, 2};
             case '(':
                 return new int[]{0, 1, 0, 0, 0, 2};
@@ -1969,11 +2012,11 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{4, 2, 4, 4, 2, 2};
             case '1':
                 return new int[]{2, 3, 0, 1, 2, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                 return new int[]{1, 0, 1, 0, 0, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
                 return new int[]{0, 0, 2, 0, 1, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
                 return new int[]{0, 1, 4, 2, 2, 1};
             case '8':
                 return new int[]{0, 0, 2, 0, 0, 2};
@@ -1987,21 +2030,21 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 3, 2, 1, 2, 2};
             case '@':
                 return new int[]{0, 0, 0, 0, 1, 0};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
                 return new int[]{4, 3, 4, 4, 4, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                 return new int[]{0, 0, 0, 1, 0, 2};
             case 'C':
                 return new int[]{3, 2, 2, 3, 2, 2};
             case 'D':
             case 155:
-            case PsExtractor.AUDIO_STREAM /* 192 */:
+            case 192:
                 return new int[]{3, 2, 2, 2, 2, 2};
             case 'E':
                 return new int[]{4, 2, 4, 0, 2, 2};
             case 'F':
                 return new int[]{0, 2, 2, 0, 2, 2};
-            case TsExtractor.TS_SYNC_BYTE /* 71 */:
+            case TsExtractor.TS_SYNC_BYTE:
                 return new int[]{1, 1, 1, 1, 0, 2};
             case 'H':
                 return new int[]{3, 4, 0, 0, 2, 2};
@@ -2009,20 +2052,20 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 1, 3, 2, 2, 2};
             case 'J':
                 return new int[]{2, 2, 0, 0, 2, 2};
-            case MdtaMetadataEntry.TYPE_INDICATOR_8_BIT_UNSIGNED_INT /* 75 */:
+            case MdtaMetadataEntry.TYPE_INDICATOR_8_BIT_UNSIGNED_INT:
                 return new int[]{1, 1, 0, 2, 2, 2};
             case 'L':
                 return new int[]{3, 2, 3, 3, 2, 2};
             case 'M':
                 return new int[]{0, 2, 1, 1, 2, 2};
-            case MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64 /* 78 */:
+            case MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64:
                 return new int[]{3, 3, 3, 2, 2, 2};
             case 'O':
             case 'a':
             case 'h':
                 return new int[]{0, 2, 0, 1, 2, 2};
             case 'P':
-            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
+            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS:
                 return new int[]{1, 2, 2, 0, 2, 2};
             case 'Q':
             case 199:
@@ -2031,7 +2074,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{3, 4, 4, 2, 2, 2};
             case 'S':
                 return new int[]{2, 1, 1, 3, 2, 2};
-            case SettingsMenuDefaults.DEFAULT_VIDEO_RENDER_SCALE /* 85 */:
+            case SettingsMenuDefaults.DEFAULT_VIDEO_RENDER_SCALE:
                 return new int[]{1, 0, 0, 0, 1, 2};
             case 'V':
                 return new int[]{2, 1, 2, 1, 2, 2};
@@ -2039,11 +2082,11 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 2, 4, 3, 3, 2};
             case 'X':
                 return new int[]{4, 4, 1, 2, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case TsExtractor.TS_STREAM_TYPE_DVBSUBS:
                 return new int[]{3, 1, 1, 3, 2, 2};
             case 'Z':
                 return new int[]{0, 1, 0, 1, 1, 0};
-            case '[':
+            case ExpressTestRenderer.CLICK_STOP:
             case 's':
                 return new int[]{1, 0, 0, 0, 0, 2};
             case '^':
@@ -2062,13 +2105,13 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{4, 2, 3, 3, 4, 3};
             case 'g':
                 return new int[]{0, 1, 1, 2, 1, 2};
-            case LocationRequest.PRIORITY_NO_POWER /* 105 */:
+            case 'i':
                 return new int[]{2, 4, 3, 1, 2, 2};
             case 'k':
                 return new int[]{0, 3, 2, 3, 4, 2};
-            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
+            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR:
                 return new int[]{3, 2, 1, 1, 1, 2};
-            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
+            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY:
                 return new int[]{2, 1, 1, 2, 2, 2};
             case 'n':
                 return new int[]{1, 0, 4, 2, 2, 2};
@@ -2086,16 +2129,16 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 'x':
                 return new int[]{2, 2, 1, 1, 2, 2};
             case 'z':
-            case TsExtractor.TS_STREAM_TYPE_DTS /* 138 */:
+            case TsExtractor.TS_STREAM_TYPE_DTS:
                 return new int[]{3, 2, 3, 3, 4, 2};
             case '|':
             case 168:
                 return new int[]{4, 3, 3, 3, 2, 2};
-            case GapComposerKt.nodeKey /* 125 */:
+            case GapComposerKt.nodeKey:
                 return new int[]{0, 1, 0, 1, 0, 2};
-            case WebSocketProtocol.PAYLOAD_SHORT /* 126 */:
+            case WebSocketProtocol.PAYLOAD_SHORT:
                 return new int[]{4, 0, 3, 2, 1, 3};
-            case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
+            case TsExtractor.TS_STREAM_TYPE_AC3:
                 return new int[]{3, 3, 1, 1, 2, 2};
             case 131:
                 return new int[]{1, 0, 0, 0, 2, 2};
@@ -2103,16 +2146,16 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 0, 0, 1, 3, 2};
             case 133:
                 return new int[]{1, 2, 2, 3, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
+            case TsExtractor.TS_STREAM_TYPE_E_AC3:
             case 211:
             case 216:
             case 231:
                 return new int[]{4, 2, 2, 4, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
+            case TsExtractor.TS_STREAM_TYPE_DTS_HD:
                 return new int[]{1, 0, 0, 1, 3, 2};
-            case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
+            case TsExtractor.TS_STREAM_TYPE_DTS_UHD:
                 return new int[]{2, 0, 2, 2, 2, 2};
-            case TrainSpeedGaugeView.MAX_SPEED_KMH /* 140 */:
+            case TrainSpeedGaugeView.MAX_SPEED_KMH:
                 return new int[]{0, 2, 4, 4, 3, 1};
             case 142:
                 return new int[]{2, 1, 2, 3, 2, 2};
@@ -2129,9 +2172,9 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 151:
             case 232:
                 return new int[]{3, 1, 2, 2, 2, 2};
-            case BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER /* 152 */:
+            case BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER:
                 return new int[]{3, 4, 3, 2, 2, 2};
-            case BuiltInsProtoBuf.PROPERTY_SETTER_ANNOTATION_FIELD_NUMBER /* 153 */:
+            case BuiltInsProtoBuf.PROPERTY_SETTER_ANNOTATION_FIELD_NUMBER:
             case 235:
                 return new int[]{2, 3, 3, 4, 2, 2};
             case 156:
@@ -2140,7 +2183,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 1, 4, 3, 0, 4};
             case 159:
                 return new int[]{0, 0, 3, 0, 0, 2};
-            case RodinaTrainSpeedGaugeView.MAX_SPEED_KMH /* 160 */:
+            case RodinaTrainSpeedGaugeView.MAX_SPEED_KMH:
                 return new int[]{2, 2, 4, 3, 2, 2};
             case 163:
                 return new int[]{0, 0, 1, 2, 4, 2};
@@ -2176,10 +2219,10 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{3, 3, 2, 0, 2, 2};
             case 184:
                 return new int[]{3, 1, 1, 2, 2, 0};
-            case ModuleDescriptor.MODULE_VERSION /* 185 */:
+            case ModuleDescriptor.MODULE_VERSION:
             case 238:
                 return new int[]{4, 2, 4, 3, 2, 2};
-            case PsExtractor.PRIVATE_STREAM_1 /* 189 */:
+            case PsExtractor.PRIVATE_STREAM_1:
                 return new int[]{2, 3, 3, 3, 1, 1};
             case 193:
                 return new int[]{0, 1, 1, 1, 2, 2};
@@ -2193,9 +2236,9 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 2, 1, 2, 2, 2};
             case 201:
                 return new int[]{2, 3, 2, 1, 2, 2};
-            case ArchiveResumableHttpEngine.HTTP_RESET_CONTENT /* 205 */:
+            case ArchiveResumableHttpEngine.HTTP_RESET_CONTENT:
                 return new int[]{3, 2, 1, 2, 2, 2};
-            case ComposerKt.reuseKey /* 207 */:
+            case ComposerKt.reuseKey:
                 return new int[]{3, 4, 1, 0, 2, 2};
             case 212:
                 return new int[]{3, 1, 1, 1, 2, 2};

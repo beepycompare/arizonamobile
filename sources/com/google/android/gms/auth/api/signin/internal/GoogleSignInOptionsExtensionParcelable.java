@@ -6,16 +6,13 @@ import android.os.Parcelable;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptionsExtension;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GoogleSignInOptionsExtensionParcelable extends AbstractSafeParcelable {
     public static final Parcelable.Creator<GoogleSignInOptionsExtensionParcelable> CREATOR = new zaa();
     final int zaa;
     private int zab;
     private Bundle zac;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GoogleSignInOptionsExtensionParcelable(int i, int i2, Bundle bundle) {
+    GoogleSignInOptionsExtensionParcelable(int i, int i2, Bundle bundle) {
         this.zaa = i;
         this.zab = i2;
         this.zac = bundle;
@@ -25,7 +22,7 @@ public class GoogleSignInOptionsExtensionParcelable extends AbstractSafeParcelab
         return this.zab;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.zaa);

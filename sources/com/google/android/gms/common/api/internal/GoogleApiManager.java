@@ -35,8 +35,6 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GoogleApiManager implements Handler.Callback {
     private static GoogleApiManager zah;
     private TelemetryData zaf;
@@ -106,15 +104,14 @@ public class GoogleApiManager implements Handler.Callback {
         Task task = taskCompletionSource.getTask();
         final Handler handler = this.zas;
         Objects.requireNonNull(handler);
-        task.addOnCompleteListener(new Executor() { // from class: com.google.android.gms.common.api.internal.zabp
-            @Override // java.util.concurrent.Executor
-            public final /* synthetic */ void execute(Runnable runnable) {
+        task.addOnCompleteListener(new Executor() {
+            @Override
+            public final void execute(Runnable runnable) {
                 handler.post(runnable);
             }
         }, zaa2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Status zaJ(ApiKey apiKey, ConnectionResult connectionResult) {
         String zaa2 = apiKey.zaa();
         String valueOf = String.valueOf(connectionResult);
@@ -151,9 +148,9 @@ public class GoogleApiManager implements Handler.Callback {
                 if (zai) {
                     final Handler handler = zah.zas;
                     Objects.requireNonNull(handler);
-                    GmsClient.zag(new Executor() { // from class: com.google.android.gms.common.api.internal.zabo
-                        @Override // java.util.concurrent.Executor
-                        public final /* synthetic */ void execute(Runnable runnable) {
+                    GmsClient.zag(new Executor() {
+                        @Override
+                        public final void execute(Runnable runnable) {
                             handler.post(runnable);
                         }
                     });
@@ -187,7 +184,7 @@ public class GoogleApiManager implements Handler.Callback {
         return zai;
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     public final boolean handleMessage(Message message) {
         zabk zabkVar;
         switch (message.what) {
@@ -400,38 +397,31 @@ public class GoogleApiManager implements Handler.Callback {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ GoogleApiAvailability zaA() {
+    final GoogleApiAvailability zaA() {
         return this.zak;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ com.google.android.gms.common.internal.zao zaB() {
+    final com.google.android.gms.common.internal.zao zaB() {
         return this.zal;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zaC() {
+    final Map zaC() {
         return this.zao;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zaab zaD() {
+    final zaab zaD() {
         return this.zap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Set zaE() {
+    final Set zaE() {
         return this.zaq;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Handler zaF() {
+    final Handler zaF() {
         return this.zas;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaG() {
+    final boolean zaG() {
         return this.zat;
     }
 
@@ -454,8 +444,7 @@ public class GoogleApiManager implements Handler.Callback {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zaf(zaab zaabVar) {
+    final void zaf(zaab zaabVar) {
         synchronized (zae) {
             if (this.zap == zaabVar) {
                 this.zap = null;
@@ -464,8 +453,7 @@ public class GoogleApiManager implements Handler.Callback {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zabk zag(ApiKey apiKey) {
+    final zabk zag(ApiKey apiKey) {
         return (zabk) this.zao.get(apiKey);
     }
 
@@ -501,8 +489,7 @@ public class GoogleApiManager implements Handler.Callback {
         handler.sendMessage(handler.obtainMessage(4, zaccVar));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zam() {
+    final boolean zam() {
         if (this.zad) {
             return false;
         }
@@ -532,8 +519,7 @@ public class GoogleApiManager implements Handler.Callback {
         return taskCompletionSource.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zap(ConnectionResult connectionResult, int i) {
+    final boolean zap(ConnectionResult connectionResult, int i) {
         return this.zak.zad(this.zaj, connectionResult, i);
     }
 
@@ -545,25 +531,21 @@ public class GoogleApiManager implements Handler.Callback {
         handler.sendMessage(handler.obtainMessage(5, i, 0, connectionResult));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zar(MethodInvocation methodInvocation, int i, long j, int i2) {
+    final void zar(MethodInvocation methodInvocation, int i, long j, int i2) {
         zabz zabzVar = new zabz(methodInvocation, i, j, i2);
         Handler handler = this.zas;
         handler.sendMessage(handler.obtainMessage(18, zabzVar));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ long zaw() {
+    final long zaw() {
         return this.zac;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zax(boolean z) {
+    final void zax(boolean z) {
         this.zad = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Context zaz() {
+    final Context zaz() {
         return this.zaj;
     }
 }

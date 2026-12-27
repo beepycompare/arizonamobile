@@ -3,11 +3,8 @@ package io.appmetrica.analytics.ecommerce;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public class ECommerceProduct {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final String f396a;
+    private final String f395a;
     private String b;
     private List c;
     private Map d;
@@ -16,7 +13,7 @@ public class ECommerceProduct {
     private List g;
 
     public ECommerceProduct(String str) {
-        this.f396a = str;
+        this.f395a = str;
     }
 
     public ECommercePrice getActualPrice() {
@@ -44,7 +41,7 @@ public class ECommerceProduct {
     }
 
     public String getSku() {
-        return this.f396a;
+        return this.f395a;
     }
 
     public ECommerceProduct setActualPrice(ECommercePrice eCommercePrice) {
@@ -78,6 +75,6 @@ public class ECommerceProduct {
     }
 
     public String toString() {
-        return "ECommerceProduct{sku='" + this.f396a + "', name='" + this.b + "', categoriesPath=" + this.c + ", payload=" + this.d + ", actualPrice=" + this.e + ", originalPrice=" + this.f + ", promocodes=" + this.g + AbstractJsonLexerKt.END_OBJ;
+        return "ECommerceProduct{sku='" + this.f395a + "', name='" + this.b + "', categoriesPath=" + this.c + ", payload=" + this.d + ", actualPrice=" + this.e + ", originalPrice=" + this.f + ", promocodes=" + this.g + AbstractJsonLexerKt.END_OBJ;
     }
 }

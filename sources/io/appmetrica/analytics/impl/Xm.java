@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Xm extends MessageNano {
     public static volatile Xm[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public long f848a;
+    public long f847a;
 
     public Xm() {
         a();
@@ -30,24 +27,23 @@ public final class Xm extends MessageNano {
     }
 
     public final Xm a() {
-        this.f848a = 18000000L;
+        this.f847a = 18000000L;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
-        return CodedOutputByteBufferNano.computeInt64Size(1, this.f848a) + super.computeSerializedSize();
+        return CodedOutputByteBufferNano.computeInt64Size(1, this.f847a) + super.computeSerializedSize();
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeInt64(1, this.f848a);
+        codedOutputByteBufferNano.writeInt64(1, this.f847a);
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Xm mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -58,7 +54,7 @@ public final class Xm extends MessageNano {
                     break;
                 }
             } else {
-                this.f848a = codedInputByteBufferNano.readInt64();
+                this.f847a = codedInputByteBufferNano.readInt64();
             }
         }
         return this;

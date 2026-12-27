@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankCardIssuePageBinding implements ViewBinding {
     public final NestedScrollView bankCardIssueFormContent;
     public final TextView bankCardIssueHeaderText;
@@ -57,7 +56,7 @@ public final class BankCardIssuePageBinding implements ViewBinding {
         this.bankCardIssueSubmitButtonText = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

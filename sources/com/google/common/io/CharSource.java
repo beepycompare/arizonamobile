@@ -19,9 +19,11 @@ import java.util.Collection;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class CharSource {
     public abstract Reader openStream() throws IOException;
+
+    protected CharSource() {
+    }
 
     public ByteSource asByteSource(Charset charset) {
         return new AsByteSource(charset);
@@ -152,16 +154,14 @@ public abstract class CharSource {
         return EmptyCharSource.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class AsByteSource extends ByteSource {
+    private final class AsByteSource extends ByteSource {
         final Charset charset;
 
         AsByteSource(Charset charset) {
             this.charset = (Charset) Preconditions.checkNotNull(charset);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public CharSource asCharSource(Charset charset) {
             if (charset.equals(this.charset)) {
                 return CharSource.this;
@@ -169,7 +169,7 @@ public abstract class CharSource {
             return super.asCharSource(charset);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openStream() throws IOException {
             return new ReaderInputStream(CharSource.this.openStream(), this.charset, 8192);
         }
@@ -179,7 +179,6 @@ public abstract class CharSource {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class CharSequenceCharSource extends CharSource {
         private static final Splitter LINE_SPLITTER = Splitter.onPattern("\r\n|\n|\r");
         protected final CharSequence seq;
@@ -188,41 +187,40 @@ public abstract class CharSource {
             this.seq = (CharSequence) Preconditions.checkNotNull(seq);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public Reader openStream() {
             return new CharSequenceReader(this.seq);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public String read() {
             return this.seq.toString();
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public boolean isEmpty() {
             return this.seq.length() == 0;
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public long length() {
             return this.seq.length();
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public Optional<Long> lengthIfKnown() {
             return Optional.of(Long.valueOf(this.seq.length()));
         }
 
         private Iterator<String> linesIterator() {
-            return new AbstractIterator<String>() { // from class: com.google.common.io.CharSource.CharSequenceCharSource.1
+            return new AbstractIterator<String>() {
                 Iterator<String> lines;
 
                 {
                     this.lines = CharSequenceCharSource.LINE_SPLITTER.split(CharSequenceCharSource.this.seq).iterator();
                 }
 
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.AbstractIterator
+                @Override
                 @CheckForNull
                 public String computeNext() {
                     if (this.lines.hasNext()) {
@@ -236,7 +234,7 @@ public abstract class CharSource {
             };
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         @CheckForNull
         public String readFirstLine() {
             Iterator<String> linesIterator = linesIterator();
@@ -246,12 +244,12 @@ public abstract class CharSource {
             return null;
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public ImmutableList<String> readLines() {
             return ImmutableList.copyOf(linesIterator());
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         @ParametricNullness
         public <T> T readLines(LineProcessor<T> processor) throws IOException {
             Iterator<String> linesIterator = linesIterator();
@@ -265,24 +263,23 @@ public abstract class CharSource {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class StringCharSource extends CharSequenceCharSource {
         protected StringCharSource(String seq) {
             super(seq);
         }
 
-        @Override // com.google.common.io.CharSource.CharSequenceCharSource, com.google.common.io.CharSource
+        @Override
         public Reader openStream() {
             return new StringReader((String) this.seq);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public long copyTo(Appendable appendable) throws IOException {
             appendable.append(this.seq);
             return this.seq.length();
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public long copyTo(CharSink sink) throws IOException {
             Closer create;
             Preconditions.checkNotNull(sink);
@@ -294,36 +291,32 @@ public abstract class CharSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class EmptyCharSource extends StringCharSource {
+    private static final class EmptyCharSource extends StringCharSource {
         private static final EmptyCharSource INSTANCE = new EmptyCharSource();
 
         private EmptyCharSource() {
             super("");
         }
 
-        @Override // com.google.common.io.CharSource.CharSequenceCharSource
+        @Override
         public String toString() {
             return "CharSource.empty()";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ConcatenatedCharSource extends CharSource {
+    private static final class ConcatenatedCharSource extends CharSource {
         private final Iterable<? extends CharSource> sources;
 
         ConcatenatedCharSource(Iterable<? extends CharSource> sources) {
             this.sources = (Iterable) Preconditions.checkNotNull(sources);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public Reader openStream() throws IOException {
             return new MultiReader(this.sources.iterator());
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public boolean isEmpty() throws IOException {
             for (CharSource charSource : this.sources) {
                 if (!charSource.isEmpty()) {
@@ -333,7 +326,7 @@ public abstract class CharSource {
             return true;
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public Optional<Long> lengthIfKnown() {
             long j = 0;
             for (CharSource charSource : this.sources) {
@@ -346,7 +339,7 @@ public abstract class CharSource {
             return Optional.of(Long.valueOf(j));
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public long length() throws IOException {
             long j = 0;
             for (CharSource charSource : this.sources) {

@@ -49,18 +49,14 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KFunction;
-/* compiled from: SetupDialog.kt */
 @Metadata(d1 = {"\u0000<\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\u001aC\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0007b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0007\u001a\u0083\u0001\u0010\f\u001a\u00020\u00012\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0001b\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0004b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0016¨\u0006\u0019²\u0006\n\u0010\u001a\u001a\u00020\u001bX\u008a\u0084\u0002"}, d2 = {"SetupDialogRoute", "", "component", "Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent;", "onBackClick", "Lkotlin/Function0;", "navigateToDownloadScreen", "(Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "SetupDialogContent", "isPrivacyAccepted", "", "updateSize", "", "onConfirm", "onDismiss", "onPolicy", "onTerms", "onAccept", "(ZLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/annotation/VisibleForTesting;", "otherwise", "dialogs", "uiState", "Lcom/miami/game/feature/download/dialog/ui/common/model/CommonDialogUiState;"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SetupDialogKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SetupDialogContent$lambda$2(boolean z, String str, Function0 function0, Function0 function02, Function0 function03, Function0 function04, Function0 function05, int i, Composer composer, int i2) {
+    static final Unit SetupDialogContent$lambda$2(boolean z, String str, Function0 function0, Function0 function02, Function0 function03, Function0 function04, Function0 function05, int i, Composer composer, int i2) {
         SetupDialogContent(z, str, function0, function02, function03, function04, function05, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SetupDialogRoute$lambda$7(CommonDialogComponent commonDialogComponent, Function0 function0, Function0 function02, int i, Composer composer, int i2) {
+    static final Unit SetupDialogRoute$lambda$7(CommonDialogComponent commonDialogComponent, Function0 function0, Function0 function02, int i, Composer composer, int i2) {
         SetupDialogRoute(commonDialogComponent, function0, function02, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -162,8 +158,8 @@ public final class SetupDialogKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SetupDialogKt.SetupDialogRoute$lambda$7(CommonDialogComponent.this, onBackClick, navigateToDownloadScreen, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -224,8 +220,8 @@ public final class SetupDialogKt {
             final MutableState mutableState = (MutableState) rememberedValue;
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             composer2 = startRestartGroup;
-            DialogFrameKt.DialogFrame(Integer.valueOf(R.drawable.dialog_frame_background_download_icon), onDismiss, null, ComposableLambdaKt.rememberComposableLambda(676690240, true, new Function2() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            DialogFrameKt.DialogFrame(Integer.valueOf(R.drawable.dialog_frame_background_download_icon), onDismiss, null, ComposableLambdaKt.rememberComposableLambda(676690240, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SetupDialogKt.SetupDialogContent$lambda$1(updateSize, z2, onPolicy, onTerms, mutableState, onDismiss, onAccept, onConfirm, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -236,8 +232,8 @@ public final class SetupDialogKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SetupDialogKt.SetupDialogContent$lambda$2(z, updateSize, onConfirm, onDismiss, onPolicy, onTerms, onAccept, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -245,8 +241,7 @@ public final class SetupDialogKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SetupDialogContent$lambda$1(String str, final boolean z, Function0 function0, Function0 function02, final MutableState mutableState, final Function0 function03, final Function0 function04, final Function0 function05, Composer composer, int i) {
+    static final Unit SetupDialogContent$lambda$1(String str, final boolean z, Function0 function0, Function0 function02, final MutableState mutableState, final Function0 function03, final Function0 function04, final Function0 function05, Composer composer, int i) {
         String str2;
         String str3;
         int i2;
@@ -297,8 +292,8 @@ public final class SetupDialogKt {
                 ComposerKt.sourceInformationMarkerStart(composer2, -2117690276, "CC(remember):SetupDialog.kt#9igjgp");
                 Object rememberedValue = composer2.rememberedValue();
                 if (rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit SetupDialogContent$lambda$1$0$0$0;
                             SetupDialogContent$lambda$1$0$0$0 = SetupDialogKt.SetupDialogContent$lambda$1$0$0$0(MutableState.this);
@@ -311,8 +306,8 @@ public final class SetupDialogKt {
                 str3 = "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo";
                 str2 = "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh";
                 i2 = 844473419;
-                ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableLambdaKt.rememberComposableLambda(-1238255180, true, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function3
+                ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableLambdaKt.rememberComposableLambda(-1238255180, true, new Function3() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         Unit SetupDialogContent$lambda$1$0$1;
                         SetupDialogContent$lambda$1$0$1 = SetupDialogKt.SetupDialogContent$lambda$1$0$1(MutableState.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -359,8 +354,8 @@ public final class SetupDialogKt {
             boolean changed = composer2.changed(function03);
             Object rememberedValue2 = composer2.rememberedValue();
             if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SetupDialogContent$lambda$1$1$0$0;
                         SetupDialogContent$lambda$1$1$0$0 = SetupDialogKt.SetupDialogContent$lambda$1$1$0$0(Function0.this);
@@ -376,8 +371,8 @@ public final class SetupDialogKt {
             boolean changed2 = composer2.changed(function04) | composer2.changed(function05);
             Object rememberedValue3 = composer2.rememberedValue();
             if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SetupDialogContent$lambda$1$1$1$0;
                         SetupDialogContent$lambda$1$1$1$0 = SetupDialogKt.SetupDialogContent$lambda$1$1$1$0(Function0.this, function05);
@@ -387,8 +382,8 @@ public final class SetupDialogKt {
                 composer2.updateRememberedValue(rememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(composer2);
-            DialogButtonKt.DialogButtonYes((Function0) rememberedValue3, z2, ComposableLambdaKt.rememberComposableLambda(-851003219, true, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.setup.SetupDialogKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function3
+            DialogButtonKt.DialogButtonYes((Function0) rememberedValue3, z2, ComposableLambdaKt.rememberComposableLambda(-851003219, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Unit SetupDialogContent$lambda$1$1$2;
                     SetupDialogContent$lambda$1$1$2 = SetupDialogKt.SetupDialogContent$lambda$1$1$2(MutableState.this, z, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -410,13 +405,11 @@ public final class SetupDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SetupDialogContent$lambda$1$0$0$0(MutableState mutableState) {
         mutableState.setValue(Boolean.valueOf(!((Boolean) mutableState.getValue()).booleanValue()));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SetupDialogContent$lambda$1$0$1(MutableState mutableState, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C95@3906L35:SetupDialog.kt#18sjrx");
@@ -434,20 +427,17 @@ public final class SetupDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SetupDialogContent$lambda$1$1$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SetupDialogContent$lambda$1$1$1$0(Function0 function0, Function0 function02) {
         function0.invoke();
         function02.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SetupDialogContent$lambda$1$1$2(MutableState mutableState, boolean z, BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C116@4633L10,116@4606L206:SetupDialog.kt#18sjrx");

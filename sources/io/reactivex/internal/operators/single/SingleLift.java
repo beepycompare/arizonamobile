@@ -7,7 +7,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
-/* loaded from: classes5.dex */
 public final class SingleLift<T, R> extends Single<R> {
     final SingleOperator<? extends R, ? super T> onLift;
     final SingleSource<T> source;
@@ -17,7 +16,7 @@ public final class SingleLift<T, R> extends Single<R> {
         this.onLift = singleOperator;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         try {
             this.source.subscribe((SingleObserver) ObjectHelper.requireNonNull(this.onLift.apply(singleObserver), "The onLift returned a null SingleObserver"));

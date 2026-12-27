@@ -2,20 +2,17 @@ package com.google.android.gms.tasks;
 
 import java.util.Objects;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zze implements Runnable {
-    final /* synthetic */ Task zza;
-    final /* synthetic */ zzf zzb;
+    final Task zza;
+    final zzf zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zze(zzf zzfVar, Task task) {
+    zze(zzf zzfVar, Task task) {
         this.zza = task;
         Objects.requireNonNull(zzfVar);
         this.zzb = zzfVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         try {
             Task task = (Task) this.zzb.zzc().then(this.zza);

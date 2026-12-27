@@ -11,7 +11,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeEqualSingle<T> extends Single<Boolean> {
     final BiPredicate<? super T, ? super T> isEqual;
     final MaybeSource<? extends T> source1;
@@ -23,14 +22,13 @@ public final class MaybeEqualSingle<T> extends Single<Boolean> {
         this.isEqual = biPredicate;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super Boolean> singleObserver) {
         EqualCoordinator equalCoordinator = new EqualCoordinator(singleObserver, this.isEqual);
         singleObserver.onSubscribe(equalCoordinator);
         equalCoordinator.subscribe(this.source1, this.source2);
     }
 
-    /* loaded from: classes5.dex */
     static final class EqualCoordinator<T> extends AtomicInteger implements Disposable {
         final SingleObserver<? super Boolean> downstream;
         final BiPredicate<? super T, ? super T> isEqual;
@@ -50,13 +48,13 @@ public final class MaybeEqualSingle<T> extends Single<Boolean> {
             maybeSource2.subscribe(this.observer2);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.observer1.dispose();
             this.observer2.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.observer1.get());
         }
@@ -94,9 +92,7 @@ public final class MaybeEqualSingle<T> extends Single<Boolean> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class EqualObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
+    static final class EqualObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
         private static final long serialVersionUID = -3031974433025990931L;
         final EqualCoordinator<T> parent;
         Object value;
@@ -109,23 +105,23 @@ public final class MaybeEqualSingle<T> extends Single<Boolean> {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.value = t;
             this.parent.done();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.parent.error(this, th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.parent.done();
         }

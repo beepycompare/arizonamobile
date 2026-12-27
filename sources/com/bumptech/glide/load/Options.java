@@ -5,7 +5,6 @@ import androidx.collection.SimpleArrayMap;
 import com.bumptech.glide.util.CachedHashCodeArrayMap;
 import java.security.MessageDigest;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public final class Options implements Key {
     private final ArrayMap<Option<?>, Object> values = new CachedHashCodeArrayMap();
 
@@ -27,7 +26,7 @@ public final class Options implements Key {
         return this.values.containsKey(option) ? (T) this.values.get(option) : option.getDefaultValue();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof Options) {
             return this.values.equals(((Options) obj).values);
@@ -35,12 +34,12 @@ public final class Options implements Key {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return this.values.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         for (int i = 0; i < this.values.size(); i++) {
             updateDiskCacheKey(this.values.keyAt(i), this.values.valueAt(i), messageDigest);
@@ -51,7 +50,6 @@ public final class Options implements Key {
         return "Options{values=" + this.values + AbstractJsonLexerKt.END_OBJ;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static <T> void updateDiskCacheKey(Option<T> option, Object obj, MessageDigest messageDigest) {
         option.update(obj, messageDigest);
     }

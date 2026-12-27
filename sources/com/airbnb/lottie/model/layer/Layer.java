@@ -13,7 +13,6 @@ import com.airbnb.lottie.parser.DropShadowEffect;
 import com.airbnb.lottie.value.Keyframe;
 import java.util.List;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public class Layer {
     private final LBlendMode blendMode;
     private final BlurEffect blurEffect;
@@ -41,7 +40,6 @@ public class Layer {
     private final float timeStretch;
     private final AnimatableTransform transform;
 
-    /* loaded from: classes3.dex */
     public enum LayerType {
         PRE_COMP,
         SOLID,
@@ -52,7 +50,6 @@ public class Layer {
         UNKNOWN
     }
 
-    /* loaded from: classes3.dex */
     public enum MatteType {
         NONE,
         ADD,
@@ -90,23 +87,19 @@ public class Layer {
         this.blendMode = lBlendMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LottieComposition getComposition() {
+    LottieComposition getComposition() {
         return this.composition;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getTimeStretch() {
+    float getTimeStretch() {
         return this.timeStretch;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getStartProgress() {
+    float getStartProgress() {
         return this.startFrame / this.composition.getDurationFrames();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Keyframe<Float>> getInOutKeyframes() {
+    List<Keyframe<Float>> getInOutKeyframes() {
         return this.inOutKeyframes;
     }
 
@@ -122,18 +115,15 @@ public class Layer {
         return this.refId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPreCompWidth() {
+    float getPreCompWidth() {
         return this.preCompWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPreCompHeight() {
+    float getPreCompHeight() {
         return this.preCompHeight;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Mask> getMasks() {
+    List<Mask> getMasks() {
         return this.masks;
     }
 
@@ -141,53 +131,43 @@ public class Layer {
         return this.layerType;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MatteType getMatteType() {
+    MatteType getMatteType() {
         return this.matteType;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getParentId() {
+    long getParentId() {
         return this.parentId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<ContentModel> getShapes() {
+    List<ContentModel> getShapes() {
         return this.shapes;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnimatableTransform getTransform() {
+    AnimatableTransform getTransform() {
         return this.transform;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSolidColor() {
+    int getSolidColor() {
         return this.solidColor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSolidHeight() {
+    int getSolidHeight() {
         return this.solidHeight;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSolidWidth() {
+    int getSolidWidth() {
         return this.solidWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnimatableTextFrame getText() {
+    AnimatableTextFrame getText() {
         return this.text;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnimatableTextProperties getTextProperties() {
+    AnimatableTextProperties getTextProperties() {
         return this.textProperties;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnimatableFloatValue getTimeRemapping() {
+    AnimatableFloatValue getTimeRemapping() {
         return this.timeRemapping;
     }
 

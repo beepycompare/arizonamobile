@@ -10,20 +10,16 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzul implements AsyncCallable {
-    final /* synthetic */ zzut zza;
+final class zzul implements AsyncCallable {
+    final zzut zza;
     private List zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzul(zzut zzutVar, byte[] bArr) {
+    zzul(zzut zzutVar, byte[] bArr) {
         Objects.requireNonNull(zzutVar);
         this.zza = zzutVar;
     }
 
-    @Override // com.google.common.util.concurrent.AsyncCallable
+    @Override
     public final ListenableFuture call() throws Exception {
         zzut zzutVar = this.zza;
         String zze = zzutVar.zze();
@@ -45,9 +41,9 @@ public final class zzul implements AsyncCallable {
                     arrayList.add(Futures.immediateFailedFuture(e));
                 }
             }
-            ListenableFuture call = Futures.whenAllSucceed(arrayList).call(new Callable() { // from class: com.google.android.gms.internal.measurement.zzuk
-                @Override // java.util.concurrent.Callable
-                public final /* synthetic */ Object call() {
+            ListenableFuture call = Futures.whenAllSucceed(arrayList).call(new Callable() {
+                @Override
+                public final Object call() {
                     zzul.this.zza();
                     return null;
                 }
@@ -65,8 +61,7 @@ public final class zzul implements AsyncCallable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zza() {
+    final Object zza() {
         synchronized (this.zza.zzh()) {
             this.zzb = null;
         }

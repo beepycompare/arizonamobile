@@ -1,20 +1,17 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
-/* loaded from: classes5.dex */
 public final class Kd extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Nd f633a;
-    public final /* synthetic */ boolean b;
+    public final Nd f632a;
+    public final boolean b;
 
     public Kd(Nd nd, boolean z) {
-        this.f633a = nd;
+        this.f632a = nd;
         this.b = z;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
-        Nd.a(this.f633a).a(this.b, false);
+        Nd.a(this.f632a).a(this.b, false);
     }
 }

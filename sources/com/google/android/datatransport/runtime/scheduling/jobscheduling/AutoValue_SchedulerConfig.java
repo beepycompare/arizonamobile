@@ -4,13 +4,11 @@ import com.google.android.datatransport.Priority;
 import com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig;
 import com.google.android.datatransport.runtime.time.Clock;
 import java.util.Map;
-/* loaded from: classes4.dex */
 final class AutoValue_SchedulerConfig extends SchedulerConfig {
     private final Clock clock;
     private final Map<Priority, SchedulerConfig.ConfigValue> values;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_SchedulerConfig(Clock clock, Map<Priority, SchedulerConfig.ConfigValue> map) {
+    AutoValue_SchedulerConfig(Clock clock, Map<Priority, SchedulerConfig.ConfigValue> map) {
         if (clock == null) {
             throw new NullPointerException("Null clock");
         }
@@ -21,12 +19,12 @@ final class AutoValue_SchedulerConfig extends SchedulerConfig {
         this.values = map;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig
+    @Override
     Clock getClock() {
         return this.clock;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig
+    @Override
     Map<Priority, SchedulerConfig.ConfigValue> getValues() {
         return this.values;
     }

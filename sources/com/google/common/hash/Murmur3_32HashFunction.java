@@ -10,11 +10,9 @@ import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class Murmur3_32HashFunction extends AbstractHashFunction implements Serializable {
+final class Murmur3_32HashFunction extends AbstractHashFunction implements Serializable {
     private static final int C1 = -862048943;
     private static final int C2 = 461845907;
     private static final int CHUNK_SIZE = 4;
@@ -25,33 +23,29 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
     static final HashFunction MURMUR3_32_FIXED = new Murmur3_32HashFunction(0, true);
     static final HashFunction GOOD_FAST_HASH_32 = new Murmur3_32HashFunction(Hashing.GOOD_FAST_HASH_SEED, true);
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long charToThreeUtf8Bytes(char c) {
         return (c >>> '\f') | 224 | ((((c >>> 6) & 63) | 128) << 8) | (((c & '?') | 128) << 16);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long charToTwoUtf8Bytes(char c) {
         return (c >>> 6) | 192 | (((c & '?') | 128) << 8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long codePointToFourUtf8Bytes(int codePoint) {
         return (codePoint >>> 18) | 240 | ((((codePoint >>> 12) & 63) | 128) << 8) | ((((codePoint >>> 6) & 63) | 128) << 16) | (((codePoint & 63) | 128) << 24);
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return 32;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Murmur3_32HashFunction(int seed, boolean supplementaryPlaneFix) {
+    Murmur3_32HashFunction(int seed, boolean supplementaryPlaneFix) {
         this.seed = seed;
         this.supplementaryPlaneFix = supplementaryPlaneFix;
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher() {
         return new Murmur3_32Hasher(this.seed);
     }
@@ -74,17 +68,17 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
         return this.seed ^ getClass().hashCode();
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashInt(int input) {
         return fmix(mixH1(this.seed, mixK1(input)), 4);
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashLong(long input) {
         return fmix(mixH1(mixH1(this.seed, mixK1((int) input)), mixK1((int) (input >>> 32))), 8);
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashUnencodedChars(CharSequence input) {
         int i = this.seed;
         for (int i2 = 1; i2 < input.length(); i2 += 2) {
@@ -96,7 +90,7 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
         return fmix(i, input.length() * 2);
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashString(CharSequence input, Charset charset) {
         if (StandardCharsets.UTF_8.equals(charset)) {
             int length = input.length();
@@ -159,7 +153,7 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
         return hashBytes(input.toString().getBytes(charset));
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashBytes(byte[] input, int off, int len) {
         Preconditions.checkPositionIndexes(off, off + len, input.length);
         int i = this.seed;
@@ -183,22 +177,18 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
         return fmix(i ^ mixK1(i2), len);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getIntLittleEndian(byte[] input, int offset) {
         return Ints.fromBytes(input[offset + 3], input[offset + 2], input[offset + 1], input[offset]);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int mixK1(int k1) {
         return Integer.rotateLeft(k1 * (-862048943), 15) * C2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int mixH1(int h1, int k1) {
         return (Integer.rotateLeft(h1 ^ k1, 13) * 5) - 430675100;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static HashCode fmix(int h1, int length) {
         int i = h1 ^ length;
         int i2 = (i ^ (i >>> 16)) * (-2048144789);
@@ -206,7 +196,6 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
         return HashCode.fromInt(i3 ^ (i3 >>> 16));
     }
 
-    /* loaded from: classes4.dex */
     private static final class Murmur3_32Hasher extends AbstractHasher {
         private long buffer;
         private int h1;
@@ -233,13 +222,13 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
             }
         }
 
-        @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putByte(byte b) {
             update(1, b & 255);
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putBytes(byte[] bytes, int off, int len) {
             Preconditions.checkPositionIndexes(off, off + len, bytes.length);
             int i = 0;
@@ -258,7 +247,7 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putBytes(ByteBuffer buffer) {
             ByteOrder order = buffer.order();
             buffer.order(ByteOrder.LITTLE_ENDIAN);
@@ -272,26 +261,26 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putInt(int i) {
             update(4, i);
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putLong(long l) {
             update(4, (int) l);
             update(4, l >>> 32);
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putChar(char c) {
             update(2, c);
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putString(CharSequence input, Charset charset) {
             if (StandardCharsets.UTF_8.equals(charset)) {
                 int length = input.length();
@@ -336,7 +325,7 @@ public final class Murmur3_32HashFunction extends AbstractHashFunction implement
             return super.putString(input, charset);
         }
 
-        @Override // com.google.common.hash.Hasher
+        @Override
         public HashCode hash() {
             Preconditions.checkState(!this.isDone);
             this.isDone = true;

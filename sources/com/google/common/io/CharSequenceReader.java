@@ -7,14 +7,13 @@ import java.nio.CharBuffer;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class CharSequenceReader extends Reader {
     private int mark;
     private int pos;
     @CheckForNull
     private CharSequence seq;
 
-    @Override // java.io.Reader
+    @Override
     public boolean markSupported() {
         return true;
     }
@@ -38,7 +37,7 @@ final class CharSequenceReader extends Reader {
         return this.seq.length() - this.pos;
     }
 
-    @Override // java.io.Reader, java.lang.Readable
+    @Override
     public synchronized int read(CharBuffer target) throws IOException {
         Preconditions.checkNotNull(target);
         checkOpen();
@@ -56,7 +55,7 @@ final class CharSequenceReader extends Reader {
         return -1;
     }
 
-    @Override // java.io.Reader
+    @Override
     public synchronized int read() throws IOException {
         char c;
         checkOpen();
@@ -72,7 +71,7 @@ final class CharSequenceReader extends Reader {
         return c;
     }
 
-    @Override // java.io.Reader
+    @Override
     public synchronized int read(char[] cbuf, int off, int len) throws IOException {
         Preconditions.checkPositionIndexes(off, off + len, cbuf.length);
         checkOpen();
@@ -90,7 +89,7 @@ final class CharSequenceReader extends Reader {
         return -1;
     }
 
-    @Override // java.io.Reader
+    @Override
     public synchronized long skip(long n) throws IOException {
         int min;
         Preconditions.checkArgument(n >= 0, "n (%s) may not be negative", n);
@@ -100,26 +99,26 @@ final class CharSequenceReader extends Reader {
         return min;
     }
 
-    @Override // java.io.Reader
+    @Override
     public synchronized boolean ready() throws IOException {
         checkOpen();
         return true;
     }
 
-    @Override // java.io.Reader
+    @Override
     public synchronized void mark(int readAheadLimit) throws IOException {
         Preconditions.checkArgument(readAheadLimit >= 0, "readAheadLimit (%s) may not be negative", readAheadLimit);
         checkOpen();
         this.mark = this.pos;
     }
 
-    @Override // java.io.Reader
+    @Override
     public synchronized void reset() throws IOException {
         checkOpen();
         this.pos = this.mark;
     }
 
-    @Override // java.io.Reader, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public synchronized void close() throws IOException {
         this.seq = null;
     }

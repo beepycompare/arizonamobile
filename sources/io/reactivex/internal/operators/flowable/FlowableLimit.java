@@ -8,7 +8,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
     final long n;
 
@@ -17,12 +16,11 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
         this.n = j;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new LimitSubscriber(subscriber, this.n));
     }
 
-    /* loaded from: classes5.dex */
     static final class LimitSubscriber<T> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 2288246011222124525L;
         final Subscriber<? super T> downstream;
@@ -35,7 +33,7 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
             lazySet(j);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 if (this.remaining == 0) {
@@ -48,7 +46,7 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             long j = this.remaining;
             if (j > 0) {
@@ -62,7 +60,7 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.remaining > 0) {
                 this.remaining = 0L;
@@ -72,7 +70,7 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.remaining > 0) {
                 this.remaining = 0L;
@@ -80,7 +78,7 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             long j2;
             long j3;
@@ -96,7 +94,7 @@ public final class FlowableLimit<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

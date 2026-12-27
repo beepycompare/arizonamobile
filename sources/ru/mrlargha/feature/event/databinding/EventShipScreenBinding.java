@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventShipScreenBinding implements ViewBinding {
     public final ImageView currency;
     public final TextView currentExp;
@@ -44,7 +43,7 @@ public final class EventShipScreenBinding implements ViewBinding {
         this.upgrade4 = eventShipUpgradeItemBinding4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

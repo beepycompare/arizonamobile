@@ -6,15 +6,13 @@ import android.os.IInterface;
 import android.os.Looper;
 import com.google.android.gms.common.GooglePlayServicesUtilLight;
 import com.google.android.gms.common.internal.BaseGmsClient;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgo extends BaseGmsClient {
     public zzgo(Context context, Looper looper, BaseGmsClient.BaseConnectionCallbacks baseConnectionCallbacks, BaseGmsClient.BaseOnConnectionFailedListener baseOnConnectionFailedListener) {
         super(context, looper, 93, baseConnectionCallbacks, baseOnConnectionFailedListener, null);
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
-    public final /* synthetic */ IInterface createServiceInterface(IBinder iBinder) {
+    @Override
+    public final IInterface createServiceInterface(IBinder iBinder) {
         if (iBinder == null) {
             return null;
         }
@@ -22,18 +20,17 @@ public final class zzgo extends BaseGmsClient {
         return queryLocalInterface instanceof zzgb ? (zzgb) queryLocalInterface : new zzfz(iBinder);
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient, com.google.android.gms.common.api.Api.Client
+    @Override
     public final int getMinApkVersion() {
         return GooglePlayServicesUtilLight.GOOGLE_PLAY_SERVICES_VERSION_CODE;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
-    public final String getServiceDescriptor() {
+    @Override
+    protected final String getServiceDescriptor() {
         return "com.google.android.gms.measurement.internal.IMeasurementService";
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final String getStartServiceAction() {
         return "com.google.android.gms.measurement.START";
     }

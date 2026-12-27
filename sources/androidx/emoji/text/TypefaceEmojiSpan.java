@@ -3,7 +3,6 @@ package androidx.emoji.text;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.text.TextPaint;
-/* loaded from: classes2.dex */
 public final class TypefaceEmojiSpan extends EmojiSpan {
     private static Paint sDebugPaint;
 
@@ -11,7 +10,7 @@ public final class TypefaceEmojiSpan extends EmojiSpan {
         super(emojiMetadata);
     }
 
-    @Override // android.text.style.ReplacementSpan
+    @Override
     public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         Canvas canvas2;
         float f2;

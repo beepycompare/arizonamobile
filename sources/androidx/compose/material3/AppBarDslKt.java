@@ -7,9 +7,7 @@ import androidx.compose.runtime.saveable.Saver;
 import androidx.media3.exoplayer.RendererCapabilities;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
-/* compiled from: AppBarDsl.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\r\u0010\u0000\u001a\u00020\u0001H\u0001¢\u0006\u0002\u0010\u0002¨\u0006\u0003"}, d2 = {"rememberAppBarOverflowState", "Landroidx/compose/material3/AppBarOverflowState;", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/AppBarOverflowState;", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AppBarDslKt {
     public static final AppBarOverflowState rememberAppBarOverflowState(Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 209837519, "C(rememberAppBarOverflowState)265@8053L29,265@7997L85:AppBarDsl.kt#uh7d8r");
@@ -21,8 +19,8 @@ public final class AppBarDslKt {
         ComposerKt.sourceInformationMarkerStart(composer, -209602484, "CC(remember):AppBarDsl.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.AppBarDslKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return AppBarDslKt.rememberAppBarOverflowState$lambda$1$lambda$0();
                 }
@@ -38,8 +36,7 @@ public final class AppBarDslKt {
         return appBarOverflowStateImpl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final AppBarOverflowStateImpl rememberAppBarOverflowState$lambda$1$lambda$0() {
+    static final AppBarOverflowStateImpl rememberAppBarOverflowState$lambda$1$lambda$0() {
         return new AppBarOverflowStateImpl();
     }
 }

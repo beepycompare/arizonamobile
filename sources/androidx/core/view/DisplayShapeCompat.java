@@ -7,13 +7,11 @@ import androidx.core.graphics.PathParser;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Objects;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public final class DisplayShapeCompat {
     static final DisplayShapeCompat EMPTY = new DisplayShapeCompat("", 0, 0, 1.0f, 0, 0, 0, 1.0f);
     private static final String TAG = "DisplayShapeCompat";
     private final Impl mImpl;
 
-    /* loaded from: classes2.dex */
     private interface Impl {
         Path getPath();
 
@@ -28,16 +26,14 @@ public final class DisplayShapeCompat {
         this.mImpl = new ImplBase(str, i, i2, f, i3, i4, i5, f2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DisplayShapeCompat toDisplayShapeCompat(DisplayShape displayShape) {
+    static DisplayShapeCompat toDisplayShapeCompat(DisplayShape displayShape) {
         if (displayShape == null) {
             return null;
         }
         return new DisplayShapeCompat(displayShape);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DisplayShape toPlatformDisplayShape(DisplayShapeCompat displayShapeCompat) {
+    static DisplayShape toPlatformDisplayShape(DisplayShapeCompat displayShapeCompat) {
         if (displayShapeCompat == null) {
             return null;
         }
@@ -107,7 +103,6 @@ public final class DisplayShapeCompat {
         return this.mImpl.toString();
     }
 
-    /* loaded from: classes2.dex */
     private static class ImplBase implements Impl {
         private Path mCachedPath;
         private final int mDisplayHeight;
@@ -119,7 +114,7 @@ public final class DisplayShapeCompat {
         private final int mRotation;
         private final float mScale;
 
-        @Override // androidx.core.view.DisplayShapeCompat.Impl
+        @Override
         public DisplayShape getPlatformDisplayShape() {
             return null;
         }
@@ -135,7 +130,7 @@ public final class DisplayShapeCompat {
             this.mScale = f2;
         }
 
-        @Override // androidx.core.view.DisplayShapeCompat.Impl
+        @Override
         public Path getPath() {
             float f;
             float f2;
@@ -222,7 +217,6 @@ public final class DisplayShapeCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl34 implements Impl {
         private final DisplayShape mPlatformDisplayShape;
 
@@ -230,12 +224,12 @@ public final class DisplayShapeCompat {
             this.mPlatformDisplayShape = displayShape;
         }
 
-        @Override // androidx.core.view.DisplayShapeCompat.Impl
+        @Override
         public Path getPath() {
             return this.mPlatformDisplayShape.getPath();
         }
 
-        @Override // androidx.core.view.DisplayShapeCompat.Impl
+        @Override
         public DisplayShape getPlatformDisplayShape() {
             return this.mPlatformDisplayShape;
         }

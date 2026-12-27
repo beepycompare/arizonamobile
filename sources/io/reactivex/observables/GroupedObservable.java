@@ -1,12 +1,10 @@
 package io.reactivex.observables;
 
 import io.reactivex.Observable;
-/* loaded from: classes5.dex */
 public abstract class GroupedObservable<K, T> extends Observable<T> {
     final K key;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public GroupedObservable(K k) {
+    protected GroupedObservable(K k) {
         this.key = k;
     }
 

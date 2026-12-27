@@ -3,15 +3,12 @@ package io.appmetrica.analytics.impl;
 import androidx.media3.exoplayer.upstream.CmcdConfiguration;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import java.util.HashMap;
-/* loaded from: classes5.dex */
 public final class Ie {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final HashMap f600a;
+    public final HashMap f599a;
 
     public Ie() {
         HashMap hashMap = new HashMap();
-        this.f600a = hashMap;
+        this.f599a = hashMap;
         hashMap.put("google_aid", "g");
         hashMap.put("huawei_oaid", CmcdData.STREAMING_FORMAT_HLS);
         hashMap.put("sim_info", "si");
@@ -26,6 +23,6 @@ public final class Ie {
     }
 
     public final String a(String str) {
-        return this.f600a.containsKey(str) ? (String) this.f600a.get(str) : str;
+        return this.f599a.containsKey(str) ? (String) this.f599a.get(str) : str;
     }
 }

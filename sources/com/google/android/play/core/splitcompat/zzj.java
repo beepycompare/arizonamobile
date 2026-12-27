@@ -8,22 +8,18 @@ import java.io.InputStream;
 import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzj implements zzl {
-    final /* synthetic */ Set zza;
-    final /* synthetic */ zzt zzb;
-    final /* synthetic */ ZipFile zzc;
+final class zzj implements zzl {
+    final Set zza;
+    final zzt zzb;
+    final ZipFile zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzj(zzn zznVar, Set set, zzt zztVar, ZipFile zipFile) {
+    zzj(zzn zznVar, Set set, zzt zztVar, ZipFile zipFile) {
         this.zza = set;
         this.zzb = zztVar;
         this.zzc = zipFile;
     }
 
-    @Override // com.google.android.play.core.splitcompat.zzl
+    @Override
     public final void zza(zzm zzmVar, File file, boolean z) throws IOException {
         this.zza.add(file);
         if (z) {

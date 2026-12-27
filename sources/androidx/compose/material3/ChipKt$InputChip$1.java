@@ -22,25 +22,20 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Chip.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class ChipKt$InputChip$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function2<Composer, Integer, Unit> $avatar;
-    final /* synthetic */ float $avatarOpacity;
-    final /* synthetic */ Shape $avatarShape;
+final class ChipKt$InputChip$1 implements Function2<Composer, Integer, Unit> {
+    final Function2<Composer, Integer, Unit> $avatar;
+    final float $avatarOpacity;
+    final Shape $avatarShape;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ChipKt$InputChip$1(float f, Shape shape, Function2<? super Composer, ? super Integer, Unit> function2) {
+    ChipKt$InputChip$1(float f, Shape shape, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$avatarOpacity = f;
         this.$avatarShape = shape;
         this.$avatar = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -61,8 +56,8 @@ public final class ChipKt$InputChip$1 implements Function2<Composer, Integer, Un
         final Shape shape = this.$avatarShape;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.ChipKt$InputChip$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ChipKt$InputChip$1.invoke$lambda$1$lambda$0(f, shape, (GraphicsLayerScope) obj);
                 }
@@ -114,8 +109,7 @@ public final class ChipKt$InputChip$1 implements Function2<Composer, Integer, Un
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(float f, Shape shape, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(float f, Shape shape, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(f);
         graphicsLayerScope.setShape(shape);
         graphicsLayerScope.setClip(true);

@@ -4,7 +4,6 @@ import android.os.Build;
 import android.telephony.TelephonyManager;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 public class TelephonyManagerCompat {
     private static Method sGetSubIdMethod;
 
@@ -42,9 +41,7 @@ public class TelephonyManagerCompat {
     private TelephonyManagerCompat() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -53,7 +50,6 @@ public class TelephonyManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api26Impl {
         private Api26Impl() {
         }

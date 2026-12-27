@@ -13,10 +13,9 @@ import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
-/* loaded from: classes5.dex */
 public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
-    public static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.ArrayTypeAdapter.1
-        @Override // com.google.gson.TypeAdapterFactory
+    public static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() {
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             Type type = typeToken.getType();
             if ((type instanceof GenericArrayType) || ((type instanceof Class) && ((Class) type).isArray())) {
@@ -34,7 +33,7 @@ public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
         this.componentType = cls;
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public Object read(JsonReader jsonReader) throws IOException {
         if (jsonReader.peek() == JsonToken.NULL) {
             jsonReader.nextNull();
@@ -59,8 +58,7 @@ public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
         return arrayList.toArray((Object[]) Array.newInstance((Class<?>) cls, size));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, Object obj) throws IOException {
         if (obj == null) {
             jsonWriter.nullValue();

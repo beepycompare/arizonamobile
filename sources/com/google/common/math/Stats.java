@@ -11,7 +11,6 @@ import java.nio.ByteOrder;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Stats implements Serializable {
     static final int BYTES = 40;
     private static final long serialVersionUID = 0;
@@ -21,8 +20,7 @@ public final class Stats implements Serializable {
     private final double min;
     private final double sumOfSquaresOfDeltas;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Stats(long count, double mean, double sumOfSquaresOfDeltas, double min, double max) {
+    Stats(long count, double mean, double sumOfSquaresOfDeltas, double min, double max) {
         this.count = count;
         this.mean = mean;
         this.sumOfSquaresOfDeltas = sumOfSquaresOfDeltas;
@@ -126,8 +124,7 @@ public final class Stats implements Serializable {
         return MoreObjects.toStringHelper(this).add("count", this.count).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double sumOfSquaresOfDeltas() {
+    double sumOfSquaresOfDeltas() {
         return this.sumOfSquaresOfDeltas;
     }
 
@@ -183,8 +180,7 @@ public final class Stats implements Serializable {
         return order.array();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeTo(ByteBuffer buffer) {
+    void writeTo(ByteBuffer buffer) {
         Preconditions.checkNotNull(buffer);
         Preconditions.checkArgument(buffer.remaining() >= 40, "Expected at least Stats.BYTES = %s remaining , got %s", 40, buffer.remaining());
         buffer.putLong(this.count).putDouble(this.mean).putDouble(this.sumOfSquaresOfDeltas).putDouble(this.min).putDouble(this.max);
@@ -196,8 +192,7 @@ public final class Stats implements Serializable {
         return readFrom(ByteBuffer.wrap(byteArray).order(ByteOrder.LITTLE_ENDIAN));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Stats readFrom(ByteBuffer buffer) {
+    static Stats readFrom(ByteBuffer buffer) {
         Preconditions.checkNotNull(buffer);
         Preconditions.checkArgument(buffer.remaining() >= 40, "Expected at least Stats.BYTES = %s remaining , got %s", 40, buffer.remaining());
         return new Stats(buffer.getLong(), buffer.getDouble(), buffer.getDouble(), buffer.getDouble(), buffer.getDouble());

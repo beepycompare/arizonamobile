@@ -7,13 +7,10 @@ import androidx.collection.MutableLongIntMap;
 import androidx.collection.MutableLongObjectMap;
 import androidx.compose.foundation.ComposeFoundationFlags;
 import androidx.compose.foundation.FocusableKt;
-import androidx.compose.foundation.gestures.DragGestureDetectorKt;
 import androidx.compose.foundation.gestures.ForEachGestureKt;
-import androidx.compose.foundation.gestures.TapGestureDetectorKt;
 import androidx.compose.foundation.internal.InlineClassHelperKt;
 import androidx.compose.foundation.text.Handle;
 import androidx.compose.foundation.text.TextDragObserver;
-import androidx.compose.foundation.text.TextLayoutHelperKt;
 import androidx.compose.foundation.text.contextmenu.modifier.TextContextMenuGesturesModifierKt;
 import androidx.compose.foundation.text.contextmenu.modifier.TextContextMenuToolbarHandlerModifierKt;
 import androidx.compose.foundation.text.contextmenu.modifier.ToolbarRequester;
@@ -36,8 +33,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType;
 import androidx.compose.ui.input.key.KeyEvent;
 import androidx.compose.ui.input.key.KeyInputModifierKt;
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope;
-import androidx.compose.ui.input.pointer.PointerEventPass;
-import androidx.compose.ui.input.pointer.PointerInputChange;
 import androidx.compose.ui.input.pointer.PointerInputEventHandler;
 import androidx.compose.ui.input.pointer.PointerInputScope;
 import androidx.compose.ui.input.pointer.SuspendingPointerInputFilterKt;
@@ -47,7 +42,6 @@ import androidx.compose.ui.layout.OnGloballyPositionedModifierKt;
 import androidx.compose.ui.platform.TextToolbar;
 import androidx.compose.ui.platform.TextToolbarStatus;
 import androidx.compose.ui.text.AnnotatedString;
-import androidx.compose.ui.text.TextLayoutResult;
 import androidx.compose.ui.text.TextRange;
 import androidx.compose.ui.text.TextRangeKt;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
@@ -58,7 +52,6 @@ import java.util.ListIterator;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.Pair;
-import kotlin.ResultKt;
 import kotlin.TuplesKt;
 import kotlin.Unit;
 import kotlin.comparisons.ComparisonsKt;
@@ -75,9 +68,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: SelectionManager.kt */
 @Metadata(d1 = {"\u0000ê\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u001f\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0014\b\u0001\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\u009a\u0001\u001a\u00020\u0017H\u0002J\u001c\u0010\u009b\u0001\u001a\u0005\u0018\u00010\u009c\u00012\b\u0010\u009d\u0001\u001a\u00030\u009e\u0001H\u0000¢\u0006\u0003\b\u009f\u0001J\t\u0010 \u0001\u001a\u00020\u0017H\u0002J\u000f\u0010¡\u0001\u001a\u00020SH\u0000¢\u0006\u0003\b¢\u0001J:\u0010£\u0001\u001a\u0018\u0012\u0006\u0012\u0004\u0018\u00010\b\u0012\u000b\u0012\t\u0012\u0004\u0012\u00020\b0¥\u00010¤\u00012\b\u0010¦\u0001\u001a\u00030§\u00012\t\u0010¨\u0001\u001a\u0004\u0018\u00010\bH\u0000¢\u0006\u0003\b©\u0001J\u000f\u0010ª\u0001\u001a\u00020\u0010H\u0000¢\u0006\u0003\b«\u0001J\u000f\u0010¬\u0001\u001a\u00020\u0017H\u0000¢\u0006\u0003\b\u00ad\u0001J\u000f\u0010®\u0001\u001a\u00020\u0010H\u0000¢\u0006\u0003\b¯\u0001J\u000f\u0010°\u0001\u001a\u00020\u0010H\u0000¢\u0006\u0003\b±\u0001J\u0011\u0010²\u0001\u001a\u0004\u0018\u00010$H\u0000¢\u0006\u0003\b³\u0001J\u001f\u0010´\u0001\u001a\u0012\u0012\u0004\u0012\u00020$\u0012\u0005\u0012\u00030µ\u0001\u0018\u00010¤\u0001H\u0000¢\u0006\u0003\b¶\u0001J\u0083\u0001\u0010·\u0001\u001a\u00020\u00172q\b\u0004\u0010¸\u0001\u001aj\u0012\u0017\u0012\u00150§\u0001¢\u0006\u000f\bº\u0001\u0012\n\b»\u0001\u0012\u0005\b\b(¦\u0001\u0012\u0016\u0012\u00140$¢\u0006\u000f\bº\u0001\u0012\n\b»\u0001\u0012\u0005\b\b(¼\u0001\u0012\u0016\u0012\u00140µ\u0001¢\u0006\u000e\bº\u0001\u0012\t\b»\u0001\u0012\u0004\b\b(\n\u0012\u0016\u0012\u00140\u0010¢\u0006\u000f\bº\u0001\u0012\n\b»\u0001\u0012\u0005\b\b(½\u0001\u0012\u0004\u0012\u00020\u00100¹\u0001H\u0080\b¢\u0006\u0003\b¾\u0001J\u000f\u0010¿\u0001\u001a\u00020\u0017H\u0000¢\u0006\u0003\bÀ\u0001J\t\u0010Ä\u0001\u001a\u00020\u0017H\u0002J\t\u0010Å\u0001\u001a\u00020\u0017H\u0002J\u000f\u0010Æ\u0001\u001a\u00020\u0010H\u0000¢\u0006\u0003\bÇ\u0001J\t\u0010È\u0001\u001a\u00020\u0017H\u0002J\u000b\u0010É\u0001\u001a\u0004\u0018\u00010JH\u0002J\u0007\u0010Ê\u0001\u001a\u00020\u0017J\u0011\u0010Ë\u0001\u001a\u00030Ì\u00012\u0007\u0010Í\u0001\u001a\u00020\u0010J\r\u0010Î\u0001\u001a\u00020F*\u00020FH\u0002J\u001d\u0010Ï\u0001\u001a\u00020F*\u00020F2\u000e\u0010¸\u0001\u001a\t\u0012\u0004\u0012\u00020\u00170Ð\u0001H\u0002J$\u0010Ñ\u0001\u001a\u00020R2\u0007\u0010Ò\u0001\u001a\u00020S2\u0007\u0010Ó\u0001\u001a\u00020RH\u0002¢\u0006\u0006\bÔ\u0001\u0010Õ\u0001J.\u0010Ö\u0001\u001a\u00020\u00172\u0007\u0010×\u0001\u001a\u00020R2\u0007\u0010Í\u0001\u001a\u00020\u00102\b\u0010Ø\u0001\u001a\u00030Ù\u0001H\u0002¢\u0006\u0006\bÚ\u0001\u0010Û\u0001J8\u0010Ü\u0001\u001a\u00020\u00102\t\u0010Ý\u0001\u001a\u0004\u0018\u00010R2\u0006\u0010Q\u001a\u00020R2\u0007\u0010Í\u0001\u001a\u00020\u00102\b\u0010Ø\u0001\u001a\u00030Ù\u0001H\u0000¢\u0006\u0006\bÞ\u0001\u0010ß\u0001J7\u0010Ü\u0001\u001a\u00020\u00102\u0007\u0010×\u0001\u001a\u00020R2\u0007\u0010à\u0001\u001a\u00020R2\u0007\u0010Í\u0001\u001a\u00020\u00102\b\u0010Ø\u0001\u001a\u00030Ù\u0001H\u0000¢\u0006\u0006\bá\u0001\u0010â\u0001J0\u0010ã\u0001\u001a\u0005\u0018\u00010\u0087\u00012\u0007\u0010×\u0001\u001a\u00020R2\u0007\u0010à\u0001\u001a\u00020R2\u0007\u0010Í\u0001\u001a\u00020\u0010H\u0002¢\u0006\u0006\bä\u0001\u0010å\u0001J\u001c\u0010æ\u0001\u001a\u00020\u00172\b\u0010ç\u0001\u001a\u00030\u0087\u00012\u0007\u0010è\u0001\u001a\u00020\bH\u0002J\u000f\u0010é\u0001\u001a\u00020\u0010H\u0001¢\u0006\u0003\bê\u0001J\u0018\u0010ë\u0001\u001a\u00020\u00172\u0007\u0010×\u0001\u001a\u00020R¢\u0006\u0005\bì\u0001\u0010cR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0006\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\n\u001a\u0004\u0018\u00010\b2\b\u0010\t\u001a\u0004\u0018\u00010\b8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00100\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0011\u001a\u00020\u00102\u0006\u0010\t\u001a\u00020\u00108F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014R@\u0010\u0018\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\b\u0012\u0004\u0012\u00020\u00170\u00162\u0014\u0010\u0015\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\b\u0012\u0004\u0012\u00020\u00170\u0016@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR\u001c\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R(\u0010#\u001a\u0010\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010\u001a\"\u0004\b&\u0010\u001cR\u001c\u0010'\u001a\u0004\u0018\u00010(X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R$\u0010-\u001a\u00020.8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b/\u00100\u001a\u0004\b1\u00102\"\u0004\b3\u00104R\u001a\u00105\u001a\u000206X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b7\u00108\"\u0004\b9\u0010:R+\u0010<\u001a\u00020\u00102\u0006\u0010;\u001a\u00020\u00108F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b?\u0010@\u001a\u0004\b=\u0010\u0012\"\u0004\b>\u0010\u0014R\u0014\u0010A\u001a\u00020\u00108BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bA\u0010\u0012R\u001a\u0010B\u001a\u00020\u0010X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bC\u0010\u0012\"\u0004\bD\u0010\u0014R\u0011\u0010E\u001a\u00020F8F¢\u0006\u0006\u001a\u0004\bG\u0010HR\u001d\u0010I\u001a\u0004\u0018\u00010J8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bM\u0010N\u001a\u0004\bK\u0010LR\u0011\u0010O\u001a\u00020F8F¢\u0006\u0006\u001a\u0004\bP\u0010HR\u0010\u0010Q\u001a\u0004\u0018\u00010RX\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010T\u001a\u0004\u0018\u00010S2\b\u0010\t\u001a\u0004\u0018\u00010S@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u0010V\"\u0004\bW\u0010XR+\u0010Y\u001a\u00020\u00172\u0006\u0010;\u001a\u00020\u00178B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b^\u0010@\u001a\u0004\bZ\u0010[\"\u0004\b\\\u0010]R+\u0010_\u001a\u00020R2\u0006\u0010;\u001a\u00020R8@@BX\u0080\u008e\u0002¢\u0006\u0012\n\u0004\bd\u0010@\u001a\u0004\b`\u0010a\"\u0004\bb\u0010cR+\u0010e\u001a\u00020R2\u0006\u0010;\u001a\u00020R8@@BX\u0080\u008e\u0002¢\u0006\u0012\n\u0004\bh\u0010@\u001a\u0004\bf\u0010a\"\u0004\bg\u0010cR/\u0010i\u001a\u0004\u0018\u00010R2\b\u0010;\u001a\u0004\u0018\u00010R8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bn\u0010@\u001a\u0004\bj\u0010k\"\u0004\bl\u0010mR/\u0010o\u001a\u0004\u0018\u00010R2\b\u0010;\u001a\u0004\u0018\u00010R8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\br\u0010@\u001a\u0004\bp\u0010k\"\u0004\bq\u0010mR/\u0010t\u001a\u0004\u0018\u00010s2\b\u0010;\u001a\u0004\u0018\u00010s8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\by\u0010@\u001a\u0004\bu\u0010v\"\u0004\bw\u0010xR\u0011\u0010z\u001a\u00020{8F¢\u0006\u0006\u001a\u0004\b|\u0010}R\u0011\u0010~\u001a\u00020{8F¢\u0006\u0006\u001a\u0004\b\u007f\u0010}R3\u0010\u0080\u0001\u001a\u0004\u0018\u00010R2\b\u0010;\u001a\u0004\u0018\u00010R8F@BX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u0083\u0001\u0010@\u001a\u0005\b\u0081\u0001\u0010k\"\u0005\b\u0082\u0001\u0010mR\u0016\u0010\u0084\u0001\u001a\u00020\u00108BX\u0082\u0004¢\u0006\u0007\u001a\u0005\b\u0085\u0001\u0010\u0012R-\u0010\u0086\u0001\u001a\u0005\u0018\u00010\u0087\u00018\u0000@\u0000X\u0081\u000e¢\u0006\u0019\n\u0000\u0012\u0005\b\u0088\u0001\u00100\u001a\u0006\b\u0089\u0001\u0010\u008a\u0001\"\u0006\b\u008b\u0001\u0010\u008c\u0001R\u000f\u0010\u008d\u0001\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u008e\u0001\u001a\u0005\u0018\u00010\u008f\u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b\u0090\u0001\u0010\u0091\u0001\"\u0006\b\u0092\u0001\u0010\u0093\u0001R\"\u0010\u0094\u0001\u001a\u0005\u0018\u00010\u0095\u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b\u0096\u0001\u0010\u0097\u0001\"\u0006\b\u0098\u0001\u0010\u0099\u0001R'\u0010Á\u0001\u001a\u00020\u00102\u0006\u0010\t\u001a\u00020\u0010@@X\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\bÂ\u0001\u0010\u0012\"\u0005\bÃ\u0001\u0010\u0014¨\u0006í\u0001"}, d2 = {"Landroidx/compose/foundation/text/selection/SelectionManager;", "", "selectionRegistrar", "Landroidx/compose/foundation/text/selection/SelectionRegistrarImpl;", "<init>", "(Landroidx/compose/foundation/text/selection/SelectionRegistrarImpl;)V", "_selection", "Landroidx/compose/runtime/MutableState;", "Landroidx/compose/foundation/text/selection/Selection;", "value", "selection", "getSelection", "()Landroidx/compose/foundation/text/selection/Selection;", "setSelection", "(Landroidx/compose/foundation/text/selection/Selection;)V", "_isInTouchMode", "", "isInTouchMode", "()Z", "setInTouchMode", "(Z)V", "newOnSelectionChange", "Lkotlin/Function1;", "", "onSelectionChange", "getOnSelectionChange", "()Lkotlin/jvm/functions/Function1;", "setOnSelectionChange", "(Lkotlin/jvm/functions/Function1;)V", "hapticFeedBack", "Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "getHapticFeedBack", "()Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "setHapticFeedBack", "(Landroidx/compose/ui/hapticfeedback/HapticFeedback;)V", "onCopyHandler", "Landroidx/compose/ui/text/AnnotatedString;", "getOnCopyHandler", "setOnCopyHandler", "textToolbar", "Landroidx/compose/ui/platform/TextToolbar;", "getTextToolbar", "()Landroidx/compose/ui/platform/TextToolbar;", "setTextToolbar", "(Landroidx/compose/ui/platform/TextToolbar;)V", "toolbarRequester", "Landroidx/compose/foundation/text/contextmenu/modifier/ToolbarRequester;", "getToolbarRequester$foundation$annotations", "()V", "getToolbarRequester$foundation", "()Landroidx/compose/foundation/text/contextmenu/modifier/ToolbarRequester;", "setToolbarRequester$foundation", "(Landroidx/compose/foundation/text/contextmenu/modifier/ToolbarRequester;)V", "focusRequester", "Landroidx/compose/ui/focus/FocusRequester;", "getFocusRequester", "()Landroidx/compose/ui/focus/FocusRequester;", "setFocusRequester", "(Landroidx/compose/ui/focus/FocusRequester;)V", "<set-?>", "hasFocus", "getHasFocus", "setHasFocus", "hasFocus$delegate", "Landroidx/compose/runtime/MutableState;", "isDraggingInProgress", "shouldIgnoreCopyKeyEvent", "getShouldIgnoreCopyKeyEvent$foundation", "setShouldIgnoreCopyKeyEvent$foundation", "modifier", "Landroidx/compose/ui/Modifier;", "getModifier", "()Landroidx/compose/ui/Modifier;", "derivedContentRect", "Landroidx/compose/ui/geometry/Rect;", "getDerivedContentRect", "()Landroidx/compose/ui/geometry/Rect;", "derivedContentRect$delegate", "Landroidx/compose/runtime/State;", "contextMenuAreaModifier", "getContextMenuAreaModifier", "previousPosition", "Landroidx/compose/ui/geometry/Offset;", "Landroidx/compose/ui/layout/LayoutCoordinates;", "containerLayoutCoordinates", "getContainerLayoutCoordinates", "()Landroidx/compose/ui/layout/LayoutCoordinates;", "setContainerLayoutCoordinates", "(Landroidx/compose/ui/layout/LayoutCoordinates;)V", "positionChangeState", "getPositionChangeState", "()Lkotlin/Unit;", "setPositionChangeState", "(Lkotlin/Unit;)V", "positionChangeState$delegate", "dragBeginPosition", "getDragBeginPosition-F1C5BW0$foundation", "()J", "setDragBeginPosition-k-4lQ0M", "(J)V", "dragBeginPosition$delegate", "dragTotalDistance", "getDragTotalDistance-F1C5BW0$foundation", "setDragTotalDistance-k-4lQ0M", "dragTotalDistance$delegate", "startHandlePosition", "getStartHandlePosition-_m7T9-E", "()Landroidx/compose/ui/geometry/Offset;", "setStartHandlePosition-_kEHs6E", "(Landroidx/compose/ui/geometry/Offset;)V", "startHandlePosition$delegate", "endHandlePosition", "getEndHandlePosition-_m7T9-E", "setEndHandlePosition-_kEHs6E", "endHandlePosition$delegate", "Landroidx/compose/foundation/text/Handle;", "draggingHandle", "getDraggingHandle", "()Landroidx/compose/foundation/text/Handle;", "setDraggingHandle", "(Landroidx/compose/foundation/text/Handle;)V", "draggingHandle$delegate", "startHandleLineHeight", "", "getStartHandleLineHeight", "()F", "endHandleLineHeight", "getEndHandleLineHeight", "currentDragPosition", "getCurrentDragPosition-_m7T9-E", "setCurrentDragPosition-_kEHs6E", "currentDragPosition$delegate", "shouldShowMagnifier", "getShouldShowMagnifier", "previousSelectionLayout", "Landroidx/compose/foundation/text/selection/SelectionLayout;", "getPreviousSelectionLayout$foundation$annotations", "getPreviousSelectionLayout$foundation", "()Landroidx/compose/foundation/text/selection/SelectionLayout;", "setPreviousSelectionLayout$foundation", "(Landroidx/compose/foundation/text/selection/SelectionLayout;)V", "isLongPressOrClickSelection", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "getCoroutineScope$foundation", "()Lkotlinx/coroutines/CoroutineScope;", "setCoroutineScope$foundation", "(Lkotlinx/coroutines/CoroutineScope;)V", "platformSelectionBehaviors", "Landroidx/compose/foundation/text/selection/PlatformSelectionBehaviors;", "getPlatformSelectionBehaviors$foundation", "()Landroidx/compose/foundation/text/selection/PlatformSelectionBehaviors;", "setPlatformSelectionBehaviors$foundation", "(Landroidx/compose/foundation/text/selection/PlatformSelectionBehaviors;)V", "suggestSelectionForLongPressOrDoubleClick", "getAnchorSelectable", "Landroidx/compose/foundation/text/selection/Selectable;", "anchor", "Landroidx/compose/foundation/text/selection/Selection$AnchorInfo;", "getAnchorSelectable$foundation", "updateHandleOffsets", "requireContainerCoordinates", "requireContainerCoordinates$foundation", "selectAllInSelectable", "Lkotlin/Pair;", "Landroidx/collection/LongObjectMap;", "selectableId", "", "previousSelection", "selectAllInSelectable$foundation", "isEntireContainerSelected", "isEntireContainerSelected$foundation", "selectAll", "selectAll$foundation", "isTriviallyCollapsedSelection", "isTriviallyCollapsedSelection$foundation", "isNonEmptySelection", "isNonEmptySelection$foundation", "getSelectedText", "getSelectedText$foundation", "getContextTextAndSelection", "Landroidx/compose/ui/text/TextRange;", "getContextTextAndSelection$foundation", "forEachSelectableWithSelection", "block", "Lkotlin/Function4;", "Lkotlin/ParameterName;", "name", "text", "isLastSelectable", "forEachSelectableWithSelection$foundation", "copy", "copy$foundation", "showToolbar", "getShowToolbar$foundation", "setShowToolbar$foundation", "toolbarCopy", "updateSelectionToolbar", "canCopy", "canCopy$foundation", "updateSelectionTextToolbar", "getContentRect", "onRelease", "handleDragObserver", "Landroidx/compose/foundation/text/TextDragObserver;", "isStartHandle", "addContextMenuComponents", "onClearSelectionRequested", "Lkotlin/Function0;", "convertToContainerCoordinates", "layoutCoordinates", TypedValues.CycleType.S_WAVE_OFFSET, "convertToContainerCoordinates-R5De75A", "(Landroidx/compose/ui/layout/LayoutCoordinates;J)J", "startSelection", "position", "adjustment", "Landroidx/compose/foundation/text/selection/SelectionAdjustment;", "startSelection-9KIMszo", "(JZLandroidx/compose/foundation/text/selection/SelectionAdjustment;)V", "updateSelection", "newPosition", "updateSelection-qNKwrvQ$foundation", "(Landroidx/compose/ui/geometry/Offset;JZLandroidx/compose/foundation/text/selection/SelectionAdjustment;)Z", "previousHandlePosition", "updateSelection-jyLRC_s$foundation", "(JJZLandroidx/compose/foundation/text/selection/SelectionAdjustment;)Z", "getSelectionLayout", "getSelectionLayout-Wko1d7g", "(JJZ)Landroidx/compose/foundation/text/selection/SelectionLayout;", "selectionChanged", "selectionLayout", "newSelection", "shouldPerformHaptics", "shouldPerformHaptics$foundation", "selectWordAtPositionIfNotAlreadySelected", "selectWordAtPositionIfNotAlreadySelected-k-4lQ0M", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SelectionManager {
     public static final int $stable = 8;
     private final MutableState<Boolean> _isInTouchMode;
@@ -107,10 +98,10 @@ public final class SelectionManager {
     private TextToolbar textToolbar;
     private ToolbarRequester toolbarRequester;
 
-    public static /* synthetic */ void getPreviousSelectionLayout$foundation$annotations() {
+    public static void getPreviousSelectionLayout$foundation$annotations() {
     }
 
-    public static /* synthetic */ void getToolbarRequester$foundation$annotations() {
+    public static void getToolbarRequester$foundation$annotations() {
     }
 
     public SelectionManager(SelectionRegistrarImpl selectionRegistrarImpl) {
@@ -128,8 +119,8 @@ public final class SelectionManager {
         this._selection = mutableStateOf$default;
         mutableStateOf$default2 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(true, null, 2, null);
         this._isInTouchMode = mutableStateOf$default2;
-        this.onSelectionChange = new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function1
+        this.onSelectionChange = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager.onSelectionChange$lambda$0(SelectionManager.this, (Selection) obj);
             }
@@ -138,8 +129,8 @@ public final class SelectionManager {
         this.focusRequester = new FocusRequester();
         mutableStateOf$default3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
         this.hasFocus$delegate = mutableStateOf$default3;
-        this.derivedContentRect$delegate = SnapshotStateKt.derivedStateOf(new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        this.derivedContentRect$delegate = SnapshotStateKt.derivedStateOf(new Function0() {
+            @Override
             public final Object invoke() {
                 Rect contentRect;
                 contentRect = SelectionManager.this.getContentRect();
@@ -159,44 +150,44 @@ public final class SelectionManager {
         this.draggingHandle$delegate = mutableStateOf$default8;
         mutableStateOf$default9 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
         this.currentDragPosition$delegate = mutableStateOf$default9;
-        selectionRegistrarImpl.setOnPositionChangeCallback$foundation(new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function1
+        selectionRegistrarImpl.setOnPositionChangeCallback$foundation(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._init_$lambda$0(SelectionManager.this, ((Long) obj).longValue());
             }
         });
-        selectionRegistrarImpl.setOnSelectionUpdateStartCallback$foundation(new Function4() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function4
+        selectionRegistrarImpl.setOnSelectionUpdateStartCallback$foundation(new Function4() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3, Object obj4) {
                 return SelectionManager._init_$lambda$1(SelectionManager.this, ((Boolean) obj).booleanValue(), (LayoutCoordinates) obj2, (Offset) obj3, (SelectionAdjustment) obj4);
             }
         });
-        selectionRegistrarImpl.setOnSelectionUpdateSelectAll$foundation(new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function2
+        selectionRegistrarImpl.setOnSelectionUpdateSelectAll$foundation(new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return SelectionManager._init_$lambda$2(SelectionManager.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
         });
-        selectionRegistrarImpl.setOnSelectionUpdateCallback$foundation(new Function6() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function6
+        selectionRegistrarImpl.setOnSelectionUpdateCallback$foundation(new Function6() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6) {
                 return Boolean.valueOf(SelectionManager._init_$lambda$3(SelectionManager.this, ((Boolean) obj).booleanValue(), (LayoutCoordinates) obj2, (Offset) obj3, (Offset) obj4, ((Boolean) obj5).booleanValue(), (SelectionAdjustment) obj6));
             }
         });
-        selectionRegistrarImpl.setOnSelectionUpdateEndCallback$foundation(new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        selectionRegistrarImpl.setOnSelectionUpdateEndCallback$foundation(new Function0() {
+            @Override
             public final Object invoke() {
                 return SelectionManager._init_$lambda$4(SelectionManager.this);
             }
         });
-        selectionRegistrarImpl.setOnSelectableChangeCallback$foundation(new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        selectionRegistrarImpl.setOnSelectableChangeCallback$foundation(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._init_$lambda$5(SelectionManager.this, ((Long) obj).longValue());
             }
         });
-        selectionRegistrarImpl.setAfterSelectableUnsubscribe$foundation(new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        selectionRegistrarImpl.setAfterSelectableUnsubscribe$foundation(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._init_$lambda$6(SelectionManager.this, ((Long) obj).longValue());
             }
@@ -225,8 +216,7 @@ public final class SelectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onSelectionChange$lambda$0(SelectionManager selectionManager, Selection selection) {
+    static final Unit onSelectionChange$lambda$0(SelectionManager selectionManager, Selection selection) {
         selectionManager.setSelection(selection);
         return Unit.INSTANCE;
     }
@@ -236,16 +226,15 @@ public final class SelectionManager {
     }
 
     public final void setOnSelectionChange(final Function1<? super Selection, Unit> function1) {
-        this.onSelectionChange = new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        this.onSelectionChange = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._set_onSelectionChange_$lambda$0(SelectionManager.this, function1, (Selection) obj);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _set_onSelectionChange_$lambda$0(SelectionManager selectionManager, Function1 function1, Selection selection) {
+    static final Unit _set_onSelectionChange_$lambda$0(SelectionManager selectionManager, Function1 function1, Selection selection) {
         selectionManager.setSelection(selection);
         function1.invoke(selection);
         return Unit.INSTANCE;
@@ -299,7 +288,6 @@ public final class SelectionManager {
         this.hasFocus$delegate.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isDraggingInProgress() {
         return getDraggingHandle() != null;
     }
@@ -312,40 +300,38 @@ public final class SelectionManager {
         this.shouldIgnoreCopyKeyEvent = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _get_modifier_$lambda$0(SelectionManager selectionManager) {
+    static final Unit _get_modifier_$lambda$0(SelectionManager selectionManager) {
         selectionManager.onRelease();
         return Unit.INSTANCE;
     }
 
     public final Modifier getModifier() {
-        return addContextMenuComponents(KeyInputModifierKt.onKeyEvent(SelectionGesturesKt.updateSelectionTouchMode(FocusableKt.focusable$default(FocusChangedModifierKt.onFocusChanged(FocusRequesterModifierKt.focusRequester(OnGloballyPositionedModifierKt.onGloballyPositioned(onClearSelectionRequested(Modifier.Companion, new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return addContextMenuComponents(KeyInputModifierKt.onKeyEvent(SelectionGesturesKt.updateSelectionTouchMode(FocusableKt.focusable$default(FocusChangedModifierKt.onFocusChanged(FocusRequesterModifierKt.focusRequester(OnGloballyPositionedModifierKt.onGloballyPositioned(onClearSelectionRequested(Modifier.Companion, new Function0() {
+            @Override
             public final Object invoke() {
                 return SelectionManager._get_modifier_$lambda$0(SelectionManager.this);
             }
-        }), new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        }), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._get_modifier_$lambda$1(SelectionManager.this, (LayoutCoordinates) obj);
             }
-        }), this.focusRequester), new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        }), this.focusRequester), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._get_modifier_$lambda$2(SelectionManager.this, (FocusState) obj);
             }
-        }), false, null, 3, null), new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        }), false, null, 3, null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._get_modifier_$lambda$3(SelectionManager.this, ((Boolean) obj).booleanValue());
             }
-        }), new Function1<KeyEvent, Boolean>() { // from class: androidx.compose.foundation.text.selection.SelectionManager$modifier$5
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Boolean invoke(KeyEvent keyEvent) {
+        }), new Function1<KeyEvent, Boolean>() {
+            @Override
+            public Boolean invoke(KeyEvent keyEvent) {
                 return m2078invokeZmokQxo(keyEvent.m6506unboximpl());
             }
 
-            /* renamed from: invoke-ZmokQxo  reason: not valid java name */
             public final Boolean m2078invokeZmokQxo(android.view.KeyEvent keyEvent) {
                 boolean z;
                 if (SelectionManager.this.getShouldIgnoreCopyKeyEvent$foundation() || !SelectionManager_androidKt.m2084isCopyKeyEventZmokQxo(keyEvent)) {
@@ -359,14 +345,12 @@ public final class SelectionManager {
         }).then(getShouldShowMagnifier() ? SelectionManager_androidKt.selectionMagnifier(Modifier.Companion, this) : Modifier.Companion));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _get_modifier_$lambda$1(SelectionManager selectionManager, LayoutCoordinates layoutCoordinates) {
+    static final Unit _get_modifier_$lambda$1(SelectionManager selectionManager, LayoutCoordinates layoutCoordinates) {
         selectionManager.setContainerLayoutCoordinates(layoutCoordinates);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _get_modifier_$lambda$2(SelectionManager selectionManager, FocusState focusState) {
+    static final Unit _get_modifier_$lambda$2(SelectionManager selectionManager, FocusState focusState) {
         if (!focusState.getHasFocus() && selectionManager.getHasFocus()) {
             selectionManager.onRelease();
         }
@@ -374,8 +358,7 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _get_modifier_$lambda$3(SelectionManager selectionManager, boolean z) {
+    static final Unit _get_modifier_$lambda$3(SelectionManager selectionManager, boolean z) {
         selectionManager.setInTouchMode(z);
         return Unit.INSTANCE;
     }
@@ -385,16 +368,15 @@ public final class SelectionManager {
     }
 
     public final Modifier getContextMenuAreaModifier() {
-        return TextContextMenuToolbarHandlerModifierKt.textContextMenuToolbarHandler$default(TextContextMenuGesturesModifierKt.showTextContextMenuOnSecondaryClick(Modifier.Companion, new SelectionManager$contextMenuAreaModifier$1(this, null)), this.toolbarRequester, new SelectionManager$contextMenuAreaModifier$2(this, null), null, new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionManager$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function1
+        return TextContextMenuToolbarHandlerModifierKt.textContextMenuToolbarHandler$default(TextContextMenuGesturesModifierKt.showTextContextMenuOnSecondaryClick(Modifier.Companion, new SelectionManager$contextMenuAreaModifier$1(this, null)), this.toolbarRequester, new SelectionManager$contextMenuAreaModifier$2(this, null), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SelectionManager._get_contextMenuAreaModifier_$lambda$0(SelectionManager.this, (LayoutCoordinates) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Rect _get_contextMenuAreaModifier_$lambda$0(SelectionManager selectionManager, LayoutCoordinates layoutCoordinates) {
+    static final Rect _get_contextMenuAreaModifier_$lambda$0(SelectionManager selectionManager, LayoutCoordinates layoutCoordinates) {
         Rect derivedContentRect = selectionManager.getDerivedContentRect();
         if (derivedContentRect == null) {
             return null;
@@ -434,49 +416,38 @@ public final class SelectionManager {
         this.positionChangeState$delegate.setValue(unit);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setDragBeginPosition-k-4lQ0M  reason: not valid java name */
     public final void m2064setDragBeginPositionk4lQ0M(long j) {
         this.dragBeginPosition$delegate.setValue(Offset.m5092boximpl(j));
     }
 
-    /* renamed from: getDragBeginPosition-F1C5BW0$foundation  reason: not valid java name */
     public final long m2070getDragBeginPositionF1C5BW0$foundation() {
         return ((Offset) this.dragBeginPosition$delegate.getValue()).m5113unboximpl();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setDragTotalDistance-k-4lQ0M  reason: not valid java name */
     public final void m2065setDragTotalDistancek4lQ0M(long j) {
         this.dragTotalDistance$delegate.setValue(Offset.m5092boximpl(j));
     }
 
-    /* renamed from: getDragTotalDistance-F1C5BW0$foundation  reason: not valid java name */
     public final long m2071getDragTotalDistanceF1C5BW0$foundation() {
         return ((Offset) this.dragTotalDistance$delegate.getValue()).m5113unboximpl();
     }
 
-    /* renamed from: setStartHandlePosition-_kEHs6E  reason: not valid java name */
     private final void m2067setStartHandlePosition_kEHs6E(Offset offset) {
         this.startHandlePosition$delegate.setValue(offset);
     }
 
-    /* renamed from: getStartHandlePosition-_m7T9-E  reason: not valid java name */
     public final Offset m2073getStartHandlePosition_m7T9E() {
         return (Offset) this.startHandlePosition$delegate.getValue();
     }
 
-    /* renamed from: setEndHandlePosition-_kEHs6E  reason: not valid java name */
     private final void m2066setEndHandlePosition_kEHs6E(Offset offset) {
         this.endHandlePosition$delegate.setValue(offset);
     }
 
-    /* renamed from: getEndHandlePosition-_m7T9-E  reason: not valid java name */
     public final Offset m2072getEndHandlePosition_m7T9E() {
         return (Offset) this.endHandlePosition$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setDraggingHandle(Handle handle) {
         this.draggingHandle$delegate.setValue(handle);
     }
@@ -503,13 +474,10 @@ public final class SelectionManager {
         return anchorSelectable$foundation.getLineHeight(selection.getEnd().getOffset());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setCurrentDragPosition-_kEHs6E  reason: not valid java name */
     public final void m2063setCurrentDragPosition_kEHs6E(Offset offset) {
         this.currentDragPosition$delegate.setValue(offset);
     }
 
-    /* renamed from: getCurrentDragPosition-_m7T9-E  reason: not valid java name */
     public final Offset m2069getCurrentDragPosition_m7T9E() {
         return (Offset) this.currentDragPosition$delegate.getValue();
     }
@@ -542,8 +510,7 @@ public final class SelectionManager {
         this.platformSelectionBehaviors = platformSelectionBehaviors;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(SelectionManager selectionManager, long j) {
+    static final Unit _init_$lambda$0(SelectionManager selectionManager, long j) {
         if (selectionManager.selectionRegistrar.getSubselections().containsKey(j)) {
             selectionManager.setPositionChangeState(Unit.INSTANCE);
             selectionManager.updateHandleOffsets();
@@ -552,8 +519,7 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$1(SelectionManager selectionManager, boolean z, LayoutCoordinates layoutCoordinates, Offset offset, SelectionAdjustment selectionAdjustment) {
+    static final Unit _init_$lambda$1(SelectionManager selectionManager, boolean z, LayoutCoordinates layoutCoordinates, Offset offset, SelectionAdjustment selectionAdjustment) {
         long m1885coerceIn3MmeM6k;
         long mo6826getSizeYbymL2g = layoutCoordinates.mo6826getSizeYbymL2g();
         Rect rect = new Rect(0.0f, 0.0f, (int) (mo6826getSizeYbymL2g >> 32), (int) (mo6826getSizeYbymL2g & 4294967295L));
@@ -573,8 +539,7 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$2(SelectionManager selectionManager, boolean z, long j) {
+    static final Unit _init_$lambda$2(SelectionManager selectionManager, boolean z, long j) {
         Pair<Selection, LongObjectMap<Selection>> selectAllInSelectable$foundation = selectionManager.selectAllInSelectable$foundation(j, selectionManager.getSelection());
         Selection component1 = selectAllInSelectable$foundation.component1();
         LongObjectMap<Selection> component2 = selectAllInSelectable$foundation.component2();
@@ -588,16 +553,14 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$3(SelectionManager selectionManager, boolean z, LayoutCoordinates layoutCoordinates, Offset offset, Offset offset2, boolean z2, SelectionAdjustment selectionAdjustment) {
+    static final boolean _init_$lambda$3(SelectionManager selectionManager, boolean z, LayoutCoordinates layoutCoordinates, Offset offset, Offset offset2, boolean z2, SelectionAdjustment selectionAdjustment) {
         long m2061convertToContainerCoordinatesR5De75A = selectionManager.m2061convertToContainerCoordinatesR5De75A(layoutCoordinates, offset.m5113unboximpl());
         long m2061convertToContainerCoordinatesR5De75A2 = selectionManager.m2061convertToContainerCoordinatesR5De75A(layoutCoordinates, offset2.m5113unboximpl());
         selectionManager.setInTouchMode(z);
         return selectionManager.m2076updateSelectionqNKwrvQ$foundation(Offset.m5092boximpl(m2061convertToContainerCoordinatesR5De75A), m2061convertToContainerCoordinatesR5De75A2, z2, selectionAdjustment);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$4(SelectionManager selectionManager) {
+    static final Unit _init_$lambda$4(SelectionManager selectionManager) {
         selectionManager.setShowToolbar$foundation(true);
         selectionManager.setDraggingHandle(null);
         selectionManager.m2063setCurrentDragPosition_kEHs6E(null);
@@ -608,8 +571,7 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$5(SelectionManager selectionManager, long j) {
+    static final Unit _init_$lambda$5(SelectionManager selectionManager, long j) {
         if (selectionManager.selectionRegistrar.getSubselections().containsKey(j)) {
             selectionManager.onRelease();
             selectionManager.setSelection(null);
@@ -617,8 +579,7 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$6(SelectionManager selectionManager, long j) {
+    static final Unit _init_$lambda$6(SelectionManager selectionManager, long j) {
         Selection.AnchorInfo end;
         Selection.AnchorInfo start;
         Selection selection = selectionManager.getSelection();
@@ -635,8 +596,6 @@ public final class SelectionManager {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10, types: [T, androidx.compose.ui.text.AnnotatedString] */
-    /* JADX WARN: Type inference failed for: r0v11, types: [androidx.compose.ui.text.TextRange, T] */
     private final void suggestSelectionForLongPressOrDoubleClick() {
         int i;
         CoroutineScope coroutineScope;
@@ -690,56 +649,104 @@ public final class SelectionManager {
         return this.selectionRegistrar.getSelectableMap$foundation().get(anchorInfo.getSelectableId());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0078, code lost:
-        if (androidx.compose.foundation.text.selection.SelectionManagerKt.m2080containsInclusiveUv8p0NA(r8, r13) == false) goto L40;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0081  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private final void updateHandleOffsets() {
-        Offset offset;
-        Selection.AnchorInfo end;
-        Selection.AnchorInfo start;
-        Selection selection = getSelection();
-        LayoutCoordinates layoutCoordinates = this.containerLayoutCoordinates;
-        Offset offset2 = null;
-        Selectable anchorSelectable$foundation = (selection == null || (start = selection.getStart()) == null) ? null : getAnchorSelectable$foundation(start);
-        Selectable anchorSelectable$foundation2 = (selection == null || (end = selection.getEnd()) == null) ? null : getAnchorSelectable$foundation(end);
-        LayoutCoordinates layoutCoordinates2 = anchorSelectable$foundation != null ? anchorSelectable$foundation.getLayoutCoordinates() : null;
-        LayoutCoordinates layoutCoordinates3 = anchorSelectable$foundation2 != null ? anchorSelectable$foundation2.getLayoutCoordinates() : null;
-        if (selection == null || layoutCoordinates == null || !layoutCoordinates.isAttached() || (layoutCoordinates2 == null && layoutCoordinates3 == null)) {
-            m2067setStartHandlePosition_kEHs6E(null);
-            m2066setEndHandlePosition_kEHs6E(null);
-            return;
-        }
-        Rect visibleBounds = SelectionManagerKt.visibleBounds(layoutCoordinates);
-        if (layoutCoordinates2 != null) {
-            long mo2029getHandlePositiondBAh8RU = anchorSelectable$foundation.mo2029getHandlePositiondBAh8RU(selection, true);
-            if ((mo2029getHandlePositiondBAh8RU & 9223372034707292159L) != androidx.compose.ui.geometry.InlineClassHelperKt.UnspecifiedPackedFloats) {
-                offset = Offset.m5092boximpl(layoutCoordinates.mo6827localPositionOfR5De75A(layoutCoordinates2, mo2029getHandlePositiondBAh8RU));
-                long m5113unboximpl = offset.m5113unboximpl();
-                if (getDraggingHandle() != Handle.SelectionStart) {
-                }
-                m2067setStartHandlePosition_kEHs6E(offset);
-                if (layoutCoordinates3 != null) {
-                    long mo2029getHandlePositiondBAh8RU2 = anchorSelectable$foundation2.mo2029getHandlePositiondBAh8RU(selection, false);
-                    if ((9223372034707292159L & mo2029getHandlePositiondBAh8RU2) != androidx.compose.ui.geometry.InlineClassHelperKt.UnspecifiedPackedFloats) {
-                        Offset m5092boximpl = Offset.m5092boximpl(layoutCoordinates.mo6827localPositionOfR5De75A(layoutCoordinates3, mo2029getHandlePositiondBAh8RU2));
-                        long m5113unboximpl2 = m5092boximpl.m5113unboximpl();
-                        if (getDraggingHandle() == Handle.SelectionEnd || SelectionManagerKt.m2080containsInclusiveUv8p0NA(visibleBounds, m5113unboximpl2)) {
-                            offset2 = m5092boximpl;
-                        }
-                    }
-                }
-                m2066setEndHandlePosition_kEHs6E(offset2);
-            }
-        }
-        offset = null;
-        m2067setStartHandlePosition_kEHs6E(offset);
-        if (layoutCoordinates3 != null) {
-        }
-        m2066setEndHandlePosition_kEHs6E(offset2);
+        /*
+            r17 = this;
+            r0 = r17
+            androidx.compose.foundation.text.selection.Selection r1 = r0.getSelection()
+            androidx.compose.ui.layout.LayoutCoordinates r2 = r0.containerLayoutCoordinates
+            r3 = 0
+            if (r1 == 0) goto L16
+            androidx.compose.foundation.text.selection.Selection$AnchorInfo r4 = r1.getStart()
+            if (r4 == 0) goto L16
+            androidx.compose.foundation.text.selection.Selectable r4 = r0.getAnchorSelectable$foundation(r4)
+            goto L17
+        L16:
+            r4 = r3
+        L17:
+            if (r1 == 0) goto L24
+            androidx.compose.foundation.text.selection.Selection$AnchorInfo r5 = r1.getEnd()
+            if (r5 == 0) goto L24
+            androidx.compose.foundation.text.selection.Selectable r5 = r0.getAnchorSelectable$foundation(r5)
+            goto L25
+        L24:
+            r5 = r3
+        L25:
+            if (r4 == 0) goto L2c
+            androidx.compose.ui.layout.LayoutCoordinates r6 = r4.getLayoutCoordinates()
+            goto L2d
+        L2c:
+            r6 = r3
+        L2d:
+            if (r5 == 0) goto L34
+            androidx.compose.ui.layout.LayoutCoordinates r7 = r5.getLayoutCoordinates()
+            goto L35
+        L34:
+            r7 = r3
+        L35:
+            if (r1 == 0) goto Lab
+            if (r2 == 0) goto Lab
+            boolean r8 = r2.isAttached()
+            if (r8 == 0) goto Lab
+            if (r6 != 0) goto L44
+            if (r7 != 0) goto L44
+            goto Lab
+        L44:
+            androidx.compose.ui.geometry.Rect r8 = androidx.compose.foundation.text.selection.SelectionManagerKt.visibleBounds(r2)
+            r9 = 9205357640488583168(0x7fc000007fc00000, double:2.247117487993712E307)
+            r11 = 9223372034707292159(0x7fffffff7fffffff, double:NaN)
+            if (r6 == 0) goto L7b
+            r13 = 1
+            long r13 = r4.mo2029getHandlePositiondBAh8RU(r1, r13)
+            long r15 = r13 & r11
+            int r4 = (r15 > r9 ? 1 : (r15 == r9 ? 0 : -1))
+            if (r4 != 0) goto L60
+            goto L7b
+        L60:
+            long r13 = r2.mo6827localPositionOfR5De75A(r6, r13)
+            androidx.compose.ui.geometry.Offset r4 = androidx.compose.ui.geometry.Offset.m5092boximpl(r13)
+            long r13 = r4.m5113unboximpl()
+            androidx.compose.foundation.text.Handle r6 = r0.getDraggingHandle()
+            androidx.compose.foundation.text.Handle r15 = androidx.compose.foundation.text.Handle.SelectionStart
+            if (r6 == r15) goto L7c
+            boolean r6 = androidx.compose.foundation.text.selection.SelectionManagerKt.m2080containsInclusiveUv8p0NA(r8, r13)
+            if (r6 == 0) goto L7b
+            goto L7c
+        L7b:
+            r4 = r3
+        L7c:
+            r0.m2067setStartHandlePosition_kEHs6E(r4)
+            if (r7 == 0) goto La7
+            r4 = 0
+            long r4 = r5.mo2029getHandlePositiondBAh8RU(r1, r4)
+            long r11 = r11 & r4
+            int r1 = (r11 > r9 ? 1 : (r11 == r9 ? 0 : -1))
+            if (r1 != 0) goto L8c
+            goto La7
+        L8c:
+            long r1 = r2.mo6827localPositionOfR5De75A(r7, r4)
+            androidx.compose.ui.geometry.Offset r1 = androidx.compose.ui.geometry.Offset.m5092boximpl(r1)
+            long r4 = r1.m5113unboximpl()
+            androidx.compose.foundation.text.Handle r2 = r0.getDraggingHandle()
+            androidx.compose.foundation.text.Handle r6 = androidx.compose.foundation.text.Handle.SelectionEnd
+            if (r2 == r6) goto La6
+            boolean r2 = androidx.compose.foundation.text.selection.SelectionManagerKt.m2080containsInclusiveUv8p0NA(r8, r4)
+            if (r2 == 0) goto La7
+        La6:
+            r3 = r1
+        La7:
+            r0.m2066setEndHandlePosition_kEHs6E(r3)
+            return
+        Lab:
+            r0.m2067setStartHandlePosition_kEHs6E(r3)
+            r0.m2066setEndHandlePosition_kEHs6E(r3)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.SelectionManager.updateHandleOffsets():void");
     }
 
     public final LayoutCoordinates requireContainerCoordinates$foundation() {
@@ -1009,7 +1016,6 @@ public final class SelectionManager {
         updateSelectionToolbar();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void toolbarCopy() {
         copy$foundation();
         onRelease();
@@ -1052,7 +1058,6 @@ public final class SelectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Rect getContentRect() {
         LayoutCoordinates layoutCoordinates;
         List firstAndLast;
@@ -1103,9 +1108,8 @@ public final class SelectionManager {
     }
 
     public final TextDragObserver handleDragObserver(final boolean z) {
-        return new TextDragObserver() { // from class: androidx.compose.foundation.text.selection.SelectionManager$handleDragObserver$1
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDown-k-4lQ0M */
+        return new TextDragObserver() {
+            @Override
             public void mo1641onDownk4lQ0M(long j) {
                 LayoutCoordinates layoutCoordinates;
                 boolean z2 = z;
@@ -1133,8 +1137,7 @@ public final class SelectionManager {
                 }
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onStart-3MmeM6k */
+            @Override
             public void mo1643onStart3MmeM6k(long j, SelectionAdjustment selectionAdjustment) {
                 if (this.getDraggingHandle() == null) {
                     return;
@@ -1163,8 +1166,7 @@ public final class SelectionManager {
                 throw new KotlinNothingValueException();
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDrag-k-4lQ0M */
+            @Override
             public void mo1642onDragk4lQ0M(long j) {
                 if (this.getDraggingHandle() == null) {
                     return;
@@ -1184,17 +1186,17 @@ public final class SelectionManager {
                 this.m2063setCurrentDragPosition_kEHs6E(null);
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onUp() {
                 done();
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onStop() {
                 done();
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onCancel() {
                 done();
             }
@@ -1206,83 +1208,109 @@ public final class SelectionManager {
     }
 
     private final Modifier onClearSelectionRequested(Modifier modifier, final Function0<Unit> function0) {
-        return SuspendingPointerInputFilterKt.pointerInput(modifier, Unit.INSTANCE, new PointerInputEventHandler() { // from class: androidx.compose.foundation.text.selection.SelectionManager$onClearSelectionRequested$1
+        return SuspendingPointerInputFilterKt.pointerInput(modifier, Unit.INSTANCE, new PointerInputEventHandler() {
 
-            /* compiled from: SelectionManager.kt */
             @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
             @DebugMetadata(c = "androidx.compose.foundation.text.selection.SelectionManager$onClearSelectionRequested$1$1", f = "SelectionManager.kt", i = {0}, l = {1001, 1007}, m = "invokeSuspend", n = {"$this$awaitEachGesture"}, s = {"L$0"}, v = 1)
-            /* renamed from: androidx.compose.foundation.text.selection.SelectionManager$onClearSelectionRequested$1$1  reason: invalid class name */
-            /* loaded from: classes.dex */
             static final class AnonymousClass1 extends RestrictedSuspendLambda implements Function2<AwaitPointerEventScope, Continuation<? super Unit>, Object> {
-                final /* synthetic */ Function0<Unit> $block;
-                private /* synthetic */ Object L$0;
+                final Function0<Unit> $block;
+                private Object L$0;
                 int label;
-                final /* synthetic */ SelectionManager this$0;
+                final SelectionManager this$0;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 AnonymousClass1(SelectionManager selectionManager, Function0<Unit> function0, Continuation<? super AnonymousClass1> continuation) {
                     super(2, continuation);
                     this.this$0 = selectionManager;
                     this.$block = function0;
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                     AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.this$0, this.$block, continuation);
                     anonymousClass1.L$0 = obj;
                     return anonymousClass1;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
+                @Override
                 public final Object invoke(AwaitPointerEventScope awaitPointerEventScope, Continuation<? super Unit> continuation) {
                     return ((AnonymousClass1) create(awaitPointerEventScope, continuation)).invokeSuspend(Unit.INSTANCE);
                 }
 
-                /* JADX WARN: Code restructure failed: missing block: B:15:0x004d, code lost:
-                    if (r11 == r0) goto L19;
-                 */
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public final Object invokeSuspend(Object obj) {
-                    AwaitPointerEventScope awaitPointerEventScope;
-                    boolean isDraggingInProgress;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    int i = this.label;
-                    if (i == 0) {
-                        ResultKt.throwOnFailure(obj);
-                        AwaitPointerEventScope awaitPointerEventScope2 = (AwaitPointerEventScope) this.L$0;
-                        this.L$0 = awaitPointerEventScope2;
-                        this.label = 1;
-                        obj = TapGestureDetectorKt.awaitPrimaryFirstDown$default(awaitPointerEventScope2, false, null, this, 2, null);
-                        if (obj != coroutine_suspended) {
-                            awaitPointerEventScope = awaitPointerEventScope2;
-                        }
-                        return coroutine_suspended;
-                    } else if (i != 1) {
-                        if (i == 2) {
-                            ResultKt.throwOnFailure(obj);
-                            if (!((Boolean) obj).booleanValue()) {
-                                isDraggingInProgress = this.this$0.isDraggingInProgress();
-                                if (!isDraggingInProgress) {
-                                    this.$block.invoke();
-                                }
-                            }
-                            return Unit.INSTANCE;
-                        }
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        awaitPointerEventScope = (AwaitPointerEventScope) this.L$0;
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    this.L$0 = null;
-                    this.label = 2;
-                    obj = DragGestureDetectorKt.awaitAllPointersUpWithSlopDetection(awaitPointerEventScope, (PointerInputChange) obj, PointerEventPass.Initial, this);
+                public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+                    /*
+                        r10 = this;
+                        java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                        int r1 = r10.label
+                        r2 = 2
+                        r3 = 1
+                        if (r1 == 0) goto L22
+                        if (r1 == r3) goto L1a
+                        if (r1 != r2) goto L12
+                        kotlin.ResultKt.throwOnFailure(r11)
+                        goto L50
+                    L12:
+                        java.lang.IllegalStateException r10 = new java.lang.IllegalStateException
+                        java.lang.String r11 = "call to 'resume' before 'invoke' with coroutine"
+                        r10.<init>(r11)
+                        throw r10
+                    L1a:
+                        java.lang.Object r1 = r10.L$0
+                        androidx.compose.ui.input.pointer.AwaitPointerEventScope r1 = (androidx.compose.ui.input.pointer.AwaitPointerEventScope) r1
+                        kotlin.ResultKt.throwOnFailure(r11)
+                        goto L3d
+                    L22:
+                        kotlin.ResultKt.throwOnFailure(r11)
+                        java.lang.Object r11 = r10.L$0
+                        r4 = r11
+                        androidx.compose.ui.input.pointer.AwaitPointerEventScope r4 = (androidx.compose.ui.input.pointer.AwaitPointerEventScope) r4
+                        r7 = r10
+                        kotlin.coroutines.Continuation r7 = (kotlin.coroutines.Continuation) r7
+                        r10.L$0 = r4
+                        r10.label = r3
+                        r5 = 0
+                        r6 = 0
+                        r8 = 2
+                        r9 = 0
+                        java.lang.Object r11 = androidx.compose.foundation.gestures.TapGestureDetectorKt.awaitPrimaryFirstDown$default(r4, r5, r6, r7, r8, r9)
+                        if (r11 != r0) goto L3c
+                        goto L4f
+                    L3c:
+                        r1 = r4
+                    L3d:
+                        androidx.compose.ui.input.pointer.PointerInputChange r11 = (androidx.compose.ui.input.pointer.PointerInputChange) r11
+                        androidx.compose.ui.input.pointer.PointerEventPass r3 = androidx.compose.ui.input.pointer.PointerEventPass.Initial
+                        r4 = r10
+                        kotlin.coroutines.Continuation r4 = (kotlin.coroutines.Continuation) r4
+                        r5 = 0
+                        r10.L$0 = r5
+                        r10.label = r2
+                        java.lang.Object r11 = androidx.compose.foundation.gestures.DragGestureDetectorKt.awaitAllPointersUpWithSlopDetection(r1, r11, r3, r4)
+                        if (r11 != r0) goto L50
+                    L4f:
+                        return r0
+                    L50:
+                        java.lang.Boolean r11 = (java.lang.Boolean) r11
+                        boolean r11 = r11.booleanValue()
+                        if (r11 != 0) goto L65
+                        androidx.compose.foundation.text.selection.SelectionManager r11 = r10.this$0
+                        boolean r11 = androidx.compose.foundation.text.selection.SelectionManager.access$isDraggingInProgress(r11)
+                        if (r11 != 0) goto L65
+                        kotlin.jvm.functions.Function0<kotlin.Unit> r10 = r10.$block
+                        r10.invoke()
+                    L65:
+                        kotlin.Unit r10 = kotlin.Unit.INSTANCE
+                        return r10
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.SelectionManager$onClearSelectionRequested$1.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
                 }
             }
 
-            @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+            @Override
             public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                 Object awaitEachGesture = ForEachGestureKt.awaitEachGesture(pointerInputScope, new AnonymousClass1(SelectionManager.this, function0, null), continuation);
                 return awaitEachGesture == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitEachGesture : Unit.INSTANCE;
@@ -1290,7 +1318,6 @@ public final class SelectionManager {
         });
     }
 
-    /* renamed from: convertToContainerCoordinates-R5De75A  reason: not valid java name */
     private final long m2061convertToContainerCoordinatesR5De75A(LayoutCoordinates layoutCoordinates, long j) {
         LayoutCoordinates layoutCoordinates2 = this.containerLayoutCoordinates;
         if (layoutCoordinates2 == null || !layoutCoordinates2.isAttached()) {
@@ -1299,13 +1326,11 @@ public final class SelectionManager {
         return requireContainerCoordinates$foundation().mo6827localPositionOfR5De75A(layoutCoordinates, j);
     }
 
-    /* renamed from: startSelection-9KIMszo  reason: not valid java name */
     private final void m2068startSelection9KIMszo(long j, boolean z, SelectionAdjustment selectionAdjustment) {
         this.previousSelectionLayout = null;
         m2075updateSelectionjyLRC_s$foundation(j, Offset.Companion.m5118getUnspecifiedF1C5BW0(), z, selectionAdjustment);
     }
 
-    /* renamed from: updateSelection-qNKwrvQ$foundation  reason: not valid java name */
     public final boolean m2076updateSelectionqNKwrvQ$foundation(Offset offset, long j, boolean z, SelectionAdjustment selectionAdjustment) {
         if (offset == null) {
             return false;
@@ -1313,7 +1338,6 @@ public final class SelectionManager {
         return m2075updateSelectionjyLRC_s$foundation(offset.m5113unboximpl(), j, z, selectionAdjustment);
     }
 
-    /* renamed from: updateSelection-jyLRC_s$foundation  reason: not valid java name */
     public final boolean m2075updateSelectionjyLRC_s$foundation(long j, long j2, boolean z, SelectionAdjustment selectionAdjustment) {
         setDraggingHandle(z ? Handle.SelectionStart : Handle.SelectionEnd);
         m2063setCurrentDragPosition_kEHs6E(Offset.m5092boximpl(j));
@@ -1330,7 +1354,6 @@ public final class SelectionManager {
         return false;
     }
 
-    /* renamed from: getSelectionLayout-Wko1d7g  reason: not valid java name */
     private final SelectionLayout m2062getSelectionLayoutWko1d7g(long j, long j2, boolean z) {
         LayoutCoordinates requireContainerCoordinates$foundation = requireContainerCoordinates$foundation();
         List<Selectable> sort = this.selectionRegistrar.sort(requireContainerCoordinates$foundation);
@@ -1340,8 +1363,8 @@ public final class SelectionManager {
         for (int i = 0; i < size; i++) {
             mutableLongIntMapOf.set(sort.get(i).getSelectableId(), i);
         }
-        SelectionLayoutBuilder selectionLayoutBuilder = new SelectionLayoutBuilder(j, j2, requireContainerCoordinates$foundation, z, (j2 & 9223372034707292159L) == androidx.compose.ui.geometry.InlineClassHelperKt.UnspecifiedPackedFloats ? null : getSelection(), new Comparator() { // from class: androidx.compose.foundation.text.selection.SelectionManager$getSelectionLayout-Wko1d7g$$inlined$compareBy$1
-            @Override // java.util.Comparator
+        SelectionLayoutBuilder selectionLayoutBuilder = new SelectionLayoutBuilder(j, j2, requireContainerCoordinates$foundation, z, (j2 & 9223372034707292159L) == androidx.compose.ui.geometry.InlineClassHelperKt.UnspecifiedPackedFloats ? null : getSelection(), new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(MutableLongIntMap.this.get(((Number) t).longValue())), Integer.valueOf(MutableLongIntMap.this.get(((Number) t2).longValue())));
             }
@@ -1375,37 +1398,68 @@ public final class SelectionManager {
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0058 A[LOOP:0: B:9:0x001b->B:22:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0057 A[SYNTHETIC] */
-    /* renamed from: selectWordAtPositionIfNotAlreadySelected-k-4lQ0M  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void m2074selectWordAtPositionIfNotAlreadySelectedk4lQ0M(long j) {
-        LayoutCoordinates layoutCoordinates;
-        boolean m1676isPositionInsideSelectionuaM50fQ;
-        LayoutCoordinates layoutCoordinates2 = this.containerLayoutCoordinates;
-        if (layoutCoordinates2 != null && layoutCoordinates2.isAttached()) {
-            List<Selectable> selectables$foundation = this.selectionRegistrar.getSelectables$foundation();
-            int size = selectables$foundation.size();
-            for (int i = 0; i < size; i++) {
-                Selectable selectable = selectables$foundation.get(i);
-                Selection selection = this.selectionRegistrar.getSubselections().get(selectable.getSelectableId());
-                if (selection != null && (layoutCoordinates = selectable.getLayoutCoordinates()) != null) {
-                    long mo6827localPositionOfR5De75A = layoutCoordinates.mo6827localPositionOfR5De75A(layoutCoordinates2, j);
-                    TextLayoutResult textLayoutResult = selectable.textLayoutResult();
-                    if (textLayoutResult != null) {
-                        m1676isPositionInsideSelectionuaM50fQ = TextLayoutHelperKt.m1676isPositionInsideSelectionuaM50fQ(textLayoutResult, mo6827localPositionOfR5De75A, TextRange.m7596boximpl(selection.m2047toTextRanged9O1mEE()));
-                        if (!m1676isPositionInsideSelectionuaM50fQ) {
-                            return;
-                        }
-                    }
-                }
-                m1676isPositionInsideSelectionuaM50fQ = false;
-                if (!m1676isPositionInsideSelectionuaM50fQ) {
-                }
-            }
-            m2068startSelection9KIMszo(j, true, SelectionAdjustment.Companion.getWord());
-        }
+    public final void m2074selectWordAtPositionIfNotAlreadySelectedk4lQ0M(long r12) {
+        /*
+            r11 = this;
+            androidx.compose.ui.layout.LayoutCoordinates r0 = r11.containerLayoutCoordinates
+            if (r0 != 0) goto L5
+            goto Lb
+        L5:
+            boolean r1 = r0.isAttached()
+            if (r1 != 0) goto Lc
+        Lb:
+            return
+        Lc:
+            androidx.compose.foundation.text.selection.SelectionRegistrarImpl r1 = r11.selectionRegistrar
+            java.util.List r1 = r1.getSelectables$foundation()
+            r2 = r1
+            java.util.Collection r2 = (java.util.Collection) r2
+            int r2 = r2.size()
+            r3 = 0
+            r4 = r3
+        L1b:
+            if (r4 >= r2) goto L5b
+            java.lang.Object r5 = r1.get(r4)
+            androidx.compose.foundation.text.selection.Selectable r5 = (androidx.compose.foundation.text.selection.Selectable) r5
+            androidx.compose.foundation.text.selection.SelectionRegistrarImpl r6 = r11.selectionRegistrar
+            androidx.collection.LongObjectMap r6 = r6.getSubselections()
+            long r7 = r5.getSelectableId()
+            java.lang.Object r6 = r6.get(r7)
+            androidx.compose.foundation.text.selection.Selection r6 = (androidx.compose.foundation.text.selection.Selection) r6
+            if (r6 != 0) goto L37
+        L35:
+            r5 = r3
+            goto L55
+        L37:
+            androidx.compose.ui.layout.LayoutCoordinates r7 = r5.getLayoutCoordinates()
+            if (r7 != 0) goto L3e
+            goto L35
+        L3e:
+            long r7 = r7.mo6827localPositionOfR5De75A(r0, r12)
+            androidx.compose.ui.text.TextLayoutResult r5 = r5.textLayoutResult()
+            if (r5 != 0) goto L49
+            goto L35
+        L49:
+            long r9 = r6.m2047toTextRanged9O1mEE()
+            androidx.compose.ui.text.TextRange r6 = androidx.compose.ui.text.TextRange.m7596boximpl(r9)
+            boolean r5 = androidx.compose.foundation.text.TextLayoutHelperKt.m1676isPositionInsideSelectionuaM50fQ(r5, r7, r6)
+        L55:
+            if (r5 == 0) goto L58
+            return
+        L58:
+            int r4 = r4 + 1
+            goto L1b
+        L5b:
+            androidx.compose.foundation.text.selection.SelectionAdjustment$Companion r0 = androidx.compose.foundation.text.selection.SelectionAdjustment.Companion
+            androidx.compose.foundation.text.selection.SelectionAdjustment r0 = r0.getWord()
+            r1 = 1
+            r11.m2068startSelection9KIMszo(r12, r1, r0)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.SelectionManager.m2074selectWordAtPositionIfNotAlreadySelectedk4lQ0M(long):void");
     }
 }

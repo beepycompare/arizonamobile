@@ -7,7 +7,6 @@ import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class AnimationCoordinator {
     private final List<Animator> durationAnimations = new ArrayList();
     private final List<DynamicAnimation<?>> dynamicAnimations = new ArrayList();
@@ -15,7 +14,6 @@ public class AnimationCoordinator {
     private int animationsRunning = 0;
     private boolean started = false;
 
-    /* loaded from: classes4.dex */
     public interface Listener {
         void onAnimationsEnd();
 
@@ -79,8 +77,8 @@ public class AnimationCoordinator {
             notifyAnimationsEnd();
             return;
         }
-        DynamicAnimation.OnAnimationEndListener onAnimationEndListener = new DynamicAnimation.OnAnimationEndListener() { // from class: com.google.android.material.animation.AnimationCoordinator.1
-            @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationEndListener
+        DynamicAnimation.OnAnimationEndListener onAnimationEndListener = new DynamicAnimation.OnAnimationEndListener() {
+            @Override
             public void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
                 dynamicAnimation.removeEndListener(this);
                 AnimationCoordinator.this.onAnimationFinished();
@@ -95,8 +93,8 @@ public class AnimationCoordinator {
         }
         AnimatorSet animatorSet = new AnimatorSet();
         AnimatorSetCompat.playTogether(animatorSet, new ArrayList(this.durationAnimations));
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.animation.AnimationCoordinator.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 AnimationCoordinator.this.onAnimationFinished();
             }
@@ -104,7 +102,6 @@ public class AnimationCoordinator {
         animatorSet.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onAnimationFinished() {
         int i = this.animationsRunning - 1;
         this.animationsRunning = i;

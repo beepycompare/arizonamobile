@@ -10,13 +10,11 @@ import com.bumptech.glide.signature.ObjectKey;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public final class DataUrlLoader<Model, Data> implements ModelLoader<Model, Data> {
     private static final String BASE64_TAG = ";base64";
     private static final String DATA_SCHEME_IMAGE = "data:image";
     private final DataDecoder<Data> dataDecoder;
 
-    /* loaded from: classes4.dex */
     public interface DataDecoder<Data> {
         void close(Data data) throws IOException;
 
@@ -29,23 +27,22 @@ public final class DataUrlLoader<Model, Data> implements ModelLoader<Model, Data
         this.dataDecoder = dataDecoder;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(Model model, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(model), new DataUriFetcher(model.toString(), this.dataDecoder));
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Model model) {
         return model.toString().startsWith(DATA_SCHEME_IMAGE);
     }
 
-    /* loaded from: classes4.dex */
     private static final class DataUriFetcher<Data> implements DataFetcher<Data> {
         private Data data;
         private final String dataUri;
         private final DataDecoder<Data> reader;
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
         }
 
@@ -54,8 +51,7 @@ public final class DataUrlLoader<Model, Data> implements ModelLoader<Model, Data
             this.reader = dataDecoder;
         }
 
-        /* JADX WARN: Type inference failed for: r2v2, types: [java.lang.Object, Data] */
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super Data> dataCallback) {
             try {
                 Data decode = this.reader.decode(this.dataUri);
@@ -66,7 +62,7 @@ public final class DataUrlLoader<Model, Data> implements ModelLoader<Model, Data
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
             try {
                 this.reader.close(this.data);
@@ -74,22 +70,20 @@ public final class DataUrlLoader<Model, Data> implements ModelLoader<Model, Data
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<Data> getDataClass() {
             return this.reader.getDataClass();
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class StreamFactory<Model> implements ModelLoaderFactory<Model, InputStream> {
-        private final DataDecoder<InputStream> opener = new DataDecoder<InputStream>() { // from class: com.bumptech.glide.load.model.DataUrlLoader.StreamFactory.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.bumptech.glide.load.model.DataUrlLoader.DataDecoder
+        private final DataDecoder<InputStream> opener = new DataDecoder<InputStream>() {
+            @Override
             public InputStream decode(String str) {
                 if (!str.startsWith(DataUrlLoader.DATA_SCHEME_IMAGE)) {
                     throw new IllegalArgumentException("Not a valid image data URL.");
@@ -104,22 +98,22 @@ public final class DataUrlLoader<Model, Data> implements ModelLoader<Model, Data
                 return new ByteArrayInputStream(Base64.decode(str.substring(indexOf + 1), 0));
             }
 
-            @Override // com.bumptech.glide.load.model.DataUrlLoader.DataDecoder
+            @Override
             public void close(InputStream inputStream) throws IOException {
                 inputStream.close();
             }
 
-            @Override // com.bumptech.glide.load.model.DataUrlLoader.DataDecoder
+            @Override
             public Class<InputStream> getDataClass() {
                 return InputStream.class;
             }
         };
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Model, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new DataUrlLoader(this.opener);
         }

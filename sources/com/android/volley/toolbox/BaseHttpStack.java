@@ -12,11 +12,10 @@ import org.apache.http.entity.BasicHttpEntity;
 import org.apache.http.message.BasicHeader;
 import org.apache.http.message.BasicHttpResponse;
 import org.apache.http.message.BasicStatusLine;
-/* loaded from: classes3.dex */
 public abstract class BaseHttpStack implements HttpStack {
     public abstract HttpResponse executeRequest(Request<?> request, Map<String, String> map) throws IOException, AuthFailureError;
 
-    @Override // com.android.volley.toolbox.HttpStack
+    @Override
     @Deprecated
     public final org.apache.http.HttpResponse performRequest(Request<?> request, Map<String, String> map) throws IOException, AuthFailureError {
         HttpResponse executeRequest = executeRequest(request, map);

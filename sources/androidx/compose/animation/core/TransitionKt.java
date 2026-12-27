@@ -37,9 +37,7 @@ import kotlin.jvm.internal.IntCompanionObject;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: Transition.kt */
 @Metadata(d1 = {"\u0000¨\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a-\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0006\u0010\u0003\u001a\u0002H\u00022\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\u0007¢\u0006\u0002\u0010\u0006\u001a3\u0010\r\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u00022\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u0002H\u00020\u000f2\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\u0007¢\u0006\u0002\u0010\u0010\u001a3\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u00022\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00112\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\u0007¢\u0006\u0002\u0010\u0012\u001aa\u0010\u0019\u001a\u0018\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u001b0\u001aR\b\u0012\u0004\u0012\u0002H\u001c0\u0001\"\u0004\b\u0000\u0010\u001c\"\u0004\b\u0001\u0010\u0002\"\b\b\u0002\u0010\u001b*\u00020\u001d*\b\u0012\u0004\u0012\u0002H\u001c0\u00012\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u001b0\u001f2\b\b\u0002\u0010\u0004\u001a\u00020\u0005H\u0007¢\u0006\u0002\u0010 \u001a\\\u0010!\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u001c\"\u0004\b\u0001\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u001c0\u00012\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u0010\"\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(%\u0012\u0004\u0012\u0002H\u00020\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010'\u001aA\u0010(\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u001c\"\u0004\b\u0001\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u001c0\u00012\u0006\u0010)\u001a\u0002H\u00022\u0006\u0010\u0003\u001a\u0002H\u00022\u0006\u0010*\u001a\u00020\u0005H\u0001¢\u0006\u0002\u0010+\u001a¦\u0001\u0010,\u001a\b\u0012\u0004\u0012\u0002H\u00020-\"\u0004\b\u0000\u0010\u001c\"\u0004\b\u0001\u0010\u0002\"\b\b\u0002\u0010\u001b*\u00020\u001d*\b\u0012\u0004\u0012\u0002H\u001c0\u00012\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u001b0\u001f2*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u0002000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u0002H\u00020\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u00104\u001am\u00105\u001a\b\u0012\u0004\u0012\u0002H\u00020-\"\u0004\b\u0000\u0010\u001c\"\u0004\b\u0001\u0010\u0002\"\b\b\u0002\u0010\u001b*\u00020\u001d*\b\u0012\u0004\u0012\u0002H\u001c0\u00012\u0006\u00106\u001a\u0002H\u00022\u0006\u00107\u001a\u0002H\u00022\f\u00108\u001a\b\u0012\u0004\u0012\u0002H\u0002002\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u001b0\u001f2\u0006\u0010\u0004\u001a\u00020\u0005H\u0001¢\u0006\u0002\u00109\u001ai\u0010:\u001a\u00020\f\"\u0004\b\u0000\u0010\u001c\"\u0004\b\u0001\u0010\u0002\"\b\b\u0002\u0010\u001b*\u00020\u001d*\b\u0012\u0004\u0012\u0002H\u001c0\u00012\u001c\u0010;\u001a\u0018\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u001b0<R\b\u0012\u0004\u0012\u0002H\u001c0\u00012\u0006\u00106\u001a\u0002H\u00022\u0006\u00107\u001a\u0002H\u00022\f\u00108\u001a\b\u0012\u0004\u0012\u0002H\u000200H\u0003¢\u0006\u0002\u0010=\u001a\u0082\u0001\u0010>\u001a\b\u0012\u0004\u0012\u00020\u00140-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u0014000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020\u00140\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010@\u001a\b\u0012\u0004\u0012\u00020A0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020A000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020A0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010B\u001a\b\u0012\u0004\u0012\u00020C0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020C000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020C0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010D\u001a\b\u0012\u0004\u0012\u00020E0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020E000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020E0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010F\u001a\b\u0012\u0004\u0012\u00020G0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020G000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020G0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010H\u001a\b\u0012\u0004\u0012\u00020\b0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020\b000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020\b0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010I\u001a\b\u0012\u0004\u0012\u00020J0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020J000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020J0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\u001a\u0082\u0001\u0010K\u001a\b\u0012\u0004\u0012\u00020L0-\"\u0004\b\u0000\u0010\u001c*\b\u0012\u0004\u0012\u0002H\u001c0\u00012*\b\n\u0010.\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u001c0/\u0012\n\u0012\b\u0012\u0004\u0012\u00020L000\n¢\u0006\u0002\b&¢\u0006\u0002\b12\b\b\u0002\u0010\u0004\u001a\u00020\u00052&\u00102\u001a\"\u0012\u0013\u0012\u0011H\u001c¢\u0006\f\b#\u0012\b\b$\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020L0\n¢\u0006\u0002\b&H\u0087\b¢\u0006\u0002\u0010?\"\u000e\u0010\u0007\u001a\u00020\bX\u0080T¢\u0006\u0002\n\u0000\"\u001e\u0010\t\u001a\u0012\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u000b\u0012\u0004\u0012\u00020\f0\nX\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0013\u001a\u00020\u0014X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0015\u001a\u00020\u0014X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0016\u001a\u00020\u0014X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0017\u001a\u00020\u0014X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0018\u001a\u00020\u0014X\u0082T¢\u0006\u0002\n\u0000¨\u0006M"}, d2 = {"updateTransition", "Landroidx/compose/animation/core/Transition;", ExifInterface.GPS_DIRECTION_TRUE, "targetState", Constants.ScionAnalytics.PARAM_LABEL, "", "(Ljava/lang/Object;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/Transition;", "AnimationDebugDurationScale", "", "SeekableTransitionStateTotalDurationChanged", "Lkotlin/Function1;", "Landroidx/compose/animation/core/SeekableTransitionState;", "", "rememberTransition", "transitionState", "Landroidx/compose/animation/core/TransitionState;", "(Landroidx/compose/animation/core/TransitionState;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/Transition;", "Landroidx/compose/animation/core/MutableTransitionState;", "(Landroidx/compose/animation/core/MutableTransitionState;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/Transition;", "NoReset", "", "ResetNoSnap", "ResetAnimationSnap", "ResetAnimationSnapCurrent", "ResetAnimationSnapTarget", "createDeferredAnimation", "Landroidx/compose/animation/core/Transition$DeferredAnimation;", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, ExifInterface.LATITUDE_SOUTH, "Landroidx/compose/animation/core/AnimationVector;", "typeConverter", "Landroidx/compose/animation/core/TwoWayConverter;", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/core/TwoWayConverter;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/Transition$DeferredAnimation;", "createChildTransition", "transformToChildState", "Lkotlin/ParameterName;", "name", "parentState", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/animation/core/Transition;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/Transition;", "createChildTransitionInternal", "initialState", "childLabel", "(Landroidx/compose/animation/core/Transition;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/Transition;", "animateValue", "Landroidx/compose/runtime/State;", "transitionSpec", "Landroidx/compose/animation/core/Transition$Segment;", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "Lkotlin/ExtensionFunctionType;", "targetValueByState", RemoteConfigConstants.ResponseFieldKey.STATE, "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/core/TwoWayConverter;Lkotlin/jvm/functions/Function3;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;", "createTransitionAnimation", "initialValue", "targetValue", "animationSpec", "(Landroidx/compose/animation/core/Transition;Ljava/lang/Object;Ljava/lang/Object;Landroidx/compose/animation/core/FiniteAnimationSpec;Landroidx/compose/animation/core/TwoWayConverter;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;", "UpdateInitialAndTargetValues", "transitionAnimation", "Landroidx/compose/animation/core/Transition$TransitionAnimationState;", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/core/Transition$TransitionAnimationState;Ljava/lang/Object;Ljava/lang/Object;Landroidx/compose/animation/core/FiniteAnimationSpec;Landroidx/compose/runtime/Composer;I)V", "animateFloat", "(Landroidx/compose/animation/core/Transition;Lkotlin/jvm/functions/Function3;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;", "animateDp", "Landroidx/compose/ui/unit/Dp;", "animateOffset", "Landroidx/compose/ui/geometry/Offset;", "animateSize", "Landroidx/compose/ui/geometry/Size;", "animateIntOffset", "Landroidx/compose/ui/unit/IntOffset;", "animateInt", "animateIntSize", "Landroidx/compose/ui/unit/IntSize;", "animateRect", "Landroidx/compose/ui/geometry/Rect;", "animation-core"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TransitionKt {
     public static final int AnimationDebugDurationScale = 1;
     private static final float NoReset = -1.0f;
@@ -47,14 +45,14 @@ public final class TransitionKt {
     private static final float ResetAnimationSnapCurrent = -4.0f;
     private static final float ResetAnimationSnapTarget = -5.0f;
     private static final float ResetNoSnap = -2.0f;
-    private static final Function1<SeekableTransitionState<?>, Unit> SeekableTransitionStateTotalDurationChanged = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda5
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<SeekableTransitionState<?>, Unit> SeekableTransitionStateTotalDurationChanged = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return TransitionKt.SeekableTransitionStateTotalDurationChanged$lambda$0((SeekableTransitionState) obj);
         }
     };
 
-    public static final Unit UpdateInitialAndTargetValues$lambda$0(Transition transition, Transition.TransitionAnimationState transitionAnimationState, Object obj, Object obj2, FiniteAnimationSpec finiteAnimationSpec, int i, Composer composer, int i2) {
+    static final Unit UpdateInitialAndTargetValues$lambda$0(Transition transition, Transition.TransitionAnimationState transitionAnimationState, Object obj, Object obj2, FiniteAnimationSpec finiteAnimationSpec, int i, Composer composer, int i2) {
         UpdateInitialAndTargetValues(transition, transitionAnimationState, obj, obj2, finiteAnimationSpec, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -79,8 +77,8 @@ public final class TransitionKt {
         ComposerKt.sourceInformationMarkerStart(composer, 114116171, "CC(remember):Transition.kt#9igjgp");
         Object rememberedValue2 = composer.rememberedValue();
         if (rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult updateTransition$lambda$1$0;
                     updateTransition$lambda$1$0 = TransitionKt.updateTransition$lambda$1$0(Transition.this, (DisposableEffectScope) obj);
@@ -98,7 +96,7 @@ public final class TransitionKt {
         return transition;
     }
 
-    public static final Unit SeekableTransitionStateTotalDurationChanged$lambda$0(SeekableTransitionState seekableTransitionState) {
+    static final Unit SeekableTransitionStateTotalDurationChanged$lambda$0(SeekableTransitionState seekableTransitionState) {
         seekableTransitionState.onTotalDurationChanged$animation_core();
         return Unit.INSTANCE;
     }
@@ -155,8 +153,8 @@ public final class TransitionKt {
             boolean changedInstance = composer.changedInstance(coroutineScope) | ((i3 > 4 && composer.changed(transitionState)) || (i & 6) == 4);
             Object rememberedValue3 = composer.rememberedValue();
             if (changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue3 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         DisposableEffectResult rememberTransition$lambda$1$0;
                         rememberTransition$lambda$1$0 = TransitionKt.rememberTransition$lambda$1$0(TransitionState.this, coroutineScope, (DisposableEffectScope) obj);
@@ -187,8 +185,8 @@ public final class TransitionKt {
         boolean changed = composer.changed(transition2);
         Object rememberedValue5 = composer.rememberedValue();
         if (changed || rememberedValue5 == Composer.Companion.getEmpty()) {
-            rememberedValue5 = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue5 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult rememberTransition$lambda$3$0;
                     rememberTransition$lambda$3$0 = TransitionKt.rememberTransition$lambda$3$0(Transition.this, (DisposableEffectScope) obj);
@@ -208,16 +206,16 @@ public final class TransitionKt {
 
     public static final DisposableEffectResult rememberTransition$lambda$1$0(final TransitionState transitionState, final CoroutineScope coroutineScope, DisposableEffectScope disposableEffectScope) {
         final Object currentThread = ActualJvm_jvmAndAndroidKt.getCurrentThread();
-        ((SeekableTransitionState) transitionState).setSnapshotStateObserver$animation_core(new SnapshotStateObserver(new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        ((SeekableTransitionState) transitionState).setSnapshotStateObserver$animation_core(new SnapshotStateObserver(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit rememberTransition$lambda$1$0$0;
                 rememberTransition$lambda$1$0$0 = TransitionKt.rememberTransition$lambda$1$0$0(currentThread, coroutineScope, (Function0) obj);
                 return rememberTransition$lambda$1$0$0;
             }
         }));
-        return new DisposableEffectResult() { // from class: androidx.compose.animation.core.TransitionKt$rememberTransition$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 ((SeekableTransitionState) TransitionState.this).setSnapshotStateObserver$animation_core(null);
             }
@@ -276,8 +274,8 @@ public final class TransitionKt {
         boolean changedInstance = composer.changedInstance(deferredAnimation) | z;
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult createDeferredAnimation$lambda$1$0;
                     createDeferredAnimation$lambda$1$0 = TransitionKt.createDeferredAnimation$lambda$1$0(Transition.this, deferredAnimation, (DisposableEffectScope) obj);
@@ -348,8 +346,8 @@ public final class TransitionKt {
         boolean changed = composer.changed(transition2) | z;
         Object rememberedValue2 = composer.rememberedValue();
         if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult createChildTransitionInternal$lambda$1$0;
                     createChildTransitionInternal$lambda$1$0 = TransitionKt.createChildTransitionInternal$lambda$1$0(Transition.this, transition2, (DisposableEffectScope) obj);
@@ -375,8 +373,8 @@ public final class TransitionKt {
 
     public static final DisposableEffectResult createChildTransitionInternal$lambda$1$0(final Transition transition, final Transition transition2, DisposableEffectScope disposableEffectScope) {
         transition.addTransition$animation_core(transition2);
-        return new DisposableEffectResult() { // from class: androidx.compose.animation.core.TransitionKt$createChildTransitionInternal$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Transition.this.removeTransition$animation_core(transition2);
             }
@@ -386,9 +384,9 @@ public final class TransitionKt {
     public static final <S, T, V extends AnimationVector> State<T> animateValue(Transition<S> transition, TwoWayConverter<T, V> twoWayConverter, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<T>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, ? extends T> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, 1143035377, "CC(animateValue)N(typeConverter,transitionSpec,label,targetValueByState)1868@79284L32,1875@79757L49,1875@79738L75,1876@79853L45,1876@79838L67,1878@79918L89:Transition.kt#pdpnli");
-        TransitionKt$animateValue$1 transitionKt$animateValue$1 = (i2 & 2) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<T>>() { // from class: androidx.compose.animation.core.TransitionKt$animateValue$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Object invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateValue$1 transitionKt$animateValue$1 = (i2 & 2) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<T>>() {
+            @Override
+            public Object invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -505,8 +503,8 @@ public final class TransitionKt {
         boolean changed = composer.changed(transitionAnimationState2) | ((i3 > 4 && composer.changed(transition)) || (i & 6) == 4);
         Object rememberedValue2 = composer.rememberedValue();
         if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult createTransitionAnimation$lambda$1$0;
                     createTransitionAnimation$lambda$1$0 = TransitionKt.createTransitionAnimation$lambda$1$0(Transition.this, transitionAnimationState2, (DisposableEffectScope) obj);
@@ -526,8 +524,8 @@ public final class TransitionKt {
 
     public static final DisposableEffectResult createTransitionAnimation$lambda$1$0(final Transition transition, final Transition.TransitionAnimationState transitionAnimationState, DisposableEffectScope disposableEffectScope) {
         transition.addAnimation$animation_core(transitionAnimationState);
-        return new DisposableEffectResult() { // from class: androidx.compose.animation.core.TransitionKt$createTransitionAnimation$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Transition.this.removeAnimation$animation_core(transitionAnimationState);
             }
@@ -572,8 +570,8 @@ public final class TransitionKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.animation.core.TransitionKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TransitionKt.UpdateInitialAndTargetValues$lambda$0(Transition.this, transitionAnimationState, t, t2, finiteAnimationSpec, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -584,9 +582,9 @@ public final class TransitionKt {
     public static final <S> State<Float> animateFloat(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Float>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Float> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, 844118987, "CC(animateFloat)N(transitionSpec,label,targetValueByState)1971@84243L78:Transition.kt#pdpnli");
-        TransitionKt$animateFloat$1 transitionKt$animateFloat$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Float>>() { // from class: androidx.compose.animation.core.TransitionKt$animateFloat$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Float> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateFloat$1 transitionKt$animateFloat$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Float>>() {
+            @Override
+            public SpringSpec<Float> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -666,9 +664,9 @@ public final class TransitionKt {
     public static final <S> State<Dp> animateDp(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Dp>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Dp> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, -89793049, "CC(animateDp)N(transitionSpec,label,targetValueByState)2001@85961L75:Transition.kt#pdpnli");
-        TransitionKt$animateDp$1 transitionKt$animateDp$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Dp>>() { // from class: androidx.compose.animation.core.TransitionKt$animateDp$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Dp> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateDp$1 transitionKt$animateDp$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Dp>>() {
+            @Override
+            public SpringSpec<Dp> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -748,9 +746,9 @@ public final class TransitionKt {
     public static final <S> State<Offset> animateOffset(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Offset>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Offset> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, -787164050, "CC(animateOffset)N(transitionSpec,label,targetValueByState)2031@87705L79:Transition.kt#pdpnli");
-        TransitionKt$animateOffset$1 transitionKt$animateOffset$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Offset>>() { // from class: androidx.compose.animation.core.TransitionKt$animateOffset$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Offset> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateOffset$1 transitionKt$animateOffset$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Offset>>() {
+            @Override
+            public SpringSpec<Offset> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -830,9 +828,9 @@ public final class TransitionKt {
     public static final <S> State<Size> animateSize(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Size>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Size> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, 967983196, "CC(animateSize)N(transitionSpec,label,targetValueByState)2061@89438L77:Transition.kt#pdpnli");
-        TransitionKt$animateSize$1 transitionKt$animateSize$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Size>>() { // from class: androidx.compose.animation.core.TransitionKt$animateSize$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Size> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateSize$1 transitionKt$animateSize$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Size>>() {
+            @Override
+            public SpringSpec<Size> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -912,9 +910,9 @@ public final class TransitionKt {
     public static final <S> State<IntOffset> animateIntOffset(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<IntOffset>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, IntOffset> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, -1335046959, "CC(animateIntOffset)N(transitionSpec,label,targetValueByState)2095@91226L82:Transition.kt#pdpnli");
-        TransitionKt$animateIntOffset$1 transitionKt$animateIntOffset$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<IntOffset>>() { // from class: androidx.compose.animation.core.TransitionKt$animateIntOffset$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<IntOffset> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateIntOffset$1 transitionKt$animateIntOffset$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<IntOffset>>() {
+            @Override
+            public SpringSpec<IntOffset> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -994,9 +992,9 @@ public final class TransitionKt {
     public static final <S> State<Integer> animateInt(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Integer>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Integer> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, -230569122, "CC(animateInt)N(transitionSpec,label,targetValueByState)2125@92933L76:Transition.kt#pdpnli");
-        TransitionKt$animateInt$1 transitionKt$animateInt$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Integer>>() { // from class: androidx.compose.animation.core.TransitionKt$animateInt$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Integer> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateInt$1 transitionKt$animateInt$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Integer>>() {
+            @Override
+            public SpringSpec<Integer> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -1076,9 +1074,9 @@ public final class TransitionKt {
     public static final <S> State<IntSize> animateIntSize(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<IntSize>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, IntSize> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, -2107443841, "CC(animateIntSize)N(transitionSpec,label,targetValueByState)2156@94686L80:Transition.kt#pdpnli");
-        TransitionKt$animateIntSize$1 transitionKt$animateIntSize$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<IntSize>>() { // from class: androidx.compose.animation.core.TransitionKt$animateIntSize$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<IntSize> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateIntSize$1 transitionKt$animateIntSize$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<IntSize>>() {
+            @Override
+            public SpringSpec<IntSize> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -1158,9 +1156,9 @@ public final class TransitionKt {
     public static final <S> State<Rect> animateRect(Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Rect>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Rect> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, 1420827071, "CC(animateRect)N(transitionSpec,label,targetValueByState)2186@96420L77:Transition.kt#pdpnli");
-        TransitionKt$animateRect$1 transitionKt$animateRect$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Rect>>() { // from class: androidx.compose.animation.core.TransitionKt$animateRect$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Rect> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateRect$1 transitionKt$animateRect$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Rect>>() {
+            @Override
+            public SpringSpec<Rect> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -1238,8 +1236,8 @@ public final class TransitionKt {
     }
 
     public static final DisposableEffectResult updateTransition$lambda$1$0(final Transition transition, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.compose.animation.core.TransitionKt$updateTransition$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Transition.this.onDisposed$animation_core();
             }
@@ -1247,8 +1245,8 @@ public final class TransitionKt {
     }
 
     public static final DisposableEffectResult rememberTransition$lambda$3$0(final Transition transition, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.compose.animation.core.TransitionKt$rememberTransition$lambda$3$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Transition.this.onDisposed$animation_core();
             }
@@ -1256,8 +1254,8 @@ public final class TransitionKt {
     }
 
     public static final DisposableEffectResult createDeferredAnimation$lambda$1$0(final Transition transition, final Transition.DeferredAnimation deferredAnimation, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.compose.animation.core.TransitionKt$createDeferredAnimation$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Transition.this.removeAnimation$animation_core(deferredAnimation);
             }

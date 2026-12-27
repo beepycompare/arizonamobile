@@ -14,7 +14,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeUsing<T, D> extends Maybe<T> {
     final boolean eager;
     final Consumer<? super D> resourceDisposer;
@@ -28,7 +27,7 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
         this.eager = z;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         try {
             D call = this.resourceSupplier.call();
@@ -62,7 +61,6 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UsingObserver<T, D> extends AtomicReference<Object> implements MaybeObserver<T>, Disposable {
         private static final long serialVersionUID = -674404550052917487L;
         final Consumer<? super D> disposer;
@@ -77,7 +75,7 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
             this.eager = z;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
@@ -96,12 +94,12 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -109,7 +107,7 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {
@@ -132,7 +130,7 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
             disposeResourceAfter();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {
@@ -154,7 +152,7 @@ public final class MaybeUsing<T, D> extends Maybe<T> {
             disposeResourceAfter();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {

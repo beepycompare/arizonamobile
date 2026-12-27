@@ -8,7 +8,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 class StandardValueGraph<N, V> extends AbstractValueGraph<N, V> {
     private final boolean allowsSelfLoops;
     long edgeCount;
@@ -16,25 +15,21 @@ class StandardValueGraph<N, V> extends AbstractValueGraph<N, V> {
     final MapIteratorCache<N, GraphConnections<N, V>> nodeConnections;
     private final ElementOrder<N> nodeOrder;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Iterable predecessors(Object node) {
+    @Override
+    public Iterable predecessors(Object node) {
         return predecessors((StandardValueGraph<N, V>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Iterable successors(Object node) {
+    @Override
+    public Iterable successors(Object node) {
         return successors((StandardValueGraph<N, V>) node);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StandardValueGraph(AbstractGraphBuilder<? super N> builder) {
+    StandardValueGraph(AbstractGraphBuilder<? super N> builder) {
         this(builder, builder.nodeOrder.createMap(builder.expectedNodeCount.or((Optional<Integer>) 10).intValue()), 0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StandardValueGraph(AbstractGraphBuilder<? super N> builder, Map<N, GraphConnections<N, V>> nodeConnections, long edgeCount) {
+    StandardValueGraph(AbstractGraphBuilder<? super N> builder, Map<N, GraphConnections<N, V>> nodeConnections, long edgeCount) {
         MapIteratorCache<N, GraphConnections<N, V>> mapIteratorCache;
         this.isDirected = builder.directed;
         this.allowsSelfLoops = builder.allowsSelfLoops;
@@ -48,71 +43,69 @@ class StandardValueGraph<N, V> extends AbstractValueGraph<N, V> {
         this.edgeCount = Graphs.checkNonNegative(edgeCount);
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     public Set<N> nodes() {
         return this.nodeConnections.unmodifiableKeySet();
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     public boolean isDirected() {
         return this.isDirected;
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     public boolean allowsSelfLoops() {
         return this.allowsSelfLoops;
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     public ElementOrder<N> nodeOrder() {
         return this.nodeOrder;
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     public Set<N> adjacentNodes(N node) {
         return (Set<N>) nodeInvalidatableSet(checkedConnections(node).adjacentNodes(), node);
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+    @Override
     public Set<N> predecessors(N node) {
         return (Set<N>) nodeInvalidatableSet(checkedConnections(node).predecessors(), node);
     }
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+    @Override
     public Set<N> successors(N node) {
         return (Set<N>) nodeInvalidatableSet(checkedConnections(node).successors(), node);
     }
 
-    @Override // com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+    @Override
     public Set<EndpointPair<N>> incidentEdges(N node) {
         final GraphConnections<N, V> checkedConnections = checkedConnections(node);
-        return (Set<EndpointPair<N>>) nodeInvalidatableSet(new IncidentEdgeSet<N>(this, this, node) { // from class: com.google.common.graph.StandardValueGraph.1
-            final /* synthetic */ StandardValueGraph this$0;
+        return (Set<EndpointPair<N>>) nodeInvalidatableSet(new IncidentEdgeSet<N>(this, this, node) {
+            final StandardValueGraph this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<EndpointPair<N>> iterator() {
                 return checkedConnections.incidentEdgeIterator(this.node);
             }
         }, node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+    @Override
     public boolean hasEdgeConnecting(N nodeU, N nodeV) {
         return hasEdgeConnectingInternal(Preconditions.checkNotNull(nodeU), Preconditions.checkNotNull(nodeV));
     }
 
-    @Override // com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+    @Override
     public boolean hasEdgeConnecting(EndpointPair<N> endpoints) {
         Preconditions.checkNotNull(endpoints);
         return isOrderingCompatible(endpoints) && hasEdgeConnectingInternal(endpoints.nodeU(), endpoints.nodeV());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @CheckForNull
     public V edgeValueOrDefault(N nodeU, N nodeV, @CheckForNull V defaultValue) {
         return (V) edgeValueOrDefaultInternal(Preconditions.checkNotNull(nodeU), Preconditions.checkNotNull(nodeV), defaultValue);
@@ -124,7 +117,7 @@ class StandardValueGraph<N, V> extends AbstractValueGraph<N, V> {
         return edgeValueOrDefaultInternal(endpoints.nodeU(), endpoints.nodeV(), defaultValue);
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph
+    @Override
     protected long edgeCount() {
         return this.edgeCount;
     }
@@ -138,8 +131,7 @@ class StandardValueGraph<N, V> extends AbstractValueGraph<N, V> {
         throw new IllegalArgumentException("Node " + node + " is not an element of this graph.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean containsNode(@CheckForNull N node) {
+    final boolean containsNode(@CheckForNull N node) {
         return this.nodeConnections.containsKey(node);
     }
 

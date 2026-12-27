@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.viewbinding.ViewBinding;
 import com.google.android.material.button.MaterialButton;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class BindViewBinding implements ViewBinding {
     private final MaterialButton rootView;
 
@@ -14,7 +13,7 @@ public final class BindViewBinding implements ViewBinding {
         this.rootView = rootView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public MaterialButton getRoot() {
         return this.rootView;
     }

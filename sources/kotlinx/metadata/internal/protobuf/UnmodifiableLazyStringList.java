@@ -7,11 +7,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
-/* loaded from: classes5.dex */
 public class UnmodifiableLazyStringList extends AbstractList<String> implements LazyStringList, RandomAccess {
     private final LazyStringList list;
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public LazyStringList getUnmodifiableView() {
         return this;
     }
@@ -20,156 +19,156 @@ public class UnmodifiableLazyStringList extends AbstractList<String> implements 
         this.list = lazyStringList;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public String get(int i) {
         return (String) this.list.get(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.list.size();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public ByteString getByteString(int i) {
         return this.list.getByteString(i);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void add(ByteString byteString) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void set(int i, ByteString byteString) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public boolean addAllByteString(Collection<? extends ByteString> collection) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public byte[] getByteArray(int i) {
         return this.list.getByteArray(i);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void add(byte[] bArr) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void set(int i, byte[] bArr) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public boolean addAllByteArray(Collection<byte[]> collection) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ListIterator<String> listIterator(int i) {
-        return new ListIterator<String>(i) { // from class: kotlinx.metadata.internal.protobuf.UnmodifiableLazyStringList.1
+        return new ListIterator<String>(i) {
             ListIterator<String> iter;
-            final /* synthetic */ int val$index;
+            final int val$index;
 
             {
                 this.val$index = i;
                 this.iter = UnmodifiableLazyStringList.this.list.listIterator(i);
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.iter.hasNext();
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public String next() {
                 return this.iter.next();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public boolean hasPrevious() {
                 return this.iter.hasPrevious();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public String previous() {
                 return this.iter.previous();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int nextIndex() {
                 return this.iter.nextIndex();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int previousIndex() {
                 return this.iter.previousIndex();
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public void remove() {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void set(String str) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void add(String str) {
                 throw new UnsupportedOperationException();
             }
         };
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    @Override
     public Iterator<String> iterator() {
-        return new Iterator<String>() { // from class: kotlinx.metadata.internal.protobuf.UnmodifiableLazyStringList.2
+        return new Iterator<String>() {
             Iterator<String> iter;
 
             {
                 this.iter = UnmodifiableLazyStringList.this.list.iterator();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.iter.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public String next() {
                 return this.iter.next();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 throw new UnsupportedOperationException();
             }
         };
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public List<?> getUnderlyingElements() {
         return this.list.getUnderlyingElements();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void mergeFrom(LazyStringList lazyStringList) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public List<byte[]> asByteArrayList() {
         return Collections.unmodifiableList(this.list.asByteArrayList());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ProtocolStringList
+    @Override
     public List<ByteString> asByteStringList() {
         return Collections.unmodifiableList(this.list.asByteStringList());
     }

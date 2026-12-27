@@ -14,7 +14,6 @@ import androidx.appcompat.graphics.drawable.DrawableWrapperCompat;
 import androidx.core.content.ContextCompat;
 import com.google.android.material.R;
 @Deprecated
-/* loaded from: classes.dex */
 public class ShadowDrawableWrapper extends DrawableWrapperCompat {
     static final double COS_45 = Math.cos(Math.toRadians(45.0d));
     static final float SHADOW_BOTTOM_SCALE = 1.0f;
@@ -38,7 +37,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
     float shadowSize;
     private final int shadowStartColor;
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -72,14 +71,14 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         invalidateSelf();
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         super.setAlpha(i);
         this.cornerShadowPaint.setAlpha(i);
         this.edgeShadowPaint.setAlpha(i);
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         this.dirty = true;
     }
@@ -101,7 +100,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         }
         this.rawShadowSize = even;
         this.rawMaxShadowSize = even2;
-        this.shadowSize = Math.round(even * SHADOW_MULTIPLIER);
+        this.shadowSize = Math.round(even * 1.5f);
         this.maxShadowSize = even2;
         this.dirty = true;
         invalidateSelf();
@@ -115,7 +114,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         return this.rawShadowSize;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         int ceil = (int) Math.ceil(calculateVerticalPadding(this.rawMaxShadowSize, this.cornerRadius, this.addPaddingForCorners));
         int ceil2 = (int) Math.ceil(calculateHorizontalPadding(this.rawMaxShadowSize, this.cornerRadius, this.addPaddingForCorners));
@@ -124,7 +123,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
     }
 
     public static float calculateVerticalPadding(float f, float f2, boolean z) {
-        return z ? (float) ((f * SHADOW_MULTIPLIER) + ((1.0d - COS_45) * f2)) : f * SHADOW_MULTIPLIER;
+        return z ? (float) ((f * 1.5f) + ((1.0d - COS_45) * f2)) : f * 1.5f;
     }
 
     public static float calculateHorizontalPadding(float f, float f2, boolean z) {
@@ -141,7 +140,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         invalidateSelf();
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (this.dirty) {
             buildComponents(getBounds());
@@ -171,7 +170,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         boolean z2 = this.contentBounds.height() - f4 > 0.0f;
         float f5 = this.rawShadowSize;
         float f6 = f2 / ((f5 - (0.5f * f5)) + f2);
-        float f7 = f2 / ((f5 - (SHADOW_TOP_SCALE * f5)) + f2);
+        float f7 = f2 / ((f5 - (0.25f * f5)) + f2);
         float f8 = f2 / ((f5 - (f5 * 1.0f)) + f2);
         int save2 = canvas2.save();
         canvas2.translate(this.contentBounds.left + f2, this.contentBounds.top + f2);
@@ -249,7 +248,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
     }
 
     private void buildComponents(Rect rect) {
-        float f = this.rawMaxShadowSize * SHADOW_MULTIPLIER;
+        float f = this.rawMaxShadowSize * 1.5f;
         this.contentBounds.set(rect.left + this.rawMaxShadowSize, rect.top + f, rect.right - this.rawMaxShadowSize, rect.bottom - f);
         getDrawable().setBounds((int) this.contentBounds.left, (int) this.contentBounds.top, (int) this.contentBounds.right, (int) this.contentBounds.bottom);
         buildShadowCorners();
@@ -274,6 +273,6 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
 
     public float getMinHeight() {
         float f = this.rawMaxShadowSize;
-        return (Math.max(f, this.cornerRadius + ((f * SHADOW_MULTIPLIER) / 2.0f)) * 2.0f) + (this.rawMaxShadowSize * SHADOW_MULTIPLIER * 2.0f);
+        return (Math.max(f, this.cornerRadius + ((f * 1.5f) / 2.0f)) * 2.0f) + (this.rawMaxShadowSize * 1.5f * 2.0f);
     }
 }

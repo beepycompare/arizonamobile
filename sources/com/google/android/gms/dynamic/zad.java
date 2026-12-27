@@ -5,17 +5,14 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zad implements zah {
-    final /* synthetic */ FrameLayout zaa;
-    final /* synthetic */ LayoutInflater zab;
-    final /* synthetic */ ViewGroup zac;
-    final /* synthetic */ Bundle zad;
-    final /* synthetic */ DeferredLifecycleHelper zae;
+    final FrameLayout zaa;
+    final LayoutInflater zab;
+    final ViewGroup zac;
+    final Bundle zad;
+    final DeferredLifecycleHelper zae;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zad(DeferredLifecycleHelper deferredLifecycleHelper, FrameLayout frameLayout, LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+    zad(DeferredLifecycleHelper deferredLifecycleHelper, FrameLayout frameLayout, LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.zaa = frameLayout;
         this.zab = layoutInflater;
         this.zac = viewGroup;
@@ -24,12 +21,12 @@ final class zad implements zah {
         this.zae = deferredLifecycleHelper;
     }
 
-    @Override // com.google.android.gms.dynamic.zah
+    @Override
     public final int zaa() {
         return 2;
     }
 
-    @Override // com.google.android.gms.dynamic.zah
+    @Override
     public final void zab(LifecycleDelegate lifecycleDelegate) {
         FrameLayout frameLayout = this.zaa;
         frameLayout.removeAllViews();

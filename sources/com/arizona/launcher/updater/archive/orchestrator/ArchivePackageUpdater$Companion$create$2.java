@@ -8,14 +8,11 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchivePackageUpdater.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
-final /* synthetic */ class ArchivePackageUpdater$Companion$create$2 implements ArchiveVerifier, FunctionAdapter {
-    final /* synthetic */ WholeFileCrc32Verifier $tmp0;
+final class ArchivePackageUpdater$Companion$create$2 implements ArchiveVerifier, FunctionAdapter {
+    final WholeFileCrc32Verifier $tmp0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArchivePackageUpdater$Companion$create$2(WholeFileCrc32Verifier wholeFileCrc32Verifier) {
+    ArchivePackageUpdater$Companion$create$2(WholeFileCrc32Verifier wholeFileCrc32Verifier) {
         this.$tmp0 = wholeFileCrc32Verifier;
     }
 
@@ -26,7 +23,7 @@ final /* synthetic */ class ArchivePackageUpdater$Companion$create$2 implements 
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return new FunctionReferenceImpl(3, this.$tmp0, WholeFileCrc32Verifier.class, "verify", "verify(Ljava/io/File;JJ)Lcom/arizona/launcher/updater/archive/install/WholeFileVerificationResult;", 0);
     }
@@ -35,7 +32,7 @@ final /* synthetic */ class ArchivePackageUpdater$Companion$create$2 implements 
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveVerifier
+    @Override
     public final WholeFileVerificationResult verify(File p0, long j, long j2) {
         Intrinsics.checkNotNullParameter(p0, "p0");
         return this.$tmp0.verify(p0, j, j2);

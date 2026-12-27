@@ -8,7 +8,6 @@ import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudElementDamageInformerBinding implements ViewBinding {
     public final LinearLayout leftGroup;
     public final HudElementDamageFeedItemLeftBinding leftItem0;
@@ -52,7 +51,7 @@ public final class HudElementDamageInformerBinding implements ViewBinding {
         this.root = root;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesPrizesPageBinding implements ViewBinding {
     public final ImageView btnShowPrizes;
     private final LinearLayout rootView;
@@ -21,7 +20,7 @@ public final class ArizonaCasesPrizesPageBinding implements ViewBinding {
         this.rvPrizes = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

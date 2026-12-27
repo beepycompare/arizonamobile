@@ -7,8 +7,6 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.internal.ApiKey;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.ArrayList;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class AvailabilityException extends Exception {
     private final ArrayMap zaa;
 
@@ -29,7 +27,7 @@ public class AvailabilityException extends Exception {
         return (ConnectionResult) Preconditions.checkNotNull((ConnectionResult) arrayMap.get(apiKey));
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String getMessage() {
         ArrayList arrayList = new ArrayList();
         ArrayMap arrayMap = this.zaa;

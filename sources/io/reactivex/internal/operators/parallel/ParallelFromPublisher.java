@@ -14,7 +14,6 @@ import java.util.concurrent.atomic.AtomicLongArray;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
     final int parallelism;
     final int prefetch;
@@ -26,19 +25,18 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
         this.prefetch = i2;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.parallelism;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super T>[] subscriberArr) {
         if (validate(subscriberArr)) {
             this.source.subscribe(new ParallelDispatcher(subscriberArr, this.prefetch));
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelDispatcher<T> extends AtomicInteger implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -4470634016609963609L;
         volatile boolean cancelled;
@@ -68,7 +66,7 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
             this.emissions = new long[length];
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -108,9 +106,7 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class RailSubscription implements Subscription {
+        final class RailSubscription implements Subscription {
             final int j;
             final int m;
 
@@ -119,7 +115,7 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
                 this.m = i2;
             }
 
-            @Override // org.reactivestreams.Subscription
+            @Override
             public void request(long j) {
                 long j2;
                 if (SubscriptionHelper.validate(j)) {
@@ -136,7 +132,7 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
                 }
             }
 
-            @Override // org.reactivestreams.Subscription
+            @Override
             public void cancel() {
                 if (ParallelDispatcher.this.requests.compareAndSet(this.j + this.m, 0L, 1L)) {
                     ParallelDispatcher parallelDispatcher = ParallelDispatcher.this;
@@ -146,7 +142,7 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0 && !this.queue.offer(t)) {
                 this.upstream.cancel();
@@ -156,14 +152,14 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();

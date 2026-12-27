@@ -5,17 +5,14 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.concurrent.Executor;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class Subscriber {
+class Subscriber {
     private EventBus bus;
     private final Executor executor;
     private final Method method;
     final Object target;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Subscriber create(EventBus bus, Object listener, Method method) {
+    static Subscriber create(EventBus bus, Object listener, Method method) {
         if (isDeclaredThreadSafe(method)) {
             return new Subscriber(bus, listener, method);
         }
@@ -30,19 +27,16 @@ public class Subscriber {
         this.executor = bus.executor();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void dispatchEvent(final Object event) {
-        this.executor.execute(new Runnable() { // from class: com.google.common.eventbus.Subscriber$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+    final void dispatchEvent(final Object event) {
+        this.executor.execute(new Runnable() {
+            @Override
             public final void run() {
-                Subscriber.this.m9710lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(event);
+                Subscriber.this.m9711lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(event);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$dispatchEvent$0$com-google-common-eventbus-Subscriber  reason: not valid java name */
-    public /* synthetic */ void m9710lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(Object obj) {
+    void m9711lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(Object obj) {
         try {
             invokeSubscriberMethod(obj);
         } catch (InvocationTargetException e) {
@@ -87,13 +81,12 @@ public class Subscriber {
         return method.getAnnotation(AllowConcurrentEvents.class) != null;
     }
 
-    /* loaded from: classes4.dex */
     static final class SynchronizedSubscriber extends Subscriber {
         private SynchronizedSubscriber(EventBus bus, Object target, Method method) {
             super(bus, target, method);
         }
 
-        @Override // com.google.common.eventbus.Subscriber
+        @Override
         void invokeSubscriberMethod(Object event) throws InvocationTargetException {
             synchronized (this) {
                 super.invokeSubscriberMethod(event);

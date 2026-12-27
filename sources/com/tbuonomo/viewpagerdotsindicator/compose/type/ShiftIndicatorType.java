@@ -40,9 +40,7 @@ import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: ShiftIndicatorType.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\b\u0007\u0018\u00002\u00020\u0001B\u0019\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006JN\u0010\u0007\u001a\u00020\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\u0014\u0010\u0011\u001a\u0010\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\b\u0018\u00010\u0012H\u0017ø\u0001\u0000¢\u0006\u0004\b\u0013\u0010\u0014J%\u0010\u0015\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\u000e2\u0006\u0010\u0017\u001a\u00020\u0005H\u0002ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\u0018\u0010\u0019R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u001a²\u0006\n\u0010\u001b\u001a\u00020\u0010X\u008a\u0084\u0002²\u0006\n\u0010\u001c\u001a\u00020\fX\u008a\u0084\u0002"}, d2 = {"Lcom/tbuonomo/viewpagerdotsindicator/compose/type/ShiftIndicatorType;", "Lcom/tbuonomo/viewpagerdotsindicator/compose/type/IndicatorType;", "dotsGraphic", "Lcom/tbuonomo/viewpagerdotsindicator/compose/model/DotGraphic;", "shiftSizeFactor", "", "(Lcom/tbuonomo/viewpagerdotsindicator/compose/model/DotGraphic;F)V", "IndicatorTypeComposable", "", "globalOffsetProvider", "Lkotlin/Function0;", "modifier", "Landroidx/compose/ui/Modifier;", "dotCount", "", "dotSpacing", "Landroidx/compose/ui/unit/Dp;", "onDotClicked", "Lkotlin/Function1;", "IndicatorTypeComposable--jt2gSs", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;IFLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "computeDotWidth", "currentDotIndex", "globalOffset", "computeDotWidth-chRvn1I", "(IF)F", "viewpagerdotsindicator_release", "dotWidth", "dotModifier"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ShiftIndicatorType extends IndicatorType {
     public static final int $stable = 0;
     private final DotGraphic dotsGraphic;
@@ -52,7 +50,7 @@ public final class ShiftIndicatorType extends IndicatorType {
         this(null, 0.0f, 3, null);
     }
 
-    public /* synthetic */ ShiftIndicatorType(DotGraphic dotGraphic, float f, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ShiftIndicatorType(DotGraphic dotGraphic, float f, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new DotGraphic(0.0f, 0L, null, null, 0L, 31, null) : dotGraphic, (i & 2) != 0 ? 3.0f : f);
     }
 
@@ -62,9 +60,8 @@ public final class ShiftIndicatorType extends IndicatorType {
         this.shiftSizeFactor = f;
     }
 
-    @Override // com.tbuonomo.viewpagerdotsindicator.compose.type.IndicatorType
-    /* renamed from: IndicatorTypeComposable--jt2gSs */
-    public void mo9950IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
+    @Override
+    public void mo9951IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
         int i3;
         Composer composer2;
         Intrinsics.checkNotNullParameter(globalOffsetProvider, "globalOffsetProvider");
@@ -130,36 +127,30 @@ public final class ShiftIndicatorType extends IndicatorType {
             boolean z = ((i4 & 14) == 4) | ((i4 & 896) == 256) | ((i4 & 458752) == 131072) | ((i4 & 57344) == 16384);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = (Function1) new Function1<LazyListScope, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.ShiftIndicatorType$IndicatorTypeComposable$1$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                    /* JADX WARN: Multi-variable type inference failed */
+                rememberedValue = (Function1) new Function1<LazyListScope, Unit>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ Unit invoke(LazyListScope lazyListScope) {
+                    @Override
+                    public Unit invoke(LazyListScope lazyListScope) {
                         invoke2(lazyListScope);
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2(LazyListScope LazyRow) {
                         Intrinsics.checkNotNullParameter(LazyRow, "$this$LazyRow");
                         int i5 = i;
                         final Function0<Float> function0 = globalOffsetProvider;
                         final ShiftIndicatorType shiftIndicatorType = this;
                         final Function1<Integer, Unit> function12 = function1;
-                        LazyListScope.items$default(LazyRow, i5, null, null, ComposableLambdaKt.composableLambdaInstance(1421800519, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.ShiftIndicatorType$IndicatorTypeComposable$1$1$1.1
-                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                            /* JADX WARN: Multi-variable type inference failed */
+                        LazyListScope.items$default(LazyRow, i5, null, null, ComposableLambdaKt.composableLambdaInstance(1421800519, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() {
                             {
                                 super(4);
                             }
 
-                            @Override // kotlin.jvm.functions.Function4
-                            public /* bridge */ /* synthetic */ Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer3, Integer num2) {
+                            @Override
+                            public Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer3, Integer num2) {
                                 invoke(lazyItemScope, num.intValue(), composer3, num2.intValue());
                                 return Unit.INSTANCE;
                             }
@@ -181,23 +172,20 @@ public final class ShiftIndicatorType extends IndicatorType {
                                     final Function0<Float> function02 = function0;
                                     Object rememberedValue2 = composer3.rememberedValue();
                                     if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-                                        rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0<Dp>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.ShiftIndicatorType$IndicatorTypeComposable$1$1$1$1$dotWidth$2$1
-                                            /* JADX INFO: Access modifiers changed from: package-private */
-                                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                                        rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0<Dp>() {
                                             {
                                                 super(0);
                                             }
 
-                                            @Override // kotlin.jvm.functions.Function0
-                                            public /* bridge */ /* synthetic */ Dp invoke() {
-                                                return Dp.m8158boximpl(m9953invokeD9Ej5fM());
+                                            @Override
+                                            public Dp invoke() {
+                                                return Dp.m8158boximpl(m9954invokeD9Ej5fM());
                                             }
 
-                                            /* renamed from: invoke-D9Ej5fM  reason: not valid java name */
-                                            public final float m9953invokeD9Ej5fM() {
-                                                float m9952computeDotWidthchRvn1I;
-                                                m9952computeDotWidthchRvn1I = ShiftIndicatorType.this.m9952computeDotWidthchRvn1I(i6, function02.invoke().floatValue());
-                                                return m9952computeDotWidthchRvn1I;
+                                            public final float m9954invokeD9Ej5fM() {
+                                                float m9953computeDotWidthchRvn1I;
+                                                m9953computeDotWidthchRvn1I = ShiftIndicatorType.this.m9953computeDotWidthchRvn1I(i6, function02.invoke().floatValue());
+                                                return m9953computeDotWidthchRvn1I;
                                             }
                                         });
                                         composer3.updateRememberedValue(rememberedValue2);
@@ -210,21 +198,17 @@ public final class ShiftIndicatorType extends IndicatorType {
                                     final Function1<Integer, Unit> function13 = function12;
                                     Object rememberedValue3 = composer3.rememberedValue();
                                     if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                                        rememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(ClickableKt.m321clickableXHw0xAI$default(SizeKt.m1122width3ABfNKs(Modifier.Companion, invoke$lambda$1(state)), false, null, null, new Function0<Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.ShiftIndicatorType$IndicatorTypeComposable$1$1$1$1$dotModifier$2$1
-                                            /* JADX INFO: Access modifiers changed from: package-private */
-                                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                                            /* JADX WARN: Multi-variable type inference failed */
+                                        rememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(ClickableKt.m321clickableXHw0xAI$default(SizeKt.m1122width3ABfNKs(Modifier.Companion, invoke$lambda$1(state)), false, null, null, new Function0<Unit>() {
                                             {
                                                 super(0);
                                             }
 
-                                            @Override // kotlin.jvm.functions.Function0
-                                            public /* bridge */ /* synthetic */ Unit invoke() {
+                                            @Override
+                                            public Unit invoke() {
                                                 invoke2();
                                                 return Unit.INSTANCE;
                                             }
 
-                                            /* renamed from: invoke  reason: avoid collision after fix types in other method */
                                             public final void invoke2() {
                                                 Function1<Integer, Unit> function14 = function13;
                                                 if (function14 != null) {
@@ -275,30 +259,25 @@ public final class ShiftIndicatorType extends IndicatorType {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.ShiftIndicatorType$IndicatorTypeComposable$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                @Override
+                public Unit invoke(Composer composer3, Integer num) {
                     invoke(composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
 
                 public final void invoke(Composer composer3, int i5) {
-                    ShiftIndicatorType.this.mo9950IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
+                    ShiftIndicatorType.this.mo9951IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: computeDotWidth-chRvn1I  reason: not valid java name */
-    public final float m9952computeDotWidthchRvn1I(int i, float f) {
-        return Dp.m8160constructorimpl(this.dotsGraphic.m9949getSizeD9Ej5fM() + Dp.m8160constructorimpl(Dp.m8160constructorimpl(RangesKt.coerceAtLeast(this.shiftSizeFactor - 1.0f, 0.0f) * this.dotsGraphic.m9949getSizeD9Ej5fM()) * (1.0f - RangesKt.coerceAtMost(Math.abs(i - f), 1.0f))));
+    public final float m9953computeDotWidthchRvn1I(int i, float f) {
+        return Dp.m8160constructorimpl(this.dotsGraphic.m9950getSizeD9Ej5fM() + Dp.m8160constructorimpl(Dp.m8160constructorimpl(RangesKt.coerceAtLeast(this.shiftSizeFactor - 1.0f, 0.0f) * this.dotsGraphic.m9950getSizeD9Ej5fM()) * (1.0f - RangesKt.coerceAtMost(Math.abs(i - f), 1.0f))));
     }
 }

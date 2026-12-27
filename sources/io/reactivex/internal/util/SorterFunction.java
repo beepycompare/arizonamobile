@@ -4,12 +4,11 @@ import io.reactivex.functions.Function;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class SorterFunction<T> implements Function<List<T>, List<T>> {
     final Comparator<? super T> comparator;
 
-    @Override // io.reactivex.functions.Function
-    public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+    @Override
+    public Object apply(Object obj) throws Exception {
         return apply((List) ((List) obj));
     }
 

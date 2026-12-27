@@ -4,6 +4,10 @@
         <ImageView android:id="@+id/item1" android:layout_width="@dimen/_140sdp" android:layout_height="match_parent"/>
         <ImageView android:id="@+id/item2" android:layout_width="@dimen/_140sdp" android:layout_height="match_parent"/>
     </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:id="@+id/bp_choice_captions" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" app:layout_constraintTop_toBottomOf="@+id/container">
+        <TextView android:textSize="@dimen/_10sdp" android:textColor="#d9d9d9" android:gravity="center" android:id="@+id/bp_choice_caption1" android:layout_width="@dimen/_140sdp" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65_medium"/>
+        <TextView android:textSize="@dimen/_10sdp" android:textColor="#d9d9d9" android:gravity="center" android:id="@+id/bp_choice_caption2" android:layout_width="@dimen/_140sdp" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65_medium"/>
+    </LinearLayout>
     <TextView android:textSize="@dimen/_14sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_4sdp" android:text="ВЫБОР ПРОПУСКА" android:fontFamily="@font/heading_now_66_bold" app:layout_constraintBottom_toTopOf="@+id/container" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0"/>
     <ImageView android:layout_gravity="start|top" android:id="@+id/back_button" android:layout_width="@dimen/_40sdp" android:layout_height="@dimen/_26sdp" android:src="@drawable/back_button" android:scaleType="centerCrop" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="0"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

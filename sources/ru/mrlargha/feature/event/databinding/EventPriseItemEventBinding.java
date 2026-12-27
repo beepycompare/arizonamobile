@@ -9,7 +9,6 @@ import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventPriseItemEventBinding implements ViewBinding {
     public final FrameLayout bg;
     public final ImageView imagePrise;
@@ -23,7 +22,7 @@ public final class EventPriseItemEventBinding implements ViewBinding {
         this.rarity = view;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

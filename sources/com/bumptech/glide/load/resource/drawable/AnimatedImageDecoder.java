@@ -18,7 +18,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class AnimatedImageDecoder {
     private final ArrayPool arrayPool;
     private final List<ImageHeaderParser> imageHeaderParsers;
@@ -59,9 +58,7 @@ public final class AnimatedImageDecoder {
         return new AnimatedImageDrawableResource((AnimatedImageDrawable) decodeDrawable);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class AnimatedImageDrawableResource implements Resource<Drawable> {
+    private static final class AnimatedImageDrawableResource implements Resource<Drawable> {
         private static final int ESTIMATED_NUMBER_OF_FRAMES = 2;
         private final AnimatedImageDrawable imageDrawable;
 
@@ -69,30 +66,28 @@ public final class AnimatedImageDecoder {
             this.imageDrawable = animatedImageDrawable;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
+        @Override
         public Class<Drawable> getResourceClass() {
             return Drawable.class;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
-        /* renamed from: get */
+        @Override
         public Drawable get2() {
             return this.imageDrawable;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
+        @Override
         public int getSize() {
             return this.imageDrawable.getIntrinsicWidth() * this.imageDrawable.getIntrinsicHeight() * Util.getBytesPerPixel(Bitmap.Config.ARGB_8888) * 2;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
+        @Override
         public void recycle() {
             this.imageDrawable.stop();
             this.imageDrawable.clearAnimationCallbacks();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class StreamAnimatedImageDecoder implements ResourceDecoder<InputStream, Drawable> {
         private final AnimatedImageDecoder delegate;
 
@@ -100,18 +95,17 @@ public final class AnimatedImageDecoder {
             this.delegate = animatedImageDecoder;
         }
 
-        @Override // com.bumptech.glide.load.ResourceDecoder
+        @Override
         public boolean handles(InputStream inputStream, Options options) throws IOException {
             return this.delegate.handles(inputStream);
         }
 
-        @Override // com.bumptech.glide.load.ResourceDecoder
+        @Override
         public Resource<Drawable> decode(InputStream inputStream, int i, int i2, Options options) throws IOException {
             return this.delegate.decode(ImageDecoder.createSource(ByteBufferUtil.fromStream(inputStream)), i, i2, options);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ByteBufferAnimatedImageDecoder implements ResourceDecoder<ByteBuffer, Drawable> {
         private final AnimatedImageDecoder delegate;
 
@@ -119,12 +113,12 @@ public final class AnimatedImageDecoder {
             this.delegate = animatedImageDecoder;
         }
 
-        @Override // com.bumptech.glide.load.ResourceDecoder
+        @Override
         public boolean handles(ByteBuffer byteBuffer, Options options) throws IOException {
             return this.delegate.handles(byteBuffer);
         }
 
-        @Override // com.bumptech.glide.load.ResourceDecoder
+        @Override
         public Resource<Drawable> decode(ByteBuffer byteBuffer, int i, int i2, Options options) throws IOException {
             return this.delegate.decode(ImageDecoder.createSource(byteBuffer), i, i2, options);
         }

@@ -7,7 +7,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Value extends GeneratedMessageLite<Value, Builder> implements ValueOrBuilder {
     public static final int BOOL_VALUE_FIELD_NUMBER = 4;
     private static final Value DEFAULT_INSTANCE;
@@ -23,7 +22,6 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
     private Value() {
     }
 
-    /* loaded from: classes2.dex */
     public enum KindCase {
         NULL_VALUE(1),
         NUMBER_VALUE(2),
@@ -32,7 +30,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         STRUCT_VALUE(5),
         LIST_VALUE(6),
         KIND_NOT_SET(0);
-        
+
         private final int value;
 
         KindCase(int value) {
@@ -70,23 +68,22 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public KindCase getKindCase() {
         return KindCase.forNumber(this.kindCase_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearKind() {
         this.kindCase_ = 0;
         this.kind_ = null;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean hasNullValue() {
         return this.kindCase_ == 1;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public int getNullValueValue() {
         if (this.kindCase_ == 1) {
             return ((Integer) this.kind_).intValue();
@@ -94,7 +91,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public NullValue getNullValue() {
         if (this.kindCase_ == 1) {
             NullValue forNumber = NullValue.forNumber(((Integer) this.kind_).intValue());
@@ -103,19 +100,16 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return NullValue.NULL_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNullValueValue(int value) {
         this.kindCase_ = 1;
         this.kind_ = Integer.valueOf(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNullValue(NullValue value) {
         this.kind_ = Integer.valueOf(value.getNumber());
         this.kindCase_ = 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearNullValue() {
         if (this.kindCase_ == 1) {
             this.kindCase_ = 0;
@@ -123,23 +117,21 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean hasNumberValue() {
         return this.kindCase_ == 2;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public double getNumberValue() {
         return this.kindCase_ == 2 ? ((Double) this.kind_).doubleValue() : FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNumberValue(double value) {
         this.kindCase_ = 2;
         this.kind_ = Double.valueOf(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearNumberValue() {
         if (this.kindCase_ == 2) {
             this.kindCase_ = 0;
@@ -147,12 +139,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean hasStringValue() {
         return this.kindCase_ == 3;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public String getStringValue() {
         if (this.kindCase_ == 3) {
             return (String) this.kind_;
@@ -160,7 +152,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return "";
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public ByteString getStringValueBytes() {
         String str;
         if (this.kindCase_ != 3) {
@@ -171,14 +163,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return ByteString.copyFromUtf8(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setStringValue(String value) {
         value.getClass();
         this.kindCase_ = 3;
         this.kind_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearStringValue() {
         if (this.kindCase_ == 3) {
             this.kindCase_ = 0;
@@ -186,19 +176,18 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setStringValueBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.kind_ = value.toStringUtf8();
         this.kindCase_ = 3;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean hasBoolValue() {
         return this.kindCase_ == 4;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean getBoolValue() {
         if (this.kindCase_ == 4) {
             return ((Boolean) this.kind_).booleanValue();
@@ -206,13 +195,11 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setBoolValue(boolean value) {
         this.kindCase_ = 4;
         this.kind_ = Boolean.valueOf(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearBoolValue() {
         if (this.kindCase_ == 4) {
             this.kindCase_ = 0;
@@ -220,12 +207,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean hasStructValue() {
         return this.kindCase_ == 5;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public Struct getStructValue() {
         if (this.kindCase_ == 5) {
             return (Struct) this.kind_;
@@ -233,14 +220,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return Struct.getDefaultInstance();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setStructValue(Struct value) {
         value.getClass();
         this.kind_ = value;
         this.kindCase_ = 5;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void mergeStructValue(Struct value) {
         value.getClass();
         if (this.kindCase_ == 5 && this.kind_ != Struct.getDefaultInstance()) {
@@ -251,7 +236,6 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         this.kindCase_ = 5;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearStructValue() {
         if (this.kindCase_ == 5) {
             this.kindCase_ = 0;
@@ -259,12 +243,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public boolean hasListValue() {
         return this.kindCase_ == 6;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+    @Override
     public ListValue getListValue() {
         if (this.kindCase_ == 6) {
             return (ListValue) this.kind_;
@@ -272,14 +256,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return ListValue.getDefaultInstance();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setListValue(ListValue value) {
         value.getClass();
         this.kind_ = value;
         this.kindCase_ = 6;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void mergeListValue(ListValue value) {
         value.getClass();
         if (this.kindCase_ == 6 && this.kind_ != ListValue.getDefaultInstance()) {
@@ -290,7 +272,6 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         this.kindCase_ = 6;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearListValue() {
         if (this.kindCase_ == 6) {
             this.kindCase_ = 0;
@@ -354,9 +335,8 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Value, Builder> implements ValueOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -364,7 +344,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             super(Value.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public KindCase getKindCase() {
             return ((Value) this.instance).getKindCase();
         }
@@ -375,12 +355,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean hasNullValue() {
             return ((Value) this.instance).hasNullValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public int getNullValueValue() {
             return ((Value) this.instance).getNullValueValue();
         }
@@ -391,7 +371,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public NullValue getNullValue() {
             return ((Value) this.instance).getNullValue();
         }
@@ -408,12 +388,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean hasNumberValue() {
             return ((Value) this.instance).hasNumberValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public double getNumberValue() {
             return ((Value) this.instance).getNumberValue();
         }
@@ -430,17 +410,17 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean hasStringValue() {
             return ((Value) this.instance).hasStringValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public String getStringValue() {
             return ((Value) this.instance).getStringValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public ByteString getStringValueBytes() {
             return ((Value) this.instance).getStringValueBytes();
         }
@@ -463,12 +443,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean hasBoolValue() {
             return ((Value) this.instance).hasBoolValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean getBoolValue() {
             return ((Value) this.instance).getBoolValue();
         }
@@ -485,12 +465,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean hasStructValue() {
             return ((Value) this.instance).hasStructValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public Struct getStructValue() {
             return ((Value) this.instance).getStructValue();
         }
@@ -519,12 +499,12 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public boolean hasListValue() {
             return ((Value) this.instance).hasListValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ValueOrBuilder
+        @Override
         public ListValue getListValue() {
             return ((Value) this.instance).getListValue();
         }
@@ -554,10 +534,8 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Value$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -593,7 +571,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

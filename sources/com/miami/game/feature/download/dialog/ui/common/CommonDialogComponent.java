@@ -22,12 +22,9 @@ import dagger.assisted.Assisted;
 import dagger.assisted.AssistedFactory;
 import dagger.assisted.AssistedInject;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
@@ -39,13 +36,11 @@ import kotlinx.coroutines.flow.SharingStarted;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
 import timber.log.Timber;
-/* compiled from: CommonDialogComponent.kt */
 @Metadata(d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u00012\u00020\u0002:\u0001BBA\b\u0001\u0012\f\b\u0001\u0010\u0003\u001a\u00020\u0001:\u0002\b\u0004\u0012\f\b\u0001\u0010\u0005\u001a\u00020\u0006:\u0002\b\u0004\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f\u001a\u0002\b\u000f¢\u0006\u0004\b\r\u0010\u000eJ\u0006\u0010!\u001a\u00020\"J\u0006\u0010#\u001a\u00020\"J\u0006\u0010$\u001a\u00020\"J\u0010\u0010%\u001a\u00020\"2\u0006\u0010&\u001a\u00020\u001bH\u0002J\u0006\u0010'\u001a\u00020\"J\u0006\u0010(\u001a\u00020\"J\u0010\u0010)\u001a\u00020\"2\u0006\u0010&\u001a\u00020\u001fH\u0002R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00140\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0017\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001a¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0017\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001a¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001dR\u0012\u0010*\u001a\u00020+X\u0096\u0005¢\u0006\u0006\u001a\u0004\b,\u0010-R\u0018\u0010.\u001a\b\u0012\u0004\u0012\u00020\u00010/X\u0096\u0005¢\u0006\u0006\u001a\u0004\b0\u00101R\u0012\u00102\u001a\u000203X\u0096\u0005¢\u0006\u0006\u001a\u0004\b4\u00105R\u0012\u00106\u001a\u000207X\u0096\u0005¢\u0006\u0006\u001a\u0004\b8\u00109R\u0012\u0010:\u001a\u00020;X\u0096\u0005¢\u0006\u0006\u001a\u0004\b<\u0010=R\u0012\u0010>\u001a\u00020?X\u0096\u0005¢\u0006\u0006\u001a\u0004\b@\u0010AÊ\u0001\f\bD\u0012\b\bE\u0012\u0004\b\u0003\u0010\u0000¨\u0006C"}, d2 = {"Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent;", "Lcom/arkivanov/decompose/ComponentContext;", "Lcom/miami/game/core/decompose/utils/CoroutineFeature;", "componentContext", "Ldagger/assisted/Assisted;", "description", "", "resources", "Landroid/content/res/Resources;", "buildConfig", "Lcom/miami/game/core/build/config/BuildConfigRepository;", "privacyInteractor", "Lcom/miami/game/core/privacy/privacyInteractor;", "<init>", "(Lcom/arkivanov/decompose/ComponentContext;Ljava/lang/String;Landroid/content/res/Resources;Lcom/miami/game/core/build/config/BuildConfigRepository;Lcom/miami/game/core/privacy/privacyInteractor;)V", "Ldagger/assisted/AssistedInject;", "getDescription", "()Ljava/lang/String;", "stateStore", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/miami/game/feature/download/dialog/ui/common/model/CommonDialogUiState;", "uiState", "Lkotlinx/coroutines/flow/StateFlow;", "getUiState", "()Lkotlinx/coroutines/flow/StateFlow;", "uiAction", "Lcom/miami/game/core/decompose/utils/SharedEventFlow;", "Lcom/miami/game/feature/download/dialog/ui/common/model/CommonDialogUiAction;", "getUiAction", "()Lcom/miami/game/core/decompose/utils/SharedEventFlow;", "externalNavigationAction", "Lcom/miami/game/core/external/navigation/model/ExternalNavigationAction;", "getExternalNavigationAction", "onConfirm", "", "onAccept", "onDismiss", "emitUiAction", "action", "openPolicy", "openTerms", "emitExternalNavigationAction", "backHandler", "Lcom/arkivanov/essenty/backhandler/BackHandler;", "getBackHandler", "()Lcom/arkivanov/essenty/backhandler/BackHandler;", "componentContextFactory", "Lcom/arkivanov/decompose/ComponentContextFactory;", "getComponentContextFactory", "()Lcom/arkivanov/decompose/ComponentContextFactory;", "instanceKeeper", "Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;", "getInstanceKeeper", "()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;", "lifecycle", "Lcom/arkivanov/essenty/lifecycle/Lifecycle;", "getLifecycle", "()Lcom/arkivanov/essenty/lifecycle/Lifecycle;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "stateKeeper", "Lcom/arkivanov/essenty/statekeeper/StateKeeper;", "getStateKeeper", "()Lcom/arkivanov/essenty/statekeeper/StateKeeper;", "Factory", "dialogs", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class CommonDialogComponent implements ComponentContext, CoroutineFeature {
     public static final int $stable = 8;
-    private final /* synthetic */ ComponentContext $$delegate_0;
-    private final /* synthetic */ CoroutineFeatureImpl $$delegate_1;
+    private final ComponentContext $$delegate_0;
+    private final CoroutineFeatureImpl $$delegate_1;
     private final BuildConfigRepository buildConfig;
     private final String description;
     private final SharedEventFlow<ExternalNavigationAction> externalNavigationAction;
@@ -55,40 +50,38 @@ public final class CommonDialogComponent implements ComponentContext, CoroutineF
     private final SharedEventFlow<CommonDialogUiAction> uiAction;
     private final StateFlow<CommonDialogUiState> uiState;
 
-    /* compiled from: CommonDialogComponent.kt */
     @AssistedFactory
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\bç\u0080\u0001\u0018\u00002\u00020\u0001J\u0019\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H¦\u0002Ê\u0001\u0002\b\t¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent$Factory;", "", "invoke", "Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent;", "componentContext", "Lcom/arkivanov/decompose/ComponentContext;", "description", "", "dialogs", "Ldagger/assisted/AssistedFactory;"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public interface Factory {
         CommonDialogComponent invoke(ComponentContext componentContext, String str);
     }
 
-    @Override // com.arkivanov.essenty.backhandler.BackHandlerOwner
+    @Override
     public BackHandler getBackHandler() {
         return this.$$delegate_0.getBackHandler();
     }
 
-    @Override // com.arkivanov.decompose.ComponentContextFactoryOwner
+    @Override
     public ComponentContextFactory<ComponentContext> getComponentContextFactory() {
         return this.$$delegate_0.getComponentContextFactory();
     }
 
-    @Override // com.arkivanov.essenty.instancekeeper.InstanceKeeperOwner
+    @Override
     public InstanceKeeper getInstanceKeeper() {
         return this.$$delegate_0.getInstanceKeeper();
     }
 
-    @Override // com.arkivanov.essenty.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         return this.$$delegate_0.getLifecycle();
     }
 
-    @Override // com.miami.game.core.decompose.utils.CoroutineFeature
+    @Override
     public CoroutineScope getScope() {
         return this.$$delegate_1.getScope();
     }
 
-    @Override // com.arkivanov.essenty.statekeeper.StateKeeperOwner
+    @Override
     public StateKeeper getStateKeeper() {
         return this.$$delegate_0.getStateKeeper();
     }
@@ -130,11 +123,8 @@ public final class CommonDialogComponent implements ComponentContext, CoroutineF
         return this.externalNavigationAction;
     }
 
-    /* compiled from: CommonDialogComponent.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent$1", f = "CommonDialogComponent.kt", i = {0, 0, 0}, l = {ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF}, m = "invokeSuspend", n = {"$this$update$iv", "prevValue$iv", "it"}, nl = {ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF}, s = {"L$0", "L$2", "L$3"}, v = 2)
-    /* renamed from: com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int I$0;
         Object L$0;
@@ -148,99 +138,109 @@ public final class CommonDialogComponent implements ComponentContext, CoroutineF
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:12:0x0064 A[RETURN] */
-        /* JADX WARN: Removed duplicated region for block: B:13:0x0065  */
-        /* JADX WARN: Removed duplicated region for block: B:15:0x006b  */
-        /* JADX WARN: Removed duplicated region for block: B:16:0x006d  */
-        /* JADX WARN: Removed duplicated region for block: B:19:0x0089  */
-        /* JADX WARN: Removed duplicated region for block: B:21:0x008c  */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:13:0x0065 -> B:6:0x002a). Please submit an issue!!! */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object invokeSuspend(Object obj) {
-            MutableStateFlow mutableStateFlow;
-            CommonDialogComponent commonDialogComponent;
-            MutableStateFlow mutableStateFlow2;
-            Object isPrivacyAccepted;
-            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            int i = this.label;
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                mutableStateFlow = CommonDialogComponent.this.stateStore;
-                commonDialogComponent = CommonDialogComponent.this;
-                mutableStateFlow2 = mutableStateFlow;
-                Object value = mutableStateFlow2.getValue();
-                CommonDialogUiState commonDialogUiState = (CommonDialogUiState) value;
-                privacyInteractor privacyinteractor = commonDialogComponent.privacyInteractor;
-                this.L$0 = mutableStateFlow2;
-                this.L$1 = commonDialogComponent;
-                this.L$2 = value;
-                this.L$3 = SpillingKt.nullOutSpilledVariable(commonDialogUiState);
-                this.L$4 = commonDialogUiState;
-                this.I$0 = 0;
-                this.label = 1;
-                isPrivacyAccepted = privacyinteractor.isPrivacyAccepted(this);
-                if (isPrivacyAccepted != coroutine_suspended) {
-                }
-            } else if (i != 1) {
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            } else {
-                int i2 = this.I$0;
-                CommonDialogUiState commonDialogUiState2 = (CommonDialogUiState) this.L$3;
-                Object obj2 = this.L$2;
-                commonDialogComponent = (CommonDialogComponent) this.L$1;
-                mutableStateFlow2 = (MutableStateFlow) this.L$0;
-                ResultKt.throwOnFailure(obj);
-                Object obj3 = obj2;
-                CommonDialogUiState commonDialogUiState3 = (CommonDialogUiState) this.L$4;
-                int i3 = i2;
-                isPrivacyAccepted = obj;
-                CommonDialogComponent commonDialogComponent2 = commonDialogComponent;
-                boolean z = i3 == 0;
-                boolean booleanValue = ((Boolean) isPrivacyAccepted).booleanValue();
-                mutableStateFlow = mutableStateFlow2;
-                if (!mutableStateFlow.compareAndSet(obj3, CommonDialogUiState.copy$default(commonDialogUiState3, z, booleanValue, null, null, null, 29, null))) {
-                    return Unit.INSTANCE;
-                }
-                commonDialogComponent = commonDialogComponent2;
-                mutableStateFlow2 = mutableStateFlow;
-                Object value2 = mutableStateFlow2.getValue();
-                CommonDialogUiState commonDialogUiState4 = (CommonDialogUiState) value2;
-                privacyInteractor privacyinteractor2 = commonDialogComponent.privacyInteractor;
-                this.L$0 = mutableStateFlow2;
-                this.L$1 = commonDialogComponent;
-                this.L$2 = value2;
-                this.L$3 = SpillingKt.nullOutSpilledVariable(commonDialogUiState4);
-                this.L$4 = commonDialogUiState4;
-                this.I$0 = 0;
-                this.label = 1;
-                isPrivacyAccepted = privacyinteractor2.isPrivacyAccepted(this);
-                if (isPrivacyAccepted != coroutine_suspended) {
-                    return coroutine_suspended;
-                }
-                obj3 = value2;
-                commonDialogUiState3 = commonDialogUiState4;
-                i3 = 0;
-                CommonDialogComponent commonDialogComponent22 = commonDialogComponent;
-                if (i3 == 0) {
-                }
-                boolean booleanValue2 = ((Boolean) isPrivacyAccepted).booleanValue();
-                mutableStateFlow = mutableStateFlow2;
-                if (!mutableStateFlow.compareAndSet(obj3, CommonDialogUiState.copy$default(commonDialogUiState3, z, booleanValue2, null, null, null, 29, null))) {
-                }
-            }
+        public final java.lang.Object invokeSuspend(java.lang.Object r18) {
+            /*
+                r17 = this;
+                r0 = r17
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 0
+                r4 = 1
+                if (r2 == 0) goto L34
+                if (r2 != r4) goto L2c
+                int r2 = r0.I$0
+                java.lang.Object r5 = r0.L$4
+                com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState r5 = (com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState) r5
+                java.lang.Object r6 = r0.L$3
+                com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState r6 = (com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState) r6
+                java.lang.Object r6 = r0.L$2
+                java.lang.Object r7 = r0.L$1
+                com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent r7 = (com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent) r7
+                java.lang.Object r8 = r0.L$0
+                kotlinx.coroutines.flow.MutableStateFlow r8 = (kotlinx.coroutines.flow.MutableStateFlow) r8
+                kotlin.ResultKt.throwOnFailure(r18)
+                r14 = r6
+                r6 = r5
+                r5 = r2
+                r2 = r18
+            L2a:
+                r15 = r7
+                goto L69
+            L2c:
+                java.lang.IllegalStateException r0 = new java.lang.IllegalStateException
+                java.lang.String r1 = "call to 'resume' before 'invoke' with coroutine"
+                r0.<init>(r1)
+                throw r0
+            L34:
+                kotlin.ResultKt.throwOnFailure(r18)
+                com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent r2 = com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.this
+                kotlinx.coroutines.flow.MutableStateFlow r2 = com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.access$getStateStore$p(r2)
+                com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent r5 = com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.this
+                r7 = r5
+            L40:
+                r8 = r2
+                java.lang.Object r6 = r8.getValue()
+                r5 = r6
+                com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState r5 = (com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState) r5
+                com.miami.game.core.privacy.privacyInteractor r2 = com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.access$getPrivacyInteractor$p(r7)
+                r0.L$0 = r8
+                r0.L$1 = r7
+                r0.L$2 = r6
+                java.lang.Object r9 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r5)
+                r0.L$3 = r9
+                r0.L$4 = r5
+                r0.I$0 = r3
+                r0.label = r4
+                java.lang.Object r2 = r2.isPrivacyAccepted(r0)
+                if (r2 != r1) goto L65
+                return r1
+            L65:
+                r14 = r6
+                r6 = r5
+                r5 = r3
+                goto L2a
+            L69:
+                if (r5 == 0) goto L6d
+                r7 = r4
+                goto L6e
+            L6d:
+                r7 = r3
+            L6e:
+                java.lang.Boolean r2 = (java.lang.Boolean) r2
+                boolean r2 = r2.booleanValue()
+                r12 = 29
+                r13 = 0
+                r9 = 0
+                r10 = 0
+                r11 = 0
+                r16 = r8
+                r8 = r2
+                r2 = r16
+                com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState r5 = com.miami.game.feature.download.dialog.ui.common.model.CommonDialogUiState.copy$default(r6, r7, r8, r9, r10, r11, r12, r13)
+                boolean r5 = r2.compareAndSet(r14, r5)
+                if (r5 == 0) goto L8c
+                kotlin.Unit r0 = kotlin.Unit.INSTANCE
+                return r0
+            L8c:
+                r7 = r15
+                goto L40
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 

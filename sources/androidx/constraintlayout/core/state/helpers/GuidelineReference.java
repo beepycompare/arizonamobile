@@ -4,7 +4,6 @@ import androidx.constraintlayout.core.state.Reference;
 import androidx.constraintlayout.core.state.State;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Guideline;
-/* loaded from: classes2.dex */
 public class GuidelineReference implements Facade, Reference {
     private Guideline mGuidelineWidget;
     private Object mKey;
@@ -14,17 +13,17 @@ public class GuidelineReference implements Facade, Reference {
     private int mEnd = -1;
     private float mPercent = 0.0f;
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public Facade getFacade() {
         return null;
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public void setKey(Object obj) {
         this.mKey = obj;
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public Object getKey() {
         return this.mKey;
     }
@@ -62,7 +61,7 @@ public class GuidelineReference implements Facade, Reference {
         return this.mOrientation;
     }
 
-    @Override // androidx.constraintlayout.core.state.helpers.Facade, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         this.mGuidelineWidget.setOrientation(this.mOrientation);
         int i = this.mStart;
@@ -79,7 +78,7 @@ public class GuidelineReference implements Facade, Reference {
         }
     }
 
-    @Override // androidx.constraintlayout.core.state.helpers.Facade, androidx.constraintlayout.core.state.Reference
+    @Override
     public ConstraintWidget getConstraintWidget() {
         if (this.mGuidelineWidget == null) {
             this.mGuidelineWidget = new Guideline();
@@ -87,7 +86,7 @@ public class GuidelineReference implements Facade, Reference {
         return this.mGuidelineWidget;
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public void setConstraintWidget(ConstraintWidget constraintWidget) {
         if (constraintWidget instanceof Guideline) {
             this.mGuidelineWidget = (Guideline) constraintWidget;

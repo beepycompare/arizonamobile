@@ -18,22 +18,17 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.ranges.IntRange;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$YearPicker$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ CalendarModel $calendarModel;
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ long $displayedMonthMillis;
-    final /* synthetic */ Modifier $modifier;
-    final /* synthetic */ Function1<Integer, Unit> $onYearSelected;
-    final /* synthetic */ SelectableDates $selectableDates;
-    final /* synthetic */ IntRange $yearRange;
+final class DatePickerKt$YearPicker$1 implements Function2<Composer, Integer, Unit> {
+    final CalendarModel $calendarModel;
+    final DatePickerColors $colors;
+    final long $displayedMonthMillis;
+    final Modifier $modifier;
+    final Function1<Integer, Unit> $onYearSelected;
+    final SelectableDates $selectableDates;
+    final IntRange $yearRange;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public DatePickerKt$YearPicker$1(CalendarModel calendarModel, long j, IntRange intRange, Modifier modifier, DatePickerColors datePickerColors, Function1<? super Integer, Unit> function1, SelectableDates selectableDates) {
+    DatePickerKt$YearPicker$1(CalendarModel calendarModel, long j, IntRange intRange, Modifier modifier, DatePickerColors datePickerColors, Function1<? super Integer, Unit> function1, SelectableDates selectableDates) {
         this.$calendarModel = calendarModel;
         this.$displayedMonthMillis = j;
         this.$yearRange = intRange;
@@ -43,8 +38,8 @@ public final class DatePickerKt$YearPicker$1 implements Function2<Composer, Inte
         this.$selectableDates = selectableDates;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -80,8 +75,8 @@ public final class DatePickerKt$YearPicker$1 implements Function2<Composer, Inte
         final DatePickerColors datePickerColors = this.$colors;
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-            Function1 function12 = new Function1() { // from class: androidx.compose.material3.DatePickerKt$YearPicker$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            Function1 function12 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$YearPicker$1.invoke$lambda$1$lambda$0(IntRange.this, calendarModel2, year2, year, function1, selectableDates, datePickerColors, (LazyGridScope) obj);
                 }
@@ -96,8 +91,7 @@ public final class DatePickerKt$YearPicker$1 implements Function2<Composer, Inte
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(IntRange intRange, CalendarModel calendarModel, int i, int i2, Function1 function1, SelectableDates selectableDates, DatePickerColors datePickerColors, LazyGridScope lazyGridScope) {
+    static final Unit invoke$lambda$1$lambda$0(IntRange intRange, CalendarModel calendarModel, int i, int i2, Function1 function1, SelectableDates selectableDates, DatePickerColors datePickerColors, LazyGridScope lazyGridScope) {
         LazyGridScope.items$default(lazyGridScope, CollectionsKt.count(intRange), null, null, null, ComposableLambdaKt.composableLambdaInstance(674613074, true, new DatePickerKt$YearPicker$1$1$1$1(intRange, calendarModel, i, i2, function1, selectableDates, datePickerColors)), 14, null);
         return Unit.INSTANCE;
     }

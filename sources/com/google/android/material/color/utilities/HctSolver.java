@@ -1,7 +1,6 @@
 package com.google.android.material.color.utilities;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes4.dex */
 public class HctSolver {
     static final double[][] SCALED_DISCOUNT_FROM_LINRGB = {new double[]{0.001200833568784504d, 0.002389694492170889d, 2.795742885861124E-4d}, new double[]{5.891086651375999E-4d, 0.0029785502573438758d, 3.270666104008398E-4d}, new double[]{1.0146692491640572E-4d, 5.364214359186694E-4d, 0.0032979401770712076d}};
     static final double[][] LINRGB_FROM_SCALED_DISCOUNT = {new double[]{1373.2198709594231d, -1100.4251190754821d, -7.278681089101213d}, new double[]{-271.815969077903d, 559.6580465940733d, -32.46047482791194d}, new double[]{1.9622899599665666d, -57.173814538844006d, 308.7233197812385d}};
@@ -79,54 +78,80 @@ public class HctSolver {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x003e, code lost:
-        if (r16 != false) goto L17;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static double[][] bisectToSegment(double d, double d2) {
-        double d3;
-        double[] dArr = {-1.0d, -1.0d, -1.0d};
-        double[] dArr2 = dArr;
-        boolean z = false;
-        double d4 = 0.0d;
-        double d5 = 0.0d;
-        boolean z2 = true;
-        for (int i = 0; i < 12; i++) {
-            double[] nthVertex = nthVertex(d, i);
-            if (nthVertex[0] < FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                d3 = d5;
-            } else {
-                double hueOf = hueOf(nthVertex);
-                if (z) {
-                    if (z2) {
-                        d3 = d5;
-                        d5 = hueOf;
-                    } else {
-                        boolean areInCyclicOrder = areInCyclicOrder(d4, hueOf, d5);
-                        d3 = d5;
-                        d5 = hueOf;
-                    }
-                    if (areInCyclicOrder(d4, d2, d5)) {
-                        z2 = false;
-                        dArr2 = nthVertex;
-                    } else {
-                        z2 = false;
-                        d4 = d5;
-                        dArr = nthVertex;
-                    }
-                } else {
-                    z = true;
-                    d4 = hueOf;
-                    d5 = d4;
-                    dArr = nthVertex;
-                    dArr2 = dArr;
-                }
-            }
-            d5 = d3;
-        }
-        return new double[][]{dArr, dArr2};
+    static double[][] bisectToSegment(double r19, double r21) {
+        /*
+            r0 = 3
+            double[] r0 = new double[r0]
+            r1 = 0
+            r2 = -4616189618054758400(0xbff0000000000000, double:-1.0)
+            r0[r1] = r2
+            r4 = 1
+            r0[r4] = r2
+            r5 = 2
+            r0[r5] = r2
+            r2 = 0
+            r5 = r0
+            r6 = r1
+            r7 = r6
+            r9 = r2
+            r13 = r9
+            r8 = r4
+        L16:
+            r11 = 12
+            if (r6 >= r11) goto L59
+            r11 = r19
+            double[] r15 = nthVertex(r11, r6)
+            r16 = r15[r1]
+            int r16 = (r16 > r2 ? 1 : (r16 == r2 ? 0 : -1))
+            if (r16 >= 0) goto L29
+            r17 = r13
+            goto L41
+        L29:
+            double r11 = hueOf(r15)
+            if (r7 != 0) goto L35
+            r7 = r4
+            r9 = r11
+            r13 = r9
+            r0 = r15
+            r5 = r0
+            goto L56
+        L35:
+            if (r8 != 0) goto L44
+            boolean r16 = areInCyclicOrder(r9, r11, r13)
+            r17 = r13
+            r13 = r11
+            if (r16 == 0) goto L41
+            goto L47
+        L41:
+            r13 = r17
+            goto L56
+        L44:
+            r17 = r13
+            r13 = r11
+        L47:
+            r11 = r21
+            boolean r8 = areInCyclicOrder(r9, r11, r13)
+            if (r8 == 0) goto L52
+            r8 = r1
+            r5 = r15
+            goto L56
+        L52:
+            r8 = r1
+            r9 = r13
+            r0 = r15
+            goto L41
+        L56:
+            int r6 = r6 + 1
+            goto L16
+        L59:
+            double[][] r0 = new double[][]{r0, r5}
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.color.utilities.HctSolver.bisectToSegment(double, double):double[][]");
     }
 
     static double[] midpoint(double[] dArr, double[] dArr2) {

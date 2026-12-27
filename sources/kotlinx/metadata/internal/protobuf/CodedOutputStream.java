@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
-/* loaded from: classes5.dex */
 public final class CodedOutputStream {
     public static final int DEFAULT_BUFFER_SIZE = 4096;
     public static final int LITTLE_ENDIAN_32_SIZE = 4;
@@ -35,8 +34,7 @@ public final class CodedOutputStream {
         return 4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computePreferredBufferSize(int i) {
+    static int computePreferredBufferSize(int i) {
         if (i > 4096) {
             return 4096;
         }
@@ -140,21 +138,19 @@ public final class CodedOutputStream {
         return newInstance(new ByteBufferOutputStream(byteBuffer), i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static class ByteBufferOutputStream extends OutputStream {
+    private static class ByteBufferOutputStream extends OutputStream {
         private final ByteBuffer byteBuffer;
 
         public ByteBufferOutputStream(ByteBuffer byteBuffer) {
             this.byteBuffer = byteBuffer;
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(int i) throws IOException {
             this.byteBuffer.put((byte) i);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] bArr, int i, int i2) throws IOException {
             this.byteBuffer.put(bArr, i, i2);
         }
@@ -585,7 +581,6 @@ public final class CodedOutputStream {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class OutOfSpaceException extends IOException {
         private static final long serialVersionUID = -6947486886997889499L;
 

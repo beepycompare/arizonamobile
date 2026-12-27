@@ -1,5 +1,4 @@
 package com.google.android.material.shape;
-/* loaded from: classes4.dex */
 public final class OffsetEdgeTreatment extends EdgeTreatment {
     private final float offset;
     private final EdgeTreatment other;
@@ -9,14 +8,13 @@ public final class OffsetEdgeTreatment extends EdgeTreatment {
         this.offset = f;
     }
 
-    @Override // com.google.android.material.shape.EdgeTreatment
+    @Override
     public void getEdgePath(float f, float f2, float f3, ShapePath shapePath) {
         this.other.getEdgePath(f, f2 - this.offset, f3, shapePath);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.shape.EdgeTreatment
-    public boolean forceIntersection() {
+    @Override
+    boolean forceIntersection() {
         return this.other.forceIntersection();
     }
 }

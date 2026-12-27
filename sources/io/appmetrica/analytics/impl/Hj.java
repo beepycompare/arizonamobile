@@ -1,23 +1,20 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Hj implements InterfaceC0673w4 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Rg f584a;
+public final class Hj implements InterfaceC0674w4 {
+    public final Rg f583a;
 
     public Hj(Rg rg) {
-        this.f584a = rg;
+        this.f583a = rg;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0673w4
+    @Override
     public final void a() {
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0673w4
-    public final void a(C0235f6 c0235f6, G4 g4) {
-        Rg rg = this.f584a;
+    @Override
+    public final void a(C0236f6 c0236f6, G4 g4) {
+        Rg rg = this.f583a;
         if (rg != null) {
-            rg.a(c0235f6, g4);
+            rg.a(c0236f6, g4);
         }
     }
 }

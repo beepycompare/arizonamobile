@@ -18,32 +18,27 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldDefaults.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u0011\u0010\u0002\u001a\r\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\u0004H\n"}, d2 = {"<anonymous>", "", "innerTextField", "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;"}, k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TextFieldDefaults$decorator$2 implements TextFieldDecorator {
-    final /* synthetic */ TextFieldColors $colors;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $container;
-    final /* synthetic */ PaddingValues $contentPadding;
-    final /* synthetic */ boolean $enabled;
-    final /* synthetic */ InteractionSource $interactionSource;
-    final /* synthetic */ boolean $isError;
-    final /* synthetic */ Function3<TextFieldLabelScope, Composer, Integer, Unit> $label;
-    final /* synthetic */ TextFieldLabelPosition $labelPosition;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $leadingIcon;
-    final /* synthetic */ TextFieldLineLimits $lineLimits;
-    final /* synthetic */ OutputTransformation $outputTransformation;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $placeholder;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $prefix;
-    final /* synthetic */ TextFieldState $state;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $suffix;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $supportingText;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $trailingIcon;
+final class TextFieldDefaults$decorator$2 implements TextFieldDecorator {
+    final TextFieldColors $colors;
+    final Function2<Composer, Integer, Unit> $container;
+    final PaddingValues $contentPadding;
+    final boolean $enabled;
+    final InteractionSource $interactionSource;
+    final boolean $isError;
+    final Function3<TextFieldLabelScope, Composer, Integer, Unit> $label;
+    final TextFieldLabelPosition $labelPosition;
+    final Function2<Composer, Integer, Unit> $leadingIcon;
+    final TextFieldLineLimits $lineLimits;
+    final OutputTransformation $outputTransformation;
+    final Function2<Composer, Integer, Unit> $placeholder;
+    final Function2<Composer, Integer, Unit> $prefix;
+    final TextFieldState $state;
+    final Function2<Composer, Integer, Unit> $suffix;
+    final Function2<Composer, Integer, Unit> $supportingText;
+    final Function2<Composer, Integer, Unit> $trailingIcon;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TextFieldDefaults$decorator$2(OutputTransformation outputTransformation, TextFieldState textFieldState, TextFieldLineLimits textFieldLineLimits, TextFieldLabelPosition textFieldLabelPosition, Function3<? super TextFieldLabelScope, ? super Composer, ? super Integer, Unit> function3, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function2<? super Composer, ? super Integer, Unit> function23, Function2<? super Composer, ? super Integer, Unit> function24, Function2<? super Composer, ? super Integer, Unit> function25, Function2<? super Composer, ? super Integer, Unit> function26, boolean z, boolean z2, InteractionSource interactionSource, PaddingValues paddingValues, TextFieldColors textFieldColors, Function2<? super Composer, ? super Integer, Unit> function27) {
+    TextFieldDefaults$decorator$2(OutputTransformation outputTransformation, TextFieldState textFieldState, TextFieldLineLimits textFieldLineLimits, TextFieldLabelPosition textFieldLabelPosition, Function3<? super TextFieldLabelScope, ? super Composer, ? super Integer, Unit> function3, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function2<? super Composer, ? super Integer, Unit> function23, Function2<? super Composer, ? super Integer, Unit> function24, Function2<? super Composer, ? super Integer, Unit> function25, Function2<? super Composer, ? super Integer, Unit> function26, boolean z, boolean z2, InteractionSource interactionSource, PaddingValues paddingValues, TextFieldColors textFieldColors, Function2<? super Composer, ? super Integer, Unit> function27) {
         this.$outputTransformation = outputTransformation;
         this.$state = textFieldState;
         this.$lineLimits = textFieldLineLimits;
@@ -63,13 +58,12 @@ public final class TextFieldDefaults$decorator$2 implements TextFieldDecorator {
         this.$container = function27;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Decoration$lambda$2(TextFieldDefaults$decorator$2 textFieldDefaults$decorator$2, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit Decoration$lambda$2(TextFieldDefaults$decorator$2 textFieldDefaults$decorator$2, Function2 function2, int i, Composer composer, int i2) {
         textFieldDefaults$decorator$2.Decoration(function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.foundation.text.input.TextFieldDecorator
+    @Override
     public final void Decoration(final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i) {
         int i2;
         Composer composer2;
@@ -123,8 +117,8 @@ public final class TextFieldDefaults$decorator$2 implements TextFieldDecorator {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TextFieldDefaults$decorator$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TextFieldDefaults$decorator$2.Decoration$lambda$2(TextFieldDefaults$decorator$2.this, function2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

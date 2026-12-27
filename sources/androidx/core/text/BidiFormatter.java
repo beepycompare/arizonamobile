@@ -4,7 +4,6 @@ import android.text.SpannableStringBuilder;
 import com.google.common.base.Ascii;
 import java.util.Locale;
 import kotlin.text.Typography;
-/* loaded from: classes2.dex */
 public final class BidiFormatter {
     private static final int DEFAULT_FLAGS = 2;
     static final BidiFormatter DEFAULT_LTR_INSTANCE;
@@ -35,7 +34,6 @@ public final class BidiFormatter {
         DEFAULT_RTL_INSTANCE = new BidiFormatter(true, 2, textDirectionHeuristicCompat);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private int mFlags;
         private boolean mIsRtlContext;
@@ -213,9 +211,7 @@ public final class BidiFormatter {
         return new DirectionalityEstimator(charSequence, false).getEntryDir();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class DirectionalityEstimator {
+    private static class DirectionalityEstimator {
         private int charIndex;
         private final boolean isHtml;
         private char lastChar;

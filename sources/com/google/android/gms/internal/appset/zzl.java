@@ -15,8 +15,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-appset@@16.0.0 */
-/* loaded from: classes4.dex */
 public final class zzl implements AppSetIdClient {
     private static AppSetIdClient zza;
     private final Context zzb;
@@ -37,7 +35,7 @@ public final class zzl implements AppSetIdClient {
         this.zzc = true;
     }
 
-    public static synchronized AppSetIdClient zzc(Context context) {
+    static synchronized AppSetIdClient zzc(Context context) {
         AppSetIdClient appSetIdClient;
         synchronized (zzl.class) {
             Preconditions.checkNotNull(context, "Context must not be null");
@@ -49,7 +47,7 @@ public final class zzl implements AppSetIdClient {
         return appSetIdClient;
     }
 
-    public static final void zze(Context context) {
+    protected static final void zze(Context context) {
         if (!zzf(context).edit().remove(CommonUrlParts.APP_SET_ID).commit()) {
             String valueOf = String.valueOf(context.getPackageName());
             Log.e("AppSet", valueOf.length() != 0 ? "Failed to clear app set ID generated for App ".concat(valueOf) : new String("Failed to clear app set ID generated for App "));
@@ -74,11 +72,11 @@ public final class zzl implements AppSetIdClient {
         throw new zzk("Failed to store the app set ID last used time.");
     }
 
-    @Override // com.google.android.gms.appset.AppSetIdClient
+    @Override
     public final Task<AppSetIdInfo> getAppSetIdInfo() {
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.zze.execute(new Runnable() { // from class: com.google.android.gms.internal.appset.zzh
-            @Override // java.lang.Runnable
+        this.zze.execute(new Runnable() {
+            @Override
             public final void run() {
                 zzl.this.zzd(taskCompletionSource);
             }
@@ -86,7 +84,7 @@ public final class zzl implements AppSetIdClient {
         return taskCompletionSource.getTask();
     }
 
-    public final long zza() {
+    protected final long zza() {
         long j = zzf(this.zzb).getLong("app_set_id_last_used_time", -1L);
         if (j != -1) {
             return j + 33696000000L;
@@ -94,7 +92,7 @@ public final class zzl implements AppSetIdClient {
         return -1L;
     }
 
-    public final /* synthetic */ void zzd(TaskCompletionSource taskCompletionSource) {
+    final void zzd(TaskCompletionSource taskCompletionSource) {
         String string = zzf(this.zzb).getString(CommonUrlParts.APP_SET_ID, null);
         long zza2 = zza();
         if (string == null || DefaultClock.getInstance().currentTimeMillis() > zza2) {

@@ -9,16 +9,13 @@ import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.util.Locale;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 class QueueFileLogStore implements FileLogStore {
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private QueueFile logFile;
     private final int maxLogSize;
     private final File workingFile;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class LogBytes {
+    private static class LogBytes {
         public final byte[] bytes;
         public final int offset;
 
@@ -28,19 +25,18 @@ class QueueFileLogStore implements FileLogStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public QueueFileLogStore(File file, int i) {
+    QueueFileLogStore(File file, int i) {
         this.workingFile = file;
         this.maxLogSize = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+    @Override
     public void writeToLog(long j, String str) {
         openLogFile();
         doWriteToLog(j, str);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+    @Override
     public byte[] getLogAsBytes() {
         LogBytes logBytes = getLogBytes();
         if (logBytes == null) {
@@ -51,7 +47,7 @@ class QueueFileLogStore implements FileLogStore {
         return bArr;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+    @Override
     public String getLogAsString() {
         byte[] logAsBytes = getLogAsBytes();
         if (logAsBytes != null) {
@@ -70,8 +66,8 @@ class QueueFileLogStore implements FileLogStore {
             final int[] iArr = {0};
             final byte[] bArr = new byte[queueFile.usedBytes()];
             try {
-                this.logFile.forEach(new QueueFile.ElementReader() { // from class: com.google.firebase.crashlytics.internal.metadata.QueueFileLogStore.1
-                    @Override // com.google.firebase.crashlytics.internal.metadata.QueueFile.ElementReader
+                this.logFile.forEach(new QueueFile.ElementReader() {
+                    @Override
                     public void read(InputStream inputStream, int i) throws IOException {
                         try {
                             inputStream.read(bArr, iArr[0], i);
@@ -90,13 +86,13 @@ class QueueFileLogStore implements FileLogStore {
         return null;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+    @Override
     public void closeLogFile() {
         CommonUtils.closeOrLog(this.logFile, "There was a problem closing the Crashlytics log file.");
         this.logFile = null;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+    @Override
     public void deleteLogFile() {
         closeLogFile();
         this.workingFile.delete();

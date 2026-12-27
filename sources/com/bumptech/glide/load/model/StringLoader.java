@@ -8,11 +8,10 @@ import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.model.ModelLoader;
 import java.io.File;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class StringLoader<Data> implements ModelLoader<String, Data> {
     private final ModelLoader<Uri, Data> uriLoader;
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(String str) {
         return true;
     }
@@ -21,7 +20,7 @@ public class StringLoader<Data> implements ModelLoader<String, Data> {
         this.uriLoader = modelLoader;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(String str, int i, int i2, Options options) {
         Uri parseUri = parseUri(str);
         if (parseUri == null || !this.uriLoader.handles(parseUri)) {
@@ -45,37 +44,34 @@ public class StringLoader<Data> implements ModelLoader<String, Data> {
         return Uri.fromFile(new File(str));
     }
 
-    /* loaded from: classes4.dex */
     public static class StreamFactory implements ModelLoaderFactory<String, InputStream> {
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<String, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new StringLoader(multiModelLoaderFactory.build(Uri.class, InputStream.class));
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class FileDescriptorFactory implements ModelLoaderFactory<String, ParcelFileDescriptor> {
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<String, ParcelFileDescriptor> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new StringLoader(multiModelLoaderFactory.build(Uri.class, ParcelFileDescriptor.class));
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class AssetFileDescriptorFactory implements ModelLoaderFactory<String, AssetFileDescriptor> {
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<String, AssetFileDescriptor> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new StringLoader(multiModelLoaderFactory.build(Uri.class, AssetFileDescriptor.class));
         }

@@ -3,14 +3,12 @@ package androidx.media3.ui;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
-import android.view.View;
 import android.widget.FrameLayout;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes3.dex */
 public final class AspectRatioFrameLayout extends FrameLayout {
     private static final float MAX_ASPECT_RATIO_DEFORMATION_FRACTION = 0.01f;
     public static final int RESIZE_MODE_FILL = 3;
@@ -23,7 +21,6 @@ public final class AspectRatioFrameLayout extends FrameLayout {
     private int resizeMode;
     private float videoAspectRatio;
 
-    /* loaded from: classes3.dex */
     public interface AspectRatioListener {
         void onAspectRatioUpdated(float f, float f2, boolean z);
     }
@@ -31,7 +28,6 @@ public final class AspectRatioFrameLayout extends FrameLayout {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ResizeMode {
     }
 
@@ -75,57 +71,89 @@ public final class AspectRatioFrameLayout extends FrameLayout {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0043, code lost:
-        if (r10 > 0) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0054, code lost:
-        if (r10 > 0) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0056, code lost:
-        r1 = r1 / r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0058, code lost:
-        r2 = r2 * r4;
-     */
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onMeasure(int i, int i2) {
-        float f;
-        super.onMeasure(i, i2);
-        if (this.videoAspectRatio <= 0.0f) {
-            return;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        float f2 = measuredWidth;
-        float f3 = measuredHeight;
-        float f4 = f2 / f3;
-        float f5 = (this.videoAspectRatio / f4) - 1.0f;
-        if (Math.abs(f5) <= 0.01f) {
-            this.aspectRatioUpdateDispatcher.scheduleUpdate(this.videoAspectRatio, f4, false);
-            return;
-        }
-        int i3 = this.resizeMode;
-        if (i3 == 0) {
-            int i4 = (f5 > 0.0f ? 1 : (f5 == 0.0f ? 0 : -1));
-            f = this.videoAspectRatio;
-        } else if (i3 == 1) {
-            float f6 = f2 / this.videoAspectRatio;
-            measuredHeight = (int) f6;
-        } else if (i3 == 2) {
-            float f7 = f3 * this.videoAspectRatio;
-            measuredWidth = (int) f7;
-        } else if (i3 == 4) {
-            int i5 = (f5 > 0.0f ? 1 : (f5 == 0.0f ? 0 : -1));
-            f = this.videoAspectRatio;
-        }
-        this.aspectRatioUpdateDispatcher.scheduleUpdate(this.videoAspectRatio, f4, true);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, 1073741824));
+    protected void onMeasure(int r9, int r10) {
+        /*
+            r8 = this;
+            super.onMeasure(r9, r10)
+            float r9 = r8.videoAspectRatio
+            r10 = 0
+            int r9 = (r9 > r10 ? 1 : (r9 == r10 ? 0 : -1))
+            if (r9 > 0) goto Lb
+            return
+        Lb:
+            int r9 = r8.getMeasuredWidth()
+            int r0 = r8.getMeasuredHeight()
+            float r1 = (float) r9
+            float r2 = (float) r0
+            float r3 = r1 / r2
+            float r4 = r8.videoAspectRatio
+            float r4 = r4 / r3
+            r5 = 1065353216(0x3f800000, float:1.0)
+            float r4 = r4 - r5
+            float r5 = java.lang.Math.abs(r4)
+            r6 = 1008981770(0x3c23d70a, float:0.01)
+            int r5 = (r5 > r6 ? 1 : (r5 == r6 ? 0 : -1))
+            if (r5 > 0) goto L31
+            androidx.media3.ui.AspectRatioFrameLayout$AspectRatioUpdateDispatcher r9 = r8.aspectRatioUpdateDispatcher
+            float r8 = r8.videoAspectRatio
+            r10 = 0
+            r9.scheduleUpdate(r8, r3, r10)
+            return
+        L31:
+            int r5 = r8.resizeMode
+            r6 = 1
+            if (r5 == 0) goto L50
+            if (r5 == r6) goto L4b
+            r7 = 2
+            if (r5 == r7) goto L46
+            r7 = 4
+            if (r5 == r7) goto L3f
+            goto L5a
+        L3f:
+            int r10 = (r4 > r10 ? 1 : (r4 == r10 ? 0 : -1))
+            float r4 = r8.videoAspectRatio
+            if (r10 <= 0) goto L56
+            goto L58
+        L46:
+            float r9 = r8.videoAspectRatio
+            float r2 = r2 * r9
+        L49:
+            int r9 = (int) r2
+            goto L5a
+        L4b:
+            float r10 = r8.videoAspectRatio
+            float r1 = r1 / r10
+        L4e:
+            int r0 = (int) r1
+            goto L5a
+        L50:
+            int r10 = (r4 > r10 ? 1 : (r4 == r10 ? 0 : -1))
+            float r4 = r8.videoAspectRatio
+            if (r10 <= 0) goto L58
+        L56:
+            float r1 = r1 / r4
+            goto L4e
+        L58:
+            float r2 = r2 * r4
+            goto L49
+        L5a:
+            androidx.media3.ui.AspectRatioFrameLayout$AspectRatioUpdateDispatcher r10 = r8.aspectRatioUpdateDispatcher
+            float r1 = r8.videoAspectRatio
+            r10.scheduleUpdate(r1, r3, r6)
+            r10 = 1073741824(0x40000000, float:2.0)
+            int r9 = android.view.View.MeasureSpec.makeMeasureSpec(r9, r10)
+            int r10 = android.view.View.MeasureSpec.makeMeasureSpec(r0, r10)
+            super.onMeasure(r9, r10)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.AspectRatioFrameLayout.onMeasure(int, int):void");
     }
 
-    /* loaded from: classes3.dex */
     private final class AspectRatioUpdateDispatcher implements Runnable {
         private boolean aspectRatioMismatch;
         private boolean isScheduled;
@@ -146,7 +174,7 @@ public final class AspectRatioFrameLayout extends FrameLayout {
             AspectRatioFrameLayout.this.post(this);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.isScheduled = false;
             if (AspectRatioFrameLayout.this.aspectRatioListener == null) {

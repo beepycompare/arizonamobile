@@ -5,9 +5,7 @@ import com.google.common.base.Preconditions;
 import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class ReusableBufferedOutputStream extends BufferedOutputStream {
+final class ReusableBufferedOutputStream extends BufferedOutputStream {
     private boolean closed;
 
     public ReusableBufferedOutputStream(OutputStream outputStream) {
@@ -18,7 +16,7 @@ public final class ReusableBufferedOutputStream extends BufferedOutputStream {
         super(outputStream, i);
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.closed = true;
         try {

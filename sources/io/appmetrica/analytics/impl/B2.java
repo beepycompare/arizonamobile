@@ -5,7 +5,6 @@ import android.util.Pair;
 import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class B2 {
     public static void a(Fm fm, JSONObject jSONObject) {
         JSONObject optJSONObject = jSONObject.optJSONObject("attribution");
@@ -18,11 +17,11 @@ public final class B2 {
                     String optString = optJSONObject2.optString("key", null);
                     if (!TextUtils.isEmpty(optString)) {
                         String optString2 = optJSONObject2.optString("value", null);
-                        arrayList.add(new Pair(optString, optString2 != null ? new C0723y2(optString2) : null));
+                        arrayList.add(new Pair(optString, optString2 != null ? new C0724y2(optString2) : null));
                     }
                 }
             }
-            fm.s = new C0749z2(arrayList);
+            fm.s = new C0750z2(arrayList);
         }
     }
 }

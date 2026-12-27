@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class PhoneCallMenuBinding implements ViewBinding {
     public final ConstraintLayout mpCallMenu;
     public final TextView mpCallMenuNumber;
@@ -20,7 +19,7 @@ public final class PhoneCallMenuBinding implements ViewBinding {
         this.mpCallMenuNumber = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

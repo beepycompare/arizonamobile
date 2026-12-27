@@ -5,7 +5,6 @@ import com.arizona.launcher.data.database.LastPlayedDAO;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class DatabaseModule_ProvideLastPlayedDAOFactory implements Factory<LastPlayedDAO> {
     private final Provider<ArizonaDatabase> databaseProvider;
     private final DatabaseModule module;
@@ -15,7 +14,7 @@ public final class DatabaseModule_ProvideLastPlayedDAOFactory implements Factory
         this.databaseProvider = databaseProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public LastPlayedDAO get() {
         return provideLastPlayedDAO(this.module, this.databaseProvider.get());
     }

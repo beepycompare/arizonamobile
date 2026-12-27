@@ -13,19 +13,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
+class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
     private final Pools.Pool<List<Throwable>> exceptionListPool;
     private final List<ModelLoader<Model, Data>> modelLoaders;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MultiModelLoader(List<ModelLoader<Model, Data>> list, Pools.Pool<List<Throwable>> pool) {
+    MultiModelLoader(List<ModelLoader<Model, Data>> list, Pools.Pool<List<Throwable>> pool) {
         this.modelLoaders = list;
         this.exceptionListPool = pool;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(Model model, int i, int i2, Options options) {
         ModelLoader.LoadData<Data> buildLoadData;
         int size = this.modelLoaders.size();
@@ -44,7 +41,7 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
         return new ModelLoader.LoadData<>(key, new MultiFetcher(arrayList, this.exceptionListPool));
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Model model) {
         for (ModelLoader<Model, Data> modelLoader : this.modelLoaders) {
             if (modelLoader.handles(model)) {
@@ -58,7 +55,6 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
         return "MultiModelLoader{modelLoaders=" + Arrays.toString(this.modelLoaders.toArray()) + AbstractJsonLexerKt.END_OBJ;
     }
 
-    /* loaded from: classes4.dex */
     static class MultiFetcher<Data> implements DataFetcher<Data>, DataFetcher.DataCallback<Data> {
         private DataFetcher.DataCallback<? super Data> callback;
         private int currentIndex;
@@ -75,7 +71,7 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
             this.currentIndex = 0;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super Data> dataCallback) {
             this.priority = priority;
             this.callback = dataCallback;
@@ -86,7 +82,7 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
             List<Throwable> list = this.exceptions;
             if (list != null) {
@@ -98,7 +94,7 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
             this.isCancelled = true;
             for (DataFetcher<Data> dataFetcher : this.fetchers) {
@@ -106,17 +102,17 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<Data> getDataClass() {
             return this.fetchers.get(0).getDataClass();
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return this.fetchers.get(0).getDataSource();
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
+        @Override
         public void onDataReady(Data data) {
             if (data != null) {
                 this.callback.onDataReady(data);
@@ -125,7 +121,7 @@ public class MultiModelLoader<Model, Data> implements ModelLoader<Model, Data> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
+        @Override
         public void onLoadFailed(Exception exc) {
             ((List) Preconditions.checkNotNull(this.exceptions)).add(exc);
             startNextOrFail();

@@ -12,7 +12,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ChatBinding implements ViewBinding {
     public final AppCompatImageView binderButton;
     public final ConstraintLayout chat;
@@ -62,7 +61,7 @@ public final class ChatBinding implements ViewBinding {
         this.workButton = workButton;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

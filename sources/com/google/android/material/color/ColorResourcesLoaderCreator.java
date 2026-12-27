@@ -9,15 +9,13 @@ import android.util.Log;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.util.Map;
-/* loaded from: classes4.dex */
 final class ColorResourcesLoaderCreator {
     private static final String TAG = "ColorResLoaderCreator";
 
     private ColorResourcesLoaderCreator() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ResourcesLoader create(Context context, Map<Integer, Integer> map) {
+    static ResourcesLoader create(Context context, Map<Integer, Integer> map) {
         FileDescriptor fileDescriptor;
         try {
             byte[] create = ColorResourcesTableCreator.create(context, map);

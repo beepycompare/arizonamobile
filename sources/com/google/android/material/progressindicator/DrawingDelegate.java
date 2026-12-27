@@ -8,7 +8,6 @@ import android.graphics.PathMeasure;
 import android.graphics.Rect;
 import com.google.android.material.progressindicator.BaseProgressIndicatorSpec;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 abstract class DrawingDelegate<S extends BaseProgressIndicatorSpec> {
     static final float WAVE_SMOOTHNESS = 0.48f;
     final PathMeasure activePathMeasure;
@@ -17,37 +16,19 @@ abstract class DrawingDelegate<S extends BaseProgressIndicatorSpec> {
     S spec;
     final Matrix transform;
 
-    /* loaded from: classes4.dex */
-    protected static class ActiveIndicator {
-        float amplitudeFraction = 1.0f;
-        int color;
-        float endFraction;
-        int gapSize;
-        boolean isDeterminate;
-        float phaseFraction;
-        float rotationDegree;
-        float startFraction;
-    }
-
     abstract void adjustCanvas(Canvas canvas, Rect rect, float f, boolean z, boolean z2);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void drawStopIndicator(Canvas canvas, Paint paint, int i, int i2);
+    abstract void drawStopIndicator(Canvas canvas, Paint paint, int i, int i2);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void fillIndicator(Canvas canvas, Paint paint, ActiveIndicator activeIndicator, int i);
+    abstract void fillIndicator(Canvas canvas, Paint paint, ActiveIndicator activeIndicator, int i);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void fillTrack(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3);
+    abstract void fillTrack(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getPreferredHeight();
+    abstract int getPreferredHeight();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getPreferredWidth();
+    abstract int getPreferredWidth();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void invalidateCachedPaths();
+    abstract void invalidateCachedPaths();
 
     public DrawingDelegate(S s) {
         Path path = new Path();
@@ -58,18 +39,29 @@ abstract class DrawingDelegate<S extends BaseProgressIndicatorSpec> {
         this.transform = new Matrix();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void validateSpecAndAdjustCanvas(Canvas canvas, Rect rect, float f, boolean z, boolean z2) {
+    void validateSpecAndAdjustCanvas(Canvas canvas, Rect rect, float f, boolean z, boolean z2) {
         this.spec.validateSpec();
         adjustCanvas(canvas, rect, f, z, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float vectorToCanvasRotation(float[] fArr) {
+    float vectorToCanvasRotation(float[] fArr) {
         return (float) Math.toDegrees(Math.atan2(fArr[1], fArr[0]));
     }
 
-    /* loaded from: classes4.dex */
+    protected static class ActiveIndicator {
+        float amplitudeFraction = 1.0f;
+        int color;
+        float endFraction;
+        int gapSize;
+        boolean isDeterminate;
+        float phaseFraction;
+        float rotationDegree;
+        float startFraction;
+
+        protected ActiveIndicator() {
+        }
+    }
+
     protected class PathPoint {
         float[] posVec;
         float[] tanVec;
@@ -95,15 +87,13 @@ abstract class DrawingDelegate<S extends BaseProgressIndicatorSpec> {
             this.transform = new Matrix();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void translate(float f, float f2) {
+        void translate(float f, float f2) {
             float[] fArr = this.posVec;
             fArr[0] = fArr[0] + f;
             fArr[1] = fArr[1] + f2;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void scale(float f, float f2) {
+        void scale(float f, float f2) {
             float[] fArr = this.posVec;
             fArr[0] = fArr[0] * f;
             fArr[1] = fArr[1] * f2;
@@ -119,8 +109,7 @@ abstract class DrawingDelegate<S extends BaseProgressIndicatorSpec> {
             return (float) Math.hypot(f - fArr2[0], fArr[1] - fArr2[1]);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void moveAlong(float f) {
+        void moveAlong(float f) {
             float[] fArr;
             float[] fArr2;
             float[] fArr3 = this.tanVec;
@@ -131,8 +120,7 @@ abstract class DrawingDelegate<S extends BaseProgressIndicatorSpec> {
             this.posVec[1] = (float) (fArr2[1] + (d * Math.sin(d2)));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void moveAcross(float f) {
+        void moveAcross(float f) {
             float[] fArr;
             float[] fArr2;
             float[] fArr3 = this.tanVec;

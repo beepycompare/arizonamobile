@@ -6,6 +6,7 @@ import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.container.OpusUtil;
 import androidx.media3.extractor.AacUtil;
 import androidx.media3.extractor.MpegAudioUtil;
+import com.arizonagames.feature.minigames.wireconnection.WireConnectionView;
 import com.google.android.material.internal.ViewUtils;
 import com.google.common.base.Preconditions;
 import com.google.common.math.IntMath;
@@ -15,11 +16,9 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes3.dex */
 final class MpeghUtil {
     private static final int MHAS_SYNC_WORD = 12583333;
 
-    /* loaded from: classes3.dex */
     public static class MhasPacketHeader {
         public static final int PACTYPE_EARCON = 19;
         public static final int PACTYPE_PCMCONFIG = 20;
@@ -49,7 +48,6 @@ final class MpeghUtil {
         @Target({ElementType.TYPE_USE})
         @Documented
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface Type {
         }
     }
@@ -123,7 +121,7 @@ final class MpeghUtil {
     private static double getResamplingRatio(int i) throws ParserException {
         switch (i) {
             case 14700:
-            case AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND /* 16000 */:
+            case AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND:
                 return 3.0d;
             case 22050:
             case 24000:
@@ -134,7 +132,7 @@ final class MpeghUtil {
             case 64000:
                 return 1.5d;
             case 44100:
-            case OpusUtil.SAMPLE_RATE /* 48000 */:
+            case OpusUtil.SAMPLE_RATE:
             case 88200:
             case 96000:
                 return 1.0d;
@@ -203,7 +201,7 @@ final class MpeghUtil {
             case 8:
                 return AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND;
             case 9:
-                return 12000;
+                return WireConnectionView.MAX_CONTACT_GENERATION_ATTEMPTS;
             case 10:
                 return 11025;
             case 11:
@@ -443,7 +441,6 @@ final class MpeghUtil {
     private MpeghUtil() {
     }
 
-    /* loaded from: classes3.dex */
     public static class Mpegh3daConfig {
         public final byte[] compatibleProfileLevelSet;
         public final int profileLevelIndication;

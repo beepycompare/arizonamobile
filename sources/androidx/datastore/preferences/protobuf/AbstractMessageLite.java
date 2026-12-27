@@ -11,16 +11,14 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-/* loaded from: classes2.dex */
 public abstract class AbstractMessageLite<MessageType extends AbstractMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> implements MessageLite {
     protected int memoizedHashCode = 0;
 
-    /* loaded from: classes2.dex */
     protected interface InternalOneOfEnum {
         int getNumber();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public ByteString toByteString() {
         try {
             ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(getSerializedSize());
@@ -31,7 +29,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public byte[] toByteArray() {
         try {
             byte[] bArr = new byte[getSerializedSize()];
@@ -44,14 +42,14 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public void writeTo(final OutputStream output) throws IOException {
         CodedOutputStream newInstance = CodedOutputStream.newInstance(output, CodedOutputStream.computePreferredBufferSize(getSerializedSize()));
         writeTo(newInstance);
         newInstance.flush();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageLite
+    @Override
     public void writeDelimitedTo(final OutputStream output) throws IOException {
         int serializedSize = getSerializedSize();
         CodedOutputStream newInstance = CodedOutputStream.newInstance(output, CodedOutputStream.computePreferredBufferSize(CodedOutputStream.computeUInt32SizeNoTag(serializedSize) + serializedSize));
@@ -68,8 +66,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSerializedSize(Schema schema) {
+    int getSerializedSize(Schema schema) {
         int memoizedSerializedSize = getMemoizedSerializedSize();
         if (memoizedSerializedSize == -1) {
             int serializedSize = schema.getSerializedSize(this);
@@ -79,8 +76,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
         return memoizedSerializedSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UninitializedMessageException newUninitializedMessageException() {
+    UninitializedMessageException newUninitializedMessageException() {
         return new UninitializedMessageException(this);
     }
 
@@ -88,35 +84,31 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
         return "Serializing " + getClass().getName() + " to a " + target + " threw an IOException (should never happen).";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static void checkByteStringIsUtf8(ByteString byteString) throws IllegalArgumentException {
+    protected static void checkByteStringIsUtf8(ByteString byteString) throws IllegalArgumentException {
         if (!byteString.isValidUtf8()) {
             throw new IllegalArgumentException("Byte string is not UTF-8.");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static <T> void addAll(final Iterable<T> values, final List<? super T> list) {
+    protected static <T> void addAll(final Iterable<T> values, final List<? super T> list) {
         Builder.addAll((Iterable) values, (List) list);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Builder<MessageType extends AbstractMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> implements MessageLite.Builder {
-        @Override // 
-        /* renamed from: clone */
+        @Override
         public abstract BuilderType mo8733clone();
 
         protected abstract BuilderType internalMergeFrom(MessageType message);
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public abstract BuilderType mergeFrom(final CodedInputStream input, final ExtensionRegistryLite extensionRegistry) throws IOException;
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final CodedInputStream input) throws IOException {
             return mergeFrom(input, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final ByteString data) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newCodedInput = data.newCodedInput();
@@ -130,7 +122,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final ByteString data, final ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newCodedInput = data.newCodedInput();
@@ -144,12 +136,12 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final byte[] data) throws InvalidProtocolBufferException {
             return mergeFrom(data, 0, data.length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final byte[] data, final int off, final int len) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newInstance = CodedInputStream.newInstance(data, off, len);
@@ -163,12 +155,12 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final byte[] data, final ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             return mergeFrom(data, 0, data.length, extensionRegistry);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final byte[] data, final int off, final int len, final ExtensionRegistryLite extensionRegistry) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newInstance = CodedInputStream.newInstance(data, off, len);
@@ -182,7 +174,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final InputStream input) throws IOException {
             CodedInputStream newInstance = CodedInputStream.newInstance(input);
             mergeFrom(newInstance);
@@ -190,7 +182,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final InputStream input, final ExtensionRegistryLite extensionRegistry) throws IOException {
             CodedInputStream newInstance = CodedInputStream.newInstance(input);
             mergeFrom(newInstance, extensionRegistry);
@@ -198,23 +190,20 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class LimitedInputStream extends FilterInputStream {
+        static final class LimitedInputStream extends FilterInputStream {
             private int limit;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            public LimitedInputStream(InputStream in, int limit) {
+            LimitedInputStream(InputStream in, int limit) {
                 super(in);
                 this.limit = limit;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int available() throws IOException {
                 return Math.min(super.available(), this.limit);
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int read() throws IOException {
                 if (this.limit <= 0) {
                     return -1;
@@ -226,7 +215,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
                 return read;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int read(final byte[] b, final int off, int len) throws IOException {
                 int i = this.limit;
                 if (i <= 0) {
@@ -239,7 +228,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
                 return read;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public long skip(final long n) throws IOException {
                 int skip = (int) super.skip(Math.min(n, this.limit));
                 if (skip >= 0) {
@@ -249,7 +238,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public boolean mergeDelimitedFrom(final InputStream input, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int read = input.read();
             if (read == -1) {
@@ -259,13 +248,12 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             return true;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public boolean mergeDelimitedFrom(final InputStream input) throws IOException {
             return mergeDelimitedFrom(input, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.datastore.preferences.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(final MessageLite other) {
             if (!getDefaultInstanceForType().getClass().isInstance(other)) {
                 throw new IllegalArgumentException("mergeFrom(MessageLite) can only merge messages of the same type.");
@@ -294,8 +282,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public static UninitializedMessageException newUninitializedMessageException(MessageLite message) {
+        protected static UninitializedMessageException newUninitializedMessageException(MessageLite message) {
             return new UninitializedMessageException(message);
         }
 

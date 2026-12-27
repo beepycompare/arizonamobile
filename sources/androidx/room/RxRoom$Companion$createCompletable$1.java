@@ -12,21 +12,16 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: RxRoom.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.room.RxRoom$Companion$createCompletable$1", f = "RxRoom.kt", i = {}, l = {96}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes3.dex */
 final class RxRoom$Companion$createCompletable$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function1<SQLiteConnection, Unit> $block;
-    final /* synthetic */ RoomDatabase $db;
-    final /* synthetic */ boolean $inTransaction;
-    final /* synthetic */ boolean $isReadOnly;
+    final Function1<SQLiteConnection, Unit> $block;
+    final RoomDatabase $db;
+    final boolean $inTransaction;
+    final boolean $isReadOnly;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public RxRoom$Companion$createCompletable$1(RoomDatabase roomDatabase, boolean z, boolean z2, Function1<? super SQLiteConnection, Unit> function1, Continuation<? super RxRoom$Companion$createCompletable$1> continuation) {
+    RxRoom$Companion$createCompletable$1(RoomDatabase roomDatabase, boolean z, boolean z2, Function1<? super SQLiteConnection, Unit> function1, Continuation<? super RxRoom$Companion$createCompletable$1> continuation) {
         super(2, continuation);
         this.$db = roomDatabase;
         this.$isReadOnly = z;
@@ -34,17 +29,17 @@ final class RxRoom$Companion$createCompletable$1 extends SuspendLambda implement
         this.$block = function1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new RxRoom$Companion$createCompletable$1(this.$db, this.$isReadOnly, this.$inTransaction, this.$block, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((RxRoom$Companion$createCompletable$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

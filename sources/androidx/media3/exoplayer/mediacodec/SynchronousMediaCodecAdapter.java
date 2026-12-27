@@ -14,19 +14,17 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
     private final MediaCodec codec;
     private final LoudnessCodecController loudnessCodecController;
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public boolean needsReconfiguration() {
         return false;
     }
 
-    /* loaded from: classes3.dex */
     public static class Factory implements MediaCodecAdapter.Factory {
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.Factory
+        @Override
         public MediaCodecAdapter createAdapter(MediaCodecAdapter.Configuration configuration) throws IOException {
             MediaCodec createCodec;
             MediaCodec mediaCodec = null;
@@ -74,12 +72,12 @@ public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
         loudnessCodecController.addMediaCodec(mediaCodec);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public int dequeueInputBufferIndex() {
         return this.codec.dequeueInputBuffer(0L);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public int dequeueOutputBufferIndex(MediaCodec.BufferInfo bufferInfo) {
         int dequeueOutputBuffer;
         do {
@@ -88,47 +86,47 @@ public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
         return dequeueOutputBuffer;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public MediaFormat getOutputFormat() {
         return this.codec.getOutputFormat();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public ByteBuffer getInputBuffer(int i) {
         return this.codec.getInputBuffer(i);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public ByteBuffer getOutputBuffer(int i) {
         return this.codec.getOutputBuffer(i);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void queueInputBuffer(int i, int i2, int i3, long j, int i4) {
         this.codec.queueInputBuffer(i, i2, i3, j, i4);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void queueSecureInputBuffer(int i, int i2, CryptoInfo cryptoInfo, long j, int i3) {
         this.codec.queueSecureInputBuffer(i, i2, cryptoInfo.getFrameworkCryptoInfo(), j, i3);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void releaseOutputBuffer(int i, boolean z) {
         this.codec.releaseOutputBuffer(i, z);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void releaseOutputBuffer(int i, long j) {
         this.codec.releaseOutputBuffer(i, j);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void flush() {
         this.codec.flush();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void release() {
         LoudnessCodecController loudnessCodecController;
         try {
@@ -143,53 +141,51 @@ public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
         }
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void setOnFrameRenderedListener(final MediaCodecAdapter.OnFrameRenderedListener onFrameRenderedListener, Handler handler) {
-        this.codec.setOnFrameRenderedListener(new MediaCodec.OnFrameRenderedListener() { // from class: androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter$$ExternalSyntheticLambda0
-            @Override // android.media.MediaCodec.OnFrameRenderedListener
+        this.codec.setOnFrameRenderedListener(new MediaCodec.OnFrameRenderedListener() {
+            @Override
             public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
                 SynchronousMediaCodecAdapter.this.m8930xe3d0a01f(onFrameRenderedListener, mediaCodec, j, j2);
             }
         }, handler);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOnFrameRenderedListener$0$androidx-media3-exoplayer-mediacodec-SynchronousMediaCodecAdapter  reason: not valid java name */
-    public /* synthetic */ void m8930xe3d0a01f(MediaCodecAdapter.OnFrameRenderedListener onFrameRenderedListener, MediaCodec mediaCodec, long j, long j2) {
+    void m8930xe3d0a01f(MediaCodecAdapter.OnFrameRenderedListener onFrameRenderedListener, MediaCodec mediaCodec, long j, long j2) {
         onFrameRenderedListener.onFrameRendered(this, j, j2);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void setOutputSurface(Surface surface) {
         this.codec.setOutputSurface(surface);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void detachOutputSurface() {
         this.codec.detachOutputSurface();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void setParameters(Bundle bundle) {
         this.codec.setParameters(bundle);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void setVideoScalingMode(int i) {
         this.codec.setVideoScalingMode(i);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public PersistableBundle getMetrics() {
         return this.codec.getMetrics();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void subscribeToVendorParameters(List<String> list) {
         this.codec.subscribeToVendorParameters(list);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
+    @Override
     public void unsubscribeFromVendorParameters(List<String> list) {
         this.codec.unsubscribeFromVendorParameters(list);
     }

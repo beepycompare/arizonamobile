@@ -10,23 +10,18 @@ import androidx.compose.ui.graphics.Shape;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NavigationDrawer.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class NavigationDrawerKt$ModalDrawerSheet$2 implements Function3<DrawerPredictiveBackState, Composer, Integer, Unit> {
-    final /* synthetic */ Function3<ColumnScope, Composer, Integer, Unit> $content;
-    final /* synthetic */ long $drawerContainerColor;
-    final /* synthetic */ long $drawerContentColor;
-    final /* synthetic */ Shape $drawerShape;
-    final /* synthetic */ DrawerState $drawerState;
-    final /* synthetic */ float $drawerTonalElevation;
-    final /* synthetic */ Modifier $modifier;
-    final /* synthetic */ WindowInsets $windowInsets;
+final class NavigationDrawerKt$ModalDrawerSheet$2 implements Function3<DrawerPredictiveBackState, Composer, Integer, Unit> {
+    final Function3<ColumnScope, Composer, Integer, Unit> $content;
+    final long $drawerContainerColor;
+    final long $drawerContentColor;
+    final Shape $drawerShape;
+    final DrawerState $drawerState;
+    final float $drawerTonalElevation;
+    final Modifier $modifier;
+    final WindowInsets $windowInsets;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public NavigationDrawerKt$ModalDrawerSheet$2(WindowInsets windowInsets, Modifier modifier, Shape shape, long j, long j2, float f, DrawerState drawerState, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3) {
+    NavigationDrawerKt$ModalDrawerSheet$2(WindowInsets windowInsets, Modifier modifier, Shape shape, long j, long j2, float f, DrawerState drawerState, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3) {
         this.$windowInsets = windowInsets;
         this.$modifier = modifier;
         this.$drawerShape = shape;
@@ -37,8 +32,8 @@ public final class NavigationDrawerKt$ModalDrawerSheet$2 implements Function3<Dr
         this.$content = function3;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(DrawerPredictiveBackState drawerPredictiveBackState, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(DrawerPredictiveBackState drawerPredictiveBackState, Composer composer, Integer num) {
         invoke(drawerPredictiveBackState, composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -69,8 +64,8 @@ public final class NavigationDrawerKt$ModalDrawerSheet$2 implements Function3<Dr
         final DrawerState drawerState = this.$drawerState;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new FloatProducer() { // from class: androidx.compose.material3.NavigationDrawerKt$ModalDrawerSheet$2$$ExternalSyntheticLambda0
-                @Override // androidx.compose.material3.internal.FloatProducer
+            rememberedValue = new FloatProducer() {
+                @Override
                 public final float invoke() {
                     float offset;
                     offset = DrawerState.this.getAnchoredDraggableState$material3().getOffset();

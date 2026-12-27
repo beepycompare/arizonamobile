@@ -10,8 +10,6 @@ import com.google.android.gms.common.util.ProcessUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class BackgroundDetector implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
     private static final BackgroundDetector zza = new BackgroundDetector();
     private final AtomicBoolean zzb = new AtomicBoolean();
@@ -19,8 +17,6 @@ public final class BackgroundDetector implements Application.ActivityLifecycleCa
     private final ArrayList zzd = new ArrayList();
     private boolean zze = false;
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface BackgroundStateChangeListener {
         void onBackgroundStateChanged(boolean z);
     }
@@ -62,7 +58,7 @@ public final class BackgroundDetector implements Application.ActivityLifecycleCa
         return this.zzb.get();
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityCreated(Activity activity, Bundle bundle) {
         AtomicBoolean atomicBoolean = this.zzc;
         boolean compareAndSet = this.zzb.compareAndSet(true, false);
@@ -72,15 +68,15 @@ public final class BackgroundDetector implements Application.ActivityLifecycleCa
         }
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityDestroyed(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityPaused(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityResumed(Activity activity) {
         AtomicBoolean atomicBoolean = this.zzc;
         boolean compareAndSet = this.zzb.compareAndSet(true, false);
@@ -90,27 +86,27 @@ public final class BackgroundDetector implements Application.ActivityLifecycleCa
         }
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityStarted(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityStopped(Activity activity) {
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public final void onConfigurationChanged(Configuration configuration) {
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public final void onLowMemory() {
     }
 
-    @Override // android.content.ComponentCallbacks2
+    @Override
     public final void onTrimMemory(int i) {
         if (i == 20 && this.zzb.compareAndSet(false, true)) {
             this.zzc.set(true);

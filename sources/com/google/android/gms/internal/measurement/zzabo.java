@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabo extends RuntimeException {
     private zzabo(String str, String str2) {
         super(str);
@@ -48,7 +46,7 @@ public final class zzabo extends RuntimeException {
         return sb.toString();
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public final synchronized Throwable fillInStackTrace() {
         return this;
     }

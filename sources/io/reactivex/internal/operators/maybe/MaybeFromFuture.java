@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class MaybeFromFuture<T> extends Maybe<T> {
     final Future<? extends T> future;
     final long timeout;
@@ -20,7 +19,7 @@ public final class MaybeFromFuture<T> extends Maybe<T> {
         this.unit = timeUnit;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         Object obj;
         Disposable empty = Disposables.empty();

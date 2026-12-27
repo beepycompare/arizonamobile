@@ -1,20 +1,21 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzabp extends zzabn {
     private static final String zza;
 
-    /* JADX WARN: Code restructure failed: missing block: B:3:0x000c, code lost:
-        if (r0.matches("\\n|\\r(?:\\n)?") == false) goto L4;
-     */
     static {
-        String str;
-        try {
-            str = System.getProperty("line.separator");
-        } catch (SecurityException unused) {
-        }
-        str = "\n";
-        zza = str;
+        /*
+            java.lang.String r0 = "line.separator"
+            java.lang.String r0 = java.lang.System.getProperty(r0)     // Catch: java.lang.SecurityException -> Le
+            java.lang.String r1 = "\\n|\\r(?:\\n)?"
+            boolean r1 = r0.matches(r1)     // Catch: java.lang.SecurityException -> Le
+            if (r1 != 0) goto L10
+        Le:
+            java.lang.String r0 = "\n"
+        L10:
+            com.google.android.gms.internal.measurement.zzabp.zza = r0
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzabp.<clinit>():void");
     }
 
     static int zze(String str, int i) throws zzabo {
@@ -37,94 +38,20 @@ public abstract class zzabp extends zzabn {
 
     abstract int zzb(zzabm zzabmVar, int i, String str, int i2, int i3, int i4) throws zzabo;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00ad, code lost:
-        r0 = r14;
-        r4 = zze(r3, r0.zzb(r15, r2, r3, r4, r5, r6));
-        r14 = r0;
-        r1 = r2;
-        r0 = r9;
-     */
-    @Override // com.google.android.gms.internal.measurement.zzabn
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzc(zzabm zzabmVar) throws zzabo {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String zzi = zzabmVar.zzi();
-        int zze = zze(zzi, 0);
-        int i5 = 0;
-        int i6 = -1;
-        while (zze >= 0) {
-            int i7 = zze + 1;
-            int i8 = i7;
-            int i9 = 0;
-            while (i8 < zzi.length()) {
-                int i10 = i8 + 1;
-                char charAt = zzi.charAt(i8);
-                char c = (char) (charAt - '0');
-                if (c >= '\n') {
-                    if (charAt == '$') {
-                        if (i8 - i7 != 0) {
-                            if (zzi.charAt(i7) != '0') {
-                                int i11 = i9 - 1;
-                                if (i10 != zzi.length()) {
-                                    zzi.charAt(i10);
-                                    i4 = i5;
-                                    i3 = i8 + 2;
-                                    i = i10;
-                                    i2 = i11;
-                                } else {
-                                    throw zzabo.zzc("unterminated parameter", zzi, zze);
-                                }
-                            } else {
-                                throw zzabo.zza("index has leading zero", zzi, zze, i10);
-                            }
-                        } else {
-                            throw zzabo.zza("missing index", zzi, zze, i10);
-                        }
-                    } else if (charAt != '<') {
-                        int i12 = i5 + 1;
-                        i = i7;
-                        i2 = i5;
-                        i3 = i10;
-                        i4 = i12;
-                    } else if (i6 != -1) {
-                        if (i10 != zzi.length()) {
-                            zzi.charAt(i10);
-                            i4 = i5;
-                            i3 = i8 + 2;
-                            i = i10;
-                            i2 = i6;
-                        } else {
-                            throw zzabo.zzc("unterminated parameter", zzi, zze);
-                        }
-                    } else {
-                        throw zzabo.zza("invalid relative parameter", zzi, zze, i10);
-                    }
-                    int i13 = i3 - 1;
-                    while (i13 < zzi.length()) {
-                        if (((char) ((zzi.charAt(i13) & 65503) - 65)) < 26) {
-                            break;
-                        }
-                        i13++;
-                    }
-                    throw zzabo.zzc("unterminated parameter", zzi, zze);
-                }
-                i9 = (i9 * 10) + c;
-                if (i9 >= 1000000) {
-                    throw zzabo.zza("index too large", zzi, zze, i10);
-                }
-                i8 = i10;
-            }
-            throw zzabo.zzc("unterminated parameter", zzi, zze);
-        }
+    protected final void zzc(com.google.android.gms.internal.measurement.zzabm r15) throws com.google.android.gms.internal.measurement.zzabo {
+        /*
+            Method dump skipped, instructions count: 204
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzabp.zzc(com.google.android.gms.internal.measurement.zzabm):void");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzabn
+    @Override
     public final void zzd(StringBuilder sb, String str, int i, int i2) {
         int i3 = i;
         while (i < i2) {

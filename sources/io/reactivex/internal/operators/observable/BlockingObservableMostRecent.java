@@ -6,7 +6,6 @@ import io.reactivex.internal.util.NotificationLite;
 import io.reactivex.observers.DefaultObserver;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class BlockingObservableMostRecent<T> implements Iterable<T> {
     final T initialValue;
     final ObservableSource<T> source;
@@ -16,14 +15,13 @@ public final class BlockingObservableMostRecent<T> implements Iterable<T> {
         this.initialValue = t;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         MostRecentObserver mostRecentObserver = new MostRecentObserver(this.initialValue);
         this.source.subscribe(mostRecentObserver);
         return mostRecentObserver.getIterable();
     }
 
-    /* loaded from: classes5.dex */
     static final class MostRecentObserver<T> extends DefaultObserver<T> {
         volatile Object value;
 
@@ -31,17 +29,17 @@ public final class BlockingObservableMostRecent<T> implements Iterable<T> {
             this.value = NotificationLite.next(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.value = NotificationLite.complete();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.value = NotificationLite.error(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.value = NotificationLite.next(t);
         }
@@ -50,22 +48,20 @@ public final class BlockingObservableMostRecent<T> implements Iterable<T> {
             return new Iterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class Iterator implements java.util.Iterator<T> {
+        final class Iterator implements java.util.Iterator<T> {
             private Object buf;
 
             Iterator() {
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 Object obj = MostRecentObserver.this.value;
                 this.buf = obj;
                 return !NotificationLite.isComplete(obj);
             }
 
-            @Override // java.util.Iterator
+            @Override
             public T next() {
                 try {
                     if (this.buf == null) {
@@ -85,7 +81,7 @@ public final class BlockingObservableMostRecent<T> implements Iterable<T> {
                 }
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 throw new UnsupportedOperationException("Read only iterator");
             }

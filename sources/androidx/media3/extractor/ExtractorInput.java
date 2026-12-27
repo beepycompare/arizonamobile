@@ -2,7 +2,6 @@ package androidx.media3.extractor;
 
 import androidx.media3.common.DataReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public interface ExtractorInput extends DataReader {
     void advancePeekPosition(int i) throws IOException;
 
@@ -20,7 +19,7 @@ public interface ExtractorInput extends DataReader {
 
     boolean peekFully(byte[] bArr, int i, int i2, boolean z) throws IOException;
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     int read(byte[] bArr, int i, int i2) throws IOException;
 
     void readFully(byte[] bArr, int i, int i2) throws IOException;

@@ -23,27 +23,21 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: WideNavigationRail.android.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class WideNavigationRail_androidKt$ModalWideNavigationRailDialog$dialog$1$1$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ State<Function2<Composer, Integer, Unit>> $currentContent$delegate;
+final class WideNavigationRail_androidKt$ModalWideNavigationRailDialog$dialog$1$1$1 implements Function2<Composer, Integer, Unit> {
+    final State<Function2<Composer, Integer, Unit>> $currentContent$delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public WideNavigationRail_androidKt$ModalWideNavigationRailDialog$dialog$1$1$1(State<? extends Function2<? super Composer, ? super Integer, Unit>> state) {
+    WideNavigationRail_androidKt$ModalWideNavigationRailDialog$dialog$1$1$1(State<? extends Function2<? super Composer, ? super Integer, Unit>> state) {
         this.$currentContent$delegate = state;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.dialog(semanticsPropertyReceiver);
         return Unit.INSTANCE;
     }
@@ -62,8 +56,8 @@ public final class WideNavigationRail_androidKt$ModalWideNavigationRailDialog$di
         ComposerKt.sourceInformationMarkerStart(composer, -70825244, "CC(remember):WideNavigationRail.android.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.WideNavigationRail_androidKt$ModalWideNavigationRailDialog$dialog$1$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return WideNavigationRail_androidKt$ModalWideNavigationRailDialog$dialog$1$1$1.invoke$lambda$1$lambda$0((SemanticsPropertyReceiver) obj);
                 }

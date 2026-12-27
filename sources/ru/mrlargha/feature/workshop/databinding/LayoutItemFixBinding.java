@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.databinding.ItemInfoCostBinding;
 import ru.mrlargha.commonui.databinding.ItemInventoryBinding;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class LayoutItemFixBinding implements ViewBinding {
     public final Button btnFixItem;
     public final ItemInfoCostBinding costFieldPainting;
@@ -41,7 +40,7 @@ public final class LayoutItemFixBinding implements ViewBinding {
         this.tvTitleDescription = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

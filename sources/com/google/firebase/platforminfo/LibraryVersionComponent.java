@@ -5,10 +5,8 @@ import com.google.firebase.components.Component;
 import com.google.firebase.components.ComponentContainer;
 import com.google.firebase.components.ComponentFactory;
 import com.google.firebase.components.Dependency;
-/* loaded from: classes4.dex */
 public class LibraryVersionComponent {
 
-    /* loaded from: classes4.dex */
     public interface VersionExtractor<T> {
         String extract(T t);
     }
@@ -21,8 +19,8 @@ public class LibraryVersionComponent {
     }
 
     public static Component<?> fromContext(final String str, final VersionExtractor<Context> versionExtractor) {
-        return Component.intoSetBuilder(LibraryVersion.class).add(Dependency.required(Context.class)).factory(new ComponentFactory() { // from class: com.google.firebase.platforminfo.LibraryVersionComponent$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.components.ComponentFactory
+        return Component.intoSetBuilder(LibraryVersion.class).add(Dependency.required(Context.class)).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 LibraryVersion create;
                 create = LibraryVersion.create(str, versionExtractor.extract((Context) componentContainer.get(Context.class)));

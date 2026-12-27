@@ -3,7 +3,6 @@ package io.reactivex.internal.operators.flowable;
 import io.reactivex.Flowable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableFromPublisher<T> extends Flowable<T> {
     final Publisher<? extends T> publisher;
 
@@ -11,7 +10,7 @@ public final class FlowableFromPublisher<T> extends Flowable<T> {
         this.publisher = publisher;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.publisher.subscribe(subscriber);
     }

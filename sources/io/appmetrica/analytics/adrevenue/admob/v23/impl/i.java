@@ -5,17 +5,16 @@ import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd;
 import io.appmetrica.analytics.coreutils.internal.reflection.ReflectionUtils;
 import io.appmetrica.analytics.modulesapi.internal.client.ClientContext;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdType;
-/* loaded from: classes5.dex */
 public final class i extends e {
     public i(b bVar, ClientContext clientContext) {
         super(bVar, clientContext);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final boolean process(Object... objArr) {
         if (ReflectionUtils.isArgumentsOfClasses(objArr, AdValue.class, RewardedInterstitialAd.class)) {
             RewardedInterstitialAd rewardedInterstitialAd = (RewardedInterstitialAd) objArr[1];
-            this.f230a.getClass();
+            this.f229a.getClass();
             a(b.a((AdValue) objArr[0], ModuleAdType.OTHER, "rewardedInterstitialAd", rewardedInterstitialAd.getResponseInfo(), rewardedInterstitialAd.getAdUnitId()));
             return true;
         }

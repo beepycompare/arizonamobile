@@ -8,7 +8,6 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class DefaultExtractorInput implements ExtractorInput {
     private static final int PEEK_MAX_FREE_SPACE = 524288;
     private static final int PEEK_MIN_FREE_SPACE_AFTER_RESIZE = 65536;
@@ -31,7 +30,7 @@ public final class DefaultExtractorInput implements ExtractorInput {
         this.streamLength = j2;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput, androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         DefaultExtractorInput defaultExtractorInput;
         int readFromPeekBuffer = readFromPeekBuffer(bArr, i, i2);
@@ -45,7 +44,7 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return readFromPeekBuffer;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public boolean readFully(byte[] bArr, int i, int i2, boolean z) throws IOException {
         int readFromPeekBuffer = readFromPeekBuffer(bArr, i, i2);
         while (readFromPeekBuffer < i2 && readFromPeekBuffer != -1) {
@@ -55,12 +54,12 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return readFromPeekBuffer != -1;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public void readFully(byte[] bArr, int i, int i2) throws IOException {
         readFully(bArr, i, i2, false);
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public int skip(int i) throws IOException {
         DefaultExtractorInput defaultExtractorInput;
         int skipFromPeekBuffer = skipFromPeekBuffer(i);
@@ -75,7 +74,7 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return skipFromPeekBuffer;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public boolean skipFully(int i, boolean z) throws IOException {
         int skipFromPeekBuffer = skipFromPeekBuffer(i);
         while (skipFromPeekBuffer < i && skipFromPeekBuffer != -1) {
@@ -85,12 +84,12 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return skipFromPeekBuffer != -1;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public void skipFully(int i) throws IOException {
         skipFully(i, false);
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public int peek(byte[] bArr, int i, int i2) throws IOException {
         DefaultExtractorInput defaultExtractorInput;
         int min;
@@ -114,7 +113,7 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return min;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public boolean peekFully(byte[] bArr, int i, int i2, boolean z) throws IOException {
         if (advancePeekPosition(i2, z)) {
             System.arraycopy(this.peekBuffer, this.peekBufferPosition - i2, bArr, i, i2);
@@ -123,12 +122,12 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return false;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public void peekFully(byte[] bArr, int i, int i2) throws IOException {
         peekFully(bArr, i, i2, false);
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public boolean advancePeekPosition(int i, boolean z) throws IOException {
         ensureSpaceForPeek(i);
         int i2 = this.peekBufferLength - this.peekBufferPosition;
@@ -149,32 +148,32 @@ public final class DefaultExtractorInput implements ExtractorInput {
         return true;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public void advancePeekPosition(int i) throws IOException {
         advancePeekPosition(i, false);
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public void resetPeekPosition() {
         this.peekBufferPosition = 0;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public long getPeekPosition() {
         return this.position + this.peekBufferPosition;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public long getPosition() {
         return this.position;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public long getLength() {
         return this.streamLength;
     }
 
-    @Override // androidx.media3.extractor.ExtractorInput
+    @Override
     public <E extends Throwable> void setRetryPosition(long j, E e) throws Throwable {
         Preconditions.checkArgument(j >= 0);
         this.position = j;

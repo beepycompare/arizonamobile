@@ -4,24 +4,23 @@ import com.arkivanov.decompose.ComponentContext;
 import com.miami.game.feature.settings.ui.SettingsComponent;
 import dagger.internal.InstanceFactory;
 import javax.inject.Provider;
-/* loaded from: classes5.dex */
 public final class SettingsComponent_Factory_Impl implements SettingsComponent.Factory {
-    private final C0089SettingsComponent_Factory delegateFactory;
+    private final C0090SettingsComponent_Factory delegateFactory;
 
-    SettingsComponent_Factory_Impl(C0089SettingsComponent_Factory delegateFactory) {
+    SettingsComponent_Factory_Impl(C0090SettingsComponent_Factory delegateFactory) {
         this.delegateFactory = delegateFactory;
     }
 
-    @Override // com.miami.game.feature.settings.ui.SettingsComponent.Factory
+    @Override
     public SettingsComponent invoke(ComponentContext componentContext) {
         return this.delegateFactory.get(componentContext);
     }
 
-    public static Provider<SettingsComponent.Factory> create(C0089SettingsComponent_Factory delegateFactory) {
+    public static Provider<SettingsComponent.Factory> create(C0090SettingsComponent_Factory delegateFactory) {
         return InstanceFactory.create(new SettingsComponent_Factory_Impl(delegateFactory));
     }
 
-    public static dagger.internal.Provider<SettingsComponent.Factory> createFactoryProvider(C0089SettingsComponent_Factory delegateFactory) {
+    public static dagger.internal.Provider<SettingsComponent.Factory> createFactoryProvider(C0090SettingsComponent_Factory delegateFactory) {
         return InstanceFactory.create(new SettingsComponent_Factory_Impl(delegateFactory));
     }
 }

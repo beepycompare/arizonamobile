@@ -11,7 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes3.dex */
 public class PackageHandler implements IPackageHandler, IActivityPackageSender.ResponseDataCallbackSubscriber {
     private static final String PACKAGE_QUEUE_FILENAME = "AdjustIoPackageQueue";
     private static final String PACKAGE_QUEUE_NAME = "Package queue";
@@ -31,15 +30,14 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
 
     public PackageHandler(IActivityHandler iActivityHandler, Context context, boolean z, IActivityPackageSender iActivityPackageSender) {
         init(iActivityHandler, context, z, iActivityPackageSender);
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PackageHandler.1
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 PackageHandler.this.initI();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addI(ActivityPackage activityPackage) {
         if (this.isRetrying) {
             activityPackage.setWaitBeforeSendTimeSeconds(this.totalWaitTimeSeconds - ((System.currentTimeMillis() - this.retryStartedAtTimeMilliSeconds) / 1000.0d));
@@ -59,7 +57,6 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         deletePackageQueue(context);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void flushI() {
         this.packageQueue.clear();
         writePackageQueueI();
@@ -74,7 +71,6 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         return hashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void initI() {
         this.isSending = new AtomicBoolean();
         readPackageQueueI();
@@ -95,7 +91,6 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendFirstI() {
         if (this.packageQueue.isEmpty()) {
             return;
@@ -116,7 +111,6 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendNextI(Long l) {
         this.isRetrying = false;
         this.retryStartedAtTimeMilliSeconds = 0L;
@@ -127,8 +121,8 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         this.packageQueue.remove(0);
         writePackageQueueI();
         if (l != null && l.longValue() > 0) {
-            Runnable runnable = new Runnable() { // from class: com.adjust.sdk.PackageHandler.7
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public final void run() {
                     PackageHandler.this.logger.verbose("Package handler finished waiting to continue", new Object[0]);
                     PackageHandler.this.isSending.set(false);
@@ -149,27 +143,27 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         this.logger.debug("Package handler wrote %d packages", Integer.valueOf(this.packageQueue.size()));
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void addPackage(final ActivityPackage activityPackage) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PackageHandler.2
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 PackageHandler.this.addI(activityPackage);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void flush() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PackageHandler.6
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 PackageHandler.this.flushI();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void init(IActivityHandler iActivityHandler, Context context, boolean z, IActivityPackageSender iActivityPackageSender) {
         this.activityHandlerWeakRef = new WeakReference<>(iActivityHandler);
         this.context = context;
@@ -177,7 +171,7 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         this.activityPackageSender = iActivityPackageSender;
     }
 
-    @Override // com.adjust.sdk.network.IActivityPackageSender.ResponseDataCallbackSubscriber
+    @Override
     public void onResponseDataCallback(final ResponseData responseData) {
         long waitingTime;
         this.logger.debug("Got response in PackageHandler", new Object[0]);
@@ -186,8 +180,8 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
             iActivityHandler.gotOptOutResponse();
         }
         if (!responseData.willRetry) {
-            this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PackageHandler.4
-                @Override // java.lang.Runnable
+            this.scheduler.submit(new Runnable() {
+                @Override
                 public final void run() {
                     PackageHandler.this.sendNextI(responseData.continueIn);
                 }
@@ -206,8 +200,8 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         if (iActivityHandler != null) {
             iActivityHandler.finishedTrackingActivity(responseData);
         }
-        Runnable runnable = new Runnable() { // from class: com.adjust.sdk.PackageHandler.5
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 PackageHandler.this.logger.verbose("Package handler can send", new Object[0]);
                 PackageHandler.this.isSending.set(false);
@@ -235,27 +229,27 @@ public class PackageHandler implements IPackageHandler, IActivityPackageSender.R
         activityPackage.setWaitBeforeSendTimeSeconds(activityPackage.getWaitBeforeSendTimeSeconds() + d);
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void pauseSending() {
         this.paused = true;
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void resumeSending() {
         this.paused = false;
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void sendFirstPackage() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PackageHandler.3
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 PackageHandler.this.sendFirstI();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IPackageHandler
+    @Override
     public void teardown() {
         this.logger.verbose("PackageHandler teardown", new Object[0]);
         ThreadScheduler threadScheduler = this.scheduler;

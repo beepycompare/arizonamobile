@@ -4,8 +4,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzai implements zzao, zzak {
     protected final String zzd;
     protected final Map zze = new HashMap();
@@ -39,27 +37,27 @@ public abstract class zzai implements zzao, zzak {
 
     public abstract zzao zza(zzg zzgVar, List list);
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final String zzc() {
         return this.zzd;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzcG(String str, zzg zzgVar, List list) {
         return "toString".equals(str) ? new zzas(this.zzd) : zzak.zzu(this, new zzas(str), zzgVar, list);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Double zzd() {
         return Double.valueOf(Double.NaN);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Boolean zze() {
         return true;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Iterator zzf() {
         return zzak.zzv(this.zze);
     }
@@ -68,18 +66,18 @@ public abstract class zzai implements zzao, zzak {
         return this.zzd;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzak
+    @Override
     public final boolean zzj(String str) {
         return this.zze.containsKey(str);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzak
+    @Override
     public final zzao zzk(String str) {
         Map map = this.zze;
         return map.containsKey(str) ? (zzao) map.get(str) : zzf;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzak
+    @Override
     public final void zzm(String str, zzao zzaoVar) {
         Map map = this.zze;
         if (zzaoVar == null) {
@@ -89,7 +87,7 @@ public abstract class zzai implements zzao, zzak {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public zzao zzt() {
         return this;
     }

@@ -11,9 +11,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FeatureMapping.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\f2\u0006\u0010\u0011\u001a\u00020\fR#\u0010\u0004\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u00070\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Landroidx/graphics/shapes/MappingHelper;", "", "<init>", "()V", "mapping", "", "Lkotlin/Pair;", "", "getMapping", "()Ljava/util/List;", "usedF1", "", "Landroidx/graphics/shapes/ProgressableFeature;", "usedF2", "addMapping", "", "f1", "f2", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class MappingHelper {
     private final List<Pair<Float, Float>> mapping = new ArrayList();
     private final Set<ProgressableFeature> usedF1 = new LinkedHashSet();
@@ -31,13 +29,12 @@ final class MappingHelper {
         }
         List<Pair<Float, Float>> list = this.mapping;
         final Float valueOf = Float.valueOf(f1.getProgress());
-        int binarySearch = CollectionsKt.binarySearch(list, 0, list.size(), new Function1<Pair<? extends Float, ? extends Float>, Integer>() { // from class: androidx.graphics.shapes.MappingHelper$addMapping$$inlined$binarySearchBy$default$1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        int binarySearch = CollectionsKt.binarySearch(list, 0, list.size(), new Function1<Pair<? extends Float, ? extends Float>, Integer>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Integer invoke(Pair<? extends Float, ? extends Float> pair) {
                 return Integer.valueOf(ComparisonsKt.compareValues(pair.getFirst(), valueOf));
             }

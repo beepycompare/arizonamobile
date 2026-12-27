@@ -14,30 +14,23 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Wrapper.android.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "composeViewContext", "Landroidx/compose/ui/platform/ComposeViewContext;", "invoke"}, k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final class WrappedComposition$setContent$1 extends Lambda implements Function1<ComposeViewContext, Unit> {
-    final /* synthetic */ Function2<Composer, Integer, Unit> $content;
-    final /* synthetic */ WrappedComposition this$0;
+final class WrappedComposition$setContent$1 extends Lambda implements Function1<ComposeViewContext, Unit> {
+    final Function2<Composer, Integer, Unit> $content;
+    final WrappedComposition this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public WrappedComposition$setContent$1(WrappedComposition wrappedComposition, Function2<? super Composer, ? super Integer, Unit> function2) {
+    WrappedComposition$setContent$1(WrappedComposition wrappedComposition, Function2<? super Composer, ? super Integer, Unit> function2) {
         super(1);
         this.this$0 = wrappedComposition;
         this.$content = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ Unit invoke(ComposeViewContext composeViewContext) {
+    @Override
+    public Unit invoke(ComposeViewContext composeViewContext) {
         invoke2(composeViewContext);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final void invoke2(final ComposeViewContext composeViewContext) {
         boolean z;
         Lifecycle lifecycle;
@@ -56,8 +49,8 @@ public final class WrappedComposition$setContent$1 extends Lambda implements Fun
             }
             View view$ui = composeViewContext.getView$ui();
             final WrappedComposition wrappedComposition = this.this$0;
-            view$ui.post(new Runnable() { // from class: androidx.compose.ui.platform.WrappedComposition$setContent$1$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            view$ui.post(new Runnable() {
+                @Override
                 public final void run() {
                     WrappedComposition$setContent$1.invoke$lambda$0(WrappedComposition.this, lifecycle2);
                 }
@@ -66,15 +59,13 @@ public final class WrappedComposition$setContent$1 extends Lambda implements Fun
             Composition original = this.this$0.getOriginal();
             final WrappedComposition wrappedComposition2 = this.this$0;
             final Function2<Composer, Integer, Unit> function2 = this.$content;
-            original.setContent(ComposableLambdaKt.composableLambdaInstance(-1723985096, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.platform.WrappedComposition$setContent$1.2
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            original.setContent(ComposableLambdaKt.composableLambdaInstance(-1723985096, true, new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+                @Override
+                public Unit invoke(Composer composer, Integer num) {
                     invoke(composer, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -119,8 +110,7 @@ public final class WrappedComposition$setContent$1 extends Lambda implements Fun
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void invoke$lambda$0(WrappedComposition wrappedComposition, Lifecycle lifecycle) {
+    static final void invoke$lambda$0(WrappedComposition wrappedComposition, Lifecycle lifecycle) {
         boolean z;
         z = wrappedComposition.disposed;
         if (z) {

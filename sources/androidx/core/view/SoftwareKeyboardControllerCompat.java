@@ -6,7 +6,6 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.inputmethod.InputMethodManager;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes2.dex */
 public final class SoftwareKeyboardControllerCompat {
     private final Impl mImpl;
 
@@ -18,9 +17,8 @@ public final class SoftwareKeyboardControllerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public SoftwareKeyboardControllerCompat(WindowInsetsController windowInsetsController) {
+    SoftwareKeyboardControllerCompat(WindowInsetsController windowInsetsController) {
         this.mImpl = new Impl30(windowInsetsController);
     }
 
@@ -32,7 +30,6 @@ public final class SoftwareKeyboardControllerCompat {
         this.mImpl.hide();
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl {
         void hide() {
         }
@@ -44,7 +41,6 @@ public final class SoftwareKeyboardControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl20 extends Impl {
         private final View mView;
 
@@ -52,7 +48,7 @@ public final class SoftwareKeyboardControllerCompat {
             this.mView = view;
         }
 
-        @Override // androidx.core.view.SoftwareKeyboardControllerCompat.Impl
+        @Override
         void show() {
             final View view = this.mView;
             if (view == null) {
@@ -69,15 +65,15 @@ public final class SoftwareKeyboardControllerCompat {
             if (view == null || !view.hasWindowFocus()) {
                 return;
             }
-            view.post(new Runnable() { // from class: androidx.core.view.SoftwareKeyboardControllerCompat$Impl20$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            view.post(new Runnable() {
+                @Override
                 public final void run() {
                     ((InputMethodManager) r0.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 }
             });
         }
 
-        @Override // androidx.core.view.SoftwareKeyboardControllerCompat.Impl
+        @Override
         void hide() {
             View view = this.mView;
             if (view != null) {
@@ -86,7 +82,6 @@ public final class SoftwareKeyboardControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl30 extends Impl20 {
         private View mView;
         private WindowInsetsController mWindowInsetsController;
@@ -101,7 +96,7 @@ public final class SoftwareKeyboardControllerCompat {
             this.mWindowInsetsController = windowInsetsController;
         }
 
-        @Override // androidx.core.view.SoftwareKeyboardControllerCompat.Impl20, androidx.core.view.SoftwareKeyboardControllerCompat.Impl
+        @Override
         void show() {
             if (this.mView != null && Build.VERSION.SDK_INT < 33) {
                 ((InputMethodManager) this.mView.getContext().getSystemService("input_method")).isActive();
@@ -117,7 +112,7 @@ public final class SoftwareKeyboardControllerCompat {
             super.show();
         }
 
-        @Override // androidx.core.view.SoftwareKeyboardControllerCompat.Impl20, androidx.core.view.SoftwareKeyboardControllerCompat.Impl
+        @Override
         void hide() {
             View view;
             WindowInsetsController windowInsetsController = this.mWindowInsetsController;
@@ -127,8 +122,8 @@ public final class SoftwareKeyboardControllerCompat {
             }
             if (windowInsetsController != null) {
                 final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-                WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: androidx.core.view.SoftwareKeyboardControllerCompat$Impl30$$ExternalSyntheticLambda0
-                    @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+                WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
+                    @Override
                     public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
                         atomicBoolean.set((r2 & 8) != 0);
                     }

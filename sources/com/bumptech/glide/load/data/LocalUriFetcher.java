@@ -10,7 +10,6 @@ import com.bumptech.glide.load.data.DataFetcher;
 import com.bumptech.glide.load.data.mediastore.MediaStoreUtil;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public abstract class LocalUriFetcher<T> implements DataFetcher<T> {
     private static final String TAG = "LocalUriFetcher";
     private final ContentResolver contentResolver;
@@ -18,7 +17,7 @@ public abstract class LocalUriFetcher<T> implements DataFetcher<T> {
     private final Uri uri;
     protected final boolean useMediaStoreApisIfAvailable;
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cancel() {
     }
 
@@ -30,14 +29,13 @@ public abstract class LocalUriFetcher<T> implements DataFetcher<T> {
         this(contentResolver, uri, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LocalUriFetcher(ContentResolver contentResolver, Uri uri, boolean z) {
+    LocalUriFetcher(ContentResolver contentResolver, Uri uri, boolean z) {
         this.contentResolver = contentResolver;
         this.uri = uri;
         this.useMediaStoreApisIfAvailable = z;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public final void loadData(Priority priority, DataFetcher.DataCallback<? super T> dataCallback) {
         try {
             T loadResource = loadResource(this.uri, this.contentResolver);
@@ -51,7 +49,7 @@ public abstract class LocalUriFetcher<T> implements DataFetcher<T> {
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cleanup() {
         T t = this.data;
         if (t != null) {
@@ -62,13 +60,12 @@ public abstract class LocalUriFetcher<T> implements DataFetcher<T> {
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public DataSource getDataSource() {
         return DataSource.LOCAL;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AssetFileDescriptor openAssetFileDescriptor(Uri uri) throws FileNotFoundException {
+    protected AssetFileDescriptor openAssetFileDescriptor(Uri uri) throws FileNotFoundException {
         if (this.useMediaStoreApisIfAvailable && MediaStoreUtil.isMediaStoreUri(uri) && MediaStoreUtil.isMediaStoreOpenFileApisAvailable()) {
             return MediaStoreUtil.openAssetFileDescriptor(uri, this.contentResolver);
         }

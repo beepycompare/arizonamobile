@@ -8,8 +8,6 @@ import android.os.Bundle;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class SupportErrorDialogFragment extends DialogFragment {
     private Dialog zaa;
     private DialogInterface.OnCancelListener zab;
@@ -19,7 +17,7 @@ public class SupportErrorDialogFragment extends DialogFragment {
         return newInstance(dialog, null);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    @Override
     public void onCancel(DialogInterface dialogInterface) {
         DialogInterface.OnCancelListener onCancelListener = this.zab;
         if (onCancelListener != null) {
@@ -27,7 +25,7 @@ public class SupportErrorDialogFragment extends DialogFragment {
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         Dialog dialog = this.zaa;
         if (dialog == null) {
@@ -40,7 +38,7 @@ public class SupportErrorDialogFragment extends DialogFragment {
         return dialog;
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public void show(FragmentManager fragmentManager, String str) {
         super.show(fragmentManager, str);
     }

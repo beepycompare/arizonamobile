@@ -6,9 +6,7 @@ import androidx.compose.ui.unit.TextUnit;
 import androidx.compose.ui.unit.TextUnitKt;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import kotlin.Metadata;
-/* compiled from: TypeScaleTokens.kt */
 @Metadata(d1 = {"\u0000%\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0003\b¥\u0002\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\r\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u000e\u0010\u000bR\u0013\u0010\u000f\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u0010\u0010\u000bR\u0011\u0010\u0011\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0015\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0007R\u0013\u0010\u0017\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u0018\u0010\u000bR\u0013\u0010\u0019\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u001a\u0010\u000bR\u0013\u0010\u001b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u001c\u0010\u000bR\u0011\u0010\u001d\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0014R\u0011\u0010\u001f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u0007R\u0013\u0010!\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\"\u0010\u000bR\u0013\u0010#\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b$\u0010\u000bR\u0013\u0010%\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b&\u0010\u000bR\u0011\u0010'\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0014R\u0011\u0010)\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b*\u0010\u0007R\u0013\u0010+\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b,\u0010\u000bR\u0013\u0010-\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b.\u0010\u000bR\u0013\u0010/\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b0\u0010\u000bR\u0011\u00101\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b2\u0010\u0014R\u0011\u00103\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b4\u0010\u0007R\u0013\u00105\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b6\u0010\u000bR\u0013\u00107\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b8\u0010\u000bR\u0013\u00109\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b:\u0010\u000bR\u0011\u0010;\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b<\u0010\u0014R\u0011\u0010=\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b>\u0010\u0007R\u0013\u0010?\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b@\u0010\u000bR\u0013\u0010A\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bB\u0010\u000bR\u0013\u0010C\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bD\u0010\u000bR\u0011\u0010E\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\bF\u0010\u0014R\u0011\u0010G\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bH\u0010\u0007R\u0013\u0010I\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bJ\u0010\u000bR\u0013\u0010K\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bL\u0010\u000bR\u0013\u0010M\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bN\u0010\u000bR\u0011\u0010O\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\bP\u0010\u0014R\u0011\u0010Q\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bR\u0010\u0007R\u0013\u0010S\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bT\u0010\u000bR\u0013\u0010U\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bV\u0010\u000bR\u0013\u0010W\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bX\u0010\u000bR\u0011\u0010Y\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\bZ\u0010\u0014R\u0011\u0010[\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\\\u0010\u0007R\u0013\u0010]\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b^\u0010\u000bR\u0013\u0010_\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b`\u0010\u000bR\u0013\u0010a\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bb\u0010\u000bR\u0011\u0010c\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\bd\u0010\u0014R\u0011\u0010e\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bf\u0010\u0007R\u0013\u0010g\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bh\u0010\u000bR\u0013\u0010i\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bj\u0010\u000bR\u0013\u0010k\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bl\u0010\u000bR\u0011\u0010m\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\bn\u0010\u0014R\u0011\u0010o\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bp\u0010\u0007R\u0013\u0010q\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\br\u0010\u000bR\u0013\u0010s\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bt\u0010\u000bR\u0013\u0010u\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bv\u0010\u000bR\u0011\u0010w\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\bx\u0010\u0014R\u0011\u0010y\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bz\u0010\u0007R\u0013\u0010{\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b|\u0010\u000bR\u0013\u0010}\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b~\u0010\u000bR\u0014\u0010\u007f\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0080\u0001\u0010\u000bR\u0013\u0010\u0081\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b\u0082\u0001\u0010\u0014R\u0013\u0010\u0083\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u0084\u0001\u0010\u0007R\u0015\u0010\u0085\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0086\u0001\u0010\u000bR\u0015\u0010\u0087\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0088\u0001\u0010\u000bR\u0015\u0010\u0089\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u008a\u0001\u0010\u000bR\u0013\u0010\u008b\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b\u008c\u0001\u0010\u0014R\u0013\u0010\u008d\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u008e\u0001\u0010\u0007R\u0015\u0010\u008f\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0090\u0001\u0010\u000bR\u0015\u0010\u0091\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0092\u0001\u0010\u000bR\u0015\u0010\u0093\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0094\u0001\u0010\u000bR\u0013\u0010\u0095\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b\u0096\u0001\u0010\u0014R\u0013\u0010\u0097\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u0098\u0001\u0010\u0007R\u0015\u0010\u0099\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u009a\u0001\u0010\u000bR\u0015\u0010\u009b\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u009c\u0001\u0010\u000bR\u0015\u0010\u009d\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u009e\u0001\u0010\u000bR\u0013\u0010\u009f\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b \u0001\u0010\u0014R\u0013\u0010¡\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b¢\u0001\u0010\u0007R\u0015\u0010£\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¤\u0001\u0010\u000bR\u0015\u0010¥\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¦\u0001\u0010\u000bR\u0015\u0010§\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¨\u0001\u0010\u000bR\u0013\u0010©\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bª\u0001\u0010\u0014R\u0013\u0010«\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b¬\u0001\u0010\u0007R\u0015\u0010\u00ad\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b®\u0001\u0010\u000bR\u0015\u0010¯\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b°\u0001\u0010\u000bR\u0015\u0010±\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b²\u0001\u0010\u000bR\u0013\u0010³\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b´\u0001\u0010\u0014R\u0013\u0010µ\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b¶\u0001\u0010\u0007R\u0015\u0010·\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¸\u0001\u0010\u000bR\u0015\u0010¹\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bº\u0001\u0010\u000bR\u0015\u0010»\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¼\u0001\u0010\u000bR\u0013\u0010½\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b¾\u0001\u0010\u0014R\u0013\u0010¿\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bÀ\u0001\u0010\u0007R\u0015\u0010Á\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÂ\u0001\u0010\u000bR\u0015\u0010Ã\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÄ\u0001\u0010\u000bR\u0015\u0010Å\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÆ\u0001\u0010\u000bR\u0013\u0010Ç\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bÈ\u0001\u0010\u0014R\u0013\u0010É\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bÊ\u0001\u0010\u0007R\u0015\u0010Ë\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÌ\u0001\u0010\u000bR\u0015\u0010Í\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÎ\u0001\u0010\u000bR\u0015\u0010Ï\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÐ\u0001\u0010\u000bR\u0013\u0010Ñ\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bÒ\u0001\u0010\u0014R\u0013\u0010Ó\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bÔ\u0001\u0010\u0007R\u0015\u0010Õ\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÖ\u0001\u0010\u000bR\u0015\u0010×\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bØ\u0001\u0010\u000bR\u0015\u0010Ù\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bÚ\u0001\u0010\u000bR\u0013\u0010Û\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bÜ\u0001\u0010\u0014R\u0013\u0010Ý\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bÞ\u0001\u0010\u0007R\u0015\u0010ß\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bà\u0001\u0010\u000bR\u0015\u0010á\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bâ\u0001\u0010\u000bR\u0015\u0010ã\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bä\u0001\u0010\u000bR\u0013\u0010å\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bæ\u0001\u0010\u0014R\u0013\u0010ç\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bè\u0001\u0010\u0007R\u0015\u0010é\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bê\u0001\u0010\u000bR\u0015\u0010ë\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bì\u0001\u0010\u000bR\u0015\u0010í\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bî\u0001\u0010\u000bR\u0013\u0010ï\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bð\u0001\u0010\u0014R\u0013\u0010ñ\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bò\u0001\u0010\u0007R\u0015\u0010ó\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bô\u0001\u0010\u000bR\u0015\u0010õ\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bö\u0001\u0010\u000bR\u0015\u0010÷\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bø\u0001\u0010\u000bR\u0013\u0010ù\u0001\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\bú\u0001\u0010\u0014R\u0013\u0010û\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\bü\u0001\u0010\u0007R\u0015\u0010ý\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bþ\u0001\u0010\u000bR\u0015\u0010ÿ\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0080\u0002\u0010\u000bR\u0015\u0010\u0081\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0082\u0002\u0010\u000bR\u0013\u0010\u0083\u0002\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b\u0084\u0002\u0010\u0014R\u0013\u0010\u0085\u0002\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u0086\u0002\u0010\u0007R\u0015\u0010\u0087\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0088\u0002\u0010\u000bR\u0015\u0010\u0089\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u008a\u0002\u0010\u000bR\u0015\u0010\u008b\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u008c\u0002\u0010\u000bR\u0013\u0010\u008d\u0002\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b\u008e\u0002\u0010\u0014R\u0013\u0010\u008f\u0002\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u0090\u0002\u0010\u0007R\u0015\u0010\u0091\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0092\u0002\u0010\u000bR\u0015\u0010\u0093\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0094\u0002\u0010\u000bR\u0015\u0010\u0095\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0096\u0002\u0010\u000bR\u0013\u0010\u0097\u0002\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b\u0098\u0002\u0010\u0014R\u0013\u0010\u0099\u0002\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u009a\u0002\u0010\u0007R\u0015\u0010\u009b\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u009c\u0002\u0010\u000bR\u0015\u0010\u009d\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u009e\u0002\u0010\u000bR\u0015\u0010\u009f\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b \u0002\u0010\u000bR\u0013\u0010¡\u0002\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b¢\u0002\u0010\u0014R\u0013\u0010£\u0002\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b¤\u0002\u0010\u0007R\u0015\u0010¥\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¦\u0002\u0010\u000bR\u0015\u0010§\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b¨\u0002\u0010\u000bR\u0015\u0010©\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\bª\u0002\u0010\u000bR\u0013\u0010«\u0002\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b¬\u0002\u0010\u0014R\u0013\u0010\u00ad\u0002\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b®\u0002\u0010\u0007R\u0015\u0010¯\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b°\u0002\u0010\u000bR\u0015\u0010±\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b²\u0002\u0010\u000bR\u0015\u0010³\u0002\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b´\u0002\u0010\u000bR\u0013\u0010µ\u0002\u001a\u00020\u0012¢\u0006\t\n\u0000\u001a\u0005\b¶\u0002\u0010\u0014¨\u0006·\u0002"}, d2 = {"Landroidx/compose/material3/tokens/TypeScaleTokens;", "", "<init>", "()V", "BodyLargeFont", "Landroidx/compose/ui/text/font/GenericFontFamily;", "getBodyLargeFont", "()Landroidx/compose/ui/text/font/GenericFontFamily;", "BodyLargeLineHeight", "Landroidx/compose/ui/unit/TextUnit;", "getBodyLargeLineHeight-XSAIIZE", "()J", "J", "BodyLargeSize", "getBodyLargeSize-XSAIIZE", "BodyLargeTracking", "getBodyLargeTracking-XSAIIZE", "BodyLargeWeight", "Landroidx/compose/ui/text/font/FontWeight;", "getBodyLargeWeight", "()Landroidx/compose/ui/text/font/FontWeight;", "BodyMediumFont", "getBodyMediumFont", "BodyMediumLineHeight", "getBodyMediumLineHeight-XSAIIZE", "BodyMediumSize", "getBodyMediumSize-XSAIIZE", "BodyMediumTracking", "getBodyMediumTracking-XSAIIZE", "BodyMediumWeight", "getBodyMediumWeight", "BodySmallFont", "getBodySmallFont", "BodySmallLineHeight", "getBodySmallLineHeight-XSAIIZE", "BodySmallSize", "getBodySmallSize-XSAIIZE", "BodySmallTracking", "getBodySmallTracking-XSAIIZE", "BodySmallWeight", "getBodySmallWeight", "DisplayLargeFont", "getDisplayLargeFont", "DisplayLargeLineHeight", "getDisplayLargeLineHeight-XSAIIZE", "DisplayLargeSize", "getDisplayLargeSize-XSAIIZE", "DisplayLargeTracking", "getDisplayLargeTracking-XSAIIZE", "DisplayLargeWeight", "getDisplayLargeWeight", "DisplayMediumFont", "getDisplayMediumFont", "DisplayMediumLineHeight", "getDisplayMediumLineHeight-XSAIIZE", "DisplayMediumSize", "getDisplayMediumSize-XSAIIZE", "DisplayMediumTracking", "getDisplayMediumTracking-XSAIIZE", "DisplayMediumWeight", "getDisplayMediumWeight", "DisplaySmallFont", "getDisplaySmallFont", "DisplaySmallLineHeight", "getDisplaySmallLineHeight-XSAIIZE", "DisplaySmallSize", "getDisplaySmallSize-XSAIIZE", "DisplaySmallTracking", "getDisplaySmallTracking-XSAIIZE", "DisplaySmallWeight", "getDisplaySmallWeight", "HeadlineLargeFont", "getHeadlineLargeFont", "HeadlineLargeLineHeight", "getHeadlineLargeLineHeight-XSAIIZE", "HeadlineLargeSize", "getHeadlineLargeSize-XSAIIZE", "HeadlineLargeTracking", "getHeadlineLargeTracking-XSAIIZE", "HeadlineLargeWeight", "getHeadlineLargeWeight", "HeadlineMediumFont", "getHeadlineMediumFont", "HeadlineMediumLineHeight", "getHeadlineMediumLineHeight-XSAIIZE", "HeadlineMediumSize", "getHeadlineMediumSize-XSAIIZE", "HeadlineMediumTracking", "getHeadlineMediumTracking-XSAIIZE", "HeadlineMediumWeight", "getHeadlineMediumWeight", "HeadlineSmallFont", "getHeadlineSmallFont", "HeadlineSmallLineHeight", "getHeadlineSmallLineHeight-XSAIIZE", "HeadlineSmallSize", "getHeadlineSmallSize-XSAIIZE", "HeadlineSmallTracking", "getHeadlineSmallTracking-XSAIIZE", "HeadlineSmallWeight", "getHeadlineSmallWeight", "LabelLargeFont", "getLabelLargeFont", "LabelLargeLineHeight", "getLabelLargeLineHeight-XSAIIZE", "LabelLargeSize", "getLabelLargeSize-XSAIIZE", "LabelLargeTracking", "getLabelLargeTracking-XSAIIZE", "LabelLargeWeight", "getLabelLargeWeight", "LabelMediumFont", "getLabelMediumFont", "LabelMediumLineHeight", "getLabelMediumLineHeight-XSAIIZE", "LabelMediumSize", "getLabelMediumSize-XSAIIZE", "LabelMediumTracking", "getLabelMediumTracking-XSAIIZE", "LabelMediumWeight", "getLabelMediumWeight", "LabelSmallFont", "getLabelSmallFont", "LabelSmallLineHeight", "getLabelSmallLineHeight-XSAIIZE", "LabelSmallSize", "getLabelSmallSize-XSAIIZE", "LabelSmallTracking", "getLabelSmallTracking-XSAIIZE", "LabelSmallWeight", "getLabelSmallWeight", "TitleLargeFont", "getTitleLargeFont", "TitleLargeLineHeight", "getTitleLargeLineHeight-XSAIIZE", "TitleLargeSize", "getTitleLargeSize-XSAIIZE", "TitleLargeTracking", "getTitleLargeTracking-XSAIIZE", "TitleLargeWeight", "getTitleLargeWeight", "TitleMediumFont", "getTitleMediumFont", "TitleMediumLineHeight", "getTitleMediumLineHeight-XSAIIZE", "TitleMediumSize", "getTitleMediumSize-XSAIIZE", "TitleMediumTracking", "getTitleMediumTracking-XSAIIZE", "TitleMediumWeight", "getTitleMediumWeight", "TitleSmallFont", "getTitleSmallFont", "TitleSmallLineHeight", "getTitleSmallLineHeight-XSAIIZE", "TitleSmallSize", "getTitleSmallSize-XSAIIZE", "TitleSmallTracking", "getTitleSmallTracking-XSAIIZE", "TitleSmallWeight", "getTitleSmallWeight", "BodyLargeEmphasizedFont", "getBodyLargeEmphasizedFont", "BodyLargeEmphasizedLineHeight", "getBodyLargeEmphasizedLineHeight-XSAIIZE", "BodyLargeEmphasizedSize", "getBodyLargeEmphasizedSize-XSAIIZE", "BodyLargeEmphasizedTracking", "getBodyLargeEmphasizedTracking-XSAIIZE", "BodyLargeEmphasizedWeight", "getBodyLargeEmphasizedWeight", "BodyMediumEmphasizedFont", "getBodyMediumEmphasizedFont", "BodyMediumEmphasizedLineHeight", "getBodyMediumEmphasizedLineHeight-XSAIIZE", "BodyMediumEmphasizedSize", "getBodyMediumEmphasizedSize-XSAIIZE", "BodyMediumEmphasizedTracking", "getBodyMediumEmphasizedTracking-XSAIIZE", "BodyMediumEmphasizedWeight", "getBodyMediumEmphasizedWeight", "BodySmallEmphasizedFont", "getBodySmallEmphasizedFont", "BodySmallEmphasizedLineHeight", "getBodySmallEmphasizedLineHeight-XSAIIZE", "BodySmallEmphasizedSize", "getBodySmallEmphasizedSize-XSAIIZE", "BodySmallEmphasizedTracking", "getBodySmallEmphasizedTracking-XSAIIZE", "BodySmallEmphasizedWeight", "getBodySmallEmphasizedWeight", "DisplayLargeEmphasizedFont", "getDisplayLargeEmphasizedFont", "DisplayLargeEmphasizedLineHeight", "getDisplayLargeEmphasizedLineHeight-XSAIIZE", "DisplayLargeEmphasizedSize", "getDisplayLargeEmphasizedSize-XSAIIZE", "DisplayLargeEmphasizedTracking", "getDisplayLargeEmphasizedTracking-XSAIIZE", "DisplayLargeEmphasizedWeight", "getDisplayLargeEmphasizedWeight", "DisplayMediumEmphasizedFont", "getDisplayMediumEmphasizedFont", "DisplayMediumEmphasizedLineHeight", "getDisplayMediumEmphasizedLineHeight-XSAIIZE", "DisplayMediumEmphasizedSize", "getDisplayMediumEmphasizedSize-XSAIIZE", "DisplayMediumEmphasizedTracking", "getDisplayMediumEmphasizedTracking-XSAIIZE", "DisplayMediumEmphasizedWeight", "getDisplayMediumEmphasizedWeight", "DisplaySmallEmphasizedFont", "getDisplaySmallEmphasizedFont", "DisplaySmallEmphasizedLineHeight", "getDisplaySmallEmphasizedLineHeight-XSAIIZE", "DisplaySmallEmphasizedSize", "getDisplaySmallEmphasizedSize-XSAIIZE", "DisplaySmallEmphasizedTracking", "getDisplaySmallEmphasizedTracking-XSAIIZE", "DisplaySmallEmphasizedWeight", "getDisplaySmallEmphasizedWeight", "HeadlineLargeEmphasizedFont", "getHeadlineLargeEmphasizedFont", "HeadlineLargeEmphasizedLineHeight", "getHeadlineLargeEmphasizedLineHeight-XSAIIZE", "HeadlineLargeEmphasizedSize", "getHeadlineLargeEmphasizedSize-XSAIIZE", "HeadlineLargeEmphasizedTracking", "getHeadlineLargeEmphasizedTracking-XSAIIZE", "HeadlineLargeEmphasizedWeight", "getHeadlineLargeEmphasizedWeight", "HeadlineMediumEmphasizedFont", "getHeadlineMediumEmphasizedFont", "HeadlineMediumEmphasizedLineHeight", "getHeadlineMediumEmphasizedLineHeight-XSAIIZE", "HeadlineMediumEmphasizedSize", "getHeadlineMediumEmphasizedSize-XSAIIZE", "HeadlineMediumEmphasizedTracking", "getHeadlineMediumEmphasizedTracking-XSAIIZE", "HeadlineMediumEmphasizedWeight", "getHeadlineMediumEmphasizedWeight", "HeadlineSmallEmphasizedFont", "getHeadlineSmallEmphasizedFont", "HeadlineSmallEmphasizedLineHeight", "getHeadlineSmallEmphasizedLineHeight-XSAIIZE", "HeadlineSmallEmphasizedSize", "getHeadlineSmallEmphasizedSize-XSAIIZE", "HeadlineSmallEmphasizedTracking", "getHeadlineSmallEmphasizedTracking-XSAIIZE", "HeadlineSmallEmphasizedWeight", "getHeadlineSmallEmphasizedWeight", "LabelLargeEmphasizedFont", "getLabelLargeEmphasizedFont", "LabelLargeEmphasizedLineHeight", "getLabelLargeEmphasizedLineHeight-XSAIIZE", "LabelLargeEmphasizedSize", "getLabelLargeEmphasizedSize-XSAIIZE", "LabelLargeEmphasizedTracking", "getLabelLargeEmphasizedTracking-XSAIIZE", "LabelLargeEmphasizedWeight", "getLabelLargeEmphasizedWeight", "LabelMediumEmphasizedFont", "getLabelMediumEmphasizedFont", "LabelMediumEmphasizedLineHeight", "getLabelMediumEmphasizedLineHeight-XSAIIZE", "LabelMediumEmphasizedSize", "getLabelMediumEmphasizedSize-XSAIIZE", "LabelMediumEmphasizedTracking", "getLabelMediumEmphasizedTracking-XSAIIZE", "LabelMediumEmphasizedWeight", "getLabelMediumEmphasizedWeight", "LabelSmallEmphasizedFont", "getLabelSmallEmphasizedFont", "LabelSmallEmphasizedLineHeight", "getLabelSmallEmphasizedLineHeight-XSAIIZE", "LabelSmallEmphasizedSize", "getLabelSmallEmphasizedSize-XSAIIZE", "LabelSmallEmphasizedTracking", "getLabelSmallEmphasizedTracking-XSAIIZE", "LabelSmallEmphasizedWeight", "getLabelSmallEmphasizedWeight", "TitleLargeEmphasizedFont", "getTitleLargeEmphasizedFont", "TitleLargeEmphasizedLineHeight", "getTitleLargeEmphasizedLineHeight-XSAIIZE", "TitleLargeEmphasizedSize", "getTitleLargeEmphasizedSize-XSAIIZE", "TitleLargeEmphasizedTracking", "getTitleLargeEmphasizedTracking-XSAIIZE", "TitleLargeEmphasizedWeight", "getTitleLargeEmphasizedWeight", "TitleMediumEmphasizedFont", "getTitleMediumEmphasizedFont", "TitleMediumEmphasizedLineHeight", "getTitleMediumEmphasizedLineHeight-XSAIIZE", "TitleMediumEmphasizedSize", "getTitleMediumEmphasizedSize-XSAIIZE", "TitleMediumEmphasizedTracking", "getTitleMediumEmphasizedTracking-XSAIIZE", "TitleMediumEmphasizedWeight", "getTitleMediumEmphasizedWeight", "TitleSmallEmphasizedFont", "getTitleSmallEmphasizedFont", "TitleSmallEmphasizedLineHeight", "getTitleSmallEmphasizedLineHeight-XSAIIZE", "TitleSmallEmphasizedSize", "getTitleSmallEmphasizedSize-XSAIIZE", "TitleSmallEmphasizedTracking", "getTitleSmallEmphasizedTracking-XSAIIZE", "TitleSmallEmphasizedWeight", "getTitleSmallEmphasizedWeight", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TypeScaleTokens {
     public static final int $stable = 0;
     private static final GenericFontFamily BodyLargeEmphasizedFont;
@@ -307,17 +305,14 @@ public final class TypeScaleTokens {
         return BodyLargeFont;
     }
 
-    /* renamed from: getBodyLargeLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4278getBodyLargeLineHeightXSAIIZE() {
         return BodyLargeLineHeight;
     }
 
-    /* renamed from: getBodyLargeSize-XSAIIZE  reason: not valid java name */
     public final long m4279getBodyLargeSizeXSAIIZE() {
         return BodyLargeSize;
     }
 
-    /* renamed from: getBodyLargeTracking-XSAIIZE  reason: not valid java name */
     public final long m4280getBodyLargeTrackingXSAIIZE() {
         return BodyLargeTracking;
     }
@@ -330,17 +325,14 @@ public final class TypeScaleTokens {
         return BodyMediumFont;
     }
 
-    /* renamed from: getBodyMediumLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4284getBodyMediumLineHeightXSAIIZE() {
         return BodyMediumLineHeight;
     }
 
-    /* renamed from: getBodyMediumSize-XSAIIZE  reason: not valid java name */
     public final long m4285getBodyMediumSizeXSAIIZE() {
         return BodyMediumSize;
     }
 
-    /* renamed from: getBodyMediumTracking-XSAIIZE  reason: not valid java name */
     public final long m4286getBodyMediumTrackingXSAIIZE() {
         return BodyMediumTracking;
     }
@@ -353,17 +345,14 @@ public final class TypeScaleTokens {
         return BodySmallFont;
     }
 
-    /* renamed from: getBodySmallLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4290getBodySmallLineHeightXSAIIZE() {
         return BodySmallLineHeight;
     }
 
-    /* renamed from: getBodySmallSize-XSAIIZE  reason: not valid java name */
     public final long m4291getBodySmallSizeXSAIIZE() {
         return BodySmallSize;
     }
 
-    /* renamed from: getBodySmallTracking-XSAIIZE  reason: not valid java name */
     public final long m4292getBodySmallTrackingXSAIIZE() {
         return BodySmallTracking;
     }
@@ -376,17 +365,14 @@ public final class TypeScaleTokens {
         return DisplayLargeFont;
     }
 
-    /* renamed from: getDisplayLargeLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4296getDisplayLargeLineHeightXSAIIZE() {
         return DisplayLargeLineHeight;
     }
 
-    /* renamed from: getDisplayLargeSize-XSAIIZE  reason: not valid java name */
     public final long m4297getDisplayLargeSizeXSAIIZE() {
         return DisplayLargeSize;
     }
 
-    /* renamed from: getDisplayLargeTracking-XSAIIZE  reason: not valid java name */
     public final long m4298getDisplayLargeTrackingXSAIIZE() {
         return DisplayLargeTracking;
     }
@@ -399,17 +385,14 @@ public final class TypeScaleTokens {
         return DisplayMediumFont;
     }
 
-    /* renamed from: getDisplayMediumLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4302getDisplayMediumLineHeightXSAIIZE() {
         return DisplayMediumLineHeight;
     }
 
-    /* renamed from: getDisplayMediumSize-XSAIIZE  reason: not valid java name */
     public final long m4303getDisplayMediumSizeXSAIIZE() {
         return DisplayMediumSize;
     }
 
-    /* renamed from: getDisplayMediumTracking-XSAIIZE  reason: not valid java name */
     public final long m4304getDisplayMediumTrackingXSAIIZE() {
         return DisplayMediumTracking;
     }
@@ -422,17 +405,14 @@ public final class TypeScaleTokens {
         return DisplaySmallFont;
     }
 
-    /* renamed from: getDisplaySmallLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4308getDisplaySmallLineHeightXSAIIZE() {
         return DisplaySmallLineHeight;
     }
 
-    /* renamed from: getDisplaySmallSize-XSAIIZE  reason: not valid java name */
     public final long m4309getDisplaySmallSizeXSAIIZE() {
         return DisplaySmallSize;
     }
 
-    /* renamed from: getDisplaySmallTracking-XSAIIZE  reason: not valid java name */
     public final long m4310getDisplaySmallTrackingXSAIIZE() {
         return DisplaySmallTracking;
     }
@@ -445,17 +425,14 @@ public final class TypeScaleTokens {
         return HeadlineLargeFont;
     }
 
-    /* renamed from: getHeadlineLargeLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4314getHeadlineLargeLineHeightXSAIIZE() {
         return HeadlineLargeLineHeight;
     }
 
-    /* renamed from: getHeadlineLargeSize-XSAIIZE  reason: not valid java name */
     public final long m4315getHeadlineLargeSizeXSAIIZE() {
         return HeadlineLargeSize;
     }
 
-    /* renamed from: getHeadlineLargeTracking-XSAIIZE  reason: not valid java name */
     public final long m4316getHeadlineLargeTrackingXSAIIZE() {
         return HeadlineLargeTracking;
     }
@@ -468,17 +445,14 @@ public final class TypeScaleTokens {
         return HeadlineMediumFont;
     }
 
-    /* renamed from: getHeadlineMediumLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4320getHeadlineMediumLineHeightXSAIIZE() {
         return HeadlineMediumLineHeight;
     }
 
-    /* renamed from: getHeadlineMediumSize-XSAIIZE  reason: not valid java name */
     public final long m4321getHeadlineMediumSizeXSAIIZE() {
         return HeadlineMediumSize;
     }
 
-    /* renamed from: getHeadlineMediumTracking-XSAIIZE  reason: not valid java name */
     public final long m4322getHeadlineMediumTrackingXSAIIZE() {
         return HeadlineMediumTracking;
     }
@@ -491,17 +465,14 @@ public final class TypeScaleTokens {
         return HeadlineSmallFont;
     }
 
-    /* renamed from: getHeadlineSmallLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4326getHeadlineSmallLineHeightXSAIIZE() {
         return HeadlineSmallLineHeight;
     }
 
-    /* renamed from: getHeadlineSmallSize-XSAIIZE  reason: not valid java name */
     public final long m4327getHeadlineSmallSizeXSAIIZE() {
         return HeadlineSmallSize;
     }
 
-    /* renamed from: getHeadlineSmallTracking-XSAIIZE  reason: not valid java name */
     public final long m4328getHeadlineSmallTrackingXSAIIZE() {
         return HeadlineSmallTracking;
     }
@@ -514,17 +485,14 @@ public final class TypeScaleTokens {
         return LabelLargeFont;
     }
 
-    /* renamed from: getLabelLargeLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4332getLabelLargeLineHeightXSAIIZE() {
         return LabelLargeLineHeight;
     }
 
-    /* renamed from: getLabelLargeSize-XSAIIZE  reason: not valid java name */
     public final long m4333getLabelLargeSizeXSAIIZE() {
         return LabelLargeSize;
     }
 
-    /* renamed from: getLabelLargeTracking-XSAIIZE  reason: not valid java name */
     public final long m4334getLabelLargeTrackingXSAIIZE() {
         return LabelLargeTracking;
     }
@@ -537,17 +505,14 @@ public final class TypeScaleTokens {
         return LabelMediumFont;
     }
 
-    /* renamed from: getLabelMediumLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4338getLabelMediumLineHeightXSAIIZE() {
         return LabelMediumLineHeight;
     }
 
-    /* renamed from: getLabelMediumSize-XSAIIZE  reason: not valid java name */
     public final long m4339getLabelMediumSizeXSAIIZE() {
         return LabelMediumSize;
     }
 
-    /* renamed from: getLabelMediumTracking-XSAIIZE  reason: not valid java name */
     public final long m4340getLabelMediumTrackingXSAIIZE() {
         return LabelMediumTracking;
     }
@@ -560,17 +525,14 @@ public final class TypeScaleTokens {
         return LabelSmallFont;
     }
 
-    /* renamed from: getLabelSmallLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4344getLabelSmallLineHeightXSAIIZE() {
         return LabelSmallLineHeight;
     }
 
-    /* renamed from: getLabelSmallSize-XSAIIZE  reason: not valid java name */
     public final long m4345getLabelSmallSizeXSAIIZE() {
         return LabelSmallSize;
     }
 
-    /* renamed from: getLabelSmallTracking-XSAIIZE  reason: not valid java name */
     public final long m4346getLabelSmallTrackingXSAIIZE() {
         return LabelSmallTracking;
     }
@@ -583,17 +545,14 @@ public final class TypeScaleTokens {
         return TitleLargeFont;
     }
 
-    /* renamed from: getTitleLargeLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4350getTitleLargeLineHeightXSAIIZE() {
         return TitleLargeLineHeight;
     }
 
-    /* renamed from: getTitleLargeSize-XSAIIZE  reason: not valid java name */
     public final long m4351getTitleLargeSizeXSAIIZE() {
         return TitleLargeSize;
     }
 
-    /* renamed from: getTitleLargeTracking-XSAIIZE  reason: not valid java name */
     public final long m4352getTitleLargeTrackingXSAIIZE() {
         return TitleLargeTracking;
     }
@@ -606,17 +565,14 @@ public final class TypeScaleTokens {
         return TitleMediumFont;
     }
 
-    /* renamed from: getTitleMediumLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4356getTitleMediumLineHeightXSAIIZE() {
         return TitleMediumLineHeight;
     }
 
-    /* renamed from: getTitleMediumSize-XSAIIZE  reason: not valid java name */
     public final long m4357getTitleMediumSizeXSAIIZE() {
         return TitleMediumSize;
     }
 
-    /* renamed from: getTitleMediumTracking-XSAIIZE  reason: not valid java name */
     public final long m4358getTitleMediumTrackingXSAIIZE() {
         return TitleMediumTracking;
     }
@@ -629,17 +585,14 @@ public final class TypeScaleTokens {
         return TitleSmallFont;
     }
 
-    /* renamed from: getTitleSmallLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4362getTitleSmallLineHeightXSAIIZE() {
         return TitleSmallLineHeight;
     }
 
-    /* renamed from: getTitleSmallSize-XSAIIZE  reason: not valid java name */
     public final long m4363getTitleSmallSizeXSAIIZE() {
         return TitleSmallSize;
     }
 
-    /* renamed from: getTitleSmallTracking-XSAIIZE  reason: not valid java name */
     public final long m4364getTitleSmallTrackingXSAIIZE() {
         return TitleSmallTracking;
     }
@@ -652,17 +605,14 @@ public final class TypeScaleTokens {
         return BodyLargeEmphasizedFont;
     }
 
-    /* renamed from: getBodyLargeEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4275getBodyLargeEmphasizedLineHeightXSAIIZE() {
         return BodyLargeEmphasizedLineHeight;
     }
 
-    /* renamed from: getBodyLargeEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4276getBodyLargeEmphasizedSizeXSAIIZE() {
         return BodyLargeEmphasizedSize;
     }
 
-    /* renamed from: getBodyLargeEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4277getBodyLargeEmphasizedTrackingXSAIIZE() {
         return BodyLargeEmphasizedTracking;
     }
@@ -675,17 +625,14 @@ public final class TypeScaleTokens {
         return BodyMediumEmphasizedFont;
     }
 
-    /* renamed from: getBodyMediumEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4281getBodyMediumEmphasizedLineHeightXSAIIZE() {
         return BodyMediumEmphasizedLineHeight;
     }
 
-    /* renamed from: getBodyMediumEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4282getBodyMediumEmphasizedSizeXSAIIZE() {
         return BodyMediumEmphasizedSize;
     }
 
-    /* renamed from: getBodyMediumEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4283getBodyMediumEmphasizedTrackingXSAIIZE() {
         return BodyMediumEmphasizedTracking;
     }
@@ -698,17 +645,14 @@ public final class TypeScaleTokens {
         return BodySmallEmphasizedFont;
     }
 
-    /* renamed from: getBodySmallEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4287getBodySmallEmphasizedLineHeightXSAIIZE() {
         return BodySmallEmphasizedLineHeight;
     }
 
-    /* renamed from: getBodySmallEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4288getBodySmallEmphasizedSizeXSAIIZE() {
         return BodySmallEmphasizedSize;
     }
 
-    /* renamed from: getBodySmallEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4289getBodySmallEmphasizedTrackingXSAIIZE() {
         return BodySmallEmphasizedTracking;
     }
@@ -721,17 +665,14 @@ public final class TypeScaleTokens {
         return DisplayLargeEmphasizedFont;
     }
 
-    /* renamed from: getDisplayLargeEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4293getDisplayLargeEmphasizedLineHeightXSAIIZE() {
         return DisplayLargeEmphasizedLineHeight;
     }
 
-    /* renamed from: getDisplayLargeEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4294getDisplayLargeEmphasizedSizeXSAIIZE() {
         return DisplayLargeEmphasizedSize;
     }
 
-    /* renamed from: getDisplayLargeEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4295getDisplayLargeEmphasizedTrackingXSAIIZE() {
         return DisplayLargeEmphasizedTracking;
     }
@@ -744,17 +685,14 @@ public final class TypeScaleTokens {
         return DisplayMediumEmphasizedFont;
     }
 
-    /* renamed from: getDisplayMediumEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4299getDisplayMediumEmphasizedLineHeightXSAIIZE() {
         return DisplayMediumEmphasizedLineHeight;
     }
 
-    /* renamed from: getDisplayMediumEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4300getDisplayMediumEmphasizedSizeXSAIIZE() {
         return DisplayMediumEmphasizedSize;
     }
 
-    /* renamed from: getDisplayMediumEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4301getDisplayMediumEmphasizedTrackingXSAIIZE() {
         return DisplayMediumEmphasizedTracking;
     }
@@ -767,17 +705,14 @@ public final class TypeScaleTokens {
         return DisplaySmallEmphasizedFont;
     }
 
-    /* renamed from: getDisplaySmallEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4305getDisplaySmallEmphasizedLineHeightXSAIIZE() {
         return DisplaySmallEmphasizedLineHeight;
     }
 
-    /* renamed from: getDisplaySmallEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4306getDisplaySmallEmphasizedSizeXSAIIZE() {
         return DisplaySmallEmphasizedSize;
     }
 
-    /* renamed from: getDisplaySmallEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4307getDisplaySmallEmphasizedTrackingXSAIIZE() {
         return DisplaySmallEmphasizedTracking;
     }
@@ -790,17 +725,14 @@ public final class TypeScaleTokens {
         return HeadlineLargeEmphasizedFont;
     }
 
-    /* renamed from: getHeadlineLargeEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4311getHeadlineLargeEmphasizedLineHeightXSAIIZE() {
         return HeadlineLargeEmphasizedLineHeight;
     }
 
-    /* renamed from: getHeadlineLargeEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4312getHeadlineLargeEmphasizedSizeXSAIIZE() {
         return HeadlineLargeEmphasizedSize;
     }
 
-    /* renamed from: getHeadlineLargeEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4313getHeadlineLargeEmphasizedTrackingXSAIIZE() {
         return HeadlineLargeEmphasizedTracking;
     }
@@ -813,17 +745,14 @@ public final class TypeScaleTokens {
         return HeadlineMediumEmphasizedFont;
     }
 
-    /* renamed from: getHeadlineMediumEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4317getHeadlineMediumEmphasizedLineHeightXSAIIZE() {
         return HeadlineMediumEmphasizedLineHeight;
     }
 
-    /* renamed from: getHeadlineMediumEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4318getHeadlineMediumEmphasizedSizeXSAIIZE() {
         return HeadlineMediumEmphasizedSize;
     }
 
-    /* renamed from: getHeadlineMediumEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4319getHeadlineMediumEmphasizedTrackingXSAIIZE() {
         return HeadlineMediumEmphasizedTracking;
     }
@@ -836,17 +765,14 @@ public final class TypeScaleTokens {
         return HeadlineSmallEmphasizedFont;
     }
 
-    /* renamed from: getHeadlineSmallEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4323getHeadlineSmallEmphasizedLineHeightXSAIIZE() {
         return HeadlineSmallEmphasizedLineHeight;
     }
 
-    /* renamed from: getHeadlineSmallEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4324getHeadlineSmallEmphasizedSizeXSAIIZE() {
         return HeadlineSmallEmphasizedSize;
     }
 
-    /* renamed from: getHeadlineSmallEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4325getHeadlineSmallEmphasizedTrackingXSAIIZE() {
         return HeadlineSmallEmphasizedTracking;
     }
@@ -859,17 +785,14 @@ public final class TypeScaleTokens {
         return LabelLargeEmphasizedFont;
     }
 
-    /* renamed from: getLabelLargeEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4329getLabelLargeEmphasizedLineHeightXSAIIZE() {
         return LabelLargeEmphasizedLineHeight;
     }
 
-    /* renamed from: getLabelLargeEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4330getLabelLargeEmphasizedSizeXSAIIZE() {
         return LabelLargeEmphasizedSize;
     }
 
-    /* renamed from: getLabelLargeEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4331getLabelLargeEmphasizedTrackingXSAIIZE() {
         return LabelLargeEmphasizedTracking;
     }
@@ -882,17 +805,14 @@ public final class TypeScaleTokens {
         return LabelMediumEmphasizedFont;
     }
 
-    /* renamed from: getLabelMediumEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4335getLabelMediumEmphasizedLineHeightXSAIIZE() {
         return LabelMediumEmphasizedLineHeight;
     }
 
-    /* renamed from: getLabelMediumEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4336getLabelMediumEmphasizedSizeXSAIIZE() {
         return LabelMediumEmphasizedSize;
     }
 
-    /* renamed from: getLabelMediumEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4337getLabelMediumEmphasizedTrackingXSAIIZE() {
         return LabelMediumEmphasizedTracking;
     }
@@ -905,17 +825,14 @@ public final class TypeScaleTokens {
         return LabelSmallEmphasizedFont;
     }
 
-    /* renamed from: getLabelSmallEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4341getLabelSmallEmphasizedLineHeightXSAIIZE() {
         return LabelSmallEmphasizedLineHeight;
     }
 
-    /* renamed from: getLabelSmallEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4342getLabelSmallEmphasizedSizeXSAIIZE() {
         return LabelSmallEmphasizedSize;
     }
 
-    /* renamed from: getLabelSmallEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4343getLabelSmallEmphasizedTrackingXSAIIZE() {
         return LabelSmallEmphasizedTracking;
     }
@@ -928,17 +845,14 @@ public final class TypeScaleTokens {
         return TitleLargeEmphasizedFont;
     }
 
-    /* renamed from: getTitleLargeEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4347getTitleLargeEmphasizedLineHeightXSAIIZE() {
         return TitleLargeEmphasizedLineHeight;
     }
 
-    /* renamed from: getTitleLargeEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4348getTitleLargeEmphasizedSizeXSAIIZE() {
         return TitleLargeEmphasizedSize;
     }
 
-    /* renamed from: getTitleLargeEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4349getTitleLargeEmphasizedTrackingXSAIIZE() {
         return TitleLargeEmphasizedTracking;
     }
@@ -951,17 +865,14 @@ public final class TypeScaleTokens {
         return TitleMediumEmphasizedFont;
     }
 
-    /* renamed from: getTitleMediumEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4353getTitleMediumEmphasizedLineHeightXSAIIZE() {
         return TitleMediumEmphasizedLineHeight;
     }
 
-    /* renamed from: getTitleMediumEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4354getTitleMediumEmphasizedSizeXSAIIZE() {
         return TitleMediumEmphasizedSize;
     }
 
-    /* renamed from: getTitleMediumEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4355getTitleMediumEmphasizedTrackingXSAIIZE() {
         return TitleMediumEmphasizedTracking;
     }
@@ -974,17 +885,14 @@ public final class TypeScaleTokens {
         return TitleSmallEmphasizedFont;
     }
 
-    /* renamed from: getTitleSmallEmphasizedLineHeight-XSAIIZE  reason: not valid java name */
     public final long m4359getTitleSmallEmphasizedLineHeightXSAIIZE() {
         return TitleSmallEmphasizedLineHeight;
     }
 
-    /* renamed from: getTitleSmallEmphasizedSize-XSAIIZE  reason: not valid java name */
     public final long m4360getTitleSmallEmphasizedSizeXSAIIZE() {
         return TitleSmallEmphasizedSize;
     }
 
-    /* renamed from: getTitleSmallEmphasizedTracking-XSAIIZE  reason: not valid java name */
     public final long m4361getTitleSmallEmphasizedTrackingXSAIIZE() {
         return TitleSmallEmphasizedTracking;
     }

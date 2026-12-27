@@ -24,44 +24,39 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> implements SortedMultiset<E> {
     private static final long serialVersionUID = 912559;
     @CheckForNull
     @LazyInit
     transient ImmutableSortedMultiset<E> descendingMultiset;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$toImmutableSortedMultiset$0(Object obj) {
+    static int lambda$toImmutableSortedMultiset$0(Object obj) {
         return 1;
     }
 
-    @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.Multiset
+    @Override
     public abstract ImmutableSortedSet<E> elementSet();
 
     public abstract ImmutableSortedMultiset<E> headMultiset(E upperBound, BoundType boundType);
 
     public abstract ImmutableSortedMultiset<E> tailMultiset(E lowerBound, BoundType boundType);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ SortedMultiset headMultiset(Object upperBound, BoundType boundType) {
+    public SortedMultiset headMultiset(Object upperBound, BoundType boundType) {
         return headMultiset((ImmutableSortedMultiset<E>) upperBound, boundType);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.SortedMultiset
-    public /* bridge */ /* synthetic */ SortedMultiset subMultiset(Object lowerBound, BoundType lowerBoundType, Object upperBound, BoundType upperBoundType) {
+    @Override
+    public SortedMultiset subMultiset(Object lowerBound, BoundType lowerBoundType, Object upperBound, BoundType upperBoundType) {
         return subMultiset((BoundType) lowerBound, lowerBoundType, (BoundType) upperBound, upperBoundType);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ SortedMultiset tailMultiset(Object lowerBound, BoundType boundType) {
+    public SortedMultiset tailMultiset(Object lowerBound, BoundType boundType) {
         return tailMultiset((ImmutableSortedMultiset<E>) lowerBound, boundType);
     }
 
     public static <E> Collector<E, ?, ImmutableSortedMultiset<E>> toImmutableSortedMultiset(Comparator<? super E> comparator) {
-        return toImmutableSortedMultiset(comparator, Function.identity(), new ToIntFunction() { // from class: com.google.common.collect.ImmutableSortedMultiset$$ExternalSyntheticLambda4
-            @Override // java.util.function.ToIntFunction
+        return toImmutableSortedMultiset(comparator, Function.identity(), new ToIntFunction() {
+            @Override
             public final int applyAsInt(Object obj) {
                 return ImmutableSortedMultiset.lambda$toImmutableSortedMultiset$0(obj);
             }
@@ -72,26 +67,20 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         Preconditions.checkNotNull(comparator);
         Preconditions.checkNotNull(elementFunction);
         Preconditions.checkNotNull(countFunction);
-        return Collector.of(new Supplier() { // from class: com.google.common.collect.ImmutableSortedMultiset$$ExternalSyntheticLambda0
-            @Override // java.util.function.Supplier
+        return Collector.of(new Supplier() {
+            @Override
             public final Object get() {
                 Multiset create;
                 create = TreeMultiset.create(comparator);
                 return create;
             }
-        }, new BiConsumer() { // from class: com.google.common.collect.ImmutableSortedMultiset$$ExternalSyntheticLambda1
-            @Override // java.util.function.BiConsumer
+        }, new BiConsumer() {
+            @Override
             public final void accept(Object obj, Object obj2) {
                 ImmutableSortedMultiset.mapAndAdd(obj2, (Multiset) obj, elementFunction, countFunction);
             }
-        }, new BinaryOperator() { // from class: com.google.common.collect.ImmutableSortedMultiset$$ExternalSyntheticLambda2
-            /*  JADX ERROR: JadxRuntimeException in pass: InlineMethods
-                jadx.core.utils.exceptions.JadxRuntimeException: Failed to process method for inline: com.google.common.collect.ImmutableSortedMultiset.lambda$toImmutableSortedMultiset$3(com.google.common.collect.Multiset, com.google.common.collect.Multiset):com.google.common.collect.Multiset
-                	at jadx.core.dex.visitors.InlineMethods.processInvokeInsn(InlineMethods.java:76)
-                	at jadx.core.dex.visitors.InlineMethods.visit(InlineMethods.java:51)
-                Caused by: java.lang.NullPointerException
-                */
-            @Override // java.util.function.BiFunction
+        }, new BinaryOperator() {
+            @Override
             public final java.lang.Object apply(java.lang.Object r1, java.lang.Object r2) {
                 /*
                     r0 = this;
@@ -102,8 +91,8 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
                 */
                 throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.ImmutableSortedMultiset$$ExternalSyntheticLambda2.apply(java.lang.Object, java.lang.Object):java.lang.Object");
             }
-        }, new Function() { // from class: com.google.common.collect.ImmutableSortedMultiset$$ExternalSyntheticLambda3
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 ImmutableSortedMultiset copyOfSortedEntries;
                 copyOfSortedEntries = ImmutableSortedMultiset.copyOfSortedEntries(comparator, ((Multiset) obj).entrySet());
@@ -112,11 +101,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         }, new Collector.Characteristics[0]);
     }
 
-    /*  JADX ERROR: NullPointerException in pass: MarkMethodsForInline
-        java.lang.NullPointerException
-        */
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ com.google.common.collect.Multiset lambda$toImmutableSortedMultiset$3(com.google.common.collect.Multiset r0, com.google.common.collect.Multiset r1) {
+    static com.google.common.collect.Multiset lambda$toImmutableSortedMultiset$3(com.google.common.collect.Multiset r0, com.google.common.collect.Multiset r1) {
         /*
             r0.addAll(r1)
             return r0
@@ -124,8 +109,6 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.ImmutableSortedMultiset.lambda$toImmutableSortedMultiset$3(com.google.common.collect.Multiset, com.google.common.collect.Multiset):com.google.common.collect.Multiset");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
     public static <T, E> void mapAndAdd(T t, Multiset<E> multiset, Function<? super T, ? extends E> elementFunction, ToIntFunction<? super T> countFunction) {
         multiset.add(Preconditions.checkNotNull(elementFunction.apply(t)), countFunction.applyAsInt(t));
     }
@@ -134,32 +117,26 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         return (ImmutableSortedMultiset<E>) RegularImmutableSortedMultiset.NATURAL_EMPTY_MULTISET;
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset of(Comparable e1) {
         return new RegularImmutableSortedMultiset((RegularImmutableSortedSet) ImmutableSortedSet.of(e1), new long[]{0, 1}, 0, 1);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset of(Comparable e1, Comparable e2) {
         return copyOf(Ordering.natural(), Arrays.asList(e1, e2));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset of(Comparable e1, Comparable e2, Comparable e3) {
         return copyOf(Ordering.natural(), Arrays.asList(e1, e2, e3));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset of(Comparable e1, Comparable e2, Comparable e3, Comparable e4) {
         return copyOf(Ordering.natural(), Arrays.asList(e1, e2, e3, e4));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset of(Comparable e1, Comparable e2, Comparable e3, Comparable e4, Comparable e5) {
         return copyOf(Ordering.natural(), Arrays.asList(e1, e2, e3, e4, e5));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;TE;[TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset of(Comparable e1, Comparable e2, Comparable e3, Comparable e4, Comparable e5, Comparable e6, Comparable... remaining) {
         ArrayList newArrayListWithCapacity = Lists.newArrayListWithCapacity(remaining.length + 6);
         Collections.addAll(newArrayListWithCapacity, e1, e2, e3, e4, e5, e6);
@@ -167,7 +144,6 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         return copyOf(Ordering.natural(), newArrayListWithCapacity);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>([TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
     public static ImmutableSortedMultiset copyOf(Comparable[] elements) {
         return copyOf(Ordering.natural(), Arrays.asList(elements));
     }
@@ -199,7 +175,6 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         return copyOfSortedEntries(sortedMultiset.comparator(), Lists.newArrayList(sortedMultiset.entrySet()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> ImmutableSortedMultiset<E> copyOfSortedEntries(Comparator<? super E> comparator, Collection<Multiset.Entry<E>> entries) {
         if (entries.isEmpty()) {
             return emptyMultiset(comparator);
@@ -216,20 +191,22 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         return new RegularImmutableSortedMultiset(new RegularImmutableSortedSet(builder.build(), comparator), jArr, 0, entries.size());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> ImmutableSortedMultiset<E> emptyMultiset(Comparator<? super E> comparator) {
+    static <E> ImmutableSortedMultiset<E> emptyMultiset(Comparator<? super E> comparator) {
         if (Ordering.natural().equals(comparator)) {
             return (ImmutableSortedMultiset<E>) RegularImmutableSortedMultiset.NATURAL_EMPTY_MULTISET;
         }
         return new RegularImmutableSortedMultiset(comparator);
     }
 
-    @Override // com.google.common.collect.SortedMultiset, com.google.common.collect.SortedIterable
+    ImmutableSortedMultiset() {
+    }
+
+    @Override
     public final Comparator<? super E> comparator() {
         return elementSet().comparator();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public ImmutableSortedMultiset<E> descendingMultiset() {
         ImmutableSortedMultiset<E> immutableSortedMultiset = this.descendingMultiset;
         if (immutableSortedMultiset == null) {
@@ -243,22 +220,21 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         return immutableSortedMultiset;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     @Deprecated
     public final Multiset.Entry<E> pollFirstEntry() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     @Deprecated
     public final Multiset.Entry<E> pollLastEntry() {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public ImmutableSortedMultiset<E> subMultiset(E lowerBound, BoundType lowerBoundType, E upperBound, BoundType upperBoundType) {
         Preconditions.checkArgument(comparator().compare(lowerBound, upperBound) <= 0, "Expected lowerBound <= upperBound but %s > %s", lowerBound, upperBound);
         return tailMultiset((ImmutableSortedMultiset<E>) lowerBound, lowerBoundType).headMultiset((ImmutableSortedMultiset<E>) upperBound, upperBoundType);
@@ -276,7 +252,6 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         return new Builder<>(Ordering.natural());
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<E> extends ImmutableMultiset.Builder<E> {
         private final Comparator<? super E> comparator;
         private int[] counts;
@@ -284,27 +259,23 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         private boolean forceCopyElements;
         private int length;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
+        @Override
+        public ImmutableCollection.Builder add(Object element) {
             return add((Builder<E>) element);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultiset.Builder add(Object element) {
+        @Override
+        public ImmutableMultiset.Builder add(Object element) {
             return add((Builder<E>) element);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultiset.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultiset.Builder addCopies(Object element, int occurrences) {
+        @Override
+        public ImmutableMultiset.Builder addCopies(Object element, int occurrences) {
             return addCopies((Builder<E>) element, occurrences);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultiset.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultiset.Builder setCount(Object element, int count) {
+        @Override
+        public ImmutableMultiset.Builder setCount(Object element, int count) {
             return setCount((Builder<E>) element, count);
         }
 
@@ -363,12 +334,12 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
             this.length = i2;
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E element) {
             return addCopies((Builder<E>) element, 1);
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E... elements) {
             for (E e : elements) {
                 add((Builder<E>) e);
@@ -376,7 +347,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder
+        @Override
         public Builder<E> addCopies(E element, int occurrences) {
             Preconditions.checkNotNull(element);
             CollectPreconditions.checkNonnegative(occurrences, "occurrences");
@@ -392,7 +363,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder
+        @Override
         public Builder<E> setCount(E element, int count) {
             Preconditions.checkNotNull(element);
             CollectPreconditions.checkNonnegative(count, "count");
@@ -405,7 +376,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterable<? extends E> elements) {
             if (elements instanceof Multiset) {
                 for (Multiset.Entry<E> entry : ((Multiset) elements).entrySet()) {
@@ -419,7 +390,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterator<? extends E> elements) {
             while (elements.hasNext()) {
                 add((Builder<E>) elements.next());
@@ -452,7 +423,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
             }
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public ImmutableSortedMultiset<E> build() {
             dedupAndCoalesceAndDeleteEmpty();
             int i = this.length;
@@ -473,9 +444,7 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class SerializedForm<E> implements Serializable {
+    private static final class SerializedForm<E> implements Serializable {
         final Comparator<? super E> comparator;
         final int[] counts;
         final E[] elements;
@@ -503,9 +472,8 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(this);
     }
 

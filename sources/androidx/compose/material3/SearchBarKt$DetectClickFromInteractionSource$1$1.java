@@ -15,34 +15,30 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-/* compiled from: SearchBar.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.SearchBarKt$DetectClickFromInteractionSource$1$1", f = "SearchBar.kt", i = {}, l = {2595}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
 final class SearchBarKt$DetectClickFromInteractionSource$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ InteractionSource $interactionSource;
-    final /* synthetic */ Function0<Unit> $onClick;
+    final InteractionSource $interactionSource;
+    final Function0<Unit> $onClick;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SearchBarKt$DetectClickFromInteractionSource$1$1(InteractionSource interactionSource, Function0<Unit> function0, Continuation<? super SearchBarKt$DetectClickFromInteractionSource$1$1> continuation) {
+    SearchBarKt$DetectClickFromInteractionSource$1$1(InteractionSource interactionSource, Function0<Unit> function0, Continuation<? super SearchBarKt$DetectClickFromInteractionSource$1$1> continuation) {
         super(2, continuation);
         this.$interactionSource = interactionSource;
         this.$onClick = function0;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SearchBarKt$DetectClickFromInteractionSource$1$1(this.$interactionSource, this.$onClick, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SearchBarKt$DetectClickFromInteractionSource$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -51,9 +47,9 @@ final class SearchBarKt$DetectClickFromInteractionSource$1$1 extends SuspendLamb
             Flow<Interaction> interactions = this.$interactionSource.getInteractions();
             final Function0<Unit> function0 = this.$onClick;
             this.label = 1;
-            if (interactions.collect(new FlowCollector() { // from class: androidx.compose.material3.SearchBarKt$DetectClickFromInteractionSource$1$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (interactions.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit((Interaction) obj2, (Continuation<? super Unit>) continuation);
                 }
 

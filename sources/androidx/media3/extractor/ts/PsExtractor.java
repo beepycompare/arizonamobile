@@ -18,12 +18,11 @@ import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class PsExtractor implements Extractor {
     public static final int AUDIO_STREAM = 192;
     public static final int AUDIO_STREAM_MASK = 224;
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.ts.PsExtractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return PsExtractor.lambda$static$0();
         }
@@ -50,12 +49,11 @@ public final class PsExtractor implements Extractor {
     private final SparseArray<PesReader> psPayloadReaders;
     private final TimestampAdjuster timestampAdjuster;
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new PsExtractor()};
     }
 
@@ -70,7 +68,7 @@ public final class PsExtractor implements Extractor {
         this.durationReader = new PsDurationReader();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         byte[] bArr = new byte[14];
         extractorInput.peekFully(bArr, 0, 14);
@@ -82,12 +80,12 @@ public final class PsExtractor implements Extractor {
         return false;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.output = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         boolean z = true;
         boolean z2 = this.timestampAdjuster.getTimestampOffsetUs() == C.TIME_UNSET;
@@ -107,7 +105,7 @@ public final class PsExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         ElementaryStreamReader elementaryStreamReader;
         Preconditions.checkNotNull(this.output);
@@ -207,7 +205,6 @@ public final class PsExtractor implements Extractor {
         this.output.seekMap(new SeekMap.Unseekable(this.durationReader.getDurationUs()));
     }
 
-    /* loaded from: classes3.dex */
     private static final class PesReader {
         private static final int PES_SCRATCH_SIZE = 64;
         private boolean dtsFlag;

@@ -11,17 +11,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
-/* loaded from: classes5.dex */
 public final class Un implements TempCacheStorage {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Q6 f804a;
+    public final Q6 f803a;
     public final String b;
     public final SystemTimeProvider c = new SystemTimeProvider();
-    public final C0465o3 d = new C0465o3(new Tn(this));
+    public final C0466o3 d = new C0466o3(new Tn(this));
 
     public Un(Q6 q6, String str) {
-        this.f804a = q6;
+        this.f803a = q6;
         this.b = str;
     }
 
@@ -29,17 +26,17 @@ public final class Un implements TempCacheStorage {
         this.d.b.flushAsync();
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.TempCacheStorage
+    @Override
     public final void put(String str, long j, byte[] bArr) {
         DeferredBatchExecutor.submit$default(this.d.b, new Xn(str, j, bArr), false, 2, null);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.TempCacheStorage
+    @Override
     public final void remove(long j) {
         a("id=?", new String[]{String.valueOf(j)});
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.TempCacheStorage
+    @Override
     public final void removeOlderThan(String str, long j) {
         a("scope=? AND timestamp<?", new String[]{str, String.valueOf(this.c.currentTimeMillis() - j)});
     }
@@ -48,7 +45,7 @@ public final class Un implements TempCacheStorage {
         return a(CollectionsKt.listOf(new Xn(str, j, bArr)));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.TempCacheStorage
+    @Override
     public final TempCacheStorage.Entry get(String str) {
         return (TempCacheStorage.Entry) CollectionsKt.firstOrNull((List<? extends Object>) get(str, 1));
     }
@@ -60,7 +57,7 @@ public final class Un implements TempCacheStorage {
         }
         SQLiteDatabase sQLiteDatabase = null;
         try {
-            SQLiteDatabase a2 = this.f804a.a();
+            SQLiteDatabase a2 = this.f803a.a();
             if (a2 != null) {
                 try {
                     a2.beginTransaction();
@@ -69,7 +66,7 @@ public final class Un implements TempCacheStorage {
                     while (it.hasNext()) {
                         Xn xn = (Xn) it.next();
                         ContentValues contentValues = new ContentValues();
-                        contentValues.put("scope", xn.f849a);
+                        contentValues.put("scope", xn.f848a);
                         contentValues.put("timestamp", Long.valueOf(xn.b));
                         contentValues.put("data", xn.c);
                         j2 = a2.insertOrThrow(this.b, null, contentValues);
@@ -79,20 +76,17 @@ public final class Un implements TempCacheStorage {
                     j = j2;
                 } catch (Throwable unused) {
                     sQLiteDatabase = a2;
-                    this.f804a.a(sQLiteDatabase);
+                    this.f803a.a(sQLiteDatabase);
                     return j;
                 }
             }
-            this.f804a.a(a2);
+            this.f803a.a(a2);
             return j;
         } catch (Throwable unused2) {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v1 */
-    @Override // io.appmetrica.analytics.coreapi.internal.data.TempCacheStorage
-    /* renamed from: a */
+    @Override
     public final List<TempCacheStorage.Entry> get(String str, int i) {
         Cursor cursor;
         SQLiteDatabase sQLiteDatabase;
@@ -101,7 +95,7 @@ public final class Un implements TempCacheStorage {
         ArrayList arrayList = new ArrayList();
         Cursor cursor2 = null;
         try {
-            sQLiteDatabase = this.f804a.a();
+            sQLiteDatabase = this.f803a.a();
             sQLiteDatabase2 = sQLiteDatabase;
         } catch (Throwable unused) {
             cursor = null;
@@ -126,7 +120,7 @@ public final class Un implements TempCacheStorage {
                             cursor2 = cursor;
                             sQLiteDatabase2 = sQLiteDatabase;
                             Oo.a(cursor2);
-                            this.f804a.a(sQLiteDatabase2);
+                            this.f803a.a(sQLiteDatabase2);
                             return arrayList;
                         }
                     }
@@ -138,14 +132,14 @@ public final class Un implements TempCacheStorage {
             sQLiteDatabase2 = sQLiteDatabase;
         }
         Oo.a(cursor2);
-        this.f804a.a(sQLiteDatabase2);
+        this.f803a.a(sQLiteDatabase2);
         return arrayList;
     }
 
     public final void a(String str, String[] strArr) {
         SQLiteDatabase sQLiteDatabase;
         try {
-            sQLiteDatabase = this.f804a.a();
+            sQLiteDatabase = this.f803a.a();
             if (sQLiteDatabase != null) {
                 try {
                     sQLiteDatabase.delete(this.b, str, strArr);
@@ -155,7 +149,7 @@ public final class Un implements TempCacheStorage {
         } catch (Throwable unused2) {
             sQLiteDatabase = null;
         }
-        this.f804a.a(sQLiteDatabase);
+        this.f803a.a(sQLiteDatabase);
     }
 
     public final void a() {

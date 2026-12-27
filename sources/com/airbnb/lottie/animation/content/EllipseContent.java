@@ -12,7 +12,6 @@ import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class EllipseContent implements PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
     private static final float ELLIPSE_CONTROL_POINT_PERCENTAGE = 0.55228f;
     private final CircleShape circleShape;
@@ -38,7 +37,7 @@ public class EllipseContent implements PathContent, BaseKeyframeAnimation.Animat
         createAnimation2.addUpdateListener(this);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         invalidate();
     }
@@ -48,7 +47,7 @@ public class EllipseContent implements PathContent, BaseKeyframeAnimation.Animat
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         for (int i = 0; i < list.size(); i++) {
             Content content = list.get(i);
@@ -62,12 +61,12 @@ public class EllipseContent implements PathContent, BaseKeyframeAnimation.Animat
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         boolean z = this.isPathValid;
         Path path = this.path;
@@ -120,12 +119,12 @@ public class EllipseContent implements PathContent, BaseKeyframeAnimation.Animat
         return this.path;
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         if (t == LottieProperty.ELLIPSE_SIZE) {
             this.sizeAnimation.setValueCallback(lottieValueCallback);

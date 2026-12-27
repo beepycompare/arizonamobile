@@ -3,14 +3,11 @@ package com.google.android.gms.internal.measurement;
 import com.google.android.gms.internal.measurement.zzadp;
 import com.google.android.gms.internal.measurement.zzadu;
 import java.io.IOException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzadp<MessageType extends zzadu<MessageType, BuilderType>, BuilderType extends zzadp<MessageType, BuilderType>> extends zzaca<MessageType, BuilderType> {
     protected zzadu zza;
     private final zzadu zzb;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzadp(MessageType messagetype) {
+    protected zzadp(MessageType messagetype) {
         this.zzb = messagetype;
         if (!messagetype.zzch()) {
             this.zza = messagetype.zzck();
@@ -23,22 +20,21 @@ public class zzadp<MessageType extends zzadu<MessageType, BuilderType>, BuilderT
         zzafl.zza().zzb(obj.getClass()).zzd(obj, obj2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaca
-    public final /* bridge */ /* synthetic */ zzaca zzaT(byte[] bArr, int i, int i2) throws zzaeh {
+    @Override
+    public final zzaca zzaT(byte[] bArr, int i, int i2) throws zzaeh {
         int i3 = zzadf.zzb;
         int i4 = zzacf.zza;
         zzbf(bArr, 0, i2, zzadf.zza);
         return this;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaca
-    public final /* bridge */ /* synthetic */ zzaca zzaU(byte[] bArr, int i, int i2, zzadf zzadfVar) throws zzaeh {
+    @Override
+    public final zzaca zzaU(byte[] bArr, int i, int i2, zzadf zzadfVar) throws zzaeh {
         zzbf(bArr, 0, i2, zzadfVar);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzaY() {
+    protected final void zzaY() {
         if (this.zza.zzch()) {
             return;
         }
@@ -51,16 +47,14 @@ public class zzadp<MessageType extends zzadu<MessageType, BuilderType>, BuilderT
         this.zza = zzck;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaca
-    /* renamed from: zzbb */
+    @Override
     public final zzadp zzaS() {
         zzadp zzadpVar = (zzadp) this.zzb.zzg(5, null, null);
         zzadpVar.zza = zzbg();
         return zzadpVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafb
-    /* renamed from: zzbc */
+    @Override
     public MessageType zzbg() {
         boolean zzch = this.zza.zzch();
         MessageType messagetype = (MessageType) this.zza;
@@ -105,15 +99,15 @@ public class zzadp<MessageType extends zzadu<MessageType, BuilderType>, BuilderT
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafd
+    @Override
     public final boolean zzcJ() {
         boolean zzd;
         zzd = zzadu.zzd(this.zza, false);
         return zzd;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafd
-    public final /* synthetic */ zzafc zzcK() {
+    @Override
+    public final zzafc zzcK() {
         throw null;
     }
 }

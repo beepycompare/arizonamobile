@@ -2,8 +2,6 @@ package com.google.android.gms.common;
 
 import android.util.Log;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class zzy {
     private static final zzy zze = new zzy(true, 3, 1, null, null, -1);
     final boolean zza;
@@ -20,24 +18,20 @@ public class zzy {
         this.zzc = th;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzy(boolean z, int i, int i2, String str, Throwable th, long j, byte[] bArr) {
+    zzy(boolean z, int i, int i2, String str, Throwable th, long j, byte[] bArr) {
         this(false, 1, 5, null, null, -1L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public static zzy zzb() {
+    static zzy zzb() {
         return zze;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzy zzc(String str) {
+    static zzy zzc(String str) {
         return new zzy(false, 1, 5, str, null, -1L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzy zzd(String str, Throwable th) {
+    static zzy zzd(String str, Throwable th) {
         return new zzy(false, 1, 5, str, th, -1L);
     }
 
@@ -45,8 +39,7 @@ public class zzy {
         return new zzy(true, i, 1, null, null, j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzy zzg(int i, int i2, String str, @Nullable Throwable th) {
+    static zzy zzg(int i, int i2, String str, @Nullable Throwable th) {
         return new zzy(false, i, i2, str, th, -1L);
     }
 
@@ -55,8 +48,7 @@ public class zzy {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zze() {
+    final void zze() {
         if (this.zza || !Log.isLoggable("GoogleCertificatesRslt", 3)) {
             return;
         }

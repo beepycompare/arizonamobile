@@ -16,34 +16,30 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-/* compiled from: Slider.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.SliderDefaults$Thumb$1$1", f = "Slider.kt", i = {}, l = {1216}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
 final class SliderDefaults$Thumb$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ MutableInteractionSource $interactionSource;
-    final /* synthetic */ SnapshotStateList<Interaction> $interactions;
+    final MutableInteractionSource $interactionSource;
+    final SnapshotStateList<Interaction> $interactions;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SliderDefaults$Thumb$1$1(MutableInteractionSource mutableInteractionSource, SnapshotStateList<Interaction> snapshotStateList, Continuation<? super SliderDefaults$Thumb$1$1> continuation) {
+    SliderDefaults$Thumb$1$1(MutableInteractionSource mutableInteractionSource, SnapshotStateList<Interaction> snapshotStateList, Continuation<? super SliderDefaults$Thumb$1$1> continuation) {
         super(2, continuation);
         this.$interactionSource = mutableInteractionSource;
         this.$interactions = snapshotStateList;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SliderDefaults$Thumb$1$1(this.$interactionSource, this.$interactions, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SliderDefaults$Thumb$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -52,9 +48,9 @@ final class SliderDefaults$Thumb$1$1 extends SuspendLambda implements Function2<
             Flow<Interaction> interactions = this.$interactionSource.getInteractions();
             final SnapshotStateList<Interaction> snapshotStateList = this.$interactions;
             this.label = 1;
-            if (interactions.collect(new FlowCollector() { // from class: androidx.compose.material3.SliderDefaults$Thumb$1$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (interactions.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit((Interaction) obj2, (Continuation<? super Unit>) continuation);
                 }
 

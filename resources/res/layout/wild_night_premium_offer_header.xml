@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_13sdp">
+    <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/wild_night_text" android:id="@+id/wild_night_premium_offer_title" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_premium_offer_discount_chip" android:paddingLeft="@dimen/_4sdp" android:paddingRight="@dimen/_4sdp" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_4sdp" app:backgroundMainColor="@color/wild_night_text" app:corners="@dimen/_2sdp">
+        <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/wild_night_premium_discount_text" android:gravity="center" android:id="@+id/wild_night_premium_offer_discount" android:layout_width="wrap_content" android:layout_height="match_parent" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</LinearLayout>

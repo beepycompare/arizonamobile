@@ -1,5 +1,4 @@
 package com.google.firebase.crashlytics.internal.metadata;
-/* loaded from: classes4.dex */
 final class AutoValue_RolloutAssignment extends RolloutAssignment {
     private final String parameterKey;
     private final String parameterValue;
@@ -7,8 +6,7 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
     private final long templateVersion;
     private final String variantId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_RolloutAssignment(String str, String str2, String str3, String str4, long j) {
+    AutoValue_RolloutAssignment(String str, String str2, String str3, String str4, long j) {
         if (str == null) {
             throw new NullPointerException("Null rolloutId");
         }
@@ -28,27 +26,27 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
         this.templateVersion = j;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.RolloutAssignment
+    @Override
     public String getRolloutId() {
         return this.rolloutId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.RolloutAssignment
+    @Override
     public String getParameterKey() {
         return this.parameterKey;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.RolloutAssignment
+    @Override
     public String getParameterValue() {
         return this.parameterValue;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.RolloutAssignment
+    @Override
     public String getVariantId() {
         return this.variantId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.metadata.RolloutAssignment
+    @Override
     public long getTemplateVersion() {
         return this.templateVersion;
     }

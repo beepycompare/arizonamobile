@@ -3,13 +3,11 @@ package com.google.android.play.core.splitinstall;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public class SplitInstallRequest {
     private final List zza;
     private final List zzb;
 
-    /* synthetic */ SplitInstallRequest(Builder builder, zzaj zzajVar) {
+    SplitInstallRequest(Builder builder, zzaj zzajVar) {
         this.zza = new ArrayList(builder.zza);
         this.zzb = new ArrayList(builder.zzb);
     }
@@ -30,8 +28,6 @@ public class SplitInstallRequest {
         return String.format("SplitInstallRequest{modulesNames=%s,languages=%s}", this.zza, this.zzb);
     }
 
-    /* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-    /* loaded from: classes4.dex */
     public static class Builder {
         private final List zza = new ArrayList();
         private final List zzb = new ArrayList();
@@ -53,7 +49,7 @@ public class SplitInstallRequest {
             return new SplitInstallRequest(this, null);
         }
 
-        /* synthetic */ Builder(zzai zzaiVar) {
+        Builder(zzai zzaiVar) {
         }
     }
 }

@@ -8,7 +8,6 @@ import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.source.SampleStream;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public abstract class NoSampleRenderer implements Renderer, RendererCapabilities {
     private RendererConfiguration configuration;
     private int index;
@@ -16,46 +15,46 @@ public abstract class NoSampleRenderer implements Renderer, RendererCapabilities
     private SampleStream stream;
     private boolean streamIsFinal;
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final RendererCapabilities getCapabilities() {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public MediaClock getMediaClock() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public long getReadingPositionUs() {
         return Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer, androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final int getTrackType() {
         return -2;
     }
 
-    @Override // androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final boolean hasReadStreamToEnd() {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void maybeThrowStreamError() throws IOException {
     }
 
@@ -80,26 +79,26 @@ public abstract class NoSampleRenderer implements Renderer, RendererCapabilities
     protected void onStopped() {
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void setTimeline(Timeline timeline) {
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsMixedMimeTypeAdaptation() throws ExoPlaybackException {
         return 0;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void init(int i, PlayerId playerId, Clock clock) {
         this.index = i;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final int getState() {
         return this.state;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void enable(RendererConfiguration rendererConfiguration, Format[] formatArr, SampleStream sampleStream, long j, boolean z, boolean z2, long j2, long j3, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         Preconditions.checkState(this.state == 0);
         this.configuration = rendererConfiguration;
@@ -109,49 +108,49 @@ public abstract class NoSampleRenderer implements Renderer, RendererCapabilities
         onPositionReset(j, z, true);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void start() throws ExoPlaybackException {
         Preconditions.checkState(this.state == 1);
         this.state = 2;
         onStarted();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void replaceStream(Format[] formatArr, SampleStream sampleStream, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         Preconditions.checkState(!this.streamIsFinal);
         this.stream = sampleStream;
         onRendererOffsetChanged(j2);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final SampleStream getStream() {
         return this.stream;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void setCurrentStreamFinal() {
         this.streamIsFinal = true;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final boolean isCurrentStreamFinal() {
         return this.streamIsFinal;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void resetPosition(long j, boolean z) throws ExoPlaybackException {
         this.streamIsFinal = false;
         onPositionReset(j, false, z);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void stop() {
         Preconditions.checkState(this.state == 2);
         this.state = 1;
         onStopped();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void disable() {
         Preconditions.checkState(this.state == 1);
         this.state = 0;
@@ -160,13 +159,13 @@ public abstract class NoSampleRenderer implements Renderer, RendererCapabilities
         onDisabled();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void reset() {
         Preconditions.checkState(this.state == 0);
         onReset();
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsFormat(Format format) throws ExoPlaybackException {
         return RendererCapabilities.create(0);
     }

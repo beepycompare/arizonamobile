@@ -11,9 +11,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
+import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventMainScreenBinding implements ViewBinding {
+    public final CustomCardView buyLevels;
     public final ImageView ivVideo;
     public final LinearLayout levelContainer;
     public final TextView levelPassText;
@@ -25,8 +26,9 @@ public final class EventMainScreenBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final RecyclerView rvPrice;
 
-    private EventMainScreenBinding(ConstraintLayout constraintLayout, ImageView imageView, LinearLayout linearLayout, TextView textView, ImageView imageView2, TextView textView2, LinearProgressIndicator linearProgressIndicator, LinearLayout linearLayout2, TextView textView3, RecyclerView recyclerView) {
+    private EventMainScreenBinding(ConstraintLayout constraintLayout, CustomCardView customCardView, ImageView imageView, LinearLayout linearLayout, TextView textView, ImageView imageView2, TextView textView2, LinearProgressIndicator linearProgressIndicator, LinearLayout linearLayout2, TextView textView3, RecyclerView recyclerView) {
         this.rootView = constraintLayout;
+        this.buyLevels = customCardView;
         this.ivVideo = imageView;
         this.levelContainer = linearLayout;
         this.levelPassText = textView;
@@ -38,7 +40,7 @@ public final class EventMainScreenBinding implements ViewBinding {
         this.rvPrice = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }
@@ -56,34 +58,38 @@ public final class EventMainScreenBinding implements ViewBinding {
     }
 
     public static EventMainScreenBinding bind(View view) {
-        int i = R.id.iv_video;
-        ImageView imageView = (ImageView) ViewBindings.findChildViewById(view, i);
-        if (imageView != null) {
-            i = R.id.level_container;
-            LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(view, i);
-            if (linearLayout != null) {
-                i = R.id.level_pass_text;
-                TextView textView = (TextView) ViewBindings.findChildViewById(view, i);
-                if (textView != null) {
-                    i = R.id.logo;
-                    ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(view, i);
-                    if (imageView2 != null) {
-                        i = R.id.main_experience_text;
-                        TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
-                        if (textView2 != null) {
-                            i = R.id.progress_experience;
-                            LinearProgressIndicator linearProgressIndicator = (LinearProgressIndicator) ViewBindings.findChildViewById(view, i);
-                            if (linearProgressIndicator != null) {
-                                i = R.id.remaining_time;
-                                LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                if (linearLayout2 != null) {
-                                    i = R.id.remaining_time_text_main;
-                                    TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
-                                    if (textView3 != null) {
-                                        i = R.id.rv_price;
-                                        RecyclerView recyclerView = (RecyclerView) ViewBindings.findChildViewById(view, i);
-                                        if (recyclerView != null) {
-                                            return new EventMainScreenBinding((ConstraintLayout) view, imageView, linearLayout, textView, imageView2, textView2, linearProgressIndicator, linearLayout2, textView3, recyclerView);
+        int i = R.id.buy_levels;
+        CustomCardView customCardView = (CustomCardView) ViewBindings.findChildViewById(view, i);
+        if (customCardView != null) {
+            i = R.id.iv_video;
+            ImageView imageView = (ImageView) ViewBindings.findChildViewById(view, i);
+            if (imageView != null) {
+                i = R.id.level_container;
+                LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                if (linearLayout != null) {
+                    i = R.id.level_pass_text;
+                    TextView textView = (TextView) ViewBindings.findChildViewById(view, i);
+                    if (textView != null) {
+                        i = R.id.logo;
+                        ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(view, i);
+                        if (imageView2 != null) {
+                            i = R.id.main_experience_text;
+                            TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
+                            if (textView2 != null) {
+                                i = R.id.progress_experience;
+                                LinearProgressIndicator linearProgressIndicator = (LinearProgressIndicator) ViewBindings.findChildViewById(view, i);
+                                if (linearProgressIndicator != null) {
+                                    i = R.id.remaining_time;
+                                    LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                    if (linearLayout2 != null) {
+                                        i = R.id.remaining_time_text_main;
+                                        TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
+                                        if (textView3 != null) {
+                                            i = R.id.rv_price;
+                                            RecyclerView recyclerView = (RecyclerView) ViewBindings.findChildViewById(view, i);
+                                            if (recyclerView != null) {
+                                                return new EventMainScreenBinding((ConstraintLayout) view, customCardView, imageView, linearLayout, textView, imageView2, textView2, linearProgressIndicator, linearLayout2, textView3, recyclerView);
+                                            }
                                         }
                                     }
                                 }

@@ -67,9 +67,7 @@ import ru.mrlargha.feature.mobile.presentation.page.messenger.api.MessengerRetro
 import ru.mrlargha.feature.mobile.presentation.page.messenger.api.obj.ContactApiResponse;
 import ru.mrlargha.feature.mobile.presentation.page.messenger.api.obj.SettingsApiResponse;
 import ru.mrlargha.feature.mobile.presentation.page.messenger.api.obj.SettingsRequest;
-/* compiled from: Messenger.kt */
 @Metadata(d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u0000 W2\u00020\u00012\u00020\u0002:\u0002WXB\u0011\u0012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0010\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020\u0004H\u0002J\b\u0010.\u001a\u00020/H\u0002J\u0012\u00100\u001a\u00020/2\b\u00101\u001a\u0004\u0018\u00010\fH\u0002J\b\u00102\u001a\u00020/H\u0002J\b\u00103\u001a\u00020/H\u0002J\b\u00104\u001a\u00020/H\u0002J\b\u00105\u001a\u00020/H\u0002J\b\u00106\u001a\u00020/H\u0002J\b\u00107\u001a\u00020/H\u0002J\u0018\u00108\u001a\u00020/2\u0006\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020\tH\u0016J\b\u0010<\u001a\u00020/H\u0002J!\u0010=\u001a\u00020/2\u0006\u0010\u0018\u001a\u00020\f2\n\b\u0002\u0010>\u001a\u0004\u0018\u00010\u0004H\u0002¢\u0006\u0002\u0010?J\b\u0010@\u001a\u00020/H\u0002J\u0010\u0010A\u001a\u00020/2\u0006\u0010B\u001a\u00020CH\u0002J\b\u0010D\u001a\u00020/H\u0002J\b\u0010E\u001a\u00020/H\u0002J\b\u0010F\u001a\u00020/H\u0002J\b\u0010G\u001a\u00020/H\u0002J\u0010\u0010H\u001a\u00020/2\u0006\u0010\u001c\u001a\u00020'H\u0002J\b\u0010I\u001a\u00020/H\u0016J\b\u0010J\u001a\u00020/H\u0016J\u0006\u0010K\u001a\u00020/J\u000e\u0010L\u001a\u00020/2\u0006\u0010M\u001a\u00020NJ\u0010\u0010O\u001a\u00020/2\u0006\u0010M\u001a\u00020NH\u0002J\u000e\u0010P\u001a\u00020/2\u0006\u0010\u0018\u001a\u00020\fJ\u0006\u0010Q\u001a\u00020/J\u0006\u0010R\u001a\u00020/J\u0016\u0010S\u001a\u00020/2\u0006\u0010T\u001a\u00020\u00042\u0006\u0010U\u001a\u00020\fJ\u000e\u0010V\u001a\u00020/2\u0006\u0010>\u001a\u00020\u0004R\u0012\u0010\u0003\u001a\u0004\u0018\u00010\u0004X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0013\u001a\n \u0015*\u0004\u0018\u00010\u00140\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u001e\u001a\n \u0015*\u0004\u0018\u00010\u001f0\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006Y"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/messenger/Messenger;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "Landroid/widget/CompoundButton$OnCheckedChangeListener;", "notificationMessageId", "", "<init>", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "isPaginationLoading", "", "paginationPage", "searchNickname", "", "mobilePhone", "Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "context", "Landroid/app/Activity;", "phoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "sharedPreferences", "Landroid/content/SharedPreferences;", "kotlin.jvm.PlatformType", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "token", "userIdForAddContact", "isRefreshToken", "isInGameKeyboard", "page", "Landroidx/constraintlayout/widget/ConstraintLayout;", "api", "Lru/mrlargha/feature/mobile/presentation/page/messenger/api/MessagesApi;", "pageBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneMessengerPageBinding;", "contactsAdapter", "Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneMessengerContactsAdapter;", "colorsAdapter", "Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneMessengerColorsAdapter;", "currentPage", "Lru/mrlargha/feature/mobile/presentation/page/messenger/Messenger$Page;", "previousPage", "currentSettings", "Lru/mrlargha/feature/mobile/presentation/page/messenger/api/obj/SettingsRequest;", "getUserIdJson", "", TtmlNode.ATTR_ID, "loadNextPage", "", "requestContacts", "nickname", "showMessagesLoader", "showContacts", "showEmptySearchedContacts", "openChatEvent", "requestToken", "prepareSettings", "onCheckedChanged", "buttonView", "Landroid/widget/CompoundButton;", "isChecked", "preparePage", "loadChats", "dialogId", "(Ljava/lang/String;Ljava/lang/Integer;)V", "loadSettings", "updateSettingsInfo", "settings", "Lru/mrlargha/feature/mobile/domain/obj/SettingsInfo;", "setupEmptyPages", "setupNewCorrespondencePage", "setupMessagesPage", "prepareHeader", "updatePage", "renderPage", "removePage", "contactSettingsUpdate", "onOpenNewChat", "contactInfo", "Lru/mrlargha/feature/mobile/domain/obj/ContactInfo;", "contactAddOrRemove", "addToken", "addContactAction", "removeContactAction", "onNewMessage", "userId", "newMessage", "updateDialog", "Companion", "Page", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Messenger implements MobileController, CompoundButton.OnCheckedChangeListener {
     public static final Companion Companion = new Companion(null);
     public static final int JWT_EXPIRED = 401;
@@ -99,11 +97,9 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
     private int paginationPage = 1;
     private String searchNickname = "";
 
-    /* compiled from: Messenger.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Page.values().length];
@@ -169,19 +165,19 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         MobilePhoneMessengerPageBinding bind = MobilePhoneMessengerPageBinding.bind(constraintLayout);
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.pageBinding = bind;
-        this.contactsAdapter = new MobilePhoneMessengerContactsAdapter(new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.contactsAdapter = new MobilePhoneMessengerContactsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Messenger.contactsAdapter$lambda$0(Messenger.this, (ContactInfo) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Messenger.contactsAdapter$lambda$1(Messenger.this, (ContactInfo) obj);
             }
         });
-        this.colorsAdapter = new MobilePhoneMessengerColorsAdapter(new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        this.colorsAdapter = new MobilePhoneMessengerColorsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Messenger.colorsAdapter$lambda$0(Messenger.this, (ColorItem) obj);
             }
@@ -199,11 +195,9 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         requestToken();
     }
 
-    /* compiled from: Messenger.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/messenger/Messenger$Companion;", "", "<init>", "()V", "MESSENGER_PREFS", "", "TOKEN_PREFS", "MIN_SYMBOLS_SEARCH", "", "TAG", "JWT_EXPIRED", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -211,22 +205,19 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit contactsAdapter$lambda$1(Messenger messenger, ContactInfo it) {
+    static final Unit contactsAdapter$lambda$1(Messenger messenger, ContactInfo it) {
         Intrinsics.checkNotNullParameter(it, "it");
         messenger.contactAddOrRemove(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit contactsAdapter$lambda$0(Messenger messenger, ContactInfo it) {
+    static final Unit contactsAdapter$lambda$0(Messenger messenger, ContactInfo it) {
         Intrinsics.checkNotNullParameter(it, "it");
         messenger.onOpenNewChat(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit colorsAdapter$lambda$0(Messenger messenger, ColorItem it) {
+    static final Unit colorsAdapter$lambda$0(Messenger messenger, ColorItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         messenger.pageBinding.settingsLayout.avatar.updateBackgroundColor(it.getColor().getBackground());
         messenger.currentSettings = SettingsRequest.copy$default(messenger.currentSettings, it.getColor().ordinal(), 0, 2, null);
@@ -239,14 +230,10 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: Messenger.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0019\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010j\u0002\b\u0011j\u0002\b\u0012j\u0002\b\u0013¨\u0006\u0014"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/messenger/Messenger$Page;", "", "page", "", "title", "", "<init>", "(Ljava/lang/String;IILjava/lang/String;)V", "getPage", "()I", "getTitle", "()Ljava/lang/String;", "EMPTY_MESSAGES", "EMPTY_CONTACTS", "MESSAGES", "NEW_CORRESPONDENCE", "CONTACTS_SEARCH", "MY_CONTACTS", "LOADING", SettingsInteractor.SettingsKey, "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Page {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Page[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Page[] $VALUES;
         private final int page;
         private final String title;
         public static final Page EMPTY_MESSAGES = new Page("EMPTY_MESSAGES", 0, R.id.empty_messages_layout, "Сообщения");
@@ -258,7 +245,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         public static final Page LOADING = new Page("LOADING", 6, R.id.loading_layout, "Сообщения");
         public static final Page SETTINGS = new Page(SettingsInteractor.SettingsKey, 7, R.id.settings_layout, "Настройки");
 
-        private static final /* synthetic */ Page[] $values() {
+        private static final Page[] $values() {
             return new Page[]{EMPTY_MESSAGES, EMPTY_CONTACTS, MESSAGES, NEW_CORRESPONDENCE, CONTACTS_SEARCH, MY_CONTACTS, LOADING, SETTINGS};
         }
 
@@ -304,15 +291,14 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         return bytes;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void loadNextPage() {
         if (this.token.length() == 0 || this.searchNickname.length() == 0) {
             return;
         }
         MessagesApi api = this.api;
         Intrinsics.checkNotNullExpressionValue(api, "api");
-        MessagesApi.findContact$default(api, this.token, this.searchNickname, 0, this.paginationPage, 4, null).enqueue(new Callback<List<? extends ContactApiResponse>>() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$loadNextPage$1
-            @Override // retrofit2.Callback
+        MessagesApi.findContact$default(api, this.token, this.searchNickname, 0, this.paginationPage, 4, null).enqueue(new Callback<List<? extends ContactApiResponse>>() {
+            @Override
             public void onResponse(Call<List<? extends ContactApiResponse>> call, Response<List<? extends ContactApiResponse>> response) {
                 MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -335,7 +321,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
                 }
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<List<? extends ContactApiResponse>> call, Throwable error) {
                 Activity activity;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -358,8 +344,8 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         }
         MessagesApi api = this.api;
         Intrinsics.checkNotNullExpressionValue(api, "api");
-        MessagesApi.findContact$default(api, this.token, str, 0, this.paginationPage, 4, null).enqueue(new Callback<List<? extends ContactApiResponse>>() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$requestContacts$2
-            @Override // retrofit2.Callback
+        MessagesApi.findContact$default(api, this.token, str, 0, this.paginationPage, 4, null).enqueue(new Callback<List<? extends ContactApiResponse>>() {
+            @Override
             public void onResponse(Call<List<? extends ContactApiResponse>> call, Response<List<? extends ContactApiResponse>> response) {
                 MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter;
                 Messenger.Page page;
@@ -390,7 +376,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
                 }
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<List<? extends ContactApiResponse>> call, Throwable error) {
                 Activity activity;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -415,7 +401,6 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         loaderContainer.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showContacts() {
         MessengerMessagesLayoutBinding messengerMessagesLayoutBinding = this.pageBinding.messagesLayout;
         RecyclerView listMessages = messengerMessagesLayoutBinding.listMessages;
@@ -429,7 +414,6 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         loaderContainer.setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showEmptySearchedContacts() {
         MessengerMessagesLayoutBinding messengerMessagesLayoutBinding = this.pageBinding.messagesLayout;
         LinearLayout loaderContainer = messengerMessagesLayoutBinding.loaderContainer;
@@ -451,7 +435,6 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         iBackendNotifier.clickedWrapper(id, -1, 53, bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestToken() {
         IBackendNotifier iBackendNotifier = this.frontendNotifier;
         int id = UIElementID.ARIZONA_MOBILE_PHONE.getId();
@@ -473,7 +456,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         messengerProfileLayoutBinding.notificationSwitch.setOnCheckedChangeListener(this);
     }
 
-    @Override // android.widget.CompoundButton.OnCheckedChangeListener
+    @Override
     public void onCheckedChanged(CompoundButton buttonView, boolean z) {
         Intrinsics.checkNotNullParameter(buttonView, "buttonView");
         this.currentSettings = SettingsRequest.copy$default(this.currentSettings, 0, z ? 1 : 0, 1, null);
@@ -497,7 +480,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         constraintSet.applyTo(this.phoneBinding.phoneCaseContainer);
     }
 
-    static /* synthetic */ void loadChats$default(Messenger messenger, String str, Integer num, int i, Object obj) {
+    static void loadChats$default(Messenger messenger, String str, Integer num, int i, Object obj) {
         if ((i & 2) != 0) {
             num = null;
         }
@@ -507,8 +490,8 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
     private final void loadChats(String str, final Integer num) {
         MessagesApi api = this.api;
         Intrinsics.checkNotNullExpressionValue(api, "api");
-        MessagesApi.getMessages$default(api, str, 0, 0, null, 14, null).enqueue(new Callback<List<? extends ContactApiResponse>>() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$loadChats$1
-            @Override // retrofit2.Callback
+        MessagesApi.getMessages$default(api, str, 0, 0, null, 14, null).enqueue(new Callback<List<? extends ContactApiResponse>>() {
+            @Override
             public void onResponse(Call<List<? extends ContactApiResponse>> call, Response<List<? extends ContactApiResponse>> response) {
                 MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter;
                 MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter2;
@@ -619,7 +602,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
                 }
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<List<? extends ContactApiResponse>> call, Throwable error) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(error, "error");
@@ -628,10 +611,9 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void loadSettings() {
-        this.api.getSettings(this.token).enqueue(new Callback<SettingsApiResponse>() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$loadSettings$1
-            @Override // retrofit2.Callback
+        this.api.getSettings(this.token).enqueue(new Callback<SettingsApiResponse>() {
+            @Override
             public void onResponse(Call<SettingsApiResponse> call, Response<SettingsApiResponse> response) {
                 Activity activity;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -650,7 +632,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
                 }
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<SettingsApiResponse> call, Throwable error) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(error, "error");
@@ -659,7 +641,6 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateSettingsInfo(SettingsInfo settingsInfo) {
         MessengerProfileLayoutBinding messengerProfileLayoutBinding = this.pageBinding.settingsLayout;
         messengerProfileLayoutBinding.name.setText(settingsInfo.getName());
@@ -681,47 +662,44 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
     }
 
     private final void setupEmptyPages() {
-        this.pageBinding.emptyMessagesLayout.buttonNewChat.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        this.pageBinding.emptyMessagesLayout.buttonNewChat.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.setupEmptyPages$lambda$0$0(Messenger.this, view);
             }
         });
-        this.pageBinding.emptyContactsLayout.buttonNewChat.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        this.pageBinding.emptyContactsLayout.buttonNewChat.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.setupEmptyPages$lambda$1$0(Messenger.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupEmptyPages$lambda$0$0(Messenger messenger, View view) {
         messenger.updatePage(Page.NEW_CORRESPONDENCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupEmptyPages$lambda$1$0(Messenger messenger, View view) {
         messenger.updatePage(Page.NEW_CORRESPONDENCE);
     }
 
     private final void setupNewCorrespondencePage() {
         MessengerNewCorrespondenceLayoutBinding messengerNewCorrespondenceLayoutBinding = this.pageBinding.newCorrespondenceLayout;
-        messengerNewCorrespondenceLayoutBinding.addFromContactsContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        messengerNewCorrespondenceLayoutBinding.addFromContactsContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.setupNewCorrespondencePage$lambda$0$0(Messenger.this, view);
             }
         });
-        messengerNewCorrespondenceLayoutBinding.findByNumberContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        messengerNewCorrespondenceLayoutBinding.findByNumberContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.setupNewCorrespondencePage$lambda$0$1(Messenger.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNewCorrespondencePage$lambda$0$0(Messenger messenger, View view) {
         messenger.updatePage(Page.MY_CONTACTS);
         messenger.pageBinding.messagesLayout.searchEditText.setText("");
@@ -729,7 +707,6 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         messenger.requestContacts(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNewCorrespondencePage$lambda$0$1(Messenger messenger, View view) {
         messenger.contactsAdapter.clearData();
         messenger.pageBinding.messagesLayout.searchEditText.setText("");
@@ -742,15 +719,13 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         messengerMessagesLayoutBinding.listMessages.setAdapter(this.contactsAdapter);
         RecyclerView recyclerView = messengerMessagesLayoutBinding.listMessages;
         final RecyclerView.LayoutManager layoutManager = messengerMessagesLayoutBinding.listMessages.getLayoutManager();
-        recyclerView.addOnScrollListener(new PaginationScrollListener(layoutManager) { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$setupMessagesPage$1$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        recyclerView.addOnScrollListener(new PaginationScrollListener(layoutManager) {
             {
                 super(false, (LinearLayoutManager) layoutManager);
                 Intrinsics.checkNotNull(layoutManager, "null cannot be cast to non-null type androidx.recyclerview.widget.LinearLayoutManager");
             }
 
-            @Override // ru.mrlargha.commonui.utils.recycle_view.PaginationScrollListener
+            @Override
             protected void loadMoreItems() {
                 Messenger.Page page;
                 int i;
@@ -764,7 +739,7 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
                 }
             }
 
-            @Override // ru.mrlargha.commonui.utils.recycle_view.PaginationScrollListener
+            @Override
             public boolean isLoading() {
                 boolean z;
                 z = Messenger.this.isPaginationLoading;
@@ -774,8 +749,8 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         RecyclerView.ItemAnimator itemAnimator = messengerMessagesLayoutBinding.listMessages.getItemAnimator();
         Intrinsics.checkNotNull(itemAnimator, "null cannot be cast to non-null type androidx.recyclerview.widget.SimpleItemAnimator");
         ((SimpleItemAnimator) itemAnimator).setSupportsChangeAnimations(false);
-        messengerMessagesLayoutBinding.searchEditText.setOnDone(new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        messengerMessagesLayoutBinding.searchEditText.setOnDone(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Messenger.setupMessagesPage$lambda$0$0(Messenger.this);
@@ -784,7 +759,6 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupMessagesPage$lambda$0$0(Messenger messenger) {
         String valueOf = messenger.currentPage == Page.MY_CONTACTS ? "" : String.valueOf(messenger.pageBinding.messagesLayout.searchEditText.getText());
         if (valueOf.length() >= 3) {
@@ -797,27 +771,26 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
 
     private final void prepareHeader() {
         MobilePhoneMessengerPageBinding mobilePhoneMessengerPageBinding = this.pageBinding;
-        mobilePhoneMessengerPageBinding.headerBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        mobilePhoneMessengerPageBinding.headerBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.prepareHeader$lambda$0$0(Messenger.this, view);
             }
         });
-        mobilePhoneMessengerPageBinding.headerSettingsBtn.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        mobilePhoneMessengerPageBinding.headerSettingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.this.loadSettings();
             }
         });
-        mobilePhoneMessengerPageBinding.headerAddBtn.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.messenger.Messenger$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        mobilePhoneMessengerPageBinding.headerAddBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Messenger.prepareHeader$lambda$0$2(Messenger.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void prepareHeader$lambda$0$0(Messenger messenger, View view) {
         if (messenger.currentPage == Page.MESSAGES || messenger.currentPage == Page.EMPTY_MESSAGES) {
             HistoryManager.Companion.clearAllHistory();
@@ -833,12 +806,10 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         messenger.updatePage(messenger.previousPage);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void prepareHeader$lambda$0$2(Messenger messenger, View view) {
         messenger.updatePage(Page.NEW_CORRESPONDENCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updatePage(Page page) {
         this.paginationPage = 1;
         this.pageBinding.headerTitle.setText(page.getTitle());
@@ -941,12 +912,12 @@ public final class Messenger implements MobileController, CompoundButton.OnCheck
         this.currentPage = page;
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         this.page.setVisibility(0);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         HistoryManager.Companion.clearThisPage(MobilePhonePage.MESSENGER_APP.getId());
         this.page.removeAllViews();

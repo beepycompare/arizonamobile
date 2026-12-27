@@ -2,24 +2,21 @@ package io.appmetrica.analytics.impl;
 
 import android.content.Intent;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
-/* loaded from: classes5.dex */
 public final class G1 extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Intent f560a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ N1 d;
+    public final Intent f559a;
+    public final int b;
+    public final int c;
+    public final N1 d;
 
     public G1(N1 n1, Intent intent, int i, int i2) {
         this.d = n1;
-        this.f560a = intent;
+        this.f559a = intent;
         this.b = i;
         this.c = i2;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
-        this.d.b.a(this.f560a, this.b, this.c);
+        this.d.b.a(this.f559a, this.b, this.c);
     }
 }

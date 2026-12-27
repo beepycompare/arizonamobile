@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.util.Objects;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes4.dex */
 public class StateListShapeAppearanceModel implements ShapeAppearance {
     private static final int INITIAL_CAPACITY = 10;
     final StateListCornerSize bottomLeftCornerSizeOverride;
@@ -30,7 +29,6 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
         return ((i & 10) >> 1) | (i2 << 1);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private StateListCornerSize bottomLeftCornerSizeOverride;
         private StateListCornerSize bottomRightCornerSizeOverride;
@@ -173,7 +171,6 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void loadShapeAppearanceModelsFromItems(Builder builder, Context context, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
         TypedArray obtainStyledAttributes;
         int depth = xmlPullParser.getDepth() + 1;
@@ -229,7 +226,7 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
         return this.stateCount;
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel getDefaultShape() {
         return getDefaultShape(true);
     }
@@ -258,7 +255,7 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
         return builder.build();
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel getShapeForState(int[] iArr) {
         int indexOfStateSet = indexOfStateSet(iArr);
         if (indexOfStateSet < 0) {
@@ -287,7 +284,7 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
         return builder.build();
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel[] getShapeAppearanceModels() {
         return this.shapeAppearanceModels;
     }
@@ -310,17 +307,17 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
         return new Builder(this);
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel withCornerSize(float f) {
         return getDefaultShape().withCornerSize(f);
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel withCornerSize(CornerSize cornerSize) {
         return getDefaultShape().withCornerSize(cornerSize);
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public boolean isStateful() {
         StateListCornerSize stateListCornerSize;
         StateListCornerSize stateListCornerSize2;

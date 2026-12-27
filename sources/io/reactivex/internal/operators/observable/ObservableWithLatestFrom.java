@@ -9,7 +9,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.observers.SerializedObserver;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableWithUpstream<T, R> {
     final BiFunction<? super T, ? super U, ? extends R> combiner;
     final ObservableSource<? extends U> other;
@@ -20,7 +19,7 @@ public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableW
         this.other = observableSource2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super R> observer) {
         SerializedObserver serializedObserver = new SerializedObserver(observer);
         WithLatestFromObserver withLatestFromObserver = new WithLatestFromObserver(serializedObserver, this.combiner);
@@ -29,7 +28,6 @@ public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableW
         this.source.subscribe(withLatestFromObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class WithLatestFromObserver<T, U, R> extends AtomicReference<U> implements Observer<T>, Disposable {
         private static final long serialVersionUID = -312246233408980075L;
         final BiFunction<? super T, ? super U, ? extends R> combiner;
@@ -42,12 +40,12 @@ public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableW
             this.combiner = biFunction;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             U u = get();
             if (u != null) {
@@ -61,25 +59,25 @@ public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableW
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             DisposableHelper.dispose(this.other);
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             DisposableHelper.dispose(this.other);
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.upstream);
             DisposableHelper.dispose(this.other);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.upstream.get());
         }
@@ -94,11 +92,10 @@ public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableW
         }
     }
 
-    /* loaded from: classes5.dex */
     final class WithLatestFromOtherObserver implements Observer<U> {
         private final WithLatestFromObserver<T, U, R> parent;
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
         }
 
@@ -106,17 +103,17 @@ public final class ObservableWithLatestFrom<T, U, R> extends AbstractObservableW
             this.parent = withLatestFromObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.parent.setOther(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(U u) {
             this.parent.lazySet(u);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.otherError(th);
         }

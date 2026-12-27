@@ -7,7 +7,6 @@ import com.google.common.collect.ImmutableList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class CompositeSequenceableLoader implements SequenceableLoader {
     private long lastAudioVideoBufferedPositionUs;
     private final ImmutableList<SequenceableLoaderWithTrackTypes> loadersWithTrackTypes;
@@ -27,7 +26,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         this.lastAudioVideoBufferedPositionUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         long j = Long.MAX_VALUE;
         long j2 = Long.MAX_VALUE;
@@ -52,7 +51,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         long j = Long.MAX_VALUE;
         for (int i = 0; i < this.loadersWithTrackTypes.size(); i++) {
@@ -67,14 +66,14 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         for (int i = 0; i < this.loadersWithTrackTypes.size(); i++) {
             this.loadersWithTrackTypes.get(i).reevaluateBuffer(j);
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         boolean z;
         boolean z2 = false;
@@ -96,7 +95,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         return z2;
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         for (int i = 0; i < this.loadersWithTrackTypes.size(); i++) {
             if (this.loadersWithTrackTypes.get(i).isLoading()) {
@@ -106,9 +105,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SequenceableLoaderWithTrackTypes implements SequenceableLoader {
+    private static final class SequenceableLoaderWithTrackTypes implements SequenceableLoader {
         private final SequenceableLoader loader;
         private final ImmutableList<Integer> trackTypes;
 
@@ -121,27 +118,27 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
             return this.trackTypes;
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public long getBufferedPositionUs() {
             return this.loader.getBufferedPositionUs();
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public long getNextLoadPositionUs() {
             return this.loader.getNextLoadPositionUs();
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public boolean continueLoading(LoadingInfo loadingInfo) {
             return this.loader.continueLoading(loadingInfo);
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public boolean isLoading() {
             return this.loader.isLoading();
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public void reevaluateBuffer(long j) {
             this.loader.reevaluateBuffer(j);
         }

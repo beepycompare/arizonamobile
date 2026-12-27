@@ -9,7 +9,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class SingleAmb<T> extends Single<T> {
     private final SingleSource<? extends T>[] sources;
     private final Iterable<? extends SingleSource<? extends T>> sourcesIterable;
@@ -19,7 +18,7 @@ public final class SingleAmb<T> extends Single<T> {
         this.sourcesIterable = iterable;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         int length;
         SingleSource<? extends T>[] singleSourceArr = this.sources;
@@ -72,7 +71,6 @@ public final class SingleAmb<T> extends Single<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class AmbSingleObserver<T> implements SingleObserver<T> {
         final SingleObserver<? super T> downstream;
         final CompositeDisposable set;
@@ -85,13 +83,13 @@ public final class SingleAmb<T> extends Single<T> {
             this.winner = atomicBoolean;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream = disposable;
             this.set.add(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             if (this.winner.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);
@@ -100,7 +98,7 @@ public final class SingleAmb<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             if (this.winner.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);

@@ -5,7 +5,6 @@ import java.util.Map;
 import javax.annotation.CheckForNull;
 import kotlin.jvm.internal.CharCompanionObject;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ArrayBasedUnicodeEscaper extends UnicodeEscaper {
     private final char[][] replacements;
     private final int replacementsLength;
@@ -41,7 +40,7 @@ public abstract class ArrayBasedUnicodeEscaper extends UnicodeEscaper {
         this.safeMaxChar = (char) Math.min(safeMax, 55295);
     }
 
-    @Override // com.google.common.escape.UnicodeEscaper, com.google.common.escape.Escaper
+    @Override
     public final String escape(String s) {
         Preconditions.checkNotNull(s);
         for (int i = 0; i < s.length(); i++) {
@@ -53,10 +52,9 @@ public abstract class ArrayBasedUnicodeEscaper extends UnicodeEscaper {
         return s;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.escape.UnicodeEscaper
+    @Override
     @CheckForNull
-    public final char[] escape(int cp) {
+    protected final char[] escape(int cp) {
         char[] cArr;
         if (cp >= this.replacementsLength || (cArr = this.replacements[cp]) == null) {
             if (cp < this.safeMin || cp > this.safeMax) {
@@ -67,7 +65,7 @@ public abstract class ArrayBasedUnicodeEscaper extends UnicodeEscaper {
         return cArr;
     }
 
-    @Override // com.google.common.escape.UnicodeEscaper
+    @Override
     protected final int nextEscapeIndex(CharSequence csq, int index, int end) {
         while (index < end) {
             char charAt = csq.charAt(index);

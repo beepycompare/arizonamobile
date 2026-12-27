@@ -25,9 +25,7 @@ import ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard;
 import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard;
 import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.KeyboardKeeper;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: KeyboardEditText.kt */
-@Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0017\u0018\u00002\u00020\u0001:\u0002./B+\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u001a\u0002\b\n¢\u0006\u0004\b\b\u0010\tJ,\u0010\u0010\u001a\u00020\r2\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0017b\u0018\b!\u0012\b\b\"\u0012\u0004\b\b(#\u0012\n\b$\u0012\u0006\b\n0%8&J,\u0010\u0017\u001a\u00020\r2\b\u0010\u001f\u001a\u0004\u0018\u00010'H\u0017b\u0018\b!\u0012\b\b\"\u0012\u0004\b\b((\u0012\n\b$\u0012\u0006\b\n0%8&J\b\u0010)\u001a\u00020\rH\u0002J\b\u0010*\u001a\u00020\u0014H\u0002J\b\u0010+\u001a\u00020\rH\u0002J\u0010\u0010,\u001a\u00020\r2\u0006\u0010\u001e\u001a\u00020\u0014H\u0002J\b\u0010-\u001a\u00020\rH\u0002R \u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R&\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\r0\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R \u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u000f\"\u0004\b\u001b\u0010\u0011R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\u0010\b1\u0012\f\b2\u0012\b\b\fJ\u0004\b\b(3¨\u00060"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/KeyboardEditText;", "Landroidx/appcompat/widget/AppCompatEditText;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "Lkotlin/jvm/JvmOverloads;", "onClickListener", "Lkotlin/Function0;", "", "getOnClickListener", "()Lkotlin/jvm/functions/Function0;", "setOnClickListener", "(Lkotlin/jvm/functions/Function0;)V", "onFocusChangeListener", "Lkotlin/Function1;", "", "getOnFocusChangeListener", "()Lkotlin/jvm/functions/Function1;", "setOnFocusChangeListener", "(Lkotlin/jvm/functions/Function1;)V", "onDone", "getOnDone", "setOnDone", "typedArray", "Landroid/content/res/TypedArray;", "showInput", CmcdData.STREAM_TYPE_LIVE, "Landroid/view/View$OnClickListener;", "Lkotlin/Deprecated;", "message", "setOnClickListener запрещён. Используй onClickListener().", FirebaseAnalytics.Param.LEVEL, "Lkotlin/DeprecationLevel;", "ERROR", "Landroid/view/View$OnFocusChangeListener;", "setOnFocusChangeListener запрещён. Используй onFocusChangeListener().", "setupKeyboardHandlers", "syncKeyboardMode", "hideSystemKeyboard", "showInGameKeyboard", "hideInGameKeyboard", "InGameInputListener", "InputCustomKeyboardListener", "CommonUI", "Landroid/annotation/SuppressLint;", "value", "AppCompatCustomView"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0017\u0018\u00002\u00020\u0001:\u0002/0B5\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u001a\u0002\b\f¢\u0006\u0004\b\n\u0010\u000bJ,\u0010\u0012\u001a\u00020\u000f2\b\u0010 \u001a\u0004\u0018\u00010!H\u0017b\u0018\b\"\u0012\b\b#\u0012\u0004\b\b($\u0012\n\b%\u0012\u0006\b\n0&8'J,\u0010\u0018\u001a\u00020\u000f2\b\u0010 \u001a\u0004\u0018\u00010(H\u0017b\u0018\b\"\u0012\b\b#\u0012\u0004\b\b()\u0012\n\b%\u0012\u0006\b\n0&8'J\b\u0010*\u001a\u00020\u000fH\u0002J\b\u0010+\u001a\u00020\tH\u0002J\b\u0010,\u001a\u00020\u000fH\u0002J\u0010\u0010-\u001a\u00020\u000f2\u0006\u0010\u001f\u001a\u00020\tH\u0002J\b\u0010.\u001a\u00020\u000fH\u0002R \u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R&\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u000f0\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R \u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u0011\"\u0004\b\u001c\u0010\u0013R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\u0010\b2\u0012\f\b3\u0012\b\b\fJ\u0004\b\b(4¨\u00061"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/KeyboardEditText;", "Landroidx/appcompat/widget/AppCompatEditText;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "showInputByDefault", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;IZ)V", "Lkotlin/jvm/JvmOverloads;", "onClickListener", "Lkotlin/Function0;", "", "getOnClickListener", "()Lkotlin/jvm/functions/Function0;", "setOnClickListener", "(Lkotlin/jvm/functions/Function0;)V", "onFocusChangeListener", "Lkotlin/Function1;", "getOnFocusChangeListener", "()Lkotlin/jvm/functions/Function1;", "setOnFocusChangeListener", "(Lkotlin/jvm/functions/Function1;)V", "onDone", "getOnDone", "setOnDone", "typedArray", "Landroid/content/res/TypedArray;", "showInput", CmcdData.STREAM_TYPE_LIVE, "Landroid/view/View$OnClickListener;", "Lkotlin/Deprecated;", "message", "setOnClickListener запрещён. Используй onClickListener().", FirebaseAnalytics.Param.LEVEL, "Lkotlin/DeprecationLevel;", "ERROR", "Landroid/view/View$OnFocusChangeListener;", "setOnFocusChangeListener запрещён. Используй onFocusChangeListener().", "setupKeyboardHandlers", "syncKeyboardMode", "hideSystemKeyboard", "showInGameKeyboard", "hideInGameKeyboard", "InGameInputListener", "InputCustomKeyboardListener", "CommonUI", "Landroid/annotation/SuppressLint;", "value", "AppCompatCustomView"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public class KeyboardEditText extends AppCompatEditText {
     private Function0<Unit> onClickListener;
     private Function0<Unit> onDone;
@@ -35,32 +33,34 @@ public class KeyboardEditText extends AppCompatEditText {
     private final boolean showInput;
     private final TypedArray typedArray;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public KeyboardEditText(Context context) {
-        this(context, null, 0, 6, null);
+        this(context, null, 0, false, 14, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public KeyboardEditText(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0, 4, null);
+        this(context, attributeSet, 0, false, 12, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public KeyboardEditText(Context context, AttributeSet attributeSet, int i) {
+        this(context, attributeSet, i, false, 8, null);
+        Intrinsics.checkNotNullParameter(context, "context");
+    }
+
+    public KeyboardEditText(Context context, AttributeSet attributeSet, int i, boolean z) {
         super(context, attributeSet, i);
         Intrinsics.checkNotNullParameter(context, "context");
-        this.onClickListener = new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.onClickListener = new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Unit.INSTANCE;
                 return unit;
             }
         };
-        this.onFocusChangeListener = new Function1() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        this.onFocusChangeListener = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 ((Boolean) obj).booleanValue();
@@ -68,8 +68,8 @@ public class KeyboardEditText extends AppCompatEditText {
                 return unit;
             }
         };
-        this.onDone = new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        this.onDone = new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Unit.INSTANCE;
@@ -79,12 +79,12 @@ public class KeyboardEditText extends AppCompatEditText {
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.KeyboardEditText);
         Intrinsics.checkNotNullExpressionValue(obtainStyledAttributes, "obtainStyledAttributes(...)");
         this.typedArray = obtainStyledAttributes;
-        this.showInput = obtainStyledAttributes.getInteger(R.styleable.KeyboardEditText_showInput, 1) == 1;
+        this.showInput = obtainStyledAttributes.getInteger(R.styleable.KeyboardEditText_showInput, z ? 1 : 0) == 1;
         setupKeyboardHandlers();
     }
 
-    public /* synthetic */ KeyboardEditText(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
-        this(context, (i2 & 2) != 0 ? null : attributeSet, (i2 & 4) != 0 ? androidx.appcompat.R.attr.editTextStyle : i);
+    public KeyboardEditText(Context context, AttributeSet attributeSet, int i, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        this(context, (i2 & 2) != 0 ? null : attributeSet, (i2 & 4) != 0 ? androidx.appcompat.R.attr.editTextStyle : i, (i2 & 8) != 0 ? true : z);
     }
 
     public final Function0<Unit> getOnClickListener() {
@@ -96,7 +96,7 @@ public class KeyboardEditText extends AppCompatEditText {
         this.onClickListener = function0;
     }
 
-    @Override // android.view.View
+    @Override
     public final Function1<Boolean, Unit> getOnFocusChangeListener() {
         return this.onFocusChangeListener;
     }
@@ -115,13 +115,13 @@ public class KeyboardEditText extends AppCompatEditText {
         this.onDone = function0;
     }
 
-    @Override // android.view.View
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "setOnClickListener запрещён. Используй onClickListener().")
     public void setOnClickListener(View.OnClickListener onClickListener) {
         super.setOnClickListener(onClickListener);
     }
 
-    @Override // android.view.View
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "setOnFocusChangeListener запрещён. Используй onFocusChangeListener().")
     public void setOnFocusChangeListener(View.OnFocusChangeListener onFocusChangeListener) {
         super.setOnFocusChangeListener(onFocusChangeListener);
@@ -131,22 +131,21 @@ public class KeyboardEditText extends AppCompatEditText {
         setFocusable(true);
         setFocusableInTouchMode(true);
         syncKeyboardMode();
-        super.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnFocusChangeListener
+        super.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
             public final void onFocusChange(View view, boolean z) {
                 KeyboardEditText.setupKeyboardHandlers$lambda$0(KeyboardEditText.this, view, z);
             }
         });
-        super.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        super.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 KeyboardEditText.setupKeyboardHandlers$lambda$1(KeyboardEditText.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupKeyboardHandlers$lambda$0(KeyboardEditText keyboardEditText, View view, boolean z) {
+    static final void setupKeyboardHandlers$lambda$0(KeyboardEditText keyboardEditText, View view, boolean z) {
         IBackendNotifier iBackendNotifier;
         if (keyboardEditText.syncKeyboardMode()) {
             if (z) {
@@ -161,8 +160,7 @@ public class KeyboardEditText extends AppCompatEditText {
         keyboardEditText.onFocusChangeListener.invoke(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupKeyboardHandlers$lambda$1(KeyboardEditText keyboardEditText, View view) {
+    static final void setupKeyboardHandlers$lambda$1(KeyboardEditText keyboardEditText, View view) {
         IBackendNotifier iBackendNotifier;
         boolean syncKeyboardMode = keyboardEditText.syncKeyboardMode();
         if (keyboardEditText.hasFocus()) {
@@ -205,7 +203,6 @@ public class KeyboardEditText extends AppCompatEditText {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void hideInGameKeyboard() {
         IBackendNotifier iBackendNotifier = KeyboardKeeper.INSTANCE.getNotifier().get();
         if (iBackendNotifier != null) {
@@ -213,14 +210,12 @@ public class KeyboardEditText extends AppCompatEditText {
         }
     }
 
-    /* compiled from: KeyboardEditText.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\f\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016J\u0010\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\nH\u0016J\b\u0010\u000b\u001a\u00020\u0005H\u0016J\b\u0010\f\u001a\u00020\u0005H\u0016J\b\u0010\r\u001a\u00020\u0005H\u0016J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\nH\u0016¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/KeyboardEditText$InGameInputListener;", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$KeyboardInputListener;", "<init>", "(Lru/mrlargha/commonui/elements/keyboard/customKeyboard/KeyboardEditText;)V", "onSymbolInput", "", "symbol", "", "onTextInput", "text", "", "onTextRemove", "onTextRemoveAll", "onSend", "onSendText", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class InGameInputListener implements Keyboard.KeyboardInputListener {
         public InGameInputListener() {
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard.KeyboardInputListener
+        @Override
         public void onSymbolInput(char c) {
             int selectionStart = KeyboardEditText.this.getSelectionStart();
             int selectionEnd = KeyboardEditText.this.getSelectionEnd();
@@ -239,7 +234,7 @@ public class KeyboardEditText extends AppCompatEditText {
             }
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard.KeyboardInputListener
+        @Override
         public void onTextInput(String text) {
             Intrinsics.checkNotNullParameter(text, "text");
             int selectionStart = KeyboardEditText.this.getSelectionStart();
@@ -260,7 +255,7 @@ public class KeyboardEditText extends AppCompatEditText {
             }
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard.KeyboardInputListener
+        @Override
         public void onTextRemove() {
             Editable text;
             int selectionStart = KeyboardEditText.this.getSelectionStart();
@@ -276,19 +271,19 @@ public class KeyboardEditText extends AppCompatEditText {
             }
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard.KeyboardInputListener
+        @Override
         public void onTextRemoveAll() {
             KeyboardEditText.this.setText("");
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard.KeyboardInputListener
+        @Override
         public void onSend() {
             KeyboardEditText.this.clearFocus();
             KeyboardEditText.this.hideInGameKeyboard();
             KeyboardEditText.this.getOnDone().invoke();
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard.KeyboardInputListener
+        @Override
         public void onSendText(String text) {
             Intrinsics.checkNotNullParameter(text, "text");
             KeyboardEditText.this.setText(text);
@@ -298,45 +293,43 @@ public class KeyboardEditText extends AppCompatEditText {
         }
     }
 
-    /* compiled from: KeyboardEditText.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\t\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007H\u0016J\b\u0010\b\u001a\u00020\tH\u0016J\b\u0010\n\u001a\u00020\u000bH\u0016J\u0012\u0010\f\u001a\u0004\u0018\u00010\u00072\u0006\u0010\r\u001a\u00020\u000bH\u0016J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000bH\u0016J\u0012\u0010\u000f\u001a\u00020\u00052\b\u0010\u0010\u001a\u0004\u0018\u00010\u0007H\u0016J\u0010\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0012\u001a\u00020\u000bH\u0016J\b\u0010\u0013\u001a\u00020\u0005H\u0016¨\u0006\u0014"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/KeyboardEditText$InputCustomKeyboardListener;", "Lru/mrlargha/commonui/elements/keyboard/customKeyboard/CustomKeyboard$InputListener;", "<init>", "(Lru/mrlargha/commonui/elements/keyboard/customKeyboard/KeyboardEditText;)V", "t_OnInputEnd", "", "str", "", "t_BinderIsEmpty", "", "t_GetKeyboardHistorySize", "", "t_GetKeyboardHistoryText", FirebaseAnalytics.Param.INDEX, "t_SetChatType", "t_SetLastString", "std", "t_SetChatHeight", "height", "closeKeyboard", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class InputCustomKeyboardListener implements CustomKeyboard.InputListener {
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public void closeKeyboard() {
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public boolean t_BinderIsEmpty() {
             return false;
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public int t_GetKeyboardHistorySize() {
             return 0;
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public String t_GetKeyboardHistoryText(int i) {
             return null;
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public void t_SetChatHeight(int i) {
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public void t_SetChatType(int i) {
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public void t_SetLastString(String str) {
         }
 
         public InputCustomKeyboardListener() {
         }
 
-        @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener
+        @Override
         public void t_OnInputEnd(String str) {
             KeyboardEditText.this.setText(str);
             KeyboardEditText.this.getOnDone().invoke();

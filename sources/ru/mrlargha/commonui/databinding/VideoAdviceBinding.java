@@ -9,7 +9,6 @@ import androidx.media3.ui.PlayerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class VideoAdviceBinding implements ViewBinding {
     public final FrameLayout btnSkip;
     private final FrameLayout rootView;
@@ -25,7 +24,7 @@ public final class VideoAdviceBinding implements ViewBinding {
         this.videoAdviceBg = videoAdviceBg;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

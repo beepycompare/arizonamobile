@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.observers.ResumeSingleObserver;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleDelayWithSingle<T, U> extends Single<T> {
     final SingleSource<U> other;
     final SingleSource<T> source;
@@ -17,12 +16,11 @@ public final class SingleDelayWithSingle<T, U> extends Single<T> {
         this.other = singleSource2;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.other.subscribe(new OtherObserver(singleObserver, this.source));
     }
 
-    /* loaded from: classes5.dex */
     static final class OtherObserver<T, U> extends AtomicReference<Disposable> implements SingleObserver<U>, Disposable {
         private static final long serialVersionUID = -8565274649390031272L;
         final SingleObserver<? super T> downstream;
@@ -33,29 +31,29 @@ public final class SingleDelayWithSingle<T, U> extends Single<T> {
             this.source = singleSource;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(U u) {
             this.source.subscribe(new ResumeSingleObserver(this, this.downstream));
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

@@ -9,7 +9,6 @@ import java.security.NoSuchAlgorithmException;
 import javax.crypto.Mac;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class MacHashFunction extends AbstractHashFunction {
     private final int bits;
     private final Key key;
@@ -17,8 +16,7 @@ final class MacHashFunction extends AbstractHashFunction {
     private final boolean supportsClone;
     private final String toString;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MacHashFunction(String algorithmName, Key key, String toString) {
+    MacHashFunction(String algorithmName, Key key, String toString) {
         Mac mac = getMac(algorithmName, key);
         this.prototype = mac;
         this.key = (Key) Preconditions.checkNotNull(key);
@@ -27,7 +25,7 @@ final class MacHashFunction extends AbstractHashFunction {
         this.supportsClone = supportsClone(mac);
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return this.bits;
     }
@@ -53,7 +51,7 @@ final class MacHashFunction extends AbstractHashFunction {
         }
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher() {
         if (this.supportsClone) {
             try {
@@ -68,7 +66,6 @@ final class MacHashFunction extends AbstractHashFunction {
         return this.toString;
     }
 
-    /* loaded from: classes4.dex */
     private static final class MacHasher extends AbstractByteHasher {
         private boolean done;
         private final Mac mac;
@@ -77,25 +74,25 @@ final class MacHashFunction extends AbstractHashFunction {
             this.mac = mac;
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(byte b) {
             checkNotDone();
             this.mac.update(b);
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(byte[] b) {
             checkNotDone();
             this.mac.update(b);
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(byte[] b, int off, int len) {
             checkNotDone();
             this.mac.update(b, off, len);
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(ByteBuffer bytes) {
             checkNotDone();
             Preconditions.checkNotNull(bytes);
@@ -106,7 +103,7 @@ final class MacHashFunction extends AbstractHashFunction {
             Preconditions.checkState(!this.done, "Cannot re-use a Hasher after calling hash() on it");
         }
 
-        @Override // com.google.common.hash.Hasher
+        @Override
         public HashCode hash() {
             checkNotDone();
             this.done = true;

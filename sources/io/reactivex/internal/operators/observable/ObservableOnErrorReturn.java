@@ -7,7 +7,6 @@ import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class ObservableOnErrorReturn<T> extends AbstractObservableWithUpstream<T, T> {
     final Function<? super Throwable, ? extends T> valueSupplier;
 
@@ -16,12 +15,11 @@ public final class ObservableOnErrorReturn<T> extends AbstractObservableWithUpst
         this.valueSupplier = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new OnErrorReturnObserver(observer, this.valueSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorReturnObserver<T> implements Observer<T>, Disposable {
         final Observer<? super T> downstream;
         Disposable upstream;
@@ -32,7 +30,7 @@ public final class ObservableOnErrorReturn<T> extends AbstractObservableWithUpst
             this.valueSupplier = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -40,22 +38,22 @@ public final class ObservableOnErrorReturn<T> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             try {
                 T apply = this.valueSupplier.apply(th);
@@ -73,7 +71,7 @@ public final class ObservableOnErrorReturn<T> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

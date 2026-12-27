@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class AzAmericanPlateNumberScreenBinding implements ViewBinding {
     public final TextView adviceDescription;
     public final AppCompatImageView adviceIc;
@@ -55,7 +54,7 @@ public final class AzAmericanPlateNumberScreenBinding implements ViewBinding {
         this.topLine = guideline4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

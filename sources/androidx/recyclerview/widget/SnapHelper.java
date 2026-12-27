@@ -5,15 +5,14 @@ import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Scroller;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public abstract class SnapHelper extends RecyclerView.OnFlingListener {
     static final float MILLISECONDS_PER_INCH = 100.0f;
     private Scroller mGravityScroller;
     RecyclerView mRecyclerView;
-    private final RecyclerView.OnScrollListener mScrollListener = new RecyclerView.OnScrollListener() { // from class: androidx.recyclerview.widget.SnapHelper.1
+    private final RecyclerView.OnScrollListener mScrollListener = new RecyclerView.OnScrollListener() {
         boolean mScrolled = false;
 
-        @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        @Override
         public void onScrollStateChanged(RecyclerView recyclerView, int i) {
             super.onScrollStateChanged(recyclerView, i);
             if (i == 0 && this.mScrolled) {
@@ -22,7 +21,7 @@ public abstract class SnapHelper extends RecyclerView.OnFlingListener {
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        @Override
         public void onScrolled(RecyclerView recyclerView, int i, int i2) {
             if (i == 0 && i2 == 0) {
                 return;
@@ -37,7 +36,7 @@ public abstract class SnapHelper extends RecyclerView.OnFlingListener {
 
     public abstract int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2);
 
-    @Override // androidx.recyclerview.widget.RecyclerView.OnFlingListener
+    @Override
     public boolean onFling(int i, int i2) {
         RecyclerView.LayoutManager layoutManager = this.mRecyclerView.getLayoutManager();
         if (layoutManager == null || this.mRecyclerView.getAdapter() == null) {
@@ -114,8 +113,8 @@ public abstract class SnapHelper extends RecyclerView.OnFlingListener {
     @Deprecated
     protected LinearSmoothScroller createSnapScroller(RecyclerView.LayoutManager layoutManager) {
         if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
-            return new LinearSmoothScroller(this.mRecyclerView.getContext()) { // from class: androidx.recyclerview.widget.SnapHelper.2
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller, androidx.recyclerview.widget.RecyclerView.SmoothScroller
+            return new LinearSmoothScroller(this.mRecyclerView.getContext()) {
+                @Override
                 protected void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {
                     if (SnapHelper.this.mRecyclerView == null) {
                         return;
@@ -130,7 +129,7 @@ public abstract class SnapHelper extends RecyclerView.OnFlingListener {
                     }
                 }
 
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller
+                @Override
                 protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {
                     return SnapHelper.MILLISECONDS_PER_INCH / displayMetrics.densityDpi;
                 }

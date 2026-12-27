@@ -2,7 +2,6 @@ package com.google.android.datatransport.cct.internal;
 
 import com.google.android.datatransport.cct.internal.ExperimentIds;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 final class AutoValue_ExperimentIds extends ExperimentIds {
     private final byte[] clearBlob;
     private final byte[] encryptedBlob;
@@ -12,12 +11,12 @@ final class AutoValue_ExperimentIds extends ExperimentIds {
         this.encryptedBlob = bArr2;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.ExperimentIds
+    @Override
     public byte[] getClearBlob() {
         return this.clearBlob;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.ExperimentIds
+    @Override
     public byte[] getEncryptedBlob() {
         return this.encryptedBlob;
     }
@@ -46,24 +45,26 @@ final class AutoValue_ExperimentIds extends ExperimentIds {
         return Arrays.hashCode(this.encryptedBlob) ^ ((Arrays.hashCode(this.clearBlob) ^ 1000003) * 1000003);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends ExperimentIds.Builder {
         private byte[] clearBlob;
         private byte[] encryptedBlob;
 
-        @Override // com.google.android.datatransport.cct.internal.ExperimentIds.Builder
+        Builder() {
+        }
+
+        @Override
         public ExperimentIds.Builder setClearBlob(byte[] bArr) {
             this.clearBlob = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.ExperimentIds.Builder
+        @Override
         public ExperimentIds.Builder setEncryptedBlob(byte[] bArr) {
             this.encryptedBlob = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.ExperimentIds.Builder
+        @Override
         public ExperimentIds build() {
             return new AutoValue_ExperimentIds(this.clearBlob, this.encryptedBlob);
         }

@@ -7,7 +7,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableDefer<T> extends Observable<T> {
     final Callable<? extends ObservableSource<? extends T>> supplier;
 
@@ -15,7 +14,7 @@ public final class ObservableDefer<T> extends Observable<T> {
         this.supplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         try {
             ((ObservableSource) ObjectHelper.requireNonNull(this.supplier.call(), "null ObservableSource supplied")).subscribe(observer);

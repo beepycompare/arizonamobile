@@ -40,9 +40,7 @@ import kotlin.jvm.internal.markers.KMappedMarker;
 import kotlin.sequences.SequencesKt;
 import kotlin.text.CharsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: SlotTable.kt */
 @Metadata(d1 = {"\u0000â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010(\n\u0002\b\u0015\n\u0002\u0010\u0015\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\b\b\b\u0001\u0018\u0000 §\u00012\u00020\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00040\u0003:\u0006¥\u0001¦\u0001§\u0001B/\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\n¢\u0006\u0004\b\f\u0010\rJ\n\u0010\u001d\u001a\u00060\u001ej\u0002`\u001fJ\b\u0010%\u001a\u00020&H\u0016J\"\u0010'\u001a\u00020\u00002\u0017\u0010(\u001a\u0013\u0012\u0004\u0012\u00020*\u0012\u0004\u0012\u00020&0)¢\u0006\u0002\b+H\u0086\bJ-\u0010,\u001a\u0002H-\"\u0004\b\u0000\u0010-2\u0017\u0010(\u001a\u0013\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u0002H-0)¢\u0006\u0002\b+H\u0086\b¢\u0006\u0002\u0010.J-\u0010/\u001a\u0002H-\"\u0004\b\u0000\u0010-2\u0017\u0010(\u001a\u0013\u0012\u0004\u0012\u000200\u0012\u0004\u0012\u0002H-0)¢\u0006\u0002\b+H\u0086\b¢\u0006\u0002\u0010.J\u0006\u00101\u001a\u000200J\u000e\u00102\u001a\u00020&2\u0006\u00103\u001a\u000200J\u0006\u00104\u001a\u00020\u001bJ\u000e\u00105\u001a\u00020&2\u0006\u00106\u001a\u00020\u001bJ\u0015\u00107\u001a\u00020\n2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0086\u0002J\u0011\u00107\u001a\u00020\n2\u0006\u0010:\u001a\u00020;H\u0086\u0002J\u0012\u0010<\u001a\u00020\n2\n\u0010=\u001a\u00060\u0006j\u0002`>J\u0012\u0010?\u001a\u00020\n2\n\u00108\u001a\u00060\u0006j\u0002`9J\u0016\u0010@\u001a\u00020\n2\u0006\u0010A\u001a\u00020;2\u0006\u0010B\u001a\u00020;J\u0010\u0010C\u001a\u00020&2\u0006\u0010D\u001a\u00020EH\u0016J\u0010\u0010F\u001a\u00020&2\u0006\u0010D\u001a\u00020EH\u0016J.\u0010G\u001a\u000e\u0012\u0004\u0012\u00020I\u0012\u0004\u0012\u00020J0H2\n\u0010K\u001a\u0006\u0012\u0002\b\u00030L2\f\u0010M\u001a\b\u0012\u0004\u0012\u00020I0NH\u0016J\u0012\u0010O\u001a\u0004\u0018\u00010\u00042\u0006\u0010P\u001a\u00020QH\u0016J\u0018\u0010R\u001a\u00020\n2\u0006\u00108\u001a\u00020\u00062\u0006\u0010:\u001a\u00020SH\u0016J\u0018\u0010@\u001a\u00020\n2\u0006\u0010T\u001a\u00020S2\u0006\u0010U\u001a\u00020SH\u0016J\u0018\u0010V\u001a\u00020&2\u0006\u0010D\u001a\u00020E2\u0006\u0010W\u001a\u00020JH\u0016J\b\u0010X\u001a\u00020&H\u0016J\u0018\u0010Y\u001a\n\u0012\u0004\u0012\u00020[\u0018\u00010Z2\u0006\u0010\\\u001a\u00020\u0006H\u0016J\u0010\u0010]\u001a\u00020\n2\u0006\u0010^\u001a\u00020[H\u0016J\u0016\u0010_\u001a\u0004\u0018\u00010[2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0002J\u001b\u0010`\u001a\u0004\u0018\u00010[2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0002\baJA\u0010b\u001a\u00020&2\n\u00108\u001a\u00060\u0006j\u0002`92%\u0010c\u001a!\u0012\u0017\u0012\u00150\u0006j\u0002`9¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(8\u0012\u0004\u0012\u00020&0)H\u0080\b¢\u0006\u0002\bfJA\u0010g\u001a\u00020&2\n\u00108\u001a\u00060\u0006j\u0002`92%\u0010c\u001a!\u0012\u0017\u0012\u00150\u0006j\u0002`9¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(8\u0012\u0004\u0012\u00020&0)H\u0080\b¢\u0006\u0002\bhJA\u0010i\u001a\u00020&2\n\u00108\u001a\u00060\u0006j\u0002`92%\u0010c\u001a!\u0012\u0017\u0012\u00150\u0006j\u0002`9¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(8\u0012\u0004\u0012\u00020&0)H\u0080\b¢\u0006\u0002\bjJK\u0010k\u001a\u00020&2\n\u00108\u001a\u00060\u0006j\u0002`92\b\b\u0002\u0010l\u001a\u00020\n2%\u0010c\u001a!\u0012\u0017\u0012\u00150\u0006j\u0002`9¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(8\u0012\u0004\u0012\u00020&0)H\u0080\b¢\u0006\u0002\bmJ5\u0010n\u001a\u00020&2%\u0010c\u001a!\u0012\u0017\u0012\u00150\u0006j\u0002`9¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(8\u0012\u0004\u0012\u00020&0)H\u0080\b¢\u0006\u0002\boJ%\u0010p\u001a\u00020\n2\n\u0010U\u001a\u00060\u0006j\u0002`92\n\u0010T\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0002\bqJ3\u0010r\u001a\u00020&2#\u0010s\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010Q¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(t\u0012\u0004\u0012\u00020&0)H\u0080\b¢\u0006\u0002\buJT\u0010v\u001a\u00020&2\n\u00108\u001a\u00060\u0006j\u0002`928\u0010s\u001a4\u0012\u0015\u0012\u0013\u0018\u00010Q¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(t\u0012\u0013\u0012\u00110\u0006¢\u0006\f\bd\u0012\b\be\u0012\u0004\b\b(x\u0012\u0004\u0012\u00020&0wH\u0080\b¢\u0006\u0002\byJ\u0006\u0010z\u001a\u00020\u0000J\b\u0010{\u001a\u00020&H\u0016J\b\u0010|\u001a\u00020&H\u0016J\b\u0010}\u001a\u00020~H\u0016J\u000e\u0010}\u001a\u00020~2\u0006\u0010\u007f\u001a\u00020\nJ\t\u0010\u0080\u0001\u001a\u00020&H\u0016J\u0011\u0010\u0085\u0001\u001a\t\u0012\u0004\u0012\u00020\u00040\u0086\u0001H\u0096\u0002J\u001b\u0010\u0087\u0001\u001a\u00020\u00062\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u0088\u0001J\u001b\u0010\u0089\u0001\u001a\u00020\u00062\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u008a\u0001J\u001b\u0010\u008b\u0001\u001a\u00020\n2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u008c\u0001J%\u0010\u008d\u0001\u001a\u0004\u0018\u00010Q2\n\u00108\u001a\u00060\u0006j\u0002`92\u0006\u0010x\u001a\u00020\u0006H\u0000¢\u0006\u0003\b\u008e\u0001J\u001d\u0010\u008f\u0001\u001a\u0004\u0018\u00010Q2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u0090\u0001J\u001d\u0010\u0091\u0001\u001a\u0004\u0018\u00010Q2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u0092\u0001J\u001d\u0010\u0093\u0001\u001a\u0004\u0018\u00010Q2\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u0094\u0001J\u001b\u0010\u0095\u0001\u001a\u00020\u00062\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u0096\u0001J\u001b\u0010\u0097\u0001\u001a\u00020\u00062\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u0098\u0001J\u001b\u0010\u0099\u0001\u001a\u00020\u00062\n\u00108\u001a\u00060\u0006j\u0002`9H\u0000¢\u0006\u0003\b\u009a\u0001J\u0011\u0010¡\u0001\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010Q0\u0003H\u0016J\u000f\u0010£\u0001\u001a\u00020QH\u0000¢\u0006\u0003\b¤\u0001R\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u001a\u0010\t\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001a\u0010\u000b\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0015\"\u0004\b\u0019\u0010\u0017R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010!\u001a\u00020\u00062\u0006\u0010 \u001a\u00020\u0006@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u000fR\u0011\u0010#\u001a\u00020\n8F¢\u0006\u0006\u001a\u0004\b$\u0010\u0015R\u001d\u0010\u0081\u0001\u001a\b\u0012\u0004\u0012\u00020\u00040\u00038VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u0082\u0001\u0010\u0083\u0001R\u0016\u0010\u0084\u0001\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u0084\u0001\u0010\u0015R\u0018\u0010\u009b\u0001\u001a\u00030\u009c\u00018BX\u0082\u0004¢\u0006\b\u001a\u0006\b\u009d\u0001\u0010\u009e\u0001R \u0010\u009f\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010Q0 \u00018BX\u0082\u0004¢\u0006\b\u001a\u0006\b¡\u0001\u0010¢\u0001¨\u0006¨\u0001"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "Landroidx/compose/runtime/SlotStorage;", "Landroidx/compose/runtime/tooling/CompositionData;", "", "Landroidx/compose/runtime/tooling/CompositionGroup;", "root", "", "addressSpace", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "recordSourceInformation", "", "recordCallByInformation", "<init>", "(ILandroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;ZZ)V", "getRoot", "()I", "setRoot", "(I)V", "getAddressSpace", "()Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "getRecordSourceInformation", "()Z", "setRecordSourceInformation", "(Z)V", "getRecordCallByInformation", "setRecordCallByInformation", "currentEditor", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableEditor;", "openReaders", "rootHandle", "", "Landroidx/compose/runtime/composer/linkbuffer/GroupHandle;", "value", "version", "getVersion", "hasEditor", "getHasEditor", "dispose", "", "buildSubTable", "block", "Lkotlin/Function1;", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableBuilder;", "Lkotlin/ExtensionFunctionType;", "edit", ExifInterface.GPS_DIRECTION_TRUE, "(Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "read", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableReader;", "openReader", "closeReader", "reader", "openEditor", "closeEditor", "editor", "contains", "group", "Landroidx/compose/runtime/composer/linkbuffer/GroupAddress;", "anchor", "Landroidx/compose/runtime/composer/linkbuffer/LinkAnchor;", "containsFlags", "flags", "Landroidx/compose/runtime/composer/linkbuffer/GroupFlags;", "hasRecomposeScopes", "inGroup", "groupAnchor", "childAnchor", "clear", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "deactivateAll", "extractNestedStates", "Landroidx/collection/ScatterMap;", "Landroidx/compose/runtime/MovableContentStateReference;", "Landroidx/compose/runtime/MovableContentState;", "applier", "Landroidx/compose/runtime/Applier;", "references", "Landroidx/collection/ObjectList;", "find", "identityToFind", "", "groupContainsAnchor", "Landroidx/compose/runtime/Anchor;", "parent", "child", "disposeUnusedMovableContent", RemoteConfigConstants.ResponseFieldKey.STATE, "invalidateAll", "invalidateGroupsWithKey", "", "Landroidx/compose/runtime/RecomposeScopeImpl;", TypedValues.AttributesType.S_TARGET, "ownsRecomposeScope", "scope", "findEffectiveRecomposeScope", "getRecomposeScopeOrNull", "getRecomposeScopeOrNull$runtime", "traverseSiblings", "visit", "Lkotlin/ParameterName;", "name", "traverseSiblings$runtime", "traverseGroupAndParents", "traverseGroupAndParents$runtime", "traverseChildren", "traverseChildren$runtime", "traverseGroup", "includeSiblingsOfStartGroup", "traverseGroup$runtime", "traverseTable", "traverseTable$runtime", "isGroupAChildOf", "isGroupAChildOf$runtime", "forEachSlot", "action", "slot", "forEachSlot$runtime", "forEachGroupSlot", "Lkotlin/Function2;", FirebaseAnalytics.Param.INDEX, "forEachGroupSlot$runtime", "newTableInSameAddressSpace", "collectSourceInformation", "collectCalledByInformation", "toDebugString", "", "includeSlots", "verifyWellFormed", "compositionGroups", "getCompositionGroups", "()Ljava/lang/Iterable;", "isEmpty", "iterator", "", "nextSiblingOf", "nextSiblingOf$runtime", "firstChildOf", "firstChildOf$runtime", "groupHasAux", "groupHasAux$runtime", "groupSlotAtIndex", "groupSlotAtIndex$runtime", "groupObjectKey", "groupObjectKey$runtime", "groupAux", "groupAux$runtime", "groupNode", "groupNode$runtime", "groupKeyOf", "groupKeyOf$runtime", "groupSlotRange", "groupSlotRange$runtime", "groupFlags", "groupFlags$runtime", "groups", "", "getGroups", "()[I", "slots", "", "getSlots", "()[Ljava/lang/Object;", "toDebugTree", "toDebugTree$runtime", "DebugGroup", "DebugSlotRange", "Companion", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SlotTable extends SlotStorage implements CompositionData, Iterable<CompositionGroup>, KMappedMarker {
     private final SlotTableAddressSpace addressSpace;
     private SlotTableEditor currentEditor;
@@ -73,7 +71,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         this.root = i;
     }
 
-    public /* synthetic */ SlotTable(int i, SlotTableAddressSpace slotTableAddressSpace, boolean z, boolean z2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public SlotTable(int i, SlotTableAddressSpace slotTableAddressSpace, boolean z, boolean z2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? -1 : i, (i2 & 2) != 0 ? new SlotTableAddressSpace() : slotTableAddressSpace, (i2 & 4) != 0 ? false : z, (i2 & 8) != 0 ? false : z2);
     }
 
@@ -98,7 +96,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
     }
 
     public final long rootHandle() {
-        return (UInt.m10075constructorimpl(this.root) & 4294967295L) | (-4294967296L);
+        return (UInt.m10076constructorimpl(this.root) & 4294967295L) | (-4294967296L);
     }
 
     public final int getVersion() {
@@ -109,7 +107,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         return this.currentEditor != null;
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void dispose() {
         int i = this.root;
         if (i != -1) {
@@ -264,7 +262,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         return false;
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public ScatterMap<MovableContentStateReference, MovableContentState> extractNestedStates(Applier<?> applier, ObjectList<MovableContentStateReference> objectList) {
         MutableScatterMap mutableScatterMapOf = ScatterMapKt.mutableScatterMapOf();
         SlotTableEditor openEditor = openEditor();
@@ -288,23 +286,23 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionData
+    @Override
     public CompositionGroup find(Object obj) {
         return new SlotTableGroup(this, this.root, this.version).find(obj);
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public boolean groupContainsAnchor(int i, Anchor anchor) {
         LinkAnchor asLinkAnchor = LinkAnchorKt.asLinkAnchor(anchor);
         return this.addressSpace.ownsAnchor(asLinkAnchor) && isGroupAChildOf$runtime(asLinkAnchor.getAddress(), i);
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public boolean inGroup(Anchor anchor, Anchor anchor2) {
         return inGroup(LinkAnchorKt.asLinkAnchor(anchor), LinkAnchorKt.asLinkAnchor(anchor2));
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public List<RecomposeScopeImpl> invalidateGroupsWithKey(int i) {
         boolean z;
         boolean z2;
@@ -379,7 +377,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
                         while (i9 < i8) {
                             if ((255 & j) < 128) {
                                 z2 = z3;
-                                openEditor.seek(UInt.m10075constructorimpl(iArr[(i7 << 3) + i9]) & 4294967295L);
+                                openEditor.seek(UInt.m10076constructorimpl(iArr[(i7 << 3) + i9]) & 4294967295L);
                                 openEditor.bashGroup$runtime(-3);
                             } else {
                                 z2 = z3;
@@ -415,7 +413,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public boolean ownsRecomposeScope(RecomposeScopeImpl recomposeScopeImpl) {
         Anchor anchor = recomposeScopeImpl.getAnchor();
         if (anchor != null) {
@@ -479,7 +477,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    public static /* synthetic */ void traverseGroup$runtime$default(SlotTable slotTable, int i, boolean z, Function1 function1, int i2, Object obj) {
+    public static void traverseGroup$runtime$default(SlotTable slotTable, int i, boolean z, Function1 function1, int i2, Object obj) {
         int i3;
         if ((i2 & 2) != 0) {
             z = false;
@@ -619,17 +617,17 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         return new SlotTable(0, this.addressSpace, this.recordSourceInformation, this.recordCallByInformation, 1, null);
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void collectSourceInformation() {
         this.recordSourceInformation = true;
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void collectCalledByInformation() {
         this.recordCallByInformation = true;
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public String toDebugString() {
         return toDebugString(true);
     }
@@ -729,7 +727,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void verifyWellFormed() {
         this.addressSpace.validate();
         int[] groups = this.addressSpace.getGroups();
@@ -814,17 +812,17 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         throw new IllegalStateException(("Invalid group address: " + i2).toString());
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionData
+    @Override
     public Iterable<CompositionGroup> getCompositionGroups() {
         return this;
     }
 
-    @Override // androidx.compose.runtime.SlotStorage, androidx.compose.runtime.tooling.CompositionData
+    @Override
     public boolean isEmpty() {
         return this.root == -1;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<CompositionGroup> iterator() {
         return new GroupIterator(this, this.root);
     }
@@ -894,18 +892,15 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         return getGroups()[i + 4];
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int[] getGroups() {
         return this.addressSpace.getGroups();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object[] getSlots() {
         return this.addressSpace.getSlots();
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
-    /* renamed from: getSlots  reason: collision with other method in class */
+    @Override
     public Iterable<Object> mo4618getSlots() {
         return new SlotTable$getSlots$1(this);
     }
@@ -915,9 +910,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         return list.size() == 1 ? CollectionsKt.first((List<? extends Object>) list) : list;
     }
 
-    /* compiled from: SlotTable.kt */
     @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0010\u000e\n\u0000\b\u0080\u0004\u0018\u00002\u00020\u0001B\u0013\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010+\u001a\u00020,H\u0016R\u0015\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u001b\u0010\t\u001a\f\u0012\b\u0012\u00060\u0000R\u00020\u000b0\n8F¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0019\u0010\u000e\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\n8F¢\u0006\u0006\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u0010\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\bR\u0011\u0010\u0012\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\bR\u0015\u0010\u0014\u001a\u00060\u0015R\u00020\u000b8F¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0017R\u0013\u0010\u0018\u001a\u0004\u0018\u00010\u00018F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u0013\u0010\u001b\u001a\u0004\u0018\u00010\u00018F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001aR\u0013\u0010\u001d\u001a\u0004\u0018\u00010\u00018F¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001aR\u0011\u0010\u001f\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b\u001f\u0010!R\u0011\u0010\"\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b\"\u0010!R\u0011\u0010#\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b$\u0010!R\u0011\u0010%\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b%\u0010!R\u0011\u0010&\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b'\u0010!R\u0011\u0010(\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b(\u0010!R\u0011\u0010)\u001a\u00020 8F¢\u0006\u0006\u001a\u0004\b*\u0010!¨\u0006-"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTable$DebugGroup;", "", "address", "", "Landroidx/compose/runtime/composer/linkbuffer/GroupAddress;", "<init>", "(Landroidx/compose/runtime/composer/linkbuffer/SlotTable;I)V", "getAddress", "()I", "children", "", "Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "getChildren", "()Ljava/util/List;", "slots", "getSlots", "key", "getKey", "flags", "getFlags", "slotRange", "Landroidx/compose/runtime/composer/linkbuffer/SlotTable$DebugSlotRange;", "getSlotRange", "()Landroidx/compose/runtime/composer/linkbuffer/SlotTable$DebugSlotRange;", "objectKey", "getObjectKey", "()Ljava/lang/Object;", "node", "getNode", "aux", "getAux", "isNode", "", "()Z", "isMovableContent", "hasMovableContent", "getHasMovableContent", "isSubComposition", "hasSubComposition", "getHasSubComposition", "isRecomposeRequired", "hasRecomposeRequired", "getHasRecomposeRequired", "toString", "", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public final class DebugGroup {
         private final int address;
 
@@ -1058,9 +1051,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    /* compiled from: SlotTable.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u000b\b\u0080\u0004\u0018\u00002\u00020\u0001B\u0013\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\u0004\b\u0005\u0010\u0006R\u0015\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\n\u0010\bR\u0011\u0010\u000b\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\f\u0010\bR\u0011\u0010\r\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u000e\u0010\b¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTable$DebugSlotRange;", "", "range", "", "Landroidx/compose/runtime/composer/linkbuffer/SlotRange;", "<init>", "(Landroidx/compose/runtime/composer/linkbuffer/SlotTable;I)V", "getRange", "()I", "address", "getAddress", "size", "getSize", TtmlNode.END, "getEnd", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public final class DebugSlotRange {
         private final int range;
 
@@ -1091,18 +1082,16 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    /* compiled from: SlotTable.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J,\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u0017\u0010\b\u001a\u0013\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b0\t¢\u0006\u0002\b\fH\u0086\b¨\u0006\r"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTable$Companion;", "", "<init>", "()V", "build", "Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "addressSpace", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "block", "Lkotlin/Function1;", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableBuilder;", "", "Lkotlin/ExtensionFunctionType;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        public static /* synthetic */ SlotTable build$default(Companion companion, SlotTableAddressSpace slotTableAddressSpace, Function1 function1, int i, Object obj) {
+        public static SlotTable build$default(Companion companion, SlotTableAddressSpace slotTableAddressSpace, Function1 function1, int i, Object obj) {
             if ((i & 1) != 0) {
                 slotTableAddressSpace = new SlotTableAddressSpace();
             }
@@ -1120,7 +1109,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void clear(RememberManager rememberManager) {
         SlotTableEditor openEditor = openEditor();
         try {
@@ -1131,7 +1120,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void deactivateAll(RememberManager rememberManager) {
         SlotTableEditor openEditor = openEditor();
         try {
@@ -1142,7 +1131,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void disposeUnusedMovableContent(RememberManager rememberManager, MovableContentState movableContentState) {
         SlotTableEditor openEditor = openEditor();
         try {
@@ -1153,7 +1142,7 @@ public final class SlotTable extends SlotStorage implements CompositionData, Ite
         }
     }
 
-    @Override // androidx.compose.runtime.SlotStorage
+    @Override
     public void invalidateAll() {
         if (getHasEditor()) {
             ComposerKt.composeImmediateRuntimeError("Cannot read while an editor is pending");

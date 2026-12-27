@@ -10,14 +10,12 @@ import java.lang.reflect.WildcardType;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-/* loaded from: classes5.dex */
 public class TypeToken<T> {
     private final int hashCode;
     private final Class<? super T> rawType;
     private final Type type;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public TypeToken() {
+    protected TypeToken() {
         Type typeTokenTypeArgument = getTypeTokenTypeArgument();
         this.type = typeTokenTypeArgument;
         this.rawType = (Class<? super T>) GsonTypes.getRawType(typeTokenTypeArgument);
@@ -130,13 +128,6 @@ public class TypeToken<T> {
         return isAssignableFrom(typeToken.getType());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v0, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r1v10 */
-    /* JADX WARN: Type inference failed for: r1v3, types: [java.lang.Class] */
-    /* JADX WARN: Type inference failed for: r1v5, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r1v8, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r1v9 */
     private static boolean isAssignableFrom(Type type, GenericArrayType genericArrayType) {
         Type genericComponentType = genericArrayType.getGenericComponentType();
         if (genericComponentType instanceof ParameterizedType) {

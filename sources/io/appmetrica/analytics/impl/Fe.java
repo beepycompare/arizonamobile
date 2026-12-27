@@ -1,13 +1,12 @@
 package io.appmetrica.analytics.impl;
 
 import kotlin.NoWhenBranchMatchedException;
-/* loaded from: classes5.dex */
 public final class Fe {
-    public static final V9 a(Fe fe, EnumC0213ea enumC0213ea) {
+    public static final V9 a(Fe fe, EnumC0214ea enumC0214ea) {
         int i;
         fe.getClass();
         V9 v9 = new V9();
-        switch (enumC0213ea.ordinal()) {
+        switch (enumC0214ea.ordinal()) {
             case 0:
                 i = 0;
                 break;
@@ -32,7 +31,7 @@ public final class Fe {
             default:
                 throw new NoWhenBranchMatchedException();
         }
-        v9.f812a = i;
+        v9.f811a = i;
         return v9;
     }
 }

@@ -13,7 +13,6 @@ import java.util.zip.Checksum;
 import javax.annotation.CheckForNull;
 import javax.crypto.spec.SecretKeySpec;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Hashing {
     static final int GOOD_FAST_HASH_SEED = (int) System.currentTimeMillis();
 
@@ -75,7 +74,6 @@ public final class Hashing {
         return Md5Holder.MD5;
     }
 
-    /* loaded from: classes4.dex */
     private static class Md5Holder {
         static final HashFunction MD5 = new MessageDigestHashFunction("MD5", "Hashing.md5()");
 
@@ -88,7 +86,6 @@ public final class Hashing {
         return Sha1Holder.SHA_1;
     }
 
-    /* loaded from: classes4.dex */
     private static class Sha1Holder {
         static final HashFunction SHA_1 = new MessageDigestHashFunction("SHA-1", "Hashing.sha1()");
 
@@ -100,7 +97,6 @@ public final class Hashing {
         return Sha256Holder.SHA_256;
     }
 
-    /* loaded from: classes4.dex */
     private static class Sha256Holder {
         static final HashFunction SHA_256 = new MessageDigestHashFunction("SHA-256", "Hashing.sha256()");
 
@@ -112,7 +108,6 @@ public final class Hashing {
         return Sha384Holder.SHA_384;
     }
 
-    /* loaded from: classes4.dex */
     private static class Sha384Holder {
         static final HashFunction SHA_384 = new MessageDigestHashFunction("SHA-384", "Hashing.sha384()");
 
@@ -124,7 +119,6 @@ public final class Hashing {
         return Sha512Holder.SHA_512;
     }
 
-    /* loaded from: classes4.dex */
     private static class Sha512Holder {
         static final HashFunction SHA_512 = new MessageDigestHashFunction("SHA-512", "Hashing.sha512()");
 
@@ -181,21 +175,20 @@ public final class Hashing {
     }
 
     @Immutable
-    /* loaded from: classes4.dex */
     enum ChecksumType implements ImmutableSupplier<Checksum> {
-        CRC_32("Hashing.crc32()") { // from class: com.google.common.hash.Hashing.ChecksumType.1
-            @Override // com.google.common.base.Supplier
+        CRC_32("Hashing.crc32()") {
+            @Override
             public Checksum get() {
                 return new CRC32();
             }
         },
-        ADLER_32("Hashing.adler32()") { // from class: com.google.common.hash.Hashing.ChecksumType.2
-            @Override // com.google.common.base.Supplier
+        ADLER_32("Hashing.adler32()") {
+            @Override
             public Checksum get() {
                 return new Adler32();
             }
         };
-        
+
         public final HashFunction hashFunction;
 
         ChecksumType(String toString) {
@@ -282,7 +275,6 @@ public final class Hashing {
         return new ConcatenatedHashFunction((HashFunction[]) arrayList.toArray(new HashFunction[0]));
     }
 
-    /* loaded from: classes4.dex */
     private static final class ConcatenatedHashFunction extends AbstractCompositeHashFunction {
         private ConcatenatedHashFunction(HashFunction... functions) {
             super(functions);
@@ -291,7 +283,7 @@ public final class Hashing {
             }
         }
 
-        @Override // com.google.common.hash.AbstractCompositeHashFunction
+        @Override
         HashCode makeHash(Hasher[] hashers) {
             byte[] bArr = new byte[bits() / 8];
             int i = 0;
@@ -302,7 +294,7 @@ public final class Hashing {
             return HashCode.fromBytesNoCopy(bArr);
         }
 
-        @Override // com.google.common.hash.HashFunction
+        @Override
         public int bits() {
             int i = 0;
             for (HashFunction hashFunction : this.functions) {
@@ -323,9 +315,7 @@ public final class Hashing {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class LinearCongruentialGenerator {
+    private static final class LinearCongruentialGenerator {
         private long state;
 
         public LinearCongruentialGenerator(long seed) {

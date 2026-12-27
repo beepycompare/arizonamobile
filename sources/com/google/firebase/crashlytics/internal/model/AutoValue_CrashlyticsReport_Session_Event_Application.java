@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application extends CrashlyticsReport.Session.Event.Application {
     private final List<CrashlyticsReport.Session.Event.Application.ProcessDetails> appProcessDetails;
     private final Boolean background;
@@ -22,37 +21,37 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application extends Crashl
         this.uiOrientation = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public CrashlyticsReport.Session.Event.Application.Execution getExecution() {
         return this.execution;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public List<CrashlyticsReport.CustomAttribute> getCustomAttributes() {
         return this.customAttributes;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public List<CrashlyticsReport.CustomAttribute> getInternalKeys() {
         return this.internalKeys;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public Boolean getBackground() {
         return this.background;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public CrashlyticsReport.Session.Event.Application.ProcessDetails getCurrentProcessDetails() {
         return this.currentProcessDetails;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public List<CrashlyticsReport.Session.Event.Application.ProcessDetails> getAppProcessDetails() {
         return this.appProcessDetails;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public int getUiOrientation() {
         return this.uiOrientation;
     }
@@ -93,14 +92,12 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application extends Crashl
         return this.uiOrientation ^ ((hashCode5 ^ (list3 != null ? list3.hashCode() : 0)) * 1000003);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application
+    @Override
     public CrashlyticsReport.Session.Event.Application.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.Builder {
         private List<CrashlyticsReport.Session.Event.Application.ProcessDetails> appProcessDetails;
         private Boolean background;
         private CrashlyticsReport.Session.Event.Application.ProcessDetails currentProcessDetails;
@@ -110,8 +107,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application extends Crashl
         private byte set$0;
         private int uiOrientation;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(CrashlyticsReport.Session.Event.Application application) {
@@ -125,7 +121,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application extends Crashl
             this.set$0 = (byte) 1;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setExecution(CrashlyticsReport.Session.Event.Application.Execution execution) {
             if (execution == null) {
                 throw new NullPointerException("Null execution");
@@ -134,44 +130,44 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application extends Crashl
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setCustomAttributes(List<CrashlyticsReport.CustomAttribute> list) {
             this.customAttributes = list;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setInternalKeys(List<CrashlyticsReport.CustomAttribute> list) {
             this.internalKeys = list;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setBackground(Boolean bool) {
             this.background = bool;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setCurrentProcessDetails(CrashlyticsReport.Session.Event.Application.ProcessDetails processDetails) {
             this.currentProcessDetails = processDetails;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setAppProcessDetails(List<CrashlyticsReport.Session.Event.Application.ProcessDetails> list) {
             this.appProcessDetails = list;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Builder setUiOrientation(int i) {
             this.uiOrientation = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application build() {
             if (this.set$0 != 1 || this.execution == null) {
                 StringBuilder sb = new StringBuilder();

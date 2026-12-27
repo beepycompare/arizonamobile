@@ -5,35 +5,34 @@ import io.reactivex.MaybeObserver;
 import io.reactivex.Observer;
 import io.reactivex.SingleObserver;
 import io.reactivex.internal.fuseable.QueueDisposable;
-/* loaded from: classes5.dex */
 public enum EmptyDisposable implements QueueDisposable<Object> {
     INSTANCE,
     NEVER;
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public void clear() {
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return true;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public Object poll() throws Exception {
         return null;
     }
 
-    @Override // io.reactivex.internal.fuseable.QueueFuseable
+    @Override
     public int requestFusion(int i) {
         return i & 2;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this == INSTANCE;
     }
@@ -73,12 +72,12 @@ public enum EmptyDisposable implements QueueDisposable<Object> {
         maybeObserver.onError(th);
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(Object obj) {
         throw new UnsupportedOperationException("Should not be called!");
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(Object obj, Object obj2) {
         throw new UnsupportedOperationException("Should not be called!");
     }

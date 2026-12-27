@@ -15,7 +15,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class DefaultTsPayloadReaderFactory implements TsPayloadReader.Factory {
     private static final int DESCRIPTOR_TAG_CAPTION_SERVICE = 134;
     public static final int FLAG_ALLOW_NON_IDR_KEYFRAMES = 1;
@@ -31,7 +30,6 @@ public final class DefaultTsPayloadReaderFactory implements TsPayloadReader.Fact
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
@@ -48,94 +46,22 @@ public final class DefaultTsPayloadReaderFactory implements TsPayloadReader.Fact
         this.closedCaptionFormats = list;
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader.Factory
+    @Override
     public SparseArray<TsPayloadReader> createInitialPayloadReaders() {
         return new SparseArray<>();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:38:0x005a  */
-    @Override // androidx.media3.extractor.ts.TsPayloadReader.Factory
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public TsPayloadReader createPayloadReader(int i, TsPayloadReader.EsInfo esInfo) {
-        if (i != 2) {
-            if (i == 3 || i == 4) {
-                return new PesReader(new MpegAudioReader(esInfo.language, esInfo.getRoleFlags(), MimeTypes.VIDEO_MP2T));
-            }
-            if (i != 21) {
-                if (i == 27) {
-                    if (isSet(4)) {
-                        return null;
-                    }
-                    return new PesReader(new H264Reader(buildSeiReader(esInfo), isSet(1), isSet(8), MimeTypes.VIDEO_MP2T));
-                } else if (i != 36) {
-                    if (i != 45) {
-                        if (i != 89) {
-                            if (i != 172) {
-                                if (i != 257) {
-                                    if (i != 138) {
-                                        if (i != 139) {
-                                            switch (i) {
-                                                case 15:
-                                                    if (isSet(2)) {
-                                                        return null;
-                                                    }
-                                                    return new PesReader(new AdtsReader(false, esInfo.language, esInfo.getRoleFlags(), MimeTypes.VIDEO_MP2T));
-                                                case 16:
-                                                    return new PesReader(new H263Reader(buildUserDataReader(esInfo), MimeTypes.VIDEO_MP2T));
-                                                case 17:
-                                                    if (isSet(2)) {
-                                                        return null;
-                                                    }
-                                                    return new PesReader(new LatmReader(esInfo.language, esInfo.getRoleFlags(), MimeTypes.VIDEO_MP2T));
-                                                default:
-                                                    switch (i) {
-                                                        case 128:
-                                                            break;
-                                                        case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
-                                                            return new PesReader(new Ac3Reader(esInfo.language, esInfo.getRoleFlags(), MimeTypes.VIDEO_MP2T));
-                                                        case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
-                                                            if (!isSet(64)) {
-                                                                return null;
-                                                            }
-                                                            break;
-                                                        default:
-                                                            switch (i) {
-                                                                case 134:
-                                                                    if (isSet(16)) {
-                                                                        return null;
-                                                                    }
-                                                                    return new SectionReader(new PassthroughSectionPayloadReader(MimeTypes.APPLICATION_SCTE35, MimeTypes.VIDEO_MP2T));
-                                                                case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
-                                                                    break;
-                                                                case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
-                                                                    break;
-                                                                default:
-                                                                    return null;
-                                                            }
-                                                    }
-                                            }
-                                        } else {
-                                            return new PesReader(new DtsReader(esInfo.language, esInfo.getRoleFlags(), 5408, MimeTypes.VIDEO_MP2T));
-                                        }
-                                    }
-                                    return new PesReader(new DtsReader(esInfo.language, esInfo.getRoleFlags(), 4096, MimeTypes.VIDEO_MP2T));
-                                }
-                                return new SectionReader(new PassthroughSectionPayloadReader(MimeTypes.APPLICATION_AIT, MimeTypes.VIDEO_MP2T));
-                            }
-                            return new PesReader(new Ac4Reader(esInfo.language, esInfo.getRoleFlags(), MimeTypes.VIDEO_MP2T));
-                        }
-                        return new PesReader(new DvbSubtitleReader(esInfo.dvbSubtitleInfos, MimeTypes.VIDEO_MP2T));
-                    }
-                    return new PesReader(new MpeghReader(MimeTypes.VIDEO_MP2T));
-                } else {
-                    return new PesReader(new H265Reader(buildSeiReader(esInfo), MimeTypes.VIDEO_MP2T));
-                }
-            }
-            return new PesReader(new Id3Reader(MimeTypes.VIDEO_MP2T));
-        }
-        return new PesReader(new H262Reader(buildUserDataReader(esInfo), MimeTypes.VIDEO_MP2T));
+    public androidx.media3.extractor.ts.TsPayloadReader createPayloadReader(int r6, androidx.media3.extractor.ts.TsPayloadReader.EsInfo r7) {
+        /*
+            Method dump skipped, instructions count: 384
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory.createPayloadReader(int, androidx.media3.extractor.ts.TsPayloadReader$EsInfo):androidx.media3.extractor.ts.TsPayloadReader");
     }
 
     private SeiReader buildSeiReader(TsPayloadReader.EsInfo esInfo) {

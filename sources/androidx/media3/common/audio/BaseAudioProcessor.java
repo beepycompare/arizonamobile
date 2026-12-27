@@ -3,7 +3,6 @@ package androidx.media3.common.audio;
 import androidx.media3.common.audio.AudioProcessor;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-/* loaded from: classes2.dex */
 public abstract class BaseAudioProcessor implements AudioProcessor {
     private boolean inputEnded;
     private ByteBuffer buffer = EMPTY_BUFFER;
@@ -23,43 +22,43 @@ public abstract class BaseAudioProcessor implements AudioProcessor {
     protected void onReset() {
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         this.pendingInputAudioFormat = audioFormat;
         this.pendingOutputAudioFormat = onConfigure(audioFormat);
         return isActive() ? this.pendingOutputAudioFormat : AudioProcessor.AudioFormat.NOT_SET;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isActive() {
         return this.pendingOutputAudioFormat != AudioProcessor.AudioFormat.NOT_SET;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void queueEndOfStream() {
         this.inputEnded = true;
         onQueueEndOfStream();
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public ByteBuffer getOutput() {
         ByteBuffer byteBuffer = this.outputBuffer;
         this.outputBuffer = EMPTY_BUFFER;
         return byteBuffer;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isEnded() {
         return this.inputEnded && this.outputBuffer == EMPTY_BUFFER;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     @Deprecated
     public final void flush() {
         flush(AudioProcessor.StreamMetadata.DEFAULT);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void flush(AudioProcessor.StreamMetadata streamMetadata) {
         this.outputBuffer = EMPTY_BUFFER;
         this.inputEnded = false;
@@ -68,7 +67,7 @@ public abstract class BaseAudioProcessor implements AudioProcessor {
         onFlush(streamMetadata);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void reset() {
         this.outputBuffer = EMPTY_BUFFER;
         this.inputEnded = false;
@@ -80,8 +79,7 @@ public abstract class BaseAudioProcessor implements AudioProcessor {
         onReset();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final ByteBuffer replaceOutputBuffer(int i) {
+    protected final ByteBuffer replaceOutputBuffer(int i) {
         if (this.buffer.capacity() < i) {
             this.buffer = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
         } else {
@@ -92,8 +90,7 @@ public abstract class BaseAudioProcessor implements AudioProcessor {
         return byteBuffer;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean hasPendingOutput() {
+    protected final boolean hasPendingOutput() {
         return this.outputBuffer.hasRemaining();
     }
 

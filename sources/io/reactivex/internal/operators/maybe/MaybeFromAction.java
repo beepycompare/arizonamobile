@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Action;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class MaybeFromAction<T> extends Maybe<T> implements Callable<T> {
     final Action action;
 
@@ -16,7 +15,7 @@ public final class MaybeFromAction<T> extends Maybe<T> implements Callable<T> {
         this.action = action;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         Disposable empty = Disposables.empty();
         maybeObserver.onSubscribe(empty);
@@ -39,7 +38,7 @@ public final class MaybeFromAction<T> extends Maybe<T> implements Callable<T> {
         }
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public T call() throws Exception {
         this.action.run();
         return null;

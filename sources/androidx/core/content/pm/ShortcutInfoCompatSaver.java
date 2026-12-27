@@ -2,7 +2,6 @@ package androidx.core.content.pm;
 
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public abstract class ShortcutInfoCompatSaver<T> {
     public abstract T addShortcuts(List<ShortcutInfoCompat> list);
 
@@ -14,32 +13,29 @@ public abstract class ShortcutInfoCompatSaver<T> {
         return new ArrayList();
     }
 
-    /* loaded from: classes2.dex */
     public static class NoopImpl extends ShortcutInfoCompatSaver<Void> {
-        @Override // androidx.core.content.pm.ShortcutInfoCompatSaver
-        /* renamed from: addShortcuts  reason: avoid collision after fix types in other method */
+        @Override
         public Void addShortcuts2(List<ShortcutInfoCompat> list) {
             return null;
         }
 
-        @Override // androidx.core.content.pm.ShortcutInfoCompatSaver
+        @Override
         public Void removeAllShortcuts() {
             return null;
         }
 
-        @Override // androidx.core.content.pm.ShortcutInfoCompatSaver
-        /* renamed from: removeShortcuts  reason: avoid collision after fix types in other method */
+        @Override
         public Void removeShortcuts2(List<String> list) {
             return null;
         }
 
-        @Override // androidx.core.content.pm.ShortcutInfoCompatSaver
-        public /* bridge */ /* synthetic */ Void addShortcuts(List list) {
+        @Override
+        public Void addShortcuts(List list) {
             return addShortcuts2((List<ShortcutInfoCompat>) list);
         }
 
-        @Override // androidx.core.content.pm.ShortcutInfoCompatSaver
-        public /* bridge */ /* synthetic */ Void removeShortcuts(List list) {
+        @Override
+        public Void removeShortcuts(List list) {
             return removeShortcuts2((List<String>) list);
         }
     }

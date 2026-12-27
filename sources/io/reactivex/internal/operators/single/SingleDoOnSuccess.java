@@ -6,7 +6,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Consumer;
-/* loaded from: classes5.dex */
 public final class SingleDoOnSuccess<T> extends Single<T> {
     final Consumer<? super T> onSuccess;
     final SingleSource<T> source;
@@ -16,12 +15,11 @@ public final class SingleDoOnSuccess<T> extends Single<T> {
         this.onSuccess = consumer;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new DoOnSuccess(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class DoOnSuccess implements SingleObserver<T> {
         final SingleObserver<? super T> downstream;
 
@@ -29,12 +27,12 @@ public final class SingleDoOnSuccess<T> extends Single<T> {
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.downstream.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 SingleDoOnSuccess.this.onSuccess.accept(t);
@@ -45,7 +43,7 @@ public final class SingleDoOnSuccess<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }

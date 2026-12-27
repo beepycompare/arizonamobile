@@ -15,9 +15,7 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: UpdateAnalyticsReporter.kt */
 @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 )2\u00020\u0001:\u0001)B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\u0001¢\u0006\u0004\b\t\u0010\nJ2\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u00102\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u00122\n\b\u0002\u0010\u0013\u001a\u0004\u0018\u00010\u0012J \u0010\u0014\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012J0\u0010\u0017\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u00122\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012J0\u0010\u001e\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u00122\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001f\u001a\u00020\u00122\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012J \u0010 \u001a\u00020\f2\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001f\u001a\u00020\u00122\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012J\u0006\u0010!\u001a\u00020\fJ:\u0010\"\u001a\u00020\f2\u0006\u0010#\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u00122\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001f\u001a\u00020\u00122\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0002J\u0017\u0010$\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0015\u001a\u00020\u0016H\u0000¢\u0006\u0002\b%J\u0010\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020\u001aH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b+\u0012\b\b,\u0012\u0004\b\u0003\u0010\u0000¨\u0006*"}, d2 = {"Lcom/arizona/launcher/UpdateAnalyticsReporter;", "", "eventSink", "Lcom/arizona/launcher/UpdateAnalyticsEventSink;", "firstLaunchStore", "Lcom/arizona/launcher/UpdateFirstLaunchStore;", "environment", "Lcom/arizona/launcher/UpdateAnalyticsEnvironment;", "firstLaunchLock", "<init>", "(Lcom/arizona/launcher/UpdateAnalyticsEventSink;Lcom/arizona/launcher/UpdateFirstLaunchStore;Lcom/arizona/launcher/UpdateAnalyticsEnvironment;Ljava/lang/Object;)V", "reportError", "", "error", "Lcom/arizona/launcher/UpdateAnalyticsErrorEvent;", "failureDetails", "Lcom/arizona/launcher/DownloadFailureDetails;", "serverUrl", "", "errorStage", "reportMetadataError", "result", "Lcom/arizona/launcher/updater/http/UpdateMetadataHttpResult;", "reportArchiveIndexRetry", "packageId", "retryAttempt", "", "delayMs", "", "failure", "reportArchivePackageRetry", "failureSubtype", "reportLauncherMetadataRetry", "finishFirstLaunchSession", "reportArchiveRetry", "stage", "metadataFailureDetails", "metadataFailureDetails$app", "markFirstLaunchErrorReported", "", "errorCode", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class UpdateAnalyticsReporter {
     private final UpdateAnalyticsEnvironment environment;
     private final UpdateAnalyticsEventSink eventSink;
@@ -37,11 +35,11 @@ public final class UpdateAnalyticsReporter {
         this.firstLaunchLock = firstLaunchLock;
     }
 
-    public /* synthetic */ UpdateAnalyticsReporter(UpdateAnalyticsEventSink updateAnalyticsEventSink, UpdateFirstLaunchStore updateFirstLaunchStore, UpdateAnalyticsEnvironment updateAnalyticsEnvironment, Object obj, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public UpdateAnalyticsReporter(UpdateAnalyticsEventSink updateAnalyticsEventSink, UpdateFirstLaunchStore updateFirstLaunchStore, UpdateAnalyticsEnvironment updateAnalyticsEnvironment, Object obj, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(updateAnalyticsEventSink, updateFirstLaunchStore, updateAnalyticsEnvironment, (i & 8) != 0 ? new Object() : obj);
     }
 
-    public static /* synthetic */ void reportError$default(UpdateAnalyticsReporter updateAnalyticsReporter, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, DownloadFailureDetails downloadFailureDetails, String str, String str2, int i, Object obj) {
+    public static void reportError$default(UpdateAnalyticsReporter updateAnalyticsReporter, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, DownloadFailureDetails downloadFailureDetails, String str, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             downloadFailureDetails = null;
         }
@@ -202,22 +200,19 @@ public final class UpdateAnalyticsReporter {
         return z;
     }
 
-    /* compiled from: UpdateAnalyticsReporter.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¨\u0006\u000b"}, d2 = {"Lcom/arizona/launcher/UpdateAnalyticsReporter$Companion;", "", "<init>", "()V", "createAndroid", "Lcom/arizona/launcher/UpdateAnalyticsReporter;", "context", "Landroid/content/Context;", "currentServerUrl", "Lkotlin/Function0;", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ UpdateAnalyticsReporter createAndroid$default(Companion companion, Context context, Function0 function0, int i, Object obj) {
+        public static UpdateAnalyticsReporter createAndroid$default(Companion companion, Context context, Function0 function0, int i, Object obj) {
             if ((i & 2) != 0) {
-                function0 = new Function0() { // from class: com.arizona.launcher.UpdateAnalyticsReporter$Companion$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                function0 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         String currentServer;
                         currentServer = FileServers.INSTANCE.getCurrentServer();

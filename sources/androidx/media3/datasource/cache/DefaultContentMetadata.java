@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public final class DefaultContentMetadata implements ContentMetadata {
     public static final DefaultContentMetadata EMPTY = new DefaultContentMetadata(Collections.emptyMap());
     private int hashCode;
@@ -31,25 +30,25 @@ public final class DefaultContentMetadata implements ContentMetadata {
         return this.metadata.entrySet();
     }
 
-    @Override // androidx.media3.datasource.cache.ContentMetadata
+    @Override
     public final byte[] get(String str, byte[] bArr) {
         byte[] bArr2 = this.metadata.get(str);
         return bArr2 != null ? Arrays.copyOf(bArr2, bArr2.length) : bArr;
     }
 
-    @Override // androidx.media3.datasource.cache.ContentMetadata
+    @Override
     public final String get(String str, String str2) {
         byte[] bArr = this.metadata.get(str);
         return bArr != null ? new String(bArr, StandardCharsets.UTF_8) : str2;
     }
 
-    @Override // androidx.media3.datasource.cache.ContentMetadata
+    @Override
     public final long get(String str, long j) {
         byte[] bArr = this.metadata.get(str);
         return bArr != null ? ByteBuffer.wrap(bArr).getLong() : j;
     }
 
-    @Override // androidx.media3.datasource.cache.ContentMetadata
+    @Override
     public final boolean contains(String str) {
         return this.metadata.containsKey(str);
     }

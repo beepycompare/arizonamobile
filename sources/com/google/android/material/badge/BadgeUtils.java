@@ -17,7 +17,6 @@ import com.google.android.material.R;
 import com.google.android.material.badge.BadgeState;
 import com.google.android.material.internal.ParcelableSparseArray;
 import com.google.android.material.internal.ToolbarUtils;
-/* loaded from: classes4.dex */
 public class BadgeUtils {
     private static final String LOG_TAG = "BadgeUtils";
 
@@ -46,8 +45,8 @@ public class BadgeUtils {
     }
 
     public static void attachBadgeDrawable(final BadgeDrawable badgeDrawable, final Toolbar toolbar, final int i, final FrameLayout frameLayout) {
-        toolbar.post(new Runnable() { // from class: com.google.android.material.badge.BadgeUtils.1
-            @Override // java.lang.Runnable
+        toolbar.post(new Runnable() {
+            @Override
             public void run() {
                 ActionMenuItemView actionMenuItemView = ToolbarUtils.getActionMenuItemView(Toolbar.this, i);
                 if (actionMenuItemView != null) {
@@ -59,19 +58,18 @@ public class BadgeUtils {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void attachBadgeContentDescription(final BadgeDrawable badgeDrawable, final View view) {
         if (Build.VERSION.SDK_INT >= 29 && ViewCompat.hasAccessibilityDelegate(view)) {
-            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat(view.getAccessibilityDelegate()) { // from class: com.google.android.material.badge.BadgeUtils.2
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat(view.getAccessibilityDelegate()) {
+                @Override
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setContentDescription(BadgeUtils.getBadgeAnchorContentDescription(view, badgeDrawable));
                 }
             });
         } else {
-            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat() { // from class: com.google.android.material.badge.BadgeUtils.3
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat() {
+                @Override
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setContentDescription(BadgeUtils.getBadgeAnchorContentDescription(view, badgeDrawable));
@@ -80,7 +78,6 @@ public class BadgeUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static CharSequence getBadgeAnchorContentDescription(View view, BadgeDrawable badgeDrawable) {
         CharSequence contentDescription = badgeDrawable.getContentDescription();
         return contentDescription != null ? contentDescription : view.getContentDescription();
@@ -113,8 +110,8 @@ public class BadgeUtils {
 
     private static void detachBadgeContentDescription(final View view) {
         if (Build.VERSION.SDK_INT >= 29 && ViewCompat.hasAccessibilityDelegate(view)) {
-            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat(view.getAccessibilityDelegate()) { // from class: com.google.android.material.badge.BadgeUtils.4
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat(view.getAccessibilityDelegate()) {
+                @Override
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setContentDescription(view.getContentDescription());

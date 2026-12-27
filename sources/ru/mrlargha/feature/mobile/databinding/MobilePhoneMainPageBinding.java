@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBindings;
 import androidx.viewpager2.widget.ViewPager2;
 import me.relex.circleindicator.CircleIndicator3;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneMainPageBinding implements ViewBinding {
     public final ConstraintLayout mpMainPage;
     public final TextView phoneDate;
@@ -30,7 +29,7 @@ public final class MobilePhoneMainPageBinding implements ViewBinding {
         this.phoneTimeBarContainer = constraintLayout3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

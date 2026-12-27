@@ -4,10 +4,8 @@ import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import java.io.Serializable;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class NaturalOrdering extends Ordering<Comparable<?>> implements Serializable {
+final class NaturalOrdering extends Ordering<Comparable<?>> implements Serializable {
     static final NaturalOrdering INSTANCE = new NaturalOrdering();
     private static final long serialVersionUID = 0;
     @CheckForNull
@@ -17,14 +15,14 @@ public final class NaturalOrdering extends Ordering<Comparable<?>> implements Se
     @LazyInit
     private transient Ordering<Comparable<?>> nullsLast;
 
-    @Override // com.google.common.collect.Ordering, java.util.Comparator
+    @Override
     public int compare(Comparable<?> left, Comparable<?> right) {
         Preconditions.checkNotNull(left);
         Preconditions.checkNotNull(right);
         return left.compareTo(right);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <S extends Comparable<?>> Ordering<S> nullsFirst() {
         Ordering<S> ordering = (Ordering<S>) this.nullsFirst;
         if (ordering == null) {
@@ -35,7 +33,7 @@ public final class NaturalOrdering extends Ordering<Comparable<?>> implements Se
         return ordering;
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <S extends Comparable<?>> Ordering<S> nullsLast() {
         Ordering<S> ordering = (Ordering<S>) this.nullsLast;
         if (ordering == null) {
@@ -46,7 +44,7 @@ public final class NaturalOrdering extends Ordering<Comparable<?>> implements Se
         return ordering;
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <S extends Comparable<?>> Ordering<S> reverse() {
         return ReverseNaturalOrdering.INSTANCE;
     }

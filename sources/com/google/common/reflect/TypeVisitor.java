@@ -7,10 +7,8 @@ import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class TypeVisitor {
+abstract class TypeVisitor {
     private final Set<Type> visited = Sets.newHashSet();
 
     void visitClass(Class<?> t) {
@@ -26,6 +24,9 @@ public abstract class TypeVisitor {
     }
 
     void visitWildcardType(WildcardType t) {
+    }
+
+    TypeVisitor() {
     }
 
     public final void visit(Type... types) {

@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhw extends zzadu implements zzafd {
     private static final zzhw zzk;
     private static volatile zzafj zzl;
@@ -84,71 +82,60 @@ public final class zzhw extends zzadu implements zzafd {
         return this.zzj.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzo(String str) {
+    final void zzo(String str) {
         str.getClass();
         this.zzb |= 1;
         this.zze = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzp(String str) {
+    final void zzp(String str) {
         str.getClass();
         this.zzb |= 2;
         this.zzf = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzq() {
+    final void zzq() {
         this.zzb &= -3;
         this.zzf = zzk.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzr(long j) {
+    final void zzr(long j) {
         this.zzb |= 4;
         this.zzg = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzs() {
+    final void zzs() {
         this.zzb &= -5;
         this.zzg = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzt(double d) {
+    final void zzt(double d) {
         this.zzb |= 16;
         this.zzi = d;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzu() {
+    final void zzu() {
         this.zzb &= -17;
         this.zzi = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzv(zzhw zzhwVar) {
+    final void zzv(zzhw zzhwVar) {
         zzhwVar.getClass();
         zzz();
         this.zzj.add(zzhwVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzw(Iterable iterable) {
+    final void zzw(Iterable iterable) {
         zzz();
         zzacb.zzcg(iterable, this.zzj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzx() {
+    final void zzx() {
         this.zzj = zzcy();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

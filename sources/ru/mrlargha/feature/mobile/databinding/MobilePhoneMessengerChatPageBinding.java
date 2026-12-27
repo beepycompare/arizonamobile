@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizona.common.ui.AvatarView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneMessengerChatPageBinding implements ViewBinding {
     public final AvatarView avatar;
     public final MessengerChatLayoutBinding chatLayout;
@@ -49,7 +48,7 @@ public final class MobilePhoneMessengerChatPageBinding implements ViewBinding {
         this.messangerMainPage = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

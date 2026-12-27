@@ -8,8 +8,6 @@ import com.google.android.play.core.listener.StateUpdatedListener;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class zzs {
     protected final zzu zza;
     private final IntentFilter zzc;
@@ -18,8 +16,7 @@ public abstract class zzs {
     private zzr zze = null;
     private volatile boolean zzf = false;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzs(zzu zzuVar, IntentFilter intentFilter, Context context) {
+    protected zzs(zzu zzuVar, IntentFilter intentFilter, Context context) {
         this.zza = zzuVar;
         this.zzc = intentFilter;
         this.zzd = zzbr.zza(context);
@@ -44,8 +41,7 @@ public abstract class zzs {
         this.zze = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract void zza(Context context, Intent intent);
+    protected abstract void zza(Context context, Intent intent);
 
     public final synchronized void zzb(StateUpdatedListener stateUpdatedListener) {
         this.zza.zzd("registerListener", new Object[0]);

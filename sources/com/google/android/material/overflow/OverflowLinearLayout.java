@@ -5,23 +5,15 @@ import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.util.AttributeSet;
-import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import androidx.appcompat.widget.PopupMenu;
-import androidx.appcompat.widget.TintTypedArray;
-import androidx.appcompat.widget.TooltipCompat;
 import com.google.android.material.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonGroup;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.resources.MaterialAttributes;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-import java.util.LinkedHashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class OverflowLinearLayout extends LinearLayout {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_OverflowLinearLayout;
     private final MaterialButton overflowButton;
@@ -36,39 +28,66 @@ public class OverflowLinearLayout extends LinearLayout {
         this(context, attributeSet, R.attr.overflowLinearLayoutStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public OverflowLinearLayout(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.overflowButtonAdded = false;
-        this.overflowViews = new LinkedHashSet();
-        Context context2 = getContext();
-        TintTypedArray obtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.OverflowLinearLayout, i, i2, new int[0]);
-        Drawable drawable = obtainTintedStyledAttributes.getDrawable(R.styleable.OverflowLinearLayout_overflowButtonIcon);
-        obtainTintedStyledAttributes.recycle();
-        MaterialButton materialButton = (MaterialButton) LayoutInflater.from(context2).inflate(R.layout.m3_overflow_linear_layout_overflow_button, (ViewGroup) this, false);
-        this.overflowButton = materialButton;
-        TooltipCompat.setTooltipText(materialButton, getResources().getString(R.string.m3_overflow_linear_layout_button_tooltip_text));
-        setOverflowButtonIcon(drawable);
-        if (materialButton.getContentDescription() == null) {
-            materialButton.setContentDescription(context2.getString(R.string.m3_overflow_linear_layout_button_content_description));
-        }
-        final PopupMenu popupMenu = new PopupMenu(getContext(), materialButton, 17, 0, MaterialAttributes.resolveOrThrow(this, R.attr.overflowLinearLayoutPopupMenuStyle));
-        final int dimensionPixelOffset = context2.getResources().getDimensionPixelOffset(R.dimen.m3_overflow_item_icon_horizontal_padding);
-        materialButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.overflow.OverflowLinearLayout$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                OverflowLinearLayout.this.m9644xc4d03947(popupMenu, dimensionPixelOffset, view);
-            }
-        });
+    public OverflowLinearLayout(android.content.Context r8, android.util.AttributeSet r9, int r10) {
+        /*
+            r7 = this;
+            int r4 = com.google.android.material.overflow.OverflowLinearLayout.DEF_STYLE_RES
+            android.content.Context r8 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r8, r9, r10, r4)
+            r7.<init>(r8, r9, r10)
+            r8 = 0
+            r7.overflowButtonAdded = r8
+            java.util.LinkedHashSet r0 = new java.util.LinkedHashSet
+            r0.<init>()
+            r7.overflowViews = r0
+            android.content.Context r0 = r7.getContext()
+            int[] r2 = com.google.android.material.R.styleable.OverflowLinearLayout
+            int[] r5 = new int[r8]
+            r1 = r9
+            r3 = r10
+            androidx.appcompat.widget.TintTypedArray r9 = com.google.android.material.internal.ThemeEnforcement.obtainTintedStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r10 = com.google.android.material.R.styleable.OverflowLinearLayout_overflowButtonIcon
+            android.graphics.drawable.Drawable r10 = r9.getDrawable(r10)
+            r9.recycle()
+            android.view.LayoutInflater r9 = android.view.LayoutInflater.from(r0)
+            int r1 = com.google.android.material.R.layout.m3_overflow_linear_layout_overflow_button
+            android.view.View r8 = r9.inflate(r1, r7, r8)
+            r3 = r8
+            com.google.android.material.button.MaterialButton r3 = (com.google.android.material.button.MaterialButton) r3
+            r7.overflowButton = r3
+            android.content.res.Resources r8 = r7.getResources()
+            int r9 = com.google.android.material.R.string.m3_overflow_linear_layout_button_tooltip_text
+            java.lang.String r8 = r8.getString(r9)
+            androidx.appcompat.widget.TooltipCompat.setTooltipText(r3, r8)
+            r7.setOverflowButtonIcon(r10)
+            java.lang.CharSequence r8 = r3.getContentDescription()
+            if (r8 != 0) goto L58
+            int r8 = com.google.android.material.R.string.m3_overflow_linear_layout_button_content_description
+            java.lang.String r8 = r0.getString(r8)
+            r3.setContentDescription(r8)
+        L58:
+            int r8 = com.google.android.material.R.attr.overflowLinearLayoutPopupMenuStyle
+            int r6 = com.google.android.material.resources.MaterialAttributes.resolveOrThrow(r7, r8)
+            androidx.appcompat.widget.PopupMenu r1 = new androidx.appcompat.widget.PopupMenu
+            android.content.Context r2 = r7.getContext()
+            r4 = 17
+            r5 = 0
+            r1.<init>(r2, r3, r4, r5, r6)
+            android.content.res.Resources r8 = r0.getResources()
+            int r9 = com.google.android.material.R.dimen.m3_overflow_item_icon_horizontal_padding
+            int r8 = r8.getDimensionPixelOffset(r9)
+            com.google.android.material.overflow.OverflowLinearLayout$$ExternalSyntheticLambda1 r9 = new com.google.android.material.overflow.OverflowLinearLayout$$ExternalSyntheticLambda1
+            r9.<init>()
+            r3.setOnClickListener(r9)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.overflow.OverflowLinearLayout.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-overflow-OverflowLinearLayout  reason: not valid java name */
-    public /* synthetic */ void m9644xc4d03947(PopupMenu popupMenu, int i, View view) {
+    void m9645xc4d03947(PopupMenu popupMenu, int i, View view) {
         handleOverflowButtonClick(popupMenu, i);
     }
 
@@ -81,7 +100,7 @@ public class OverflowLinearLayout extends LinearLayout {
     }
 
     public void setOverflowButtonIcon(Drawable drawable) {
-        this.overflowButton.m9580x11712a47(drawable);
+        this.overflowButton.m9581x11712a47(drawable);
     }
 
     public void setOverflowButtonIconResource(int i) {
@@ -92,7 +111,7 @@ public class OverflowLinearLayout extends LinearLayout {
         return this.overflowButton.getIcon();
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int size;
         Set<View> set;
@@ -209,8 +228,8 @@ public class OverflowLinearLayout extends LinearLayout {
                 add.setChecked(materialButton.isChecked());
             }
             add.setEnabled(view.isEnabled());
-            add.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() { // from class: com.google.android.material.overflow.OverflowLinearLayout$$ExternalSyntheticLambda0
-                @Override // android.view.MenuItem.OnMenuItemClickListener
+            add.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                @Override
                 public final boolean onMenuItemClick(MenuItem menuItem) {
                     return OverflowLinearLayout.lambda$handleOverflowButtonClick$1(view, add, menuItem);
                 }
@@ -220,8 +239,7 @@ public class OverflowLinearLayout extends LinearLayout {
         popupMenu.show();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$handleOverflowButtonClick$1(View view, MenuItem menuItem, MenuItem menuItem2) {
+    static boolean lambda$handleOverflowButtonClick$1(View view, MenuItem menuItem, MenuItem menuItem2) {
         view.performClick();
         if (menuItem.isCheckable()) {
             menuItem.setChecked(!menuItem.isChecked());
@@ -229,8 +247,7 @@ public class OverflowLinearLayout extends LinearLayout {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         if (getOrientation() == 0) {
             return new LayoutParams(-2, -2);
@@ -238,13 +255,12 @@ public class OverflowLinearLayout extends LinearLayout {
         return new LayoutParams(-1, -2);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof LayoutParams) {
             return new LayoutParams(layoutParams);
@@ -258,12 +274,11 @@ public class OverflowLinearLayout extends LinearLayout {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
 
-    /* loaded from: classes4.dex */
     public static class LayoutParams extends LinearLayout.LayoutParams {
         public Drawable overflowIcon;
         public CharSequence overflowText;

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsLayoutBinding implements ViewBinding {
     public final DocumentsArmyBinding army;
     public final FrameLayout btnArmy;
@@ -66,7 +65,7 @@ public final class DocumentsLayoutBinding implements ViewBinding {
         this.vipBg = imageView7;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

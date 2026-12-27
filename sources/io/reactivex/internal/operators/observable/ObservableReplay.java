@@ -26,7 +26,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableReplay<T> extends ConnectableObservable<T> implements HasUpstreamObservableSource<T>, ResettableConnectable {
     static final BufferSupplier DEFAULT_UNBOUNDED_FACTORY = new UnBoundedFactory();
     final BufferSupplier<T> bufferFactory;
@@ -34,15 +33,11 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
     final ObservableSource<T> onSubscribe;
     final ObservableSource<T> source;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface BufferSupplier<T> {
+    interface BufferSupplier<T> {
         ReplayBuffer<T> call();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface ReplayBuffer<T> {
+    interface ReplayBuffer<T> {
         void complete();
 
         void error(Throwable th);
@@ -91,22 +86,22 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         this.bufferFactory = bufferSupplier;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamObservableSource
+    @Override
     public ObservableSource<T> source() {
         return this.source;
     }
 
-    @Override // io.reactivex.internal.disposables.ResettableConnectable
+    @Override
     public void resetIf(Disposable disposable) {
         MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.current, (ReplayObserver) disposable, null);
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.onSubscribe.subscribe(observer);
     }
 
-    @Override // io.reactivex.observables.ConnectableObservable
+    @Override
     public void connect(Consumer<? super Disposable> consumer) {
         ReplayObserver<T> replayObserver;
         while (true) {
@@ -135,7 +130,6 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ReplayObserver<T> extends AtomicReference<Disposable> implements Observer<T>, Disposable {
         static final InnerDisposable[] EMPTY = new InnerDisposable[0];
         static final InnerDisposable[] TERMINATED = new InnerDisposable[0];
@@ -149,12 +143,12 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.buffer = replayBuffer;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.observers.get() == TERMINATED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.observers.set(TERMINATED);
             DisposableHelper.dispose(this);
@@ -210,14 +204,14 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.observers, innerDisposableArr, innerDisposableArr2));
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 replay();
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -226,7 +220,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             replay();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (!this.done) {
                 this.done = true;
@@ -237,7 +231,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -260,9 +254,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerDisposable<T> extends AtomicInteger implements Disposable {
+    static final class InnerDisposable<T> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = 2728361546769921047L;
         volatile boolean cancelled;
         final Observer<? super T> child;
@@ -274,12 +266,12 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.child = observer;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -294,7 +286,6 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UnboundedReplayBuffer<T> extends ArrayList<Object> implements ReplayBuffer<T> {
         private static final long serialVersionUID = 7063189396499112664L;
         volatile int size;
@@ -303,25 +294,25 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             super(i);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public void next(T t) {
             add(NotificationLite.next(t));
             this.size++;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public void error(Throwable th) {
             add(NotificationLite.error(th));
             this.size++;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public void complete() {
             add(NotificationLite.complete());
             this.size++;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public void replay(InnerDisposable<T> innerDisposable) {
             if (innerDisposable.getAndIncrement() != 0) {
                 return;
@@ -347,9 +338,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node extends AtomicReference<Node> {
+    static final class Node extends AtomicReference<Node> {
         private static final long serialVersionUID = 245354315435971818L;
         final Object value;
 
@@ -358,7 +347,6 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class BoundedReplayBuffer<T> extends AtomicReference<Node> implements ReplayBuffer<T> {
         private static final long serialVersionUID = 2346567790059478686L;
         int size;
@@ -418,25 +406,25 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             set(node);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public final void next(T t) {
             addLast(new Node(enterTransform(NotificationLite.next(t))));
             truncate();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public final void error(Throwable th) {
             addLast(new Node(enterTransform(NotificationLite.error(th))));
             truncateFinal();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public final void complete() {
             addLast(new Node(enterTransform(NotificationLite.complete())));
             truncateFinal();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.ReplayBuffer
+        @Override
         public final void replay(InnerDisposable<T> innerDisposable) {
             if (innerDisposable.getAndIncrement() != 0) {
                 return;
@@ -498,7 +486,6 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SizeBoundReplayBuffer<T> extends BoundedReplayBuffer<T> {
         private static final long serialVersionUID = -5898283885385201806L;
         final int limit;
@@ -507,7 +494,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.limit = i;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BoundedReplayBuffer
+        @Override
         void truncate() {
             if (this.size > this.limit) {
                 removeFirst();
@@ -515,7 +502,6 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SizeAndTimeBoundReplayBuffer<T> extends BoundedReplayBuffer<T> {
         private static final long serialVersionUID = 3457957419649567404L;
         final int limit;
@@ -530,17 +516,17 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.unit = timeUnit;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BoundedReplayBuffer
+        @Override
         Object enterTransform(Object obj) {
             return new Timed(obj, this.scheduler.now(this.unit), this.unit);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BoundedReplayBuffer
+        @Override
         Object leaveTransform(Object obj) {
             return ((Timed) obj).value();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BoundedReplayBuffer
+        @Override
         void truncate() {
             Node node;
             long now = this.scheduler.now(this.unit) - this.maxAge;
@@ -570,35 +556,54 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x003e, code lost:
-            setFirst(r3);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x0041, code lost:
-            return;
-         */
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BoundedReplayBuffer
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void truncateFinal() {
-            long now = this.scheduler.now(this.unit) - this.maxAge;
-            Node node = (Node) get();
-            Node node2 = node.get();
-            int i = 0;
-            while (true) {
-                Node node3 = node2;
-                Node node4 = node;
-                node = node3;
-                if (node == null || this.size <= 1 || ((Timed) node.value).time() > now) {
-                    break;
-                }
-                i++;
-                this.size--;
-                node2 = node.get();
-            }
+            /*
+                r10 = this;
+                io.reactivex.Scheduler r0 = r10.scheduler
+                java.util.concurrent.TimeUnit r1 = r10.unit
+                long r0 = r0.now(r1)
+                long r2 = r10.maxAge
+                long r0 = r0 - r2
+                java.lang.Object r2 = r10.get()
+                io.reactivex.internal.operators.observable.ObservableReplay$Node r2 = (io.reactivex.internal.operators.observable.ObservableReplay.Node) r2
+                java.lang.Object r3 = r2.get()
+                io.reactivex.internal.operators.observable.ObservableReplay$Node r3 = (io.reactivex.internal.operators.observable.ObservableReplay.Node) r3
+                r4 = 0
+            L18:
+                r9 = r3
+                r3 = r2
+                r2 = r9
+                if (r2 == 0) goto L3c
+                int r5 = r10.size
+                r6 = 1
+                if (r5 <= r6) goto L3c
+                java.lang.Object r5 = r2.value
+                io.reactivex.schedulers.Timed r5 = (io.reactivex.schedulers.Timed) r5
+                long r7 = r5.time()
+                int r5 = (r7 > r0 ? 1 : (r7 == r0 ? 0 : -1))
+                if (r5 > 0) goto L3c
+                int r4 = r4 + 1
+                int r3 = r10.size
+                int r3 = r3 - r6
+                r10.size = r3
+                java.lang.Object r3 = r2.get()
+                io.reactivex.internal.operators.observable.ObservableReplay$Node r3 = (io.reactivex.internal.operators.observable.ObservableReplay.Node) r3
+                goto L18
+            L3c:
+                if (r4 == 0) goto L41
+                r10.setFirst(r3)
+            L41:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.observable.ObservableReplay.SizeAndTimeBoundReplayBuffer.truncateFinal():void");
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BoundedReplayBuffer
+        @Override
         Node getHead() {
             Node node;
             long now = this.scheduler.now(this.unit) - this.maxAge;
@@ -622,18 +627,16 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UnBoundedFactory implements BufferSupplier<Object> {
         UnBoundedFactory() {
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BufferSupplier
+        @Override
         public ReplayBuffer<Object> call() {
             return new UnboundedReplayBuffer(16);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DisposeConsumer<R> implements Consumer<Disposable> {
         private final ObserverResourceWrapper<R> srw;
 
@@ -641,30 +644,26 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.srw = observerResourceWrapper;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Disposable disposable) {
             this.srw.setResource(disposable);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayBufferSupplier<T> implements BufferSupplier<T> {
+    static final class ReplayBufferSupplier<T> implements BufferSupplier<T> {
         private final int bufferSize;
 
         ReplayBufferSupplier(int i) {
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BufferSupplier
+        @Override
         public ReplayBuffer<T> call() {
             return new SizeBoundReplayBuffer(this.bufferSize);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ScheduledReplaySupplier<T> implements BufferSupplier<T> {
+    static final class ScheduledReplaySupplier<T> implements BufferSupplier<T> {
         private final int bufferSize;
         private final long maxAge;
         private final Scheduler scheduler;
@@ -677,15 +676,13 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableReplay.BufferSupplier
+        @Override
         public ReplayBuffer<T> call() {
             return new SizeAndTimeBoundReplayBuffer(this.bufferSize, this.maxAge, this.unit, this.scheduler);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplaySource<T> implements ObservableSource<T> {
+    static final class ReplaySource<T> implements ObservableSource<T> {
         private final BufferSupplier<T> bufferFactory;
         private final AtomicReference<ReplayObserver<T>> curr;
 
@@ -694,7 +691,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.bufferFactory = bufferSupplier;
         }
 
-        @Override // io.reactivex.ObservableSource
+        @Override
         public void subscribe(Observer<? super T> observer) {
             ReplayObserver<T> replayObserver;
             while (true) {
@@ -719,9 +716,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class MulticastReplay<R, U> extends Observable<R> {
+    static final class MulticastReplay<R, U> extends Observable<R> {
         private final Callable<? extends ConnectableObservable<U>> connectableFactory;
         private final Function<? super Observable<U>, ? extends ObservableSource<R>> selector;
 
@@ -730,7 +725,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.selector = function;
         }
 
-        @Override // io.reactivex.Observable
+        @Override
         protected void subscribeActual(Observer<? super R> observer) {
             try {
                 ConnectableObservable connectableObservable = (ConnectableObservable) ObjectHelper.requireNonNull(this.connectableFactory.call(), "The connectableFactory returned a null ConnectableObservable");
@@ -745,9 +740,7 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Replay<T> extends ConnectableObservable<T> {
+    static final class Replay<T> extends ConnectableObservable<T> {
         private final ConnectableObservable<T> co;
         private final Observable<T> observable;
 
@@ -756,12 +749,12 @@ public final class ObservableReplay<T> extends ConnectableObservable<T> implemen
             this.observable = observable;
         }
 
-        @Override // io.reactivex.observables.ConnectableObservable
+        @Override
         public void connect(Consumer<? super Disposable> consumer) {
             this.co.connect(consumer);
         }
 
-        @Override // io.reactivex.Observable
+        @Override
         protected void subscribeActual(Observer<? super T> observer) {
             this.observable.subscribe(observer);
         }

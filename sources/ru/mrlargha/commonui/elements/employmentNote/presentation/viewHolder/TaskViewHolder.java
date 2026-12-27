@@ -18,17 +18,13 @@ import ru.mrlargha.commonui.elements.employmentNote.domain.FractionTasks;
 import ru.mrlargha.commonui.elements.employmentNote.domain.TaskInfo;
 import ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen;
 import ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskRewardAdapter;
-/* compiled from: TaskViewHolder.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001BE\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005\u0012\u0012\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\b0\n\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0004\b\u000e\u0010\u000fJ&\u0010\u0010\u001a\u00020\b2\u0006\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u0015R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\b0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lru/mrlargha/commonui/elements/employmentNote/presentation/viewHolder/TaskViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/ItemTasksBinding;", "onItemClicked", "Lkotlin/Function2;", "Lru/mrlargha/commonui/elements/employmentNote/domain/TaskInfo;", "", "", "onShowClueClicked", "Lkotlin/Function1;", "Lru/mrlargha/commonui/elements/employmentNote/domain/FractionTasks;", "context", "Landroid/content/Context;", "<init>", "(Lru/mrlargha/commonui/databinding/ItemTasksBinding;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Landroid/content/Context;)V", "bind", "item", "position", "selectedItemPosition", "isVisible", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class TaskViewHolder extends RecyclerView.ViewHolder {
     private final ItemTasksBinding binding;
     private final Context context;
     private final Function2<TaskInfo, Integer, Unit> onItemClicked;
     private final Function1<FractionTasks, Unit> onShowClueClicked;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public TaskViewHolder(ItemTasksBinding binding, Function2<? super TaskInfo, ? super Integer, Unit> onItemClicked, Function1<? super FractionTasks, Unit> onShowClueClicked, Context context) {
         super(binding.getRoot());
         Intrinsics.checkNotNullParameter(binding, "binding");
@@ -92,8 +88,8 @@ public final class TaskViewHolder extends RecyclerView.ViewHolder {
                         break;
                 }
             }
-            itemTasksBinding.btnShowClue.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.viewHolder.TaskViewHolder$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            itemTasksBinding.btnShowClue.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TaskViewHolder.bind$lambda$0$1$0(TaskViewHolder.this, fractionTasks, view);
                 }
@@ -106,8 +102,8 @@ public final class TaskViewHolder extends RecyclerView.ViewHolder {
         itemTasksBinding.tvTasksRemain.setText("/" + item.getMax());
         itemTasksBinding.progressBar.setMax(item.getMax());
         itemTasksBinding.progressBar.setProgress(item.getProgress());
-        itemTasksBinding.linearItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.viewHolder.TaskViewHolder$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        itemTasksBinding.linearItem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 TaskViewHolder.bind$lambda$0$2(TaskViewHolder.this, item, i, view);
             }
@@ -132,12 +128,10 @@ public final class TaskViewHolder extends RecyclerView.ViewHolder {
         itemTasksBinding.ivTaskShow.setImageDrawable(this.context.getResources().getDrawable(R.drawable.ic_task_open_arrow));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$1$0(TaskViewHolder taskViewHolder, FractionTasks fractionTasks, View view) {
         taskViewHolder.onShowClueClicked.invoke(fractionTasks);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$2(TaskViewHolder taskViewHolder, TaskInfo taskInfo, int i, View view) {
         taskViewHolder.onItemClicked.invoke(taskInfo, Integer.valueOf(i));
     }

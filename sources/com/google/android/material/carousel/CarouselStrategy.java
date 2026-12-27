@@ -2,12 +2,10 @@ package com.google.android.material.carousel;
 
 import android.content.Context;
 import android.view.View;
-/* loaded from: classes4.dex */
 public abstract class CarouselStrategy {
     private float smallSizeMax;
     private float smallSizeMin;
 
-    /* loaded from: classes4.dex */
     enum StrategyType {
         CONTAINED,
         UNCONTAINED
@@ -23,8 +21,7 @@ public abstract class CarouselStrategy {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void initialize(Context context) {
+    void initialize(Context context) {
         float f = this.smallSizeMin;
         if (f <= 0.0f) {
             f = CarouselStrategyHelper.getSmallSizeMin(context);
@@ -37,8 +34,7 @@ public abstract class CarouselStrategy {
         this.smallSizeMax = f2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int[] doubleCounts(int[] iArr) {
+    static int[] doubleCounts(int[] iArr) {
         int length = iArr.length;
         int[] iArr2 = new int[length];
         for (int i = 0; i < length; i++) {
@@ -47,8 +43,7 @@ public abstract class CarouselStrategy {
         return iArr2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StrategyType getStrategyType() {
+    StrategyType getStrategyType() {
         return StrategyType.CONTAINED;
     }
 

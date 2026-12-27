@@ -8,8 +8,6 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzrs {
     private final zzsx zza;
     private final List zzb;
@@ -17,8 +15,7 @@ public final class zzrs {
     private final Uri zzd;
     private final Uri zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzrs(zzrr zzrrVar) {
+    zzrs(zzrr zzrrVar) {
         this.zza = zzrrVar.zzf();
         this.zzb = zzrrVar.zzg();
         this.zzc = zzrrVar.zzh();

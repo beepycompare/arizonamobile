@@ -10,21 +10,18 @@ import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdType
 import io.appmetrica.analytics.modulesapi.internal.common.InternalClientModuleFacade;
 import java.math.BigDecimal;
 import java.util.Currency;
-/* loaded from: classes5.dex */
 public final class c implements LevelPlayImpressionDataListener {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final ClientContext f238a;
+    public final ClientContext f237a;
     public final b b = new b();
 
     public c(ClientContext clientContext) {
-        this.f238a = clientContext;
+        this.f237a = clientContext;
     }
 
     public final void onImpressionSuccess(LevelPlayImpressionData levelPlayImpressionData) {
         ModuleAdType moduleAdType;
         if (levelPlayImpressionData != null) {
-            InternalClientModuleFacade internalClientModuleFacade = this.f238a.getInternalClientModuleFacade();
+            InternalClientModuleFacade internalClientModuleFacade = this.f237a.getInternalClientModuleFacade();
             this.b.getClass();
             String adFormat = levelPlayImpressionData.getAdFormat();
             BigDecimal valueOf = BigDecimal.valueOf(WrapUtils.getFiniteDoubleOrDefaultNullable(levelPlayImpressionData.getRevenue(), FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE));

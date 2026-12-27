@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_FilesPayload_File extends CrashlyticsReport.FilesPayload.File {
     private final byte[] contents;
     private final String filename;
@@ -12,12 +11,12 @@ final class AutoValue_CrashlyticsReport_FilesPayload_File extends CrashlyticsRep
         this.contents = bArr;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.File
+    @Override
     public String getFilename() {
         return this.filename;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.File
+    @Override
     public byte[] getContents() {
         return this.contents;
     }
@@ -45,13 +44,14 @@ final class AutoValue_CrashlyticsReport_FilesPayload_File extends CrashlyticsRep
         return Arrays.hashCode(this.contents) ^ ((this.filename.hashCode() ^ 1000003) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.FilesPayload.File.Builder {
+    static final class Builder extends CrashlyticsReport.FilesPayload.File.Builder {
         private byte[] contents;
         private String filename;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.File.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.FilesPayload.File.Builder setFilename(String str) {
             if (str == null) {
                 throw new NullPointerException("Null filename");
@@ -60,7 +60,7 @@ final class AutoValue_CrashlyticsReport_FilesPayload_File extends CrashlyticsRep
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.File.Builder
+        @Override
         public CrashlyticsReport.FilesPayload.File.Builder setContents(byte[] bArr) {
             if (bArr == null) {
                 throw new NullPointerException("Null contents");
@@ -69,7 +69,7 @@ final class AutoValue_CrashlyticsReport_FilesPayload_File extends CrashlyticsRep
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.File.Builder
+        @Override
         public CrashlyticsReport.FilesPayload.File build() {
             if (this.filename == null || this.contents == null) {
                 StringBuilder sb = new StringBuilder();

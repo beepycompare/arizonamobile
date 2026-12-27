@@ -8,7 +8,6 @@ import android.widget.ImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.blueprint.R;
-/* loaded from: classes.dex */
 public final class BlueprintHalloweenItemBinding implements ViewBinding {
     public final ImageView image;
     private final FrameLayout rootView;
@@ -20,7 +19,7 @@ public final class BlueprintHalloweenItemBinding implements ViewBinding {
         this.touch = frameLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

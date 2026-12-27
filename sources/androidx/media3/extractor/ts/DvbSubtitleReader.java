@@ -10,7 +10,6 @@ import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class DvbSubtitleReader implements ElementaryStreamReader {
     private int bytesToCheck;
     private final String containerMimeType;
@@ -26,13 +25,13 @@ public final class DvbSubtitleReader implements ElementaryStreamReader {
         this.outputs = new TrackOutput[list.size()];
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.writingSample = false;
         this.sampleTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         for (int i = 0; i < this.outputs.length; i++) {
             TsPayloadReader.DvbSubtitleInfo dvbSubtitleInfo = this.subtitleInfos.get(i);
@@ -43,7 +42,7 @@ public final class DvbSubtitleReader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         if ((i & 4) == 0) {
             return;
@@ -54,7 +53,7 @@ public final class DvbSubtitleReader implements ElementaryStreamReader {
         this.bytesToCheck = 2;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
         if (this.writingSample) {
             Preconditions.checkState(this.sampleTimeUs != C.TIME_UNSET);
@@ -65,7 +64,7 @@ public final class DvbSubtitleReader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         TrackOutput[] trackOutputArr;
         if (this.writingSample) {

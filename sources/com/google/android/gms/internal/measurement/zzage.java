@@ -1,15 +1,12 @@
 package com.google.android.gms.internal.measurement;
 
 import sun.misc.Unsafe;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzage extends zzagf {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzage(Unsafe unsafe) {
+    zzage(Unsafe unsafe) {
         super(unsafe);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final void zza(Object obj, long j, byte b) {
         if (zzagg.zzb) {
             zzagg.zzC(obj, j, b);
@@ -18,7 +15,7 @@ final class zzage extends zzagf {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final boolean zzb(Object obj, long j) {
         if (zzagg.zzb) {
             return zzagg.zzt(obj, j);
@@ -26,7 +23,7 @@ final class zzage extends zzagf {
         return zzagg.zzu(obj, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final void zzc(Object obj, long j, boolean z) {
         if (zzagg.zzb) {
             zzagg.zzC(obj, j, r3 ? (byte) 1 : (byte) 0);
@@ -35,22 +32,22 @@ final class zzage extends zzagf {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final float zzd(Object obj, long j) {
         return Float.intBitsToFloat(this.zza.getInt(obj, j));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final void zze(Object obj, long j, float f) {
         this.zza.putInt(obj, j, Float.floatToIntBits(f));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final double zzf(Object obj, long j) {
         return Double.longBitsToDouble(this.zza.getLong(obj, j));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzagf
+    @Override
     public final void zzg(Object obj, long j, double d) {
         this.zza.putLong(obj, j, Double.doubleToLongBits(d));
     }

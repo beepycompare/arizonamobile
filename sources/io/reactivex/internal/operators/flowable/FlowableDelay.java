@@ -8,7 +8,6 @@ import io.reactivex.subscribers.SerializedSubscriber;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
     final long delay;
     final boolean delayError;
@@ -23,12 +22,11 @@ public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new DelaySubscriber(this.delayError ? subscriber : new SerializedSubscriber(subscriber), this.delay, this.unit, this.scheduler.createWorker(), this.delayError));
     }
 
-    /* loaded from: classes5.dex */
     static final class DelaySubscriber<T> implements FlowableSubscriber<T>, Subscription {
         final long delay;
         final boolean delayError;
@@ -45,7 +43,7 @@ public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
             this.delayError = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -53,33 +51,32 @@ public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.w.schedule(new OnNext(t), this.delay, this.unit);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.w.schedule(new OnError(th), this.delayError ? this.delay : 0L, this.unit);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.w.schedule(new OnComplete(), this.delay, this.unit);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
             this.w.dispose();
         }
 
-        /* loaded from: classes5.dex */
         final class OnNext implements Runnable {
             private final T t;
 
@@ -87,13 +84,12 @@ public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
                 this.t = t;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 DelaySubscriber.this.downstream.onNext((T) this.t);
             }
         }
 
-        /* loaded from: classes5.dex */
         final class OnError implements Runnable {
             private final Throwable t;
 
@@ -101,7 +97,7 @@ public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
                 this.t = th;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 try {
                     DelaySubscriber.this.downstream.onError(this.t);
@@ -111,12 +107,11 @@ public final class FlowableDelay<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        /* loaded from: classes5.dex */
         final class OnComplete implements Runnable {
             OnComplete() {
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 try {
                     DelaySubscriber.this.downstream.onComplete();

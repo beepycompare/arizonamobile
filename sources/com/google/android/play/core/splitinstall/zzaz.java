@@ -6,15 +6,12 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzaz extends zzbb {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaz(zzbc zzbcVar, TaskCompletionSource taskCompletionSource) {
+    zzaz(zzbc zzbcVar, TaskCompletionSource taskCompletionSource) {
         super(zzbcVar, taskCompletionSource);
     }
 
-    @Override // com.google.android.play.core.splitinstall.zzbb, com.google.android.play.core.splitinstall.internal.zzbq
+    @Override
     public final void zzh(List list) throws RemoteException {
         super.zzh(list);
         ArrayList arrayList = new ArrayList(list.size());

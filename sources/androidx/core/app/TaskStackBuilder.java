@@ -11,13 +11,11 @@ import android.util.Log;
 import androidx.core.content.ContextCompat;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public final class TaskStackBuilder implements Iterable<Intent> {
     private static final String TAG = "TaskStackBuilder";
     private final ArrayList<Intent> mIntents = new ArrayList<>();
     private final Context mSourceContext;
 
-    /* loaded from: classes2.dex */
     public interface SupportParentable {
         Intent getSupportParentActivityIntent();
     }
@@ -100,7 +98,7 @@ public final class TaskStackBuilder implements Iterable<Intent> {
         return this.mIntents.get(i);
     }
 
-    @Override // java.lang.Iterable
+    @Override
     @Deprecated
     public Iterator<Intent> iterator() {
         return this.mIntents.iterator();

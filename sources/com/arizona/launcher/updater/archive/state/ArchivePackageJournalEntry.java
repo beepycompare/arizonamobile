@@ -21,10 +21,8 @@ import kotlinx.serialization.internal.ArrayListSerializer;
 import kotlinx.serialization.internal.PluginExceptionsKt;
 import kotlinx.serialization.internal.SerializationConstructorMarker;
 import kotlinx.serialization.internal.StringSerializer;
-/* compiled from: ArchiveStateModels.kt */
 @Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u0000 S2\u00020\u0001:\u0002RSBs\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0003\u0012\u000e\b\u0002\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n\u0012\u000e\b\u0002\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000b0\n\u0012\u000e\b\u0002\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000b0\n\u0012\b\b\u0002\u0010\u000e\u001a\u00020\u0007\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0010¢\u0006\u0004\b\u0011\u0010\u0012B\u0083\u0001\b\u0010\u0012\u0006\u0010\u0013\u001a\u00020\u0014\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\u0003\u0012\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\u000e\u0010\f\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\u000e\u0010\r\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\u0006\u0010\u000e\u001a\u00020\u0007\u0012\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010\u0012\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016¢\u0006\u0004\b\u0011\u0010\u0017J\t\u0010;\u001a\u00020\u0003HÆ\u0003J\t\u0010<\u001a\u00020\u0005HÆ\u0003J\t\u0010=\u001a\u00020\u0007HÆ\u0003J\u000b\u0010>\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000f\u0010?\u001a\b\u0012\u0004\u0012\u00020\u000b0\nHÆ\u0003J\u000f\u0010@\u001a\b\u0012\u0004\u0012\u00020\u000b0\nHÆ\u0003J\u000f\u0010A\u001a\b\u0012\u0004\u0012\u00020\u000b0\nHÆ\u0003J\t\u0010B\u001a\u00020\u0007HÆ\u0003J\u000b\u0010C\u001a\u0004\u0018\u00010\u0010HÆ\u0003Jy\u0010D\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00032\u000e\b\u0002\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u000e\b\u0002\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u000e\b\u0002\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\b\b\u0002\u0010\u000e\u001a\u00020\u00072\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÆ\u0001J\u0014\u0010E\u001a\u0002092\b\u0010F\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010G\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010H\u001a\u00020\u0010HÖ\u0081\u0004J)\u0010I\u001a\u00020J2\u0006\u0010K\u001a\u00020\u00002\u0006\u0010L\u001a\u00020M2\u0006\u0010N\u001a\u00020OH\u0001b\u0002\bQ¢\u0006\u0002\bPR*\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\u0002¢\u0006\u000e\n\u0000\u0012\u0004\b\u0018\u0010\u0019\u001a\u0004\b\u001a\u0010\u001bR*\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u001e\u0010\u0019\u001a\u0004\b\u001f\u0010 R*\u0010\u0006\u001a\u00020\u00078\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\u0006¢\u0006\u000e\n\u0000\u0012\u0004\b!\u0010\u0019\u001a\u0004\b\"\u0010#R,\u0010\b\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\b¢\u0006\u000e\n\u0000\u0012\u0004\b$\u0010\u0019\u001a\u0004\b%\u0010\u001bR0\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n8\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\t¢\u0006\u000e\n\u0000\u0012\u0004\b&\u0010\u0019\u001a\u0004\b'\u0010(R0\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000b0\n8\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\f¢\u0006\u000e\n\u0000\u0012\u0004\b)\u0010\u0019\u001a\u0004\b*\u0010(R0\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000b0\n8\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\r¢\u0006\u000e\n\u0000\u0012\u0004\b+\u0010\u0019\u001a\u0004\b,\u0010(R*\u0010\u000e\u001a\u00020\u00078\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\u000e¢\u0006\u000e\n\u0000\u0012\u0004\b-\u0010\u0019\u001a\u0004\b.\u0010#R,\u0010\u000f\u001a\u0004\u0018\u00010\u00108\u0006X\u0087\u0004r\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\b(\u000f¢\u0006\u000e\n\u0000\u0012\u0004\b/\u0010\u0019\u001a\u0004\b0\u00101R\u0011\u00102\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b3\u00101R\u0011\u00104\u001a\u00020\u00078F¢\u0006\u0006\u001a\u0004\b5\u0010#R\u0011\u00106\u001a\u00020\u00078F¢\u0006\u0006\u001a\u0004\b7\u0010#R\u0011\u00108\u001a\u0002098F¢\u0006\u0006\u001a\u0004\b8\u0010:Ê\u0001\u0002\bUÊ\u0001\f\bV\u0012\b\bW\u0012\u0004\b\u0003\u0010\u0002¨\u0006T"}, d2 = {"Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "", "identity", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;", "bytesDownloaded", "", "previousCommitted", OriginalTzArchiveManifestParser.FILES_ROOT, "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageFileRecord;", "desiredFiles", "previousFiles", "phaseUpdatedAtEpochMs", "lastError", "", "<init>", "(Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;JLcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;Ljava/util/List;Ljava/util/List;Ljava/util/List;JLjava/lang/String;)V", "seen0", "", "serializationConstructorMarker", "Lkotlinx/serialization/internal/SerializationConstructorMarker;", "(ILcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;JLcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;Ljava/util/List;Ljava/util/List;Ljava/util/List;JLjava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V", "getIdentity$annotations", "()V", "getIdentity", "()Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", "Lkotlinx/serialization/SerialName;", "value", "getPhase$annotations", "getPhase", "()Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;", "getBytesDownloaded$annotations", "getBytesDownloaded", "()J", "getPreviousCommitted$annotations", "getPreviousCommitted", "getFiles$annotations", "getFiles", "()Ljava/util/List;", "getDesiredFiles$annotations", "getDesiredFiles", "getPreviousFiles$annotations", "getPreviousFiles", "getPhaseUpdatedAtEpochMs$annotations", "getPhaseUpdatedAtEpochMs", "getLastError$annotations", "getLastError", "()Ljava/lang/String;", "packageId", "getPackageId", "archiveSize", "getArchiveSize", "archiveCrc32", "getArchiveCrc32", "isReady", "", "()Z", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "equals", "other", "hashCode", "toString", "write$Self", "", "self", "output", "Lkotlinx/serialization/encoding/CompositeEncoder;", "serialDesc", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "write$Self$app", "Lkotlin/jvm/JvmStatic;", "$serializer", "Companion", "app", "Lkotlinx/serialization/Serializable;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 @Serializable
-/* loaded from: classes3.dex */
 public final class ArchivePackageJournalEntry {
     public static final int $stable = 0;
     private final long bytesDownloaded;
@@ -37,29 +35,29 @@ public final class ArchivePackageJournalEntry {
     private final ArchivePackageIdentity previousCommitted;
     private final List<ArchivePackageFileRecord> previousFiles;
     public static final Companion Companion = new Companion(null);
-    private static final Lazy<KSerializer<Object>>[] $childSerializers = {null, LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function0
+    private static final Lazy<KSerializer<Object>>[] $childSerializers = {null, LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+        @Override
         public final Object invoke() {
             KSerializer _childSerializers$_anonymous_;
             _childSerializers$_anonymous_ = ArchivePackageJournalEntry._childSerializers$_anonymous_();
             return _childSerializers$_anonymous_;
         }
-    }), null, null, LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function0
+    }), null, null, LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+        @Override
         public final Object invoke() {
             KSerializer _childSerializers$_anonymous_$0;
             _childSerializers$_anonymous_$0 = ArchivePackageJournalEntry._childSerializers$_anonymous_$0();
             return _childSerializers$_anonymous_$0;
         }
-    }), LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function0
+    }), LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+        @Override
         public final Object invoke() {
             KSerializer _childSerializers$_anonymous_$1;
             _childSerializers$_anonymous_$1 = ArchivePackageJournalEntry._childSerializers$_anonymous_$1();
             return _childSerializers$_anonymous_$1;
         }
-    }), LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry$$ExternalSyntheticLambda3
-        @Override // kotlin.jvm.functions.Function0
+    }), LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+        @Override
         public final Object invoke() {
             KSerializer _childSerializers$_anonymous_$2;
             _childSerializers$_anonymous_$2 = ArchivePackageJournalEntry._childSerializers$_anonymous_$2();
@@ -67,27 +65,23 @@ public final class ArchivePackageJournalEntry {
         }
     }), null, null};
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final /* synthetic */ KSerializer _childSerializers$_anonymous_() {
+    public static final KSerializer _childSerializers$_anonymous_() {
         return ArchivePackagePhase.Companion.serializer();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final /* synthetic */ KSerializer _childSerializers$_anonymous_$0() {
+    public static final KSerializer _childSerializers$_anonymous_$0() {
         return new ArrayListSerializer(ArchivePackageFileRecord$$serializer.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final /* synthetic */ KSerializer _childSerializers$_anonymous_$1() {
+    public static final KSerializer _childSerializers$_anonymous_$1() {
         return new ArrayListSerializer(ArchivePackageFileRecord$$serializer.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final /* synthetic */ KSerializer _childSerializers$_anonymous_$2() {
+    public static final KSerializer _childSerializers$_anonymous_$2() {
         return new ArrayListSerializer(ArchivePackageFileRecord$$serializer.INSTANCE);
     }
 
-    public static /* synthetic */ ArchivePackageJournalEntry copy$default(ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackageIdentity archivePackageIdentity, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity2, List list, List list2, List list3, long j2, String str, int i, Object obj) {
+    public static ArchivePackageJournalEntry copy$default(ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackageIdentity archivePackageIdentity, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity2, List list, List list2, List list3, long j2, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             archivePackageIdentity = archivePackageJournalEntry.identity;
         }
@@ -125,39 +119,39 @@ public final class ArchivePackageJournalEntry {
     }
 
     @SerialName("bytesDownloaded")
-    public static /* synthetic */ void getBytesDownloaded$annotations() {
+    public static void getBytesDownloaded$annotations() {
     }
 
     @SerialName("desiredFiles")
-    public static /* synthetic */ void getDesiredFiles$annotations() {
+    public static void getDesiredFiles$annotations() {
     }
 
     @SerialName(OriginalTzArchiveManifestParser.FILES_ROOT)
-    public static /* synthetic */ void getFiles$annotations() {
+    public static void getFiles$annotations() {
     }
 
     @SerialName("identity")
-    public static /* synthetic */ void getIdentity$annotations() {
+    public static void getIdentity$annotations() {
     }
 
     @SerialName("lastError")
-    public static /* synthetic */ void getLastError$annotations() {
+    public static void getLastError$annotations() {
     }
 
     @SerialName(TypedValues.CycleType.S_WAVE_PHASE)
-    public static /* synthetic */ void getPhase$annotations() {
+    public static void getPhase$annotations() {
     }
 
     @SerialName("phaseUpdatedAtEpochMs")
-    public static /* synthetic */ void getPhaseUpdatedAtEpochMs$annotations() {
+    public static void getPhaseUpdatedAtEpochMs$annotations() {
     }
 
     @SerialName("previousCommitted")
-    public static /* synthetic */ void getPreviousCommitted$annotations() {
+    public static void getPreviousCommitted$annotations() {
     }
 
     @SerialName("previousFiles")
-    public static /* synthetic */ void getPreviousFiles$annotations() {
+    public static void getPreviousFiles$annotations() {
     }
 
     public final ArchivePackageIdentity component1() {
@@ -236,11 +230,9 @@ public final class ArchivePackageJournalEntry {
         return "ArchivePackageJournalEntry(identity=" + archivePackageIdentity + ", phase=" + archivePackagePhase + ", bytesDownloaded=" + j + ", previousCommitted=" + archivePackageIdentity2 + ", files=" + list + ", desiredFiles=" + list2 + ", previousFiles=" + list3 + ", phaseUpdatedAtEpochMs=" + j2 + ", lastError=" + this.lastError + ")";
     }
 
-    /* compiled from: ArchiveStateModels.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¨\u0006\u0007"}, d2 = {"Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry$Companion;", "", "<init>", "()V", "serializer", "Lkotlinx/serialization/KSerializer;", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -252,7 +244,7 @@ public final class ArchivePackageJournalEntry {
         }
     }
 
-    public /* synthetic */ ArchivePackageJournalEntry(int i, ArchivePackageIdentity archivePackageIdentity, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity2, List list, List list2, List list3, long j2, String str, SerializationConstructorMarker serializationConstructorMarker) {
+    public ArchivePackageJournalEntry(int i, ArchivePackageIdentity archivePackageIdentity, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity2, List list, List list2, List list3, long j2, String str, SerializationConstructorMarker serializationConstructorMarker) {
         if (3 != (i & 3)) {
             PluginExceptionsKt.throwMissingFieldException(i, 3, ArchivePackageJournalEntry$$serializer.INSTANCE.getDescriptor());
         }
@@ -313,7 +305,7 @@ public final class ArchivePackageJournalEntry {
     }
 
     @JvmStatic
-    public static final /* synthetic */ void write$Self$app(ArchivePackageJournalEntry archivePackageJournalEntry, CompositeEncoder compositeEncoder, SerialDescriptor serialDescriptor) {
+    public static final void write$Self$app(ArchivePackageJournalEntry archivePackageJournalEntry, CompositeEncoder compositeEncoder, SerialDescriptor serialDescriptor) {
         Lazy<KSerializer<Object>>[] lazyArr = $childSerializers;
         compositeEncoder.encodeSerializableElement(serialDescriptor, 0, ArchivePackageIdentity$$serializer.INSTANCE, archivePackageJournalEntry.identity);
         compositeEncoder.encodeSerializableElement(serialDescriptor, 1, lazyArr[1].getValue(), archivePackageJournalEntry.phase);
@@ -357,7 +349,7 @@ public final class ArchivePackageJournalEntry {
         return this.previousCommitted;
     }
 
-    public /* synthetic */ ArchivePackageJournalEntry(ArchivePackageIdentity archivePackageIdentity, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity2, List list, List list2, List list3, long j2, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArchivePackageJournalEntry(ArchivePackageIdentity archivePackageIdentity, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity2, List list, List list2, List list3, long j2, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
         String str2;
         ArchivePackageJournalEntry archivePackageJournalEntry;
         ArchivePackageIdentity archivePackageIdentity3;

@@ -26,9 +26,7 @@ import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.view.ActionProvider;
 import androidx.core.view.GravityCompat;
 import java.util.ArrayList;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProvider.SubUiVisibilityListener {
+class ActionMenuPresenter extends BaseMenuPresenter implements ActionProvider.SubUiVisibilityListener {
     private static final String TAG = "ActionMenuPresenter";
     private final SparseBooleanArray mActionButtonGroups;
     ActionButtonSubmenu mActionButtonPopup;
@@ -57,7 +55,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         this.mPopupPresenterCallback = new PopupPresenterCallback();
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter, androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void initForMenu(Context context, MenuBuilder menuBuilder) {
         super.initForMenu(context, menuBuilder);
         Resources resources = context.getResources();
@@ -142,7 +140,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         return null;
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter, androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public MenuView getMenuView(ViewGroup viewGroup) {
         MenuView menuView = this.mMenuView;
         MenuView menuView2 = super.getMenuView(viewGroup);
@@ -152,7 +150,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         return menuView2;
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter
+    @Override
     public View getItemView(MenuItemImpl menuItemImpl, View view, ViewGroup viewGroup) {
         View actionView = menuItemImpl.getActionView();
         if (actionView == null || menuItemImpl.hasCollapsibleActionView()) {
@@ -167,7 +165,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         return actionView;
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter
+    @Override
     public void bindItemView(MenuItemImpl menuItemImpl, MenuView.ItemView itemView) {
         itemView.initialize(menuItemImpl, 0);
         ActionMenuItemView actionMenuItemView = (ActionMenuItemView) itemView;
@@ -178,12 +176,12 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         actionMenuItemView.setPopupCallback(this.mPopupCallback);
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter
+    @Override
     public boolean shouldIncludeItem(int i, MenuItemImpl menuItemImpl) {
         return menuItemImpl.isActionButton();
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter, androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void updateMenuView(boolean z) {
         super.updateMenuView(z);
         ((View) this.mMenuView).requestLayout();
@@ -226,7 +224,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         ((ActionMenuView) this.mMenuView).setOverflowReserved(this.mReserveOverflow);
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter
+    @Override
     public boolean filterLeftoverView(ViewGroup viewGroup, int i) {
         if (viewGroup.getChildAt(i) == this.mOverflowButton) {
             return false;
@@ -234,7 +232,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         return super.filterLeftoverView(viewGroup, i);
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter, androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
         boolean z = false;
         if (subMenuBuilder.hasVisibleItems()) {
@@ -334,11 +332,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         return this.mReserveOverflow;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter, androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean flagActionItems() {
         ArrayList<MenuItemImpl> arrayList;
         int i;
@@ -471,20 +465,20 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         return true;
     }
 
-    @Override // androidx.appcompat.view.menu.BaseMenuPresenter, androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         dismissPopupMenus();
         super.onCloseMenu(menuBuilder, z);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState();
         savedState.openSubMenuId = this.mOpenSubMenuId;
         return savedState;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         MenuItem findItem;
         if (parcelable instanceof SavedState) {
@@ -496,7 +490,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         }
     }
 
-    @Override // androidx.core.view.ActionProvider.SubUiVisibilityListener
+    @Override
     public void onSubUiVisibilityChanged(boolean z) {
         if (z) {
             super.onSubMenuSelected(null);
@@ -510,25 +504,21 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         actionMenuView.initialize(this.mMenu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class SavedState implements Parcelable {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.appcompat.widget.ActionMenuPresenter.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    private static class SavedState implements Parcelable {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
         };
         public int openSubMenuId;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -540,21 +530,19 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
             this.openSubMenuId = parcel.readInt();
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeInt(this.openSubMenuId);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class OverflowMenuButton extends AppCompatImageView implements ActionMenuView.ActionMenuChildView {
-        @Override // androidx.appcompat.widget.ActionMenuView.ActionMenuChildView
+    private class OverflowMenuButton extends AppCompatImageView implements ActionMenuView.ActionMenuChildView {
+        @Override
         public boolean needsDividerAfter() {
             return false;
         }
 
-        @Override // androidx.appcompat.widget.ActionMenuView.ActionMenuChildView
+        @Override
         public boolean needsDividerBefore() {
             return false;
         }
@@ -566,8 +554,8 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
             setVisibility(0);
             setEnabled(true);
             TooltipCompat.setTooltipText(this, getContentDescription());
-            setOnTouchListener(new ForwardingListener(this) { // from class: androidx.appcompat.widget.ActionMenuPresenter.OverflowMenuButton.1
-                @Override // androidx.appcompat.widget.ForwardingListener
+            setOnTouchListener(new ForwardingListener(this) {
+                @Override
                 public ShowableListMenu getPopup() {
                     if (ActionMenuPresenter.this.mOverflowPopup == null) {
                         return null;
@@ -575,13 +563,13 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
                     return ActionMenuPresenter.this.mOverflowPopup.getPopup();
                 }
 
-                @Override // androidx.appcompat.widget.ForwardingListener
+                @Override
                 public boolean onForwardingStarted() {
                     ActionMenuPresenter.this.showOverflowMenu();
                     return true;
                 }
 
-                @Override // androidx.appcompat.widget.ForwardingListener
+                @Override
                 public boolean onForwardingStopped() {
                     if (ActionMenuPresenter.this.mPostedOpenRunnable != null) {
                         return false;
@@ -592,7 +580,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
             });
         }
 
-        @Override // android.view.View
+        @Override
         public boolean performClick() {
             if (super.performClick()) {
                 return true;
@@ -602,7 +590,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
             return true;
         }
 
-        @Override // android.widget.ImageView
+        @Override
         protected boolean setFrame(int i, int i2, int i3, int i4) {
             boolean frame = super.setFrame(i, i2, i3, i4);
             Drawable drawable = getDrawable();
@@ -619,18 +607,15 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class OverflowPopup extends MenuPopupHelper {
+    private class OverflowPopup extends MenuPopupHelper {
         public OverflowPopup(Context context, MenuBuilder menuBuilder, View view, boolean z) {
             super(context, menuBuilder, view, z, R.attr.actionOverflowMenuStyle);
             setGravity(GravityCompat.END);
             setPresenterCallback(ActionMenuPresenter.this.mPopupPresenterCallback);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.appcompat.view.menu.MenuPopupHelper
-        public void onDismiss() {
+        @Override
+        protected void onDismiss() {
             if (ActionMenuPresenter.this.mMenu != null) {
                 ActionMenuPresenter.this.mMenu.close();
             }
@@ -639,9 +624,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ActionButtonSubmenu extends MenuPopupHelper {
+    private class ActionButtonSubmenu extends MenuPopupHelper {
         public ActionButtonSubmenu(Context context, SubMenuBuilder subMenuBuilder, View view) {
             super(context, subMenuBuilder, view, false, R.attr.actionOverflowMenuStyle);
             if (!((MenuItemImpl) subMenuBuilder.getItem()).isActionButton()) {
@@ -650,21 +633,19 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
             setPresenterCallback(ActionMenuPresenter.this.mPopupPresenterCallback);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.appcompat.view.menu.MenuPopupHelper
-        public void onDismiss() {
+        @Override
+        protected void onDismiss() {
             ActionMenuPresenter.this.mActionButtonPopup = null;
             ActionMenuPresenter.this.mOpenSubMenuId = 0;
             super.onDismiss();
         }
     }
 
-    /* loaded from: classes.dex */
     private class PopupPresenterCallback implements MenuPresenter.Callback {
         PopupPresenterCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public boolean onOpenSubMenu(MenuBuilder menuBuilder) {
             if (menuBuilder == ActionMenuPresenter.this.mMenu) {
                 return false;
@@ -677,7 +658,7 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
             return false;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
             if (menuBuilder instanceof SubMenuBuilder) {
                 menuBuilder.getRootMenu().close(false);
@@ -689,16 +670,14 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class OpenOverflowRunnable implements Runnable {
+    private class OpenOverflowRunnable implements Runnable {
         private OverflowPopup mPopup;
 
         public OpenOverflowRunnable(OverflowPopup overflowPopup) {
             this.mPopup = overflowPopup;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (ActionMenuPresenter.this.mMenu != null) {
                 ActionMenuPresenter.this.mMenu.changeMenuMode();
@@ -711,12 +690,11 @@ public class ActionMenuPresenter extends BaseMenuPresenter implements ActionProv
         }
     }
 
-    /* loaded from: classes.dex */
     private class ActionMenuPopupCallback extends ActionMenuItemView.PopupCallback {
         ActionMenuPopupCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.ActionMenuItemView.PopupCallback
+        @Override
         public ShowableListMenu getPopup() {
             if (ActionMenuPresenter.this.mActionButtonPopup != null) {
                 return ActionMenuPresenter.this.mActionButtonPopup.getPopup();

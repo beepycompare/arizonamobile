@@ -50,7 +50,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> implements MaterialBackHandler {
     private static final int CORNER_ANIMATION_DURATION = 500;
     static final int DEFAULT_SIGNIFICANT_VEL_THRESHOLD = 500;
@@ -145,7 +144,6 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
     ViewDragHelper viewDragHelper;
     WeakReference<V> viewRef;
 
-    /* loaded from: classes4.dex */
     public static abstract class BottomSheetCallback {
         void onLayout(View view) {
         }
@@ -156,17 +154,14 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface SaveFlags {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface StableState {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface State {
     }
 
@@ -178,7 +173,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return true;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
     }
 
@@ -216,10 +211,10 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.expandActionIds = new SparseIntArray();
         this.collapseActionIds = new SparseIntArray();
         this.sheetRect = new Rect();
-        this.dragCallback = new ViewDragHelper.Callback() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.5
+        this.dragCallback = new ViewDragHelper.Callback() {
             private long viewCapturedMillis;
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public boolean tryCaptureView(View view, int i) {
                 if (BottomSheetBehavior.this.state == 1 || BottomSheetBehavior.this.touchingScrollingChild) {
                     return false;
@@ -236,12 +231,12 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
                 return BottomSheetBehavior.this.viewRef != null && BottomSheetBehavior.this.viewRef.get() == view;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
                 BottomSheetBehavior.this.dispatchOnSlide(i2);
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewDragStateChanged(int i) {
                 if (i == 1 && BottomSheetBehavior.this.draggable) {
                     BottomSheetBehavior.this.setStateInternal(1);
@@ -252,93 +247,30 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
                 return view.getTop() > (BottomSheetBehavior.this.parentHeight + BottomSheetBehavior.this.getExpandedOffset()) / 2;
             }
 
-            /* JADX WARN: Code restructure failed: missing block: B:10:0x0036, code lost:
-                if (r8.this$0.shouldExpandOnUpwardDrag(r0, (r10 * 100.0f) / r2.parentHeight) != false) goto L5;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:13:0x003b, code lost:
-                if (r10 > r2.halfExpandedOffset) goto L6;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:30:0x0090, code lost:
-                if (java.lang.Math.abs(r9.getTop() - r8.this$0.getExpandedOffset()) < java.lang.Math.abs(r9.getTop() - r8.this$0.halfExpandedOffset)) goto L5;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:43:0x00cf, code lost:
-                if (r8.this$0.shouldSkipHalfExpandedStateWhenDragging() == false) goto L6;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:48:0x00f1, code lost:
-                if (java.lang.Math.abs(r10 - r0.fitToContentsOffset) < java.lang.Math.abs(r10 - r8.this$0.collapsedOffset)) goto L5;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:56:0x010d, code lost:
-                if (r8.this$0.shouldSkipHalfExpandedStateWhenDragging() != false) goto L13;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:61:0x0129, code lost:
-                if (r8.this$0.shouldSkipHalfExpandedStateWhenDragging() == false) goto L6;
-             */
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public void onViewReleased(View view, float f, float f2) {
-                int i = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.this;
-                int i2 = 6;
-                if (i < 0) {
-                    if (!bottomSheetBehavior.fitToContents) {
-                        int top = view.getTop();
-                        long uptimeMillis = SystemClock.uptimeMillis() - this.viewCapturedMillis;
-                        boolean shouldSkipHalfExpandedStateWhenDragging = BottomSheetBehavior.this.shouldSkipHalfExpandedStateWhenDragging();
-                        BottomSheetBehavior bottomSheetBehavior2 = BottomSheetBehavior.this;
-                        if (shouldSkipHalfExpandedStateWhenDragging) {
-                        }
-                    }
-                    i2 = 3;
-                } else if (bottomSheetBehavior.hideable && BottomSheetBehavior.this.shouldHide(view, f2)) {
-                    if ((Math.abs(f) >= Math.abs(f2) || f2 <= BottomSheetBehavior.this.significantVelocityThreshold) && !releasedLow(view)) {
-                        if (!BottomSheetBehavior.this.fitToContents) {
-                        }
-                        i2 = 3;
-                    } else {
-                        i2 = 5;
-                    }
-                } else if (f2 != 0.0f && Math.abs(f) <= Math.abs(f2)) {
-                    if (!BottomSheetBehavior.this.fitToContents) {
-                        int top2 = view.getTop();
-                        if (Math.abs(top2 - BottomSheetBehavior.this.halfExpandedOffset) < Math.abs(top2 - BottomSheetBehavior.this.collapsedOffset)) {
-                        }
-                    }
-                    i2 = 4;
-                } else {
-                    int top3 = view.getTop();
-                    boolean z = BottomSheetBehavior.this.fitToContents;
-                    BottomSheetBehavior bottomSheetBehavior3 = BottomSheetBehavior.this;
-                    if (!z) {
-                        int i3 = bottomSheetBehavior3.halfExpandedOffset;
-                        BottomSheetBehavior bottomSheetBehavior4 = BottomSheetBehavior.this;
-                        if (top3 < i3) {
-                            if (top3 >= Math.abs(top3 - bottomSheetBehavior4.collapsedOffset)) {
-                            }
-                            i2 = 3;
-                        } else {
-                            if (Math.abs(top3 - bottomSheetBehavior4.halfExpandedOffset) < Math.abs(top3 - BottomSheetBehavior.this.collapsedOffset)) {
-                            }
-                            i2 = 4;
-                        }
-                    }
-                }
-                BottomSheetBehavior bottomSheetBehavior5 = BottomSheetBehavior.this;
-                bottomSheetBehavior5.startSettling(view, i2, bottomSheetBehavior5.shouldSkipSmoothAnimation());
+            public void onViewReleased(android.view.View r9, float r10, float r11) {
+                /*
+                    Method dump skipped, instructions count: 310
+                    To view this dump add '--comments-level debug' option
+                */
+                throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.bottomsheet.BottomSheetBehavior.AnonymousClass5.onViewReleased(android.view.View, float, float):void");
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionVertical(View view, int i, int i2) {
                 return MathUtils.clamp(i, BottomSheetBehavior.this.getExpandedOffset(), getViewVerticalDragRange(view));
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionHorizontal(View view, int i, int i2) {
                 return view.getLeft();
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int getViewVerticalDragRange(View view) {
                 boolean canBeHiddenByDragging = BottomSheetBehavior.this.canBeHiddenByDragging();
                 BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.this;
@@ -373,10 +305,10 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.expandActionIds = new SparseIntArray();
         this.collapseActionIds = new SparseIntArray();
         this.sheetRect = new Rect();
-        this.dragCallback = new ViewDragHelper.Callback() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.5
+        this.dragCallback = new ViewDragHelper.Callback() {
             private long viewCapturedMillis;
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public boolean tryCaptureView(View view, int i) {
                 if (BottomSheetBehavior.this.state == 1 || BottomSheetBehavior.this.touchingScrollingChild) {
                     return false;
@@ -393,12 +325,12 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
                 return BottomSheetBehavior.this.viewRef != null && BottomSheetBehavior.this.viewRef.get() == view;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
                 BottomSheetBehavior.this.dispatchOnSlide(i2);
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewDragStateChanged(int i) {
                 if (i == 1 && BottomSheetBehavior.this.draggable) {
                     BottomSheetBehavior.this.setStateInternal(1);
@@ -409,93 +341,30 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
                 return view.getTop() > (BottomSheetBehavior.this.parentHeight + BottomSheetBehavior.this.getExpandedOffset()) / 2;
             }
 
-            /* JADX WARN: Code restructure failed: missing block: B:10:0x0036, code lost:
-                if (r8.this$0.shouldExpandOnUpwardDrag(r0, (r10 * 100.0f) / r2.parentHeight) != false) goto L5;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:13:0x003b, code lost:
-                if (r10 > r2.halfExpandedOffset) goto L6;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:30:0x0090, code lost:
-                if (java.lang.Math.abs(r9.getTop() - r8.this$0.getExpandedOffset()) < java.lang.Math.abs(r9.getTop() - r8.this$0.halfExpandedOffset)) goto L5;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:43:0x00cf, code lost:
-                if (r8.this$0.shouldSkipHalfExpandedStateWhenDragging() == false) goto L6;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:48:0x00f1, code lost:
-                if (java.lang.Math.abs(r10 - r0.fitToContentsOffset) < java.lang.Math.abs(r10 - r8.this$0.collapsedOffset)) goto L5;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:56:0x010d, code lost:
-                if (r8.this$0.shouldSkipHalfExpandedStateWhenDragging() != false) goto L13;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:61:0x0129, code lost:
-                if (r8.this$0.shouldSkipHalfExpandedStateWhenDragging() == false) goto L6;
-             */
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public void onViewReleased(View view, float f, float f2) {
-                int i = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.this;
-                int i2 = 6;
-                if (i < 0) {
-                    if (!bottomSheetBehavior.fitToContents) {
-                        int top = view.getTop();
-                        long uptimeMillis = SystemClock.uptimeMillis() - this.viewCapturedMillis;
-                        boolean shouldSkipHalfExpandedStateWhenDragging = BottomSheetBehavior.this.shouldSkipHalfExpandedStateWhenDragging();
-                        BottomSheetBehavior bottomSheetBehavior2 = BottomSheetBehavior.this;
-                        if (shouldSkipHalfExpandedStateWhenDragging) {
-                        }
-                    }
-                    i2 = 3;
-                } else if (bottomSheetBehavior.hideable && BottomSheetBehavior.this.shouldHide(view, f2)) {
-                    if ((Math.abs(f) >= Math.abs(f2) || f2 <= BottomSheetBehavior.this.significantVelocityThreshold) && !releasedLow(view)) {
-                        if (!BottomSheetBehavior.this.fitToContents) {
-                        }
-                        i2 = 3;
-                    } else {
-                        i2 = 5;
-                    }
-                } else if (f2 != 0.0f && Math.abs(f) <= Math.abs(f2)) {
-                    if (!BottomSheetBehavior.this.fitToContents) {
-                        int top2 = view.getTop();
-                        if (Math.abs(top2 - BottomSheetBehavior.this.halfExpandedOffset) < Math.abs(top2 - BottomSheetBehavior.this.collapsedOffset)) {
-                        }
-                    }
-                    i2 = 4;
-                } else {
-                    int top3 = view.getTop();
-                    boolean z = BottomSheetBehavior.this.fitToContents;
-                    BottomSheetBehavior bottomSheetBehavior3 = BottomSheetBehavior.this;
-                    if (!z) {
-                        int i3 = bottomSheetBehavior3.halfExpandedOffset;
-                        BottomSheetBehavior bottomSheetBehavior4 = BottomSheetBehavior.this;
-                        if (top3 < i3) {
-                            if (top3 >= Math.abs(top3 - bottomSheetBehavior4.collapsedOffset)) {
-                            }
-                            i2 = 3;
-                        } else {
-                            if (Math.abs(top3 - bottomSheetBehavior4.halfExpandedOffset) < Math.abs(top3 - BottomSheetBehavior.this.collapsedOffset)) {
-                            }
-                            i2 = 4;
-                        }
-                    }
-                }
-                BottomSheetBehavior bottomSheetBehavior5 = BottomSheetBehavior.this;
-                bottomSheetBehavior5.startSettling(view, i2, bottomSheetBehavior5.shouldSkipSmoothAnimation());
+            public void onViewReleased(android.view.View r9, float r10, float r11) {
+                /*
+                    Method dump skipped, instructions count: 310
+                    To view this dump add '--comments-level debug' option
+                */
+                throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.bottomsheet.BottomSheetBehavior.AnonymousClass5.onViewReleased(android.view.View, float, float):void");
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionVertical(View view, int i, int i2) {
                 return MathUtils.clamp(i, BottomSheetBehavior.this.getExpandedOffset(), getViewVerticalDragRange(view));
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionHorizontal(View view, int i, int i2) {
                 return view.getLeft();
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int getViewVerticalDragRange(View view) {
                 boolean canBeHiddenByDragging = BottomSheetBehavior.this.canBeHiddenByDragging();
                 BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.this;
@@ -557,12 +426,12 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.maximumVelocity = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public Parcelable onSaveInstanceState(CoordinatorLayout coordinatorLayout, V v) {
         return new SavedState(super.onSaveInstanceState(coordinatorLayout, v), (BottomSheetBehavior<?>) this);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onRestoreInstanceState(CoordinatorLayout coordinatorLayout, V v, Parcelable parcelable) {
         SavedState savedState = (SavedState) parcelable;
         super.onRestoreInstanceState(coordinatorLayout, v, savedState.getSuperState());
@@ -577,7 +446,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.lastStableState = i;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
         super.onAttachedToLayoutParams(layoutParams);
         this.viewRef = null;
@@ -585,7 +454,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.bottomContainerBackHelper = null;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onDetachedFromLayoutParams() {
         super.onDetachedFromLayoutParams();
         this.viewRef = null;
@@ -593,7 +462,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.bottomContainerBackHelper = null;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onRequestChildRectangleOnScreen(CoordinatorLayout coordinatorLayout, V v, Rect rect, boolean z) {
         if (!this.autoExpandOnRequestChildRectangleOffscreen || v.isInTouchMode()) {
             return false;
@@ -615,7 +484,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return false;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, V v, int i, int i2, int i3, int i4) {
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
         v.measure(getChildMeasureSpec(i, coordinatorLayout.getPaddingLeft() + coordinatorLayout.getPaddingRight() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, this.maxWidth, marginLayoutParams.width), getChildMeasureSpec(i3, coordinatorLayout.getPaddingTop() + coordinatorLayout.getPaddingBottom() + marginLayoutParams.topMargin + marginLayoutParams.bottomMargin + i4, this.maxHeight, marginLayoutParams.height));
@@ -638,7 +507,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         if (coordinatorLayout.getFitsSystemWindows() && !v.getFitsSystemWindows()) {
             v.setFitsSystemWindows(true);
@@ -725,7 +594,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return true;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         int i;
         ViewDragHelper viewDragHelper;
@@ -777,7 +646,6 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public View getSingleScrollingChildOrNull() {
         if (this.nestedScrollingChildrenRef.isEmpty()) {
             return null;
@@ -794,7 +662,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return singleScrollingChildOrNull != null && coordinatorLayout.isPointInChildBounds(singleScrollingChildOrNull, (int) motionEvent.getX(), (int) motionEvent.getY());
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         if (v.isShown()) {
             int actionMasked = motionEvent.getActionMasked();
@@ -819,7 +687,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return false;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, View view2, int i, int i2) {
         this.lastNestedScrollDy = 0;
         this.nestedScrolled = false;
@@ -835,7 +703,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return false;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onNestedPreScroll(CoordinatorLayout coordinatorLayout, V v, View view, int i, int i2, int[] iArr, int i3) {
         if (i3 == 1) {
             return;
@@ -888,62 +756,111 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0031, code lost:
-        if (r4.getTop() <= r2.halfExpandedOffset) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0061, code lost:
-        if (java.lang.Math.abs(r3 - r2.fitToContentsOffset) < java.lang.Math.abs(r3 - r2.collapsedOffset)) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0077, code lost:
-        if (shouldSkipHalfExpandedStateWhenDragging() != false) goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
-        if (java.lang.Math.abs(r3 - r1) < java.lang.Math.abs(r3 - r2.collapsedOffset)) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00a3, code lost:
-        if (java.lang.Math.abs(r3 - r2.halfExpandedOffset) < java.lang.Math.abs(r3 - r2.collapsedOffset)) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00a5, code lost:
-        r0 = 6;
-     */
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onStopNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, int i) {
-        int i2 = 3;
-        if (v.getTop() == getExpandedOffset()) {
-            setStateInternal(3);
-        } else if (!isNestedScrollingCheckEnabled() || (isViewScrollingChild(view) && this.nestedScrolled)) {
-            if (this.lastNestedScrollDy > 0) {
-                if (!this.fitToContents) {
-                }
-                startSettling(v, i2, false);
-                this.nestedScrolled = false;
-            }
-            if (this.hideable && shouldHide(v, getYVelocity())) {
-                i2 = 5;
-            } else if (this.lastNestedScrollDy == 0) {
-                int top = v.getTop();
-                if (!this.fitToContents) {
-                    int i3 = this.halfExpandedOffset;
-                    if (top < i3) {
-                        if (top >= Math.abs(top - this.collapsedOffset)) {
-                        }
-                    }
-                }
-            } else {
-                if (!this.fitToContents) {
-                    int top2 = v.getTop();
-                }
-                i2 = 4;
-            }
-            startSettling(v, i2, false);
-            this.nestedScrolled = false;
-        }
+    public void onStopNestedScroll(androidx.coordinatorlayout.widget.CoordinatorLayout r3, V r4, android.view.View r5, int r6) {
+        /*
+            r2 = this;
+            int r3 = r4.getTop()
+            int r6 = r2.getExpandedOffset()
+            r0 = 3
+            if (r3 != r6) goto Lf
+            r2.setStateInternal(r0)
+            return
+        Lf:
+            boolean r3 = r2.isNestedScrollingCheckEnabled()
+            if (r3 == 0) goto L20
+            boolean r3 = r2.isViewScrollingChild(r5)
+            if (r3 == 0) goto L1f
+            boolean r3 = r2.nestedScrolled
+            if (r3 != 0) goto L20
+        L1f:
+            return
+        L20:
+            int r3 = r2.lastNestedScrollDy
+            r5 = 6
+            if (r3 <= 0) goto L35
+            boolean r3 = r2.fitToContents
+            if (r3 == 0) goto L2b
+            goto La6
+        L2b:
+            int r3 = r4.getTop()
+            int r6 = r2.halfExpandedOffset
+            if (r3 <= r6) goto La6
+            goto La5
+        L35:
+            boolean r3 = r2.hideable
+            if (r3 == 0) goto L45
+            float r3 = r2.getYVelocity()
+            boolean r3 = r2.shouldHide(r4, r3)
+            if (r3 == 0) goto L45
+            r0 = 5
+            goto La6
+        L45:
+            int r3 = r2.lastNestedScrollDy
+            r6 = 4
+            if (r3 != 0) goto L8a
+            int r3 = r4.getTop()
+            boolean r1 = r2.fitToContents
+            if (r1 == 0) goto L64
+            int r5 = r2.fitToContentsOffset
+            int r5 = r3 - r5
+            int r5 = java.lang.Math.abs(r5)
+            int r1 = r2.collapsedOffset
+            int r3 = r3 - r1
+            int r3 = java.lang.Math.abs(r3)
+            if (r5 >= r3) goto L8e
+            goto La6
+        L64:
+            int r1 = r2.halfExpandedOffset
+            if (r3 >= r1) goto L7a
+            int r1 = r2.collapsedOffset
+            int r1 = r3 - r1
+            int r1 = java.lang.Math.abs(r1)
+            if (r3 >= r1) goto L73
+            goto La6
+        L73:
+            boolean r3 = r2.shouldSkipHalfExpandedStateWhenDragging()
+            if (r3 == 0) goto La5
+            goto L8e
+        L7a:
+            int r0 = r3 - r1
+            int r0 = java.lang.Math.abs(r0)
+            int r1 = r2.collapsedOffset
+            int r3 = r3 - r1
+            int r3 = java.lang.Math.abs(r3)
+            if (r0 >= r3) goto L8e
+            goto La5
+        L8a:
+            boolean r3 = r2.fitToContents
+            if (r3 == 0) goto L90
+        L8e:
+            r0 = r6
+            goto La6
+        L90:
+            int r3 = r4.getTop()
+            int r0 = r2.halfExpandedOffset
+            int r0 = r3 - r0
+            int r0 = java.lang.Math.abs(r0)
+            int r1 = r2.collapsedOffset
+            int r3 = r3 - r1
+            int r3 = java.lang.Math.abs(r3)
+            if (r0 >= r3) goto L8e
+        La5:
+            r0 = r5
+        La6:
+            r3 = 0
+            r2.startSettling(r4, r0, r3)
+            r2.nestedScrolled = r3
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.bottomsheet.BottomSheetBehavior.onStopNestedScroll(androidx.coordinatorlayout.widget.CoordinatorLayout, android.view.View, android.view.View, int):void");
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onNestedPreFling(CoordinatorLayout coordinatorLayout, V v, View view, float f, float f2) {
         return isNestedScrollingCheckEnabled() && hasScrollingChild() && isViewScrollingChild(view) && (!(this.state == 3 || this.draggableOnNestedScrollLastDragIgnored) || super.onNestedPreFling(coordinatorLayout, v, view, f, f2));
     }
@@ -1001,7 +918,6 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         updatePeekHeight(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePeekHeight(boolean z) {
         V v;
         if (this.viewRef != null) {
@@ -1083,8 +999,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return this.skipCollapsed;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean canCollapse() {
+    boolean canCollapse() {
         return (this.skipCollapsed && this.hideable) ? false : true;
     }
 
@@ -1169,8 +1084,8 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
                 return;
             }
             final V v = this.viewRef.get();
-            runAfterLayout(v, new Runnable() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.1
-                @Override // java.lang.Runnable
+            runAfterLayout(v, new Runnable() {
+                @Override
                 public void run() {
                     BottomSheetBehavior.this.startSettling(v, i2, false);
                 }
@@ -1413,7 +1328,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return false;
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void startBackProgress(BackEventCompat backEventCompat) {
         MaterialBottomContainerBackHelper materialBottomContainerBackHelper = this.bottomContainerBackHelper;
         if (materialBottomContainerBackHelper == null) {
@@ -1422,7 +1337,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         materialBottomContainerBackHelper.startBackProgress(backEventCompat);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void updateBackProgress(BackEventCompat backEventCompat) {
         MaterialBottomContainerBackHelper materialBottomContainerBackHelper = this.bottomContainerBackHelper;
         if (materialBottomContainerBackHelper == null) {
@@ -1431,7 +1346,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         materialBottomContainerBackHelper.updateBackProgress(backEventCompat);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void handleBackInvoked() {
         MaterialBottomContainerBackHelper materialBottomContainerBackHelper = this.bottomContainerBackHelper;
         if (materialBottomContainerBackHelper == null) {
@@ -1445,8 +1360,8 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         boolean z = this.hideable;
         MaterialBottomContainerBackHelper materialBottomContainerBackHelper2 = this.bottomContainerBackHelper;
         if (z) {
-            materialBottomContainerBackHelper2.finishBackProgressNotPersistent(onHandleBackInvoked, new AnimatorListenerAdapter() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.2
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            materialBottomContainerBackHelper2.finishBackProgressNotPersistent(onHandleBackInvoked, new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     BottomSheetBehavior.this.setStateInternal(5);
                     if (BottomSheetBehavior.this.viewRef == null || BottomSheetBehavior.this.viewRef.get() == null) {
@@ -1461,7 +1376,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         setState(4);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void cancelBackProgress() {
         MaterialBottomContainerBackHelper materialBottomContainerBackHelper = this.bottomContainerBackHelper;
         if (materialBottomContainerBackHelper == null) {
@@ -1532,8 +1447,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.materialShapeDrawable.setTint(typedValue.data);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MaterialShapeDrawable getMaterialShapeDrawable() {
+    MaterialShapeDrawable getMaterialShapeDrawable() {
         return this.materialShapeDrawable;
     }
 
@@ -1541,8 +1455,8 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         ValueAnimator ofFloat = ValueAnimator.ofFloat(calculateInterpolationWithCornersRemoved(), 1.0f);
         this.interpolatorAnimator = ofFloat;
         ofFloat.setDuration(500L);
-        this.interpolatorAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.3
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.interpolatorAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (BottomSheetBehavior.this.materialShapeDrawable != null) {
@@ -1555,8 +1469,8 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
     private void setWindowInsetsListener(View view) {
         final boolean z = (Build.VERSION.SDK_INT < 29 || isGestureInsetBottomIgnored() || this.peekHeightAuto) ? false : true;
         if (this.paddingBottomSystemWindowInsets || this.paddingLeftSystemWindowInsets || this.paddingRightSystemWindowInsets || this.marginLeftSystemWindowInsets || this.marginRightSystemWindowInsets || this.marginTopSystemWindowInsets || z) {
-            ViewUtils.doOnApplyWindowInsets(view, new ViewUtils.OnApplyWindowInsetsListener() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.4
-                @Override // com.google.android.material.internal.ViewUtils.OnApplyWindowInsetsListener
+            ViewUtils.doOnApplyWindowInsets(view, new ViewUtils.OnApplyWindowInsetsListener() {
+                @Override
                 public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
                     boolean z2;
                     Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -1619,7 +1533,6 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return this.velocityTracker.getYVelocity(this.activePointerId);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void startSettling(View view, int i, boolean z) {
         int topOffsetForState = getTopOffsetForState(i);
         ViewDragHelper viewDragHelper = this.viewDragHelper;
@@ -1667,7 +1580,6 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         this.interpolatorAnimator = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean canBeHiddenByDragging() {
         return isHideable() && isHideableWhenDragging();
     }
@@ -1680,16 +1592,14 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         return this.lastStableState;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class StateSettlingTracker {
+    private class StateSettlingTracker {
         private final Runnable continueSettlingRunnable;
         private boolean isContinueSettlingRunnablePosted;
         private int targetState;
 
         private StateSettlingTracker() {
-            this.continueSettlingRunnable = new Runnable() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.StateSettlingTracker.1
-                @Override // java.lang.Runnable
+            this.continueSettlingRunnable = new Runnable() {
+                @Override
                 public void run() {
                     StateSettlingTracker.this.isContinueSettlingRunnablePosted = false;
                     if (BottomSheetBehavior.this.viewDragHelper != null && BottomSheetBehavior.this.viewDragHelper.continueSettling(true)) {
@@ -1715,22 +1625,19 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    protected static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, (ClassLoader) null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1769,7 +1676,7 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
             this.state = i;
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.state);
@@ -1833,13 +1740,11 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDragHandleView(BottomSheetDragHandleView bottomSheetDragHandleView) {
+    void setDragHandleView(BottomSheetDragHandleView bottomSheetDragHandleView) {
         this.dragHandleViewRef = bottomSheetDragHandleView != null ? new WeakReference<>(bottomSheetDragHandleView) : null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAccessibilityDelegateView(View view) {
+    void setAccessibilityDelegateView(View view) {
         WeakReference<View> weakReference;
         if (view == null && (weakReference = this.accessibilityDelegateViewRef) != null) {
             clearAccessibilityAction(weakReference.get(), 1);
@@ -1921,8 +1826,8 @@ public class BottomSheetBehavior<V extends View> extends CoordinatorLayout.Behav
     }
 
     private AccessibilityViewCommand createAccessibilityViewCommandForState(final int i) {
-        return new AccessibilityViewCommand() { // from class: com.google.android.material.bottomsheet.BottomSheetBehavior.6
-            @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+        return new AccessibilityViewCommand() {
+            @Override
             public boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                 BottomSheetBehavior.this.setState(i);
                 return true;

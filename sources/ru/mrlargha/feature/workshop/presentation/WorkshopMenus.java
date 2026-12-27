@@ -17,9 +17,7 @@ import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.workshop.databinding.WorkshopButtonsContainerBinding;
 import ru.mrlargha.feature.workshop.databinding.WorkshopInfoContainerBinding;
 import ru.mrlargha.feature.workshop.domain.GunWorkshopMode;
-/* compiled from: WorkshopResponse.kt */
 @Metadata(d1 = {"\u0000x\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 =2\u00020\u0001:\b6789:;<=Be\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\b\u0001\u0010\u0004\u001a\u00020\u0003:\u0002\b\u0005\u0012\f\b\u0001\u0010\u0006\u001a\u00020\u0003:\u0002\b\u0005\u0012\f\b\u0001\u0010\u0007\u001a\u00020\u0003:\u0002\b\u0005\u0012\f\b\u0001\u0010\b\u001a\u00020\u0003:\u0002\b\u0005\u0012\f\b\u0001\u0010\t\u001a\u00020\u0003:\u0002\b\u0005\u0012\f\b\u0001\u0010\n\u001a\u00020\u0003:\u0002\b\u0005¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010 \u001a\u00020\u00002\u0006\u0010!\u001a\u00020\u0015J\u000e\u0010\"\u001a\u00020\u00002\u0006\u0010!\u001a\u00020\u0019J\u000e\u0010#\u001a\u00020\u00002\u0006\u0010$\u001a\u00020\u000eJ\u000e\u0010%\u001a\u00020\u00002\u0006\u0010&\u001a\u00020\u0012J\u000e\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*J\u000e\u0010+\u001a\u00020(2\u0006\u0010)\u001a\u00020*J\u000e\u0010,\u001a\u00020(2\u0006\u0010)\u001a\u00020*J\u000e\u0010-\u001a\u00020(2\u0006\u0010)\u001a\u00020*J\u000e\u0010.\u001a\u00020(2\u0006\u0010)\u001a\u00020*J\u000e\u0010/\u001a\u00020(2\u0006\u0010)\u001a\u00020*J\u0016\u00100\u001a\u0002012\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u000205R\"\u0010\u000f\u001a\u0004\u0018\u00010\u000e2\b\u0010\r\u001a\u0004\u0018\u00010\u000e@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u001e\u0010\u0013\u001a\u00020\u00122\u0006\u0010\r\u001a\u00020\u0012@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u001e\u0010\u0016\u001a\u00020\u00152\u0006\u0010\r\u001a\u00020\u0015@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001e\u0010\u001a\u001a\u00020\u00192\u0006\u0010\r\u001a\u00020\u0019@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u001a\u0010\u001d\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u0014\"\u0004\b\u001e\u0010\u001f\u0082\u0001\u0007>?@ABCD¨\u0006E"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenusModels;", TtmlNode.ATTR_ID, "", "menuNameResId", "Landroidx/annotation/StringRes;", "descResId", "rightNameResId", "leftNameResId", "mainNameResId", "buttonNameResId", "<init>", "(IIIIIII)V", "value", "Lru/mrlargha/feature/workshop/domain/GunWorkshopMode;", "gunWorkshopMode", "getGunWorkshopMode", "()Lru/mrlargha/feature/workshop/domain/GunWorkshopMode;", "", "isInformationVisible", "()Z", "Lru/mrlargha/feature/workshop/presentation/WorkshopInfoType;", "infoType", "getInfoType", "()Lru/mrlargha/feature/workshop/presentation/WorkshopInfoType;", "Lru/mrlargha/feature/workshop/presentation/WorkshopButtonsType;", "buttonsType", "getButtonsType", "()Lru/mrlargha/feature/workshop/presentation/WorkshopButtonsType;", "isHasProgress", "setHasProgress", "(Z)V", "setInfoType", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "setButtonsType", "setGunWorkshopMode", UpdateActivity.UPDATE_MODE, "setInformationVisible", "visible", "menuName", "", "context", "Landroid/content/Context;", "desc", "rightFieldName", "leftFieldName", "mainFieldName", "buttonName", "setVisible", "", "infoContainer", "Lru/mrlargha/feature/workshop/databinding/WorkshopInfoContainerBinding;", "buttonsContainer", "Lru/mrlargha/feature/workshop/databinding/WorkshopButtonsContainerBinding;", "SHARPING", "PAINTING", "REPAIR", "DISASSEMBLY", "TRANSFER", "GUN_ATTACHMENT", "GUN_WEAPON", "Companion", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$DISASSEMBLY;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$GUN_ATTACHMENT;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$GUN_WEAPON;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$PAINTING;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$REPAIR;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$SHARPING;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$TRANSFER;", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public abstract class WorkshopMenus extends WorkshopMenusModels {
     public static final Companion Companion = new Companion(null);
     private WorkshopButtonsType buttonsType;
@@ -28,7 +26,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
     private boolean isHasProgress;
     private boolean isInformationVisible;
 
-    public /* synthetic */ WorkshopMenus(int i, int i2, int i3, int i4, int i5, int i6, int i7, DefaultConstructorMarker defaultConstructorMarker) {
+    public WorkshopMenus(int i, int i2, int i3, int i4, int i5, int i6, int i7, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, i2, i3, i4, i5, i6, i7);
     }
 
@@ -151,9 +149,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         btnSharpenItem.setVisibility(this.buttonsType == WorkshopButtonsType.CREATE ? 0 : 8);
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$SHARPING;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class SHARPING extends WorkshopMenus {
         public static final SHARPING INSTANCE;
 
@@ -187,9 +183,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$PAINTING;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class PAINTING extends WorkshopMenus {
         public static final PAINTING INSTANCE;
 
@@ -223,9 +217,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$REPAIR;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class REPAIR extends WorkshopMenus {
         public static final REPAIR INSTANCE;
 
@@ -259,9 +251,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$DISASSEMBLY;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class DISASSEMBLY extends WorkshopMenus {
         public static final DISASSEMBLY INSTANCE;
 
@@ -296,9 +286,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$TRANSFER;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class TRANSFER extends WorkshopMenus {
         public static final TRANSFER INSTANCE;
 
@@ -332,9 +320,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$GUN_ATTACHMENT;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class GUN_ATTACHMENT extends WorkshopMenus {
         public static final GUN_ATTACHMENT INSTANCE;
 
@@ -368,9 +354,7 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$GUN_WEAPON;", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class GUN_WEAPON extends WorkshopMenus {
         public static final GUN_WEAPON INSTANCE;
 
@@ -404,11 +388,9 @@ public abstract class WorkshopMenus extends WorkshopMenusModels {
         }
     }
 
-    /* compiled from: WorkshopResponse.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005J\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005J\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005J\u000e\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u000b¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/WorkshopMenus$Companion;", "", "<init>", "()V", "valuesArizona", "", "Lru/mrlargha/feature/workshop/presentation/WorkshopMenus;", "valuesRodina", "valuesGunWorkshop", "valueOf", "value", "", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

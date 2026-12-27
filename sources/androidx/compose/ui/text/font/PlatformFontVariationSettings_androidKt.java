@@ -13,16 +13,14 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: PlatformFontVariationSettings.android.kt */
 @Metadata(d1 = {"\u00000\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\u001a\u001c\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0001\u001a'\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0001¢\u0006\u0002\u0010\n\u001a\u0012\u0010\u000b\u001a\u00020\u00062\b\u0010\f\u001a\u0004\u0018\u00010\rH\u0000\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\f\u001a\u00020\rH\u0000\u001a\f\u0010\u000e\u001a\u00020\u000f*\u00020\u000fH\u0002¨\u0006\u0010"}, d2 = {"toAndroidString", "", "Landroidx/compose/ui/text/font/FontVariation$Settings;", "density", "Landroidx/compose/ui/unit/Density;", "weightAdjustment", "", "toAndroidArray", "", "Landroid/graphics/fonts/FontVariationAxis;", "(Landroidx/compose/ui/text/font/FontVariation$Settings;Landroidx/compose/ui/unit/Density;I)[Landroid/graphics/fonts/FontVariationAxis;", "getFontWeightAdjustment", "context", "Landroid/content/Context;", "coerceInWeight", "", "ui-text"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class PlatformFontVariationSettings_androidKt {
     public static final String toAndroidString(FontVariation.Settings settings, final Density density, int i) {
         boolean z;
         float variationValue;
         if (i == 0) {
-            return ListUtilsKt.fastJoinToString$default(settings.getSettings(), null, null, null, 0, null, new Function1() { // from class: androidx.compose.ui.text.font.PlatformFontVariationSettings_androidKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            return ListUtilsKt.fastJoinToString$default(settings.getSettings(), null, null, null, 0, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return PlatformFontVariationSettings_androidKt.toAndroidString$lambda$0(Density.this, (FontVariation.Setting) obj);
                 }
@@ -59,8 +57,7 @@ public final class PlatformFontVariationSettings_androidKt {
         return str + "'wght' " + coerceInWeight;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence toAndroidString$lambda$0(Density density, FontVariation.Setting setting) {
+    static final CharSequence toAndroidString$lambda$0(Density density, FontVariation.Setting setting) {
         return "'" + setting.getAxisName() + "' " + setting.toVariationValue(density);
     }
 

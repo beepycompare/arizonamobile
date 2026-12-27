@@ -3,7 +3,6 @@ package com.google.android.material.drawable;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import androidx.appcompat.graphics.drawable.DrawableWrapperCompat;
-/* loaded from: classes4.dex */
 public class ScaledDrawableWrapper extends DrawableWrapperCompat {
     private boolean mutated;
     private ScaledDrawableWrapperState state;
@@ -20,17 +19,17 @@ public class ScaledDrawableWrapper extends DrawableWrapperCompat {
         return null;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.state.width;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.state.height;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat
+    @Override
     public void setDrawable(Drawable drawable) {
         super.setDrawable(drawable);
         ScaledDrawableWrapperState scaledDrawableWrapperState = this.state;
@@ -40,7 +39,7 @@ public class ScaledDrawableWrapper extends DrawableWrapperCompat {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         if (this.state.canConstantState()) {
             return this.state;
@@ -48,7 +47,7 @@ public class ScaledDrawableWrapper extends DrawableWrapperCompat {
         return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (!this.mutated && super.mutate() == this) {
             Drawable drawable = getDrawable();
@@ -61,7 +60,6 @@ public class ScaledDrawableWrapper extends DrawableWrapperCompat {
         return this;
     }
 
-    /* loaded from: classes4.dex */
     private static final class ScaledDrawableWrapperState extends Drawable.ConstantState {
         private final int height;
         private final int width;
@@ -73,22 +71,22 @@ public class ScaledDrawableWrapper extends DrawableWrapperCompat {
             this.height = i2;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return new ScaledDrawableWrapper(this.wrappedDrawableState.newDrawable(), this.width, this.height);
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             return new ScaledDrawableWrapper(this.wrappedDrawableState.newDrawable(resources), this.width, this.height);
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources, Resources.Theme theme) {
             return new ScaledDrawableWrapper(this.wrappedDrawableState.newDrawable(resources, theme), this.width, this.height);
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             Drawable.ConstantState constantState = this.wrappedDrawableState;
             if (constantState != null) {

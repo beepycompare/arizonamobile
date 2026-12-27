@@ -14,9 +14,7 @@ import java.io.IOException;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public abstract class StreamReader {
+abstract class StreamReader {
     private static final int STATE_END_OF_INPUT = 3;
     private static final int STATE_READ_HEADERS = 0;
     private static final int STATE_READ_PAYLOAD = 2;
@@ -40,9 +38,7 @@ public abstract class StreamReader {
     @EnsuresNonNullIf(expression = {"#3.format"}, result = false)
     protected abstract boolean readHeaders(ParsableByteArray parsableByteArray, long j, SetupData setupData) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class SetupData {
+    static class SetupData {
         Format format;
         OggSeeker oggSeeker;
 
@@ -50,15 +46,13 @@ public abstract class StreamReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void init(ExtractorOutput extractorOutput, TrackOutput trackOutput) {
+    void init(ExtractorOutput extractorOutput, TrackOutput trackOutput) {
         this.extractorOutput = extractorOutput;
         this.trackOutput = trackOutput;
         reset(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void reset(boolean z) {
+    protected void reset(boolean z) {
         if (z) {
             this.setupData = new SetupData();
             this.payloadStartPosition = 0L;
@@ -70,8 +64,7 @@ public abstract class StreamReader {
         this.currentGranule = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void seek(long j, long j2) {
+    final void seek(long j, long j2) {
         this.oggPacket.reset();
         if (j == 0) {
             reset(!this.seekMapSet);
@@ -82,8 +75,7 @@ public abstract class StreamReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
+    final int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         assertInitialized();
         int i = this.state;
         if (i != 0) {
@@ -181,37 +173,32 @@ public abstract class StreamReader {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public long convertGranuleToTime(long j) {
+    protected long convertGranuleToTime(long j) {
         return (j * 1000000) / this.sampleRate;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public long convertTimeToGranule(long j) {
+    protected long convertTimeToGranule(long j) {
         return (this.sampleRate * j) / 1000000;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onSeekEnd(long j) {
+    protected void onSeekEnd(long j) {
         this.currentGranule = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class UnseekableOggSeeker implements OggSeeker {
-        @Override // androidx.media3.extractor.ogg.OggSeeker
+    private static final class UnseekableOggSeeker implements OggSeeker {
+        @Override
         public long read(ExtractorInput extractorInput) {
             return -1L;
         }
 
-        @Override // androidx.media3.extractor.ogg.OggSeeker
+        @Override
         public void startSeek(long j) {
         }
 
         private UnseekableOggSeeker() {
         }
 
-        @Override // androidx.media3.extractor.ogg.OggSeeker
+        @Override
         public SeekMap createSeekMap() {
             return new SeekMap.Unseekable(C.TIME_UNSET);
         }

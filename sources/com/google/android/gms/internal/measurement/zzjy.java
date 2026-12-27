@@ -4,18 +4,15 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.TaskUtil;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzjy extends zzkp {
-    final /* synthetic */ TaskCompletionSource zza;
+    final TaskCompletionSource zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzjy(zzkk zzkkVar, TaskCompletionSource taskCompletionSource) {
+    zzjy(zzkk zzkkVar, TaskCompletionSource taskCompletionSource) {
         this.zza = taskCompletionSource;
         Objects.requireNonNull(zzkkVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzkq
+    @Override
     public final void zzb(Status status, byte[] bArr) {
         if (status.isSuccess()) {
             try {

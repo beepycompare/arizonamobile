@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_OperatingSystem extends CrashlyticsReport.Session.OperatingSystem {
     private final String buildVersion;
     private final boolean jailbroken;
@@ -15,22 +14,22 @@ final class AutoValue_CrashlyticsReport_Session_OperatingSystem extends Crashlyt
         this.jailbroken = z;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem
+    @Override
     public int getPlatform() {
         return this.platform;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem
+    @Override
     public String getVersion() {
         return this.version;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem
+    @Override
     public String getBuildVersion() {
         return this.buildVersion;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem
+    @Override
     public boolean isJailbroken() {
         return this.jailbroken;
     }
@@ -56,23 +55,24 @@ final class AutoValue_CrashlyticsReport_Session_OperatingSystem extends Crashlyt
         return (this.jailbroken ? 1231 : 1237) ^ ((((((this.platform ^ 1000003) * 1000003) ^ this.version.hashCode()) * 1000003) ^ this.buildVersion.hashCode()) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.OperatingSystem.Builder {
+    static final class Builder extends CrashlyticsReport.Session.OperatingSystem.Builder {
         private String buildVersion;
         private boolean jailbroken;
         private int platform;
         private byte set$0;
         private String version;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.OperatingSystem.Builder setPlatform(int i) {
             this.platform = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem.Builder
+        @Override
         public CrashlyticsReport.Session.OperatingSystem.Builder setVersion(String str) {
             if (str == null) {
                 throw new NullPointerException("Null version");
@@ -81,7 +81,7 @@ final class AutoValue_CrashlyticsReport_Session_OperatingSystem extends Crashlyt
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem.Builder
+        @Override
         public CrashlyticsReport.Session.OperatingSystem.Builder setBuildVersion(String str) {
             if (str == null) {
                 throw new NullPointerException("Null buildVersion");
@@ -90,14 +90,14 @@ final class AutoValue_CrashlyticsReport_Session_OperatingSystem extends Crashlyt
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem.Builder
+        @Override
         public CrashlyticsReport.Session.OperatingSystem.Builder setJailbroken(boolean z) {
             this.jailbroken = z;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.OperatingSystem.Builder
+        @Override
         public CrashlyticsReport.Session.OperatingSystem build() {
             if (this.set$0 != 3 || this.version == null || this.buildVersion == null) {
                 StringBuilder sb = new StringBuilder();

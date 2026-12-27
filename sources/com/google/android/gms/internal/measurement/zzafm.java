@@ -4,8 +4,6 @@ import com.google.common.base.Ascii;
 import java.util.Arrays;
 import java.util.List;
 import java.util.RandomAccess;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzafm<E> extends zzace<E> implements RandomAccess {
     private static final Object[] zza;
     private static final zzafm zzb;
@@ -40,7 +38,7 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         return zzacg.zza(this.zzd, i, Ascii.CR, "Index:", ", Size:");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.List
+    @Override
     public final void add(int i, Object obj) {
         int i2;
         zzcM();
@@ -63,7 +61,7 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         this.modCount++;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
@@ -96,13 +94,13 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         return false;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public final E get(int i) {
         zzh(i);
         return (E) this.zzc[i];
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public final int hashCode() {
         int i = this.zzd;
         int i2 = 1;
@@ -112,7 +110,7 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         return i2;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.List
+    @Override
     public final Object remove(int i) {
         int i2;
         zzcM();
@@ -127,7 +125,7 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         return obj;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.List
+    @Override
     public final Object set(int i, Object obj) {
         zzcM();
         zzh(i);
@@ -138,13 +136,12 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         return obj2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final int size() {
         return this.zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zze(int i) {
+    final void zze(int i) {
         int length = this.zzc.length;
         if (i <= length) {
             return;
@@ -159,8 +156,8 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         this.zzc = new Object[Math.max(i, 10)];
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaef, com.google.android.gms.internal.measurement.zzadw
-    public final /* bridge */ /* synthetic */ zzaef zzg(int i) {
+    @Override
+    public final zzaef zzg(int i) {
         if (i < this.zzd) {
             throw new IllegalArgumentException();
         }
@@ -173,7 +170,7 @@ final class zzafm<E> extends zzace<E> implements RandomAccess {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final boolean add(Object obj) {
         zzcM();
         int i = this.zzd;

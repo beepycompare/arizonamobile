@@ -2,7 +2,6 @@ package kotlin.jvm.internal;
 
 import java.io.Serializable;
 import kotlin.reflect.KDeclarationContainer;
-/* loaded from: classes5.dex */
 public class AdaptedFunctionReference implements FunctionBase, Serializable {
     private final int arity;
     private final int flags;
@@ -26,7 +25,7 @@ public class AdaptedFunctionReference implements FunctionBase, Serializable {
         this.flags = i2 >> 1;
     }
 
-    @Override // kotlin.jvm.internal.FunctionBase
+    @Override
     public int getArity() {
         return this.arity;
     }

@@ -4,12 +4,11 @@ import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.ScaleXY;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ScaleKeyframeAnimation extends KeyframeAnimation<ScaleXY> {
     private final ScaleXY scaleXY;
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
-    public /* bridge */ /* synthetic */ Object getValue(Keyframe keyframe, float f) {
+    @Override
+    public Object getValue(Keyframe keyframe, float f) {
         return getValue((Keyframe<ScaleXY>) keyframe, f);
     }
 
@@ -18,7 +17,7 @@ public class ScaleKeyframeAnimation extends KeyframeAnimation<ScaleXY> {
         this.scaleXY = new ScaleXY();
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public ScaleXY getValue(Keyframe<ScaleXY> keyframe, float f) {
         float f2;
         if (keyframe.startValue == null || keyframe.endValue == null) {

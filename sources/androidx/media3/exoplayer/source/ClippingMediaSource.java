@@ -14,7 +14,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public final class ClippingMediaSource extends WrappingMediaSource {
     private final boolean allowDynamicClippingUpdates;
     private final boolean allowUnseekableMedia;
@@ -30,7 +29,6 @@ public final class ClippingMediaSource extends WrappingMediaSource {
     private final long startUs;
     private final Timeline.Window window;
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private boolean allowDynamicClippingUpdates;
         private boolean allowUnseekableMedia;
@@ -103,7 +101,6 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class IllegalClippingException extends IOException {
         public static final int REASON_INVALID_PERIOD_COUNT = 0;
         public static final int REASON_NOT_SEEKABLE_TO_START = 1;
@@ -113,7 +110,6 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         @Target({ElementType.TYPE_USE})
         @Documented
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface Reason {
         }
 
@@ -170,12 +166,12 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         this.window = new Timeline.Window();
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return getMediaItem().clippingConfiguration.equals(mediaItem.clippingConfiguration) && this.mediaSource.canUpdateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() throws IOException {
         IllegalClippingException illegalClippingException = this.clippingError;
         if (illegalClippingException != null) {
@@ -184,14 +180,14 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         super.maybeThrowSourceInfoRefreshError();
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         ClippingMediaPeriod clippingMediaPeriod = new ClippingMediaPeriod(this.mediaSource.createPeriod(mediaPeriodId, allocator, j), this.enableInitialDiscontinuity, this.periodStartUs, this.periodEndUs, this.enableClippingInMediaPeriod);
         this.mediaPeriods.add(clippingMediaPeriod);
         return clippingMediaPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         Preconditions.checkState(this.mediaPeriods.remove(mediaPeriod));
         this.mediaSource.releasePeriod(((ClippingMediaPeriod) mediaPeriod).mediaPeriod);
@@ -201,15 +197,14 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         refreshClippedTimeline(((ClippingTimeline) Preconditions.checkNotNull(this.clippingTimeline)).timeline);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void releaseSourceInternal() {
+    @Override
+    protected void releaseSourceInternal() {
         super.releaseSourceInternal();
         this.clippingError = null;
         this.clippingTimeline = null;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected void onChildSourceInfoRefreshed(Timeline timeline) {
         if (this.clippingError != null) {
             return;
@@ -254,9 +249,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ClippingTimeline extends ForwardingTimeline {
+    private static final class ClippingTimeline extends ForwardingTimeline {
         private final long durationUs;
         private final long endUs;
         private final boolean isDynamic;
@@ -294,7 +287,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             this.isDynamic = z2;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
             this.timeline.getWindow(0, window, 0L);
             window.positionInFirstPeriodUs += this.startUs;
@@ -320,7 +313,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             return window;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
             this.timeline.getPeriod(0, period, z);
             long positionInWindowUs = period.getPositionInWindowUs() - this.startUs;

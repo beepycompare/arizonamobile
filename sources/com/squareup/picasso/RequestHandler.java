@@ -6,28 +6,23 @@ import android.net.NetworkInfo;
 import com.squareup.picasso.Picasso;
 import java.io.IOException;
 import okio.Source;
-/* loaded from: classes5.dex */
 public abstract class RequestHandler {
     public abstract boolean canHandleRequest(Request request);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getRetryCount() {
+    int getRetryCount() {
         return 0;
     }
 
     public abstract Result load(Request request, int i) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldRetry(boolean z, NetworkInfo networkInfo) {
+    boolean shouldRetry(boolean z, NetworkInfo networkInfo) {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean supportsReplay() {
+    boolean supportsReplay() {
         return false;
     }
 
-    /* loaded from: classes5.dex */
     public static final class Result {
         private final Bitmap bitmap;
         private final int exifOrientation;
@@ -42,8 +37,7 @@ public abstract class RequestHandler {
             this(null, (Source) Utils.checkNotNull(source, "source == null"), loadedFrom, 0);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Result(Bitmap bitmap, Source source, Picasso.LoadedFrom loadedFrom, int i) {
+        Result(Bitmap bitmap, Source source, Picasso.LoadedFrom loadedFrom, int i) {
             if ((bitmap != null) == (source != null)) {
                 throw new AssertionError();
             }
@@ -65,14 +59,12 @@ public abstract class RequestHandler {
             return this.loadedFrom;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getExifOrientation() {
+        int getExifOrientation() {
             return this.exifOrientation;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static BitmapFactory.Options createBitmapOptions(Request request) {
+    static BitmapFactory.Options createBitmapOptions(Request request) {
         boolean hasSize = request.hasSize();
         boolean z = request.config != null;
         if (hasSize || z || request.purgeable) {
@@ -88,18 +80,15 @@ public abstract class RequestHandler {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean requiresInSampleSize(BitmapFactory.Options options) {
+    static boolean requiresInSampleSize(BitmapFactory.Options options) {
         return options != null && options.inJustDecodeBounds;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void calculateInSampleSize(int i, int i2, BitmapFactory.Options options, Request request) {
+    static void calculateInSampleSize(int i, int i2, BitmapFactory.Options options, Request request) {
         calculateInSampleSize(i, i2, options.outWidth, options.outHeight, options, request);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void calculateInSampleSize(int i, int i2, int i3, int i4, BitmapFactory.Options options, Request request) {
+    static void calculateInSampleSize(int i, int i2, int i3, int i4, BitmapFactory.Options options, Request request) {
         int min;
         double floor;
         if (i4 > i2 || i3 > i) {

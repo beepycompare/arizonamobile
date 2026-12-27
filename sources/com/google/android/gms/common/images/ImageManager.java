@@ -24,8 +24,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class ImageManager {
     private static final Object zaa = new Object();
     private static final HashSet zab = new HashSet();
@@ -38,17 +36,12 @@ public final class ImageManager {
     private final Map zai = new HashMap();
     private final Map zaj = new HashMap();
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
-    public final class ImageReceiver extends ResultReceiver {
-        final /* synthetic */ ImageManager zaa;
+    private final class ImageReceiver extends ResultReceiver {
+        final ImageManager zaa;
         private final Uri zab;
         private final ArrayList zac;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public ImageReceiver(ImageManager imageManager, Uri uri) {
+        ImageReceiver(ImageManager imageManager, Uri uri) {
             super(new zao(Looper.getMainLooper()));
             Objects.requireNonNull(imageManager);
             this.zaa = imageManager;
@@ -56,7 +49,7 @@ public final class ImageManager {
             this.zac = new ArrayList();
         }
 
-        @Override // android.os.ResultReceiver
+        @Override
         public final void onReceiveResult(int i, Bundle bundle) {
             ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) bundle.getParcelable("com.google.android.gms.extra.fileDescriptor");
             AssetFileDescriptor assetFileDescriptor = parcelFileDescriptor != null ? new AssetFileDescriptor(parcelFileDescriptor, bundle.getLong("assetFdStartOffset", 0L), bundle.getLong("assetFdLength", -1L)) : null;
@@ -89,14 +82,11 @@ public final class ImageManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public final /* synthetic */ ArrayList zad() {
+        final ArrayList zad() {
             return this.zac;
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface OnImageLoadedListener {
         void onImageLoaded(Uri uri, Drawable drawable, boolean z);
     }
@@ -121,37 +111,31 @@ public final class ImageManager {
         new zab(this, zagVar).run();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Context zad() {
+    final Context zad() {
         return this.zad;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Handler zae() {
+    final Handler zae() {
         return this.zae;
     }
 
-    final /* synthetic */ ExecutorService zaf() {
+    final ExecutorService zaf() {
         return this.zaf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zaj zag() {
+    final zaj zag() {
         return this.zag;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zah() {
+    final Map zah() {
         return this.zah;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zai() {
+    final Map zai() {
         return this.zai;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zaj() {
+    final Map zaj() {
         return this.zaj;
     }
 

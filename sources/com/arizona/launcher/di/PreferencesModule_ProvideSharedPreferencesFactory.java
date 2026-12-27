@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class PreferencesModule_ProvideSharedPreferencesFactory implements Factory<SharedPreferences> {
     private final Provider<Context> applicationContextProvider;
     private final PreferencesModule module;
@@ -15,7 +14,7 @@ public final class PreferencesModule_ProvideSharedPreferencesFactory implements 
         this.applicationContextProvider = applicationContextProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SharedPreferences get() {
         return provideSharedPreferences(this.module, this.applicationContextProvider.get());
     }

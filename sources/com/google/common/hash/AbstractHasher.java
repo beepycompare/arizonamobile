@@ -4,24 +4,26 @@ import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractHasher implements Hasher {
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    AbstractHasher() {
+    }
+
+    @Override
     public final Hasher putBoolean(boolean b) {
         return putByte(b ? (byte) 1 : (byte) 0);
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putDouble(double d) {
         return putLong(Double.doubleToRawLongBits(d));
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putFloat(float f) {
         return putInt(Float.floatToRawIntBits(f));
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putUnencodedChars(CharSequence charSequence) {
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
@@ -30,17 +32,17 @@ abstract class AbstractHasher implements Hasher {
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putString(CharSequence charSequence, Charset charset) {
         return putBytes(charSequence.toString().getBytes(charset));
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putBytes(byte[] bytes) {
         return putBytes(bytes, 0, bytes.length);
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putBytes(byte[] bytes, int off, int len) {
         Preconditions.checkPositionIndexes(off, off + len, bytes.length);
         for (int i = 0; i < len; i++) {
@@ -49,7 +51,7 @@ abstract class AbstractHasher implements Hasher {
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putBytes(ByteBuffer b) {
         if (b.hasArray()) {
             putBytes(b.array(), b.arrayOffset() + b.position(), b.remaining());
@@ -62,14 +64,14 @@ abstract class AbstractHasher implements Hasher {
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putShort(short s) {
         putByte((byte) s);
         putByte((byte) (s >>> 8));
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putInt(int i) {
         putByte((byte) i);
         putByte((byte) (i >>> 8));
@@ -78,7 +80,7 @@ abstract class AbstractHasher implements Hasher {
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putLong(long l) {
         for (int i = 0; i < 64; i += 8) {
             putByte((byte) (l >>> i));
@@ -86,14 +88,14 @@ abstract class AbstractHasher implements Hasher {
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public Hasher putChar(char c) {
         putByte((byte) c);
         putByte((byte) (c >>> '\b'));
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher
+    @Override
     public <T> Hasher putObject(@ParametricNullness T instance, Funnel<? super T> funnel) {
         funnel.funnel(instance, this);
         return this;

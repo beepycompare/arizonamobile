@@ -25,7 +25,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewPropertyAnimatorCompat;
 import androidx.core.view.ViewPropertyAnimatorListenerAdapter;
 import com.google.android.material.navigation.NavigationBarView;
-/* loaded from: classes.dex */
 public class ToolbarWidgetWrapper implements DecorToolbar {
     private static final int AFFECTS_LOGO_MASK = 3;
     private static final long DEFAULT_FADE_DURATION_MS = 200;
@@ -49,7 +48,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
     Toolbar mToolbar;
     Window.Callback mWindowCallback;
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setHomeButtonEnabled(boolean z) {
     }
 
@@ -125,14 +124,14 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         obtainStyledAttributes.recycle();
         setDefaultNavigationContentDescription(i);
         this.mHomeDescription = this.mToolbar.getNavigationContentDescription();
-        this.mToolbar.setNavigationOnClickListener(new View.OnClickListener() { // from class: androidx.appcompat.widget.ToolbarWidgetWrapper.1
+        this.mToolbar.setNavigationOnClickListener(new View.OnClickListener() {
             final ActionMenuItem mNavItem;
 
             {
                 this.mNavItem = new ActionMenuItem(ToolbarWidgetWrapper.this.mToolbar.getContext(), 0, 16908332, 0, 0, ToolbarWidgetWrapper.this.mTitle);
             }
 
-            @Override // android.view.View.OnClickListener
+            @Override
             public void onClick(View view) {
                 if (ToolbarWidgetWrapper.this.mWindowCallback == null || !ToolbarWidgetWrapper.this.mMenuPrepared) {
                     return;
@@ -142,7 +141,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         });
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setDefaultNavigationContentDescription(int i) {
         if (i == this.mDefaultNavigationContentDescription) {
             return;
@@ -161,32 +160,32 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         return 11;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public ViewGroup getViewGroup() {
         return this.mToolbar;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public Context getContext() {
         return this.mToolbar.getContext();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean hasExpandedActionView() {
         return this.mToolbar.hasExpandedActionView();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void collapseActionView() {
         this.mToolbar.collapseActionView();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setWindowCallback(Window.Callback callback) {
         this.mWindowCallback = callback;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setWindowTitle(CharSequence charSequence) {
         if (this.mTitleSet) {
             return;
@@ -194,12 +193,12 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         setTitleInt(charSequence);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public CharSequence getTitle() {
         return this.mToolbar.getTitle();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.mTitleSet = true;
         setTitleInt(charSequence);
@@ -215,12 +214,12 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public CharSequence getSubtitle() {
         return this.mToolbar.getSubtitle();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setSubtitle(CharSequence charSequence) {
         this.mSubtitle = charSequence;
         if ((this.mDisplayOpts & 8) != 0) {
@@ -228,43 +227,43 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void initProgress() {
         Log.i(TAG, "Progress display unsupported");
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void initIndeterminateProgress() {
         Log.i(TAG, "Progress display unsupported");
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean hasIcon() {
         return this.mIcon != null;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean hasLogo() {
         return this.mLogo != null;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setIcon(int i) {
         setIcon(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setIcon(Drawable drawable) {
         this.mIcon = drawable;
         updateToolbarLogo();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setLogo(int i) {
         setLogo(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setLogo(Drawable drawable) {
         this.mLogo = drawable;
         updateToolbarLogo();
@@ -286,37 +285,37 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         this.mToolbar.setLogo(drawable);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean canShowOverflowMenu() {
         return this.mToolbar.canShowOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean isOverflowMenuShowing() {
         return this.mToolbar.isOverflowMenuShowing();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean isOverflowMenuShowPending() {
         return this.mToolbar.isOverflowMenuShowPending();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean showOverflowMenu() {
         return this.mToolbar.showOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean hideOverflowMenu() {
         return this.mToolbar.hideOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setMenuPrepared() {
         this.mMenuPrepared = true;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setMenu(Menu menu, MenuPresenter.Callback callback) {
         if (this.mActionMenuPresenter == null) {
             ActionMenuPresenter actionMenuPresenter = new ActionMenuPresenter(this.mToolbar.getContext());
@@ -327,17 +326,17 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         this.mToolbar.setMenu((MenuBuilder) menu, this.mActionMenuPresenter);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void dismissPopupMenus() {
         this.mToolbar.dismissPopupMenus();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public int getDisplayOptions() {
         return this.mDisplayOpts;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setDisplayOptions(int i) {
         View view;
         int i2 = this.mDisplayOpts ^ i;
@@ -376,7 +375,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setEmbeddedTabView(ScrollingTabContainerView scrollingTabContainerView) {
         View view = this.mTabView;
         if (view != null) {
@@ -398,27 +397,27 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         scrollingTabContainerView.setAllowCollapse(true);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean hasEmbeddedTabs() {
         return this.mTabView != null;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public boolean isTitleTruncated() {
         return this.mToolbar.isTitleTruncated();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setCollapsible(boolean z) {
         this.mToolbar.setCollapsible(z);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public int getNavigationMode() {
         return this.mNavigationMode;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setNavigationMode(int i) {
         View view;
         int i2 = this.mNavigationMode;
@@ -467,14 +466,14 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setDropdownParams(SpinnerAdapter spinnerAdapter, AdapterView.OnItemSelectedListener onItemSelectedListener) {
         ensureSpinner();
         this.mSpinner.setAdapter(spinnerAdapter);
         this.mSpinner.setOnItemSelectedListener(onItemSelectedListener);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setDropdownSelectedPosition(int i) {
         Spinner spinner = this.mSpinner;
         if (spinner == null) {
@@ -483,7 +482,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         spinner.setSelection(i);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public int getDropdownSelectedPosition() {
         Spinner spinner = this.mSpinner;
         if (spinner != null) {
@@ -492,7 +491,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         return 0;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public int getDropdownItemCount() {
         Spinner spinner = this.mSpinner;
         if (spinner != null) {
@@ -501,7 +500,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         return 0;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setCustomView(View view) {
         View view2 = this.mCustomView;
         if (view2 != null && (this.mDisplayOpts & 16) != 0) {
@@ -514,12 +513,12 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         this.mToolbar.addView(view);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public View getCustomView() {
         return this.mCustomView;
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void animateToVisibility(int i) {
         ViewPropertyAnimatorCompat viewPropertyAnimatorCompat = setupAnimatorToVisibility(i, 200L);
         if (viewPropertyAnimatorCompat != null) {
@@ -527,17 +526,17 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public ViewPropertyAnimatorCompat setupAnimatorToVisibility(final int i, long j) {
-        return ViewCompat.animate(this.mToolbar).alpha(i == 0 ? 1.0f : 0.0f).setDuration(j).setListener(new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.widget.ToolbarWidgetWrapper.2
+        return ViewCompat.animate(this.mToolbar).alpha(i == 0 ? 1.0f : 0.0f).setDuration(j).setListener(new ViewPropertyAnimatorListenerAdapter() {
             private boolean mCanceled = false;
 
-            @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+            @Override
             public void onAnimationStart(View view) {
                 ToolbarWidgetWrapper.this.mToolbar.setVisibility(0);
             }
 
-            @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+            @Override
             public void onAnimationEnd(View view) {
                 if (this.mCanceled) {
                     return;
@@ -545,25 +544,25 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
                 ToolbarWidgetWrapper.this.mToolbar.setVisibility(i);
             }
 
-            @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+            @Override
             public void onAnimationCancel(View view) {
                 this.mCanceled = true;
             }
         });
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setNavigationIcon(Drawable drawable) {
         this.mNavIcon = drawable;
         updateNavigationIcon();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setNavigationIcon(int i) {
         setNavigationIcon(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setDefaultNavigationIcon(Drawable drawable) {
         if (this.mDefaultNavigationIcon != drawable) {
             this.mDefaultNavigationIcon = drawable;
@@ -585,13 +584,13 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         toolbar.setNavigationIcon((Drawable) null);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setNavigationContentDescription(CharSequence charSequence) {
         this.mHomeDescription = charSequence;
         updateHomeAccessibility();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setNavigationContentDescription(int i) {
         setNavigationContentDescription(i == 0 ? null : getContext().getString(i));
     }
@@ -608,42 +607,42 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void saveHierarchyState(SparseArray<Parcelable> sparseArray) {
         this.mToolbar.saveHierarchyState(sparseArray);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void restoreHierarchyState(SparseArray<Parcelable> sparseArray) {
         this.mToolbar.restoreHierarchyState(sparseArray);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         this.mToolbar.setBackground(drawable);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public int getHeight() {
         return this.mToolbar.getHeight();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setVisibility(int i) {
         this.mToolbar.setVisibility(i);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public int getVisibility() {
         return this.mToolbar.getVisibility();
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public void setMenuCallbacks(MenuPresenter.Callback callback, MenuBuilder.Callback callback2) {
         this.mToolbar.setMenuCallbacks(callback, callback2);
     }
 
-    @Override // androidx.appcompat.widget.DecorToolbar
+    @Override
     public Menu getMenu() {
         return this.mToolbar.getMenu();
     }

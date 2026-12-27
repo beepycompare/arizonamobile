@@ -16,7 +16,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.tabs.TabLayout;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class GamePassScreen2022Binding implements ViewBinding {
     public final AppCompatImageView award1Img;
     public final TextView award1Label;
@@ -132,7 +131,7 @@ public final class GamePassScreen2022Binding implements ViewBinding {
         this.textView22 = textView14;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

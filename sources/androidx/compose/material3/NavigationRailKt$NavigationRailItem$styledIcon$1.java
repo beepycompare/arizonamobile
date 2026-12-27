@@ -27,22 +27,17 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NavigationRail.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class NavigationRailKt$NavigationRailItem$styledIcon$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ boolean $alwaysShowLabel;
-    final /* synthetic */ FiniteAnimationSpec<Color> $colorAnimationSpec;
-    final /* synthetic */ NavigationRailItemColors $colors;
-    final /* synthetic */ boolean $enabled;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $icon;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $label;
-    final /* synthetic */ boolean $selected;
+final class NavigationRailKt$NavigationRailItem$styledIcon$1 implements Function2<Composer, Integer, Unit> {
+    final boolean $alwaysShowLabel;
+    final FiniteAnimationSpec<Color> $colorAnimationSpec;
+    final NavigationRailItemColors $colors;
+    final boolean $enabled;
+    final Function2<Composer, Integer, Unit> $icon;
+    final Function2<Composer, Integer, Unit> $label;
+    final boolean $selected;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public NavigationRailKt$NavigationRailItem$styledIcon$1(NavigationRailItemColors navigationRailItemColors, boolean z, boolean z2, FiniteAnimationSpec<Color> finiteAnimationSpec, Function2<? super Composer, ? super Integer, Unit> function2, boolean z3, Function2<? super Composer, ? super Integer, Unit> function22) {
+    NavigationRailKt$NavigationRailItem$styledIcon$1(NavigationRailItemColors navigationRailItemColors, boolean z, boolean z2, FiniteAnimationSpec<Color> finiteAnimationSpec, Function2<? super Composer, ? super Integer, Unit> function2, boolean z3, Function2<? super Composer, ? super Integer, Unit> function22) {
         this.$colors = navigationRailItemColors;
         this.$selected = z;
         this.$enabled = z2;
@@ -52,8 +47,8 @@ public final class NavigationRailKt$NavigationRailItem$styledIcon$1 implements F
         this.$icon = function22;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -80,8 +75,8 @@ public final class NavigationRailKt$NavigationRailItem$styledIcon$1 implements F
             ComposerKt.sourceInformationMarkerStart(composer, 453016535, "CC(remember):NavigationRail.kt#9igjgp");
             Object rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.NavigationRailKt$NavigationRailItem$styledIcon$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit unit;
                         SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj;

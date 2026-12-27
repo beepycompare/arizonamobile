@@ -6,7 +6,6 @@ import androidx.appcompat.app.AlertDialog;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDialogFragmentCompat {
     private static final String SAVE_STATE_CHANGED = "MultiSelectListPreferenceDialogFragmentCompat.changed";
     private static final String SAVE_STATE_ENTRIES = "MultiSelectListPreferenceDialogFragmentCompat.entries";
@@ -25,7 +24,7 @@ public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDia
         return multiSelectListPreferenceDialogFragmentCompat;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -47,7 +46,7 @@ public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDia
         this.mEntryValues = bundle.getCharSequenceArray(SAVE_STATE_ENTRY_VALUES);
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putStringArrayList(SAVE_STATE_VALUES, new ArrayList<>(this.mNewValues));
@@ -60,17 +59,16 @@ public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDia
         return (MultiSelectListPreference) getPreference();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.PreferenceDialogFragmentCompat
-    public void onPrepareDialogBuilder(AlertDialog.Builder builder) {
+    @Override
+    protected void onPrepareDialogBuilder(AlertDialog.Builder builder) {
         super.onPrepareDialogBuilder(builder);
         int length = this.mEntryValues.length;
         boolean[] zArr = new boolean[length];
         for (int i = 0; i < length; i++) {
             zArr[i] = this.mNewValues.contains(this.mEntryValues[i].toString());
         }
-        builder.setMultiChoiceItems(this.mEntries, zArr, new DialogInterface.OnMultiChoiceClickListener() { // from class: androidx.preference.MultiSelectListPreferenceDialogFragmentCompat.1
-            @Override // android.content.DialogInterface.OnMultiChoiceClickListener
+        builder.setMultiChoiceItems(this.mEntries, zArr, new DialogInterface.OnMultiChoiceClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i2, boolean z) {
                 MultiSelectListPreferenceDialogFragmentCompat multiSelectListPreferenceDialogFragmentCompat = MultiSelectListPreferenceDialogFragmentCompat.this;
                 if (z) {
@@ -82,7 +80,7 @@ public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDia
         });
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat
+    @Override
     public void onDialogClosed(boolean z) {
         if (z && this.mPreferenceChanged) {
             MultiSelectListPreference listPreference = getListPreference();

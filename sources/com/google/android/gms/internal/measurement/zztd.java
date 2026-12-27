@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import android.net.Uri;
 import com.google.common.base.Optional;
 import com.google.common.collect.ImmutableList;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zztd extends zztq {
     private Uri zza;
     private zzafc zzb;
@@ -14,7 +12,10 @@ final class zztd extends zztq {
     private boolean zzf;
     private byte zzg;
 
-    @Override // com.google.android.gms.internal.measurement.zztq
+    zztd() {
+    }
+
+    @Override
     public final zztq zza(Uri uri) {
         if (uri != null) {
             this.zza = uri;
@@ -23,7 +24,7 @@ final class zztd extends zztq {
         throw new NullPointerException("Null uri");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztq
+    @Override
     public final zztq zzb(zzafc zzafcVar) {
         if (zzafcVar != null) {
             this.zzb = zzafcVar;
@@ -32,7 +33,7 @@ final class zztd extends zztq {
         throw new NullPointerException("Null schema");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztq
+    @Override
     public final zztq zzc(zztf zztfVar) {
         this.zzc = Optional.of(zztfVar);
         return this;
@@ -43,20 +44,20 @@ final class zztd extends zztq {
         return this;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztq
+    @Override
     public final zztq zze(boolean z) {
         this.zzf = true;
         this.zzg = (byte) (1 | this.zzg);
         return this;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztq
+    @Override
     public final zztq zzf(boolean z) {
         this.zzg = (byte) (this.zzg | 2);
         return this;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztq
+    @Override
     public final zztr zzg() {
         Uri uri;
         zzafc zzafcVar;

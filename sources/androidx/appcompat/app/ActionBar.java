@@ -15,7 +15,6 @@ import androidx.fragment.app.FragmentTransaction;
 import com.google.android.material.navigation.NavigationBarView;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes.dex */
 public abstract class ActionBar {
     public static final int DISPLAY_HOME_AS_UP = 4;
     public static final int DISPLAY_SHOW_CUSTOM = 16;
@@ -30,28 +29,23 @@ public abstract class ActionBar {
     public static final int NAVIGATION_MODE_TABS = 2;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface DisplayOptions {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface NavigationMode {
     }
 
-    /* loaded from: classes.dex */
     public interface OnMenuVisibilityListener {
         void onMenuVisibilityChanged(boolean z);
     }
 
     @Deprecated
-    /* loaded from: classes.dex */
     public interface OnNavigationListener {
         boolean onNavigationItemSelected(int i, long j);
     }
 
     @Deprecated
-    /* loaded from: classes.dex */
     public static abstract class Tab {
         public static final int INVALID_POSITION = -1;
 
@@ -91,7 +85,6 @@ public abstract class ActionBar {
     }
 
     @Deprecated
-    /* loaded from: classes.dex */
     public interface TabListener {
         void onTabReselected(Tab tab, FragmentTransaction fragmentTransaction);
 
@@ -187,8 +180,7 @@ public abstract class ActionBar {
     public void onConfigurationChanged(Configuration configuration) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onDestroy() {
+    void onDestroy() {
     }
 
     public boolean onKeyShortcut(int i, KeyEvent keyEvent) {
@@ -322,7 +314,6 @@ public abstract class ActionBar {
         }
     }
 
-    /* loaded from: classes.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         public int gravity;
 

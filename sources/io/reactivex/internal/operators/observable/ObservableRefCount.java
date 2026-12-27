@@ -13,7 +13,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableRefCount<T> extends Observable<T> {
     RefConnection connection;
     final int n;
@@ -34,7 +33,7 @@ public final class ObservableRefCount<T> extends Observable<T> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         RefConnection refConnection;
         boolean z;
@@ -144,9 +143,7 @@ public final class ObservableRefCount<T> extends Observable<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class RefConnection extends AtomicReference<Disposable> implements Runnable, Consumer<Disposable> {
+    static final class RefConnection extends AtomicReference<Disposable> implements Runnable, Consumer<Disposable> {
         private static final long serialVersionUID = -4552101107598366241L;
         boolean connected;
         boolean disconnectedEarly;
@@ -158,12 +155,12 @@ public final class ObservableRefCount<T> extends Observable<T> {
             this.parent = observableRefCount;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.parent.timeout(this);
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Disposable disposable) throws Exception {
             DisposableHelper.replace(this, disposable);
             synchronized (this.parent) {
@@ -174,7 +171,6 @@ public final class ObservableRefCount<T> extends Observable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class RefCountObserver<T> extends AtomicBoolean implements Observer<T>, Disposable {
         private static final long serialVersionUID = -7419642935409022375L;
         final RefConnection connection;
@@ -188,12 +184,12 @@ public final class ObservableRefCount<T> extends Observable<T> {
             this.connection = refConnection;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (compareAndSet(false, true)) {
                 this.parent.terminated(this.connection);
@@ -203,7 +199,7 @@ public final class ObservableRefCount<T> extends Observable<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (compareAndSet(false, true)) {
                 this.parent.terminated(this.connection);
@@ -211,7 +207,7 @@ public final class ObservableRefCount<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             if (compareAndSet(false, true)) {
@@ -219,12 +215,12 @@ public final class ObservableRefCount<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;

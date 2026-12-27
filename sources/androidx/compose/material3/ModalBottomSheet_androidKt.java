@@ -17,7 +17,6 @@ import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.State;
-import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.runtime.saveable.RememberSaveableKt;
 import androidx.compose.ui.Modifier;
@@ -27,17 +26,11 @@ import androidx.compose.ui.graphics.Shape;
 import androidx.compose.ui.platform.AndroidCompositionLocals_androidKt;
 import androidx.compose.ui.platform.CompositionLocalsKt;
 import androidx.compose.ui.unit.Density;
-import androidx.compose.ui.unit.Dp;
 import androidx.compose.ui.unit.LayoutDirection;
-import androidx.media3.common.C;
 import androidx.media3.exoplayer.RendererCapabilities;
-import androidx.profileinstaller.ProfileVerifier;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.UUID;
-import kotlin.Deprecated;
-import kotlin.DeprecationLevel;
 import kotlin.Metadata;
-import kotlin.ReplaceWith;
 import kotlin.Unit;
 import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function0;
@@ -45,439 +38,31 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: ModalBottomSheet.android.kt */
 @Metadata(d1 = {"\u0000l\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a¶\u0001\u0010\u0000\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\r2\b\b\u0002\u0010\u000f\u001a\u00020\t2\b\b\u0002\u0010\u0010\u001a\u00020\r2\u0015\b\u0002\u0010\u0011\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u0003¢\u0006\u0002\b\u00122\b\b\u0002\u0010\u0013\u001a\u00020\u00142\b\b\u0002\u0010\u0015\u001a\u00020\u00162\u001c\u0010\u0017\u001a\u0018\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\u00010\u0018¢\u0006\u0002\b\u0012¢\u0006\u0002\b\u001aH\u0007¢\u0006\u0004\b\u001b\u0010\u001c\u001aT\u0010\u001d\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\u0006\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00162\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020 \u0012\u0004\u0012\u00020!0\u001f2\u0011\u0010\u0017\u001a\r\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\u0012H\u0001¢\u0006\u0004\b\"\u0010#\u001a\f\u0010$\u001a\u00020%*\u00020&H\u0000\u001a\u0013\u0010'\u001a\u00020%*\u00020\rH\u0000¢\u0006\u0004\b(\u0010)¨\u0006*²\u0006\u0015\u0010+\u001a\r\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\u0012X\u008a\u0084\u0002"}, d2 = {"ModalBottomSheet", "", "onDismissRequest", "Lkotlin/Function0;", "modifier", "Landroidx/compose/ui/Modifier;", "sheetState", "Landroidx/compose/material3/SheetState;", "sheetMaxWidth", "Landroidx/compose/ui/unit/Dp;", "shape", "Landroidx/compose/ui/graphics/Shape;", "containerColor", "Landroidx/compose/ui/graphics/Color;", "contentColor", "tonalElevation", "scrimColor", "dragHandle", "Landroidx/compose/runtime/Composable;", "windowInsets", "Landroidx/compose/foundation/layout/WindowInsets;", "properties", "Landroidx/compose/material3/ModalBottomSheetProperties;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/ColumnScope;", "Lkotlin/ExtensionFunctionType;", "ModalBottomSheet-dYc4hso", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/SheetState;FLandroidx/compose/ui/graphics/Shape;JJFJLkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/WindowInsets;Landroidx/compose/material3/ModalBottomSheetProperties;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;III)V", "ModalBottomSheetDialog", "predictiveBackProgress", "Landroidx/compose/animation/core/Animatable;", "", "Landroidx/compose/animation/core/AnimationVector1D;", "ModalBottomSheetDialog-sW7UJKQ", "(Lkotlin/jvm/functions/Function0;JLandroidx/compose/material3/ModalBottomSheetProperties;Landroidx/compose/animation/core/Animatable;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "isFlagSecureEnabled", "", "Landroid/view/View;", "isDark", "isDark-8_81llA", "(J)Z", "material3", "currentContent"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ModalBottomSheet_androidKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModalBottomSheetDialog_sW7UJKQ$lambda$11(Function0 function0, long j, ModalBottomSheetProperties modalBottomSheetProperties, Animatable animatable, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit ModalBottomSheetDialog_sW7UJKQ$lambda$11(Function0 function0, long j, ModalBottomSheetProperties modalBottomSheetProperties, Animatable animatable, Function2 function2, int i, Composer composer, int i2) {
         m2701ModalBottomSheetDialogsW7UJKQ(function0, j, modalBottomSheetProperties, animatable, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModalBottomSheet_dYc4hso$lambda$0(Function0 function0, Modifier modifier, SheetState sheetState, float f, Shape shape, long j, long j2, float f2, long j3, Function2 function2, WindowInsets windowInsets, ModalBottomSheetProperties modalBottomSheetProperties, Function3 function3, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit ModalBottomSheet_dYc4hso$lambda$0(Function0 function0, Modifier modifier, SheetState sheetState, float f, Shape shape, long j, long j2, float f2, long j3, Function2 function2, WindowInsets windowInsets, ModalBottomSheetProperties modalBottomSheetProperties, Function3 function3, int i, int i2, int i3, Composer composer, int i4) {
         m2700ModalBottomSheetdYc4hso(function0, modifier, sheetState, f, shape, j, j2, f2, j3, function2, windowInsets, modalBottomSheetProperties, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x011d  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x0151  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0159  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x0180  */
-    /* JADX WARN: Removed duplicated region for block: B:133:0x0183  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x01a4  */
-    /* JADX WARN: Removed duplicated region for block: B:150:0x01b6  */
-    /* JADX WARN: Removed duplicated region for block: B:218:0x031a  */
-    /* JADX WARN: Removed duplicated region for block: B:221:0x0336  */
-    /* JADX WARN: Removed duplicated region for block: B:223:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0052  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00bd  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x00c5  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x00d9  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00e6  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x00ff  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x011a  */
-    @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use constructor with contentWindowInsets parameter.", replaceWith = @ReplaceWith(expression = "ModalBottomSheet(onDismissRequest,modifier,sheetState,sheetMaxWidth,shape,containerColor,contentColor,tonalElevation,scrimColor,dragHandle,{ windowInsets },properties,content,)", imports = {}))
-    /* renamed from: ModalBottomSheet-dYc4hso  reason: not valid java name */
+    @kotlin.Deprecated(level = kotlin.DeprecationLevel.HIDDEN, message = "Use constructor with contentWindowInsets parameter.", replaceWith = @kotlin.ReplaceWith(expression = "ModalBottomSheet(onDismissRequest,modifier,sheetState,sheetMaxWidth,shape,containerColor,contentColor,tonalElevation,scrimColor,dragHandle,{ windowInsets },properties,content,)", imports = {}))
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final /* synthetic */ void m2700ModalBottomSheetdYc4hso(final Function0 function0, Modifier modifier, SheetState sheetState, float f, Shape shape, long j, long j2, float f2, long j3, Function2 function2, WindowInsets windowInsets, ModalBottomSheetProperties modalBottomSheetProperties, final Function3 function3, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        Modifier.Companion companion;
-        Object obj;
-        int i5;
-        Object obj2;
-        long j4;
-        long j5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        Composer composer2;
-        final float f3;
-        final Shape shape2;
-        final long j6;
-        final Modifier modifier2;
-        final SheetState sheetState2;
-        final long j7;
-        final float f4;
-        final long j8;
-        final Function2 function22;
-        final WindowInsets windowInsets2;
-        final ModalBottomSheetProperties modalBottomSheetProperties2;
-        ScopeUpdateScope endRestartGroup;
-        Shape shape3;
-        long j9;
-        long j10;
-        final WindowInsets windowInsets3;
-        ModalBottomSheetProperties properties;
-        Shape shape4;
-        Modifier modifier3;
-        float f5;
-        SheetState sheetState3;
-        long j11;
-        long j12;
-        float f6;
-        Function2 function23;
-        int i13;
-        int i14;
-        int i15;
-        Composer startRestartGroup = composer.startRestartGroup(1342054200);
-        ComposerKt.sourceInformation(startRestartGroup, "C(ModalBottomSheet)N(onDismissRequest,modifier,sheetState,sheetMaxWidth:c#ui.unit.Dp,shape,containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,tonalElevation:c#ui.unit.Dp,scrimColor:c#ui.graphics.Color,dragHandle,windowInsets,properties,content)343@15830L485:ModalBottomSheet.android.kt#uh7d8r");
-        if ((i3 & 1) != 0) {
-            i4 = i | 6;
-        } else if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changedInstance(function0) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        int i16 = i3 & 2;
-        if (i16 != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            companion = modifier;
-            i4 |= startRestartGroup.changed(companion) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i3 & 4) == 0) {
-                    obj = sheetState;
-                    if (startRestartGroup.changed(obj)) {
-                        i15 = 256;
-                        i4 |= i15;
-                    }
-                } else {
-                    obj = sheetState;
-                }
-                i15 = 128;
-                i4 |= i15;
-            } else {
-                obj = sheetState;
-            }
-            i5 = i3 & 8;
-            if (i5 == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                i4 |= startRestartGroup.changed(f) ? 2048 : 1024;
-                if ((i & 24576) == 0) {
-                    if ((i3 & 16) == 0) {
-                        obj2 = shape;
-                        if (startRestartGroup.changed(obj2)) {
-                            i14 = 16384;
-                            i4 |= i14;
-                        }
-                    } else {
-                        obj2 = shape;
-                    }
-                    i14 = 8192;
-                    i4 |= i14;
-                } else {
-                    obj2 = shape;
-                }
-                if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-                    j4 = j;
-                    i4 |= ((i3 & 32) == 0 && startRestartGroup.changed(j4)) ? 131072 : 65536;
-                } else {
-                    j4 = j;
-                }
-                if ((i & 1572864) == 0) {
-                    j5 = j2;
-                    i4 |= ((i3 & 64) == 0 && startRestartGroup.changed(j5)) ? 1048576 : 524288;
-                } else {
-                    j5 = j2;
-                }
-                i6 = i3 & 128;
-                if (i6 != 0) {
-                    i4 |= 12582912;
-                } else if ((i & 12582912) == 0) {
-                    i4 |= startRestartGroup.changed(f2) ? 8388608 : 4194304;
-                }
-                if ((i & 100663296) == 0) {
-                    i4 |= ((i3 & 256) == 0 && startRestartGroup.changed(j3)) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                }
-                i7 = i3 & 512;
-                if (i7 != 0) {
-                    i4 |= 805306368;
-                } else if ((i & 805306368) == 0) {
-                    i8 = i7;
-                    i4 |= startRestartGroup.changedInstance(function2) ? 536870912 : 268435456;
-                    if ((i2 & 6) != 0) {
-                        if ((i3 & 1024) == 0 && startRestartGroup.changed(windowInsets)) {
-                            i13 = 4;
-                            i9 = i2 | i13;
-                        }
-                        i13 = 2;
-                        i9 = i2 | i13;
-                    } else {
-                        i9 = i2;
-                    }
-                    i10 = i3 & 2048;
-                    if (i10 == 0) {
-                        i9 |= 48;
-                        i11 = i10;
-                    } else if ((i2 & 48) == 0) {
-                        i11 = i10;
-                        i9 |= startRestartGroup.changed(modalBottomSheetProperties) ? 32 : 16;
-                    } else {
-                        i11 = i10;
-                    }
-                    i12 = i9;
-                    if ((i3 & 4096) == 0) {
-                        i12 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-                    } else if ((i2 & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-                        i12 |= startRestartGroup.changedInstance(function3) ? 256 : 128;
-                        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i12 & 147) != 146, i4 & 1)) {
-                            startRestartGroup.startDefaults();
-                            ComposerKt.sourceInformation(startRestartGroup, "331@15186L31,333@15317L13,334@15380L14,335@15422L31,337@15530L10,339@15677L12");
-                            if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                startRestartGroup.skipToGroupEnd();
-                                if ((i3 & 4) != 0) {
-                                    i4 &= -897;
-                                }
-                                if ((i3 & 16) != 0) {
-                                    i4 &= -57345;
-                                }
-                                if ((i3 & 32) != 0) {
-                                    i4 &= -458753;
-                                }
-                                if ((i3 & 64) != 0) {
-                                    i4 &= -3670017;
-                                }
-                                if ((i3 & 256) != 0) {
-                                    i4 &= -234881025;
-                                }
-                                if ((i3 & 1024) != 0) {
-                                    i12 &= -15;
-                                }
-                                function23 = function2;
-                                properties = modalBottomSheetProperties;
-                                shape4 = obj2;
-                                modifier3 = companion;
-                                sheetState3 = obj;
-                                j11 = j5;
-                                f5 = f;
-                                f6 = f2;
-                                j12 = j3;
-                                windowInsets3 = windowInsets;
-                            } else {
-                                if (i16 != 0) {
-                                    companion = Modifier.Companion;
-                                }
-                                if ((i3 & 4) != 0) {
-                                    i4 &= -897;
-                                    obj = ModalBottomSheetKt.rememberModalBottomSheetState(false, null, startRestartGroup, 0, 3);
-                                }
-                                float m2194getSheetMaxWidthD9Ej5fM = i5 != 0 ? BottomSheetDefaults.INSTANCE.m2194getSheetMaxWidthD9Ej5fM() : f;
-                                if ((i3 & 16) != 0) {
-                                    shape3 = BottomSheetDefaults.INSTANCE.getExpandedShape(startRestartGroup, 6);
-                                    i4 &= -57345;
-                                } else {
-                                    shape3 = obj2;
-                                }
-                                if ((i3 & 32) != 0) {
-                                    j9 = BottomSheetDefaults.INSTANCE.getContainerColor(startRestartGroup, 6);
-                                    i4 &= -458753;
-                                } else {
-                                    j9 = j4;
-                                }
-                                if ((i3 & 64) != 0) {
-                                    i4 &= -3670017;
-                                    j5 = ColorSchemeKt.m2347contentColorForek8zF_U(j9, startRestartGroup, (i4 >> 15) & 14);
-                                }
-                                float m8160constructorimpl = i6 != 0 ? Dp.m8160constructorimpl(0.0f) : f2;
-                                if ((i3 & 256) != 0) {
-                                    j10 = BottomSheetDefaults.INSTANCE.getScrimColor(startRestartGroup, 6);
-                                    i4 &= -234881025;
-                                } else {
-                                    j10 = j3;
-                                }
-                                Function2<Composer, Integer, Unit> m2385getLambda$1294623166$material3 = i8 != 0 ? ComposableSingletons$ModalBottomSheet_androidKt.INSTANCE.m2385getLambda$1294623166$material3() : function2;
-                                if ((i3 & 1024) != 0) {
-                                    windowInsets3 = BottomSheetDefaults.INSTANCE.getWindowInsets(startRestartGroup, 6);
-                                    i12 &= -15;
-                                } else {
-                                    windowInsets3 = windowInsets;
-                                }
-                                properties = i11 != 0 ? ModalBottomSheetDefaults.INSTANCE.getProperties() : modalBottomSheetProperties;
-                                shape4 = shape3;
-                                modifier3 = companion;
-                                long j13 = j9;
-                                f5 = m2194getSheetMaxWidthD9Ej5fM;
-                                sheetState3 = obj;
-                                j11 = j5;
-                                j12 = j10;
-                                f6 = m8160constructorimpl;
-                                function23 = m2385getLambda$1294623166$material3;
-                                j4 = j13;
-                            }
-                            startRestartGroup.endDefaults();
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(1342054200, i4, i12, "androidx.compose.material3.ModalBottomSheet (ModalBottomSheet.android.kt:343)");
-                            }
-                            int i17 = i4 << 3;
-                            int i18 = i12 << 3;
-                            composer2 = startRestartGroup;
-                            ModalBottomSheetKt.m2695ModalBottomSheetYbuCTN8(function0, modifier3, sheetState3, f5, false, shape4, j4, j11, f6, j12, function23, new Function2<Composer, Integer, WindowInsets>() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$ModalBottomSheet$1
-                                @Override // kotlin.jvm.functions.Function2
-                                public /* bridge */ /* synthetic */ WindowInsets invoke(Composer composer3, Integer num) {
-                                    return invoke(composer3, num.intValue());
-                                }
-
-                                public final WindowInsets invoke(Composer composer3, int i19) {
-                                    composer3.startReplaceGroup(-677688734);
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventStart(-677688734, i19, -1, "androidx.compose.material3.ModalBottomSheet.<anonymous> (ModalBottomSheet.android.kt:354)");
-                                    }
-                                    WindowInsets windowInsets4 = WindowInsets.this;
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventEnd();
-                                    }
-                                    composer3.endReplaceGroup();
-                                    return windowInsets4;
-                                }
-                            }, properties, function3, composer2, (i4 & 8190) | (i17 & 458752) | (i17 & 3670016) | (i17 & 29360128) | (i17 & 234881024) | (i17 & C.ENCODING_PCM_DOUBLE), ((i4 >> 27) & 14) | (i18 & 896) | (i18 & 7168), 16);
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                            modifier2 = modifier3;
-                            f3 = f5;
-                            shape2 = shape4;
-                            j7 = j11;
-                            function22 = function23;
-                            float f7 = f6;
-                            windowInsets2 = windowInsets3;
-                            sheetState2 = sheetState3;
-                            j6 = j4;
-                            f4 = f7;
-                            j8 = j12;
-                            modalBottomSheetProperties2 = properties;
-                        } else {
-                            composer2 = startRestartGroup;
-                            composer2.skipToGroupEnd();
-                            f3 = f;
-                            shape2 = obj2;
-                            j6 = j4;
-                            modifier2 = companion;
-                            sheetState2 = obj;
-                            j7 = j5;
-                            f4 = f2;
-                            j8 = j3;
-                            function22 = function2;
-                            windowInsets2 = windowInsets;
-                            modalBottomSheetProperties2 = modalBottomSheetProperties;
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup != null) {
-                            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$$ExternalSyntheticLambda4
-                                @Override // kotlin.jvm.functions.Function2
-                                public final Object invoke(Object obj3, Object obj4) {
-                                    return ModalBottomSheet_androidKt.ModalBottomSheet_dYc4hso$lambda$0(Function0.this, modifier2, sheetState2, f3, shape2, j6, j7, f4, j8, function22, windowInsets2, modalBottomSheetProperties2, function3, i, i2, i3, (Composer) obj3, ((Integer) obj4).intValue());
-                                }
-                            });
-                            return;
-                        }
-                        return;
-                    }
-                    if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i12 & 147) != 146, i4 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup != null) {
-                    }
-                }
-                i8 = i7;
-                if ((i2 & 6) != 0) {
-                }
-                i10 = i3 & 2048;
-                if (i10 == 0) {
-                }
-                i12 = i9;
-                if ((i3 & 4096) == 0) {
-                }
-                if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i12 & 147) != 146, i4 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                }
-            }
-            if ((i & 24576) == 0) {
-            }
-            if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-            }
-            if ((i & 1572864) == 0) {
-            }
-            i6 = i3 & 128;
-            if (i6 != 0) {
-            }
-            if ((i & 100663296) == 0) {
-            }
-            i7 = i3 & 512;
-            if (i7 != 0) {
-            }
-            i8 = i7;
-            if ((i2 & 6) != 0) {
-            }
-            i10 = i3 & 2048;
-            if (i10 == 0) {
-            }
-            i12 = i9;
-            if ((i3 & 4096) == 0) {
-            }
-            if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i12 & 147) != 146, i4 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        companion = modifier;
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 == 0) {
-        }
-        if ((i & 24576) == 0) {
-        }
-        if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-        }
-        if ((i & 1572864) == 0) {
-        }
-        i6 = i3 & 128;
-        if (i6 != 0) {
-        }
-        if ((i & 100663296) == 0) {
-        }
-        i7 = i3 & 512;
-        if (i7 != 0) {
-        }
-        i8 = i7;
-        if ((i2 & 6) != 0) {
-        }
-        i10 = i3 & 2048;
-        if (i10 == 0) {
-        }
-        i12 = i9;
-        if ((i3 & 4096) == 0) {
-        }
-        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i12 & 147) != 146, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void m2700ModalBottomSheetdYc4hso(final kotlin.jvm.functions.Function0 r29, androidx.compose.ui.Modifier r30, androidx.compose.material3.SheetState r31, float r32, androidx.compose.ui.graphics.Shape r33, long r34, long r36, float r38, long r39, kotlin.jvm.functions.Function2 r41, androidx.compose.foundation.layout.WindowInsets r42, androidx.compose.material3.ModalBottomSheetProperties r43, final kotlin.jvm.functions.Function3 r44, androidx.compose.runtime.Composer r45, final int r46, final int r47, final int r48) {
+        /*
+            Method dump skipped, instructions count: 846
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.ModalBottomSheet_androidKt.m2700ModalBottomSheetdYc4hso(kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.material3.SheetState, float, androidx.compose.ui.graphics.Shape, long, long, float, long, kotlin.jvm.functions.Function2, androidx.compose.foundation.layout.WindowInsets, androidx.compose.material3.ModalBottomSheetProperties, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* renamed from: ModalBottomSheetDialog-sW7UJKQ  reason: not valid java name */
     public static final void m2701ModalBottomSheetDialogsW7UJKQ(final Function0<Unit> function0, final long j, final ModalBottomSheetProperties modalBottomSheetProperties, final Animatable<Float, AnimationVector1D> animatable, final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i) {
         int i2;
         ModalBottomSheetProperties modalBottomSheetProperties2;
@@ -531,8 +116,8 @@ public final class ModalBottomSheet_androidKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1854325107, "CC(remember):ModalBottomSheet.android.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         UUID randomUUID;
                         randomUUID = UUID.randomUUID();
@@ -577,8 +162,8 @@ public final class ModalBottomSheet_androidKt {
             boolean changedInstance = startRestartGroup.changedInstance(modalBottomSheetDialogWrapper3);
             Object rememberedValue4 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function1() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue4 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return ModalBottomSheet_androidKt.ModalBottomSheetDialog_sW7UJKQ$lambda$8$lambda$7(ModalBottomSheetDialogWrapper.this, (DisposableEffectScope) obj);
                     }
@@ -592,8 +177,8 @@ public final class ModalBottomSheet_androidKt {
             boolean changedInstance2 = startRestartGroup.changedInstance(modalBottomSheetDialogWrapper3) | ((i5 & 14) == 4 ? z : false) | ((i5 & 896) == i4 ? z : false) | ((i5 & 112) == 32 ? z : false) | startRestartGroup.changed(layoutDirection.ordinal());
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (changedInstance2 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = new Function0() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue5 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return ModalBottomSheet_androidKt.ModalBottomSheetDialog_sW7UJKQ$lambda$10$lambda$9(ModalBottomSheetDialogWrapper.this, function0, modalBottomSheetProperties, j, layoutDirection);
                     }
@@ -608,8 +193,8 @@ public final class ModalBottomSheet_androidKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ModalBottomSheet_androidKt.ModalBottomSheetDialog_sW7UJKQ$lambda$11(Function0.this, j, modalBottomSheetProperties, animatable, function2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -617,11 +202,10 @@ public final class ModalBottomSheet_androidKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult ModalBottomSheetDialog_sW7UJKQ$lambda$8$lambda$7(final ModalBottomSheetDialogWrapper modalBottomSheetDialogWrapper, DisposableEffectScope disposableEffectScope) {
+    static final DisposableEffectResult ModalBottomSheetDialog_sW7UJKQ$lambda$8$lambda$7(final ModalBottomSheetDialogWrapper modalBottomSheetDialogWrapper, DisposableEffectScope disposableEffectScope) {
         modalBottomSheetDialogWrapper.show();
-        return new DisposableEffectResult() { // from class: androidx.compose.material3.ModalBottomSheet_androidKt$ModalBottomSheetDialog_sW7UJKQ$lambda$8$lambda$7$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 ModalBottomSheetDialogWrapper.this.dismiss();
                 ModalBottomSheetDialogWrapper.this.disposeComposition();
@@ -629,8 +213,7 @@ public final class ModalBottomSheet_androidKt {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModalBottomSheetDialog_sW7UJKQ$lambda$10$lambda$9(ModalBottomSheetDialogWrapper modalBottomSheetDialogWrapper, Function0 function0, ModalBottomSheetProperties modalBottomSheetProperties, long j, LayoutDirection layoutDirection) {
+    static final Unit ModalBottomSheetDialog_sW7UJKQ$lambda$10$lambda$9(ModalBottomSheetDialogWrapper modalBottomSheetDialogWrapper, Function0 function0, ModalBottomSheetProperties modalBottomSheetProperties, long j, LayoutDirection layoutDirection) {
         modalBottomSheetDialogWrapper.m2694updateParameters9LQNqLg(function0, modalBottomSheetProperties, j, layoutDirection);
         return Unit.INSTANCE;
     }
@@ -641,12 +224,10 @@ public final class ModalBottomSheet_androidKt {
         return (layoutParams2 == null || (layoutParams2.flags & 8192) == 0) ? false : true;
     }
 
-    /* renamed from: isDark-8_81llA  reason: not valid java name */
     public static final boolean m2702isDark8_81llA(long j) {
         return !Color.m5349equalsimpl0(j, Color.Companion.m5383getTransparent0d7_KjU()) && ((double) ColorKt.m5400luminance8_81llA(j)) <= 0.5d;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Function2<Composer, Integer, Unit> ModalBottomSheetDialog_sW7UJKQ$lambda$1(State<? extends Function2<? super Composer, ? super Integer, Unit>> state) {
         return (Function2) state.getValue();
     }

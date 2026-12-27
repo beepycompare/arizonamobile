@@ -1,12 +1,11 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Vg extends AbstractC0389l5 {
-    public Vg(C0175cn c0175cn) {
-        super(c0175cn);
+public final class Vg extends AbstractC0390l5 {
+    public Vg(C0176cn c0176cn) {
+        super(c0176cn);
     }
 
-    @Override // io.appmetrica.analytics.impl.AbstractC0389l5
-    public final <C extends InterfaceC0266gb> InterfaceC0432mm a() {
-        return new Yg(this.f1079a);
+    @Override
+    public final <C extends InterfaceC0267gb> InterfaceC0433mm a() {
+        return new Yg(this.f1078a);
     }
 }

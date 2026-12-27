@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzbk {
     ADD(0),
     AND(1),
@@ -71,7 +69,7 @@ public enum zzbk {
     UNDEFINED(44),
     VAR(41),
     WHILE(42);
-    
+
     private static final Map zzap = new HashMap();
     private final int zzao;
 
@@ -90,7 +88,7 @@ public enum zzbk {
         return (zzbk) zzap.get(Integer.valueOf(i));
     }
 
-    @Override // java.lang.Enum
+    @Override
     public final String toString() {
         return Integer.valueOf(this.zzao).toString();
     }

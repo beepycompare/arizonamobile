@@ -3,9 +3,7 @@ package androidx.compose.material3;
 import androidx.compose.ui.graphics.Color;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: Card.kt */
 @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ5\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0010\u0010\u0011J\u0017\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\u0013H\u0001¢\u0006\u0004\b\u0014\u0010\u0015J\u0017\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\u0013H\u0001¢\u0006\u0004\b\u0016\u0010\u0015J\u0013\u0010\u0017\u001a\u00020\u00132\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010\u0019\u001a\u00020\u001aH\u0016R\u0013\u0010\u0002\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0004\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\f\u0010\nR\u0013\u0010\u0005\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\r\u0010\nR\u0013\u0010\u0006\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\u000e\u0010\n¨\u0006\u001b"}, d2 = {"Landroidx/compose/material3/CardColors;", "", "containerColor", "Landroidx/compose/ui/graphics/Color;", "contentColor", "disabledContainerColor", "disabledContentColor", "<init>", "(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getContainerColor-0d7_KjU", "()J", "J", "getContentColor-0d7_KjU", "getDisabledContainerColor-0d7_KjU", "getDisabledContentColor-0d7_KjU", "copy", "copy-jRlVdoo", "(JJJJ)Landroidx/compose/material3/CardColors;", "enabled", "", "containerColor-vNxB06k$material3", "(Z)J", "contentColor-vNxB06k$material3", "equals", "other", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CardColors {
     public static final int $stable = 0;
     private final long containerColor;
@@ -13,7 +11,7 @@ public final class CardColors {
     private final long disabledContainerColor;
     private final long disabledContentColor;
 
-    public /* synthetic */ CardColors(long j, long j2, long j3, long j4, DefaultConstructorMarker defaultConstructorMarker) {
+    public CardColors(long j, long j2, long j3, long j4, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, j4);
     }
 
@@ -24,28 +22,23 @@ public final class CardColors {
         this.disabledContentColor = j4;
     }
 
-    /* renamed from: getContainerColor-0d7_KjU  reason: not valid java name */
     public final long m2224getContainerColor0d7_KjU() {
         return this.containerColor;
     }
 
-    /* renamed from: getContentColor-0d7_KjU  reason: not valid java name */
     public final long m2225getContentColor0d7_KjU() {
         return this.contentColor;
     }
 
-    /* renamed from: getDisabledContainerColor-0d7_KjU  reason: not valid java name */
     public final long m2226getDisabledContainerColor0d7_KjU() {
         return this.disabledContainerColor;
     }
 
-    /* renamed from: getDisabledContentColor-0d7_KjU  reason: not valid java name */
     public final long m2227getDisabledContentColor0d7_KjU() {
         return this.disabledContentColor;
     }
 
-    /* renamed from: copy-jRlVdoo$default  reason: not valid java name */
-    public static /* synthetic */ CardColors m2220copyjRlVdoo$default(CardColors cardColors, long j, long j2, long j3, long j4, int i, Object obj) {
+    public static CardColors m2220copyjRlVdoo$default(CardColors cardColors, long j, long j2, long j3, long j4, int i, Object obj) {
         if ((i & 1) != 0) {
             j = cardColors.containerColor;
         }
@@ -60,17 +53,14 @@ public final class CardColors {
         return cardColors.m2223copyjRlVdoo(j5, j6, j3, (i & 8) != 0 ? cardColors.disabledContentColor : j4);
     }
 
-    /* renamed from: copy-jRlVdoo  reason: not valid java name */
     public final CardColors m2223copyjRlVdoo(long j, long j2, long j3, long j4) {
         return new CardColors(j != 16 ? j : this.containerColor, j2 != 16 ? j2 : this.contentColor, j3 != 16 ? j3 : this.disabledContainerColor, j4 != 16 ? j4 : this.disabledContentColor, null);
     }
 
-    /* renamed from: containerColor-vNxB06k$material3  reason: not valid java name */
     public final long m2221containerColorvNxB06k$material3(boolean z) {
         return z ? this.containerColor : this.disabledContainerColor;
     }
 
-    /* renamed from: contentColor-vNxB06k$material3  reason: not valid java name */
     public final long m2222contentColorvNxB06k$material3(boolean z) {
         return z ? this.contentColor : this.disabledContentColor;
     }

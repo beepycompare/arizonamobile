@@ -7,7 +7,6 @@ import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.ReplaceWith;
 @Deprecated(level = DeprecationLevel.ERROR, message = "Kotlin clients should instantiate Metadata annotation directly", replaceWith = @ReplaceWith(expression = "Metadata", imports = {}))
-/* loaded from: classes5.dex */
 public final class KotlinClassHeader implements Metadata {
     @Deprecated
     public static final int CLASS_KIND = 1;
@@ -64,48 +63,48 @@ public final class KotlinClassHeader implements Metadata {
         }
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public int k() {
         return this.k;
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public int[] mv() {
         return this.mv;
     }
 
-    @Override // kotlin.Metadata
+    @Override
     @Deprecated
     public int[] bv() {
         return new int[]{1, 0, 3};
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public String[] d1() {
         return this.d1;
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public String[] d2() {
         return this.d2;
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public String xs() {
         return this.xs;
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public String pn() {
         return this.pn;
     }
 
-    @Override // kotlin.Metadata
+    @Override
     public int xi() {
         return this.xi;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public Class<? extends Annotation> annotationType() {
         return Metadata.class;
     }

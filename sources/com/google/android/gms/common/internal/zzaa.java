@@ -3,22 +3,19 @@ package com.google.android.gms.common.internal;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zzaa implements IGmsServiceBroker {
     private final IBinder zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaa(IBinder iBinder) {
+    zzaa(IBinder iBinder) {
         this.zza = iBinder;
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.common.internal.IGmsServiceBroker
+    @Override
     public final void getService(IGmsCallbacks iGmsCallbacks, GetServiceRequest getServiceRequest) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         Parcel obtain2 = Parcel.obtain();

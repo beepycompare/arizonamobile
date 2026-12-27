@@ -3,40 +3,39 @@ package com.bumptech.glide.request.target;
 import android.graphics.drawable.Drawable;
 import com.bumptech.glide.request.Request;
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class BaseTarget<Z> implements Target<Z> {
     private Request request;
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadCleared(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadFailed(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadStarted(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void setRequest(Request request) {
         this.request = request;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public Request getRequest() {
         return this.request;
     }

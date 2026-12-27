@@ -14,12 +14,11 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Ordering<T> implements Comparator<T> {
     static final int LEFT_IS_GREATER = 1;
     static final int RIGHT_IS_GREATER = -1;
 
-    @Override // java.util.Comparator
+    @Override
     public abstract int compare(@ParametricNullness T left, @ParametricNullness T right);
 
     public static <C extends Comparable> Ordering<C> natural() {
@@ -58,7 +57,6 @@ public abstract class Ordering<T> implements Comparator<T> {
         return ArbitraryOrderingHolder.ARBITRARY_ORDERING;
     }
 
-    /* loaded from: classes4.dex */
     private static class ArbitraryOrderingHolder {
         static final Ordering<Object> ARBITRARY_ORDERING = new ArbitraryOrdering();
 
@@ -66,7 +64,6 @@ public abstract class Ordering<T> implements Comparator<T> {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class ArbitraryOrdering extends Ordering<Object> {
         private final AtomicInteger counter = new AtomicInteger(0);
         private final ConcurrentMap<Object, Integer> uids = Platform.tryWeakKeys(new MapMaker()).makeMap();
@@ -80,7 +77,7 @@ public abstract class Ordering<T> implements Comparator<T> {
             return (num != null || (putIfAbsent = this.uids.putIfAbsent(obj, (num = Integer.valueOf(this.counter.getAndIncrement())))) == null) ? num : putIfAbsent;
         }
 
-        @Override // com.google.common.collect.Ordering, java.util.Comparator
+        @Override
         public int compare(@CheckForNull Object left, @CheckForNull Object right) {
             if (left == right) {
                 return 0;
@@ -112,6 +109,9 @@ public abstract class Ordering<T> implements Comparator<T> {
         }
     }
 
+    protected Ordering() {
+    }
+
     public <S extends T> Ordering<S> reverse() {
         return new ReverseOrdering(this);
     }
@@ -128,8 +128,7 @@ public abstract class Ordering<T> implements Comparator<T> {
         return new ByFunctionOrdering(function, this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <T2 extends T> Ordering<Map.Entry<T2, ?>> onKeys() {
+    <T2 extends T> Ordering<Map.Entry<T2, ?>> onKeys() {
         return (Ordering<Map.Entry<T2, ?>>) onResultOf(Maps.keyFunction());
     }
 
@@ -159,7 +158,6 @@ public abstract class Ordering<T> implements Comparator<T> {
         return (E) min(iterable.iterator());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @ParametricNullness
     public <E extends T> E min(@ParametricNullness E a2, @ParametricNullness E b) {
         return compare(a2, b) <= 0 ? a2 : b;
@@ -188,7 +186,6 @@ public abstract class Ordering<T> implements Comparator<T> {
         return (E) max(iterable.iterator());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @ParametricNullness
     public <E extends T> E max(@ParametricNullness E a2, @ParametricNullness E b) {
         return compare(a2, b) >= 0 ? a2 : b;
@@ -293,13 +290,11 @@ public abstract class Ordering<T> implements Comparator<T> {
         return Collections.binarySearch(sortedList, key, this);
     }
 
-    /* loaded from: classes4.dex */
     static class IncomparableValueException extends ClassCastException {
         private static final long serialVersionUID = 0;
         final Object value;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public IncomparableValueException(Object value) {
+        IncomparableValueException(Object value) {
             super("Cannot compare value: " + value);
             this.value = value;
         }

@@ -30,7 +30,6 @@ import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView {
     private static final int MAX_ITEMS_MEASURED = 15;
     private static final String SWITCH_ACCESS_ACTIVITY_NAME = "SwitchAccess";
@@ -75,8 +74,8 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         listPopupWindow.setAnchorView(this);
         listPopupWindow.setInputMethodMode(2);
         listPopupWindow.setAdapter(getAdapter());
-        listPopupWindow.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.google.android.material.textfield.MaterialAutoCompleteTextView.1
-            @Override // android.widget.AdapterView.OnItemClickListener
+        listPopupWindow.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i2, long j) {
                 MaterialAutoCompleteTextView materialAutoCompleteTextView = MaterialAutoCompleteTextView.this;
                 Object selectedItem = i2 < 0 ? materialAutoCompleteTextView.modalListPopup.getSelectedItem() : materialAutoCompleteTextView.getAdapter().getItem(i2);
@@ -100,7 +99,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         obtainStyledAttributes.recycle();
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public void showDropDown() {
         if (isPopupRequired()) {
             this.modalListPopup.show();
@@ -109,7 +108,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         }
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public void dismissDropDown() {
         if (isPopupRequired()) {
             this.modalListPopup.dismiss();
@@ -118,7 +117,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         }
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public boolean isPopupShowing() {
         ListPopupWindow listPopupWindow = this.modalListPopup;
         if (listPopupWindow == null || !listPopupWindow.isShowing()) {
@@ -127,7 +126,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return true;
     }
 
-    @Override // android.widget.AutoCompleteTextView, android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (isPopupShowing()) {
             return super.onKeyDown(i, keyEvent);
@@ -148,7 +147,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return getKeyListener() != null ? z && getMaxLines() == 1 : z || (i == 62);
     }
 
-    @Override // android.widget.AutoCompleteTextView, android.widget.TextView, android.view.View
+    @Override
     public void onWindowFocusChanged(boolean z) {
         if (isPopupRequired()) {
             return;
@@ -178,19 +177,19 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return false;
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public <T extends ListAdapter & Filterable> void setAdapter(T t) {
         super.setAdapter(t);
         this.modalListPopup.setAdapter(getAdapter());
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setRawInputType(int i) {
         super.setRawInputType(i);
         onInputTypeChanged();
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public void setOnItemSelectedListener(AdapterView.OnItemSelectedListener onItemSelectedListener) {
         super.setOnItemSelectedListener(onItemSelectedListener);
         this.modalListPopup.setOnItemSelectedListener(getOnItemSelectedListener());
@@ -242,7 +241,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return this.simpleItemSelectedRippleColor;
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public void setDropDownBackgroundDrawable(Drawable drawable) {
         super.setDropDownBackgroundDrawable(drawable);
         ListPopupWindow listPopupWindow = this.modalListPopup;
@@ -255,7 +254,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return this.popupElevation;
     }
 
-    @Override // android.widget.AutoCompleteTextView, android.widget.TextView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         TextInputLayout findTextInputLayoutAncestor = findTextInputLayoutAncestor();
@@ -264,13 +263,13 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         }
     }
 
-    @Override // android.widget.AutoCompleteTextView, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.modalListPopup.dismiss();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public CharSequence getHint() {
         TextInputLayout findTextInputLayoutAncestor = findTextInputLayoutAncestor();
         if (findTextInputLayoutAncestor != null && findTextInputLayoutAncestor.isProvidingHint()) {
@@ -279,7 +278,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return super.getHint();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
@@ -336,9 +335,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class MaterialArrayAdapter<T> extends ArrayAdapter<String> {
+    private class MaterialArrayAdapter<T> extends ArrayAdapter<String> {
         private ColorStateList pressedRippleColor;
         private ColorStateList selectedItemRippleOverlaidColor;
 
@@ -352,7 +349,7 @@ public class MaterialAutoCompleteTextView extends AppCompatAutoCompleteTextView 
             this.selectedItemRippleOverlaidColor = createItemSelectedColorStateList();
         }
 
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             View view2 = super.getView(i, view, viewGroup);
             if (view2 instanceof TextView) {

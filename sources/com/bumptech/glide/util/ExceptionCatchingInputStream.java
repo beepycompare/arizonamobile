@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Queue;
 @Deprecated
-/* loaded from: classes4.dex */
 public class ExceptionCatchingInputStream extends InputStream {
     private static final Queue<ExceptionCatchingInputStream> QUEUE = Util.createQueue(0);
     private IOException exception;
@@ -40,27 +39,27 @@ public class ExceptionCatchingInputStream extends InputStream {
         this.wrapped = inputStream;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int available() throws IOException {
         return this.wrapped.available();
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.wrapped.close();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public void mark(int i) {
         this.wrapped.mark(i);
     }
 
-    @Override // java.io.InputStream
+    @Override
     public boolean markSupported() {
         return this.wrapped.markSupported();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr) {
         try {
             return this.wrapped.read(bArr);
@@ -70,7 +69,7 @@ public class ExceptionCatchingInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr, int i, int i2) {
         try {
             return this.wrapped.read(bArr, i, i2);
@@ -80,12 +79,12 @@ public class ExceptionCatchingInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public synchronized void reset() throws IOException {
         this.wrapped.reset();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public long skip(long j) {
         try {
             return this.wrapped.skip(j);
@@ -95,7 +94,7 @@ public class ExceptionCatchingInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read() {
         try {
             return this.wrapped.read();

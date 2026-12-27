@@ -1,5 +1,4 @@
 package com.bumptech.glide.gifdecoder;
-/* loaded from: classes4.dex */
 class GifFrame {
     static final int DISPOSAL_BACKGROUND = 2;
     static final int DISPOSAL_NONE = 1;
@@ -16,4 +15,7 @@ class GifFrame {
     int[] lct;
     int transIndex;
     boolean transparency;
+
+    GifFrame() {
+    }
 }

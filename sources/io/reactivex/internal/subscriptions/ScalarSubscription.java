@@ -3,7 +3,6 @@ package io.reactivex.internal.subscriptions;
 import io.reactivex.internal.fuseable.QueueSubscription;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class ScalarSubscription<T> extends AtomicInteger implements QueueSubscription<T> {
     static final int CANCELLED = 2;
     static final int NO_REQUEST = 0;
@@ -12,7 +11,7 @@ public final class ScalarSubscription<T> extends AtomicInteger implements QueueS
     final Subscriber<? super T> subscriber;
     final T value;
 
-    @Override // io.reactivex.internal.fuseable.QueueFuseable
+    @Override
     public int requestFusion(int i) {
         return i & 1;
     }
@@ -22,7 +21,7 @@ public final class ScalarSubscription<T> extends AtomicInteger implements QueueS
         this.value = t;
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         if (SubscriptionHelper.validate(j) && compareAndSet(0, 1)) {
             Subscriber<? super T> subscriber = this.subscriber;
@@ -33,7 +32,7 @@ public final class ScalarSubscription<T> extends AtomicInteger implements QueueS
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         lazySet(2);
     }
@@ -42,17 +41,17 @@ public final class ScalarSubscription<T> extends AtomicInteger implements QueueS
         return get() == 2;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(T t) {
         throw new UnsupportedOperationException("Should not be called!");
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(T t, T t2) {
         throw new UnsupportedOperationException("Should not be called!");
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public T poll() {
         if (get() == 0) {
             lazySet(1);
@@ -61,12 +60,12 @@ public final class ScalarSubscription<T> extends AtomicInteger implements QueueS
         return null;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return get() != 0;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public void clear() {
         lazySet(1);
     }

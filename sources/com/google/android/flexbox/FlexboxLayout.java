@@ -16,7 +16,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class FlexboxLayout extends ViewGroup implements FlexContainer {
     public static final int SHOW_DIVIDER_BEGINNING = 1;
     public static final int SHOW_DIVIDER_END = 4;
@@ -41,16 +40,15 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
     private int mShowDividerVertical;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface DividerMode {
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getDecorationLengthCrossAxis(View view) {
         return 0;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void updateViewCache(int position, View view) {
     }
 
@@ -104,7 +102,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         if (this.mOrderCache == null) {
             this.mOrderCache = new SparseIntArray(getChildCount());
@@ -122,12 +120,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getFlexItemCount() {
         return getChildCount();
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public View getFlexItemAt(int index) {
         return getChildAt(index);
     }
@@ -143,12 +141,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return null;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public View getReorderedFlexItemAt(int index) {
         return getReorderedChildAt(index);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View child, int index, ViewGroup.LayoutParams params) {
         if (this.mOrderCache == null) {
             this.mOrderCache = new SparseIntArray(getChildCount());
@@ -251,7 +249,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         setMeasuredDimension(resolveSizeAndState, resolveSizeAndState2);
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getLargestMainSize() {
         int i = Integer.MIN_VALUE;
         for (FlexLine flexLine : this.mFlexLines) {
@@ -260,7 +258,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return i;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getSumOfCrossSize() {
         int i;
         int i2;
@@ -289,13 +287,13 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return i3;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public boolean isMainAxisDirectionHorizontal() {
         int i = this.mFlexDirection;
         return i == 0 || i == 1;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         boolean z;
         FlexboxLayout flexboxLayout;
@@ -365,339 +363,31 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00d8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void layoutHorizontal(boolean isRtl, int left, int top, int right, int bottom) {
-        float f;
-        int i;
-        float f2;
-        float f3;
-        int i2;
-        boolean z;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        View view;
-        FlexLine flexLine;
-        int itemCountNotGone;
-        int itemCountNotGone2;
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int i7 = right - left;
-        int paddingBottom = (bottom - top) - getPaddingBottom();
-        int paddingTop = getPaddingTop();
-        int size = this.mFlexLines.size();
-        for (int i8 = 0; i8 < size; i8++) {
-            FlexLine flexLine2 = this.mFlexLines.get(i8);
-            if (hasDividerBeforeFlexLine(i8)) {
-                int i9 = this.mDividerHorizontalHeight;
-                paddingBottom -= i9;
-                paddingTop += i9;
-            }
-            int i10 = paddingBottom;
-            int i11 = this.mJustifyContent;
-            char c = 4;
-            int i12 = 2;
-            boolean z2 = true;
-            if (i11 == 0) {
-                f = paddingLeft;
-                i = i7 - paddingRight;
-            } else if (i11 == 1) {
-                f = (i7 - flexLine2.mMainSize) + paddingRight;
-                i = flexLine2.mMainSize - paddingLeft;
-            } else if (i11 == 2) {
-                f = paddingLeft + ((i7 - flexLine2.mMainSize) / 2.0f);
-                f2 = (i7 - paddingRight) - ((i7 - flexLine2.mMainSize) / 2.0f);
-                f3 = 0.0f;
-                float max = Math.max(f3, 0.0f);
-                i2 = 0;
-                while (i2 < flexLine2.mItemCount) {
-                }
-                paddingTop += flexLine2.mCrossSize;
-                paddingBottom = i10 - flexLine2.mCrossSize;
-            } else {
-                if (i11 == 3) {
-                    f = paddingLeft;
-                    f3 = (i7 - flexLine2.mMainSize) / (flexLine2.getItemCountNotGone() != 1 ? itemCountNotGone - 1 : 1.0f);
-                    f2 = i7 - paddingRight;
-                } else if (i11 == 4) {
-                    int itemCountNotGone3 = flexLine2.getItemCountNotGone();
-                    float f4 = itemCountNotGone3 != 0 ? (i7 - flexLine2.mMainSize) / itemCountNotGone3 : 0.0f;
-                    float f5 = f4 / 2.0f;
-                    f = paddingLeft + f5;
-                    float f6 = (i7 - paddingRight) - f5;
-                    f3 = f4;
-                    f2 = f6;
-                } else if (i11 == 5) {
-                    f3 = flexLine2.getItemCountNotGone() != 0 ? (i7 - flexLine2.mMainSize) / (itemCountNotGone2 + 1) : 0.0f;
-                    f = paddingLeft + f3;
-                    f2 = (i7 - paddingRight) - f3;
-                } else {
-                    throw new IllegalStateException("Invalid justifyContent is set: " + this.mJustifyContent);
-                }
-                float max2 = Math.max(f3, 0.0f);
-                i2 = 0;
-                while (i2 < flexLine2.mItemCount) {
-                    int i13 = flexLine2.mFirstIndex + i2;
-                    View reorderedChildAt = getReorderedChildAt(i13);
-                    char c2 = c;
-                    if (reorderedChildAt != null) {
-                        boolean z3 = z2;
-                        if (reorderedChildAt.getVisibility() == 8) {
-                            z = z3;
-                        } else {
-                            LayoutParams layoutParams = (LayoutParams) reorderedChildAt.getLayoutParams();
-                            float f7 = f + layoutParams.leftMargin;
-                            float f8 = f2 - layoutParams.rightMargin;
-                            if (hasDividerBeforeChildAtAlongMainAxis(i13, i2)) {
-                                int i14 = this.mDividerVerticalWidth;
-                                float f9 = i14;
-                                f7 += f9;
-                                f8 -= f9;
-                                i6 = i14;
-                            } else {
-                                i6 = 0;
-                            }
-                            float f10 = f8;
-                            int i15 = (i2 != flexLine2.mItemCount + (-1) || (this.mShowDividerVertical & 4) <= 0) ? 0 : this.mDividerVerticalWidth;
-                            if (this.mFlexWrap == i12) {
-                                int i16 = i12;
-                                FlexboxHelper flexboxHelper = this.mFlexboxHelper;
-                                if (isRtl) {
-                                    i4 = i16;
-                                    i5 = i2;
-                                    view = reorderedChildAt;
-                                    z = z3;
-                                    flexboxHelper.layoutSingleChildHorizontal(view, flexLine2, Math.round(f10) - reorderedChildAt.getMeasuredWidth(), i10 - reorderedChildAt.getMeasuredHeight(), Math.round(f10), i10);
-                                } else {
-                                    i5 = i2;
-                                    view = reorderedChildAt;
-                                    z = z3;
-                                    i4 = i16;
-                                    flexboxHelper.layoutSingleChildHorizontal(view, flexLine2, Math.round(f7), i10 - view.getMeasuredHeight(), Math.round(f7) + view.getMeasuredWidth(), i10);
-                                }
-                                i3 = i10;
-                            } else {
-                                i5 = i2;
-                                view = reorderedChildAt;
-                                z = z3;
-                                i4 = i12;
-                                i3 = i10;
-                                FlexboxHelper flexboxHelper2 = this.mFlexboxHelper;
-                                if (isRtl) {
-                                    flexboxHelper2.layoutSingleChildHorizontal(view, flexLine2, Math.round(f10) - view.getMeasuredWidth(), paddingTop, Math.round(f10), paddingTop + view.getMeasuredHeight());
-                                } else {
-                                    int i17 = paddingTop;
-                                    flexboxHelper2.layoutSingleChildHorizontal(view, flexLine2, Math.round(f7), i17, view.getMeasuredWidth() + Math.round(f7), i17 + view.getMeasuredHeight());
-                                    paddingTop = i17;
-                                }
-                            }
-                            f = f7 + view.getMeasuredWidth() + max2 + layoutParams.rightMargin;
-                            float measuredWidth = f10 - ((view.getMeasuredWidth() + max2) + layoutParams.leftMargin);
-                            if (isRtl) {
-                                flexLine = flexLine2;
-                                flexLine.updatePositionFromView(view, i15, 0, i6, 0);
-                            } else {
-                                flexLine = flexLine2;
-                                flexLine.updatePositionFromView(view, i6, 0, i15, 0);
-                            }
-                            flexLine2 = flexLine;
-                            f2 = measuredWidth;
-                            i2 = i5 + 1;
-                            c = c2;
-                            i12 = i4;
-                            z2 = z;
-                            i10 = i3;
-                        }
-                    } else {
-                        z = z2;
-                    }
-                    i4 = i12;
-                    i5 = i2;
-                    i3 = i10;
-                    i2 = i5 + 1;
-                    c = c2;
-                    i12 = i4;
-                    z2 = z;
-                    i10 = i3;
-                }
-                paddingTop += flexLine2.mCrossSize;
-                paddingBottom = i10 - flexLine2.mCrossSize;
-            }
-            f2 = i;
-            f3 = 0.0f;
-            float max22 = Math.max(f3, 0.0f);
-            i2 = 0;
-            while (i2 < flexLine2.mItemCount) {
-            }
-            paddingTop += flexLine2.mCrossSize;
-            paddingBottom = i10 - flexLine2.mCrossSize;
-        }
+    private void layoutHorizontal(boolean r25, int r26, int r27, int r28, int r29) {
+        /*
+            Method dump skipped, instructions count: 523
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.flexbox.FlexboxLayout.layoutHorizontal(boolean, int, int, int, int):void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00d8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void layoutVertical(boolean isRtl, boolean fromBottomToTop, int left, int top, int right, int bottom) {
-        float f;
-        int i;
-        float f2;
-        float f3;
-        int i2;
-        char c;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        FlexLine flexLine;
-        int itemCountNotGone;
-        int itemCountNotGone2;
-        int paddingTop = getPaddingTop();
-        int paddingBottom = getPaddingBottom();
-        int paddingRight = getPaddingRight();
-        int paddingLeft = getPaddingLeft();
-        int i7 = bottom - top;
-        int i8 = (right - left) - paddingRight;
-        int size = this.mFlexLines.size();
-        for (int i9 = 0; i9 < size; i9++) {
-            FlexLine flexLine2 = this.mFlexLines.get(i9);
-            if (hasDividerBeforeFlexLine(i9)) {
-                int i10 = this.mDividerVerticalWidth;
-                paddingLeft += i10;
-                i8 -= i10;
-            }
-            int i11 = i8;
-            int i12 = this.mJustifyContent;
-            char c2 = 4;
-            int i13 = 1;
-            if (i12 == 0) {
-                f = paddingTop;
-                i = i7 - paddingBottom;
-            } else if (i12 == 1) {
-                f = (i7 - flexLine2.mMainSize) + paddingBottom;
-                i = flexLine2.mMainSize - paddingTop;
-            } else if (i12 == 2) {
-                f = paddingTop + ((i7 - flexLine2.mMainSize) / 2.0f);
-                f2 = (i7 - paddingBottom) - ((i7 - flexLine2.mMainSize) / 2.0f);
-                f3 = 0.0f;
-                float max = Math.max(f3, 0.0f);
-                i2 = 0;
-                while (i2 < flexLine2.mItemCount) {
-                }
-                paddingLeft += flexLine2.mCrossSize;
-                i8 = i11 - flexLine2.mCrossSize;
-            } else {
-                if (i12 == 3) {
-                    f = paddingTop;
-                    f3 = (i7 - flexLine2.mMainSize) / (flexLine2.getItemCountNotGone() != 1 ? itemCountNotGone - 1 : 1.0f);
-                    f2 = i7 - paddingBottom;
-                } else if (i12 == 4) {
-                    int itemCountNotGone3 = flexLine2.getItemCountNotGone();
-                    f3 = itemCountNotGone3 != 0 ? (i7 - flexLine2.mMainSize) / itemCountNotGone3 : 0.0f;
-                    float f4 = f3 / 2.0f;
-                    f = paddingTop + f4;
-                    f2 = (i7 - paddingBottom) - f4;
-                } else if (i12 == 5) {
-                    f3 = flexLine2.getItemCountNotGone() != 0 ? (i7 - flexLine2.mMainSize) / (itemCountNotGone2 + 1) : 0.0f;
-                    f = paddingTop + f3;
-                    f2 = (i7 - paddingBottom) - f3;
-                } else {
-                    throw new IllegalStateException("Invalid justifyContent is set: " + this.mJustifyContent);
-                }
-                float max2 = Math.max(f3, 0.0f);
-                i2 = 0;
-                while (i2 < flexLine2.mItemCount) {
-                    int i14 = flexLine2.mFirstIndex + i2;
-                    int i15 = i13;
-                    View reorderedChildAt = getReorderedChildAt(i14);
-                    if (reorderedChildAt != null) {
-                        c = c2;
-                        if (reorderedChildAt.getVisibility() != 8) {
-                            LayoutParams layoutParams = (LayoutParams) reorderedChildAt.getLayoutParams();
-                            float f5 = f + layoutParams.topMargin;
-                            float f6 = f2 - layoutParams.bottomMargin;
-                            if (hasDividerBeforeChildAtAlongMainAxis(i14, i2)) {
-                                i6 = this.mDividerHorizontalHeight;
-                                float f7 = i6;
-                                f5 += f7;
-                                f6 -= f7;
-                            } else {
-                                i6 = 0;
-                            }
-                            float f8 = f6;
-                            int i16 = (i2 != flexLine2.mItemCount - i15 || (this.mShowDividerHorizontal & 4) <= 0) ? 0 : this.mDividerHorizontalHeight;
-                            if (isRtl) {
-                                int i17 = i2;
-                                FlexboxHelper flexboxHelper = this.mFlexboxHelper;
-                                if (fromBottomToTop) {
-                                    i4 = i15;
-                                    i3 = i17;
-                                    flexboxHelper.layoutSingleChildVertical(reorderedChildAt, flexLine2, true, i11 - reorderedChildAt.getMeasuredWidth(), Math.round(f8) - reorderedChildAt.getMeasuredHeight(), i11, Math.round(f8));
-                                } else {
-                                    i3 = i17;
-                                    i4 = i15;
-                                    flexboxHelper.layoutSingleChildVertical(reorderedChildAt, flexLine2, true, i11 - reorderedChildAt.getMeasuredWidth(), Math.round(f5), i11, Math.round(f5) + reorderedChildAt.getMeasuredHeight());
-                                }
-                                i5 = i11;
-                            } else {
-                                i3 = i2;
-                                i4 = i15;
-                                i5 = i11;
-                                FlexboxHelper flexboxHelper2 = this.mFlexboxHelper;
-                                if (fromBottomToTop) {
-                                    flexboxHelper2.layoutSingleChildVertical(reorderedChildAt, flexLine2, false, paddingLeft, Math.round(f8) - reorderedChildAt.getMeasuredHeight(), paddingLeft + reorderedChildAt.getMeasuredWidth(), Math.round(f8));
-                                } else {
-                                    int i18 = paddingLeft;
-                                    flexboxHelper2.layoutSingleChildVertical(reorderedChildAt, flexLine2, false, i18, Math.round(f5), i18 + reorderedChildAt.getMeasuredWidth(), Math.round(f5) + reorderedChildAt.getMeasuredHeight());
-                                    paddingLeft = i18;
-                                }
-                            }
-                            f = f5 + reorderedChildAt.getMeasuredHeight() + max2 + layoutParams.bottomMargin;
-                            float measuredHeight = f8 - ((reorderedChildAt.getMeasuredHeight() + max2) + layoutParams.topMargin);
-                            if (fromBottomToTop) {
-                                flexLine = flexLine2;
-                                flexLine.updatePositionFromView(reorderedChildAt, 0, i16, 0, i6);
-                            } else {
-                                flexLine = flexLine2;
-                                flexLine.updatePositionFromView(reorderedChildAt, 0, i6, 0, i16);
-                            }
-                            flexLine2 = flexLine;
-                            f2 = measuredHeight;
-                            i2 = i3 + 1;
-                            c2 = c;
-                            i13 = i4;
-                            i11 = i5;
-                        }
-                    } else {
-                        c = c2;
-                    }
-                    i3 = i2;
-                    i4 = i15;
-                    i5 = i11;
-                    i2 = i3 + 1;
-                    c2 = c;
-                    i13 = i4;
-                    i11 = i5;
-                }
-                paddingLeft += flexLine2.mCrossSize;
-                i8 = i11 - flexLine2.mCrossSize;
-            }
-            f2 = i;
-            f3 = 0.0f;
-            float max22 = Math.max(f3, 0.0f);
-            i2 = 0;
-            while (i2 < flexLine2.mItemCount) {
-            }
-            paddingLeft += flexLine2.mCrossSize;
-            i8 = i11 - flexLine2.mCrossSize;
-        }
+    private void layoutVertical(boolean r25, boolean r26, int r27, int r28, int r29, int r30) {
+        /*
+            Method dump skipped, instructions count: 498
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.flexbox.FlexboxLayout.layoutVertical(boolean, boolean, int, int, int, int):void");
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         if (this.mDividerDrawableVertical == null && this.mDividerDrawableHorizontal == null) {
             return;
@@ -849,17 +539,17 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         this.mDividerDrawableHorizontal.draw(canvas);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams p) {
         return p instanceof LayoutParams;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attrs) {
         return new LayoutParams(getContext(), attrs);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams lp) {
         if (lp instanceof LayoutParams) {
             return new LayoutParams((LayoutParams) lp);
@@ -870,12 +560,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return new LayoutParams(lp);
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getFlexDirection() {
         return this.mFlexDirection;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setFlexDirection(int flexDirection) {
         if (this.mFlexDirection != flexDirection) {
             this.mFlexDirection = flexDirection;
@@ -883,12 +573,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getFlexWrap() {
         return this.mFlexWrap;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setFlexWrap(int flexWrap) {
         if (this.mFlexWrap != flexWrap) {
             this.mFlexWrap = flexWrap;
@@ -896,12 +586,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getJustifyContent() {
         return this.mJustifyContent;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setJustifyContent(int justifyContent) {
         if (this.mJustifyContent != justifyContent) {
             this.mJustifyContent = justifyContent;
@@ -909,12 +599,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getAlignItems() {
         return this.mAlignItems;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setAlignItems(int alignItems) {
         if (this.mAlignItems != alignItems) {
             this.mAlignItems = alignItems;
@@ -922,12 +612,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getAlignContent() {
         return this.mAlignContent;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setAlignContent(int alignContent) {
         if (this.mAlignContent != alignContent) {
             this.mAlignContent = alignContent;
@@ -935,12 +625,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getMaxLine() {
         return this.mMaxLine;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setMaxLine(int maxLine) {
         if (this.mMaxLine != maxLine) {
             this.mMaxLine = maxLine;
@@ -948,7 +638,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public List<FlexLine> getFlexLines() {
         ArrayList arrayList = new ArrayList(this.mFlexLines.size());
         for (FlexLine flexLine : this.mFlexLines) {
@@ -959,7 +649,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return arrayList;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getDecorationLengthMainAxis(View view, int index, int indexInFlexLine) {
         int i;
         int i2;
@@ -979,7 +669,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return i + i2;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void onNewFlexLineAdded(FlexLine flexLine) {
         if (isMainAxisDirectionHorizontal()) {
             if ((this.mShowDividerVertical & 4) > 0) {
@@ -992,17 +682,17 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getChildWidthMeasureSpec(int widthSpec, int padding, int childDimension) {
         return getChildMeasureSpec(widthSpec, padding, childDimension);
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getChildHeightMeasureSpec(int heightSpec, int padding, int childDimension) {
         return getChildMeasureSpec(heightSpec, padding, childDimension);
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void onNewFlexItemAdded(View view, int index, int indexInFlexLine, FlexLine flexLine) {
         if (hasDividerBeforeChildAtAlongMainAxis(index, indexInFlexLine)) {
             if (isMainAxisDirectionHorizontal()) {
@@ -1015,12 +705,12 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setFlexLines(List<FlexLine> flexLines) {
         this.mFlexLines = flexLines;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public List<FlexLine> getFlexLinesInternal() {
         return this.mFlexLines;
     }
@@ -1153,17 +843,14 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         return false;
     }
 
-    /* loaded from: classes4.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams implements FlexItem {
-        public static final Parcelable.Creator<LayoutParams> CREATOR = new Parcelable.Creator<LayoutParams>() { // from class: com.google.android.flexbox.FlexboxLayout.LayoutParams.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<LayoutParams> CREATOR = new Parcelable.Creator<LayoutParams>() {
+            @Override
             public LayoutParams createFromParcel(Parcel source) {
                 return new LayoutParams(source);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public LayoutParams[] newArray(int size) {
                 return new LayoutParams[size];
             }
@@ -1179,7 +866,7 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
         private int mOrder;
         private boolean mWrapBefore;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -1271,147 +958,147 @@ public class FlexboxLayout extends ViewGroup implements FlexContainer {
             this.mMaxHeight = 16777215;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getWidth() {
             return this.width;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setWidth(int width) {
             this.width = width;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getHeight() {
             return this.height;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setHeight(int height) {
             this.height = height;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getOrder() {
             return this.mOrder;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setOrder(int order) {
             this.mOrder = order;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public float getFlexGrow() {
             return this.mFlexGrow;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setFlexGrow(float flexGrow) {
             this.mFlexGrow = flexGrow;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public float getFlexShrink() {
             return this.mFlexShrink;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setFlexShrink(float flexShrink) {
             this.mFlexShrink = flexShrink;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getAlignSelf() {
             return this.mAlignSelf;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setAlignSelf(int alignSelf) {
             this.mAlignSelf = alignSelf;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMinWidth() {
             return this.mMinWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMinWidth(int minWidth) {
             this.mMinWidth = minWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMinHeight() {
             return this.mMinHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMinHeight(int minHeight) {
             this.mMinHeight = minHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMaxWidth() {
             return this.mMaxWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMaxWidth(int maxWidth) {
             this.mMaxWidth = maxWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMaxHeight() {
             return this.mMaxHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMaxHeight(int maxHeight) {
             this.mMaxHeight = maxHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public boolean isWrapBefore() {
             return this.mWrapBefore;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setWrapBefore(boolean wrapBefore) {
             this.mWrapBefore = wrapBefore;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public float getFlexBasisPercent() {
             return this.mFlexBasisPercent;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setFlexBasisPercent(float flexBasisPercent) {
             this.mFlexBasisPercent = flexBasisPercent;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginLeft() {
             return this.leftMargin;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginTop() {
             return this.topMargin;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginRight() {
             return this.rightMargin;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginBottom() {
             return this.bottomMargin;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel dest, int flags) {
             dest.writeInt(this.mOrder);
             dest.writeFloat(this.mFlexGrow);

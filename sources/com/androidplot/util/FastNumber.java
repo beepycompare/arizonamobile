@@ -1,5 +1,4 @@
 package com.androidplot.util;
-/* loaded from: classes3.dex */
 public class FastNumber extends Number {
     private double doublePrimitive;
     private float floatPrimitive;
@@ -34,7 +33,7 @@ public class FastNumber extends Number {
         this.number = number;
     }
 
-    @Override // java.lang.Number
+    @Override
     public int intValue() {
         if (!this.hasIntPrimitive) {
             this.intPrimitive = this.number.intValue();
@@ -43,12 +42,12 @@ public class FastNumber extends Number {
         return this.intPrimitive;
     }
 
-    @Override // java.lang.Number
+    @Override
     public long longValue() {
         return this.number.longValue();
     }
 
-    @Override // java.lang.Number
+    @Override
     public float floatValue() {
         if (!this.hasFloatPrimitive) {
             this.floatPrimitive = this.number.floatValue();
@@ -57,7 +56,7 @@ public class FastNumber extends Number {
         return this.floatPrimitive;
     }
 
-    @Override // java.lang.Number
+    @Override
     public double doubleValue() {
         if (!this.hasDoublePrimitive) {
             this.doublePrimitive = this.number.doubleValue();

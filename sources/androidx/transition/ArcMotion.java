@@ -6,7 +6,6 @@ import android.graphics.Path;
 import android.util.AttributeSet;
 import androidx.core.content.res.TypedArrayUtils;
 import org.xmlpull.v1.XmlPullParser;
-/* loaded from: classes3.dex */
 public class ArcMotion extends PathMotion {
     private static final float DEFAULT_MAX_ANGLE_DEGREES = 70.0f;
     private static final float DEFAULT_MAX_TANGENT = (float) Math.tan(Math.toRadians(35.0d));
@@ -77,7 +76,7 @@ public class ArcMotion extends PathMotion {
         return (float) Math.tan(Math.toRadians(f / 2.0f));
     }
 
-    @Override // androidx.transition.PathMotion
+    @Override
     public Path getPath(float f, float f2, float f3, float f4) {
         float f5;
         float f6;

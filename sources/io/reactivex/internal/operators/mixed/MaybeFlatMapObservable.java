@@ -11,7 +11,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeFlatMapObservable<T, R> extends Observable<R> {
     final Function<? super T, ? extends ObservableSource<? extends R>> mapper;
     final MaybeSource<T> source;
@@ -21,14 +20,13 @@ public final class MaybeFlatMapObservable<T, R> extends Observable<R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         FlatMapObserver flatMapObserver = new FlatMapObserver(observer, this.mapper);
         observer.onSubscribe(flatMapObserver);
         this.source.subscribe(flatMapObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapObserver<T, R> extends AtomicReference<Disposable> implements Observer<R>, MaybeObserver<T>, Disposable {
         private static final long serialVersionUID = -8948264376121066672L;
         final Observer<? super R> downstream;
@@ -39,37 +37,37 @@ public final class MaybeFlatMapObservable<T, R> extends Observable<R> {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(R r) {
             this.downstream.onNext(r);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.replace(this, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 ((ObservableSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null Publisher")).subscribe(this);

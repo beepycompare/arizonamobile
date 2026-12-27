@@ -15,9 +15,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class TopicsSubscriber {
+class TopicsSubscriber {
     static final String ERROR_INTERNAL_SERVER_ERROR = "INTERNAL_SERVER_ERROR";
     static final String ERROR_SERVICE_NOT_AVAILABLE = "SERVICE_NOT_AVAILABLE";
     private static final long MAX_DELAY_SEC = TimeUnit.HOURS.toSeconds(8);
@@ -32,18 +30,16 @@ public class TopicsSubscriber {
     private final Map<String, ArrayDeque<TaskCompletionSource<Void>>> pendingOperations = new ArrayMap();
     private boolean syncScheduledOrRunning = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Task<TopicsSubscriber> createInstance(final FirebaseMessaging firebaseMessaging, final Metadata metadata, final GmsRpc gmsRpc, final Context context, final ScheduledExecutorService scheduledExecutorService) {
-        return Tasks.call(scheduledExecutorService, new Callable() { // from class: com.google.firebase.messaging.TopicsSubscriber$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Callable
+    static Task<TopicsSubscriber> createInstance(final FirebaseMessaging firebaseMessaging, final Metadata metadata, final GmsRpc gmsRpc, final Context context, final ScheduledExecutorService scheduledExecutorService) {
+        return Tasks.call(scheduledExecutorService, new Callable() {
+            @Override
             public final Object call() {
                 return TopicsSubscriber.lambda$createInstance$0(context, scheduledExecutorService, firebaseMessaging, metadata, gmsRpc);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TopicsSubscriber lambda$createInstance$0(Context context, ScheduledExecutorService scheduledExecutorService, FirebaseMessaging firebaseMessaging, Metadata metadata, GmsRpc gmsRpc) throws Exception {
+    static TopicsSubscriber lambda$createInstance$0(Context context, ScheduledExecutorService scheduledExecutorService, FirebaseMessaging firebaseMessaging, Metadata metadata, GmsRpc gmsRpc) throws Exception {
         return new TopicsSubscriber(firebaseMessaging, metadata, TopicsStore.getInstance(context, scheduledExecutorService), gmsRpc, context, scheduledExecutorService);
     }
 
@@ -56,14 +52,12 @@ public class TopicsSubscriber {
         this.syncExecutor = scheduledExecutorService;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     public Task<Void> subscribeToTopic(String str) {
         Task<Void> scheduleTopicOperation = scheduleTopicOperation(TopicOperation.subscribe(str));
         startTopicsSyncIfNecessary();
         return scheduleTopicOperation;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     public Task<Void> unsubscribeFromTopic(String str) {
         Task<Void> scheduleTopicOperation = scheduleTopicOperation(TopicOperation.unsubscribe(str));
         startTopicsSyncIfNecessary();
@@ -96,8 +90,7 @@ public class TopicsSubscriber {
         return this.store.getNextTopicOperation() != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startTopicsSyncIfNecessary() {
+    void startTopicsSyncIfNecessary() {
         if (hasPendingOperation()) {
             startSync();
         }
@@ -110,44 +103,53 @@ public class TopicsSubscriber {
         syncWithDelaySecondsInternal(0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void syncWithDelaySecondsInternal(long j) {
+    void syncWithDelaySecondsInternal(long j) {
         scheduleSyncTaskWithDelaySeconds(new TopicsSyncTask(this, this.context, this.metadata, Math.min(Math.max(30L, 2 * j), MAX_DELAY_SEC)), j);
         setSyncScheduledOrRunning(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void scheduleSyncTaskWithDelaySeconds(Runnable runnable, long j) {
+    void scheduleSyncTaskWithDelaySeconds(Runnable runnable, long j) {
         this.syncExecutor.schedule(runnable, j, TimeUnit.SECONDS);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0018, code lost:
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x000d, code lost:
-        if (isDebugLogEnabled() == false) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x000f, code lost:
-        android.util.Log.d(com.google.firebase.messaging.Constants.TAG, "topic sync succeeded");
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean syncTopics() throws IOException {
-        while (true) {
-            synchronized (this) {
-                TopicOperation nextTopicOperation = this.store.getNextTopicOperation();
-                if (nextTopicOperation == null) {
-                    break;
-                } else if (!performTopicOperation(nextTopicOperation)) {
-                    return false;
-                } else {
-                    this.store.removeTopicOperation(nextTopicOperation);
-                    markCompletePendingOperation(nextTopicOperation);
-                }
-            }
-        }
+    boolean syncTopics() throws java.io.IOException {
+        /*
+            r2 = this;
+        L0:
+            monitor-enter(r2)
+            com.google.firebase.messaging.TopicsStore r0 = r2.store     // Catch: java.lang.Throwable -> L2b
+            com.google.firebase.messaging.TopicOperation r0 = r0.getNextTopicOperation()     // Catch: java.lang.Throwable -> L2b
+            if (r0 != 0) goto L19
+            boolean r0 = isDebugLogEnabled()     // Catch: java.lang.Throwable -> L2b
+            if (r0 == 0) goto L16
+            java.lang.String r0 = "FirebaseMessaging"
+            java.lang.String r1 = "topic sync succeeded"
+            android.util.Log.d(r0, r1)     // Catch: java.lang.Throwable -> L2b
+        L16:
+            r0 = 1
+            monitor-exit(r2)     // Catch: java.lang.Throwable -> L2b
+            return r0
+        L19:
+            monitor-exit(r2)     // Catch: java.lang.Throwable -> L2b
+            boolean r1 = r2.performTopicOperation(r0)
+            if (r1 != 0) goto L22
+            r2 = 0
+            return r2
+        L22:
+            com.google.firebase.messaging.TopicsStore r1 = r2.store
+            r1.removeTopicOperation(r0)
+            r2.markCompletePendingOperation(r0)
+            goto L0
+        L2b:
+            r0 = move-exception
+            monitor-exit(r2)     // Catch: java.lang.Throwable -> L2b
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.messaging.TopicsSubscriber.syncTopics():boolean");
     }
 
     private void markCompletePendingOperation(TopicOperation topicOperation) {
@@ -234,8 +236,7 @@ public class TopicsSubscriber {
         return this.syncScheduledOrRunning;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void setSyncScheduledOrRunning(boolean z) {
+    synchronized void setSyncScheduledOrRunning(boolean z) {
         this.syncScheduledOrRunning = z;
     }
 

@@ -61,9 +61,7 @@ import ru.mrlargha.feature.arizona.cases.databinding.ArizonaCasesScreenBinding;
 import ru.mrlargha.feature.arizona.cases.pages.CasesBasePage;
 import ru.mrlargha.feature.arizona.cases.pages.CasesMainPage;
 import ru.mrlargha.feature.arizona.cases.pages.CasesOpenPage;
-/* compiled from: CasesScreen.kt */
 @Metadata(d1 = {"\u0000ª\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u00002\u00020\u0001:\u0001MB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020+H\u0016J\u0018\u0010,\u001a\u00020)2\u0006\u0010-\u001a\u00020.2\u0006\u0010/\u001a\u00020\u0005H\u0016J\u0010\u00100\u001a\u00020)2\u0006\u00101\u001a\u00020+H\u0002J\b\u00102\u001a\u00020)H\u0002J\b\u00103\u001a\u00020)H\u0002J\b\u00104\u001a\u00020+H\u0002J\u0010\u00105\u001a\u00020)2\u0006\u00106\u001a\u00020\u0012H\u0002J\u0016\u00107\u001a\u00020)2\f\u00108\u001a\b\u0012\u0004\u0012\u0002090\u0014H\u0002J\u0010\u0010:\u001a\u00020)2\u0006\u0010;\u001a\u00020\u000bH\u0002J\"\u0010<\u001a\u00020)2\u0006\u0010-\u001a\u00020.2\u0006\u0010/\u001a\u00020\u00052\b\b\u0002\u0010;\u001a\u00020\u000bH\u0002J\"\u0010=\u001a\u00020)2\b\u0010>\u001a\u0004\u0018\u00010?2\u000e\b\u0002\u0010@\u001a\b\u0012\u0004\u0012\u00020)0AH\u0002J\b\u0010B\u001a\u00020)H\u0002J\b\u0010C\u001a\u00020)H\u0016J\u0010\u0010D\u001a\u00020)2\u0006\u0010E\u001a\u00020FH\u0016J\n\u0010G\u001a\u0004\u0018\u00010.H\u0002J\u0012\u0010H\u001a\u0004\u0018\u00010?2\u0006\u0010I\u001a\u00020.H\u0002J\u0010\u0010J\u001a\u00020)2\u0006\u0010K\u001a\u00020.H\u0002J\b\u0010L\u001a\u00020)H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0010\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00120\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0013\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u001d\u001a\u00020\u001e¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010%\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020'0&X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006N"}, d2 = {"Lru/mrlargha/feature/arizona/cases/CasesScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "currentPage", "Lru/mrlargha/feature/arizona/cases/CasesPages;", "casesBinding", "Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesScreenBinding;", "initMainPageJob", "Lkotlinx/coroutines/Job;", "infoState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/feature/arizona/cases/CasesInfoModel;", "casesState", "", "Lru/mrlargha/feature/arizona/cases/data/remote/models/CasesModel;", "prizesList", "Lru/mrlargha/feature/arizona/cases/CasesGuaranteedPrizeModel;", "casesSharedPreference", "Lru/mrlargha/feature/arizona/cases/data/local/CasesSharedPreference;", "exoPlayer", "Landroidx/media3/exoplayer/ExoPlayer;", "videoPlayingType", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/feature/arizona/cases/data/remote/apiservices/CasesApiService;", "casesOpenPage", "Lru/mrlargha/feature/arizona/cases/pages/CasesOpenPage;", "pagesMap", "", "Lru/mrlargha/feature/arizona/cases/pages/CasesBasePage;", "setVisibility", "", "visible", "", "onBackendMessageHandled", "data", "", "subId", "setLoadingScreen", "isLoadingScreen", "setupListeners", "setCollectors", "startGoldBoxAnimation", "initInfo", CommonUrlParts.MODEL, "setWinnerPrize", "prizeIds", "Lru/mrlargha/feature/arizona/cases/CasesWinItemModel;", "changePage", "page", "sendEventToPage", "playVideo", "videoFile", "Ljava/io/File;", "onEnded", "Lkotlin/Function0;", "releasePlayer", "onEnterHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "getSAMPPath", "getVideoFile", "videoName", "showToast", "message", "onQuality", "Spawner", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CasesScreen extends SAMPUIElement {
     private final CasesApiService api;
     private final ArizonaCasesScreenBinding casesBinding;
@@ -80,15 +78,12 @@ public final class CasesScreen extends SAMPUIElement {
     private final ConstraintLayout screen;
     private CasesPages videoPlayingType;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public CasesScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -115,8 +110,8 @@ public final class CasesScreen extends SAMPUIElement {
         CasesPages casesPages = CasesPages.MAIN;
         ArizonaCasesMainPageBinding mainPage = bind.mainPage;
         Intrinsics.checkNotNullExpressionValue(mainPage, "mainPage");
-        this.pagesMap = MapsKt.mapOf(TuplesKt.to(casesPages, new CasesMainPage(targetActivity, mainPage, getNotifier(), new Function0() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.pagesMap = MapsKt.mapOf(TuplesKt.to(casesPages, new CasesMainPage(targetActivity, mainPage, getNotifier(), new Function0() {
+            @Override
             public final Object invoke() {
                 return CasesScreen.pagesMap$lambda$0(CasesScreen.this);
             }
@@ -132,13 +127,12 @@ public final class CasesScreen extends SAMPUIElement {
         return this.client;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit pagesMap$lambda$0(CasesScreen casesScreen) {
+    static final Unit pagesMap$lambda$0(CasesScreen casesScreen) {
         casesScreen.onQuality();
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         if (z) {
@@ -148,7 +142,7 @@ public final class CasesScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == CasesId.MAIN_PAGE_INIT.getSubId()) {
@@ -177,16 +171,16 @@ public final class CasesScreen extends SAMPUIElement {
         } else if (i == CasesId.SHOW_SPECIAL_VIDEO.getSubId()) {
             this.videoPlayingType = CasesPages.MAIN;
             this.casesSharedPreference.setHaveSpecialCase(true);
-            playVideo(getVideoFile(StringsKt.replace$default(data, "\"", "", false, 4, (Object) null)), new Function0() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            playVideo(getVideoFile(StringsKt.replace$default(data, "\"", "", false, 4, (Object) null)), new Function0() {
+                @Override
                 public final Object invoke() {
                     return CasesScreen.onBackendMessageHandled$lambda$0(CasesScreen.this);
                 }
             });
         } else if (i == CasesId.SHOW_OPEN_CASE_VIDEO.getSubId()) {
             this.videoPlayingType = CasesPages.OPEN;
-            playVideo(getVideoFile(StringsKt.replace$default(data, "\"", "", false, 4, (Object) null)), new Function0() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function0
+            playVideo(getVideoFile(StringsKt.replace$default(data, "\"", "", false, 4, (Object) null)), new Function0() {
+                @Override
                 public final Object invoke() {
                     return CasesScreen.onBackendMessageHandled$lambda$1(CasesScreen.this);
                 }
@@ -196,19 +190,16 @@ public final class CasesScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onBackendMessageHandled$lambda$0(CasesScreen casesScreen) {
+    static final Unit onBackendMessageHandled$lambda$0(CasesScreen casesScreen) {
         casesScreen.changePage(CasesPages.MAIN);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onBackendMessageHandled$lambda$1(CasesScreen casesScreen) {
+    static final Unit onBackendMessageHandled$lambda$1(CasesScreen casesScreen) {
         casesScreen.changePage(CasesPages.OPEN);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setLoadingScreen(boolean z) {
         ArizonaCasesScreenBinding arizonaCasesScreenBinding = this.casesBinding;
         ProgressBar progressBar = arizonaCasesScreenBinding.progressBar;
@@ -225,72 +216,67 @@ public final class CasesScreen extends SAMPUIElement {
 
     private final void setupListeners() {
         final ArizonaCasesScreenBinding arizonaCasesScreenBinding = this.casesBinding;
-        arizonaCasesScreenBinding.overlay.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.overlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$0(CasesScreen.this, view);
             }
         });
-        arizonaCasesScreenBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$1(view);
             }
         });
-        arizonaCasesScreenBinding.videoAdviceBg.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.videoAdviceBg.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$2(view);
             }
         });
-        arizonaCasesScreenBinding.ivBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.ivBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$3(CasesScreen.this, view);
             }
         });
-        arizonaCasesScreenBinding.btnClose.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$4(CasesScreen.this, view);
             }
         });
-        arizonaCasesScreenBinding.goldBox.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.goldBox.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$5(CasesScreen.this, view);
             }
         });
-        arizonaCasesScreenBinding.skipVideo.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        arizonaCasesScreenBinding.skipVideo.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesScreen.setupListeners$lambda$0$6(CasesScreen.this, arizonaCasesScreenBinding, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(CasesScreen casesScreen, View view) {
         casesScreen.casesBinding.overlay.setVisibility(8);
         casesScreen.casesBinding.cardInfo.setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(CasesScreen casesScreen, View view) {
         casesScreen.getNotifier().clickedWrapper(casesScreen.getBackendID(), 0, 3);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$4(CasesScreen casesScreen, View view) {
         casesScreen.getNotifier().clickedWrapper(casesScreen.getBackendID(), 0, 4);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$5(CasesScreen casesScreen, View view) {
         casesScreen.getNotifier().clickedWrapper(casesScreen.getBackendID(), 0, 6);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$6(CasesScreen casesScreen, ArizonaCasesScreenBinding arizonaCasesScreenBinding, View view) {
         casesScreen.releasePlayer();
         PlayerView videoAdviceBg = arizonaCasesScreenBinding.videoAdviceBg;
@@ -313,18 +299,16 @@ public final class CasesScreen extends SAMPUIElement {
         this.initMainPageJob = launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean startGoldBoxAnimation() {
         final FrameLayout frameLayout = this.casesBinding.goldBox;
-        return frameLayout.post(new Runnable() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        return frameLayout.post(new Runnable() {
+            @Override
             public final void run() {
                 CasesScreen.startGoldBoxAnimation$lambda$0$0(frameLayout);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void startGoldBoxAnimation$lambda$0$0(FrameLayout frameLayout) {
         frameLayout.setTranslationY(-200.0f);
         frameLayout.setAlpha(0.0f);
@@ -332,7 +316,6 @@ public final class CasesScreen extends SAMPUIElement {
         frameLayout.animate().translationY(0.0f).alpha(1.0f).setDuration(400L).setInterpolator(new DecelerateInterpolator()).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void initInfo(CasesInfoModel casesInfoModel) {
         ArizonaCasesScreenBinding arizonaCasesScreenBinding = this.casesBinding;
         arizonaCasesScreenBinding.diamondProgress.setMax(casesInfoModel.getMaxDiamond());
@@ -385,15 +368,13 @@ public final class CasesScreen extends SAMPUIElement {
         root2.setVisibility(casesPages != CasesPages.OPEN ? 8 : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void sendEventToPage$default(CasesScreen casesScreen, String str, int i, CasesPages casesPages, int i2, Object obj) {
+    static void sendEventToPage$default(CasesScreen casesScreen, String str, int i, CasesPages casesPages, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             casesPages = casesScreen.currentPage;
         }
         casesScreen.sendEventToPage(str, i, casesPages);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendEventToPage(String str, int i, CasesPages casesPages) {
         CasesBasePage casesBasePage = this.pagesMap.get(casesPages);
         if (casesBasePage != null) {
@@ -414,8 +395,8 @@ public final class CasesScreen extends SAMPUIElement {
         build.setMediaItem(MediaItem.fromUri(FileProvider.getUriForFile(getTargetActivity(), getTargetActivity().getPackageName() + ".fileprovider", file)));
         build.prepare();
         build.setPlayWhenReady(true);
-        build.addListener(new Player.Listener() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$playVideo$2$1$1
-            @Override // androidx.media3.common.Player.Listener
+        build.addListener(new Player.Listener() {
+            @Override
             public void onPlaybackStateChanged(int i) {
                 if (i == 3) {
                     PlayerView videoAdviceBg = ArizonaCasesScreenBinding.this.videoAdviceBg;
@@ -438,7 +419,7 @@ public final class CasesScreen extends SAMPUIElement {
                 }
             }
 
-            @Override // androidx.media3.common.Player.Listener
+            @Override
             public void onPlayerError(PlaybackException error) {
                 Activity targetActivity;
                 Intrinsics.checkNotNullParameter(error, "error");
@@ -459,11 +440,10 @@ public final class CasesScreen extends SAMPUIElement {
         arizonaCasesScreenBinding.videoAdviceBg.setPlayer(this.exoPlayer);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ void playVideo$default(CasesScreen casesScreen, File file, Function0 function0, int i, Object obj) {
+    static void playVideo$default(CasesScreen casesScreen, File file, Function0 function0, int i, Object obj) {
         if ((i & 2) != 0) {
-            function0 = new Function0() { // from class: ru.mrlargha.feature.arizona.cases.CasesScreen$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function0
+            function0 = new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit unit;
                     unit = Unit.INSTANCE;
@@ -474,7 +454,6 @@ public final class CasesScreen extends SAMPUIElement {
         casesScreen.playVideo(file, function0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void releasePlayer() {
         changePage(this.videoPlayingType);
         ExoPlayer exoPlayer = this.exoPlayer;
@@ -485,7 +464,7 @@ public final class CasesScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onEnterHiddenCache() {
         Job job = this.initMainPageJob;
         if (job != null) {
@@ -497,7 +476,7 @@ public final class CasesScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         Job job = this.initMainPageJob;
@@ -542,7 +521,6 @@ public final class CasesScreen extends SAMPUIElement {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showToast(String str) {
         Toast.makeText(getTargetActivity().getApplicationContext(), str, 1).show();
     }
@@ -553,19 +531,17 @@ public final class CasesScreen extends SAMPUIElement {
         this.casesBinding.cardInfo.setVisibility(0);
     }
 
-    /* compiled from: CasesScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/feature/arizona/cases/CasesScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.CASES);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new CasesScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class AccountRecoveryHandlerBinding implements ViewBinding {
     public final TextView accountRecoveryDescription;
     public final ConstraintLayout accountRecoveryHandler;
@@ -60,7 +59,7 @@ public final class AccountRecoveryHandlerBinding implements ViewBinding {
         this.authBackground = authBackground;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

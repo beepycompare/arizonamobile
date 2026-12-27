@@ -8,10 +8,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.stats.ConnectionTracker;
 import java.util.HashMap;
 import java.util.concurrent.Executor;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzq extends GmsClientSupervisor {
+final class zzq extends GmsClientSupervisor {
     private final HashMap zzb = new HashMap();
     private final Context zzc;
     private volatile Handler zzd;
@@ -21,8 +18,7 @@ public final class zzq extends GmsClientSupervisor {
     private final long zzh;
     private volatile Executor zzi;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzq(Context context, Looper looper, Executor executor) {
+    zzq(Context context, Looper looper, Executor executor) {
         zzp zzpVar = new zzp(this, null);
         this.zze = zzpVar;
         this.zzc = context.getApplicationContext();
@@ -33,7 +29,7 @@ public final class zzq extends GmsClientSupervisor {
         this.zzi = executor;
     }
 
-    @Override // com.google.android.gms.common.internal.GmsClientSupervisor
+    @Override
     protected final ConnectionResult zza(zzn zznVar, ServiceConnection serviceConnection, String str, Executor executor) {
         ConnectionResult connectionResult;
         Preconditions.checkNotNull(serviceConnection, "ServiceConnection must not be null");
@@ -76,7 +72,7 @@ public final class zzq extends GmsClientSupervisor {
         }
     }
 
-    @Override // com.google.android.gms.common.internal.GmsClientSupervisor
+    @Override
     protected final void zzc(zzn zznVar, ServiceConnection serviceConnection, String str) {
         Preconditions.checkNotNull(serviceConnection, "ServiceConnection must not be null");
         HashMap hashMap = this.zzb;
@@ -103,42 +99,35 @@ public final class zzq extends GmsClientSupervisor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzd(Looper looper) {
+    final void zzd(Looper looper) {
         synchronized (this.zzb) {
             this.zzd = new com.google.android.gms.internal.common.zzg(looper, this.zze);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zze(Executor executor) {
+    final void zze(Executor executor) {
         synchronized (this.zzb) {
             this.zzi = executor;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ HashMap zzf() {
+    final HashMap zzf() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Context zzg() {
+    final Context zzg() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Handler zzh() {
+    final Handler zzh() {
         return this.zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ConnectionTracker zzi() {
+    final ConnectionTracker zzi() {
         return this.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ long zzj() {
+    final long zzj() {
         return this.zzh;
     }
 }

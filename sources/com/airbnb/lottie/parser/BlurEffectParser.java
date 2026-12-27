@@ -4,7 +4,6 @@ import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.content.BlurEffect;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class BlurEffectParser {
     private static final JsonReader.Options BLUR_EFFECT_NAMES = JsonReader.Options.of("ef");
     private static final JsonReader.Options INNER_BLUR_EFFECT_NAMES = JsonReader.Options.of("ty", "v");
@@ -12,8 +11,7 @@ class BlurEffectParser {
     BlurEffectParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static BlurEffect parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static BlurEffect parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         BlurEffect blurEffect = null;
         while (jsonReader.hasNext()) {
             if (jsonReader.selectName(BLUR_EFFECT_NAMES) == 0) {

@@ -1,7 +1,6 @@
 package com.arizona.launcher.util;
 
 import android.util.Log;
-import com.arizona.game.BuildConfig;
 import com.google.firebase.Firebase;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.RemoteConfigKt;
@@ -16,9 +15,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: FileServers.kt */
 @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0018\u001a\u00020\u0019H\u0002J\b\u0010\u001a\u001a\u00020\u001bH\u0002J\u0013\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00050\u001dH\u0002¢\u0006\u0002\u0010\u001eJ\u0013\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00050\u001dH\u0002¢\u0006\u0002\u0010\u001eJ\u001b\u0010)\u001a\u00020*2\u000e\u0010+\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u001d¢\u0006\u0002\u0010,J\u0006\u0010-\u001a\u00020.J\u0006\u0010/\u001a\u00020\u0005J\u0006\u00100\u001a\u00020.J\u0006\u00101\u001a\u00020*J\u000e\u00102\u001a\u00020\u00052\u0006\u00103\u001a\u00020\u0005J\u000e\u00104\u001a\u00020\u00052\u0006\u00103\u001a\u00020\u0005J\u0006\u00105\u001a\u00020\u0005J\u0006\u00106\u001a\u00020\u0005J\u000e\u00107\u001a\u00020\u00052\u0006\u00103\u001a\u00020\u0005J\u0006\u00108\u001a\u00020\u0005J$\u00109\u001a\u00020!2\u0006\u0010:\u001a\u00020\u00052\u0012\u0010;\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u001d0<H\u0002R\u0016\u0010\u0004\u001a\n \u0006*\u0004\u0018\u00010\u00050\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\u00020\f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0012\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0011R\u0014\u0010\u0014\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0011R\u0014\u0010\u0016\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0011R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010#\u001a\b\u0012\u0004\u0012\u00020\u00050\u001d8F¢\u0006\u0006\u001a\u0004\b$\u0010\u001eR\u0017\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00050\u001d8F¢\u0006\u0006\u001a\u0004\b&\u0010\u001eR\u0018\u0010'\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0004\n\u0002\u0010(Ê\u0001\f\b>\u0012\b\b?\u0012\u0004\b\u0003\u0010\u0002¨\u0006="}, d2 = {"Lcom/arizona/launcher/util/FileServers;", "", "<init>", "()V", "TAG", "", "kotlin.jvm.PlatformType", "FALLBACK_MAIN_ARIZONA", "FALLBACK_RESERVE_ARIZONA", "FALLBACK_MAIN_RODINA", "FALLBACK_RESERVE_RODINA", "remoteConfig", "Lcom/google/firebase/remoteconfig/FirebaseRemoteConfig;", "getRemoteConfig", "()Lcom/google/firebase/remoteconfig/FirebaseRemoteConfig;", "mainChannelArizona", "getMainChannelArizona", "()Ljava/lang/String;", "mainChannelRodina", "getMainChannelRodina", "reserveChannelArizona", "getReserveChannelArizona", "reserveChannelRodina", "getReserveChannelRodina", "origins", "Lcom/arizona/launcher/util/FileServerOrigins;", "routes", "Lcom/arizona/launcher/util/FileServerRoutes;", "buildGameServers", "", "()[Ljava/lang/String;", "buildLauncherServers", "gamePool", "Lcom/arizona/launcher/util/FileServerPool;", "launcherPool", "game_servers", "getGame_servers", "launcher_servers", "getLauncher_servers", "benchmarkServersOverride", "[Ljava/lang/String;", "setBenchmarkServersForTests", "", "servers", "([Ljava/lang/String;)V", "refreshGameServers", "", "restartGameServersFromPrimary", "refreshLauncherServers", "warmUpAsync", "currentGameServerIsUnreachable", "failedServer", "currentLauncherServerIsUnreachable", "getCurrentGameServer", "getCurrentLauncherServer", "currentServerIsUnreachable", "getCurrentServer", "createPool", "name", "buildServers", "Lkotlin/Function0;", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class FileServers {
     public static final int $stable = 0;
     private static final String FALLBACK_MAIN_ARIZONA = "https://mob.maz-ins.com";
@@ -87,10 +84,9 @@ public final class FileServers {
     }
 
     private final FileServerRoutes routes() {
-        return FileServerRouteResolver.INSTANCE.resolve(BuildConfig.FLAVOR, "release", origins());
+        return FileServerRouteResolver.INSTANCE.resolve("arizona", "release", origins());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String[] buildGameServers() {
         String[] strArr = benchmarkServersOverride;
         if (strArr != null) {
@@ -104,7 +100,6 @@ public final class FileServers {
         return (String[]) routes().getArchiveCatalogs().toArray(new String[0]);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String[] buildLauncherServers() {
         return (String[]) routes().getLauncherRoots().toArray(new String[0]);
     }
@@ -166,46 +161,45 @@ public final class FileServers {
     }
 
     private final FileServerPool createPool(final String str, final Function0<String[]> function0) {
-        return new FileServerPool(new Function0() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return new FileServerPool(new Function0() {
+            @Override
             public final Object invoke() {
                 List list;
                 list = ArraysKt.toList((Object[]) Function0.this.invoke());
                 return list;
             }
-        }, new FileServers$createPool$2(FirebaseConfigHelper.INSTANCE), new Function1() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        }, new FileServers$createPool$2(FirebaseConfigHelper.INSTANCE), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FileServers.createPool$lambda$1(str, (Function0) obj);
             }
-        }, new Function2() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function2
+        }, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return FileServers.createPool$lambda$2(str, (String) obj, ((Boolean) obj2).booleanValue());
             }
-        }, new Function1() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FileServers.createPool$lambda$3(str, (String) obj);
             }
-        }, new Function1() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FileServers.createPool$lambda$4(str, (String) obj);
             }
-        }, new Function1() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FileServers.createPool$lambda$5(str, (String) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit createPool$lambda$1(String str, final Function0 block) {
+    static final Unit createPool$lambda$1(String str, final Function0 block) {
         Intrinsics.checkNotNullParameter(block, "block");
-        new Thread(new Runnable() { // from class: com.arizona.launcher.util.FileServers$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        new Thread(new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -213,8 +207,7 @@ public final class FileServers {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit createPool$lambda$2(String str, String server, boolean z) {
+    static final Unit createPool$lambda$2(String str, String server, boolean z) {
         String str2;
         Intrinsics.checkNotNullParameter(server, "server");
         String str3 = TAG;
@@ -227,22 +220,19 @@ public final class FileServers {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit createPool$lambda$3(String str, String server) {
+    static final Unit createPool$lambda$3(String str, String server) {
         Intrinsics.checkNotNullParameter(server, "server");
         Log.w(TAG, "File server[" + str + "]: Use - " + server);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit createPool$lambda$4(String str, String server) {
+    static final Unit createPool$lambda$4(String str, String server) {
         Intrinsics.checkNotNullParameter(server, "server");
         Log.w(TAG, "File server[" + str + "]: No reachable server found, use - " + server);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit createPool$lambda$5(String str, String server) {
+    static final Unit createPool$lambda$5(String str, String server) {
         Intrinsics.checkNotNullParameter(server, "server");
         Log.w(TAG, "File server[" + str + "]: Change to - " + server);
         return Unit.INSTANCE;

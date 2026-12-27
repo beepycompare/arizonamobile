@@ -6,7 +6,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Locale;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 final class LocaleListCompatWrapper implements LocaleListInterface {
     private final Locale[] mList;
     private final String mStringRepresentation;
@@ -15,12 +14,12 @@ final class LocaleListCompatWrapper implements LocaleListInterface {
     private static final Locale LOCALE_AR_XB = new Locale("ar", "XB");
     private static final Locale EN_LATN = LocaleListCompat.forLanguageTagCompat("en-Latn");
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public Object getLocaleList() {
         return null;
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public Locale get(int i) {
         if (i >= 0) {
             Locale[] localeArr = this.mList;
@@ -32,17 +31,17 @@ final class LocaleListCompatWrapper implements LocaleListInterface {
         return null;
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public boolean isEmpty() {
         return this.mList.length == 0;
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public int size() {
         return this.mList.length;
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public int indexOf(Locale locale) {
         int i = 0;
         while (true) {
@@ -107,7 +106,7 @@ final class LocaleListCompatWrapper implements LocaleListInterface {
         }
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public String toLanguageTags() {
         return this.mStringRepresentation;
     }
@@ -188,41 +187,58 @@ final class LocaleListCompatWrapper implements LocaleListInterface {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001b, code lost:
-        if (r6 < Integer.MAX_VALUE) goto L14;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int computeFirstMatchIndex(Collection<String> collection, boolean z) {
-        int i;
-        Locale[] localeArr = this.mList;
-        if (localeArr.length == 1) {
-            return 0;
-        }
-        if (localeArr.length == 0) {
-            return -1;
-        }
-        if (z) {
-            i = findFirstMatchIndex(EN_LATN);
-            if (i == 0) {
-                return 0;
-            }
-        }
-        i = Integer.MAX_VALUE;
-        for (String str : collection) {
-            int findFirstMatchIndex = findFirstMatchIndex(LocaleListCompat.forLanguageTagCompat(str));
-            if (findFirstMatchIndex == 0) {
-                return 0;
-            }
-            if (findFirstMatchIndex < i) {
-                i = findFirstMatchIndex;
-            }
-        }
-        if (i == Integer.MAX_VALUE) {
-            return 0;
-        }
-        return i;
+    private int computeFirstMatchIndex(java.util.Collection<java.lang.String> r5, boolean r6) {
+        /*
+            r4 = this;
+            java.util.Locale[] r0 = r4.mList
+            int r1 = r0.length
+            r2 = 1
+            r3 = 0
+            if (r1 != r2) goto L8
+            return r3
+        L8:
+            int r0 = r0.length
+            if (r0 != 0) goto Ld
+            r4 = -1
+            return r4
+        Ld:
+            r0 = 2147483647(0x7fffffff, float:NaN)
+            if (r6 == 0) goto L1e
+            java.util.Locale r6 = androidx.core.os.LocaleListCompatWrapper.EN_LATN
+            int r6 = r4.findFirstMatchIndex(r6)
+            if (r6 != 0) goto L1b
+            return r3
+        L1b:
+            if (r6 >= r0) goto L1e
+            goto L1f
+        L1e:
+            r6 = r0
+        L1f:
+            java.util.Iterator r5 = r5.iterator()
+        L23:
+            boolean r1 = r5.hasNext()
+            if (r1 == 0) goto L3e
+            java.lang.Object r1 = r5.next()
+            java.lang.String r1 = (java.lang.String) r1
+            java.util.Locale r1 = androidx.core.os.LocaleListCompat.forLanguageTagCompat(r1)
+            int r1 = r4.findFirstMatchIndex(r1)
+            if (r1 != 0) goto L3a
+            return r3
+        L3a:
+            if (r1 >= r6) goto L23
+            r6 = r1
+            goto L23
+        L3e:
+            if (r6 != r0) goto L41
+            return r3
+        L41:
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.os.LocaleListCompatWrapper.computeFirstMatchIndex(java.util.Collection, boolean):int");
     }
 
     private Locale computeFirstMatch(Collection<String> collection, boolean z) {
@@ -233,7 +249,7 @@ final class LocaleListCompatWrapper implements LocaleListInterface {
         return this.mList[computeFirstMatchIndex];
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public Locale getFirstMatch(String[] strArr) {
         return computeFirstMatch(Arrays.asList(strArr), false);
     }

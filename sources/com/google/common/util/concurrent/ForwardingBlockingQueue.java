@@ -6,47 +6,45 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingBlockingQueue<E> extends ForwardingQueue<E> implements BlockingQueue<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingQueue, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract BlockingQueue<E> delegate();
 
     protected ForwardingBlockingQueue() {
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     public int drainTo(Collection<? super E> c, int maxElements) {
         return delegate().drainTo(c, maxElements);
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     public int drainTo(Collection<? super E> c) {
         return delegate().drainTo(c);
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     public boolean offer(E e, long timeout, TimeUnit unit) throws InterruptedException {
         return delegate().offer(e, timeout, unit);
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     @CheckForNull
     public E poll(long timeout, TimeUnit unit) throws InterruptedException {
         return delegate().poll(timeout, unit);
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     public void put(E e) throws InterruptedException {
         delegate().put(e);
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     public int remainingCapacity() {
         return delegate().remainingCapacity();
     }
 
-    @Override // java.util.concurrent.BlockingQueue
+    @Override
     public E take() throws InterruptedException {
         return delegate().take();
     }

@@ -20,7 +20,6 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
-import android.os.SystemClock;
 import android.util.Log;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
@@ -45,7 +44,6 @@ import com.arizona.launcher.updater.archive.adoption.ArchiveInstallAdopter;
 import com.arizona.launcher.updater.archive.download.ArchiveDownloadGuardTaggingInterceptor;
 import com.arizona.launcher.updater.archive.download.ArchiveDownloadNetworkGuardInterceptor;
 import com.arizona.launcher.updater.archive.download.SafeArchiveDns;
-import com.arizona.launcher.updater.archive.manifest.OriginalTzViceCityManifestSectionException;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzViceCityManifestSectionExtractor;
 import com.arizona.launcher.updater.archive.model.ArchiveGpu;
 import com.arizona.launcher.updater.archive.model.ArchiveManifest;
@@ -55,13 +53,11 @@ import com.arizona.launcher.updater.archive.orchestrator.ArchiveInstallerPhase;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveLaneDownloadSequence;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveLaneOwnership;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveMetadataFinalizationResult;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCoordinator;
 import com.arizona.launcher.updater.archive.orchestrator.ArchivePackageArtifactCleaner;
 import com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater;
 import com.arizona.launcher.updater.archive.orchestrator.ArchivePayloadAuditResult;
-import com.arizona.launcher.updater.archive.orchestrator.ArchivePayloadAuditUnavailableReason;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveRangeRetryListener;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveSelectiveDownloadEstimator;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveStartupGuard;
@@ -79,16 +75,13 @@ import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateTransactio
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterStorageRoots;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterStorageScope;
 import com.arizona.launcher.updater.archive.orchestrator.EngineResourceCleanupRequest;
-import com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationAction;
 import com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationController;
 import com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationControllerKt;
-import com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationEvaluation;
 import com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationMigration;
 import com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationStore;
 import com.arizona.launcher.updater.archive.planner.ArchivePlanReason;
 import com.arizona.launcher.updater.archive.planner.ArchivePlanType;
 import com.arizona.launcher.updater.archive.state.ArchiveStateLoadResult;
-import com.arizona.launcher.updater.archive.state.ArchiveUpdaterState;
 import com.arizona.launcher.updater.archive.state.DurableArchiveStateStore;
 import com.arizona.launcher.updater.archive.transaction.ArchiveOwnedPath;
 import com.arizona.launcher.updater.archive.verify.ArchiveInstalledPayloadAuditor;
@@ -102,7 +95,6 @@ import com.miami.game.core.connection.resolver.FirebaseConfigHelper;
 import com.miami.game.core.settings.SettingsMenuDefaults;
 import dagger.hilt.android.AndroidEntryPoint;
 import java.io.File;
-import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.concurrent.CancellationException;
@@ -118,9 +110,6 @@ import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlin.io.FilesKt;
@@ -130,7 +119,6 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
@@ -140,10 +128,8 @@ import kotlinx.coroutines.SupervisorKt;
 import okhttp3.ConnectionPool;
 import okhttp3.Dns;
 import okhttp3.OkHttpClient;
-/* compiled from: UpdateService.kt */
 @Metadata(d1 = {"\u0000¼\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 è\u00022\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u0005:\u0010è\u0002é\u0002ê\u0002ë\u0002ì\u0002í\u0002î\u0002ï\u0002B\u0007¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010P\u001a\u00020QH\u0016J\b\u0010R\u001a\u00020.H\u0002J\u0012\u0010S\u001a\u00020T2\b\b\u0002\u0010U\u001a\u00020BH\u0002J\b\u0010V\u001a\u00020WH\u0002J\u000e\u0010X\u001a\u00020YH\u0082@¢\u0006\u0002\u0010ZJ\u0016\u0010[\u001a\u00020Y2\u0006\u0010\\\u001a\u00020.H\u0082@¢\u0006\u0002\u0010]J\u0018\u0010^\u001a\u00020Y2\u0006\u0010_\u001a\u00020Y2\u0006\u0010`\u001a\u00020YH\u0002J\b\u0010a\u001a\u00020.H\u0002J&\u0010b\u001a\u00020c2\u0006\u0010d\u001a\u00020I2\u0006\u0010e\u001a\u00020?2\u0006\u0010U\u001a\u00020BH\u0082@¢\u0006\u0002\u0010fJ\u0018\u0010g\u001a\u0004\u0018\u00010h2\u0006\u0010i\u001a\u00020jH\u0082@¢\u0006\u0002\u0010kJ.\u0010l\u001a\u00020m2\u0006\u0010n\u001a\u00020o2\u0006\u0010p\u001a\u00020o2\u0006\u0010q\u001a\u00020r2\u0006\u0010i\u001a\u00020jH\u0082@¢\u0006\u0002\u0010sJ(\u0010t\u001a\u00020u2\u0006\u0010d\u001a\u00020I2\u0006\u0010q\u001a\u00020r2\u0006\u0010i\u001a\u00020j2\u0006\u0010p\u001a\u00020oH\u0002J \u0010v\u001a\u00020w2\u0006\u0010q\u001a\u00020r2\u0006\u0010i\u001a\u00020j2\u0006\u0010p\u001a\u00020oH\u0002J\u001c\u0010x\u001a\u0004\u0018\u00010y2\u0006\u0010z\u001a\u00020{2\b\u0010|\u001a\u0004\u0018\u00010{H\u0002J\b\u0010}\u001a\u00020.H\u0002J\b\u0010~\u001a\u00020.H\u0002J\u0013\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u00012\u0006\u0010d\u001a\u00020IH\u0002J\u000b\u0010\u0081\u0001\u001a\u0004\u0018\u00010oH\u0002J\t\u0010\u0082\u0001\u001a\u00020.H\u0002J\u001d\u0010\u0083\u0001\u001a\u00020Q2\u0007\u0010\u0084\u0001\u001a\u00020j2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000eH\u0002J\u001d\u0010\u0086\u0001\u001a\u00020Q2\u0007\u0010\u0084\u0001\u001a\u00020j2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000eH\u0002J\u001d\u0010\u0087\u0001\u001a\u00020Q2\u0007\u0010\u0084\u0001\u001a\u00020j2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000eH\u0002J\u001d\u0010\u0088\u0001\u001a\u00020Q2\u0007\u0010\u0084\u0001\u001a\u00020j2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000eH\u0002JP\u0010\u0089\u0001\u001a\u00020Q2\b\u0010\u008a\u0001\u001a\u00030\u008b\u00012\u0007\u0010\u0084\u0001\u001a\u00020j2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000e2!\u0010\u008c\u0001\u001a\u001c\b\u0001\u0012\f\u0012\n\u0012\u0005\u0012\u00030\u008f\u00010\u008e\u0001\u0012\u0007\u0012\u0005\u0018\u00010\u0090\u00010\u008d\u0001H\u0002¢\u0006\u0003\u0010\u0091\u0001J)\u0010\u0092\u0001\u001a\u0003H\u0093\u0001\"\u0005\b\u0000\u0010\u0093\u00012\u000f\u0010\u0094\u0001\u001a\n\u0012\u0005\u0012\u0003H\u0093\u00010\u0095\u0001H\u0082@¢\u0006\u0003\u0010\u0096\u0001J\u0012\u0010\u0097\u0001\u001a\u00020.2\u0007\u0010\u0098\u0001\u001a\u00020.H\u0002J\t\u0010\u0099\u0001\u001a\u00020QH\u0002J\t\u0010\u009a\u0001\u001a\u00020QH\u0002JH\u0010\u009b\u0001\u001a\u00020Q2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000e2\b\u0010\u008a\u0001\u001a\u00030\u008b\u00012\u0007\u0010\u0084\u0001\u001a\u00020j2\u0007\u0010\u009c\u0001\u001a\u00020.2\t\b\u0002\u0010\u009d\u0001\u001a\u00020j2\u000b\b\u0002\u0010\u009e\u0001\u001a\u0004\u0018\u00010oH\u0002J\u001c\u0010\u009f\u0001\u001a\u00020Q2\u0007\u0010 \u0001\u001a\u00020m2\b\u0010¡\u0001\u001a\u00030¢\u0001H\u0002J\u0019\u0010£\u0001\u001a\u0004\u0018\u00010j2\u0006\u0010q\u001a\u00020rH\u0002¢\u0006\u0003\u0010¤\u0001J\u001a\u0010¥\u0001\u001a\u00020.2\u0006\u0010q\u001a\u00020r2\u0007\u0010¦\u0001\u001a\u00020jH\u0002J\u001a\u0010§\u0001\u001a\u00020.2\u0006\u0010q\u001a\u00020r2\u0007\u0010¦\u0001\u001a\u00020jH\u0002J\t\u0010¨\u0001\u001a\u00020QH\u0002J*\u0010©\u0001\u001a\u00030\u008b\u00012\n\u0010ª\u0001\u001a\u0005\u0018\u00010«\u00012\b\u0010¬\u0001\u001a\u00030\u008b\u00012\b\u0010\u00ad\u0001\u001a\u00030\u008b\u0001H\u0016J\u0015\u0010®\u0001\u001a\u00030¯\u00012\t\b\u0002\u0010°\u0001\u001a\u00020.H\u0002J\t\u0010±\u0001\u001a\u00020.H\u0002J\t\u0010²\u0001\u001a\u00020.H\u0002J\f\u0010³\u0001\u001a\u0005\u0018\u00010´\u0001H\u0002J\t\u0010µ\u0001\u001a\u00020.H\u0002J\u0013\u0010¶\u0001\u001a\u00030·\u00012\u0007\u0010¸\u0001\u001a\u00020.H\u0002J\t\u0010¹\u0001\u001a\u00020QH\u0002J\u0016\u0010º\u0001\u001a\u0005\u0018\u00010»\u00012\b\u0010ª\u0001\u001a\u00030«\u0001H\u0016J\u0013\u0010¼\u0001\u001a\u00020.2\b\u0010ª\u0001\u001a\u00030«\u0001H\u0016J\u0013\u0010½\u0001\u001a\u00020Q2\b\u0010ª\u0001\u001a\u00030«\u0001H\u0016J\t\u0010¾\u0001\u001a\u00020QH\u0016J\u0015\u0010¿\u0001\u001a\u00020Q2\n\u0010À\u0001\u001a\u0005\u0018\u00010«\u0001H\u0016J\t\u0010Á\u0001\u001a\u00020QH\u0002J\t\u0010Â\u0001\u001a\u00020.H\u0002J\u001a\u0010Ã\u0001\u001a\u0004\u0018\u00010j2\u0007\u0010Ä\u0001\u001a\u00020.H\u0016¢\u0006\u0003\u0010Å\u0001J\u001b\u0010Æ\u0001\u001a\u00020.2\u0007\u0010Ä\u0001\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\u001b\u0010Ç\u0001\u001a\u00020Q2\u0007\u0010Ä\u0001\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\u0012\u0010È\u0001\u001a\u00020Q2\u0007\u0010Ä\u0001\u001a\u00020.H\u0016J\u001a\u0010É\u0001\u001a\u00020Q2\u0007\u0010Ä\u0001\u001a\u00020.2\u0006\u0010n\u001a\u00020oH\u0016J\u001a\u0010Ê\u0001\u001a\u00020Q2\u0006\u0010p\u001a\u00020o2\u0007\u0010Ë\u0001\u001a\u00020oH\u0016J\u0012\u0010Ì\u0001\u001a\u00020Q2\u0007\u0010Ä\u0001\u001a\u00020.H\u0016J%\u0010Í\u0001\u001a\u00020Q2\u0007\u0010Ä\u0001\u001a\u00020.2\b\u0010Î\u0001\u001a\u00030Ï\u00012\u0007\u0010Ð\u0001\u001a\u00020oH\u0016J&\u0010Ñ\u0001\u001a\u00020Q2\u0007\u0010Ä\u0001\u001a\u00020.2\u0007\u0010Ò\u0001\u001a\u00020.2\t\u0010Ó\u0001\u001a\u0004\u0018\u00010hH\u0016J\u0012\u0010Ô\u0001\u001a\u00020r2\u0007\u0010Ä\u0001\u001a\u00020.H\u0002J\u0012\u0010Õ\u0001\u001a\u00020Q2\u0007\u0010Ö\u0001\u001a\u00020.H\u0002JO\u0010×\u0001\u001a\u00020Q2\b\u0010Ø\u0001\u001a\u00030Ù\u00012\u0007\u0010Ú\u0001\u001a\u00020.2\t\b\u0002\u0010Û\u0001\u001a\u00020.2\u000b\b\u0002\u0010\u009e\u0001\u001a\u0004\u0018\u00010o2\f\b\u0002\u0010Ü\u0001\u001a\u0005\u0018\u00010Ï\u00012\u000b\b\u0002\u0010Ð\u0001\u001a\u0004\u0018\u00010oH\u0002J\t\u0010Ý\u0001\u001a\u00020.H\u0002J\t\u0010Þ\u0001\u001a\u00020QH\u0002J\u0007\u0010ß\u0001\u001a\u00020QJ\t\u0010à\u0001\u001a\u00020.H\u0002J\t\u0010á\u0001\u001a\u00020jH\u0002J\t\u0010â\u0001\u001a\u00020jH\u0002J\n\u0010ã\u0001\u001a\u00030ä\u0001H\u0002J\u001b\u0010å\u0001\u001a\u00020j2\u0007\u0010æ\u0001\u001a\u00020j2\u0007\u0010ç\u0001\u001a\u00020jH\u0002J\t\u0010è\u0001\u001a\u00020.H\u0016J\f\u0010é\u0001\u001a\u0005\u0018\u00010ê\u0001H\u0016J\u0011\u0010ë\u0001\u001a\u0004\u0018\u00010jH\u0016¢\u0006\u0003\u0010ì\u0001J\u0012\u0010í\u0001\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\u0012\u0010î\u0001\u001a\u00020Q2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\u001d\u0010ï\u0001\u001a\u00020Q2\u0007\u0010ð\u0001\u001a\u00020.2\t\u0010ñ\u0001\u001a\u0004\u0018\u00010rH\u0016J\t\u0010ò\u0001\u001a\u00020QH\u0016J\u001b\u0010ó\u0001\u001a\u00020Q2\u0007\u0010ô\u0001\u001a\u00020o2\u0007\u0010õ\u0001\u001a\u00020.H\u0016J\u0012\u0010ö\u0001\u001a\u00020Q2\u0007\u0010÷\u0001\u001a\u00020oH\u0016J\t\u0010ø\u0001\u001a\u00020QH\u0016J\t\u0010ù\u0001\u001a\u00020QH\u0016J\t\u0010ú\u0001\u001a\u00020QH\u0002J\u0014\u0010û\u0001\u001a\u00030ü\u00012\b\u0010ý\u0001\u001a\u00030ä\u0001H\u0016J\n\u0010þ\u0001\u001a\u00030ÿ\u0001H\u0016J\u001b\u0010\u0080\u0002\u001a\u00020Q2\u0007\u0010\u0081\u0002\u001a\u00020j2\u0007\u0010\u0082\u0002\u001a\u00020.H\u0016J\f\u0010\u0083\u0002\u001a\u0005\u0018\u00010\u0084\u0002H\u0016J\u0012\u0010\u0085\u0002\u001a\u00030\u0086\u00022\u0006\u0010i\u001a\u00020jH\u0016J\u001c\u0010\u0087\u0002\u001a\u00030\u0088\u00022\t\u0010\u0089\u0002\u001a\u0004\u0018\u00010{H\u0096@¢\u0006\u0003\u0010\u008a\u0002J\t\u0010\u008b\u0002\u001a\u00020QH\u0002J\u0013\u0010\u008c\u0002\u001a\u00020Q2\b\u0010ý\u0001\u001a\u00030ä\u0001H\u0016J\u0018\u0010\u008d\u0002\u001a\u00020Q2\r\u0010Ø\u0001\u001a\b0\u008e\u0002j\u0003`\u008f\u0002H\u0016J\u0018\u0010\u0090\u0002\u001a\u00020Q2\r\u0010Ø\u0001\u001a\b0\u008e\u0002j\u0003`\u008f\u0002H\u0016J\t\u0010\u0091\u0002\u001a\u00020QH\u0016J\t\u0010\u0092\u0002\u001a\u00020QH\u0002J\u0013\u0010\u0093\u0002\u001a\u00020Q2\b\u0010Î\u0001\u001a\u00030\u0094\u0002H\u0016J\f\u0010\u0095\u0002\u001a\u0005\u0018\u00010\u0096\u0002H\u0002J-\u0010\u0097\u0002\u001a\u0004\u0018\u00010.2\f\b\u0002\u0010\u0098\u0002\u001a\u0005\u0018\u00010\u0096\u00022\f\b\u0002\u0010\u0099\u0002\u001a\u0005\u0018\u00010\u0096\u0002H\u0002¢\u0006\u0003\u0010\u009a\u0002J\u0012\u0010\u009b\u0002\u001a\u00030\u0086\u00022\u0006\u0010i\u001a\u00020jH\u0002J\t\u0010\u009c\u0002\u001a\u00020\u0015H\u0002J\t\u0010\u009d\u0002\u001a\u00020?H\u0002J\t\u0010\u009e\u0002\u001a\u00020BH\u0002JJ\u0010\u009f\u0002\u001a\u00020Q2\u0007\u0010\u009e\u0001\u001a\u00020o2\t\b\u0002\u0010 \u0002\u001a\u00020'2\f\b\u0002\u0010¡\u0002\u001a\u0005\u0018\u00010¢\u00022\u000b\b\u0002\u0010£\u0002\u001a\u0004\u0018\u00010j2\n\b\u0002\u0010i\u001a\u0004\u0018\u00010jH\u0002¢\u0006\u0003\u0010¤\u0002J\u0012\u0010¥\u0002\u001a\u00020Q2\u0007\u0010¸\u0001\u001a\u00020.H\u0002J1\u0010¦\u0002\u001a\u00020Q2\b\u0010§\u0002\u001a\u00030¨\u00022\t\b\u0002\u0010©\u0002\u001a\u00020\n2\u000b\b\u0002\u0010ª\u0002\u001a\u0004\u0018\u00010.H\u0002¢\u0006\u0003\u0010«\u0002J\u000b\u0010¬\u0002\u001a\u0004\u0018\u00010#H\u0002J\t\u0010\u00ad\u0002\u001a\u00020.H\u0002J\t\u0010®\u0002\u001a\u00020oH\u0002J\u0013\u0010®\u0002\u001a\u00020o2\b\u0010¯\u0002\u001a\u00030°\u0002H\u0002J\u0012\u0010±\u0002\u001a\u00020Q2\u0007\u0010©\u0002\u001a\u00020\nH\u0002J\u0013\u0010²\u0002\u001a\u00020Q2\b\u0010³\u0002\u001a\u00030´\u0002H\u0002J0\u0010µ\u0002\u001a\u00020Q2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000e2\b\u0010³\u0002\u001a\u00030´\u00022\u0010\b\u0002\u0010¶\u0002\u001a\t\u0012\u0004\u0012\u00020Q0\u0095\u0001H\u0002J\u0014\u0010·\u0002\u001a\u00020Q2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000eH\u0002J\u001f\u0010¸\u0002\u001a\u00020Q2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000e2\t\b\u0002\u0010¹\u0002\u001a\u00020.H\u0002J\t\u0010º\u0002\u001a\u00020QH\u0002J\u0014\u0010»\u0002\u001a\u00020Q2\t\u0010\u0085\u0001\u001a\u0004\u0018\u00010\u000eH\u0002J\t\u0010¼\u0002\u001a\u00020QH\u0002J\t\u0010½\u0002\u001a\u00020.H\u0002J\t\u0010¾\u0002\u001a\u00020QH\u0002J\t\u0010¿\u0002\u001a\u00020QH\u0002J\f\u0010À\u0002\u001a\u0005\u0018\u00010\u0096\u0002H\u0002J\u0011\u0010Á\u0002\u001a\u0004\u0018\u00010jH\u0016¢\u0006\u0003\u0010ì\u0001J\u0011\u0010Â\u0002\u001a\u0004\u0018\u00010jH\u0016¢\u0006\u0003\u0010ì\u0001J\u0012\u0010Ã\u0002\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\u0012\u0010Ä\u0002\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\t\u0010Å\u0002\u001a\u00020QH\u0016J#\u0010Æ\u0002\u001a\u00020Q2\u0006\u0010i\u001a\u00020j2\u0007\u0010Ç\u0002\u001a\u00020.2\u0007\u0010\u009c\u0001\u001a\u00020.H\u0016J\t\u0010È\u0002\u001a\u00020.H\u0016J\f\u0010É\u0002\u001a\u0005\u0018\u00010\u0096\u0002H\u0016J\t\u0010Ê\u0002\u001a\u00020QH\u0016J6\u0010Ë\u0002\u001a\u00020Q2\u0007\u0010Ì\u0002\u001a\u00020j2\t\u0010Í\u0002\u001a\u0004\u0018\u00010j2\b\u0010Î\u0002\u001a\u00030\u008b\u00012\u0007\u0010Ï\u0002\u001a\u00020.H\u0016¢\u0006\u0003\u0010Ð\u0002J\u0012\u0010Ñ\u0002\u001a\u00020Q2\u0007\u0010Í\u0002\u001a\u00020jH\u0016JC\u0010Ò\u0002\u001a\u00020Q2\u0006\u0010i\u001a\u00020j2\u0007\u0010\u009c\u0001\u001a\u00020.2\u0007\u0010Ó\u0002\u001a\u00020.2\u0007\u0010Ô\u0002\u001a\u00020.2\t\u0010Ð\u0001\u001a\u0004\u0018\u00010o2\n\u0010Õ\u0002\u001a\u0005\u0018\u00010Ö\u0002H\u0016J\u0013\u0010×\u0002\u001a\u00020Q2\b\u0010Ø\u0001\u001a\u00030Ø\u0002H\u0016J\t\u0010Ù\u0002\u001a\u00020QH\u0002J\u0011\u0010Ú\u0002\u001a\u0004\u0018\u00010jH\u0016¢\u0006\u0003\u0010ì\u0001J\u0012\u0010Û\u0002\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\u0012\u0010Ü\u0002\u001a\u00020.2\u0007\u0010¦\u0001\u001a\u00020jH\u0016J\"\u0010Ý\u0002\u001a\u00020Q2\r\u0010Ø\u0001\u001a\b0\u008e\u0002j\u0003`\u008f\u00022\b\u0010Þ\u0002\u001a\u00030ß\u0002H\u0016J\u0013\u0010à\u0002\u001a\u00020Q2\b\u0010Ü\u0001\u001a\u00030á\u0002H\u0016J\t\u0010â\u0002\u001a\u00020QH\u0016J\t\u0010ã\u0002\u001a\u00020QH\u0016J\u0012\u0010ä\u0002\u001a\u00020Q2\u0007\u0010©\u0002\u001a\u00020.H\u0016J\u0014\u0010å\u0002\u001a\u00020Q2\t\b\u0002\u0010æ\u0002\u001a\u00020.H\u0002J.\u0010ç\u0002\u001a\u00020Q2\b\u0010Ø\u0001\u001a\u00030Ù\u00012\f\b\u0002\u0010Ü\u0001\u001a\u0005\u0018\u00010Ï\u00012\u000b\b\u0002\u0010Ð\u0001\u001a\u0004\u0018\u00010oH\u0002R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u001b\u001a\n \u001d*\u0004\u0018\u00010\u001c0\u001c8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b \u0010!\u001a\u0004\b\u001e\u0010\u001fR\u0016\u0010\"\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010#0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020)X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020.X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082.¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u000204X\u0082.¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u000206X\u0082.¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u000208X\u0082.¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u000208X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u00020;X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010<\u001a\u00020=X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020?X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010@\u001a\u00020?X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020BX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u00020BX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010D\u001a\u00020EX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020GX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020IX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020.X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010K\u001a\u00020.X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020MX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\u0003\bñ\u0002Ê\u0001\u000e\bò\u0002\u0012\t\bó\u0002\u0012\u0004\b\u0003\u0010\u0000¨\u0006ð\u0002"}, d2 = {"Lcom/arizona/launcher/UpdateService;", "Landroid/app/Service;", "Lcom/arizona/launcher/LauncherUpdateServiceHost;", "Lcom/arizona/launcher/GameUpdateServiceHost;", "Lcom/arizona/launcher/ArchiveUpdateServiceHost;", "Lcom/arizona/launcher/FileCheckServiceHost;", "<init>", "()V", "mUpdateStatus", "Ljava/util/concurrent/atomic/AtomicReference;", "Lcom/arizona/launcher/UpdateService$UpdateStatus;", "mGameStatus", "Lcom/arizona/launcher/UpdateService$GameStatus;", "mMessenger", "Landroid/os/Messenger;", "mActivityMessenger", "mInHandler", "Lcom/arizona/launcher/UpdateService$IncomingHandler;", "serviceHandlerThread", "Landroid/os/HandlerThread;", "archiveSession", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateSessionState;", "viceArchiveSession", "archiveStorageSpaceChecker", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageSpaceChecker;", "transferProgress", "Lcom/arizona/launcher/UpdateTransferProgress;", "launcherReadyPreferences", "Landroid/content/SharedPreferences;", "kotlin.jvm.PlatformType", "getLauncherReadyPreferences", "()Landroid/content/SharedPreferences;", "launcherReadyPreferences$delegate", "Lkotlin/Lazy;", "archiveInstallerPhase", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveInstallerPhase;", "archiveNetworkPending", "Ljava/util/concurrent/atomic/AtomicBoolean;", "mLastOperationStatus", "Lcom/arizona/launcher/UpdateService$Errno;", "mainHandler", "Landroid/os/Handler;", "serviceAlive", "serviceScope", "Lkotlinx/coroutines/CoroutineScope;", "foregroundServiceActive", "", "updateOperationCoordinator", "Lcom/arizona/launcher/UpdateOperationCoordinator;", "analyticsReporter", "Lcom/arizona/launcher/UpdateAnalyticsReporter;", "metadataFetcher", "Lcom/arizona/launcher/updater/http/UpdateMetadataFetcher;", "gameUpdateFlow", "Lcom/arizona/launcher/GameUpdateServiceFlow;", "archiveUpdateFlow", "Lcom/arizona/launcher/ArchiveUpdateServiceFlow;", "viceArchiveUpdateFlow", "fileCheckFlow", "Lcom/arizona/launcher/FileCheckServiceFlow;", "launcherUpdateFlow", "Lcom/arizona/launcher/LauncherUpdateServiceFlow;", "archiveStateStore", "Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;", "viceArchiveStateStore", "archiveStateMaintenance", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStateMaintenance;", "viceArchiveStateMaintenance", "resourceGeneration", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationController;", "viceCityManifestExtractor", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzViceCityManifestSectionExtractor;", "activeArchiveScope", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageScope;", "continueWithViceAfterBase", "viceContentAvailable", "combinedArchiveProgress", "Lcom/arizona/launcher/CombinedArchiveTransferProgress;", "viceCityMutationActive", "refreshAfterViceCityMutation", "onCreate", "", "isGameDownloadRetryEnabled", "detectArchiveStartupGuard", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStartupGuard;", "maintenance", "selectedArchiveGpu", "Lcom/arizona/launcher/updater/archive/model/ArchiveGpu;", "auditEnabledArchiveContent", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePayloadAuditResult;", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "auditArchiveContent", "fullIntegrity", "(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "combineArchiveAudits", TtmlNode.RUBY_BASE, "vice", "shouldAuditViceContent", "auditFinalizationMetadataIfNeeded", "Lcom/arizona/launcher/UpdateService$ArchiveFinalizationAudit;", "scope", "stateStore", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageScope;Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStateMaintenance;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "runPrimaryGameCheckPreflight", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;", "operationToken", "", "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareGameUpdateCheck", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;", "response", "", "server", "kind", "Lcom/arizona/launcher/UpdateOperationKind;", "(Ljava/lang/String;Ljava/lang/String;Lcom/arizona/launcher/UpdateOperationKind;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "archiveCheckCoordinator", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator;", "archiveIndexRetryListener", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRangeRetryListener;", "resourceCleanupRequest", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupRequest;", "baseRemote", "Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;", "viceRemote", "resourceLanesReady", "gameActivityExists", "archiveStorageRoots", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageRoots;", "currentArchiveLaneCollisionDetail", "isViceCityEnabled", "queryViceCityContent", UpdateServiceContract.BundleKey.REQUEST_ID, "recipient", "retainViceCityContent", "deleteViceCityContent", "activateViceCityContent", "launchViceCityRequest", "messageCode", "", "action", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "Lcom/arizona/launcher/UpdateService$ViceCityRequestResult;", "", "(IJLandroid/os/Messenger;Lkotlin/jvm/functions/Function1;)V", "withViceCityArchiveLock", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "persistViceCityPreference", "enabled", "recoverPendingViceCityDelete", "dispatchPendingViceCityRefresh", "sendViceCityContentResult", FirebaseAnalytics.Param.SUCCESS, "sizeBytes", UpdateServiceContract.BundleKey.DETAIL, "onPreparedGameUpdateCheck", "decision", "snapshot", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateSessionSnapshot;", "beginUpdateOperation", "(Lcom/arizona/launcher/UpdateOperationKind;)Ljava/lang/Long;", "isCurrentUpdateOperation", "token", "finishUpdateOperation", "createNotificationChannel", "onStartCommand", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "flags", "startId", "startForegroundService", "Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult;", "allowAcceptedStartFromBackground", "isDeviceOnline", "isDeviceNetworkValidated", "activeNetworkCapabilities", "Landroid/net/NetworkCapabilities;", "isAppInForeground", "createNotification", "Landroid/app/Notification;", "indeterminate", "stopForegroundService", "onBind", "Landroid/os/IBinder;", "onUnbind", "onRebind", "onDestroy", "onTaskRemoved", "rootIntent", "releaseServiceResources", "requestCheckUpdate", "beginGameCheckOperation", "combined", "(Z)Ljava/lang/Long;", "isCurrentGameCheckOperation", "finishGameCheckOperation", "onGameCheckStarted", "onGameMetadataLoaded", "onGameCheckMirrorRetry", "source", "completeGameCheckServerEmpty", "completeGameCheckMetadataFailed", "failure", "Lcom/arizona/launcher/updater/http/UpdateMetadataHttpResult;", "failedServer", "completePreparedGameCheck", "successfully", "blockedCheck", "gameCheckOperationKind", "notifyGameUpdateCheckCompleted", "preparedSuccessfully", "notifyGameUpdateCheckUnreachable", "error", "Lcom/arizona/launcher/UpdateAnalyticsErrorEvent;", "includeStatus", "resetUpdateStatus", "result", UpdateServiceContract.BundleKey.IS_GAME_DATA_UPDATE_EXISTS, "resetGameStatus", "updateGameData", "hasPendingViceArchiveWork", "plannedArchiveDownloadBytes", "remainingLaterArchiveLaneBytes", "combinedArchiveStorageRequirements", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageRequirementsSnapshot;", "saturatedAdd", "first", "second", "isArchiveServiceAlive", "activeUpdateOperation", "Lcom/arizona/launcher/UpdateOperationSnapshot;", "beginArchiveOperation", "()Ljava/lang/Long;", "isCurrentArchiveOperation", "finishArchiveOperation", "onArchiveRequestCoalesced", "activeDownload", "activeOperationKind", "onArchiveStartupCorrupt", "requestArchiveManifestRefresh", "reason", "warning", "setArchiveBenchmarkMode", UpdateActivity.UPDATE_MODE, "onArchiveDownloadSelected", "onArchiveNoWork", "reportArchiveDataReady", "checkArchiveStorageSpace", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageSpaceCheckResult;", DownloadService.KEY_REQUIREMENTS, "promoteArchiveForeground", "Lcom/arizona/launcher/ArchiveForegroundPromotion;", "beginArchiveProgress", "downloadBytes", "finalizationOnly", "createArchivePackageUpdater", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater;", "createArchiveMirrorCoordinator", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveMirrorExecutionCoordinator;", "finalizeArchiveMetadata", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveMetadataFinalizationResult;", "manifest", "(Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deleteMapCacheBestEffort", "expandArchiveRuntimeRequirements", "recordArchiveExecutionException", "Ljava/lang/Exception;", "Lkotlin/Exception;", "recordArchiveFinalizationException", "completeArchiveSuccess", "completeArchiveSuccessTerminal", "completeArchiveFailure", "Lcom/arizona/launcher/ArchiveServiceFailure;", "archiveCacheAnchor", "Ljava/io/File;", "archiveStorageUsesSingleDevice", "gameRoot", "downloadStorageRoot", "(Ljava/io/File;Ljava/io/File;)Ljava/lang/Boolean;", "archiveMirrorExecutionCoordinator", "activeArchiveSession", "activeArchiveStateStore", "activeArchiveStateMaintenance", "notifyArchiveUpdateFailure", "errno", "failureDetails", "Lcom/arizona/launcher/DownloadFailureDetails;", "requiredFreeSpaceBytes", "(Ljava/lang/String;Lcom/arizona/launcher/UpdateService$Errno;Lcom/arizona/launcher/DownloadFailureDetails;Ljava/lang/Long;Ljava/lang/Long;)V", "updateStatusInfoAndProgress", "populateUpdateStatusSnapshot", "bundle", "Landroid/os/Bundle;", "status", "archiveIndeterminate", "(Landroid/os/Bundle;Lcom/arizona/launcher/UpdateService$UpdateStatus;Ljava/lang/Boolean;)V", "visibleArchiveInstallerPhase", "isArchiveProgressIndeterminate", UpdateServiceContract.BundleKey.TIME_LEFT, "progress", "Lcom/arizona/launcher/UpdateTransferProgressSnapshot;", "setUpdateStatus", "sendToActivity", "message", "Landroid/os/Message;", "sendToRecipient", "onFailure", "requestLauncherUpdateCheck", "requestLauncherApkDownload", "forceRedownload", "replayLauncherProgress", "sendLauncherUpdateRequired", "replayReadyLauncherApk", "hasReadyLauncherApk", "markReadyLauncherApk", "clearReadyLauncherApk", "launcherApkFile", "beginLauncherCheckOperation", "beginLauncherApkOperation", "isCurrentLauncherCheckOperation", "isCurrentLauncherApkOperation", "setLauncherOperationHealthy", "completeLauncherCheck", "needsUpdate", "promoteLauncherForeground", "externalFilesRoot", "beginLauncherProgress", "updateLauncherProgress", "downloadedBytes", "totalBytes", "attempt", "resumed", "(JLjava/lang/Long;IZ)V", "completeLauncherProgress", "completeLauncherApk", "markServerUnreachable", "deferResult", "localStorageFailure", "Lcom/arizona/launcher/updater/apk/LauncherApkLocalStorageFailure;", "recordLauncherException", "", "requestFullFileCheck", "beginFileCheckOperation", "isCurrentFileCheckOperation", "finishFileCheckOperation", "onFileCheckAuditFailure", "fallback", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePayloadAuditResult$Unavailable;", "onFileCheckRepairScheduled", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePayloadAuditResult$RepairScheduled;", "markFileCheckRecoveryRequired", "markGameUpdateRequiredAfterFileCheck", "completeFullFileCheck", "requestCheckUpdateAndDownload", "restartMirrorCycle", "notifyCheckUpdateAndDownloadUnreachable", "Companion", "Errno", "UpdateStatus", "GameStatus", "ForegroundPromotionResult", "ArchiveFinalizationAudit", "ViceCityRequestResult", "IncomingHandler", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 @AndroidEntryPoint
-/* loaded from: classes3.dex */
 public final class UpdateService extends Hilt_UpdateService implements LauncherUpdateServiceHost, GameUpdateServiceHost, ArchiveUpdateServiceHost, FileCheckServiceHost {
     public static final String ACTION_START_FOREGROUND_SERVICE = "Start foreground";
     public static final String ACTION_STOP_FOREGROUND_SERVICE = "Stop foreground";
@@ -206,15 +192,15 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
     private AtomicReference<GameStatus> mGameStatus = new AtomicReference<>(GameStatus.Undefined);
     private final ArchiveUpdateSessionState archiveSession = new ArchiveUpdateSessionState(null, null, 3, null);
     private final ArchiveUpdateSessionState viceArchiveSession = new ArchiveUpdateSessionState(null, null, 3, null);
-    private final ArchiveStorageSpaceChecker archiveStorageSpaceChecker = ArchiveStorageSpaceChecker.Companion.android(new Function2() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda12
-        @Override // kotlin.jvm.functions.Function2
+    private final ArchiveStorageSpaceChecker archiveStorageSpaceChecker = ArchiveStorageSpaceChecker.Companion.android(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return UpdateService.archiveStorageSpaceChecker$lambda$0((String) obj, (Exception) obj2);
         }
     });
     private final UpdateTransferProgress transferProgress = new UpdateTransferProgress(null, 1, null);
-    private final Lazy launcherReadyPreferences$delegate = LazyKt.lazy(new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda13
-        @Override // kotlin.jvm.functions.Function0
+    private final Lazy launcherReadyPreferences$delegate = LazyKt.lazy(new Function0() {
+        @Override
         public final Object invoke() {
             SharedPreferences sharedPreferences;
             sharedPreferences = UpdateService.this.getSharedPreferences(UpdateService.LAUNCHER_READY_PREFERENCES, 0);
@@ -234,17 +220,15 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
     private final AtomicBoolean viceCityMutationActive = new AtomicBoolean(false);
     private final AtomicBoolean refreshAfterViceCityMutation = new AtomicBoolean(false);
 
-    /* compiled from: UpdateService.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$3;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$4;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$5;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$6;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
+        public static final int[] $EnumSwitchMapping$3;
+        public static final int[] $EnumSwitchMapping$4;
+        public static final int[] $EnumSwitchMapping$5;
+        public static final int[] $EnumSwitchMapping$6;
 
         static {
             int[] iArr = new int[ArchiveUpdaterStorageScope.values().length];
@@ -384,11 +368,9 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return true;
     }
 
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\t\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001f\u0010-\u001a\u00020.2\b\u0010/\u001a\u0004\u0018\u00010*2\b\u00100\u001a\u0004\u0018\u00010*¢\u0006\u0002\u00101J\b\u00102\u001a\u0004\u0018\u00010\u0005R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0012\u0010)\u001a\u0004\u0018\u00010*X\u0082\u000e¢\u0006\u0004\n\u0002\u0010+R\u0010\u0010,\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00063"}, d2 = {"Lcom/arizona/launcher/UpdateService$Companion;", "", "<init>", "()V", "TAG", "", "ACTION_START_FOREGROUND_SERVICE", "ACTION_STOP_FOREGROUND_SERVICE", "CHECK_UPDATE", "", "UPDATE_GAME_DATA", "CHECK_LAUNCHER_UPDATE", "UPDATE_STATUS", "GAME_STATUS", "UPDATE_LAUNCHER", "UPDATE_INFO", "FULL_CHECK", "CHECK_STATE_ERROR", "CHECK_AND_UPDATE", "QUERY_VICE_CITY_CONTENT", "RETAIN_VICE_CITY_CONTENT", "DELETE_VICE_CITY_CONTENT", "ACTIVATE_VICE_CITY_CONTENT", "BYTE_TO_KILOBYTE_DIVIDER", "LAUNCHER_RESULT_DELAY_MS", "", "LAUNCHER_READY_PREFERENCES", "LAUNCHER_READY_FLAG", "LAUNCHER_READY_BYTES", "LAUNCHER_READY_SOURCE_VERSION_CODE", "NEED_UPDATE_MSG", "ERRNO_MSG", "NEED_FREE_SPACE_SIZE_MSG", "NEED_GAME_FREE_SPACE_SIZE_MSG", "NEED_DOWNLOAD_FREE_SPACE_SIZE_MSG", "ARCHIVE_STORAGE_SAME_DEVICE_MSG", "UPDATE_SERVICE_CHANNEL_ID", "FOREGROUND_NOTIFICATION_ID", "RETRY_FLAG_ARIZONA", "RETRY_FLAG_RODINA", "RETRY_FLAG_BRAZIL", "benchmarkRetryEnabledOverride", "", "Ljava/lang/Boolean;", "benchmarkObservedDownloadMode", "setBenchmarkDownloadModesForTests", "", "retryEnabled", "archiveEnabled", "(Ljava/lang/Boolean;Ljava/lang/Boolean;)V", "getBenchmarkObservedDownloadModeForTests", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -404,14 +386,10 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0019\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010j\u0002\b\u0011j\u0002\b\u0012j\u0002\b\u0013¨\u0006\u0014"}, d2 = {"Lcom/arizona/launcher/UpdateService$Errno;", "", "code", "", "description", "", "<init>", "(Ljava/lang/String;IILjava/lang/String;)V", "getCode", "()I", "getDescription", "()Ljava/lang/String;", "NoError", "UpdateServerUnreachable", "ConnectionRefused", "CorruptedFilesFound", "InsufficientStorage", "ForegroundServiceUnavailable", "ArchiveRecoveryBlocked", "StorageUnavailable", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Errno {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Errno[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Errno[] $VALUES;
         private final int code;
         private final String description;
         public static final Errno NoError = new Errno("NoError", 0, 0, "Ошибки нет");
@@ -423,7 +401,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         public static final Errno ArchiveRecoveryBlocked = new Errno("ArchiveRecoveryBlocked", 6, 6, "Архивную установку нельзя безопасно восстановить автоматически");
         public static final Errno StorageUnavailable = new Errno("StorageUnavailable", 7, 7, "Не удалось проверить свободное место для установки игровых файлов");
 
-        private static final /* synthetic */ Errno[] $values() {
+        private static final Errno[] $values() {
             return new Errno[]{NoError, UpdateServerUnreachable, ConnectionRefused, CorruptedFilesFound, InsufficientStorage, ForegroundServiceUnavailable, ArchiveRecoveryBlocked, StorageUnavailable};
         }
 
@@ -459,21 +437,17 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Lcom/arizona/launcher/UpdateService$UpdateStatus;", "", "<init>", "(Ljava/lang/String;I)V", "Undefined", "CheckUpdate", "CheckFiles", "DownloadGame", "DownloadGameData", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class UpdateStatus {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ UpdateStatus[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final UpdateStatus[] $VALUES;
         public static final UpdateStatus Undefined = new UpdateStatus("Undefined", 0);
         public static final UpdateStatus CheckUpdate = new UpdateStatus("CheckUpdate", 1);
         public static final UpdateStatus CheckFiles = new UpdateStatus("CheckFiles", 2);
         public static final UpdateStatus DownloadGame = new UpdateStatus("DownloadGame", 3);
         public static final UpdateStatus DownloadGameData = new UpdateStatus("DownloadGameData", 4);
 
-        private static final /* synthetic */ UpdateStatus[] $values() {
+        private static final UpdateStatus[] $values() {
             return new UpdateStatus[]{Undefined, CheckUpdate, CheckFiles, DownloadGame, DownloadGameData};
         }
 
@@ -499,20 +473,16 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007¨\u0006\b"}, d2 = {"Lcom/arizona/launcher/UpdateService$GameStatus;", "", "<init>", "(Ljava/lang/String;I)V", "Undefined", "UnsupportedVersion", "UpdateRequired", "Updated", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class GameStatus {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ GameStatus[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final GameStatus[] $VALUES;
         public static final GameStatus Undefined = new GameStatus("Undefined", 0);
         public static final GameStatus UnsupportedVersion = new GameStatus("UnsupportedVersion", 1);
         public static final GameStatus UpdateRequired = new GameStatus("UpdateRequired", 2);
         public static final GameStatus Updated = new GameStatus("Updated", 3);
 
-        private static final /* synthetic */ GameStatus[] $values() {
+        private static final GameStatus[] $values() {
             return new GameStatus[]{Undefined, UnsupportedVersion, UpdateRequired, Updated};
         }
 
@@ -538,8 +508,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit archiveStorageSpaceChecker$lambda$0(String message, Exception error) {
+    static final Unit archiveStorageSpaceChecker$lambda$0(String message, Exception error) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(error, "error");
         Log.e(TAG, message, error);
@@ -550,15 +519,10 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return (SharedPreferences) this.launcherReadyPreferences$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0003\u0002\u0003\u0004\u0082\u0001\u0002\u0005\u0006¨\u0006\u0007À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult;", "", "Ready", "Rejected", "Reason", "Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Ready;", "Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Rejected;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface ForegroundPromotionResult {
+    private interface ForegroundPromotionResult {
 
-        /* compiled from: UpdateService.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Ready;", "Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Ready implements ForegroundPromotionResult {
             public static final int $stable = 0;
             public static final Ready INSTANCE = new Ready();
@@ -586,15 +550,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             }
         }
 
-        /* compiled from: UpdateService.kt */
         @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0010\b\u0002\u0010\u0004\u001a\n\u0018\u00010\u0005j\u0004\u0018\u0001`\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\u0011\u0010\u000e\u001a\n\u0018\u00010\u0005j\u0004\u0018\u0001`\u0006HÆ\u0003J%\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u0010\b\u0002\u0010\u0004\u001a\n\u0018\u00010\u0005j\u0004\u0018\u0001`\u0006HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013HÖ\u0083\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0019\u0010\u0004\u001a\n\u0018\u00010\u0005j\u0004\u0018\u0001`\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fÊ\u0001\f\b\u0019\u0012\b\b\u001a\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0018"}, d2 = {"Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Rejected;", "Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult;", "reason", "Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Reason;", "cause", "Ljava/lang/Exception;", "Lkotlin/Exception;", "<init>", "(Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Reason;Ljava/lang/Exception;)V", "getReason", "()Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Reason;", "getCause", "()Ljava/lang/Exception;", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Rejected implements ForegroundPromotionResult {
             public static final int $stable = 8;
             private final Exception cause;
             private final Reason reason;
 
-            public static /* synthetic */ Rejected copy$default(Rejected rejected, Reason reason, Exception exc, int i, Object obj) {
+            public static Rejected copy$default(Rejected rejected, Reason reason, Exception exc, int i, Object obj) {
                 if ((i & 1) != 0) {
                     reason = rejected.reason;
                 }
@@ -645,7 +607,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 this.cause = exc;
             }
 
-            public /* synthetic */ Rejected(Reason reason, Exception exc, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            public Rejected(Reason reason, Exception exc, int i, DefaultConstructorMarker defaultConstructorMarker) {
                 this(reason, (i & 2) != 0 ? null : exc);
             }
 
@@ -658,19 +620,15 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             }
         }
 
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: UpdateService.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Lcom/arizona/launcher/UpdateService$ForegroundPromotionResult$Reason;", "", "<init>", "(Ljava/lang/String;I)V", "APP_IN_BACKGROUND", "SYSTEM_REJECTED", "UNEXPECTED_ERROR", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Reason {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ Reason[] $VALUES;
+            private static final EnumEntries $ENTRIES;
+            private static final Reason[] $VALUES;
             public static final Reason APP_IN_BACKGROUND = new Reason("APP_IN_BACKGROUND", 0);
             public static final Reason SYSTEM_REJECTED = new Reason("SYSTEM_REJECTED", 1);
             public static final Reason UNEXPECTED_ERROR = new Reason("UNEXPECTED_ERROR", 2);
 
-            private static final /* synthetic */ Reason[] $values() {
+            private static final Reason[] $values() {
                 return new Reason[]{APP_IN_BACKGROUND, SYSTEM_REJECTED, UNEXPECTED_ERROR};
             }
 
@@ -697,11 +655,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001d\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00032\b\u0010\u0010\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0011\u001a\u00020\u0012HÖ\u0081\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Lcom/arizona/launcher/UpdateService$ArchiveFinalizationAudit;", "", "validated", "", "block", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;", "<init>", "(ZLcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;)V", "getValidated", "()Z", "getBlock", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;", "component1", "component2", "copy", "equals", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ArchiveFinalizationAudit {
+    private static final class ArchiveFinalizationAudit {
         private final ArchiveUpdateCheckDecision.Block block;
         private final boolean validated;
 
@@ -709,7 +664,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             this(false, null, 3, null);
         }
 
-        public static /* synthetic */ ArchiveFinalizationAudit copy$default(ArchiveFinalizationAudit archiveFinalizationAudit, boolean z, ArchiveUpdateCheckDecision.Block block, int i, Object obj) {
+        public static ArchiveFinalizationAudit copy$default(ArchiveFinalizationAudit archiveFinalizationAudit, boolean z, ArchiveUpdateCheckDecision.Block block, int i, Object obj) {
             if ((i & 1) != 0) {
                 z = archiveFinalizationAudit.validated;
             }
@@ -758,7 +713,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             this.block = block;
         }
 
-        public /* synthetic */ ArchiveFinalizationAudit(boolean z, ArchiveUpdateCheckDecision.Block block, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public ArchiveFinalizationAudit(boolean z, ArchiveUpdateCheckDecision.Block block, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? false : z, (i & 2) != 0 ? null : block);
         }
 
@@ -771,7 +726,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.Hilt_UpdateService, android.app.Service
+    @Override
     public void onCreate() {
         DurableArchiveStateStore durableArchiveStateStore;
         DurableArchiveStateStore durableArchiveStateStore2;
@@ -783,8 +738,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         this.analyticsReporter = UpdateAnalyticsReporter.Companion.createAndroid$default(UpdateAnalyticsReporter.Companion, this, null, 2, null);
         this.archiveStateStore = DurableArchiveStateStore.Companion.forAndroid(new File(getNoBackupFilesDir(), "archive-updater"));
         this.viceArchiveStateStore = DurableArchiveStateStore.Companion.forAndroid(new File(getNoBackupFilesDir(), "archive-updater/vice"));
-        Function0 function0 = new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda19
-            @Override // kotlin.jvm.functions.Function0
+        Function0 function0 = new Function0() {
+            @Override
             public final Object invoke() {
                 File externalFilesDir;
                 externalFilesDir = UpdateService.this.getExternalFilesDir(null);
@@ -799,8 +754,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             durableArchiveStateStore = durableArchiveStateStore3;
         }
         this.archiveStateMaintenance = new ArchiveStateMaintenance(function0, durableArchiveStateStore, ArchiveInstalledPayloadAuditor.Companion.forAndroid(), null, 8, null);
-        Function0 function02 = new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda20
-            @Override // kotlin.jvm.functions.Function0
+        Function0 function02 = new Function0() {
+            @Override
             public final Object invoke() {
                 File externalFilesDir;
                 externalFilesDir = UpdateService.this.getExternalFilesDir(null);
@@ -823,13 +778,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             Intrinsics.throwUninitializedPropertyAccessException("metadataFetcher");
             updateMetadataFetcher2 = null;
         }
-        this.gameUpdateFlow = new GameUpdateServiceFlow(this.serviceScope, new GameUpdateCheckRunner(updateMetadataFetcher2, new UpdateService$onCreate$gameUpdateCheckRunner$1(this), new UpdateService$onCreate$gameUpdateCheckRunner$2(this), new UpdateService$onCreate$gameUpdateCheckRunner$3(FileServers.INSTANCE), new UpdateService$onCreate$gameUpdateCheckRunner$4(FileServers.INSTANCE)), this.archiveSession, this, new UpdateService$onCreate$5(FileServers.INSTANCE), new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda21
-            @Override // kotlin.jvm.functions.Function0
+        this.gameUpdateFlow = new GameUpdateServiceFlow(this.serviceScope, new GameUpdateCheckRunner(updateMetadataFetcher2, new UpdateService$onCreate$gameUpdateCheckRunner$1(this), new UpdateService$onCreate$gameUpdateCheckRunner$2(this), new UpdateService$onCreate$gameUpdateCheckRunner$3(FileServers.INSTANCE), new UpdateService$onCreate$gameUpdateCheckRunner$4(FileServers.INSTANCE)), this.archiveSession, this, new UpdateService$onCreate$5(FileServers.INSTANCE), new Function0() {
+            @Override
             public final Object invoke() {
                 return Integer.valueOf(UpdateService.onCreate$lambda$2());
             }
-        }, new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 String jsonName;
                 jsonName = UpdateJsonProvider.INSTANCE.getJsonName(UpdateService.this);
@@ -849,7 +804,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         } else {
             updateMetadataFetcher = updateMetadataFetcher3;
         }
-        LauncherUpdateConfig launcherUpdateConfig = new LauncherUpdateConfig(BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME, "release", BuildConfig.FLAVOR);
+        LauncherUpdateConfig launcherUpdateConfig = new LauncherUpdateConfig(BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME, "release", "arizona");
         UpdateAnalyticsReporter updateAnalyticsReporter2 = this.analyticsReporter;
         if (updateAnalyticsReporter2 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("analyticsReporter");
@@ -857,13 +812,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         } else {
             updateAnalyticsReporter = updateAnalyticsReporter2;
         }
-        this.launcherUpdateFlow = new LauncherUpdateServiceFlow(coroutineScope, updateMetadataFetcher, launcherApkDownloader, launcherUpdateConfig, updateAnalyticsReporter, this, new UpdateService$onCreate$12(FileServers.INSTANCE), new UpdateService$onCreate$13(FileServers.INSTANCE), new Function1() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        this.launcherUpdateFlow = new LauncherUpdateServiceFlow(coroutineScope, updateMetadataFetcher, launcherApkDownloader, launcherUpdateConfig, updateAnalyticsReporter, this, new UpdateService$onCreate$12(FileServers.INSTANCE), new UpdateService$onCreate$13(FileServers.INSTANCE), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UpdateService.onCreate$lambda$4(UpdateService.this, (Function0) obj);
             }
-        }, new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return Integer.valueOf(UpdateService.onCreate$lambda$5());
             }
@@ -895,16 +850,14 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         throw new IllegalStateException("Required value was null.".toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int onCreate$lambda$2() {
+    static final int onCreate$lambda$2() {
         return FileServers.INSTANCE.getGame_servers().length;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$4(UpdateService updateService, final Function0 block) {
+    static final Unit onCreate$lambda$4(UpdateService updateService, final Function0 block) {
         Intrinsics.checkNotNullParameter(block, "block");
-        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda18
-            @Override // java.lang.Runnable
+        updateService.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -912,12 +865,11 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int onCreate$lambda$5() {
+    static final int onCreate$lambda$5() {
         return FileServers.INSTANCE.getLauncher_servers().length;
     }
 
-    static /* synthetic */ ArchiveStartupGuard detectArchiveStartupGuard$default(UpdateService updateService, ArchiveStateMaintenance archiveStateMaintenance, int i, Object obj) {
+    static ArchiveStartupGuard detectArchiveStartupGuard$default(UpdateService updateService, ArchiveStateMaintenance archiveStateMaintenance, int i, Object obj) {
         if ((i & 1) != 0 && (archiveStateMaintenance = updateService.archiveStateMaintenance) == null) {
             Intrinsics.throwUninitializedPropertyAccessException("archiveStateMaintenance");
             archiveStateMaintenance = null;
@@ -939,140 +891,25 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ArchiveGpu selectedArchiveGpu() {
         String jsonName = UpdateJsonProvider.INSTANCE.getJsonName(this);
         return Intrinsics.areEqual(jsonName, "dxt.game.json") ? ArchiveGpu.ADRENO : Intrinsics.areEqual(jsonName, "pvr.game.json") ? ArchiveGpu.POWERVR : ArchiveGpu.MALI;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object auditEnabledArchiveContent(Continuation<? super ArchivePayloadAuditResult> continuation) {
         return auditArchiveContent(true, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0071, code lost:
-        if (r11 == r1) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0088, code lost:
-        if (r11 == r1) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00ad, code lost:
-        if (r11 == r1) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00c4, code lost:
-        if (r11 == r1) goto L33;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0094 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0095  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object auditArchiveContent(boolean z, Continuation<? super ArchivePayloadAuditResult> continuation) {
-        UpdateService$auditArchiveContent$1 updateService$auditArchiveContent$1;
-        int i;
-        ArchivePayloadAuditResult archivePayloadAuditResult;
-        ArchivePayloadAuditResult archivePayloadAuditResult2;
-        ArchivePayloadAuditResult archivePayloadAuditResult3;
-        if (continuation instanceof UpdateService$auditArchiveContent$1) {
-            updateService$auditArchiveContent$1 = (UpdateService$auditArchiveContent$1) continuation;
-            if ((updateService$auditArchiveContent$1.label & Integer.MIN_VALUE) != 0) {
-                updateService$auditArchiveContent$1.label -= Integer.MIN_VALUE;
-                Object obj = updateService$auditArchiveContent$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = updateService$auditArchiveContent$1.label;
-                ArchiveStateMaintenance archiveStateMaintenance = null;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    ArchiveStateMaintenance archiveStateMaintenance2 = this.archiveStateMaintenance;
-                    if (z) {
-                        if (archiveStateMaintenance2 == null) {
-                            Intrinsics.throwUninitializedPropertyAccessException("archiveStateMaintenance");
-                            archiveStateMaintenance2 = null;
-                        }
-                        updateService$auditArchiveContent$1.Z$0 = z;
-                        updateService$auditArchiveContent$1.label = 1;
-                        obj = archiveStateMaintenance2.auditAndPrepareRepair(updateService$auditArchiveContent$1);
-                    } else {
-                        if (archiveStateMaintenance2 == null) {
-                            Intrinsics.throwUninitializedPropertyAccessException("archiveStateMaintenance");
-                            archiveStateMaintenance2 = null;
-                        }
-                        updateService$auditArchiveContent$1.Z$0 = z;
-                        updateService$auditArchiveContent$1.label = 2;
-                        obj = archiveStateMaintenance2.auditMetadataAndPrepareRepair(updateService$auditArchiveContent$1);
-                    }
-                    return coroutine_suspended;
-                } else if (i == 1) {
-                    z = updateService$auditArchiveContent$1.Z$0;
-                    ResultKt.throwOnFailure(obj);
-                    archivePayloadAuditResult = (ArchivePayloadAuditResult) obj;
-                } else if (i != 2) {
-                    if (i == 3) {
-                        boolean z2 = updateService$auditArchiveContent$1.Z$0;
-                        archivePayloadAuditResult2 = (ArchivePayloadAuditResult) updateService$auditArchiveContent$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        archivePayloadAuditResult3 = (ArchivePayloadAuditResult) obj;
-                        return combineArchiveAudits(archivePayloadAuditResult2, archivePayloadAuditResult3);
-                    } else if (i == 4) {
-                        boolean z3 = updateService$auditArchiveContent$1.Z$0;
-                        archivePayloadAuditResult2 = (ArchivePayloadAuditResult) updateService$auditArchiveContent$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        archivePayloadAuditResult3 = (ArchivePayloadAuditResult) obj;
-                        return combineArchiveAudits(archivePayloadAuditResult2, archivePayloadAuditResult3);
-                    } else {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    }
-                } else {
-                    z = updateService$auditArchiveContent$1.Z$0;
-                    ResultKt.throwOnFailure(obj);
-                    archivePayloadAuditResult = (ArchivePayloadAuditResult) obj;
-                }
-                ArchivePayloadAuditResult archivePayloadAuditResult4 = archivePayloadAuditResult;
-                boolean z4 = z;
-                archivePayloadAuditResult2 = archivePayloadAuditResult4;
-                if (shouldAuditViceContent()) {
-                    return archivePayloadAuditResult2;
-                }
-                ArchiveStateMaintenance archiveStateMaintenance3 = this.viceArchiveStateMaintenance;
-                if (z4) {
-                    if (archiveStateMaintenance3 == null) {
-                        Intrinsics.throwUninitializedPropertyAccessException("viceArchiveStateMaintenance");
-                    } else {
-                        archiveStateMaintenance = archiveStateMaintenance3;
-                    }
-                    updateService$auditArchiveContent$1.L$0 = archivePayloadAuditResult2;
-                    updateService$auditArchiveContent$1.Z$0 = z4;
-                    updateService$auditArchiveContent$1.label = 3;
-                    obj = archiveStateMaintenance.auditAndPrepareRepair(updateService$auditArchiveContent$1);
-                } else {
-                    if (archiveStateMaintenance3 == null) {
-                        Intrinsics.throwUninitializedPropertyAccessException("viceArchiveStateMaintenance");
-                    } else {
-                        archiveStateMaintenance = archiveStateMaintenance3;
-                    }
-                    updateService$auditArchiveContent$1.L$0 = archivePayloadAuditResult2;
-                    updateService$auditArchiveContent$1.Z$0 = z4;
-                    updateService$auditArchiveContent$1.label = 4;
-                    obj = archiveStateMaintenance.auditMetadataAndPrepareRepair(updateService$auditArchiveContent$1);
-                }
-                return coroutine_suspended;
-            }
-        }
-        updateService$auditArchiveContent$1 = new UpdateService$auditArchiveContent$1(this, continuation);
-        Object obj2 = updateService$auditArchiveContent$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = updateService$auditArchiveContent$1.label;
-        ArchiveStateMaintenance archiveStateMaintenance4 = null;
-        if (i != 0) {
-        }
-        ArchivePayloadAuditResult archivePayloadAuditResult42 = archivePayloadAuditResult;
-        boolean z42 = z;
-        archivePayloadAuditResult2 = archivePayloadAuditResult42;
-        if (shouldAuditViceContent()) {
-        }
+    public final java.lang.Object auditArchiveContent(boolean r10, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchivePayloadAuditResult> r11) {
+        /*
+            Method dump skipped, instructions count: 206
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.UpdateService.auditArchiveContent(boolean, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final ArchivePayloadAuditResult combineArchiveAudits(ArchivePayloadAuditResult archivePayloadAuditResult, ArchivePayloadAuditResult archivePayloadAuditResult2) {
@@ -1124,311 +961,42 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0098  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object auditFinalizationMetadataIfNeeded(ArchiveUpdaterStorageScope archiveUpdaterStorageScope, DurableArchiveStateStore durableArchiveStateStore, ArchiveStateMaintenance archiveStateMaintenance, Continuation<? super ArchiveFinalizationAudit> continuation) {
-        UpdateService$auditFinalizationMetadataIfNeeded$1 updateService$auditFinalizationMetadataIfNeeded$1;
-        int i;
-        ArchivePayloadAuditResult archivePayloadAuditResult;
-        ArchivePayloadAuditResult.Unavailable unavailable;
-        ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode;
-        if (continuation instanceof UpdateService$auditFinalizationMetadataIfNeeded$1) {
-            updateService$auditFinalizationMetadataIfNeeded$1 = (UpdateService$auditFinalizationMetadataIfNeeded$1) continuation;
-            if ((updateService$auditFinalizationMetadataIfNeeded$1.label & Integer.MIN_VALUE) != 0) {
-                updateService$auditFinalizationMetadataIfNeeded$1.label -= Integer.MIN_VALUE;
-                Object obj = updateService$auditFinalizationMetadataIfNeeded$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = updateService$auditFinalizationMetadataIfNeeded$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    try {
-                        ArchiveStateLoadResult load = durableArchiveStateStore.load();
-                        ArchiveStateLoadResult.Loaded loaded = load instanceof ArchiveStateLoadResult.Loaded ? (ArchiveStateLoadResult.Loaded) load : null;
-                        ArchiveUpdaterState state = loaded != null ? loaded.getState() : null;
-                        if (state == null || !state.isPayloadCommitted() || state.isInstallReady()) {
-                            return new ArchiveFinalizationAudit(false, null, 3, null);
-                        }
-                        updateService$auditFinalizationMetadataIfNeeded$1.L$0 = archiveUpdaterStorageScope;
-                        updateService$auditFinalizationMetadataIfNeeded$1.L$1 = SpillingKt.nullOutSpilledVariable(durableArchiveStateStore);
-                        updateService$auditFinalizationMetadataIfNeeded$1.L$2 = SpillingKt.nullOutSpilledVariable(archiveStateMaintenance);
-                        updateService$auditFinalizationMetadataIfNeeded$1.L$3 = SpillingKt.nullOutSpilledVariable(state);
-                        updateService$auditFinalizationMetadataIfNeeded$1.label = 1;
-                        obj = archiveStateMaintenance.auditMetadataAndPrepareRepair(updateService$auditFinalizationMetadataIfNeeded$1);
-                        if (obj == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } catch (Exception e) {
-                        return new ArchiveFinalizationAudit(false, new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, archiveUpdaterStorageScope + " pre-finalization state read failed: " + e.getMessage()), 1, null);
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ArchiveUpdaterState archiveUpdaterState = (ArchiveUpdaterState) updateService$auditFinalizationMetadataIfNeeded$1.L$3;
-                    ArchiveStateMaintenance archiveStateMaintenance2 = (ArchiveStateMaintenance) updateService$auditFinalizationMetadataIfNeeded$1.L$2;
-                    DurableArchiveStateStore durableArchiveStateStore2 = (DurableArchiveStateStore) updateService$auditFinalizationMetadataIfNeeded$1.L$1;
-                    archiveUpdaterStorageScope = (ArchiveUpdaterStorageScope) updateService$auditFinalizationMetadataIfNeeded$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                archivePayloadAuditResult = (ArchivePayloadAuditResult) obj;
-                if (Intrinsics.areEqual(archivePayloadAuditResult, ArchivePayloadAuditResult.Valid.INSTANCE)) {
-                    if (archivePayloadAuditResult instanceof ArchivePayloadAuditResult.RepairScheduled) {
-                        ArchivePayloadAuditResult.RepairScheduled repairScheduled = (ArchivePayloadAuditResult.RepairScheduled) archivePayloadAuditResult;
-                        Log.w(TAG, archiveUpdaterStorageScope + " pre-finalization metadata audit scheduled repair for packages=" + repairScheduled.getMismatchedPackageIds() + " first=" + repairScheduled.getFirstMismatch());
-                        return new ArchiveFinalizationAudit(false, null, 3, null);
-                    } else if (!(archivePayloadAuditResult instanceof ArchivePayloadAuditResult.Unavailable)) {
-                        throw new NoWhenBranchMatchedException();
-                    } else {
-                        if (((ArchivePayloadAuditResult.Unavailable) archivePayloadAuditResult).getReason() == ArchivePayloadAuditUnavailableReason.GAME_ROOT_MISSING) {
-                            archiveUpdateCheckBlockCode = ArchiveUpdateCheckBlockCode.GAME_ROOT_UNAVAILABLE;
-                        } else {
-                            archiveUpdateCheckBlockCode = ArchiveUpdateCheckBlockCode.STATE_INVALID;
-                        }
-                        return new ArchiveFinalizationAudit(false, new ArchiveUpdateCheckDecision.Block(archiveUpdateCheckBlockCode, archiveUpdaterStorageScope + " pre-finalization metadata audit unavailable: " + unavailable.getReason()), 1, null);
-                    }
-                }
-                return new ArchiveFinalizationAudit(true, null, 2, null);
-            }
-        }
-        updateService$auditFinalizationMetadataIfNeeded$1 = new UpdateService$auditFinalizationMetadataIfNeeded$1(this, continuation);
-        Object obj2 = updateService$auditFinalizationMetadataIfNeeded$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = updateService$auditFinalizationMetadataIfNeeded$1.label;
-        if (i != 0) {
-        }
-        archivePayloadAuditResult = (ArchivePayloadAuditResult) obj2;
-        if (Intrinsics.areEqual(archivePayloadAuditResult, ArchivePayloadAuditResult.Valid.INSTANCE)) {
-        }
+    public final java.lang.Object auditFinalizationMetadataIfNeeded(com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterStorageScope r7, com.arizona.launcher.updater.archive.state.DurableArchiveStateStore r8, com.arizona.launcher.updater.archive.orchestrator.ArchiveStateMaintenance r9, kotlin.coroutines.Continuation<? super com.arizona.launcher.UpdateService.ArchiveFinalizationAudit> r10) {
+        /*
+            Method dump skipped, instructions count: 320
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.UpdateService.auditFinalizationMetadataIfNeeded(com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterStorageScope, com.arizona.launcher.updater.archive.state.DurableArchiveStateStore, com.arizona.launcher.updater.archive.orchestrator.ArchiveStateMaintenance, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0030  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00c1 A[Catch: all -> 0x003b, Exception -> 0x003e, CancellationException -> 0x0041, TryCatch #3 {all -> 0x003b, blocks: (B:12:0x0036, B:43:0x00b7, B:45:0x00c1, B:46:0x00c4, B:48:0x00c8, B:49:0x00f4, B:51:0x00f8, B:54:0x0128, B:55:0x012d, B:60:0x0133, B:65:0x016b), top: B:70:0x002e }] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00c4 A[Catch: all -> 0x003b, Exception -> 0x003e, CancellationException -> 0x0041, TryCatch #3 {all -> 0x003b, blocks: (B:12:0x0036, B:43:0x00b7, B:45:0x00c1, B:46:0x00c4, B:48:0x00c8, B:49:0x00f4, B:51:0x00f8, B:54:0x0128, B:55:0x012d, B:60:0x0133, B:65:0x016b), top: B:70:0x002e }] */
-    /* JADX WARN: Type inference failed for: r12v6 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object runPrimaryGameCheckPreflight(long j, Continuation<? super ArchiveUpdateCheckDecision.Block> continuation) {
-        UpdateService$runPrimaryGameCheckPreflight$1 updateService$runPrimaryGameCheckPreflight$1;
-        int i;
-        EngineResourceGenerationEvaluation.Ready ready;
-        long j2;
-        ArchivePayloadAuditResult archivePayloadAuditResult;
-        try {
-            if (continuation instanceof UpdateService$runPrimaryGameCheckPreflight$1) {
-                updateService$runPrimaryGameCheckPreflight$1 = (UpdateService$runPrimaryGameCheckPreflight$1) continuation;
-                if ((updateService$runPrimaryGameCheckPreflight$1.label & Integer.MIN_VALUE) != 0) {
-                    updateService$runPrimaryGameCheckPreflight$1.label -= Integer.MIN_VALUE;
-                    Object obj = updateService$runPrimaryGameCheckPreflight$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = updateService$runPrimaryGameCheckPreflight$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        if (!isCurrentUpdateOperation(UpdateOperationKind.CHECK_UPDATE, j)) {
-                            return null;
-                        }
-                        EngineResourceGenerationController engineResourceGenerationController = this.resourceGeneration;
-                        if (engineResourceGenerationController == null) {
-                            Intrinsics.throwUninitializedPropertyAccessException("resourceGeneration");
-                            engineResourceGenerationController = null;
-                        }
-                        EngineResourceGenerationEvaluation evaluationFor = engineResourceGenerationController.evaluationFor(j);
-                        if (evaluationFor instanceof EngineResourceGenerationEvaluation.Corrupt) {
-                            return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_CORRUPT, ((EngineResourceGenerationEvaluation.Corrupt) evaluationFor).getReason());
-                        }
-                        if (!(evaluationFor instanceof EngineResourceGenerationEvaluation.Ready)) {
-                            throw new NoWhenBranchMatchedException();
-                        }
-                        if (((EngineResourceGenerationEvaluation.Ready) evaluationFor).getAction() == EngineResourceGenerationAction.MIGRATE) {
-                            Log.i(TAG, "Skipping archive metadata audit while resource generation " + ready.getTarget() + " is pending");
-                            return null;
-                        }
-                        long elapsedRealtime = SystemClock.elapsedRealtime();
-                        try {
-                            updateService$runPrimaryGameCheckPreflight$1.J$0 = j;
-                            updateService$runPrimaryGameCheckPreflight$1.J$1 = elapsedRealtime;
-                            updateService$runPrimaryGameCheckPreflight$1.label = 1;
-                            obj = auditArchiveContent(false, updateService$runPrimaryGameCheckPreflight$1);
-                            if (obj == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                            j2 = elapsedRealtime;
-                        } catch (CancellationException e) {
-                            throw e;
-                        } catch (Exception e2) {
-                            e = e2;
-                            j2 = elapsedRealtime;
-                            Log.e(TAG, "Primary archive metadata audit failed", e);
-                            ArchiveUpdateCheckDecision.Block block = new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, "primary archive metadata audit failed: " + e.getMessage());
-                            Log.i(TAG, "Primary archive metadata audit durationMs=" + (SystemClock.elapsedRealtime() - j2));
-                            return block;
-                        } catch (Throwable th) {
-                            th = th;
-                            this = elapsedRealtime;
-                            Log.i(TAG, "Primary archive metadata audit durationMs=" + (SystemClock.elapsedRealtime() - this));
-                            throw th;
-                        }
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        j2 = updateService$runPrimaryGameCheckPreflight$1.J$1;
-                        long j3 = updateService$runPrimaryGameCheckPreflight$1.J$0;
-                        try {
-                            ResultKt.throwOnFailure(obj);
-                        } catch (CancellationException e3) {
-                            throw e3;
-                        } catch (Exception e4) {
-                            e = e4;
-                            Log.e(TAG, "Primary archive metadata audit failed", e);
-                            ArchiveUpdateCheckDecision.Block block2 = new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, "primary archive metadata audit failed: " + e.getMessage());
-                            Log.i(TAG, "Primary archive metadata audit durationMs=" + (SystemClock.elapsedRealtime() - j2));
-                            return block2;
-                        }
-                    }
-                    archivePayloadAuditResult = (ArchivePayloadAuditResult) obj;
-                    if (!Intrinsics.areEqual(archivePayloadAuditResult, ArchivePayloadAuditResult.Valid.INSTANCE)) {
-                        Unit unit = Unit.INSTANCE;
-                    } else if (archivePayloadAuditResult instanceof ArchivePayloadAuditResult.RepairScheduled) {
-                        Boxing.boxInt(Log.w(TAG, "Archive metadata audit scheduled repair for packages=" + ((ArchivePayloadAuditResult.RepairScheduled) archivePayloadAuditResult).getMismatchedPackageIds() + " first=" + ((ArchivePayloadAuditResult.RepairScheduled) archivePayloadAuditResult).getFirstMismatch()));
-                    } else if (!(archivePayloadAuditResult instanceof ArchivePayloadAuditResult.Unavailable)) {
-                        throw new NoWhenBranchMatchedException();
-                    } else {
-                        Boxing.boxInt(Log.d(TAG, "Archive metadata audit unavailable: " + ((ArchivePayloadAuditResult.Unavailable) archivePayloadAuditResult).getReason()));
-                    }
-                    Log.i(TAG, "Primary archive metadata audit durationMs=" + (SystemClock.elapsedRealtime() - j2));
-                    return null;
-                }
-            }
-            if (i != 0) {
-            }
-            archivePayloadAuditResult = (ArchivePayloadAuditResult) obj;
-            if (!Intrinsics.areEqual(archivePayloadAuditResult, ArchivePayloadAuditResult.Valid.INSTANCE)) {
-            }
-            Log.i(TAG, "Primary archive metadata audit durationMs=" + (SystemClock.elapsedRealtime() - j2));
-            return null;
-        } catch (Throwable th2) {
-            th = th2;
-        }
-        updateService$runPrimaryGameCheckPreflight$1 = new UpdateService$runPrimaryGameCheckPreflight$1(this, continuation);
-        Object obj2 = updateService$runPrimaryGameCheckPreflight$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = updateService$runPrimaryGameCheckPreflight$1.label;
+    public final java.lang.Object runPrimaryGameCheckPreflight(long r13, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckDecision.Block> r15) {
+        /*
+            Method dump skipped, instructions count: 412
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.UpdateService.runPrimaryGameCheckPreflight(long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002b  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0056  */
-    /* JADX WARN: Type inference failed for: r10v0 */
-    /* JADX WARN: Type inference failed for: r10v1, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r10v2 */
-    /* JADX WARN: Type inference failed for: r1v11 */
-    /* JADX WARN: Type inference failed for: r1v8 */
-    /* JADX WARN: Type inference failed for: r1v9, types: [int, boolean] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object prepareGameUpdateCheck(String str, String str2, UpdateOperationKind updateOperationKind, long j, Continuation<? super ArchiveUpdateCheckDecision> continuation) {
-        UpdateService$prepareGameUpdateCheck$1 updateService$prepareGameUpdateCheck$1;
-        int i;
-        String str3;
-        ?? r1;
-        String str4;
-        try {
-            if (continuation instanceof UpdateService$prepareGameUpdateCheck$1) {
-                updateService$prepareGameUpdateCheck$1 = (UpdateService$prepareGameUpdateCheck$1) continuation;
-                if ((updateService$prepareGameUpdateCheck$1.label & Integer.MIN_VALUE) != 0) {
-                    updateService$prepareGameUpdateCheck$1.label -= Integer.MIN_VALUE;
-                    UpdateService$prepareGameUpdateCheck$1 updateService$prepareGameUpdateCheck$12 = updateService$prepareGameUpdateCheck$1;
-                    Object obj = updateService$prepareGameUpdateCheck$12.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = updateService$prepareGameUpdateCheck$12.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        EngineResourceGenerationController engineResourceGenerationController = this.resourceGeneration;
-                        if (engineResourceGenerationController == null) {
-                            Intrinsics.throwUninitializedPropertyAccessException("resourceGeneration");
-                            engineResourceGenerationController = null;
-                        }
-                        EngineResourceGenerationEvaluation evaluationFor = engineResourceGenerationController.evaluationFor(j);
-                        if (evaluationFor instanceof EngineResourceGenerationEvaluation.Corrupt) {
-                            return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_CORRUPT, ((EngineResourceGenerationEvaluation.Corrupt) evaluationFor).getReason());
-                        }
-                        if ((evaluationFor instanceof EngineResourceGenerationEvaluation.Ready) && ((EngineResourceGenerationEvaluation.Ready) evaluationFor).getAction() == EngineResourceGenerationAction.MIGRATE) {
-                            str3 = null;
-                            r1 = 1;
-                        } else {
-                            str3 = null;
-                            r1 = 0;
-                        }
-                        ?? r10 = (!(evaluationFor instanceof EngineResourceGenerationEvaluation.Ready) || ((EngineResourceGenerationEvaluation.Ready) evaluationFor).getAction() == EngineResourceGenerationAction.UP_TO_DATE) ? 0 : 1;
-                        boolean isViceCityEnabled = isViceCityEnabled();
-                        if (isViceCityEnabled) {
-                            try {
-                                str4 = str;
-                                str3 = this.viceCityManifestExtractor.extractOrNull(str4);
-                            } catch (OriginalTzViceCityManifestSectionException e) {
-                                return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.ARCHIVE_MANIFEST_INVALID, e.getMessage());
-                            }
-                        } else {
-                            str4 = str;
-                        }
-                        String str5 = str3;
-                        updateService$prepareGameUpdateCheck$12.L$0 = SpillingKt.nullOutSpilledVariable(str);
-                        updateService$prepareGameUpdateCheck$12.L$1 = SpillingKt.nullOutSpilledVariable(str2);
-                        updateService$prepareGameUpdateCheck$12.L$2 = SpillingKt.nullOutSpilledVariable(updateOperationKind);
-                        updateService$prepareGameUpdateCheck$12.L$3 = SpillingKt.nullOutSpilledVariable(evaluationFor);
-                        updateService$prepareGameUpdateCheck$12.L$4 = SpillingKt.nullOutSpilledVariable(str5);
-                        updateService$prepareGameUpdateCheck$12.J$0 = j;
-                        updateService$prepareGameUpdateCheck$12.I$0 = r1;
-                        updateService$prepareGameUpdateCheck$12.I$1 = r10;
-                        updateService$prepareGameUpdateCheck$12.Z$0 = isViceCityEnabled;
-                        updateService$prepareGameUpdateCheck$12.label = 1;
-                        obj = ArchiveUpdateTransactionLock.INSTANCE.withLock(new UpdateService$prepareGameUpdateCheck$2(r1, this, isViceCityEnabled, str5, updateOperationKind, j, str2, str4, r10, null), updateService$prepareGameUpdateCheck$12);
-                        if (obj == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        boolean z = updateService$prepareGameUpdateCheck$12.Z$0;
-                        int i2 = updateService$prepareGameUpdateCheck$12.I$1;
-                        int i3 = updateService$prepareGameUpdateCheck$12.I$0;
-                        long j2 = updateService$prepareGameUpdateCheck$12.J$0;
-                        String str6 = (String) updateService$prepareGameUpdateCheck$12.L$4;
-                        EngineResourceGenerationEvaluation engineResourceGenerationEvaluation = (EngineResourceGenerationEvaluation) updateService$prepareGameUpdateCheck$12.L$3;
-                        UpdateOperationKind updateOperationKind2 = (UpdateOperationKind) updateService$prepareGameUpdateCheck$12.L$2;
-                        String str7 = (String) updateService$prepareGameUpdateCheck$12.L$1;
-                        String str8 = (String) updateService$prepareGameUpdateCheck$12.L$0;
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    return (ArchiveUpdateCheckDecision) obj;
-                }
-            }
-            if (i != 0) {
-            }
-            return (ArchiveUpdateCheckDecision) obj;
-        } catch (CancellationException e2) {
-            throw e2;
-        } catch (Exception e3) {
-            Log.e(TAG, "Archive update check failed", e3);
-            return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, e3.getMessage());
-        }
-        updateService$prepareGameUpdateCheck$1 = new UpdateService$prepareGameUpdateCheck$1(this, continuation);
-        UpdateService$prepareGameUpdateCheck$1 updateService$prepareGameUpdateCheck$122 = updateService$prepareGameUpdateCheck$1;
-        Object obj2 = updateService$prepareGameUpdateCheck$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = updateService$prepareGameUpdateCheck$122.label;
+    public final java.lang.Object prepareGameUpdateCheck(java.lang.String r18, java.lang.String r19, com.arizona.launcher.UpdateOperationKind r20, long r21, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckDecision> r23) {
+        /*
+            Method dump skipped, instructions count: 290
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.UpdateService.prepareGameUpdateCheck(java.lang.String, java.lang.String, com.arizona.launcher.UpdateOperationKind, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ArchiveUpdateCheckCoordinator archiveCheckCoordinator(ArchiveUpdaterStorageScope archiveUpdaterStorageScope, UpdateOperationKind updateOperationKind, long j, String str) {
         DurableArchiveStateStore durableArchiveStateStore;
         DurableArchiveStateStore durableArchiveStateStore2;
@@ -1463,7 +1031,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return new UpdateService$archiveIndexRetryListener$1(this, updateOperationKind, j, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final EngineResourceCleanupRequest resourceCleanupRequest(ArchiveManifest archiveManifest, ArchiveManifest archiveManifest2) {
         File archiveCacheAnchor;
         ArchiveUpdaterStorageRoots archiveStorageRoots;
@@ -1493,7 +1060,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return new EngineResourceCleanupRequest(externalFilesDir, archiveCacheAnchor, noBackupFilesDir, downloadRoot, downloadRoot2, workRoot, durableArchiveStateStore2, durableArchiveStateStore, archiveManifest, archiveManifest2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean resourceLanesReady() {
         DurableArchiveStateStore durableArchiveStateStore = this.archiveStateStore;
         DurableArchiveStateStore durableArchiveStateStore2 = null;
@@ -1510,7 +1076,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return EngineResourceGenerationControllerKt.engineResourceGenerationLanesReady(durableArchiveStateStore, durableArchiveStateStore2, isViceCityEnabled() && this.viceContentAvailable);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean gameActivityExists() {
         GTASA gtasa = GTASA.getInstance();
         if (gtasa == null) {
@@ -1523,7 +1088,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return ArchiveDownloadRootResolver.Companion.getProcess().resolve(this, archiveUpdaterStorageScope);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String currentArchiveLaneCollisionDetail() {
         try {
             ArchiveContentCollisionGuard archiveContentCollisionGuard = ArchiveContentCollisionGuard.INSTANCE;
@@ -1554,18 +1118,15 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return SettingsMenuDefaults.prefs(this).getBoolean(SettingsMenuDefaults.KEY_VICE_CITY_ENABLED, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0018\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B;\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\t\u001a\u00020\u0003¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0018\u001a\u0004\u0018\u00010\u0007HÆ\u0003J\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0013J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003JD\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\t\u001a\u00020\u0003HÆ\u0001¢\u0006\u0002\u0010\u001cJ\u0014\u0010\u001d\u001a\u00020\u00032\b\u0010\u001e\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001f\u001a\u00020 HÖ\u0081\u0004J\n\u0010!\u001a\u00020\u0007HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0015\u0010\b\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0014\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\r¨\u0006\""}, d2 = {"Lcom/arizona/launcher/UpdateService$ViceCityRequestResult;", "", FirebaseAnalytics.Param.SUCCESS, "", "sizeBytes", "", UpdateServiceContract.BundleKey.DETAIL, "", "enabled", "refresh", "<init>", "(ZJLjava/lang/String;Ljava/lang/Boolean;Z)V", "getSuccess", "()Z", "getSizeBytes", "()J", "getDetail", "()Ljava/lang/String;", "getEnabled", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getRefresh", "component1", "component2", "component3", "component4", "component5", "copy", "(ZJLjava/lang/String;Ljava/lang/Boolean;Z)Lcom/arizona/launcher/UpdateService$ViceCityRequestResult;", "equals", "other", "hashCode", "", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ViceCityRequestResult {
+    private static final class ViceCityRequestResult {
         private final String detail;
         private final Boolean enabled;
         private final boolean refresh;
         private final long sizeBytes;
         private final boolean success;
 
-        public static /* synthetic */ ViceCityRequestResult copy$default(ViceCityRequestResult viceCityRequestResult, boolean z, long j, String str, Boolean bool, boolean z2, int i, Object obj) {
+        public static ViceCityRequestResult copy$default(ViceCityRequestResult viceCityRequestResult, boolean z, long j, String str, Boolean bool, boolean z2, int i, Object obj) {
             if ((i & 1) != 0) {
                 z = viceCityRequestResult.success;
             }
@@ -1645,7 +1206,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             this.refresh = z2;
         }
 
-        public /* synthetic */ ViceCityRequestResult(boolean z, long j, String str, Boolean bool, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public ViceCityRequestResult(boolean z, long j, String str, Boolean bool, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(z, (i & 2) != 0 ? 0L : j, (i & 4) != 0 ? null : str, (i & 8) != 0 ? null : bool, (i & 16) != 0 ? false : z2);
         }
 
@@ -1670,22 +1231,18 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void queryViceCityContent(long j, Messenger messenger) {
         launchViceCityRequest(11, j, messenger, new UpdateService$queryViceCityContent$1(this, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void retainViceCityContent(long j, Messenger messenger) {
         launchViceCityRequest(12, j, messenger, new UpdateService$retainViceCityContent$1(this, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void deleteViceCityContent(long j, Messenger messenger) {
         launchViceCityRequest(13, j, messenger, new UpdateService$deleteViceCityContent$1(this, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void activateViceCityContent(long j, Messenger messenger) {
         launchViceCityRequest(14, j, messenger, new UpdateService$activateViceCityContent$1(this, null));
     }
@@ -1698,12 +1255,10 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final <T> Object withViceCityArchiveLock(Function0<? extends T> function0, Continuation<? super T> continuation) {
         return ArchiveUpdateTransactionLock.INSTANCE.withLock(new UpdateService$withViceCityArchiveLock$2(function0, null), continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean persistViceCityPreference(boolean z) {
         return SettingsMenuDefaults.prefs(this).edit().putBoolean(SettingsMenuDefaults.KEY_VICE_CITY_ENABLED, z).commit();
     }
@@ -1714,11 +1269,10 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void dispatchPendingViceCityRefresh() {
         if (!Intrinsics.areEqual(Looper.myLooper(), Looper.getMainLooper())) {
-            this.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda16
-                @Override // java.lang.Runnable
+            this.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     UpdateService.dispatchPendingViceCityRefresh$dispatchPendingViceCityRefresh(UpdateService.this);
                 }
@@ -1742,17 +1296,15 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void dispatchPendingViceCityRefresh$dispatchPendingViceCityRefresh(UpdateService updateService) {
         Intrinsics.checkNotNullParameter(updateService, "<this>");
         updateService.dispatchPendingViceCityRefresh();
     }
 
-    static /* synthetic */ void sendViceCityContentResult$default(UpdateService updateService, Messenger messenger, int i, long j, boolean z, long j2, String str, int i2, Object obj) {
+    static void sendViceCityContentResult$default(UpdateService updateService, Messenger messenger, int i, long j, boolean z, long j2, String str, int i2, Object obj) {
         updateService.sendViceCityContentResult(messenger, i, j, z, (i2 & 16) != 0 ? 0L : j2, (i2 & 32) != 0 ? null : str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendViceCityContentResult(Messenger messenger, int i, long j, boolean z, long j2, String str) {
         Message obtain = Message.obtain(this.mInHandler, i);
         obtain.getData().putLong(UpdateServiceContract.BundleKey.REQUEST_ID, j);
@@ -1771,7 +1323,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onPreparedGameUpdateCheck(ArchiveUpdateCheckDecision archiveUpdateCheckDecision, ArchiveUpdateSessionSnapshot archiveUpdateSessionSnapshot) {
         if (archiveUpdateCheckDecision instanceof ArchiveUpdateCheckDecision.UseArchive) {
             ArchiveUpdateCheckDecision.UseArchive useArchive = (ArchiveUpdateCheckDecision.UseArchive) archiveUpdateCheckDecision;
@@ -1829,7 +1380,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isCurrentUpdateOperation(UpdateOperationKind updateOperationKind, long j) {
         return this.serviceAlive.get() && this.updateOperationCoordinator.isCurrent(updateOperationKind, j);
     }
@@ -1852,7 +1402,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // android.app.Service
+    @Override
     public int onStartCommand(Intent intent, int i, int i2) {
         Log.i(TAG, "onStartCommand");
         int onStartCommand = super.onStartCommand(intent, i, i2);
@@ -1877,7 +1427,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return onStartCommand;
     }
 
-    static /* synthetic */ ForegroundPromotionResult startForegroundService$default(UpdateService updateService, boolean z, int i, Object obj) {
+    static ForegroundPromotionResult startForegroundService$default(UpdateService updateService, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -1916,13 +1466,11 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return new ForegroundPromotionResult.Rejected(ForegroundPromotionResult.Reason.APP_IN_BACKGROUND, null, 2, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isDeviceOnline() {
         NetworkCapabilities activeNetworkCapabilities = activeNetworkCapabilities();
         return activeNetworkCapabilities != null && activeNetworkCapabilities.hasCapability(12);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isDeviceNetworkValidated() {
         NetworkCapabilities activeNetworkCapabilities = activeNetworkCapabilities();
         return activeNetworkCapabilities != null && activeNetworkCapabilities.hasCapability(16);
@@ -2001,7 +1549,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         stopSelf();
     }
 
-    @Override // android.app.Service
+    @Override
     public IBinder onBind(Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         Log.v(TAG, "onBind");
@@ -2012,27 +1560,27 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return null;
     }
 
-    @Override // android.app.Service
+    @Override
     public boolean onUnbind(Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         Log.i(TAG, "onUnbind");
         return false;
     }
 
-    @Override // android.app.Service
+    @Override
     public void onRebind(Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         Log.i(TAG, "onRebind");
     }
 
-    @Override // android.app.Service
+    @Override
     public void onDestroy() {
         Log.i(TAG, "onDestroy");
         releaseServiceResources();
         super.onDestroy();
     }
 
-    @Override // android.app.Service
+    @Override
     public void onTaskRemoved(Intent intent) {
         Log.i(TAG, "onTaskRemoved");
         if (LauncherUpdateLifecyclePolicy.INSTANCE.keepRunningAfterTaskRemoved(activeUpdateOperation())) {
@@ -2091,7 +1639,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         this.serviceHandlerThread = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean requestCheckUpdate() {
         FileServers.INSTANCE.refreshGameServers();
         GameUpdateServiceFlow gameUpdateServiceFlow = this.gameUpdateFlow;
@@ -2102,22 +1649,22 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return gameUpdateServiceFlow.requestCheck();
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public Long beginGameCheckOperation(boolean z) {
         return beginUpdateOperation(gameCheckOperationKind(z));
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public boolean isCurrentGameCheckOperation(boolean z, long j) {
         return isCurrentUpdateOperation(gameCheckOperationKind(z), j);
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void finishGameCheckOperation(boolean z, long j) {
         finishUpdateOperation(gameCheckOperationKind(z), j);
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void onGameCheckStarted(boolean z) {
         Log.i(TAG, "checkUpdate: requesting server for update json");
         boolean isViceCityEnabled = isViceCityEnabled();
@@ -2132,7 +1679,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         this.mLastOperationStatus = Errno.NoError;
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void onGameMetadataLoaded(boolean z, String response) {
         Intrinsics.checkNotNullParameter(response, "response");
         if (isViceCityEnabled()) {
@@ -2144,7 +1691,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         setUpdateStatus(UpdateStatus.CheckFiles);
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void onGameCheckMirrorRetry(String server, String source) {
         Intrinsics.checkNotNullParameter(server, "server");
         Intrinsics.checkNotNullParameter(source, "source");
@@ -2152,7 +1699,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         Log.w(TAG, "Retry " + source + " from mirror: " + server);
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void completeGameCheckServerEmpty(boolean z) {
         if (z) {
             notifyCheckUpdateAndDownloadUnreachable$default(this, UpdateAnalyticsErrorEvent.CHECK_AND_DOWNLOAD_SERVER_EMPTY, null, null, 6, null);
@@ -2161,7 +1708,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void completeGameCheckMetadataFailed(boolean z, UpdateMetadataHttpResult failure, String failedServer) {
         Intrinsics.checkNotNullParameter(failure, "failure");
         Intrinsics.checkNotNullParameter(failedServer, "failedServer");
@@ -2173,7 +1720,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.GameUpdateServiceHost
+    @Override
     public void completePreparedGameCheck(boolean z, boolean z2, ArchiveUpdateCheckDecision.Block block) {
         DownloadFailureDetails downloadFailureDetails;
         if (!z) {
@@ -2211,7 +1758,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         stopForegroundService();
     }
 
-    static /* synthetic */ void notifyGameUpdateCheckUnreachable$default(UpdateService updateService, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, boolean z, boolean z2, String str, UpdateMetadataHttpResult updateMetadataHttpResult, String str2, int i, Object obj) {
+    static void notifyGameUpdateCheckUnreachable$default(UpdateService updateService, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, boolean z, boolean z2, String str, UpdateMetadataHttpResult updateMetadataHttpResult, String str2, int i, Object obj) {
         if ((i & 4) != 0) {
             z2 = true;
         }
@@ -2258,7 +1805,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return this.archiveSession.snapshot().getHasPendingWork() || hasPendingViceArchiveWork();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void resetGameStatus() {
         Log.i(TAG, "resetGameStatus");
         this.mGameStatus.set(isGameDataUpdateExists() ? GameStatus.UpdateRequired : GameStatus.Updated);
@@ -2346,7 +1892,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return saturatedAdd(this.archiveSession.snapshot().getStorageRequirements().getDownloadBytes(), hasPendingViceArchiveWork() ? this.viceArchiveSession.snapshot().getStorageRequirements().getDownloadBytes() : 0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final long remainingLaterArchiveLaneBytes() {
         if (this.activeArchiveScope == ArchiveUpdaterStorageScope.BASE && hasPendingViceArchiveWork()) {
             return this.viceArchiveSession.snapshot().getStorageRequirements().getDownloadBytes();
@@ -2354,7 +1899,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ArchiveStorageRequirementsSnapshot combinedArchiveStorageRequirements() {
         ArchiveStorageRequirementsSnapshot archiveStorageRequirementsSnapshot;
         ArchiveStorageRequirementsSnapshot storageRequirements = this.archiveSession.snapshot().getStorageRequirements();
@@ -2375,27 +1919,27 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return coerceAtLeast + coerceAtLeast2;
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public boolean isArchiveServiceAlive() {
         return this.serviceAlive.get();
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public UpdateOperationSnapshot activeUpdateOperation() {
         return this.updateOperationCoordinator.current();
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public Long beginArchiveOperation() {
         return beginUpdateOperation(UpdateOperationKind.ARCHIVE_UPDATE);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public boolean isCurrentArchiveOperation(long j) {
         return isCurrentUpdateOperation(UpdateOperationKind.ARCHIVE_UPDATE, j);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void finishArchiveOperation(long j) {
         boolean finish = this.updateOperationCoordinator.finish(UpdateOperationKind.ARCHIVE_UPDATE, j);
         if (!finish || !this.continueWithViceAfterBase) {
@@ -2419,7 +1963,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         archiveUpdateServiceFlow.requestDownload();
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void onArchiveRequestCoalesced(boolean z, UpdateOperationKind updateOperationKind) {
         if (z) {
             Log.i(TAG, "Archive game-data update already active; coalescing duplicate request");
@@ -2429,12 +1973,12 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         Log.i(TAG, "Coalesce game-data request while " + updateOperationKind + " is active");
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void onArchiveStartupCorrupt() {
         notifyArchiveUpdateFailure$default(this, "archive journal is corrupt", Errno.ArchiveRecoveryBlocked, null, null, null, 28, null);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void requestArchiveManifestRefresh(String reason, boolean z) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         if (z) {
@@ -2445,40 +1989,38 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         requestCheckUpdateAndDownload$default(this, false, 1, null);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void setArchiveBenchmarkMode(String mode) {
         Intrinsics.checkNotNullParameter(mode, "mode");
         benchmarkObservedDownloadMode = mode;
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void onArchiveDownloadSelected() {
         Log.d(TAG, "updateGameData: game data update exists, downloading game data...");
         setUpdateStatus(UpdateStatus.DownloadGameData);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void onArchiveNoWork() {
         EngineResourceGenerationController engineResourceGenerationController = this.resourceGeneration;
         if (engineResourceGenerationController == null) {
             Intrinsics.throwUninitializedPropertyAccessException("resourceGeneration");
             engineResourceGenerationController = null;
         }
-        engineResourceGenerationController.onNoWork(new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        engineResourceGenerationController.onNoWork(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateService.onArchiveNoWork$lambda$0(UpdateService.this);
             }
         }, new UpdateService$onArchiveNoWork$2(this));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onArchiveNoWork$lambda$0(UpdateService updateService) {
+    static final Unit onArchiveNoWork$lambda$0(UpdateService updateService) {
         updateService.requestArchiveManifestRefresh("Resource generation is incomplete or corrupt; starting a fresh archive check", false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void reportArchiveDataReady() {
         Log.d(TAG, "updateGameData: game update status: undefined");
         this.archiveNetworkPending.set(false);
@@ -2504,13 +2046,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public ArchiveStorageSpaceCheckResult checkArchiveStorageSpace(ArchiveStorageRequirementsSnapshot requirements) {
         Intrinsics.checkNotNullParameter(requirements, "requirements");
         return this.archiveStorageSpaceChecker.check(getExternalFilesDir(null), archiveCacheAnchor(), requirements);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public ArchiveForegroundPromotion promoteArchiveForeground() {
         ForegroundPromotionResult startForegroundService$default = startForegroundService$default(this, false, 1, null);
         if (Intrinsics.areEqual(startForegroundService$default, ForegroundPromotionResult.Ready.INSTANCE)) {
@@ -2522,7 +2064,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return new ArchiveForegroundPromotion.Rejected(((ForegroundPromotionResult.Rejected) startForegroundService$default).getReason().name());
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void beginArchiveProgress(long j, boolean z) {
         ArchiveInstallerPhase archiveInstallerPhase;
         this.mLastOperationStatus = Errno.NoError;
@@ -2543,128 +2085,31 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         updateStatusInfoAndProgress(z);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public ArchivePackageUpdater createArchivePackageUpdater() {
         return ArchivePackageUpdater.Companion.create(this, isGameDownloadRetryEnabled(), archiveStorageRoots(this.activeArchiveScope), this.activeArchiveScope);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public ArchiveMirrorExecutionCoordinator createArchiveMirrorCoordinator(long j) {
         return archiveMirrorExecutionCoordinator(j);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00ae A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00af  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00e3  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00f1 A[RETURN] */
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object finalizeArchiveMetadata(ArchiveManifest archiveManifest, Continuation<? super ArchiveMetadataFinalizationResult> continuation) {
-        UpdateService$finalizeArchiveMetadata$1 updateService$finalizeArchiveMetadata$1;
-        int i;
-        ArchiveStateMaintenance activeArchiveStateMaintenance;
-        ArchiveManifest archiveManifest2;
-        boolean z;
-        ArchiveUpdateSessionState archiveUpdateSessionState;
-        ArchiveMetadataFinalizationResult archiveMetadataFinalizationResult;
-        ArchiveMetadataFinalizationResult archiveMetadataFinalizationResult2;
-        ArchiveUpdateCheckDecision.Block block;
-        if (continuation instanceof UpdateService$finalizeArchiveMetadata$1) {
-            updateService$finalizeArchiveMetadata$1 = (UpdateService$finalizeArchiveMetadata$1) continuation;
-            if ((updateService$finalizeArchiveMetadata$1.label & Integer.MIN_VALUE) != 0) {
-                updateService$finalizeArchiveMetadata$1.label -= Integer.MIN_VALUE;
-                Object obj = updateService$finalizeArchiveMetadata$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = updateService$finalizeArchiveMetadata$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    ArchiveUpdateSessionState activeArchiveSession = activeArchiveSession();
-                    activeArchiveStateMaintenance = activeArchiveStateMaintenance();
-                    boolean shouldPurgeMapCache = UpdateServiceKt.shouldPurgeMapCache(activeArchiveSession.snapshot());
-                    Log.i(TAG, "Archive payload committed; reconciling archive entry metadata");
-                    updateService$finalizeArchiveMetadata$1.L$0 = SpillingKt.nullOutSpilledVariable(archiveManifest);
-                    updateService$finalizeArchiveMetadata$1.L$1 = SpillingKt.nullOutSpilledVariable(activeArchiveSession);
-                    updateService$finalizeArchiveMetadata$1.L$2 = SpillingKt.nullOutSpilledVariable(activeArchiveStateMaintenance);
-                    updateService$finalizeArchiveMetadata$1.Z$0 = shouldPurgeMapCache;
-                    updateService$finalizeArchiveMetadata$1.label = 1;
-                    Object finalizePublishedMetadata = activeArchiveStateMaintenance.finalizePublishedMetadata(archiveManifest, updateService$finalizeArchiveMetadata$1);
-                    if (finalizePublishedMetadata != coroutine_suspended) {
-                        archiveManifest2 = archiveManifest;
-                        z = shouldPurgeMapCache;
-                        archiveUpdateSessionState = activeArchiveSession;
-                        obj = finalizePublishedMetadata;
-                    }
-                    return coroutine_suspended;
-                } else if (i != 1) {
-                    if (i == 2) {
-                        boolean z2 = updateService$finalizeArchiveMetadata$1.Z$0;
-                        archiveMetadataFinalizationResult2 = (ArchiveMetadataFinalizationResult) updateService$finalizeArchiveMetadata$1.L$3;
-                        ArchiveStateMaintenance archiveStateMaintenance = (ArchiveStateMaintenance) updateService$finalizeArchiveMetadata$1.L$2;
-                        ArchiveUpdateSessionState archiveUpdateSessionState2 = (ArchiveUpdateSessionState) updateService$finalizeArchiveMetadata$1.L$1;
-                        ArchiveManifest archiveManifest3 = (ArchiveManifest) updateService$finalizeArchiveMetadata$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        block = (ArchiveUpdateCheckDecision.Block) obj;
-                        if (block == null) {
-                            String detail = block.getDetail();
-                            if (detail == null) {
-                                detail = "Unable to persist completed resource generation";
-                            }
-                            throw new IOException(detail);
-                        }
-                        return archiveMetadataFinalizationResult2;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    z = updateService$finalizeArchiveMetadata$1.Z$0;
-                    activeArchiveStateMaintenance = (ArchiveStateMaintenance) updateService$finalizeArchiveMetadata$1.L$2;
-                    archiveUpdateSessionState = (ArchiveUpdateSessionState) updateService$finalizeArchiveMetadata$1.L$1;
-                    archiveManifest2 = (ArchiveManifest) updateService$finalizeArchiveMetadata$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                archiveMetadataFinalizationResult = (ArchiveMetadataFinalizationResult) obj;
-                if (Intrinsics.areEqual(archiveMetadataFinalizationResult, ArchiveMetadataFinalizationResult.Success.INSTANCE) && z) {
-                    deleteMapCacheBestEffort();
-                }
-                if (Intrinsics.areEqual(archiveMetadataFinalizationResult, ArchiveMetadataFinalizationResult.Success.INSTANCE)) {
-                    return archiveMetadataFinalizationResult;
-                }
-                updateService$finalizeArchiveMetadata$1.L$0 = SpillingKt.nullOutSpilledVariable(archiveManifest2);
-                updateService$finalizeArchiveMetadata$1.L$1 = SpillingKt.nullOutSpilledVariable(archiveUpdateSessionState);
-                updateService$finalizeArchiveMetadata$1.L$2 = SpillingKt.nullOutSpilledVariable(activeArchiveStateMaintenance);
-                updateService$finalizeArchiveMetadata$1.L$3 = archiveMetadataFinalizationResult;
-                updateService$finalizeArchiveMetadata$1.Z$0 = z;
-                updateService$finalizeArchiveMetadata$1.label = 2;
-                Object withContext = BuildersKt.withContext(Dispatchers.getIO(), new UpdateService$finalizeArchiveMetadata$completion$1(this, null), updateService$finalizeArchiveMetadata$1);
-                if (withContext != coroutine_suspended) {
-                    obj = withContext;
-                    archiveMetadataFinalizationResult2 = archiveMetadataFinalizationResult;
-                    block = (ArchiveUpdateCheckDecision.Block) obj;
-                    if (block == null) {
-                    }
-                }
-                return coroutine_suspended;
-            }
-        }
-        updateService$finalizeArchiveMetadata$1 = new UpdateService$finalizeArchiveMetadata$1(this, continuation);
-        Object obj2 = updateService$finalizeArchiveMetadata$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = updateService$finalizeArchiveMetadata$1.label;
-        if (i != 0) {
-        }
-        archiveMetadataFinalizationResult = (ArchiveMetadataFinalizationResult) obj2;
-        if (Intrinsics.areEqual(archiveMetadataFinalizationResult, ArchiveMetadataFinalizationResult.Success.INSTANCE)) {
-            deleteMapCacheBestEffort();
-        }
-        if (Intrinsics.areEqual(archiveMetadataFinalizationResult, ArchiveMetadataFinalizationResult.Success.INSTANCE)) {
-        }
+    public java.lang.Object finalizeArchiveMetadata(com.arizona.launcher.updater.archive.model.ArchiveManifest r11, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveMetadataFinalizationResult> r12) {
+        /*
+            Method dump skipped, instructions count: 242
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.UpdateService.finalizeArchiveMetadata(com.arizona.launcher.updater.archive.model.ArchiveManifest, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final void deleteMapCacheBestEffort() {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         File resolve;
         try {
             Result.Companion companion = Result.Companion;
@@ -2677,18 +2122,18 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                     Log.w(TAG, "Failed to delete MAPCACHE.BIN after data.pkg archive update");
                 }
             }
-            m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            Log.w(TAG, "Unable to invalidate MAPCACHE.BIN after data.pkg archive update", m9977exceptionOrNullimpl);
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
+            Log.w(TAG, "Unable to invalidate MAPCACHE.BIN after data.pkg archive update", m9978exceptionOrNullimpl);
         }
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void expandArchiveRuntimeRequirements(ArchiveStorageRequirementsSnapshot requirements) {
         Intrinsics.checkNotNullParameter(requirements, "requirements");
         UpdateTransferProgressSnapshot expandTotalBytes = this.transferProgress.expandTotalBytes(this.combinedArchiveProgress.expandLane(requirements.getDownloadBytes(), remainingLaterArchiveLaneBytes()).getCombinedTotalBytes());
@@ -2697,7 +2142,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void recordArchiveExecutionException(Exception error) {
         Intrinsics.checkNotNullParameter(error, "error");
         Exception exc = error;
@@ -2705,13 +2150,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         FirebaseCrashlytics.getInstance().recordException(exc);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void recordArchiveFinalizationException(Exception error) {
         Intrinsics.checkNotNullParameter(error, "error");
         Log.e(TAG, "Unable to durably finalize archive install", error);
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void completeArchiveSuccess() {
         Log.i(TAG, "Archive entry metadata reconciliation complete");
         if (ArchiveLaneDownloadSequence.INSTANCE.afterSuccess(this.activeArchiveScope, hasPendingViceArchiveWork()) == ArchiveUpdaterStorageScope.VICE) {
@@ -2749,7 +2194,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         stopForegroundService();
     }
 
-    @Override // com.arizona.launcher.ArchiveUpdateServiceHost
+    @Override
     public void completeArchiveFailure(ArchiveServiceFailure failure) {
         Errno errno;
         Intrinsics.checkNotNullParameter(failure, "failure");
@@ -2785,7 +2230,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return ArchiveDownloadRootResolver.Companion.getProcess().resolveAnchor(this);
     }
 
-    static /* synthetic */ Boolean archiveStorageUsesSingleDevice$default(UpdateService updateService, File file, File file2, int i, Object obj) {
+    static Boolean archiveStorageUsesSingleDevice$default(UpdateService updateService, File file, File file2, int i, Object obj) {
         if ((i & 1) != 0) {
             file = updateService.getExternalFilesDir(null);
         }
@@ -2800,30 +2245,30 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
     }
 
     private final ArchiveMirrorExecutionCoordinator archiveMirrorExecutionCoordinator(final long j) {
-        return ArchiveMirrorExecutionCoordinator.Companion.create(activeArchiveStateStore(), activeArchiveSession(), new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        return ArchiveMirrorExecutionCoordinator.Companion.create(activeArchiveStateStore(), activeArchiveSession(), new Function0() {
+            @Override
             public final Object invoke() {
                 return Integer.valueOf(UpdateService.archiveMirrorExecutionCoordinator$lambda$0());
             }
-        }, new UpdateService$archiveMirrorExecutionCoordinator$2(this), new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        }, new UpdateService$archiveMirrorExecutionCoordinator$2(this), new Function0() {
+            @Override
             public final Object invoke() {
                 boolean isCurrentUpdateOperation;
                 isCurrentUpdateOperation = UpdateService.this.isCurrentUpdateOperation(UpdateOperationKind.ARCHIVE_UPDATE, j);
                 return Boolean.valueOf(isCurrentUpdateOperation);
             }
-        }, new UpdateService$archiveMirrorExecutionCoordinator$4(FileServers.INSTANCE), new UpdateService$archiveMirrorExecutionCoordinator$5(FileServers.INSTANCE), new Function1() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        }, new UpdateService$archiveMirrorExecutionCoordinator$4(FileServers.INSTANCE), new UpdateService$archiveMirrorExecutionCoordinator$5(FileServers.INSTANCE), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UpdateService.archiveMirrorExecutionCoordinator$lambda$2(UpdateService.this, (Function0) obj);
             }
-        }, new Function2() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function2
+        }, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return UpdateService.archiveMirrorExecutionCoordinator$lambda$3(UpdateService.this, ((Long) obj).longValue(), (Function0) obj2);
             }
-        }, new ArchiveMirrorExecutionCallbacks() { // from class: com.arizona.launcher.UpdateService$archiveMirrorExecutionCoordinator$8
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+        }, new ArchiveMirrorExecutionCallbacks() {
+            @Override
             public void onRemainingBytesFallback(String str, Exception error) {
                 Intrinsics.checkNotNullParameter(error, "error");
                 if (str == null) {
@@ -2832,7 +2277,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 Log.w("UPDATE_SERVICE", "Unable to recalculate archive bytes before mirror retry for package=" + str, error);
             }
 
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+            @Override
             public void onMirrorProgressReset(long j2) {
                 CombinedArchiveTransferProgress combinedArchiveTransferProgress;
                 long remainingLaterArchiveLaneBytes;
@@ -2852,13 +2297,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 UpdateService.this.updateStatusInfoAndProgress(false);
             }
 
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+            @Override
             public void onMirrorSelected(String server) {
                 Intrinsics.checkNotNullParameter(server, "server");
                 Log.w("UPDATE_SERVICE", "Retry archive transaction from the next mirror: " + server);
             }
 
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+            @Override
             public void onPhase(ArchiveInstallerPhase phase, String str) {
                 AtomicReference atomicReference;
                 boolean isArchiveProgressIndeterminate;
@@ -2874,7 +2319,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 updateService.updateStatusInfoAndProgress(isArchiveProgressIndeterminate);
             }
 
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+            @Override
             public void onDownloadProgress(long j2, long j3) {
                 AtomicBoolean atomicBoolean;
                 CombinedArchiveTransferProgress combinedArchiveTransferProgress;
@@ -2894,7 +2339,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 updateService.updateStatusInfoAndProgress(isArchiveProgressIndeterminate);
             }
 
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+            @Override
             public void onRuntimeRequirementsChanged(ArchiveStorageRequirementsSnapshot requirements) {
                 boolean isArchiveProgressIndeterminate;
                 Intrinsics.checkNotNullParameter(requirements, "requirements");
@@ -2906,7 +2351,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 updateService.updateStatusInfoAndProgress(isArchiveProgressIndeterminate);
             }
 
-            @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCallbacks
+            @Override
             public void onRetry(String packageId, int i, long j2, String failureSubtype, String str) {
                 UpdateAnalyticsReporter updateAnalyticsReporter;
                 Intrinsics.checkNotNullParameter(packageId, "packageId");
@@ -2922,16 +2367,14 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int archiveMirrorExecutionCoordinator$lambda$0() {
+    static final int archiveMirrorExecutionCoordinator$lambda$0() {
         return FileServers.INSTANCE.getGame_servers().length;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit archiveMirrorExecutionCoordinator$lambda$2(UpdateService updateService, final Function0 block) {
+    static final Unit archiveMirrorExecutionCoordinator$lambda$2(UpdateService updateService, final Function0 block) {
         Intrinsics.checkNotNullParameter(block, "block");
-        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda17
-            @Override // java.lang.Runnable
+        updateService.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -2939,11 +2382,10 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit archiveMirrorExecutionCoordinator$lambda$3(UpdateService updateService, long j, final Function0 block) {
+    static final Unit archiveMirrorExecutionCoordinator$lambda$3(UpdateService updateService, long j, final Function0 block) {
         Intrinsics.checkNotNullParameter(block, "block");
-        updateService.mainHandler.postDelayed(new Runnable() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda11
-            @Override // java.lang.Runnable
+        updateService.mainHandler.postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -3004,7 +2446,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    static /* synthetic */ void notifyArchiveUpdateFailure$default(UpdateService updateService, String str, Errno errno, DownloadFailureDetails downloadFailureDetails, Long l, Long l2, int i, Object obj) {
+    static void notifyArchiveUpdateFailure$default(UpdateService updateService, String str, Errno errno, DownloadFailureDetails downloadFailureDetails, Long l, Long l2, int i, Object obj) {
         if ((i & 2) != 0) {
             errno = Errno.CorruptedFilesFound;
         }
@@ -3061,7 +2503,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateStatusInfoAndProgress(boolean z) {
         NotificationManagerCompat from = NotificationManagerCompat.from(this);
         if (Build.VERSION.SDK_INT >= 26 && ActivityCompat.checkSelfPermission(getApplicationContext(), "android.permission.POST_NOTIFICATIONS") == 0) {
@@ -3076,7 +2517,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         sendToActivity(obtain);
     }
 
-    static /* synthetic */ void populateUpdateStatusSnapshot$default(UpdateService updateService, Bundle bundle, UpdateStatus updateStatus, Boolean bool, int i, Object obj) {
+    static void populateUpdateStatusSnapshot$default(UpdateService updateService, Bundle bundle, UpdateStatus updateStatus, Boolean bool, int i, Object obj) {
         if ((i & 2) != 0) {
             UpdateStatus updateStatus2 = updateService.mUpdateStatus.get();
             Intrinsics.checkNotNullExpressionValue(updateStatus2, "get(...)");
@@ -3114,7 +2555,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return ArchiveProgressPresentationPolicy.INSTANCE.selectInstallerPhase(this.archiveInstallerPhase.get(), this.archiveNetworkPending.get());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isArchiveProgressIndeterminate() {
         return visibleArchiveInstallerPhase() != ArchiveInstallerPhase.DOWNLOADING;
     }
@@ -3161,33 +2601,30 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         sendToActivity(obtain);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendToActivity(Message message) {
         final Messenger messenger = this.mActivityMessenger;
         if (messenger == null) {
             return;
         }
-        sendToRecipient(messenger, message, new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        sendToRecipient(messenger, message, new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateService.sendToActivity$lambda$0(UpdateService.this, messenger);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit sendToActivity$lambda$0(UpdateService updateService, Messenger messenger) {
+    static final Unit sendToActivity$lambda$0(UpdateService updateService, Messenger messenger) {
         if (updateService.mActivityMessenger == messenger) {
             updateService.mActivityMessenger = null;
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ void sendToRecipient$default(UpdateService updateService, Messenger messenger, Message message, Function0 function0, int i, Object obj) {
+    static void sendToRecipient$default(UpdateService updateService, Messenger messenger, Message message, Function0 function0, int i, Object obj) {
         if ((i & 4) != 0) {
-            function0 = new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda10
-                @Override // kotlin.jvm.functions.Function0
+            function0 = new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit unit;
                     unit = Unit.INSTANCE;
@@ -3210,7 +2647,6 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestLauncherUpdateCheck(Messenger messenger) {
         int i = WhenMappings.$EnumSwitchMapping$4[LauncherUpdateLifecyclePolicy.INSTANCE.checkRequest(activeUpdateOperation(), hasReadyLauncherApk()).ordinal()];
         if (i == 1) {
@@ -3237,14 +2673,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    static /* synthetic */ void requestLauncherApkDownload$default(UpdateService updateService, Messenger messenger, boolean z, int i, Object obj) {
+    static void requestLauncherApkDownload$default(UpdateService updateService, Messenger messenger, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
         updateService.requestLauncherApkDownload(messenger, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestLauncherApkDownload(Messenger messenger, boolean z) {
         UpdateOperationSnapshot activeUpdateOperation = activeUpdateOperation();
         LauncherUpdateServiceFlow launcherUpdateServiceFlow = null;
@@ -3310,15 +2745,14 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         obtain.replyTo = this.mMessenger;
         Intrinsics.checkNotNull(obtain);
         sendToActivity(obtain);
-        this.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        this.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 UpdateService.replayReadyLauncherApk$stopForegroundService(UpdateService.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void replayReadyLauncherApk$stopForegroundService(UpdateService updateService) {
         Intrinsics.checkNotNullParameter(updateService, "<this>");
         updateService.stopForegroundService();
@@ -3330,7 +2764,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             long j = getLauncherReadyPreferences().getLong(LAUNCHER_READY_BYTES, -1L);
             int i = getLauncherReadyPreferences().getInt(LAUNCHER_READY_SOURCE_VERSION_CODE, -1);
             File launcherApkFile = launcherApkFile();
-            if (i == 1788 && j > 0 && launcherApkFile != null && launcherApkFile.isFile() && launcherApkFile.length() == j) {
+            if (i == 1800 && j > 0 && launcherApkFile != null && launcherApkFile.isFile() && launcherApkFile.length() == j) {
                 z = true;
             }
             if (!z) {
@@ -3365,32 +2799,32 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return null;
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public Long beginLauncherCheckOperation() {
         return beginUpdateOperation(UpdateOperationKind.LAUNCHER_CHECK);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public Long beginLauncherApkOperation() {
         return beginUpdateOperation(UpdateOperationKind.LAUNCHER_APK);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public boolean isCurrentLauncherCheckOperation(long j) {
         return isCurrentUpdateOperation(UpdateOperationKind.LAUNCHER_CHECK, j);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public boolean isCurrentLauncherApkOperation(long j) {
         return isCurrentUpdateOperation(UpdateOperationKind.LAUNCHER_APK, j);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void setLauncherOperationHealthy() {
         this.mLastOperationStatus = Errno.NoError;
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void completeLauncherCheck(long j, boolean z, boolean z2) {
         if (isCurrentUpdateOperation(UpdateOperationKind.LAUNCHER_CHECK, j)) {
             this.mLastOperationStatus = z2 ? Errno.NoError : Errno.UpdateServerUnreachable;
@@ -3404,7 +2838,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public boolean promoteLauncherForeground() {
         ForegroundPromotionResult startForegroundService$default = startForegroundService$default(this, false, 1, null);
         if (Intrinsics.areEqual(startForegroundService$default, ForegroundPromotionResult.Ready.INSTANCE)) {
@@ -3417,29 +2851,29 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return false;
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public File externalFilesRoot() {
         return getExternalFilesDir(null);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void beginLauncherProgress() {
         this.transferProgress.beginLauncher();
         updateStatusInfoAndProgress(true);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void updateLauncherProgress(long j, Long l, int i, boolean z) {
         updateStatusInfoAndProgress(this.transferProgress.onLauncherProgress(new LauncherApkProgress(j, l, i, z)).getTotalBytes() <= 0);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void completeLauncherProgress(long j) {
         this.transferProgress.complete(j);
         updateStatusInfoAndProgress(false);
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void completeLauncherApk(final long j, boolean z, boolean z2, boolean z3, String str, LauncherApkLocalStorageFailure launcherApkLocalStorageFailure) {
         Errno errno;
         if (isCurrentUpdateOperation(UpdateOperationKind.LAUNCHER_APK, j)) {
@@ -3463,8 +2897,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 this.mLastOperationStatus = Errno.NoError;
                 markReadyLauncherApk();
             }
-            final Function0 function0 = new Function0() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda14
-                @Override // kotlin.jvm.functions.Function0
+            final Function0 function0 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(UpdateService.completeLauncherApk$lambda$0(UpdateService.this, j));
                 }
@@ -3476,8 +2910,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                 }
                 return;
             }
-            this.mainHandler.postDelayed(new Runnable() { // from class: com.arizona.launcher.UpdateService$$ExternalSyntheticLambda15
-                @Override // java.lang.Runnable
+            this.mainHandler.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
                     UpdateService.completeLauncherApk$lambda$1(Function0.this, this);
                 }
@@ -3485,8 +2919,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean completeLauncherApk$lambda$0(UpdateService updateService, long j) {
+    static final boolean completeLauncherApk$lambda$0(UpdateService updateService, long j) {
         if (updateService.isCurrentUpdateOperation(UpdateOperationKind.LAUNCHER_APK, j)) {
             updateService.finishUpdateOperation(UpdateOperationKind.LAUNCHER_APK, j);
             Message obtain = Message.obtain(updateService.mInHandler, 6);
@@ -3499,20 +2932,18 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void completeLauncherApk$lambda$1(Function0 function0, UpdateService updateService) {
+    static final void completeLauncherApk$lambda$1(Function0 function0, UpdateService updateService) {
         if (((Boolean) function0.invoke()).booleanValue()) {
             updateService.stopForegroundService();
         }
     }
 
-    @Override // com.arizona.launcher.LauncherUpdateServiceHost
+    @Override
     public void recordLauncherException(Throwable error) {
         Intrinsics.checkNotNullParameter(error, "error");
         FirebaseCrashlytics.getInstance().recordException(error);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestFullFileCheck() {
         FileCheckServiceFlow fileCheckServiceFlow = this.fileCheckFlow;
         if (fileCheckServiceFlow == null) {
@@ -3522,36 +2953,36 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         fileCheckServiceFlow.requestFullCheck();
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public Long beginFileCheckOperation() {
         return beginUpdateOperation(UpdateOperationKind.FILE_CHECK);
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public boolean isCurrentFileCheckOperation(long j) {
         return isCurrentUpdateOperation(UpdateOperationKind.FILE_CHECK, j);
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public boolean finishFileCheckOperation(long j) {
         return finishUpdateOperation(UpdateOperationKind.FILE_CHECK, j);
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public void onFileCheckAuditFailure(Exception error, ArchivePayloadAuditResult.Unavailable fallback) {
         Intrinsics.checkNotNullParameter(error, "error");
         Intrinsics.checkNotNullParameter(fallback, "fallback");
         Log.w(TAG, "Archive payload full check failed", error);
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public void onFileCheckRepairScheduled(ArchivePayloadAuditResult.RepairScheduled result) {
         Intrinsics.checkNotNullParameter(result, "result");
         String joinToString$default = CollectionsKt.joinToString$default(result.getMismatchedPackageIds(), null, null, null, 0, null, null, 63, null);
         Log.w(TAG, "Archive payload audit scheduled full-ZIP repair for " + joinToString$default + " first=" + result.getFirstMismatch());
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public void markFileCheckRecoveryRequired() {
         this.archiveSession.markRecoveryRequired();
         if (isViceCityEnabled() && this.viceContentAvailable) {
@@ -3559,12 +2990,12 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public void markGameUpdateRequiredAfterFileCheck() {
         this.mGameStatus.set(GameStatus.UpdateRequired);
     }
 
-    @Override // com.arizona.launcher.FileCheckServiceHost
+    @Override
     public void completeFullFileCheck(boolean z) {
         Message obtain = Message.obtain(this.mInHandler, 8);
         obtain.getData().putBoolean("status", z);
@@ -3573,14 +3004,10 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         sendToActivity(obtain);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: UpdateService.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00030\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/arizona/launcher/UpdateService$IncomingHandler;", "Landroid/os/Handler;", "ref", "Lcom/arizona/launcher/UpdateService;", "looper", "Landroid/os/Looper;", "<init>", "(Lcom/arizona/launcher/UpdateService;Landroid/os/Looper;)V", "activityRef", "Ljava/lang/ref/WeakReference;", "handleMessage", "", NotificationCompat.CATEGORY_MESSAGE, "Landroid/os/Message;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class IncomingHandler extends Handler {
+    private static final class IncomingHandler extends Handler {
         private final WeakReference<UpdateService> activityRef;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public IncomingHandler(UpdateService ref, Looper looper) {
             super(looper);
             Intrinsics.checkNotNullParameter(ref, "ref");
@@ -3588,7 +3015,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             this.activityRef = new WeakReference<>(ref);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message msg) {
             Intrinsics.checkNotNullParameter(msg, "msg");
             final UpdateService updateService = this.activityRef.get();
@@ -3605,24 +3032,24 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
             if (i != 0) {
                 switch (i) {
                     case 2:
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda6
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.updateGameData();
                             }
                         });
                         return;
                     case 3:
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda0
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.requestLauncherUpdateCheck(messenger);
                             }
                         });
                         return;
                     case 4:
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda1
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.IncomingHandler.handleMessage$lambda$9(UpdateService.this);
                             }
@@ -3639,8 +3066,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                         return;
                     case 6:
                         final boolean z = msg.getData().getBoolean(UpdateServiceContract.BundleKey.FORCE_LAUNCHER_APK_REDOWNLOAD, false);
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda2
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.requestLauncherApkDownload(messenger, z);
                             }
@@ -3661,24 +3088,24 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                         updateService.sendToActivity(obtain2);
                         return;
                     case 8:
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda3
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.requestFullFileCheck();
                             }
                         });
                         return;
                     case 9:
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda4
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.requestFullFileCheck();
                             }
                         });
                         return;
                     case 10:
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda7
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.requestCheckUpdateAndDownload(true);
                             }
@@ -3687,8 +3114,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                     case 11:
                         final long j = msg.getData().getLong(UpdateServiceContract.BundleKey.REQUEST_ID, -1L);
                         final Messenger messenger2 = msg.replyTo;
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda8
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.queryViceCityContent(j, messenger2);
                             }
@@ -3697,8 +3124,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                     case 12:
                         final long j2 = msg.getData().getLong(UpdateServiceContract.BundleKey.REQUEST_ID, -1L);
                         final Messenger messenger3 = msg.replyTo;
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda9
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.retainViceCityContent(j2, messenger3);
                             }
@@ -3707,8 +3134,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                     case 13:
                         final long j3 = msg.getData().getLong(UpdateServiceContract.BundleKey.REQUEST_ID, -1L);
                         final Messenger messenger4 = msg.replyTo;
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda10
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.deleteViceCityContent(j3, messenger4);
                             }
@@ -3717,8 +3144,8 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                     case 14:
                         final long j4 = msg.getData().getLong(UpdateServiceContract.BundleKey.REQUEST_ID, -1L);
                         final Messenger messenger5 = msg.replyTo;
-                        updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda11
-                            @Override // java.lang.Runnable
+                        updateService.mainHandler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 UpdateService.this.activateViceCityContent(j4, messenger5);
                             }
@@ -3728,16 +3155,15 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
                         return;
                 }
             }
-            updateService.mainHandler.post(new Runnable() { // from class: com.arizona.launcher.UpdateService$IncomingHandler$$ExternalSyntheticLambda5
-                @Override // java.lang.Runnable
+            updateService.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     UpdateService.this.requestCheckUpdate();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void handleMessage$lambda$9(UpdateService updateService) {
+        static final void handleMessage$lambda$9(UpdateService updateService) {
             Message obtain = Message.obtain(updateService.mInHandler, 4);
             Bundle data = obtain.getData();
             Intrinsics.checkNotNullExpressionValue(data, "getData(...)");
@@ -3748,14 +3174,13 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         }
     }
 
-    static /* synthetic */ void requestCheckUpdateAndDownload$default(UpdateService updateService, boolean z, int i, Object obj) {
+    static void requestCheckUpdateAndDownload$default(UpdateService updateService, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
         updateService.requestCheckUpdateAndDownload(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestCheckUpdateAndDownload(boolean z) {
         Log.i(TAG, "Game-data combined download flow requested");
         FileServers.INSTANCE.refreshGameServers();
@@ -3770,7 +3195,7 @@ public final class UpdateService extends Hilt_UpdateService implements LauncherU
         gameUpdateServiceFlow.requestCheckAndDownload();
     }
 
-    static /* synthetic */ void notifyCheckUpdateAndDownloadUnreachable$default(UpdateService updateService, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, UpdateMetadataHttpResult updateMetadataHttpResult, String str, int i, Object obj) {
+    static void notifyCheckUpdateAndDownloadUnreachable$default(UpdateService updateService, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, UpdateMetadataHttpResult updateMetadataHttpResult, String str, int i, Object obj) {
         if ((i & 2) != 0) {
             updateMetadataHttpResult = null;
         }

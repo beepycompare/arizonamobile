@@ -12,7 +12,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public final class ProgressiveDownloader implements Downloader {
     private final CacheWriter cacheWriter;
     private final CacheDataSource dataSource;
@@ -42,8 +41,8 @@ public final class ProgressiveDownloader implements Downloader {
         this.dataSpec = build;
         CacheDataSource createDataSourceForDownloading = factory.createDataSourceForDownloading();
         this.dataSource = createDataSourceForDownloading;
-        this.cacheWriter = new CacheWriter(createDataSourceForDownloading, build, null, new CacheWriter.ProgressListener() { // from class: androidx.media3.exoplayer.offline.ProgressiveDownloader$$ExternalSyntheticLambda0
-            @Override // androidx.media3.datasource.cache.CacheWriter.ProgressListener
+        this.cacheWriter = new CacheWriter(createDataSourceForDownloading, build, null, new CacheWriter.ProgressListener() {
+            @Override
             public final void onProgress(long j3, long j4, long j5) {
                 ProgressiveDownloader.this.onProgress(j3, j4, j5);
             }
@@ -51,7 +50,7 @@ public final class ProgressiveDownloader implements Downloader {
         this.priorityTaskManager = factory.getUpstreamPriorityTaskManager();
     }
 
-    @Override // androidx.media3.exoplayer.offline.Downloader
+    @Override
     public void download(Downloader.ProgressListener progressListener) throws IOException, InterruptedException {
         this.progressListener = progressListener;
         PriorityTaskManager priorityTaskManager = this.priorityTaskManager;
@@ -64,15 +63,14 @@ public final class ProgressiveDownloader implements Downloader {
                 if (this.isCanceled) {
                     break;
                 }
-                this.downloadRunnable = new RunnableFutureTask<Void, IOException>() { // from class: androidx.media3.exoplayer.offline.ProgressiveDownloader.1
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // androidx.media3.common.util.RunnableFutureTask
+                this.downloadRunnable = new RunnableFutureTask<Void, IOException>() {
+                    @Override
                     public Void doWork() throws IOException {
                         ProgressiveDownloader.this.cacheWriter.cache();
                         return null;
                     }
 
-                    @Override // androidx.media3.common.util.RunnableFutureTask
+                    @Override
                     protected void cancelWork() {
                         ProgressiveDownloader.this.cacheWriter.cancel();
                     }
@@ -104,7 +102,7 @@ public final class ProgressiveDownloader implements Downloader {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.Downloader
+    @Override
     public void cancel() {
         this.isCanceled = true;
         RunnableFutureTask<Void, IOException> runnableFutureTask = this.downloadRunnable;
@@ -113,12 +111,11 @@ public final class ProgressiveDownloader implements Downloader {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.Downloader
+    @Override
     public void remove() {
         this.dataSource.getCache().removeResource(this.dataSource.getCacheKeyFactory().buildCacheKey(this.dataSpec));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onProgress(long j, long j2, long j3) {
         if (this.progressListener == null) {
             return;

@@ -1,30 +1,27 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public abstract class S2 {
+    public final AbstractC0272gg f760a;
+    public final InterfaceC0267gb b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final AbstractC0271gg f761a;
-    public final InterfaceC0266gb b;
-
-    public S2(AbstractC0271gg abstractC0271gg, InterfaceC0266gb interfaceC0266gb) {
-        this.f761a = abstractC0271gg;
-        this.b = interfaceC0266gb;
+    public S2(AbstractC0272gg abstractC0272gg, InterfaceC0267gb interfaceC0267gb) {
+        this.f760a = abstractC0272gg;
+        this.b = interfaceC0267gb;
     }
 
-    public final boolean a(C0235f6 c0235f6, R2 r2) {
-        for (Object obj : ((C0497p9) this.f761a.a(c0235f6.d)).f1150a) {
-            if (r2.a(obj, c0235f6)) {
+    public final boolean a(C0236f6 c0236f6, R2 r2) {
+        for (Object obj : ((C0498p9) this.f760a.a(c0236f6.d)).f1149a) {
+            if (r2.a(obj, c0236f6)) {
                 return true;
             }
         }
         return false;
     }
 
-    public final AbstractC0271gg b() {
-        return this.f761a;
+    public final AbstractC0272gg b() {
+        return this.f760a;
     }
 
-    public final InterfaceC0266gb a() {
+    public final InterfaceC0267gb a() {
         return this.b;
     }
 }

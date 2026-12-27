@@ -5,8 +5,6 @@ import com.arizona.launcher.updater.archive.commit.ArchivePackageCommitter;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
 import com.google.firebase.messaging.Constants;
 import java.net.URI;
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import kotlin.Metadata;
@@ -18,9 +16,7 @@ import kotlin.text.Regex;
 import kotlin.text.RegexOption;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: ArchivePackage.kt */
 @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010J\u000e\u0010\u0011\u001a\u00020\u000e2\u0006\u0010\u0012\u001a\u00020\u0010J\u000e\u0010\u0013\u001a\u00020\u000e2\u0006\u0010\u0014\u001a\u00020\u0007J\u0016\u0010\u0015\u001a\u00020\u000e2\u0006\u0010\u0014\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0010J\u000e\u0010\u0017\u001a\u00020\u000e2\u0006\u0010\u0018\u001a\u00020\u0007J\u000e\u0010\u0019\u001a\u00020\u00102\u0006\u0010\u001a\u001a\u00020\u0010J\u000e\u0010\u001b\u001a\u00020\u000e2\u0006\u0010\u001a\u001a\u00020\u0010J\u000e\u0010\u001c\u001a\u00020\u00102\u0006\u0010\u001d\u001a\u00020\u0010J\u0018\u0010\u001e\u001a\u00020\u000e2\u0006\u0010\u001f\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\u0010H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b!\u0012\b\b\"\u0012\u0004\b\u0003\u0010\u0002¨\u0006 "}, d2 = {"Lcom/arizona/launcher/updater/archive/model/ArchiveModelRules;", "", "<init>", "()V", "CURRENT_SCHEMA_VERSION", "", "MAX_ARCHIVE_SIZE_EXCLUSIVE", "", "MAX_UNSIGNED_CRC32", "packageIdRegex", "Lkotlin/text/Regex;", "encodedUnsafePathToken", "SHA256_HEX", "requirePackageId", "", TtmlNode.ATTR_ID, "", "requireManifestVersion", "version", "requireArchiveSize", "size", "requireNonNegativeSize", Constants.ScionAnalytics.PARAM_LABEL, "requireUnsignedCrc32", "crc32", "requireSha256Hex", "value", "requirePackageUrl", "entryTarget", "entryPath", "requireSafeSegments", "path", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveModelRules {
     public static final int $stable = 0;
     public static final int CURRENT_SCHEMA_VERSION = 2;
@@ -95,7 +91,7 @@ public final class ArchiveModelRules {
     }
 
     public final void requirePackageUrl(String value) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         String host;
         Intrinsics.checkNotNullParameter(value, "value");
         String str = value;
@@ -113,16 +109,16 @@ public final class ArchiveModelRules {
                 try {
                     Result.Companion companion = Result.Companion;
                     ArchiveModelRules archiveModelRules = this;
-                    m9974constructorimpl = Result.m9974constructorimpl(new URI(value));
+                    m9975constructorimpl = Result.m9975constructorimpl(new URI(value));
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
                 }
-                Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-                if (m9977exceptionOrNullimpl != null) {
-                    throw new IllegalArgumentException("package URL is malformed", m9977exceptionOrNullimpl);
+                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+                if (m9978exceptionOrNullimpl != null) {
+                    throw new IllegalArgumentException("package URL is malformed", m9978exceptionOrNullimpl);
                 }
-                URI uri = (URI) m9974constructorimpl;
+                URI uri = (URI) m9975constructorimpl;
                 if (uri.getFragment() != null) {
                     throw new IllegalArgumentException("package URL must not contain a fragment".toString());
                 }
@@ -190,42 +186,115 @@ public final class ArchiveModelRules {
         throw new IllegalArgumentException("entry path contains an unsafe character".toString());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void requireSafeSegments(String str, String str2) {
-        String str3 = str;
-        boolean z = false;
-        List<String> split$default = StringsKt.split$default((CharSequence) str3, new char[]{'/'}, false, 0, 6, (Object) null);
-        if (!(split$default instanceof Collection) || !split$default.isEmpty()) {
-            for (String str4 : split$default) {
-                if (Intrinsics.areEqual(str4, ".") || Intrinsics.areEqual(str4, "..")) {
-                    throw new IllegalArgumentException((str2 + " must not contain dot segments").toString());
-                }
-                while (r1.hasNext()) {
-                }
-            }
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : split$default) {
-            if (!z) {
-                if (((String) obj).length() != 0) {
-                    arrayList.add(obj);
-                    z = true;
-                }
-            } else {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList<String> arrayList2 = arrayList;
-        if ((arrayList2 instanceof Collection) && arrayList2.isEmpty()) {
-            return;
-        }
-        for (String str5 : arrayList2) {
-            if (str5.length() == 0) {
-                throw new IllegalArgumentException((str2 + " must not contain empty path segments").toString());
-            }
-        }
+    private final void requireSafeSegments(java.lang.String r7, java.lang.String r8) {
+        /*
+            r6 = this;
+            r0 = r7
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            r6 = 1
+            char[] r1 = new char[r6]
+            r7 = 0
+            r2 = 47
+            r1[r7] = r2
+            r4 = 6
+            r5 = 0
+            r2 = 0
+            r3 = 0
+            java.util.List r0 = kotlin.text.StringsKt.split$default(r0, r1, r2, r3, r4, r5)
+            java.lang.Iterable r0 = (java.lang.Iterable) r0
+            boolean r1 = r0 instanceof java.util.Collection
+            if (r1 == 0) goto L23
+            r1 = r0
+            java.util.Collection r1 = (java.util.Collection) r1
+            boolean r1 = r1.isEmpty()
+            if (r1 == 0) goto L23
+            goto L61
+        L23:
+            java.util.Iterator r1 = r0.iterator()
+        L27:
+            boolean r2 = r1.hasNext()
+            if (r2 == 0) goto L61
+            java.lang.Object r2 = r1.next()
+            java.lang.String r2 = (java.lang.String) r2
+            java.lang.String r3 = "."
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r3)
+            if (r3 != 0) goto L44
+            java.lang.String r3 = ".."
+            boolean r2 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r3)
+            if (r2 != 0) goto L44
+            goto L27
+        L44:
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            r6.<init>()
+            java.lang.StringBuilder r6 = r6.append(r8)
+            java.lang.String r7 = " must not contain dot segments"
+            java.lang.StringBuilder r6 = r6.append(r7)
+            java.lang.String r6 = r6.toString()
+            java.lang.IllegalArgumentException r7 = new java.lang.IllegalArgumentException
+            java.lang.String r6 = r6.toString()
+            r7.<init>(r6)
+            throw r7
+        L61:
+            java.util.ArrayList r1 = new java.util.ArrayList
+            r1.<init>()
+            java.util.Iterator r0 = r0.iterator()
+        L6a:
+            boolean r2 = r0.hasNext()
+            if (r2 == 0) goto L8b
+            java.lang.Object r2 = r0.next()
+            if (r7 == 0) goto L7a
+            r1.add(r2)
+            goto L6a
+        L7a:
+            r3 = r2
+            java.lang.String r3 = (java.lang.String) r3
+            java.lang.CharSequence r3 = (java.lang.CharSequence) r3
+            int r3 = r3.length()
+            if (r3 != 0) goto L86
+            goto L6a
+        L86:
+            r1.add(r2)
+            r7 = r6
+            goto L6a
+        L8b:
+            java.util.List r1 = (java.util.List) r1
+            java.lang.Iterable r1 = (java.lang.Iterable) r1
+            boolean r6 = r1 instanceof java.util.Collection
+            if (r6 == 0) goto L9d
+            r6 = r1
+            java.util.Collection r6 = (java.util.Collection) r6
+            boolean r6 = r6.isEmpty()
+            if (r6 == 0) goto L9d
+            return
+        L9d:
+            java.util.Iterator r6 = r1.iterator()
+        La1:
+            boolean r7 = r6.hasNext()
+            if (r7 == 0) goto Ld3
+            java.lang.Object r7 = r6.next()
+            java.lang.String r7 = (java.lang.String) r7
+            java.lang.CharSequence r7 = (java.lang.CharSequence) r7
+            int r7 = r7.length()
+            if (r7 == 0) goto Lb6
+            goto La1
+        Lb6:
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            r6.<init>()
+            java.lang.StringBuilder r6 = r6.append(r8)
+            java.lang.String r7 = " must not contain empty path segments"
+            java.lang.StringBuilder r6 = r6.append(r7)
+            java.lang.String r6 = r6.toString()
+            java.lang.IllegalArgumentException r7 = new java.lang.IllegalArgumentException
+            java.lang.String r6 = r6.toString()
+            r7.<init>(r6)
+            throw r7
+        Ld3:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.model.ArchiveModelRules.requireSafeSegments(java.lang.String, java.lang.String):void");
     }
 }

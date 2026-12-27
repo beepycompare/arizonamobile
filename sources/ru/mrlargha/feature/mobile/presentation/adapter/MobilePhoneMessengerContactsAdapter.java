@@ -27,9 +27,7 @@ import ru.mrlargha.feature.mobile.R;
 import ru.mrlargha.feature.mobile.databinding.MobilePhoneMessengerItemContactBinding;
 import ru.mrlargha.feature.mobile.domain.obj.ContactInfo;
 import ru.mrlargha.feature.mobile.presentation.adapter.viewHolder.LoadingViewHolder;
-/* compiled from: MobilePhoneMessengerContactsAdapter.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010 \n\u0002\b\r\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B3\u0012\u0014\b\u0002\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004\u0012\u0014\b\u0002\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\b\u0010\tJ\u0018\u0010\u001d\u001a\u00020\u00022\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u000eH\u0016J\u0018\u0010!\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\u00022\u0006\u0010#\u001a\u00020\u000eH\u0016J\b\u0010$\u001a\u00020\u000eH\u0016J\u000e\u0010%\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u0011J\u0014\u0010&\u001a\u00020\u00062\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u00050(J\u0016\u0010)\u001a\u00020\u00062\u0006\u0010*\u001a\u00020\u000e2\u0006\u0010+\u001a\u00020\u0005J\u000e\u0010,\u001a\u00020\u00062\u0006\u0010+\u001a\u00020\u0005J\u0006\u0010-\u001a\u00020\u0006J\u0010\u0010.\u001a\u00020\u000e2\u0006\u0010#\u001a\u00020\u000eH\u0016J\u000e\u0010/\u001a\u00020\u00062\u0006\u00100\u001a\u00020\u000eJ\u000e\u00101\u001a\u00020\u00062\u0006\u00100\u001a\u00020\u000eJ\u0016\u00102\u001a\u00020\u00062\u0006\u00103\u001a\u00020\u000e2\u0006\u00104\u001a\u00020\u001cR\u001d\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u001d\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u000e\u0010\r\u001a\u00020\u000eX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R!\u0010\u0012\u001a\u0012\u0012\u0004\u0012\u00020\u00050\u0013j\b\u0012\u0004\u0012\u00020\u0005`\u0014¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u001a\u0010\u0017\u001a\u00020\u0011X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00065"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneMessengerContactsAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "onNewChat", "Lkotlin/Function1;", "Lru/mrlargha/feature/mobile/domain/obj/ContactInfo;", "", "onAddOrRemoveUser", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "getOnNewChat", "()Lkotlin/jvm/functions/Function1;", "getOnAddOrRemoveUser", "loading", "", "item", "isLoadingAdded", "", "contacts", "Ljava/util/ArrayList;", "Lkotlin/collections/ArrayList;", "getContacts", "()Ljava/util/ArrayList;", "isContacts", "()Z", "setContacts", "(Z)V", "avatarPlaceholderUrl", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "getItemCount", "changeMode", "addData", "contactData", "", "updateData", "dialogIndex", "contactInfo", "updateNewData", "clearData", "getItemViewType", "contactAddAction", "userIdForAddContact", "contactRemoveAction", "onNewMessage", "userId", "newMessage", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final String avatarPlaceholderUrl;
     private final ArrayList<ContactInfo> contacts;
@@ -44,7 +42,6 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         this(null, null, 3, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public MobilePhoneMessengerContactsAdapter(Function1<? super ContactInfo, Unit> onNewChat, Function1<? super ContactInfo, Unit> onAddOrRemoveUser) {
         Intrinsics.checkNotNullParameter(onNewChat, "onNewChat");
         Intrinsics.checkNotNullParameter(onAddOrRemoveUser, "onAddOrRemoveUser");
@@ -55,22 +52,21 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         this.avatarPlaceholderUrl = FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null) + "assets/images/inventory/skins/256/-1.webp";
     }
 
-    public /* synthetic */ MobilePhoneMessengerContactsAdapter(Function1 function1, Function1 function12, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i & 1) != 0 ? new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneMessengerContactsAdapter$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+    public MobilePhoneMessengerContactsAdapter(Function1 function1, Function1 function12, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return MobilePhoneMessengerContactsAdapter._init_$lambda$0((ContactInfo) obj);
             }
-        } : function1, (i & 2) != 0 ? new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneMessengerContactsAdapter$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        } : function1, (i & 2) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return MobilePhoneMessengerContactsAdapter._init_$lambda$1((ContactInfo) obj);
             }
         } : function12);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(ContactInfo it) {
+    static final Unit _init_$lambda$0(ContactInfo it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
@@ -79,8 +75,7 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         return this.onNewChat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$1(ContactInfo it) {
+    static final Unit _init_$lambda$1(ContactInfo it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
@@ -101,7 +96,7 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         this.isContacts = z;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         LoadingViewHolder loadingViewHolder;
         Intrinsics.checkNotNullParameter(parent, "parent");
@@ -125,7 +120,7 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         return loadingViewHolder;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         ContactInfo contactInfo = this.contacts.get(i);
@@ -157,14 +152,14 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
             } else {
                 binding.addOrRemoveUserBtn.setImageDrawable(ContextCompat.getDrawable(binding.getRoot().getContext(), R.drawable.ic_add_user_messenger));
             }
-            binding.addOrRemoveUserBtn.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneMessengerContactsAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            binding.addOrRemoveUserBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobilePhoneMessengerContactsAdapter.onBindViewHolder$lambda$0$0(MobilePhoneMessengerContactsAdapter.this, contactInfo2, view);
                 }
             });
-            binding.sendMessageBtn.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneMessengerContactsAdapter$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            binding.sendMessageBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobilePhoneMessengerContactsAdapter.onBindViewHolder$lambda$0$1(MobilePhoneMessengerContactsAdapter.this, contactInfo2, view);
                 }
@@ -201,8 +196,8 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
                 binding.messageText.setEllipsize(TextUtils.TruncateAt.END);
                 binding.messageText.setText(contactInfo2.isMe() ? "Вы: " + contactInfo2.getText() : contactInfo2.getText());
             }
-            mobilePhoneMessengerMessagesViewHolder.getBinding().getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneMessengerContactsAdapter$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
+            mobilePhoneMessengerMessagesViewHolder.getBinding().getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobilePhoneMessengerContactsAdapter.onBindViewHolder$lambda$1(MobilePhoneMessengerContactsAdapter.this, contactInfo2, view);
                 }
@@ -214,25 +209,22 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$0(MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter, ContactInfo contactInfo, View view) {
         mobilePhoneMessengerContactsAdapter.onAddOrRemoveUser.invoke(contactInfo);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$1(MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter, ContactInfo contactInfo, View view) {
         mobilePhoneMessengerContactsAdapter.onNewChat.invoke(contactInfo);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBindViewHolder$lambda$1(MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter, ContactInfo contactInfo, View view) {
+    static final void onBindViewHolder$lambda$1(MobilePhoneMessengerContactsAdapter mobilePhoneMessengerContactsAdapter, ContactInfo contactInfo, View view) {
         if (mobilePhoneMessengerContactsAdapter.isContacts) {
             return;
         }
         mobilePhoneMessengerContactsAdapter.onNewChat.invoke(contactInfo);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.contacts.size();
     }
@@ -284,7 +276,7 @@ public final class MobilePhoneMessengerContactsAdapter extends RecyclerView.Adap
         notifyDataSetChanged();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemViewType(int i) {
         return (i == this.contacts.size() + (-1) && this.isLoadingAdded) ? this.loading : this.item;
     }

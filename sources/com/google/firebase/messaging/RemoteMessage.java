@@ -14,7 +14,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public final class RemoteMessage extends AbstractSafeParcelable {
     public static final Parcelable.Creator<RemoteMessage> CREATOR = new RemoteMessageCreator();
     public static final int PRIORITY_HIGH = 1;
@@ -25,7 +24,6 @@ public final class RemoteMessage extends AbstractSafeParcelable {
     private Notification notification;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface MessagePriority {
     }
 
@@ -33,12 +31,11 @@ public final class RemoteMessage extends AbstractSafeParcelable {
         this.bundle = bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void populateSendMessageIntent(Intent intent) {
+    void populateSendMessageIntent(Intent intent) {
         intent.putExtras(this.bundle);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         RemoteMessageCreator.writeToParcel(this, parcel, i);
     }
@@ -151,7 +148,6 @@ public final class RemoteMessage extends AbstractSafeParcelable {
         return intent;
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder {
         private final Bundle bundle;
         private final Map<String, String> data;
@@ -238,7 +234,6 @@ public final class RemoteMessage extends AbstractSafeParcelable {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class Notification {
         private final String body;
         private final String[] bodyLocArgs;

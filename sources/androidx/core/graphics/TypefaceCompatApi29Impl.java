@@ -18,7 +18,6 @@ import com.adjust.sdk.Constants;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
     private static final String TAG = "TypefaceCompatApi29Impl";
 
@@ -41,19 +40,17 @@ public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
         return font;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
-    public FontsContractCompat.FontInfo findBestInfo(FontsContractCompat.FontInfo[] fontInfoArr, int i) {
+    @Override
+    protected FontsContractCompat.FontInfo findBestInfo(FontsContractCompat.FontInfo[] fontInfoArr, int i) {
         throw new RuntimeException("Do not use this function in API 29 or later.");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
-    public Typeface createFromInputStream(Context context, InputStream inputStream) {
+    @Override
+    protected Typeface createFromInputStream(Context context, InputStream inputStream) {
         throw new RuntimeException("Do not use this function in API 29 or later.");
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
         try {
             FontFamily fontFamily = getFontFamily(cancellationSignal, fontInfoArr, context.getContentResolver());
@@ -120,7 +117,7 @@ public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
         return builder.build();
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontInfoWithFallback(Context context, CancellationSignal cancellationSignal, List<FontsContractCompat.FontInfo[]> list, int i) {
         ContentResolver contentResolver = context.getContentResolver();
         try {
@@ -142,7 +139,7 @@ public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
         }
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         FontResourcesParserCompat.FontFileResourceEntry[] entries;
         try {
@@ -169,7 +166,7 @@ public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
         }
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
         try {
             Font build = new Font.Builder(resources, i).build();
@@ -180,9 +177,8 @@ public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
-    public Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
+    @Override
+    Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
         return Typeface.create(typeface, i, z);
     }
 }

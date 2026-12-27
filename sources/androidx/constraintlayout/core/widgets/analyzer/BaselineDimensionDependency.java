@@ -1,8 +1,6 @@
 package androidx.constraintlayout.core.widgets.analyzer;
-/* loaded from: classes2.dex */
 class BaselineDimensionDependency extends DimensionDependency {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BaselineDimensionDependency(WidgetRun widgetRun) {
+    BaselineDimensionDependency(WidgetRun widgetRun) {
         super(widgetRun);
     }
 

@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.motion.utils;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class ArcCurveFit extends CurveFit {
     public static final int ARC_ABOVE = 5;
     public static final int ARC_BELOW = 4;
@@ -19,7 +18,7 @@ public class ArcCurveFit extends CurveFit {
     private boolean mExtrapolate = true;
     private final double[] mTime;
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public void getPos(double d, double[] dArr) {
         boolean z = this.mExtrapolate;
         Arc[] arcArr = this.mArcs;
@@ -91,7 +90,7 @@ public class ArcCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public void getPos(double d, float[] fArr) {
         boolean z = this.mExtrapolate;
         Arc[] arcArr = this.mArcs;
@@ -163,7 +162,7 @@ public class ArcCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public void getSlope(double d, double[] dArr) {
         int i = (d > this.mArcs[0].mTime1 ? 1 : (d == this.mArcs[0].mTime1 ? 0 : -1));
         Arc[] arcArr = this.mArcs;
@@ -196,7 +195,7 @@ public class ArcCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public double getPos(double d, int i) {
         Arc[] arcArr;
         Arc[] arcArr2;
@@ -283,7 +282,7 @@ public class ArcCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public double getSlope(double d, int i) {
         int i2 = 0;
         if (d < this.mArcs[0].mTime1) {
@@ -318,63 +317,84 @@ public class ArcCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public double[] getTimePoints() {
         return this.mTime;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x002f, code lost:
-        if (r5 == 1) goto L20;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public ArcCurveFit(int[] iArr, double[] dArr, double[][] dArr2) {
-        this.mTime = dArr;
-        this.mArcs = new Arc[dArr.length - 1];
-        int i = 1;
-        int i2 = 1;
-        int i3 = 0;
-        while (true) {
-            Arc[] arcArr = this.mArcs;
-            if (i3 >= arcArr.length) {
-                return;
-            }
-            int i4 = iArr[i3];
-            int i5 = 3;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            i5 = 4;
-                            if (i4 != 4) {
-                                i5 = 5;
-                                if (i4 != 5) {
-                                    i5 = i2;
-                                }
-                            }
-                        }
-                    }
-                    i = 2;
-                    i5 = i;
-                }
-                i = 1;
-                i5 = i;
-            }
-            double d = dArr[i3];
-            int i6 = i3 + 1;
-            double d2 = dArr[i6];
-            double[] dArr3 = dArr2[i3];
-            double d3 = dArr3[0];
-            double d4 = dArr3[1];
-            double[] dArr4 = dArr2[i6];
-            arcArr[i3] = new Arc(i5, d, d2, d3, d4, dArr4[0], dArr4[1]);
-            i3 = i6;
-            i2 = i5;
-        }
+    public ArcCurveFit(int[] r24, double[] r25, double[][] r26) {
+        /*
+            r23 = this;
+            r0 = r23
+            r1 = r25
+            r0.<init>()
+            r2 = 1
+            r0.mExtrapolate = r2
+            r0.mTime = r1
+            int r3 = r1.length
+            int r3 = r3 - r2
+            androidx.constraintlayout.core.motion.utils.ArcCurveFit$Arc[] r3 = new androidx.constraintlayout.core.motion.utils.ArcCurveFit.Arc[r3]
+            r0.mArcs = r3
+            r3 = 0
+            r5 = r2
+            r6 = r5
+            r4 = r3
+        L16:
+            androidx.constraintlayout.core.motion.utils.ArcCurveFit$Arc[] r7 = r0.mArcs
+            int r8 = r7.length
+            if (r4 >= r8) goto L58
+            r8 = r24[r4]
+            r9 = 3
+            if (r8 == 0) goto L35
+            if (r8 == r2) goto L33
+            r10 = 2
+            if (r8 == r10) goto L31
+            if (r8 == r9) goto L2f
+            r9 = 4
+            if (r8 == r9) goto L35
+            r9 = 5
+            if (r8 == r9) goto L35
+            r9 = r6
+            goto L35
+        L2f:
+            if (r5 != r2) goto L33
+        L31:
+            r5 = r10
+            goto L34
+        L33:
+            r5 = r2
+        L34:
+            r9 = r5
+        L35:
+            androidx.constraintlayout.core.motion.utils.ArcCurveFit$Arc r8 = new androidx.constraintlayout.core.motion.utils.ArcCurveFit$Arc
+            r10 = r1[r4]
+            int r6 = r4 + 1
+            r12 = r1[r6]
+            r14 = r26[r4]
+            r15 = r14[r3]
+            r17 = r14[r2]
+            r14 = r26[r6]
+            r19 = r14[r3]
+            r21 = r14[r2]
+            r14 = r15
+            r16 = r17
+            r18 = r19
+            r20 = r21
+            r8.<init>(r9, r10, r12, r14, r16, r18, r20)
+            r7[r4] = r8
+            r4 = r6
+            r6 = r9
+            goto L16
+        L58:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.motion.utils.ArcCurveFit.<init>(int[], double[], double[][]):void");
     }
 
-    /* loaded from: classes2.dex */
     private static class Arc {
         private static final double EPSILON = 0.001d;
         private static final String TAG = "Arc";

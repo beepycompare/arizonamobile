@@ -2,7 +2,6 @@ package com.davemorrissey.labs.subscaleview.decoder;
 
 import android.graphics.Bitmap;
 import java.lang.reflect.InvocationTargetException;
-/* loaded from: classes4.dex */
 public class CompatDecoderFactory<T> implements DecoderFactory<T> {
     private final Bitmap.Config bitmapConfig;
     private final Class<? extends T> clazz;
@@ -16,7 +15,7 @@ public class CompatDecoderFactory<T> implements DecoderFactory<T> {
         this.bitmapConfig = config;
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.DecoderFactory
+    @Override
     public T make() throws IllegalAccessException, InstantiationException, NoSuchMethodException, InvocationTargetException {
         Bitmap.Config config = this.bitmapConfig;
         Class<? extends T> cls = this.clazz;

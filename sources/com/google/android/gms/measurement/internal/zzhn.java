@@ -2,18 +2,15 @@ package com.google.android.gms.measurement.internal;
 
 import java.util.List;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzhn implements com.google.android.gms.internal.measurement.zzr {
-    final /* synthetic */ zzht zza;
+    final zzht zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzhn(zzht zzhtVar) {
+    zzhn(zzht zzhtVar) {
         Objects.requireNonNull(zzhtVar);
         this.zza = zzhtVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzr
+    @Override
     public final void zza(int i, String str, List list, boolean z, boolean z2) {
         zzgs zzj;
         int i2 = i - 1;

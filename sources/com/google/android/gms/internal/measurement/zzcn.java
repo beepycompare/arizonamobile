@@ -7,15 +7,12 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzcn extends zzbl implements zzcp {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzcn(IBinder iBinder) {
+    zzcn(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.measurement.api.internal.IAppMeasurementDynamiteService");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void beginAdUnitExposure(String str, long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -23,7 +20,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(23, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void clearConditionalUserProperty(String str, String str2, Bundle bundle) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -32,12 +29,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(9, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void clearMeasurementEnabled(long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void endAdUnitExposure(String str, long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -45,28 +42,28 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(24, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void generateEventId(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(22, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getAppInstanceId(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(20, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getCachedAppInstanceId(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(19, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getConditionalUserProperties(String str, String str2, zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -75,28 +72,28 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(10, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getCurrentScreenClass(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(17, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getCurrentScreenName(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(16, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getGmpAppId(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(21, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getMaxUserProperties(String str, zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -104,14 +101,14 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(6, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getSessionId(zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
         zzc(46, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getTestFlag(zzcs zzcsVar, int i) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcsVar);
@@ -119,7 +116,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(38, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void getUserProperties(String str, String str2, boolean z, zzcs zzcsVar) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -130,12 +127,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(5, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void initForTests(Map map) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void initialize(IObjectWrapper iObjectWrapper, zzdb zzdbVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, iObjectWrapper);
@@ -144,7 +141,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(1, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void initializeWithElapsedTime(IObjectWrapper iObjectWrapper, zzdb zzdbVar, long j, long j2) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, iObjectWrapper);
@@ -154,22 +151,22 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(60, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void isDataCollectionEnabled(zzcs zzcsVar) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void logEvent(String str, String str2, Bundle bundle, boolean z, boolean z2, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void logEventAndBundle(String str, String str2, Bundle bundle, zzcs zzcsVar, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void logEventWithElapsedTime(String str, String str2, Bundle bundle, boolean z, boolean z2, long j, long j2) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -182,7 +179,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(59, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void logHealthData(int i, String str, IObjectWrapper iObjectWrapper, IObjectWrapper iObjectWrapper2, IObjectWrapper iObjectWrapper3) throws RemoteException {
         Parcel zza = zza();
         zza.writeInt(5);
@@ -193,12 +190,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(33, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityCreated(IObjectWrapper iObjectWrapper, Bundle bundle, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityCreatedByScionActivityInfo(zzdd zzddVar, Bundle bundle, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -207,12 +204,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(53, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityDestroyed(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityDestroyedByScionActivityInfo(zzdd zzddVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -220,12 +217,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(54, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityPaused(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityPausedByScionActivityInfo(zzdd zzddVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -233,12 +230,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(55, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityResumed(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityResumedByScionActivityInfo(zzdd zzddVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -246,12 +243,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(56, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivitySaveInstanceState(IObjectWrapper iObjectWrapper, zzcs zzcsVar, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivitySaveInstanceStateByScionActivityInfo(zzdd zzddVar, zzcs zzcsVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -260,12 +257,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(57, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityStarted(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityStartedByScionActivityInfo(zzdd zzddVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -273,12 +270,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(51, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityStopped(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void onActivityStoppedByScionActivityInfo(zzdd zzddVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -286,7 +283,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(52, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void performAction(Bundle bundle, zzcs zzcsVar, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, bundle);
@@ -295,21 +292,21 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(32, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void registerOnMeasurementEventListener(zzcy zzcyVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcyVar);
         zzc(35, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void resetAnalyticsData(long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeLong(j);
         zzc(12, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void resetAnalyticsDataWithElapsedTime(long j, long j2) throws RemoteException {
         Parcel zza = zza();
         zza.writeLong(j);
@@ -317,14 +314,14 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(61, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void retrieveAndUploadBatches(zzcv zzcvVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcvVar);
         zzc(58, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setConditionalUserProperty(Bundle bundle, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, bundle);
@@ -332,12 +329,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(8, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setConsent(Bundle bundle, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setConsentThirdParty(Bundle bundle, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, bundle);
@@ -345,12 +342,12 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(45, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setCurrentScreen(IObjectWrapper iObjectWrapper, String str, String str2, long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setCurrentScreenByScionActivityInfo(zzdd zzddVar, String str, String str2, long j) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, zzddVar);
@@ -360,7 +357,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(50, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setDataCollectionEnabled(boolean z) throws RemoteException {
         Parcel zza = zza();
         int i = zzbn.zza;
@@ -368,26 +365,26 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(39, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setDefaultEventParameters(Bundle bundle) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, bundle);
         zzc(42, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setEventInterceptor(zzcy zzcyVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcyVar);
         zzc(34, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setInstanceIdProvider(zzda zzdaVar) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setMeasurementEnabled(boolean z, long j) throws RemoteException {
         Parcel zza = zza();
         int i = zzbn.zza;
@@ -396,26 +393,26 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(11, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setMinimumSessionDuration(long j) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setSessionTimeoutDuration(long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeLong(j);
         zzc(14, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setSgtmDebugInfo(Intent intent) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzc(zza, intent);
         zzc(48, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setUserId(String str, long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -423,7 +420,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(7, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void setUserProperty(String str, String str2, IObjectWrapper iObjectWrapper, boolean z, long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -434,7 +431,7 @@ public final class zzcn extends zzbl implements zzcp {
         zzc(4, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public final void unregisterOnMeasurementEventListener(zzcy zzcyVar) throws RemoteException {
         Parcel zza = zza();
         zzbn.zzd(zza, zzcyVar);

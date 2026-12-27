@@ -2,19 +2,17 @@ package com.google.firebase.concurrent;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.LinkedBlockingQueue;
-/* loaded from: classes4.dex */
 final class PausableExecutorImpl implements PausableExecutor {
     private final Executor delegate;
     private volatile boolean paused;
     final LinkedBlockingQueue<Runnable> queue = new LinkedBlockingQueue<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PausableExecutorImpl(boolean z, Executor executor) {
+    PausableExecutorImpl(boolean z, Executor executor) {
         this.paused = z;
         this.delegate = executor;
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public void execute(Runnable runnable) {
         this.queue.offer(runnable);
         maybeEnqueueNext();
@@ -31,18 +29,18 @@ final class PausableExecutorImpl implements PausableExecutor {
         }
     }
 
-    @Override // com.google.firebase.concurrent.PausableExecutor
+    @Override
     public void pause() {
         this.paused = true;
     }
 
-    @Override // com.google.firebase.concurrent.PausableExecutor
+    @Override
     public void resume() {
         this.paused = false;
         maybeEnqueueNext();
     }
 
-    @Override // com.google.firebase.concurrent.PausableExecutor
+    @Override
     public boolean isPaused() {
         return this.paused;
     }

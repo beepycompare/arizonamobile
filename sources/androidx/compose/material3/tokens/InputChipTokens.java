@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: InputChipTokens.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b[\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0013\u0010\u0004\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\t\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\n\u0010\u0007R\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0014\u0010\u0013\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0007R\u0011\u0010\u0016\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0012R\u0014\u0010\u0018\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0007R\u0011\u0010\u001a\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0012R\u0014\u0010\u001c\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0007R\u0013\u0010\u001e\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u001f\u0010\u0007R\u0011\u0010 \u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0012R\u0011\u0010\"\u001a\u00020#¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u0011\u0010&\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u0012R\u0011\u0010(\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b)\u0010\u0012R\u0011\u0010*\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\u0012R\u0011\u0010,\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\u0012R\u0011\u0010.\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b/\u0010\u0012R\u0013\u00100\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b1\u0010\u0007R\u0011\u00102\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b3\u0010\u0012R\u0011\u00104\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b5\u0010\u0012R\u0011\u00106\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b7\u0010\u0012R\u0011\u00108\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b9\u0010\u0012R\u0011\u0010:\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b;\u0010\u0012R\u0011\u0010<\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b=\u0010\u0012R\u0011\u0010>\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b?\u0010\u0012R\u0013\u0010@\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\bA\u0010\u0007R\u0011\u0010B\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bC\u0010\u0012R\u0011\u0010D\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\bE\u0010\u000eR\u0013\u0010F\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\bG\u0010\u0007R\u0014\u0010H\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\bI\u0010\u0007R\u0011\u0010J\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bK\u0010\u0012R\u0014\u0010L\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\bM\u0010\u0007R\u0013\u0010N\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\bO\u0010\u0007R\u0011\u0010P\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bQ\u0010\u0012R\u0011\u0010R\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bS\u0010\u0012R\u0011\u0010T\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bU\u0010\u0012R\u0011\u0010V\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bW\u0010\u0012R\u0011\u0010X\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bY\u0010\u0012R\u0011\u0010Z\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b[\u0010\u0012R\u0011\u0010\\\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b]\u0010\u0012R\u0011\u0010^\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b_\u0010\u0012R\u0011\u0010`\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\ba\u0010\u0012R\u0011\u0010b\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bc\u0010\u0012R\u0011\u0010d\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\be\u0010\u0012R\u0014\u0010f\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\bg\u0010\u0007R\u0011\u0010h\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bi\u0010\u0012R\u0011\u0010j\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bk\u0010\u0012R\u0011\u0010l\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bm\u0010\u0012R\u0011\u0010n\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bo\u0010\u0012R\u0011\u0010p\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bq\u0010\u0012R\u0013\u0010r\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\bs\u0010\u0007R\u0011\u0010t\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bu\u0010\u0012R\u0011\u0010v\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\bw\u0010\u0012R\u0011\u0010x\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\by\u0010\u0012R\u0011\u0010z\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b{\u0010\u0012R\u0011\u0010|\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b}\u0010\u0012¨\u0006~"}, d2 = {"Landroidx/compose/material3/tokens/InputChipTokens;", "", "<init>", "()V", "ContainerElevation", "Landroidx/compose/ui/unit/Dp;", "getContainerElevation-D9Ej5fM", "()F", "F", "ContainerHeight", "getContainerHeight-D9Ej5fM", "ContainerShape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getContainerShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "DisabledLabelTextColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getDisabledLabelTextColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "DisabledLabelTextOpacity", "", "getDisabledLabelTextOpacity", "DisabledSelectedContainerColor", "getDisabledSelectedContainerColor", "DisabledSelectedContainerOpacity", "getDisabledSelectedContainerOpacity", "DisabledUnselectedOutlineColor", "getDisabledUnselectedOutlineColor", "DisabledUnselectedOutlineOpacity", "getDisabledUnselectedOutlineOpacity", "DraggedContainerElevation", "getDraggedContainerElevation-D9Ej5fM", "FocusIndicatorColor", "getFocusIndicatorColor", "LabelTextFont", "Landroidx/compose/material3/tokens/TypographyKeyTokens;", "getLabelTextFont", "()Landroidx/compose/material3/tokens/TypographyKeyTokens;", "SelectedContainerColor", "getSelectedContainerColor", "SelectedDraggedLabelTextColor", "getSelectedDraggedLabelTextColor", "SelectedFocusLabelTextColor", "getSelectedFocusLabelTextColor", "SelectedHoverLabelTextColor", "getSelectedHoverLabelTextColor", "SelectedLabelTextColor", "getSelectedLabelTextColor", "SelectedOutlineWidth", "getSelectedOutlineWidth-D9Ej5fM", "SelectedPressedLabelTextColor", "getSelectedPressedLabelTextColor", "UnselectedDraggedLabelTextColor", "getUnselectedDraggedLabelTextColor", "UnselectedFocusLabelTextColor", "getUnselectedFocusLabelTextColor", "UnselectedFocusOutlineColor", "getUnselectedFocusOutlineColor", "UnselectedHoverLabelTextColor", "getUnselectedHoverLabelTextColor", "UnselectedLabelTextColor", "getUnselectedLabelTextColor", "UnselectedOutlineColor", "getUnselectedOutlineColor", "UnselectedOutlineWidth", "getUnselectedOutlineWidth-D9Ej5fM", "UnselectedPressedLabelTextColor", "getUnselectedPressedLabelTextColor", "AvatarShape", "getAvatarShape", "AvatarSize", "getAvatarSize-D9Ej5fM", "DisabledAvatarOpacity", "getDisabledAvatarOpacity", "DisabledLeadingIconColor", "getDisabledLeadingIconColor", "DisabledLeadingIconOpacity", "getDisabledLeadingIconOpacity", "LeadingIconSize", "getLeadingIconSize-D9Ej5fM", "SelectedDraggedLeadingIconColor", "getSelectedDraggedLeadingIconColor", "SelectedFocusLeadingIconColor", "getSelectedFocusLeadingIconColor", "SelectedHoverLeadingIconColor", "getSelectedHoverLeadingIconColor", "SelectedLeadingIconColor", "getSelectedLeadingIconColor", "SelectedPressedLeadingIconColor", "getSelectedPressedLeadingIconColor", "UnselectedDraggedLeadingIconColor", "getUnselectedDraggedLeadingIconColor", "UnselectedFocusLeadingIconColor", "getUnselectedFocusLeadingIconColor", "UnselectedHoverLeadingIconColor", "getUnselectedHoverLeadingIconColor", "UnselectedLeadingIconColor", "getUnselectedLeadingIconColor", "UnselectedPressedLeadingIconColor", "getUnselectedPressedLeadingIconColor", "DisabledTrailingIconColor", "getDisabledTrailingIconColor", "DisabledTrailingIconOpacity", "getDisabledTrailingIconOpacity", "SelectedDraggedTrailingIconColor", "getSelectedDraggedTrailingIconColor", "SelectedFocusTrailingIconColor", "getSelectedFocusTrailingIconColor", "SelectedHoverTrailingIconColor", "getSelectedHoverTrailingIconColor", "SelectedPressedTrailingIconColor", "getSelectedPressedTrailingIconColor", "SelectedTrailingIconColor", "getSelectedTrailingIconColor", "TrailingIconSize", "getTrailingIconSize-D9Ej5fM", "UnselectedDraggedTrailingIconColor", "getUnselectedDraggedTrailingIconColor", "UnselectedFocusTrailingIconColor", "getUnselectedFocusTrailingIconColor", "UnselectedHoverTrailingIconColor", "getUnselectedHoverTrailingIconColor", "UnselectedPressedTrailingIconColor", "getUnselectedPressedTrailingIconColor", "UnselectedTrailingIconColor", "getUnselectedTrailingIconColor", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class InputChipTokens {
     public static final int $stable = 0;
     public static final InputChipTokens INSTANCE = new InputChipTokens();
@@ -68,12 +66,10 @@ public final class InputChipTokens {
     private InputChipTokens() {
     }
 
-    /* renamed from: getContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3922getContainerElevationD9Ej5fM() {
         return ContainerElevation;
     }
 
-    /* renamed from: getContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m3923getContainerHeightD9Ej5fM() {
         return ContainerHeight;
     }
@@ -106,7 +102,6 @@ public final class InputChipTokens {
         return DisabledUnselectedOutlineOpacity;
     }
 
-    /* renamed from: getDraggedContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3924getDraggedContainerElevationD9Ej5fM() {
         return DraggedContainerElevation;
     }
@@ -139,7 +134,6 @@ public final class InputChipTokens {
         return SelectedLabelTextColor;
     }
 
-    /* renamed from: getSelectedOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m3926getSelectedOutlineWidthD9Ej5fM() {
         return SelectedOutlineWidth;
     }
@@ -172,7 +166,6 @@ public final class InputChipTokens {
         return UnselectedOutlineColor;
     }
 
-    /* renamed from: getUnselectedOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m3928getUnselectedOutlineWidthD9Ej5fM() {
         return UnselectedOutlineWidth;
     }
@@ -185,7 +178,6 @@ public final class InputChipTokens {
         return AvatarShape;
     }
 
-    /* renamed from: getAvatarSize-D9Ej5fM  reason: not valid java name */
     public final float m3921getAvatarSizeD9Ej5fM() {
         return AvatarSize;
     }
@@ -202,7 +194,6 @@ public final class InputChipTokens {
         return DisabledLeadingIconOpacity;
     }
 
-    /* renamed from: getLeadingIconSize-D9Ej5fM  reason: not valid java name */
     public final float m3925getLeadingIconSizeD9Ej5fM() {
         return LeadingIconSize;
     }
@@ -275,7 +266,6 @@ public final class InputChipTokens {
         return SelectedTrailingIconColor;
     }
 
-    /* renamed from: getTrailingIconSize-D9Ej5fM  reason: not valid java name */
     public final float m3927getTrailingIconSizeD9Ej5fM() {
         return TrailingIconSize;
     }

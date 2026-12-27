@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudElementTimeItemBinding implements ViewBinding {
     public final ImageView image;
     public final CustomCardView innerCard;
@@ -37,7 +36,7 @@ public final class HudElementTimeItemBinding implements ViewBinding {
         this.title = title;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

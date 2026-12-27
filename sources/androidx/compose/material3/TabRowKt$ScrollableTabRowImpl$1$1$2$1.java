@@ -15,18 +15,15 @@ import kotlin.Unit;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Ref;
-/* compiled from: TabRow.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class TabRowKt$ScrollableTabRowImpl$1$1$2$1 implements MultiContentMeasurePolicy {
-    final /* synthetic */ float $edgePadding;
-    final /* synthetic */ float $minTabWidth;
-    final /* synthetic */ TabRowKt$ScrollableTabRowImpl$1$scope$1$1 $scope;
-    final /* synthetic */ ScrollableTabData $scrollableTabData;
-    final /* synthetic */ int $selectedTabIndex;
+    final float $edgePadding;
+    final float $minTabWidth;
+    final TabRowKt$ScrollableTabRowImpl$1$scope$1$1 $scope;
+    final ScrollableTabData $scrollableTabData;
+    final int $selectedTabIndex;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TabRowKt$ScrollableTabRowImpl$1$1$2$1(float f, float f2, TabRowKt$ScrollableTabRowImpl$1$scope$1$1 tabRowKt$ScrollableTabRowImpl$1$scope$1$1, int i, ScrollableTabData scrollableTabData) {
+    TabRowKt$ScrollableTabRowImpl$1$1$2$1(float f, float f2, TabRowKt$ScrollableTabRowImpl$1$scope$1$1 tabRowKt$ScrollableTabRowImpl$1$scope$1$1, int i, ScrollableTabData scrollableTabData) {
         this.$edgePadding = f;
         this.$minTabWidth = f2;
         this.$scope = tabRowKt$ScrollableTabRowImpl$1$scope$1$1;
@@ -34,8 +31,7 @@ final class TabRowKt$ScrollableTabRowImpl$1$1$2$1 implements MultiContentMeasure
         this.$scrollableTabData = scrollableTabData;
     }
 
-    @Override // androidx.compose.ui.layout.MultiContentMeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo924measure3p2s80s(final MeasureScope measureScope, List<? extends List<? extends Measurable>> list, long j) {
         List<? extends Measurable> list2 = list.get(0);
         List<? extends Measurable> list3 = list.get(1);
@@ -98,16 +94,15 @@ final class TabRowKt$ScrollableTabRowImpl$1$1$2$1 implements MultiContentMeasure
         final ScrollableTabData scrollableTabData = this.$scrollableTabData;
         final int i12 = this.$selectedTabIndex;
         final int i13 = intValue;
-        return MeasureScope.layout$default(measureScope, i7, intValue, null, new Function1() { // from class: androidx.compose.material3.TabRowKt$ScrollableTabRowImpl$1$1$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, i7, intValue, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TabRowKt$ScrollableTabRowImpl$1$1$2$1.measure_3p2s80s$lambda$7(Ref.FloatRef.this, f2, arrayList4, arrayList7, scrollableTabData, measureScope, i, arrayList5, i12, i13, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$7(Ref.FloatRef floatRef, float f, List list, List list2, ScrollableTabData scrollableTabData, MeasureScope measureScope, int i, List list3, int i2, int i3, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$7(Ref.FloatRef floatRef, float f, List list, List list2, ScrollableTabData scrollableTabData, MeasureScope measureScope, int i, List list3, int i2, int i3, Placeable.PlacementScope placementScope) {
         floatRef.element = f;
         int size = list.size();
         for (int i4 = 0; i4 < size; i4++) {

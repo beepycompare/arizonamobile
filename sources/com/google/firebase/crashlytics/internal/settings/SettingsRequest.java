@@ -1,9 +1,7 @@
 package com.google.firebase.crashlytics.internal.settings;
 
 import com.google.firebase.crashlytics.internal.common.InstallIdProvider;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class SettingsRequest {
+class SettingsRequest {
     public final String buildVersion;
     public final String deviceModel;
     public final String displayVersion;

@@ -11,7 +11,6 @@ import android.view.animation.Interpolator;
 import android.widget.OverScroller;
 import androidx.core.view.ViewCompat;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class ViewDragHelper {
     private static final int BASE_SETTLE_DURATION = 256;
     private static final boolean DEBUG = false;
@@ -30,8 +29,8 @@ public class ViewDragHelper {
     public static final int STATE_IDLE = 0;
     public static final int STATE_SETTLING = 2;
     private static final String TAG = "ViewDragHelper";
-    private static final Interpolator sInterpolator = new Interpolator() { // from class: androidx.customview.widget.ViewDragHelper.1
-        @Override // android.animation.TimeInterpolator
+    private static final Interpolator sInterpolator = new Interpolator() {
+        @Override
         public float getInterpolation(float f) {
             float f2 = f - 1.0f;
             return (f2 * f2 * f2 * f2 * f2) + 1.0f;
@@ -60,14 +59,13 @@ public class ViewDragHelper {
     private int mTrackingEdges;
     private VelocityTracker mVelocityTracker;
     private int mActivePointerId = -1;
-    private final Runnable mSetIdleRunnable = new Runnable() { // from class: androidx.customview.widget.ViewDragHelper.2
-        @Override // java.lang.Runnable
+    private final Runnable mSetIdleRunnable = new Runnable() {
+        @Override
         public void run() {
             ViewDragHelper.this.setDragState(0);
         }
     };
 
-    /* loaded from: classes2.dex */
     public static abstract class Callback {
         public int clampViewPositionHorizontal(View view, int i, int i2) {
             return 0;
@@ -137,8 +135,8 @@ public class ViewDragHelper {
         this.mMaxVelocity = viewConfiguration.getScaledMaximumFlingVelocity();
         this.mMinVelocity = viewConfiguration.getScaledMinimumFlingVelocity();
         this.mInterpolator = sInterpolator;
-        this.mScroller = new OverScroller(context, new Interpolator() { // from class: androidx.customview.widget.ViewDragHelper.3
-            @Override // android.animation.TimeInterpolator
+        this.mScroller = new OverScroller(context, new Interpolator() {
+            @Override
             public float getInterpolation(float f) {
                 return ViewDragHelper.this.mInterpolator.getInterpolation(f);
             }
@@ -537,106 +535,16 @@ public class ViewDragHelper {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00d8, code lost:
-        if (r12 != r11) goto L52;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean shouldInterceptTouchEvent(MotionEvent motionEvent) {
-        View findTopChildUnder;
-        int actionMasked = motionEvent.getActionMasked();
-        int actionIndex = motionEvent.getActionIndex();
-        if (actionMasked == 0) {
-            cancel();
-        }
-        if (this.mVelocityTracker == null) {
-            this.mVelocityTracker = VelocityTracker.obtain();
-        }
-        this.mVelocityTracker.addMovement(motionEvent);
-        if (actionMasked == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int pointerId = motionEvent.getPointerId(0);
-            saveInitialMotion(x, y, pointerId);
-            View findTopChildUnder2 = findTopChildUnder((int) x, (int) y);
-            if (findTopChildUnder2 == this.mCapturedView && this.mDragState == 2) {
-                tryCaptureViewForDrag(findTopChildUnder2, pointerId);
-            }
-            int i = this.mInitialEdgesTouched[pointerId];
-            int i2 = this.mTrackingEdges;
-            if ((i & i2) != 0) {
-                this.mCallback.onEdgeTouched(i & i2, pointerId);
-            }
-        } else {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked != 3) {
-                        if (actionMasked == 5) {
-                            int pointerId2 = motionEvent.getPointerId(actionIndex);
-                            float x2 = motionEvent.getX(actionIndex);
-                            float y2 = motionEvent.getY(actionIndex);
-                            saveInitialMotion(x2, y2, pointerId2);
-                            int i3 = this.mDragState;
-                            if (i3 == 0) {
-                                int i4 = this.mInitialEdgesTouched[pointerId2];
-                                int i5 = this.mTrackingEdges;
-                                if ((i4 & i5) != 0) {
-                                    this.mCallback.onEdgeTouched(i4 & i5, pointerId2);
-                                }
-                            } else if (i3 == 2 && (findTopChildUnder = findTopChildUnder((int) x2, (int) y2)) == this.mCapturedView) {
-                                tryCaptureViewForDrag(findTopChildUnder, pointerId2);
-                            }
-                        } else if (actionMasked == 6) {
-                            clearMotionHistory(motionEvent.getPointerId(actionIndex));
-                        }
-                    }
-                } else if (this.mInitialMotionX != null && this.mInitialMotionY != null) {
-                    int pointerCount = motionEvent.getPointerCount();
-                    for (int i6 = 0; i6 < pointerCount; i6++) {
-                        int pointerId3 = motionEvent.getPointerId(i6);
-                        if (isValidPointerForActionMove(pointerId3)) {
-                            float x3 = motionEvent.getX(i6);
-                            float y3 = motionEvent.getY(i6);
-                            float f = x3 - this.mInitialMotionX[pointerId3];
-                            float f2 = y3 - this.mInitialMotionY[pointerId3];
-                            View findTopChildUnder3 = findTopChildUnder((int) x3, (int) y3);
-                            boolean checkTouchSlop = checkTouchSlop(findTopChildUnder3, f, f2);
-                            if (checkTouchSlop) {
-                                int left = findTopChildUnder3.getLeft();
-                                int i7 = (int) f;
-                                int clampViewPositionHorizontal = this.mCallback.clampViewPositionHorizontal(findTopChildUnder3, left + i7, i7);
-                                int top = findTopChildUnder3.getTop();
-                                int i8 = (int) f2;
-                                int clampViewPositionVertical = this.mCallback.clampViewPositionVertical(findTopChildUnder3, top + i8, i8);
-                                int viewHorizontalDragRange = this.mCallback.getViewHorizontalDragRange(findTopChildUnder3);
-                                int viewVerticalDragRange = this.mCallback.getViewVerticalDragRange(findTopChildUnder3);
-                                if (viewHorizontalDragRange != 0) {
-                                    if (viewHorizontalDragRange > 0) {
-                                    }
-                                }
-                                if (viewVerticalDragRange == 0) {
-                                    break;
-                                } else if (viewVerticalDragRange > 0 && clampViewPositionVertical == top) {
-                                    break;
-                                }
-                            }
-                            reportNewEdgeDrags(f, f2, pointerId3);
-                            if (this.mDragState != 1) {
-                                if (checkTouchSlop && tryCaptureViewForDrag(findTopChildUnder3, pointerId3)) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                    saveLastMotion(motionEvent);
-                }
-            }
-            cancel();
-        }
-        return this.mDragState == 1;
+    public boolean shouldInterceptTouchEvent(android.view.MotionEvent r18) {
+        /*
+            Method dump skipped, instructions count: 310
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.customview.widget.ViewDragHelper.shouldInterceptTouchEvent(android.view.MotionEvent):boolean");
     }
 
     public void processTouchEvent(MotionEvent motionEvent) {
@@ -753,11 +661,6 @@ public class ViewDragHelper {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v14 */
-    /* JADX WARN: Type inference failed for: r0v15 */
-    /* JADX WARN: Type inference failed for: r0v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v1, types: [androidx.customview.widget.ViewDragHelper$Callback] */
     private void reportNewEdgeDrags(float f, float f2, int i) {
         boolean checkNewEdgeDrag = checkNewEdgeDrag(f, f2, i, 1);
         boolean z = checkNewEdgeDrag;

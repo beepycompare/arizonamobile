@@ -21,17 +21,14 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: DynamicGraphNavigator.kt */
 @Navigator.Name("navigation")
 @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\b\u0007\u0018\u00002\u00020\u0001:\u0001)B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J*\u0010\u0013\u001a\u00020\u00142\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\b\u0010\u0018\u001a\u0004\u0018\u00010\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0016J$\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u001c\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u0010\u001d\u001a\u00020\u0010H\u0016J\u0014\u0010\u001e\u001a\u00020\u00142\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\n0\tJ\u001f\u0010 \u001a\u00020\u00142\u0006\u0010!\u001a\u00020\u00102\b\u0010\"\u001a\u0004\u0018\u00010#H\u0000¢\u0006\u0002\b$J\u0010\u0010\u001e\u001a\u00020%2\u0006\u0010!\u001a\u00020\u0010H\u0002J\n\u0010&\u001a\u0004\u0018\u00010#H\u0016J\u0010\u0010'\u001a\u00020\u00142\u0006\u0010(\u001a\u00020#H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R.\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t2\u000e\u0010\b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001a\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006*"}, d2 = {"Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator;", "Landroidx/navigation/NavGraphNavigator;", "navigatorProvider", "Landroidx/navigation/NavigatorProvider;", "installManager", "Landroidx/navigation/dynamicfeatures/DynamicInstallManager;", "<init>", "(Landroidx/navigation/NavigatorProvider;Landroidx/navigation/dynamicfeatures/DynamicInstallManager;)V", "value", "Lkotlin/Function0;", "Landroidx/navigation/NavDestination;", "defaultProgressDestinationSupplier", "getDefaultProgressDestinationSupplier$navigation_dynamic_features_runtime_release", "()Lkotlin/jvm/functions/Function0;", "destinationsWithoutDefaultProgressDestination", "", "Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator$DynamicNavGraph;", "getDestinationsWithoutDefaultProgressDestination$navigation_dynamic_features_runtime_release", "()Ljava/util/List;", "navigate", "", RemoteConfigConstants.ResponseFieldKey.ENTRIES, "", "Landroidx/navigation/NavBackStackEntry;", "navOptions", "Landroidx/navigation/NavOptions;", "navigatorExtras", "Landroidx/navigation/Navigator$Extras;", "entry", "createDestination", "installDefaultProgressDestination", "progressDestinationSupplier", "navigateToProgressDestination", "dynamicNavGraph", "progressArgs", "Landroid/os/Bundle;", "navigateToProgressDestination$navigation_dynamic_features_runtime_release", "", "onSaveState", "onRestoreState", "savedState", "DynamicNavGraph", "navigation-dynamic-features-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class DynamicGraphNavigator extends NavGraphNavigator {
     private Function0<? extends NavDestination> defaultProgressDestinationSupplier;
     private final List<DynamicNavGraph> destinationsWithoutDefaultProgressDestination;
     private final DynamicInstallManager installManager;
     private final NavigatorProvider navigatorProvider;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DynamicGraphNavigator(NavigatorProvider navigatorProvider, DynamicInstallManager installManager) {
         super(navigatorProvider);
         Intrinsics.checkNotNullParameter(navigatorProvider, "navigatorProvider");
@@ -49,7 +46,7 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
         return this.destinationsWithoutDefaultProgressDestination;
     }
 
-    @Override // androidx.navigation.NavGraphNavigator, androidx.navigation.Navigator
+    @Override
     public void navigate(List<NavBackStackEntry> entries, NavOptions navOptions, Navigator.Extras extras) {
         Intrinsics.checkNotNullParameter(entries, "entries");
         for (NavBackStackEntry navBackStackEntry : entries) {
@@ -72,8 +69,7 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
         super.navigate(listOf, navOptions, extras);
     }
 
-    @Override // androidx.navigation.NavGraphNavigator, androidx.navigation.Navigator
-    /* renamed from: createDestination */
+    @Override
     public NavGraph createDestination2() {
         return new DynamicNavGraph(this, this.navigatorProvider);
     }
@@ -107,12 +103,12 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
         return invoke.getId();
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public Bundle onSaveState() {
         return Bundle.EMPTY;
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public void onRestoreState(Bundle savedState) {
         Intrinsics.checkNotNullParameter(savedState, "savedState");
         super.onRestoreState(savedState);
@@ -123,9 +119,7 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
         }
     }
 
-    /* compiled from: DynamicGraphNavigator.kt */
     @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\u0018\u0000 #2\u00020\u0001:\u0001#B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0016J\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!H\u0096\u0002J\b\u0010\"\u001a\u00020\u0013H\u0016R\u0016\u0010\u0002\u001a\u00020\u00038AX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0016\u0010\u0004\u001a\u00020\u00058AX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u001c\u0010\f\u001a\u0004\u0018\u00010\rX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001a\u0010\u0012\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017¨\u0006$"}, d2 = {"Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator$DynamicNavGraph;", "Landroidx/navigation/NavGraph;", "navGraphNavigator", "Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator;", "navigatorProvider", "Landroidx/navigation/NavigatorProvider;", "<init>", "(Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator;Landroidx/navigation/NavigatorProvider;)V", "getNavGraphNavigator$navigation_dynamic_features_runtime_release", "()Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator;", "getNavigatorProvider$navigation_dynamic_features_runtime_release", "()Landroidx/navigation/NavigatorProvider;", "moduleName", "", "getModuleName", "()Ljava/lang/String;", "setModuleName", "(Ljava/lang/String;)V", "progressDestination", "", "getProgressDestination", "()I", "setProgressDestination", "(I)V", "onInflate", "", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "equals", "", "other", "", "hashCode", "Companion", "navigation-dynamic-features-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class DynamicNavGraph extends NavGraph {
         public static final Companion Companion = new Companion(null);
         private String moduleName;
@@ -141,7 +135,6 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
             return this.navigatorProvider;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public DynamicNavGraph(DynamicGraphNavigator navGraphNavigator, NavigatorProvider navigatorProvider) {
             super(navGraphNavigator);
             Intrinsics.checkNotNullParameter(navGraphNavigator, "navGraphNavigator");
@@ -150,11 +143,9 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
             this.navigatorProvider = navigatorProvider;
         }
 
-        /* compiled from: DynamicGraphNavigator.kt */
         @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0000¢\u0006\u0002\b\b¨\u0006\t"}, d2 = {"Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator$DynamicNavGraph$Companion;", "", "<init>", "()V", "getOrThrow", "Landroidx/navigation/dynamicfeatures/DynamicGraphNavigator$DynamicNavGraph;", FirebaseAnalytics.Param.DESTINATION, "Landroidx/navigation/NavDestination;", "getOrThrow$navigation_dynamic_features_runtime_release", "navigation-dynamic-features-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -188,7 +179,7 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
             this.progressDestination = i;
         }
 
-        @Override // androidx.navigation.NavGraph, androidx.navigation.NavDestination
+        @Override
         public void onInflate(Context context, AttributeSet attrs) {
             Intrinsics.checkNotNullParameter(context, "context");
             Intrinsics.checkNotNullParameter(attrs, "attrs");
@@ -205,7 +196,7 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
             obtainStyledAttributes.recycle();
         }
 
-        @Override // androidx.navigation.NavGraph, androidx.navigation.NavDestination
+        @Override
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
@@ -219,7 +210,7 @@ public final class DynamicGraphNavigator extends NavGraphNavigator {
             return false;
         }
 
-        @Override // androidx.navigation.NavGraph, androidx.navigation.NavDestination
+        @Override
         public int hashCode() {
             int hashCode = super.hashCode() * 31;
             String str = this.moduleName;

@@ -5,7 +5,6 @@ import io.reactivex.Notification;
 import io.reactivex.Single;
 import io.reactivex.SingleObserver;
 import io.reactivex.internal.operators.mixed.MaterializeSingleObserver;
-/* loaded from: classes5.dex */
 public final class MaybeMaterialize<T> extends Single<Notification<T>> {
     final Maybe<T> source;
 
@@ -13,7 +12,7 @@ public final class MaybeMaterialize<T> extends Single<Notification<T>> {
         this.source = maybe;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super Notification<T>> singleObserver) {
         this.source.subscribe(new MaterializeSingleObserver(singleObserver));
     }

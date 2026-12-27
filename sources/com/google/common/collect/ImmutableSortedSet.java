@@ -17,7 +17,6 @@ import java.util.SortedSet;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements NavigableSet<E>, SortedIterable<E> {
     private static final long serialVersionUID = 912559;
     final transient Comparator<? super E> comparator;
@@ -27,44 +26,37 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
 
     abstract ImmutableSortedSet<E> createDescendingSet();
 
-    @Override // java.util.NavigableSet
+    @Override
     public abstract UnmodifiableIterator<E> descendingIterator();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract ImmutableSortedSet<E> headSetImpl(E toElement, boolean inclusive);
+    abstract ImmutableSortedSet<E> headSetImpl(E toElement, boolean inclusive);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int indexOf(@CheckForNull Object target);
+    abstract int indexOf(@CheckForNull Object target);
 
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public abstract UnmodifiableIterator<E> iterator();
 
     abstract ImmutableSortedSet<E> subSetImpl(E fromElement, boolean fromInclusive, E toElement, boolean toInclusive);
 
     abstract ImmutableSortedSet<E> tailSetImpl(E fromElement, boolean inclusive);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ NavigableSet headSet(Object toElement, boolean inclusive) {
+    public NavigableSet headSet(Object toElement, boolean inclusive) {
         return headSet((ImmutableSortedSet<E>) toElement, inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ SortedSet headSet(Object toElement) {
+    public SortedSet headSet(Object toElement) {
         return headSet((ImmutableSortedSet<E>) toElement);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ NavigableSet subSet(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
+    public NavigableSet subSet(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
         return subSet((boolean) fromElement, fromInclusive, (boolean) toElement, toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ NavigableSet tailSet(Object fromElement, boolean inclusive) {
+    public NavigableSet tailSet(Object fromElement, boolean inclusive) {
         return tailSet((ImmutableSortedSet<E>) fromElement, inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* bridge */ /* synthetic */ SortedSet tailSet(Object fromElement) {
+    public SortedSet tailSet(Object fromElement) {
         return tailSet((ImmutableSortedSet<E>) fromElement);
     }
 
@@ -72,8 +64,7 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return CollectCollectors.toImmutableSortedSet(comparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> RegularImmutableSortedSet<E> emptySet(Comparator<? super E> comparator) {
+    static <E> RegularImmutableSortedSet<E> emptySet(Comparator<? super E> comparator) {
         if (Ordering.natural().equals(comparator)) {
             return (RegularImmutableSortedSet<E>) RegularImmutableSortedSet.NATURAL_EMPTY_SET;
         }
@@ -84,32 +75,26 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return RegularImmutableSortedSet.NATURAL_EMPTY_SET;
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet of(Comparable e1) {
         return new RegularImmutableSortedSet(ImmutableList.of(e1), Ordering.natural());
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet of(Comparable e1, Comparable e2) {
         return construct(Ordering.natural(), 2, e1, e2);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet of(Comparable e1, Comparable e2, Comparable e3) {
         return construct(Ordering.natural(), 3, e1, e2, e3);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet of(Comparable e1, Comparable e2, Comparable e3, Comparable e4) {
         return construct(Ordering.natural(), 4, e1, e2, e3, e4);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet of(Comparable e1, Comparable e2, Comparable e3, Comparable e4, Comparable e5) {
         return construct(Ordering.natural(), 5, e1, e2, e3, e4, e5);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;TE;[TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet of(Comparable e1, Comparable e2, Comparable e3, Comparable e4, Comparable e5, Comparable e6, Comparable... remaining) {
         int length = remaining.length + 6;
         Comparable[] comparableArr = new Comparable[length];
@@ -123,7 +108,6 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return construct(Ordering.natural(), length, comparableArr);
     }
 
-    /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>([TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
     public static ImmutableSortedSet copyOf(Comparable[] elements) {
         return construct(Ordering.natural(), elements.length, (Comparable[]) elements.clone());
     }
@@ -169,9 +153,7 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return new RegularImmutableSortedSet(copyOf, comparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public static <E> ImmutableSortedSet<E> construct(Comparator<? super E> comparator, int n, E... contents) {
+    static <E> ImmutableSortedSet<E> construct(Comparator<? super E> comparator, int n, E... contents) {
         if (n == 0) {
             return emptySet(comparator);
         }
@@ -204,25 +186,21 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return new Builder<>(Ordering.natural());
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder<E> extends ImmutableSet.Builder<E> {
         private final Comparator<? super E> comparator;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.ArrayBasedBuilder add(Object element) {
+        @Override
+        public ImmutableCollection.ArrayBasedBuilder add(Object element) {
             return add((Builder<E>) element);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
+        @Override
+        public ImmutableCollection.Builder add(Object element) {
             return add((Builder<E>) element);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableSet.Builder add(Object element) {
+        @Override
+        public ImmutableSet.Builder add(Object element) {
             return add((Builder<E>) element);
         }
 
@@ -230,44 +208,42 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
             this.comparator = (Comparator) Preconditions.checkNotNull(comparator);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(Comparator<? super E> comparator, int expectedKeys) {
+        Builder(Comparator<? super E> comparator, int expectedKeys) {
             super(expectedKeys, false);
             this.comparator = (Comparator) Preconditions.checkNotNull(comparator);
         }
 
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E element) {
             super.add((Builder<E>) element);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E... elements) {
             super.add((Object[]) elements);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterable<? extends E> elements) {
             super.addAll((Iterable) elements);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterator<? extends E> elements) {
             super.addAll((Iterator) elements);
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableSet.Builder
+        @Override
         public Builder<E> combine(ImmutableSet.Builder<E> builder) {
             super.combine((ImmutableSet.Builder) builder);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableSet.Builder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public ImmutableSortedSet<E> build() {
             ImmutableSortedSet<E> construct = ImmutableSortedSet.construct(this.comparator, this.size, this.contents);
             this.size = construct.size();
@@ -276,8 +252,7 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int unsafeCompare(Object a2, @CheckForNull Object b) {
+    int unsafeCompare(Object a2, @CheckForNull Object b) {
         return unsafeCompare(this.comparator, a2, b);
     }
 
@@ -285,12 +260,11 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return comparator.compare(a2, b);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmutableSortedSet(Comparator<? super E> comparator) {
+    ImmutableSortedSet(Comparator<? super E> comparator) {
         this.comparator = comparator;
     }
 
-    @Override // java.util.SortedSet, com.google.common.collect.SortedIterable
+    @Override
     public Comparator<? super E> comparator() {
         return this.comparator;
     }
@@ -299,12 +273,11 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return headSet((ImmutableSortedSet<E>) toElement, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ImmutableSortedSet<E> headSet(E toElement, boolean inclusive) {
         return headSetImpl(Preconditions.checkNotNull(toElement), inclusive);
     }
 
-    @Override // java.util.NavigableSet, java.util.SortedSet
+    @Override
     public ImmutableSortedSet<E> subSet(E fromElement, E toElement) {
         return subSet((boolean) fromElement, true, (boolean) toElement, false);
     }
@@ -320,7 +293,6 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return tailSet((ImmutableSortedSet<E>) fromElement, true);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ImmutableSortedSet<E> tailSet(E fromElement, boolean inclusive) {
         return tailSetImpl(Preconditions.checkNotNull(fromElement), inclusive);
     }
@@ -353,21 +325,21 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return descendingIterator().next();
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     @Deprecated
     public final E pollFirst() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     @Deprecated
     public final E pollLast() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     public ImmutableSortedSet<E> descendingSet() {
         ImmutableSortedSet<E> immutableSortedSet = this.descendingSet;
         if (immutableSortedSet == null) {
@@ -379,7 +351,6 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         return immutableSortedSet;
     }
 
-    /* loaded from: classes4.dex */
     private static class SerializedForm<E> implements Serializable {
         private static final long serialVersionUID = 0;
         final Comparator<? super E> comparator;
@@ -390,7 +361,6 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
             this.elements = elements;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         Object readResolve() {
             return new Builder(this.comparator).add(this.elements).build();
         }
@@ -400,9 +370,8 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         throw new InvalidObjectException("Use SerializedForm");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(this.comparator, toArray());
     }
 

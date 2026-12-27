@@ -7,11 +7,13 @@ import android.graphics.Region;
 import android.graphics.drawable.Drawable;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.graphics.drawable.TintAwareDrawable;
-/* loaded from: classes3.dex */
 abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawable {
     Drawable mDelegateDrawable;
 
-    @Override // android.graphics.drawable.Drawable
+    VectorDrawableCommon() {
+    }
+
+    @Override
     public void setColorFilter(int i, PorterDuff.Mode mode) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -21,7 +23,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onLevelChange(int i) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -30,7 +32,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.onLevelChange(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -40,7 +42,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setHotspot(float f, float f2) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -48,7 +50,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setHotspotBounds(int i, int i2, int i3, int i4) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -56,7 +58,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setFilterBitmap(boolean z) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -64,7 +66,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void jumpToCurrentState() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -72,7 +74,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void applyTheme(Resources.Theme theme) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -80,7 +82,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void clearColorFilter() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -90,7 +92,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable getCurrent() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -99,7 +101,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.getCurrent();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumWidth() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -108,7 +110,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.getMinimumWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumHeight() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -117,7 +119,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.getMinimumHeight();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -126,7 +128,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.getPadding(rect);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int[] getState() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -135,7 +137,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.getState();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Region getTransparentRegion() {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -144,7 +146,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         return super.getTransparentRegion();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setChangingConfigurations(int i) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -154,7 +156,7 @@ abstract class VectorDrawableCommon extends Drawable implements TintAwareDrawabl
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setState(int[] iArr) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {

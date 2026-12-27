@@ -21,9 +21,7 @@ import com.google.android.material.R;
 import com.google.android.material.internal.CheckableImageButton;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.resources.MaterialResources;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class StartCompoundLayout extends LinearLayout {
+class StartCompoundLayout extends LinearLayout {
     private boolean hintExpanded;
     private CharSequence prefixText;
     private final TextView prefixTextView;
@@ -35,8 +33,7 @@ public class StartCompoundLayout extends LinearLayout {
     private final CheckableImageButton startIconView;
     private final TextInputLayout textInputLayout;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StartCompoundLayout(TextInputLayout textInputLayout, TintTypedArray tintTypedArray) {
+    StartCompoundLayout(TextInputLayout textInputLayout, TintTypedArray tintTypedArray) {
         super(textInputLayout.getContext());
         this.textInputLayout = textInputLayout;
         setVisibility(8);
@@ -51,17 +48,15 @@ public class StartCompoundLayout extends LinearLayout {
         initPrefixTextView(tintTypedArray);
         addView(checkableImageButton);
         addView(appCompatTextView);
-        checkableImageButton.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() { // from class: com.google.android.material.textfield.StartCompoundLayout$$ExternalSyntheticLambda0
-            @Override // com.google.android.material.internal.CheckableImageButton.OnFocusableChangedListener
+        checkableImageButton.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() {
+            @Override
             public final void onFocusableChanged(View view, boolean z) {
-                StartCompoundLayout.this.m9694xfae35022(view, z);
+                StartCompoundLayout.this.m9695xfae35022(view, z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-textfield-StartCompoundLayout  reason: not valid java name */
-    public /* synthetic */ void m9694xfae35022(View view, boolean z) {
+    void m9695xfae35022(View view, boolean z) {
         IconHelper.updateIconTooltip(this.startIconView, this.startIconOnLongClickListener, getStartIconContentDescription());
     }
 
@@ -102,46 +97,39 @@ public class StartCompoundLayout extends LinearLayout {
         setPrefixText(tintTypedArray.getText(R.styleable.TextInputLayout_prefixText));
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         updatePrefixTextViewPadding();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TextView getPrefixTextView() {
+    TextView getPrefixTextView() {
         return this.prefixTextView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPrefixText(CharSequence charSequence) {
+    void setPrefixText(CharSequence charSequence) {
         this.prefixText = TextUtils.isEmpty(charSequence) ? null : charSequence;
         this.prefixTextView.setText(charSequence);
         updateVisibility();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getPrefixText() {
+    CharSequence getPrefixText() {
         return this.prefixText;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPrefixTextColor(ColorStateList colorStateList) {
+    void setPrefixTextColor(ColorStateList colorStateList) {
         this.prefixTextView.setTextColor(colorStateList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getPrefixTextColor() {
+    ColorStateList getPrefixTextColor() {
         return this.prefixTextView.getTextColors();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPrefixTextAppearance(int i) {
+    void setPrefixTextAppearance(int i) {
         TextViewCompat.setTextAppearance(this.prefixTextView, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconDrawable(Drawable drawable) {
+    void setStartIconDrawable(Drawable drawable) {
         this.startIconView.setImageDrawable(drawable);
         if (drawable != null) {
             IconHelper.applyIconTint(this.textInputLayout, this.startIconView, this.startIconTintList, this.startIconTintMode);
@@ -155,24 +143,20 @@ public class StartCompoundLayout extends LinearLayout {
         setStartIconContentDescription(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Drawable getStartIconDrawable() {
+    Drawable getStartIconDrawable() {
         return this.startIconView.getDrawable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconOnClickListener(View.OnClickListener onClickListener) {
+    void setStartIconOnClickListener(View.OnClickListener onClickListener) {
         IconHelper.setIconOnClickListener(this.startIconView, onClickListener, this.startIconOnLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconOnLongClickListener(View.OnLongClickListener onLongClickListener) {
+    void setStartIconOnLongClickListener(View.OnLongClickListener onLongClickListener) {
         this.startIconOnLongClickListener = onLongClickListener;
         IconHelper.setIconOnLongClickListener(this.startIconView, onLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconVisible(boolean z) {
+    void setStartIconVisible(boolean z) {
         EditText editText;
         if (isStartIconVisible() != z) {
             if (!z && this.startIconView.hasFocus() && (editText = this.textInputLayout.getEditText()) != null) {
@@ -184,57 +168,48 @@ public class StartCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isStartIconVisible() {
+    boolean isStartIconVisible() {
         return this.startIconView.getVisibility() == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void refreshStartIconDrawableState() {
+    void refreshStartIconDrawableState() {
         IconHelper.refreshIconDrawableState(this.textInputLayout, this.startIconView, this.startIconTintList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconCheckable(boolean z) {
+    void setStartIconCheckable(boolean z) {
         this.startIconView.setCheckable(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isStartIconCheckable() {
+    boolean isStartIconCheckable() {
         return this.startIconView.isCheckable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconContentDescription(CharSequence charSequence) {
+    void setStartIconContentDescription(CharSequence charSequence) {
         if (getStartIconContentDescription() != charSequence) {
             this.startIconView.setContentDescription(charSequence);
             IconHelper.updateIconTooltip(this.startIconView, this.startIconOnLongClickListener, charSequence);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getStartIconContentDescription() {
+    CharSequence getStartIconContentDescription() {
         return this.startIconView.getContentDescription();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconTintList(ColorStateList colorStateList) {
+    void setStartIconTintList(ColorStateList colorStateList) {
         if (this.startIconTintList != colorStateList) {
             this.startIconTintList = colorStateList;
             IconHelper.applyIconTint(this.textInputLayout, this.startIconView, colorStateList, this.startIconTintMode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconTintMode(PorterDuff.Mode mode) {
+    void setStartIconTintMode(PorterDuff.Mode mode) {
         if (this.startIconTintMode != mode) {
             this.startIconTintMode = mode;
             IconHelper.applyIconTint(this.textInputLayout, this.startIconView, this.startIconTintList, mode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconMinSize(int i) {
+    void setStartIconMinSize(int i) {
         if (i < 0) {
             throw new IllegalArgumentException("startIconSize cannot be less than 0");
         }
@@ -244,24 +219,20 @@ public class StartCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getStartIconMinSize() {
+    int getStartIconMinSize() {
         return this.startIconMinSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStartIconScaleType(ImageView.ScaleType scaleType) {
+    void setStartIconScaleType(ImageView.ScaleType scaleType) {
         this.startIconScaleType = scaleType;
         IconHelper.setIconScaleType(this.startIconView, scaleType);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImageView.ScaleType getStartIconScaleType() {
+    ImageView.ScaleType getStartIconScaleType() {
         return this.startIconScaleType;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setupAccessibilityNodeInfo(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
+    void setupAccessibilityNodeInfo(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         if (this.prefixTextView.getVisibility() == 0) {
             accessibilityNodeInfoCompat.setLabelFor(this.prefixTextView);
             accessibilityNodeInfoCompat.setTraversalAfter(this.prefixTextView);
@@ -278,13 +249,11 @@ public class StartCompoundLayout extends LinearLayout {
         this.prefixTextView.setPaddingRelative(isStartIconVisible() ? 0 : editText.getPaddingStart(), editText.getCompoundPaddingTop(), getContext().getResources().getDimensionPixelSize(R.dimen.material_input_text_to_prefix_suffix_padding), editText.getCompoundPaddingBottom());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPrefixTextStartOffset() {
+    int getPrefixTextStartOffset() {
         return getPaddingStart() + this.prefixTextView.getPaddingStart() + (isStartIconVisible() ? this.startIconView.getMeasuredWidth() + ((ViewGroup.MarginLayoutParams) this.startIconView.getLayoutParams()).getMarginEnd() : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onHintStateChanged(boolean z) {
+    void onHintStateChanged(boolean z) {
         this.hintExpanded = z;
         updateVisibility();
     }

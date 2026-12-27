@@ -6,7 +6,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public class SubscriptionArbiter extends AtomicInteger implements Subscription {
     private static final long serialVersionUID = -2189523197179400958L;
     Subscription actual;
@@ -51,7 +50,7 @@ public class SubscriptionArbiter extends AtomicInteger implements Subscription {
         drain();
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public final void request(long j) {
         if (!SubscriptionHelper.validate(j) || this.unbounded) {
             return;

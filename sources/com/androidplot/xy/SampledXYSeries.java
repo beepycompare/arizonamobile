@@ -4,7 +4,6 @@ import com.androidplot.util.SeriesUtils;
 import com.androidplot.xy.OrderedXYSeries;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class SampledXYSeries implements FastXYSeries, OrderedXYSeries {
     private XYSeries activeSeries;
     private Sampler algorithm;
@@ -36,8 +35,8 @@ public class SampledXYSeries implements FastXYSeries, OrderedXYSeries {
         ArrayList<Thread> arrayList = new ArrayList(this.zoomLevels.size());
         while (ceil > this.threshold) {
             final FixedSizeEditableXYSeries fixedSizeEditableXYSeries = new FixedSizeEditableXYSeries(getTitle(), ceil);
-            Thread thread = new Thread(new Runnable() { // from class: com.androidplot.xy.SampledXYSeries.1
-                @Override // java.lang.Runnable
+            Thread thread = new Thread(new Runnable() {
+                @Override
                 public void run() {
                     try {
                         RectRegion run = SampledXYSeries.this.getAlgorithm().run(SampledXYSeries.this.rawData, fixedSizeEditableXYSeries);
@@ -106,22 +105,22 @@ public class SampledXYSeries implements FastXYSeries, OrderedXYSeries {
         resample();
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.rawData.getTitle();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public int size() {
         return this.activeSeries.size();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getX(int i) {
         return this.activeSeries.getX(i);
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getY(int i) {
         return this.activeSeries.getY(i);
     }
@@ -145,12 +144,12 @@ public class SampledXYSeries implements FastXYSeries, OrderedXYSeries {
         this.bounds = rectRegion;
     }
 
-    @Override // com.androidplot.xy.FastXYSeries
+    @Override
     public RectRegion minMax() {
         return this.bounds;
     }
 
-    @Override // com.androidplot.xy.OrderedXYSeries
+    @Override
     public OrderedXYSeries.XOrder getXOrder() {
         return this.xOrder;
     }

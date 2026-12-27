@@ -24,13 +24,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public class PlayerNotificationManager {
     private static final String ACTION_DISMISS = "androidx.media3.ui.notification.dismiss";
     public static final String ACTION_FAST_FORWARD = "androidx.media3.ui.notification.ffwd";
@@ -86,7 +84,6 @@ public class PlayerNotificationManager {
     private boolean useStopAction;
     private int visibility;
 
-    /* loaded from: classes3.dex */
     public interface CustomActionReceiver {
         Map<String, NotificationCompat.Action> createCustomActions(Context context, int i);
 
@@ -95,7 +92,6 @@ public class PlayerNotificationManager {
         void onCustomAction(Player player, String str, Intent intent);
     }
 
-    /* loaded from: classes3.dex */
     public interface MediaDescriptionAdapter {
         PendingIntent createCurrentContentIntent(Player player);
 
@@ -110,7 +106,6 @@ public class PlayerNotificationManager {
         }
     }
 
-    /* loaded from: classes3.dex */
     public interface NotificationListener {
         default void onNotificationCancelled(int i, boolean z) {
         }
@@ -122,18 +117,15 @@ public class PlayerNotificationManager {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Priority {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Visibility {
     }
 
-    /* loaded from: classes3.dex */
     public static class Builder {
         protected int channelDescriptionResourceId;
         protected final String channelId;
@@ -261,7 +253,6 @@ public class PlayerNotificationManager {
         }
     }
 
-    /* loaded from: classes3.dex */
     public final class BitmapCallback {
         private final int notificationTag;
 
@@ -290,8 +281,8 @@ public class PlayerNotificationManager {
         int i10 = instanceIdCounter;
         instanceIdCounter = i10 + 1;
         this.instanceId = i10;
-        this.mainHandler = Util.createHandler(Looper.getMainLooper(), new Handler.Callback() { // from class: androidx.media3.ui.PlayerNotificationManager$$ExternalSyntheticLambda0
-            @Override // android.os.Handler.Callback
+        this.mainHandler = Util.createHandler(Looper.getMainLooper(), new Handler.Callback() {
+            @Override
             public final boolean handleMessage(Message message) {
                 boolean handleMessage;
                 handleMessage = PlayerNotificationManager.this.handleMessage(message);
@@ -557,7 +548,6 @@ public class PlayerNotificationManager {
         this.isNotificationStarted = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void stopNotification(boolean z) {
         if (this.isNotificationStarted) {
             this.isNotificationStarted = false;
@@ -659,51 +649,78 @@ public class PlayerNotificationManager {
         return arrayList;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected int[] getActionIndicesForCompactView(List<String> list, Player player) {
-        int indexOf;
-        int indexOf2;
-        int i;
-        int indexOf3 = list.indexOf(ACTION_PAUSE);
-        int indexOf4 = list.indexOf(ACTION_PLAY);
-        if (this.usePreviousActionInCompactView) {
-            indexOf = list.indexOf(ACTION_PREVIOUS);
-        } else {
-            indexOf = this.useRewindActionInCompactView ? list.indexOf(ACTION_REWIND) : -1;
-        }
-        if (this.useNextActionInCompactView) {
-            indexOf2 = list.indexOf(ACTION_NEXT);
-        } else {
-            indexOf2 = this.useFastForwardActionInCompactView ? list.indexOf(ACTION_FAST_FORWARD) : -1;
-        }
-        int[] iArr = new int[3];
-        int i2 = 0;
-        if (indexOf != -1) {
-            iArr[0] = indexOf;
-            i2 = 1;
-        }
-        boolean shouldShowPlayButton = Util.shouldShowPlayButton(player, this.showPlayButtonIfSuppressed);
-        if (indexOf3 != -1 && !shouldShowPlayButton) {
-            i = i2 + 1;
-            iArr[i2] = indexOf3;
-        } else {
-            if (indexOf4 != -1 && shouldShowPlayButton) {
-                i = i2 + 1;
-                iArr[i2] = indexOf4;
-            }
-            if (indexOf2 != -1) {
-                iArr[i2] = indexOf2;
-                i2++;
-            }
-            return Arrays.copyOf(iArr, i2);
-        }
-        i2 = i;
-        if (indexOf2 != -1) {
-        }
-        return Arrays.copyOf(iArr, i2);
+    protected int[] getActionIndicesForCompactView(java.util.List<java.lang.String> r7, androidx.media3.common.Player r8) {
+        /*
+            r6 = this;
+            java.lang.String r0 = "androidx.media3.ui.notification.pause"
+            int r0 = r7.indexOf(r0)
+            java.lang.String r1 = "androidx.media3.ui.notification.play"
+            int r1 = r7.indexOf(r1)
+            boolean r2 = r6.usePreviousActionInCompactView
+            r3 = -1
+            if (r2 == 0) goto L18
+            java.lang.String r2 = "androidx.media3.ui.notification.prev"
+            int r2 = r7.indexOf(r2)
+            goto L24
+        L18:
+            boolean r2 = r6.useRewindActionInCompactView
+            if (r2 == 0) goto L23
+            java.lang.String r2 = "androidx.media3.ui.notification.rewind"
+            int r2 = r7.indexOf(r2)
+            goto L24
+        L23:
+            r2 = r3
+        L24:
+            boolean r4 = r6.useNextActionInCompactView
+            if (r4 == 0) goto L2f
+            java.lang.String r4 = "androidx.media3.ui.notification.next"
+            int r7 = r7.indexOf(r4)
+            goto L3b
+        L2f:
+            boolean r4 = r6.useFastForwardActionInCompactView
+            if (r4 == 0) goto L3a
+            java.lang.String r4 = "androidx.media3.ui.notification.ffwd"
+            int r7 = r7.indexOf(r4)
+            goto L3b
+        L3a:
+            r7 = r3
+        L3b:
+            r4 = 3
+            int[] r4 = new int[r4]
+            r5 = 0
+            if (r2 == r3) goto L44
+            r4[r5] = r2
+            r5 = 1
+        L44:
+            boolean r6 = r6.showPlayButtonIfSuppressed
+            boolean r6 = androidx.media3.common.util.Util.shouldShowPlayButton(r8, r6)
+            if (r0 == r3) goto L54
+            if (r6 != 0) goto L54
+            int r6 = r5 + 1
+            r4[r5] = r0
+        L52:
+            r5 = r6
+            goto L5d
+        L54:
+            if (r1 == r3) goto L5d
+            if (r6 == 0) goto L5d
+            int r6 = r5 + 1
+            r4[r5] = r1
+            goto L52
+        L5d:
+            if (r7 == r3) goto L64
+            int r6 = r5 + 1
+            r4[r5] = r7
+            r5 = r6
+        L64:
+            int[] r6 = java.util.Arrays.copyOf(r4, r5)
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.PlayerNotificationManager.getActionIndicesForCompactView(java.util.List, androidx.media3.common.Player):int[]");
     }
 
     protected boolean getOngoing(Player player) {
@@ -711,7 +728,6 @@ public class PlayerNotificationManager {
         return (playbackState == 2 || playbackState == 3) && player.getPlayWhenReady();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void postStartOrUpdateNotification() {
         if (this.mainHandler.hasMessages(1)) {
             return;
@@ -719,12 +735,10 @@ public class PlayerNotificationManager {
         this.mainHandler.sendEmptyMessage(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void postUpdateNotificationBitmap(Bitmap bitmap, int i) {
         this.mainHandler.obtainMessage(2, i, -1, bitmap).sendToTarget();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean handleMessage(Message message) {
         int i = message.what;
         if (i == 1) {
@@ -764,12 +778,11 @@ public class PlayerNotificationManager {
         builder.setLargeIcon(bitmap);
     }
 
-    /* loaded from: classes3.dex */
     private class PlayerListener implements Player.Listener {
         private PlayerListener() {
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onEvents(Player player, Player.Events events) {
             if (events.containsAny(4, 5, 7, 0, 12, 11, 8, 9, 14)) {
                 PlayerNotificationManager.this.postStartOrUpdateNotification();
@@ -777,13 +790,11 @@ public class PlayerNotificationManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class NotificationBroadcastReceiver extends BroadcastReceiver {
+    private class NotificationBroadcastReceiver extends BroadcastReceiver {
         private NotificationBroadcastReceiver() {
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             Player player = PlayerNotificationManager.this.player;
             if (player != null && PlayerNotificationManager.this.isNotificationStarted && intent.getIntExtra(PlayerNotificationManager.EXTRA_INSTANCE_ID, PlayerNotificationManager.this.instanceId) == PlayerNotificationManager.this.instanceId) {
@@ -825,9 +836,7 @@ public class PlayerNotificationManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class MediaStyle extends NotificationCompat.Style {
+    private static final class MediaStyle extends NotificationCompat.Style {
         private final int[] actionsToShowInCompact;
         private final MediaSession.Token token;
 
@@ -836,7 +845,7 @@ public class PlayerNotificationManager {
             this.actionsToShowInCompact = iArr;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             Notification.MediaStyle mediaStyle = new Notification.MediaStyle();
             mediaStyle.setShowActionsInCompactView(this.actionsToShowInCompact);

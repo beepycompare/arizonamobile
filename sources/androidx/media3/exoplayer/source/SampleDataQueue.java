@@ -14,7 +14,6 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 class SampleDataQueue {
     private static final int INITIAL_SCRATCH_SIZE = 32;
     private final int allocationLength;
@@ -256,9 +255,7 @@ class SampleDataQueue {
         return allocationNode;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class AllocationNode implements Allocator.AllocationNode {
+    private static final class AllocationNode implements Allocator.AllocationNode {
         public Allocation allocation;
         public long endPosition;
         public AllocationNode next;
@@ -290,12 +287,12 @@ class SampleDataQueue {
             return allocationNode;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator.AllocationNode
+        @Override
         public Allocation getAllocation() {
             return (Allocation) Preconditions.checkNotNull(this.allocation);
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator.AllocationNode
+        @Override
         public Allocator.AllocationNode next() {
             AllocationNode allocationNode = this.next;
             if (allocationNode == null || allocationNode.allocation == null) {

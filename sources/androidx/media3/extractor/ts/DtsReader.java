@@ -14,7 +14,6 @@ import com.google.common.primitives.Ints;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class DtsReader implements ElementaryStreamReader {
     private static final int CORE_HEADER_SIZE = 18;
     static final int EXTSS_HEADER_SIZE_MAX = 4096;
@@ -44,7 +43,7 @@ public final class DtsReader implements ElementaryStreamReader {
     private int extensionSubstreamHeaderSize = -1;
     private int uhdHeaderSize = -1;
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
     }
 
@@ -55,7 +54,7 @@ public final class DtsReader implements ElementaryStreamReader {
         this.containerMimeType = str2;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.state = 0;
         this.bytesRead = 0;
@@ -64,19 +63,19 @@ public final class DtsReader implements ElementaryStreamReader {
         this.uhdAudioChunkId.set(0);
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
         this.output = extractorOutput.track(trackIdGenerator.getTrackId(), 1);
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.timeUs = j;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) throws ParserException {
         Preconditions.checkNotNull(this.output);
         while (parsableByteArray.bytesLeft() > 0) {

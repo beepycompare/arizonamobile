@@ -21,9 +21,7 @@ import java.util.List;
 import java.util.concurrent.ThreadFactory;
 import okio.BufferedSource;
 import okio.ByteString;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class Utils {
+final class Utils {
     private static final int KEY_PADDING = 50;
     static final char KEY_SEPARATOR = '\n';
     private static final int MAX_DISK_CACHE_SIZE = 52428800;
@@ -60,8 +58,7 @@ public final class Utils {
     private Utils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getBitmapBytes(Bitmap bitmap) {
+    static int getBitmapBytes(Bitmap bitmap) {
         int allocationByteCount = bitmap.getAllocationByteCount();
         if (allocationByteCount >= 0) {
             return allocationByteCount;
@@ -69,23 +66,20 @@ public final class Utils {
         throw new IllegalStateException("Negative size: " + bitmap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T checkNotNull(T t, String str) {
+    static <T> T checkNotNull(T t, String str) {
         if (t != null) {
             return t;
         }
         throw new NullPointerException(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkNotMain() {
+    static void checkNotMain() {
         if (isMain()) {
             throw new IllegalStateException("Method call should not happen from the main thread.");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkMain() {
+    static void checkMain() {
         if (!isMain()) {
             throw new IllegalStateException("Method call should happen from the main thread.");
         }
@@ -95,13 +89,11 @@ public final class Utils {
         return Looper.getMainLooper().getThread() == Thread.currentThread();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getLogIdsForHunter(BitmapHunter bitmapHunter) {
+    static String getLogIdsForHunter(BitmapHunter bitmapHunter) {
         return getLogIdsForHunter(bitmapHunter, "");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getLogIdsForHunter(BitmapHunter bitmapHunter, String str) {
+    static String getLogIdsForHunter(BitmapHunter bitmapHunter, String str) {
         StringBuilder sb = new StringBuilder(str);
         Action action = bitmapHunter.getAction();
         if (action != null) {
@@ -120,26 +112,22 @@ public final class Utils {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void log(String str, String str2, String str3) {
+    static void log(String str, String str2, String str3) {
         log(str, str2, str3, "");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void log(String str, String str2, String str3, String str4) {
+    static void log(String str, String str2, String str3, String str4) {
         Log.d("Picasso", String.format("%1$-11s %2$-12s %3$s %4$s", str, str2, str3, str4));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String createKey(Request request) {
+    static String createKey(Request request) {
         StringBuilder sb = MAIN_THREAD_KEY_BUILDER;
         String createKey = createKey(request, sb);
         sb.setLength(0);
         return createKey;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String createKey(Request request, StringBuilder sb) {
+    static String createKey(Request request, StringBuilder sb) {
         if (request.stableKey != null) {
             sb.ensureCapacity(request.stableKey.length() + 50);
             sb.append(request.stableKey);
@@ -178,8 +166,7 @@ public final class Utils {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static File createDefaultCacheDir(Context context) {
+    static File createDefaultCacheDir(Context context) {
         File file = new File(context.getApplicationContext().getCacheDir(), PICASSO_CACHE);
         if (!file.exists()) {
             file.mkdirs();
@@ -187,8 +174,7 @@ public final class Utils {
         return file;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long calculateDiskCacheSize(File file) {
+    static long calculateDiskCacheSize(File file) {
         long j;
         try {
             StatFs statFs = new StatFs(file.getAbsolutePath());
@@ -199,34 +185,28 @@ public final class Utils {
         return Math.max(Math.min(j, 52428800L), (long) CacheDataSink.DEFAULT_FRAGMENT_SIZE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int calculateMemoryCacheSize(Context context) {
+    static int calculateMemoryCacheSize(Context context) {
         ActivityManager activityManager = (ActivityManager) getService(context, "activity");
         return (int) ((((context.getApplicationInfo().flags & 1048576) != 0 ? activityManager.getLargeMemoryClass() : activityManager.getMemoryClass()) * PlaybackStateCompat.ACTION_SET_CAPTIONING_ENABLED) / 7);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isAirplaneModeOn(Context context) {
+    static boolean isAirplaneModeOn(Context context) {
         return Settings.Global.getInt(context.getContentResolver(), "airplane_mode_on", 0) != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T getService(Context context, String str) {
+    static <T> T getService(Context context, String str) {
         return (T) context.getSystemService(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean hasPermission(Context context, String str) {
+    static boolean hasPermission(Context context, String str) {
         return context.checkCallingOrSelfPermission(str) == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isWebPFile(BufferedSource bufferedSource) throws IOException {
+    static boolean isWebPFile(BufferedSource bufferedSource) throws IOException {
         return bufferedSource.rangeEquals(0L, WEBP_FILE_HEADER_RIFF) && bufferedSource.rangeEquals(8L, WEBP_FILE_HEADER_WEBP);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getResourceId(Resources resources, Request request) throws FileNotFoundException {
+    static int getResourceId(Resources resources, Request request) throws FileNotFoundException {
         if (request.resourceId != 0 || request.uri == null) {
             return request.resourceId;
         }
@@ -251,8 +231,7 @@ public final class Utils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Resources getResources(Context context, Request request) throws FileNotFoundException {
+    static Resources getResources(Context context, Request request) throws FileNotFoundException {
         if (request.resourceId != 0 || request.uri == null) {
             return context.getResources();
         }
@@ -267,10 +246,9 @@ public final class Utils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void flushStackLocalLeaks(Looper looper) {
-        Handler handler = new Handler(looper) { // from class: com.squareup.picasso.Utils.1
-            @Override // android.os.Handler
+    static void flushStackLocalLeaks(Looper looper) {
+        Handler handler = new Handler(looper) {
+            @Override
             public void handleMessage(Message message) {
                 sendMessageDelayed(obtainMessage(), 1000L);
             }
@@ -278,21 +256,22 @@ public final class Utils {
         handler.sendMessageDelayed(handler.obtainMessage(), 1000L);
     }
 
-    /* loaded from: classes5.dex */
     static class PicassoThreadFactory implements ThreadFactory {
-        @Override // java.util.concurrent.ThreadFactory
+        PicassoThreadFactory() {
+        }
+
+        @Override
         public Thread newThread(Runnable runnable) {
             return new PicassoThread(runnable);
         }
     }
 
-    /* loaded from: classes5.dex */
     private static class PicassoThread extends Thread {
         PicassoThread(Runnable runnable) {
             super(runnable);
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             Process.setThreadPriority(10);
             super.run();

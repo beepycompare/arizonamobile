@@ -1,5 +1,4 @@
 package com.arizona.game.core;
-/* loaded from: classes3.dex */
 final class TouchpadJitterFilter {
     static final float MAX_POSITION_CORRECTION_DISTANCE = 16.0f;
     static final float POSITION_CORRECTION = 1.0f;
@@ -19,8 +18,10 @@ final class TouchpadJitterFilter {
     private final float[] velocityY = new float[7];
     private final float[] medianScratch = new float[7];
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void update(boolean z, int i, float f, float f2) {
+    TouchpadJitterFilter() {
+    }
+
+    void update(boolean z, int i, float f, float f2) {
         if (!z) {
             this.active = false;
         } else if (!this.active || this.id != i) {
@@ -52,14 +53,14 @@ final class TouchpadJitterFilter {
             float f7 = f - this.robustX;
             float f8 = f2 - f6;
             float sqrt = (float) Math.sqrt((f7 * f7) + (f8 * f8));
-            if (sqrt > 1.0f && sqrt <= MAX_POSITION_CORRECTION_DISTANCE) {
+            if (sqrt > 1.0f && sqrt <= 16.0f) {
                 this.robustX += (f7 * 1.0f) / sqrt;
                 this.robustY += (f8 * 1.0f) / sqrt;
             } else if (sqrt <= 1.0f) {
                 this.robustX = f;
                 this.robustY = f2;
             }
-            if (Math.abs(f - this.robustX) <= SETTLE_EPSILON && Math.abs(f2 - this.robustY) <= SETTLE_EPSILON) {
+            if (Math.abs(f - this.robustX) <= 0.001f && Math.abs(f2 - this.robustY) <= 0.001f) {
                 this.robustX = f;
                 this.robustY = f2;
             }

@@ -11,7 +11,6 @@ import androidx.media3.extractor.text.SubtitleParser;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.zip.Inflater;
-/* loaded from: classes3.dex */
 public final class PgsParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
     private static final int SECTION_TYPE_BITMAP_PICTURE = 21;
@@ -23,12 +22,12 @@ public final class PgsParser implements SubtitleParser {
     private final ParsableByteArray inflatedBuffer = new ParsableByteArray();
     private final CueBuilder cueBuilder = new CueBuilder();
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 2;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         this.buffer.reset(bArr, i2 + i);
         this.buffer.setPosition(i);
@@ -79,9 +78,7 @@ public final class PgsParser implements SubtitleParser {
         return cue;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CueBuilder {
+    private static final class CueBuilder {
         private int bitmapHeight;
         private int bitmapWidth;
         private int bitmapX;
@@ -92,7 +89,6 @@ public final class PgsParser implements SubtitleParser {
         private final ParsableByteArray bitmapData = new ParsableByteArray();
         private final int[] colors = new int[256];
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void parsePaletteSection(ParsableByteArray parsableByteArray, int i) {
             if (i % 5 != 2) {
                 return;
@@ -113,7 +109,6 @@ public final class PgsParser implements SubtitleParser {
             this.colorsSet = true;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void parseBitmapSection(ParsableByteArray parsableByteArray, int i) {
             int readUnsignedInt24;
             if (i < 4) {
@@ -140,7 +135,6 @@ public final class PgsParser implements SubtitleParser {
             this.bitmapData.setPosition(position + min);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void parseIdentifierSection(ParsableByteArray parsableByteArray, int i) {
             if (i < 19) {
                 return;

@@ -1,13 +1,11 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzpz implements Runnable {
-    static final /* synthetic */ zzpz zza = new zzpz();
+final class zzpz implements Runnable {
+    static final zzpz zza = new zzpz();
 
-    private /* synthetic */ zzpz() {
+    private zzpz() {
     }
 
-    @Override // java.lang.Runnable
-    public final /* synthetic */ void run() {
+    @Override
+    public final void run() {
     }
 }

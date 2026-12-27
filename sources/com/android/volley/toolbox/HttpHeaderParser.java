@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.TimeZone;
 import java.util.TreeMap;
 import java.util.TreeSet;
-/* loaded from: classes3.dex */
 public class HttpHeaderParser {
     private static final String DEFAULT_CONTENT_CHARSET = "ISO-8859-1";
     public static final String HEADER_CONTENT_TYPE = "Content-Type";
@@ -137,8 +136,7 @@ public class HttpHeaderParser {
         return parseCharset(map, DEFAULT_CONTENT_CHARSET);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Map<String, String> toHeaderMap(List<Header> list) {
+    static Map<String, String> toHeaderMap(List<Header> list) {
         TreeMap treeMap = new TreeMap(String.CASE_INSENSITIVE_ORDER);
         for (Header header : list) {
             treeMap.put(header.getName(), header.getValue());
@@ -146,8 +144,7 @@ public class HttpHeaderParser {
         return treeMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static List<Header> toAllHeaderList(Map<String, String> map) {
+    static List<Header> toAllHeaderList(Map<String, String> map) {
         ArrayList arrayList = new ArrayList(map.size());
         for (Map.Entry<String, String> entry : map.entrySet()) {
             arrayList.add(new Header(entry.getKey(), entry.getValue()));
@@ -155,8 +152,7 @@ public class HttpHeaderParser {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static List<Header> combineHeaders(List<Header> list, Cache.Entry entry) {
+    static List<Header> combineHeaders(List<Header> list, Cache.Entry entry) {
         TreeSet treeSet = new TreeSet(String.CASE_INSENSITIVE_ORDER);
         if (!list.isEmpty()) {
             for (Header header : list) {
@@ -182,8 +178,7 @@ public class HttpHeaderParser {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Map<String, String> getCacheHeaders(Cache.Entry entry) {
+    static Map<String, String> getCacheHeaders(Cache.Entry entry) {
         if (entry == null) {
             return Collections.emptyMap();
         }

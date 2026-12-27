@@ -14,7 +14,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class CompletableMerge extends Completable {
     final boolean delayErrors;
     final int maxConcurrency;
@@ -26,12 +25,11 @@ public final class CompletableMerge extends Completable {
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         this.source.subscribe(new CompletableMergeSubscriber(completableObserver, this.maxConcurrency, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class CompletableMergeSubscriber extends AtomicInteger implements FlowableSubscriber<CompletableSource>, Disposable {
         private static final long serialVersionUID = -2108443387387077490L;
         final boolean delayErrors;
@@ -48,18 +46,18 @@ public final class CompletableMerge extends Completable {
             lazySet(1);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.set.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.set.isDisposed();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -73,7 +71,7 @@ public final class CompletableMerge extends Completable {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(CompletableSource completableSource) {
             getAndIncrement();
             MergeInnerObserver mergeInnerObserver = new MergeInnerObserver();
@@ -81,7 +79,7 @@ public final class CompletableMerge extends Completable {
             completableSource.subscribe(mergeInnerObserver);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (!this.delayErrors) {
                 this.set.dispose();
@@ -102,7 +100,7 @@ public final class CompletableMerge extends Completable {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (decrementAndGet() == 0) {
                 Throwable th = this.error.get();
@@ -154,35 +152,33 @@ public final class CompletableMerge extends Completable {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class MergeInnerObserver extends AtomicReference<Disposable> implements CompletableObserver, Disposable {
+        final class MergeInnerObserver extends AtomicReference<Disposable> implements CompletableObserver, Disposable {
             private static final long serialVersionUID = 251330541679988317L;
 
             MergeInnerObserver() {
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onError(Throwable th) {
                 CompletableMergeSubscriber.this.innerError(this, th);
             }
 
-            @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 CompletableMergeSubscriber.this.innerComplete(this);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public boolean isDisposed() {
                 return DisposableHelper.isDisposed(get());
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public void dispose() {
                 DisposableHelper.dispose(this);
             }

@@ -14,7 +14,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class SingleFlatMapPublisher<T, R> extends Flowable<R> {
     final Function<? super T, ? extends Publisher<? extends R>> mapper;
     final SingleSource<T> source;
@@ -24,12 +23,11 @@ public final class SingleFlatMapPublisher<T, R> extends Flowable<R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe(new SingleFlatMapPublisherObserver(subscriber, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class SingleFlatMapPublisherObserver<S, T> extends AtomicLong implements SingleObserver<S>, FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 7759721921468635667L;
         Disposable disposable;
@@ -42,13 +40,13 @@ public final class SingleFlatMapPublisher<T, R> extends Flowable<R> {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.disposable = disposable;
             this.downstream.onSubscribe(this);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(S s) {
             try {
                 ((Publisher) ObjectHelper.requireNonNull(this.mapper.apply(s), "the mapper returned a null Publisher")).subscribe(this);
@@ -58,32 +56,32 @@ public final class SingleFlatMapPublisher<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this.parent, this, subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this.parent, this, j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.disposable.dispose();
             SubscriptionHelper.cancel(this.parent);

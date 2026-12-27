@@ -8,11 +8,12 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingMap<K, V> extends ForwardingObject implements Map<K, V> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingObject
+    @Override
     public abstract Map<K, V> delegate();
+
+    protected ForwardingMap() {
+    }
 
     public int size() {
         return delegate().size();
@@ -95,7 +96,6 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
         Iterators.clear(entrySet().iterator());
     }
 
-    /* loaded from: classes4.dex */
     protected class StandardKeySet extends Maps.KeySet<K, V> {
         public StandardKeySet() {
             super(ForwardingMap.this);
@@ -106,24 +106,21 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
         return Maps.containsKeyImpl(this, key);
     }
 
-    /* loaded from: classes4.dex */
     protected class StandardValues extends Maps.Values<K, V> {
         public StandardValues() {
             super(ForwardingMap.this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean standardContainsValue(@CheckForNull Object value) {
+    protected boolean standardContainsValue(@CheckForNull Object value) {
         return Maps.containsValueImpl(this, value);
     }
 
-    /* loaded from: classes4.dex */
     protected abstract class StandardEntrySet extends Maps.EntrySet<K, V> {
         protected StandardEntrySet() {
         }
 
-        @Override // com.google.common.collect.Maps.EntrySet
+        @Override
         Map<K, V> map() {
             return ForwardingMap.this;
         }
@@ -133,18 +130,15 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
         return !entrySet().iterator().hasNext();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean standardEquals(@CheckForNull Object object) {
+    protected boolean standardEquals(@CheckForNull Object object) {
         return Maps.equalsImpl(this, object);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int standardHashCode() {
+    protected int standardHashCode() {
         return Sets.hashCodeImpl(entrySet());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String standardToString() {
+    protected String standardToString() {
         return Maps.toStringImpl(this);
     }
 }

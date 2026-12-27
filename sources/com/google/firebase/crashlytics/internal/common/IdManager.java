@@ -3,18 +3,13 @@ package com.google.firebase.crashlytics.internal.common;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
-import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.crashlytics.internal.Logger;
 import com.google.firebase.crashlytics.internal.common.InstallIdProvider;
-import com.google.firebase.crashlytics.internal.concurrency.CrashlyticsWorkers;
 import com.google.firebase.installations.FirebaseInstallationsApi;
-import com.google.firebase.installations.InstallationTokenResult;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
-/* loaded from: classes4.dex */
 public class IdManager implements InstallIdProvider {
     public static final String DEFAULT_VERSION_NAME = "0.0";
     static final String PREFKEY_ADVERTISING_ID = "crashlytics.advertising.id";
@@ -50,7 +45,7 @@ public class IdManager implements InstallIdProvider {
         return ID_PATTERN.matcher(str).replaceAll("").toLowerCase(Locale.US);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.InstallIdProvider
+    @Override
     public synchronized InstallIdProvider.InstallIds getInstallIds() {
         if (!shouldRefresh()) {
             return this.installIds;
@@ -99,32 +94,51 @@ public class IdManager implements InstallIdProvider {
         return sharedPreferences.getString("crashlytics.installation.id", null);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(8:1|(7:13|14|4|5|6|7|8)|3|4|5|6|7|8) */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0037, code lost:
-        r5 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0038, code lost:
-        com.google.firebase.crashlytics.internal.Logger.getLogger().w("Error getting Firebase installation id.", r5);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public FirebaseInstallationId fetchTrueFid(boolean z) {
-        String token;
-        CrashlyticsWorkers.checkNotMainThread();
-        String str = null;
-        if (z) {
-            try {
-                token = ((InstallationTokenResult) Tasks.await(this.firebaseInstallations.getToken(false), 10000L, TimeUnit.MILLISECONDS)).getToken();
-            } catch (Exception e) {
-                Logger.getLogger().w("Error getting Firebase authentication token.", e);
-            }
-            str = (String) Tasks.await(this.firebaseInstallations.getId(), 10000L, TimeUnit.MILLISECONDS);
-            return new FirebaseInstallationId(str, token);
-        }
-        token = null;
-        str = (String) Tasks.await(this.firebaseInstallations.getId(), 10000L, TimeUnit.MILLISECONDS);
-        return new FirebaseInstallationId(str, token);
+    public com.google.firebase.crashlytics.internal.common.FirebaseInstallationId fetchTrueFid(boolean r6) {
+        /*
+            r5 = this;
+            com.google.firebase.crashlytics.internal.concurrency.CrashlyticsWorkers.checkNotMainThread()
+            r0 = 10000(0x2710, double:4.9407E-320)
+            r2 = 0
+            if (r6 == 0) goto L26
+            com.google.firebase.installations.FirebaseInstallationsApi r6 = r5.firebaseInstallations     // Catch: java.lang.Exception -> L1c
+            r3 = 0
+            com.google.android.gms.tasks.Task r6 = r6.getToken(r3)     // Catch: java.lang.Exception -> L1c
+            java.util.concurrent.TimeUnit r3 = java.util.concurrent.TimeUnit.MILLISECONDS     // Catch: java.lang.Exception -> L1c
+            java.lang.Object r6 = com.google.android.gms.tasks.Tasks.await(r6, r0, r3)     // Catch: java.lang.Exception -> L1c
+            com.google.firebase.installations.InstallationTokenResult r6 = (com.google.firebase.installations.InstallationTokenResult) r6     // Catch: java.lang.Exception -> L1c
+            java.lang.String r6 = r6.getToken()     // Catch: java.lang.Exception -> L1c
+            goto L27
+        L1c:
+            r6 = move-exception
+            com.google.firebase.crashlytics.internal.Logger r3 = com.google.firebase.crashlytics.internal.Logger.getLogger()
+            java.lang.String r4 = "Error getting Firebase authentication token."
+            r3.w(r4, r6)
+        L26:
+            r6 = r2
+        L27:
+            com.google.firebase.installations.FirebaseInstallationsApi r5 = r5.firebaseInstallations     // Catch: java.lang.Exception -> L37
+            com.google.android.gms.tasks.Task r5 = r5.getId()     // Catch: java.lang.Exception -> L37
+            java.util.concurrent.TimeUnit r3 = java.util.concurrent.TimeUnit.MILLISECONDS     // Catch: java.lang.Exception -> L37
+            java.lang.Object r5 = com.google.android.gms.tasks.Tasks.await(r5, r0, r3)     // Catch: java.lang.Exception -> L37
+            java.lang.String r5 = (java.lang.String) r5     // Catch: java.lang.Exception -> L37
+            r2 = r5
+            goto L41
+        L37:
+            r5 = move-exception
+            com.google.firebase.crashlytics.internal.Logger r0 = com.google.firebase.crashlytics.internal.Logger.getLogger()
+            java.lang.String r1 = "Error getting Firebase installation id."
+            r0.w(r1, r5)
+        L41:
+            com.google.firebase.crashlytics.internal.common.FirebaseInstallationId r5 = new com.google.firebase.crashlytics.internal.common.FirebaseInstallationId
+            r5.<init>(r2, r6)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.crashlytics.internal.common.IdManager.fetchTrueFid(boolean):com.google.firebase.crashlytics.internal.common.FirebaseInstallationId");
     }
 
     private synchronized String createAndCacheCrashlyticsInstallId(String str, SharedPreferences sharedPreferences) {

@@ -13,9 +13,7 @@ import androidx.emoji2.text.EmojiCompat;
 import androidx.emoji2.text.MetadataRepo;
 import java.util.Arrays;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class EmojiProcessor {
+final class EmojiProcessor {
     private static final int ACTION_ADVANCE_BOTH = 1;
     private static final int ACTION_ADVANCE_END = 2;
     private static final int ACTION_FLUSH = 3;
@@ -26,9 +24,7 @@ public final class EmojiProcessor {
     private final EmojiCompat.SpanFactory mSpanFactory;
     private final boolean mUseEmojiAsDefaultStyle;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface EmojiProcessCallback<T> {
+    private interface EmojiProcessCallback<T> {
         T getResult();
 
         boolean handleEmoji(CharSequence charSequence, int i, int i2, TypefaceEmojiRasterizer typefaceEmojiRasterizer);
@@ -38,8 +34,7 @@ public final class EmojiProcessor {
         return i == -1 || i2 == -1 || i != i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiProcessor(MetadataRepo metadataRepo, EmojiCompat.SpanFactory spanFactory, EmojiCompat.GlyphChecker glyphChecker, boolean z, int[] iArr, Set<int[]> set) {
+    EmojiProcessor(MetadataRepo metadataRepo, EmojiCompat.SpanFactory spanFactory, EmojiCompat.GlyphChecker glyphChecker, boolean z, int[] iArr, Set<int[]> set) {
         this.mSpanFactory = spanFactory;
         this.mMetadataRepo = metadataRepo;
         this.mGlyphChecker = glyphChecker;
@@ -58,13 +53,11 @@ public final class EmojiProcessor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEmojiMatch(CharSequence charSequence) {
+    int getEmojiMatch(CharSequence charSequence) {
         return getEmojiMatch(charSequence, this.mMetadataRepo.getMetadataVersion());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEmojiMatch(CharSequence charSequence, int i) {
+    int getEmojiMatch(CharSequence charSequence, int i) {
         ProcessorSm processorSm = new ProcessorSm(this.mMetadataRepo.getRootNode(), this.mUseEmojiAsDefaultStyle, this.mEmojiAsDefaultStyleExceptions);
         int length = charSequence.length();
         int i2 = 0;
@@ -98,8 +91,7 @@ public final class EmojiProcessor {
         return 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEmojiStart(CharSequence charSequence, int i) {
+    int getEmojiStart(CharSequence charSequence, int i) {
         if (i < 0 || i >= charSequence.length()) {
             return -1;
         }
@@ -113,8 +105,7 @@ public final class EmojiProcessor {
         return ((EmojiProcessLookupCallback) process(charSequence, Math.max(0, i - 16), Math.min(charSequence.length(), i + 16), Integer.MAX_VALUE, true, new EmojiProcessLookupCallback(i))).start;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEmojiEnd(CharSequence charSequence, int i) {
+    int getEmojiEnd(CharSequence charSequence, int i) {
         if (i < 0 || i >= charSequence.length()) {
             return -1;
         }
@@ -128,108 +119,16 @@ public final class EmojiProcessor {
         return ((EmojiProcessLookupCallback) process(charSequence, Math.max(0, i - 16), Math.min(charSequence.length(), i + 16), Integer.MAX_VALUE, true, new EmojiProcessLookupCallback(i))).end;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00a7, code lost:
-        if (r1 != false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x00a9, code lost:
-        ((androidx.emoji2.text.SpannableBuilder) r3).endBatchEdit();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00af, code lost:
-        return r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00b3, code lost:
-        if (r1 == false) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00b6, code lost:
-        return r3;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x004d A[Catch: all -> 0x002c, TryCatch #2 {all -> 0x002c, blocks: (B:6:0x000c, B:9:0x0011, B:11:0x0015, B:13:0x0024, B:21:0x003c, B:23:0x0046, B:25:0x0049, B:27:0x004d, B:29:0x0059, B:30:0x005c, B:40:0x0079), top: B:70:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00bc  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public CharSequence process(CharSequence charSequence, int i, int i2, int i3, boolean z) {
-        UnprecomputeTextOnModificationSpannable unprecomputeTextOnModificationSpannable;
-        CharSequence charSequence2;
-        Throwable th;
-        int i4;
-        int i5;
-        EmojiSpan[] emojiSpanArr;
-        boolean z2 = charSequence instanceof SpannableBuilder;
-        if (z2) {
-            ((SpannableBuilder) charSequence).beginBatchEdit();
-        }
-        try {
-            if (!z2) {
-                try {
-                    if (!(charSequence instanceof Spannable)) {
-                        unprecomputeTextOnModificationSpannable = (!(charSequence instanceof Spanned) || ((Spanned) charSequence).nextSpanTransition(i + (-1), i2 + 1, EmojiSpan.class) > i2) ? null : new UnprecomputeTextOnModificationSpannable(charSequence);
-                        if (unprecomputeTextOnModificationSpannable != null && (emojiSpanArr = (EmojiSpan[]) unprecomputeTextOnModificationSpannable.getSpans(i, i2, EmojiSpan.class)) != null && emojiSpanArr.length > 0) {
-                            for (EmojiSpan emojiSpan : emojiSpanArr) {
-                                int spanStart = unprecomputeTextOnModificationSpannable.getSpanStart(emojiSpan);
-                                int spanEnd = unprecomputeTextOnModificationSpannable.getSpanEnd(emojiSpan);
-                                if (spanStart != i2) {
-                                    unprecomputeTextOnModificationSpannable.removeSpan(emojiSpan);
-                                }
-                                i = Math.min(spanStart, i);
-                                i2 = Math.max(spanEnd, i2);
-                            }
-                        }
-                        i4 = i;
-                        i5 = i2;
-                        if (i4 != i5 || i4 >= charSequence.length()) {
-                            charSequence2 = charSequence;
-                        } else {
-                            if (i3 != Integer.MAX_VALUE && unprecomputeTextOnModificationSpannable != null) {
-                                i3 -= ((EmojiSpan[]) unprecomputeTextOnModificationSpannable.getSpans(0, unprecomputeTextOnModificationSpannable.length(), EmojiSpan.class)).length;
-                            }
-                            charSequence2 = charSequence;
-                            try {
-                                UnprecomputeTextOnModificationSpannable unprecomputeTextOnModificationSpannable2 = (UnprecomputeTextOnModificationSpannable) process(charSequence2, i4, i5, i3, z, new EmojiProcessAddSpanCallback(unprecomputeTextOnModificationSpannable, this.mSpanFactory));
-                                if (unprecomputeTextOnModificationSpannable2 != null) {
-                                    Spannable unwrappedSpannable = unprecomputeTextOnModificationSpannable2.getUnwrappedSpannable();
-                                    if (z2) {
-                                        ((SpannableBuilder) charSequence2).endBatchEdit();
-                                    }
-                                    return unwrappedSpannable;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                th = th;
-                                if (z2) {
-                                    ((SpannableBuilder) charSequence2).endBatchEdit();
-                                }
-                                throw th;
-                            }
-                        }
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
-                    charSequence2 = charSequence;
-                    if (z2) {
-                    }
-                    throw th;
-                }
-            }
-            unprecomputeTextOnModificationSpannable = new UnprecomputeTextOnModificationSpannable((Spannable) charSequence);
-            if (unprecomputeTextOnModificationSpannable != null) {
-                while (r5 < r4) {
-                }
-            }
-            i4 = i;
-            i5 = i2;
-            if (i4 != i5) {
-            }
-            charSequence2 = charSequence;
-        } catch (Throwable th4) {
-            th = th4;
-            charSequence2 = charSequence;
-            th = th;
-            if (z2) {
-            }
-            throw th;
-        }
+    java.lang.CharSequence process(java.lang.CharSequence r10, int r11, int r12, int r13, boolean r14) {
+        /*
+            Method dump skipped, instructions count: 195
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.emoji2.text.EmojiProcessor.process(java.lang.CharSequence, int, int, int, boolean):java.lang.CharSequence");
     }
 
     private <T> T process(CharSequence charSequence, int i, int i2, int i3, boolean z, EmojiProcessCallback<T> emojiProcessCallback) {
@@ -267,8 +166,7 @@ public final class EmojiProcessor {
         return emojiProcessCallback.getResult();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean handleOnKeyDown(Editable editable, int i, KeyEvent keyEvent) {
+    static boolean handleOnKeyDown(Editable editable, int i, KeyEvent keyEvent) {
         boolean delete;
         if (i == 67) {
             delete = delete(editable, keyEvent, false);
@@ -302,8 +200,7 @@ public final class EmojiProcessor {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean handleDeleteSurroundingText(InputConnection inputConnection, Editable editable, int i, int i2, boolean z) {
+    static boolean handleDeleteSurroundingText(InputConnection inputConnection, Editable editable, int i, int i2, boolean z) {
         int max;
         int min;
         if (editable != null && inputConnection != null && i >= 0 && i2 >= 0) {
@@ -352,9 +249,7 @@ public final class EmojiProcessor {
         return typefaceEmojiRasterizer.getHasGlyph() == 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class ProcessorSm {
+    static final class ProcessorSm {
         private static final int STATE_DEFAULT = 1;
         private static final int STATE_WALKING = 2;
         private int mCurrentDepth;
@@ -457,9 +352,7 @@ public final class EmojiProcessor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class CodepointIndexFinder {
+    private static final class CodepointIndexFinder {
         private static final int INVALID_INDEX = -1;
 
         private CodepointIndexFinder() {
@@ -531,9 +424,7 @@ public final class EmojiProcessor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class EmojiProcessAddSpanCallback implements EmojiProcessCallback<UnprecomputeTextOnModificationSpannable> {
+    private static class EmojiProcessAddSpanCallback implements EmojiProcessCallback<UnprecomputeTextOnModificationSpannable> {
         private final EmojiCompat.SpanFactory mSpanFactory;
         public UnprecomputeTextOnModificationSpannable spannable;
 
@@ -542,7 +433,7 @@ public final class EmojiProcessor {
             this.mSpanFactory = spanFactory;
         }
 
-        @Override // androidx.emoji2.text.EmojiProcessor.EmojiProcessCallback
+        @Override
         public boolean handleEmoji(CharSequence charSequence, int i, int i2, TypefaceEmojiRasterizer typefaceEmojiRasterizer) {
             Spannable spannableString;
             if (typefaceEmojiRasterizer.isPreferredSystemRender()) {
@@ -560,22 +451,18 @@ public final class EmojiProcessor {
             return true;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.emoji2.text.EmojiProcessor.EmojiProcessCallback
+        @Override
         public UnprecomputeTextOnModificationSpannable getResult() {
             return this.spannable;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class EmojiProcessLookupCallback implements EmojiProcessCallback<EmojiProcessLookupCallback> {
+    private static class EmojiProcessLookupCallback implements EmojiProcessCallback<EmojiProcessLookupCallback> {
         private final int mOffset;
         public int start = -1;
         public int end = -1;
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.emoji2.text.EmojiProcessor.EmojiProcessCallback
+        @Override
         public EmojiProcessLookupCallback getResult() {
             return this;
         }
@@ -584,7 +471,7 @@ public final class EmojiProcessor {
             this.mOffset = i;
         }
 
-        @Override // androidx.emoji2.text.EmojiProcessor.EmojiProcessCallback
+        @Override
         public boolean handleEmoji(CharSequence charSequence, int i, int i2, TypefaceEmojiRasterizer typefaceEmojiRasterizer) {
             int i3 = this.mOffset;
             if (i > i3 || i3 >= i2) {
@@ -596,13 +483,10 @@ public final class EmojiProcessor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class MarkExclusionCallback implements EmojiProcessCallback<MarkExclusionCallback> {
+    private static class MarkExclusionCallback implements EmojiProcessCallback<MarkExclusionCallback> {
         private final String mExclusion;
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.emoji2.text.EmojiProcessor.EmojiProcessCallback
+        @Override
         public MarkExclusionCallback getResult() {
             return this;
         }
@@ -611,7 +495,7 @@ public final class EmojiProcessor {
             this.mExclusion = str;
         }
 
-        @Override // androidx.emoji2.text.EmojiProcessor.EmojiProcessCallback
+        @Override
         public boolean handleEmoji(CharSequence charSequence, int i, int i2, TypefaceEmojiRasterizer typefaceEmojiRasterizer) {
             if (TextUtils.equals(charSequence.subSequence(i, i2), this.mExclusion)) {
                 typefaceEmojiRasterizer.setExclusion(true);

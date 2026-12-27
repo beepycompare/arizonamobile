@@ -5,20 +5,17 @@ import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.ResultTransform;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zacq implements Runnable {
-    final /* synthetic */ Result zaa;
-    final /* synthetic */ zacs zab;
+    final Result zaa;
+    final zacs zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zacq(zacs zacsVar, Result result) {
+    zacq(zacs zacsVar, Result result) {
         this.zaa = result;
         Objects.requireNonNull(zacsVar);
         this.zab = zacsVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         try {
             try {

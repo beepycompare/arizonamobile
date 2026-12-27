@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class Struct extends GeneratedMessageLite<Struct, Builder> implements StructOrBuilder {
     private static final Struct DEFAULT_INSTANCE;
     public static final int FIELDS_FIELD_NUMBER = 1;
@@ -17,7 +16,6 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
     private Struct() {
     }
 
-    /* loaded from: classes2.dex */
     private static final class FieldsDefaultEntryHolder {
         static final MapEntryLite<String, Value> defaultEntry = MapEntryLite.newDefaultInstance(WireFormat.FieldType.STRING, "", WireFormat.FieldType.MESSAGE, Value.getDefaultInstance());
 
@@ -36,36 +34,36 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
         return this.fields_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+    @Override
     public int getFieldsCount() {
         return internalGetFields().size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+    @Override
     public boolean containsFields(String key) {
         key.getClass();
         return internalGetFields().containsKey(key);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+    @Override
     @Deprecated
     public Map<String, Value> getFields() {
         return getFieldsMap();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+    @Override
     public Map<String, Value> getFieldsMap() {
         return Collections.unmodifiableMap(internalGetFields());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+    @Override
     public Value getFieldsOrDefault(String key, Value defaultValue) {
         key.getClass();
         MapFieldLite<String, Value> internalGetFields = internalGetFields();
         return internalGetFields.containsKey(key) ? internalGetFields.get(key) : defaultValue;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+    @Override
     public Value getFieldsOrThrow(String key) {
         key.getClass();
         MapFieldLite<String, Value> internalGetFields = internalGetFields();
@@ -75,7 +73,6 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
         return internalGetFields.get(key);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Map<String, Value> getMutableFieldsMap() {
         return internalGetMutableFields();
     }
@@ -136,9 +133,8 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Struct, Builder> implements StructOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -146,12 +142,12 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
             super(Struct.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+        @Override
         public int getFieldsCount() {
             return ((Struct) this.instance).getFieldsMap().size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+        @Override
         public boolean containsFields(String key) {
             key.getClass();
             return ((Struct) this.instance).getFieldsMap().containsKey(key);
@@ -170,25 +166,25 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+        @Override
         @Deprecated
         public Map<String, Value> getFields() {
             return getFieldsMap();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+        @Override
         public Map<String, Value> getFieldsMap() {
             return Collections.unmodifiableMap(((Struct) this.instance).getFieldsMap());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+        @Override
         public Value getFieldsOrDefault(String key, Value defaultValue) {
             key.getClass();
             Map<String, Value> fieldsMap = ((Struct) this.instance).getFieldsMap();
             return fieldsMap.containsKey(key) ? fieldsMap.get(key) : defaultValue;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StructOrBuilder
+        @Override
         public Value getFieldsOrThrow(String key) {
             key.getClass();
             Map<String, Value> fieldsMap = ((Struct) this.instance).getFieldsMap();
@@ -213,10 +209,8 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Struct$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -252,7 +246,7 @@ public final class Struct extends GeneratedMessageLite<Struct, Builder> implemen
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

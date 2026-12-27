@@ -8,10 +8,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzsa {
-    public static final /* synthetic */ int zzb = 0;
+    public static final int zzb = 0;
     private static final Pattern zzc = Pattern.compile("[a-z]+(_[a-z]+)*");
     static final Account zza = zzrv.zza;
     private static final Set zzd = Collections.unmodifiableSet(new HashSet(Arrays.asList("default", "unused", "special", "reserved", "shared", "virtual", "managed")));
@@ -21,14 +19,12 @@ public final class zzsa {
         return new zzrz(context, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzb(String str) {
+    static void zzb(String str) {
         Set set = zze;
         zzsq.zza(set.contains("directboot-files"), "The only supported locations are %s: %s", set, "directboot-files");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzc(String str) {
+    static void zzc(String str) {
         zzsq.zza(zzc.matcher(str).matches(), "Module must match [a-z]+(_[a-z]+)*: %s", str);
         zzsq.zza(!zzd.contains(str), "Module name is reserved and cannot be used: %s", str);
     }

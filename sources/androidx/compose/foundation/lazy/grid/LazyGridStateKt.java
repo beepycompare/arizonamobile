@@ -19,13 +19,11 @@ import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* compiled from: LazyGridState.kt */
 @Metadata(d1 = {"\u0000&\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a!\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003H\u0007¢\u0006\u0002\u0010\u0005\u001a+\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0007¢\u0006\u0002\u0010\b\u001a)\u0010\u0000\u001a\u00020\u00012\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003H\u0007¢\u0006\u0002\u0010\u000b\"\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"rememberLazyGridState", "Landroidx/compose/foundation/lazy/grid/LazyGridState;", "initialFirstVisibleItemIndex", "", "initialFirstVisibleItemScrollOffset", "(IILandroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/lazy/grid/LazyGridState;", "prefetchStrategy", "Landroidx/compose/foundation/lazy/grid/LazyGridPrefetchStrategy;", "(IILandroidx/compose/foundation/lazy/grid/LazyGridPrefetchStrategy;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/lazy/grid/LazyGridState;", "cacheWindow", "Landroidx/compose/foundation/lazy/layout/LazyLayoutCacheWindow;", "(Landroidx/compose/foundation/lazy/layout/LazyLayoutCacheWindow;IILandroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/lazy/grid/LazyGridState;", "EmptyLazyGridLayoutInfo", "Landroidx/compose/foundation/lazy/grid/LazyGridMeasureResult;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyGridStateKt {
     private static final LazyGridMeasureResult EmptyLazyGridLayoutInfo;
 
-    public static final int EmptyLazyGridLayoutInfo$lambda$1(int i) {
+    static final int EmptyLazyGridLayoutInfo$lambda$1(int i) {
         return -1;
     }
 
@@ -51,8 +49,8 @@ public final class LazyGridStateKt {
         boolean z3 = z2 | z;
         Object rememberedValue = composer.rememberedValue();
         if (z3 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.foundation.lazy.grid.LazyGridStateKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     LazyGridState rememberLazyGridState$lambda$0$0;
                     rememberLazyGridState$lambda$0$0 = LazyGridStateKt.rememberLazyGridState$lambda$0$0(i, i2);
@@ -106,8 +104,8 @@ public final class LazyGridStateKt {
         boolean z3 = z2 | z;
         Object rememberedValue2 = composer.rememberedValue();
         if (z3 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function0() { // from class: androidx.compose.foundation.lazy.grid.LazyGridStateKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue2 = new Function0() {
+                @Override
                 public final Object invoke() {
                     LazyGridState rememberLazyGridState$lambda$2$0;
                     rememberLazyGridState$lambda$2$0 = LazyGridStateKt.rememberLazyGridState$lambda$2$0(i, i2, lazyGridPrefetchStrategy);
@@ -151,8 +149,8 @@ public final class LazyGridStateKt {
         boolean z3 = z2 | z;
         Object rememberedValue = composer.rememberedValue();
         if (z3 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.foundation.lazy.grid.LazyGridStateKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     LazyGridState rememberLazyGridState$lambda$3$0;
                     rememberLazyGridState$lambda$3$0 = LazyGridStateKt.rememberLazyGridState$lambda$3$0(LazyLayoutCacheWindow.this, i, i2);
@@ -175,29 +173,29 @@ public final class LazyGridStateKt {
     }
 
     static {
-        MeasureResult measureResult = new MeasureResult() { // from class: androidx.compose.foundation.lazy.grid.LazyGridStateKt$EmptyLazyGridLayoutInfo$1
+        MeasureResult measureResult = new MeasureResult() {
             private final Map<AlignmentLine, Integer> alignmentLines = MapsKt.emptyMap();
             private final int height;
             private final int width;
 
-            public static /* synthetic */ void getAlignmentLines$annotations() {
+            public static void getAlignmentLines$annotations() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public void placeChildren() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getWidth() {
                 return this.width;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getHeight() {
                 return this.height;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public Map<AlignmentLine, Integer> getAlignmentLines() {
                 return this.alignmentLines;
             }
@@ -205,16 +203,16 @@ public final class LazyGridStateKt {
         List emptyList = CollectionsKt.emptyList();
         Orientation orientation = Orientation.Vertical;
         MeasureResult measureResult2 = measureResult;
-        EmptyLazyGridLayoutInfo = new LazyGridMeasureResult(null, 0, false, 0.0f, measureResult2, 0.0f, false, CoroutineScopeKt.CoroutineScope(EmptyCoroutineContext.INSTANCE), DensityKt.Density$default(1.0f, 0.0f, 2, null), 0, new Function1() { // from class: androidx.compose.foundation.lazy.grid.LazyGridStateKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        EmptyLazyGridLayoutInfo = new LazyGridMeasureResult(null, 0, false, 0.0f, measureResult2, 0.0f, false, CoroutineScopeKt.CoroutineScope(EmptyCoroutineContext.INSTANCE), DensityKt.Density$default(1.0f, 0.0f, 2, null), 0, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 List emptyList2;
                 ((Integer) obj).intValue();
                 emptyList2 = CollectionsKt.emptyList();
                 return emptyList2;
             }
-        }, new Function1() { // from class: androidx.compose.foundation.lazy.grid.LazyGridStateKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Integer.valueOf(LazyGridStateKt.EmptyLazyGridLayoutInfo$lambda$1(((Integer) obj).intValue()));
             }

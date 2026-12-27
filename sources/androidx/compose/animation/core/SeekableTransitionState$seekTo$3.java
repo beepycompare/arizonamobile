@@ -14,30 +14,17 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
-/*  JADX ERROR: JadxRuntimeException in pass: ClassModifier
-    jadx.core.utils.exceptions.JadxRuntimeException: Not class type: S
-    	at jadx.core.dex.info.ClassInfo.checkClassType(ClassInfo.java:53)
-    	at jadx.core.dex.info.ClassInfo.fromType(ClassInfo.java:31)
-    	at jadx.core.dex.visitors.ClassModifier.removeSyntheticFields(ClassModifier.java:83)
-    	at jadx.core.dex.visitors.ClassModifier.visit(ClassModifier.java:61)
-    	at jadx.core.dex.visitors.ClassModifier.visit(ClassModifier.java:55)
-    */
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Transition.kt */
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", ""}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.animation.core.SeekableTransitionState$seekTo$3", f = "Transition.kt", i = {}, l = {496}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class SeekableTransitionState$seekTo$3 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
-    final /* synthetic */ float $fraction;
-    final /* synthetic */ S $oldTargetState;
-    final /* synthetic */ S $targetState;
-    final /* synthetic */ Transition<S> $transition;
+final class SeekableTransitionState$seekTo$3 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+    final float $fraction;
+    final S $oldTargetState;
+    final S $targetState;
+    final Transition<S> $transition;
     int label;
-    final /* synthetic */ SeekableTransitionState<S> this$0;
+    final SeekableTransitionState<S> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SeekableTransitionState$seekTo$3(S s, S s2, SeekableTransitionState<S> seekableTransitionState, Transition<S> transition, float f, Continuation<? super SeekableTransitionState$seekTo$3> continuation) {
+    SeekableTransitionState$seekTo$3(S s, S s2, SeekableTransitionState<S> seekableTransitionState, Transition<S> transition, float f, Continuation<? super SeekableTransitionState$seekTo$3> continuation) {
         super(1, continuation);
         this.$targetState = s;
         this.$oldTargetState = s2;
@@ -46,37 +33,31 @@ public final class SeekableTransitionState$seekTo$3 extends SuspendLambda implem
         this.$fraction = f;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Continuation<?> continuation) {
         return new SeekableTransitionState$seekTo$3(this.$targetState, this.$oldTargetState, this.this$0, this.$transition, this.$fraction, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ Object invoke(Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Continuation<? super Unit> continuation) {
         return invoke2(continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(Continuation<? super Unit> continuation) {
         return ((SeekableTransitionState$seekTo$3) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: Transition.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.animation.core.SeekableTransitionState$seekTo$3$1", f = "Transition.kt", i = {}, l = {518}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.animation.core.SeekableTransitionState$seekTo$3$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ float $fraction;
-        final /* synthetic */ S $oldTargetState;
-        final /* synthetic */ S $targetState;
-        final /* synthetic */ Transition<S> $transition;
-        private /* synthetic */ Object L$0;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final float $fraction;
+        final S $oldTargetState;
+        final S $targetState;
+        final Transition<S> $transition;
+        private Object L$0;
         int label;
-        final /* synthetic */ SeekableTransitionState<S> this$0;
+        final SeekableTransitionState<S> this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(S s, S s2, SeekableTransitionState<S> seekableTransitionState, Transition<S> transition, float f, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$targetState = s;
@@ -86,24 +67,23 @@ public final class SeekableTransitionState$seekTo$3 extends SuspendLambda implem
             this.$fraction = f;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$targetState, this.$oldTargetState, this.this$0, this.$transition, this.$fraction, continuation);
             anonymousClass1.L$0 = obj;
             return anonymousClass1;
         }
 
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+        @Override
+        public Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return invoke2(coroutineScope, continuation);
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             MutableObjectList mutableObjectList;
             Object waitForCompositionAfterTargetStateChange;
@@ -149,33 +129,28 @@ public final class SeekableTransitionState$seekTo$3 extends SuspendLambda implem
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* compiled from: Transition.kt */
         @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
         @DebugMetadata(c = "androidx.compose.animation.core.SeekableTransitionState$seekTo$3$1$1", f = "Transition.kt", i = {}, l = {514}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-        /* renamed from: androidx.compose.animation.core.SeekableTransitionState$seekTo$3$1$1  reason: invalid class name and collision with other inner class name */
-        /* loaded from: classes.dex */
-        public static final class C00001 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        static final class C00001 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
             int label;
-            final /* synthetic */ SeekableTransitionState<S> this$0;
+            final SeekableTransitionState<S> this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             C00001(SeekableTransitionState<S> seekableTransitionState, Continuation<? super C00001> continuation) {
                 super(2, continuation);
                 this.this$0 = seekableTransitionState;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                 return new C00001(this.this$0, continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function2
+            @Override
             public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                 return ((C00001) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Object invokeSuspend(Object obj) {
                 Object runAnimations;
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -197,7 +172,7 @@ public final class SeekableTransitionState$seekTo$3 extends SuspendLambda implem
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

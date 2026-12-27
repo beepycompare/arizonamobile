@@ -29,7 +29,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class TsExtractor implements Extractor {
     private static final long AC3_FORMAT_IDENTIFIER = 1094921523;
     private static final long AC4_FORMAT_IDENTIFIER = 1094921524;
@@ -37,8 +36,8 @@ public final class TsExtractor implements Extractor {
     public static final int DEFAULT_TIMESTAMP_SEARCH_BYTES = 112800;
     private static final long E_AC3_FORMAT_IDENTIFIER = 1161904947;
     @Deprecated
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.ts.TsExtractor$$ExternalSyntheticLambda1
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return TsExtractor.lambda$static$1();
         }
@@ -99,43 +98,39 @@ public final class TsExtractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Mode {
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    static /* synthetic */ int access$108(TsExtractor tsExtractor) {
+    static int access$108(TsExtractor tsExtractor) {
         int i = tsExtractor.remainingPmts;
         tsExtractor.remainingPmts = i + 1;
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
+    static Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
         return new Extractor[]{new TsExtractor(factory)};
     }
 
     public static ExtractorsFactory newFactory(final SubtitleParser.Factory factory) {
-        return new ExtractorsFactory() { // from class: androidx.media3.extractor.ts.TsExtractor$$ExternalSyntheticLambda0
-            @Override // androidx.media3.extractor.ExtractorsFactory
+        return new ExtractorsFactory() {
+            @Override
             public final Extractor[] createExtractors() {
                 return TsExtractor.lambda$newFactory$0(SubtitleParser.Factory.this);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$1() {
+    static Extractor[] lambda$static$1() {
         return new Extractor[]{new TsExtractor(1, SubtitleParser.Factory.UNSUPPORTED)};
     }
 
@@ -196,30 +191,48 @@ public final class TsExtractor implements Extractor {
         resetPayloadReaders();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001e, code lost:
-        r0 = r0 + 1;
-     */
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean sniff(ExtractorInput extractorInput) throws IOException {
-        byte[] data = this.tsPacketBuffer.getData();
-        extractorInput.peekFully(data, 0, 940);
-        int i = 0;
-        while (i < 188) {
-            for (int i2 = 0; i2 < 5; i2++) {
-                if (data[(i2 * TS_PACKET_SIZE) + i] != 71) {
-                    break;
-                }
-            }
-            extractorInput.skipFully(i);
-            return true;
-        }
-        return false;
+    public boolean sniff(androidx.media3.extractor.ExtractorInput r6) throws java.io.IOException {
+        /*
+            r5 = this;
+            androidx.media3.common.util.ParsableByteArray r5 = r5.tsPacketBuffer
+            byte[] r5 = r5.getData()
+            r0 = 940(0x3ac, float:1.317E-42)
+            r1 = 0
+            r6.peekFully(r5, r1, r0)
+            r0 = r1
+        Ld:
+            r2 = 188(0xbc, float:2.63E-43)
+            if (r0 >= r2) goto L29
+            r2 = r1
+        L12:
+            r3 = 5
+            if (r2 >= r3) goto L24
+            int r3 = r2 * 188
+            int r3 = r3 + r0
+            r3 = r5[r3]
+            r4 = 71
+            if (r3 == r4) goto L21
+            int r0 = r0 + 1
+            goto Ld
+        L21:
+            int r2 = r2 + 1
+            goto L12
+        L24:
+            r6.skipFully(r0)
+            r5 = 1
+            return r5
+        L29:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.ts.TsExtractor.sniff(androidx.media3.extractor.ExtractorInput):boolean");
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         if ((this.extractorFlags & 1) == 0) {
             extractorOutput = new SubtitleTranscodingExtractorOutput(extractorOutput, this.subtitleParserFactory);
@@ -227,7 +240,7 @@ public final class TsExtractor implements Extractor {
         this.output = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         TsBinarySearchSeeker tsBinarySearchSeeker;
         Preconditions.checkState(this.mode != 2);
@@ -254,7 +267,7 @@ public final class TsExtractor implements Extractor {
         this.bytesSinceLastSync = 0;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int i;
         long length = extractorInput.getLength();
@@ -414,19 +427,17 @@ public final class TsExtractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PatReader implements SectionPayloadReader {
+    private class PatReader implements SectionPayloadReader {
         private final ParsableBitArray patScratch = new ParsableBitArray(new byte[4]);
 
-        @Override // androidx.media3.extractor.ts.SectionPayloadReader
+        @Override
         public void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         }
 
         public PatReader() {
         }
 
-        @Override // androidx.media3.extractor.ts.SectionPayloadReader
+        @Override
         public void consume(ParsableByteArray parsableByteArray) {
             if (parsableByteArray.readUnsignedByte() == 0 && (parsableByteArray.readUnsignedByte() & 128) != 0) {
                 parsableByteArray.skipBytes(6);
@@ -453,7 +464,6 @@ public final class TsExtractor implements Extractor {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class PmtReader implements SectionPayloadReader {
         private static final int TS_PMT_DESC_AC3 = 106;
         private static final int TS_PMT_DESC_AIT = 111;
@@ -471,7 +481,7 @@ public final class TsExtractor implements Extractor {
         private final SparseArray<TsPayloadReader> trackIdToReaderScratch = new SparseArray<>();
         private final SparseIntArray trackIdToPidScratch = new SparseIntArray();
 
-        @Override // androidx.media3.extractor.ts.SectionPayloadReader
+        @Override
         public void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         }
 
@@ -479,7 +489,7 @@ public final class TsExtractor implements Extractor {
             this.pid = i;
         }
 
-        @Override // androidx.media3.extractor.ts.SectionPayloadReader
+        @Override
         public void consume(ParsableByteArray parsableByteArray) {
             TimestampAdjuster timestampAdjuster;
             if (parsableByteArray.readUnsignedByte() != 2) {

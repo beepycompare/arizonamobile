@@ -4,10 +4,8 @@ import androidx.compose.ui.layout.IntrinsicMeasurable;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
-/* compiled from: ListItem.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-/* synthetic */ class ListItemMeasurePolicy$minIntrinsicHeight$1 extends FunctionReferenceImpl implements Function2<IntrinsicMeasurable, Integer, Integer> {
+class ListItemMeasurePolicy$minIntrinsicHeight$1 extends FunctionReferenceImpl implements Function2<IntrinsicMeasurable, Integer, Integer> {
     public static final ListItemMeasurePolicy$minIntrinsicHeight$1 INSTANCE = new ListItemMeasurePolicy$minIntrinsicHeight$1();
 
     ListItemMeasurePolicy$minIntrinsicHeight$1() {
@@ -18,8 +16,8 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
         return Integer.valueOf(intrinsicMeasurable.minIntrinsicHeight(i));
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Integer invoke(IntrinsicMeasurable intrinsicMeasurable, Integer num) {
+    @Override
+    public Integer invoke(IntrinsicMeasurable intrinsicMeasurable, Integer num) {
         return invoke(intrinsicMeasurable, num.intValue());
     }
 }

@@ -2,7 +2,6 @@ package androidx.media3.common.util;
 
 import androidx.media3.common.C;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class ConstantRateTimestampIterator implements TimestampIterator {
     private final long endPositionUs;
     private final float frameRate;
@@ -30,12 +29,12 @@ public final class ConstantRateTimestampIterator implements TimestampIterator {
         this.framesDurationUs = 1000000.0f / f;
     }
 
-    @Override // androidx.media3.common.util.TimestampIterator
+    @Override
     public boolean hasNext() {
         return this.framesAdded < this.totalNumberOfFramesToAdd;
     }
 
-    @Override // androidx.media3.common.util.TimestampIterator
+    @Override
     public long next() {
         Preconditions.checkState(hasNext());
         int i = this.framesAdded;
@@ -43,12 +42,12 @@ public final class ConstantRateTimestampIterator implements TimestampIterator {
         return getTimestampUsAfter(i);
     }
 
-    @Override // androidx.media3.common.util.TimestampIterator
+    @Override
     public ConstantRateTimestampIterator copyOf() {
         return new ConstantRateTimestampIterator(this.startPositionUs, this.endPositionUs, this.frameRate);
     }
 
-    @Override // androidx.media3.common.util.TimestampIterator
+    @Override
     public long getLastTimestampUs() {
         int i = this.totalNumberOfFramesToAdd;
         return i == 0 ? C.TIME_UNSET : getTimestampUsAfter(i - 1);

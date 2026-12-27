@@ -9,7 +9,6 @@ import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -17,7 +16,7 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
+import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
 import android.widget.AbsListView;
 import android.widget.LinearLayout;
@@ -29,21 +28,15 @@ import androidx.core.math.MathUtils;
 import androidx.core.util.ObjectsCompat;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.NestedScrollingChild;
-import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.view.AbsSavedState;
 import com.google.android.material.R;
-import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.drawable.DrawableUtils;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.motion.MotionUtils;
-import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
@@ -51,7 +44,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class AppBarLayout extends LinearLayout implements CoordinatorLayout.AttachedBehavior {
     private static final int DEF_STYLE_RES = R.style.Widget_Design_AppBarLayout;
     private static final int INVALID_SCROLL_RANGE = -1;
@@ -88,30 +80,25 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
     private int[] tmpStatesArray;
     private int totalScrollRange;
 
-    /* loaded from: classes4.dex */
     public interface BaseOnOffsetChangedListener<T extends AppBarLayout> {
         void onOffsetChanged(T t, int i);
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class ChildScrollEffect {
         public abstract void onOffsetChanged(AppBarLayout appBarLayout, View view, float f);
     }
 
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface LiftOnScrollListener {
         void onUpdate(float f, int i);
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class LiftOnScrollProgressListener {
         public abstract void onUpdate(float f, int i, float f2);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnOffsetChangedListener extends BaseOnOffsetChangedListener<AppBarLayout> {
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseOnOffsetChangedListener
+        @Override
         void onOffsetChanged(AppBarLayout appBarLayout, int i);
     }
 
@@ -128,55 +115,111 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         this(context, attributeSet, R.attr.appBarLayoutStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public AppBarLayout(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.totalScrollRange = -1;
-        this.downPreScrollRange = -1;
-        this.downScrollRange = -1;
-        this.pendingAction = 0;
-        this.liftOnScrollListeners = new ArrayList();
-        this.liftProgressListeners = new LinkedHashSet<>();
-        Context context2 = getContext();
-        setOrientation(1);
-        if (getOutlineProvider() == ViewOutlineProvider.BACKGROUND) {
-            ViewUtilsLollipop.setBoundsViewOutlineProvider(this);
-        }
-        ViewUtilsLollipop.setStateListAnimatorFromAttrs(this, attributeSet, i, i2);
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.AppBarLayout, i, i2, new int[0]);
-        this.liftOnScrollColor = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.AppBarLayout_liftOnScrollColor);
-        this.liftOnScrollColorDuration = MotionUtils.resolveThemeDuration(context2, R.attr.motionDurationMedium2, getResources().getInteger(R.integer.app_bar_elevation_anim_duration));
-        this.liftOnScrollColorInterpolator = MotionUtils.resolveThemeInterpolator(context2, R.attr.motionEasingStandardInterpolator, AnimationUtils.LINEAR_INTERPOLATOR);
-        if (obtainStyledAttributes.hasValue(R.styleable.AppBarLayout_expanded)) {
-            setExpanded(obtainStyledAttributes.getBoolean(R.styleable.AppBarLayout_expanded, false), false, false);
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.AppBarLayout_elevation)) {
-            ViewUtilsLollipop.setDefaultAppBarLayoutStateListAnimator(this, obtainStyledAttributes.getDimensionPixelSize(R.styleable.AppBarLayout_elevation, 0));
-        }
-        setBackground(obtainStyledAttributes.getDrawable(R.styleable.AppBarLayout_android_background));
-        if (Build.VERSION.SDK_INT >= 26) {
-            if (obtainStyledAttributes.hasValue(R.styleable.AppBarLayout_android_keyboardNavigationCluster)) {
-                setKeyboardNavigationCluster(obtainStyledAttributes.getBoolean(R.styleable.AppBarLayout_android_keyboardNavigationCluster, false));
-            }
-            if (obtainStyledAttributes.hasValue(R.styleable.AppBarLayout_android_touchscreenBlocksFocus)) {
-                setTouchscreenBlocksFocus(obtainStyledAttributes.getBoolean(R.styleable.AppBarLayout_android_touchscreenBlocksFocus, false));
-            }
-        }
-        this.appBarElevation = getResources().getDimension(R.dimen.design_appbar_elevation);
-        this.liftOnScroll = obtainStyledAttributes.getBoolean(R.styleable.AppBarLayout_liftOnScroll, false);
-        this.liftOnScrollTargetViewId = obtainStyledAttributes.getResourceId(R.styleable.AppBarLayout_liftOnScrollTargetViewId, -1);
-        setStatusBarForeground(obtainStyledAttributes.getDrawable(R.styleable.AppBarLayout_statusBarForeground));
-        obtainStyledAttributes.recycle();
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.appbar.AppBarLayout.1
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
-            public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-                return AppBarLayout.this.onWindowInsetChanged(windowInsetsCompat);
-            }
-        });
+    public AppBarLayout(android.content.Context r8, android.util.AttributeSet r9, int r10) {
+        /*
+            r7 = this;
+            int r4 = com.google.android.material.appbar.AppBarLayout.DEF_STYLE_RES
+            android.content.Context r8 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r8, r9, r10, r4)
+            r7.<init>(r8, r9, r10)
+            r8 = -1
+            r7.totalScrollRange = r8
+            r7.downPreScrollRange = r8
+            r7.downScrollRange = r8
+            r6 = 0
+            r7.pendingAction = r6
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            r7.liftOnScrollListeners = r0
+            java.util.LinkedHashSet r0 = new java.util.LinkedHashSet
+            r0.<init>()
+            r7.liftProgressListeners = r0
+            android.content.Context r0 = r7.getContext()
+            r1 = 1
+            r7.setOrientation(r1)
+            android.view.ViewOutlineProvider r1 = r7.getOutlineProvider()
+            android.view.ViewOutlineProvider r2 = android.view.ViewOutlineProvider.BACKGROUND
+            if (r1 != r2) goto L34
+            com.google.android.material.appbar.ViewUtilsLollipop.setBoundsViewOutlineProvider(r7)
+        L34:
+            com.google.android.material.appbar.ViewUtilsLollipop.setStateListAnimatorFromAttrs(r7, r9, r10, r4)
+            int[] r2 = com.google.android.material.R.styleable.AppBarLayout
+            int[] r5 = new int[r6]
+            r1 = r9
+            r3 = r10
+            android.content.res.TypedArray r9 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_liftOnScrollColor
+            android.content.res.ColorStateList r10 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r9, r10)
+            r7.liftOnScrollColor = r10
+            int r10 = com.google.android.material.R.attr.motionDurationMedium2
+            android.content.res.Resources r1 = r7.getResources()
+            int r2 = com.google.android.material.R.integer.app_bar_elevation_anim_duration
+            int r1 = r1.getInteger(r2)
+            int r10 = com.google.android.material.motion.MotionUtils.resolveThemeDuration(r0, r10, r1)
+            long r1 = (long) r10
+            r7.liftOnScrollColorDuration = r1
+            int r10 = com.google.android.material.R.attr.motionEasingStandardInterpolator
+            android.animation.TimeInterpolator r1 = com.google.android.material.animation.AnimationUtils.LINEAR_INTERPOLATOR
+            android.animation.TimeInterpolator r10 = com.google.android.material.motion.MotionUtils.resolveThemeInterpolator(r0, r10, r1)
+            r7.liftOnScrollColorInterpolator = r10
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_expanded
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto L77
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_expanded
+            boolean r10 = r9.getBoolean(r10, r6)
+            r7.setExpanded(r10, r6, r6)
+        L77:
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_elevation
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto L89
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_elevation
+            int r10 = r9.getDimensionPixelSize(r10, r6)
+            float r10 = (float) r10
+            com.google.android.material.appbar.ViewUtilsLollipop.setDefaultAppBarLayoutStateListAnimator(r7, r10)
+        L89:
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_android_background
+            android.graphics.drawable.Drawable r10 = r9.getDrawable(r10)
+            r7.setBackground(r10)
+            int r10 = android.os.Build.VERSION.SDK_INT
+            r0 = 26
+            if (r10 < r0) goto Lba
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_android_keyboardNavigationCluster
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto La9
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_android_keyboardNavigationCluster
+            boolean r10 = r9.getBoolean(r10, r6)
+            r7.setKeyboardNavigationCluster(r10)
+        La9:
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_android_touchscreenBlocksFocus
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto Lba
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_android_touchscreenBlocksFocus
+            boolean r10 = r9.getBoolean(r10, r6)
+            r7.setTouchscreenBlocksFocus(r10)
+        Lba:
+            android.content.res.Resources r10 = r7.getResources()
+            int r0 = com.google.android.material.R.dimen.design_appbar_elevation
+            float r10 = r10.getDimension(r0)
+            r7.appBarElevation = r10
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_liftOnScroll
+            boolean r10 = r9.getBoolean(r10, r6)
+            r7.liftOnScroll = r10
+            int r10 = com.google.android.material.R.styleable.AppBarLayout_liftOnScrollTargetViewId
+            int r8 = r9.getResourceId(r10, r8)
+            r7.liftOnScrollTargetViewId = r8
+            int r8 = com.google.android.material.R.styleable.AppBarLayout_statusBarForeground
+            android.graphics.drawable.Drawable r8 = r9.getDrawable(r8)
+            r7.setStatusBarForeground(r8)
+            r9.recycle()
+            com.google.android.material.appbar.AppBarLayout$1 r8 = new com.google.android.material.appbar.AppBarLayout$1
+            r8.<init>()
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(r7, r8)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.appbar.AppBarLayout.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
     private Drawable maybeCreateLiftOnScrollBackground(Context context, Drawable drawable) {
@@ -209,17 +252,15 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
 
     private void initializeLiftOnScrollWithColor(final MaterialShapeDrawable materialShapeDrawable, final ColorStateList colorStateList) {
         final Integer colorOrNull = MaterialColors.getColorOrNull(getContext(), R.attr.colorSurface);
-        this.liftOnScrollColorUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.appbar.AppBarLayout$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.liftOnScrollColorUpdateListener = new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                AppBarLayout.this.m9570x91f594d8(colorStateList, materialShapeDrawable, colorOrNull, valueAnimator);
+                AppBarLayout.this.m9571x91f594d8(colorStateList, materialShapeDrawable, colorOrNull, valueAnimator);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$initializeLiftOnScrollWithColor$0$com-google-android-material-appbar-AppBarLayout  reason: not valid java name */
-    public /* synthetic */ void m9570x91f594d8(ColorStateList colorStateList, MaterialShapeDrawable materialShapeDrawable, Integer num, ValueAnimator valueAnimator) {
+    void m9571x91f594d8(ColorStateList colorStateList, MaterialShapeDrawable materialShapeDrawable, Integer num, ValueAnimator valueAnimator) {
         Integer num2;
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         int layer = MaterialColors.layer(this.backgroundOriginalColor, colorStateList.getDefaultColor(), floatValue);
@@ -245,17 +286,15 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
 
     private void initializeLiftOnScrollWithElevation(Context context, final MaterialShapeDrawable materialShapeDrawable) {
         materialShapeDrawable.initializeElevationOverlay(context);
-        this.liftOnScrollColorUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.appbar.AppBarLayout$$ExternalSyntheticLambda1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.liftOnScrollColorUpdateListener = new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                AppBarLayout.this.m9571x84b6053(materialShapeDrawable, valueAnimator);
+                AppBarLayout.this.m9572x84b6053(materialShapeDrawable, valueAnimator);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$initializeLiftOnScrollWithElevation$1$com-google-android-material-appbar-AppBarLayout  reason: not valid java name */
-    public /* synthetic */ void m9571x84b6053(MaterialShapeDrawable materialShapeDrawable, ValueAnimator valueAnimator) {
+    void m9572x84b6053(MaterialShapeDrawable materialShapeDrawable, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         materialShapeDrawable.setElevation(floatValue);
         Drawable drawable = this.statusBarForeground;
@@ -370,12 +409,12 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         return null;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackground(Drawable drawable) {
         super.setBackground(maybeCreateLiftOnScrollBackground(getContext(), drawable));
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
         if (shouldDrawStatusBarForeground()) {
@@ -386,7 +425,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         int[] drawableState = getDrawableState();
@@ -396,12 +435,12 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean verifyDrawable(Drawable drawable) {
         return super.verifyDrawable(drawable) || drawable == this.statusBarForeground;
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         boolean z = i == 0;
@@ -411,7 +450,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         int mode = View.MeasureSpec.getMode(i2);
@@ -427,7 +466,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         invalidateScrollRanges();
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         boolean z2 = true;
@@ -493,7 +532,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    @Override // android.widget.LinearLayout
+    @Override
     public void setOrientation(int i) {
         if (i != 1) {
             throw new IllegalArgumentException("AppBarLayout is always vertical and does not support horizontal orientation");
@@ -501,13 +540,13 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         super.setOrientation(i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
+    @Override
     public CoordinatorLayout.Behavior<AppBarLayout> getBehavior() {
         Behavior behavior = new Behavior();
         this.behavior = behavior;
@@ -522,7 +561,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         return null;
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         MaterialShapeUtils.setElevation(this, f);
@@ -541,24 +580,22 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         requestLayout();
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-1, -2);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof LinearLayout.LayoutParams) {
             return new LayoutParams((LinearLayout.LayoutParams) layoutParams);
@@ -569,7 +606,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         clearLiftOnScrollTargetView();
@@ -731,7 +768,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         return getHeight() / 3;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected int[] onCreateDrawableState(int i) {
         if (this.tmpStatesArray == null) {
             this.tmpStatesArray = new int[4];
@@ -890,13 +927,11 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         ViewUtilsLollipop.setDefaultAppBarLayoutStateListAnimator(this, f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPendingAction() {
+    int getPendingAction() {
         return this.pendingAction;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPendingAction(int i) {
+    void setPendingAction(int i) {
         this.pendingAction = i;
     }
 
@@ -932,7 +967,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         return windowInsetsCompat;
     }
 
-    /* loaded from: classes4.dex */
     public static class LayoutParams extends LinearLayout.LayoutParams {
         static final int COLLAPSIBLE_FLAGS = 10;
         static final int FLAG_QUICK_RETURN = 5;
@@ -951,12 +985,10 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         Interpolator scrollInterpolator;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes4.dex */
         public @interface ScrollEffect {
         }
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes4.dex */
         public @interface ScrollFlags {
         }
 
@@ -967,7 +999,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             this.scrollFlags = obtainStyledAttributes.getInt(R.styleable.AppBarLayout_Layout_layout_scrollFlags, 0);
             setScrollEffect(obtainStyledAttributes.getInt(R.styleable.AppBarLayout_Layout_layout_scrollEffect, 0));
             if (obtainStyledAttributes.hasValue(R.styleable.AppBarLayout_Layout_layout_scrollInterpolator)) {
-                this.scrollInterpolator = android.view.animation.AnimationUtils.loadInterpolator(context, obtainStyledAttributes.getResourceId(R.styleable.AppBarLayout_Layout_layout_scrollInterpolator, 0));
+                this.scrollInterpolator = AnimationUtils.loadInterpolator(context, obtainStyledAttributes.getResourceId(R.styleable.AppBarLayout_Layout_layout_scrollInterpolator, 0));
             }
             obtainStyledAttributes.recycle();
         }
@@ -1046,105 +1078,103 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class Behavior extends BaseBehavior<AppBarLayout> {
 
-        /* loaded from: classes4.dex */
         public static abstract class DragCallback extends BaseBehavior.BaseDragCallback<AppBarLayout> {
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ int getLeftAndRightOffset() {
+        @Override
+        public int getLeftAndRightOffset() {
             return super.getLeftAndRightOffset();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ int getTopAndBottomOffset() {
+        @Override
+        public int getTopAndBottomOffset() {
             return super.getTopAndBottomOffset();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean isHorizontalOffsetEnabled() {
+        @Override
+        public boolean isHorizontalOffsetEnabled() {
             return super.isHorizontalOffsetEnabled();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean isVerticalOffsetEnabled() {
+        @Override
+        public boolean isVerticalOffsetEnabled() {
             return super.isVerticalOffsetEnabled();
         }
 
-        @Override // com.google.android.material.appbar.HeaderBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, View view, MotionEvent motionEvent) {
+        @Override
+        public boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, View view, MotionEvent motionEvent) {
             return super.onInterceptTouchEvent(coordinatorLayout, view, motionEvent);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean onLayoutChild(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, int i) {
+        @Override
+        public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, int i) {
             return super.onLayoutChild(coordinatorLayout, (CoordinatorLayout) appBarLayout, i);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean onMeasureChild(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, int i, int i2, int i3, int i4) {
+        @Override
+        public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, int i, int i2, int i3, int i4) {
             return super.onMeasureChild(coordinatorLayout, (CoordinatorLayout) appBarLayout, i, i2, i3, i4);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ void onNestedPreScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, int i, int i2, int[] iArr, int i3) {
+        @Override
+        public void onNestedPreScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, int i, int i2, int[] iArr, int i3) {
             super.onNestedPreScroll(coordinatorLayout, (CoordinatorLayout) appBarLayout, view, i, i2, iArr, i3);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ void onNestedScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        @Override
+        public void onNestedScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
             super.onNestedScroll(coordinatorLayout, (CoordinatorLayout) appBarLayout, view, i, i2, i3, i4, i5, iArr);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ void onRestoreInstanceState(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, Parcelable parcelable) {
+        @Override
+        public void onRestoreInstanceState(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, Parcelable parcelable) {
             super.onRestoreInstanceState(coordinatorLayout, (CoordinatorLayout) appBarLayout, parcelable);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ Parcelable onSaveInstanceState(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout) {
+        @Override
+        public Parcelable onSaveInstanceState(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout) {
             return super.onSaveInstanceState(coordinatorLayout, (CoordinatorLayout) appBarLayout);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, View view2, int i, int i2) {
+        @Override
+        public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, View view2, int i, int i2) {
             return super.onStartNestedScroll(coordinatorLayout, (CoordinatorLayout) appBarLayout, view, view2, i, i2);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ void onStopNestedScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, int i) {
+        @Override
+        public void onStopNestedScroll(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, View view, int i) {
             super.onStopNestedScroll(coordinatorLayout, (CoordinatorLayout) appBarLayout, view, i);
         }
 
-        @Override // com.google.android.material.appbar.HeaderBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onTouchEvent(CoordinatorLayout coordinatorLayout, View view, MotionEvent motionEvent) {
+        @Override
+        public boolean onTouchEvent(CoordinatorLayout coordinatorLayout, View view, MotionEvent motionEvent) {
             return super.onTouchEvent(coordinatorLayout, view, motionEvent);
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.BaseBehavior
-        public /* bridge */ /* synthetic */ void setDragCallback(BaseBehavior.BaseDragCallback baseDragCallback) {
+        @Override
+        public void setDragCallback(BaseBehavior.BaseDragCallback baseDragCallback) {
             super.setDragCallback(baseDragCallback);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ void setHorizontalOffsetEnabled(boolean z) {
+        @Override
+        public void setHorizontalOffsetEnabled(boolean z) {
             super.setHorizontalOffsetEnabled(z);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean setLeftAndRightOffset(int i) {
+        @Override
+        public boolean setLeftAndRightOffset(int i) {
             return super.setLeftAndRightOffset(i);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean setTopAndBottomOffset(int i) {
+        @Override
+        public boolean setTopAndBottomOffset(int i) {
             return super.setTopAndBottomOffset(i);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ void setVerticalOffsetEnabled(boolean z) {
+        @Override
+        public void setVerticalOffsetEnabled(boolean z) {
             super.setVerticalOffsetEnabled(z);
         }
 
@@ -1156,9 +1186,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class BaseBehavior<T extends AppBarLayout> extends HeaderBehavior<T> {
+    protected static class BaseBehavior<T extends AppBarLayout> extends HeaderBehavior<T> {
         private static final int MAX_OFFSET_ANIMATION_DURATION = 600;
         private WeakReference<View> lastNestedScrollingChildRef;
         private int lastStartedType;
@@ -1167,7 +1195,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         private BaseDragCallback onDragCallback;
         private SavedState savedState;
 
-        /* loaded from: classes4.dex */
         public static abstract class BaseDragCallback<T extends AppBarLayout> {
             public abstract boolean canDrag(T t);
         }
@@ -1176,81 +1203,68 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             return (i & i2) == i2;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ boolean canDragView(View view) {
+        @Override
+        boolean canDragView(View view) {
             return canDragView((BaseBehavior<T>) ((AppBarLayout) view));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int getMaxDragOffset(View view) {
+        @Override
+        int getMaxDragOffset(View view) {
             return getMaxDragOffset((BaseBehavior<T>) ((AppBarLayout) view));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int getScrollRangeForDragFling(View view) {
+        @Override
+        int getScrollRangeForDragFling(View view) {
             return getScrollRangeForDragFling((BaseBehavior<T>) ((AppBarLayout) view));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ void onFlingFinished(CoordinatorLayout coordinatorLayout, View view) {
+        @Override
+        void onFlingFinished(CoordinatorLayout coordinatorLayout, View view) {
             onFlingFinished(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onLayoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
+        @Override
+        public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
             return onLayoutChild(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), i);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onMeasureChild(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3, int i4) {
+        @Override
+        public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3, int i4) {
             return onMeasureChild(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), i, i2, i3, i4);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onNestedPreScroll(CoordinatorLayout coordinatorLayout, View view, View view2, int i, int i2, int[] iArr, int i3) {
+        @Override
+        public void onNestedPreScroll(CoordinatorLayout coordinatorLayout, View view, View view2, int i, int i2, int[] iArr, int i3) {
             onNestedPreScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), view2, i, i2, iArr, i3);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onNestedScroll(CoordinatorLayout coordinatorLayout, View view, View view2, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        @Override
+        public void onNestedScroll(CoordinatorLayout coordinatorLayout, View view, View view2, int i, int i2, int i3, int i4, int i5, int[] iArr) {
             onNestedScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), view2, i, i2, i3, i4, i5, iArr);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onRestoreInstanceState(CoordinatorLayout coordinatorLayout, View view, Parcelable parcelable) {
+        @Override
+        public void onRestoreInstanceState(CoordinatorLayout coordinatorLayout, View view, Parcelable parcelable) {
             onRestoreInstanceState(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), parcelable);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ Parcelable onSaveInstanceState(CoordinatorLayout coordinatorLayout, View view) {
+        @Override
+        public Parcelable onSaveInstanceState(CoordinatorLayout coordinatorLayout, View view) {
             return onSaveInstanceState(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, View view, View view2, View view3, int i, int i2) {
+        @Override
+        public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, View view, View view2, View view3, int i, int i2) {
             return onStartNestedScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), view2, view3, i, i2);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onStopNestedScroll(CoordinatorLayout coordinatorLayout, View view, View view2, int i) {
+        @Override
+        public void onStopNestedScroll(CoordinatorLayout coordinatorLayout, View view, View view2, int i) {
             onStopNestedScroll(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), view2, i);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.appbar.HeaderBehavior
-        /* bridge */ /* synthetic */ int setHeaderTopBottomOffset(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3) {
+        @Override
+        int setHeaderTopBottomOffset(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3) {
             return setHeaderTopBottomOffset(coordinatorLayout, (CoordinatorLayout) ((AppBarLayout) view), i, i2, i3);
         }
 
@@ -1276,38 +1290,47 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             return t.hasScrollableChildren() && coordinatorLayout.getHeight() - view.getHeight() <= t.getHeight();
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:12:0x002c  */
-        /* JADX WARN: Removed duplicated region for block: B:14:? A[RETURN, SYNTHETIC] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public void onNestedPreScroll(CoordinatorLayout coordinatorLayout, T t, View view, int i, int i2, int[] iArr, int i3) {
-            T t2;
-            int i4;
-            int i5;
-            if (i2 != 0) {
-                if (i2 < 0) {
-                    i4 = -t.getTotalScrollRange();
-                    i5 = t.getDownNestedPreScrollRange() + i4;
-                } else {
-                    i4 = -t.getUpNestedPreScrollRange();
-                    i5 = 0;
-                }
-                int i6 = i4;
-                int i7 = i5;
-                if (i6 != i7) {
-                    t2 = t;
-                    iArr[1] = scroll(coordinatorLayout, t2, i2, i6, i7);
-                    if (t2.isLiftOnScroll()) {
-                        return;
-                    }
-                    t2.setLiftedState(t2.shouldLift(view));
-                    return;
-                }
-            }
-            t2 = t;
-            if (t2.isLiftOnScroll()) {
-            }
+        public void onNestedPreScroll(androidx.coordinatorlayout.widget.CoordinatorLayout r7, T r8, android.view.View r9, int r10, int r11, int[] r12, int r13) {
+            /*
+                r6 = this;
+                if (r11 == 0) goto L25
+                if (r11 >= 0) goto Lf
+                int r10 = r8.getTotalScrollRange()
+                int r10 = -r10
+                int r13 = r8.getDownNestedPreScrollRange()
+                int r13 = r13 + r10
+                goto L15
+            Lf:
+                int r10 = r8.getUpNestedPreScrollRange()
+                int r10 = -r10
+                r13 = 0
+            L15:
+                r4 = r10
+                r5 = r13
+                if (r4 == r5) goto L25
+                r10 = 1
+                r0 = r6
+                r1 = r7
+                r2 = r8
+                r3 = r11
+                int r6 = r0.scroll(r1, r2, r3, r4, r5)
+                r12[r10] = r6
+                goto L26
+            L25:
+                r2 = r8
+            L26:
+                boolean r6 = r2.isLiftOnScroll()
+                if (r6 == 0) goto L33
+                boolean r6 = r2.shouldLift(r9)
+                r2.setLiftedState(r6)
+            L33:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.appbar.AppBarLayout.BaseBehavior.onNestedPreScroll(androidx.coordinatorlayout.widget.CoordinatorLayout, com.google.android.material.appbar.AppBarLayout, android.view.View, int, int, int[], int):void");
         }
 
         public void onNestedScroll(CoordinatorLayout coordinatorLayout, T t, View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
@@ -1371,9 +1394,9 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             if (valueAnimator == null) {
                 ValueAnimator valueAnimator2 = new ValueAnimator();
                 this.offsetAnimator = valueAnimator2;
-                valueAnimator2.setInterpolator(AnimationUtils.DECELERATE_INTERPOLATOR);
-                this.offsetAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.appbar.AppBarLayout.BaseBehavior.1
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                valueAnimator2.setInterpolator(com.google.android.material.animation.AnimationUtils.DECELERATE_INTERPOLATOR);
+                this.offsetAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    @Override
                     public void onAnimationUpdate(ValueAnimator valueAnimator3) {
                         BaseBehavior.this.setHeaderTopBottomOffset(coordinatorLayout, t, ((Integer) valueAnimator3.getAnimatedValue()).intValue());
                     }
@@ -1500,8 +1523,8 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             if (ViewCompat.hasAccessibilityDelegate(coordinatorLayout)) {
                 return;
             }
-            ViewCompat.setAccessibilityDelegate(coordinatorLayout, new AccessibilityDelegateCompat() { // from class: com.google.android.material.appbar.AppBarLayout.BaseBehavior.2
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+            ViewCompat.setAccessibilityDelegate(coordinatorLayout, new AccessibilityDelegateCompat() {
+                @Override
                 public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     View childWithScrollingBehavior;
                     super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -1527,8 +1550,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
                     }
                 }
 
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+                @Override
                 public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
                     if (i == 4096) {
                         t.setExpanded(false);
@@ -1557,7 +1579,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public View getChildWithScrollingBehavior(CoordinatorLayout coordinatorLayout) {
             int childCount = coordinatorLayout.getChildCount();
             for (int i = 0; i < childCount; i++) {
@@ -1569,7 +1590,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             return null;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean childrenHaveScrollFlags(AppBarLayout appBarLayout) {
             int childCount = appBarLayout.getChildCount();
             for (int i = 0; i < childCount; i++) {
@@ -1745,7 +1765,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             return null;
         }
 
-        @Override // com.google.android.material.appbar.HeaderBehavior
+        @Override
         int getTopBottomOffsetForScrollingSibling() {
             return getTopAndBottomOffset() + this.offsetDelta;
         }
@@ -1794,22 +1814,19 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* loaded from: classes4.dex */
-        public static class SavedState extends AbsSavedState {
-            public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.appbar.AppBarLayout.BaseBehavior.SavedState.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // android.os.Parcelable.ClassLoaderCreator
+        protected static class SavedState extends AbsSavedState {
+            public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+                @Override
                 public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                     return new SavedState(parcel, classLoader);
                 }
 
-                @Override // android.os.Parcelable.Creator
+                @Override
                 public SavedState createFromParcel(Parcel parcel) {
                     return new SavedState(parcel, null);
                 }
 
-                @Override // android.os.Parcelable.Creator
+                @Override
                 public SavedState[] newArray(int i) {
                     return new SavedState[i];
                 }
@@ -1833,7 +1850,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
                 super(parcelable);
             }
 
-            @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+            @Override
             public void writeToParcel(Parcel parcel, int i) {
                 super.writeToParcel(parcel, i);
                 parcel.writeByte(this.fullyScrolled ? (byte) 1 : (byte) 0);
@@ -1845,60 +1862,59 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class ScrollingViewBehavior extends HeaderScrollingViewBehavior {
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
-        /* bridge */ /* synthetic */ View findFirstDependency(List list) {
+        @Override
+        View findFirstDependency(List list) {
             return findFirstDependency((List<View>) list);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ int getLeftAndRightOffset() {
+        @Override
+        public int getLeftAndRightOffset() {
             return super.getLeftAndRightOffset();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ int getTopAndBottomOffset() {
+        @Override
+        public int getTopAndBottomOffset() {
             return super.getTopAndBottomOffset();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean isHorizontalOffsetEnabled() {
+        @Override
+        public boolean isHorizontalOffsetEnabled() {
             return super.isHorizontalOffsetEnabled();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean isVerticalOffsetEnabled() {
+        @Override
+        public boolean isVerticalOffsetEnabled() {
             return super.isVerticalOffsetEnabled();
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onLayoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
+        @Override
+        public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
             return super.onLayoutChild(coordinatorLayout, view, i);
         }
 
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ boolean onMeasureChild(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3, int i4) {
+        @Override
+        public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3, int i4) {
             return super.onMeasureChild(coordinatorLayout, view, i, i2, i3, i4);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ void setHorizontalOffsetEnabled(boolean z) {
+        @Override
+        public void setHorizontalOffsetEnabled(boolean z) {
             super.setHorizontalOffsetEnabled(z);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean setLeftAndRightOffset(int i) {
+        @Override
+        public boolean setLeftAndRightOffset(int i) {
             return super.setLeftAndRightOffset(i);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ boolean setTopAndBottomOffset(int i) {
+        @Override
+        public boolean setTopAndBottomOffset(int i) {
             return super.setTopAndBottomOffset(i);
         }
 
-        @Override // com.google.android.material.appbar.ViewOffsetBehavior
-        public /* bridge */ /* synthetic */ void setVerticalOffsetEnabled(boolean z) {
+        @Override
+        public void setVerticalOffsetEnabled(boolean z) {
             super.setVerticalOffsetEnabled(z);
         }
 
@@ -1912,26 +1928,26 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             obtainStyledAttributes.recycle();
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean layoutDependsOn(CoordinatorLayout coordinatorLayout, View view, View view2) {
             return view2 instanceof AppBarLayout;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, View view, View view2) {
             offsetChildAsNeeded(view, view2);
             updateLiftedStateIfNeeded(view, view2);
             return false;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public void onDependentViewRemoved(CoordinatorLayout coordinatorLayout, View view, View view2) {
             if (view2 instanceof AppBarLayout) {
                 ViewCompat.setAccessibilityDelegate(coordinatorLayout, null);
             }
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onRequestChildRectangleOnScreen(CoordinatorLayout coordinatorLayout, View view, Rect rect, boolean z) {
             AppBarLayout findFirstDependency = findFirstDependency(coordinatorLayout.getDependencies(view));
             if (findFirstDependency != null) {
@@ -1954,7 +1970,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             }
         }
 
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
+        @Override
         float getOverlapRatioForOffset(View view) {
             int i;
             if (view instanceof AppBarLayout) {
@@ -1977,7 +1993,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             return 0;
         }
 
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
+        @Override
         AppBarLayout findFirstDependency(List<View> list) {
             int size = list.size();
             for (int i = 0; i < size; i++) {
@@ -1989,7 +2005,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             return null;
         }
 
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
+        @Override
         int getScrollRange(View view) {
             if (view instanceof AppBarLayout) {
                 return ((AppBarLayout) view).getTotalScrollRange();
@@ -2007,7 +2023,6 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class CompressChildScrollEffect extends ChildScrollEffect {
         private static final float COMPRESS_DISTANCE_FACTOR = 0.3f;
         private final Rect relativeRect = new Rect();
@@ -2019,7 +2034,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             rect.offset(0, -appBarLayout.getTopInset());
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.ChildScrollEffect
+        @Override
         public void onOffsetChanged(AppBarLayout appBarLayout, View view, float f) {
             updateRelativeRect(this.relativeRect, appBarLayout, view);
             float abs = this.relativeRect.top - Math.abs(f);

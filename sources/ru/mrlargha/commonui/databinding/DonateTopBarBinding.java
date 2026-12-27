@@ -11,7 +11,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonateTopBarBinding implements ViewBinding {
     public final CardView boostContainer;
     public final ImageView btnAddAzCoins;
@@ -45,7 +44,7 @@ public final class DonateTopBarBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

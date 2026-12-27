@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:paddingLeft="@dimen/_2sdp" android:paddingRight="@dimen/_2sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_2sdp">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_178sdp" android:layout_height="@dimen/_223sdp" app:backgroundMainColor="@color/event_card_bg" app:corners="@dimen/_11sdp">
+        <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@null"/>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="@color/event_card_shade_top" app:backgroundSecondColor="@color/event_card_shade" app:gradientAngle="90"/>
+        <LinearLayout android:gravity="bottom" android:orientation="vertical" android:padding="@dimen/_8sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:textSize="@dimen/_11sdp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/event_text_secondary" android:ellipsize="end" android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:maxLines="3" android:includeFontPadding="false" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/heading_now_64_regular"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/items" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp">
+                <include android:id="@+id/item1" layout="@layout/event_prise_item_event"/>
+                <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+                <include android:id="@+id/item2" layout="@layout/event_prise_item_event"/>
+                <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+                <include android:id="@+id/item3" layout="@layout/event_prise_item_event"/>
+            </LinearLayout>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/action" android:layout_width="match_parent" android:layout_height="@dimen/_28sdp" android:layout_marginTop="@dimen/_4sdp" app:backgroundMainColor="@color/event_main" app:corners="@dimen/_5sdp">
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/event_tab_selected_text" android:gravity="center" android:id="@+id/action_text" android:paddingLeft="@dimen/_6sdp" android:paddingRight="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/event_trader_mark_on_map" android:maxLines="2" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:paddingHorizontal="@dimen/_6sdp"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        </LinearLayout>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="match_parent" app:borderMainColor="@color/event_card_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_11sdp"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

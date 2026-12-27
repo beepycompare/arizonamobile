@@ -1,43 +1,31 @@
 package androidx.paging;
 
 import androidx.exifinterface.media.ExifInterface;
-import androidx.paging.LoadState;
-import androidx.paging.PageFetcherSnapshotState;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function3;
-import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-import kotlinx.coroutines.flow.FlowKt;
-import kotlinx.coroutines.sync.Mutex;
-/* compiled from: FlowExt.kt */
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u0003*\b\u0012\u0004\u0012\u0002H\u00020\u00042\u0006\u0010\u0005\u001a\u0002H\u0003H\n¨\u0006\u0006"}, d2 = {"<anonymous>", "", "R", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/flow/FlowCollector;", "it", "androidx/paging/FlowExtKt$simpleFlatMapLatest$1"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1", f = "PageFetcherSnapshot.kt", i = {0, 0, 0}, l = {216, 86}, m = "invokeSuspend", n = {"this_$iv", "$this$withLock_u24default$iv$iv", "generationId"}, s = {"L$1", "L$2", "I$0"}, v = 1)
-/* loaded from: classes3.dex */
 public final class PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1 extends SuspendLambda implements Function3<FlowCollector<? super GenerationalViewportHint>, Integer, Continuation<? super Unit>, Object> {
-    final /* synthetic */ LoadType $loadType$inlined;
+    final LoadType $loadType$inlined;
     int I$0;
-    private /* synthetic */ Object L$0;
-    /* synthetic */ Object L$1;
+    private Object L$0;
+    Object L$1;
     Object L$2;
     int label;
-    final /* synthetic */ PageFetcherSnapshot this$0;
+    final PageFetcherSnapshot this$0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1(Continuation continuation, PageFetcherSnapshot pageFetcherSnapshot, LoadType loadType) {
         super(3, continuation);
         this.this$0 = pageFetcherSnapshot;
         this.$loadType$inlined = loadType;
     }
 
-    @Override // kotlin.jvm.functions.Function3
+    @Override
     public final Object invoke(FlowCollector<? super GenerationalViewportHint> flowCollector, Integer num, Continuation<? super Unit> continuation) {
         PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1 pageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1 = new PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1(continuation, this.this$0, this.$loadType$inlined);
         pageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1.L$0 = flowCollector;
@@ -45,154 +33,120 @@ public final class PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlin
         return pageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1.invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0059, code lost:
-        if (r5.lock(null, r10) == r0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x00d0, code lost:
-        if (kotlinx.coroutines.flow.FlowKt.emitAll(r7, r11, r10) == r0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00d2, code lost:
-        return r0;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        FlowCollector flowCollector;
-        final int intValue;
-        PageFetcherSnapshotState.Holder holder;
-        Mutex mutex;
-        HintHandler hintHandler;
-        Flow<GenerationalViewportHint> flow;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        try {
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                flowCollector = (FlowCollector) this.L$0;
-                intValue = ((Number) this.L$1).intValue();
-                holder = this.this$0.stateHolder;
-                mutex = holder.lock;
-                this.L$0 = flowCollector;
-                this.L$1 = holder;
-                this.L$2 = mutex;
-                this.I$0 = intValue;
-                this.label = 1;
-            } else if (i != 1) {
-                if (i == 2) {
-                    ResultKt.throwOnFailure(obj);
-                    return Unit.INSTANCE;
-                }
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            } else {
-                intValue = this.I$0;
-                mutex = (Mutex) this.L$2;
-                holder = (PageFetcherSnapshotState.Holder) this.L$1;
-                flowCollector = (FlowCollector) this.L$0;
-                ResultKt.throwOnFailure(obj);
-            }
-            PageFetcherSnapshotState pageFetcherSnapshotState = holder.state;
-            if (Intrinsics.areEqual(pageFetcherSnapshotState.getSourceLoadStates$paging_common().get(this.$loadType$inlined), LoadState.NotLoading.Companion.getComplete$paging_common())) {
-                flow = FlowKt.flowOf((Object[]) new GenerationalViewportHint[0]);
-            } else {
-                if (!(pageFetcherSnapshotState.getSourceLoadStates$paging_common().get(this.$loadType$inlined) instanceof LoadState.Error)) {
-                    pageFetcherSnapshotState.getSourceLoadStates$paging_common().set(this.$loadType$inlined, LoadState.NotLoading.Companion.getIncomplete$paging_common());
-                }
-                Unit unit = Unit.INSTANCE;
-                mutex.unlock(null);
-                hintHandler = this.this$0.hintHandler;
-                final Flow drop = FlowKt.drop(hintHandler.hintFor(this.$loadType$inlined), intValue == 0 ? 0 : 1);
-                flow = new Flow<GenerationalViewportHint>() { // from class: androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$lambda$0$$inlined$map$1
-                    @Override // kotlinx.coroutines.flow.Flow
-                    public Object collect(FlowCollector<? super GenerationalViewportHint> flowCollector2, Continuation continuation) {
-                        Object collect = Flow.this.collect(new AnonymousClass2(flowCollector2, intValue), continuation);
-                        return collect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collect : Unit.INSTANCE;
-                    }
-
-                    /* compiled from: Emitters.kt */
-                    @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-                    /* renamed from: androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$lambda$0$$inlined$map$1$2  reason: invalid class name */
-                    /* loaded from: classes3.dex */
-                    public static final class AnonymousClass2<T> implements FlowCollector {
-                        final /* synthetic */ int $generationId$inlined;
-                        final /* synthetic */ FlowCollector $this_unsafeFlow;
-
-                        @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-                        @DebugMetadata(c = "androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$lambda$0$$inlined$map$1$2", f = "PageFetcherSnapshot.kt", i = {}, l = {50}, m = "emit", n = {}, s = {}, v = 1)
-                        /* renamed from: androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$lambda$0$$inlined$map$1$2$1  reason: invalid class name */
-                        /* loaded from: classes3.dex */
-                        public static final class AnonymousClass1 extends ContinuationImpl {
-                            Object L$0;
-                            int label;
-                            /* synthetic */ Object result;
-
-                            public AnonymousClass1(Continuation continuation) {
-                                super(continuation);
-                            }
-
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-                            public final Object invokeSuspend(Object obj) {
-                                this.result = obj;
-                                this.label |= Integer.MIN_VALUE;
-                                return AnonymousClass2.this.emit(null, this);
-                            }
-                        }
-
-                        public AnonymousClass2(FlowCollector flowCollector, int i) {
-                            this.$this_unsafeFlow = flowCollector;
-                            this.$generationId$inlined = i;
-                        }
-
-                        /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-                        /* JADX WARN: Removed duplicated region for block: B:14:0x0032  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
-                        /*
-                            Code decompiled incorrectly, please refer to instructions dump.
-                        */
-                        public final Object emit(Object obj, Continuation continuation) {
-                            AnonymousClass1 anonymousClass1;
-                            int i;
-                            if (continuation instanceof AnonymousClass1) {
-                                anonymousClass1 = (AnonymousClass1) continuation;
-                                if ((anonymousClass1.label & Integer.MIN_VALUE) != 0) {
-                                    anonymousClass1.label -= Integer.MIN_VALUE;
-                                    Object obj2 = anonymousClass1.result;
-                                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                                    i = anonymousClass1.label;
-                                    if (i != 0) {
-                                        ResultKt.throwOnFailure(obj2);
-                                        FlowCollector flowCollector = this.$this_unsafeFlow;
-                                        GenerationalViewportHint generationalViewportHint = new GenerationalViewportHint(this.$generationId$inlined, (ViewportHint) obj);
-                                        anonymousClass1.label = 1;
-                                        if (flowCollector.emit(generationalViewportHint, anonymousClass1) == coroutine_suspended) {
-                                            return coroutine_suspended;
-                                        }
-                                    } else if (i != 1) {
-                                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                                    } else {
-                                        ResultKt.throwOnFailure(obj2);
-                                    }
-                                    return Unit.INSTANCE;
-                                }
-                            }
-                            anonymousClass1 = new AnonymousClass1(continuation);
-                            Object obj22 = anonymousClass1.result;
-                            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                            i = anonymousClass1.label;
-                            if (i != 0) {
-                            }
-                            return Unit.INSTANCE;
-                        }
-                    }
-                };
-            }
-            this.L$0 = null;
-            this.L$1 = null;
-            this.L$2 = null;
-            this.label = 2;
-        } finally {
-            mutex.unlock(null);
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+        /*
+            r10 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r10.label
+            r2 = 2
+            r3 = 1
+            r4 = 0
+            if (r1 == 0) goto L2e
+            if (r1 == r3) goto L1c
+            if (r1 != r2) goto L14
+            kotlin.ResultKt.throwOnFailure(r11)
+            goto Ld3
+        L14:
+            java.lang.IllegalStateException r10 = new java.lang.IllegalStateException
+            java.lang.String r11 = "call to 'resume' before 'invoke' with coroutine"
+            r10.<init>(r11)
+            throw r10
+        L1c:
+            int r1 = r10.I$0
+            java.lang.Object r5 = r10.L$2
+            kotlinx.coroutines.sync.Mutex r5 = (kotlinx.coroutines.sync.Mutex) r5
+            java.lang.Object r6 = r10.L$1
+            androidx.paging.PageFetcherSnapshotState$Holder r6 = (androidx.paging.PageFetcherSnapshotState.Holder) r6
+            java.lang.Object r7 = r10.L$0
+            kotlinx.coroutines.flow.FlowCollector r7 = (kotlinx.coroutines.flow.FlowCollector) r7
+            kotlin.ResultKt.throwOnFailure(r11)
+            goto L5d
+        L2e:
+            kotlin.ResultKt.throwOnFailure(r11)
+            java.lang.Object r11 = r10.L$0
+            r7 = r11
+            kotlinx.coroutines.flow.FlowCollector r7 = (kotlinx.coroutines.flow.FlowCollector) r7
+            java.lang.Object r11 = r10.L$1
+            r1 = r10
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            java.lang.Number r11 = (java.lang.Number) r11
+            int r1 = r11.intValue()
+            androidx.paging.PageFetcherSnapshot r11 = r10.this$0
+            androidx.paging.PageFetcherSnapshotState$Holder r6 = androidx.paging.PageFetcherSnapshot.access$getStateHolder$p(r11)
+            kotlinx.coroutines.sync.Mutex r5 = androidx.paging.PageFetcherSnapshotState.Holder.access$getLock$p(r6)
+            r10.L$0 = r7
+            r10.L$1 = r6
+            r10.L$2 = r5
+            r10.I$0 = r1
+            r10.label = r3
+            java.lang.Object r11 = r5.lock(r4, r10)
+            if (r11 != r0) goto L5d
+            goto Ld2
+        L5d:
+            androidx.paging.PageFetcherSnapshotState r11 = androidx.paging.PageFetcherSnapshotState.Holder.access$getState$p(r6)     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.MutableLoadStateCollection r6 = r11.getSourceLoadStates$paging_common()     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadType r8 = r10.$loadType$inlined     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState r6 = r6.get(r8)     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState$NotLoading$Companion r8 = androidx.paging.LoadState.NotLoading.Companion     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState$NotLoading r8 = r8.getComplete$paging_common()     // Catch: java.lang.Throwable -> Ld6
+            boolean r6 = kotlin.jvm.internal.Intrinsics.areEqual(r6, r8)     // Catch: java.lang.Throwable -> Ld6
+            r8 = 0
+            if (r6 == 0) goto L82
+            androidx.paging.GenerationalViewportHint[] r11 = new androidx.paging.GenerationalViewportHint[r8]     // Catch: java.lang.Throwable -> Ld6
+            kotlinx.coroutines.flow.Flow r11 = kotlinx.coroutines.flow.FlowKt.flowOf(r11)     // Catch: java.lang.Throwable -> Ld6
+            r5.unlock(r4)
+            goto Lc1
+        L82:
+            androidx.paging.MutableLoadStateCollection r6 = r11.getSourceLoadStates$paging_common()     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadType r9 = r10.$loadType$inlined     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState r6 = r6.get(r9)     // Catch: java.lang.Throwable -> Ld6
+            boolean r6 = r6 instanceof androidx.paging.LoadState.Error     // Catch: java.lang.Throwable -> Ld6
+            if (r6 != 0) goto La1
+            androidx.paging.MutableLoadStateCollection r11 = r11.getSourceLoadStates$paging_common()     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadType r6 = r10.$loadType$inlined     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState$NotLoading$Companion r9 = androidx.paging.LoadState.NotLoading.Companion     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState$NotLoading r9 = r9.getIncomplete$paging_common()     // Catch: java.lang.Throwable -> Ld6
+            androidx.paging.LoadState r9 = (androidx.paging.LoadState) r9     // Catch: java.lang.Throwable -> Ld6
+            r11.set(r6, r9)     // Catch: java.lang.Throwable -> Ld6
+        La1:
+            kotlin.Unit r11 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> Ld6
+            r5.unlock(r4)
+            androidx.paging.PageFetcherSnapshot r11 = r10.this$0
+            androidx.paging.HintHandler r11 = androidx.paging.PageFetcherSnapshot.access$getHintHandler$p(r11)
+            androidx.paging.LoadType r5 = r10.$loadType$inlined
+            kotlinx.coroutines.flow.Flow r11 = r11.hintFor(r5)
+            if (r1 != 0) goto Lb5
+            r3 = r8
+        Lb5:
+            kotlinx.coroutines.flow.Flow r11 = kotlinx.coroutines.flow.FlowKt.drop(r11, r3)
+            androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$lambda$0$$inlined$map$1 r3 = new androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$lambda$0$$inlined$map$1
+            r3.<init>()
+            r11 = r3
+            kotlinx.coroutines.flow.Flow r11 = (kotlinx.coroutines.flow.Flow) r11
+        Lc1:
+            r1 = r10
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r10.L$0 = r4
+            r10.L$1 = r4
+            r10.L$2 = r4
+            r10.label = r2
+            java.lang.Object r10 = kotlinx.coroutines.flow.FlowKt.emitAll(r7, r11, r1)
+            if (r10 != r0) goto Ld3
+        Ld2:
+            return r0
+        Ld3:
+            kotlin.Unit r10 = kotlin.Unit.INSTANCE
+            return r10
+        Ld6:
+            r10 = move-exception
+            r5.unlock(r4)
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.PageFetcherSnapshot$collectAsGenerationalViewportHints$$inlined$simpleFlatMapLatest$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

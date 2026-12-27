@@ -5,7 +5,6 @@ import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.StreamKey;
 import androidx.media3.common.util.Util;
-import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.exoplayer.FormatHolder;
 import androidx.media3.exoplayer.LoadingInfo;
 import androidx.media3.exoplayer.SeekParameters;
@@ -15,7 +14,6 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private MediaPeriod.Callback callback;
     private ClippingMediaSource.IllegalClippingException clippingError;
@@ -55,13 +53,13 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         this.clippingError = illegalClippingException;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         this.callback = callback;
         this.mediaPeriod.prepare(this, j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() throws IOException {
         ClippingMediaSource.IllegalClippingException illegalClippingException = this.clippingError;
         if (illegalClippingException != null) {
@@ -70,17 +68,17 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         this.mediaPeriod.maybeThrowPrepareError();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public List<StreamKey> getStreamKeys(List<ExoTrackSelection> list) {
         return this.mediaPeriod.getStreamKeys(list);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         return this.mediaPeriod.getTrackGroups();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         this.sampleStreams = new ClippingSampleStream[sampleStreamArr.length];
         SampleStream[] sampleStreamArr2 = new SampleStream[sampleStreamArr.length];
@@ -118,17 +116,17 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return enforceClippingRange;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
         this.mediaPeriod.discardBuffer(j, z);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         this.mediaPeriod.reevaluateBuffer(j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         if (isPendingInitialDiscontinuity()) {
             long j = this.pendingInitialDiscontinuityPositionUs;
@@ -149,7 +147,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return enforceClippingRange;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         long bufferedPositionUs = this.mediaPeriod.getBufferedPositionUs();
         if (!this.isPeriodClippingEndPosition) {
@@ -167,7 +165,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return bufferedPositionUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         ClippingSampleStream[] clippingSampleStreamArr;
         this.pendingInitialDiscontinuityPositionUs = C.TIME_UNSET;
@@ -179,7 +177,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return enforceClippingRange(this.mediaPeriod.seekToUs(j), this.startUs, this.endUs);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         long j2 = this.startUs;
         if (j == j2) {
@@ -188,7 +186,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return this.mediaPeriod.getAdjustedSeekPositionUs(j, clipSeekParameters(j, seekParameters));
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         long nextLoadPositionUs = this.mediaPeriod.getNextLoadPositionUs();
         if (!this.isPeriodClippingEndPosition) {
@@ -206,17 +204,17 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return nextLoadPositionUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         return this.mediaPeriod.continueLoading(loadingInfo);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return this.mediaPeriod.isLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+    @Override
     public void onPrepared(MediaPeriod mediaPeriod) {
         if (this.clippingError != null) {
             return;
@@ -224,7 +222,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         ((MediaPeriod.Callback) Preconditions.checkNotNull(this.callback)).onPrepared(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+    @Override
     public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
         ((MediaPeriod.Callback) Preconditions.checkNotNull(this.callback)).onContinueLoadingRequested(this);
     }
@@ -263,7 +261,6 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         return j3 != Long.MIN_VALUE ? Math.min(max, j3) : max;
     }
 
-    /* loaded from: classes3.dex */
     private final class ClippingSampleStream implements SampleStream {
         public final SampleStream childStream;
         private boolean sentEos;
@@ -276,79 +273,113 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
             this.sentEos = false;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return !ClippingMediaPeriod.this.isPendingInitialDiscontinuity() && this.childStream.isReady();
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() throws IOException {
             this.childStream.maybeThrowError();
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:28:0x007e, code lost:
-            if (r19.timeUs < r17.this$0.endUs) goto L31;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:35:0x008b, code lost:
-            if (r19.waitingForKeys == false) goto L29;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:36:0x008d, code lost:
-            r19.clear();
-            r19.setFlags(4);
-            r17.sentEos = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:37:0x0096, code lost:
-            return r4;
-         */
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
-            int i2;
-            long j;
-            if (ClippingMediaPeriod.this.isPendingInitialDiscontinuity()) {
-                return -3;
-            }
-            if (ClippingMediaPeriod.this.isPeriodClippingEndPosition) {
-                int readData = this.childStream.readData(formatHolder, decoderInputBuffer, i);
-                if (readData == -5) {
-                    ClippingMediaPeriod.updateDecoderDelayPaddingForClipping(formatHolder, ClippingMediaPeriod.this.startUs, ClippingMediaPeriod.this.endUs);
-                    return -5;
-                }
-                return readData;
-            } else if (this.sentEos) {
-                decoderInputBuffer.setFlags(4);
-                return -4;
-            } else {
-                long bufferedPositionUs = ClippingMediaPeriod.this.getBufferedPositionUs();
-                int readData2 = this.childStream.readData(formatHolder, decoderInputBuffer, i);
-                if (ClippingMediaPeriod.this.lastReportedDiscontinuityUs != C.TIME_UNSET && readData2 != -3) {
-                    ClippingMediaPeriod.this.lastReportedDiscontinuityUs = C.TIME_UNSET;
-                }
-                ClippingMediaPeriod clippingMediaPeriod = ClippingMediaPeriod.this;
-                if (readData2 == -5) {
-                    ClippingMediaPeriod.updateDecoderDelayPaddingForClipping(formatHolder, clippingMediaPeriod.startUs, ClippingMediaPeriod.this.endUs);
-                    return -5;
-                }
-                if (clippingMediaPeriod.endUs != Long.MIN_VALUE) {
-                    if (readData2 == -4) {
-                        i2 = -4;
-                        j = bufferedPositionUs;
-                    } else {
-                        i2 = -4;
-                        j = bufferedPositionUs;
-                    }
-                    if (readData2 == -3) {
-                        if (j == Long.MIN_VALUE) {
-                        }
-                    }
-                }
-                return readData2;
-            }
+        public int readData(androidx.media3.exoplayer.FormatHolder r18, androidx.media3.decoder.DecoderInputBuffer r19, int r20) {
+            /*
+                r17 = this;
+                r0 = r17
+                r1 = r18
+                r2 = r19
+                r3 = r20
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                boolean r4 = r4.isPendingInitialDiscontinuity()
+                r5 = -3
+                if (r4 == 0) goto L12
+                return r5
+            L12:
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                boolean r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.access$000(r4)
+                r6 = -5
+                if (r4 == 0) goto L30
+                androidx.media3.exoplayer.source.SampleStream r4 = r0.childStream
+                int r2 = r4.readData(r1, r2, r3)
+                if (r2 != r6) goto L2f
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r2 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                long r2 = r2.startUs
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r0 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                long r4 = r0.endUs
+                androidx.media3.exoplayer.source.ClippingMediaPeriod.access$100(r1, r2, r4)
+                return r6
+            L2f:
+                return r2
+            L30:
+                boolean r4 = r0.sentEos
+                r7 = 4
+                r8 = -4
+                if (r4 == 0) goto L3a
+                r2.setFlags(r7)
+                return r8
+            L3a:
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                long r9 = r4.getBufferedPositionUs()
+                androidx.media3.exoplayer.source.SampleStream r4 = r0.childStream
+                int r3 = r4.readData(r1, r2, r3)
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                long r11 = androidx.media3.exoplayer.source.ClippingMediaPeriod.access$200(r4)
+                r13 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+                int r4 = (r11 > r13 ? 1 : (r11 == r13 ? 0 : -1))
+                if (r4 == 0) goto L5c
+                if (r3 == r5) goto L5c
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                androidx.media3.exoplayer.source.ClippingMediaPeriod.access$202(r4, r13)
+            L5c:
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r4 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                if (r3 != r6) goto L6a
+                long r2 = r4.startUs
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r0 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                long r4 = r0.endUs
+                androidx.media3.exoplayer.source.ClippingMediaPeriod.access$100(r1, r2, r4)
+                return r6
+            L6a:
+                long r11 = r4.endUs
+                r13 = -9223372036854775808
+                int r1 = (r11 > r13 ? 1 : (r11 == r13 ? 0 : -1))
+                if (r1 == 0) goto L97
+                if (r3 != r8) goto L81
+                long r11 = r2.timeUs
+                androidx.media3.exoplayer.source.ClippingMediaPeriod r1 = androidx.media3.exoplayer.source.ClippingMediaPeriod.this
+                r4 = r8
+                r15 = r9
+                long r8 = r1.endUs
+                int r1 = (r11 > r8 ? 1 : (r11 == r8 ? 0 : -1))
+                if (r1 >= 0) goto L8d
+                goto L83
+            L81:
+                r4 = r8
+                r15 = r9
+            L83:
+                if (r3 != r5) goto L97
+                int r1 = (r15 > r13 ? 1 : (r15 == r13 ? 0 : -1))
+                if (r1 != 0) goto L97
+                boolean r1 = r2.waitingForKeys
+                if (r1 != 0) goto L97
+            L8d:
+                r2.clear()
+                r2.setFlags(r7)
+                r1 = 1
+                r0.sentEos = r1
+                return r4
+            L97:
+                return r3
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.ClippingMediaPeriod.ClippingSampleStream.readData(androidx.media3.exoplayer.FormatHolder, androidx.media3.decoder.DecoderInputBuffer, int):int");
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             if (ClippingMediaPeriod.this.isPendingInitialDiscontinuity()) {
                 return -3;
@@ -357,7 +388,6 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void updateDecoderDelayPaddingForClipping(FormatHolder formatHolder, long j, long j2) {
         Format format = (Format) Preconditions.checkNotNull(formatHolder.format);
         if (format.encoderDelay == 0 && format.encoderPadding == 0) {

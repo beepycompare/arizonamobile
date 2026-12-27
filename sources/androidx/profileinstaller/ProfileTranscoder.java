@@ -11,9 +11,7 @@ import java.util.Arrays;
 import java.util.BitSet;
 import java.util.Map;
 import java.util.TreeMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class ProfileTranscoder {
+class ProfileTranscoder {
     private static final int FIRST_FLAG = 1;
     private static final int HOT = 1;
     private static final int INLINE_CACHE_MEGAMORPHIC_ENCODING = 7;
@@ -31,22 +29,19 @@ public class ProfileTranscoder {
     private ProfileTranscoder() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] readHeader(InputStream inputStream, byte[] bArr) throws IOException {
+    static byte[] readHeader(InputStream inputStream, byte[] bArr) throws IOException {
         if (!Arrays.equals(bArr, Encoding.read(inputStream, bArr.length))) {
             throw Encoding.error("Invalid magic");
         }
         return Encoding.read(inputStream, ProfileVersion.V010_P.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void writeHeader(OutputStream outputStream, byte[] bArr) throws IOException {
+    static void writeHeader(OutputStream outputStream, byte[] bArr) throws IOException {
         outputStream.write(MAGIC_PROF);
         outputStream.write(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean transcodeAndWriteBody(OutputStream outputStream, byte[] bArr, DexProfileData[] dexProfileDataArr) throws IOException {
+    static boolean transcodeAndWriteBody(OutputStream outputStream, byte[] bArr, DexProfileData[] dexProfileDataArr) throws IOException {
         if (Arrays.equals(bArr, ProfileVersion.V015_S)) {
             writeProfileForS(outputStream, dexProfileDataArr);
             return true;
@@ -404,8 +399,7 @@ public class ProfileTranscoder {
         outputStream.write(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DexProfileData[] readProfile(InputStream inputStream, byte[] bArr, String str) throws IOException {
+    static DexProfileData[] readProfile(InputStream inputStream, byte[] bArr, String str) throws IOException {
         if (!Arrays.equals(bArr, ProfileVersion.V010_P)) {
             throw Encoding.error("Unsupported version");
         }
@@ -429,8 +423,7 @@ public class ProfileTranscoder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DexProfileData[] readMeta(InputStream inputStream, byte[] bArr, byte[] bArr2, DexProfileData[] dexProfileDataArr) throws IOException {
+    static DexProfileData[] readMeta(InputStream inputStream, byte[] bArr, byte[] bArr2, DexProfileData[] dexProfileDataArr) throws IOException {
         if (Arrays.equals(bArr, ProfileVersion.METADATA_V001_N)) {
             if (Arrays.equals(ProfileVersion.V015_S, bArr2)) {
                 throw Encoding.error("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");

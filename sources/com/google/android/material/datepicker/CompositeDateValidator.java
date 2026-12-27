@@ -6,19 +6,18 @@ import androidx.core.util.Preconditions;
 import com.google.android.material.datepicker.CalendarConstraints;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class CompositeDateValidator implements CalendarConstraints.DateValidator {
     private static final int COMPARATOR_ALL_ID = 2;
     private static final int COMPARATOR_ANY_ID = 1;
     private final Operator operator;
     private final List<CalendarConstraints.DateValidator> validators;
-    private static final Operator ANY_OPERATOR = new Operator() { // from class: com.google.android.material.datepicker.CompositeDateValidator.1
-        @Override // com.google.android.material.datepicker.CompositeDateValidator.Operator
+    private static final Operator ANY_OPERATOR = new Operator() {
+        @Override
         public int getId() {
             return 1;
         }
 
-        @Override // com.google.android.material.datepicker.CompositeDateValidator.Operator
+        @Override
         public boolean isValid(List<CalendarConstraints.DateValidator> list, long j) {
             for (CalendarConstraints.DateValidator dateValidator : list) {
                 if (dateValidator != null && dateValidator.isValid(j)) {
@@ -28,13 +27,13 @@ public final class CompositeDateValidator implements CalendarConstraints.DateVal
             return false;
         }
     };
-    private static final Operator ALL_OPERATOR = new Operator() { // from class: com.google.android.material.datepicker.CompositeDateValidator.2
-        @Override // com.google.android.material.datepicker.CompositeDateValidator.Operator
+    private static final Operator ALL_OPERATOR = new Operator() {
+        @Override
         public int getId() {
             return 2;
         }
 
-        @Override // com.google.android.material.datepicker.CompositeDateValidator.Operator
+        @Override
         public boolean isValid(List<CalendarConstraints.DateValidator> list, long j) {
             for (CalendarConstraints.DateValidator dateValidator : list) {
                 if (dateValidator != null && !dateValidator.isValid(j)) {
@@ -44,31 +43,27 @@ public final class CompositeDateValidator implements CalendarConstraints.DateVal
             return true;
         }
     };
-    public static final Parcelable.Creator<CompositeDateValidator> CREATOR = new Parcelable.Creator<CompositeDateValidator>() { // from class: com.google.android.material.datepicker.CompositeDateValidator.3
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<CompositeDateValidator> CREATOR = new Parcelable.Creator<CompositeDateValidator>() {
+        @Override
         public CompositeDateValidator createFromParcel(Parcel parcel) {
             ArrayList readArrayList = parcel.readArrayList(CalendarConstraints.DateValidator.class.getClassLoader());
             int readInt = parcel.readInt();
             return new CompositeDateValidator((List) Preconditions.checkNotNull(readArrayList), readInt == 2 ? CompositeDateValidator.ALL_OPERATOR : readInt == 1 ? CompositeDateValidator.ANY_OPERATOR : CompositeDateValidator.ALL_OPERATOR);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public CompositeDateValidator[] newArray(int i) {
             return new CompositeDateValidator[i];
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface Operator {
+    private interface Operator {
         int getId();
 
         boolean isValid(List<CalendarConstraints.DateValidator> list, long j);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -86,12 +81,12 @@ public final class CompositeDateValidator implements CalendarConstraints.DateVal
         return new CompositeDateValidator(list, ANY_OPERATOR);
     }
 
-    @Override // com.google.android.material.datepicker.CalendarConstraints.DateValidator
+    @Override
     public boolean isValid(long j) {
         return this.operator.isValid(this.validators, j);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeList(this.validators);
         parcel.writeInt(this.operator.getId());

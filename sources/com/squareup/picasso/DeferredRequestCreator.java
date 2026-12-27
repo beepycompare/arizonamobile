@@ -4,15 +4,12 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import java.lang.ref.WeakReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class DeferredRequestCreator implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+class DeferredRequestCreator implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
     Callback callback;
     private final RequestCreator creator;
     final WeakReference<ImageView> target;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DeferredRequestCreator(RequestCreator requestCreator, ImageView imageView, Callback callback) {
+    DeferredRequestCreator(RequestCreator requestCreator, ImageView imageView, Callback callback) {
         this.creator = requestCreator;
         this.target = new WeakReference<>(imageView);
         this.callback = callback;
@@ -22,17 +19,17 @@ public class DeferredRequestCreator implements ViewTreeObserver.OnPreDrawListene
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewAttachedToWindow(View view) {
         view.getViewTreeObserver().addOnPreDrawListener(this);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewDetachedFromWindow(View view) {
         view.getViewTreeObserver().removeOnPreDrawListener(this);
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    @Override
     public boolean onPreDraw() {
         ImageView imageView = this.target.get();
         if (imageView == null) {
@@ -53,8 +50,7 @@ public class DeferredRequestCreator implements ViewTreeObserver.OnPreDrawListene
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void cancel() {
+    void cancel() {
         this.creator.clearTag();
         this.callback = null;
         ImageView imageView = this.target.get();
@@ -69,8 +65,7 @@ public class DeferredRequestCreator implements ViewTreeObserver.OnPreDrawListene
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object getTag() {
+    Object getTag() {
         return this.creator.getTag();
     }
 }

@@ -11,9 +11,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import org.json.JSONObject;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class DefaultSettingsSpiCall implements SettingsSpiCall {
+class DefaultSettingsSpiCall implements SettingsSpiCall {
     static final String ACCEPT_JSON_VALUE = "application/json";
     static final String ANDROID_CLIENT_TYPE = "android";
     static final String BUILD_VERSION_PARAM = "build_version";
@@ -55,7 +53,7 @@ public class DefaultSettingsSpiCall implements SettingsSpiCall {
         return this.requestFactory.buildHttpGetRequest(this.url, map).header("User-Agent", CRASHLYTICS_USER_AGENT + CrashlyticsCore.getVersion()).header("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
     }
 
-    @Override // com.google.firebase.crashlytics.internal.settings.SettingsSpiCall
+    @Override
     public JSONObject invoke(SettingsRequest settingsRequest, boolean z) {
         CrashlyticsWorkers.checkBlockingThread();
         if (!z) {

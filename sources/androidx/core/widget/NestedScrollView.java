@@ -41,7 +41,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityRecordCompat;
 import androidx.media3.extractor.ts.TsExtractor;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 public class NestedScrollView extends FrameLayout implements NestedScrollingParent3, NestedScrollingChild3, ScrollingView {
     static final int ANIMATED_SCROLL_GAP = 250;
     private static final int DEFAULT_SMOOTH_SCROLL_DURATION = 250;
@@ -85,7 +84,6 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     private static final AccessibilityDelegate ACCESSIBILITY_DELEGATE = new AccessibilityDelegate();
     private static final int[] SCROLLVIEW_STYLEABLE = {16843130};
 
-    /* loaded from: classes2.dex */
     public interface OnScrollChangeListener {
         void onScrollChange(NestedScrollView nestedScrollView, int i, int i2, int i3, int i4);
     }
@@ -97,12 +95,12 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return i2 + i > i3 ? i3 - i2 : i;
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i, int i2) {
         return (i & 2) != 0;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return true;
     }
@@ -142,82 +140,82 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         ViewCompat.setAccessibilityDelegate(this, ACCESSIBILITY_DELEGATE);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild3
+    @Override
     public void dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
         this.mChildHelper.dispatchNestedScroll(i, i2, i3, i4, iArr, i5, iArr2);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean startNestedScroll(int i, int i2) {
         return this.mChildHelper.startNestedScroll(i, i2);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public void stopNestedScroll(int i) {
         this.mChildHelper.stopNestedScroll(i);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean hasNestedScrollingParent(int i) {
         return this.mChildHelper.hasNestedScrollingParent(i);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr, int i5) {
         return this.mChildHelper.dispatchNestedScroll(i, i2, i3, i4, iArr, i5);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean dispatchNestedPreScroll(int i, int i2, int[] iArr, int[] iArr2, int i3) {
         return this.mChildHelper.dispatchNestedPreScroll(i, i2, iArr, iArr2, i3);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public void setNestedScrollingEnabled(boolean z) {
         this.mChildHelper.setNestedScrollingEnabled(z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean isNestedScrollingEnabled() {
         return this.mChildHelper.isNestedScrollingEnabled();
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean startNestedScroll(int i) {
         return startNestedScroll(i, 0);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public void stopNestedScroll() {
         stopNestedScroll(0);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean hasNestedScrollingParent() {
         return hasNestedScrollingParent(0);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr) {
         return this.mChildHelper.dispatchNestedScroll(i, i2, i3, i4, iArr);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedPreScroll(int i, int i2, int[] iArr, int[] iArr2) {
         return dispatchNestedPreScroll(i, i2, iArr, iArr2, 0);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedFling(float f, float f2, boolean z) {
         return this.mChildHelper.dispatchNestedFling(f, f2, z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedPreFling(float f, float f2) {
         return this.mChildHelper.dispatchNestedPreFling(f, f2);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent3
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         onNestedScrollInternal(i4, i5, iArr);
     }
@@ -232,54 +230,54 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         this.mChildHelper.dispatchNestedScroll(0, scrollY2, 0, i - scrollY2, null, i2, iArr);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i, int i2) {
         this.mParentHelper.onNestedScrollAccepted(view, view2, i, i2);
         startNestedScroll(2, i2);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onStopNestedScroll(View view, int i) {
         this.mParentHelper.onStopNestedScroll(view, i);
         stopNestedScroll(i);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5) {
         onNestedScrollInternal(i4, i5, null);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr, int i3) {
         dispatchNestedPreScroll(i, i2, iArr, null, i3);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i) {
         return onStartNestedScroll(view, view2, i, 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i) {
         onNestedScrollAccepted(view, view2, i, 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onStopNestedScroll(View view) {
         onStopNestedScroll(view, 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4) {
         onNestedScrollInternal(i4, 0, null);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
         onNestedPreScroll(view, i, i2, iArr, 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedFling(View view, float f, float f2, boolean z) {
         if (z) {
             return false;
@@ -289,17 +287,17 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedPreFling(View view, float f, float f2) {
         return dispatchNestedPreFling(f, f2);
     }
 
-    @Override // android.view.ViewGroup, androidx.core.view.NestedScrollingParent
+    @Override
     public int getNestedScrollAxes() {
         return this.mParentHelper.getNestedScrollAxes();
     }
 
-    @Override // android.view.View
+    @Override
     protected float getTopFadingEdgeStrength() {
         if (getChildCount() == 0) {
             return 0.0f;
@@ -312,7 +310,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return 1.0f;
     }
 
-    @Override // android.view.View
+    @Override
     protected float getBottomFadingEdgeStrength() {
         if (getChildCount() == 0) {
             return 0.0f;
@@ -341,7 +339,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         this.mMaximumVelocity = viewConfiguration.getScaledMaximumFlingVelocity();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view) {
         if (getChildCount() > 0) {
             throw new IllegalStateException("ScrollView can host only one direct child");
@@ -349,7 +347,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         super.addView(view);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i) {
         if (getChildCount() > 0) {
             throw new IllegalStateException("ScrollView can host only one direct child");
@@ -357,7 +355,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         super.addView(view, i);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
+    @Override
     public void addView(View view, ViewGroup.LayoutParams layoutParams) {
         if (getChildCount() > 0) {
             throw new IllegalStateException("ScrollView can host only one direct child");
@@ -365,7 +363,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         super.addView(view, layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (getChildCount() > 0) {
             throw new IllegalStateException("ScrollView can host only one direct child");
@@ -407,7 +405,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         this.mSmoothScrollingEnabled = z;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
         OnScrollChangeListener onScrollChangeListener = this.mOnScrollChangeListener;
@@ -416,7 +414,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (this.mFillViewport && View.MeasureSpec.getMode(i2) != 0 && getChildCount() > 0) {
@@ -430,7 +428,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return super.dispatchKeyEvent(keyEvent) || executeKeyEvent(keyEvent);
     }
@@ -522,7 +520,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestDisallowInterceptTouchEvent(boolean z) {
         if (z) {
             recycleVelocityTracker();
@@ -530,7 +528,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         boolean z = true;
@@ -598,7 +596,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return this.mIsBeingDragged;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         NestedScrollView nestedScrollView;
         ViewParent parent;
@@ -854,7 +852,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onGenericMotionEvent(MotionEvent motionEvent) {
         int i;
         int i2;
@@ -903,7 +901,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return this.mVerticalScrollFactor;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onOverScrolled(int i, int i2, boolean z, boolean z2) {
         super.scrollTo(i, i2);
     }
@@ -1160,7 +1158,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         smoothScrollBy(i - getScrollX(), i2 - getScrollY(), i3, z);
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeVerticalScrollRange() {
         int childCount = getChildCount();
         int height = (getHeight() - getPaddingBottom()) - getPaddingTop();
@@ -1174,43 +1172,43 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return scrollY < 0 ? bottom - scrollY : scrollY > max ? bottom + (scrollY - max) : bottom;
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeVerticalScrollOffset() {
         return Math.max(0, super.computeVerticalScrollOffset());
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeVerticalScrollExtent() {
         return super.computeVerticalScrollExtent();
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeHorizontalScrollRange() {
         return super.computeHorizontalScrollRange();
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeHorizontalScrollOffset() {
         return super.computeHorizontalScrollOffset();
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeHorizontalScrollExtent() {
         return super.computeHorizontalScrollExtent();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected void measureChild(View view, int i, int i2) {
         view.measure(getChildMeasureSpec(i, getPaddingLeft() + getPaddingRight(), view.getLayoutParams().width), View.MeasureSpec.makeMeasureSpec(0, 0));
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
         view.measure(getChildMeasureSpec(i, getPaddingLeft() + getPaddingRight() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), View.MeasureSpec.makeMeasureSpec(marginLayoutParams.topMargin + marginLayoutParams.bottomMargin, 0));
     }
 
-    @Override // android.view.View
+    @Override
     public void computeScroll() {
         int i;
         if (this.mScroller.isFinished()) {
@@ -1261,39 +1259,65 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0060  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int releaseVerticalGlow(int i, float f) {
-        float onPullDistance;
-        int round;
-        float width = f / getWidth();
-        float height = i / getHeight();
-        float f2 = 0.0f;
-        if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != 0.0f) {
-            onPullDistance = -EdgeEffectCompat.onPullDistance(this.mEdgeGlowTop, -height, width);
-            if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) == 0.0f) {
-                this.mEdgeGlowTop.onRelease();
-            }
-        } else {
-            if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) != 0.0f) {
-                onPullDistance = EdgeEffectCompat.onPullDistance(this.mEdgeGlowBottom, height, 1.0f - width);
-                if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == 0.0f) {
-                    this.mEdgeGlowBottom.onRelease();
-                }
-            }
-            round = Math.round(f2 * getHeight());
-            if (round != 0) {
-                invalidate();
-            }
-            return round;
-        }
-        f2 = onPullDistance;
-        round = Math.round(f2 * getHeight());
-        if (round != 0) {
-        }
-        return round;
+    private int releaseVerticalGlow(int r4, float r5) {
+        /*
+            r3 = this;
+            int r0 = r3.getWidth()
+            float r0 = (float) r0
+            float r5 = r5 / r0
+            float r4 = (float) r4
+            int r0 = r3.getHeight()
+            float r0 = (float) r0
+            float r4 = r4 / r0
+            android.widget.EdgeEffect r0 = r3.mEdgeGlowTop
+            float r0 = androidx.core.widget.EdgeEffectCompat.getDistance(r0)
+            r1 = 0
+            int r0 = (r0 > r1 ? 1 : (r0 == r1 ? 0 : -1))
+            if (r0 == 0) goto L31
+            android.widget.EdgeEffect r0 = r3.mEdgeGlowTop
+            float r4 = -r4
+            float r4 = androidx.core.widget.EdgeEffectCompat.onPullDistance(r0, r4, r5)
+            float r4 = -r4
+            android.widget.EdgeEffect r5 = r3.mEdgeGlowTop
+            float r5 = androidx.core.widget.EdgeEffectCompat.getDistance(r5)
+            int r5 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
+            if (r5 != 0) goto L2f
+            android.widget.EdgeEffect r5 = r3.mEdgeGlowTop
+            r5.onRelease()
+        L2f:
+            r1 = r4
+            goto L54
+        L31:
+            android.widget.EdgeEffect r0 = r3.mEdgeGlowBottom
+            float r0 = androidx.core.widget.EdgeEffectCompat.getDistance(r0)
+            int r0 = (r0 > r1 ? 1 : (r0 == r1 ? 0 : -1))
+            if (r0 == 0) goto L54
+            android.widget.EdgeEffect r0 = r3.mEdgeGlowBottom
+            r2 = 1065353216(0x3f800000, float:1.0)
+            float r2 = r2 - r5
+            float r4 = androidx.core.widget.EdgeEffectCompat.onPullDistance(r0, r4, r2)
+            android.widget.EdgeEffect r5 = r3.mEdgeGlowBottom
+            float r5 = androidx.core.widget.EdgeEffectCompat.getDistance(r5)
+            int r5 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
+            if (r5 != 0) goto L2f
+            android.widget.EdgeEffect r5 = r3.mEdgeGlowBottom
+            r5.onRelease()
+            goto L2f
+        L54:
+            int r4 = r3.getHeight()
+            float r4 = (float) r4
+            float r1 = r1 * r4
+            int r4 = java.lang.Math.round(r1)
+            if (r4 == 0) goto L63
+            r3.invalidate()
+        L63:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.widget.NestedScrollView.releaseVerticalGlow(int, float):int");
     }
 
     private void runAnimatedScroll(boolean z) {
@@ -1368,7 +1392,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestChildFocus(View view, View view2) {
         if (!this.mIsLayoutDirty) {
             scrollToChild(view2);
@@ -1378,7 +1402,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         super.requestChildFocus(view, view2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean onRequestFocusInDescendants(int i, Rect rect) {
         View findNextFocusFromRect;
         if (i == 2) {
@@ -1397,19 +1421,19 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return findNextFocusFromRect.requestFocus(i, rect);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
         return scrollToChildRect(rect, z);
     }
 
-    @Override // android.view.View, android.view.ViewParent
+    @Override
     public void requestLayout() {
         this.mIsLayoutDirty = true;
         super.requestLayout();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         int i5 = 0;
@@ -1440,13 +1464,13 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         this.mIsLaidOut = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.mIsLaidOut = false;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         View findFocus = findFocus();
@@ -1476,7 +1500,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void scrollTo(int i, int i2) {
         if (getChildCount() > 0) {
             View childAt = getChildAt(0);
@@ -1490,7 +1514,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         int i;
         super.draw(canvas);
@@ -1540,7 +1564,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         canvas.restoreToCount(save2);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -1552,25 +1576,21 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.scrollPosition = getScrollY();
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class SavedState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.core.widget.NestedScrollView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1586,7 +1606,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             this.scrollPosition = parcel.readInt();
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.scrollPosition);
@@ -1597,12 +1617,11 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         }
     }
 
-    /* loaded from: classes2.dex */
     static class AccessibilityDelegate extends AccessibilityDelegateCompat {
         AccessibilityDelegate() {
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
             if (super.performAccessibilityAction(view, i, bundle)) {
                 return true;
@@ -1636,7 +1655,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             return false;
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             int scrollRange;
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -1656,7 +1675,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             super.onInitializeAccessibilityEvent(view, accessibilityEvent);
             NestedScrollView nestedScrollView = (NestedScrollView) view;
@@ -1676,12 +1695,11 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         return this.mScrollFeedbackProvider;
     }
 
-    /* loaded from: classes2.dex */
     class DifferentialMotionFlingTargetImpl implements DifferentialMotionFlingTarget {
         DifferentialMotionFlingTargetImpl() {
         }
 
-        @Override // androidx.core.view.DifferentialMotionFlingTarget
+        @Override
         public boolean startDifferentialMotionFling(float f) {
             if (f == 0.0f) {
                 return false;
@@ -1691,20 +1709,18 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             return true;
         }
 
-        @Override // androidx.core.view.DifferentialMotionFlingTarget
+        @Override
         public void stopDifferentialMotionFling() {
             NestedScrollView.this.mScroller.abortAnimation();
         }
 
-        @Override // androidx.core.view.DifferentialMotionFlingTarget
+        @Override
         public float getScaledScrollFactor() {
             return -NestedScrollView.this.getVerticalScrollFactorCompat();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Api35Impl {
+    private static final class Api35Impl {
         private Api35Impl() {
         }
 

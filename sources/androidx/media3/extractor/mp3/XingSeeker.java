@@ -7,7 +7,6 @@ import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
 import com.google.common.base.Preconditions;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes3.dex */
 final class XingSeeker implements Seeker {
     private static final String TAG = "XingSeeker";
     private final int bitrate;
@@ -44,12 +43,12 @@ final class XingSeeker implements Seeker {
         this.dataEndPosition = j3 != -1 ? j + j3 : -1L;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return this.tableOfContents != null;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         long[] jArr;
         if (!isSeekable()) {
@@ -70,7 +69,7 @@ final class XingSeeker implements Seeker {
         return new SeekMap.SeekPoints(new SeekPoint(constrainValue, this.dataStartPosition + Util.constrainValue(Math.round((d2 / 256.0d) * this.dataSize), this.xingFrameSize, this.dataSize - 1)));
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getTimeUs(long j) {
         long j2 = j - this.dataStartPosition;
         if (!isSeekable() || j2 <= this.xingFrameSize) {
@@ -87,22 +86,22 @@ final class XingSeeker implements Seeker {
         return timeUsForTableIndex + Math.round((j3 == j4 ? FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE : (d - j3) / (j4 - j3)) * (timeUsForTableIndex2 - timeUsForTableIndex));
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataStartPosition() {
         return this.dataStartPosition + this.xingFrameSize;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataEndPosition() {
         return this.dataEndPosition;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public int getAverageBitrate() {
         return this.bitrate;
     }

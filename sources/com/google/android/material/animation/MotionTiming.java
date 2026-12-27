@@ -4,7 +4,6 @@ import android.animation.Animator;
 import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public class MotionTiming {
     private long delay;
     private long duration;
@@ -60,8 +59,7 @@ public class MotionTiming {
         return this.repeatMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static MotionTiming createFromAnimator(ValueAnimator valueAnimator) {
+    static MotionTiming createFromAnimator(ValueAnimator valueAnimator) {
         MotionTiming motionTiming = new MotionTiming(valueAnimator.getStartDelay(), valueAnimator.getDuration(), valueAnimator.getInterpolator());
         motionTiming.repeatCount = valueAnimator.getRepeatCount();
         motionTiming.repeatMode = valueAnimator.getRepeatMode();

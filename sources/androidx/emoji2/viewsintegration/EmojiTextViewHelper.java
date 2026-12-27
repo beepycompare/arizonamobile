@@ -7,7 +7,6 @@ import android.util.SparseArray;
 import android.widget.TextView;
 import androidx.core.util.Preconditions;
 import androidx.emoji2.text.EmojiCompat;
-/* loaded from: classes2.dex */
 public final class EmojiTextViewHelper {
     private final HelperInternal mHelper;
 
@@ -48,7 +47,6 @@ public final class EmojiTextViewHelper {
         return this.mHelper.isEnabled();
     }
 
-    /* loaded from: classes2.dex */
     static class HelperInternal {
         InputFilter[] getFilters(InputFilter[] inputFilterArr) {
             return inputFilterArr;
@@ -75,7 +73,6 @@ public final class EmojiTextViewHelper {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class SkippingHelper19 extends HelperInternal {
         private final HelperInternal19 mHelperDelegate;
 
@@ -87,7 +84,7 @@ public final class EmojiTextViewHelper {
             return !EmojiCompat.isConfigured();
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         void updateTransformationMethod() {
             if (skipBecauseEmojiCompatNotInitialized()) {
                 return;
@@ -95,17 +92,17 @@ public final class EmojiTextViewHelper {
             this.mHelperDelegate.updateTransformationMethod();
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         InputFilter[] getFilters(InputFilter[] inputFilterArr) {
             return skipBecauseEmojiCompatNotInitialized() ? inputFilterArr : this.mHelperDelegate.getFilters(inputFilterArr);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         TransformationMethod wrapTransformationMethod(TransformationMethod transformationMethod) {
             return skipBecauseEmojiCompatNotInitialized() ? transformationMethod : this.mHelperDelegate.wrapTransformationMethod(transformationMethod);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         void setAllCaps(boolean z) {
             if (skipBecauseEmojiCompatNotInitialized()) {
                 return;
@@ -113,7 +110,7 @@ public final class EmojiTextViewHelper {
             this.mHelperDelegate.setAllCaps(z);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         void setEnabled(boolean z) {
             boolean skipBecauseEmojiCompatNotInitialized = skipBecauseEmojiCompatNotInitialized();
             HelperInternal19 helperInternal19 = this.mHelperDelegate;
@@ -124,13 +121,12 @@ public final class EmojiTextViewHelper {
             }
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         public boolean isEnabled() {
             return this.mHelperDelegate.isEnabled();
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class HelperInternal19 extends HelperInternal {
         private final EmojiInputFilter mEmojiInputFilter;
         private boolean mEnabled = true;
@@ -141,7 +137,7 @@ public final class EmojiTextViewHelper {
             this.mEmojiInputFilter = new EmojiInputFilter(textView);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         void updateTransformationMethod() {
             this.mTextView.setTransformationMethod(wrapTransformationMethod(this.mTextView.getTransformationMethod()));
         }
@@ -150,7 +146,7 @@ public final class EmojiTextViewHelper {
             this.mTextView.setFilters(getFilters(this.mTextView.getFilters()));
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         InputFilter[] getFilters(InputFilter[] inputFilterArr) {
             if (!this.mEnabled) {
                 return removeEmojiInputFilterIfPresent(inputFilterArr);
@@ -199,7 +195,7 @@ public final class EmojiTextViewHelper {
             return sparseArray;
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         TransformationMethod wrapTransformationMethod(TransformationMethod transformationMethod) {
             if (this.mEnabled) {
                 return wrapForEnabled(transformationMethod);
@@ -215,21 +211,21 @@ public final class EmojiTextViewHelper {
             return ((transformationMethod instanceof EmojiTransformationMethod) || (transformationMethod instanceof PasswordTransformationMethod)) ? transformationMethod : new EmojiTransformationMethod(transformationMethod);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         void setAllCaps(boolean z) {
             if (z) {
                 updateTransformationMethod();
             }
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         void setEnabled(boolean z) {
             this.mEnabled = z;
             updateTransformationMethod();
             updateFilters();
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiTextViewHelper.HelperInternal
+        @Override
         public boolean isEnabled() {
             return this.mEnabled;
         }

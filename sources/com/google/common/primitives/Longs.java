@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.base.Converter;
 import com.google.common.base.Preconditions;
 import java.io.Serializable;
@@ -14,7 +13,6 @@ import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Longs {
     public static final int BYTES = 8;
     public static final long MAX_POWER_OF_TWO = 4611686018427387904L;
@@ -47,7 +45,6 @@ public final class Longs {
         return indexOf(array, target, 0, array.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int indexOf(long[] array, long target, int start, int end) {
         while (start < end) {
             if (array[start] == target) {
@@ -58,35 +55,55 @@ public final class Longs {
         return -1;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0025, code lost:
-        r0 = r0 + 1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int indexOf(long[] array, long[] target) {
-        Preconditions.checkNotNull(array, "array");
-        Preconditions.checkNotNull(target, TypedValues.AttributesType.S_TARGET);
-        if (target.length == 0) {
-            return 0;
-        }
-        int i = 0;
-        while (i < (array.length - target.length) + 1) {
-            for (int i2 = 0; i2 < target.length; i2++) {
-                if (array[i + i2] != target[i2]) {
-                    break;
-                }
-            }
-            return i;
-        }
-        return -1;
+    public static int indexOf(long[] r7, long[] r8) {
+        /*
+            java.lang.String r0 = "array"
+            com.google.common.base.Preconditions.checkNotNull(r7, r0)
+            java.lang.String r0 = "target"
+            com.google.common.base.Preconditions.checkNotNull(r8, r0)
+            int r0 = r8.length
+            r1 = 0
+            if (r0 != 0) goto Lf
+            return r1
+        Lf:
+            r0 = r1
+        L10:
+            int r2 = r7.length
+            int r3 = r8.length
+            int r2 = r2 - r3
+            int r2 = r2 + 1
+            if (r0 >= r2) goto L2c
+            r2 = r1
+        L18:
+            int r3 = r8.length
+            if (r2 >= r3) goto L2b
+            int r3 = r0 + r2
+            r3 = r7[r3]
+            r5 = r8[r2]
+            int r3 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r3 == 0) goto L28
+            int r0 = r0 + 1
+            goto L10
+        L28:
+            int r2 = r2 + 1
+            goto L18
+        L2b:
+            return r0
+        L2c:
+            r7 = -1
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.primitives.Longs.indexOf(long[], long[]):int");
     }
 
     public static int lastIndexOf(long[] array, long target) {
         return lastIndexOf(array, target, 0, array.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int lastIndexOf(long[] array, long target, int start, int end) {
         for (int i = end - 1; i >= start; i--) {
             if (array[i] == target) {
@@ -159,9 +176,7 @@ public final class Longs {
         return fromBytes(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class AsciiDigits {
+    static final class AsciiDigits {
         private static final byte[] asciiDigits;
 
         private AsciiDigits() {
@@ -237,7 +252,6 @@ public final class Longs {
         return Long.valueOf(-j);
     }
 
-    /* loaded from: classes4.dex */
     private static final class LongConverter extends Converter<String, Long> implements Serializable {
         static final Converter<String, Long> INSTANCE = new LongConverter();
         private static final long serialVersionUID = 1;
@@ -245,14 +259,12 @@ public final class Longs {
         private LongConverter() {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public Long doForward(String value) {
             return Long.decode(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public String doBackward(Long value) {
             return value.toString();
         }
@@ -293,11 +305,10 @@ public final class Longs {
         return LexicographicalComparator.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum LexicographicalComparator implements Comparator<long[]> {
         INSTANCE;
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(long[] left, long[] right) {
             int min = Math.min(left.length, right.length);
             for (int i = 0; i < min; i++) {
@@ -309,7 +320,7 @@ public final class Longs {
             return left.length - right.length;
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Longs.lexicographicalComparator()";
         }
@@ -387,14 +398,13 @@ public final class Longs {
         return new LongArrayAsList(backingArray);
     }
 
-    /* loaded from: classes4.dex */
     private static class LongArrayAsList extends AbstractList<Long> implements RandomAccess, Serializable {
         private static final long serialVersionUID = 0;
         final long[] array;
         final int end;
         final int start;
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -409,23 +419,23 @@ public final class Longs {
             this.end = end;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.end - this.start;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Long get(int index) {
             Preconditions.checkElementIndex(index, size());
             return Long.valueOf(this.array[this.start + index]);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean contains(@CheckForNull Object target) {
             return (target instanceof Long) && Longs.indexOf(this.array, ((Long) target).longValue(), this.start, this.end) != -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int indexOf(@CheckForNull Object target) {
             int indexOf;
             if (!(target instanceof Long) || (indexOf = Longs.indexOf(this.array, ((Long) target).longValue(), this.start, this.end)) < 0) {
@@ -434,7 +444,7 @@ public final class Longs {
             return indexOf - this.start;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object target) {
             int lastIndexOf;
             if (!(target instanceof Long) || (lastIndexOf = Longs.lastIndexOf(this.array, ((Long) target).longValue(), this.start, this.end)) < 0) {
@@ -443,7 +453,7 @@ public final class Longs {
             return lastIndexOf - this.start;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Long set(int index, Long element) {
             Preconditions.checkElementIndex(index, size());
             long[] jArr = this.array;
@@ -453,7 +463,7 @@ public final class Longs {
             return Long.valueOf(j);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<Long> subList(int fromIndex, int toIndex) {
             Preconditions.checkPositionIndexes(fromIndex, toIndex, size());
             if (fromIndex == toIndex) {
@@ -464,7 +474,7 @@ public final class Longs {
             return new LongArrayAsList(jArr, fromIndex + i, i + toIndex);
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object == this) {
                 return true;
@@ -485,7 +495,7 @@ public final class Longs {
             return super.equals(object);
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public int hashCode() {
             int i = 1;
             for (int i2 = this.start; i2 < this.end; i2++) {
@@ -494,7 +504,7 @@ public final class Longs {
             return i;
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 10);
             sb.append(AbstractJsonLexerKt.BEGIN_LIST).append(this.array[this.start]);

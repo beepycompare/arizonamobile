@@ -6,17 +6,14 @@ import android.os.Parcelable;
 import android.util.Log;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes.dex */
 public final class RatingCompat implements Parcelable {
-    public static final Parcelable.Creator<RatingCompat> CREATOR = new Parcelable.Creator<RatingCompat>() { // from class: android.support.v4.media.RatingCompat.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<RatingCompat> CREATOR = new Parcelable.Creator<RatingCompat>() {
+        @Override
         public RatingCompat createFromParcel(Parcel parcel) {
             return new RatingCompat(parcel.readInt(), parcel.readFloat());
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public RatingCompat[] newArray(int i) {
             return new RatingCompat[i];
         }
@@ -35,12 +32,10 @@ public final class RatingCompat implements Parcelable {
     private final float mRatingValue;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface StarStyle {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface Style {
     }
 
@@ -55,12 +50,12 @@ public final class RatingCompat implements Parcelable {
         return append.append(f < 0.0f ? "unrated" : String.valueOf(f)).toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return this.mRatingStyle;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(this.mRatingStyle);
         parcel.writeFloat(this.mRatingValue);

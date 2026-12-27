@@ -22,8 +22,6 @@ import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.ConditionVariable;
 import androidx.media3.common.util.HandlerWrapper;
 import androidx.media3.common.util.Log;
-import androidx.media3.common.util.StuckPlayerException;
-import androidx.media3.common.util.TraceUtil;
 import androidx.media3.common.util.Util;
 import androidx.media3.datasource.DataSourceException;
 import androidx.media3.exoplayer.DefaultMediaClock;
@@ -58,9 +56,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callback, TrackSelector.InvalidationListener, MediaSourceList.MediaSourceListInfoRefreshListener, DefaultMediaClock.PlaybackParametersListener, PlayerMessage.Sender, AudioFocusManager.PlayerControl, VideoFrameMetadataListener {
+final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callback, TrackSelector.InvalidationListener, MediaSourceList.MediaSourceListInfoRefreshListener, DefaultMediaClock.PlaybackParametersListener, PlayerMessage.Sender, AudioFocusManager.PlayerControl, VideoFrameMetadataListener {
     private static final long BUFFERING_MAXIMUM_INTERVAL_MS = Util.usToMs(10000);
     private static final long DURATION_TO_ADVANCE_READING_THRESHOLD_US = 10000000;
     private static final int MSG_ADD_MEDIA_SOURCES = 18;
@@ -169,7 +165,6 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
     private long lastRebufferRealtimeMs = C.TIME_UNSET;
     private Timeline lastPreloadPoolInvalidationTimeline = Timeline.EMPTY;
 
-    /* loaded from: classes3.dex */
     public interface PlaybackInfoUpdateListener {
         void onPlaybackInfoUpdate(PlaybackInfoUpdate playbackInfoUpdate);
     }
@@ -191,7 +186,6 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return i2 == 1 ? z ? 4 : 0 : i2;
     }
 
-    /* loaded from: classes3.dex */
     public static final class PlaybackInfoUpdate {
         public int discontinuityReason;
         private boolean hasPendingChange;
@@ -274,8 +268,8 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         this.deliverPendingMessageAtStartPositionRequired = true;
         HandlerWrapper createHandler = clock.createHandler(looper, null);
         this.applicationLooperHandler = createHandler;
-        this.queue = new MediaPeriodQueue(analyticsCollector, createHandler, new MediaPeriodHolder.Factory() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal$$ExternalSyntheticLambda2
-            @Override // androidx.media3.exoplayer.MediaPeriodHolder.Factory
+        this.queue = new MediaPeriodQueue(analyticsCollector, createHandler, new MediaPeriodHolder.Factory() {
+            @Override
             public final MediaPeriodHolder create(MediaPeriodInfo mediaPeriodInfo, long j2) {
                 MediaPeriodHolder createMediaPeriodHolder;
                 createMediaPeriodHolder = ExoPlayerImplInternal.this.createMediaPeriodHolder(mediaPeriodInfo, j2);
@@ -290,36 +284,31 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         HandlerWrapper createHandler2 = clock.createHandler(obtainLooper, this);
         this.handler = createHandler2;
         this.audioFocusManager = new AudioFocusManager(context, obtainLooper, this);
-        createHandler2.obtainMessage(35, new VideoFrameMetadataListener() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal$$ExternalSyntheticLambda3
-            @Override // androidx.media3.exoplayer.video.VideoFrameMetadataListener
+        createHandler2.obtainMessage(35, new VideoFrameMetadataListener() {
+            @Override
             public final void onVideoFrameAboutToBeRendered(long j2, long j3, Format format, MediaFormat mediaFormat) {
                 ExoPlayerImplInternal.this.m8853lambda$new$0$androidxmedia3exoplayerExoPlayerImplInternal(videoFrameMetadataListener, j2, j3, format, mediaFormat);
             }
         }).sendToTarget();
-        createHandler2.obtainMessage(39, new ImageMetadataListener() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal$$ExternalSyntheticLambda4
-            @Override // androidx.media3.exoplayer.image.ImageMetadataListener
+        createHandler2.obtainMessage(39, new ImageMetadataListener() {
+            @Override
             public final void onImageAboutToBeAvailable(long j2, Format format) {
                 ExoPlayerImplInternal.this.m8854lambda$new$1$androidxmedia3exoplayerExoPlayerImplInternal(j2, format);
             }
         }).sendToTarget();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-exoplayer-ExoPlayerImplInternal  reason: not valid java name */
-    public /* synthetic */ void m8853lambda$new$0$androidxmedia3exoplayerExoPlayerImplInternal(VideoFrameMetadataListener videoFrameMetadataListener, long j, long j2, Format format, MediaFormat mediaFormat) {
+    void m8853lambda$new$0$androidxmedia3exoplayerExoPlayerImplInternal(VideoFrameMetadataListener videoFrameMetadataListener, long j, long j2, Format format, MediaFormat mediaFormat) {
         videoFrameMetadataListener.onVideoFrameAboutToBeRendered(j, j2, format, mediaFormat);
         onVideoFrameAboutToBeRendered(j, j2, format, mediaFormat);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$androidx-media3-exoplayer-ExoPlayerImplInternal  reason: not valid java name */
-    public /* synthetic */ void m8854lambda$new$1$androidxmedia3exoplayerExoPlayerImplInternal(long j, Format format) {
+    void m8854lambda$new$1$androidxmedia3exoplayerExoPlayerImplInternal(long j, Format format) {
         if (this.seekIsPendingWhileScrubbing) {
             this.handler.obtainMessage(37).sendToTarget();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public MediaPeriodHolder createMediaPeriodHolder(MediaPeriodInfo mediaPeriodInfo, long j) {
         return new MediaPeriodHolder(this.rendererCapabilities, j, this.trackSelector, this.loadControl.getAllocator(this.playerId), this.mediaSourceList, mediaPeriodInfo, this.emptyTrackSelectorResult, this.preloadConfiguration.targetPreloadDurationUs);
     }
@@ -428,7 +417,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    @Override // androidx.media3.exoplayer.PlayerMessage.Sender
+    @Override
     public void sendMessage(PlayerMessage playerMessage) {
         if (this.releasedOnApplicationThread || !this.playbackLooper.getThread().isAlive()) {
             Log.w(TAG, "Ignoring messages sent after release.");
@@ -476,55 +465,55 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return this.playbackLooper;
     }
 
-    @Override // androidx.media3.exoplayer.MediaSourceList.MediaSourceListInfoRefreshListener
+    @Override
     public void onPlaylistUpdateRequested() {
         this.handler.removeMessages(2);
         this.handler.sendEmptyMessage(22);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+    @Override
     public void onPrepared(MediaPeriod mediaPeriod) {
         this.handler.obtainMessage(8, mediaPeriod).sendToTarget();
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+    @Override
     public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
         this.handler.obtainMessage(9, mediaPeriod).sendToTarget();
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector.InvalidationListener
+    @Override
     public void onTrackSelectionsInvalidated() {
         this.handler.sendEmptyMessage(10);
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector.InvalidationListener
+    @Override
     public void onRendererCapabilitiesChanged(Renderer renderer) {
         this.handler.sendEmptyMessage(26);
     }
 
-    @Override // androidx.media3.exoplayer.DefaultMediaClock.PlaybackParametersListener
+    @Override
     public void onPlaybackParametersChanged(PlaybackParameters playbackParameters) {
         this.handler.obtainMessage(16, playbackParameters).sendToTarget();
     }
 
-    @Override // androidx.media3.common.audio.AudioFocusManager.PlayerControl
+    @Override
     public void setVolumeMultiplier(float f) {
         this.handler.sendEmptyMessage(34);
     }
 
-    @Override // androidx.media3.common.audio.AudioFocusManager.PlayerControl
+    @Override
     public void executePlayerCommand(int i) {
         this.handler.obtainMessage(33, i, 0).sendToTarget();
     }
 
-    @Override // androidx.media3.exoplayer.video.VideoFrameMetadataListener
+    @Override
     public void onVideoFrameAboutToBeRendered(long j, long j2, Format format, MediaFormat mediaFormat) {
         if (this.seekIsPendingWhileScrubbing) {
             this.handler.obtainMessage(37).sendToTarget();
         }
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     public boolean handleMessage(Message message) {
         MediaPeriodQueue mediaPeriodQueue;
         MediaPeriodHolder readingPeriod;
@@ -1019,192 +1008,24 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00bc, code lost:
-        if (r11 <= r17.playbackInfo.positionUs) goto L135;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x019f  */
-    /* JADX WARN: Removed duplicated region for block: B:115:0x01ac  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x01ba  */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x01c6  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0129  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x013a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void doSomeWork() throws ExoPlaybackException, IOException {
-        boolean z;
-        boolean z2;
-        long j;
-        boolean z3;
-        long uptimeMillis = this.clock.uptimeMillis();
-        this.handler.removeMessages(2);
-        if (!this.avoidLoadingWhileEnded) {
-            updatePeriods();
-        }
-        boolean z4 = true;
-        if (this.playbackInfo.playbackState == 1 || this.playbackInfo.playbackState == 4) {
-            return;
-        }
-        if (this.avoidLoadingWhileEnded) {
-            updatePeriods();
-        }
-        MediaPeriodHolder playingPeriod = this.queue.getPlayingPeriod();
-        if (playingPeriod == null) {
-            scheduleNextWork(uptimeMillis);
-            return;
-        }
-        TraceUtil.beginSection("doSomeWork");
-        updatePlaybackPositions();
-        if (playingPeriod.prepared) {
-            this.rendererPositionElapsedRealtimeUs = Util.msToUs(this.clock.elapsedRealtime());
-            playingPeriod.mediaPeriod.discardBuffer(this.playbackInfo.positionUs - this.backBufferDurationUs, this.retainBackBufferFromKeyframe);
-            z = true;
-            z2 = true;
-            int i = 0;
-            while (true) {
-                RendererHolder[] rendererHolderArr = this.renderers;
-                if (i >= rendererHolderArr.length) {
-                    break;
-                }
-                RendererHolder rendererHolder = rendererHolderArr[i];
-                if (rendererHolder.getEnabledRendererCount() == 0) {
-                    maybeTriggerOnRendererReadyChanged(i, false);
-                } else {
-                    rendererHolder.render(this.rendererPositionUs, this.rendererPositionElapsedRealtimeUs);
-                    z = z && rendererHolder.isEnded();
-                    boolean allowsPlayback = rendererHolder.allowsPlayback(playingPeriod);
-                    maybeTriggerOnRendererReadyChanged(i, allowsPlayback);
-                    z2 = z2 && allowsPlayback;
-                    if (!allowsPlayback) {
-                        maybeThrowRendererStreamError(i);
-                    }
-                }
-                i++;
-            }
-        } else {
-            playingPeriod.mediaPeriod.maybeThrowPrepareError();
-            z = true;
-            z2 = true;
-        }
-        long j2 = playingPeriod.info.durationUs;
-        if (z && playingPeriod.prepared) {
-            if (j2 != C.TIME_UNSET) {
-                j = -9223372036854775807L;
-            } else {
-                j = -9223372036854775807L;
-            }
-            z3 = true;
-            if (z3 && this.pendingPauseAtEndOfPeriod) {
-                this.pendingPauseAtEndOfPeriod = false;
-                setPlayWhenReadyInternal(false, this.playbackInfo.playbackSuppressionReason, false, 5);
-            }
-            if (!z3 && playingPeriod.info.isFinal) {
-                setState(4);
-                stopRenderers();
-            } else if (this.playbackInfo.playbackState != 2 && shouldTransitionToReadyState(z2)) {
-                setState(3);
-                this.pendingRecoverableRendererError = null;
-                if (shouldPlayWhenReady()) {
-                    updateRebufferingState(false, false);
-                    this.mediaClock.start();
-                    startRenderers();
-                }
-            } else if (this.playbackInfo.playbackState == 3 && (this.enabledRendererCount != 0 ? !z2 : !isTimelineReady())) {
-                updateRebufferingState(shouldPlayWhenReady(), false);
-                setState(2);
-                if (this.isRebuffering) {
-                    notifyTrackSelectionRebuffer();
-                    this.livePlaybackSpeedControl.notifyRebuffer();
-                }
-                stopRenderers();
-            }
-            if (this.playbackInfo.playbackState == 2) {
-                int i2 = 0;
-                while (true) {
-                    RendererHolder[] rendererHolderArr2 = this.renderers;
-                    if (i2 >= rendererHolderArr2.length) {
-                        break;
-                    }
-                    if (rendererHolderArr2[i2].isReadingFromPeriod(playingPeriod)) {
-                        maybeThrowRendererStreamError(i2);
-                    }
-                    i2++;
-                }
-                if (!this.playbackInfo.isLoading && this.playbackInfo.totalBufferedDurationUs < PLAYBACK_BUFFER_EMPTY_THRESHOLD_US && isLoadingPossible(this.queue.getLoadingPeriod()) && shouldPlayWhenReady()) {
-                    int i3 = (this.playbackMaybeBecameStuckAtMs > j ? 1 : (this.playbackMaybeBecameStuckAtMs == j ? 0 : -1));
-                    Clock clock = this.clock;
-                    if (i3 == 0) {
-                        this.playbackMaybeBecameStuckAtMs = clock.elapsedRealtime();
-                    } else if (clock.elapsedRealtime() - this.playbackMaybeBecameStuckAtMs >= 4000) {
-                        throw new StuckPlayerException(0, PLAYBACK_STUCK_AFTER_MS);
-                    }
-                    boolean z5 = !shouldPlayWhenReady() && this.playbackInfo.playbackState == 3;
-                    if (this.offloadSchedulingEnabled || !this.requestForRendererSleep || !z5) {
-                        z4 = false;
-                    }
-                    if (this.playbackInfo.sleepingForOffload != z4) {
-                        this.playbackInfo = this.playbackInfo.copyWithSleepingForOffload(z4);
-                    }
-                    this.requestForRendererSleep = false;
-                    if (!z4 && this.playbackInfo.playbackState != 4 && (z5 || this.playbackInfo.playbackState == 2 || (this.playbackInfo.playbackState == 3 && this.enabledRendererCount != 0))) {
-                        scheduleNextWork(uptimeMillis);
-                    }
-                    TraceUtil.endSection();
-                }
-            }
-            this.playbackMaybeBecameStuckAtMs = j;
-            if (shouldPlayWhenReady()) {
-            }
-            if (this.offloadSchedulingEnabled) {
-            }
-            z4 = false;
-            if (this.playbackInfo.sleepingForOffload != z4) {
-            }
-            this.requestForRendererSleep = false;
-            if (!z4) {
-                scheduleNextWork(uptimeMillis);
-            }
-            TraceUtil.endSection();
-        }
-        j = -9223372036854775807L;
-        z3 = false;
-        if (z3) {
-            this.pendingPauseAtEndOfPeriod = false;
-            setPlayWhenReadyInternal(false, this.playbackInfo.playbackSuppressionReason, false, 5);
-        }
-        if (!z3) {
-        }
-        if (this.playbackInfo.playbackState != 2) {
-        }
-        if (this.playbackInfo.playbackState == 3) {
-            updateRebufferingState(shouldPlayWhenReady(), false);
-            setState(2);
-            if (this.isRebuffering) {
-            }
-            stopRenderers();
-        }
-        if (this.playbackInfo.playbackState == 2) {
-        }
-        this.playbackMaybeBecameStuckAtMs = j;
-        if (shouldPlayWhenReady()) {
-        }
-        if (this.offloadSchedulingEnabled) {
-        }
-        z4 = false;
-        if (this.playbackInfo.sleepingForOffload != z4) {
-        }
-        this.requestForRendererSleep = false;
-        if (!z4) {
-        }
-        TraceUtil.endSection();
+    private void doSomeWork() throws androidx.media3.exoplayer.ExoPlaybackException, java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 486
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork():void");
     }
 
     private void maybeTriggerOnRendererReadyChanged(final int i, final boolean z) {
         boolean[] zArr = this.rendererReportedReady;
         if (zArr[i] != z) {
             zArr[i] = z;
-            this.applicationLooperHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.applicationLooperHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     ExoPlayerImplInternal.this.m8852x69c377da(i, z);
                 }
@@ -1212,9 +1033,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeTriggerOnRendererReadyChanged$2$androidx-media3-exoplayer-ExoPlayerImplInternal  reason: not valid java name */
-    public /* synthetic */ void m8852x69c377da(int i, boolean z) {
+    void m8852x69c377da(int i, boolean z) {
         this.analyticsCollector.onRendererReadyChanged(i, this.renderers[i].getTrackType(), z);
     }
 
@@ -1530,8 +1349,8 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
             }
             final int i = this.droppedSeeksWhileScrubbing;
             if (i > 0) {
-                this.applicationLooperHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.applicationLooperHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         ExoPlayerImplInternal.this.m8856x95c4b30c(i);
                     }
@@ -1551,9 +1370,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         applyScrubbingModeParameters();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setScrubbingModeEnabledInternal$3$androidx-media3-exoplayer-ExoPlayerImplInternal  reason: not valid java name */
-    public /* synthetic */ void m8856x95c4b30c(int i) {
+    void m8856x95c4b30c(int i) {
         this.analyticsCollector.onDroppedSeeksWhileScrubbing(i);
     }
 
@@ -1617,113 +1434,16 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00f7  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00fe  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0101  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0109  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x010c  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0114  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0119  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x014b  */
-    /* JADX WARN: Removed duplicated region for block: B:71:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void resetInternal(boolean z, boolean z2, boolean z3, boolean z4) {
-        long j;
-        Timeline timeline;
-        MediaSource.MediaPeriodId mediaPeriodId;
-        Timeline timeline2;
-        this.handler.removeMessages(2);
-        this.seekIsPendingWhileScrubbing = false;
-        boolean z5 = true;
-        if (this.queuedSeekWhileScrubbing != null) {
-            this.playbackInfoUpdate.incrementPendingOperationAcks(1);
-            this.queuedSeekWhileScrubbing = null;
-        }
-        this.pendingRecoverableRendererError = null;
-        updateRebufferingState(false, true);
-        this.mediaClock.stop();
-        this.rendererPositionUs = MediaPeriodQueue.INITIAL_RENDERER_POSITION_OFFSET_US;
-        try {
-            disableRenderers();
-        } catch (ExoPlaybackException | RuntimeException e) {
-            Log.e(TAG, "Disable failed.", e);
-        }
-        if (z) {
-            for (RendererHolder rendererHolder : this.renderers) {
-                try {
-                    rendererHolder.reset();
-                } catch (RuntimeException e2) {
-                    Log.e(TAG, "Reset failed.", e2);
-                }
-            }
-        }
-        this.enabledRendererCount = 0;
-        MediaSource.MediaPeriodId mediaPeriodId2 = this.playbackInfo.periodId;
-        long j2 = this.playbackInfo.positionUs;
-        if (this.playbackInfo.periodId.isAd() || isUsingPlaceholderPeriod(this.playbackInfo, this.period)) {
-            j = this.playbackInfo.requestedContentPositionUs;
-        } else {
-            j = this.playbackInfo.positionUs;
-        }
-        if (z2) {
-            this.pendingInitialSeekPosition = null;
-            Pair<MediaSource.MediaPeriodId, Long> placeholderFirstMediaPeriodPositionUs = getPlaceholderFirstMediaPeriodPositionUs(this.playbackInfo.timeline);
-            MediaSource.MediaPeriodId mediaPeriodId3 = (MediaSource.MediaPeriodId) placeholderFirstMediaPeriodPositionUs.first;
-            j2 = ((Long) placeholderFirstMediaPeriodPositionUs.second).longValue();
-            boolean equals = mediaPeriodId3.equals(this.playbackInfo.periodId);
-            j = C.TIME_UNSET;
-            if (equals) {
-                mediaPeriodId2 = mediaPeriodId3;
-            } else {
-                mediaPeriodId2 = mediaPeriodId3;
-                long j3 = j2;
-                long j4 = j;
-                this.queue.clear();
-                this.shouldContinueLoading = false;
-                timeline = this.playbackInfo.timeline;
-                if (z3 && (timeline instanceof PlaylistTimeline)) {
-                    timeline = ((PlaylistTimeline) this.playbackInfo.timeline).copyWithPlaceholderTimeline(this.mediaSourceList.getShuffleOrder());
-                    if (mediaPeriodId2.adGroupIndex != -1) {
-                        timeline.getPeriodByUid(mediaPeriodId2.periodUid, this.period);
-                        if (timeline.getWindow(this.period.windowIndex, this.window).isLive()) {
-                            timeline2 = timeline;
-                            mediaPeriodId = new MediaSource.MediaPeriodId(mediaPeriodId2.periodUid, mediaPeriodId2.windowSequenceNumber);
-                            this.playbackInfo = new PlaybackInfo(timeline2, mediaPeriodId, j4, j3, this.playbackInfo.playbackState, z4 ? null : this.playbackInfo.playbackError, false, z5 ? TrackGroupArray.EMPTY : this.playbackInfo.trackGroups, z5 ? this.emptyTrackSelectorResult : this.playbackInfo.trackSelectorResult, z5 ? ImmutableList.of() : this.playbackInfo.staticMetadata, mediaPeriodId, this.playbackInfo.playWhenReady, this.playbackInfo.playWhenReadyChangeReason, this.playbackInfo.playbackSuppressionReason, this.playbackInfo.playbackParameters, j3, 0L, j3, 0L, false);
-                            if (z3) {
-                                this.queue.releasePreloadPool();
-                                this.mediaSourceList.release();
-                                return;
-                            }
-                            return;
-                        }
-                    }
-                }
-                mediaPeriodId = mediaPeriodId2;
-                timeline2 = timeline;
-                this.playbackInfo = new PlaybackInfo(timeline2, mediaPeriodId, j4, j3, this.playbackInfo.playbackState, z4 ? null : this.playbackInfo.playbackError, false, z5 ? TrackGroupArray.EMPTY : this.playbackInfo.trackGroups, z5 ? this.emptyTrackSelectorResult : this.playbackInfo.trackSelectorResult, z5 ? ImmutableList.of() : this.playbackInfo.staticMetadata, mediaPeriodId, this.playbackInfo.playWhenReady, this.playbackInfo.playWhenReadyChangeReason, this.playbackInfo.playbackSuppressionReason, this.playbackInfo.playbackParameters, j3, 0L, j3, 0L, false);
-                if (z3) {
-                }
-            }
-        }
-        z5 = false;
-        long j32 = j2;
-        long j42 = j;
-        this.queue.clear();
-        this.shouldContinueLoading = false;
-        timeline = this.playbackInfo.timeline;
-        if (z3) {
-            timeline = ((PlaylistTimeline) this.playbackInfo.timeline).copyWithPlaceholderTimeline(this.mediaSourceList.getShuffleOrder());
-            if (mediaPeriodId2.adGroupIndex != -1) {
-            }
-        }
-        mediaPeriodId = mediaPeriodId2;
-        timeline2 = timeline;
-        this.playbackInfo = new PlaybackInfo(timeline2, mediaPeriodId, j42, j32, this.playbackInfo.playbackState, z4 ? null : this.playbackInfo.playbackError, false, z5 ? TrackGroupArray.EMPTY : this.playbackInfo.trackGroups, z5 ? this.emptyTrackSelectorResult : this.playbackInfo.trackSelectorResult, z5 ? ImmutableList.of() : this.playbackInfo.staticMetadata, mediaPeriodId, this.playbackInfo.playWhenReady, this.playbackInfo.playWhenReadyChangeReason, this.playbackInfo.playbackSuppressionReason, this.playbackInfo.playbackParameters, j32, 0L, j32, 0L, false);
-        if (z3) {
-        }
+    private void resetInternal(boolean r34, boolean r35, boolean r36, boolean r37) {
+        /*
+            Method dump skipped, instructions count: 342
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.ExoPlayerImplInternal.resetInternal(boolean, boolean, boolean, boolean):void");
     }
 
     private Pair<MediaSource.MediaPeriodId, Long> getPlaceholderFirstMediaPeriodPositionUs(Timeline timeline) {
@@ -1775,17 +1495,15 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
             playerMessage.markAsProcessed(false);
             return;
         }
-        this.clock.createHandler(looper, null).post(new Runnable() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
+        this.clock.createHandler(looper, null).post(new Runnable() {
+            @Override
             public final void run() {
                 ExoPlayerImplInternal.this.m8855x7cefcad4(playerMessage);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$sendMessageToTargetThread$4$androidx-media3-exoplayer-ExoPlayerImplInternal  reason: not valid java name */
-    public /* synthetic */ void m8855x7cefcad4(PlayerMessage playerMessage) {
+    void m8855x7cefcad4(PlayerMessage playerMessage) {
         try {
             deliverMessage(playerMessage);
         } catch (ExoPlaybackException e) {
@@ -1829,72 +1547,16 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x009b A[LOOP:1: B:30:0x007d->B:41:0x009b, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x007c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x00e9 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x00e0 A[SYNTHETIC] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:29:0x007c -> B:30:0x007d). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void maybeTriggerPendingMessages(long j, long j2) throws ExoPlaybackException {
-        PendingMessageInfo pendingMessageInfo;
-        if (this.pendingMessages.isEmpty() || this.playbackInfo.periodId.isAd()) {
-            return;
-        }
-        if (this.deliverPendingMessageAtStartPositionRequired) {
-            j--;
-            this.deliverPendingMessageAtStartPositionRequired = false;
-        }
-        int indexOfPeriod = this.playbackInfo.timeline.getIndexOfPeriod(this.playbackInfo.periodId.periodUid);
-        int min = Math.min(this.nextPendingMessageIndexHint, this.pendingMessages.size());
-        PendingMessageInfo pendingMessageInfo2 = min > 0 ? this.pendingMessages.get(min - 1) : null;
-        while (pendingMessageInfo2 != null && (pendingMessageInfo2.resolvedPeriodIndex > indexOfPeriod || (pendingMessageInfo2.resolvedPeriodIndex == indexOfPeriod && pendingMessageInfo2.resolvedPeriodTimeUs > j))) {
-            int i = min - 1;
-            pendingMessageInfo2 = i > 0 ? this.pendingMessages.get(min - 2) : null;
-            min = i;
-        }
-        if (min < this.pendingMessages.size()) {
-            pendingMessageInfo = this.pendingMessages.get(min);
-            while (pendingMessageInfo != null && pendingMessageInfo.resolvedPeriodUid != null && (pendingMessageInfo.resolvedPeriodIndex < indexOfPeriod || (pendingMessageInfo.resolvedPeriodIndex == indexOfPeriod && pendingMessageInfo.resolvedPeriodTimeUs <= j))) {
-                min++;
-                if (min >= this.pendingMessages.size()) {
-                    pendingMessageInfo = this.pendingMessages.get(min);
-                }
-            }
-            while (pendingMessageInfo != null && pendingMessageInfo.resolvedPeriodUid != null && pendingMessageInfo.resolvedPeriodIndex == indexOfPeriod && pendingMessageInfo.resolvedPeriodTimeUs > j && pendingMessageInfo.resolvedPeriodTimeUs <= j2) {
-                try {
-                    sendMessageToTarget(pendingMessageInfo.message);
-                    if (!pendingMessageInfo.message.getDeleteAfterDelivery() || pendingMessageInfo.message.isCanceled()) {
-                        this.pendingMessages.remove(min);
-                    } else {
-                        min++;
-                    }
-                    pendingMessageInfo = min >= this.pendingMessages.size() ? this.pendingMessages.get(min) : null;
-                } catch (Throwable th) {
-                    if (pendingMessageInfo.message.getDeleteAfterDelivery() || pendingMessageInfo.message.isCanceled()) {
-                        this.pendingMessages.remove(min);
-                    }
-                    throw th;
-                }
-            }
-            this.nextPendingMessageIndexHint = min;
-        }
-        pendingMessageInfo = null;
-        while (pendingMessageInfo != null) {
-            min++;
-            if (min >= this.pendingMessages.size()) {
-            }
-        }
-        while (pendingMessageInfo != null) {
-            sendMessageToTarget(pendingMessageInfo.message);
-            if (pendingMessageInfo.message.getDeleteAfterDelivery()) {
-            }
-            this.pendingMessages.remove(min);
-            if (min >= this.pendingMessages.size()) {
-            }
-        }
-        this.nextPendingMessageIndexHint = min;
+    private void maybeTriggerPendingMessages(long r8, long r10) throws androidx.media3.exoplayer.ExoPlaybackException {
+        /*
+            Method dump skipped, instructions count: 261
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.ExoPlayerImplInternal.maybeTriggerPendingMessages(long, long):void");
     }
 
     private void disableRenderers() throws ExoPlaybackException {
@@ -2057,136 +1719,16 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0169  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x018f  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01bd  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void handleMediaSourceListInfoRefreshed(Timeline timeline, boolean z) throws ExoPlaybackException {
-        Timeline timeline2;
-        MediaSource.MediaPeriodId mediaPeriodId;
-        boolean z2;
-        int i;
-        Timeline timeline3 = timeline;
-        PositionUpdateForPlaylistChange resolvePositionForPlaylistChange = resolvePositionForPlaylistChange(timeline3, this.playbackInfo, this.pendingInitialSeekPosition, this.queue, this.repeatMode, this.shuffleModeEnabled, z, this.window, this.period);
-        MediaSource.MediaPeriodId mediaPeriodId2 = resolvePositionForPlaylistChange.periodId;
-        long j = resolvePositionForPlaylistChange.periodPositionUs;
-        try {
-            if (resolvePositionForPlaylistChange.endPlayback) {
-                if (this.playbackInfo.playbackState != 1) {
-                    setState(4);
-                }
-                resetInternal(false, false, false, true);
-            }
-            for (RendererHolder rendererHolder : this.renderers) {
-                rendererHolder.setTimeline(timeline3);
-            }
-            try {
-                if (resolvePositionForPlaylistChange.periodPositionChanged) {
-                    i = 2;
-                    z2 = false;
-                    if (!timeline3.isEmpty()) {
-                        for (MediaPeriodHolder playingPeriod = this.queue.getPlayingPeriod(); playingPeriod != null; playingPeriod = playingPeriod.getNext()) {
-                            if (playingPeriod.info.id.equals(mediaPeriodId2)) {
-                                playingPeriod.info = this.queue.getUpdatedMediaPeriodInfo(timeline3, playingPeriod.info);
-                                playingPeriod.updateClipping();
-                            }
-                        }
-                        j = seekToPeriodPosition(mediaPeriodId2, j, resolvePositionForPlaylistChange.forceBufferingState);
-                    }
-                } else {
-                    try {
-                        long j2 = 0;
-                        long maxRendererReadPositionUs = this.queue.getReadingPeriod() == null ? 0L : getMaxRendererReadPositionUs(this.queue.getReadingPeriod());
-                        if (areRenderersPrewarming() && this.queue.getPrewarmingPeriod() != null) {
-                            j2 = getMaxRendererReadPositionUs(this.queue.getPrewarmingPeriod());
-                        }
-                        try {
-                            try {
-                                i = 2;
-                                z2 = false;
-                                try {
-                                    int updateQueuedPeriods = this.queue.updateQueuedPeriods(timeline, this.rendererPositionUs, maxRendererReadPositionUs, j2);
-                                    timeline3 = timeline;
-                                    if ((updateQueuedPeriods & 1) != 0) {
-                                        seekToCurrentPosition(false);
-                                    } else if ((updateQueuedPeriods & 2) != 0) {
-                                        disableAndResetPrewarmingRenderers();
-                                    }
-                                } catch (Throwable th) {
-                                    th = th;
-                                    timeline3 = timeline;
-                                    timeline2 = timeline3;
-                                    mediaPeriodId = mediaPeriodId2;
-                                    MediaSource.MediaPeriodId mediaPeriodId3 = mediaPeriodId;
-                                    updatePlaybackSpeedSettingsForNewPeriod(timeline2, mediaPeriodId3, this.playbackInfo.timeline, this.playbackInfo.periodId, !resolvePositionForPlaylistChange.setTargetLiveOffset ? j : C.TIME_UNSET, false);
-                                    if (!resolvePositionForPlaylistChange.periodPositionChanged) {
-                                    }
-                                    this.playbackInfo = handlePositionDiscontinuity(mediaPeriodId3, j, resolvePositionForPlaylistChange.requestedContentPositionUs, !resolvePositionForPlaylistChange.reportDiscontinuity ? j : this.playbackInfo.discontinuityStartPositionUs, resolvePositionForPlaylistChange.reportDiscontinuity, resolvePositionForPlaylistChange.discontinuityReason);
-                                    resetPendingPauseAtEndOfPeriod();
-                                    resolvePendingMessagePositions(timeline2, this.playbackInfo.timeline);
-                                    this.playbackInfo = this.playbackInfo.copyWithTimeline(timeline2);
-                                    if (!timeline2.isEmpty()) {
-                                    }
-                                    handleLoadingMediaPeriodChanged(z2);
-                                    this.handler.sendEmptyMessage(2);
-                                    throw th;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                timeline3 = timeline;
-                                z2 = false;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            timeline3 = timeline;
-                            z2 = false;
-                            timeline2 = timeline3;
-                            mediaPeriodId = mediaPeriodId2;
-                            MediaSource.MediaPeriodId mediaPeriodId32 = mediaPeriodId;
-                            updatePlaybackSpeedSettingsForNewPeriod(timeline2, mediaPeriodId32, this.playbackInfo.timeline, this.playbackInfo.periodId, !resolvePositionForPlaylistChange.setTargetLiveOffset ? j : C.TIME_UNSET, false);
-                            if (!resolvePositionForPlaylistChange.periodPositionChanged || resolvePositionForPlaylistChange.requestedContentPositionUs != this.playbackInfo.requestedContentPositionUs) {
-                                this.playbackInfo = handlePositionDiscontinuity(mediaPeriodId32, j, resolvePositionForPlaylistChange.requestedContentPositionUs, !resolvePositionForPlaylistChange.reportDiscontinuity ? j : this.playbackInfo.discontinuityStartPositionUs, resolvePositionForPlaylistChange.reportDiscontinuity, resolvePositionForPlaylistChange.discontinuityReason);
-                            }
-                            resetPendingPauseAtEndOfPeriod();
-                            resolvePendingMessagePositions(timeline2, this.playbackInfo.timeline);
-                            this.playbackInfo = this.playbackInfo.copyWithTimeline(timeline2);
-                            if (!timeline2.isEmpty()) {
-                                this.pendingInitialSeekPosition = null;
-                            }
-                            handleLoadingMediaPeriodChanged(z2);
-                            this.handler.sendEmptyMessage(2);
-                            throw th;
-                        }
-                    } catch (Throwable th4) {
-                        th = th4;
-                    }
-                }
-                updatePlaybackSpeedSettingsForNewPeriod(timeline3, mediaPeriodId2, this.playbackInfo.timeline, this.playbackInfo.periodId, resolvePositionForPlaylistChange.setTargetLiveOffset ? j : C.TIME_UNSET, false);
-                Timeline timeline4 = timeline3;
-                if (resolvePositionForPlaylistChange.periodPositionChanged || resolvePositionForPlaylistChange.requestedContentPositionUs != this.playbackInfo.requestedContentPositionUs) {
-                    this.playbackInfo = handlePositionDiscontinuity(mediaPeriodId2, j, resolvePositionForPlaylistChange.requestedContentPositionUs, resolvePositionForPlaylistChange.reportDiscontinuity ? j : this.playbackInfo.discontinuityStartPositionUs, resolvePositionForPlaylistChange.reportDiscontinuity, resolvePositionForPlaylistChange.discontinuityReason);
-                }
-                resetPendingPauseAtEndOfPeriod();
-                resolvePendingMessagePositions(timeline4, this.playbackInfo.timeline);
-                this.playbackInfo = this.playbackInfo.copyWithTimeline(timeline4);
-                if (!timeline4.isEmpty()) {
-                    this.pendingInitialSeekPosition = null;
-                }
-                handleLoadingMediaPeriodChanged(z2);
-                this.handler.sendEmptyMessage(i);
-            } catch (Throwable th5) {
-                th = th5;
-            }
-        } catch (Throwable th6) {
-            th = th6;
-            timeline2 = timeline3;
-            mediaPeriodId = mediaPeriodId2;
-            z2 = false;
-        }
+    private void handleMediaSourceListInfoRefreshed(androidx.media3.common.Timeline r20, boolean r21) throws androidx.media3.exoplayer.ExoPlaybackException {
+        /*
+            Method dump skipped, instructions count: 457
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.ExoPlayerImplInternal.handleMediaSourceListInfoRefreshed(androidx.media3.common.Timeline, boolean):void");
     }
 
     private void updatePlaybackSpeedSettingsForNewPeriod(Timeline timeline, MediaSource.MediaPeriodId mediaPeriodId, Timeline timeline2, MediaSource.MediaPeriodId mediaPeriodId2, long j, boolean z) throws ExoPlaybackException {
@@ -2771,13 +2313,13 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         boolean z4 = !z && z3;
         this.enabledRendererCount++;
         rendererHolder.enable(rendererConfiguration, exoTrackSelection, mediaPeriodHolder.sampleStreams[i], this.rendererPositionUs, z4, z2, j, mediaPeriodHolder.getRendererOffset(), mediaPeriodHolder.info.id, this.mediaClock);
-        rendererHolder.handleMessage(11, new Renderer.WakeupListener() { // from class: androidx.media3.exoplayer.ExoPlayerImplInternal.1
-            @Override // androidx.media3.exoplayer.Renderer.WakeupListener
+        rendererHolder.handleMessage(11, new Renderer.WakeupListener() {
+            @Override
             public void onSleep() {
                 ExoPlayerImplInternal.this.requestForRendererSleep = true;
             }
 
-            @Override // androidx.media3.exoplayer.Renderer.WakeupListener
+            @Override
             public void onWakeup() {
                 if (ExoPlayerImplInternal.this.isDynamicSchedulingEnabled() || ExoPlayerImplInternal.this.offloadSchedulingEnabled) {
                     ExoPlayerImplInternal.this.handler.sendEmptyMessage(2);
@@ -2883,7 +2425,6 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isDynamicSchedulingEnabled() {
         if (this.dynamicSchedulingEnabled) {
             return true;
@@ -2891,222 +2432,16 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return this.scrubbingModeEnabled && this.scrubbingModeParameters.shouldEnableDynamicScheduling;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x0246, code lost:
-        if ((r3.timeUs + r10) <= r42.requestedContentPositionUs) goto L56;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:128:0x0281  */
-    /* JADX WARN: Removed duplicated region for block: B:135:0x0298  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x029b  */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x02aa  */
-    /* JADX WARN: Removed duplicated region for block: B:148:0x02d3 A[ADDED_TO_REGION] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static PositionUpdateForPlaylistChange resolvePositionForPlaylistChange(Timeline timeline, PlaybackInfo playbackInfo, SeekPosition seekPosition, MediaPeriodQueue mediaPeriodQueue, int i, boolean z, boolean z2, Timeline.Window window, Timeline.Period period) {
-        long j;
-        int i2;
-        Timeline timeline2;
-        Timeline.Period period2;
-        int i3;
-        long j2;
-        long j3;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        int i4;
-        boolean z6;
-        long j4;
-        long min;
-        long j5;
-        int i5;
-        AdPlaybackState.AdGroup adGroup;
-        long longValue;
-        int i6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        if (timeline.isEmpty()) {
-            MediaSource.MediaPeriodId dummyPeriodForEmptyTimeline = PlaybackInfo.getDummyPeriodForEmptyTimeline();
-            boolean z10 = (dummyPeriodForEmptyTimeline.equals(playbackInfo.periodId) && playbackInfo.positionUs == 0) ? false : true;
-            return new PositionUpdateForPlaylistChange(dummyPeriodForEmptyTimeline, 0L, C.TIME_UNSET, false, true, false, z10, z10 && z2 && !playbackInfo.timeline.isEmpty() && !playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period).isPlaceholder, 4);
-        }
-        MediaSource.MediaPeriodId mediaPeriodId = playbackInfo.periodId;
-        Object obj = mediaPeriodId.periodUid;
-        boolean isUsingPlaceholderPeriod = isUsingPlaceholderPeriod(playbackInfo, period);
-        if (playbackInfo.periodId.isAd() || isUsingPlaceholderPeriod) {
-            j = playbackInfo.requestedContentPositionUs;
-        } else {
-            j = playbackInfo.positionUs;
-        }
-        long j6 = j;
-        if (seekPosition != null) {
-            i2 = -1;
-            timeline2 = timeline;
-            Pair<Object, Long> resolveSeekPositionUs = resolveSeekPositionUs(timeline2, seekPosition, true, i, z, window, period);
-            if (resolveSeekPositionUs == null) {
-                i6 = timeline2.getFirstWindowIndex(z);
-                longValue = j6;
-                z7 = false;
-                z8 = false;
-                z9 = true;
-            } else {
-                if (seekPosition.windowPositionUs == C.TIME_UNSET) {
-                    i6 = timeline2.getPeriodByUid(resolveSeekPositionUs.first, period).windowIndex;
-                    longValue = j6;
-                    z7 = false;
-                } else {
-                    obj = resolveSeekPositionUs.first;
-                    longValue = ((Long) resolveSeekPositionUs.second).longValue();
-                    i6 = -1;
-                    z7 = true;
-                }
-                z8 = playbackInfo.playbackState == 4;
-                z9 = false;
-            }
-            z5 = z7;
-            z3 = z8;
-            z4 = z9;
-            j3 = longValue;
-            period2 = period;
-            i3 = i6;
-        } else {
-            i2 = -1;
-            timeline2 = timeline;
-            if (playbackInfo.timeline.isEmpty()) {
-                i3 = timeline2.getFirstWindowIndex(z);
-            } else if (timeline2.getIndexOfPeriod(obj) == -1) {
-                int resolveSubsequentPeriod = resolveSubsequentPeriod(window, period, i, z, obj, playbackInfo.timeline, timeline2);
-                timeline2 = timeline2;
-                if (resolveSubsequentPeriod == -1) {
-                    i4 = timeline2.getFirstWindowIndex(z);
-                    z6 = true;
-                } else {
-                    i4 = resolveSubsequentPeriod;
-                    z6 = false;
-                }
-                i3 = i4;
-                obj = obj;
-                period2 = period;
-                j3 = j6;
-                z4 = z6;
-                z3 = false;
-                z5 = false;
-            } else if (j6 == C.TIME_UNSET) {
-                i3 = timeline2.getPeriodByUid(obj, period).windowIndex;
-                obj = obj;
-            } else if (isUsingPlaceholderPeriod) {
-                playbackInfo.timeline.getPeriodByUid(mediaPeriodId.periodUid, period);
-                if (playbackInfo.timeline.getWindow(period.windowIndex, window).firstPeriodIndex == playbackInfo.timeline.getIndexOfPeriod(mediaPeriodId.periodUid)) {
-                    period2 = period;
-                    Pair<Object, Long> periodPositionUs = timeline2.getPeriodPositionUs(window, period2, timeline2.getPeriodByUid(obj, period).windowIndex, period.getPositionInWindowUs() + j6);
-                    Object obj2 = periodPositionUs.first;
-                    j2 = ((Long) periodPositionUs.second).longValue();
-                    obj = obj2;
-                } else {
-                    period2 = period;
-                    if (timeline2.getPeriodByUid(obj, period2).durationUs != C.TIME_UNSET) {
-                        obj = obj;
-                        j2 = Util.constrainValue(j6, 0L, period2.durationUs - 1);
-                    } else {
-                        obj = obj;
-                        j2 = j6;
-                    }
-                }
-                j3 = j2;
-                i3 = -1;
-                z3 = false;
-                z4 = false;
-                z5 = true;
-            } else {
-                period2 = period;
-                obj = obj;
-                i3 = -1;
-                j3 = j6;
-                z3 = false;
-                z4 = false;
-                z5 = false;
-            }
-            period2 = period;
-            j3 = j6;
-            z3 = false;
-            z4 = false;
-            z5 = false;
-        }
-        if (i3 != i2) {
-            Pair<Object, Long> periodPositionUs2 = timeline2.getPeriodPositionUs(window, period2, i3, C.TIME_UNSET);
-            obj = periodPositionUs2.first;
-            j3 = ((Long) periodPositionUs2.second).longValue();
-            j4 = -9223372036854775807L;
-        } else {
-            j4 = j3;
-        }
-        MediaSource.MediaPeriodId resolveMediaPeriodIdForAdsAfterPeriodPositionChange = mediaPeriodQueue.resolveMediaPeriodIdForAdsAfterPeriodPositionChange(timeline2, obj, j3);
-        boolean z11 = resolveMediaPeriodIdForAdsAfterPeriodPositionChange.nextAdGroupIndex == i2 || (mediaPeriodId.nextAdGroupIndex != i2 && resolveMediaPeriodIdForAdsAfterPeriodPositionChange.nextAdGroupIndex >= mediaPeriodId.nextAdGroupIndex);
-        boolean equals = mediaPeriodId.periodUid.equals(obj);
-        MediaSource.MediaPeriodId mediaPeriodId2 = ((equals && !mediaPeriodId.isAd() && !resolveMediaPeriodIdForAdsAfterPeriodPositionChange.isAd() && z11) || isIgnorableServerSideAdInsertionPeriodChange(isUsingPlaceholderPeriod, mediaPeriodId, j6, resolveMediaPeriodIdForAdsAfterPeriodPositionChange, timeline2.getPeriodByUid(obj, period2), j4)) ? mediaPeriodId : resolveMediaPeriodIdForAdsAfterPeriodPositionChange;
-        if (mediaPeriodId2.isAd()) {
-            if (mediaPeriodId2.equals(mediaPeriodId)) {
-                j3 = playbackInfo.positionUs;
-                min = j3;
-                j5 = j4;
-                boolean z12 = mediaPeriodId2.equals(playbackInfo.periodId) || min != playbackInfo.positionUs;
-                int i7 = timeline2.getIndexOfPeriod(playbackInfo.periodId.periodUid) != -1 ? 4 : 3;
-                if (mediaPeriodId2.periodUid.equals(playbackInfo.periodId.periodUid) && mediaPeriodId2.adGroupIndex != -1) {
-                    adGroup = timeline2.getPeriodByUid(mediaPeriodId2.periodUid, period2).adPlaybackState.getAdGroup(mediaPeriodId2.adGroupIndex);
-                    if (mediaPeriodId2.adIndexInAdGroup < adGroup.states.length || adGroup.states[mediaPeriodId2.adIndexInAdGroup] != 2) {
-                        i5 = 0;
-                        return new PositionUpdateForPlaylistChange(mediaPeriodId2, min, j5, z3, z4, z5, z12, (z12 || !z2 || playbackInfo.timeline.isEmpty() || playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period2).isPlaceholder) ? false : true, i5);
-                    }
-                }
-                i5 = i7;
-                return new PositionUpdateForPlaylistChange(mediaPeriodId2, min, j5, z3, z4, z5, z12, (z12 || !z2 || playbackInfo.timeline.isEmpty() || playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period2).isPlaceholder) ? false : true, i5);
-            }
-            timeline2.getPeriodByUid(mediaPeriodId2.periodUid, period2);
-            j5 = j4;
-            min = mediaPeriodId2.adIndexInAdGroup == period2.getFirstAdIndexToPlay(mediaPeriodId2.adGroupIndex) ? period2.getAdResumePositionUs() : 0L;
-            if (mediaPeriodId2.equals(playbackInfo.periodId)) {
-            }
-            if (timeline2.getIndexOfPeriod(playbackInfo.periodId.periodUid) != -1) {
-            }
-            if (mediaPeriodId2.periodUid.equals(playbackInfo.periodId.periodUid)) {
-                adGroup = timeline2.getPeriodByUid(mediaPeriodId2.periodUid, period2).adPlaybackState.getAdGroup(mediaPeriodId2.adGroupIndex);
-                if (mediaPeriodId2.adIndexInAdGroup < adGroup.states.length) {
-                }
-                i5 = 0;
-                return new PositionUpdateForPlaylistChange(mediaPeriodId2, min, j5, z3, z4, z5, z12, (z12 || !z2 || playbackInfo.timeline.isEmpty() || playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period2).isPlaceholder) ? false : true, i5);
-            }
-            i5 = i7;
-            return new PositionUpdateForPlaylistChange(mediaPeriodId2, min, j5, z3, z4, z5, z12, (z12 || !z2 || playbackInfo.timeline.isEmpty() || playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period2).isPlaceholder) ? false : true, i5);
-        }
-        if (equals && mediaPeriodId.isAd()) {
-            AdPlaybackState.AdGroup adGroup2 = timeline2.getPeriodByUid(obj, period2).adPlaybackState.getAdGroup(mediaPeriodId.adGroupIndex);
-            long j7 = adGroup2.contentResumeOffsetUs;
-            MediaSource.MediaPeriodId mediaPeriodId3 = (playbackInfo.requestedContentPositionUs == C.TIME_UNSET || adGroup2.timeUs == Long.MIN_VALUE) ? mediaPeriodId : mediaPeriodId;
-            MediaSource.MediaPeriodId mediaPeriodId4 = mediaPeriodId3;
-            if (adGroup2.count > mediaPeriodId4.adIndexInAdGroup && adGroup2.states[mediaPeriodId4.adIndexInAdGroup] == 2) {
-                long j8 = timeline2.getPeriodByUid(obj, period2).durationUs;
-                min = j8 != C.TIME_UNSET ? Math.min(j8 - 1, j3 + j7) : j3 + j7;
-                j5 = min;
-                if (mediaPeriodId2.equals(playbackInfo.periodId)) {
-                }
-                if (timeline2.getIndexOfPeriod(playbackInfo.periodId.periodUid) != -1) {
-                }
-                if (mediaPeriodId2.periodUid.equals(playbackInfo.periodId.periodUid)) {
-                }
-                i5 = i7;
-                return new PositionUpdateForPlaylistChange(mediaPeriodId2, min, j5, z3, z4, z5, z12, (z12 || !z2 || playbackInfo.timeline.isEmpty() || playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period2).isPlaceholder) ? false : true, i5);
-            }
-        }
-        min = j3;
-        j5 = j4;
-        if (mediaPeriodId2.equals(playbackInfo.periodId)) {
-        }
-        if (timeline2.getIndexOfPeriod(playbackInfo.periodId.periodUid) != -1) {
-        }
-        if (mediaPeriodId2.periodUid.equals(playbackInfo.periodId.periodUid)) {
-        }
-        i5 = i7;
-        return new PositionUpdateForPlaylistChange(mediaPeriodId2, min, j5, z3, z4, z5, z12, (z12 || !z2 || playbackInfo.timeline.isEmpty() || playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, period2).isPlaceholder) ? false : true, i5);
+    private static androidx.media3.exoplayer.ExoPlayerImplInternal.PositionUpdateForPlaylistChange resolvePositionForPlaylistChange(androidx.media3.common.Timeline r41, androidx.media3.exoplayer.PlaybackInfo r42, androidx.media3.exoplayer.ExoPlayerImplInternal.SeekPosition r43, androidx.media3.exoplayer.MediaPeriodQueue r44, int r45, boolean r46, boolean r47, androidx.media3.common.Timeline.Window r48, androidx.media3.common.Timeline.Period r49) {
+        /*
+            Method dump skipped, instructions count: 760
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.ExoPlayerImplInternal.resolvePositionForPlaylistChange(androidx.media3.common.Timeline, androidx.media3.exoplayer.PlaybackInfo, androidx.media3.exoplayer.ExoPlayerImplInternal$SeekPosition, androidx.media3.exoplayer.MediaPeriodQueue, int, boolean, boolean, androidx.media3.common.Timeline$Window, androidx.media3.common.Timeline$Period):androidx.media3.exoplayer.ExoPlayerImplInternal$PositionUpdateForPlaylistChange");
     }
 
     private static boolean isIgnorableServerSideAdInsertionPeriodChange(boolean z, MediaSource.MediaPeriodId mediaPeriodId, long j, MediaSource.MediaPeriodId mediaPeriodId2, Timeline.Period period, long j2) {
@@ -3194,8 +2529,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return periodPositionUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int resolveSubsequentPeriod(Timeline.Window window, Timeline.Period period, int i, boolean z, Object obj, Timeline timeline, Timeline timeline2) {
+    static int resolveSubsequentPeriod(Timeline.Window window, Timeline.Period period, int i, boolean z, Object obj, Timeline timeline, Timeline timeline2) {
         Timeline.Period period2;
         Object obj2 = timeline.getWindow(timeline.getPeriodByUid(obj, period).windowIndex, window).uid;
         int i2 = 0;
@@ -3233,9 +2567,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         return timeline2.getPeriod(i5, period2).windowIndex;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SeekPosition {
+    private static final class SeekPosition {
         public final Timeline timeline;
         public final int windowIndex;
         public final long windowPositionUs;
@@ -3247,9 +2579,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PositionUpdateForPlaylistChange {
+    private static final class PositionUpdateForPlaylistChange {
         private final int discontinuityReason;
         public final boolean endPlayback;
         public final boolean forceBufferingState;
@@ -3273,9 +2603,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PendingMessageInfo implements Comparable<PendingMessageInfo> {
+    private static final class PendingMessageInfo implements Comparable<PendingMessageInfo> {
         public final PlayerMessage message;
         public int resolvedPeriodIndex;
         public long resolvedPeriodTimeUs;
@@ -3291,7 +2619,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
             this.resolvedPeriodUid = obj;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(PendingMessageInfo pendingMessageInfo) {
             Object obj = this.resolvedPeriodUid;
             if ((obj == null) != (pendingMessageInfo.resolvedPeriodUid == null)) {
@@ -3305,9 +2633,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaSourceListUpdateMessage {
+    private static final class MediaSourceListUpdateMessage {
         private final List<MediaSourceList.MediaSourceHolder> mediaSourceHolders;
         private final long positionUs;
         private final ShuffleOrder shuffleOrder;
@@ -3321,9 +2647,7 @@ public final class ExoPlayerImplInternal implements Handler.Callback, MediaPerio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class MoveMediaItemsMessage {
+    private static class MoveMediaItemsMessage {
         public final int fromIndex;
         public final int newFromIndex;
         public final ShuffleOrder shuffleOrder;

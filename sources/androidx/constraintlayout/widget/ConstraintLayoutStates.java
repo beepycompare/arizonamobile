@@ -2,16 +2,12 @@ package androidx.constraintlayout.widget;
 
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
 import android.util.Log;
 import android.util.SparseArray;
 import android.util.Xml;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import java.io.IOException;
 import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public class ConstraintLayoutStates {
     private static final boolean DEBUG = false;
     public static final String TAG = "ConstraintLayoutStates";
@@ -23,8 +19,7 @@ public class ConstraintLayoutStates {
     private SparseArray<ConstraintSet> mConstraintSetMap = new SparseArray<>();
     private ConstraintsChangedListener mConstraintsChangedListener = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConstraintLayoutStates(Context context, ConstraintLayout constraintLayout, int i) {
+    ConstraintLayoutStates(Context context, ConstraintLayout constraintLayout, int i) {
         this.mConstraintLayout = constraintLayout;
         load(context, i);
     }
@@ -116,9 +111,7 @@ public class ConstraintLayoutStates {
         this.mConstraintsChangedListener = constraintsChangedListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class State {
+    static class State {
         int mConstraintID;
         ConstraintSet mConstraintSet;
         int mId;
@@ -160,9 +153,7 @@ public class ConstraintLayoutStates {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Variant {
+    static class Variant {
         int mConstraintID;
         ConstraintSet mConstraintSet;
         int mId;
@@ -219,67 +210,93 @@ public class ConstraintLayoutStates {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0061, code lost:
-        continue;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void load(Context context, int i) {
-        String str;
-        XmlResourceParser xml = context.getResources().getXml(i);
-        try {
-            State state = null;
-            for (int eventType = xml.getEventType(); eventType != 1; eventType = xml.next()) {
-                if (eventType != 2) {
-                    continue;
-                } else {
-                    String name = xml.getName();
-                    switch (name.hashCode()) {
-                        case -1349929691:
-                            if (name.equals("ConstraintSet")) {
-                                parseConstraintSet(context, xml);
-                                continue;
-                            } else {
-                                continue;
-                            }
-                        case 80204913:
-                            if (name.equals("State")) {
-                                State state2 = new State(context, xml);
-                                this.mStateList.put(state2.mId, state2);
-                                state = state2;
-                                continue;
-                            } else {
-                                continue;
-                            }
-                        case 1382829617:
-                            str = "StateSet";
-                            name.equals(str);
-                            continue;
-                        case 1657696882:
-                            str = "layoutDescription";
-                            name.equals(str);
-                            continue;
-                        case 1901439077:
-                            if (name.equals("Variant")) {
-                                Variant variant = new Variant(context, xml);
-                                if (state != null) {
-                                    state.add(variant);
-                                    continue;
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                    }
-                }
-            }
-        } catch (IOException e) {
-            Log.e("ConstraintLayoutStates", "Error parsing resource: " + i, e);
-        } catch (XmlPullParserException e2) {
-            Log.e("ConstraintLayoutStates", "Error parsing resource: " + i, e2);
-        }
+    private void load(android.content.Context r7, int r8) {
+        /*
+            r6 = this;
+            java.lang.String r0 = "Error parsing resource: "
+            java.lang.String r1 = "ConstraintLayoutStates"
+            android.content.res.Resources r2 = r7.getResources()
+            android.content.res.XmlResourceParser r2 = r2.getXml(r8)
+            int r3 = r2.getEventType()     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            r4 = 0
+        L11:
+            r5 = 1
+            if (r3 == r5) goto L89
+            r5 = 2
+            if (r3 == r5) goto L18
+            goto L61
+        L18:
+            java.lang.String r3 = r2.getName()     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            int r5 = r3.hashCode()     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            switch(r5) {
+                case -1349929691: goto L56;
+                case 80204913: goto L40;
+                case 1382829617: goto L3d;
+                case 1657696882: goto L37;
+                case 1901439077: goto L24;
+                default: goto L23;
+            }     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+        L23:
+            goto L61
+        L24:
+            java.lang.String r5 = "Variant"
+            boolean r3 = r3.equals(r5)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            if (r3 == 0) goto L61
+            androidx.constraintlayout.widget.ConstraintLayoutStates$Variant r3 = new androidx.constraintlayout.widget.ConstraintLayoutStates$Variant     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            r3.<init>(r7, r2)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            if (r4 == 0) goto L61
+            r4.add(r3)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            goto L61
+        L37:
+            java.lang.String r5 = "layoutDescription"
+        L39:
+            r3.equals(r5)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            goto L61
+        L3d:
+            java.lang.String r5 = "StateSet"
+            goto L39
+        L40:
+            java.lang.String r5 = "State"
+            boolean r3 = r3.equals(r5)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            if (r3 == 0) goto L61
+            androidx.constraintlayout.widget.ConstraintLayoutStates$State r3 = new androidx.constraintlayout.widget.ConstraintLayoutStates$State     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            r3.<init>(r7, r2)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            android.util.SparseArray<androidx.constraintlayout.widget.ConstraintLayoutStates$State> r4 = r6.mStateList     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            int r5 = r3.mId     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            r4.put(r5, r3)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            r4 = r3
+            goto L61
+        L56:
+            java.lang.String r5 = "ConstraintSet"
+            boolean r3 = r3.equals(r5)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            if (r3 == 0) goto L61
+            r6.parseConstraintSet(r7, r2)     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+        L61:
+            int r3 = r2.next()     // Catch: java.io.IOException -> L66 org.xmlpull.v1.XmlPullParserException -> L78
+            goto L11
+        L66:
+            r6 = move-exception
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder
+            r7.<init>(r0)
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r7 = r7.toString()
+            android.util.Log.e(r1, r7, r6)
+            goto L89
+        L78:
+            r6 = move-exception
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder
+            r7.<init>(r0)
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r7 = r7.toString()
+            android.util.Log.e(r1, r7, r6)
+        L89:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.widget.ConstraintLayoutStates.load(android.content.Context, int):void");
     }
 
     private void parseConstraintSet(Context context, XmlPullParser xmlPullParser) {

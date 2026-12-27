@@ -2,7 +2,6 @@ package androidx.media3.extractor.metadata.id3;
 
 import java.util.Arrays;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class PrivFrame extends Id3Frame {
     public static final String ID = "PRIV";
     public final String owner;
@@ -32,7 +31,7 @@ public final class PrivFrame extends Id3Frame {
         return ((527 + (str != null ? str.hashCode() : 0)) * 31) + Arrays.hashCode(this.privateData);
     }
 
-    @Override // androidx.media3.extractor.metadata.id3.Id3Frame
+    @Override
     public String toString() {
         return this.id + ": owner=" + this.owner;
     }

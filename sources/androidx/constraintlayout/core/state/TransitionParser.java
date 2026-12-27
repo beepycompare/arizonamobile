@@ -15,7 +15,6 @@ import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.arizona.launcher.UpdateActivity;
 import io.reactivex.annotations.SchedulerSupport;
 import java.lang.reflect.Array;
-/* loaded from: classes2.dex */
 public class TransitionParser {
     @Deprecated
     public static void parse(CLObject cLObject, Transition transition, CorePixelDp corePixelDp) throws CLParsingException {
@@ -394,116 +393,15 @@ public class TransitionParser {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:64:0x015b  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0162  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0169  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x016e A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void parseKeyCycle(CLObject cLObject, Transition transition) throws CLParsingException {
-        char c;
-        CLArray array = cLObject.getArray(TypedValues.AttributesType.S_TARGET);
-        CLArray array2 = cLObject.getArray("frames");
-        String stringOrNull = cLObject.getStringOrNull("transitionEasing");
-        String[] strArr = {"scaleX", "scaleY", "translationX", "translationY", "translationZ", "rotationX", "rotationY", "rotationZ", "alpha", TypedValues.CycleType.S_WAVE_PERIOD, TypedValues.CycleType.S_WAVE_OFFSET, TypedValues.CycleType.S_WAVE_PHASE};
-        int[] iArr = {311, 312, 304, 305, 306, 308, 309, 310, TypedValues.CycleType.TYPE_ALPHA, TypedValues.CycleType.TYPE_WAVE_PERIOD, TypedValues.CycleType.TYPE_WAVE_OFFSET, TypedValues.CycleType.TYPE_WAVE_PHASE};
-        int[] iArr2 = {0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 2, 0};
-        int size = array2.size();
-        TypedBundle[] typedBundleArr = new TypedBundle[size];
-        for (int i = 0; i < size; i++) {
-            typedBundleArr[i] = new TypedBundle();
-        }
-        boolean z = false;
-        for (int i2 = 0; i2 < 12; i2++) {
-            if (cLObject.has(strArr[i2]) && iArr2[i2] == 1) {
-                z = true;
-            }
-        }
-        int i3 = 0;
-        for (int i4 = 12; i3 < i4; i4 = 12) {
-            String str = strArr[i3];
-            int i5 = iArr[i3];
-            int i6 = iArr2[i3];
-            CLArray arrayOrNull = cLObject.getArrayOrNull(str);
-            String[] strArr2 = strArr;
-            if (arrayOrNull != null && arrayOrNull.size() != size) {
-                throw new CLParsingException("incorrect size for $attrName array, not matching targets array!", cLObject);
-            }
-            if (arrayOrNull != null) {
-                int i7 = 0;
-                while (i7 < size) {
-                    float f = arrayOrNull.getFloat(i7);
-                    int i8 = i7;
-                    if (i6 == 1) {
-                        f = transition.mToPixel.toPixels(f);
-                    } else if (i6 == 2 && z) {
-                        f = transition.mToPixel.toPixels(f);
-                    }
-                    typedBundleArr[i8].add(i5, f);
-                    i7 = i8 + 1;
-                }
-            } else {
-                float floatOrNaN = cLObject.getFloatOrNaN(str);
-                if (!Float.isNaN(floatOrNaN)) {
-                    if (i6 == 1) {
-                        floatOrNaN = transition.mToPixel.toPixels(floatOrNaN);
-                        c = 2;
-                    } else {
-                        c = 2;
-                        if (i6 == 2 && z) {
-                            floatOrNaN = transition.mToPixel.toPixels(floatOrNaN);
-                        }
-                    }
-                    for (int i9 = 0; i9 < size; i9++) {
-                        typedBundleArr[i9].add(i5, floatOrNaN);
-                    }
-                    i3++;
-                    strArr = strArr2;
-                }
-            }
-            c = 2;
-            i3++;
-            strArr = strArr2;
-        }
-        String stringOrNull2 = cLObject.getStringOrNull("curveFit");
-        String stringOrNull3 = cLObject.getStringOrNull("easing");
-        String stringOrNull4 = cLObject.getStringOrNull("waveShape");
-        String stringOrNull5 = cLObject.getStringOrNull(TypedValues.CycleType.S_CUSTOM_WAVE_SHAPE);
-        for (int i10 = 0; i10 < array.size(); i10++) {
-            for (int i11 = 0; i11 < size; i11++) {
-                String string = array.getString(i10);
-                TypedBundle typedBundle = typedBundleArr[i11];
-                if (stringOrNull2 != null) {
-                    stringOrNull2.hashCode();
-                    if (stringOrNull2.equals("linear")) {
-                        typedBundle.add(401, 1);
-                        typedBundle.addIfNotNull(TypedValues.PositionType.TYPE_TRANSITION_EASING, stringOrNull);
-                        if (stringOrNull3 != null) {
-                            typedBundle.add(TypedValues.CycleType.TYPE_EASING, stringOrNull3);
-                        }
-                        if (stringOrNull4 != null) {
-                            typedBundle.add(421, stringOrNull4);
-                        }
-                        if (stringOrNull5 == null) {
-                            typedBundle.add(TypedValues.CycleType.TYPE_CUSTOM_WAVE_SHAPE, stringOrNull5);
-                        }
-                        typedBundle.add(100, array2.getInt(i11));
-                        transition.addKeyCycle(string, typedBundle);
-                    } else if (stringOrNull2.equals("spline")) {
-                        typedBundle.add(401, 0);
-                    }
-                }
-                typedBundle.addIfNotNull(TypedValues.PositionType.TYPE_TRANSITION_EASING, stringOrNull);
-                if (stringOrNull3 != null) {
-                }
-                if (stringOrNull4 != null) {
-                }
-                if (stringOrNull5 == null) {
-                }
-                typedBundle.add(100, array2.getInt(i11));
-                transition.addKeyCycle(string, typedBundle);
-            }
-        }
+    private static void parseKeyCycle(androidx.constraintlayout.core.parser.CLObject r18, androidx.constraintlayout.core.state.Transition r19) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 442
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.TransitionParser.parseKeyCycle(androidx.constraintlayout.core.parser.CLObject, androidx.constraintlayout.core.state.Transition):void");
     }
 }

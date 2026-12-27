@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="@dimen/_60sdp" android:layout_height="wrap_content" android:minHeight="@dimen/_12sdp">
+    <FrameLayout android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp">
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#2a2c29" app:corners="@dimen/_6sdp"/>
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="match_parent" android:max="100" app:indicatorColor="#7fd39a" app:indicatorSize="@dimen/_12sdp" app:trackColor="#3a3d38" app:trackCornerRadius="@dimen/_1sdp" app:trackThickness="@dimen/_1sdp"/>
+        <ImageView android:layout_gravity="center" android:id="@+id/iv_icon" android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:contentDescription="@null" android:importantForAccessibility="no" app:tint="#d8dad5"/>
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_3sdp">
+        <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/white" android:id="@+id/tv_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+        <TextView android:textSize="@dimen/_5sdp" android:textColor="#b8bcb4" android:id="@+id/tv_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+    </LinearLayout>
+</LinearLayout>

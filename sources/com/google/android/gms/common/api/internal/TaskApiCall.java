@@ -7,15 +7,11 @@ import com.google.android.gms.common.api.Api.AnyClient;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.BiConsumer;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
     private final Feature[] zaa;
     private final boolean zab;
     private final int zac;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class Builder<A extends Api.AnyClient, ResultT> {
         private RemoteCall zaa;
         private Feature[] zac;
@@ -25,7 +21,7 @@ public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
         private Builder() {
         }
 
-        /* synthetic */ Builder(byte[] bArr) {
+        Builder(byte[] bArr) {
         }
 
         public TaskApiCall<A, ResultT> build() {
@@ -35,9 +31,9 @@ public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
 
         @Deprecated
         public Builder<A, ResultT> execute(final BiConsumer<A, TaskCompletionSource<ResultT>> biConsumer) {
-            this.zaa = new RemoteCall() { // from class: com.google.android.gms.common.api.internal.zaco
-                @Override // com.google.android.gms.common.api.internal.RemoteCall
-                public final /* synthetic */ void accept(Object obj, Object obj2) {
+            this.zaa = new RemoteCall() {
+                @Override
+                public final void accept(Object obj, Object obj2) {
                     BiConsumer.this.accept((Api.AnyClient) obj, (TaskCompletionSource) obj2);
                 }
             };
@@ -64,8 +60,7 @@ public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public final /* synthetic */ RemoteCall zaa() {
+        final RemoteCall zaa() {
             return this.zaa;
         }
     }
@@ -77,8 +72,7 @@ public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
         this.zac = 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public TaskApiCall(Feature[] featureArr, boolean z, int i) {
+    protected TaskApiCall(Feature[] featureArr, boolean z, int i) {
         this.zaa = featureArr;
         boolean z2 = false;
         if (featureArr != null && z) {
@@ -92,8 +86,7 @@ public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
         return new Builder<>(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract void doExecute(A a2, TaskCompletionSource<ResultT> taskCompletionSource) throws RemoteException;
+    protected abstract void doExecute(A a2, TaskCompletionSource<ResultT> taskCompletionSource) throws RemoteException;
 
     public boolean shouldAutoResolveMissingFeatures() {
         return this.zab;

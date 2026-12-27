@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class GradientColorParser implements ValueParser<GradientColor> {
     private int colorPoints;
 
@@ -17,8 +16,7 @@ public class GradientColorParser implements ValueParser<GradientColor> {
         this.colorPoints = i;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.parser.ValueParser
+    @Override
     public GradientColor parse(JsonReader jsonReader, float f) throws IOException {
         ArrayList arrayList = new ArrayList();
         boolean z = jsonReader.peek() == JsonReader.Token.BEGIN_ARRAY;

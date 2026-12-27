@@ -1,39 +1,38 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Kh extends AbstractC0298hh {
-    public Kh(C0441n5 c0441n5) {
-        super(c0441n5);
+public final class Kh extends AbstractC0299hh {
+    public Kh(C0442n5 c0442n5) {
+        super(c0442n5);
     }
 
-    @Override // io.appmetrica.analytics.impl.AbstractC0298hh
-    public final boolean a(C0235f6 c0235f6) {
-        C0250fl c0250fl;
-        ((A5) this.f1022a.p).e();
-        C0664vl c0664vl = this.f1022a.j;
-        synchronized (c0664vl) {
-            if (c0664vl.g == 0) {
-                c0250fl = c0664vl.c.a();
-                C0250fl a2 = c0664vl.d.a();
+    @Override
+    public final boolean a(C0236f6 c0236f6) {
+        C0251fl c0251fl;
+        ((A5) this.f1021a.p).e();
+        C0665vl c0665vl = this.f1021a.j;
+        synchronized (c0665vl) {
+            if (c0665vl.g == 0) {
+                c0251fl = c0665vl.c.a();
+                C0251fl a2 = c0665vl.d.a();
                 long j = -1;
-                long j2 = c0250fl == null ? -1L : c0250fl.d;
+                long j2 = c0251fl == null ? -1L : c0251fl.d;
                 if (a2 != null) {
                     j = a2.d;
                 }
                 if (j2 <= j) {
-                    c0250fl = a2;
+                    c0251fl = a2;
                 }
             } else {
-                c0250fl = c0664vl.f;
+                c0251fl = c0665vl.f;
             }
-            if (c0250fl != null) {
-                c0250fl.b();
-                if (c0250fl.h) {
-                    c0250fl.h = false;
-                    C0768zl c0768zl = c0250fl.b;
-                    c0768zl.a(C0768zl.j, Boolean.FALSE);
-                    c0768zl.a();
+            if (c0251fl != null) {
+                c0251fl.b();
+                if (c0251fl.h) {
+                    c0251fl.h = false;
+                    C0769zl c0769zl = c0251fl.b;
+                    c0769zl.a(C0769zl.j, Boolean.FALSE);
+                    c0769zl.a();
                 }
-                c0664vl.g = 0;
+                c0665vl.g = 0;
             }
         }
         return true;

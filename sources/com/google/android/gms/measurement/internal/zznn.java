@@ -10,8 +10,6 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zznn extends zzos {
     public final zzhe zza;
     public final zzhe zzb;
@@ -21,8 +19,7 @@ public final class zznn extends zzos {
     public final zzhe zzf;
     private final Map zzh;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zznn(zzpg zzpgVar) {
+    zznn(zzpg zzpgVar) {
         super(zzpgVar);
         this.zzh = new HashMap();
         zzhh zzd = this.zzu.zzd();
@@ -45,7 +42,7 @@ public final class zznn extends zzos {
         this.zzf = new zzhe(zzd6, "midnight_offset", 0L);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzos
+    @Override
     protected final boolean zzbc() {
         return false;
     }
@@ -59,9 +56,8 @@ public final class zznn extends zzos {
         return zzd(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public final Pair zzd(String str) {
+    final Pair zzd(String str) {
         zznm zznmVar;
         AdvertisingIdClient.Info info;
         zzg();

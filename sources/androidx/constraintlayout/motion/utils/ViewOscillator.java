@@ -8,7 +8,6 @@ import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.ConstraintAttribute;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 public abstract class ViewOscillator extends KeyCycleOscillator {
     private static final String TAG = "ViewOscillator";
 
@@ -140,69 +139,58 @@ public abstract class ViewOscillator extends KeyCycleOscillator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ElevationSet extends ViewOscillator {
+    static class ElevationSet extends ViewOscillator {
         ElevationSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setElevation(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class AlphaSet extends ViewOscillator {
+    static class AlphaSet extends ViewOscillator {
         AlphaSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setAlpha(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class RotationSet extends ViewOscillator {
+    static class RotationSet extends ViewOscillator {
         RotationSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setRotation(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class RotationXset extends ViewOscillator {
+    static class RotationXset extends ViewOscillator {
         RotationXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setRotationX(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class RotationYset extends ViewOscillator {
+    static class RotationYset extends ViewOscillator {
         RotationYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setRotationY(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class PathRotateSet extends ViewOscillator {
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
         }
 
@@ -211,96 +199,82 @@ public abstract class ViewOscillator extends KeyCycleOscillator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ScaleXset extends ViewOscillator {
+    static class ScaleXset extends ViewOscillator {
         ScaleXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setScaleX(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ScaleYset extends ViewOscillator {
+    static class ScaleYset extends ViewOscillator {
         ScaleYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setScaleY(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class TranslationXset extends ViewOscillator {
+    static class TranslationXset extends ViewOscillator {
         TranslationXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setTranslationX(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class TranslationYset extends ViewOscillator {
+    static class TranslationYset extends ViewOscillator {
         TranslationYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setTranslationY(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class TranslationZset extends ViewOscillator {
+    static class TranslationZset extends ViewOscillator {
         TranslationZset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             view.setTranslationZ(get(f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class CustomSet extends ViewOscillator {
+    static class CustomSet extends ViewOscillator {
         protected ConstraintAttribute mCustom;
         float[] mValue = new float[1];
 
         CustomSet() {
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.KeyCycleOscillator
+        @Override
         protected void setCustom(Object obj) {
             this.mCustom = (ConstraintAttribute) obj;
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             this.mValue[0] = get(f);
             CustomSupport.setInterpolatedValue(this.mCustom, view, this.mValue);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ProgressSet extends ViewOscillator {
+    static class ProgressSet extends ViewOscillator {
         boolean mNoMethod = false;
 
         ProgressSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewOscillator
+        @Override
         public void setProperty(View view, float f) {
             Method method;
             if (view instanceof MotionLayout) {

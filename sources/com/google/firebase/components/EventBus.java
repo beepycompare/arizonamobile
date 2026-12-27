@@ -12,18 +12,16 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 class EventBus implements Subscriber, Publisher {
     private final Executor defaultExecutor;
     private final Map<Class<?>, ConcurrentHashMap<EventHandler<Object>, Executor>> handlerMap = new HashMap();
     private Queue<Event<?>> pendingEvents = new ArrayDeque();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EventBus(Executor executor) {
+    EventBus(Executor executor) {
         this.defaultExecutor = executor;
     }
 
-    @Override // com.google.firebase.events.Publisher
+    @Override
     public void publish(final Event<?> event) {
         Preconditions.checkNotNull(event);
         synchronized (this) {
@@ -33,8 +31,8 @@ class EventBus implements Subscriber, Publisher {
                 return;
             }
             for (final Map.Entry<EventHandler<Object>, Executor> entry : getHandlers(event)) {
-                entry.getValue().execute(new Runnable() { // from class: com.google.firebase.components.EventBus$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                entry.getValue().execute(new Runnable() {
+                    @Override
                     public final void run() {
                         ((EventHandler) entry.getKey()).handle(event);
                     }
@@ -49,7 +47,7 @@ class EventBus implements Subscriber, Publisher {
         return concurrentHashMap == null ? Collections.emptySet() : concurrentHashMap.entrySet();
     }
 
-    @Override // com.google.firebase.events.Subscriber
+    @Override
     public synchronized <T> void subscribe(Class<T> cls, Executor executor, EventHandler<? super T> eventHandler) {
         Preconditions.checkNotNull(cls);
         Preconditions.checkNotNull(eventHandler);
@@ -60,12 +58,12 @@ class EventBus implements Subscriber, Publisher {
         this.handlerMap.get(cls).put(eventHandler, executor);
     }
 
-    @Override // com.google.firebase.events.Subscriber
+    @Override
     public <T> void subscribe(Class<T> cls, EventHandler<? super T> eventHandler) {
         subscribe(cls, this.defaultExecutor, eventHandler);
     }
 
-    @Override // com.google.firebase.events.Subscriber
+    @Override
     public synchronized <T> void unsubscribe(Class<T> cls, EventHandler<? super T> eventHandler) {
         Preconditions.checkNotNull(cls);
         Preconditions.checkNotNull(eventHandler);
@@ -78,8 +76,7 @@ class EventBus implements Subscriber, Publisher {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void enablePublishingAndFlushPending() {
+    void enablePublishingAndFlushPending() {
         Queue<Event<?>> queue;
         synchronized (this) {
             queue = this.pendingEvents;

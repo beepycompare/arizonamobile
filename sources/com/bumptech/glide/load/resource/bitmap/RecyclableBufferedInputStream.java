@@ -4,7 +4,6 @@ import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class RecyclableBufferedInputStream extends FilterInputStream {
     private volatile byte[] buf;
     private final ArrayPool byteArrayPool;
@@ -13,7 +12,7 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
     private int markpos;
     private int pos;
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public boolean markSupported() {
         return true;
     }
@@ -29,7 +28,7 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         this.buf = (byte[]) arrayPool.get(i, byte[].class);
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized int available() throws IOException {
         InputStream inputStream;
         inputStream = this.in;
@@ -54,7 +53,7 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         }
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         if (this.buf != null) {
             this.byteArrayPool.put(this.buf);
@@ -108,13 +107,13 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         return read2;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized void mark(int i) {
         this.marklimit = Math.max(this.marklimit, i);
         this.markpos = this.pos;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized int read() throws IOException {
         byte[] bArr = this.buf;
         InputStream inputStream = this.in;
@@ -136,7 +135,7 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         return -1;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized int read(byte[] bArr, int i, int i2) throws IOException {
         int i3;
         int i4;
@@ -194,7 +193,7 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         }
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized void reset() throws IOException {
         if (this.buf == null) {
             throw new IOException("Stream is closed");
@@ -206,7 +205,7 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         this.pos = i;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized long skip(long j) throws IOException {
         if (j < 1) {
             return 0L;
@@ -248,7 +247,6 @@ public class RecyclableBufferedInputStream extends FilterInputStream {
         return j2 + skip;
     }
 
-    /* loaded from: classes4.dex */
     static class InvalidMarkException extends IOException {
         private static final long serialVersionUID = -4338378848813561757L;
 

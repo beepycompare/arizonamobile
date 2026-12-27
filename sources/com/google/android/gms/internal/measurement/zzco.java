@@ -9,8 +9,6 @@ import android.os.RemoteException;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import java.util.HashMap;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzco extends zzbm implements zzcp {
     public zzco() {
         super("com.google.android.gms.measurement.api.internal.IAppMeasurementDynamiteService");
@@ -24,7 +22,7 @@ public abstract class zzco extends zzbm implements zzcp {
         return queryLocalInterface instanceof zzcp ? (zzcp) queryLocalInterface : new zzcn(iBinder);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzbm
+    @Override
     protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         zzcs zzcsVar = null;
         zzcv zzcvVar = null;
@@ -401,27 +399,27 @@ public abstract class zzco extends zzbm implements zzcp {
                 zzbn.zzf(parcel);
                 setCurrentScreenByScionActivityInfo(zzddVar, readString16, readString17, readLong25);
                 break;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG:
                 long readLong26 = parcel.readLong();
                 zzbn.zzf(parcel);
                 onActivityStartedByScionActivityInfo((zzdd) zzbn.zzb(parcel, zzdd.CREATOR), readLong26);
                 break;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                 long readLong27 = parcel.readLong();
                 zzbn.zzf(parcel);
                 onActivityStoppedByScionActivityInfo((zzdd) zzbn.zzb(parcel, zzdd.CREATOR), readLong27);
                 break;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
                 long readLong28 = parcel.readLong();
                 zzbn.zzf(parcel);
                 onActivityCreatedByScionActivityInfo((zzdd) zzbn.zzb(parcel, zzdd.CREATOR), (Bundle) zzbn.zzb(parcel, Bundle.CREATOR), readLong28);
                 break;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
                 long readLong29 = parcel.readLong();
                 zzbn.zzf(parcel);
                 onActivityDestroyedByScionActivityInfo((zzdd) zzbn.zzb(parcel, zzdd.CREATOR), readLong29);
                 break;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
                 long readLong30 = parcel.readLong();
                 zzbn.zzf(parcel);
                 onActivityPausedByScionActivityInfo((zzdd) zzbn.zzb(parcel, zzdd.CREATOR), readLong30);

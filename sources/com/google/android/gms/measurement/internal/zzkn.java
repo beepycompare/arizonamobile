@@ -3,19 +3,15 @@ package com.google.android.gms.measurement.internal;
 import android.os.Bundle;
 import android.text.TextUtils;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzkn implements zzpo {
-    final /* synthetic */ zzlj zza;
+final class zzkn implements zzpo {
+    final zzlj zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkn(zzlj zzljVar) {
+    zzkn(zzlj zzljVar) {
         Objects.requireNonNull(zzljVar);
         this.zza = zzljVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzpo
+    @Override
     public final void zza(String str, String str2, Bundle bundle) {
         boolean isEmpty = TextUtils.isEmpty(str);
         zzlj zzljVar = this.zza;

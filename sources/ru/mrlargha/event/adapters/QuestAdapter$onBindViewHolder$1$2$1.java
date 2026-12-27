@@ -2,6 +2,7 @@ package ru.mrlargha.event.adapters;
 
 import android.graphics.Bitmap;
 import android.widget.ImageView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -16,34 +17,30 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.feature.event.databinding.EventTaskItemBinding;
-/* compiled from: QuestAdapter.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.event.adapters.QuestAdapter$onBindViewHolder$1$2$1", f = "QuestAdapter.kt", i = {}, l = {42}, m = "invokeSuspend", n = {}, nl = {45}, s = {}, v = 2)
-/* loaded from: classes6.dex */
+@DebugMetadata(c = "ru.mrlargha.event.adapters.QuestAdapter$onBindViewHolder$1$2$1", f = "QuestAdapter.kt", i = {}, l = {48}, m = "invokeSuspend", n = {}, nl = {ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG}, s = {}, v = 2)
 final class QuestAdapter$onBindViewHolder$1$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ String $imageName;
-    final /* synthetic */ EventTaskItemBinding $this_apply;
+    final String $imageName;
+    final EventTaskItemBinding $this_apply;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public QuestAdapter$onBindViewHolder$1$2$1(String str, EventTaskItemBinding eventTaskItemBinding, Continuation<? super QuestAdapter$onBindViewHolder$1$2$1> continuation) {
+    QuestAdapter$onBindViewHolder$1$2$1(String str, EventTaskItemBinding eventTaskItemBinding, Continuation<? super QuestAdapter$onBindViewHolder$1$2$1> continuation) {
         super(2, continuation);
         this.$imageName = str;
         this.$this_apply = eventTaskItemBinding;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new QuestAdapter$onBindViewHolder$1$2$1(this.$imageName, this.$this_apply, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((QuestAdapter$onBindViewHolder$1$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyMainMenuBinding implements ViewBinding {
     public final RecyclerView menuItemsRv;
     public final ConstraintLayout neighborGameTaskScreen;
@@ -20,7 +19,7 @@ public final class FamilyMainMenuBinding implements ViewBinding {
         this.neighborGameTaskScreen = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

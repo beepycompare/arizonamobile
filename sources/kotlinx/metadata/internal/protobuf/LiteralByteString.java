@@ -11,43 +11,39 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 import kotlinx.metadata.internal.protobuf.ByteString;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class LiteralByteString extends ByteString {
+class LiteralByteString extends ByteString {
     protected final byte[] bytes;
     private int hash = 0;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int getOffsetIntoBytes() {
+    protected int getOffsetIntoBytes() {
         return 0;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int getTreeDepth() {
         return 0;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected boolean isBalanced() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LiteralByteString(byte[] bArr) {
+    LiteralByteString(byte[] bArr) {
         this.bytes = bArr;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public byte byteAt(int i) {
         return this.bytes[i];
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public int size() {
         return this.bytes.length;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public ByteString substring(int i, int i2) {
         if (i < 0) {
             throw new IndexOutOfBoundsException(new StringBuilder(32).append("Beginning index: ").append(i).append(" < 0").toString());
@@ -65,56 +61,56 @@ public class LiteralByteString extends ByteString {
         throw new IndexOutOfBoundsException(new StringBuilder(66).append("Beginning index larger than ending index: ").append(i).append(", ").append(i2).toString());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected void copyToInternal(byte[] bArr, int i, int i2, int i3) {
         System.arraycopy(this.bytes, i, bArr, i2, i3);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public void copyTo(ByteBuffer byteBuffer) {
         byteBuffer.put(this.bytes, getOffsetIntoBytes(), size());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public ByteBuffer asReadOnlyByteBuffer() {
         return ByteBuffer.wrap(this.bytes, getOffsetIntoBytes(), size()).asReadOnlyBuffer();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public List<ByteBuffer> asReadOnlyByteBufferList() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(asReadOnlyByteBuffer());
         return arrayList;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public void writeTo(OutputStream outputStream) throws IOException {
         outputStream.write(toByteArray());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     void writeToInternal(OutputStream outputStream, int i, int i2) throws IOException {
         outputStream.write(this.bytes, getOffsetIntoBytes() + i, i2);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public String toString(String str) throws UnsupportedEncodingException {
         return new String(this.bytes, getOffsetIntoBytes(), size(), str);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public boolean isValidUtf8() {
         int offsetIntoBytes = getOffsetIntoBytes();
         return Utf8.isValidUtf8(this.bytes, offsetIntoBytes, size() + offsetIntoBytes);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int partialIsValidUtf8(int i, int i2, int i3) {
         int offsetIntoBytes = getOffsetIntoBytes() + i2;
         return Utf8.partialIsValidUtf8(i, this.bytes, offsetIntoBytes, i3 + offsetIntoBytes);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public boolean equals(Object obj) {
         if (obj == this) {
             return true;
@@ -135,8 +131,7 @@ public class LiteralByteString extends ByteString {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean equalsRange(LiteralByteString literalByteString, int i, int i2) {
+    boolean equalsRange(LiteralByteString literalByteString, int i, int i2) {
         if (i2 > literalByteString.size()) {
             throw new IllegalArgumentException(new StringBuilder(40).append("Length too large: ").append(i2).append(size()).toString());
         } else if (i + i2 > literalByteString.size()) {
@@ -158,7 +153,7 @@ public class LiteralByteString extends ByteString {
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public int hashCode() {
         int i = this.hash;
         if (i == 0) {
@@ -172,26 +167,24 @@ public class LiteralByteString extends ByteString {
         return i;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int peekCachedHashCode() {
         return this.hash;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int partialHash(int i, int i2, int i3) {
         return hashCode(i, this.bytes, getOffsetIntoBytes() + i2, i3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int hashCode(int i, byte[] bArr, int i2, int i3) {
+    static int hashCode(int i, byte[] bArr, int i2, int i3) {
         for (int i4 = i2; i4 < i2 + i3; i4++) {
             i = (i * 31) + bArr[i4];
         }
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int hashCode(byte[] bArr) {
+    static int hashCode(byte[] bArr) {
         int hashCode = hashCode(bArr.length, bArr, 0, bArr.length);
         if (hashCode == 0) {
             return 1;
@@ -199,25 +192,22 @@ public class LiteralByteString extends ByteString {
         return hashCode;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public InputStream newInput() {
         return new ByteArrayInputStream(this.bytes, getOffsetIntoBytes(), size());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public CodedInputStream newCodedInput() {
         return CodedInputStream.newInstance(this);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // kotlinx.metadata.internal.protobuf.ByteString, java.lang.Iterable
+    @Override
     public Iterator<Byte> iterator() {
         return new LiteralByteIterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public class LiteralByteIterator implements ByteString.ByteIterator {
+    private class LiteralByteIterator implements ByteString.ByteIterator {
         private final int limit;
         private int position;
 
@@ -226,18 +216,17 @@ public class LiteralByteString extends ByteString {
             this.limit = LiteralByteString.this.size();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.position < this.limit;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public Byte next() {
             return Byte.valueOf(nextByte());
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.ByteString.ByteIterator
+        @Override
         public byte nextByte() {
             try {
                 byte[] bArr = LiteralByteString.this.bytes;
@@ -249,7 +238,7 @@ public class LiteralByteString extends ByteString {
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }

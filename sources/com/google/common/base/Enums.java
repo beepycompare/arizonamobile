@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Enums {
     private static final Map<Class<? extends Enum<?>>, Map<String, WeakReference<? extends Enum<?>>>> enumConstantCache = new WeakHashMap();
 
@@ -42,8 +41,7 @@ public final class Enums {
         return hashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T extends Enum<T>> Map<String, WeakReference<? extends Enum<?>>> getEnumConstants(Class<T> enumClass) {
+    static <T extends Enum<T>> Map<String, WeakReference<? extends Enum<?>>> getEnumConstants(Class<T> enumClass) {
         Map<String, WeakReference<? extends Enum<?>>> map;
         Map<Class<? extends Enum<?>>, Map<String, WeakReference<? extends Enum<?>>>> map2 = enumConstantCache;
         synchronized (map2) {
@@ -59,14 +57,12 @@ public final class Enums {
         return new StringConverter(enumClass);
     }
 
-    /* loaded from: classes4.dex */
     private static final class StringConverter<T extends Enum<T>> extends Converter<String, T> implements Serializable {
         private static final long serialVersionUID = 0;
         private final Class<T> enumClass;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.base.Converter
-        protected /* bridge */ /* synthetic */ String doBackward(Object enumValue) {
+        @Override
+        protected String doBackward(Object enumValue) {
             return doBackward((StringConverter<T>) ((Enum) enumValue));
         }
 
@@ -74,8 +70,7 @@ public final class Enums {
             this.enumClass = (Class) Preconditions.checkNotNull(enumClass);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public T doForward(String value) {
             return (T) Enum.valueOf(this.enumClass, value);
         }
@@ -84,7 +79,7 @@ public final class Enums {
             return enumValue.name();
         }
 
-        @Override // com.google.common.base.Converter, com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof StringConverter) {
                 return this.enumClass.equals(((StringConverter) object).enumClass);

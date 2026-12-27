@@ -6,11 +6,9 @@ import android.view.inputmethod.TextAttribute;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class TextAttributeCompat {
     private final TextAttributeCompatImpl mImpl;
 
-    /* loaded from: classes2.dex */
     private interface TextAttributeCompatImpl {
         PersistableBundle getExtras();
 
@@ -21,13 +19,12 @@ public final class TextAttributeCompat {
         boolean isTextSuggestionSelected();
     }
 
-    /* loaded from: classes2.dex */
     private static final class TextAttributeCompatBaseImpl implements TextAttributeCompatImpl {
         private final PersistableBundle mExtras;
         private final List<String> mTextConversionSuggestions;
         private final boolean mTextSuggestionSelected;
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public Object getTextAttribute() {
             return null;
         }
@@ -38,23 +35,22 @@ public final class TextAttributeCompat {
             this.mTextSuggestionSelected = z;
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public List<String> getTextConversionSuggestions() {
             return this.mTextConversionSuggestions;
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public boolean isTextSuggestionSelected() {
             return this.mTextSuggestionSelected;
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public PersistableBundle getExtras() {
             return this.mExtras;
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class TextAttributeCompatApi33Impl implements TextAttributeCompatImpl {
         final TextAttribute mObject;
         private final boolean mTextSuggestionSelected;
@@ -69,28 +65,27 @@ public final class TextAttributeCompat {
             this.mTextSuggestionSelected = z;
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public List<String> getTextConversionSuggestions() {
             return this.mObject.getTextConversionSuggestions();
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public boolean isTextSuggestionSelected() {
             return this.mTextSuggestionSelected;
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public PersistableBundle getExtras() {
             return this.mObject.getExtras();
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public Object getTextAttribute() {
             return this.mObject;
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class TextAttributeCompatApi37Impl implements TextAttributeCompatImpl {
         final TextAttribute mObject;
 
@@ -102,22 +97,22 @@ public final class TextAttributeCompat {
             this.mObject = new TextAttribute.Builder().setTextConversionSuggestions(list).setExtras(persistableBundle).setTextSuggestionSelected(z).build();
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public List<String> getTextConversionSuggestions() {
             return this.mObject.getTextConversionSuggestions();
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public boolean isTextSuggestionSelected() {
             return this.mObject.isTextSuggestionSelected();
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public PersistableBundle getExtras() {
             return this.mObject.getExtras();
         }
 
-        @Override // androidx.core.view.inputmethod.TextAttributeCompat.TextAttributeCompatImpl
+        @Override
         public Object getTextAttribute() {
             return this.mObject;
         }
@@ -166,7 +161,6 @@ public final class TextAttributeCompat {
         return this.mImpl.getTextAttribute();
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private List<String> mTextConversionSuggestions = new ArrayList();
         private PersistableBundle mExtras = new PersistableBundle();

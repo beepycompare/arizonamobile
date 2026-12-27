@@ -6,11 +6,8 @@ import com.google.android.gms.common.internal.Preconditions;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Collections;
 import java.util.HashMap;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzou extends zzol {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzou(zzpg zzpgVar) {
+    zzou(zzpg zzpgVar) {
         super(zzpgVar);
     }
 
@@ -102,8 +99,7 @@ public final class zzou extends zzol {
         return zzotVar != null ? zzotVar : new zzot(zzd(str), Collections.emptyMap(), zzls.GOOGLE_ANALYTICS, (com.google.android.gms.internal.measurement.zzis) zzb.zzbd());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzc(String str, com.google.android.gms.internal.measurement.zzin zzinVar) {
+    final boolean zzc(String str, com.google.android.gms.internal.measurement.zzin zzinVar) {
         com.google.android.gms.internal.measurement.zzgl zzb;
         zzg();
         return (zzinVar != com.google.android.gms.internal.measurement.zzin.CLIENT_UPLOAD_ELIGIBLE || zzf(str) || (zzb = this.zzg.zzh().zzb(str)) == null || !zzb.zzp() || zzb.zzq().zzd().isEmpty()) ? false : true;

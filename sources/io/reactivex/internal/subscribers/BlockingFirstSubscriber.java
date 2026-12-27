@@ -1,9 +1,8 @@
 package io.reactivex.internal.subscribers;
 
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class BlockingFirstSubscriber<T> extends BlockingBaseSubscriber<T> {
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.value == null) {
             this.value = t;
@@ -12,7 +11,7 @@ public final class BlockingFirstSubscriber<T> extends BlockingBaseSubscriber<T> 
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.value == null) {
             this.error = th;

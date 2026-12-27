@@ -5,7 +5,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class DoubleValue extends GeneratedMessageLite<DoubleValue, Builder> implements DoubleValueOrBuilder {
     private static final DoubleValue DEFAULT_INSTANCE;
     private static volatile Parser<DoubleValue> PARSER = null;
@@ -15,17 +14,15 @@ public final class DoubleValue extends GeneratedMessageLite<DoubleValue, Builder
     private DoubleValue() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.DoubleValueOrBuilder
+    @Override
     public double getValue() {
         return this.value_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(double value) {
         this.value_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValue() {
         this.value_ = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
     }
@@ -86,9 +83,8 @@ public final class DoubleValue extends GeneratedMessageLite<DoubleValue, Builder
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<DoubleValue, Builder> implements DoubleValueOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -96,7 +92,7 @@ public final class DoubleValue extends GeneratedMessageLite<DoubleValue, Builder
             super(DoubleValue.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DoubleValueOrBuilder
+        @Override
         public double getValue() {
             return ((DoubleValue) this.instance).getValue();
         }
@@ -114,10 +110,8 @@ public final class DoubleValue extends GeneratedMessageLite<DoubleValue, Builder
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.DoubleValue$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -153,7 +147,7 @@ public final class DoubleValue extends GeneratedMessageLite<DoubleValue, Builder
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

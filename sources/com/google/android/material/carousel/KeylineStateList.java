@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class KeylineStateList {
     private static final int NO_INDEX = -1;
     private final KeylineState defaultState;
@@ -32,24 +31,20 @@ public class KeylineStateList {
         this.endStateStepsInterpolationPoints = getStateStepInterpolationPoints(f2, list2, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static KeylineStateList from(Carousel carousel, KeylineState keylineState, float f, float f2, float f3, CarouselStrategy.StrategyType strategyType) {
+    static KeylineStateList from(Carousel carousel, KeylineState keylineState, float f, float f2, float f3, CarouselStrategy.StrategyType strategyType) {
         return new KeylineStateList(keylineState, getStateStepsStart(carousel, keylineState, f, f2, strategyType), getStateStepsEnd(carousel, keylineState, f, f3, strategyType));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public KeylineState getDefaultState() {
+    KeylineState getDefaultState() {
         return this.defaultState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public KeylineState getStartState() {
+    KeylineState getStartState() {
         List<KeylineState> list = this.startStateSteps;
         return list.get(list.size() - 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public KeylineState getEndState() {
+    KeylineState getEndState() {
         List<KeylineState> list = this.endStateSteps;
         return list.get(list.size() - 1);
     }
@@ -58,8 +53,7 @@ public class KeylineStateList {
         return getShiftedState(f, f2, f3, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public KeylineState getShiftedState(float f, float f2, float f3, boolean z) {
+    KeylineState getShiftedState(float f, float f2, float f3, boolean z) {
         float lerp;
         List<KeylineState> list;
         float[] fArr;
@@ -150,11 +144,8 @@ public class KeylineStateList {
         return keylineState.getLastFocalKeyline().locOffset + (keylineState.getLastFocalKeyline().maskedItemSize / 2.0f) <= ((float) containerHeight) && keylineState.getLastFocalKeyline() == keylineState.getLastNonAnchorKeyline();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.android.material.carousel.KeylineStateList$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$android$material$carousel$CarouselStrategy$StrategyType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$android$material$carousel$CarouselStrategy$StrategyType;
 
         static {
             int[] iArr = new int[CarouselStrategy.StrategyType.values().length];
@@ -355,8 +346,7 @@ public class KeylineStateList {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<Integer, KeylineState> getKeylineStateForPositionMap(int i, int i2, int i3, boolean z) {
+    Map<Integer, KeylineState> getKeylineStateForPositionMap(int i, int i2, int i3, boolean z) {
         float itemSize = this.defaultState.getItemSize();
         HashMap hashMap = new HashMap();
         int i4 = 0;

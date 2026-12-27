@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
-/* loaded from: classes4.dex */
 class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnable, Comparable<DecodeJob<?>>, FactoryPools.Poolable {
     public static final Option<Supplier<Integer>> GLIDE_THREAD_PRIORITY_OVERRIDE = Option.memory("glide_thread_priority_override");
     private static final String TAG = "DecodeJob";
@@ -69,9 +68,7 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
     private final DeferredEncodeManager<?> deferredEncodeManager = new DeferredEncodeManager<>();
     private final ReleaseManager releaseManager = new ReleaseManager();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface Callback<R> {
+    interface Callback<R> {
         void onLoadFailed(GlideException glideException);
 
         void onResourceReady(Resource<R> resource, DataSource dataSource, boolean z);
@@ -79,23 +76,17 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         void reschedule(DecodeJob<?> decodeJob);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface DiskCacheProvider {
+    interface DiskCacheProvider {
         DiskCache getDiskCache();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum RunReason {
+    private enum RunReason {
         INITIALIZE,
         SWITCH_TO_SOURCE_SERVICE,
         DECODE_DATA
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum Stage {
+    private enum Stage {
         INITIALIZE,
         RESOURCE_CACHE,
         DATA_CACHE,
@@ -104,14 +95,12 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         FINISHED
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DecodeJob(DiskCacheProvider diskCacheProvider, Pools.Pool<DecodeJob<?>> pool) {
+    DecodeJob(DiskCacheProvider diskCacheProvider, Pools.Pool<DecodeJob<?>> pool) {
         this.diskCacheProvider = diskCacheProvider;
         this.pool = pool;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DecodeJob<R> init(GlideContext glideContext, Object obj, EngineKey engineKey, Key key, int i, int i2, Class<?> cls, Class<R> cls2, Priority priority, DiskCacheStrategy diskCacheStrategy, Map<Class<?>, Transformation<?>> map, boolean z, boolean z2, boolean z3, Options options, Callback<R> callback, int i3) {
+    DecodeJob<R> init(GlideContext glideContext, Object obj, EngineKey engineKey, Key key, int i, int i2, Class<?> cls, Class<R> cls2, Priority priority, DiskCacheStrategy diskCacheStrategy, Map<Class<?>, Transformation<?>> map, boolean z, boolean z2, boolean z3, Options options, Callback<R> callback, int i3) {
         this.decodeHelper.init(glideContext, obj, key, i, i2, diskCacheStrategy, cls, cls2, priority, options, map, z, z2, this.diskCacheProvider);
         this.glideContext = glideContext;
         this.signature = key;
@@ -131,14 +120,12 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean willDecodeFromCache() {
+    boolean willDecodeFromCache() {
         Stage nextStage = getNextStage(Stage.INITIALIZE);
         return nextStage == Stage.RESOURCE_CACHE || nextStage == Stage.DATA_CACHE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void release(boolean z) {
+    void release(boolean z) {
         if (this.releaseManager.release(z)) {
             releaseInternal();
         }
@@ -181,7 +168,7 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         this.pool.release(this);
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(DecodeJob<?> decodeJob) {
         int priority = getPriority() - decodeJob.getPriority();
         return priority == 0 ? this.order - decodeJob.order : priority;
@@ -199,7 +186,7 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         }
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         GlideTrace.beginSectionFormat("DecodeJob#run(reason=%s, model=%s)", this.runReason, this.model);
         DataFetcher<?> dataFetcher = this.currentFetcher;
@@ -350,12 +337,12 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         this.callback.reschedule(this);
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
+    @Override
     public void reschedule() {
         reschedule(RunReason.SWITCH_TO_SOURCE_SERVICE);
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
+    @Override
     public void onDataFetcherReady(Key key, Object obj, DataFetcher<?> dataFetcher, DataSource dataSource, Key key2) {
         this.currentSourceKey = key;
         this.currentData = obj;
@@ -375,7 +362,7 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
+    @Override
     public void onDataFetcherFailed(Key key, Exception exc, DataFetcher<?> dataFetcher, DataSource dataSource) {
         dataFetcher.cleanup();
         GlideException glideException = new GlideException("Fetching data failed", exc);
@@ -417,7 +404,6 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void notifyEncodeAndRelease(Resource<R> resource, DataSource dataSource, boolean z) {
         LockedResource lockedResource;
         GlideTrace.beginSection("DecodeJob.notifyEncodeAndRelease");
@@ -499,7 +485,7 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         Log.v(TAG, str + " in " + LogTime.getElapsedMillis(j) + ", load key: " + this.loadKey + (str2 != null ? ", " + str2 : "") + ", thread: " + Thread.currentThread().getName());
     }
 
-    @Override // com.bumptech.glide.util.pool.FactoryPools.Poolable
+    @Override
     public StateVerifier getVerifier() {
         return this.stateVerifier;
     }
@@ -548,13 +534,10 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         return resource2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.bumptech.glide.load.engine.DecodeJob$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$EncodeStrategy;
-        static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$engine$DecodeJob$RunReason;
-        static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$bumptech$glide$load$EncodeStrategy;
+        static final int[] $SwitchMap$com$bumptech$glide$load$engine$DecodeJob$RunReason;
+        static final int[] $SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage;
 
         static {
             int[] iArr = new int[EncodeStrategy.values().length];
@@ -606,24 +589,20 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class DecodeCallback<Z> implements DecodePath.DecodeCallback<Z> {
+    private final class DecodeCallback<Z> implements DecodePath.DecodeCallback<Z> {
         private final DataSource dataSource;
 
         DecodeCallback(DataSource dataSource) {
             this.dataSource = dataSource;
         }
 
-        @Override // com.bumptech.glide.load.engine.DecodePath.DecodeCallback
+        @Override
         public Resource<Z> onResourceDecoded(Resource<Z> resource) {
             return DecodeJob.this.onResourceDecoded(this.dataSource, resource);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ReleaseManager {
+    private static class ReleaseManager {
         private boolean isEncodeComplete;
         private boolean isFailed;
         private boolean isReleased;
@@ -657,9 +636,7 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class DeferredEncodeManager<Z> {
+    private static class DeferredEncodeManager<Z> {
         private ResourceEncoder<Z> encoder;
         private Key key;
         private LockedResource<Z> toEncode;
@@ -667,7 +644,6 @@ class DecodeJob<R> implements DataFetcherGenerator.FetcherReadyCallback, Runnabl
         DeferredEncodeManager() {
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         <X> void init(Key key, ResourceEncoder<X> resourceEncoder, LockedResource<X> lockedResource) {
             this.key = key;
             this.encoder = resourceEncoder;

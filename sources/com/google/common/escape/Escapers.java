@@ -6,17 +6,15 @@ import java.util.Map;
 import javax.annotation.CheckForNull;
 import kotlin.jvm.internal.CharCompanionObject;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Escapers {
-    private static final Escaper NULL_ESCAPER = new CharEscaper() { // from class: com.google.common.escape.Escapers.1
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.escape.CharEscaper
+    private static final Escaper NULL_ESCAPER = new CharEscaper() {
+        @Override
         @CheckForNull
-        public char[] escape(char c) {
+        protected char[] escape(char c) {
             return null;
         }
 
-        @Override // com.google.common.escape.CharEscaper, com.google.common.escape.Escaper
+        @Override
         public String escape(String string) {
             return (String) Preconditions.checkNotNull(string);
         }
@@ -33,7 +31,6 @@ public final class Escapers {
         return new Builder();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private final Map<Character, String> replacementMap;
         private char safeMax;
@@ -66,7 +63,7 @@ public final class Escapers {
         }
 
         public Escaper build() {
-            return new ArrayBasedCharEscaper(this.replacementMap, this.safeMin, this.safeMax) { // from class: com.google.common.escape.Escapers.Builder.1
+            return new ArrayBasedCharEscaper(this.replacementMap, this.safeMin, this.safeMax) {
                 @CheckForNull
                 private final char[] replacementChars;
 
@@ -74,7 +71,7 @@ public final class Escapers {
                     this.replacementChars = Builder.this.unsafeReplacement != null ? Builder.this.unsafeReplacement.toCharArray() : null;
                 }
 
-                @Override // com.google.common.escape.ArrayBasedCharEscaper
+                @Override
                 @CheckForNull
                 protected char[] escapeUnsafe(char c) {
                     return this.replacementChars;

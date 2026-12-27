@@ -13,7 +13,6 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes4.dex */
 public class FcmBroadcastProcessor {
     private static final String EXTRA_BINARY_DATA = "rawData";
     private static final String EXTRA_BINARY_DATA_BASE_64 = "gcm.rawData64";
@@ -47,25 +46,24 @@ public class FcmBroadcastProcessor {
         if (z && !z2) {
             return bindToMessagingService(context, intent, z2);
         }
-        return Tasks.call(this.executor, new Callable() { // from class: com.google.firebase.messaging.FcmBroadcastProcessor$$ExternalSyntheticLambda1
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.executor, new Callable() {
+            @Override
             public final Object call() {
                 Integer valueOf;
                 valueOf = Integer.valueOf(ServiceStarter.getInstance().startMessagingService(context, intent));
                 return valueOf;
             }
-        }).continueWithTask(this.executor, new Continuation() { // from class: com.google.firebase.messaging.FcmBroadcastProcessor$$ExternalSyntheticLambda2
-            @Override // com.google.android.gms.tasks.Continuation
+        }).continueWithTask(this.executor, new Continuation() {
+            @Override
             public final Object then(Task task) {
                 return FcmBroadcastProcessor.lambda$startMessagingService$2(context, intent, z2, task);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Task lambda$startMessagingService$2(Context context, Intent intent, boolean z, Task task) throws Exception {
-        return (PlatformVersion.isAtLeastO() && ((Integer) task.getResult()).intValue() == 402) ? bindToMessagingService(context, intent, z).continueWith(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new Continuation() { // from class: com.google.firebase.messaging.FcmBroadcastProcessor$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.Continuation
+    static Task lambda$startMessagingService$2(Context context, Intent intent, boolean z, Task task) throws Exception {
+        return (PlatformVersion.isAtLeastO() && ((Integer) task.getResult()).intValue() == 402) ? bindToMessagingService(context, intent, z).continueWith(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new Continuation() {
+            @Override
             public final Object then(Task task2) {
                 Integer valueOf;
                 valueOf = Integer.valueOf((int) TypedValues.CycleType.TYPE_ALPHA);
@@ -87,16 +85,15 @@ public class FcmBroadcastProcessor {
             }
             return Tasks.forResult(-1);
         }
-        return serviceConnection.sendIntent(intent).continueWith(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new Continuation() { // from class: com.google.firebase.messaging.FcmBroadcastProcessor$$ExternalSyntheticLambda3
-            @Override // com.google.android.gms.tasks.Continuation
+        return serviceConnection.sendIntent(intent).continueWith(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new Continuation() {
+            @Override
             public final Object then(Task task) {
                 return FcmBroadcastProcessor.lambda$bindToMessagingService$3(task);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Integer lambda$bindToMessagingService$3(Task task) throws Exception {
+    static Integer lambda$bindToMessagingService$3(Task task) throws Exception {
         return -1;
     }
 

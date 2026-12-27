@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.airbnb.lottie.LottieAnimationView;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudArizonaTrainJobBinding implements ViewBinding {
     public final ImageView endPointIc;
     public final TextView income;
@@ -59,7 +58,7 @@ public final class HudArizonaTrainJobBinding implements ViewBinding {
         this.warningsCountTitle = warningsCountTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

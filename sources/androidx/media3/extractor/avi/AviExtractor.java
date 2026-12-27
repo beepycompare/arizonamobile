@@ -24,7 +24,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public final class AviExtractor implements Extractor {
     private static final int AVIIF_KEYFRAME = 16;
     public static final int FLAG_EMIT_RAW_SUBTITLE_DATA = 1;
@@ -72,11 +71,10 @@ public final class AviExtractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
@@ -98,7 +96,7 @@ public final class AviExtractor implements Extractor {
         this.durationUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.state = 0;
         if (this.parseSubtitlesDuringExtraction) {
@@ -108,7 +106,7 @@ public final class AviExtractor implements Extractor {
         this.pendingReposition = -1L;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         extractorInput.peekFully(this.scratch.getData(), 0, 12);
         this.scratch.setPosition(0);
@@ -119,7 +117,7 @@ public final class AviExtractor implements Extractor {
         return this.scratch.readLittleEndianInt() == 541677121;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         if (resolvePendingReposition(extractorInput, positionHolder)) {
             return 1;
@@ -214,7 +212,7 @@ public final class AviExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.pendingReposition = -1L;
         this.currentChunkReader = null;
@@ -410,12 +408,10 @@ public final class AviExtractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class AviSeekMap implements SeekMap {
+    private class AviSeekMap implements SeekMap {
         private final long durationUs;
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public boolean isSeekable() {
             return true;
         }
@@ -424,12 +420,12 @@ public final class AviExtractor implements Extractor {
             this.durationUs = j;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             return this.durationUs;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j) {
             SeekMap.SeekPoints seekPoints = AviExtractor.this.chunkReaders[0].getSeekPoints(j);
             for (int i = 1; i < AviExtractor.this.chunkReaders.length; i++) {
@@ -442,7 +438,6 @@ public final class AviExtractor implements Extractor {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class ChunkHeaderHolder {
         public int chunkType;
         public int listType;

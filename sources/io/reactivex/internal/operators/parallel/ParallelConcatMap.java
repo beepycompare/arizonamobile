@@ -7,7 +7,6 @@ import io.reactivex.internal.util.ErrorMode;
 import io.reactivex.parallel.ParallelFlowable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class ParallelConcatMap<T, R> extends ParallelFlowable<R> {
     final ErrorMode errorMode;
     final Function<? super T, ? extends Publisher<? extends R>> mapper;
@@ -21,12 +20,12 @@ public final class ParallelConcatMap<T, R> extends ParallelFlowable<R> {
         this.errorMode = (ErrorMode) ObjectHelper.requireNonNull(errorMode, "errorMode");
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super R>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;

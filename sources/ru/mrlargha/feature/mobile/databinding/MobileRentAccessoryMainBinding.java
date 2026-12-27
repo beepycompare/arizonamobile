@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryMainBinding implements ViewBinding {
     public final CustomCardView btnAll;
     public final CustomCardView btnFilter;
@@ -51,7 +50,7 @@ public final class MobileRentAccessoryMainBinding implements ViewBinding {
         this.tvWarehouse = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

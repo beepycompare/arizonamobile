@@ -27,9 +27,7 @@ import okhttp3.internal._UtilJvmKt;
 import okio.Buffer;
 import okio.BufferedSource;
 import okio.ByteString;
-/* compiled from: ResponseBody.kt */
 @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b&\u0018\u0000 \"2\u00020\u0001:\u0002!\"B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\n\u0010\u0006\u001a\u0004\u0018\u00010\u0007H&J\b\u0010\b\u001a\u00020\tH&J\u0006\u0010\n\u001a\u00020\u000bJ\b\u0010\f\u001a\u00020\rH&J\u0006\u0010\u000e\u001a\u00020\u000fJ\u0006\u0010\u0010\u001a\u00020\u0011JD\u0010\u0012\u001a\u0002H\u0013\"\b\b\u0000\u0010\u0013*\u00020\u0014*\u00020\u00002\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u0002H\u00130\u00162\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u0002H\u0013\u0012\u0004\u0012\u00020\u00180\u0016H\u0082\b¢\u0006\u0002\u0010\u0019J\u0006\u0010\u001a\u001a\u00020\u0005J\u0006\u0010\u001b\u001a\u00020\u001cJ\b\u0010\u001d\u001a\u00020\u001eH\u0002J\b\u0010\u001f\u001a\u00020 H\u0016R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lokhttp3/ResponseBody;", "Ljava/io/Closeable;", "<init>", "()V", "reader", "Ljava/io/Reader;", "contentType", "Lokhttp3/MediaType;", "contentLength", "", "byteStream", "Ljava/io/InputStream;", "source", "Lokio/BufferedSource;", "bytes", "", "byteString", "Lokio/ByteString;", "consumeSource", ExifInterface.GPS_DIRECTION_TRUE, "", "consumer", "Lkotlin/Function1;", "sizeMapper", "", "(Lokhttp3/ResponseBody;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "charStream", TypedValues.Custom.S_STRING, "", "charset", "Ljava/nio/charset/Charset;", "close", "", "BomAwareReader", "Companion", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public abstract class ResponseBody implements Closeable {
     public static final Companion Companion;
     public static final ResponseBody EMPTY;
@@ -89,8 +87,6 @@ public abstract class ResponseBody implements Closeable {
         return source().inputStream();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v5, types: [T, java.lang.Object] */
     private final <T> T consumeSource(ResponseBody responseBody, Function1<? super BufferedSource, ? extends T> function1, Function1<? super T, Integer> function12) {
         long contentLength = responseBody.contentLength();
         if (contentLength > SieveCacheKt.NodeLinkMask) {
@@ -141,10 +137,6 @@ public abstract class ResponseBody implements Closeable {
         return reader;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v1, types: [java.lang.Throwable] */
-    /* JADX WARN: Type inference failed for: r4v2, types: [java.lang.Throwable] */
-    /* JADX WARN: Type inference failed for: r4v6 */
     public final String string() throws IOException {
         BufferedSource source = source();
         String th = null;
@@ -181,14 +173,12 @@ public abstract class ResponseBody implements Closeable {
         return Internal.charsetOrUtf8(contentType());
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         _UtilCommonKt.closeQuietly(source());
     }
 
-    /* compiled from: ResponseBody.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0019\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J \u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\fH\u0016J\b\u0010\u0011\u001a\u00020\u0012H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u0001X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lokhttp3/ResponseBody$BomAwareReader;", "Ljava/io/Reader;", "source", "Lokio/BufferedSource;", "charset", "Ljava/nio/charset/Charset;", "<init>", "(Lokio/BufferedSource;Ljava/nio/charset/Charset;)V", "closed", "", "delegate", "read", "", "cbuf", "", DebugKt.DEBUG_PROPERTY_VALUE_OFF, "len", "close", "", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class BomAwareReader extends Reader {
         private final Charset charset;
         private boolean closed;
@@ -202,7 +192,7 @@ public abstract class ResponseBody implements Closeable {
             this.charset = charset;
         }
 
-        @Override // java.io.Reader
+        @Override
         public int read(char[] cbuf, int i, int i2) throws IOException {
             Intrinsics.checkNotNullParameter(cbuf, "cbuf");
             if (this.closed) {
@@ -216,7 +206,7 @@ public abstract class ResponseBody implements Closeable {
             return inputStreamReader.read(cbuf, i, i2);
         }
 
-        @Override // java.io.Reader, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() throws IOException {
             this.closed = true;
             Reader reader = this.delegate;
@@ -228,18 +218,16 @@ public abstract class ResponseBody implements Closeable {
         }
     }
 
-    /* compiled from: ResponseBody.kt */
     @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001d\u0010\u0006\u001a\u00020\u0005*\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ\u001d\u0010\u0006\u001a\u00020\u0005*\u00020\u000b2\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ\u001d\u0010\u0006\u001a\u00020\u0005*\u00020\f2\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ'\u0010\r\u001a\u00020\u0005*\u00020\u000e2\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t2\b\b\u0002\u0010\u000f\u001a\u00020\u0010H\u0007¢\u0006\u0002\b\nJ\u001a\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0011\u001a\u00020\u0007H\u0007J\u001a\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0011\u001a\u00020\u000bH\u0007J\u001a\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0011\u001a\u00020\fH\u0007J\"\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u000eH\u0007R\u0010\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lokhttp3/ResponseBody$Companion;", "", "<init>", "()V", "EMPTY", "Lokhttp3/ResponseBody;", "toResponseBody", "", "contentType", "Lokhttp3/MediaType;", "create", "", "Lokio/ByteString;", "asResponseBody", "Lokio/BufferedSource;", "contentLength", "", FirebaseAnalytics.Param.CONTENT, "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        public static /* synthetic */ ResponseBody create$default(Companion companion, String str, MediaType mediaType, int i, Object obj) {
+        public static ResponseBody create$default(Companion companion, String str, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -254,7 +242,7 @@ public abstract class ResponseBody implements Closeable {
             return create(writeString, chooseCharset.component2(), writeString.size());
         }
 
-        public static /* synthetic */ ResponseBody create$default(Companion companion, byte[] bArr, MediaType mediaType, int i, Object obj) {
+        public static ResponseBody create$default(Companion companion, byte[] bArr, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -267,7 +255,7 @@ public abstract class ResponseBody implements Closeable {
             return create(new Buffer().write(bArr), mediaType, bArr.length);
         }
 
-        public static /* synthetic */ ResponseBody create$default(Companion companion, ByteString byteString, MediaType mediaType, int i, Object obj) {
+        public static ResponseBody create$default(Companion companion, ByteString byteString, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -280,7 +268,7 @@ public abstract class ResponseBody implements Closeable {
             return create(new Buffer().write(byteString), mediaType, byteString.size());
         }
 
-        public static /* synthetic */ ResponseBody create$default(Companion companion, BufferedSource bufferedSource, MediaType mediaType, long j, int i, Object obj) {
+        public static ResponseBody create$default(Companion companion, BufferedSource bufferedSource, MediaType mediaType, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -293,18 +281,18 @@ public abstract class ResponseBody implements Closeable {
         @JvmStatic
         public final ResponseBody create(final BufferedSource bufferedSource, final MediaType mediaType, final long j) {
             Intrinsics.checkNotNullParameter(bufferedSource, "<this>");
-            return new ResponseBody() { // from class: okhttp3.ResponseBody$Companion$asResponseBody$1
-                @Override // okhttp3.ResponseBody
+            return new ResponseBody() {
+                @Override
                 public MediaType contentType() {
                     return MediaType.this;
                 }
 
-                @Override // okhttp3.ResponseBody
+                @Override
                 public long contentLength() {
                     return j;
                 }
 
-                @Override // okhttp3.ResponseBody
+                @Override
                 public BufferedSource source() {
                     return bufferedSource;
                 }
@@ -346,10 +334,6 @@ public abstract class ResponseBody implements Closeable {
         EMPTY = Companion.create$default(companion, ByteString.EMPTY, (MediaType) null, 1, (Object) null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v1, types: [java.lang.Throwable] */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Throwable] */
     public final byte[] bytes() throws IOException {
         long contentLength = contentLength();
         if (contentLength > SieveCacheKt.NodeLinkMask) {
@@ -388,10 +372,6 @@ public abstract class ResponseBody implements Closeable {
         throw th;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v1, types: [java.lang.Throwable] */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Throwable] */
     public final ByteString byteString() throws IOException {
         long contentLength = contentLength();
         if (contentLength > SieveCacheKt.NodeLinkMask) {

@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.viewbinding.ViewBinding;
 import com.arizona.common.ui.KeyboardButton;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class BinderButtoinItemViewBinding implements ViewBinding {
     private final KeyboardButton rootView;
 
@@ -14,7 +13,7 @@ public final class BinderButtoinItemViewBinding implements ViewBinding {
         this.rootView = rootView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public KeyboardButton getRoot() {
         return this.rootView;
     }

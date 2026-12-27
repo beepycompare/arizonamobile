@@ -7,26 +7,20 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlinx.coroutines.flow.Flow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Merge.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2", f = "Merge.kt", i = {0}, l = {RectListKt.BitOffsetForGesturable}, m = "emit", n = {"inner"}, s = {"L$0"}, v = 1)
-/* loaded from: classes5.dex */
-public final class ChannelFlowMerge$collectTo$2$emit$1 extends ContinuationImpl {
+final class ChannelFlowMerge$collectTo$2$emit$1 extends ContinuationImpl {
     Object L$0;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ ChannelFlowMerge$collectTo$2<T> this$0;
+    Object result;
+    final ChannelFlowMerge$collectTo$2<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ChannelFlowMerge$collectTo$2$emit$1(ChannelFlowMerge$collectTo$2<? super T> channelFlowMerge$collectTo$2, Continuation<? super ChannelFlowMerge$collectTo$2$emit$1> continuation) {
+    ChannelFlowMerge$collectTo$2$emit$1(ChannelFlowMerge$collectTo$2<? super T> channelFlowMerge$collectTo$2, Continuation<? super ChannelFlowMerge$collectTo$2$emit$1> continuation) {
         super(continuation);
         this.this$0 = channelFlowMerge$collectTo$2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

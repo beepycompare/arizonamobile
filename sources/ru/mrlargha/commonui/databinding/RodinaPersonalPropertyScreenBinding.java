@@ -14,7 +14,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class RodinaPersonalPropertyScreenBinding implements ViewBinding {
     public final Barrier barrier2;
     public final Guideline guideline;
@@ -46,7 +45,7 @@ public final class RodinaPersonalPropertyScreenBinding implements ViewBinding {
         this.rodinaPersonalPropertyTitle = rodinaPersonalPropertyTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

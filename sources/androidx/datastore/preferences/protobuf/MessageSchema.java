@@ -4,9 +4,7 @@ import androidx.compose.ui.spatial.RectListKt;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.datastore.preferences.protobuf.ArrayDecoders;
 import androidx.datastore.preferences.protobuf.ByteString;
-import androidx.datastore.preferences.protobuf.FieldSet;
 import androidx.datastore.preferences.protobuf.Internal;
-import androidx.datastore.preferences.protobuf.InvalidProtocolBufferException;
 import androidx.datastore.preferences.protobuf.MapEntryLite;
 import androidx.datastore.preferences.protobuf.WireFormat;
 import androidx.datastore.preferences.protobuf.Writer;
@@ -17,10 +15,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import sun.misc.Unsafe;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class MessageSchema<T> implements Schema<T> {
+final class MessageSchema<T> implements Schema<T> {
     private static final int CHECK_INITIALIZED_BIT = 1024;
     private static final int ENFORCE_UTF8_MASK = 536870912;
     private static final int FIELD_TYPE_MASK = 267386880;
@@ -95,540 +91,23 @@ public final class MessageSchema<T> implements Schema<T> {
         this.mapFieldSchema = mapFieldSchema;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> MessageSchema<T> newSchema(Class<T> messageClass, MessageInfo messageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
+    static <T> MessageSchema<T> newSchema(Class<T> messageClass, MessageInfo messageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
         if (messageInfo instanceof RawMessageInfo) {
             return newSchemaForRawMessageInfo((RawMessageInfo) messageInfo, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
         }
         return newSchemaForMessageInfo((StructuralMessageInfo) messageInfo, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0250  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x0253  */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x026a  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x026d  */
-    /* JADX WARN: Removed duplicated region for block: B:163:0x0325  */
-    /* JADX WARN: Removed duplicated region for block: B:181:0x0380  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static <T> MessageSchema<T> newSchemaForRawMessageInfo(RawMessageInfo messageInfo, NewInstanceSchema newInstanceSchema, ListFieldSchema listFieldSchema, UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MapFieldSchema mapFieldSchema) {
-        int i;
-        int charAt;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int[] iArr;
-        int i6;
-        int i7;
-        int i8;
-        char charAt2;
-        int i9;
-        char charAt3;
-        int i10;
-        char charAt4;
-        int i11;
-        char charAt5;
-        int i12;
-        char charAt6;
-        int i13;
-        char charAt7;
-        int i14;
-        char charAt8;
-        int i15;
-        char charAt9;
-        int i16;
-        int i17;
-        int i18;
-        int i19;
-        int objectFieldOffset;
-        String str;
-        int i20;
-        int i21;
-        int i22;
-        int i23;
-        int i24;
-        int i25;
-        java.lang.reflect.Field reflectField;
-        char charAt10;
-        int i26;
-        int i27;
-        Object obj;
-        java.lang.reflect.Field reflectField2;
-        Object obj2;
-        java.lang.reflect.Field reflectField3;
-        int i28;
-        char charAt11;
-        int i29;
-        char charAt12;
-        int i30;
-        char charAt13;
-        int i31;
-        char charAt14;
-        String stringInfo = messageInfo.getStringInfo();
-        int length = stringInfo.length();
-        char c = 55296;
-        if (stringInfo.charAt(0) >= 55296) {
-            int i32 = 1;
-            while (true) {
-                i = i32 + 1;
-                if (stringInfo.charAt(i32) < 55296) {
-                    break;
-                }
-                i32 = i;
-            }
-        } else {
-            i = 1;
-        }
-        int i33 = i + 1;
-        int charAt15 = stringInfo.charAt(i);
-        if (charAt15 >= 55296) {
-            int i34 = charAt15 & 8191;
-            int i35 = 13;
-            while (true) {
-                i31 = i33 + 1;
-                charAt14 = stringInfo.charAt(i33);
-                if (charAt14 < 55296) {
-                    break;
-                }
-                i34 |= (charAt14 & 8191) << i35;
-                i35 += 13;
-                i33 = i31;
-            }
-            charAt15 = i34 | (charAt14 << i35);
-            i33 = i31;
-        }
-        if (charAt15 == 0) {
-            i4 = 0;
-            charAt = 0;
-            i3 = 0;
-            i7 = 0;
-            i2 = 0;
-            i6 = 0;
-            iArr = EMPTY_INT_ARRAY;
-            i5 = 0;
-        } else {
-            int i36 = i33 + 1;
-            int charAt16 = stringInfo.charAt(i33);
-            if (charAt16 >= 55296) {
-                int i37 = charAt16 & 8191;
-                int i38 = 13;
-                while (true) {
-                    i15 = i36 + 1;
-                    charAt9 = stringInfo.charAt(i36);
-                    if (charAt9 < 55296) {
-                        break;
-                    }
-                    i37 |= (charAt9 & 8191) << i38;
-                    i38 += 13;
-                    i36 = i15;
-                }
-                charAt16 = i37 | (charAt9 << i38);
-                i36 = i15;
-            }
-            int i39 = i36 + 1;
-            int charAt17 = stringInfo.charAt(i36);
-            if (charAt17 >= 55296) {
-                int i40 = charAt17 & 8191;
-                int i41 = 13;
-                while (true) {
-                    i14 = i39 + 1;
-                    charAt8 = stringInfo.charAt(i39);
-                    if (charAt8 < 55296) {
-                        break;
-                    }
-                    i40 |= (charAt8 & 8191) << i41;
-                    i41 += 13;
-                    i39 = i14;
-                }
-                charAt17 = i40 | (charAt8 << i41);
-                i39 = i14;
-            }
-            int i42 = i39 + 1;
-            int charAt18 = stringInfo.charAt(i39);
-            if (charAt18 >= 55296) {
-                int i43 = charAt18 & 8191;
-                int i44 = 13;
-                while (true) {
-                    i13 = i42 + 1;
-                    charAt7 = stringInfo.charAt(i42);
-                    if (charAt7 < 55296) {
-                        break;
-                    }
-                    i43 |= (charAt7 & 8191) << i44;
-                    i44 += 13;
-                    i42 = i13;
-                }
-                charAt18 = i43 | (charAt7 << i44);
-                i42 = i13;
-            }
-            int i45 = i42 + 1;
-            int charAt19 = stringInfo.charAt(i42);
-            if (charAt19 >= 55296) {
-                int i46 = charAt19 & 8191;
-                int i47 = 13;
-                while (true) {
-                    i12 = i45 + 1;
-                    charAt6 = stringInfo.charAt(i45);
-                    if (charAt6 < 55296) {
-                        break;
-                    }
-                    i46 |= (charAt6 & 8191) << i47;
-                    i47 += 13;
-                    i45 = i12;
-                }
-                charAt19 = i46 | (charAt6 << i47);
-                i45 = i12;
-            }
-            int i48 = i45 + 1;
-            charAt = stringInfo.charAt(i45);
-            if (charAt >= 55296) {
-                int i49 = charAt & 8191;
-                int i50 = 13;
-                while (true) {
-                    i11 = i48 + 1;
-                    charAt5 = stringInfo.charAt(i48);
-                    if (charAt5 < 55296) {
-                        break;
-                    }
-                    i49 |= (charAt5 & 8191) << i50;
-                    i50 += 13;
-                    i48 = i11;
-                }
-                charAt = i49 | (charAt5 << i50);
-                i48 = i11;
-            }
-            int i51 = i48 + 1;
-            int charAt20 = stringInfo.charAt(i48);
-            if (charAt20 >= 55296) {
-                int i52 = charAt20 & 8191;
-                int i53 = 13;
-                while (true) {
-                    i10 = i51 + 1;
-                    charAt4 = stringInfo.charAt(i51);
-                    if (charAt4 < 55296) {
-                        break;
-                    }
-                    i52 |= (charAt4 & 8191) << i53;
-                    i53 += 13;
-                    i51 = i10;
-                }
-                charAt20 = i52 | (charAt4 << i53);
-                i51 = i10;
-            }
-            int i54 = i51 + 1;
-            int charAt21 = stringInfo.charAt(i51);
-            if (charAt21 >= 55296) {
-                int i55 = charAt21 & 8191;
-                int i56 = 13;
-                while (true) {
-                    i9 = i54 + 1;
-                    charAt3 = stringInfo.charAt(i54);
-                    if (charAt3 < 55296) {
-                        break;
-                    }
-                    i55 |= (charAt3 & 8191) << i56;
-                    i56 += 13;
-                    i54 = i9;
-                }
-                charAt21 = i55 | (charAt3 << i56);
-                i54 = i9;
-            }
-            int i57 = i54 + 1;
-            int charAt22 = stringInfo.charAt(i54);
-            if (charAt22 >= 55296) {
-                int i58 = charAt22 & 8191;
-                int i59 = 13;
-                while (true) {
-                    i8 = i57 + 1;
-                    charAt2 = stringInfo.charAt(i57);
-                    if (charAt2 < 55296) {
-                        break;
-                    }
-                    i58 |= (charAt2 & 8191) << i59;
-                    i59 += 13;
-                    i57 = i8;
-                }
-                charAt22 = i58 | (charAt2 << i59);
-                i57 = i8;
-            }
-            int[] iArr2 = new int[charAt22 + charAt20 + charAt21];
-            i2 = (charAt16 * 2) + charAt17;
-            int i60 = charAt20;
-            i3 = charAt18;
-            i4 = i60;
-            i5 = charAt16;
-            iArr = iArr2;
-            i6 = charAt22;
-            i33 = i57;
-            i7 = charAt19;
-        }
-        Unsafe unsafe = UNSAFE;
-        Object[] objects = messageInfo.getObjects();
-        Class<?> cls = messageInfo.getDefaultInstance().getClass();
-        int[] iArr3 = new int[charAt * 3];
-        Object[] objArr = new Object[charAt * 2];
-        int i61 = i6 + i4;
-        int i62 = i61;
-        int i63 = i6;
-        int i64 = 0;
-        int i65 = 0;
-        while (i33 < length) {
-            int i66 = i33 + 1;
-            int charAt23 = stringInfo.charAt(i33);
-            if (charAt23 >= c) {
-                int i67 = charAt23 & 8191;
-                int i68 = i66;
-                int i69 = 13;
-                while (true) {
-                    i30 = i68 + 1;
-                    charAt13 = stringInfo.charAt(i68);
-                    if (charAt13 < c) {
-                        break;
-                    }
-                    i67 |= (charAt13 & 8191) << i69;
-                    i69 += 13;
-                    i68 = i30;
-                }
-                charAt23 = i67 | (charAt13 << i69);
-                i16 = i30;
-            } else {
-                i16 = i66;
-            }
-            int i70 = i16 + 1;
-            int charAt24 = stringInfo.charAt(i16);
-            if (charAt24 >= c) {
-                int i71 = charAt24 & 8191;
-                int i72 = i70;
-                int i73 = 13;
-                while (true) {
-                    i29 = i72 + 1;
-                    charAt12 = stringInfo.charAt(i72);
-                    if (charAt12 < c) {
-                        break;
-                    }
-                    i71 |= (charAt12 & 8191) << i73;
-                    i73 += 13;
-                    i72 = i29;
-                }
-                charAt24 = i71 | (charAt12 << i73);
-                i17 = i29;
-            } else {
-                i17 = i70;
-            }
-            int i74 = charAt24 & 255;
-            int i75 = length;
-            if ((charAt24 & 1024) != 0) {
-                iArr[i64] = i65;
-                i64++;
-            }
-            int[] iArr4 = iArr3;
-            if (i74 >= 51) {
-                int i76 = i17 + 1;
-                int charAt25 = stringInfo.charAt(i17);
-                char c2 = 55296;
-                if (charAt25 >= 55296) {
-                    int i77 = charAt25 & 8191;
-                    int i78 = 13;
-                    while (true) {
-                        i28 = i76 + 1;
-                        charAt11 = stringInfo.charAt(i76);
-                        if (charAt11 < c2) {
-                            break;
-                        }
-                        i77 |= (charAt11 & 8191) << i78;
-                        i78 += 13;
-                        i76 = i28;
-                        c2 = 55296;
-                    }
-                    charAt25 = i77 | (charAt11 << i78);
-                    i76 = i28;
-                }
-                int i79 = i74 - 51;
-                int i80 = i76;
-                if (i79 == 9 || i79 == 17) {
-                    i27 = i2 + 1;
-                    objArr[((i65 / 3) * 2) + 1] = objects[i2];
-                } else {
-                    if (i79 == 12 && (messageInfo.getSyntax().equals(ProtoSyntax.PROTO2) || (charAt24 & 2048) != 0)) {
-                        i27 = i2 + 1;
-                        objArr[((i65 / 3) * 2) + 1] = objects[i2];
-                    }
-                    int i81 = charAt25 * 2;
-                    obj = objects[i81];
-                    if (!(obj instanceof java.lang.reflect.Field)) {
-                        reflectField2 = (java.lang.reflect.Field) obj;
-                    } else {
-                        reflectField2 = reflectField(cls, (String) obj);
-                        objects[i81] = reflectField2;
-                    }
-                    int objectFieldOffset2 = (int) unsafe.objectFieldOffset(reflectField2);
-                    int i82 = i81 + 1;
-                    obj2 = objects[i82];
-                    if (!(obj2 instanceof java.lang.reflect.Field)) {
-                        reflectField3 = (java.lang.reflect.Field) obj2;
-                    } else {
-                        reflectField3 = reflectField(cls, (String) obj2);
-                        objects[i82] = reflectField3;
-                    }
-                    str = stringInfo;
-                    i24 = (int) unsafe.objectFieldOffset(reflectField3);
-                    i25 = objectFieldOffset2;
-                    i23 = 0;
-                    i18 = charAt23;
-                    i33 = i80;
-                }
-                i2 = i27;
-                int i812 = charAt25 * 2;
-                obj = objects[i812];
-                if (!(obj instanceof java.lang.reflect.Field)) {
-                }
-                int objectFieldOffset22 = (int) unsafe.objectFieldOffset(reflectField2);
-                int i822 = i812 + 1;
-                obj2 = objects[i822];
-                if (!(obj2 instanceof java.lang.reflect.Field)) {
-                }
-                str = stringInfo;
-                i24 = (int) unsafe.objectFieldOffset(reflectField3);
-                i25 = objectFieldOffset22;
-                i23 = 0;
-                i18 = charAt23;
-                i33 = i80;
-            } else {
-                int i83 = i2 + 1;
-                java.lang.reflect.Field reflectField4 = reflectField(cls, (String) objects[i2]);
-                if (i74 == 9 || i74 == 17) {
-                    i18 = charAt23;
-                    objArr[((i65 / 3) * 2) + 1] = reflectField4.getType();
-                } else {
-                    if (i74 == 27 || i74 == 49) {
-                        i18 = charAt23;
-                        i26 = i2 + 2;
-                        objArr[((i65 / 3) * 2) + 1] = objects[i83];
-                    } else if (i74 == 12 || i74 == 30 || i74 == 44) {
-                        i18 = charAt23;
-                        if (messageInfo.getSyntax() == ProtoSyntax.PROTO2 || (charAt24 & 2048) != 0) {
-                            i26 = i2 + 2;
-                            objArr[((i65 / 3) * 2) + 1] = objects[i83];
-                        }
-                    } else if (i74 == 50) {
-                        int i84 = i63 + 1;
-                        iArr[i63] = i65;
-                        int i85 = (i65 / 3) * 2;
-                        int i86 = i2 + 2;
-                        objArr[i85] = objects[i83];
-                        if ((charAt24 & 2048) != 0) {
-                            i19 = i2 + 3;
-                            objArr[i85 + 1] = objects[i86];
-                            i18 = charAt23;
-                            i63 = i84;
-                        } else {
-                            i19 = i86;
-                            i63 = i84;
-                            i18 = charAt23;
-                        }
-                        objectFieldOffset = (int) unsafe.objectFieldOffset(reflectField4);
-                        if ((charAt24 & 4096) != 0 || i74 > 17) {
-                            str = stringInfo;
-                            i20 = i19;
-                            i21 = 1048575;
-                            i22 = i17;
-                            i23 = 0;
-                        } else {
-                            int i87 = i17 + 1;
-                            int charAt26 = stringInfo.charAt(i17);
-                            if (charAt26 >= 55296) {
-                                int i88 = charAt26 & 8191;
-                                int i89 = 13;
-                                while (true) {
-                                    i22 = i87 + 1;
-                                    charAt10 = stringInfo.charAt(i87);
-                                    if (charAt10 < 55296) {
-                                        break;
-                                    }
-                                    i88 |= (charAt10 & 8191) << i89;
-                                    i89 += 13;
-                                    i87 = i22;
-                                }
-                                charAt26 = i88 | (charAt10 << i89);
-                            } else {
-                                i22 = i87;
-                            }
-                            int i90 = (i5 * 2) + (charAt26 / 32);
-                            Object obj3 = objects[i90];
-                            str = stringInfo;
-                            if (obj3 instanceof java.lang.reflect.Field) {
-                                reflectField = (java.lang.reflect.Field) obj3;
-                            } else {
-                                reflectField = reflectField(cls, (String) obj3);
-                                objects[i90] = reflectField;
-                            }
-                            i20 = i19;
-                            i21 = (int) unsafe.objectFieldOffset(reflectField);
-                            i23 = charAt26 % 32;
-                        }
-                        int i91 = i21;
-                        if (i74 >= 18 && i74 <= 49) {
-                            iArr[i62] = objectFieldOffset;
-                            i62++;
-                        }
-                        i24 = i91;
-                        i25 = objectFieldOffset;
-                        i2 = i20;
-                        i33 = i22;
-                    } else {
-                        i18 = charAt23;
-                    }
-                    i19 = i26;
-                    objectFieldOffset = (int) unsafe.objectFieldOffset(reflectField4);
-                    if ((charAt24 & 4096) != 0) {
-                    }
-                    str = stringInfo;
-                    i20 = i19;
-                    i21 = 1048575;
-                    i22 = i17;
-                    i23 = 0;
-                    int i912 = i21;
-                    if (i74 >= 18) {
-                        iArr[i62] = objectFieldOffset;
-                        i62++;
-                    }
-                    i24 = i912;
-                    i25 = objectFieldOffset;
-                    i2 = i20;
-                    i33 = i22;
-                }
-                i19 = i83;
-                objectFieldOffset = (int) unsafe.objectFieldOffset(reflectField4);
-                if ((charAt24 & 4096) != 0) {
-                }
-                str = stringInfo;
-                i20 = i19;
-                i21 = 1048575;
-                i22 = i17;
-                i23 = 0;
-                int i9122 = i21;
-                if (i74 >= 18) {
-                }
-                i24 = i9122;
-                i25 = objectFieldOffset;
-                i2 = i20;
-                i33 = i22;
-            }
-            int i92 = i65 + 1;
-            iArr4[i65] = i18;
-            int i93 = i65 + 2;
-            int i94 = i24;
-            iArr4[i92] = ((charAt24 & 512) != 0 ? 536870912 : 0) | ((charAt24 & 256) != 0 ? 268435456 : 0) | ((charAt24 & 2048) != 0 ? Integer.MIN_VALUE : 0) | (i74 << 20) | i25;
-            i65 += 3;
-            iArr4[i93] = (i23 << 20) | i94;
-            length = i75;
-            iArr3 = iArr4;
-            stringInfo = str;
-            c = 55296;
-        }
-        return new MessageSchema<>(iArr3, objArr, i3, i7, messageInfo.getDefaultInstance(), messageInfo.getSyntax(), false, iArr, i6, i61, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
+    static <T> androidx.datastore.preferences.protobuf.MessageSchema<T> newSchemaForRawMessageInfo(androidx.datastore.preferences.protobuf.RawMessageInfo r33, androidx.datastore.preferences.protobuf.NewInstanceSchema r34, androidx.datastore.preferences.protobuf.ListFieldSchema r35, androidx.datastore.preferences.protobuf.UnknownFieldSchema<?, ?> r36, androidx.datastore.preferences.protobuf.ExtensionSchema<?> r37, androidx.datastore.preferences.protobuf.MapFieldSchema r38) {
+        /*
+            Method dump skipped, instructions count: 1005
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSchema.newSchemaForRawMessageInfo(androidx.datastore.preferences.protobuf.RawMessageInfo, androidx.datastore.preferences.protobuf.NewInstanceSchema, androidx.datastore.preferences.protobuf.ListFieldSchema, androidx.datastore.preferences.protobuf.UnknownFieldSchema, androidx.datastore.preferences.protobuf.ExtensionSchema, androidx.datastore.preferences.protobuf.MapFieldSchema):androidx.datastore.preferences.protobuf.MessageSchema");
     }
 
     private static java.lang.reflect.Field reflectField(Class<?> messageClass, String fieldName) {
@@ -715,84 +194,127 @@ public final class MessageSchema<T> implements Schema<T> {
         return new MessageSchema<>(iArr, objArr, fieldNumber, fieldNumber2, messageInfo.getDefaultInstance(), messageInfo.getSyntax(), true, iArr4, checkInitialized.length, checkInitialized.length + iArr2.length, newInstanceSchema, listFieldSchema, unknownFieldSchema, extensionSchema, mapFieldSchema);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00be  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void storeFieldData(FieldInfo fi, int[] buffer, int bufferIndex, Object[] objects) {
-        int objectFieldOffset;
-        int id;
-        long objectFieldOffset2;
-        int i;
-        int i2;
-        OneofInfo oneof = fi.getOneof();
-        if (oneof != null) {
-            id = fi.getType().id() + 51;
-            objectFieldOffset = (int) UnsafeUtil.objectFieldOffset(oneof.getValueField());
-            objectFieldOffset2 = UnsafeUtil.objectFieldOffset(oneof.getCaseField());
-        } else {
-            FieldType type = fi.getType();
-            objectFieldOffset = (int) UnsafeUtil.objectFieldOffset(fi.getField());
-            id = type.id();
-            if (!type.isList() && !type.isMap()) {
-                java.lang.reflect.Field presenceField = fi.getPresenceField();
-                i = presenceField == null ? 1048575 : (int) UnsafeUtil.objectFieldOffset(presenceField);
-                i2 = Integer.numberOfTrailingZeros(fi.getPresenceMask());
-            } else if (fi.getCachedSizeField() == null) {
-                i = 0;
-                i2 = 0;
-            } else {
-                objectFieldOffset2 = UnsafeUtil.objectFieldOffset(fi.getCachedSizeField());
-            }
-            buffer[bufferIndex] = fi.getFieldNumber();
-            buffer[bufferIndex + 1] = (fi.isRequired() ? 268435456 : 0) | (!fi.isEnforceUtf8() ? 536870912 : 0) | (id << 20) | objectFieldOffset;
-            buffer[bufferIndex + 2] = i | (i2 << 20);
-            Class<?> messageFieldClass = fi.getMessageFieldClass();
-            if (fi.getMapDefaultEntry() != null) {
-                if (messageFieldClass != null) {
-                    objects[((bufferIndex / 3) * 2) + 1] = messageFieldClass;
-                    return;
-                } else if (fi.getEnumVerifier() != null) {
-                    objects[((bufferIndex / 3) * 2) + 1] = fi.getEnumVerifier();
-                    return;
-                } else {
-                    return;
-                }
-            }
-            int i3 = (bufferIndex / 3) * 2;
-            objects[i3] = fi.getMapDefaultEntry();
-            if (messageFieldClass != null) {
-                objects[i3 + 1] = messageFieldClass;
-                return;
-            } else if (fi.getEnumVerifier() != null) {
-                objects[i3 + 1] = fi.getEnumVerifier();
-                return;
-            } else {
-                return;
-            }
-        }
-        i = (int) objectFieldOffset2;
-        i2 = 0;
-        buffer[bufferIndex] = fi.getFieldNumber();
-        if (!fi.isEnforceUtf8()) {
-        }
-        buffer[bufferIndex + 1] = (fi.isRequired() ? 268435456 : 0) | (!fi.isEnforceUtf8() ? 536870912 : 0) | (id << 20) | objectFieldOffset;
-        buffer[bufferIndex + 2] = i | (i2 << 20);
-        Class<?> messageFieldClass2 = fi.getMessageFieldClass();
-        if (fi.getMapDefaultEntry() != null) {
-        }
+    private static void storeFieldData(androidx.datastore.preferences.protobuf.FieldInfo r8, int[] r9, int r10, java.lang.Object[] r11) {
+        /*
+            androidx.datastore.preferences.protobuf.OneofInfo r0 = r8.getOneof()
+            r1 = 0
+            if (r0 == 0) goto L25
+            androidx.datastore.preferences.protobuf.FieldType r2 = r8.getType()
+            int r2 = r2.id()
+            int r2 = r2 + 51
+            java.lang.reflect.Field r3 = r0.getValueField()
+            long r3 = androidx.datastore.preferences.protobuf.UnsafeUtil.objectFieldOffset(r3)
+            int r3 = (int) r3
+            java.lang.reflect.Field r0 = r0.getCaseField()
+            long r4 = androidx.datastore.preferences.protobuf.UnsafeUtil.objectFieldOffset(r0)
+        L22:
+            int r0 = (int) r4
+            r4 = r1
+            goto L6c
+        L25:
+            androidx.datastore.preferences.protobuf.FieldType r0 = r8.getType()
+            java.lang.reflect.Field r2 = r8.getField()
+            long r2 = androidx.datastore.preferences.protobuf.UnsafeUtil.objectFieldOffset(r2)
+            int r3 = (int) r2
+            int r2 = r0.id()
+            boolean r4 = r0.isList()
+            if (r4 != 0) goto L5a
+            boolean r0 = r0.isMap()
+            if (r0 != 0) goto L5a
+            java.lang.reflect.Field r0 = r8.getPresenceField()
+            if (r0 != 0) goto L4c
+            r0 = 1048575(0xfffff, float:1.469367E-39)
+            goto L51
+        L4c:
+            long r4 = androidx.datastore.preferences.protobuf.UnsafeUtil.objectFieldOffset(r0)
+            int r0 = (int) r4
+        L51:
+            int r4 = r8.getPresenceMask()
+            int r4 = java.lang.Integer.numberOfTrailingZeros(r4)
+            goto L6c
+        L5a:
+            java.lang.reflect.Field r0 = r8.getCachedSizeField()
+            if (r0 != 0) goto L63
+            r0 = r1
+            r4 = r0
+            goto L6c
+        L63:
+            java.lang.reflect.Field r0 = r8.getCachedSizeField()
+            long r4 = androidx.datastore.preferences.protobuf.UnsafeUtil.objectFieldOffset(r0)
+            goto L22
+        L6c:
+            int r5 = r8.getFieldNumber()
+            r9[r10] = r5
+            int r5 = r10 + 1
+            boolean r6 = r8.isEnforceUtf8()
+            if (r6 == 0) goto L7d
+            r6 = 536870912(0x20000000, float:1.0842022E-19)
+            goto L7e
+        L7d:
+            r6 = r1
+        L7e:
+            boolean r7 = r8.isRequired()
+            if (r7 == 0) goto L86
+            r1 = 268435456(0x10000000, float:2.524355E-29)
+        L86:
+            r1 = r1 | r6
+            int r2 = r2 << 20
+            r1 = r1 | r2
+            r1 = r1 | r3
+            r9[r5] = r1
+            int r1 = r10 + 2
+            int r2 = r4 << 20
+            r0 = r0 | r2
+            r9[r1] = r0
+            java.lang.Class r9 = r8.getMessageFieldClass()
+            java.lang.Object r0 = r8.getMapDefaultEntry()
+            if (r0 == 0) goto Lbe
+            int r10 = r10 / 3
+            int r10 = r10 * 2
+            java.lang.Object r0 = r8.getMapDefaultEntry()
+            r11[r10] = r0
+            if (r9 == 0) goto Laf
+            int r10 = r10 + 1
+            r11[r10] = r9
+            return
+        Laf:
+            androidx.datastore.preferences.protobuf.Internal$EnumVerifier r9 = r8.getEnumVerifier()
+            if (r9 == 0) goto Ldb
+            int r10 = r10 + 1
+            androidx.datastore.preferences.protobuf.Internal$EnumVerifier r8 = r8.getEnumVerifier()
+            r11[r10] = r8
+            return
+        Lbe:
+            if (r9 == 0) goto Lc9
+            int r10 = r10 / 3
+            int r10 = r10 * 2
+            int r10 = r10 + 1
+            r11[r10] = r9
+            return
+        Lc9:
+            androidx.datastore.preferences.protobuf.Internal$EnumVerifier r9 = r8.getEnumVerifier()
+            if (r9 == 0) goto Ldb
+            int r10 = r10 / 3
+            int r10 = r10 * 2
+            int r10 = r10 + 1
+            androidx.datastore.preferences.protobuf.Internal$EnumVerifier r8 = r8.getEnumVerifier()
+            r11[r10] = r8
+        Ldb:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSchema.storeFieldData(androidx.datastore.preferences.protobuf.FieldInfo, int[], int, java.lang.Object[]):void");
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public T newInstance() {
         return (T) this.newInstanceSchema.newInstance(this.defaultInstance);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public boolean equals(T message, T other) {
         int length = this.buffer.length;
         for (int i = 0; i < length; i += 3) {
@@ -885,21 +407,21 @@ public final class MessageSchema<T> implements Schema<T> {
             case 50:
                 return SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
             case 51:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
             case 56:
             case 57:
             case 58:
             case 59:
             case 60:
             case 61:
-            case RectListKt.BitOffsetForGesturable /* 62 */:
+            case RectListKt.BitOffsetForGesturable:
             case 63:
             case 64:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
             case 67:
             case 68:
                 return isOneofCaseEqual(message, other, pos) && SchemaUtil.safeEquals(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(other, offset));
@@ -908,7 +430,7 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public int hashCode(T message) {
         int i;
         int hashLong;
@@ -1064,7 +586,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = Float.floatToIntBits(oneofFloatAt(message, offset));
@@ -1073,7 +595,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = Internal.hashLong(oneofLongAt(message, offset));
@@ -1082,7 +604,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = Internal.hashLong(oneofLongAt(message, offset));
@@ -1091,7 +613,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = oneofIntAt(message, offset);
@@ -1154,7 +676,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case RectListKt.BitOffsetForGesturable /* 62 */:
+                case RectListKt.BitOffsetForGesturable:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = oneofIntAt(message, offset);
@@ -1181,7 +703,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = Internal.hashLong(oneofLongAt(message, offset));
@@ -1190,7 +712,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     } else {
                         break;
                     }
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                     if (isOneofPresent(message, numberAt, i3)) {
                         i = i2 * 53;
                         hashLong = oneofIntAt(message, offset);
@@ -1223,7 +745,7 @@ public final class MessageSchema<T> implements Schema<T> {
         return this.hasExtensions ? (hashCode * 53) + this.extensionSchema.getExtensions(message).hashCode() : hashCode;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void mergeFrom(T message, T other) {
         checkMutable(message);
         other.getClass();
@@ -1397,10 +919,10 @@ public final class MessageSchema<T> implements Schema<T> {
                 SchemaUtil.mergeMap(this.mapFieldSchema, message, other, offset);
                 return;
             case 51:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
             case 56:
             case 57:
             case 58:
@@ -1415,11 +937,11 @@ public final class MessageSchema<T> implements Schema<T> {
                 mergeOneofMessage(message, other, pos);
                 return;
             case 61:
-            case RectListKt.BitOffsetForGesturable /* 62 */:
+            case RectListKt.BitOffsetForGesturable:
             case 63:
             case 64:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
             case 67:
                 if (isOneofPresent(other, numberAt, pos)) {
                     UnsafeUtil.putObject(message, offset, UnsafeUtil.getObject(other, offset));
@@ -1435,7 +957,6 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void mergeMessage(T targetParent, T sourceParent, int pos) {
         if (isFieldPresent(sourceParent, pos)) {
             long offset = offset(typeAndOffsetAt(pos));
@@ -1467,7 +988,6 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void mergeOneofMessage(T targetParent, T sourceParent, int pos) {
         int numberAt = numberAt(pos);
         if (isOneofPresent(sourceParent, numberAt, pos)) {
@@ -1500,8 +1020,7 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public int getSerializedSize(T message) {
         int i;
         int computeDoubleSize;
@@ -1996,7 +1515,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeFloatSize(numberAt, 0.0f);
                         i5 = i9 + computeDoubleSize;
@@ -2004,7 +1523,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeInt64Size(numberAt, oneofLongAt(t, offset));
                         i5 = i9 + computeDoubleSize;
@@ -2012,7 +1531,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeUInt64Size(numberAt, oneofLongAt(t, offset));
                         i5 = i9 + computeDoubleSize;
@@ -2020,7 +1539,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeInt32Size(numberAt, oneofIntAt(t, offset));
                         i5 = i9 + computeDoubleSize;
@@ -2081,7 +1600,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case RectListKt.BitOffsetForGesturable /* 62 */:
+                case RectListKt.BitOffsetForGesturable:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeUInt32Size(numberAt, oneofIntAt(t, offset));
                         i5 = i9 + computeDoubleSize;
@@ -2105,7 +1624,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeSFixed64Size(numberAt, 0L);
                         i5 = i9 + computeDoubleSize;
@@ -2113,7 +1632,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     }
                     i5 = i9;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                     if (messageSchema.isOneofPresent(t, numberAt, i3)) {
                         computeDoubleSize = CodedOutputStream.computeSInt32Size(numberAt, oneofIntAt(t, offset));
                         i5 = i9 + computeDoubleSize;
@@ -2152,7 +1671,7 @@ public final class MessageSchema<T> implements Schema<T> {
         return schema.getSerializedSize(schema.getFromMessage(message));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void writeTo(T message, Writer writer) throws IOException {
         if (writer.fieldOrder() == Writer.FieldOrder.DESCENDING) {
             writeFieldsInDescendingOrder(message, writer);
@@ -2161,787 +1680,28 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0031  */
-    /* JADX WARN: Removed duplicated region for block: B:175:0x04e5  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void writeFieldsInAscendingOrder(T message, Writer writer) throws IOException {
-        Map.Entry<?, Object> entry;
-        Iterator<Map.Entry<?, Object>> it;
-        int length;
-        int i;
-        boolean z;
-        Map.Entry<?, Object> entry2;
-        int i2;
-        int i3;
-        int i4;
-        boolean z2;
-        MessageSchema<T> messageSchema = this;
-        if (messageSchema.hasExtensions) {
-            FieldSet<?> extensions = messageSchema.extensionSchema.getExtensions(message);
-            if (!extensions.isEmpty()) {
-                Iterator<Map.Entry<?, Object>> it2 = extensions.iterator();
-                entry = it2.next();
-                it = it2;
-                length = messageSchema.buffer.length;
-                Unsafe unsafe = UNSAFE;
-                int i5 = 1048575;
-                i = 0;
-                int i6 = 0;
-                while (i < length) {
-                    int typeAndOffsetAt = messageSchema.typeAndOffsetAt(i);
-                    int numberAt = messageSchema.numberAt(i);
-                    int type = type(typeAndOffsetAt);
-                    if (type <= 17) {
-                        int i7 = messageSchema.buffer[i + 2];
-                        z = true;
-                        int i8 = i7 & 1048575;
-                        if (i8 != i5) {
-                            i6 = i8 == 1048575 ? 0 : unsafe.getInt(message, i8);
-                            i5 = i8;
-                        }
-                        int i9 = 1 << (i7 >>> 20);
-                        entry2 = entry;
-                        i2 = i5;
-                        i3 = i6;
-                        i4 = i9;
-                    } else {
-                        z = true;
-                        entry2 = entry;
-                        i2 = i5;
-                        i3 = i6;
-                        i4 = 0;
-                    }
-                    while (entry2 != null && messageSchema.extensionSchema.extensionNumber(entry2) <= numberAt) {
-                        messageSchema.extensionSchema.serializeExtension(writer, entry2);
-                        entry2 = it.hasNext() ? it.next() : null;
-                    }
-                    long offset = offset(typeAndOffsetAt);
-                    switch (type) {
-                        case 0:
-                            if (!messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                break;
-                            } else {
-                                writer.writeDouble(numberAt, doubleAt(message, offset));
-                                break;
-                            }
-                        case 1:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeFloat(numberAt, floatAt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 2:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeInt64(numberAt, unsafe.getLong(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 3:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeUInt64(numberAt, unsafe.getLong(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 4:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeInt32(numberAt, unsafe.getInt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 5:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeFixed64(numberAt, unsafe.getLong(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 6:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeFixed32(numberAt, unsafe.getInt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 7:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeBool(numberAt, booleanAt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 8:
-                            if (!messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                break;
-                            } else {
-                                messageSchema.writeString(numberAt, unsafe.getObject(message, offset), writer);
-                                break;
-                            }
-                        case 9:
-                            if (!messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                break;
-                            } else {
-                                writer.writeMessage(numberAt, unsafe.getObject(message, offset), messageSchema.getMessageFieldSchema(i));
-                                break;
-                            }
-                        case 10:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeBytes(numberAt, (ByteString) unsafe.getObject(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 11:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeUInt32(numberAt, unsafe.getInt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 12:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeEnum(numberAt, unsafe.getInt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 13:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeSFixed32(numberAt, unsafe.getInt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 14:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeSFixed64(numberAt, unsafe.getLong(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 15:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeSInt32(numberAt, unsafe.getInt(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 16:
-                            if (messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                writer.writeSInt64(numberAt, unsafe.getLong(message, offset));
-                            }
-                            messageSchema = this;
-                            break;
-                        case 17:
-                            if (!messageSchema.isFieldPresent(message, i, i2, i3, i4)) {
-                                break;
-                            } else {
-                                writer.writeGroup(numberAt, unsafe.getObject(message, offset), messageSchema.getMessageFieldSchema(i));
-                                break;
-                            }
-                        case 18:
-                            SchemaUtil.writeDoubleList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 19:
-                            SchemaUtil.writeFloatList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 20:
-                            SchemaUtil.writeInt64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 21:
-                            SchemaUtil.writeUInt64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 22:
-                            SchemaUtil.writeInt32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 23:
-                            SchemaUtil.writeFixed64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 24:
-                            SchemaUtil.writeFixed32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 25:
-                            SchemaUtil.writeBoolList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 26:
-                            SchemaUtil.writeStringList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer);
-                            break;
-                        case 27:
-                            SchemaUtil.writeMessageList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, messageSchema.getMessageFieldSchema(i));
-                            break;
-                        case 28:
-                            SchemaUtil.writeBytesList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer);
-                            break;
-                        case 29:
-                            z2 = false;
-                            SchemaUtil.writeUInt32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 30:
-                            z2 = false;
-                            SchemaUtil.writeEnumList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 31:
-                            z2 = false;
-                            SchemaUtil.writeSFixed32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 32:
-                            z2 = false;
-                            SchemaUtil.writeSFixed64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 33:
-                            z2 = false;
-                            SchemaUtil.writeSInt32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 34:
-                            z2 = false;
-                            SchemaUtil.writeSInt64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, false);
-                            break;
-                        case 35:
-                            SchemaUtil.writeDoubleList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 36:
-                            SchemaUtil.writeFloatList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 37:
-                            SchemaUtil.writeInt64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 38:
-                            SchemaUtil.writeUInt64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 39:
-                            SchemaUtil.writeInt32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 40:
-                            SchemaUtil.writeFixed64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 41:
-                            SchemaUtil.writeFixed32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 42:
-                            SchemaUtil.writeBoolList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 43:
-                            SchemaUtil.writeUInt32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 44:
-                            SchemaUtil.writeEnumList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 45:
-                            SchemaUtil.writeSFixed32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 46:
-                            SchemaUtil.writeSFixed64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 47:
-                            SchemaUtil.writeSInt32List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 48:
-                            SchemaUtil.writeSInt64List(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, z);
-                            break;
-                        case 49:
-                            SchemaUtil.writeGroupList(messageSchema.numberAt(i), (List) unsafe.getObject(message, offset), writer, messageSchema.getMessageFieldSchema(i));
-                            break;
-                        case 50:
-                            messageSchema.writeMapHelper(writer, numberAt, unsafe.getObject(message, offset), i);
-                            break;
-                        case 51:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeDouble(numberAt, oneofDoubleAt(message, offset));
-                            }
-                            break;
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeFloat(numberAt, oneofFloatAt(message, offset));
-                            }
-                            break;
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeInt64(numberAt, oneofLongAt(message, offset));
-                            }
-                            break;
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeUInt64(numberAt, oneofLongAt(message, offset));
-                            }
-                            break;
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeInt32(numberAt, oneofIntAt(message, offset));
-                            }
-                            break;
-                        case 56:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeFixed64(numberAt, oneofLongAt(message, offset));
-                            }
-                            break;
-                        case 57:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeFixed32(numberAt, oneofIntAt(message, offset));
-                            }
-                            break;
-                        case 58:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeBool(numberAt, oneofBooleanAt(message, offset));
-                            }
-                            break;
-                        case 59:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                messageSchema.writeString(numberAt, unsafe.getObject(message, offset), writer);
-                            }
-                            break;
-                        case 60:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeMessage(numberAt, unsafe.getObject(message, offset), messageSchema.getMessageFieldSchema(i));
-                            }
-                            break;
-                        case 61:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeBytes(numberAt, (ByteString) unsafe.getObject(message, offset));
-                            }
-                            break;
-                        case RectListKt.BitOffsetForGesturable /* 62 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeUInt32(numberAt, oneofIntAt(message, offset));
-                            }
-                            break;
-                        case 63:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeEnum(numberAt, oneofIntAt(message, offset));
-                            }
-                            break;
-                        case 64:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeSFixed32(numberAt, oneofIntAt(message, offset));
-                            }
-                            break;
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeSFixed64(numberAt, oneofLongAt(message, offset));
-                            }
-                            break;
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeSInt32(numberAt, oneofIntAt(message, offset));
-                            }
-                            break;
-                        case 67:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeSInt64(numberAt, oneofLongAt(message, offset));
-                            }
-                            break;
-                        case 68:
-                            if (messageSchema.isOneofPresent(message, numberAt, i)) {
-                                writer.writeGroup(numberAt, unsafe.getObject(message, offset), messageSchema.getMessageFieldSchema(i));
-                            }
-                            break;
-                    }
-                    i += 3;
-                    i6 = i3;
-                    i5 = i2;
-                    entry = entry2;
-                }
-                while (entry != null) {
-                    messageSchema.extensionSchema.serializeExtension(writer, entry);
-                    entry = it.hasNext() ? it.next() : null;
-                }
-                messageSchema.writeUnknownInMessageTo(messageSchema.unknownFieldSchema, message, writer);
-            }
-        }
-        entry = null;
-        it = null;
-        length = messageSchema.buffer.length;
-        Unsafe unsafe2 = UNSAFE;
-        int i52 = 1048575;
-        i = 0;
-        int i62 = 0;
-        while (i < length) {
-        }
-        while (entry != null) {
-        }
-        messageSchema.writeUnknownInMessageTo(messageSchema.unknownFieldSchema, message, writer);
+    private void writeFieldsInAscendingOrder(T r19, androidx.datastore.preferences.protobuf.Writer r20) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1422
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSchema.writeFieldsInAscendingOrder(java.lang.Object, androidx.datastore.preferences.protobuf.Writer):void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:164:0x058e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void writeFieldsInDescendingOrder(T message, Writer writer) throws IOException {
-        Iterator<Map.Entry<?, Object>> it;
-        Map.Entry<?, Object> entry;
-        int length;
-        writeUnknownInMessageTo(this.unknownFieldSchema, message, writer);
-        if (this.hasExtensions) {
-            FieldSet<?> extensions = this.extensionSchema.getExtensions(message);
-            if (!extensions.isEmpty()) {
-                it = extensions.descendingIterator();
-                entry = it.next();
-                for (length = this.buffer.length - 3; length >= 0; length -= 3) {
-                    int typeAndOffsetAt = typeAndOffsetAt(length);
-                    int numberAt = numberAt(length);
-                    while (entry != null && this.extensionSchema.extensionNumber(entry) > numberAt) {
-                        this.extensionSchema.serializeExtension(writer, entry);
-                        entry = it.hasNext() ? it.next() : null;
-                    }
-                    switch (type(typeAndOffsetAt)) {
-                        case 0:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeDouble(numberAt, doubleAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 1:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeFloat(numberAt, floatAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 2:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeInt64(numberAt, longAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 3:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeUInt64(numberAt, longAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 4:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeInt32(numberAt, intAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 5:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeFixed64(numberAt, longAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 6:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeFixed32(numberAt, intAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 7:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeBool(numberAt, booleanAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 8:
-                            if (isFieldPresent(message, length)) {
-                                writeString(numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer);
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 9:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeMessage(numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), getMessageFieldSchema(length));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 10:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeBytes(numberAt, (ByteString) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 11:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeUInt32(numberAt, intAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 12:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeEnum(numberAt, intAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 13:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeSFixed32(numberAt, intAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 14:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeSFixed64(numberAt, longAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 15:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeSInt32(numberAt, intAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 16:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeSInt64(numberAt, longAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 17:
-                            if (isFieldPresent(message, length)) {
-                                writer.writeGroup(numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), getMessageFieldSchema(length));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 18:
-                            SchemaUtil.writeDoubleList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 19:
-                            SchemaUtil.writeFloatList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 20:
-                            SchemaUtil.writeInt64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 21:
-                            SchemaUtil.writeUInt64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 22:
-                            SchemaUtil.writeInt32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 23:
-                            SchemaUtil.writeFixed64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 24:
-                            SchemaUtil.writeFixed32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 25:
-                            SchemaUtil.writeBoolList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 26:
-                            SchemaUtil.writeStringList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer);
-                            break;
-                        case 27:
-                            SchemaUtil.writeMessageList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, getMessageFieldSchema(length));
-                            break;
-                        case 28:
-                            SchemaUtil.writeBytesList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer);
-                            break;
-                        case 29:
-                            SchemaUtil.writeUInt32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 30:
-                            SchemaUtil.writeEnumList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 31:
-                            SchemaUtil.writeSFixed32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 32:
-                            SchemaUtil.writeSFixed64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 33:
-                            SchemaUtil.writeSInt32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 34:
-                            SchemaUtil.writeSInt64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, false);
-                            break;
-                        case 35:
-                            SchemaUtil.writeDoubleList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 36:
-                            SchemaUtil.writeFloatList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 37:
-                            SchemaUtil.writeInt64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 38:
-                            SchemaUtil.writeUInt64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 39:
-                            SchemaUtil.writeInt32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 40:
-                            SchemaUtil.writeFixed64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 41:
-                            SchemaUtil.writeFixed32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 42:
-                            SchemaUtil.writeBoolList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 43:
-                            SchemaUtil.writeUInt32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 44:
-                            SchemaUtil.writeEnumList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 45:
-                            SchemaUtil.writeSFixed32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 46:
-                            SchemaUtil.writeSFixed64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 47:
-                            SchemaUtil.writeSInt32List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 48:
-                            SchemaUtil.writeSInt64List(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, true);
-                            break;
-                        case 49:
-                            SchemaUtil.writeGroupList(numberAt(length), (List) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer, getMessageFieldSchema(length));
-                            break;
-                        case 50:
-                            writeMapHelper(writer, numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), length);
-                            break;
-                        case 51:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeDouble(numberAt, oneofDoubleAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeFloat(numberAt, oneofFloatAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeInt64(numberAt, oneofLongAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeUInt64(numberAt, oneofLongAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeInt32(numberAt, oneofIntAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 56:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeFixed64(numberAt, oneofLongAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 57:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeFixed32(numberAt, oneofIntAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 58:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeBool(numberAt, oneofBooleanAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 59:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writeString(numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), writer);
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 60:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeMessage(numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), getMessageFieldSchema(length));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 61:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeBytes(numberAt, (ByteString) UnsafeUtil.getObject(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case RectListKt.BitOffsetForGesturable /* 62 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeUInt32(numberAt, oneofIntAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 63:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeEnum(numberAt, oneofIntAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 64:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeSFixed32(numberAt, oneofIntAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeSFixed64(numberAt, oneofLongAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeSInt32(numberAt, oneofIntAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 67:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeSInt64(numberAt, oneofLongAt(message, offset(typeAndOffsetAt)));
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 68:
-                            if (isOneofPresent(message, numberAt, length)) {
-                                writer.writeGroup(numberAt, UnsafeUtil.getObject(message, offset(typeAndOffsetAt)), getMessageFieldSchema(length));
-                                break;
-                            } else {
-                                break;
-                            }
-                    }
-                }
-                while (entry != null) {
-                    this.extensionSchema.serializeExtension(writer, entry);
-                    entry = it.hasNext() ? it.next() : null;
-                }
-            }
-        }
-        it = null;
-        entry = null;
-        while (length >= 0) {
-        }
-        while (entry != null) {
-        }
+    private void writeFieldsInDescendingOrder(T r11, androidx.datastore.preferences.protobuf.Writer r12) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1586
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSchema.writeFieldsInDescendingOrder(java.lang.Object, androidx.datastore.preferences.protobuf.Writer):void");
     }
 
     private <K, V> void writeMapHelper(Writer writer, int number, Object mapField, int pos) throws IOException {
@@ -2954,1095 +1714,26 @@ public final class MessageSchema<T> implements Schema<T> {
         schema.writeTo(schema.getFromMessage(message), writer);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void mergeFrom(T message, Reader reader, ExtensionRegistryLite extensionRegistry) throws IOException {
         extensionRegistry.getClass();
         checkMutable(message);
         mergeFromHelper(this.unknownFieldSchema, this.extensionSchema, message, reader, extensionRegistry);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:325:?, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:326:?, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00a6, code lost:
-        r0 = r10.checkInitializedCount;
-        r4 = r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00ab, code lost:
-        if (r0 >= r10.repeatedFieldOffsetStart) goto L271;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00ad, code lost:
-        r1 = r10;
-        r4 = (UB) r1.filterMapUnknownEnumValues(r2, r10.intArray[r0], r4, r5, r20);
-        r0 = r0 + 1;
-        r5 = r5;
-        r10 = r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00bf, code lost:
-        r10 = r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x00c1, code lost:
-        if (r4 == null) goto L276;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00c3, code lost:
-        r10.setBuilderToMessage(r2, r4);
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:224:0x06b4 A[Catch: all -> 0x06fb, TRY_LEAVE, TryCatch #10 {all -> 0x06fb, blocks: (B:212:0x068b, B:222:0x06ae, B:224:0x06b4, B:233:0x06d4, B:234:0x06d9), top: B:267:0x068b }] */
-    /* JADX WARN: Removed duplicated region for block: B:232:0x06d2  */
-    /* JADX WARN: Removed duplicated region for block: B:254:0x070f A[LOOP:2: B:252:0x070b->B:254:0x070f, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:257:0x0722  */
-    /* JADX WARN: Type inference failed for: r10v16, types: [androidx.datastore.preferences.protobuf.UnknownFieldSchema] */
-    /* JADX WARN: Type inference failed for: r1v23 */
-    /* JADX WARN: Type inference failed for: r1v25 */
-    /* JADX WARN: Type inference failed for: r2v94, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r3v11, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r5v75, types: [java.lang.Object] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private <UT, UB, ET extends FieldSet.FieldDescriptorLite<ET>> void mergeFromHelper(UnknownFieldSchema<UT, UB> unknownFieldSchema, ExtensionSchema<ET> extensionSchema, T message, Reader reader, ExtensionRegistryLite extensionRegistry) throws IOException {
-        UnknownFieldSchema<UT, UB> unknownFieldSchema2;
-        T t;
-        int i;
-        UB ub;
-        UB ub2;
-        T t2;
-        ExtensionSchema<ET> extensionSchema2;
-        Object findExtensionByNumber;
-        UnknownFieldSchema<UT, UB> unknownFieldSchema3;
-        Object obj;
-        MessageSchema<T> messageSchema;
-        T t3;
-        Reader reader2;
-        List<Integer> mutableListAt;
-        UB ub3;
-        MessageSchema<T> messageSchema2 = this;
-        ExtensionRegistryLite extensionRegistryLite = extensionRegistry;
-        FieldSet<ET> fieldSet = null;
-        UB ub4 = null;
-        while (true) {
-            try {
-                int fieldNumber = reader.getFieldNumber();
-                int positionForFieldNumber = messageSchema2.positionForFieldNumber(fieldNumber);
-                if (positionForFieldNumber >= 0) {
-                    unknownFieldSchema2 = unknownFieldSchema;
-                    ExtensionRegistryLite extensionRegistryLite2 = extensionRegistryLite;
-                    ub2 = ub4;
-                    t2 = message;
-                    Reader reader3 = reader;
-                    try {
-                        int typeAndOffsetAt = messageSchema2.typeAndOffsetAt(positionForFieldNumber);
-                        try {
-                            switch (type(typeAndOffsetAt)) {
-                                case 0:
-                                    UnsafeUtil.putDouble(t2, offset(typeAndOffsetAt), reader3.readDouble());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 1:
-                                    UnsafeUtil.putFloat(t2, offset(typeAndOffsetAt), reader3.readFloat());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 2:
-                                    UnsafeUtil.putLong(t2, offset(typeAndOffsetAt), reader3.readInt64());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 3:
-                                    UnsafeUtil.putLong(t2, offset(typeAndOffsetAt), reader3.readUInt64());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 4:
-                                    UnsafeUtil.putInt(t2, offset(typeAndOffsetAt), reader3.readInt32());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 5:
-                                    UnsafeUtil.putLong(t2, offset(typeAndOffsetAt), reader3.readFixed64());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 6:
-                                    UnsafeUtil.putInt(t2, offset(typeAndOffsetAt), reader3.readFixed32());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 7:
-                                    UnsafeUtil.putBoolean(t2, offset(typeAndOffsetAt), reader3.readBool());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 8:
-                                    messageSchema2.readString(t2, typeAndOffsetAt, reader3);
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 9:
-                                    MessageLite messageLite = (MessageLite) messageSchema2.mutableMessageFieldForMerge(t2, positionForFieldNumber);
-                                    reader3.mergeMessageField(messageLite, messageSchema2.getMessageFieldSchema(positionForFieldNumber), extensionRegistryLite2);
-                                    messageSchema2.storeMessageField(t2, positionForFieldNumber, messageLite);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 10:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), reader3.readBytes());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 11:
-                                    UnsafeUtil.putInt(t2, offset(typeAndOffsetAt), reader3.readUInt32());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 12:
-                                    int readEnum = reader3.readEnum();
-                                    Internal.EnumVerifier enumFieldVerifier = messageSchema2.getEnumFieldVerifier(positionForFieldNumber);
-                                    if (enumFieldVerifier != null && !enumFieldVerifier.isInRange(readEnum)) {
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = (UB) SchemaUtil.storeUnknownEnum(t2, fieldNumber, readEnum, ub2, unknownFieldSchema2);
-                                        break;
-                                    }
-                                    UnsafeUtil.putInt(t2, offset(typeAndOffsetAt), readEnum);
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 13:
-                                    UnsafeUtil.putInt(t2, offset(typeAndOffsetAt), reader3.readSFixed32());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 14:
-                                    UnsafeUtil.putLong(t2, offset(typeAndOffsetAt), reader3.readSFixed64());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 15:
-                                    UnsafeUtil.putInt(t2, offset(typeAndOffsetAt), reader3.readSInt32());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 16:
-                                    UnsafeUtil.putLong(t2, offset(typeAndOffsetAt), reader3.readSInt64());
-                                    messageSchema2.setFieldPresent(t2, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 17:
-                                    MessageLite messageLite2 = (MessageLite) messageSchema2.mutableMessageFieldForMerge(t2, positionForFieldNumber);
-                                    reader3.mergeGroupField(messageLite2, messageSchema2.getMessageFieldSchema(positionForFieldNumber), extensionRegistryLite2);
-                                    messageSchema2.storeMessageField(t2, positionForFieldNumber, messageLite2);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 18:
-                                    reader3.readDoubleList(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 19:
-                                    reader3.readFloatList(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 20:
-                                    reader3.readInt64List(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 21:
-                                    reader3.readUInt64List(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 22:
-                                    reader3.readInt32List(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 23:
-                                    reader3.readFixed64List(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 24:
-                                    reader3.readFixed32List(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 25:
-                                    reader3.readBoolList(messageSchema2.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 26:
-                                    messageSchema2.readStringList(t2, typeAndOffsetAt, reader3);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 27:
-                                    MessageSchema<T> messageSchema3 = messageSchema2;
-                                    t = t2;
-                                    try {
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2.readMessageList(t, typeAndOffsetAt, reader3, messageSchema3.getMessageFieldSchema(positionForFieldNumber), extensionRegistryLite2);
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = ub2;
-                                        break;
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused) {
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        reader3 = reader3;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema3;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        messageSchema2 = messageSchema3;
-                                        ub4 = ub2;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema4 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    break;
-                                case 28:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    reader2.readBytesList(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 29:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t = t2;
-                                    try {
-                                        reader2.readUInt32List(messageSchema.listFieldSchema.mutableListAt(t, offset(typeAndOffsetAt)));
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2 = messageSchema;
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = ub2;
-                                        break;
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused2) {
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema;
-                                        reader3 = reader2;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th2) {
-                                        th = th2;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema42 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    break;
-                                case 30:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t = t2;
-                                    UB ub5 = ub2;
-                                    ub4 = ub5;
-                                    try {
-                                        mutableListAt = messageSchema.listFieldSchema.mutableListAt(t, offset(typeAndOffsetAt));
-                                        reader2.readEnumList(mutableListAt);
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused3) {
-                                        unknownFieldSchema2 = unknownFieldSchema;
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2 = messageSchema;
-                                        reader3 = reader2;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th3) {
-                                        th = th3;
-                                        unknownFieldSchema2 = unknownFieldSchema;
-                                    }
-                                    try {
-                                        ub3 = SchemaUtil.filterUnknownEnumList(t, fieldNumber, mutableListAt, messageSchema.getEnumFieldVerifier(positionForFieldNumber), ub4, unknownFieldSchema);
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2 = messageSchema;
-                                        ub4 = ub3;
-                                        break;
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused4) {
-                                        t = t;
-                                        unknownFieldSchema2 = unknownFieldSchema;
-                                        messageSchema2 = messageSchema;
-                                        reader3 = reader2;
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th4) {
-                                        th = th4;
-                                        t = t;
-                                        unknownFieldSchema2 = unknownFieldSchema;
-                                        messageSchema2 = messageSchema;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema422 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    break;
-                                case 31:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readSFixed32List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 32:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readSFixed64List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 33:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readSInt32List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 34:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readSInt64List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 35:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readDoubleList(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 36:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readFloatList(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 37:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readInt64List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 38:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readUInt64List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 39:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readInt32List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 40:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readFixed64List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 41:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readFixed32List(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 42:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    ub4 = ub2;
-                                    reader2.readBoolList(messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    ub2 = ub4;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 43:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t = t2;
-                                    ub4 = ub2;
-                                    try {
-                                        reader2.readUInt32List(messageSchema.listFieldSchema.mutableListAt(t, offset(typeAndOffsetAt)));
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        ub2 = ub4;
-                                        messageSchema2 = messageSchema;
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = ub2;
-                                        break;
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused5) {
-                                        unknownFieldSchema2 = unknownFieldSchema;
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2 = messageSchema;
-                                        reader3 = reader2;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th5) {
-                                        th = th5;
-                                        unknownFieldSchema2 = unknownFieldSchema;
-                                        messageSchema2 = messageSchema;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema4222 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    break;
-                                case 44:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    try {
-                                        List<Integer> mutableListAt2 = messageSchema.listFieldSchema.mutableListAt(t2, offset(typeAndOffsetAt));
-                                        reader2.readEnumList(mutableListAt2);
-                                        UB ub6 = ub2;
-                                        ub4 = ub6;
-                                        try {
-                                            ub3 = (UB) SchemaUtil.filterUnknownEnumList(t2, fieldNumber, mutableListAt2, messageSchema.getEnumFieldVerifier(positionForFieldNumber), ub4, unknownFieldSchema2);
-                                            extensionRegistryLite2 = extensionRegistry;
-                                            messageSchema2 = messageSchema;
-                                            ub4 = ub3;
-                                            break;
-                                        } catch (InvalidProtocolBufferException.InvalidWireTypeException unused6) {
-                                            unknownFieldSchema2 = unknownFieldSchema;
-                                            extensionRegistryLite2 = extensionRegistry;
-                                            t = t2;
-                                            messageSchema2 = messageSchema;
-                                            reader3 = reader2;
-                                            if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                            }
-                                        } catch (Throwable th6) {
-                                            th = th6;
-                                            t = t2;
-                                            unknownFieldSchema2 = unknownFieldSchema;
-                                            messageSchema2 = messageSchema;
-                                            i = messageSchema2.checkInitializedCount;
-                                            ub = ub4;
-                                            while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                            }
-                                            UnknownFieldSchema<UT, UB> unknownFieldSchema42222 = unknownFieldSchema2;
-                                            if (ub != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused7) {
-                                        ub4 = ub2;
-                                    } catch (Throwable th7) {
-                                        th = th7;
-                                        t = t2;
-                                        ub4 = ub2;
-                                    }
-                                    break;
-                                case 45:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t3 = t2;
-                                    reader2.readSFixed32List(messageSchema.listFieldSchema.mutableListAt(t3, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 46:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t3 = t2;
-                                    reader2.readSFixed64List(messageSchema.listFieldSchema.mutableListAt(t3, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 47:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t3 = t2;
-                                    reader2.readSInt32List(messageSchema.listFieldSchema.mutableListAt(t3, offset(typeAndOffsetAt)));
-                                    extensionRegistryLite2 = extensionRegistry;
-                                    messageSchema2 = messageSchema;
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 48:
-                                    messageSchema = messageSchema2;
-                                    reader2 = reader3;
-                                    t3 = t2;
-                                    try {
-                                        reader2.readSInt64List(messageSchema.listFieldSchema.mutableListAt(t3, offset(typeAndOffsetAt)));
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2 = messageSchema;
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = ub2;
-                                        break;
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused8) {
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        t = t3;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema;
-                                        reader3 = reader2;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th8) {
-                                        th = th8;
-                                        t = t3;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema422222 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    break;
-                                case 49:
-                                    try {
-                                        t = message;
-                                    } catch (Throwable th9) {
-                                        th = th9;
-                                        messageSchema = messageSchema2;
-                                        t3 = message;
-                                        t = t3;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema4222222 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    try {
-                                        messageSchema2.readGroupList(t, offset(typeAndOffsetAt), reader, messageSchema2.getMessageFieldSchema(positionForFieldNumber), extensionRegistry);
-                                        messageSchema = messageSchema2;
-                                        t3 = t;
-                                        reader2 = reader;
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        messageSchema2 = messageSchema;
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = ub2;
-                                        break;
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused9) {
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        reader3 = reader;
-                                        ub4 = ub2;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    } catch (Throwable th10) {
-                                        th = th10;
-                                        messageSchema = messageSchema2;
-                                        ub4 = ub2;
-                                        messageSchema2 = messageSchema;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema42222222 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                    break;
-                                case 50:
-                                    try {
-                                        try {
-                                            messageSchema2.mergeMap(t2, positionForFieldNumber, messageSchema2.getMapFieldDefaultEntry(positionForFieldNumber), extensionRegistryLite2, reader);
-                                            extensionRegistryLite2 = extensionRegistry;
-                                            messageSchema2 = messageSchema2;
-                                            ub4 = ub2;
-                                        } catch (Throwable th11) {
-                                            th = th11;
-                                            t = message;
-                                            ub4 = ub2;
-                                            i = messageSchema2.checkInitializedCount;
-                                            ub = ub4;
-                                            while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                                ub = (UB) messageSchema2.filterMapUnknownEnumValues(t, messageSchema2.intArray[i], ub, unknownFieldSchema2, message);
-                                                i++;
-                                                messageSchema2 = this;
-                                            }
-                                            UnknownFieldSchema<UT, UB> unknownFieldSchema422222222 = unknownFieldSchema2;
-                                            if (ub != null) {
-                                                unknownFieldSchema422222222.setBuilderToMessage(t, ub);
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused10) {
-                                        t = message;
-                                        reader3 = reader;
-                                        extensionRegistryLite2 = extensionRegistry;
-                                        ub4 = ub2;
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                            messageSchema2 = messageSchema2;
-                                            ub4 = ub4;
-                                            if (!reader3.skipField()) {
-                                                obj = ub4;
-                                                for (int i2 = messageSchema2.checkInitializedCount; i2 < messageSchema2.repeatedFieldOffsetStart; i2++) {
-                                                    obj = messageSchema2.filterMapUnknownEnumValues(t, messageSchema2.intArray[i2], obj, unknownFieldSchema2, message);
-                                                }
-                                                if (obj == null) {
-                                                    return;
-                                                }
-                                                unknownFieldSchema2.setBuilderToMessage(t, obj);
-                                                return;
-                                            }
-                                            extensionRegistryLite = extensionRegistryLite2;
-                                        } else {
-                                            if (ub4 == null) {
-                                                ub4 = unknownFieldSchema2.getBuilderFromMessage(t);
-                                            }
-                                            boolean mergeOneFieldFrom = unknownFieldSchema2.mergeOneFieldFrom(ub4, reader3, 0);
-                                            messageSchema2 = messageSchema2;
-                                            ub4 = ub4;
-                                            if (!mergeOneFieldFrom) {
-                                                obj = ub4;
-                                                for (int i3 = messageSchema2.checkInitializedCount; i3 < messageSchema2.repeatedFieldOffsetStart; i3++) {
-                                                    obj = messageSchema2.filterMapUnknownEnumValues(t, messageSchema2.intArray[i3], obj, unknownFieldSchema2, message);
-                                                }
-                                                if (obj == null) {
-                                                    return;
-                                                }
-                                                unknownFieldSchema2.setBuilderToMessage(t, obj);
-                                                return;
-                                            }
-                                            extensionRegistryLite = extensionRegistryLite2;
-                                        }
-                                    }
-                                case 51:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Double.valueOf(reader3.readDouble()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Float.valueOf(reader3.readFloat()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Long.valueOf(reader3.readInt64()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Long.valueOf(reader3.readUInt64()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Integer.valueOf(reader3.readInt32()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 56:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Long.valueOf(reader3.readFixed64()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 57:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Integer.valueOf(reader3.readFixed32()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 58:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Boolean.valueOf(reader3.readBool()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 59:
-                                    messageSchema2.readString(t2, typeAndOffsetAt, reader3);
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 60:
-                                    MessageLite messageLite3 = (MessageLite) messageSchema2.mutableOneofMessageFieldForMerge(t2, fieldNumber, positionForFieldNumber);
-                                    reader3.mergeMessageField(messageLite3, messageSchema2.getMessageFieldSchema(positionForFieldNumber), extensionRegistryLite2);
-                                    messageSchema2.storeOneofMessageField(t2, fieldNumber, positionForFieldNumber, messageLite3);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 61:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), reader3.readBytes());
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case RectListKt.BitOffsetForGesturable /* 62 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Integer.valueOf(reader3.readUInt32()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 63:
-                                    int readEnum2 = reader3.readEnum();
-                                    Internal.EnumVerifier enumFieldVerifier2 = messageSchema2.getEnumFieldVerifier(positionForFieldNumber);
-                                    if (enumFieldVerifier2 != null && !enumFieldVerifier2.isInRange(readEnum2)) {
-                                        messageSchema2 = messageSchema2;
-                                        ub4 = SchemaUtil.storeUnknownEnum(t2, fieldNumber, readEnum2, ub2, unknownFieldSchema2);
-                                        break;
-                                    }
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Integer.valueOf(readEnum2));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 64:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Integer.valueOf(reader3.readSFixed32()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Long.valueOf(reader3.readSFixed64()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Integer.valueOf(reader3.readSInt32()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 67:
-                                    UnsafeUtil.putObject(t2, offset(typeAndOffsetAt), Long.valueOf(reader3.readSInt64()));
-                                    messageSchema2.setOneofPresent(t2, fieldNumber, positionForFieldNumber);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                case 68:
-                                    MessageLite messageLite4 = (MessageLite) messageSchema2.mutableOneofMessageFieldForMerge(t2, fieldNumber, positionForFieldNumber);
-                                    reader3.mergeGroupField(messageLite4, messageSchema2.getMessageFieldSchema(positionForFieldNumber), extensionRegistryLite2);
-                                    messageSchema2.storeOneofMessageField(t2, fieldNumber, positionForFieldNumber, messageLite4);
-                                    messageSchema2 = messageSchema2;
-                                    ub4 = ub2;
-                                    break;
-                                default:
-                                    t = t2;
-                                    if (ub2 == null) {
-                                        try {
-                                            ub4 = unknownFieldSchema2.getBuilderFromMessage(t);
-                                        } catch (InvalidProtocolBufferException.InvalidWireTypeException unused11) {
-                                            ub4 = ub2;
-                                            if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                            }
-                                        } catch (Throwable th12) {
-                                            th = th12;
-                                            ub4 = ub2;
-                                            i = messageSchema2.checkInitializedCount;
-                                            ub = ub4;
-                                            while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                            }
-                                            UnknownFieldSchema<UT, UB> unknownFieldSchema4222222222 = unknownFieldSchema2;
-                                            if (ub != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    } else {
-                                        ub4 = ub2;
-                                    }
-                                    try {
-                                        try {
-                                            boolean mergeOneFieldFrom2 = unknownFieldSchema2.mergeOneFieldFrom(ub4, reader3, 0);
-                                            messageSchema2 = messageSchema2;
-                                            ub4 = ub4;
-                                            if (!mergeOneFieldFrom2) {
-                                                obj = ub4;
-                                                for (int i4 = messageSchema2.checkInitializedCount; i4 < messageSchema2.repeatedFieldOffsetStart; i4++) {
-                                                    obj = messageSchema2.filterMapUnknownEnumValues(t, messageSchema2.intArray[i4], obj, unknownFieldSchema2, message);
-                                                }
-                                                if (obj == null) {
-                                                    return;
-                                                }
-                                            }
-                                        } catch (Throwable th13) {
-                                            th = th13;
-                                            i = messageSchema2.checkInitializedCount;
-                                            ub = ub4;
-                                            while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                            }
-                                            UnknownFieldSchema<UT, UB> unknownFieldSchema42222222222 = unknownFieldSchema2;
-                                            if (ub != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused12) {
-                                        if (unknownFieldSchema2.shouldDiscardUnknownFields(reader3)) {
-                                        }
-                                    }
-                                    break;
-                            }
-                        } catch (InvalidProtocolBufferException.InvalidWireTypeException unused13) {
-                            t = t2;
-                        }
-                        extensionRegistryLite = extensionRegistryLite2;
-                    } catch (Throwable th14) {
-                        th = th14;
-                        t = t2;
-                        ub4 = ub2;
-                        i = messageSchema2.checkInitializedCount;
-                        ub = ub4;
-                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                        }
-                        UnknownFieldSchema<UT, UB> unknownFieldSchema422222222222 = unknownFieldSchema2;
-                        if (ub != null) {
-                        }
-                        throw th;
-                    }
-                } else if (fieldNumber == Integer.MAX_VALUE) {
-                    int i5 = messageSchema2.checkInitializedCount;
-                    UB ub7 = ub4;
-                    for (MessageSchema messageSchema4 = messageSchema2; i5 < messageSchema4.repeatedFieldOffsetStart; messageSchema4 = messageSchema4) {
-                        ub7 = (UB) messageSchema4.filterMapUnknownEnumValues(message, messageSchema4.intArray[i5], ub7, unknownFieldSchema, message);
-                        i5++;
-                    }
-                    if (ub7 != null) {
-                        unknownFieldSchema.setBuilderToMessage(message, ub7);
-                        return;
-                    }
-                    return;
-                } else {
-                    MessageSchema<T> messageSchema5 = messageSchema2;
-                    try {
-                        if (messageSchema5.hasExtensions) {
-                            extensionSchema2 = extensionSchema;
-                            findExtensionByNumber = extensionSchema2.findExtensionByNumber(extensionRegistryLite, messageSchema5.defaultInstance, fieldNumber);
-                        } else {
-                            extensionSchema2 = extensionSchema;
-                            findExtensionByNumber = null;
-                        }
-                        if (findExtensionByNumber != null) {
-                            if (fieldSet == null) {
-                                try {
-                                    fieldSet = extensionSchema.getMutableExtensions(message);
-                                } catch (Throwable th15) {
-                                    th = th15;
-                                    t = message;
-                                    messageSchema2 = messageSchema5;
-                                    unknownFieldSchema2 = unknownFieldSchema;
-                                    i = messageSchema2.checkInitializedCount;
-                                    ub = ub4;
-                                    while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                    }
-                                    UnknownFieldSchema<UT, UB> unknownFieldSchema4222222222222 = unknownFieldSchema2;
-                                    if (ub != null) {
-                                    }
-                                    throw th;
-                                }
-                            }
-                            UB ub8 = ub4;
-                            FieldSet<ET> fieldSet2 = fieldSet;
-                            try {
-                                fieldSet = fieldSet2;
-                                ub4 = extensionSchema2.parseExtension(message, reader, findExtensionByNumber, extensionRegistryLite, fieldSet2, ub8, unknownFieldSchema);
-                                extensionRegistryLite = extensionRegistryLite;
-                                messageSchema2 = messageSchema5;
-                            } catch (Throwable th16) {
-                                th = th16;
-                                t = message;
-                                ub2 = ub8;
-                                unknownFieldSchema3 = unknownFieldSchema;
-                                messageSchema2 = messageSchema5;
-                                unknownFieldSchema2 = unknownFieldSchema3;
-                                ub4 = ub2;
-                                i = messageSchema2.checkInitializedCount;
-                                ub = ub4;
-                                while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                }
-                                UnknownFieldSchema<UT, UB> unknownFieldSchema42222222222222 = unknownFieldSchema2;
-                                if (ub != null) {
-                                }
-                                throw th;
-                            }
-                        } else {
-                            t = message;
-                            ub2 = ub4;
-                            unknownFieldSchema3 = unknownFieldSchema;
-                            ExtensionRegistryLite extensionRegistryLite3 = extensionRegistryLite;
-                            try {
-                                if (unknownFieldSchema3.shouldDiscardUnknownFields(reader)) {
-                                    try {
-                                        if (!reader.skipField()) {
-                                        }
-                                        extensionRegistryLite = extensionRegistryLite3;
-                                        messageSchema2 = messageSchema5;
-                                        ub4 = ub2;
-                                    } catch (Throwable th17) {
-                                        th = th17;
-                                        messageSchema2 = messageSchema5;
-                                        unknownFieldSchema2 = unknownFieldSchema3;
-                                        ub4 = ub2;
-                                        i = messageSchema2.checkInitializedCount;
-                                        ub = ub4;
-                                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                        }
-                                        UnknownFieldSchema<UT, UB> unknownFieldSchema422222222222222 = unknownFieldSchema2;
-                                        if (ub != null) {
-                                        }
-                                        throw th;
-                                    }
-                                } else {
-                                    if (ub2 == null) {
-                                        ub2 = unknownFieldSchema3.getBuilderFromMessage(t);
-                                    }
-                                    if (!unknownFieldSchema3.mergeOneFieldFrom(ub2, reader, 0)) {
-                                    }
-                                    extensionRegistryLite = extensionRegistryLite3;
-                                    messageSchema2 = messageSchema5;
-                                    ub4 = ub2;
-                                }
-                            } catch (Throwable th18) {
-                                th = th18;
-                                messageSchema2 = messageSchema5;
-                                unknownFieldSchema2 = unknownFieldSchema3;
-                                ub4 = ub2;
-                                i = messageSchema2.checkInitializedCount;
-                                ub = ub4;
-                                while (i < messageSchema2.repeatedFieldOffsetStart) {
-                                }
-                                UnknownFieldSchema<UT, UB> unknownFieldSchema4222222222222222 = unknownFieldSchema2;
-                                if (ub != null) {
-                                }
-                                throw th;
-                            }
-                        }
-                    } catch (Throwable th19) {
-                        th = th19;
-                        ub2 = ub4;
-                        t2 = message;
-                        messageSchema2 = messageSchema5;
-                        unknownFieldSchema2 = unknownFieldSchema;
-                        t = t2;
-                        ub4 = ub2;
-                        i = messageSchema2.checkInitializedCount;
-                        ub = ub4;
-                        while (i < messageSchema2.repeatedFieldOffsetStart) {
-                        }
-                        UnknownFieldSchema<UT, UB> unknownFieldSchema42222222222222222 = unknownFieldSchema2;
-                        if (ub != null) {
-                        }
-                        throw th;
-                    }
-                }
-            } catch (Throwable th20) {
-                th = th20;
-                unknownFieldSchema2 = unknownFieldSchema;
-                t = message;
-            }
-        }
+    private <UT, UB, ET extends androidx.datastore.preferences.protobuf.FieldSet.FieldDescriptorLite<ET>> void mergeFromHelper(androidx.datastore.preferences.protobuf.UnknownFieldSchema<UT, UB> r18, androidx.datastore.preferences.protobuf.ExtensionSchema<ET> r19, T r20, androidx.datastore.preferences.protobuf.Reader r21, androidx.datastore.preferences.protobuf.ExtensionRegistryLite r22) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1972
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSchema.mergeFromHelper(androidx.datastore.preferences.protobuf.UnknownFieldSchema, androidx.datastore.preferences.protobuf.ExtensionSchema, java.lang.Object, androidx.datastore.preferences.protobuf.Reader, androidx.datastore.preferences.protobuf.ExtensionRegistryLite):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static UnknownFieldSetLite getMutableUnknownFields(Object message) {
+    static UnknownFieldSetLite getMutableUnknownFields(Object message) {
         GeneratedMessageLite generatedMessageLite = (GeneratedMessageLite) message;
         UnknownFieldSetLite unknownFieldSetLite = generatedMessageLite.unknownFields;
         if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
@@ -4053,11 +1744,8 @@ public final class MessageSchema<T> implements Schema<T> {
         return unknownFieldSetLite;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.MessageSchema$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];
@@ -4183,7 +1871,6 @@ public final class MessageSchema<T> implements Schema<T> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private <K, V> int decodeMapEntry(byte[] data, int position, int limit, MapEntryLite.Metadata<K, V> metadata, Map<K, V> target, ArrayDecoders.Registers registers) throws IOException {
         int decodeVarint32 = ArrayDecoders.decodeVarint32(data, position, registers);
         int i = registers.int1;
@@ -4374,7 +2061,6 @@ public final class MessageSchema<T> implements Schema<T> {
         return decodeMapEntry(data, position, limit, this.mapFieldSchema.forMapMetadata(mapFieldDefaultEntry), this.mapFieldSchema.forMutableMapData(object), registers);
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     private int parseOneofField(T message, byte[] data, int position, int limit, int tag, int number, int wireType, int typeAndOffset, int fieldType, long fieldOffset, int bufferPosition, ArrayDecoders.Registers registers) throws IOException {
         Unsafe unsafe = UNSAFE;
         long j = this.buffer[bufferPosition + 2] & 1048575;
@@ -4387,7 +2073,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     return i;
                 }
                 return position;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                 if (wireType == 5) {
                     unsafe.putObject(message, fieldOffset, Float.valueOf(ArrayDecoders.decodeFloat(data, position)));
                     int i2 = position + 4;
@@ -4395,8 +2081,8 @@ public final class MessageSchema<T> implements Schema<T> {
                     return i2;
                 }
                 return position;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
                 if (wireType == 0) {
                     int decodeVarint64 = ArrayDecoders.decodeVarint64(data, position, registers);
                     unsafe.putObject(message, fieldOffset, Long.valueOf(registers.long1));
@@ -4404,8 +2090,8 @@ public final class MessageSchema<T> implements Schema<T> {
                     return decodeVarint64;
                 }
                 return position;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
-            case RectListKt.BitOffsetForGesturable /* 62 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
+            case RectListKt.BitOffsetForGesturable:
                 if (wireType == 0) {
                     int decodeVarint32 = ArrayDecoders.decodeVarint32(data, position, registers);
                     unsafe.putObject(message, fieldOffset, Integer.valueOf(registers.int1));
@@ -4414,7 +2100,7 @@ public final class MessageSchema<T> implements Schema<T> {
                 }
                 return position;
             case 56:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
                 if (wireType == 1) {
                     unsafe.putObject(message, fieldOffset, Long.valueOf(ArrayDecoders.decodeFixed64(data, position)));
                     int i3 = position + 8;
@@ -4485,7 +2171,7 @@ public final class MessageSchema<T> implements Schema<T> {
                     return decodeVarint323;
                 }
                 return position;
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                 if (wireType == 0) {
                     int decodeVarint324 = ArrayDecoders.decodeVarint32(data, position, registers);
                     unsafe.putObject(message, fieldOffset, Integer.valueOf(CodedInputStream.decodeZigZag32(registers.int1)));
@@ -4532,1128 +2218,18 @@ public final class MessageSchema<T> implements Schema<T> {
         return (Internal.EnumVerifier) this.objects[((pos / 3) * 2) + 1];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x0417 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x0424  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public int parseMessage(T message, byte[] data, int position, int limit, int endDelimited, ArrayDecoders.Registers registers) throws IOException {
-        T t;
-        int i;
-        int i2;
-        Unsafe unsafe;
-        MessageSchema<T> messageSchema;
-        int i3;
-        int positionForFieldNumber;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        ArrayDecoders.Registers registers2;
-        T t2;
-        int decodeUnknownField;
-        int i9;
-        long j;
-        ArrayDecoders.Registers registers3;
-        int i10;
-        Unsafe unsafe2;
-        int i11;
-        byte[] bArr;
-        int i12;
-        Unsafe unsafe3;
-        ArrayDecoders.Registers registers4;
-        T t3;
-        byte[] bArr2;
-        int i13;
-        int i14;
-        byte[] bArr3;
-        int i15;
-        ArrayDecoders.Registers registers5;
-        int i16;
-        int i17;
-        MessageSchema<T> messageSchema2 = this;
-        T t4 = message;
-        byte[] bArr4 = data;
-        int i18 = limit;
-        ArrayDecoders.Registers registers6 = registers;
-        checkMutable(t4);
-        Unsafe unsafe4 = UNSAFE;
-        int i19 = -1;
-        int i20 = position;
-        int i21 = -1;
-        int i22 = 0;
-        int i23 = 0;
-        int i24 = 0;
-        int i25 = 1048575;
-        while (true) {
-            if (i20 < i18) {
-                int i26 = i20 + 1;
-                int i27 = bArr4[i20];
-                if (i27 < 0) {
-                    i26 = ArrayDecoders.decodeVarint32(i27, bArr4, i26, registers6);
-                    i27 = registers6.int1;
-                }
-                int i28 = i26;
-                i24 = i27;
-                int i29 = i24 >>> 3;
-                int i30 = i24 & 7;
-                if (i29 > i21) {
-                    positionForFieldNumber = messageSchema2.positionForFieldNumber(i29, i22 / 3);
-                } else {
-                    positionForFieldNumber = messageSchema2.positionForFieldNumber(i29);
-                }
-                if (positionForFieldNumber == i19) {
-                    i4 = i28;
-                    i2 = i25;
-                    unsafe = unsafe4;
-                    i5 = i19;
-                    i6 = i29;
-                    i7 = 0;
-                    messageSchema = messageSchema2;
-                    i8 = i24;
-                } else {
-                    int i31 = messageSchema2.buffer[positionForFieldNumber + 1];
-                    int i32 = i19;
-                    int type = type(i31);
-                    long offset = offset(i31);
-                    if (type <= 17) {
-                        int i33 = messageSchema2.buffer[positionForFieldNumber + 2];
-                        int i34 = 1 << (i33 >>> 20);
-                        int i35 = i33 & 1048575;
-                        if (i35 != i25) {
-                            i6 = i29;
-                            j = offset;
-                            if (i25 != 1048575) {
-                                unsafe4.putInt(t4, i25, i23);
-                            }
-                            i23 = i35 == 1048575 ? 0 : unsafe4.getInt(t4, i35);
-                        } else {
-                            j = offset;
-                            i6 = i29;
-                            i35 = i25;
-                        }
-                        switch (type) {
-                            case 0:
-                                registers3 = registers;
-                                i10 = positionForFieldNumber;
-                                unsafe2 = unsafe4;
-                                i11 = i28;
-                                long j2 = j;
-                                bArr = data;
-                                if (i30 == 1) {
-                                    UnsafeUtil.putDouble(t4, j2, ArrayDecoders.decodeDouble(bArr, i11));
-                                    i12 = i11 + 8;
-                                    i23 |= i34;
-                                    Unsafe unsafe5 = unsafe2;
-                                    i20 = i12;
-                                    bArr4 = bArr;
-                                    unsafe4 = unsafe5;
-                                    i18 = limit;
-                                    registers6 = registers3;
-                                    i25 = i35;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    break;
-                                } else {
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited && endDelimited != 0) {
-                                        t = message;
-                                        i = limit;
-                                        i24 = i8;
-                                        i3 = i4;
-                                        break;
-                                    } else {
-                                        if (!messageSchema.hasExtensions && registers2.extensionRegistry != ExtensionRegistryLite.getEmptyRegistry()) {
-                                            decodeUnknownField = ArrayDecoders.decodeExtensionOrUnknownField(i8, data, i4, limit, message, messageSchema.defaultInstance, messageSchema.unknownFieldSchema, registers2);
-                                            t2 = message;
-                                            i9 = limit;
-                                        } else {
-                                            t2 = message;
-                                            decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                            i9 = limit;
-                                        }
-                                        i20 = decodeUnknownField;
-                                        bArr4 = data;
-                                        i24 = i8;
-                                        t4 = t2;
-                                        i18 = i9;
-                                        i22 = i7;
-                                        messageSchema2 = messageSchema;
-                                        i25 = i2;
-                                        i19 = i5;
-                                        i21 = i6;
-                                        unsafe4 = unsafe;
-                                        registers6 = registers;
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 1:
-                                registers3 = registers;
-                                i10 = positionForFieldNumber;
-                                unsafe2 = unsafe4;
-                                i11 = i28;
-                                long j3 = j;
-                                bArr = data;
-                                if (i30 == 5) {
-                                    UnsafeUtil.putFloat(t4, j3, ArrayDecoders.decodeFloat(bArr, i11));
-                                    i12 = i11 + 4;
-                                    i23 |= i34;
-                                    Unsafe unsafe52 = unsafe2;
-                                    i20 = i12;
-                                    bArr4 = bArr;
-                                    unsafe4 = unsafe52;
-                                    i18 = limit;
-                                    registers6 = registers3;
-                                    i25 = i35;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    break;
-                                } else {
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                        break;
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 2:
-                            case 3:
-                                registers3 = registers;
-                                i10 = positionForFieldNumber;
-                                unsafe3 = unsafe4;
-                                i11 = i28;
-                                long j4 = j;
-                                if (i30 == 0) {
-                                    int decodeVarint64 = ArrayDecoders.decodeVarint64(data, i11, registers3);
-                                    T t5 = t4;
-                                    unsafe3.putLong(t5, j4, registers3.long1);
-                                    t4 = t5;
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    bArr4 = data;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    unsafe4 = unsafe3;
-                                    i20 = decodeVarint64;
-                                    registers6 = registers3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 4:
-                            case 11:
-                                registers3 = registers;
-                                i10 = positionForFieldNumber;
-                                unsafe3 = unsafe4;
-                                i11 = i28;
-                                long j5 = j;
-                                if (i30 == 0) {
-                                    int decodeVarint32 = ArrayDecoders.decodeVarint32(data, i11, registers3);
-                                    unsafe3.putInt(t4, j5, registers3.int1);
-                                    i23 |= i34;
-                                    unsafe4 = unsafe3;
-                                    bArr4 = data;
-                                    i18 = limit;
-                                    i20 = decodeVarint32;
-                                    registers6 = registers3;
-                                    i25 = i35;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    break;
-                                } else {
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 5:
-                            case 14:
-                                T t6 = t4;
-                                i10 = positionForFieldNumber;
-                                i11 = i28;
-                                long j6 = j;
-                                if (i30 == 1) {
-                                    Unsafe unsafe6 = unsafe4;
-                                    registers3 = registers;
-                                    unsafe6.putLong(t6, j6, ArrayDecoders.decodeFixed64(data, i11));
-                                    t4 = t6;
-                                    i20 = i11 + 8;
-                                    i23 |= i34;
-                                    unsafe4 = unsafe6;
-                                    bArr4 = data;
-                                    i18 = limit;
-                                    registers6 = registers3;
-                                    i25 = i35;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    break;
-                                } else {
-                                    unsafe3 = unsafe4;
-                                    registers3 = registers;
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 6:
-                            case 13:
-                                registers4 = registers;
-                                t3 = t4;
-                                i10 = positionForFieldNumber;
-                                i11 = i28;
-                                long j7 = j;
-                                bArr2 = data;
-                                if (i30 == 5) {
-                                    unsafe4.putInt(t3, j7, ArrayDecoders.decodeFixed32(bArr2, i11));
-                                    i13 = i11 + 4;
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers4;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    i20 = i13;
-                                    bArr4 = bArr2;
-                                    t4 = t3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    registers3 = registers4;
-                                    unsafe2 = unsafe4;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 7:
-                                registers4 = registers;
-                                t3 = t4;
-                                i10 = positionForFieldNumber;
-                                i14 = i28;
-                                long j8 = j;
-                                bArr2 = data;
-                                if (i30 == 0) {
-                                    i13 = ArrayDecoders.decodeVarint64(bArr2, i14, registers4);
-                                    UnsafeUtil.putBoolean(t3, j8, registers4.long1 != 0);
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers4;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    i20 = i13;
-                                    bArr4 = bArr2;
-                                    t4 = t3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    registers3 = registers4;
-                                    unsafe2 = unsafe4;
-                                    i11 = i14;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 8:
-                                registers4 = registers;
-                                t3 = t4;
-                                i10 = positionForFieldNumber;
-                                i14 = i28;
-                                long j9 = j;
-                                bArr2 = data;
-                                if (i30 == 2) {
-                                    if (isEnforceUtf8(i31)) {
-                                        i13 = ArrayDecoders.decodeStringRequireUtf8(bArr2, i14, registers4);
-                                    } else {
-                                        i13 = ArrayDecoders.decodeString(bArr2, i14, registers4);
-                                    }
-                                    unsafe4.putObject(t3, j9, registers4.object1);
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers4;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    i20 = i13;
-                                    bArr4 = bArr2;
-                                    t4 = t3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    registers3 = registers4;
-                                    unsafe2 = unsafe4;
-                                    i11 = i14;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 9:
-                                i10 = positionForFieldNumber;
-                                Unsafe unsafe7 = unsafe4;
-                                if (i30 == 2) {
-                                    T t7 = t4;
-                                    Object mutableMessageFieldForMerge = messageSchema2.mutableMessageFieldForMerge(t7, i10);
-                                    t3 = t7;
-                                    unsafe4 = unsafe7;
-                                    i13 = ArrayDecoders.mergeMessageField(mutableMessageFieldForMerge, messageSchema2.getMessageFieldSchema(i10), data, i28, limit, registers);
-                                    bArr2 = data;
-                                    registers4 = registers;
-                                    messageSchema2.storeMessageField(t3, i10, mutableMessageFieldForMerge);
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers4;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    i20 = i13;
-                                    bArr4 = bArr2;
-                                    t4 = t3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    t3 = t4;
-                                    bArr2 = data;
-                                    unsafe4 = unsafe7;
-                                    i14 = i28;
-                                    registers4 = registers;
-                                    registers3 = registers4;
-                                    unsafe2 = unsafe4;
-                                    i11 = i14;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 10:
-                                bArr3 = data;
-                                i10 = positionForFieldNumber;
-                                unsafe3 = unsafe4;
-                                i15 = i28;
-                                long j10 = j;
-                                registers5 = registers;
-                                if (i30 == 2) {
-                                    i20 = ArrayDecoders.decodeBytes(bArr3, i15, registers5);
-                                    unsafe3.putObject(t4, j10, registers5.object1);
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers5;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    unsafe4 = unsafe3;
-                                    bArr4 = bArr3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    registers3 = registers5;
-                                    i11 = i15;
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 12:
-                                bArr3 = data;
-                                i10 = positionForFieldNumber;
-                                unsafe3 = unsafe4;
-                                i15 = i28;
-                                long j11 = j;
-                                registers5 = registers;
-                                if (i30 == 0) {
-                                    i20 = ArrayDecoders.decodeVarint32(bArr3, i15, registers5);
-                                    int i36 = registers5.int1;
-                                    Internal.EnumVerifier enumFieldVerifier = messageSchema2.getEnumFieldVerifier(i10);
-                                    if (!isLegacyEnumIsClosed(i31) || enumFieldVerifier == null || enumFieldVerifier.isInRange(i36)) {
-                                        unsafe3.putInt(t4, j11, i36);
-                                        i23 |= i34;
-                                        i18 = limit;
-                                        registers6 = registers5;
-                                        i22 = i10;
-                                        i19 = i32;
-                                        i21 = i6;
-                                        unsafe4 = unsafe3;
-                                        bArr4 = bArr3;
-                                        i25 = i35;
-                                        break;
-                                    } else {
-                                        getMutableUnknownFields(t4).storeField(i24, Long.valueOf(i36));
-                                        i18 = limit;
-                                        registers6 = registers5;
-                                        i22 = i10;
-                                        i19 = i32;
-                                        i21 = i6;
-                                        unsafe4 = unsafe3;
-                                        bArr4 = bArr3;
-                                        i25 = i35;
-                                    }
-                                } else {
-                                    registers3 = registers5;
-                                    i11 = i15;
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 15:
-                                bArr3 = data;
-                                i10 = positionForFieldNumber;
-                                unsafe3 = unsafe4;
-                                i15 = i28;
-                                long j12 = j;
-                                registers5 = registers;
-                                if (i30 == 0) {
-                                    i20 = ArrayDecoders.decodeVarint32(bArr3, i15, registers5);
-                                    unsafe3.putInt(t4, j12, CodedInputStream.decodeZigZag32(registers5.int1));
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers5;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    unsafe4 = unsafe3;
-                                    bArr4 = bArr3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    registers3 = registers5;
-                                    i11 = i15;
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 16:
-                                bArr3 = data;
-                                i10 = positionForFieldNumber;
-                                i15 = i28;
-                                if (i30 == 0) {
-                                    int decodeVarint642 = ArrayDecoders.decodeVarint64(bArr3, i15, registers);
-                                    T t8 = t4;
-                                    Unsafe unsafe8 = unsafe4;
-                                    registers5 = registers;
-                                    unsafe8.putLong(t8, j, CodedInputStream.decodeZigZag64(registers.long1));
-                                    unsafe3 = unsafe8;
-                                    t4 = t8;
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    i20 = decodeVarint642;
-                                    registers6 = registers5;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    unsafe4 = unsafe3;
-                                    bArr4 = bArr3;
-                                    i25 = i35;
-                                    break;
-                                } else {
-                                    Unsafe unsafe9 = unsafe4;
-                                    registers5 = registers;
-                                    unsafe3 = unsafe9;
-                                    registers3 = registers5;
-                                    i11 = i15;
-                                    unsafe2 = unsafe3;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            case 17:
-                                if (i30 == 3) {
-                                    Object mutableMessageFieldForMerge2 = messageSchema2.mutableMessageFieldForMerge(t4, positionForFieldNumber);
-                                    i10 = positionForFieldNumber;
-                                    i20 = ArrayDecoders.mergeGroupField(mutableMessageFieldForMerge2, messageSchema2.getMessageFieldSchema(positionForFieldNumber), data, i28, limit, (i6 << 3) | 4, registers);
-                                    messageSchema2.storeMessageField(t4, i10, mutableMessageFieldForMerge2);
-                                    i23 |= i34;
-                                    i18 = limit;
-                                    registers6 = registers;
-                                    bArr4 = data;
-                                    i25 = i35;
-                                    i22 = i10;
-                                    i19 = i32;
-                                    i21 = i6;
-                                    break;
-                                } else {
-                                    i10 = positionForFieldNumber;
-                                    registers3 = registers;
-                                    unsafe2 = unsafe4;
-                                    i11 = i28;
-                                    messageSchema = messageSchema2;
-                                    unsafe = unsafe2;
-                                    i2 = i35;
-                                    i8 = i24;
-                                    i4 = i11;
-                                    i5 = i32;
-                                    registers2 = registers3;
-                                    i7 = i10;
-                                    if (i8 != endDelimited) {
-                                    }
-                                    if (!messageSchema.hasExtensions) {
-                                    }
-                                    t2 = message;
-                                    decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                    i9 = limit;
-                                    i20 = decodeUnknownField;
-                                    bArr4 = data;
-                                    i24 = i8;
-                                    t4 = t2;
-                                    i18 = i9;
-                                    i22 = i7;
-                                    messageSchema2 = messageSchema;
-                                    i25 = i2;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                    break;
-                                }
-                                break;
-                            default:
-                                registers3 = registers;
-                                i10 = positionForFieldNumber;
-                                unsafe2 = unsafe4;
-                                i11 = i28;
-                                messageSchema = messageSchema2;
-                                unsafe = unsafe2;
-                                i2 = i35;
-                                i8 = i24;
-                                i4 = i11;
-                                i5 = i32;
-                                registers2 = registers3;
-                                i7 = i10;
-                                if (i8 != endDelimited) {
-                                }
-                                if (!messageSchema.hasExtensions) {
-                                }
-                                t2 = message;
-                                decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                i9 = limit;
-                                i20 = decodeUnknownField;
-                                bArr4 = data;
-                                i24 = i8;
-                                t4 = t2;
-                                i18 = i9;
-                                i22 = i7;
-                                messageSchema2 = messageSchema;
-                                i25 = i2;
-                                i19 = i5;
-                                i21 = i6;
-                                unsafe4 = unsafe;
-                                registers6 = registers;
-                                break;
-                        }
-                    } else {
-                        int i37 = i25;
-                        i6 = i29;
-                        i7 = positionForFieldNumber;
-                        Unsafe unsafe10 = unsafe4;
-                        if (type != 27) {
-                            i16 = i28;
-                            if (type <= 49) {
-                                unsafe = unsafe10;
-                                i2 = i37;
-                                i5 = i32;
-                                i17 = i23;
-                                int parseRepeatedField = messageSchema2.parseRepeatedField(message, data, i16, limit, i24, i6, i30, i7, i31, type, offset, registers);
-                                i24 = i24;
-                                if (parseRepeatedField != i16) {
-                                    messageSchema2 = this;
-                                    t4 = message;
-                                    bArr4 = data;
-                                    i18 = limit;
-                                    i20 = parseRepeatedField;
-                                    i22 = i7;
-                                    i25 = i2;
-                                    i23 = i17;
-                                    i19 = i5;
-                                    i21 = i6;
-                                    unsafe4 = unsafe;
-                                    registers6 = registers;
-                                } else {
-                                    messageSchema = this;
-                                    i4 = parseRepeatedField;
-                                }
-                            } else {
-                                i24 = i24;
-                                unsafe = unsafe10;
-                                i2 = i37;
-                                i5 = i32;
-                                i17 = i23;
-                                if (type != 50) {
-                                    registers2 = registers;
-                                    int parseOneofField = parseOneofField(message, data, i16, limit, i24, i6, i30, i31, type, offset, i7, registers2);
-                                    messageSchema = this;
-                                    i8 = i24;
-                                    i7 = i7;
-                                    if (parseOneofField != i16) {
-                                        t4 = message;
-                                        bArr4 = data;
-                                        i18 = limit;
-                                        i20 = parseOneofField;
-                                        i22 = i7;
-                                        registers6 = registers2;
-                                        i25 = i2;
-                                        i23 = i17;
-                                        i19 = i5;
-                                        i21 = i6;
-                                        i24 = i8;
-                                        messageSchema2 = messageSchema;
-                                    } else {
-                                        i4 = parseOneofField;
-                                        i23 = i17;
-                                        if (i8 != endDelimited) {
-                                        }
-                                        if (!messageSchema.hasExtensions) {
-                                        }
-                                        t2 = message;
-                                        decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                                        i9 = limit;
-                                        i20 = decodeUnknownField;
-                                        bArr4 = data;
-                                        i24 = i8;
-                                        t4 = t2;
-                                        i18 = i9;
-                                        i22 = i7;
-                                        messageSchema2 = messageSchema;
-                                        i25 = i2;
-                                        i19 = i5;
-                                        i21 = i6;
-                                        unsafe4 = unsafe;
-                                        registers6 = registers;
-                                    }
-                                } else if (i30 == 2) {
-                                    int parseMapField = parseMapField(message, data, i16, limit, i7, offset, registers);
-                                    i7 = i7;
-                                    if (parseMapField != i16) {
-                                        messageSchema2 = this;
-                                        t4 = message;
-                                        bArr4 = data;
-                                        i18 = limit;
-                                        registers6 = registers;
-                                        i20 = parseMapField;
-                                        i22 = i7;
-                                        i25 = i2;
-                                        i23 = i17;
-                                        i19 = i5;
-                                        i21 = i6;
-                                    } else {
-                                        messageSchema = this;
-                                        i4 = parseMapField;
-                                    }
-                                } else {
-                                    messageSchema = this;
-                                    i4 = i16;
-                                }
-                                unsafe4 = unsafe;
-                            }
-                        } else if (i30 == 2) {
-                            Internal.ProtobufList protobufList = (Internal.ProtobufList) unsafe10.getObject(t4, offset);
-                            if (!protobufList.isModifiable()) {
-                                int size = protobufList.size();
-                                protobufList = protobufList.mutableCopyWithCapacity(size == 0 ? 10 : size * 2);
-                                unsafe10.putObject(t4, offset, protobufList);
-                            }
-                            unsafe4 = unsafe10;
-                            registers6 = registers;
-                            i18 = limit;
-                            i20 = ArrayDecoders.decodeMessageList(messageSchema2.getMessageFieldSchema(i7), i24, data, i28, limit, protobufList, registers6);
-                            i22 = i7;
-                            i25 = i37;
-                            i19 = i32;
-                            i21 = i6;
-                            t4 = message;
-                            bArr4 = data;
-                        } else {
-                            unsafe = unsafe10;
-                            i2 = i37;
-                            i16 = i28;
-                            i5 = i32;
-                            i17 = i23;
-                            messageSchema = this;
-                            i4 = i16;
-                        }
-                        i8 = i24;
-                        i23 = i17;
-                    }
-                }
-                registers2 = registers;
-                if (i8 != endDelimited) {
-                }
-                if (!messageSchema.hasExtensions) {
-                }
-                t2 = message;
-                decodeUnknownField = ArrayDecoders.decodeUnknownField(i8, data, i4, limit, getMutableUnknownFields(t2), registers);
-                i9 = limit;
-                i20 = decodeUnknownField;
-                bArr4 = data;
-                i24 = i8;
-                t4 = t2;
-                i18 = i9;
-                i22 = i7;
-                messageSchema2 = messageSchema;
-                i25 = i2;
-                i19 = i5;
-                i21 = i6;
-                unsafe4 = unsafe;
-                registers6 = registers;
-            } else {
-                t = t4;
-                i = i18;
-                i2 = i25;
-                unsafe = unsafe4;
-                messageSchema = messageSchema2;
-                i3 = i20;
-            }
-        }
-        int i38 = i2;
-        if (i38 != 1048575) {
-            unsafe.putInt(t, i38, i23);
-        }
-        UnknownFieldSetLite unknownFieldSetLite = null;
-        for (int i39 = messageSchema.checkInitializedCount; i39 < messageSchema.repeatedFieldOffsetStart; i39++) {
-            unknownFieldSetLite = (UnknownFieldSetLite) messageSchema.filterMapUnknownEnumValues(t, messageSchema.intArray[i39], unknownFieldSetLite, messageSchema.unknownFieldSchema, message);
-        }
-        T t9 = t;
-        MessageSchema<T> messageSchema3 = messageSchema;
-        if (unknownFieldSetLite != null) {
-            messageSchema3.unknownFieldSchema.setBuilderToMessage(t9, unknownFieldSetLite);
-        }
-        if (endDelimited == 0) {
-            if (i3 != i) {
-                throw InvalidProtocolBufferException.parseFailure();
-            }
-        } else if (i3 > i || i24 != endDelimited) {
-            throw InvalidProtocolBufferException.parseFailure();
-        }
-        return i3;
+    int parseMessage(T r27, byte[] r28, int r29, int r30, int r31, androidx.datastore.preferences.protobuf.ArrayDecoders.Registers r32) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 1238
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSchema.parseMessage(java.lang.Object, byte[], int, int, int, androidx.datastore.preferences.protobuf.ArrayDecoders$Registers):int");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private Object mutableMessageFieldForMerge(T message, int pos) {
         Schema messageFieldSchema = getMessageFieldSchema(pos);
         long offset = offset(typeAndOffsetAt(pos));
@@ -5676,7 +2252,6 @@ public final class MessageSchema<T> implements Schema<T> {
         setFieldPresent(message, pos);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private Object mutableOneofMessageFieldForMerge(T message, int fieldNumber, int pos) {
         Schema messageFieldSchema = getMessageFieldSchema(pos);
         if (!isOneofPresent(message, fieldNumber, pos)) {
@@ -5698,13 +2273,12 @@ public final class MessageSchema<T> implements Schema<T> {
         setOneofPresent(message, fieldNumber, pos);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void mergeFrom(T message, byte[] data, int position, int limit, ArrayDecoders.Registers registers) throws IOException {
         parseMessage(message, data, position, limit, 0, registers);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void makeImmutable(T message) {
         if (isMutable(message)) {
             if (message instanceof GeneratedMessageLite) {
@@ -5827,7 +2401,7 @@ public final class MessageSchema<T> implements Schema<T> {
         return unknownFields;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public final boolean isInitialized(T message) {
         int i;
         int i2;
@@ -5887,12 +2461,10 @@ public final class MessageSchema<T> implements Schema<T> {
         return !messageSchema2.hasExtensions || messageSchema2.extensionSchema.getExtensions(message).isInitialized();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static boolean isInitialized(Object message, int typeAndOffset, Schema schema) {
         return schema.isInitialized(UnsafeUtil.getObject(message, offset(typeAndOffset)));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private <N> boolean isListInitialized(Object message, int typeAndOffset, int pos) {
         List list = (List) UnsafeUtil.getObject(message, offset(typeAndOffset));
         if (list.isEmpty()) {
@@ -5907,10 +2479,6 @@ public final class MessageSchema<T> implements Schema<T> {
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v3 */
-    /* JADX WARN: Type inference failed for: r4v5, types: [androidx.datastore.preferences.protobuf.Schema] */
-    /* JADX WARN: Type inference failed for: r4v8 */
     private boolean isMapInitialized(T message, int typeAndOffset, int pos) {
         Map<?, ?> forMapData = this.mapFieldSchema.forMapData(UnsafeUtil.getObject(message, offset(typeAndOffset)));
         if (forMapData.isEmpty()) {
@@ -6164,8 +2732,7 @@ public final class MessageSchema<T> implements Schema<T> {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSchemaSize() {
+    int getSchemaSize() {
         return this.buffer.length * 3;
     }
 }

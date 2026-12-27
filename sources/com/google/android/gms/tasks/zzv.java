@@ -6,8 +6,6 @@ import com.google.android.gms.common.api.internal.LifecycleFragment;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zzv extends LifecycleCallback {
     private final List zza;
 
@@ -29,7 +27,7 @@ final class zzv extends LifecycleCallback {
         return zzvVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onStop() {
         List<WeakReference> list = this.zza;
         synchronized (list) {

@@ -1,6 +1,5 @@
 package kotlinx.coroutines.flow.internal;
 
-import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -12,57 +11,41 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Ref;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.flow.FlowCollector;
-/*  JADX ERROR: JadxRuntimeException in pass: ClassModifier
-    jadx.core.utils.exceptions.JadxRuntimeException: Not class type: T
-    	at jadx.core.dex.info.ClassInfo.checkClassType(ClassInfo.java:53)
-    	at jadx.core.dex.info.ClassInfo.fromType(ClassInfo.java:31)
-    	at jadx.core.dex.visitors.ClassModifier.removeSyntheticFields(ClassModifier.java:83)
-    	at jadx.core.dex.visitors.ClassModifier.visit(ClassModifier.java:61)
-    	at jadx.core.dex.visitors.ClassModifier.visit(ClassModifier.java:55)
-    */
-/* compiled from: Merge.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3", f = "Merge.kt", i = {0, 0}, l = {23}, m = "invokeSuspend", n = {"$this$coroutineScope", "previousFlow"}, s = {"L$0", "L$1"}, v = 1)
-/* loaded from: classes5.dex */
 final class ChannelFlowTransformLatest$flowCollect$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ FlowCollector<R> $collector;
-    private /* synthetic */ Object L$0;
+    final FlowCollector<R> $collector;
+    private Object L$0;
     Object L$1;
     int label;
-    final /* synthetic */ ChannelFlowTransformLatest<T, R> this$0;
+    final ChannelFlowTransformLatest<T, R> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ChannelFlowTransformLatest$flowCollect$3(ChannelFlowTransformLatest<T, R> channelFlowTransformLatest, FlowCollector<? super R> flowCollector, Continuation<? super ChannelFlowTransformLatest$flowCollect$3> continuation) {
+    ChannelFlowTransformLatest$flowCollect$3(ChannelFlowTransformLatest<T, R> channelFlowTransformLatest, FlowCollector<? super R> flowCollector, Continuation<? super ChannelFlowTransformLatest$flowCollect$3> continuation) {
         super(2, continuation);
         this.this$0 = channelFlowTransformLatest;
         this.$collector = flowCollector;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ChannelFlowTransformLatest$flowCollect$3 channelFlowTransformLatest$flowCollect$3 = new ChannelFlowTransformLatest$flowCollect$3(this.this$0, this.$collector, continuation);
         channelFlowTransformLatest$flowCollect$3.L$0 = obj;
         return channelFlowTransformLatest$flowCollect$3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return invoke2(coroutineScope, continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ChannelFlowTransformLatest$flowCollect$3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -85,18 +68,13 @@ final class ChannelFlowTransformLatest$flowCollect$3 extends SuspendLambda imple
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: Merge.kt */
     @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-    /* renamed from: kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static final class AnonymousClass1<T> implements FlowCollector {
-        final /* synthetic */ CoroutineScope $$this$coroutineScope;
-        final /* synthetic */ FlowCollector<R> $collector;
-        final /* synthetic */ Ref.ObjectRef<Job> $previousFlow;
-        final /* synthetic */ ChannelFlowTransformLatest<T, R> this$0;
+    static final class AnonymousClass1<T> implements FlowCollector {
+        final CoroutineScope $$this$coroutineScope;
+        final FlowCollector<R> $collector;
+        final Ref.ObjectRef<Job> $previousFlow;
+        final ChannelFlowTransformLatest<T, R> this$0;
 
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass1(Ref.ObjectRef<Job> objectRef, CoroutineScope coroutineScope, ChannelFlowTransformLatest<T, R> channelFlowTransformLatest, FlowCollector<? super R> flowCollector) {
             this.$previousFlow = objectRef;
             this.$$this$coroutineScope = coroutineScope;
@@ -104,78 +82,99 @@ final class ChannelFlowTransformLatest$flowCollect$3 extends SuspendLambda imple
             this.$collector = flowCollector;
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-        /* JADX WARN: Removed duplicated region for block: B:14:0x003e  */
-        @Override // kotlinx.coroutines.flow.FlowCollector
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object emit(T t, Continuation<? super Unit> continuation) {
-            ChannelFlowTransformLatest$flowCollect$3$1$emit$1 channelFlowTransformLatest$flowCollect$3$1$emit$1;
-            int i;
-            Job launch$default;
-            if (continuation instanceof ChannelFlowTransformLatest$flowCollect$3$1$emit$1) {
-                channelFlowTransformLatest$flowCollect$3$1$emit$1 = (ChannelFlowTransformLatest$flowCollect$3$1$emit$1) continuation;
-                if ((channelFlowTransformLatest$flowCollect$3$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                    channelFlowTransformLatest$flowCollect$3$1$emit$1.label -= Integer.MIN_VALUE;
-                    Object obj = channelFlowTransformLatest$flowCollect$3$1$emit$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = channelFlowTransformLatest$flowCollect$3$1$emit$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        Job job = this.$previousFlow.element;
-                        if (job != null) {
-                            job.cancel((CancellationException) new ChildCancelledException());
-                            channelFlowTransformLatest$flowCollect$3$1$emit$1.L$0 = t;
-                            channelFlowTransformLatest$flowCollect$3$1$emit$1.L$1 = job;
-                            channelFlowTransformLatest$flowCollect$3$1$emit$1.L$2 = SpillingKt.nullOutSpilledVariable(job);
-                            channelFlowTransformLatest$flowCollect$3$1$emit$1.I$0 = 0;
-                            channelFlowTransformLatest$flowCollect$3$1$emit$1.label = 1;
-                            if (job.join(channelFlowTransformLatest$flowCollect$3$1$emit$1) == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                        }
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        int i2 = channelFlowTransformLatest$flowCollect$3$1$emit$1.I$0;
-                        Job job2 = (Job) channelFlowTransformLatest$flowCollect$3$1$emit$1.L$2;
-                        Job job3 = (Job) channelFlowTransformLatest$flowCollect$3$1$emit$1.L$1;
-                        t = (T) channelFlowTransformLatest$flowCollect$3$1$emit$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    Ref.ObjectRef<Job> objectRef = this.$previousFlow;
-                    launch$default = BuildersKt__Builders_commonKt.launch$default(this.$$this$coroutineScope, null, CoroutineStart.UNDISPATCHED, new AnonymousClass2(this.this$0, this.$collector, t, null), 1, null);
-                    objectRef.element = (T) launch$default;
-                    return Unit.INSTANCE;
-                }
-            }
-            channelFlowTransformLatest$flowCollect$3$1$emit$1 = new ChannelFlowTransformLatest$flowCollect$3$1$emit$1(this, continuation);
-            Object obj2 = channelFlowTransformLatest$flowCollect$3$1$emit$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = channelFlowTransformLatest$flowCollect$3$1$emit$1.label;
-            if (i != 0) {
-            }
-            Ref.ObjectRef<Job> objectRef2 = this.$previousFlow;
-            launch$default = BuildersKt__Builders_commonKt.launch$default(this.$$this$coroutineScope, null, CoroutineStart.UNDISPATCHED, new AnonymousClass2(this.this$0, this.$collector, t, null), 1, null);
-            objectRef2.element = (T) launch$default;
-            return Unit.INSTANCE;
+        public final java.lang.Object emit(T r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+            /*
+                r6 = this;
+                boolean r0 = r8 instanceof kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$emit$1
+                if (r0 == 0) goto L14
+                r0 = r8
+                kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$emit$1 r0 = (kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$emit$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r8 = r0.label
+                int r8 = r8 - r2
+                r0.label = r8
+                goto L19
+            L14:
+                kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$emit$1 r0 = new kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$emit$1
+                r0.<init>(r6, r8)
+            L19:
+                java.lang.Object r8 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 1
+                if (r2 == 0) goto L3e
+                if (r2 != r3) goto L36
+                int r7 = r0.I$0
+                java.lang.Object r7 = r0.L$2
+                kotlinx.coroutines.Job r7 = (kotlinx.coroutines.Job) r7
+                java.lang.Object r7 = r0.L$1
+                kotlinx.coroutines.Job r7 = (kotlinx.coroutines.Job) r7
+                java.lang.Object r7 = r0.L$0
+                kotlin.ResultKt.throwOnFailure(r8)
+                goto L69
+            L36:
+                java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+                java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+                r6.<init>(r7)
+                throw r6
+            L3e:
+                kotlin.ResultKt.throwOnFailure(r8)
+                kotlin.jvm.internal.Ref$ObjectRef<kotlinx.coroutines.Job> r8 = r6.$previousFlow
+                T r8 = r8.element
+                kotlinx.coroutines.Job r8 = (kotlinx.coroutines.Job) r8
+                if (r8 == 0) goto L69
+                kotlinx.coroutines.flow.internal.ChildCancelledException r2 = new kotlinx.coroutines.flow.internal.ChildCancelledException
+                r2.<init>()
+                java.util.concurrent.CancellationException r2 = (java.util.concurrent.CancellationException) r2
+                r8.cancel(r2)
+                r0.L$0 = r7
+                r0.L$1 = r8
+                java.lang.Object r2 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r8)
+                r0.L$2 = r2
+                r2 = 0
+                r0.I$0 = r2
+                r0.label = r3
+                java.lang.Object r8 = r8.join(r0)
+                if (r8 != r1) goto L69
+                return r1
+            L69:
+                kotlin.jvm.internal.Ref$ObjectRef<kotlinx.coroutines.Job> r8 = r6.$previousFlow
+                kotlinx.coroutines.CoroutineScope r0 = r6.$$this$coroutineScope
+                kotlinx.coroutines.CoroutineStart r2 = kotlinx.coroutines.CoroutineStart.UNDISPATCHED
+                kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$2 r1 = new kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$2
+                kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest<T, R> r3 = r6.this$0
+                kotlinx.coroutines.flow.FlowCollector<R> r6 = r6.$collector
+                r4 = 0
+                r1.<init>(r3, r6, r7, r4)
+                r3 = r1
+                kotlin.jvm.functions.Function2 r3 = (kotlin.jvm.functions.Function2) r3
+                r4 = 1
+                r5 = 0
+                r1 = 0
+                kotlinx.coroutines.Job r6 = kotlinx.coroutines.BuildersKt.launch$default(r0, r1, r2, r3, r4, r5)
+                r8.element = r6
+                kotlin.Unit r6 = kotlin.Unit.INSTANCE
+                return r6
+            */
+            throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3.AnonymousClass1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* compiled from: Merge.kt */
         @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 2, 0}, xi = 48)
         @DebugMetadata(c = "kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$2", f = "Merge.kt", i = {}, l = {30}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-        /* renamed from: kotlinx.coroutines.flow.internal.ChannelFlowTransformLatest$flowCollect$3$1$2  reason: invalid class name */
-        /* loaded from: classes5.dex */
-        public static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            final /* synthetic */ FlowCollector<R> $collector;
-            final /* synthetic */ T $value;
+        static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+            final FlowCollector<R> $collector;
+            final T $value;
             int label;
-            final /* synthetic */ ChannelFlowTransformLatest<T, R> this$0;
+            final ChannelFlowTransformLatest<T, R> this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
             AnonymousClass2(ChannelFlowTransformLatest<T, R> channelFlowTransformLatest, FlowCollector<? super R> flowCollector, T t, Continuation<? super AnonymousClass2> continuation) {
                 super(2, continuation);
                 this.this$0 = channelFlowTransformLatest;
@@ -183,22 +182,21 @@ final class ChannelFlowTransformLatest$flowCollect$3 extends SuspendLambda imple
                 this.$value = t;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                 return new AnonymousClass2(this.this$0, this.$collector, this.$value, continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+            @Override
+            public Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                 return invoke2(coroutineScope, continuation);
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                 return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Object invokeSuspend(Object obj) {
                 Function3 function3;
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

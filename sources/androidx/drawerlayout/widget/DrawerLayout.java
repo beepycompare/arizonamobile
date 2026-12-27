@@ -35,7 +35,6 @@ import androidx.customview.widget.ViewDragHelper;
 import androidx.drawerlayout.R;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class DrawerLayout extends ViewGroup implements Openable {
     private static final String ACCESSIBILITY_CLASS_NAME = "androidx.drawerlayout.widget.DrawerLayout";
     private static final boolean ALLOW_EDGE_LOCK = false;
@@ -96,7 +95,6 @@ public class DrawerLayout extends ViewGroup implements Openable {
     static final boolean CAN_HIDE_DESCENDANTS = true;
     private static final boolean SET_DRAWER_SHADOW_FROM_ELEVATION = true;
 
-    /* loaded from: classes2.dex */
     public interface DrawerListener {
         void onDrawerClosed(View view);
 
@@ -107,21 +105,20 @@ public class DrawerLayout extends ViewGroup implements Openable {
         void onDrawerStateChanged(int i);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class SimpleDrawerListener implements DrawerListener {
-        @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerClosed(View view) {
         }
 
-        @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerOpened(View view) {
         }
 
-        @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerSlide(View view, float f) {
         }
 
-        @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerStateChanged(int i) {
         }
     }
@@ -152,8 +149,8 @@ public class DrawerLayout extends ViewGroup implements Openable {
         this.mShadowEnd = null;
         this.mShadowLeft = null;
         this.mShadowRight = null;
-        this.mActionDismiss = new AccessibilityViewCommand() { // from class: androidx.drawerlayout.widget.DrawerLayout.1
-            @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+        this.mActionDismiss = new AccessibilityViewCommand() {
+            @Override
             public boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                 if (!DrawerLayout.this.isDrawerOpen(view) || DrawerLayout.this.getDrawerLockMode(view) == 2) {
                     return false;
@@ -185,8 +182,8 @@ public class DrawerLayout extends ViewGroup implements Openable {
         ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegate());
         setMotionEventSplittingEnabled(false);
         if (ViewCompat.getFitsSystemWindows(this)) {
-            setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: androidx.drawerlayout.widget.DrawerLayout.2
-                @Override // android.view.View.OnApplyWindowInsetsListener
+            setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
                 public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
                     ((DrawerLayout) view).setChildInsets(windowInsets, windowInsets.getSystemWindowInsetTop() > 0);
                     return windowInsets.consumeSystemWindowInsets();
@@ -611,19 +608,19 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return Integer.toHexString(i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.mFirstLayout = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.mFirstLayout = true;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int drawerViewAbsoluteGravity;
         int mode = View.MeasureSpec.getMode(i);
@@ -754,7 +751,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         DrawableCompat.setLayoutDirection(drawable, i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         WindowInsets rootWindowInsets;
         int i5;
@@ -823,7 +820,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         this.mFirstLayout = false;
     }
 
-    @Override // android.view.View, android.view.ViewParent
+    @Override
     public void requestLayout() {
         if (this.mInLayout) {
             return;
@@ -831,7 +828,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         super.requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     public void computeScroll() {
         int childCount = getChildCount();
         float f = 0.0f;
@@ -870,12 +867,12 @@ public class DrawerLayout extends ViewGroup implements Openable {
         invalidate();
     }
 
-    @Override // android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         resolveShadowDrawables();
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (!this.mDrawStatusBarBackground || this.mStatusBarBackground == null) {
@@ -889,7 +886,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean drawChild(Canvas canvas, View view, long j) {
         int i;
         int height = getHeight();
@@ -956,43 +953,83 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return ((absoluteGravity & 3) == 0 && (absoluteGravity & 5) == 0) ? false : true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x001b, code lost:
-        if (r0 != 3) goto L7;
-     */
-    @Override // android.view.ViewGroup
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        View findTopChildUnder;
-        int actionMasked = motionEvent.getActionMasked();
-        boolean shouldInterceptTouchEvent = this.mLeftDragger.shouldInterceptTouchEvent(motionEvent) | this.mRightDragger.shouldInterceptTouchEvent(motionEvent);
-        if (actionMasked == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            this.mInitialMotionX = x;
-            this.mInitialMotionY = y;
-            z = this.mScrimOpacity > 0.0f && (findTopChildUnder = this.mLeftDragger.findTopChildUnder((int) x, (int) y)) != null && isContentView(findTopChildUnder);
-            this.mChildrenCanceledTouch = false;
-        } else {
-            if (actionMasked != 1) {
-                if (actionMasked == 2) {
-                    if (this.mLeftDragger.checkTouchSlop(3)) {
-                        this.mLeftCallback.removeCallbacks();
-                        this.mRightCallback.removeCallbacks();
-                    }
-                }
-                z = false;
-            }
-            closeDrawers(true);
-            this.mChildrenCanceledTouch = false;
-            z = false;
-        }
-        return shouldInterceptTouchEvent || z || hasPeekingDrawer() || this.mChildrenCanceledTouch;
+    public boolean onInterceptTouchEvent(android.view.MotionEvent r7) {
+        /*
+            r6 = this;
+            int r0 = r7.getActionMasked()
+            androidx.customview.widget.ViewDragHelper r1 = r6.mLeftDragger
+            boolean r1 = r1.shouldInterceptTouchEvent(r7)
+            androidx.customview.widget.ViewDragHelper r2 = r6.mRightDragger
+            boolean r2 = r2.shouldInterceptTouchEvent(r7)
+            r1 = r1 | r2
+            r2 = 1
+            r3 = 0
+            if (r0 == 0) goto L38
+            if (r0 == r2) goto L31
+            r7 = 2
+            r4 = 3
+            if (r0 == r7) goto L1e
+            if (r0 == r4) goto L31
+            goto L36
+        L1e:
+            androidx.customview.widget.ViewDragHelper r7 = r6.mLeftDragger
+            boolean r7 = r7.checkTouchSlop(r4)
+            if (r7 == 0) goto L36
+            androidx.drawerlayout.widget.DrawerLayout$ViewDragCallback r7 = r6.mLeftCallback
+            r7.removeCallbacks()
+            androidx.drawerlayout.widget.DrawerLayout$ViewDragCallback r7 = r6.mRightCallback
+            r7.removeCallbacks()
+            goto L36
+        L31:
+            r6.closeDrawers(r2)
+            r6.mChildrenCanceledTouch = r3
+        L36:
+            r7 = r3
+            goto L60
+        L38:
+            float r0 = r7.getX()
+            float r7 = r7.getY()
+            r6.mInitialMotionX = r0
+            r6.mInitialMotionY = r7
+            float r4 = r6.mScrimOpacity
+            r5 = 0
+            int r4 = (r4 > r5 ? 1 : (r4 == r5 ? 0 : -1))
+            if (r4 <= 0) goto L5d
+            androidx.customview.widget.ViewDragHelper r4 = r6.mLeftDragger
+            int r0 = (int) r0
+            int r7 = (int) r7
+            android.view.View r7 = r4.findTopChildUnder(r0, r7)
+            if (r7 == 0) goto L5d
+            boolean r7 = r6.isContentView(r7)
+            if (r7 == 0) goto L5d
+            r7 = r2
+            goto L5e
+        L5d:
+            r7 = r3
+        L5e:
+            r6.mChildrenCanceledTouch = r3
+        L60:
+            if (r1 != 0) goto L70
+            if (r7 != 0) goto L70
+            boolean r7 = r6.hasPeekingDrawer()
+            if (r7 != 0) goto L70
+            boolean r6 = r6.mChildrenCanceledTouch
+            if (r6 == 0) goto L6f
+            goto L70
+        L6f:
+            return r3
+        L70:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.drawerlayout.widget.DrawerLayout.onInterceptTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
         if ((motionEvent.getSource() & 2) == 0 || motionEvent.getAction() == 10 || this.mScrimOpacity <= 0.0f) {
             return super.dispatchGenericMotionEvent(motionEvent);
@@ -1012,48 +1049,77 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0058, code lost:
-        if (getDrawerLockMode(r7) != 2) goto L19;
-     */
-    @Override // android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        this.mLeftDragger.processTouchEvent(motionEvent);
-        this.mRightDragger.processTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & 255;
-        boolean z = false;
-        if (action == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            this.mInitialMotionX = x;
-            this.mInitialMotionY = y;
-            this.mChildrenCanceledTouch = false;
-        } else if (action == 1) {
-            float x2 = motionEvent.getX();
-            float y2 = motionEvent.getY();
-            View findTopChildUnder = this.mLeftDragger.findTopChildUnder((int) x2, (int) y2);
-            if (findTopChildUnder != null && isContentView(findTopChildUnder)) {
-                float f = x2 - this.mInitialMotionX;
-                float f2 = y2 - this.mInitialMotionY;
-                int touchSlop = this.mLeftDragger.getTouchSlop();
-                if ((f * f) + (f2 * f2) < touchSlop * touchSlop) {
-                    View findOpenDrawer = findOpenDrawer();
-                    if (findOpenDrawer != null) {
-                    }
-                }
-            }
-            z = true;
-            closeDrawers(z);
-        } else if (action == 3) {
-            closeDrawers(true);
-            this.mChildrenCanceledTouch = false;
-        }
-        return true;
+    public boolean onTouchEvent(android.view.MotionEvent r7) {
+        /*
+            r6 = this;
+            androidx.customview.widget.ViewDragHelper r0 = r6.mLeftDragger
+            r0.processTouchEvent(r7)
+            androidx.customview.widget.ViewDragHelper r0 = r6.mRightDragger
+            r0.processTouchEvent(r7)
+            int r0 = r7.getAction()
+            r0 = r0 & 255(0xff, float:3.57E-43)
+            r1 = 0
+            r2 = 1
+            if (r0 == 0) goto L5f
+            if (r0 == r2) goto L20
+            r7 = 3
+            if (r0 == r7) goto L1a
+            goto L6d
+        L1a:
+            r6.closeDrawers(r2)
+            r6.mChildrenCanceledTouch = r1
+            goto L6d
+        L20:
+            float r0 = r7.getX()
+            float r7 = r7.getY()
+            androidx.customview.widget.ViewDragHelper r3 = r6.mLeftDragger
+            int r4 = (int) r0
+            int r5 = (int) r7
+            android.view.View r3 = r3.findTopChildUnder(r4, r5)
+            if (r3 == 0) goto L5a
+            boolean r3 = r6.isContentView(r3)
+            if (r3 == 0) goto L5a
+            float r3 = r6.mInitialMotionX
+            float r0 = r0 - r3
+            float r3 = r6.mInitialMotionY
+            float r7 = r7 - r3
+            androidx.customview.widget.ViewDragHelper r3 = r6.mLeftDragger
+            int r3 = r3.getTouchSlop()
+            float r0 = r0 * r0
+            float r7 = r7 * r7
+            float r0 = r0 + r7
+            int r3 = r3 * r3
+            float r7 = (float) r3
+            int r7 = (r0 > r7 ? 1 : (r0 == r7 ? 0 : -1))
+            if (r7 >= 0) goto L5a
+            android.view.View r7 = r6.findOpenDrawer()
+            if (r7 == 0) goto L5a
+            int r7 = r6.getDrawerLockMode(r7)
+            r0 = 2
+            if (r7 != r0) goto L5b
+        L5a:
+            r1 = r2
+        L5b:
+            r6.closeDrawers(r1)
+            goto L6d
+        L5f:
+            float r0 = r7.getX()
+            float r7 = r7.getY()
+            r6.mInitialMotionX = r0
+            r6.mInitialMotionY = r7
+            r6.mChildrenCanceledTouch = r1
+        L6d:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.drawerlayout.widget.DrawerLayout.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestDisallowInterceptTouchEvent(boolean z) {
         super.requestDisallowInterceptTouchEvent(z);
         if (z) {
@@ -1090,7 +1156,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // androidx.customview.widget.Openable
+    @Override
     public void open() {
         openDrawer(GravityCompat.START);
     }
@@ -1136,7 +1202,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         openDrawer(findDrawerWithGravity, z);
     }
 
-    @Override // androidx.customview.widget.Openable
+    @Override
     public void close() {
         closeDrawer(GravityCompat.START);
     }
@@ -1187,7 +1253,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         throw new IllegalArgumentException("View " + view + " is not a drawer");
     }
 
-    @Override // androidx.customview.widget.Openable
+    @Override
     public boolean isOpen() {
         return isDrawerOpen(GravityCompat.START);
     }
@@ -1225,12 +1291,12 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return false;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-1, -1);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof LayoutParams) {
             return new LayoutParams((LayoutParams) layoutParams);
@@ -1241,17 +1307,17 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return (layoutParams instanceof LayoutParams) && super.checkLayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void addFocusables(ArrayList<View> arrayList, int i, int i2) {
         if (getDescendantFocusability() == 393216) {
             return;
@@ -1310,7 +1376,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         this.mChildrenCanceledTouch = true;
     }
 
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (i == 4 && hasVisibleDrawer()) {
             keyEvent.startTracking();
@@ -1319,7 +1385,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return super.onKeyDown(i, keyEvent);
     }
 
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyUp(int i, KeyEvent keyEvent) {
         if (i == 4) {
             View findVisibleDrawer = findVisibleDrawer();
@@ -1331,7 +1397,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return super.onKeyUp(i, keyEvent);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         View findDrawerWithGravity;
         if (!(parcelable instanceof SavedState)) {
@@ -1357,7 +1423,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         int childCount = getChildCount();
@@ -1377,7 +1443,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return savedState;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
         if (findOpenDrawer() != null || isDrawerView(view)) {
@@ -1395,22 +1461,19 @@ public class DrawerLayout extends ViewGroup implements Openable {
         return (ViewCompat.getImportantForAccessibility(view) == 4 || ViewCompat.getImportantForAccessibility(view) == 2) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes2.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.drawerlayout.widget.DrawerLayout.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    protected static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1436,7 +1499,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             this.openDrawerGravity = 0;
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.openDrawerGravity);
@@ -1447,19 +1510,17 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class ViewDragCallback extends ViewDragHelper.Callback {
+    private class ViewDragCallback extends ViewDragHelper.Callback {
         private final int mAbsGravity;
         private ViewDragHelper mDragger;
-        private final Runnable mPeekRunnable = new Runnable() { // from class: androidx.drawerlayout.widget.DrawerLayout.ViewDragCallback.1
-            @Override // java.lang.Runnable
+        private final Runnable mPeekRunnable = new Runnable() {
+            @Override
             public void run() {
                 ViewDragCallback.this.peekDrawer();
             }
         };
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public boolean onEdgeLock(int i) {
             return false;
         }
@@ -1476,17 +1537,17 @@ public class DrawerLayout extends ViewGroup implements Openable {
             DrawerLayout.this.removeCallbacks(this.mPeekRunnable);
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public boolean tryCaptureView(View view, int i) {
             return DrawerLayout.this.isDrawerView(view) && DrawerLayout.this.checkDrawerViewAbsoluteGravity(view, this.mAbsGravity) && DrawerLayout.this.getDrawerLockMode(view) == 0;
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewDragStateChanged(int i) {
             DrawerLayout.this.updateDrawerState(i, this.mDragger.getCapturedView());
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
             int width = view.getWidth();
             float width2 = (DrawerLayout.this.checkDrawerViewAbsoluteGravity(view, 3) ? i + width : DrawerLayout.this.getWidth() - i) / width;
@@ -1495,7 +1556,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             DrawerLayout.this.invalidate();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewCaptured(View view, int i) {
             ((LayoutParams) view.getLayoutParams()).isPeeking = false;
             closeOtherDrawer();
@@ -1508,7 +1569,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewReleased(View view, float f, float f2) {
             int i;
             float drawerViewOffset = DrawerLayout.this.getDrawerViewOffset(view);
@@ -1527,7 +1588,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             DrawerLayout.this.invalidate();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onEdgeTouched(int i, int i2) {
             DrawerLayout.this.postDelayed(this.mPeekRunnable, 160L);
         }
@@ -1557,7 +1618,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onEdgeDragStarted(int i, int i2) {
             View findDrawerWithGravity;
             int i3 = i & 1;
@@ -1573,7 +1634,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             this.mDragger.captureChildView(findDrawerWithGravity, i2);
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int getViewHorizontalDragRange(View view) {
             if (DrawerLayout.this.isDrawerView(view)) {
                 return view.getWidth();
@@ -1581,7 +1642,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             return 0;
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int clampViewPositionHorizontal(View view, int i, int i2) {
             if (DrawerLayout.this.checkDrawerViewAbsoluteGravity(view, 3)) {
                 return Math.max(-view.getWidth(), Math.min(i, 0));
@@ -1590,13 +1651,12 @@ public class DrawerLayout extends ViewGroup implements Openable {
             return Math.max(width - view.getWidth(), Math.min(i, width));
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int clampViewPositionVertical(View view, int i, int i2) {
             return view.getTop();
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         private static final int FLAG_IS_CLOSING = 4;
         private static final int FLAG_IS_OPENED = 1;
@@ -1641,14 +1701,13 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* loaded from: classes2.dex */
     class AccessibilityDelegate extends AccessibilityDelegateCompat {
         private final Rect mTmpRect = new Rect();
 
         AccessibilityDelegate() {
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             if (DrawerLayout.CAN_HIDE_DESCENDANTS) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -1671,13 +1730,13 @@ public class DrawerLayout extends ViewGroup implements Openable {
             accessibilityNodeInfoCompat.removeAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLEAR_FOCUS);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             super.onInitializeAccessibilityEvent(view, accessibilityEvent);
             accessibilityEvent.setClassName(DrawerLayout.ACCESSIBILITY_CLASS_NAME);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public boolean dispatchPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             if (accessibilityEvent.getEventType() == 32) {
                 List<CharSequence> text = accessibilityEvent.getText();
@@ -1695,7 +1754,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             return super.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public boolean onRequestSendAccessibilityEvent(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
             if (DrawerLayout.CAN_HIDE_DESCENDANTS || DrawerLayout.includeChildForAccessibility(view)) {
                 return super.onRequestSendAccessibilityEvent(viewGroup, view, accessibilityEvent);
@@ -1729,12 +1788,11 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* loaded from: classes2.dex */
     static final class ChildAccessibilityDelegate extends AccessibilityDelegateCompat {
         ChildAccessibilityDelegate() {
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
             if (DrawerLayout.includeChildForAccessibility(view)) {

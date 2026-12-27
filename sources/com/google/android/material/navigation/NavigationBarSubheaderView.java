@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.core.widget.TextViewCompat;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class NavigationBarSubheaderView extends FrameLayout implements NavigationBarMenuItemView {
     private boolean expanded;
     private MenuItemImpl itemData;
@@ -18,48 +17,47 @@ public class NavigationBarSubheaderView extends FrameLayout implements Navigatio
     private final TextView subheaderLabel;
     private ColorStateList textColor;
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean prefersCondensedTitle() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setCheckable(boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setChecked(boolean z) {
     }
 
-    @Override // android.view.View, androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setEnabled(boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setIcon(Drawable drawable) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setTitle(CharSequence charSequence) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean showsIcon() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NavigationBarSubheaderView(Context context) {
+    NavigationBarSubheaderView(Context context) {
         super(context);
         LayoutInflater.from(context).inflate(R.layout.m3_navigation_menu_subheader, (ViewGroup) this, true);
         this.subheaderLabel = (TextView) findViewById(R.id.navigation_menu_subheader_label);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void initialize(MenuItemImpl menuItemImpl, int i) {
         this.itemData = menuItemImpl;
         menuItemImpl.setCheckable(false);
@@ -82,29 +80,29 @@ public class NavigationBarSubheaderView extends FrameLayout implements Navigatio
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public MenuItemImpl getItemData() {
         return this.itemData;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public void setExpanded(boolean z) {
         this.expanded = z;
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public boolean isExpanded() {
         return this.expanded;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public void setOnlyShowWhenExpanded(boolean z) {
         this.onlyShowWhenExpanded = z;
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public boolean isOnlyVisibleWhenExpanded() {
         return this.onlyShowWhenExpanded;
     }

@@ -11,9 +11,7 @@ import androidx.media3.extractor.text.SubtitleOutputBuffer;
 import androidx.media3.extractor.text.cea.CeaDecoder;
 import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public abstract class CeaDecoder implements SubtitleDecoder {
+abstract class CeaDecoder implements SubtitleDecoder {
     private static final int NUM_INPUT_BUFFERS = 10;
     private static final int NUM_OUTPUT_BUFFERS = 2;
     private final ArrayDeque<CeaInputBuffer> availableInputBuffers = new ArrayDeque<>();
@@ -28,12 +26,12 @@ public abstract class CeaDecoder implements SubtitleDecoder {
 
     protected abstract void decode(SubtitleInputBuffer subtitleInputBuffer);
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public abstract String getName();
 
     protected abstract boolean isNewSubtitleDataAvailable();
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void release() {
     }
 
@@ -43,8 +41,8 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         }
         this.availableOutputBuffers = new ArrayDeque<>();
         for (int i2 = 0; i2 < 2; i2++) {
-            this.availableOutputBuffers.add(new CeaOutputBuffer(new DecoderOutputBuffer.Owner() { // from class: androidx.media3.extractor.text.cea.CeaDecoder$$ExternalSyntheticLambda0
-                @Override // androidx.media3.decoder.DecoderOutputBuffer.Owner
+            this.availableOutputBuffers.add(new CeaOutputBuffer(new DecoderOutputBuffer.Owner() {
+                @Override
                 public final void releaseOutputBuffer(DecoderOutputBuffer decoderOutputBuffer) {
                     CeaDecoder.this.releaseOutputBuffer((CeaDecoder.CeaOutputBuffer) decoderOutputBuffer);
                 }
@@ -54,18 +52,17 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         this.outputStartTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public final void setOutputStartTimeUs(long j) {
         this.outputStartTimeUs = j;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleDecoder
+    @Override
     public void setPositionUs(long j) {
         this.playbackPositionUs = j;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public SubtitleInputBuffer dequeueInputBuffer() throws SubtitleDecoderException {
         Preconditions.checkState(this.dequeuedInputBuffer == null);
         if (this.availableInputBuffers.isEmpty()) {
@@ -76,8 +73,7 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         return pollFirst;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void queueInputBuffer(SubtitleInputBuffer subtitleInputBuffer) throws SubtitleDecoderException {
         Preconditions.checkArgument(subtitleInputBuffer == this.dequeuedInputBuffer);
         CeaInputBuffer ceaInputBuffer = (CeaInputBuffer) subtitleInputBuffer;
@@ -92,8 +88,7 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         this.dequeuedInputBuffer = null;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public SubtitleOutputBuffer dequeueOutputBuffer() throws SubtitleDecoderException {
         if (this.availableOutputBuffers.isEmpty()) {
             return null;
@@ -124,13 +119,12 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         this.availableInputBuffers.add(ceaInputBuffer);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void releaseOutputBuffer(SubtitleOutputBuffer subtitleOutputBuffer) {
+    protected void releaseOutputBuffer(SubtitleOutputBuffer subtitleOutputBuffer) {
         subtitleOutputBuffer.clear();
         this.availableOutputBuffers.add(subtitleOutputBuffer);
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void flush() {
         this.queuedInputBufferCount = 0L;
         this.playbackPositionUs = 0L;
@@ -144,25 +138,21 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final SubtitleOutputBuffer getAvailableOutputBuffer() {
+    protected final SubtitleOutputBuffer getAvailableOutputBuffer() {
         return this.availableOutputBuffers.pollFirst();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final long getPositionUs() {
+    protected final long getPositionUs() {
         return this.playbackPositionUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CeaInputBuffer extends SubtitleInputBuffer implements Comparable<CeaInputBuffer> {
+    private static final class CeaInputBuffer extends SubtitleInputBuffer implements Comparable<CeaInputBuffer> {
         private long queuedInputBufferCount;
 
         private CeaInputBuffer() {
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(CeaInputBuffer ceaInputBuffer) {
             if (isEndOfStream() != ceaInputBuffer.isEndOfStream()) {
                 return isEndOfStream() ? 1 : -1;
@@ -178,16 +168,14 @@ public abstract class CeaDecoder implements SubtitleDecoder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CeaOutputBuffer extends SubtitleOutputBuffer {
+    private static final class CeaOutputBuffer extends SubtitleOutputBuffer {
         private DecoderOutputBuffer.Owner<CeaOutputBuffer> owner;
 
         public CeaOutputBuffer(DecoderOutputBuffer.Owner<CeaOutputBuffer> owner) {
             this.owner = owner;
         }
 
-        @Override // androidx.media3.decoder.DecoderOutputBuffer
+        @Override
         public final void release() {
             this.owner.releaseOutputBuffer(this);
         }

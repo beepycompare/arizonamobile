@@ -40,7 +40,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.charset.Charset;
-/* loaded from: classes2.dex */
 public class IconCompat extends CustomVersionedParcelable {
     private static final float ADAPTIVE_ICON_INSET_FACTOR = 0.25f;
     private static final int AMBIENT_SHADOW_ALPHA = 30;
@@ -77,7 +76,6 @@ public class IconCompat extends CustomVersionedParcelable {
     public int mType;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface IconType {
     }
 
@@ -442,7 +440,7 @@ public class IconCompat extends CustomVersionedParcelable {
         return append.toString();
     }
 
-    @Override // androidx.versionedparcelable.CustomVersionedParcelable
+    @Override
     public void onPreParceling(boolean z) {
         this.mTintModeStr = this.mTintMode.name();
         switch (this.mType) {
@@ -479,7 +477,7 @@ public class IconCompat extends CustomVersionedParcelable {
         }
     }
 
-    @Override // androidx.versionedparcelable.CustomVersionedParcelable
+    @Override
     public void onPostParceling() {
         this.mTintMode = PorterDuff.Mode.valueOf(this.mTintModeStr);
         switch (this.mType) {
@@ -618,9 +616,7 @@ public class IconCompat extends CustomVersionedParcelable {
         return createBitmap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -641,9 +637,7 @@ public class IconCompat extends CustomVersionedParcelable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -652,9 +646,7 @@ public class IconCompat extends CustomVersionedParcelable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -663,9 +655,7 @@ public class IconCompat extends CustomVersionedParcelable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api23Impl {
+    static class Api23Impl {
         private Api23Impl() {
         }
 

@@ -7,7 +7,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractIdleService implements Service {
     private final Supplier<String> threadNameSupplier = new ThreadNameSupplier();
     private final Service delegate = new DelegateService();
@@ -16,36 +15,31 @@ public abstract class AbstractIdleService implements Service {
 
     protected abstract void startUp() throws Exception;
 
-    /* loaded from: classes4.dex */
     private final class ThreadNameSupplier implements Supplier<String> {
         private ThreadNameSupplier() {
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public String get() {
             return AbstractIdleService.this.serviceName() + " " + AbstractIdleService.this.state();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class DelegateService extends AbstractService {
+    private final class DelegateService extends AbstractService {
         private DelegateService() {
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         protected final void doStart() {
-            MoreExecutors.renamingDecorator(AbstractIdleService.this.executor(), AbstractIdleService.this.threadNameSupplier).execute(new Runnable() { // from class: com.google.common.util.concurrent.AbstractIdleService$DelegateService$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            MoreExecutors.renamingDecorator(AbstractIdleService.this.executor(), AbstractIdleService.this.threadNameSupplier).execute(new Runnable() {
+                @Override
                 public final void run() {
-                    AbstractIdleService.DelegateService.this.m9726x2ed323e8();
+                    AbstractIdleService.DelegateService.this.m9727x2ed323e8();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$doStart$0$com-google-common-util-concurrent-AbstractIdleService$DelegateService  reason: not valid java name */
-        public /* synthetic */ void m9726x2ed323e8() {
+        void m9727x2ed323e8() {
             try {
                 AbstractIdleService.this.startUp();
                 notifyStarted();
@@ -55,19 +49,17 @@ public abstract class AbstractIdleService implements Service {
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         protected final void doStop() {
-            MoreExecutors.renamingDecorator(AbstractIdleService.this.executor(), AbstractIdleService.this.threadNameSupplier).execute(new Runnable() { // from class: com.google.common.util.concurrent.AbstractIdleService$DelegateService$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            MoreExecutors.renamingDecorator(AbstractIdleService.this.executor(), AbstractIdleService.this.threadNameSupplier).execute(new Runnable() {
+                @Override
                 public final void run() {
-                    AbstractIdleService.DelegateService.this.m9727xb13e6319();
+                    AbstractIdleService.DelegateService.this.m9728xb13e6319();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$doStop$1$com-google-common-util-concurrent-AbstractIdleService$DelegateService  reason: not valid java name */
-        public /* synthetic */ void m9727xb13e6319() {
+        void m9728xb13e6319() {
             try {
                 AbstractIdleService.this.shutDown();
                 notifyStopped();
@@ -77,7 +69,7 @@ public abstract class AbstractIdleService implements Service {
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         public String toString() {
             return AbstractIdleService.this.toString();
         }
@@ -87,17 +79,15 @@ public abstract class AbstractIdleService implements Service {
     }
 
     protected Executor executor() {
-        return new Executor() { // from class: com.google.common.util.concurrent.AbstractIdleService$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Executor
+        return new Executor() {
+            @Override
             public final void execute(Runnable runnable) {
-                AbstractIdleService.this.m9725xc998c392(runnable);
+                AbstractIdleService.this.m9726xc998c392(runnable);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$executor$0$com-google-common-util-concurrent-AbstractIdleService  reason: not valid java name */
-    public /* synthetic */ void m9725xc998c392(Runnable runnable) {
+    void m9726xc998c392(Runnable runnable) {
         MoreExecutors.newThread(this.threadNameSupplier.get(), runnable).start();
     }
 
@@ -105,54 +95,54 @@ public abstract class AbstractIdleService implements Service {
         return serviceName() + " [" + state() + "]";
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final boolean isRunning() {
         return this.delegate.isRunning();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service.State state() {
         return this.delegate.state();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void addListener(Service.Listener listener, Executor executor) {
         this.delegate.addListener(listener, executor);
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Throwable failureCause() {
         return this.delegate.failureCause();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service startAsync() {
         this.delegate.startAsync();
         return this;
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service stopAsync() {
         this.delegate.stopAsync();
         return this;
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitRunning() {
         this.delegate.awaitRunning();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitRunning(long timeout, TimeUnit unit) throws TimeoutException {
         this.delegate.awaitRunning(timeout, unit);
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitTerminated() {
         this.delegate.awaitTerminated();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitTerminated(long timeout, TimeUnit unit) throws TimeoutException {
         this.delegate.awaitTerminated(timeout, unit);
     }

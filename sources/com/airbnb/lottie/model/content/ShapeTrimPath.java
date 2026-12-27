@@ -6,7 +6,6 @@ import com.airbnb.lottie.animation.content.Content;
 import com.airbnb.lottie.animation.content.TrimPathContent;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
-/* loaded from: classes3.dex */
 public class ShapeTrimPath implements ContentModel {
     private final AnimatableFloatValue end;
     private final boolean hidden;
@@ -15,7 +14,6 @@ public class ShapeTrimPath implements ContentModel {
     private final AnimatableFloatValue start;
     private final Type type;
 
-    /* loaded from: classes3.dex */
     public enum Type {
         SIMULTANEOUSLY,
         INDIVIDUALLY;
@@ -64,7 +62,7 @@ public class ShapeTrimPath implements ContentModel {
         return this.hidden;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new TrimPathContent(baseLayer, this);
     }

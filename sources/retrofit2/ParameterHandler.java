@@ -9,20 +9,16 @@ import java.util.Objects;
 import javax.annotation.Nullable;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes6.dex */
-public abstract class ParameterHandler<T> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException;
+abstract class ParameterHandler<T> {
+    abstract void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException;
 
     ParameterHandler() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final ParameterHandler<Iterable<T>> iterable() {
-        return new ParameterHandler<Iterable<T>>() { // from class: retrofit2.ParameterHandler.1
-            @Override // retrofit2.ParameterHandler
-            /* bridge */ /* synthetic */ void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
+    final ParameterHandler<Iterable<T>> iterable() {
+        return new ParameterHandler<Iterable<T>>() {
+            @Override
+            void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
                 apply(requestBuilder, (Iterable) ((Iterable) obj));
             }
 
@@ -37,11 +33,9 @@ public abstract class ParameterHandler<T> {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final ParameterHandler<Object> array() {
-        return new ParameterHandler<Object>() { // from class: retrofit2.ParameterHandler.2
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // retrofit2.ParameterHandler
+    final ParameterHandler<Object> array() {
+        return new ParameterHandler<Object>() {
+            @Override
             void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
                 if (obj == null) {
                     return;
@@ -54,18 +48,16 @@ public abstract class ParameterHandler<T> {
         };
     }
 
-    /* loaded from: classes6.dex */
     static final class RelativeUrl extends ParameterHandler<Object> {
         private final Method method;
         private final int p;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public RelativeUrl(Method method, int i) {
+        RelativeUrl(Method method, int i) {
             this.method = method;
             this.p = i;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable Object obj) {
             if (obj == null) {
                 throw Utils.parameterError(this.method, this.p, "@Url parameter is null.", new Object[0]);
@@ -74,20 +66,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Header<T> extends ParameterHandler<T> {
         private final boolean allowUnsafeNonAsciiValues;
         private final String name;
         private final Converter<T, String> valueConverter;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Header(String str, Converter<T, String> converter, boolean z) {
+        Header(String str, Converter<T, String> converter, boolean z) {
             this.name = (String) Objects.requireNonNull(str, "name == null");
             this.valueConverter = converter;
             this.allowUnsafeNonAsciiValues = z;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException {
             String convert;
             if (t == null || (convert = this.valueConverter.convert(t)) == null) {
@@ -97,7 +87,6 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Path<T> extends ParameterHandler<T> {
         private final boolean encoded;
         private final Method method;
@@ -105,8 +94,7 @@ public abstract class ParameterHandler<T> {
         private final int p;
         private final Converter<T, String> valueConverter;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Path(Method method, int i, String str, Converter<T, String> converter, boolean z) {
+        Path(Method method, int i, String str, Converter<T, String> converter, boolean z) {
             this.method = method;
             this.p = i;
             this.name = (String) Objects.requireNonNull(str, "name == null");
@@ -114,7 +102,7 @@ public abstract class ParameterHandler<T> {
             this.encoded = z;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException {
             if (t == null) {
                 throw Utils.parameterError(this.method, this.p, "Path parameter \"" + this.name + "\" value must not be null.", new Object[0]);
@@ -123,20 +111,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Query<T> extends ParameterHandler<T> {
         private final boolean encoded;
         private final String name;
         private final Converter<T, String> valueConverter;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Query(String str, Converter<T, String> converter, boolean z) {
+        Query(String str, Converter<T, String> converter, boolean z) {
             this.name = (String) Objects.requireNonNull(str, "name == null");
             this.valueConverter = converter;
             this.encoded = z;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException {
             String convert;
             if (t == null || (convert = this.valueConverter.convert(t)) == null) {
@@ -146,18 +132,16 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class QueryName<T> extends ParameterHandler<T> {
         private final boolean encoded;
         private final Converter<T, String> nameConverter;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public QueryName(Converter<T, String> converter, boolean z) {
+        QueryName(Converter<T, String> converter, boolean z) {
             this.nameConverter = converter;
             this.encoded = z;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException {
             if (t == null) {
                 return;
@@ -166,20 +150,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class QueryMap<T> extends ParameterHandler<Map<String, T>> {
         private final boolean encoded;
         private final Method method;
         private final int p;
         private final Converter<T, String> valueConverter;
 
-        @Override // retrofit2.ParameterHandler
-        /* bridge */ /* synthetic */ void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
+        @Override
+        void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
             apply(requestBuilder, (Map) ((Map) obj));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public QueryMap(Method method, int i, Converter<T, String> converter, boolean z) {
+        QueryMap(Method method, int i, Converter<T, String> converter, boolean z) {
             this.method = method;
             this.p = i;
             this.valueConverter = converter;
@@ -208,20 +190,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class HeaderMap<T> extends ParameterHandler<Map<String, T>> {
         private final boolean allowUnsafeNonAsciiValues;
         private final Method method;
         private final int p;
         private final Converter<T, String> valueConverter;
 
-        @Override // retrofit2.ParameterHandler
-        /* bridge */ /* synthetic */ void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
+        @Override
+        void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
             apply(requestBuilder, (Map) ((Map) obj));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public HeaderMap(Method method, int i, Converter<T, String> converter, boolean z) {
+        HeaderMap(Method method, int i, Converter<T, String> converter, boolean z) {
             this.method = method;
             this.p = i;
             this.valueConverter = converter;
@@ -246,19 +226,16 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Headers extends ParameterHandler<okhttp3.Headers> {
         private final Method method;
         private final int p;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Headers(Method method, int i) {
+        Headers(Method method, int i) {
             this.method = method;
             this.p = i;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // retrofit2.ParameterHandler
+        @Override
         public void apply(RequestBuilder requestBuilder, @Nullable okhttp3.Headers headers) {
             if (headers == null) {
                 throw Utils.parameterError(this.method, this.p, "Headers parameter must not be null.", new Object[0]);
@@ -267,20 +244,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Field<T> extends ParameterHandler<T> {
         private final boolean encoded;
         private final String name;
         private final Converter<T, String> valueConverter;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Field(String str, Converter<T, String> converter, boolean z) {
+        Field(String str, Converter<T, String> converter, boolean z) {
             this.name = (String) Objects.requireNonNull(str, "name == null");
             this.valueConverter = converter;
             this.encoded = z;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) throws IOException {
             String convert;
             if (t == null || (convert = this.valueConverter.convert(t)) == null) {
@@ -290,20 +265,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class FieldMap<T> extends ParameterHandler<Map<String, T>> {
         private final boolean encoded;
         private final Method method;
         private final int p;
         private final Converter<T, String> valueConverter;
 
-        @Override // retrofit2.ParameterHandler
-        /* bridge */ /* synthetic */ void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
+        @Override
+        void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
             apply(requestBuilder, (Map) ((Map) obj));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FieldMap(Method method, int i, Converter<T, String> converter, boolean z) {
+        FieldMap(Method method, int i, Converter<T, String> converter, boolean z) {
             this.method = method;
             this.p = i;
             this.valueConverter = converter;
@@ -332,22 +305,20 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Part<T> extends ParameterHandler<T> {
         private final Converter<T, RequestBody> converter;
         private final okhttp3.Headers headers;
         private final Method method;
         private final int p;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Part(Method method, int i, okhttp3.Headers headers, Converter<T, RequestBody> converter) {
+        Part(Method method, int i, okhttp3.Headers headers, Converter<T, RequestBody> converter) {
             this.method = method;
             this.p = i;
             this.headers = headers;
             this.converter = converter;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) {
             if (t == null) {
                 return;
@@ -360,15 +331,13 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class RawPart extends ParameterHandler<MultipartBody.Part> {
         static final RawPart INSTANCE = new RawPart();
 
         private RawPart() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // retrofit2.ParameterHandler
+        @Override
         public void apply(RequestBuilder requestBuilder, @Nullable MultipartBody.Part part) {
             if (part != null) {
                 requestBuilder.addPart(part);
@@ -376,20 +345,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class PartMap<T> extends ParameterHandler<Map<String, T>> {
         private final Method method;
         private final int p;
         private final String transferEncoding;
         private final Converter<T, RequestBody> valueConverter;
 
-        @Override // retrofit2.ParameterHandler
-        /* bridge */ /* synthetic */ void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
+        @Override
+        void apply(RequestBuilder requestBuilder, @Nullable Object obj) throws IOException {
             apply(requestBuilder, (Map) ((Map) obj));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public PartMap(Method method, int i, Converter<T, RequestBody> converter, String str) {
+        PartMap(Method method, int i, Converter<T, RequestBody> converter, String str) {
             this.method = method;
             this.p = i;
             this.valueConverter = converter;
@@ -414,20 +381,18 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Body<T> extends ParameterHandler<T> {
         private final Converter<T, RequestBody> converter;
         private final Method method;
         private final int p;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Body(Method method, int i, Converter<T, RequestBody> converter) {
+        Body(Method method, int i, Converter<T, RequestBody> converter) {
             this.method = method;
             this.p = i;
             this.converter = converter;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) {
             if (t == null) {
                 throw Utils.parameterError(this.method, this.p, "Body parameter value must not be null.", new Object[0]);
@@ -440,16 +405,14 @@ public abstract class ParameterHandler<T> {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Tag<T> extends ParameterHandler<T> {
         final Class<T> cls;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Tag(Class<T> cls) {
+        Tag(Class<T> cls) {
             this.cls = cls;
         }
 
-        @Override // retrofit2.ParameterHandler
+        @Override
         void apply(RequestBuilder requestBuilder, @Nullable T t) {
             requestBuilder.addTag(this.cls, t);
         }

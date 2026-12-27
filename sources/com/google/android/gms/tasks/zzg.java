@@ -1,18 +1,15 @@
 package com.google.android.gms.tasks;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zzg implements Runnable {
-    final /* synthetic */ zzh zza;
+    final zzh zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzg(zzh zzhVar) {
+    zzg(zzh zzhVar) {
         Objects.requireNonNull(zzhVar);
         this.zza = zzhVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzh zzhVar = this.zza;
         synchronized (zzhVar.zzc()) {

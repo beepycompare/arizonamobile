@@ -15,8 +15,8 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import java.util.ArrayList;
 import java.util.HashMap;
+import ru.mrlargha.feature.battlepassWinter2025.ArizonaBattlePassLeaderboardController;
 @Deprecated
-/* loaded from: classes2.dex */
 public abstract class JobIntentService extends Service {
     static final boolean DEBUG = false;
     static final String TAG = "JobIntentService";
@@ -30,17 +30,13 @@ public abstract class JobIntentService extends Service {
     boolean mStopped = false;
     boolean mDestroyed = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface CompatJobEngine {
+    interface CompatJobEngine {
         IBinder compatGetBinder();
 
         GenericWorkItem dequeueWork();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface GenericWorkItem {
+    interface GenericWorkItem {
         void complete();
 
         Intent getIntent();
@@ -52,9 +48,7 @@ public abstract class JobIntentService extends Service {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static abstract class WorkEnqueuer {
+    static abstract class WorkEnqueuer {
         final ComponentName mComponentName;
         boolean mHasJobId;
         int mJobId;
@@ -84,9 +78,7 @@ public abstract class JobIntentService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class CompatWorkEnqueuer extends WorkEnqueuer {
+    static final class CompatWorkEnqueuer extends WorkEnqueuer {
         private final Context mContext;
         private final PowerManager.WakeLock mLaunchWakeLock;
         boolean mLaunchingService;
@@ -105,7 +97,7 @@ public abstract class JobIntentService extends Service {
             newWakeLock2.setReferenceCounted(false);
         }
 
-        @Override // androidx.core.app.JobIntentService.WorkEnqueuer
+        @Override
         void enqueueWork(Intent intent) {
             Intent intent2 = new Intent(intent);
             intent2.setComponent(this.mComponentName);
@@ -121,25 +113,25 @@ public abstract class JobIntentService extends Service {
             }
         }
 
-        @Override // androidx.core.app.JobIntentService.WorkEnqueuer
+        @Override
         public void serviceStartReceived() {
             synchronized (this) {
                 this.mLaunchingService = false;
             }
         }
 
-        @Override // androidx.core.app.JobIntentService.WorkEnqueuer
+        @Override
         public void serviceProcessingStarted() {
             synchronized (this) {
                 if (!this.mServiceProcessing) {
                     this.mServiceProcessing = true;
-                    this.mRunWakeLock.acquire(600000L);
+                    this.mRunWakeLock.acquire(ArizonaBattlePassLeaderboardController.POLL_DELAY_MILLIS);
                     this.mLaunchWakeLock.release();
                 }
             }
         }
 
-        @Override // androidx.core.app.JobIntentService.WorkEnqueuer
+        @Override
         public void serviceProcessingFinished() {
             synchronized (this) {
                 if (this.mServiceProcessing) {
@@ -153,7 +145,6 @@ public abstract class JobIntentService extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     static final class JobServiceEngineImpl extends JobServiceEngine implements CompatJobEngine {
         static final boolean DEBUG = false;
         static final String TAG = "JobServiceEngineImpl";
@@ -161,7 +152,6 @@ public abstract class JobIntentService extends Service {
         JobParameters mParams;
         final JobIntentService mService;
 
-        /* loaded from: classes2.dex */
         final class WrapperWorkItem implements GenericWorkItem {
             final JobWorkItem mJobWork;
 
@@ -169,12 +159,12 @@ public abstract class JobIntentService extends Service {
                 this.mJobWork = jobWorkItem;
             }
 
-            @Override // androidx.core.app.JobIntentService.GenericWorkItem
+            @Override
             public Intent getIntent() {
                 return this.mJobWork.getIntent();
             }
 
-            @Override // androidx.core.app.JobIntentService.GenericWorkItem
+            @Override
             public void complete() {
                 synchronized (JobServiceEngineImpl.this.mLock) {
                     if (JobServiceEngineImpl.this.mParams != null) {
@@ -190,19 +180,19 @@ public abstract class JobIntentService extends Service {
             this.mService = jobIntentService;
         }
 
-        @Override // androidx.core.app.JobIntentService.CompatJobEngine
+        @Override
         public IBinder compatGetBinder() {
             return getBinder();
         }
 
-        @Override // android.app.job.JobServiceEngine
+        @Override
         public boolean onStartJob(JobParameters jobParameters) {
             this.mParams = jobParameters;
             this.mService.ensureProcessorRunningLocked(false);
             return true;
         }
 
-        @Override // android.app.job.JobServiceEngine
+        @Override
         public boolean onStopJob(JobParameters jobParameters) {
             boolean doStopCurrentWork = this.mService.doStopCurrentWork();
             synchronized (this.mLock) {
@@ -211,7 +201,7 @@ public abstract class JobIntentService extends Service {
             return doStopCurrentWork;
         }
 
-        @Override // androidx.core.app.JobIntentService.CompatJobEngine
+        @Override
         public GenericWorkItem dequeueWork() {
             synchronized (this.mLock) {
                 JobParameters jobParameters = this.mParams;
@@ -228,9 +218,7 @@ public abstract class JobIntentService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class JobWorkEnqueuer extends WorkEnqueuer {
+    static final class JobWorkEnqueuer extends WorkEnqueuer {
         private final JobInfo mJobInfo;
         private final JobScheduler mJobScheduler;
 
@@ -241,15 +229,13 @@ public abstract class JobIntentService extends Service {
             this.mJobScheduler = (JobScheduler) context.getApplicationContext().getSystemService("jobscheduler");
         }
 
-        @Override // androidx.core.app.JobIntentService.WorkEnqueuer
+        @Override
         void enqueueWork(Intent intent) {
             this.mJobScheduler.enqueue(this.mJobInfo, new JobWorkItem(intent));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public final class CompatWorkItem implements GenericWorkItem {
+    final class CompatWorkItem implements GenericWorkItem {
         final Intent mIntent;
         final int mStartId;
 
@@ -258,25 +244,22 @@ public abstract class JobIntentService extends Service {
             this.mStartId = i;
         }
 
-        @Override // androidx.core.app.JobIntentService.GenericWorkItem
+        @Override
         public Intent getIntent() {
             return this.mIntent;
         }
 
-        @Override // androidx.core.app.JobIntentService.GenericWorkItem
+        @Override
         public void complete() {
             JobIntentService.this.stopSelf(this.mStartId);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public final class CommandProcessor extends AsyncTask<Void, Void, Void> {
+    final class CommandProcessor extends AsyncTask<Void, Void, Void> {
         CommandProcessor() {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public Void doInBackground(Void... voidArr) {
             while (true) {
                 GenericWorkItem dequeueWork = JobIntentService.this.dequeueWork();
@@ -288,14 +271,12 @@ public abstract class JobIntentService extends Service {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public void onCancelled(Void r1) {
             JobIntentService.this.processorFinished();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public void onPostExecute(Void r1) {
             JobIntentService.this.processorFinished();
         }
@@ -309,7 +290,7 @@ public abstract class JobIntentService extends Service {
         }
     }
 
-    @Override // android.app.Service
+    @Override
     public void onCreate() {
         super.onCreate();
         if (Build.VERSION.SDK_INT >= 26) {
@@ -321,7 +302,7 @@ public abstract class JobIntentService extends Service {
         this.mCompatWorkEnqueuer = getWorkEnqueuer(this, new ComponentName(this, getClass()), false, 0);
     }
 
-    @Override // android.app.Service
+    @Override
     public int onStartCommand(Intent intent, int i, int i2) {
         if (this.mCompatQueue != null) {
             this.mCompatWorkEnqueuer.serviceStartReceived();
@@ -338,7 +319,7 @@ public abstract class JobIntentService extends Service {
         return 2;
     }
 
-    @Override // android.app.Service
+    @Override
     public IBinder onBind(Intent intent) {
         CompatJobEngine compatJobEngine = this.mJobImpl;
         if (compatJobEngine != null) {
@@ -347,7 +328,7 @@ public abstract class JobIntentService extends Service {
         return null;
     }
 
-    @Override // android.app.Service
+    @Override
     public void onDestroy() {
         super.onDestroy();
         ArrayList<CompatWorkItem> arrayList = this.mCompatQueue;

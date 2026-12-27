@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.state.State;
 import androidx.constraintlayout.core.widgets.Flow;
 import androidx.constraintlayout.core.widgets.HelperWidget;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class FlowReference extends HelperReference {
     protected float mFirstHorizontalBias;
     protected int mFirstHorizontalStyle;
@@ -284,7 +283,7 @@ public class FlowReference extends HelperReference {
         this.mLastHorizontalBias = f;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference
+    @Override
     public HelperWidget getHelperWidget() {
         if (this.mFlow == null) {
             this.mFlow = new Flow();
@@ -292,7 +291,7 @@ public class FlowReference extends HelperReference {
         return this.mFlow;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference
+    @Override
     public void setHelperWidget(HelperWidget helperWidget) {
         if (helperWidget instanceof Flow) {
             this.mFlow = (Flow) helperWidget;
@@ -301,7 +300,7 @@ public class FlowReference extends HelperReference {
         }
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         getHelperWidget();
         setConstraintWidget(this.mFlow);

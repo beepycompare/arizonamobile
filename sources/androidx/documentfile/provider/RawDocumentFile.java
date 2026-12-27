@@ -6,22 +6,20 @@ import android.webkit.MimeTypeMap;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 class RawDocumentFile extends DocumentFile {
     private File mFile;
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean isVirtual() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RawDocumentFile(DocumentFile documentFile, File file) {
+    RawDocumentFile(DocumentFile documentFile, File file) {
         super(documentFile);
         this.mFile = file;
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public DocumentFile createFile(String str, String str2) {
         String extensionFromMimeType = MimeTypeMap.getSingleton().getExtensionFromMimeType(str);
         if (extensionFromMimeType != null) {
@@ -37,7 +35,7 @@ class RawDocumentFile extends DocumentFile {
         }
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public DocumentFile createDirectory(String str) {
         File file = new File(this.mFile, str);
         if (file.isDirectory() || file.mkdir()) {
@@ -46,17 +44,17 @@ class RawDocumentFile extends DocumentFile {
         return null;
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public Uri getUri() {
         return Uri.fromFile(this.mFile);
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public String getName() {
         return this.mFile.getName();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public String getType() {
         if (this.mFile.isDirectory()) {
             return null;
@@ -64,48 +62,48 @@ class RawDocumentFile extends DocumentFile {
         return getTypeForName(this.mFile.getName());
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean isDirectory() {
         return this.mFile.isDirectory();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean isFile() {
         return this.mFile.isFile();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public long lastModified() {
         return this.mFile.lastModified();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public long length() {
         return this.mFile.length();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean canRead() {
         return this.mFile.canRead();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean canWrite() {
         return this.mFile.canWrite();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean delete() {
         deleteContents(this.mFile);
         return this.mFile.delete();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean exists() {
         return this.mFile.exists();
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public DocumentFile[] listFiles() {
         ArrayList arrayList = new ArrayList();
         File[] listFiles = this.mFile.listFiles();
@@ -117,7 +115,7 @@ class RawDocumentFile extends DocumentFile {
         return (DocumentFile[]) arrayList.toArray(new DocumentFile[arrayList.size()]);
     }
 
-    @Override // androidx.documentfile.provider.DocumentFile
+    @Override
     public boolean renameTo(String str) {
         File file = new File(this.mFile.getParentFile(), str);
         if (this.mFile.renameTo(file)) {

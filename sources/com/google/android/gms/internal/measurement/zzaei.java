@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzaei {
     VOID(Void.class, Void.class, null),
     INT(Integer.TYPE, Integer.class, 0),
@@ -14,7 +12,7 @@ public enum zzaei {
     BYTE_STRING(zzacr.class, zzacr.class, zzacr.zza),
     ENUM(Integer.TYPE, Integer.class, null),
     MESSAGE(Object.class, Object.class, null);
-    
+
     private final Class zzk;
 
     zzaei(Class cls, Class cls2, Object obj) {

@@ -10,7 +10,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
-/* loaded from: classes5.dex */
 public final class SingleDematerialize<T, R> extends Maybe<R> {
     final Function<? super T, Notification<R>> selector;
     final Single<T> source;
@@ -20,12 +19,11 @@ public final class SingleDematerialize<T, R> extends Maybe<R> {
         this.selector = function;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         this.source.subscribe(new DematerializeObserver(maybeObserver, this.selector));
     }
 
-    /* loaded from: classes5.dex */
     static final class DematerializeObserver<T, R> implements SingleObserver<T>, Disposable {
         final MaybeObserver<? super R> downstream;
         final Function<? super T, Notification<R>> selector;
@@ -36,17 +34,17 @@ public final class SingleDematerialize<T, R> extends Maybe<R> {
             this.selector = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -54,7 +52,7 @@ public final class SingleDematerialize<T, R> extends Maybe<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 Notification notification = (Notification) ObjectHelper.requireNonNull(this.selector.apply(t), "The selector returned a null Notification");
@@ -75,7 +73,7 @@ public final class SingleDematerialize<T, R> extends Maybe<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }

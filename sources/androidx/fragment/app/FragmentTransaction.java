@@ -9,7 +9,6 @@ import androidx.lifecycle.Lifecycle;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public abstract class FragmentTransaction {
     static final int OP_ADD = 1;
     static final int OP_ATTACH = 7;
@@ -64,9 +63,7 @@ public abstract class FragmentTransaction {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class Op {
+    static final class Op {
         int mCmd;
         Lifecycle.State mCurrentMaxState;
         int mEnterAnim;
@@ -77,12 +74,10 @@ public abstract class FragmentTransaction {
         int mPopEnterAnim;
         int mPopExitAnim;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Op() {
+        Op() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Op(int i, Fragment fragment) {
+        Op(int i, Fragment fragment) {
             this.mCmd = i;
             this.mFragment = fragment;
             this.mFromExpandedOp = false;
@@ -90,8 +85,7 @@ public abstract class FragmentTransaction {
             this.mCurrentMaxState = Lifecycle.State.RESUMED;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Op(int i, Fragment fragment, boolean z) {
+        Op(int i, Fragment fragment, boolean z) {
             this.mCmd = i;
             this.mFragment = fragment;
             this.mFromExpandedOp = z;
@@ -129,8 +123,7 @@ public abstract class FragmentTransaction {
         this.mClassLoader = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentTransaction(FragmentFactory fragmentFactory, ClassLoader classLoader) {
+    FragmentTransaction(FragmentFactory fragmentFactory, ClassLoader classLoader) {
         this.mOps = new ArrayList<>();
         this.mAllowAddToBackStack = true;
         this.mReorderingAllowed = false;
@@ -138,8 +131,7 @@ public abstract class FragmentTransaction {
         this.mClassLoader = classLoader;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentTransaction(FragmentFactory fragmentFactory, ClassLoader classLoader, FragmentTransaction fragmentTransaction) {
+    FragmentTransaction(FragmentFactory fragmentFactory, ClassLoader classLoader, FragmentTransaction fragmentTransaction) {
         this(fragmentFactory, classLoader);
         Iterator<Op> it = fragmentTransaction.mOps.iterator();
         while (it.hasNext()) {
@@ -170,8 +162,7 @@ public abstract class FragmentTransaction {
         this.mReorderingAllowed = fragmentTransaction.mReorderingAllowed;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addOp(Op op) {
+    void addOp(Op op) {
         this.mOps.add(op);
         op.mEnterAnim = this.mEnterAnim;
         op.mExitAnim = this.mExitAnim;
@@ -222,14 +213,12 @@ public abstract class FragmentTransaction {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentTransaction add(ViewGroup viewGroup, Fragment fragment, String str) {
+    FragmentTransaction add(ViewGroup viewGroup, Fragment fragment, String str) {
         fragment.mContainer = viewGroup;
         return add(viewGroup.getId(), fragment, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void doAddOp(int i, Fragment fragment, String str, int i2) {
+    void doAddOp(int i, Fragment fragment, String str, int i2) {
         if (fragment.mPreviousWho != null) {
             FragmentStrictMode.onFragmentReuse(fragment, fragment.mPreviousWho);
         }

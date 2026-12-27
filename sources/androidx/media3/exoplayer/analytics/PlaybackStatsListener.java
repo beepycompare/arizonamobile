@@ -26,7 +26,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class PlaybackStatsListener implements AnalyticsListener, PlaybackSessionManager.Listener {
     private Format audioFormat;
     private long bandwidthBytes;
@@ -46,7 +45,6 @@ public final class PlaybackStatsListener implements AnalyticsListener, PlaybackS
     private Format videoFormat;
     private VideoSize videoSize;
 
-    /* loaded from: classes3.dex */
     public interface Callback {
         void onPlaybackStatsReady(AnalyticsListener.EventTime eventTime, PlaybackStats playbackStats);
     }
@@ -84,23 +82,23 @@ public final class PlaybackStatsListener implements AnalyticsListener, PlaybackS
         return playbackStatsTracker.build(false);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onSessionCreated(AnalyticsListener.EventTime eventTime, String str) {
         this.playbackStatsTrackers.put(str, new PlaybackStatsTracker(this.keepHistory, eventTime));
         this.sessionStartEventTimes.put(str, eventTime);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onSessionActive(AnalyticsListener.EventTime eventTime, String str) {
         ((PlaybackStatsTracker) Preconditions.checkNotNull(this.playbackStatsTrackers.get(str))).onForeground();
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onAdPlaybackStarted(AnalyticsListener.EventTime eventTime, String str, String str2) {
         ((PlaybackStatsTracker) Preconditions.checkNotNull(this.playbackStatsTrackers.get(str))).onInterruptedByAd();
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onSessionFinished(AnalyticsListener.EventTime eventTime, String str, boolean z) {
         PlaybackStatsTracker playbackStatsTracker = (PlaybackStatsTracker) Preconditions.checkNotNull(this.playbackStatsTrackers.remove(str));
         AnalyticsListener.EventTime eventTime2 = (AnalyticsListener.EventTime) Preconditions.checkNotNull(this.sessionStartEventTimes.remove(str));
@@ -113,7 +111,7 @@ public final class PlaybackStatsListener implements AnalyticsListener, PlaybackS
         }
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPositionDiscontinuity(AnalyticsListener.EventTime eventTime, Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, int i) {
         if (this.discontinuityFromSession == null) {
             this.discontinuityFromSession = this.sessionManager.getActiveSessionId();
@@ -122,28 +120,28 @@ public final class PlaybackStatsListener implements AnalyticsListener, PlaybackS
         this.discontinuityReason = i;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDroppedVideoFrames(AnalyticsListener.EventTime eventTime, int i, long j) {
         this.droppedFrames = i;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onLoadError(AnalyticsListener.EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
         this.nonFatalException = iOException;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmSessionManagerError(AnalyticsListener.EventTime eventTime, Exception exc) {
         this.nonFatalException = exc;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onBandwidthEstimate(AnalyticsListener.EventTime eventTime, int i, long j, long j2) {
         this.bandwidthTimeMs = i;
         this.bandwidthBytes = j;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDownstreamFormatChanged(AnalyticsListener.EventTime eventTime, MediaLoadData mediaLoadData) {
         if (mediaLoadData.trackType == 2 || mediaLoadData.trackType == 0) {
             this.videoFormat = mediaLoadData.trackFormat;
@@ -152,12 +150,12 @@ public final class PlaybackStatsListener implements AnalyticsListener, PlaybackS
         }
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoSizeChanged(AnalyticsListener.EventTime eventTime, VideoSize videoSize) {
         this.videoSize = videoSize;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onEvents(Player player, AnalyticsListener.Events events) {
         if (events.size() == 0) {
             return;
@@ -234,7 +232,6 @@ public final class PlaybackStatsListener implements AnalyticsListener, PlaybackS
         return events.contains(i) && this.sessionManager.belongsToSession(events.getEventTime(i), str);
     }
 
-    /* loaded from: classes3.dex */
     private static final class PlaybackStatsTracker {
         private long audioFormatBitrateTimeProduct;
         private final List<PlaybackStats.EventTimeAndFormat> audioFormatHistory;

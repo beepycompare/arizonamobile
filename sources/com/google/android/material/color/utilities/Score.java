@@ -8,7 +8,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView;
-/* loaded from: classes4.dex */
 public final class Score {
     private static final int BLUE_500 = -12417548;
     private static final double CUTOFF_CHROMA = 5.0d;
@@ -97,9 +96,7 @@ public final class Score {
         return arrayList4;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ScoredHCT {
+    private static class ScoredHCT {
         public final Hct hct;
         public final double score;
 
@@ -109,10 +106,8 @@ public final class Score {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ScoredComparator implements Comparator<ScoredHCT> {
-        @Override // java.util.Comparator
+    private static class ScoredComparator implements Comparator<ScoredHCT> {
+        @Override
         public int compare(ScoredHCT scoredHCT, ScoredHCT scoredHCT2) {
             return Double.compare(scoredHCT2.score, scoredHCT.score);
         }

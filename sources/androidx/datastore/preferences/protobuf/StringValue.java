@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class StringValue extends GeneratedMessageLite<StringValue, Builder> implements StringValueOrBuilder {
     private static final StringValue DEFAULT_INSTANCE;
     private static volatile Parser<StringValue> PARSER = null;
@@ -14,28 +13,25 @@ public final class StringValue extends GeneratedMessageLite<StringValue, Builder
     private StringValue() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StringValueOrBuilder
+    @Override
     public String getValue() {
         return this.value_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.StringValueOrBuilder
+    @Override
     public ByteString getValueBytes() {
         return ByteString.copyFromUtf8(this.value_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(String value) {
         value.getClass();
         this.value_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValue() {
         this.value_ = getDefaultInstance().getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValueBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.value_ = value.toStringUtf8();
@@ -97,9 +93,8 @@ public final class StringValue extends GeneratedMessageLite<StringValue, Builder
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<StringValue, Builder> implements StringValueOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -107,12 +102,12 @@ public final class StringValue extends GeneratedMessageLite<StringValue, Builder
             super(StringValue.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StringValueOrBuilder
+        @Override
         public String getValue() {
             return ((StringValue) this.instance).getValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.StringValueOrBuilder
+        @Override
         public ByteString getValueBytes() {
             return ((StringValue) this.instance).getValueBytes();
         }
@@ -136,10 +131,8 @@ public final class StringValue extends GeneratedMessageLite<StringValue, Builder
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.StringValue$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -175,7 +168,7 @@ public final class StringValue extends GeneratedMessageLite<StringValue, Builder
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

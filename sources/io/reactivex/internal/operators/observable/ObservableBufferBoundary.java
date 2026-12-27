@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableBufferBoundary<T, U extends Collection<? super T>, Open, Close> extends AbstractObservableWithUpstream<T, U> {
     final Function<? super Open, ? extends ObservableSource<? extends Close>> bufferClose;
     final ObservableSource<? extends Open> bufferOpen;
@@ -31,14 +30,13 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
         this.bufferSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super U> observer) {
         BufferBoundaryObserver bufferBoundaryObserver = new BufferBoundaryObserver(observer, this.bufferOpen, this.bufferClose, this.bufferSupplier);
         observer.onSubscribe(bufferBoundaryObserver);
         this.source.subscribe(bufferBoundaryObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferBoundaryObserver<T, C extends Collection<? super T>, Open, Close> extends AtomicInteger implements Observer<T>, Disposable {
         private static final long serialVersionUID = -8466418554264089604L;
         final Function<? super Open, ? extends ObservableSource<? extends Close>> bufferClose;
@@ -61,7 +59,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             this.bufferClose = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this.upstream, disposable)) {
                 BufferOpenObserver bufferOpenObserver = new BufferOpenObserver(this);
@@ -70,7 +68,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 Map<Long, C> map = this.buffers;
@@ -83,7 +81,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 this.observers.dispose();
@@ -97,7 +95,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.observers.dispose();
             synchronized (this) {
@@ -114,7 +112,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (DisposableHelper.dispose(this.upstream)) {
                 this.cancelled = true;
@@ -128,12 +126,11 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.upstream.get());
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void open(Open open) {
             try {
                 Collection collection = (Collection) ObjectHelper.requireNonNull(this.bufferSupplier.call(), "The bufferSupplier returned a null Collection");
@@ -225,7 +222,6 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             spscLinkedArrayQueue.clear();
         }
 
-        /* loaded from: classes5.dex */
         static final class BufferOpenObserver<Open> extends AtomicReference<Disposable> implements Observer<Open>, Disposable {
             private static final long serialVersionUID = -8498650778633225126L;
             final BufferBoundaryObserver<?, ?, Open, ?> parent;
@@ -234,43 +230,41 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
                 this.parent = bufferBoundaryObserver;
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onNext(Open open) {
                 this.parent.open(open);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onError(Throwable th) {
                 lazySet(DisposableHelper.DISPOSED);
                 this.parent.boundaryError(this, th);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onComplete() {
                 lazySet(DisposableHelper.DISPOSED);
                 this.parent.openComplete(this);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public void dispose() {
                 DisposableHelper.dispose(this);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public boolean isDisposed() {
                 return get() == DisposableHelper.DISPOSED;
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferCloseObserver<T, C extends Collection<? super T>> extends AtomicReference<Disposable> implements Observer<Object>, Disposable {
+    static final class BufferCloseObserver<T, C extends Collection<? super T>> extends AtomicReference<Disposable> implements Observer<Object>, Disposable {
         private static final long serialVersionUID = -8498650778633225126L;
         final long index;
         final BufferBoundaryObserver<T, C, ?, ?> parent;
@@ -280,12 +274,12 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             this.index = j;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             Disposable disposable = get();
             if (disposable != DisposableHelper.DISPOSED) {
@@ -295,7 +289,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (get() != DisposableHelper.DISPOSED) {
                 lazySet(DisposableHelper.DISPOSED);
@@ -305,7 +299,7 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (get() != DisposableHelper.DISPOSED) {
                 lazySet(DisposableHelper.DISPOSED);
@@ -313,12 +307,12 @@ public final class ObservableBufferBoundary<T, U extends Collection<? super T>, 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == DisposableHelper.DISPOSED;
         }

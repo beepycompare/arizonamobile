@@ -4,7 +4,6 @@ import androidx.media3.exoplayer.upstream.SlidingPercentile;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-/* loaded from: classes3.dex */
 public class SlidingPercentile {
     private static final int MAX_RECYCLED_SAMPLES = 5;
     private static final int SORT_ORDER_BY_INDEX = 1;
@@ -14,14 +13,14 @@ public class SlidingPercentile {
     private int nextSampleIndex;
     private int recycledSampleCount;
     private int totalWeight;
-    private static final Comparator<Sample> INDEX_COMPARATOR = new Comparator() { // from class: androidx.media3.exoplayer.upstream.SlidingPercentile$$ExternalSyntheticLambda0
-        @Override // java.util.Comparator
+    private static final Comparator<Sample> INDEX_COMPARATOR = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             return SlidingPercentile.lambda$static$0((SlidingPercentile.Sample) obj, (SlidingPercentile.Sample) obj2);
         }
     };
-    private static final Comparator<Sample> VALUE_COMPARATOR = new Comparator() { // from class: androidx.media3.exoplayer.upstream.SlidingPercentile$$ExternalSyntheticLambda1
-        @Override // java.util.Comparator
+    private static final Comparator<Sample> VALUE_COMPARATOR = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             int compare;
             compare = Float.compare(((SlidingPercentile.Sample) obj).value, ((SlidingPercentile.Sample) obj2).value);
@@ -32,8 +31,7 @@ public class SlidingPercentile {
     private final ArrayList<Sample> samples = new ArrayList<>();
     private int currentSortOrder = -1;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$static$0(Sample sample, Sample sample2) {
+    static int lambda$static$0(Sample sample, Sample sample2) {
         return sample.index - sample2.index;
     }
 
@@ -129,9 +127,7 @@ public class SlidingPercentile {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Sample {
+    private static class Sample {
         public int index;
         public float value;
         public int weight;

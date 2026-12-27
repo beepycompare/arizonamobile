@@ -9,18 +9,15 @@ import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CoderResult;
 import java.nio.charset.StandardCharsets;
 import java.util.function.Supplier;
-/* loaded from: classes2.dex */
 public class Utf8Old extends Utf8 {
-    private static final ThreadLocal<Cache> CACHE = new Utf8Old$$ExternalSyntheticThreadLocal1(new Supplier() { // from class: androidx.text.emoji.flatbuffer.Utf8Old$$ExternalSyntheticLambda0
-        @Override // java.util.function.Supplier
+    private static final ThreadLocal<Cache> CACHE = new Utf8Old$$ExternalSyntheticThreadLocal1(new Supplier() {
+        @Override
         public final Object get() {
             return Utf8Old.lambda$static$0();
         }
     });
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Cache {
+    private static class Cache {
         CharSequence lastInput = null;
         ByteBuffer lastOutput = null;
         final CharsetEncoder encoder = StandardCharsets.UTF_8.newEncoder();
@@ -30,12 +27,11 @@ public class Utf8Old extends Utf8 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Cache lambda$static$0() {
+    static Cache lambda$static$0() {
         return new Cache();
     }
 
-    @Override // androidx.text.emoji.flatbuffer.Utf8
+    @Override
     public int encodedLength(CharSequence charSequence) {
         Cache cache = CACHE.get();
         int length = (int) (charSequence.length() * cache.encoder.maxBytesPerChar());
@@ -56,7 +52,7 @@ public class Utf8Old extends Utf8 {
         return cache.lastOutput.remaining();
     }
 
-    @Override // androidx.text.emoji.flatbuffer.Utf8
+    @Override
     public void encodeUtf8(CharSequence charSequence, ByteBuffer byteBuffer) {
         Cache cache = CACHE.get();
         if (cache.lastInput != charSequence) {
@@ -65,7 +61,7 @@ public class Utf8Old extends Utf8 {
         byteBuffer.put(cache.lastOutput);
     }
 
-    @Override // androidx.text.emoji.flatbuffer.Utf8
+    @Override
     public String decodeUtf8(ByteBuffer byteBuffer, int i, int i2) {
         CharsetDecoder charsetDecoder = CACHE.get().decoder;
         charsetDecoder.reset();

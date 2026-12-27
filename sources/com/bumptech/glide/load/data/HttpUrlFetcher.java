@@ -16,7 +16,6 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class HttpUrlFetcher implements DataFetcher<InputStream> {
     static final HttpUrlConnectionFactory DEFAULT_CONNECTION_FACTORY = new DefaultHttpUrlConnectionFactory();
     static final int INVALID_STATUS_CODE = -1;
@@ -30,9 +29,7 @@ public class HttpUrlFetcher implements DataFetcher<InputStream> {
     private final int timeout;
     private HttpURLConnection urlConnection;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface HttpUrlConnectionFactory {
+    interface HttpUrlConnectionFactory {
         HttpURLConnection build(URL url) throws IOException;
     }
 
@@ -46,7 +43,7 @@ public class HttpUrlFetcher implements DataFetcher<InputStream> {
         this.connectionFactory = httpUrlConnectionFactory;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void loadData(Priority priority, DataFetcher.DataCallback<? super InputStream> dataCallback) {
         long logTime = LogTime.getLogTime();
         try {
@@ -175,7 +172,7 @@ public class HttpUrlFetcher implements DataFetcher<InputStream> {
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cleanup() {
         InputStream inputStream = this.stream;
         if (inputStream != null) {
@@ -191,27 +188,26 @@ public class HttpUrlFetcher implements DataFetcher<InputStream> {
         this.urlConnection = null;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cancel() {
         this.isCancelled = true;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public Class<InputStream> getDataClass() {
         return InputStream.class;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public DataSource getDataSource() {
         return DataSource.REMOTE;
     }
 
-    /* loaded from: classes4.dex */
     private static class DefaultHttpUrlConnectionFactory implements HttpUrlConnectionFactory {
         DefaultHttpUrlConnectionFactory() {
         }
 
-        @Override // com.bumptech.glide.load.data.HttpUrlFetcher.HttpUrlConnectionFactory
+        @Override
         public HttpURLConnection build(URL url) throws IOException {
             return (HttpURLConnection) url.openConnection();
         }

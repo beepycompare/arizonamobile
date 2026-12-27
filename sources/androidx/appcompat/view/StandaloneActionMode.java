@@ -11,7 +11,6 @@ import androidx.appcompat.view.menu.MenuPopupHelper;
 import androidx.appcompat.view.menu.SubMenuBuilder;
 import androidx.appcompat.widget.ActionBarContextView;
 import java.lang.ref.WeakReference;
-/* loaded from: classes.dex */
 public class StandaloneActionMode extends ActionMode implements MenuBuilder.Callback {
     private ActionMode.Callback mCallback;
     private Context mContext;
@@ -37,49 +36,49 @@ public class StandaloneActionMode extends ActionMode implements MenuBuilder.Call
         this.mFocusable = z;
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.mContextView.setTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void setSubtitle(CharSequence charSequence) {
         this.mContextView.setSubtitle(charSequence);
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void setTitle(int i) {
         setTitle(this.mContext.getString(i));
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void setSubtitle(int i) {
         setSubtitle(this.mContext.getString(i));
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void setTitleOptionalHint(boolean z) {
         super.setTitleOptionalHint(z);
         this.mContextView.setTitleOptional(z);
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public boolean isTitleOptional() {
         return this.mContextView.isTitleOptional();
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void setCustomView(View view) {
         this.mContextView.setCustomView(view);
         this.mCustomView = view != null ? new WeakReference<>(view) : null;
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void invalidate() {
         this.mCallback.onPrepareActionMode(this, this.mMenu);
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public void finish() {
         if (this.mFinished) {
             return;
@@ -88,22 +87,22 @@ public class StandaloneActionMode extends ActionMode implements MenuBuilder.Call
         this.mCallback.onDestroyActionMode(this);
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public Menu getMenu() {
         return this.mMenu;
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public CharSequence getTitle() {
         return this.mContextView.getTitle();
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public CharSequence getSubtitle() {
         return this.mContextView.getSubtitle();
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public View getCustomView() {
         WeakReference<View> weakReference = this.mCustomView;
         if (weakReference != null) {
@@ -112,12 +111,12 @@ public class StandaloneActionMode extends ActionMode implements MenuBuilder.Call
         return null;
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public MenuInflater getMenuInflater() {
         return new SupportMenuInflater(this.mContextView.getContext());
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+    @Override
     public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
         return this.mCallback.onActionItemClicked(this, menuItem);
     }
@@ -130,13 +129,13 @@ public class StandaloneActionMode extends ActionMode implements MenuBuilder.Call
         return true;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+    @Override
     public void onMenuModeChange(MenuBuilder menuBuilder) {
         invalidate();
         this.mContextView.showOverflowMenu();
     }
 
-    @Override // androidx.appcompat.view.ActionMode
+    @Override
     public boolean isUiFocusable() {
         return this.mFocusable;
     }

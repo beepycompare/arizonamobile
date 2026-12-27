@@ -3,8 +3,6 @@ package com.google.android.gms.ads.identifier;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-ads-identifier@@18.3.0 */
-/* loaded from: classes4.dex */
 final class zzb extends Thread {
     final CountDownLatch zza;
     private final WeakReference zzb;
@@ -25,7 +23,7 @@ final class zzb extends Thread {
         }
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override
     public final void run() {
         try {
             if (this.zza.await(this.zzc, TimeUnit.MILLISECONDS)) {

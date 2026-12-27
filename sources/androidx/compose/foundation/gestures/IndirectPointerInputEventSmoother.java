@@ -7,9 +7,7 @@ import androidx.compose.ui.input.indirect.IndirectPointerInputChange;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: IndirectPointerInputDragCycleDetector.kt */
 @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0001\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\b¢\u0006\u0004\b\f\u0010\rR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Landroidx/compose/foundation/gestures/IndirectPointerInputEventSmoother;", "", "<init>", "()V", "eventRotatingIndex", "", "eventRotatingArray", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/ui/input/indirect/IndirectPointerInputChange;", "smoothEventPosition", "Landroidx/compose/ui/geometry/Offset;", "change", "smoothEventPosition-tuRUvjQ", "(Landroidx/compose/ui/input/indirect/IndirectPointerInputChange;)J", "Companion", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class IndirectPointerInputEventSmoother {
     private static final int SmoothingFactor = 3;
     private MutableObjectList<IndirectPointerInputChange> eventRotatingArray = new MutableObjectList<>(0, 1, null);
@@ -17,7 +15,6 @@ public final class IndirectPointerInputEventSmoother {
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
 
-    /* renamed from: smoothEventPosition-tuRUvjQ  reason: not valid java name */
     public final long m552smoothEventPositiontuRUvjQ(IndirectPointerInputChange indirectPointerInputChange) {
         boolean changedToUpIgnoreConsumed;
         float intBitsToFloat = Float.intBitsToFloat((int) (indirectPointerInputChange.m6190getPositionF1C5BW0() >> 32));
@@ -40,16 +37,16 @@ public final class IndirectPointerInputEventSmoother {
             if (this.eventRotatingIndex == 3) {
                 this.eventRotatingIndex = 0;
             }
-            intBitsToFloat = smoothEventPosition_tuRUvjQ$averageBy(this.eventRotatingArray, new Function1() { // from class: androidx.compose.foundation.gestures.IndirectPointerInputEventSmoother$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            intBitsToFloat = smoothEventPosition_tuRUvjQ$averageBy(this.eventRotatingArray, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     float intBitsToFloat3;
                     intBitsToFloat3 = Float.intBitsToFloat((int) (((IndirectPointerInputChange) obj).m6190getPositionF1C5BW0() >> 32));
                     return Float.valueOf(intBitsToFloat3);
                 }
             });
-            intBitsToFloat2 = smoothEventPosition_tuRUvjQ$averageBy(this.eventRotatingArray, new Function1() { // from class: androidx.compose.foundation.gestures.IndirectPointerInputEventSmoother$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            intBitsToFloat2 = smoothEventPosition_tuRUvjQ$averageBy(this.eventRotatingArray, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     float intBitsToFloat3;
                     intBitsToFloat3 = Float.intBitsToFloat((int) (((IndirectPointerInputChange) obj).m6190getPositionF1C5BW0() & 4294967295L));
@@ -60,11 +57,9 @@ public final class IndirectPointerInputEventSmoother {
         return Offset.m5095constructorimpl((Float.floatToRawIntBits(intBitsToFloat) << 32) | (Float.floatToRawIntBits(intBitsToFloat2) & 4294967295L));
     }
 
-    /* compiled from: IndirectPointerInputDragCycleDetector.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/compose/foundation/gestures/IndirectPointerInputEventSmoother$Companion;", "", "<init>", "()V", "SmoothingFactor", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

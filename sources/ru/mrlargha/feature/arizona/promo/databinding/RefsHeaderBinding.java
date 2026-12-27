@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class RefsHeaderBinding implements ViewBinding {
     public final TextView cash;
     public final TextView count;
@@ -25,7 +24,7 @@ public final class RefsHeaderBinding implements ViewBinding {
         this.projectImg = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

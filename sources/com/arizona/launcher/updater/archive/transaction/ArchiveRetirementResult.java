@@ -6,21 +6,16 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveFileRetirement.kt */
 @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bp\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult;", "", "Success", "Failure", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Success;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public interface ArchiveRetirementResult {
 
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B#\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\u000f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\u000f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J)\u0010\r\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0001J\u0014\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0004HÖ\u0081\u0004R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tÊ\u0001\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0015"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Success;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult;", "quarantinedPaths", "", "", "alreadyQuarantinedPaths", "<init>", "(Ljava/util/List;Ljava/util/List;)V", "getQuarantinedPaths", "()Ljava/util/List;", "getAlreadyQuarantinedPaths", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Success implements ArchiveRetirementResult {
         public static final int $stable = 0;
         private final List<String> alreadyQuarantinedPaths;
         private final List<String> quarantinedPaths;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ Success copy$default(Success success, List list, List list2, int i, Object obj) {
+        public static Success copy$default(Success success, List list, List list2, int i, Object obj) {
             if ((i & 1) != 0) {
                 list = success.quarantinedPaths;
             }
@@ -80,9 +75,7 @@ public interface ArchiveRetirementResult {
         }
     }
 
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0012\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00050\b\u0012\u000e\b\u0002\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\b¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0015\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0016\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\bHÆ\u0003J\u000f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00050\bHÆ\u0003JK\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00050\b2\u000e\b\u0002\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\bHÆ\u0001J\u0014\u0010\u001a\u001a\u00020\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dHÖ\u0083\u0004J\n\u0010\u001e\u001a\u00020\u001fHÖ\u0081\u0004J\n\u0010 \u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u0017\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00050\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0012Ê\u0001\f\b\"\u0012\b\b#\u0012\u0004\b\u0003\u0010\u0002¨\u0006!"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult;", "code", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;", "relativePath", "", UpdateServiceContract.BundleKey.DETAIL, "quarantinedPaths", "", "alreadyQuarantinedPaths", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V", "getCode", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;", "getRelativePath", "()Ljava/lang/String;", "getDetail", "getQuarantinedPaths", "()Ljava/util/List;", "getAlreadyQuarantinedPaths", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Failure implements ArchiveRetirementResult {
         public static final int $stable = 0;
         private final List<String> alreadyQuarantinedPaths;
@@ -91,7 +84,7 @@ public interface ArchiveRetirementResult {
         private final List<String> quarantinedPaths;
         private final String relativePath;
 
-        public static /* synthetic */ Failure copy$default(Failure failure, ArchiveRetirementErrorCode archiveRetirementErrorCode, String str, String str2, List list, List list2, int i, Object obj) {
+        public static Failure copy$default(Failure failure, ArchiveRetirementErrorCode archiveRetirementErrorCode, String str, String str2, List list, List list2, int i, Object obj) {
             if ((i & 1) != 0) {
                 archiveRetirementErrorCode = failure.code;
             }
@@ -191,7 +184,7 @@ public interface ArchiveRetirementResult {
             return this.detail;
         }
 
-        public /* synthetic */ Failure(ArchiveRetirementErrorCode archiveRetirementErrorCode, String str, String str2, List list, List list2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Failure(ArchiveRetirementErrorCode archiveRetirementErrorCode, String str, String str2, List list, List list2, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveRetirementErrorCode, (i & 2) != 0 ? null : str, (i & 4) != 0 ? null : str2, (i & 8) != 0 ? CollectionsKt.emptyList() : list, (i & 16) != 0 ? CollectionsKt.emptyList() : list2);
         }
 

@@ -23,7 +23,6 @@ import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.media3.extractor.text.webvtt.WebvttCueParser;
-import com.google.android.gms.location.LocationRequest;
 import com.google.common.base.Preconditions;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.ArrayDeque;
@@ -38,7 +37,6 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesSameCasesAdapter;
-/* loaded from: classes3.dex */
 public final class WebvttCueParser {
     private static final char CHAR_AMPERSAND = '&';
     private static final char CHAR_GREATER_THAN = '>';
@@ -116,8 +114,7 @@ public final class WebvttCueParser {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Cue.Builder parseCueSettingsList(String str) {
+    static Cue.Builder parseCueSettingsList(String str) {
         WebvttCueInfoBuilder webvttCueInfoBuilder = new WebvttCueInfoBuilder();
         parseCueSettingsList(str, webvttCueInfoBuilder);
         return webvttCueInfoBuilder.toCueBuilder();
@@ -129,8 +126,7 @@ public final class WebvttCueParser {
         return webvttCueInfoBuilder.toCueBuilder().build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SpannedString parseCueText(String str, String str2, List<WebvttCssStyle> list) {
+    static SpannedString parseCueText(String str, String str2, List<WebvttCssStyle> list) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         ArrayDeque arrayDeque = new ArrayDeque();
         ArrayList arrayList = new ArrayList();
@@ -514,7 +510,7 @@ public final class WebvttCueParser {
                     break;
                 }
                 break;
-            case LocationRequest.PRIORITY_NO_POWER /* 105 */:
+            case 105:
                 if (str.equals("i")) {
                     c = 2;
                     break;
@@ -591,7 +587,7 @@ public final class WebvttCueParser {
                     break;
                 }
                 break;
-            case LocationRequest.PRIORITY_NO_POWER /* 105 */:
+            case 105:
                 if (str2.equals("i")) {
                     c = 3;
                     break;
@@ -771,9 +767,7 @@ public final class WebvttCueParser {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class WebvttCueInfoBuilder {
+    private static final class WebvttCueInfoBuilder {
         public CharSequence text;
         public long startTimeUs = 0;
         public long endTimeUs = 0;
@@ -867,9 +861,7 @@ public final class WebvttCueParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class StyleMatch implements Comparable<StyleMatch> {
+    private static final class StyleMatch implements Comparable<StyleMatch> {
         public final int score;
         public final WebvttCssStyle style;
 
@@ -878,15 +870,13 @@ public final class WebvttCueParser {
             this.style = webvttCssStyle;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(StyleMatch styleMatch) {
             return Integer.compare(this.score, styleMatch.score);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class StartTag {
+    private static final class StartTag {
         public final Set<String> classes;
         public final String name;
         public final int position;
@@ -925,11 +915,9 @@ public final class WebvttCueParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Element {
-        private static final Comparator<Element> BY_START_POSITION_ASC = new Comparator() { // from class: androidx.media3.extractor.text.webvtt.WebvttCueParser$Element$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+    private static class Element {
+        private static final Comparator<Element> BY_START_POSITION_ASC = new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compare;
                 compare = Integer.compare(((WebvttCueParser.Element) obj).startTag.position, ((WebvttCueParser.Element) obj2).startTag.position);

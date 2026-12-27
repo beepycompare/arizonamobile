@@ -16,9 +16,7 @@ import kotlin.text.MatchResult;
 import kotlin.text.Regex;
 import kotlin.text.RegexOption;
 import kotlin.text.StringsKt;
-/* compiled from: RichTextBarSpan.kt */
 @Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\u001a\f\u0010\u0005\u001a\u00020\u0006*\u00020\u0006H\u0000\u001a\f\u0010\u0007\u001a\u00020\b*\u00020\u0001H\u0002\u001a\u000e\u0010\t\u001a\u00020\n*\u0004\u0018\u00010\u0001H\u0002\u001a\u000e\u0010\u000b\u001a\u00020\f*\u0004\u0018\u00010\u0001H\u0002\u001a\f\u0010\r\u001a\u00020\u0001*\u00020\fH\u0002\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u000e\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"BAR_PLACEHOLDER", "", "richTextBarRegex", "Lkotlin/text/Regex;", "richTextBarParamRegex", "withRichTextBars", "Landroid/text/SpannableString;", "toRichTextBar", "Lru/mrlargha/commonui/utils/emoji/RichTextBar;", "toIntOrZero", "", "toFloatOrZero", "", "toBarValueText", "DEFAULT_BAR_LABEL", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RichTextBarSpanKt {
     private static final String BAR_PLACEHOLDER = "￼";
     private static final String DEFAULT_BAR_LABEL = "Текущий уровень депозита";
@@ -88,7 +86,6 @@ public final class RichTextBarSpanKt {
         return floatOrNull.floatValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String toBarValueText(float f) {
         int roundToInt = MathKt.roundToInt(f);
         if (f == roundToInt) {

@@ -8,7 +8,6 @@ import io.reactivex.functions.BiFunction;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T> {
     final BiFunction<T, T, T> accumulator;
 
@@ -17,12 +16,11 @@ public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T
         this.accumulator = biFunction;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new ScanObserver(observer, this.accumulator));
     }
 
-    /* loaded from: classes5.dex */
     static final class ScanObserver<T> implements Observer<T>, Disposable {
         final BiFunction<T, T, T> accumulator;
         boolean done;
@@ -35,7 +33,7 @@ public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T
             this.accumulator = biFunction;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -43,18 +41,17 @@ public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        /* JADX WARN: Type inference failed for: r4v3, types: [T, java.lang.Object] */
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -77,7 +74,7 @@ public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -87,7 +84,7 @@ public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

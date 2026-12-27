@@ -6,12 +6,11 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.view.ViewGroup;
 import androidx.constraintlayout.widget.ConstraintLayout;
-/* loaded from: classes2.dex */
 public class Constraints extends ViewGroup {
     public static final String TAG = "Constraints";
     ConstraintSet mConstraintSet;
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
     }
 
@@ -32,12 +31,11 @@ public class Constraints extends ViewGroup {
         super.setVisibility(8);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* loaded from: classes2.dex */
     public static class LayoutParams extends ConstraintLayout.LayoutParams {
         public float alpha;
         public boolean applyElevation;
@@ -137,8 +135,7 @@ public class Constraints extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-2, -2);
     }
@@ -147,7 +144,7 @@ public class Constraints extends ViewGroup {
         Log.v(TAG, " ################# init");
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return new ConstraintLayout.LayoutParams(layoutParams);
     }

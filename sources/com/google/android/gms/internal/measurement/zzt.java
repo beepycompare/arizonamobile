@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import androidx.core.app.NotificationCompat;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzt extends zzai {
     private final zzr zza;
 
@@ -17,13 +15,12 @@ public final class zzt extends zzai {
         ((zzai) this.zze.get("unmonitored")).zzm("log", new zzs(this, false, false));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzai
+    @Override
     public final zzao zza(zzg zzgVar, List list) {
         return zzao.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzr zzb() {
+    final zzr zzb() {
         return this.zza;
     }
 }

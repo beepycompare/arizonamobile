@@ -23,7 +23,6 @@ import com.google.firebase.sessions.settings.SessionsSettings_Factory;
 import com.google.firebase.sessions.settings.SettingsCacheImpl;
 import com.google.firebase.sessions.settings.SettingsCacheImpl_Factory;
 import kotlin.coroutines.CoroutineContext;
-/* loaded from: classes5.dex */
 public final class DaggerFirebaseSessionsComponent {
     private DaggerFirebaseSessionsComponent() {
     }
@@ -32,7 +31,6 @@ public final class DaggerFirebaseSessionsComponent {
         return new Builder();
     }
 
-    /* loaded from: classes5.dex */
     private static final class Builder implements FirebaseSessionsComponent.Builder {
         private Context appContext;
         private CoroutineContext backgroundDispatcher;
@@ -44,48 +42,48 @@ public final class DaggerFirebaseSessionsComponent {
         private Builder() {
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
-        public /* bridge */ /* synthetic */ FirebaseSessionsComponent.Builder transportFactoryProvider(Provider provider) {
+        @Override
+        public FirebaseSessionsComponent.Builder transportFactoryProvider(Provider provider) {
             return transportFactoryProvider((Provider<TransportFactory>) provider);
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public Builder appContext(Context context) {
             this.appContext = (Context) Preconditions.checkNotNull(context);
             return this;
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public Builder backgroundDispatcher(CoroutineContext coroutineContext) {
             this.backgroundDispatcher = (CoroutineContext) Preconditions.checkNotNull(coroutineContext);
             return this;
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public Builder blockingDispatcher(CoroutineContext coroutineContext) {
             this.blockingDispatcher = (CoroutineContext) Preconditions.checkNotNull(coroutineContext);
             return this;
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public Builder firebaseApp(FirebaseApp firebaseApp) {
             this.firebaseApp = (FirebaseApp) Preconditions.checkNotNull(firebaseApp);
             return this;
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public Builder firebaseInstallationsApi(FirebaseInstallationsApi firebaseInstallationsApi) {
             this.firebaseInstallationsApi = (FirebaseInstallationsApi) Preconditions.checkNotNull(firebaseInstallationsApi);
             return this;
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public Builder transportFactoryProvider(Provider<TransportFactory> provider) {
             this.transportFactoryProvider = (Provider) Preconditions.checkNotNull(provider);
             return this;
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent.Builder
+        @Override
         public FirebaseSessionsComponent build() {
             Preconditions.checkBuilderRequirement(this.appContext, Context.class);
             Preconditions.checkBuilderRequirement(this.backgroundDispatcher, CoroutineContext.class);
@@ -97,7 +95,6 @@ public final class DaggerFirebaseSessionsComponent {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class FirebaseSessionsComponentImpl implements FirebaseSessionsComponent {
         com.google.firebase.sessions.dagger.internal.Provider<Context> appContextProvider;
         com.google.firebase.sessions.dagger.internal.Provider<ApplicationInfo> applicationInfoProvider;
@@ -168,27 +165,27 @@ public final class DaggerFirebaseSessionsComponent {
             this.firebaseSessionsProvider = DoubleCheck.provider((com.google.firebase.sessions.dagger.internal.Provider) FirebaseSessions_Factory.create(this.firebaseAppProvider, this.sessionsSettingsProvider, this.backgroundDispatcherProvider, provider10));
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent
+        @Override
         public FirebaseSessions getFirebaseSessions() {
             return this.firebaseSessionsProvider.get();
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent
+        @Override
         public SessionFirelogPublisher getSessionFirelogPublisher() {
             return this.sessionFirelogPublisherImplProvider.get();
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent
+        @Override
         public SessionGenerator getSessionGenerator() {
             return this.sessionGeneratorProvider.get();
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent
+        @Override
         public SessionsSettings getSessionsSettings() {
             return this.sessionsSettingsProvider.get();
         }
 
-        @Override // com.google.firebase.sessions.FirebaseSessionsComponent
+        @Override
         public SharedSessionRepository getSharedSessionRepository() {
             return this.sharedSessionRepositoryImplProvider.get();
         }

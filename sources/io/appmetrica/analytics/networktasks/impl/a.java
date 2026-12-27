@@ -7,7 +7,6 @@ import io.appmetrica.analytics.networkapi.NetworkClientSettings;
 import io.appmetrica.analytics.networkapi.Request;
 import io.appmetrica.analytics.networkapi.Response;
 import javax.net.ssl.SSLSocketFactory;
-/* loaded from: classes5.dex */
 public final class a {
     public static Response a(String str, String str2, SSLSocketFactory sSLSocketFactory) {
         Request.Builder withMethod = new Request.Builder(str2).withMethod(Request.Method.GET);
@@ -16,7 +15,7 @@ public final class a {
         }
         NetworkClientBuilder networkClientBuilder = new NetworkClientBuilder();
         NetworkClientSettings.Builder withSslSocketFactory = new NetworkClientSettings.Builder().withInstanceFollowRedirects(true).withSslSocketFactory(sSLSocketFactory);
-        int i = b.f1388a;
+        int i = b.f1387a;
         return networkClientBuilder.withSettings(withSslSocketFactory.withConnectTimeout(i).withReadTimeout(i).build()).build().newCall(withMethod.build()).execute();
     }
 }

@@ -23,11 +23,7 @@ import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.internal.DescendantOffsetUtils;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.shape.ShapeAppearanceModel;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ExtendedFloatingActionButton extends MaterialButton implements CoordinatorLayout.AttachedBehavior {
     private static final int ANIM_STATE_HIDING = 1;
     private static final int ANIM_STATE_NONE = 0;
@@ -58,54 +54,53 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
     private final MotionStrategy showStrategy;
     private final MotionStrategy shrinkStrategy;
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ExtendedFloatingActionButton_Icon;
-    static final Property<View, Float> WIDTH = new Property<View, Float>(Float.class, "width") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.6
-        @Override // android.util.Property
+    static final Property<View, Float> WIDTH = new Property<View, Float>(Float.class, "width") {
+        @Override
         public void set(View view, Float f) {
             view.getLayoutParams().width = f.intValue();
             view.requestLayout();
         }
 
-        @Override // android.util.Property
+        @Override
         public Float get(View view) {
             return Float.valueOf(view.getLayoutParams().width);
         }
     };
-    static final Property<View, Float> HEIGHT = new Property<View, Float>(Float.class, "height") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.7
-        @Override // android.util.Property
+    static final Property<View, Float> HEIGHT = new Property<View, Float>(Float.class, "height") {
+        @Override
         public void set(View view, Float f) {
             view.getLayoutParams().height = f.intValue();
             view.requestLayout();
         }
 
-        @Override // android.util.Property
+        @Override
         public Float get(View view) {
             return Float.valueOf(view.getLayoutParams().height);
         }
     };
-    static final Property<View, Float> PADDING_START = new Property<View, Float>(Float.class, "paddingStart") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.8
-        @Override // android.util.Property
+    static final Property<View, Float> PADDING_START = new Property<View, Float>(Float.class, "paddingStart") {
+        @Override
         public void set(View view, Float f) {
             view.setPaddingRelative(f.intValue(), view.getPaddingTop(), view.getPaddingEnd(), view.getPaddingBottom());
         }
 
-        @Override // android.util.Property
+        @Override
         public Float get(View view) {
             return Float.valueOf(view.getPaddingStart());
         }
     };
-    static final Property<View, Float> PADDING_END = new Property<View, Float>(Float.class, "paddingEnd") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.9
-        @Override // android.util.Property
+    static final Property<View, Float> PADDING_END = new Property<View, Float>(Float.class, "paddingEnd") {
+        @Override
         public void set(View view, Float f) {
             view.setPaddingRelative(view.getPaddingStart(), view.getPaddingTop(), f.intValue(), view.getPaddingBottom());
         }
 
-        @Override // android.util.Property
+        @Override
         public Float get(View view) {
             return Float.valueOf(view.getPaddingEnd());
         }
     };
 
-    /* loaded from: classes4.dex */
     public static abstract class OnChangedCallback {
         public void onExtended(ExtendedFloatingActionButton extendedFloatingActionButton) {
         }
@@ -120,9 +115,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface Size {
+    interface Size {
         int getHeight();
 
         ViewGroup.LayoutParams getLayoutParams();
@@ -142,104 +135,119 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this(context, attributeSet, R.attr.extendedFloatingActionButtonStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public ExtendedFloatingActionButton(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r5), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.animState = 0;
-        this.animationEnabled = true;
-        AnimatorTracker animatorTracker = new AnimatorTracker();
-        this.changeVisibilityTracker = animatorTracker;
-        ShowStrategy showStrategy = new ShowStrategy(animatorTracker);
-        this.showStrategy = showStrategy;
-        HideStrategy hideStrategy = new HideStrategy(animatorTracker);
-        this.hideStrategy = hideStrategy;
-        this.isExtended = true;
-        this.isTransforming = false;
-        this.animateShowBeforeLayout = false;
-        Context context2 = getContext();
-        this.behavior = new ExtendedFloatingActionButtonBehavior(context2, attributeSet);
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.ExtendedFloatingActionButton, i, i2, new int[0]);
-        MotionSpec createFromAttribute = MotionSpec.createFromAttribute(context2, obtainStyledAttributes, R.styleable.ExtendedFloatingActionButton_showMotionSpec);
-        MotionSpec createFromAttribute2 = MotionSpec.createFromAttribute(context2, obtainStyledAttributes, R.styleable.ExtendedFloatingActionButton_hideMotionSpec);
-        MotionSpec createFromAttribute3 = MotionSpec.createFromAttribute(context2, obtainStyledAttributes, R.styleable.ExtendedFloatingActionButton_extendMotionSpec);
-        MotionSpec createFromAttribute4 = MotionSpec.createFromAttribute(context2, obtainStyledAttributes, R.styleable.ExtendedFloatingActionButton_shrinkMotionSpec);
-        this.collapsedSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.ExtendedFloatingActionButton_collapsedSize, -1);
-        int i3 = obtainStyledAttributes.getInt(R.styleable.ExtendedFloatingActionButton_extendStrategy, 1);
-        this.extendStrategyType = i3;
-        this.extendedPaddingStart = getPaddingStart();
-        this.extendedPaddingEnd = getPaddingEnd();
-        AnimatorTracker animatorTracker2 = new AnimatorTracker();
-        ChangeSizeStrategy changeSizeStrategy = new ChangeSizeStrategy(animatorTracker2, getSizeFromExtendStrategyType(i3), true);
-        this.extendStrategy = changeSizeStrategy;
-        ChangeSizeStrategy changeSizeStrategy2 = new ChangeSizeStrategy(animatorTracker2, new Size() { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.1
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
-            public int getWidth() {
-                return ExtendedFloatingActionButton.this.getCollapsedSize();
-            }
-
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
-            public int getHeight() {
-                return ExtendedFloatingActionButton.this.getCollapsedSize();
-            }
-
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
-            public int getPaddingStart() {
-                return ExtendedFloatingActionButton.this.getCollapsedPadding();
-            }
-
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
-            public int getPaddingEnd() {
-                return ExtendedFloatingActionButton.this.getCollapsedPadding();
-            }
-
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
-            public ViewGroup.LayoutParams getLayoutParams() {
-                return new ViewGroup.LayoutParams(getWidth(), getHeight());
-            }
-        }, false);
-        this.shrinkStrategy = changeSizeStrategy2;
-        showStrategy.setMotionSpec(createFromAttribute);
-        hideStrategy.setMotionSpec(createFromAttribute2);
-        changeSizeStrategy.setMotionSpec(createFromAttribute3);
-        changeSizeStrategy2.setMotionSpec(createFromAttribute4);
-        obtainStyledAttributes.recycle();
-        setShapeAppearanceModel(ShapeAppearanceModel.builder(context2, attributeSet, i, i2, ShapeAppearanceModel.PILL).build());
-        saveOriginalTextCsl();
+    public ExtendedFloatingActionButton(android.content.Context r18, android.util.AttributeSet r19, int r20) {
+        /*
+            r17 = this;
+            r0 = r17
+            r2 = r19
+            r4 = r20
+            int r5 = com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.DEF_STYLE_RES
+            r1 = r18
+            android.content.Context r1 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r1, r2, r4, r5)
+            r0.<init>(r1, r2, r4)
+            r7 = 0
+            r0.animState = r7
+            r8 = 1
+            r0.animationEnabled = r8
+            com.google.android.material.floatingactionbutton.AnimatorTracker r1 = new com.google.android.material.floatingactionbutton.AnimatorTracker
+            r1.<init>()
+            r0.changeVisibilityTracker = r1
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ShowStrategy r9 = new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ShowStrategy
+            r9.<init>(r1)
+            r0.showStrategy = r9
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$HideStrategy r10 = new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$HideStrategy
+            r10.<init>(r1)
+            r0.hideStrategy = r10
+            r0.isExtended = r8
+            r0.isTransforming = r7
+            r0.animateShowBeforeLayout = r7
+            android.content.Context r1 = r0.getContext()
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ExtendedFloatingActionButtonBehavior r3 = new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ExtendedFloatingActionButtonBehavior
+            r3.<init>(r1, r2)
+            r0.behavior = r3
+            int[] r3 = com.google.android.material.R.styleable.ExtendedFloatingActionButton
+            int[] r6 = new int[r7]
+            android.content.res.TypedArray r3 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r1, r2, r3, r4, r5, r6)
+            int r6 = com.google.android.material.R.styleable.ExtendedFloatingActionButton_showMotionSpec
+            com.google.android.material.animation.MotionSpec r6 = com.google.android.material.animation.MotionSpec.createFromAttribute(r1, r3, r6)
+            int r11 = com.google.android.material.R.styleable.ExtendedFloatingActionButton_hideMotionSpec
+            com.google.android.material.animation.MotionSpec r11 = com.google.android.material.animation.MotionSpec.createFromAttribute(r1, r3, r11)
+            int r12 = com.google.android.material.R.styleable.ExtendedFloatingActionButton_extendMotionSpec
+            com.google.android.material.animation.MotionSpec r12 = com.google.android.material.animation.MotionSpec.createFromAttribute(r1, r3, r12)
+            int r13 = com.google.android.material.R.styleable.ExtendedFloatingActionButton_shrinkMotionSpec
+            com.google.android.material.animation.MotionSpec r13 = com.google.android.material.animation.MotionSpec.createFromAttribute(r1, r3, r13)
+            int r14 = com.google.android.material.R.styleable.ExtendedFloatingActionButton_collapsedSize
+            r15 = -1
+            int r14 = r3.getDimensionPixelSize(r14, r15)
+            r0.collapsedSize = r14
+            int r14 = com.google.android.material.R.styleable.ExtendedFloatingActionButton_extendStrategy
+            int r14 = r3.getInt(r14, r8)
+            r0.extendStrategyType = r14
+            int r15 = r0.getPaddingStart()
+            r0.extendedPaddingStart = r15
+            int r15 = r0.getPaddingEnd()
+            r0.extendedPaddingEnd = r15
+            com.google.android.material.floatingactionbutton.AnimatorTracker r15 = new com.google.android.material.floatingactionbutton.AnimatorTracker
+            r15.<init>()
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ChangeSizeStrategy r7 = new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ChangeSizeStrategy
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$Size r14 = r0.getSizeFromExtendStrategyType(r14)
+            r7.<init>(r15, r14, r8)
+            r0.extendStrategy = r7
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ChangeSizeStrategy r8 = new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$ChangeSizeStrategy
+            com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$1 r14 = new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton$1
+            r14.<init>()
+            r16 = r3
+            r3 = 0
+            r8.<init>(r15, r14, r3)
+            r0.shrinkStrategy = r8
+            r9.setMotionSpec(r6)
+            r10.setMotionSpec(r11)
+            r7.setMotionSpec(r12)
+            r8.setMotionSpec(r13)
+            r16.recycle()
+            com.google.android.material.shape.CornerSize r3 = com.google.android.material.shape.ShapeAppearanceModel.PILL
+            com.google.android.material.shape.ShapeAppearanceModel$Builder r1 = com.google.android.material.shape.ShapeAppearanceModel.builder(r1, r2, r4, r5, r3)
+            com.google.android.material.shape.ShapeAppearanceModel r1 = r1.build()
+            r0.setShapeAppearanceModel(r1)
+            r0.saveOriginalTextCsl()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
     private Size getSizeFromExtendStrategyType(int i) {
-        final Size size = new Size() { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.2
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+        final Size size = new Size() {
+            @Override
             public int getWidth() {
                 return ((ExtendedFloatingActionButton.this.getMeasuredWidth() - ExtendedFloatingActionButton.this.getPaddingStart()) - ExtendedFloatingActionButton.this.getPaddingEnd()) + ExtendedFloatingActionButton.this.extendedPaddingStart + ExtendedFloatingActionButton.this.extendedPaddingEnd;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getHeight() {
                 return ExtendedFloatingActionButton.this.getMeasuredHeight();
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getPaddingStart() {
                 return ExtendedFloatingActionButton.this.extendedPaddingStart;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getPaddingEnd() {
                 return ExtendedFloatingActionButton.this.extendedPaddingEnd;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public ViewGroup.LayoutParams getLayoutParams() {
                 return new ViewGroup.LayoutParams(-2, -2);
             }
         };
-        final Size size2 = new Size() { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.3
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+        final Size size2 = new Size() {
+            @Override
             public int getWidth() {
                 ViewGroup.MarginLayoutParams marginLayoutParams;
                 if (!(ExtendedFloatingActionButton.this.getParent() instanceof View)) {
@@ -253,7 +261,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 return (view.getWidth() - ((!(ExtendedFloatingActionButton.this.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) || (marginLayoutParams = (ViewGroup.MarginLayoutParams) ExtendedFloatingActionButton.this.getLayoutParams()) == null) ? 0 : marginLayoutParams.leftMargin + marginLayoutParams.rightMargin)) - (view.getPaddingLeft() + view.getPaddingRight());
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getHeight() {
                 ViewGroup.MarginLayoutParams marginLayoutParams;
                 int i2 = ExtendedFloatingActionButton.this.originalHeight;
@@ -275,23 +283,23 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 }
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getPaddingStart() {
                 return ExtendedFloatingActionButton.this.extendedPaddingStart;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getPaddingEnd() {
                 return ExtendedFloatingActionButton.this.extendedPaddingEnd;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public ViewGroup.LayoutParams getLayoutParams() {
                 return new ViewGroup.LayoutParams(-1, ExtendedFloatingActionButton.this.originalHeight == 0 ? -2 : ExtendedFloatingActionButton.this.originalHeight);
             }
         };
-        return i != 1 ? i != 2 ? new Size() { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.4
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+        return i != 1 ? i != 2 ? new Size() {
+            @Override
             public int getWidth() {
                 if (ExtendedFloatingActionButton.this.originalWidth != -1) {
                     if (ExtendedFloatingActionButton.this.originalWidth != 0 && ExtendedFloatingActionButton.this.originalWidth != -2) {
@@ -302,7 +310,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 return size2.getWidth();
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getHeight() {
                 if (ExtendedFloatingActionButton.this.originalHeight != -1) {
                     if (ExtendedFloatingActionButton.this.originalHeight != 0 && ExtendedFloatingActionButton.this.originalHeight != -2) {
@@ -313,30 +321,30 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 return size2.getHeight();
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getPaddingStart() {
                 return ExtendedFloatingActionButton.this.extendedPaddingStart;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public int getPaddingEnd() {
                 return ExtendedFloatingActionButton.this.extendedPaddingEnd;
             }
 
-            @Override // com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.Size
+            @Override
             public ViewGroup.LayoutParams getLayoutParams() {
                 return new ViewGroup.LayoutParams(ExtendedFloatingActionButton.this.originalWidth == 0 ? -2 : ExtendedFloatingActionButton.this.originalWidth, ExtendedFloatingActionButton.this.originalHeight != 0 ? ExtendedFloatingActionButton.this.originalHeight : -2);
             }
         } : size2 : size;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextColor(int i) {
         super.setTextColor(i);
         saveOriginalTextCsl();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextColor(ColorStateList colorStateList) {
         super.setTextColor(colorStateList);
         saveOriginalTextCsl();
@@ -346,24 +354,20 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.originalTextCsl = getTextColors();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getOriginalTextColor() {
+    ColorStateList getOriginalTextColor() {
         return this.originalTextCsl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCurrentOriginalTextColor() {
+    int getCurrentOriginalTextColor() {
         return this.originalTextCsl.getColorForState(getDrawableState(), 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void silentlyUpdateTextColor(ColorStateList colorStateList) {
+    protected void silentlyUpdateTextColor(ColorStateList colorStateList) {
         super.setTextColor(colorStateList);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.button.MaterialButton, android.widget.TextView, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.isExtended && TextUtils.isEmpty(getText()) && getIcon() != null) {
             this.isExtended = false;
@@ -373,25 +377,24 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         updateTooltip();
     }
 
-    @Override // android.view.View
+    @Override
     public void setContentDescription(CharSequence charSequence) {
         super.setContentDescription(charSequence);
         updateTooltip();
     }
 
-    @Override // com.google.android.material.button.MaterialButton, android.widget.TextView
+    @Override
     public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         super.setText(charSequence, bufferType);
         updateTooltip();
     }
 
-    @Override // android.view.View
+    @Override
     public void setClickable(boolean z) {
         super.setClickable(z);
         updateTooltip();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateTooltip() {
         CharSequence charSequence;
         if (Build.VERSION.SDK_INT < 26) {
@@ -411,7 +414,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         setTooltipText(charSequence);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
+    @Override
     public CoordinatorLayout.Behavior<ExtendedFloatingActionButton> getBehavior() {
         return this.behavior;
     }
@@ -435,7 +438,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.animateShowBeforeLayout = z;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void setPaddingRelative(int i, int i2, int i3, int i4) {
         super.setPaddingRelative(i, i2, i3, i4);
         if (!this.isExtended || this.isTransforming) {
@@ -445,7 +448,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.extendedPaddingEnd = i3;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void setPadding(int i, int i2, int i3, int i4) {
         super.setPadding(i, i2, i3, i4);
         if (!this.isExtended || this.isTransforming) {
@@ -455,7 +458,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.extendedPaddingEnd = getPaddingEnd();
     }
 
-    @Override // android.widget.Button, android.widget.TextView, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return "com.google.android.material.floatingactionbutton.FloatingActionButton";
     }
@@ -572,7 +575,6 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         setShrinkMotionSpec(MotionSpec.createFromResource(getContext(), i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void performMotion(int i, final OnChangedCallback onChangedCallback) {
         final MotionStrategy motionStrategy;
         if (i == 0) {
@@ -606,22 +608,22 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         }
         measure(0, 0);
         AnimatorSet createAnimator = motionStrategy.createAnimator();
-        createAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.5
+        createAnimator.addListener(new AnimatorListenerAdapter() {
             private boolean cancelled;
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationStart(Animator animator) {
                 motionStrategy.onAnimationStart(animator);
                 this.cancelled = false;
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationCancel(Animator animator) {
                 this.cancelled = true;
                 motionStrategy.onAnimationCancel();
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 motionStrategy.onAnimationEnd();
                 if (this.cancelled) {
@@ -636,14 +638,12 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         createAnimator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isOrWillBeShown() {
         int visibility = getVisibility();
         int i = this.animState;
         return visibility != 0 ? i == 2 : i != 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isOrWillBeHidden() {
         int visibility = getVisibility();
         int i = this.animState;
@@ -678,7 +678,6 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.collapsedSize = i;
     }
 
-    /* loaded from: classes4.dex */
     protected static class ExtendedFloatingActionButtonBehavior<T extends ExtendedFloatingActionButton> extends CoordinatorLayout.Behavior<T> {
         private static final boolean AUTO_HIDE_DEFAULT = false;
         private static final boolean AUTO_SHRINK_DEFAULT = true;
@@ -717,19 +716,19 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             return this.autoShrinkEnabled;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean getInsetDodgeRect(CoordinatorLayout coordinatorLayout, ExtendedFloatingActionButton extendedFloatingActionButton, Rect rect) {
             return super.getInsetDodgeRect(coordinatorLayout, (CoordinatorLayout) extendedFloatingActionButton, rect);
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
             if (layoutParams.dodgeInsetEdges == 0) {
                 layoutParams.dodgeInsetEdges = 80;
             }
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, ExtendedFloatingActionButton extendedFloatingActionButton, View view) {
             if (view instanceof AppBarLayout) {
                 updateFabVisibilityForAppBarLayout(coordinatorLayout, (AppBarLayout) view, extendedFloatingActionButton);
@@ -813,7 +812,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             extendedFloatingActionButton.performMotion(z ? 3 : 0, onChangedCallback);
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, ExtendedFloatingActionButton extendedFloatingActionButton, int i) {
             List<View> dependencies = coordinatorLayout.getDependencies(extendedFloatingActionButton);
             int size = dependencies.size();
@@ -834,7 +833,6 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         }
     }
 
-    /* loaded from: classes4.dex */
     class ChangeSizeStrategy extends BaseMotionStrategy {
         private final boolean extending;
         private final Size size;
@@ -845,7 +843,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             this.extending = z;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void performNow() {
             ExtendedFloatingActionButton.this.isExtended = this.extending;
             ViewGroup.LayoutParams layoutParams = ExtendedFloatingActionButton.this.getLayoutParams();
@@ -870,7 +868,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             ExtendedFloatingActionButton.this.updateTooltip();
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onChange(OnChangedCallback onChangedCallback) {
             if (onChangedCallback == null) {
                 return;
@@ -884,7 +882,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             }
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public int getDefaultMotionSpecResource() {
             if (this.extending) {
                 return R.animator.mtrl_extended_fab_change_size_expand_motion_spec;
@@ -892,7 +890,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             return R.animator.mtrl_extended_fab_change_size_collapse_motion_spec;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public AnimatorSet createAnimator() {
             MotionSpec currentMotionSpec = getCurrentMotionSpec();
             if (currentMotionSpec.hasPropertyValues("width")) {
@@ -924,7 +922,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             return super.createAnimator(currentMotionSpec);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationStart(Animator animator) {
             super.onAnimationStart(animator);
             ExtendedFloatingActionButton.this.isExtended = this.extending;
@@ -933,7 +931,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             ExtendedFloatingActionButton.this.updateTooltip();
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationEnd() {
             super.onAnimationEnd();
             ExtendedFloatingActionButton.this.isTransforming = false;
@@ -946,19 +944,18 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             layoutParams.height = this.size.getLayoutParams().height;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public boolean shouldCancel() {
             return this.extending == ExtendedFloatingActionButton.this.isExtended || ExtendedFloatingActionButton.this.getIcon() == null || TextUtils.isEmpty(ExtendedFloatingActionButton.this.getText());
         }
     }
 
-    /* loaded from: classes4.dex */
     class ShowStrategy extends BaseMotionStrategy {
         public ShowStrategy(AnimatorTracker animatorTracker) {
             super(ExtendedFloatingActionButton.this, animatorTracker);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void performNow() {
             ExtendedFloatingActionButton.this.setVisibility(0);
             ExtendedFloatingActionButton.this.setAlpha(1.0f);
@@ -966,38 +963,37 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             ExtendedFloatingActionButton.this.setScaleX(1.0f);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onChange(OnChangedCallback onChangedCallback) {
             if (onChangedCallback != null) {
                 onChangedCallback.onShown(ExtendedFloatingActionButton.this);
             }
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public int getDefaultMotionSpecResource() {
             return R.animator.mtrl_extended_fab_show_motion_spec;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationStart(Animator animator) {
             super.onAnimationStart(animator);
             ExtendedFloatingActionButton.this.setVisibility(0);
             ExtendedFloatingActionButton.this.animState = 2;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationEnd() {
             super.onAnimationEnd();
             ExtendedFloatingActionButton.this.animState = 0;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public boolean shouldCancel() {
             return ExtendedFloatingActionButton.this.isOrWillBeShown();
         }
     }
 
-    /* loaded from: classes4.dex */
     class HideStrategy extends BaseMotionStrategy {
         private boolean isCancelled;
 
@@ -1005,29 +1001,29 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             super(ExtendedFloatingActionButton.this, animatorTracker);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void performNow() {
             ExtendedFloatingActionButton.this.setVisibility(8);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onChange(OnChangedCallback onChangedCallback) {
             if (onChangedCallback != null) {
                 onChangedCallback.onHidden(ExtendedFloatingActionButton.this);
             }
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public boolean shouldCancel() {
             return ExtendedFloatingActionButton.this.isOrWillBeHidden();
         }
 
-        @Override // com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public int getDefaultMotionSpecResource() {
             return R.animator.mtrl_extended_fab_hide_motion_spec;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationStart(Animator animator) {
             super.onAnimationStart(animator);
             this.isCancelled = false;
@@ -1035,13 +1031,13 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             ExtendedFloatingActionButton.this.animState = 1;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationCancel() {
             super.onAnimationCancel();
             this.isCancelled = true;
         }
 
-        @Override // com.google.android.material.floatingactionbutton.BaseMotionStrategy, com.google.android.material.floatingactionbutton.MotionStrategy
+        @Override
         public void onAnimationEnd() {
             super.onAnimationEnd();
             ExtendedFloatingActionButton.this.animState = 0;

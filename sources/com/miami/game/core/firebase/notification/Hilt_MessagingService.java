@@ -4,13 +4,12 @@ import com.google.firebase.messaging.FirebaseMessagingService;
 import dagger.hilt.android.internal.managers.ServiceComponentManager;
 import dagger.hilt.internal.GeneratedComponentManagerHolder;
 import dagger.hilt.internal.UnsafeCasts;
-/* loaded from: classes3.dex */
 public abstract class Hilt_MessagingService extends FirebaseMessagingService implements GeneratedComponentManagerHolder {
     private volatile ServiceComponentManager componentManager;
     private final Object componentManagerLock = new Object();
     private boolean injected = false;
 
-    @Override // android.app.Service
+    @Override
     public void onCreate() {
         inject();
         super.onCreate();
@@ -20,7 +19,7 @@ public abstract class Hilt_MessagingService extends FirebaseMessagingService imp
         return new ServiceComponentManager(this);
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManagerHolder
+    @Override
     public final ServiceComponentManager componentManager() {
         if (this.componentManager == null) {
             synchronized (this.componentManagerLock) {
@@ -40,7 +39,7 @@ public abstract class Hilt_MessagingService extends FirebaseMessagingService imp
         ((MessagingService_GeneratedInjector) generatedComponent()).injectMessagingService((MessagingService) UnsafeCasts.unsafeCast(this));
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public final Object generatedComponent() {
         return componentManager().generatedComponent();
     }

@@ -1,20 +1,17 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class S0 implements Runnable {
+    public final boolean f758a;
+    public final C0645v1 b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ boolean f759a;
-    public final /* synthetic */ C0644v1 b;
-
-    public S0(C0644v1 c0644v1, boolean z) {
-        this.b = c0644v1;
-        this.f759a = z;
+    public S0(C0645v1 c0645v1, boolean z) {
+        this.b = c0645v1;
+        this.f758a = z;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
-        B0 b0 = this.b.f1246a;
-        boolean z = this.f759a;
+        B0 b0 = this.b.f1245a;
+        boolean z = this.f758a;
         b0.getClass();
         A0.c().a(z);
     }

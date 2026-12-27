@@ -11,19 +11,17 @@ import com.google.gson.reflect.TypeToken;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-/* loaded from: classes5.dex */
 public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapterFactory {
     private static final TypeAdapterFactory TREE_TYPE_CLASS_DUMMY_FACTORY = new DummyTypeAdapterFactory();
     private static final TypeAdapterFactory TREE_TYPE_FIELD_DUMMY_FACTORY = new DummyTypeAdapterFactory();
     private final ConcurrentMap<Class<?>, TypeAdapterFactory> adapterFactoryMap = new ConcurrentHashMap();
     private final ConstructorConstructor constructorConstructor;
 
-    /* loaded from: classes5.dex */
     private static class DummyTypeAdapterFactory implements TypeAdapterFactory {
         private DummyTypeAdapterFactory() {
         }
 
-        @Override // com.google.gson.TypeAdapterFactory
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             throw new AssertionError("Factory should not be used");
         }
@@ -37,7 +35,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
         return (JsonAdapter) cls.getAnnotation(JsonAdapter.class);
     }
 
-    @Override // com.google.gson.TypeAdapterFactory
+    @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
         JsonAdapter annotation = getAnnotation(typeToken.getRawType());
         if (annotation == null) {
@@ -55,8 +53,7 @@ public final class JsonAdapterAnnotationTypeAdapterFactory implements TypeAdapte
         return putIfAbsent != null ? putIfAbsent : typeAdapterFactory;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TypeAdapter<?> getTypeAdapter(ConstructorConstructor constructorConstructor, Gson gson, TypeToken<?> typeToken, JsonAdapter jsonAdapter, boolean z) {
+    TypeAdapter<?> getTypeAdapter(ConstructorConstructor constructorConstructor, Gson gson, TypeToken<?> typeToken, JsonAdapter jsonAdapter, boolean z) {
         TypeAdapterFactory typeAdapterFactory;
         TypeAdapter<?> typeAdapter;
         Object createAdapter = createAdapter(constructorConstructor, jsonAdapter.value());

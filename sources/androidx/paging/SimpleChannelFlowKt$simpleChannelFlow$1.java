@@ -2,7 +2,6 @@ package androidx.paging;
 
 import androidx.compose.ui.spatial.RectListKt;
 import androidx.exifinterface.media.ExifInterface;
-import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -11,42 +10,30 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
-import kotlinx.coroutines.Job;
-import kotlinx.coroutines.channels.Channel;
-import kotlinx.coroutines.channels.ChannelIterator;
-import kotlinx.coroutines.channels.ChannelKt;
 import kotlinx.coroutines.flow.FlowCollector;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: SimpleChannelFlow.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/flow/FlowCollector;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.SimpleChannelFlowKt$simpleChannelFlow$1", f = "SimpleChannelFlow.kt", i = {}, l = {46}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
-public final class SimpleChannelFlowKt$simpleChannelFlow$1<T> extends SuspendLambda implements Function2<FlowCollector<? super T>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> $block;
-    private /* synthetic */ Object L$0;
+final class SimpleChannelFlowKt$simpleChannelFlow$1<T> extends SuspendLambda implements Function2<FlowCollector<? super T>, Continuation<? super Unit>, Object> {
+    final Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> $block;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public SimpleChannelFlowKt$simpleChannelFlow$1(Function2<? super SimpleProducerScope<T>, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super SimpleChannelFlowKt$simpleChannelFlow$1> continuation) {
+    SimpleChannelFlowKt$simpleChannelFlow$1(Function2<? super SimpleProducerScope<T>, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super SimpleChannelFlowKt$simpleChannelFlow$1> continuation) {
         super(2, continuation);
         this.$block = function2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         SimpleChannelFlowKt$simpleChannelFlow$1 simpleChannelFlowKt$simpleChannelFlow$1 = new SimpleChannelFlowKt$simpleChannelFlow$1(this.$block, continuation);
         simpleChannelFlowKt$simpleChannelFlow$1.L$0 = obj;
         return simpleChannelFlowKt$simpleChannelFlow$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((FlowCollector) ((FlowCollector) obj), continuation);
     }
 
@@ -54,111 +41,128 @@ public final class SimpleChannelFlowKt$simpleChannelFlow$1<T> extends SuspendLam
         return ((SimpleChannelFlowKt$simpleChannelFlow$1) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: SimpleChannelFlow.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.paging.SimpleChannelFlowKt$simpleChannelFlow$1$1", f = "SimpleChannelFlow.kt", i = {0, 1}, l = {RectListKt.BitOffsetForGesturable, 63}, m = "invokeSuspend", n = {"producer", "producer"}, s = {"L$0", "L$0"}, v = 1)
-    /* renamed from: androidx.paging.SimpleChannelFlowKt$simpleChannelFlow$1$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ FlowCollector<T> $$this$flow;
-        final /* synthetic */ Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> $block;
-        private /* synthetic */ Object L$0;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final FlowCollector<T> $$this$flow;
+        final Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> $block;
+        private Object L$0;
         Object L$1;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass1(FlowCollector<? super T> flowCollector, Function2<? super SimpleProducerScope<T>, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$$this$flow = flowCollector;
             this.$block = function2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$$this$flow, this.$block, continuation);
             anonymousClass1.L$0 = obj;
             return anonymousClass1;
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:19:0x0084, code lost:
-            if (r12.$$this$flow.emit(r13, r12) == r0) goto L17;
-         */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Removed duplicated region for block: B:15:0x0065  */
-        /* JADX WARN: Removed duplicated region for block: B:18:0x0071  */
-        /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0084 -> B:7:0x001a). Please submit an issue!!! */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object invokeSuspend(Object obj) {
-            Job launch$default;
-            ChannelIterator it;
-            Job job;
-            ChannelIterator channelIterator;
-            Object hasNext;
-            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            int i = this.label;
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
-                Channel Channel$default = ChannelKt.Channel$default(0, null, null, 6, null);
-                launch$default = BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new SimpleChannelFlowKt$simpleChannelFlow$1$1$producer$1(Channel$default, this.$block, null), 3, null);
-                it = Channel$default.iterator();
-                this.L$0 = launch$default;
-                this.L$1 = it;
-                this.label = 1;
-                hasNext = it.hasNext(this);
-                if (hasNext != coroutine_suspended) {
-                }
-                return coroutine_suspended;
-            } else if (i != 1) {
-                if (i == 2) {
-                    channelIterator = (ChannelIterator) this.L$1;
-                    job = (Job) this.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    it = channelIterator;
-                    launch$default = job;
-                    this.L$0 = launch$default;
-                    this.L$1 = it;
-                    this.label = 1;
-                    hasNext = it.hasNext(this);
-                    if (hasNext != coroutine_suspended) {
-                        Job job2 = launch$default;
-                        channelIterator = it;
-                        obj = hasNext;
-                        job = job2;
-                        if (((Boolean) obj).booleanValue()) {
-                            Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
-                            return Unit.INSTANCE;
-                        }
-                        Object next = channelIterator.next();
-                        this.L$0 = job;
-                        this.L$1 = channelIterator;
-                        this.label = 2;
-                    }
-                    return coroutine_suspended;
-                }
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            } else {
-                channelIterator = (ChannelIterator) this.L$1;
-                job = (Job) this.L$0;
-                ResultKt.throwOnFailure(obj);
-                if (((Boolean) obj).booleanValue()) {
-                }
-            }
+        public final java.lang.Object invokeSuspend(java.lang.Object r13) {
+            /*
+                r12 = this;
+                java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r1 = r12.label
+                r2 = 2
+                r3 = 1
+                r4 = 0
+                if (r1 == 0) goto L31
+                if (r1 == r3) goto L25
+                if (r1 != r2) goto L1d
+                java.lang.Object r1 = r12.L$1
+                kotlinx.coroutines.channels.ChannelIterator r1 = (kotlinx.coroutines.channels.ChannelIterator) r1
+                java.lang.Object r5 = r12.L$0
+                kotlinx.coroutines.Job r5 = (kotlinx.coroutines.Job) r5
+                kotlin.ResultKt.throwOnFailure(r13)
+            L1a:
+                r13 = r1
+                r1 = r5
+                goto L55
+            L1d:
+                java.lang.IllegalStateException r12 = new java.lang.IllegalStateException
+                java.lang.String r13 = "call to 'resume' before 'invoke' with coroutine"
+                r12.<init>(r13)
+                throw r12
+            L25:
+                java.lang.Object r1 = r12.L$1
+                kotlinx.coroutines.channels.ChannelIterator r1 = (kotlinx.coroutines.channels.ChannelIterator) r1
+                java.lang.Object r5 = r12.L$0
+                kotlinx.coroutines.Job r5 = (kotlinx.coroutines.Job) r5
+                kotlin.ResultKt.throwOnFailure(r13)
+                goto L69
+            L31:
+                kotlin.ResultKt.throwOnFailure(r13)
+                java.lang.Object r13 = r12.L$0
+                r5 = r13
+                kotlinx.coroutines.CoroutineScope r5 = (kotlinx.coroutines.CoroutineScope) r5
+                r13 = 0
+                r1 = 6
+                kotlinx.coroutines.channels.Channel r13 = kotlinx.coroutines.channels.ChannelKt.Channel$default(r13, r4, r4, r1, r4)
+                androidx.paging.SimpleChannelFlowKt$simpleChannelFlow$1$1$producer$1 r1 = new androidx.paging.SimpleChannelFlowKt$simpleChannelFlow$1$1$producer$1
+                kotlin.jvm.functions.Function2<androidx.paging.SimpleProducerScope<T>, kotlin.coroutines.Continuation<? super kotlin.Unit>, java.lang.Object> r6 = r12.$block
+                r1.<init>(r13, r6, r4)
+                r8 = r1
+                kotlin.jvm.functions.Function2 r8 = (kotlin.jvm.functions.Function2) r8
+                r9 = 3
+                r10 = 0
+                r6 = 0
+                r7 = 0
+                kotlinx.coroutines.Job r1 = kotlinx.coroutines.BuildersKt.launch$default(r5, r6, r7, r8, r9, r10)
+                kotlinx.coroutines.channels.ChannelIterator r13 = r13.iterator()
+            L55:
+                r5 = r12
+                kotlin.coroutines.Continuation r5 = (kotlin.coroutines.Continuation) r5
+                r12.L$0 = r1
+                r12.L$1 = r13
+                r12.label = r3
+                java.lang.Object r5 = r13.hasNext(r5)
+                if (r5 != r0) goto L65
+                goto L86
+            L65:
+                r11 = r1
+                r1 = r13
+                r13 = r5
+                r5 = r11
+            L69:
+                java.lang.Boolean r13 = (java.lang.Boolean) r13
+                boolean r13 = r13.booleanValue()
+                if (r13 == 0) goto L87
+                java.lang.Object r13 = r1.next()
+                kotlinx.coroutines.flow.FlowCollector<T> r6 = r12.$$this$flow
+                r7 = r12
+                kotlin.coroutines.Continuation r7 = (kotlin.coroutines.Continuation) r7
+                r12.L$0 = r5
+                r12.L$1 = r1
+                r12.label = r2
+                java.lang.Object r13 = r6.emit(r13, r7)
+                if (r13 != r0) goto L1a
+            L86:
+                return r0
+            L87:
+                kotlinx.coroutines.Job.DefaultImpls.cancel$default(r5, r4, r3, r4)
+                kotlin.Unit r12 = kotlin.Unit.INSTANCE
+                return r12
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SimpleChannelFlowKt$simpleChannelFlow$1.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

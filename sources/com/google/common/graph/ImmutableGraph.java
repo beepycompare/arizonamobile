@@ -10,85 +10,75 @@ import com.google.errorprone.annotations.Immutable;
 import java.util.Set;
 @Immutable(containerOf = {"N"})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class ImmutableGraph<N> extends ForwardingGraph<N> {
     private final BaseGraph<N> backingGraph;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set adjacentNodes(Object node) {
+    @Override
+    public Set adjacentNodes(Object node) {
         return super.adjacentNodes(node);
     }
 
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ boolean allowsSelfLoops() {
+    @Override
+    public boolean allowsSelfLoops() {
         return super.allowsSelfLoops();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int degree(Object node) {
+    @Override
+    public int degree(Object node) {
         return super.degree(node);
     }
 
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(EndpointPair endpoints) {
+    @Override
+    public boolean hasEdgeConnecting(EndpointPair endpoints) {
         return super.hasEdgeConnecting(endpoints);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
+    @Override
+    public boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
         return super.hasEdgeConnecting(nodeU, nodeV);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int inDegree(Object node) {
+    @Override
+    public int inDegree(Object node) {
         return super.inDegree(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ Set incidentEdges(Object node) {
+    @Override
+    public Set incidentEdges(Object node) {
         return super.incidentEdges(node);
     }
 
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ boolean isDirected() {
+    @Override
+    public boolean isDirected() {
         return super.isDirected();
     }
 
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ ElementOrder nodeOrder() {
+    @Override
+    public ElementOrder nodeOrder() {
         return super.nodeOrder();
     }
 
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set nodes() {
+    @Override
+    public Set nodes() {
         return super.nodes();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int outDegree(Object node) {
+    @Override
+    public int outDegree(Object node) {
         return super.outDegree(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set predecessors(Object node) {
+    @Override
+    public Set predecessors(Object node) {
         return super.predecessors((ImmutableGraph<N>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set successors(Object node) {
+    @Override
+    public Set successors(Object node) {
         return super.successors((ImmutableGraph<N>) node);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmutableGraph(BaseGraph<N> backingGraph) {
+    ImmutableGraph(BaseGraph<N> backingGraph) {
         this.backingGraph = backingGraph;
     }
 
@@ -104,7 +94,7 @@ public class ImmutableGraph<N> extends ForwardingGraph<N> {
         return (ImmutableGraph) Preconditions.checkNotNull(graph);
     }
 
-    @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+    @Override
     public ElementOrder<N> incidentEdgeOrder() {
         return ElementOrder.stable();
     }
@@ -125,17 +115,15 @@ public class ImmutableGraph<N> extends ForwardingGraph<N> {
         return UndirectedGraphConnections.ofImmutable(Maps.asMap(graph.adjacentNodes(node), constant));
     }
 
-    @Override // com.google.common.graph.ForwardingGraph
+    @Override
     BaseGraph<N> delegate() {
         return this.backingGraph;
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<N> {
         private final MutableGraph<N> mutableGraph;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(GraphBuilder<N> graphBuilder) {
+        Builder(GraphBuilder<N> graphBuilder) {
             this.mutableGraph = graphBuilder.copy().incidentEdgeOrder(ElementOrder.stable()).build();
         }
 

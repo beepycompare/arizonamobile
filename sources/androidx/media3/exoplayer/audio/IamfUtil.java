@@ -10,7 +10,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class IamfUtil {
     private static final int CHANNEL_OUT_IAMF_3POINT1POINT2 = 81980;
     private static final int CHANNEL_OUT_IAMF_7POINT1POINT2 = 88316;
@@ -43,7 +42,6 @@ public final class IamfUtil {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface OutputLayout {
     }
 
@@ -69,29 +67,29 @@ public final class IamfUtil {
                     if (i != 6396) {
                         if (Build.VERSION.SDK_INT >= 32) {
                             switch (i) {
-                                case CHANNEL_OUT_IAMF_3POINT1POINT2 /* 81980 */:
+                                case CHANNEL_OUT_IAMF_3POINT1POINT2:
                                     return 11;
-                                case CHANNEL_OUT_ITU_2051_SOUND_SYSTEM_C_2_5_0 /* 82172 */:
+                                case CHANNEL_OUT_ITU_2051_SOUND_SYSTEM_C_2_5_0:
                                 case 3145980:
                                     return 2;
-                                case CHANNEL_OUT_IAMF_7POINT1POINT2 /* 88316 */:
+                                case CHANNEL_OUT_IAMF_7POINT1POINT2:
                                 case 3152124:
                                     return 10;
                                 case 737532:
                                     return 3;
                                 case 743676:
                                     return 9;
-                                case CHANNEL_OUT_IAMF_9POINT1POINT4 /* 744444 */:
+                                case CHANNEL_OUT_IAMF_9POINT1POINT4:
                                 case 202070268:
                                     return 6;
-                                case CHANNEL_OUT_IAMF_9POINT1POINT6 /* 3890172 */:
+                                case CHANNEL_OUT_IAMF_9POINT1POINT6:
                                 case 205215996:
                                     return 13;
-                                case CHANNEL_OUT_ITU_2051_SOUND_SYSTEM_E_4_5_1 /* 9126140 */:
+                                case CHANNEL_OUT_ITU_2051_SOUND_SYSTEM_E_4_5_1:
                                     return 4;
-                                case ITU_2051_SOUND_SYSTEM_F_3_7_0 /* 33904892 */:
+                                case ITU_2051_SOUND_SYSTEM_F_3_7_0:
                                     return 5;
-                                case CHANNEL_OUT_ITU_2051_SOUND_SYSTEM_H_9_10_3 /* 67108860 */:
+                                case CHANNEL_OUT_ITU_2051_SOUND_SYSTEM_H_9_10_3:
                                     return 7;
                             }
                         }

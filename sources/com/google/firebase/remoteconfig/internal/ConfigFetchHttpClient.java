@@ -36,7 +36,6 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class ConfigFetchHttpClient {
     private static final String API_KEY_HEADER = "X-Goog-Api-Key";
     private static final String ETAG_HEADER = "ETag";
@@ -81,8 +80,7 @@ public class ConfigFetchHttpClient {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public HttpURLConnection createHttpURLConnection() throws FirebaseRemoteConfigException {
+    HttpURLConnection createHttpURLConnection() throws FirebaseRemoteConfigException {
         try {
             return (HttpURLConnection) new URL(getFetchUrl(this.projectNumber, this.namespace)).openConnection();
         } catch (IOException e) {
@@ -90,8 +88,7 @@ public class ConfigFetchHttpClient {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConfigFetchHandler.FetchResponse fetch(HttpURLConnection httpURLConnection, String str, String str2, Map<String, String> map, String str3, Map<String, String> map2, Long l, Date date, Map<String, String> map3) throws FirebaseRemoteConfigException {
+    ConfigFetchHandler.FetchResponse fetch(HttpURLConnection httpURLConnection, String str, String str2, Map<String, String> map, String str3, Map<String, String> map2, Long l, Date date, Map<String, String> map3) throws FirebaseRemoteConfigException {
         setUpUrlConnection(httpURLConnection, str3, str2, map2);
         try {
             try {

@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class CompletableAndThenPublisher<R> extends Flowable<R> {
     final Publisher<? extends R> other;
     final CompletableSource source;
@@ -22,12 +21,11 @@ public final class CompletableAndThenPublisher<R> extends Flowable<R> {
         this.other = publisher;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe(new AndThenPublisherSubscriber(subscriber, this.other));
     }
 
-    /* loaded from: classes5.dex */
     static final class AndThenPublisherSubscriber<R> extends AtomicReference<Subscription> implements FlowableSubscriber<R>, CompletableObserver, Subscription {
         private static final long serialVersionUID = -8948264376121066672L;
         final Subscriber<? super R> downstream;
@@ -40,17 +38,17 @@ public final class CompletableAndThenPublisher<R> extends Flowable<R> {
             this.other = publisher;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(R r) {
             this.downstream.onNext(r);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             Publisher<? extends R> publisher = this.other;
             if (publisher == null) {
@@ -61,18 +59,18 @@ public final class CompletableAndThenPublisher<R> extends Flowable<R> {
             publisher.subscribe(this);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this, this.requested, j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.dispose();
             SubscriptionHelper.cancel(this);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -80,7 +78,7 @@ public final class CompletableAndThenPublisher<R> extends Flowable<R> {
             }
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this, this.requested, subscription);
         }

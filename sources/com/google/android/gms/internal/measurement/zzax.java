@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzax extends zzav {
     public zzax() {
         this.zza.add(zzbk.EQUALS);
@@ -84,7 +82,7 @@ public final class zzax extends zzav {
         return (((zzaoVar instanceof zzas) && (zzaoVar2 instanceof zzas)) || !(Double.isNaN(zzaoVar.zzd().doubleValue()) || Double.isNaN(zzaoVar2.zzd().doubleValue()))) && !zzc(zzaoVar2, zzaoVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzav
+    @Override
     public final zzao zza(String str, zzg zzgVar, List list) {
         boolean zzd;
         boolean zzd2;

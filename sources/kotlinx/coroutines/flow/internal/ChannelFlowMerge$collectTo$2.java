@@ -9,99 +9,110 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
-import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.channels.ProducerScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.sync.Semaphore;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Merge.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class ChannelFlowMerge$collectTo$2<T> implements FlowCollector {
-    final /* synthetic */ SendingCollector<T> $collector;
-    final /* synthetic */ Job $job;
-    final /* synthetic */ ProducerScope<T> $scope;
-    final /* synthetic */ Semaphore $semaphore;
+final class ChannelFlowMerge$collectTo$2<T> implements FlowCollector {
+    final SendingCollector<T> $collector;
+    final Job $job;
+    final ProducerScope<T> $scope;
+    final Semaphore $semaphore;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ChannelFlowMerge$collectTo$2(Job job, Semaphore semaphore, ProducerScope<? super T> producerScope, SendingCollector<T> sendingCollector) {
+    ChannelFlowMerge$collectTo$2(Job job, Semaphore semaphore, ProducerScope<? super T> producerScope, SendingCollector<T> sendingCollector) {
         this.$job = job;
         this.$semaphore = semaphore;
         this.$scope = producerScope;
         this.$collector = sendingCollector;
     }
 
-    @Override // kotlinx.coroutines.flow.FlowCollector
-    public /* bridge */ /* synthetic */ Object emit(Object obj, Continuation continuation) {
+    @Override
+    public Object emit(Object obj, Continuation continuation) {
         return emit((Flow) ((Flow) obj), (Continuation<? super Unit>) continuation);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(Flow<? extends T> flow, Continuation<? super Unit> continuation) {
-        ChannelFlowMerge$collectTo$2$emit$1 channelFlowMerge$collectTo$2$emit$1;
-        int i;
-        if (continuation instanceof ChannelFlowMerge$collectTo$2$emit$1) {
-            channelFlowMerge$collectTo$2$emit$1 = (ChannelFlowMerge$collectTo$2$emit$1) continuation;
-            if ((channelFlowMerge$collectTo$2$emit$1.label & Integer.MIN_VALUE) != 0) {
-                channelFlowMerge$collectTo$2$emit$1.label -= Integer.MIN_VALUE;
-                Object obj = channelFlowMerge$collectTo$2$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = channelFlowMerge$collectTo$2$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    Job job = this.$job;
-                    if (job != null) {
-                        JobKt.ensureActive(job);
-                    }
-                    Semaphore semaphore = this.$semaphore;
-                    channelFlowMerge$collectTo$2$emit$1.L$0 = flow;
-                    channelFlowMerge$collectTo$2$emit$1.label = 1;
-                    if (semaphore.acquire(channelFlowMerge$collectTo$2$emit$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    flow = (Flow) channelFlowMerge$collectTo$2$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                BuildersKt__Builders_commonKt.launch$default(this.$scope, null, null, new AnonymousClass1(flow, this.$collector, this.$semaphore, null), 3, null);
-                return Unit.INSTANCE;
-            }
-        }
-        channelFlowMerge$collectTo$2$emit$1 = new ChannelFlowMerge$collectTo$2$emit$1(this, continuation);
-        Object obj2 = channelFlowMerge$collectTo$2$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = channelFlowMerge$collectTo$2$emit$1.label;
-        if (i != 0) {
-        }
-        BuildersKt__Builders_commonKt.launch$default(this.$scope, null, null, new AnonymousClass1(flow, this.$collector, this.$semaphore, null), 3, null);
-        return Unit.INSTANCE;
+    public final java.lang.Object emit(kotlinx.coroutines.flow.Flow<? extends T> r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$emit$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$emit$1 r0 = (kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$emit$1 r0 = new kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$emit$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L36
+            if (r2 != r3) goto L2e
+            java.lang.Object r7 = r0.L$0
+            kotlinx.coroutines.flow.Flow r7 = (kotlinx.coroutines.flow.Flow) r7
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L4d
+        L2e:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L36:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.Job r8 = r6.$job
+            if (r8 == 0) goto L40
+            kotlinx.coroutines.JobKt.ensureActive(r8)
+        L40:
+            kotlinx.coroutines.sync.Semaphore r8 = r6.$semaphore
+            r0.L$0 = r7
+            r0.label = r3
+            java.lang.Object r8 = r8.acquire(r0)
+            if (r8 != r1) goto L4d
+            return r1
+        L4d:
+            kotlinx.coroutines.channels.ProducerScope<T> r8 = r6.$scope
+            r0 = r8
+            kotlinx.coroutines.CoroutineScope r0 = (kotlinx.coroutines.CoroutineScope) r0
+            kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$1 r8 = new kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$1
+            kotlinx.coroutines.flow.internal.SendingCollector<T> r1 = r6.$collector
+            kotlinx.coroutines.sync.Semaphore r6 = r6.$semaphore
+            r2 = 0
+            r8.<init>(r7, r1, r6, r2)
+            r3 = r8
+            kotlin.jvm.functions.Function2 r3 = (kotlin.jvm.functions.Function2) r3
+            r4 = 3
+            r5 = 0
+            r1 = 0
+            kotlinx.coroutines.BuildersKt.launch$default(r0, r1, r2, r3, r4, r5)
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2.emit(kotlinx.coroutines.flow.Flow, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: Merge.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 2, 0}, xi = 48)
     @DebugMetadata(c = "kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$1", f = "Merge.kt", i = {}, l = {ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: kotlinx.coroutines.flow.internal.ChannelFlowMerge$collectTo$2$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ SendingCollector<T> $collector;
-        final /* synthetic */ Flow<T> $inner;
-        final /* synthetic */ Semaphore $semaphore;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final SendingCollector<T> $collector;
+        final Flow<T> $inner;
+        final Semaphore $semaphore;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass1(Flow<? extends T> flow, SendingCollector<T> sendingCollector, Semaphore semaphore, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$inner = flow;
@@ -109,19 +120,17 @@ public final class ChannelFlowMerge$collectTo$2<T> implements FlowCollector {
             this.$semaphore = semaphore;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$inner, this.$collector, this.$semaphore, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r4v4, types: [kotlin.Unit, java.lang.Object] */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;

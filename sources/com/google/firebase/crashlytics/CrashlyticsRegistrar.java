@@ -22,7 +22,6 @@ import com.google.firebase.sessions.api.SessionSubscriber;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes4.dex */
 public class CrashlyticsRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-cls";
     private final Qualified<ExecutorService> backgroundExecutorService = Qualified.qualified(Background.class, ExecutorService.class);
@@ -33,10 +32,10 @@ public class CrashlyticsRegistrar implements ComponentRegistrar {
         FirebaseSessionsDependencies.addDependency(SessionSubscriber.Name.CRASHLYTICS);
     }
 
-    @Override // com.google.firebase.components.ComponentRegistrar
+    @Override
     public List<Component<?>> getComponents() {
-        return Arrays.asList(Component.builder(FirebaseCrashlytics.class).name(LIBRARY_NAME).add(Dependency.required(FirebaseApp.class)).add(Dependency.required(FirebaseInstallationsApi.class)).add(Dependency.required(this.backgroundExecutorService)).add(Dependency.required(this.blockingExecutorService)).add(Dependency.required(this.lightweightExecutorService)).add(Dependency.deferred(CrashlyticsNativeComponent.class)).add(Dependency.deferred(AnalyticsConnector.class)).add(Dependency.deferred(FirebaseRemoteConfigInterop.class)).factory(new ComponentFactory() { // from class: com.google.firebase.crashlytics.CrashlyticsRegistrar$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.components.ComponentFactory
+        return Arrays.asList(Component.builder(FirebaseCrashlytics.class).name(LIBRARY_NAME).add(Dependency.required(FirebaseApp.class)).add(Dependency.required(FirebaseInstallationsApi.class)).add(Dependency.required(this.backgroundExecutorService)).add(Dependency.required(this.blockingExecutorService)).add(Dependency.required(this.lightweightExecutorService)).add(Dependency.deferred(CrashlyticsNativeComponent.class)).add(Dependency.deferred(AnalyticsConnector.class)).add(Dependency.deferred(FirebaseRemoteConfigInterop.class)).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 FirebaseCrashlytics buildCrashlytics;
                 buildCrashlytics = CrashlyticsRegistrar.this.buildCrashlytics(componentContainer);
@@ -45,7 +44,6 @@ public class CrashlyticsRegistrar implements ComponentRegistrar {
         }).eagerInDefaultApp().build(), LibraryVersionComponent.create(LIBRARY_NAME, "20.0.6"));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public FirebaseCrashlytics buildCrashlytics(ComponentContainer componentContainer) {
         CrashlyticsWorkers.setEnforcement(false);
         long currentTimeMillis = System.currentTimeMillis();

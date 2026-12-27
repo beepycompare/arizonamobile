@@ -8,12 +8,8 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.internal.common.zzc;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public interface IFragmentWrapper extends IInterface {
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static abstract class Stub extends com.google.android.gms.internal.common.zzb implements IFragmentWrapper {
         public Stub() {
             super("com.google.android.gms.dynamic.IFragmentWrapper");
@@ -27,7 +23,7 @@ public interface IFragmentWrapper extends IInterface {
             return queryLocalInterface instanceof IFragmentWrapper ? (IFragmentWrapper) queryLocalInterface : new zza(iBinder);
         }
 
-        @Override // com.google.android.gms.internal.common.zzb
+        @Override
         protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             switch (i) {
                 case 2:

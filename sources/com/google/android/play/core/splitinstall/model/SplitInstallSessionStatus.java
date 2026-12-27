@@ -2,9 +2,7 @@ package com.google.android.play.core.splitinstall.model;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
 @Retention(RetentionPolicy.CLASS)
-/* loaded from: classes4.dex */
 public @interface SplitInstallSessionStatus {
     public static final int CANCELED = 7;
     public static final int CANCELING = 9;

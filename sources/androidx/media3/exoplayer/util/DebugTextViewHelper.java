@@ -10,7 +10,6 @@ import androidx.media3.exoplayer.DecoderCounters;
 import androidx.media3.exoplayer.ExoPlayer;
 import com.google.common.base.Preconditions;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public class DebugTextViewHelper {
     private static final int REFRESH_INTERVAL_MS = 1000;
     private final ExoPlayer player;
@@ -114,28 +113,26 @@ public class DebugTextViewHelper {
         return String.valueOf((long) (j / i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class Updater implements Player.Listener, Runnable {
+    private final class Updater implements Player.Listener, Runnable {
         private Updater() {
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPlaybackStateChanged(int i) {
             DebugTextViewHelper.this.updateAndPost();
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPlayWhenReadyChanged(boolean z, int i) {
             DebugTextViewHelper.this.updateAndPost();
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPositionDiscontinuity(Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, int i) {
             DebugTextViewHelper.this.updateAndPost();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             DebugTextViewHelper.this.updateAndPost();
         }

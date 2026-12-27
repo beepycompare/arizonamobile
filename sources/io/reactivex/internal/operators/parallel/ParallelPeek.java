@@ -13,7 +13,6 @@ import io.reactivex.parallel.ParallelFlowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelPeek<T> extends ParallelFlowable<T> {
     final Consumer<? super T> onAfterNext;
     final Action onAfterTerminated;
@@ -37,7 +36,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
         this.onCancel = (Action) ObjectHelper.requireNonNull(action3, "onCancel is null");
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super T>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;
@@ -49,12 +48,11 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
         }
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelPeekSubscriber<T> implements FlowableSubscriber<T>, Subscription {
         boolean done;
         final Subscriber<? super T> downstream;
@@ -66,7 +64,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
             this.parent = parallelPeek;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             try {
                 this.parent.onRequest.accept(j);
@@ -77,7 +75,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             try {
                 this.parent.onCancel.run();
@@ -88,7 +86,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -104,7 +102,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -124,7 +122,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -146,7 +144,7 @@ public final class ParallelPeek<T> extends ParallelFlowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

@@ -14,7 +14,6 @@ import java.util.Arrays;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class BaseEncoding {
     private static final BaseEncoding BASE64 = new Base64Encoding("base64()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", '=');
     private static final BaseEncoding BASE64_URL = new Base64Encoding("base64Url()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", '=');
@@ -51,7 +50,6 @@ public abstract class BaseEncoding {
     BaseEncoding() {
     }
 
-    /* loaded from: classes4.dex */
     public static final class DecodingException extends IOException {
         DecodingException(String message) {
             super(message);
@@ -75,14 +73,14 @@ public abstract class BaseEncoding {
 
     public final ByteSink encodingSink(final CharSink encodedSink) {
         Preconditions.checkNotNull(encodedSink);
-        return new ByteSink(this) { // from class: com.google.common.io.BaseEncoding.1
-            final /* synthetic */ BaseEncoding this$0;
+        return new ByteSink(this) {
+            final BaseEncoding this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.io.ByteSink
+            @Override
             public OutputStream openStream() throws IOException {
                 return this.this$0.encodingStream(encodedSink.openStream());
             }
@@ -114,14 +112,14 @@ public abstract class BaseEncoding {
 
     public final ByteSource decodingSource(final CharSource encodedSource) {
         Preconditions.checkNotNull(encodedSource);
-        return new ByteSource(this) { // from class: com.google.common.io.BaseEncoding.2
-            final /* synthetic */ BaseEncoding this$0;
+        return new ByteSource(this) {
+            final BaseEncoding this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.io.ByteSource
+            @Override
             public InputStream openStream() throws IOException {
                 return this.this$0.decodingStream(encodedSource.openStream());
             }
@@ -152,9 +150,7 @@ public abstract class BaseEncoding {
         return BASE16;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Alphabet {
+    static final class Alphabet {
         final int bitsPerChar;
         final int bytesPerChunk;
         private final char[] chars;
@@ -340,9 +336,7 @@ public abstract class BaseEncoding {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class StandardBaseEncoding extends BaseEncoding {
+    private static class StandardBaseEncoding extends BaseEncoding {
         final Alphabet alphabet;
         @CheckForNull
         @LazyInit
@@ -366,16 +360,16 @@ public abstract class BaseEncoding {
             this.paddingChar = paddingChar;
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         int maxEncodedSize(int bytes) {
             return this.alphabet.charsPerChunk * IntMath.divide(bytes, this.alphabet.bytesPerChunk, RoundingMode.CEILING);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public OutputStream encodingStream(final Writer out) {
             Preconditions.checkNotNull(out);
-            return new OutputStream(this) { // from class: com.google.common.io.BaseEncoding.StandardBaseEncoding.1
-                final /* synthetic */ StandardBaseEncoding this$0;
+            return new OutputStream(this) {
+                final StandardBaseEncoding this$0;
                 int bitBuffer = 0;
                 int bitBufferLength = 0;
                 int writtenChars = 0;
@@ -384,7 +378,7 @@ public abstract class BaseEncoding {
                     this.this$0 = this;
                 }
 
-                @Override // java.io.OutputStream
+                @Override
                 public void write(int b) throws IOException {
                     this.bitBuffer = (b & 255) | (this.bitBuffer << 8);
                     this.bitBufferLength += 8;
@@ -395,12 +389,12 @@ public abstract class BaseEncoding {
                     }
                 }
 
-                @Override // java.io.OutputStream, java.io.Flushable
+                @Override
                 public void flush() throws IOException {
                     out.flush();
                 }
 
-                @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+                @Override
                 public void close() throws IOException {
                     if (this.bitBufferLength > 0) {
                         out.write(this.this$0.alphabet.encode((this.bitBuffer << (this.this$0.alphabet.bitsPerChar - this.bitBufferLength)) & this.this$0.alphabet.mask));
@@ -417,7 +411,7 @@ public abstract class BaseEncoding {
             };
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         void encodeTo(Appendable target, byte[] bytes, int off, int len) throws IOException {
             Preconditions.checkNotNull(target);
             Preconditions.checkPositionIndexes(off, off + len, bytes.length);
@@ -450,12 +444,12 @@ public abstract class BaseEncoding {
             }
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         int maxDecodedSize(int chars) {
             return (int) (((this.alphabet.bitsPerChar * chars) + 7) / 8);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         CharSequence trimTrailingPadding(CharSequence chars) {
             Preconditions.checkNotNull(chars);
             Character ch = this.paddingChar;
@@ -470,7 +464,7 @@ public abstract class BaseEncoding {
             return chars.subSequence(0, length + 1);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public boolean canDecode(CharSequence chars) {
             Preconditions.checkNotNull(chars);
             CharSequence trimTrailingPadding = trimTrailingPadding(chars);
@@ -485,7 +479,7 @@ public abstract class BaseEncoding {
             return false;
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         int decodeTo(byte[] target, CharSequence chars) throws DecodingException {
             Alphabet alphabet;
             Preconditions.checkNotNull(target);
@@ -524,11 +518,11 @@ public abstract class BaseEncoding {
             return i2;
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public InputStream decodingStream(final Reader reader) {
             Preconditions.checkNotNull(reader);
-            return new InputStream(this) { // from class: com.google.common.io.BaseEncoding.StandardBaseEncoding.2
-                final /* synthetic */ StandardBaseEncoding this$0;
+            return new InputStream(this) {
+                final StandardBaseEncoding this$0;
                 int bitBuffer = 0;
                 int bitBufferLength = 0;
                 int readChars = 0;
@@ -538,7 +532,7 @@ public abstract class BaseEncoding {
                     this.this$0 = this;
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public int read() throws IOException {
                     while (true) {
                         int read = reader.read();
@@ -572,7 +566,7 @@ public abstract class BaseEncoding {
                     throw new DecodingException("Padding cannot start at index " + this.readChars);
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public int read(byte[] buf, int off, int len) throws IOException {
                     int i = len + off;
                     Preconditions.checkPositionIndexes(off, i, buf.length);
@@ -592,19 +586,19 @@ public abstract class BaseEncoding {
                     return i2 - off;
                 }
 
-                @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+                @Override
                 public void close() throws IOException {
                     reader.close();
                 }
             };
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding omitPadding() {
             return this.paddingChar == null ? this : newInstance(this.alphabet, null);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding withPadChar(char padChar) {
             if (8 % this.alphabet.bitsPerChar != 0) {
                 Character ch = this.paddingChar;
@@ -613,7 +607,7 @@ public abstract class BaseEncoding {
             return this;
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding withSeparator(String separator, int afterEveryChars) {
             for (int i = 0; i < separator.length(); i++) {
                 Preconditions.checkArgument(!this.alphabet.matches(separator.charAt(i)), "Separator (%s) cannot contain alphabet characters", separator);
@@ -625,7 +619,7 @@ public abstract class BaseEncoding {
             return new SeparatedBaseEncoding(this, separator, afterEveryChars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding upperCase() {
             BaseEncoding baseEncoding = this.upperCase;
             if (baseEncoding == null) {
@@ -636,7 +630,7 @@ public abstract class BaseEncoding {
             return baseEncoding;
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding lowerCase() {
             BaseEncoding baseEncoding = this.lowerCase;
             if (baseEncoding == null) {
@@ -647,7 +641,7 @@ public abstract class BaseEncoding {
             return baseEncoding;
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding ignoreCase() {
             BaseEncoding baseEncoding = this.ignoreCase;
             if (baseEncoding == null) {
@@ -690,7 +684,6 @@ public abstract class BaseEncoding {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class Base16Encoding extends StandardBaseEncoding {
         final char[] encoding;
 
@@ -708,7 +701,7 @@ public abstract class BaseEncoding {
             }
         }
 
-        @Override // com.google.common.io.BaseEncoding.StandardBaseEncoding, com.google.common.io.BaseEncoding
+        @Override
         void encodeTo(Appendable target, byte[] bytes, int off, int len) throws IOException {
             Preconditions.checkNotNull(target);
             Preconditions.checkPositionIndexes(off, off + len, bytes.length);
@@ -719,7 +712,7 @@ public abstract class BaseEncoding {
             }
         }
 
-        @Override // com.google.common.io.BaseEncoding.StandardBaseEncoding, com.google.common.io.BaseEncoding
+        @Override
         int decodeTo(byte[] target, CharSequence chars) throws DecodingException {
             Preconditions.checkNotNull(target);
             if (chars.length() % 2 == 1) {
@@ -735,13 +728,12 @@ public abstract class BaseEncoding {
             return i2;
         }
 
-        @Override // com.google.common.io.BaseEncoding.StandardBaseEncoding
+        @Override
         BaseEncoding newInstance(Alphabet alphabet, @CheckForNull Character paddingChar) {
             return new Base16Encoding(alphabet);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class Base64Encoding extends StandardBaseEncoding {
         Base64Encoding(String name, String alphabetChars, @CheckForNull Character paddingChar) {
             this(new Alphabet(name, alphabetChars.toCharArray()), paddingChar);
@@ -752,7 +744,7 @@ public abstract class BaseEncoding {
             Preconditions.checkArgument(alphabet.chars.length == 64);
         }
 
-        @Override // com.google.common.io.BaseEncoding.StandardBaseEncoding, com.google.common.io.BaseEncoding
+        @Override
         void encodeTo(Appendable target, byte[] bytes, int off, int len) throws IOException {
             Preconditions.checkNotNull(target);
             int i = off + len;
@@ -773,7 +765,7 @@ public abstract class BaseEncoding {
             }
         }
 
-        @Override // com.google.common.io.BaseEncoding.StandardBaseEncoding, com.google.common.io.BaseEncoding
+        @Override
         int decodeTo(byte[] target, CharSequence chars) throws DecodingException {
             Preconditions.checkNotNull(target);
             CharSequence trimTrailingPadding = trimTrailingPadding(chars);
@@ -808,7 +800,7 @@ public abstract class BaseEncoding {
             return i2;
         }
 
-        @Override // com.google.common.io.BaseEncoding.StandardBaseEncoding
+        @Override
         BaseEncoding newInstance(Alphabet alphabet, @CheckForNull Character paddingChar) {
             return new Base64Encoding(alphabet, paddingChar);
         }
@@ -817,8 +809,8 @@ public abstract class BaseEncoding {
     static Reader ignoringReader(final Reader delegate, final String toIgnore) {
         Preconditions.checkNotNull(delegate);
         Preconditions.checkNotNull(toIgnore);
-        return new Reader() { // from class: com.google.common.io.BaseEncoding.3
-            @Override // java.io.Reader
+        return new Reader() {
+            @Override
             public int read() throws IOException {
                 int read;
                 do {
@@ -830,12 +822,12 @@ public abstract class BaseEncoding {
                 return read;
             }
 
-            @Override // java.io.Reader
+            @Override
             public int read(char[] cbuf, int off, int len) throws IOException {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.io.Reader, java.io.Closeable, java.lang.AutoCloseable
+            @Override
             public void close() throws IOException {
                 delegate.close();
             }
@@ -846,11 +838,11 @@ public abstract class BaseEncoding {
         Preconditions.checkNotNull(delegate);
         Preconditions.checkNotNull(separator);
         Preconditions.checkArgument(afterEveryChars > 0);
-        return new Appendable(afterEveryChars, delegate, separator) { // from class: com.google.common.io.BaseEncoding.4
+        return new Appendable(afterEveryChars, delegate, separator) {
             int charsUntilSeparator;
-            final /* synthetic */ int val$afterEveryChars;
-            final /* synthetic */ Appendable val$delegate;
-            final /* synthetic */ String val$separator;
+            final int val$afterEveryChars;
+            final Appendable val$delegate;
+            final String val$separator;
 
             {
                 this.val$afterEveryChars = afterEveryChars;
@@ -859,7 +851,7 @@ public abstract class BaseEncoding {
                 this.charsUntilSeparator = afterEveryChars;
             }
 
-            @Override // java.lang.Appendable
+            @Override
             public Appendable append(char c) throws IOException {
                 if (this.charsUntilSeparator == 0) {
                     this.val$delegate.append(this.val$separator);
@@ -870,12 +862,12 @@ public abstract class BaseEncoding {
                 return this;
             }
 
-            @Override // java.lang.Appendable
+            @Override
             public Appendable append(@CheckForNull CharSequence chars, int off, int len) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.lang.Appendable
+            @Override
             public Appendable append(@CheckForNull CharSequence chars) {
                 throw new UnsupportedOperationException();
             }
@@ -884,30 +876,29 @@ public abstract class BaseEncoding {
 
     static Writer separatingWriter(final Writer delegate, String separator, int afterEveryChars) {
         final Appendable separatingAppendable = separatingAppendable(delegate, separator, afterEveryChars);
-        return new Writer() { // from class: com.google.common.io.BaseEncoding.5
-            @Override // java.io.Writer
+        return new Writer() {
+            @Override
             public void write(int c) throws IOException {
                 separatingAppendable.append((char) c);
             }
 
-            @Override // java.io.Writer
+            @Override
             public void write(char[] chars, int off, int len) throws IOException {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.io.Writer, java.io.Flushable
+            @Override
             public void flush() throws IOException {
                 delegate.flush();
             }
 
-            @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+            @Override
             public void close() throws IOException {
                 delegate.close();
             }
         };
     }
 
-    /* loaded from: classes4.dex */
     static final class SeparatedBaseEncoding extends BaseEncoding {
         private final int afterEveryChars;
         private final BaseEncoding delegate;
@@ -920,33 +911,33 @@ public abstract class BaseEncoding {
             Preconditions.checkArgument(afterEveryChars > 0, "Cannot add a separator after every %s chars", afterEveryChars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         CharSequence trimTrailingPadding(CharSequence chars) {
             return this.delegate.trimTrailingPadding(chars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         int maxEncodedSize(int bytes) {
             int maxEncodedSize = this.delegate.maxEncodedSize(bytes);
             return maxEncodedSize + (this.separator.length() * IntMath.divide(Math.max(0, maxEncodedSize - 1), this.afterEveryChars, RoundingMode.FLOOR));
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public OutputStream encodingStream(Writer output) {
             return this.delegate.encodingStream(separatingWriter(output, this.separator, this.afterEveryChars));
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         void encodeTo(Appendable target, byte[] bytes, int off, int len) throws IOException {
             this.delegate.encodeTo(separatingAppendable(target, this.separator, this.afterEveryChars), bytes, off, len);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         int maxDecodedSize(int chars) {
             return this.delegate.maxDecodedSize(chars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public boolean canDecode(CharSequence chars) {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < chars.length(); i++) {
@@ -958,7 +949,7 @@ public abstract class BaseEncoding {
             return this.delegate.canDecode(sb);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         int decodeTo(byte[] target, CharSequence chars) throws DecodingException {
             StringBuilder sb = new StringBuilder(chars.length());
             for (int i = 0; i < chars.length(); i++) {
@@ -970,37 +961,37 @@ public abstract class BaseEncoding {
             return this.delegate.decodeTo(target, sb);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public InputStream decodingStream(Reader reader) {
             return this.delegate.decodingStream(ignoringReader(reader, this.separator));
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding omitPadding() {
             return this.delegate.omitPadding().withSeparator(this.separator, this.afterEveryChars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding withPadChar(char padChar) {
             return this.delegate.withPadChar(padChar).withSeparator(this.separator, this.afterEveryChars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding withSeparator(String separator, int afterEveryChars) {
             throw new UnsupportedOperationException("Already have a separator");
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding upperCase() {
             return this.delegate.upperCase().withSeparator(this.separator, this.afterEveryChars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding lowerCase() {
             return this.delegate.lowerCase().withSeparator(this.separator, this.afterEveryChars);
         }
 
-        @Override // com.google.common.io.BaseEncoding
+        @Override
         public BaseEncoding ignoreCase() {
             return this.delegate.ignoreCase().withSeparator(this.separator, this.afterEveryChars);
         }

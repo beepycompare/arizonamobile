@@ -8,33 +8,30 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010$\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\u0018\u0000*\u0004\b\u0000\u0010\u0001*\u0004\b\u0001\u0010\u00022\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\u0003B\u0007¢\u0006\u0004\b\f\u0010\rJ\u001c\u0010\u0007\u001a\u00020\u00062\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0004H\u0016J\u001a\u0010\t\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\bH\u0016J\b\u0010\u000b\u001a\u00020\nH\u0016¨\u0006\u000e"}, d2 = {"Lio/appmetrica/analytics/coreutils/internal/buffering/MapMergingBuffer;", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Lio/appmetrica/analytics/coreutils/internal/buffering/TaskBuffer;", "", "task", "", "add", "", "getAndClear", "", "isEmpty", "<init>", "()V", "core-utils_release"}, k = 1, mv = {1, 9, 0})
-/* loaded from: classes5.dex */
 public final class MapMergingBuffer<K, V> implements TaskBuffer<Map<K, ? extends V>> {
+    private final LinkedHashMap f356a = new LinkedHashMap();
 
-    /* renamed from: a  reason: collision with root package name */
-    private final LinkedHashMap f357a = new LinkedHashMap();
-
-    @Override // io.appmetrica.analytics.coreutils.internal.buffering.TaskBuffer
-    public /* bridge */ /* synthetic */ void add(Object obj) {
+    @Override
+    public void add(Object obj) {
         add((Map) ((Map) obj));
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.buffering.TaskBuffer
+    @Override
     public List<Map<K, V>> getAndClear() {
-        if (this.f357a.isEmpty()) {
+        if (this.f356a.isEmpty()) {
             return CollectionsKt.emptyList();
         }
-        Map map = MapsKt.toMap(this.f357a);
-        this.f357a.clear();
+        Map map = MapsKt.toMap(this.f356a);
+        this.f356a.clear();
         return CollectionsKt.listOf(map);
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.buffering.TaskBuffer
+    @Override
     public boolean isEmpty() {
-        return this.f357a.isEmpty();
+        return this.f356a.isEmpty();
     }
 
     public void add(Map<K, ? extends V> map) {
-        this.f357a.putAll(map);
+        this.f356a.putAll(map);
     }
 }

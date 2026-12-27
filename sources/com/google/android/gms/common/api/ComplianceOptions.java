@@ -6,8 +6,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class ComplianceOptions extends AbstractSafeParcelable {
     public static final Parcelable.Creator<ComplianceOptions> CREATOR;
     public static final ComplianceOptions zza;
@@ -16,8 +14,6 @@ public final class ComplianceOptions extends AbstractSafeParcelable {
     private final int zzd;
     private final boolean zze;
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private int zza = -1;
         private int zzb = -1;
@@ -59,8 +55,7 @@ public final class ComplianceOptions extends AbstractSafeParcelable {
         CREATOR = new zzc();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ComplianceOptions(int i, int i2, int i3, boolean z) {
+    ComplianceOptions(int i, int i2, int i3, boolean z) {
         this.zzb = i;
         this.zzc = i2;
         this.zzd = i3;
@@ -117,7 +112,7 @@ public final class ComplianceOptions extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zzb;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

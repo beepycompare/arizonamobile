@@ -5,7 +5,6 @@ import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class BaseKeyframeAnimation<K, A> {
     private final KeyframesWrapper<K> keyframesWrapper;
     protected LottieValueCallback<A> valueCallback;
@@ -16,14 +15,11 @@ public abstract class BaseKeyframeAnimation<K, A> {
     private float cachedStartDelayProgress = -1.0f;
     private float cachedEndProgress = -1.0f;
 
-    /* loaded from: classes3.dex */
     public interface AnimationListener {
         void onValueChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface KeyframesWrapper<T> {
+    private interface KeyframesWrapper<T> {
         Keyframe<T> getCurrentKeyframe();
 
         float getEndProgress();
@@ -43,8 +39,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BaseKeyframeAnimation(List<? extends Keyframe<K>> list) {
+    BaseKeyframeAnimation(List<? extends Keyframe<K>> list) {
         this.keyframesWrapper = wrap(list);
     }
 
@@ -100,8 +95,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Keyframe<K> getCurrentKeyframe() {
+    protected Keyframe<K> getCurrentKeyframe() {
         if (L.isTraceEnabled()) {
             L.beginSection("BaseKeyframeAnimation#getCurrentKeyframe");
         }
@@ -112,8 +106,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
         return currentKeyframe;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getLinearCurrentKeyframeProgress() {
+    float getLinearCurrentKeyframeProgress() {
         if (this.isDiscrete) {
             return 0.0f;
         }
@@ -124,8 +117,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
         return (this.progress - currentKeyframe.getStartProgress()) / (currentKeyframe.getEndProgress() - currentKeyframe.getStartProgress());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getInterpolatedCurrentKeyframeProgress() {
+    protected float getInterpolatedCurrentKeyframeProgress() {
         Keyframe<K> currentKeyframe = getCurrentKeyframe();
         if (currentKeyframe == null || currentKeyframe.isStatic() || currentKeyframe.interpolator == null) {
             return 0.0f;
@@ -196,25 +188,23 @@ public abstract class BaseKeyframeAnimation<K, A> {
         return new KeyframesWrapperImpl(list);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class EmptyKeyframeWrapper<T> implements KeyframesWrapper<T> {
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+    private static final class EmptyKeyframeWrapper<T> implements KeyframesWrapper<T> {
+        @Override
         public float getEndProgress() {
             return 1.0f;
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public float getStartDelayProgress() {
             return 0.0f;
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isEmpty() {
             return true;
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isValueChanged(float f) {
             return false;
         }
@@ -222,24 +212,22 @@ public abstract class BaseKeyframeAnimation<K, A> {
         private EmptyKeyframeWrapper() {
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public Keyframe<T> getCurrentKeyframe() {
             throw new IllegalStateException("not implemented");
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isCachedValueEnabled(float f) {
             throw new IllegalStateException("not implemented");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SingleKeyframeWrapper<T> implements KeyframesWrapper<T> {
+    private static final class SingleKeyframeWrapper<T> implements KeyframesWrapper<T> {
         private float cachedInterpolatedProgress = -1.0f;
         private final Keyframe<T> keyframe;
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -248,27 +236,27 @@ public abstract class BaseKeyframeAnimation<K, A> {
             this.keyframe = list.get(0);
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isValueChanged(float f) {
             return !this.keyframe.isStatic();
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public Keyframe<T> getCurrentKeyframe() {
             return this.keyframe;
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public float getStartDelayProgress() {
             return this.keyframe.getStartProgress();
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public float getEndProgress() {
             return this.keyframe.getEndProgress();
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isCachedValueEnabled(float f) {
             if (this.cachedInterpolatedProgress == f) {
                 return true;
@@ -278,15 +266,13 @@ public abstract class BaseKeyframeAnimation<K, A> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class KeyframesWrapperImpl<T> implements KeyframesWrapper<T> {
+    private static final class KeyframesWrapperImpl<T> implements KeyframesWrapper<T> {
         private Keyframe<T> cachedCurrentKeyframe = null;
         private float cachedInterpolatedProgress = -1.0f;
         private Keyframe<T> currentKeyframe = findKeyframe(0.0f);
         private final List<? extends Keyframe<T>> keyframes;
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -295,7 +281,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
             this.keyframes = list;
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isValueChanged(float f) {
             if (this.currentKeyframe.containsProgress(f)) {
                 return !this.currentKeyframe.isStatic();
@@ -325,23 +311,23 @@ public abstract class BaseKeyframeAnimation<K, A> {
             }
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public Keyframe<T> getCurrentKeyframe() {
             return this.currentKeyframe;
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public float getStartDelayProgress() {
             return this.keyframes.get(0).getStartProgress();
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public float getEndProgress() {
             List<? extends Keyframe<T>> list = this.keyframes;
             return list.get(list.size() - 1).getEndProgress();
         }
 
-        @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
+        @Override
         public boolean isCachedValueEnabled(float f) {
             Keyframe<T> keyframe = this.cachedCurrentKeyframe;
             Keyframe<T> keyframe2 = this.currentKeyframe;

@@ -18,7 +18,6 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class FloatingToolbarLayout extends FrameLayout {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_FloatingToolbar;
     private static final String TAG = "FloatingToolbarLayout";
@@ -58,8 +57,8 @@ public class FloatingToolbarLayout extends FrameLayout {
         this.marginTopSystemWindowInsets = obtainTintedStyledAttributes.getBoolean(R.styleable.FloatingToolbar_marginTopSystemWindowInsets, false);
         this.marginRightSystemWindowInsets = obtainTintedStyledAttributes.getBoolean(R.styleable.FloatingToolbar_marginRightSystemWindowInsets, true);
         this.marginBottomSystemWindowInsets = obtainTintedStyledAttributes.getBoolean(R.styleable.FloatingToolbar_marginBottomSystemWindowInsets, true);
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.floatingtoolbar.FloatingToolbarLayout.1
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 if (FloatingToolbarLayout.this.marginLeftSystemWindowInsets || FloatingToolbarLayout.this.marginRightSystemWindowInsets || FloatingToolbarLayout.this.marginTopSystemWindowInsets || FloatingToolbarLayout.this.marginBottomSystemWindowInsets) {
                     Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
@@ -76,7 +75,6 @@ public class FloatingToolbarLayout extends FrameLayout {
         obtainTintedStyledAttributes.recycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateMargins() {
         ViewGroup.LayoutParams layoutParams = getLayoutParams();
         Rect rect = this.originalMargins;
@@ -99,7 +97,7 @@ public class FloatingToolbarLayout extends FrameLayout {
         requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
         super.setLayoutParams(layoutParams);
         if (layoutParams instanceof ViewGroup.MarginLayoutParams) {

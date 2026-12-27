@@ -29,7 +29,6 @@ import com.google.android.material.internal.StaticLayoutBuilderCompat;
 import com.google.android.material.resources.CancelableFontCallback;
 import com.google.android.material.resources.TextAppearance;
 import com.google.android.material.resources.TypefaceUtils;
-/* loaded from: classes4.dex */
 public final class CollapsingTextHelper {
     private static final boolean DEBUG_DRAW = false;
     private static final Paint DEBUG_DRAW_PAINT = null;
@@ -412,8 +411,8 @@ public final class CollapsingTextHelper {
         if (cancelableFontCallback != null) {
             cancelableFontCallback.cancel();
         }
-        this.collapsedFontCallback = new CancelableFontCallback(new CancelableFontCallback.ApplyFont() { // from class: com.google.android.material.internal.CollapsingTextHelper.1
-            @Override // com.google.android.material.resources.CancelableFontCallback.ApplyFont
+        this.collapsedFontCallback = new CancelableFontCallback(new CancelableFontCallback.ApplyFont() {
+            @Override
             public void apply(Typeface typeface) {
                 CollapsingTextHelper.this.setCollapsedTypeface(typeface);
             }
@@ -441,8 +440,8 @@ public final class CollapsingTextHelper {
         if (cancelableFontCallback != null) {
             cancelableFontCallback.cancel();
         }
-        this.expandedFontCallback = new CancelableFontCallback(new CancelableFontCallback.ApplyFont() { // from class: com.google.android.material.internal.CollapsingTextHelper.2
-            @Override // com.google.android.material.resources.CancelableFontCallback.ApplyFont
+        this.expandedFontCallback = new CancelableFontCallback(new CancelableFontCallback.ApplyFont() {
+            @Override
             public void apply(Typeface typeface) {
                 CollapsingTextHelper.this.setExpandedTypeface(typeface);
             }

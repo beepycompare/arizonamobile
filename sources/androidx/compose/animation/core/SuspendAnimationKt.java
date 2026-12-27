@@ -4,9 +4,7 @@ import androidx.compose.runtime.MonotonicFrameClockKt;
 import androidx.compose.ui.MotionDurationScale;
 import androidx.exifinterface.media.ExifInterface;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
-import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
@@ -18,11 +16,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FloatCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: SuspendAnimation.kt */
 @Metadata(d1 = {"\u0000n\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\t\u001ap\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u000726\u0010\b\u001a2\u0012\u0013\u0012\u00110\u0003¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u0013\u0012\u00110\u0003¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u00010\tH\u0086@¢\u0006\u0002\u0010\u000e\u001a^\u0010\u000f\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u001026\u0010\b\u001a2\u0012\u0013\u0012\u00110\u0003¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u0013\u0012\u00110\u0003¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u00010\tH\u0086@¢\u0006\u0002\u0010\u0011\u001a\u0096\u0001\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u00142\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u00162\u0006\u0010\u0002\u001a\u0002H\u00122\u0006\u0010\u0004\u001a\u0002H\u00122\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u0001H\u00122\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\u00120\u000726\u0010\b\u001a2\u0012\u0013\u0012\u0011H\u0012¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u0013\u0012\u0011H\u0012¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u00010\tH\u0086@¢\u0006\u0002\u0010\u0017\u001aw\u0010\u0018\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u00192\u0006\u0010\u0004\u001a\u0002H\u00122\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\u00120\u00072\b\b\u0002\u0010\u001a\u001a\u00020\u001b2%\b\u0002\u0010\b\u001a\u001f\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d\u0012\u0004\u0012\u00020\u00010\u001c¢\u0006\u0002\b\u001eH\u0086@¢\u0006\u0002\u0010\u001f\u001am\u0010\u000f\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u00192\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\u00120 2\b\b\u0002\u0010\u001a\u001a\u00020\u001b2%\b\u0002\u0010\b\u001a\u001f\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d\u0012\u0004\u0012\u00020\u00010\u001c¢\u0006\u0002\b\u001eH\u0086@¢\u0006\u0002\u0010!\u001as\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u00192\u0012\u0010\"\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130#2\b\b\u0002\u0010$\u001a\u00020%2%\b\u0002\u0010\b\u001a\u001f\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d\u0012\u0004\u0012\u00020\u00010\u001c¢\u0006\u0002\b\u001eH\u0080@¢\u0006\u0002\u0010&\u001aW\u0010'\u001a\u0002H(\"\u0004\b\u0000\u0010(\"\u0004\b\u0001\u0010\u0012\"\b\b\u0002\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130#2!\u0010)\u001a\u001d\u0012\u0013\u0012\u00110%¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(*\u0012\u0004\u0012\u0002H(0\u001cH\u0082@¢\u0006\u0002\u0010+\u001a<\u00100\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d2\u0012\u00101\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u0019H\u0000\u001a\u0085\u0001\u00102\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d2\u0006\u0010*\u001a\u00020%2\u0006\u0010,\u001a\u00020\u00032\u0012\u00103\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130#2\u0012\u00101\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u00192#\u0010\b\u001a\u001f\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d\u0012\u0004\u0012\u00020\u00010\u001c¢\u0006\u0002\b\u001eH\u0002\u001a\u0085\u0001\u00104\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0012\"\b\b\u0001\u0010\u0013*\u00020\u0014*\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d2\u0006\u0010*\u001a\u00020%2\u0006\u00105\u001a\u00020%2\u0012\u00103\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130#2\u0012\u00101\u001a\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u00192#\u0010\b\u001a\u001f\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0012\u0012\u0004\u0012\u0002H\u00130\u001d\u0012\u0004\u0012\u00020\u00010\u001c¢\u0006\u0002\b\u001eH\u0002\"\u0018\u0010,\u001a\u00020\u0003*\u00020-8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b.\u0010/¨\u00066"}, d2 = {"animate", "", "initialValue", "", "targetValue", "initialVelocity", "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "block", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "value", "velocity", "(FFFLandroidx/compose/animation/core/AnimationSpec;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "animateDecay", "Landroidx/compose/animation/core/FloatDecayAnimationSpec;", "(FFLandroidx/compose/animation/core/FloatDecayAnimationSpec;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", ExifInterface.GPS_DIRECTION_TRUE, ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Landroidx/compose/animation/core/AnimationVector;", "typeConverter", "Landroidx/compose/animation/core/TwoWayConverter;", "(Landroidx/compose/animation/core/TwoWayConverter;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Landroidx/compose/animation/core/AnimationSpec;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "animateTo", "Landroidx/compose/animation/core/AnimationState;", "sequentialAnimation", "", "Lkotlin/Function1;", "Landroidx/compose/animation/core/AnimationScope;", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/animation/core/AnimationState;Ljava/lang/Object;Landroidx/compose/animation/core/AnimationSpec;ZLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Landroidx/compose/animation/core/DecayAnimationSpec;", "(Landroidx/compose/animation/core/AnimationState;Landroidx/compose/animation/core/DecayAnimationSpec;ZLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "animation", "Landroidx/compose/animation/core/Animation;", "startTimeNanos", "", "(Landroidx/compose/animation/core/AnimationState;Landroidx/compose/animation/core/Animation;JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "callWithFrameNanos", "R", "onFrame", "frameTimeNanos", "(Landroidx/compose/animation/core/Animation;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "durationScale", "Lkotlin/coroutines/CoroutineContext;", "getDurationScale", "(Lkotlin/coroutines/CoroutineContext;)F", "updateState", RemoteConfigConstants.ResponseFieldKey.STATE, "doAnimationFrameWithScale", "anim", "doAnimationFrame", "playTimeNanos", "animation-core"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SuspendAnimationKt {
-    public static /* synthetic */ Object animate$default(float f, float f2, float f3, AnimationSpec animationSpec, Function2 function2, Continuation continuation, int i, Object obj) {
+    public static Object animate$default(float f, float f2, float f3, AnimationSpec animationSpec, Function2 function2, Continuation continuation, int i, Object obj) {
         if ((i & 4) != 0) {
             f3 = 0.0f;
         }
@@ -38,8 +34,8 @@ public final class SuspendAnimationKt {
     }
 
     public static final Object animateDecay(float f, float f2, FloatDecayAnimationSpec floatDecayAnimationSpec, final Function2<? super Float, ? super Float, Unit> function2, Continuation<? super Unit> continuation) {
-        Object animate$default = animate$default(AnimationStateKt.AnimationState$default(f, f2, 0L, 0L, false, 28, null), AnimationKt.DecayAnimation(floatDecayAnimationSpec, f, f2), 0L, new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        Object animate$default = animate$default(AnimationStateKt.AnimationState$default(f, f2, 0L, 0L, false, 28, null), AnimationKt.DecayAnimation(floatDecayAnimationSpec, f, f2), 0L, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SuspendAnimationKt.animateDecay$lambda$0(Function2.this, (AnimationScope) obj);
             }
@@ -47,12 +43,12 @@ public final class SuspendAnimationKt {
         return animate$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? animate$default : Unit.INSTANCE;
     }
 
-    public static final Unit animateDecay$lambda$0(Function2 function2, AnimationScope animationScope) {
+    static final Unit animateDecay$lambda$0(Function2 function2, AnimationScope animationScope) {
         function2.invoke(animationScope.getValue(), Float.valueOf(((AnimationVector1D) animationScope.getVelocityVector()).getValue()));
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ Object animate$default(TwoWayConverter twoWayConverter, Object obj, Object obj2, Object obj3, AnimationSpec animationSpec, Function2 function2, Continuation continuation, int i, Object obj4) {
+    public static Object animate$default(TwoWayConverter twoWayConverter, Object obj, Object obj2, Object obj3, AnimationSpec animationSpec, Function2 function2, Continuation continuation, int i, Object obj4) {
         if ((i & 8) != 0) {
             obj3 = null;
         }
@@ -68,8 +64,8 @@ public final class SuspendAnimationKt {
             newInstance = AnimationVectorsKt.newInstance(twoWayConverter.getConvertToVector().invoke(t));
         }
         AnimationVector animationVector = newInstance;
-        Object animate$default = animate$default(new AnimationState(twoWayConverter, t, animationVector, 0L, 0L, false, 56, null), new TargetBasedAnimation(animationSpec, twoWayConverter, t, t2, animationVector), 0L, new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        Object animate$default = animate$default(new AnimationState(twoWayConverter, t, animationVector, 0L, 0L, false, 56, null), new TargetBasedAnimation(animationSpec, twoWayConverter, t, t2, animationVector), 0L, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SuspendAnimationKt.animate$lambda$1(Function2.this, twoWayConverter, (AnimationScope) obj);
             }
@@ -77,12 +73,12 @@ public final class SuspendAnimationKt {
         return animate$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? animate$default : Unit.INSTANCE;
     }
 
-    public static final Unit animate$lambda$1(Function2 function2, TwoWayConverter twoWayConverter, AnimationScope animationScope) {
+    static final Unit animate$lambda$1(Function2 function2, TwoWayConverter twoWayConverter, AnimationScope animationScope) {
         function2.invoke(animationScope.getValue(), twoWayConverter.getConvertFromVector().invoke(animationScope.getVelocityVector()));
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ Object animateTo$default(AnimationState animationState, Object obj, AnimationSpec animationSpec, boolean z, Function1 function1, Continuation continuation, int i, Object obj2) {
+    public static Object animateTo$default(AnimationState animationState, Object obj, AnimationSpec animationSpec, boolean z, Function1 function1, Continuation continuation, int i, Object obj2) {
         if ((i & 2) != 0) {
             animationSpec = AnimationSpecKt.spring$default(0.0f, 0.0f, null, 7, null);
         }
@@ -92,8 +88,8 @@ public final class SuspendAnimationKt {
         }
         boolean z2 = z;
         if ((i & 8) != 0) {
-            function1 = new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function1
+            function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj3) {
                     Unit unit;
                     AnimationScope animationScope = (AnimationScope) obj3;
@@ -110,13 +106,13 @@ public final class SuspendAnimationKt {
         return animate == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? animate : Unit.INSTANCE;
     }
 
-    public static /* synthetic */ Object animateDecay$default(AnimationState animationState, DecayAnimationSpec decayAnimationSpec, boolean z, Function1 function1, Continuation continuation, int i, Object obj) {
+    public static Object animateDecay$default(AnimationState animationState, DecayAnimationSpec decayAnimationSpec, boolean z, Function1 function1, Continuation continuation, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
         if ((i & 4) != 0) {
-            function1 = new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     Unit unit;
                     AnimationScope animationScope = (AnimationScope) obj2;
@@ -133,214 +129,26 @@ public final class SuspendAnimationKt {
         return animate == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? animate : Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x00e5 A[Catch: CancellationException -> 0x004c, TRY_LEAVE, TryCatch #2 {CancellationException -> 0x004c, blocks: (B:97:0x0047, B:122:0x00d8, B:124:0x00e5, B:128:0x0108), top: B:151:0x0047 }] */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x012d  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0136  */
-    /* JADX WARN: Removed duplicated region for block: B:159:0x011f A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x002a  */
-    /* JADX WARN: Type inference failed for: r12v0, types: [T, androidx.compose.animation.core.AnimationScope] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final <T, V extends AnimationVector> Object animate(final AnimationState<T, V> animationState, Animation<T, V> animation, long j, final Function1<? super AnimationScope<T, V>, Unit> function1, Continuation<? super Unit> continuation) {
-        SuspendAnimationKt$animate$4 suspendAnimationKt$animate$4;
-        SuspendAnimationKt$animate$4 suspendAnimationKt$animate$42;
-        Object coroutine_suspended;
-        int i;
-        final Ref.ObjectRef objectRef;
-        final AnimationState<T, V> animationState2;
-        AnimationState<T, V> animationState3;
-        final float durationScale;
-        Ref.ObjectRef objectRef2;
-        Function1<? super AnimationScope<T, V>, Unit> function12;
-        AnimationScope animationScope;
-        AnimationScope animationScope2;
-        T t;
-        Function1 function13;
-        final Animation<T, V> animation2 = animation;
-        if (continuation instanceof SuspendAnimationKt$animate$4) {
-            suspendAnimationKt$animate$4 = (SuspendAnimationKt$animate$4) continuation;
-            if ((suspendAnimationKt$animate$4.label & Integer.MIN_VALUE) != 0) {
-                suspendAnimationKt$animate$4.label -= Integer.MIN_VALUE;
-                suspendAnimationKt$animate$42 = suspendAnimationKt$animate$4;
-                Object obj = suspendAnimationKt$animate$42.result;
-                coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = suspendAnimationKt$animate$42.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    final T valueFromNanos = animation2.getValueFromNanos(0L);
-                    final V velocityVectorFromNanos = animation2.getVelocityVectorFromNanos(0L);
-                    objectRef = new Ref.ObjectRef();
-                    if (j == Long.MIN_VALUE) {
-                        try {
-                            durationScale = getDurationScale(suspendAnimationKt$animate$42.getContext());
-                            animationState2 = animationState;
-                        } catch (CancellationException e) {
-                            e = e;
-                            animationState2 = animationState;
-                        }
-                        try {
-                            Function1 function14 = new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda0
-                                @Override // kotlin.jvm.functions.Function1
-                                public final Object invoke(Object obj2) {
-                                    return SuspendAnimationKt.animate$lambda$3(Ref.ObjectRef.this, valueFromNanos, animation2, velocityVectorFromNanos, animationState2, durationScale, function1, ((Long) obj2).longValue());
-                                }
-                            };
-                            objectRef2 = objectRef;
-                            try {
-                                suspendAnimationKt$animate$42.L$0 = animationState2;
-                                suspendAnimationKt$animate$42.L$1 = animation2;
-                                suspendAnimationKt$animate$42.L$2 = function1;
-                                suspendAnimationKt$animate$42.L$3 = objectRef2;
-                                suspendAnimationKt$animate$42.label = 1;
-                                if (callWithFrameNanos(animation2, function14, suspendAnimationKt$animate$42) == coroutine_suspended) {
-                                    return coroutine_suspended;
-                                }
-                                animationState3 = animationState2;
-                                function12 = function1;
-                            } catch (CancellationException e2) {
-                                e = e2;
-                                animationState3 = animationState2;
-                                objectRef = objectRef2;
-                                animationScope = (AnimationScope) objectRef.element;
-                                if (animationScope != null) {
-                                }
-                                animationScope2 = (AnimationScope) objectRef.element;
-                                if (animationScope2 != null) {
-                                    animationState3.setRunning$animation_core(false);
-                                }
-                                throw e;
-                            }
-                        } catch (CancellationException e3) {
-                            e = e3;
-                            animationState3 = animationState2;
-                            animationScope = (AnimationScope) objectRef.element;
-                            if (animationScope != null) {
-                            }
-                            animationScope2 = (AnimationScope) objectRef.element;
-                            if (animationScope2 != null) {
-                            }
-                            throw e;
-                        }
-                    } else {
-                        objectRef2 = objectRef;
-                        try {
-                            ?? r12 = (T) new AnimationScope(valueFromNanos, animation2.getTypeConverter(), velocityVectorFromNanos, j, animation2.getTargetValue(), j, true, new Function0() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda1
-                                @Override // kotlin.jvm.functions.Function0
-                                public final Object invoke() {
-                                    return SuspendAnimationKt.animate$lambda$4(AnimationState.this);
-                                }
-                            });
-                            doAnimationFrameWithScale(r12, j, getDurationScale(suspendAnimationKt$animate$42.getContext()), animation2, animationState, function1);
-                            objectRef2.element = r12;
-                            animationState3 = animationState;
-                            animation2 = animation;
-                            function12 = function1;
-                        } catch (CancellationException e4) {
-                            e = e4;
-                            animationState3 = animationState;
-                            objectRef = objectRef2;
-                            animationScope = (AnimationScope) objectRef.element;
-                            if (animationScope != null) {
-                                animationScope.setRunning$animation_core(false);
-                            }
-                            animationScope2 = (AnimationScope) objectRef.element;
-                            if (animationScope2 != null && animationScope2.getLastFrameTimeNanos() == animationState3.getLastFrameTimeNanos()) {
-                                animationState3.setRunning$animation_core(false);
-                            }
-                            throw e;
-                        }
-                    }
-                    objectRef = objectRef2;
-                } else if (i != 1 && i != 2) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    objectRef = (Ref.ObjectRef) suspendAnimationKt$animate$42.L$3;
-                    function12 = (Function1) suspendAnimationKt$animate$42.L$2;
-                    animation2 = (Animation) suspendAnimationKt$animate$42.L$1;
-                    animationState3 = (AnimationState) suspendAnimationKt$animate$42.L$0;
-                    try {
-                        ResultKt.throwOnFailure(obj);
-                    } catch (CancellationException e5) {
-                        e = e5;
-                        animationScope = (AnimationScope) objectRef.element;
-                        if (animationScope != null) {
-                        }
-                        animationScope2 = (AnimationScope) objectRef.element;
-                        if (animationScope2 != null) {
-                        }
-                        throw e;
-                    }
-                }
-                do {
-                    t = objectRef.element;
-                    Intrinsics.checkNotNull(t);
-                    if (!((AnimationScope) t).isRunning()) {
-                        final float durationScale2 = getDurationScale(suspendAnimationKt$animate$42.getContext());
-                        final Ref.ObjectRef objectRef3 = objectRef;
-                        final Function1<? super AnimationScope<T, V>, Unit> function15 = function12;
-                        final Animation<T, V> animation3 = animation2;
-                        final AnimationState<T, V> animationState4 = animationState3;
-                        try {
-                            function13 = new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda2
-                                @Override // kotlin.jvm.functions.Function1
-                                public final Object invoke(Object obj2) {
-                                    return SuspendAnimationKt.animate$lambda$6(Ref.ObjectRef.this, durationScale2, animation3, animationState4, function15, ((Long) obj2).longValue());
-                                }
-                            };
-                            objectRef = objectRef3;
-                            animation2 = animation3;
-                            animationState3 = animationState4;
-                            function12 = function15;
-                            suspendAnimationKt$animate$42.L$0 = animationState3;
-                            suspendAnimationKt$animate$42.L$1 = animation2;
-                            suspendAnimationKt$animate$42.L$2 = function12;
-                            suspendAnimationKt$animate$42.L$3 = objectRef;
-                            suspendAnimationKt$animate$42.label = 2;
-                        } catch (CancellationException e6) {
-                            e = e6;
-                            objectRef = objectRef3;
-                            animationState3 = animationState4;
-                            animationScope = (AnimationScope) objectRef.element;
-                            if (animationScope != null) {
-                            }
-                            animationScope2 = (AnimationScope) objectRef.element;
-                            if (animationScope2 != null) {
-                            }
-                            throw e;
-                        }
-                    } else {
-                        return Unit.INSTANCE;
-                    }
-                } while (callWithFrameNanos(animation2, function13, suspendAnimationKt$animate$42) != coroutine_suspended);
-                return coroutine_suspended;
-            }
-        }
-        suspendAnimationKt$animate$4 = new SuspendAnimationKt$animate$4(continuation);
-        suspendAnimationKt$animate$42 = suspendAnimationKt$animate$4;
-        Object obj2 = suspendAnimationKt$animate$42.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = suspendAnimationKt$animate$42.label;
-        if (i != 0) {
-        }
-        do {
-            t = objectRef.element;
-            Intrinsics.checkNotNull(t);
-            if (!((AnimationScope) t).isRunning()) {
-            }
-        } while (callWithFrameNanos(animation2, function13, suspendAnimationKt$animate$42) != coroutine_suspended);
-        return coroutine_suspended;
+    public static final <T, V extends androidx.compose.animation.core.AnimationVector> java.lang.Object animate(final androidx.compose.animation.core.AnimationState<T, V> r23, androidx.compose.animation.core.Animation<T, V> r24, long r25, final kotlin.jvm.functions.Function1<? super androidx.compose.animation.core.AnimationScope<T, V>, kotlin.Unit> r27, kotlin.coroutines.Continuation<? super kotlin.Unit> r28) {
+        /*
+            Method dump skipped, instructions count: 326
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.core.SuspendAnimationKt.animate(androidx.compose.animation.core.AnimationState, androidx.compose.animation.core.Animation, long, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object animate$default(AnimationState animationState, Animation animation, long j, Function1 function1, Continuation continuation, int i, Object obj) {
+    public static Object animate$default(AnimationState animationState, Animation animation, long j, Function1 function1, Continuation continuation, int i, Object obj) {
         if ((i & 2) != 0) {
             j = Long.MIN_VALUE;
         }
         long j2 = j;
         if ((i & 4) != 0) {
-            function1 = new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function1
+            function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     Unit unit;
                     AnimationScope animationScope = (AnimationScope) obj2;
@@ -352,10 +160,9 @@ public final class SuspendAnimationKt {
         return animate(animationState, animation, j2, function1, continuation);
     }
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [T, androidx.compose.animation.core.AnimationScope] */
-    public static final Unit animate$lambda$3(Ref.ObjectRef objectRef, Object obj, Animation animation, AnimationVector animationVector, final AnimationState animationState, float f, Function1 function1, long j) {
-        ?? animationScope = new AnimationScope(obj, animation.getTypeConverter(), animationVector, j, animation.getTargetValue(), j, true, new Function0() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+    static final Unit animate$lambda$3(Ref.ObjectRef objectRef, Object obj, Animation animation, AnimationVector animationVector, final AnimationState animationState, float f, Function1 function1, long j) {
+        ?? animationScope = new AnimationScope(obj, animation.getTypeConverter(), animationVector, j, animation.getTargetValue(), j, true, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit animate$lambda$3$0;
                 animate$lambda$3$0 = SuspendAnimationKt.animate$lambda$3$0(AnimationState.this);
@@ -372,12 +179,12 @@ public final class SuspendAnimationKt {
         return Unit.INSTANCE;
     }
 
-    public static final Unit animate$lambda$4(AnimationState animationState) {
+    static final Unit animate$lambda$4(AnimationState animationState) {
         animationState.setRunning$animation_core(false);
         return Unit.INSTANCE;
     }
 
-    public static final Unit animate$lambda$6(Ref.ObjectRef objectRef, float f, Animation animation, AnimationState animationState, Function1 function1, long j) {
+    static final Unit animate$lambda$6(Ref.ObjectRef objectRef, float f, Animation animation, AnimationState animationState, Function1 function1, long j) {
         T t = objectRef.element;
         Intrinsics.checkNotNull(t);
         doAnimationFrameWithScale((AnimationScope) t, j, f, animation, animationState, function1);
@@ -388,8 +195,8 @@ public final class SuspendAnimationKt {
         if (animation.isInfinite()) {
             return InfiniteAnimationPolicyKt.withInfiniteAnimationFrameNanos(function1, continuation);
         }
-        return MonotonicFrameClockKt.withFrameNanos(new Function1() { // from class: androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        return MonotonicFrameClockKt.withFrameNanos(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Object invoke;
                 invoke = Function1.this.invoke(Long.valueOf(((Long) obj).longValue()));

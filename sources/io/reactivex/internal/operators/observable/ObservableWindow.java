@@ -10,7 +10,6 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T, Observable<T>> {
     final int capacityHint;
     final long count;
@@ -23,7 +22,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
         this.capacityHint = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Observable<T>> observer) {
         if (this.count == this.skip) {
             this.source.subscribe(new WindowExactObserver(observer, this.count, this.capacityHint));
@@ -32,7 +31,6 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowExactObserver<T> extends AtomicInteger implements Observer<T>, Disposable, Runnable {
         private static final long serialVersionUID = -7481782523886138128L;
         volatile boolean cancelled;
@@ -49,7 +47,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.capacityHint = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -57,7 +55,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             UnicastSubject<T> unicastSubject = this.window;
             if (unicastSubject == null && !this.cancelled) {
@@ -80,7 +78,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             UnicastSubject<T> unicastSubject = this.window;
             if (unicastSubject != null) {
@@ -90,7 +88,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             UnicastSubject<T> unicastSubject = this.window;
             if (unicastSubject != null) {
@@ -100,17 +98,17 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.cancelled) {
                 this.upstream.dispose();
@@ -118,7 +116,6 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowSkipObserver<T> extends AtomicBoolean implements Observer<T>, Disposable, Runnable {
         private static final long serialVersionUID = 3366976432059579510L;
         volatile boolean cancelled;
@@ -139,7 +136,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.capacityHint = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -147,7 +144,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             ArrayDeque<UnicastSubject<T>> arrayDeque = this.windows;
             long j = this.index;
@@ -176,7 +173,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.index = j + 1;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             ArrayDeque<UnicastSubject<T>> arrayDeque = this.windows;
             while (!arrayDeque.isEmpty()) {
@@ -185,7 +182,7 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             ArrayDeque<UnicastSubject<T>> arrayDeque = this.windows;
             while (!arrayDeque.isEmpty()) {
@@ -194,17 +191,17 @@ public final class ObservableWindow<T> extends AbstractObservableWithUpstream<T,
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.wip.decrementAndGet() == 0 && this.cancelled) {
                 this.upstream.dispose();

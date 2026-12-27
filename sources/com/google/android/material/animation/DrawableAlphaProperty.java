@@ -2,7 +2,6 @@ package com.google.android.material.animation;
 
 import android.graphics.drawable.Drawable;
 import android.util.Property;
-/* loaded from: classes4.dex */
 public class DrawableAlphaProperty extends Property<Drawable, Integer> {
     public static final Property<Drawable, Integer> DRAWABLE_ALPHA_COMPAT = new DrawableAlphaProperty();
 
@@ -10,12 +9,12 @@ public class DrawableAlphaProperty extends Property<Drawable, Integer> {
         super(Integer.class, "drawableAlphaCompat");
     }
 
-    @Override // android.util.Property
+    @Override
     public Integer get(Drawable drawable) {
         return Integer.valueOf(drawable.getAlpha());
     }
 
-    @Override // android.util.Property
+    @Override
     public void set(Drawable drawable, Integer num) {
         drawable.setAlpha(num.intValue());
     }

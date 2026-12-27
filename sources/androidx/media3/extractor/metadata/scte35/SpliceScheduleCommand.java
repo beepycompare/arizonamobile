@@ -5,11 +5,9 @@ import androidx.media3.common.util.ParsableByteArray;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class SpliceScheduleCommand extends SpliceCommand {
     public final List<Event> events;
 
-    /* loaded from: classes3.dex */
     public static final class Event {
         public final boolean autoReturn;
         public final int availNum;
@@ -37,7 +35,6 @@ public final class SpliceScheduleCommand extends SpliceCommand {
             this.availsExpected = i3;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static Event parseFromSection(ParsableByteArray parsableByteArray) {
             boolean z;
             ArrayList arrayList;
@@ -115,7 +112,6 @@ public final class SpliceScheduleCommand extends SpliceCommand {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class ComponentSplice {
         public final int componentTag;
         public final long utcSpliceTime;
@@ -130,8 +126,7 @@ public final class SpliceScheduleCommand extends SpliceCommand {
         this.events = Collections.unmodifiableList(list);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SpliceScheduleCommand parseFromSection(ParsableByteArray parsableByteArray) {
+    static SpliceScheduleCommand parseFromSection(ParsableByteArray parsableByteArray) {
         int readUnsignedByte = parsableByteArray.readUnsignedByte();
         ArrayList arrayList = new ArrayList(readUnsignedByte);
         for (int i = 0; i < readUnsignedByte; i++) {

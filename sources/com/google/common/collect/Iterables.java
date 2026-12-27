@@ -15,12 +15,10 @@ import java.util.RandomAccess;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Iterables {
     private Iterables() {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static <T> Iterable<T> unmodifiableIterable(final Iterable<? extends T> iterable) {
         Preconditions.checkNotNull(iterable);
         return ((iterable instanceof UnmodifiableIterable) || (iterable instanceof ImmutableCollection)) ? iterable : new UnmodifiableIterable(iterable);
@@ -31,7 +29,6 @@ public final class Iterables {
         return (Iterable) Preconditions.checkNotNull(iterable);
     }
 
-    /* loaded from: classes4.dex */
     private static final class UnmodifiableIterable<T> extends FluentIterable<T> {
         private final Iterable<? extends T> iterable;
 
@@ -39,12 +36,12 @@ public final class Iterables {
             this.iterable = iterable;
         }
 
-        @Override // java.lang.Iterable
+        @Override
         public Iterator<T> iterator() {
             return Iterators.unmodifiableIterator(this.iterable.iterator());
         }
 
-        @Override // com.google.common.collect.FluentIterable
+        @Override
         public String toString() {
             return this.iterable.toString();
         }
@@ -121,9 +118,8 @@ public final class Iterables {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static <T> T removeFirstMatching(Iterable<T> removeFrom, Predicate<? super T> predicate) {
+    static <T> T removeFirstMatching(Iterable<T> removeFrom, Predicate<? super T> predicate) {
         Preconditions.checkNotNull(predicate);
         Iterator<T> it = removeFrom.iterator();
         while (it.hasNext()) {
@@ -161,13 +157,11 @@ public final class Iterables {
         return (T[]) toArray(iterable, ObjectArrays.newArray(type, 0));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T[] toArray(Iterable<? extends T> iterable, T[] array) {
+    static <T> T[] toArray(Iterable<? extends T> iterable, T[] array) {
         return (T[]) castOrCopyToCollection(iterable).toArray(array);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object[] toArray(Iterable<?> iterable) {
+    static Object[] toArray(Iterable<?> iterable) {
         return castOrCopyToCollection(iterable).toArray();
     }
 
@@ -197,13 +191,13 @@ public final class Iterables {
 
     public static <T> Iterable<T> cycle(final Iterable<T> iterable) {
         Preconditions.checkNotNull(iterable);
-        return new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.1
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 return Iterators.cycle(iterable);
             }
 
-            @Override // com.google.common.collect.FluentIterable
+            @Override
             public String toString() {
                 return iterable.toString() + " (cycled)";
             }
@@ -239,8 +233,8 @@ public final class Iterables {
     public static <T> Iterable<List<T>> partition(final Iterable<T> iterable, final int size) {
         Preconditions.checkNotNull(iterable);
         Preconditions.checkArgument(size > 0);
-        return new FluentIterable<List<T>>() { // from class: com.google.common.collect.Iterables.2
-            @Override // java.lang.Iterable
+        return new FluentIterable<List<T>>() {
+            @Override
             public Iterator<List<T>> iterator() {
                 return Iterators.partition(iterable.iterator(), size);
             }
@@ -250,8 +244,8 @@ public final class Iterables {
     public static <T> Iterable<List<T>> paddedPartition(final Iterable<T> iterable, final int size) {
         Preconditions.checkNotNull(iterable);
         Preconditions.checkArgument(size > 0);
-        return new FluentIterable<List<T>>() { // from class: com.google.common.collect.Iterables.3
-            @Override // java.lang.Iterable
+        return new FluentIterable<List<T>>() {
+            @Override
             public Iterator<List<T>> iterator() {
                 return Iterators.paddedPartition(iterable.iterator(), size);
             }
@@ -261,8 +255,8 @@ public final class Iterables {
     public static <T> Iterable<T> filter(final Iterable<T> unfiltered, final Predicate<? super T> retainIfTrue) {
         Preconditions.checkNotNull(unfiltered);
         Preconditions.checkNotNull(retainIfTrue);
-        return new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.4
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 return Iterators.filter(unfiltered.iterator(), retainIfTrue);
             }
@@ -304,8 +298,8 @@ public final class Iterables {
     public static <F, T> Iterable<T> transform(final Iterable<F> fromIterable, final Function<? super F, ? extends T> function) {
         Preconditions.checkNotNull(fromIterable);
         Preconditions.checkNotNull(function);
-        return new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.5
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 return Iterators.transform(fromIterable.iterator(), function);
             }
@@ -372,8 +366,8 @@ public final class Iterables {
     public static <T> Iterable<T> skip(final Iterable<T> iterable, final int numberToSkip) {
         Preconditions.checkNotNull(iterable);
         Preconditions.checkArgument(numberToSkip >= 0, "number to skip cannot be negative");
-        return new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.6
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 Iterable iterable2 = iterable;
                 if (iterable2 instanceof List) {
@@ -382,20 +376,20 @@ public final class Iterables {
                 }
                 final Iterator<T> it = iterable2.iterator();
                 Iterators.advance(it, numberToSkip);
-                return new Iterator<T>(this) { // from class: com.google.common.collect.Iterables.6.1
+                return new Iterator<T>(this) {
                     boolean atStart = true;
-                    final /* synthetic */ AnonymousClass6 this$0;
+                    final AnonymousClass6 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public boolean hasNext() {
                         return it.hasNext();
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     @ParametricNullness
                     public T next() {
                         T t = (T) it.next();
@@ -403,7 +397,7 @@ public final class Iterables {
                         return t;
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public void remove() {
                         CollectPreconditions.checkRemove(!this.atStart);
                         it.remove();
@@ -416,8 +410,8 @@ public final class Iterables {
     public static <T> Iterable<T> limit(final Iterable<T> iterable, final int limitSize) {
         Preconditions.checkNotNull(iterable);
         Preconditions.checkArgument(limitSize >= 0, "limit is negative");
-        return new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.7
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 return Iterators.limit(iterable.iterator(), limitSize);
             }
@@ -426,8 +420,8 @@ public final class Iterables {
 
     public static <T> Iterable<T> consumingIterable(final Iterable<T> iterable) {
         Preconditions.checkNotNull(iterable);
-        return new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.8
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 Iterable iterable2 = iterable;
                 if (iterable2 instanceof Queue) {
@@ -436,7 +430,7 @@ public final class Iterables {
                 return Iterators.consumingIterator(iterable2.iterator());
             }
 
-            @Override // com.google.common.collect.FluentIterable
+            @Override
             public String toString() {
                 return "Iterables.consumingIterable(...)";
             }
@@ -453,8 +447,8 @@ public final class Iterables {
     public static <T> Iterable<T> mergeSorted(final Iterable<? extends Iterable<? extends T>> iterables, final Comparator<? super T> comparator) {
         Preconditions.checkNotNull(iterables, "iterables");
         Preconditions.checkNotNull(comparator, "comparator");
-        return new UnmodifiableIterable(new FluentIterable<T>() { // from class: com.google.common.collect.Iterables.9
-            @Override // java.lang.Iterable
+        return new UnmodifiableIterable(new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 return Iterators.mergeSorted(Iterables.transform(iterables, new FluentIterable$2$$ExternalSyntheticLambda0()), comparator);
             }

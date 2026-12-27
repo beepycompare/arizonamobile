@@ -15,7 +15,6 @@ import io.reactivex.subjects.UnicastSubject;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstream<T, Observable<T>> {
     final int bufferSize;
     final long maxSize;
@@ -36,7 +35,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
         this.restartTimerOnMaxSize = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Observable<T>> observer) {
         SerializedObserver serializedObserver = new SerializedObserver(observer);
         if (this.timespan == this.timeskip) {
@@ -51,7 +50,6 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
         this.source.subscribe(new WindowSkipObserver(serializedObserver, this.timespan, this.timeskip, this.unit, this.scheduler.createWorker(), this.bufferSize));
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowExactUnboundedObserver<T> extends QueueDrainObserver<T, Object, Observable<T>> implements Observer<T>, Disposable, Runnable {
         static final Object NEXT = new Object();
         final int bufferSize;
@@ -72,7 +70,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -89,7 +87,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.terminated) {
                 return;
@@ -108,7 +106,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             drainLoop();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -118,7 +116,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             if (enter()) {
@@ -127,17 +125,17 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.cancelled) {
                 this.terminated = true;
@@ -148,65 +146,69 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x0023, code lost:
-            r2.onError(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
-            r2.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
-            r7.timer.dispose();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:13:0x002f, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:8:0x0019, code lost:
-            r7.window = null;
-            r0.clear();
-            r0 = r7.error;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:9:0x0021, code lost:
-            if (r0 == null) goto L14;
-         */
-        /* JADX WARN: Multi-variable type inference failed */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drainLoop() {
-            MpscLinkedQueue mpscLinkedQueue = (MpscLinkedQueue) this.queue;
-            Observer<? super V> observer = this.downstream;
-            UnicastSubject<T> unicastSubject = this.window;
-            int i = 1;
-            while (true) {
-                boolean z = this.terminated;
-                boolean z2 = this.done;
-                Object poll = mpscLinkedQueue.poll();
-                if (!z2 || (poll != null && poll != NEXT)) {
-                    if (poll != null) {
-                        if (poll == NEXT) {
-                            unicastSubject.onComplete();
-                            if (!z) {
-                                unicastSubject = (UnicastSubject<T>) UnicastSubject.create(this.bufferSize);
-                                this.window = unicastSubject;
-                                observer.onNext(unicastSubject);
-                            } else {
-                                this.upstream.dispose();
-                            }
-                        } else {
-                            unicastSubject.onNext(NotificationLite.getValue(poll));
-                        }
-                    } else {
-                        i = leave(-i);
-                        if (i == 0) {
-                            return;
-                        }
-                    }
-                }
-            }
+            /*
+                r7 = this;
+                io.reactivex.internal.fuseable.SimplePlainQueue<U> r0 = r7.queue
+                io.reactivex.internal.queue.MpscLinkedQueue r0 = (io.reactivex.internal.queue.MpscLinkedQueue) r0
+                io.reactivex.Observer<? super V> r1 = r7.downstream
+                io.reactivex.subjects.UnicastSubject<T> r2 = r7.window
+                r3 = 1
+            L9:
+                boolean r4 = r7.terminated
+                boolean r5 = r7.done
+                java.lang.Object r6 = r0.poll()
+                if (r5 == 0) goto L30
+                if (r6 == 0) goto L19
+                java.lang.Object r5 = io.reactivex.internal.operators.observable.ObservableWindowTimed.WindowExactUnboundedObserver.NEXT
+                if (r6 != r5) goto L30
+            L19:
+                r1 = 0
+                r7.window = r1
+                r0.clear()
+                java.lang.Throwable r0 = r7.error
+                if (r0 == 0) goto L27
+                r2.onError(r0)
+                goto L2a
+            L27:
+                r2.onComplete()
+            L2a:
+                io.reactivex.internal.disposables.SequentialDisposable r7 = r7.timer
+                r7.dispose()
+                return
+            L30:
+                if (r6 != 0) goto L3a
+                int r3 = -r3
+                int r3 = r7.leave(r3)
+                if (r3 != 0) goto L9
+                return
+            L3a:
+                java.lang.Object r5 = io.reactivex.internal.operators.observable.ObservableWindowTimed.WindowExactUnboundedObserver.NEXT
+                if (r6 != r5) goto L55
+                r2.onComplete()
+                if (r4 != 0) goto L4f
+                int r2 = r7.bufferSize
+                io.reactivex.subjects.UnicastSubject r2 = io.reactivex.subjects.UnicastSubject.create(r2)
+                r7.window = r2
+                r1.onNext(r2)
+                goto L9
+            L4f:
+                io.reactivex.disposables.Disposable r4 = r7.upstream
+                r4.dispose()
+                goto L9
+            L55:
+                java.lang.Object r4 = io.reactivex.internal.util.NotificationLite.getValue(r6)
+                r2.onNext(r4)
+                goto L9
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.observable.ObservableWindowTimed.WindowExactUnboundedObserver.drainLoop():void");
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowExactBoundedObserver<T> extends QueueDrainObserver<T, Object, Observable<T>> implements Disposable {
         final int bufferSize;
         long count;
@@ -238,7 +240,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             Disposable schedulePeriodicallyDirect;
             if (DisposableHelper.validate(this.upstream, disposable)) {
@@ -265,7 +267,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.terminated) {
                 return;
@@ -303,7 +305,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             drainLoop();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -313,7 +315,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             if (enter()) {
@@ -322,12 +324,12 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -340,7 +342,6 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drainLoop() {
             MpscLinkedQueue mpscLinkedQueue = (MpscLinkedQueue) this.queue;
             Observer<? super V> observer = this.downstream;
@@ -407,9 +408,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             disposeTimer();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class ConsumerIndexHolder implements Runnable {
+        static final class ConsumerIndexHolder implements Runnable {
             final long index;
             final WindowExactBoundedObserver<?> parent;
 
@@ -418,7 +417,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
                 this.parent = windowExactBoundedObserver;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 WindowExactBoundedObserver<?> windowExactBoundedObserver = this.parent;
                 if (!((WindowExactBoundedObserver) windowExactBoundedObserver).cancelled) {
@@ -433,7 +432,6 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowSkipObserver<T> extends QueueDrainObserver<T, Object, Observable<T>> implements Disposable, Runnable {
         final int bufferSize;
         volatile boolean terminated;
@@ -454,7 +452,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.windows = new LinkedList();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -472,7 +470,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (fastEnter()) {
                 for (UnicastSubject<T> unicastSubject : this.windows) {
@@ -490,7 +488,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             drainLoop();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -500,7 +498,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             if (enter()) {
@@ -509,12 +507,12 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -584,7 +582,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             this.worker.dispose();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             SubjectWork subjectWork = new SubjectWork(UnicastSubject.create(this.bufferSize), true);
             if (!this.cancelled) {
@@ -595,9 +593,7 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class SubjectWork<T> {
+        static final class SubjectWork<T> {
             final boolean open;
             final UnicastSubject<T> w;
 
@@ -607,16 +603,14 @@ public final class ObservableWindowTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class CompletionTask implements Runnable {
+        final class CompletionTask implements Runnable {
             private final UnicastSubject<T> w;
 
             CompletionTask(UnicastSubject<T> unicastSubject) {
                 this.w = unicastSubject;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 WindowSkipObserver.this.complete(this.w);
             }

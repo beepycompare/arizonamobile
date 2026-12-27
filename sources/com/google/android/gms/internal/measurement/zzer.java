@@ -5,16 +5,12 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzer extends zzeo {
-    final /* synthetic */ Bundle zza;
-    final /* synthetic */ Activity zzb;
-    final /* synthetic */ zzey zzc;
+    final Bundle zza;
+    final Activity zzb;
+    final zzey zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzer(zzey zzeyVar, Bundle bundle, Activity activity) {
+    zzer(zzey zzeyVar, Bundle bundle, Activity activity) {
         super(zzeyVar.zza, true);
         this.zza = bundle;
         this.zzb = activity;
@@ -22,7 +18,7 @@ final class zzer extends zzeo {
         this.zzc = zzeyVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzeo
+    @Override
     final void zza() throws RemoteException {
         Bundle bundle;
         Bundle bundle2 = this.zza;

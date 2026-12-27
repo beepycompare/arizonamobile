@@ -8,14 +8,12 @@ import androidx.navigation.NavBackStackEntry;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function4;
-/* compiled from: ComposeNavigator.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ComposableSingletons$ComposeNavigatorKt {
     public static final ComposableSingletons$ComposeNavigatorKt INSTANCE = new ComposableSingletons$ComposeNavigatorKt();
-    private static Function4<AnimatedContentScope, NavBackStackEntry, Composer, Integer, Unit> lambda$127448943 = ComposableLambdaKt.composableLambdaInstance(127448943, false, new Function4<AnimatedContentScope, NavBackStackEntry, Composer, Integer, Unit>() { // from class: androidx.navigation.compose.ComposableSingletons$ComposeNavigatorKt$lambda$127448943$1
-        @Override // kotlin.jvm.functions.Function4
-        public /* bridge */ /* synthetic */ Unit invoke(AnimatedContentScope animatedContentScope, NavBackStackEntry navBackStackEntry, Composer composer, Integer num) {
+    private static Function4<AnimatedContentScope, NavBackStackEntry, Composer, Integer, Unit> lambda$127448943 = ComposableLambdaKt.composableLambdaInstance(127448943, false, new Function4<AnimatedContentScope, NavBackStackEntry, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(AnimatedContentScope animatedContentScope, NavBackStackEntry navBackStackEntry, Composer composer, Integer num) {
             invoke(animatedContentScope, navBackStackEntry, composer, num.intValue());
             return Unit.INSTANCE;
         }

@@ -12,23 +12,18 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Add missing generic type declarations: [C, T] */
-/* compiled from: PredictiveBackAnimation.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class PredictiveBackAnimation$invoke$childContent$1$1<C, T> implements Function3<Child.Created<? extends C, ? extends T>, Composer, Integer, Unit> {
-    final /* synthetic */ HashSet<Object> $activeKeys;
-    final /* synthetic */ Function3<Child.Created<? extends C, ? extends T>, Composer, Integer, Unit> $content;
+    final HashSet<Object> $activeKeys;
+    final Function3<Child.Created<? extends C, ? extends T>, Composer, Integer, Unit> $content;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public PredictiveBackAnimation$invoke$childContent$1$1(Function3<? super Child.Created<? extends C, ? extends T>, ? super Composer, ? super Integer, Unit> function3, HashSet<Object> hashSet) {
+    PredictiveBackAnimation$invoke$childContent$1$1(Function3<? super Child.Created<? extends C, ? extends T>, ? super Composer, ? super Integer, Unit> function3, HashSet<Object> hashSet) {
         this.$content = function3;
         this.$activeKeys = hashSet;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(Object obj, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Object obj, Composer composer, Integer num) {
         invoke((Child.Created) obj, composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -46,8 +41,8 @@ final class PredictiveBackAnimation$invoke$childContent$1$1<C, T> implements Fun
         final HashSet<Object> hashSet = this.$activeKeys;
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$invoke$childContent$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return PredictiveBackAnimation$invoke$childContent$1$1.invoke$lambda$2$lambda$1(hashSet, child, (DisposableEffectScope) obj);
                 }
@@ -62,12 +57,11 @@ final class PredictiveBackAnimation$invoke$childContent$1$1<C, T> implements Fun
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult invoke$lambda$2$lambda$1(final HashSet hashSet, final Child.Created created, DisposableEffectScope DisposableEffect) {
+    static final DisposableEffectResult invoke$lambda$2$lambda$1(final HashSet hashSet, final Child.Created created, DisposableEffectScope DisposableEffect) {
         Intrinsics.checkNotNullParameter(DisposableEffect, "$this$DisposableEffect");
         hashSet.add(created.getKey());
-        return new DisposableEffectResult() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$invoke$childContent$1$1$invoke$lambda$2$lambda$1$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 hashSet.remove(created.getKey());
             }

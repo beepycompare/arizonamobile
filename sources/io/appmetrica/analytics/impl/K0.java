@@ -6,11 +6,10 @@ import io.appmetrica.analytics.coreutils.internal.parsing.JsonUtils;
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
 import kotlin.text.Charsets;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class K0 {
     public static String a(J0 j0) {
         try {
-            return Base64.encodeToString(new JSONObject().put("apiKey", j0.f607a).put(RemoteConfigConstants.RequestFieldKey.PACKAGE_NAME, j0.b).put("reporterType", j0.c.getStringValue()).put("processID", j0.d).put("processSessionID", j0.e).put("errorEnvironment", j0.f).toString().getBytes(Charsets.UTF_8), 0);
+            return Base64.encodeToString(new JSONObject().put("apiKey", j0.f606a).put(RemoteConfigConstants.RequestFieldKey.PACKAGE_NAME, j0.b).put("reporterType", j0.c.getStringValue()).put("processID", j0.d).put("processSessionID", j0.e).put("errorEnvironment", j0.f).toString().getBytes(Charsets.UTF_8), 0);
         } catch (Throwable unused) {
             return "";
         }

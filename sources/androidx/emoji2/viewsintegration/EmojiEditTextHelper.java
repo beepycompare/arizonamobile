@@ -6,7 +6,6 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
 import androidx.core.util.Preconditions;
-/* loaded from: classes2.dex */
 public final class EmojiEditTextHelper {
     private int mEmojiReplaceStrategy;
     private final HelperInternal mHelper;
@@ -61,7 +60,6 @@ public final class EmojiEditTextHelper {
         this.mHelper.setEnabled(z);
     }
 
-    /* loaded from: classes2.dex */
     static class HelperInternal {
         KeyListener getKeyListener(KeyListener keyListener) {
             return keyListener;
@@ -88,7 +86,6 @@ public final class EmojiEditTextHelper {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class HelperInternal19 extends HelperInternal {
         private final EditText mEditText;
         private final EmojiTextWatcher mTextWatcher;
@@ -101,17 +98,17 @@ public final class EmojiEditTextHelper {
             editText.setEditableFactory(EmojiEditableFactory.getInstance());
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiEditTextHelper.HelperInternal
+        @Override
         void setMaxEmojiCount(int i) {
             this.mTextWatcher.setMaxEmojiCount(i);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiEditTextHelper.HelperInternal
+        @Override
         void setEmojiReplaceStrategy(int i) {
             this.mTextWatcher.setEmojiReplaceStrategy(i);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiEditTextHelper.HelperInternal
+        @Override
         KeyListener getKeyListener(KeyListener keyListener) {
             if (!(keyListener instanceof EmojiKeyListener)) {
                 if (keyListener == null) {
@@ -124,17 +121,17 @@ public final class EmojiEditTextHelper {
             return keyListener;
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiEditTextHelper.HelperInternal
+        @Override
         InputConnection onCreateInputConnection(InputConnection inputConnection, EditorInfo editorInfo) {
             return inputConnection instanceof EmojiInputConnection ? inputConnection : new EmojiInputConnection(this.mEditText, inputConnection, editorInfo);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiEditTextHelper.HelperInternal
+        @Override
         void setEnabled(boolean z) {
             this.mTextWatcher.setEnabled(z);
         }
 
-        @Override // androidx.emoji2.viewsintegration.EmojiEditTextHelper.HelperInternal
+        @Override
         boolean isEnabled() {
             return this.mTextWatcher.isEnabled();
         }

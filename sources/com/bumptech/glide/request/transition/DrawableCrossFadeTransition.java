@@ -4,7 +4,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.TransitionDrawable;
 import com.bumptech.glide.request.transition.Transition;
-/* loaded from: classes4.dex */
 public class DrawableCrossFadeTransition implements Transition<Drawable> {
     private final int duration;
     private final boolean isCrossFadeEnabled;
@@ -14,7 +13,7 @@ public class DrawableCrossFadeTransition implements Transition<Drawable> {
         this.isCrossFadeEnabled = z;
     }
 
-    @Override // com.bumptech.glide.request.transition.Transition
+    @Override
     public boolean transition(Drawable drawable, Transition.ViewAdapter viewAdapter) {
         Drawable currentDrawable = viewAdapter.getCurrentDrawable();
         if (currentDrawable == null) {

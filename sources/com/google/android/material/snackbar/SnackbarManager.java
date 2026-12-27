@@ -4,7 +4,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import java.lang.ref.WeakReference;
-/* loaded from: classes4.dex */
 class SnackbarManager {
     private static final int LONG_DURATION_MS = 2750;
     static final int MSG_TIMEOUT = 0;
@@ -13,8 +12,8 @@ class SnackbarManager {
     private SnackbarRecord currentSnackbar;
     private SnackbarRecord nextSnackbar;
     private final Object lock = new Object();
-    private final Handler handler = new Handler(Looper.getMainLooper(), new Handler.Callback() { // from class: com.google.android.material.snackbar.SnackbarManager.1
-        @Override // android.os.Handler.Callback
+    private final Handler handler = new Handler(Looper.getMainLooper(), new Handler.Callback() {
+        @Override
         public boolean handleMessage(Message message) {
             if (message.what != 0) {
                 return false;
@@ -24,16 +23,13 @@ class SnackbarManager {
         }
     });
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface Callback {
+    interface Callback {
         void dismiss(int i);
 
         void show();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SnackbarManager getInstance() {
+    static SnackbarManager getInstance() {
         if (snackbarManager == null) {
             snackbarManager = new SnackbarManager();
         }
@@ -127,9 +123,7 @@ class SnackbarManager {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SnackbarRecord {
+    private static class SnackbarRecord {
         final WeakReference<Callback> callback;
         int duration;
         boolean paused;

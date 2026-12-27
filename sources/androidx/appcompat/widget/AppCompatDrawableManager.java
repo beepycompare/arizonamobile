@@ -14,7 +14,6 @@ import androidx.appcompat.R;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.ResourceManagerInternal;
 import androidx.core.graphics.ColorUtils;
-/* loaded from: classes.dex */
 public final class AppCompatDrawableManager {
     private static final boolean DEBUG = false;
     private static final PorterDuff.Mode DEFAULT_MODE = PorterDuff.Mode.SRC_IN;
@@ -28,7 +27,7 @@ public final class AppCompatDrawableManager {
                 AppCompatDrawableManager appCompatDrawableManager = new AppCompatDrawableManager();
                 INSTANCE = appCompatDrawableManager;
                 appCompatDrawableManager.mResourceManager = ResourceManagerInternal.get();
-                INSTANCE.mResourceManager.setHooks(new ResourceManagerInternal.ResourceManagerHooks() { // from class: androidx.appcompat.widget.AppCompatDrawableManager.1
+                INSTANCE.mResourceManager.setHooks(new ResourceManagerInternal.ResourceManagerHooks() {
                     private final int[] COLORFILTER_TINT_COLOR_CONTROL_NORMAL = {R.drawable.abc_textfield_search_default_mtrl_alpha, R.drawable.abc_textfield_default_mtrl_alpha, R.drawable.abc_ab_share_pack_mtrl_alpha};
                     private final int[] TINT_COLOR_CONTROL_NORMAL = {R.drawable.abc_ic_commit_search_api_mtrl_alpha, R.drawable.abc_seekbar_tick_mark_material, R.drawable.abc_ic_menu_share_mtrl_alpha, R.drawable.abc_ic_menu_copy_mtrl_am_alpha, R.drawable.abc_ic_menu_cut_mtrl_alpha, R.drawable.abc_ic_menu_selectall_mtrl_alpha, R.drawable.abc_ic_menu_paste_mtrl_am_alpha};
                     private final int[] COLORFILTER_COLOR_CONTROL_ACTIVATED = {R.drawable.abc_textfield_activated_mtrl_alpha, R.drawable.abc_textfield_search_activated_mtrl_alpha, R.drawable.abc_cab_background_top_mtrl_alpha, R.drawable.abc_text_cursor_material, R.drawable.abc_text_select_handle_left_mtrl, R.drawable.abc_text_select_handle_middle_mtrl, R.drawable.abc_text_select_handle_right_mtrl};
@@ -76,7 +75,7 @@ public final class AppCompatDrawableManager {
                         return new ColorStateList(iArr, iArr2);
                     }
 
-                    @Override // androidx.appcompat.widget.ResourceManagerInternal.ResourceManagerHooks
+                    @Override
                     public Drawable createDrawableFor(ResourceManagerInternal resourceManagerInternal, Context context, int i) {
                         if (i == R.drawable.abc_cab_background_top_material) {
                             return new LayerDrawable(new Drawable[]{resourceManagerInternal.getDrawable(context, R.drawable.abc_cab_background_internal_bg), resourceManagerInternal.getDrawable(context, R.drawable.abc_cab_background_top_mtrl_alpha)});
@@ -136,7 +135,7 @@ public final class AppCompatDrawableManager {
                         mutate.setColorFilter(AppCompatDrawableManager.getPorterDuffColorFilter(i, mode));
                     }
 
-                    @Override // androidx.appcompat.widget.ResourceManagerInternal.ResourceManagerHooks
+                    @Override
                     public boolean tintDrawable(Context context, int i, Drawable drawable) {
                         if (i == R.drawable.abc_seekbar_track_material) {
                             LayerDrawable layerDrawable = (LayerDrawable) drawable;
@@ -164,7 +163,7 @@ public final class AppCompatDrawableManager {
                         return false;
                     }
 
-                    @Override // androidx.appcompat.widget.ResourceManagerInternal.ResourceManagerHooks
+                    @Override
                     public ColorStateList getTintListForDrawableRes(Context context, int i) {
                         if (i == R.drawable.abc_edit_text_material) {
                             return AppCompatResources.getColorStateList(context, R.color.abc_tint_edittext);
@@ -202,53 +201,78 @@ public final class AppCompatDrawableManager {
                         return null;
                     }
 
-                    /* JADX WARN: Removed duplicated region for block: B:22:0x004b  */
-                    /* JADX WARN: Removed duplicated region for block: B:26:0x0060 A[RETURN] */
-                    @Override // androidx.appcompat.widget.ResourceManagerInternal.ResourceManagerHooks
+                    @Override
                     /*
                         Code decompiled incorrectly, please refer to instructions dump.
+                        To view partially-correct add '--show-bad-code' argument
                     */
-                    public boolean tintDrawableUsingColorFilter(Context context, int i, Drawable drawable) {
-                        int i2;
-                        boolean z;
-                        int round;
-                        PorterDuff.Mode mode = AppCompatDrawableManager.DEFAULT_MODE;
-                        if (arrayContains(this.COLORFILTER_TINT_COLOR_CONTROL_NORMAL, i)) {
-                            i2 = R.attr.colorControlNormal;
-                        } else if (arrayContains(this.COLORFILTER_COLOR_CONTROL_ACTIVATED, i)) {
-                            i2 = R.attr.colorControlActivated;
-                        } else {
-                            if (arrayContains(this.COLORFILTER_COLOR_BACKGROUND_MULTIPLY, i)) {
-                                mode = PorterDuff.Mode.MULTIPLY;
-                            } else if (i == R.drawable.abc_list_divider_mtrl_alpha) {
-                                round = Math.round(40.8f);
-                                i2 = 16842800;
-                                z = true;
-                                if (z) {
-                                    Drawable mutate = drawable.mutate();
-                                    mutate.setColorFilter(AppCompatDrawableManager.getPorterDuffColorFilter(ThemeUtils.getThemeAttrColor(context, i2), mode));
-                                    if (round != -1) {
-                                        mutate.setAlpha(round);
-                                    }
-                                    return true;
-                                }
-                                return false;
-                            } else if (i != R.drawable.abc_dialog_material_background) {
-                                i2 = 0;
-                                z = false;
-                                round = -1;
-                                if (z) {
-                                }
-                            }
-                            i2 = 16842801;
-                        }
-                        z = true;
-                        round = -1;
-                        if (z) {
-                        }
+                    public boolean tintDrawableUsingColorFilter(android.content.Context r6, int r7, android.graphics.drawable.Drawable r8) {
+                        /*
+                            r5 = this;
+                            android.graphics.PorterDuff$Mode r0 = androidx.appcompat.widget.AppCompatDrawableManager.access$000()
+                            int[] r1 = r5.COLORFILTER_TINT_COLOR_CONTROL_NORMAL
+                            boolean r1 = r5.arrayContains(r1, r7)
+                            r2 = 1
+                            r3 = 0
+                            r4 = -1
+                            if (r1 == 0) goto L14
+                            int r5 = androidx.appcompat.R.attr.colorControlNormal
+                        L11:
+                            r1 = r2
+                        L12:
+                            r7 = r4
+                            goto L49
+                        L14:
+                            int[] r1 = r5.COLORFILTER_COLOR_CONTROL_ACTIVATED
+                            boolean r1 = r5.arrayContains(r1, r7)
+                            if (r1 == 0) goto L1f
+                            int r5 = androidx.appcompat.R.attr.colorControlActivated
+                            goto L11
+                        L1f:
+                            int[] r1 = r5.COLORFILTER_COLOR_BACKGROUND_MULTIPLY
+                            boolean r5 = r5.arrayContains(r1, r7)
+                            r1 = 16842801(0x1010031, float:2.3693695E-38)
+                            if (r5 == 0) goto L2e
+                            android.graphics.PorterDuff$Mode r0 = android.graphics.PorterDuff.Mode.MULTIPLY
+                        L2c:
+                            r5 = r1
+                            goto L11
+                        L2e:
+                            int r5 = androidx.appcompat.R.drawable.abc_list_divider_mtrl_alpha
+                            if (r7 != r5) goto L41
+                            r5 = 1109603123(0x42233333, float:40.8)
+                            int r5 = java.lang.Math.round(r5)
+                            r7 = 16842800(0x1010030, float:2.3693693E-38)
+                            r1 = r7
+                            r7 = r5
+                            r5 = r1
+                            r1 = r2
+                            goto L49
+                        L41:
+                            int r5 = androidx.appcompat.R.drawable.abc_dialog_material_background
+                            if (r7 != r5) goto L46
+                            goto L2c
+                        L46:
+                            r5 = r3
+                            r1 = r5
+                            goto L12
+                        L49:
+                            if (r1 == 0) goto L60
+                            android.graphics.drawable.Drawable r8 = r8.mutate()
+                            int r5 = androidx.appcompat.widget.ThemeUtils.getThemeAttrColor(r6, r5)
+                            android.graphics.PorterDuffColorFilter r5 = androidx.appcompat.widget.AppCompatDrawableManager.getPorterDuffColorFilter(r5, r0)
+                            r8.setColorFilter(r5)
+                            if (r7 == r4) goto L5f
+                            r8.setAlpha(r7)
+                        L5f:
+                            return r2
+                        L60:
+                            return r3
+                        */
+                        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.AppCompatDrawableManager.AnonymousClass1.tintDrawableUsingColorFilter(android.content.Context, int, android.graphics.drawable.Drawable):boolean");
                     }
 
-                    @Override // androidx.appcompat.widget.ResourceManagerInternal.ResourceManagerHooks
+                    @Override
                     public PorterDuff.Mode getTintModeForDrawableRes(int i) {
                         if (i == R.drawable.abc_switch_thumb_material) {
                             return PorterDuff.Mode.MULTIPLY;
@@ -275,8 +299,7 @@ public final class AppCompatDrawableManager {
         return this.mResourceManager.getDrawable(context, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized Drawable getDrawable(Context context, int i, boolean z) {
+    synchronized Drawable getDrawable(Context context, int i, boolean z) {
         return this.mResourceManager.getDrawable(context, i, z);
     }
 
@@ -292,13 +315,11 @@ public final class AppCompatDrawableManager {
         return this.mResourceManager.tintDrawableUsingColorFilter(context, i, drawable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized ColorStateList getTintList(Context context, int i) {
+    synchronized ColorStateList getTintList(Context context, int i) {
         return this.mResourceManager.getTintList(context, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void tintDrawable(Drawable drawable, TintInfo tintInfo, int[] iArr) {
+    static void tintDrawable(Drawable drawable, TintInfo tintInfo, int[] iArr) {
         ResourceManagerInternal.tintDrawable(drawable, tintInfo, iArr);
     }
 

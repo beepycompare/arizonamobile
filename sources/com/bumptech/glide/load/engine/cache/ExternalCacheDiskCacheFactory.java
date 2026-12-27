@@ -5,7 +5,6 @@ import com.bumptech.glide.load.engine.cache.DiskCache;
 import com.bumptech.glide.load.engine.cache.DiskLruCacheFactory;
 import java.io.File;
 @Deprecated
-/* loaded from: classes4.dex */
 public final class ExternalCacheDiskCacheFactory extends DiskLruCacheFactory {
     public ExternalCacheDiskCacheFactory(Context context) {
         this(context, DiskCache.Factory.DEFAULT_DISK_CACHE_DIR, DiskCache.Factory.DEFAULT_DISK_CACHE_SIZE);
@@ -16,8 +15,8 @@ public final class ExternalCacheDiskCacheFactory extends DiskLruCacheFactory {
     }
 
     public ExternalCacheDiskCacheFactory(final Context context, final String str, int i) {
-        super(new DiskLruCacheFactory.CacheDirectoryGetter() { // from class: com.bumptech.glide.load.engine.cache.ExternalCacheDiskCacheFactory.1
-            @Override // com.bumptech.glide.load.engine.cache.DiskLruCacheFactory.CacheDirectoryGetter
+        super(new DiskLruCacheFactory.CacheDirectoryGetter() {
+            @Override
             public File getCacheDirectory() {
                 File externalCacheDir = context.getExternalCacheDir();
                 if (externalCacheDir == null) {

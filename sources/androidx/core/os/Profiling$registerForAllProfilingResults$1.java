@@ -17,57 +17,53 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.channels.ProduceKt;
 import kotlinx.coroutines.channels.ProducerScope;
-/* compiled from: Profiling.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/channels/ProducerScope;", "Landroid/os/ProfilingResult;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.core.os.Profiling$registerForAllProfilingResults$1", f = "Profiling.kt", i = {}, l = {79}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes2.dex */
 final class Profiling$registerForAllProfilingResults$1 extends SuspendLambda implements Function2<ProducerScope<? super ProfilingResult>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Context $context;
-    private /* synthetic */ Object L$0;
+    final Context $context;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public Profiling$registerForAllProfilingResults$1(Context context, Continuation<? super Profiling$registerForAllProfilingResults$1> continuation) {
+    Profiling$registerForAllProfilingResults$1(Context context, Continuation<? super Profiling$registerForAllProfilingResults$1> continuation) {
         super(2, continuation);
         this.$context = context;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         Profiling$registerForAllProfilingResults$1 profiling$registerForAllProfilingResults$1 = new Profiling$registerForAllProfilingResults$1(this.$context, continuation);
         profiling$registerForAllProfilingResults$1.L$0 = obj;
         return profiling$registerForAllProfilingResults$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(ProducerScope<? super ProfilingResult> producerScope, Continuation<? super Unit> continuation) {
         return ((Profiling$registerForAllProfilingResults$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             final ProducerScope producerScope = (ProducerScope) this.L$0;
-            final Consumer consumer = new Consumer() { // from class: androidx.core.os.Profiling$registerForAllProfilingResults$1$$ExternalSyntheticLambda0
-                @Override // java.util.function.Consumer
+            final Consumer consumer = new Consumer() {
+                @Override
                 public final void accept(Object obj2) {
                     Profiling$registerForAllProfilingResults$1.invokeSuspend$lambda$0(ProducerScope.this, (ProfilingResult) obj2);
                 }
             };
             final ProfilingManager profilingManager = (ProfilingManager) this.$context.getSystemService(ProfilingManager.class);
-            profilingManager.registerForAllProfilingResults(new Executor() { // from class: androidx.core.os.Profiling$registerForAllProfilingResults$1$$ExternalSyntheticLambda1
-                @Override // java.util.concurrent.Executor
+            profilingManager.registerForAllProfilingResults(new Executor() {
+                @Override
                 public final void execute(Runnable runnable) {
                     runnable.run();
                 }
             }, consumer);
             this.label = 1;
-            if (ProduceKt.awaitClose(producerScope, new Function0() { // from class: androidx.core.os.Profiling$registerForAllProfilingResults$1$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            if (ProduceKt.awaitClose(producerScope, new Function0() {
+                @Override
                 public final Object invoke() {
                     return Profiling$registerForAllProfilingResults$1.invokeSuspend$lambda$2(profilingManager, consumer);
                 }
@@ -82,14 +78,12 @@ final class Profiling$registerForAllProfilingResults$1 extends SuspendLambda imp
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void invokeSuspend$lambda$0(ProducerScope producerScope, ProfilingResult profilingResult) {
+    static final void invokeSuspend$lambda$0(ProducerScope producerScope, ProfilingResult profilingResult) {
         Intrinsics.checkNotNull(profilingResult);
         producerScope.mo9057trySendJP2dKIU(profilingResult);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$2(ProfilingManager profilingManager, Consumer consumer) {
+    static final Unit invokeSuspend$lambda$2(ProfilingManager profilingManager, Consumer consumer) {
         profilingManager.unregisterForAllProfilingResults(consumer);
         return Unit.INSTANCE;
     }

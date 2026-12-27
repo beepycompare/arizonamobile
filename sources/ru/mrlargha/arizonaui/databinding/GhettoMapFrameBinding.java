@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class GhettoMapFrameBinding implements ViewBinding {
     public final TextView balance;
     public final CardView bandCard;
@@ -64,7 +63,7 @@ public final class GhettoMapFrameBinding implements ViewBinding {
         this.title = textView10;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemQuestInfoBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final TextView tvQuestCount;
@@ -20,7 +19,7 @@ public final class ItemQuestInfoBinding implements ViewBinding {
         this.tvQuestInfo = tvQuestInfo;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

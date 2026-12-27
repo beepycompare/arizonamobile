@@ -18,16 +18,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AbstractObservableWithUpstream<TLeft, R> {
     final Function<? super TLeft, ? extends ObservableSource<TLeftEnd>> leftEnd;
     final ObservableSource<? extends TRight> other;
     final BiFunction<? super TLeft, ? super Observable<TRight>, ? extends R> resultSelector;
     final Function<? super TRight, ? extends ObservableSource<TRightEnd>> rightEnd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface JoinSupport {
+    interface JoinSupport {
         void innerClose(boolean z, LeftRightEndObserver leftRightEndObserver);
 
         void innerCloseError(Throwable th);
@@ -47,7 +44,7 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
         this.resultSelector = biFunction;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         GroupJoinDisposable groupJoinDisposable = new GroupJoinDisposable(observer, this.leftEnd, this.rightEnd, this.resultSelector);
         observer.onSubscribe(groupJoinDisposable);
@@ -59,7 +56,6 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
         this.other.subscribe(leftRightObserver2);
     }
 
-    /* loaded from: classes5.dex */
     static final class GroupJoinDisposable<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AtomicInteger implements Disposable, JoinSupport {
         private static final long serialVersionUID = -6071216598687999801L;
         volatile boolean cancelled;
@@ -87,7 +83,7 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             this.resultSelector = biFunction;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -99,7 +95,7 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -126,7 +122,6 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             errorAll(observer);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -228,7 +223,7 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             spscLinkedArrayQueue.clear();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 this.active.decrementAndGet();
@@ -238,14 +233,14 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerComplete(LeftRightObserver leftRightObserver) {
             this.disposables.delete(leftRightObserver);
             this.active.decrementAndGet();
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerValue(boolean z, Object obj) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_VALUE : RIGHT_VALUE, obj);
@@ -253,7 +248,7 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerClose(boolean z, LeftRightEndObserver leftRightEndObserver) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_CLOSE : RIGHT_CLOSE, leftRightEndObserver);
@@ -261,7 +256,7 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerCloseError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 drain();
@@ -271,92 +266,87 @@ public final class ObservableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> ex
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class LeftRightObserver extends AtomicReference<Disposable> implements Observer<Object>, Disposable {
         private static final long serialVersionUID = 1883890389173668373L;
         final boolean isLeft;
         final JoinSupport parent;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LeftRightObserver(JoinSupport joinSupport, boolean z) {
+        LeftRightObserver(JoinSupport joinSupport, boolean z) {
             this.parent = joinSupport;
             this.isLeft = z;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             this.parent.innerValue(this.isLeft, obj);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.parent.innerComplete(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class LeftRightEndObserver extends AtomicReference<Disposable> implements Observer<Object>, Disposable {
+    static final class LeftRightEndObserver extends AtomicReference<Disposable> implements Observer<Object>, Disposable {
         private static final long serialVersionUID = 1883890389173668373L;
         final int index;
         final boolean isLeft;
         final JoinSupport parent;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LeftRightEndObserver(JoinSupport joinSupport, boolean z, int i) {
+        LeftRightEndObserver(JoinSupport joinSupport, boolean z, int i) {
             this.parent = joinSupport;
             this.isLeft = z;
             this.index = i;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             if (DisposableHelper.dispose(this)) {
                 this.parent.innerClose(this.isLeft, this);
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.innerCloseError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.parent.innerClose(this.isLeft, this);
         }

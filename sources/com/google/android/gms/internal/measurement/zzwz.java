@@ -3,21 +3,18 @@ package com.google.android.gms.internal.measurement;
 import kotlin.Unit;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzwz implements Runnable {
-    final /* synthetic */ Ref.ObjectRef zza;
-    final /* synthetic */ zzws zzb;
-    final /* synthetic */ Runnable zzc;
+    final Ref.ObjectRef zza;
+    final zzws zzb;
+    final Runnable zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzwz(Ref.ObjectRef objectRef, zzws zzwsVar, Runnable runnable) {
+    zzwz(Ref.ObjectRef objectRef, zzws zzwsVar, Runnable runnable) {
         this.zza = objectRef;
         this.zzb = zzwsVar;
         this.zzc = runnable;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         if (((zzxe) this.zza.element) == null) {
             zzws zzwsVar = this.zzb;

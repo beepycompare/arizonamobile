@@ -1,17 +1,14 @@
 package ru.mrlargha.commonui.elements.donate.presentation.adapters;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import androidx.cardview.widget.CardView;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.recyclerview.widget.DiffUtil;
@@ -37,22 +34,19 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonateItemType;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonatePriceCurrencyType;
 import ru.mrlargha.commonui.elements.donate.utils.CustomGridLayoutManager;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
-import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: DonateBottomItemAdapter.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 \u001a2\u0012\u0012\u0004\u0012\u00020\u0002\u0012\b\u0012\u00060\u0003R\u00020\u00000\u0001:\u0002\u0019\u001aBO\u0012!\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005\u0012#\u0010\u000b\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0002¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\f\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\u0004\b\r\u0010\u000eJ\u001c\u0010\u0012\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0006H\u0016J\u001c\u0010\u0016\u001a\u00020\n2\n\u0010\u0017\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\u0018\u001a\u00020\u0006H\u0016R,\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R.\u0010\u000b\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0002¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\f\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010¨\u0006\u001b"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateItemModelUi;", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter$DonateBottomItemViewHolder;", "onClick", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", TtmlNode.ATTR_ID, "", "openDialog", "itemModel", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "getOnClick", "()Lkotlin/jvm/functions/Function1;", "getOpenDialog", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "DonateBottomItemViewHolder", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi, DonateBottomItemViewHolder> {
     public static final Companion Companion = new Companion(null);
-    private static final DonateBottomItemAdapter$Companion$diffUtilCallback$1 diffUtilCallback = new DiffUtil.ItemCallback<DonateItemModelUi>() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBottomItemAdapter$Companion$diffUtilCallback$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final DonateBottomItemAdapter$Companion$diffUtilCallback$1 diffUtilCallback = new DiffUtil.ItemCallback<DonateItemModelUi>() {
+        @Override
         public boolean areItemsTheSame(DonateItemModelUi oldItem, DonateItemModelUi newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return Intrinsics.areEqual(oldItem, newItem);
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(DonateItemModelUi oldItem, DonateItemModelUi newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -70,8 +64,6 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
         return this.openDialog;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public DonateBottomItemAdapter(Function1<? super Integer, Unit> onClick, Function1<? super DonateItemModelUi, Unit> openDialog) {
         super(diffUtilCallback);
         Intrinsics.checkNotNullParameter(onClick, "onClick");
@@ -80,19 +72,15 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
         this.openDialog = openDialog;
     }
 
-    /* compiled from: DonateBottomItemAdapter.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u0010\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u000f\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0017\u0010\u0010\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002¢\u0006\u0002\u0010\u0011J\u0016\u0010\u0012\u001a\u00020\u000b2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014H\u0002J\u0010\u0010\u0016\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u0017\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter$DonateBottomItemViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DonateDefaultItemBinding;", "<init>", "(Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter;Lru/mrlargha/commonui/databinding/DonateDefaultItemBinding;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonateDefaultItemBinding;", "badgesAdapter", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateItemModelUi;", "initItem", "initTitle", "setImageInfo", "(Lru/mrlargha/commonui/elements/donate/presentation/models/DonateItemModelUi;)Lkotlin/Unit;", "rvInit", "badges", "", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBadgesModelUi;", "setButtonTitle", "checkBlockType", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class DonateBottomItemViewHolder extends RecyclerView.ViewHolder {
         private final DonateBadgesAdapter badgesAdapter;
         private final DonateDefaultItemBinding binding;
-        final /* synthetic */ DonateBottomItemAdapter this$0;
+        final DonateBottomItemAdapter this$0;
 
-        /* compiled from: DonateBottomItemAdapter.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[DonateBlockType.values().length];
@@ -112,7 +100,6 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
             }
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public DonateBottomItemViewHolder(DonateBottomItemAdapter donateBottomItemAdapter, DonateDefaultItemBinding binding) {
             super(binding.getRoot());
             Intrinsics.checkNotNullParameter(binding, "binding");
@@ -169,15 +156,14 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
                     donateDefaultItemBinding.cardContainer.setCardBackgroundColor(Color.parseColor(donateItemModelUi.getEffectColor()));
                 }
             }
-            donateDefaultItemBinding.btnBuy.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBottomItemAdapter$DonateBottomItemViewHolder$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            donateDefaultItemBinding.btnBuy.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DonateBottomItemAdapter.DonateBottomItemViewHolder.initItem$lambda$0$0(DonateItemModelUi.this, donateBottomItemAdapter, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void initItem$lambda$0$0(DonateItemModelUi donateItemModelUi, DonateBottomItemAdapter donateBottomItemAdapter, View view) {
             if (donateItemModelUi.getItemType() == DonateItemType.RATE) {
                 donateBottomItemAdapter.getOnClick().invoke(Integer.valueOf(donateItemModelUi.getId()));
@@ -190,74 +176,16 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:13:0x00f9, code lost:
-            if (r9.getTextGradientColor().size() > 1) goto L14;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private final void initTitle(DonateItemModelUi donateItemModelUi) {
-            boolean z;
-            DonateDefaultItemBinding donateDefaultItemBinding = this.binding;
-            if (donateItemModelUi.getItemType() == DonateItemType.RATE) {
-                LinearLayout rateContainer = donateDefaultItemBinding.rateContainer;
-                Intrinsics.checkNotNullExpressionValue(rateContainer, "rateContainer");
-                rateContainer.setVisibility(0);
-                LinearLayout gradientTextContainer = donateDefaultItemBinding.gradientTextContainer;
-                Intrinsics.checkNotNullExpressionValue(gradientTextContainer, "gradientTextContainer");
-                gradientTextContainer.setVisibility(8);
-                TextView tvName = donateDefaultItemBinding.tvName;
-                Intrinsics.checkNotNullExpressionValue(tvName, "tvName");
-                tvName.setVisibility(8);
-                ImageView ivRateAz = donateDefaultItemBinding.ivRateAz;
-                Intrinsics.checkNotNullExpressionValue(ivRateAz, "ivRateAz");
-                ivRateAz.setVisibility(0);
-                donateDefaultItemBinding.ivAzCoinIc.setImageResource(R.drawable.ic_dollar);
-                donateDefaultItemBinding.ivAzCoinIc.setImageTintList(ColorStateList.valueOf(Color.parseColor("#CCFFFFFF")));
-                Log.d(DonateUtilsKt.DONATE_TAG, "updateItem:  " + donateItemModelUi.getTotalEarnings());
-                donateDefaultItemBinding.tvAzCoins.setText(String.valueOf(donateItemModelUi.getTotalEarnings()));
-                donateDefaultItemBinding.tvMoney.setText("1");
-            } else if (donateItemModelUi.getItemType() == DonateItemType.EXP) {
-                LinearLayout rateContainer2 = donateDefaultItemBinding.rateContainer;
-                Intrinsics.checkNotNullExpressionValue(rateContainer2, "rateContainer");
-                rateContainer2.setVisibility(0);
-                LinearLayout gradientTextContainer2 = donateDefaultItemBinding.gradientTextContainer;
-                Intrinsics.checkNotNullExpressionValue(gradientTextContainer2, "gradientTextContainer");
-                gradientTextContainer2.setVisibility(8);
-                TextView tvName2 = donateDefaultItemBinding.tvName;
-                Intrinsics.checkNotNullExpressionValue(tvName2, "tvName");
-                tvName2.setVisibility(8);
-                ImageView ivRateAz2 = donateDefaultItemBinding.ivRateAz;
-                Intrinsics.checkNotNullExpressionValue(ivRateAz2, "ivRateAz");
-                ivRateAz2.setVisibility(8);
-                donateDefaultItemBinding.ivAzCoinIc.setImageResource(R.drawable.ic_az_coins);
-                donateDefaultItemBinding.ivAzCoinIc.setImageTintList(null);
-                donateDefaultItemBinding.tvAzCoins.setText(String.valueOf(donateItemModelUi.getTotalEarnings()));
-                donateDefaultItemBinding.tvMoney.setText("1 exp");
-            } else {
-                LinearLayout rateContainer3 = donateDefaultItemBinding.rateContainer;
-                Intrinsics.checkNotNullExpressionValue(rateContainer3, "rateContainer");
-                rateContainer3.setVisibility(8);
-                if (!donateItemModelUi.getTextGradientColor().isEmpty()) {
-                    z = true;
-                }
-                z = false;
-                LinearLayout gradientTextContainer3 = donateDefaultItemBinding.gradientTextContainer;
-                Intrinsics.checkNotNullExpressionValue(gradientTextContainer3, "gradientTextContainer");
-                gradientTextContainer3.setVisibility(z ? 0 : 8);
-                TextView tvName3 = donateDefaultItemBinding.tvName;
-                Intrinsics.checkNotNullExpressionValue(tvName3, "tvName");
-                tvName3.setVisibility(z ? 8 : 0);
-                if (UtilsKt.isArizonaType()) {
-                    donateDefaultItemBinding.tvName.setText(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, donateItemModelUi.getName(), 0.0f, null, 3, null));
-                } else if (z) {
-                    donateDefaultItemBinding.tvSecondTitle.setColorList(DonateUtilsKt.convertColorList(donateItemModelUi.getTextGradientColor()));
-                    donateDefaultItemBinding.tvFirstTitle.setText(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, DonateUtilsKt.splitOnPart(donateItemModelUi.getName()).getFirst(), 0.0f, null, 3, null));
-                    donateDefaultItemBinding.tvSecondTitle.setText(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, DonateUtilsKt.splitOnPart(donateItemModelUi.getName()).getSecond(), 0.0f, null, 3, null));
-                } else {
-                    donateDefaultItemBinding.tvName.setText(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, donateItemModelUi.getName(), 0.0f, null, 3, null));
-                }
-            }
+        private final void initTitle(ru.mrlargha.commonui.elements.donate.presentation.models.DonateItemModelUi r9) {
+            /*
+                Method dump skipped, instructions count: 417
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBottomItemAdapter.DonateBottomItemViewHolder.initTitle(ru.mrlargha.commonui.elements.donate.presentation.models.DonateItemModelUi):void");
         }
 
         private final Unit setImageInfo(DonateItemModelUi donateItemModelUi) {
@@ -278,8 +206,8 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
 
         private final void rvInit(final List<DonateBadgesModelUi> list) {
             final DonateDefaultItemBinding donateDefaultItemBinding = this.binding;
-            donateDefaultItemBinding.rvTags.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBottomItemAdapter$DonateBottomItemViewHolder$rvInit$1$1
-                @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+            donateDefaultItemBinding.rvTags.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
                 public void onGlobalLayout() {
                     DonateBadgesAdapter donateBadgesAdapter;
                     DonateBadgesAdapter donateBadgesAdapter2;
@@ -319,7 +247,7 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
 
         private final void checkBlockType(DonateItemModelUi donateItemModelUi) {
             DonateDefaultItemBinding donateDefaultItemBinding = this.binding;
-            int i = WhenMappings.$EnumSwitchMapping$0[donateItemModelUi.m11923getBlockType().ordinal()];
+            int i = WhenMappings.$EnumSwitchMapping$0[donateItemModelUi.m11924getBlockType().ordinal()];
             if (i == 1) {
                 LinearLayout blockContainer = donateDefaultItemBinding.blockContainer;
                 Intrinsics.checkNotNullExpressionValue(blockContainer, "blockContainer");
@@ -340,13 +268,13 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public DonateBottomItemViewHolder onCreateViewHolder(final ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         final DonateDefaultItemBinding inflate = DonateDefaultItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
         Intrinsics.checkNotNullExpressionValue(inflate, "inflate(...)");
-        parent.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBottomItemAdapter$onCreateViewHolder$1
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        parent.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 parent.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                 ViewGroup.LayoutParams layoutParams = inflate.getRoot().getLayoutParams();
@@ -359,7 +287,7 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
         return new DonateBottomItemViewHolder(this, inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(DonateBottomItemViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         DonateItemModelUi donateItemModelUi = getCurrentList().get(i);
@@ -367,11 +295,9 @@ public final class DonateBottomItemAdapter extends ListAdapter<DonateItemModelUi
         holder.onBind(donateItemModelUi);
     }
 
-    /* compiled from: DonateBottomItemAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter$Companion;", "", "<init>", "()V", "diffUtilCallback", "ru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter$Companion$diffUtilCallback$1", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBottomItemAdapter$Companion$diffUtilCallback$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -1,7 +1,6 @@
 package com.bumptech.glide.load.data.mediastore;
 
 import android.content.ContentResolver;
-import android.database.Cursor;
 import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Log;
@@ -13,7 +12,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-/* loaded from: classes4.dex */
 class ThumbnailStreamOpener {
     private static final FileService DEFAULT_SERVICE = new FileService();
     private static final String TAG = "ThumbStreamOpener";
@@ -23,8 +21,7 @@ class ThumbnailStreamOpener {
     private final ThumbnailQuery query;
     private final FileService service;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ThumbnailStreamOpener(List<ImageHeaderParser> list, ThumbnailQuery thumbnailQuery, ArrayPool arrayPool, ContentResolver contentResolver) {
+    ThumbnailStreamOpener(List<ImageHeaderParser> list, ThumbnailQuery thumbnailQuery, ArrayPool arrayPool, ContentResolver contentResolver) {
         this(list, DEFAULT_SERVICE, thumbnailQuery, arrayPool, contentResolver);
     }
 
@@ -36,8 +33,7 @@ class ThumbnailStreamOpener {
         this.parsers = list;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getOrientation(Uri uri) {
+    int getOrientation(Uri uri) {
         InputStream inputStream = null;
         try {
             try {
@@ -92,61 +88,65 @@ class ThumbnailStreamOpener {
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x004b  */
-    /* JADX WARN: Type inference failed for: r2v0 */
-    /* JADX WARN: Type inference failed for: r2v1, types: [android.database.Cursor] */
-    /* JADX WARN: Type inference failed for: r2v2 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private String getPath(Uri uri) {
-        Cursor cursor;
-        ?? r2 = 0;
-        try {
-            try {
-                cursor = this.query.query(uri);
-                if (cursor != null) {
-                    try {
-                        if (cursor.moveToFirst()) {
-                            String string = cursor.getString(0);
-                            if (cursor != null) {
-                                cursor.close();
-                            }
-                            return string;
-                        }
-                    } catch (SecurityException e) {
-                        e = e;
-                        if (Log.isLoggable(TAG, 3)) {
-                            Log.d(TAG, "Failed to query for thumbnail for Uri: " + uri, e);
-                        }
-                        if (cursor != null) {
-                            cursor.close();
-                        }
-                        return null;
-                    }
-                }
-                if (cursor != null) {
-                    cursor.close();
-                }
-                return null;
-            } catch (Throwable th) {
-                th = th;
-                r2 = this;
-                if (r2 != 0) {
-                    r2.close();
-                }
-                throw th;
-            }
-        } catch (SecurityException e2) {
-            e = e2;
-            cursor = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (r2 != 0) {
-            }
-            throw th;
-        }
+    private java.lang.String getPath(android.net.Uri r6) {
+        /*
+            r5 = this;
+            java.lang.String r0 = "ThumbStreamOpener"
+            java.lang.String r1 = "Failed to query for thumbnail for Uri: "
+            r2 = 0
+            com.bumptech.glide.load.data.mediastore.ThumbnailQuery r5 = r5.query     // Catch: java.lang.Throwable -> L26 java.lang.SecurityException -> L28
+            android.database.Cursor r5 = r5.query(r6)     // Catch: java.lang.Throwable -> L26 java.lang.SecurityException -> L28
+            if (r5 == 0) goto L20
+            boolean r3 = r5.moveToFirst()     // Catch: java.lang.SecurityException -> L1e java.lang.Throwable -> L47
+            if (r3 == 0) goto L20
+            r3 = 0
+            java.lang.String r6 = r5.getString(r3)     // Catch: java.lang.SecurityException -> L1e java.lang.Throwable -> L47
+            if (r5 == 0) goto L1d
+            r5.close()
+        L1d:
+            return r6
+        L1e:
+            r3 = move-exception
+            goto L2a
+        L20:
+            if (r5 == 0) goto L25
+            r5.close()
+        L25:
+            return r2
+        L26:
+            r6 = move-exception
+            goto L49
+        L28:
+            r3 = move-exception
+            r5 = r2
+        L2a:
+            r4 = 3
+            boolean r4 = android.util.Log.isLoggable(r0, r4)     // Catch: java.lang.Throwable -> L47
+            if (r4 == 0) goto L41
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L47
+            r4.<init>(r1)     // Catch: java.lang.Throwable -> L47
+            java.lang.StringBuilder r6 = r4.append(r6)     // Catch: java.lang.Throwable -> L47
+            java.lang.String r6 = r6.toString()     // Catch: java.lang.Throwable -> L47
+            android.util.Log.d(r0, r6, r3)     // Catch: java.lang.Throwable -> L47
+        L41:
+            if (r5 == 0) goto L46
+            r5.close()
+        L46:
+            return r2
+        L47:
+            r6 = move-exception
+            r2 = r5
+        L49:
+            if (r2 == 0) goto L4e
+            r2.close()
+        L4e:
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.load.data.mediastore.ThumbnailStreamOpener.getPath(android.net.Uri):java.lang.String");
     }
 
     private boolean isValid(File file) {

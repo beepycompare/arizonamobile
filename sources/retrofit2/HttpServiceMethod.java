@@ -9,9 +9,7 @@ import kotlin.coroutines.Continuation;
 import okhttp3.Call;
 import okhttp3.ResponseBody;
 import retrofit2.Utils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes6.dex */
-public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMethod<ReturnT> {
+abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMethod<ReturnT> {
     private final Call.Factory callFactory;
     private final RequestFactory requestFactory;
     private final Converter<ResponseBody, ResponseT> responseConverter;
@@ -19,8 +17,7 @@ public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMetho
     @Nullable
     protected abstract ReturnT adapt(Call<ResponseT> call, Object[] objArr);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <ResponseT, ReturnT> HttpServiceMethod<ResponseT, ReturnT> parseAnnotations(Retrofit retrofit, Method method, RequestFactory requestFactory) {
+    static <ResponseT, ReturnT> HttpServiceMethod<ResponseT, ReturnT> parseAnnotations(Retrofit retrofit, Method method, RequestFactory requestFactory) {
         Type genericReturnType;
         boolean z;
         boolean z2;
@@ -93,16 +90,13 @@ public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMetho
         this.responseConverter = converter;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // retrofit2.ServiceMethod
+    @Override
     @Nullable
-    public final ReturnT invoke(Object obj, Object[] objArr) {
+    final ReturnT invoke(Object obj, Object[] objArr) {
         return adapt(new OkHttpCall(this.requestFactory, obj, objArr, this.callFactory, this.responseConverter), objArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class CallAdapted<ResponseT, ReturnT> extends HttpServiceMethod<ResponseT, ReturnT> {
+    static final class CallAdapted<ResponseT, ReturnT> extends HttpServiceMethod<ResponseT, ReturnT> {
         private final CallAdapter<ResponseT, ReturnT> callAdapter;
 
         CallAdapted(RequestFactory requestFactory, Call.Factory factory, Converter<ResponseBody, ResponseT> converter, CallAdapter<ResponseT, ReturnT> callAdapter) {
@@ -110,15 +104,13 @@ public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMetho
             this.callAdapter = callAdapter;
         }
 
-        @Override // retrofit2.HttpServiceMethod
+        @Override
         protected ReturnT adapt(Call<ResponseT> call, Object[] objArr) {
             return this.callAdapter.adapt(call);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class SuspendForResponse<ResponseT> extends HttpServiceMethod<ResponseT, Object> {
+    static final class SuspendForResponse<ResponseT> extends HttpServiceMethod<ResponseT, Object> {
         private final CallAdapter<ResponseT, Call<ResponseT>> callAdapter;
 
         SuspendForResponse(RequestFactory requestFactory, Call.Factory factory, Converter<ResponseBody, ResponseT> converter, CallAdapter<ResponseT, Call<ResponseT>> callAdapter) {
@@ -126,7 +118,7 @@ public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMetho
             this.callAdapter = callAdapter;
         }
 
-        @Override // retrofit2.HttpServiceMethod
+        @Override
         protected Object adapt(Call<ResponseT> call, Object[] objArr) {
             Call<ResponseT> adapt = this.callAdapter.adapt(call);
             Continuation continuation = (Continuation) objArr[objArr.length - 1];
@@ -138,9 +130,7 @@ public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMetho
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class SuspendForBody<ResponseT> extends HttpServiceMethod<ResponseT, Object> {
+    static final class SuspendForBody<ResponseT> extends HttpServiceMethod<ResponseT, Object> {
         private final CallAdapter<ResponseT, Call<ResponseT>> callAdapter;
         private final boolean isNullable;
         private final boolean isUnit;
@@ -152,7 +142,7 @@ public abstract class HttpServiceMethod<ResponseT, ReturnT> extends ServiceMetho
             this.isUnit = z2;
         }
 
-        @Override // retrofit2.HttpServiceMethod
+        @Override
         protected Object adapt(Call<ResponseT> call, Object[] objArr) {
             Call<ResponseT> adapt = this.callAdapter.adapt(call);
             Continuation continuation = (Continuation) objArr[objArr.length - 1];

@@ -2,11 +2,8 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.ecommerce.ECommerceReferrer;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class Ng {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f691a;
+    public final String f690a;
     public final String b;
     public final Dj c;
 
@@ -15,11 +12,11 @@ public final class Ng {
     }
 
     public final String toString() {
-        return "ReferrerWrapper{type='" + this.f691a + "', identifier='" + this.b + "', screen=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "ReferrerWrapper{type='" + this.f690a + "', identifier='" + this.b + "', screen=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Ng(String str, String str2, Dj dj) {
-        this.f691a = str;
+        this.f690a = str;
         this.b = str2;
         this.c = dj;
     }

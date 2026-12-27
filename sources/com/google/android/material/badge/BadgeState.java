@@ -12,7 +12,6 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.resources.TextAppearance;
 import java.util.Locale;
-/* loaded from: classes4.dex */
 public final class BadgeState {
     private static final String BADGE_RESOURCE_TAG = "badge";
     int badgeFixedEdge;
@@ -28,8 +27,7 @@ public final class BadgeState {
     int offsetAlignmentMode;
     private final State overridingState;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BadgeState(Context context, int i, int i2, int i3, State state) {
+    BadgeState(Context context, int i, int i2, int i3, State state) {
         CharSequence charSequence;
         int i4;
         int i5;
@@ -244,348 +242,285 @@ public final class BadgeState {
         return ThemeEnforcement.obtainStyledAttributes(context, attributeSet, R.styleable.Badge, i2, i4 == 0 ? i3 : i4, new int[0]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public State getOverridingState() {
+    State getOverridingState() {
         return this.overridingState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isVisible() {
+    boolean isVisible() {
         return this.currentState.isVisible.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setVisible(boolean z) {
+    void setVisible(boolean z) {
         this.overridingState.isVisible = Boolean.valueOf(z);
         this.currentState.isVisible = Boolean.valueOf(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasNumber() {
+    boolean hasNumber() {
         return this.currentState.number != -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getNumber() {
+    int getNumber() {
         return this.currentState.number;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNumber(int i) {
+    void setNumber(int i) {
         this.overridingState.number = i;
         this.currentState.number = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearNumber() {
+    void clearNumber() {
         setNumber(-1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasText() {
+    boolean hasText() {
         return this.currentState.text != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getText() {
+    String getText() {
         return this.currentState.text;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setText(String str) {
+    void setText(String str) {
         this.overridingState.text = str;
         this.currentState.text = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearText() {
+    void clearText() {
         setText(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAlpha() {
+    int getAlpha() {
         return this.currentState.alpha;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAlpha(int i) {
+    void setAlpha(int i) {
         this.overridingState.alpha = i;
         this.currentState.alpha = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMaxCharacterCount() {
+    int getMaxCharacterCount() {
         return this.currentState.maxCharacterCount;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMaxCharacterCount(int i) {
+    void setMaxCharacterCount(int i) {
         this.overridingState.maxCharacterCount = i;
         this.currentState.maxCharacterCount = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMaxNumber() {
+    int getMaxNumber() {
         return this.currentState.maxNumber;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMaxNumber(int i) {
+    void setMaxNumber(int i) {
         this.overridingState.maxNumber = i;
         this.currentState.maxNumber = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBackgroundColor() {
+    int getBackgroundColor() {
         return this.currentState.backgroundColor.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBackgroundColor(int i) {
+    void setBackgroundColor(int i) {
         this.overridingState.backgroundColor = Integer.valueOf(i);
         this.currentState.backgroundColor = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeTextColor() {
+    int getBadgeTextColor() {
         return this.currentState.badgeTextColor.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeTextColor(int i) {
+    void setBadgeTextColor(int i) {
         this.overridingState.badgeTextColor = Integer.valueOf(i);
         this.currentState.badgeTextColor = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getTextAppearanceResId() {
+    int getTextAppearanceResId() {
         return this.currentState.badgeTextAppearanceResId.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setTextAppearanceResId(int i) {
+    void setTextAppearanceResId(int i) {
         this.overridingState.badgeTextAppearanceResId = Integer.valueOf(i);
         this.currentState.badgeTextAppearanceResId = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeShapeAppearanceResId() {
+    int getBadgeShapeAppearanceResId() {
         return this.currentState.badgeShapeAppearanceResId.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeShapeAppearanceResId(int i) {
+    void setBadgeShapeAppearanceResId(int i) {
         this.overridingState.badgeShapeAppearanceResId = Integer.valueOf(i);
         this.currentState.badgeShapeAppearanceResId = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeShapeAppearanceOverlayResId() {
+    int getBadgeShapeAppearanceOverlayResId() {
         return this.currentState.badgeShapeAppearanceOverlayResId.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeShapeAppearanceOverlayResId(int i) {
+    void setBadgeShapeAppearanceOverlayResId(int i) {
         this.overridingState.badgeShapeAppearanceOverlayResId = Integer.valueOf(i);
         this.currentState.badgeShapeAppearanceOverlayResId = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeWithTextShapeAppearanceResId() {
+    int getBadgeWithTextShapeAppearanceResId() {
         return this.currentState.badgeWithTextShapeAppearanceResId.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeWithTextShapeAppearanceResId(int i) {
+    void setBadgeWithTextShapeAppearanceResId(int i) {
         this.overridingState.badgeWithTextShapeAppearanceResId = Integer.valueOf(i);
         this.currentState.badgeWithTextShapeAppearanceResId = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeWithTextShapeAppearanceOverlayResId() {
+    int getBadgeWithTextShapeAppearanceOverlayResId() {
         return this.currentState.badgeWithTextShapeAppearanceOverlayResId.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeWithTextShapeAppearanceOverlayResId(int i) {
+    void setBadgeWithTextShapeAppearanceOverlayResId(int i) {
         this.overridingState.badgeWithTextShapeAppearanceOverlayResId = Integer.valueOf(i);
         this.currentState.badgeWithTextShapeAppearanceOverlayResId = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeGravity() {
+    int getBadgeGravity() {
         return this.currentState.badgeGravity.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeGravity(int i) {
+    void setBadgeGravity(int i) {
         this.overridingState.badgeGravity = Integer.valueOf(i);
         this.currentState.badgeGravity = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeHorizontalPadding() {
+    int getBadgeHorizontalPadding() {
         return this.currentState.badgeHorizontalPadding.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeHorizontalPadding(int i) {
+    void setBadgeHorizontalPadding(int i) {
         this.overridingState.badgeHorizontalPadding = Integer.valueOf(i);
         this.currentState.badgeHorizontalPadding = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getBadgeVerticalPadding() {
+    int getBadgeVerticalPadding() {
         return this.currentState.badgeVerticalPadding.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadgeVerticalPadding(int i) {
+    void setBadgeVerticalPadding(int i) {
         this.overridingState.badgeVerticalPadding = Integer.valueOf(i);
         this.currentState.badgeVerticalPadding = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getHorizontalOffsetWithoutText() {
+    int getHorizontalOffsetWithoutText() {
         return this.currentState.horizontalOffsetWithoutText.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setHorizontalOffsetWithoutText(int i) {
+    void setHorizontalOffsetWithoutText(int i) {
         this.overridingState.horizontalOffsetWithoutText = Integer.valueOf(i);
         this.currentState.horizontalOffsetWithoutText = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getVerticalOffsetWithoutText() {
+    int getVerticalOffsetWithoutText() {
         return this.currentState.verticalOffsetWithoutText.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setVerticalOffsetWithoutText(int i) {
+    void setVerticalOffsetWithoutText(int i) {
         this.overridingState.verticalOffsetWithoutText = Integer.valueOf(i);
         this.currentState.verticalOffsetWithoutText = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getHorizontalOffsetWithText() {
+    int getHorizontalOffsetWithText() {
         return this.currentState.horizontalOffsetWithText.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setHorizontalOffsetWithText(int i) {
+    void setHorizontalOffsetWithText(int i) {
         this.overridingState.horizontalOffsetWithText = Integer.valueOf(i);
         this.currentState.horizontalOffsetWithText = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getVerticalOffsetWithText() {
+    int getVerticalOffsetWithText() {
         return this.currentState.verticalOffsetWithText.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setVerticalOffsetWithText(int i) {
+    void setVerticalOffsetWithText(int i) {
         this.overridingState.verticalOffsetWithText = Integer.valueOf(i);
         this.currentState.verticalOffsetWithText = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getLargeFontVerticalOffsetAdjustment() {
+    int getLargeFontVerticalOffsetAdjustment() {
         return this.currentState.largeFontVerticalOffsetAdjustment.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setLargeFontVerticalOffsetAdjustment(int i) {
+    void setLargeFontVerticalOffsetAdjustment(int i) {
         this.overridingState.largeFontVerticalOffsetAdjustment = Integer.valueOf(i);
         this.currentState.largeFontVerticalOffsetAdjustment = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAdditionalHorizontalOffset() {
+    int getAdditionalHorizontalOffset() {
         return this.currentState.additionalHorizontalOffset.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAdditionalHorizontalOffset(int i) {
+    void setAdditionalHorizontalOffset(int i) {
         this.overridingState.additionalHorizontalOffset = Integer.valueOf(i);
         this.currentState.additionalHorizontalOffset = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAdditionalVerticalOffset() {
+    int getAdditionalVerticalOffset() {
         return this.currentState.additionalVerticalOffset.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAdditionalVerticalOffset(int i) {
+    void setAdditionalVerticalOffset(int i) {
         this.overridingState.additionalVerticalOffset = Integer.valueOf(i);
         this.currentState.additionalVerticalOffset = Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getContentDescriptionForText() {
+    CharSequence getContentDescriptionForText() {
         return this.currentState.contentDescriptionForText;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setContentDescriptionForText(CharSequence charSequence) {
+    void setContentDescriptionForText(CharSequence charSequence) {
         this.overridingState.contentDescriptionForText = charSequence;
         this.currentState.contentDescriptionForText = charSequence;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getContentDescriptionNumberless() {
+    CharSequence getContentDescriptionNumberless() {
         return this.currentState.contentDescriptionNumberless;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setContentDescriptionNumberless(CharSequence charSequence) {
+    void setContentDescriptionNumberless(CharSequence charSequence) {
         this.overridingState.contentDescriptionNumberless = charSequence;
         this.currentState.contentDescriptionNumberless = charSequence;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getContentDescriptionQuantityStrings() {
+    int getContentDescriptionQuantityStrings() {
         return this.currentState.contentDescriptionQuantityStrings;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setContentDescriptionQuantityStringsResource(int i) {
+    void setContentDescriptionQuantityStringsResource(int i) {
         this.overridingState.contentDescriptionQuantityStrings = i;
         this.currentState.contentDescriptionQuantityStrings = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getContentDescriptionExceedsMaxBadgeNumberStringResource() {
+    int getContentDescriptionExceedsMaxBadgeNumberStringResource() {
         return this.currentState.contentDescriptionExceedsMaxBadgeNumberRes;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setContentDescriptionExceedsMaxBadgeNumberStringResource(int i) {
+    void setContentDescriptionExceedsMaxBadgeNumberStringResource(int i) {
         this.overridingState.contentDescriptionExceedsMaxBadgeNumberRes = i;
         this.currentState.contentDescriptionExceedsMaxBadgeNumberRes = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Locale getNumberLocale() {
+    Locale getNumberLocale() {
         return this.currentState.numberLocale;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNumberLocale(Locale locale) {
+    void setNumberLocale(Locale locale) {
         this.overridingState.numberLocale = locale;
         this.currentState.numberLocale = locale;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public boolean isAutoAdjustedToGrandparentBounds() {
+    boolean isAutoAdjustedToGrandparentBounds() {
         return this.currentState.autoAdjustToWithinGrandparentBounds.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public void setAutoAdjustToGrandparentBounds(boolean z) {
+    void setAutoAdjustToGrandparentBounds(boolean z) {
         this.overridingState.autoAdjustToWithinGrandparentBounds = Boolean.valueOf(z);
         this.currentState.autoAdjustToWithinGrandparentBounds = Boolean.valueOf(z);
     }
@@ -594,18 +529,15 @@ public final class BadgeState {
         return MaterialResources.getColorStateList(context, typedArray, i).getDefaultColor();
     }
 
-    /* loaded from: classes4.dex */
     public static final class State implements Parcelable {
         private static final int BADGE_NUMBER_NONE = -1;
-        public static final Parcelable.Creator<State> CREATOR = new Parcelable.Creator<State>() { // from class: com.google.android.material.badge.BadgeState.State.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<State> CREATOR = new Parcelable.Creator<State>() {
+            @Override
             public State createFromParcel(Parcel parcel) {
                 return new State(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public State[] newArray(int i) {
                 return new State[i];
             }
@@ -643,7 +575,7 @@ public final class BadgeState {
         private Integer verticalOffsetWithText;
         private Integer verticalOffsetWithoutText;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -694,7 +626,7 @@ public final class BadgeState {
             this.badgeFixedEdge = (Integer) parcel.readSerializable();
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeInt(this.badgeResId);
             parcel.writeSerializable(this.backgroundColor);

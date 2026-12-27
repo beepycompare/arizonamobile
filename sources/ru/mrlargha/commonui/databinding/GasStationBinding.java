@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class GasStationBinding implements ViewBinding {
     public final AppCompatImageView gsCloseButton;
     public final ConstraintLayout gsFuelButton100;
@@ -121,7 +120,7 @@ public final class GasStationBinding implements ViewBinding {
         this.gsWaterDiesel = gsWaterDiesel;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

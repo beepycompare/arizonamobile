@@ -1,7 +1,6 @@
 package androidx.dynamicanimation.animation;
 
 import androidx.dynamicanimation.animation.DynamicAnimation;
-/* loaded from: classes2.dex */
 public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
     private final DragForce mFlingForce;
 
@@ -31,25 +30,25 @@ public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
         return this.mFlingForce.getFrictionScalar();
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     public FlingAnimation setMinValue(float f) {
         super.setMinValue(f);
         return this;
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     public FlingAnimation setMaxValue(float f) {
         super.setMaxValue(f);
         return this;
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     public FlingAnimation setStartVelocity(float f) {
         super.setStartVelocity(f);
         return this;
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     boolean updateValueAndVelocity(long j) {
         DynamicAnimation.MassState updateValueAndVelocity = this.mFlingForce.updateValueAndVelocity(this.mValue, this.mVelocity, j);
         this.mValue = updateValueAndVelocity.mValue;
@@ -65,24 +64,22 @@ public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
         }
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     float getAcceleration(float f, float f2) {
         return this.mFlingForce.getAcceleration(f, f2);
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     boolean isAtEquilibrium(float f, float f2) {
         return f >= this.mMaxValue || f <= this.mMinValue || this.mFlingForce.isAtEquilibrium(f, f2);
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     void setValueThreshold(float f) {
         this.mFlingForce.setValueThreshold(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class DragForce implements Force {
+    static final class DragForce implements Force {
         private static final float DEFAULT_FRICTION = -4.2f;
         private static final float VELOCITY_THRESHOLD_MULTIPLIER = 62.5f;
         private float mFriction = DEFAULT_FRICTION;
@@ -110,12 +107,12 @@ public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
             return this.mMassState;
         }
 
-        @Override // androidx.dynamicanimation.animation.Force
+        @Override
         public float getAcceleration(float f, float f2) {
             return f2 * this.mFriction;
         }
 
-        @Override // androidx.dynamicanimation.animation.Force
+        @Override
         public boolean isAtEquilibrium(float f, float f2) {
             return Math.abs(f2) < this.mVelocityThreshold;
         }

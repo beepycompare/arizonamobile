@@ -15,21 +15,16 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: VideoPlayer.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.download.screen.ui.compose.VideoPlayerKt$ExoPlayerView$2$1", f = "VideoPlayer.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class VideoPlayerKt$ExoPlayerView$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ MutableState<ExoPlayer> $exoPlayer$delegate;
-    final /* synthetic */ LifecycleOwner $lifecycleOwner;
-    final /* synthetic */ MediaItem $mediaSource;
-    final /* synthetic */ MutableState<Boolean> $wasPlayingBeforeLifecyclePause;
+final class VideoPlayerKt$ExoPlayerView$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final MutableState<ExoPlayer> $exoPlayer$delegate;
+    final LifecycleOwner $lifecycleOwner;
+    final MediaItem $mediaSource;
+    final MutableState<Boolean> $wasPlayingBeforeLifecyclePause;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public VideoPlayerKt$ExoPlayerView$2$1(MediaItem mediaItem, LifecycleOwner lifecycleOwner, MutableState<Boolean> mutableState, MutableState<ExoPlayer> mutableState2, Continuation<? super VideoPlayerKt$ExoPlayerView$2$1> continuation) {
+    VideoPlayerKt$ExoPlayerView$2$1(MediaItem mediaItem, LifecycleOwner lifecycleOwner, MutableState<Boolean> mutableState, MutableState<ExoPlayer> mutableState2, Continuation<? super VideoPlayerKt$ExoPlayerView$2$1> continuation) {
         super(2, continuation);
         this.$mediaSource = mediaItem;
         this.$lifecycleOwner = lifecycleOwner;
@@ -37,17 +32,17 @@ public final class VideoPlayerKt$ExoPlayerView$2$1 extends SuspendLambda impleme
         this.$exoPlayer$delegate = mutableState2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new VideoPlayerKt$ExoPlayerView$2$1(this.$mediaSource, this.$lifecycleOwner, this.$wasPlayingBeforeLifecyclePause, this.$exoPlayer$delegate, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((VideoPlayerKt$ExoPlayerView$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         ExoPlayer ExoPlayerView$lambda$1;
         ExoPlayer ExoPlayerView$lambda$12;

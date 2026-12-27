@@ -11,9 +11,7 @@ import androidx.compose.runtime.ComposerKt;
 import androidx.compose.ui.graphics.Shape;
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: FloatingActionButton.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\f\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J7\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u00052\b\b\u0002\u0010\u001a\u001a\u00020\u00052\b\b\u0002\u0010\u001b\u001a\u00020\u00052\b\b\u0002\u0010\u001c\u001a\u00020\u0005H\u0007¢\u0006\u0004\b\u001d\u0010\u001eJ7\u0010\u001f\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u00052\b\b\u0002\u0010\u001a\u001a\u00020\u00052\b\b\u0002\u0010\u001b\u001a\u00020\u00052\b\b\u0002\u0010\u001c\u001a\u00020\u0005H\u0007¢\u0006\u0004\b \u0010\u001eJ5\u0010!\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u00052\b\b\u0002\u0010\u001a\u001a\u00020\u00052\b\b\u0002\u0010\u001b\u001a\u00020\u00052\b\b\u0002\u0010\u001c\u001a\u00020\u0005¢\u0006\u0004\b\"\u0010#R\u0013\u0010\u0004\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\t\u001a\u00020\n8G¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\r\u001a\u00020\n8G¢\u0006\u0006\u001a\u0004\b\u000e\u0010\fR\u0011\u0010\u000f\u001a\u00020\n8G¢\u0006\u0006\u001a\u0004\b\u0010\u0010\fR\u0011\u0010\u0011\u001a\u00020\n8G¢\u0006\u0006\u001a\u0004\b\u0012\u0010\fR\u0011\u0010\u0013\u001a\u00020\u00148G¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016¨\u0006$"}, d2 = {"Landroidx/compose/material3/FloatingActionButtonDefaults;", "", "<init>", "()V", "LargeIconSize", "Landroidx/compose/ui/unit/Dp;", "getLargeIconSize-D9Ej5fM", "()F", "F", "shape", "Landroidx/compose/ui/graphics/Shape;", "getShape", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;", "smallShape", "getSmallShape", "largeShape", "getLargeShape", "extendedFabShape", "getExtendedFabShape", "containerColor", "Landroidx/compose/ui/graphics/Color;", "getContainerColor", "(Landroidx/compose/runtime/Composer;I)J", "elevation", "Landroidx/compose/material3/FloatingActionButtonElevation;", "defaultElevation", "pressedElevation", "focusedElevation", "hoveredElevation", "elevation-xZ9-QkE", "(FFFFLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/FloatingActionButtonElevation;", "loweredElevation", "loweredElevation-xZ9-QkE", "bottomAppBarFabElevation", "bottomAppBarFabElevation-a9UjIt4", "(FFFF)Landroidx/compose/material3/FloatingActionButtonElevation;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class FloatingActionButtonDefaults {
     public static final int $stable = 0;
     public static final FloatingActionButtonDefaults INSTANCE = new FloatingActionButtonDefaults();
@@ -22,7 +20,6 @@ public final class FloatingActionButtonDefaults {
     private FloatingActionButtonDefaults() {
     }
 
-    /* renamed from: getLargeIconSize-D9Ej5fM  reason: not valid java name */
     public final float m2551getLargeIconSizeD9Ej5fM() {
         return LargeIconSize;
     }
@@ -92,7 +89,6 @@ public final class FloatingActionButtonDefaults {
         return value;
     }
 
-    /* renamed from: elevation-xZ9-QkE  reason: not valid java name */
     public final FloatingActionButtonElevation m2550elevationxZ9QkE(float f, float f2, float f3, float f4, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, -241106249, "C(elevation)N(defaultElevation:c#ui.unit.Dp,pressedElevation:c#ui.unit.Dp,focusedElevation:c#ui.unit.Dp,hoveredElevation:c#ui.unit.Dp):FloatingActionButton.kt#uh7d8r");
         if ((i2 & 1) != 0) {
@@ -122,7 +118,6 @@ public final class FloatingActionButtonDefaults {
         return floatingActionButtonElevation;
     }
 
-    /* renamed from: loweredElevation-xZ9-QkE  reason: not valid java name */
     public final FloatingActionButtonElevation m2552loweredElevationxZ9QkE(float f, float f2, float f3, float f4, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, -285065125, "C(loweredElevation)N(defaultElevation:c#ui.unit.Dp,pressedElevation:c#ui.unit.Dp,focusedElevation:c#ui.unit.Dp,hoveredElevation:c#ui.unit.Dp):FloatingActionButton.kt#uh7d8r");
         if ((i2 & 1) != 0) {
@@ -152,13 +147,11 @@ public final class FloatingActionButtonDefaults {
         return floatingActionButtonElevation;
     }
 
-    /* renamed from: bottomAppBarFabElevation-a9UjIt4  reason: not valid java name */
     public final FloatingActionButtonElevation m2549bottomAppBarFabElevationa9UjIt4(float f, float f2, float f3, float f4) {
         return new FloatingActionButtonElevation(f, f2, f3, f4, null);
     }
 
-    /* renamed from: bottomAppBarFabElevation-a9UjIt4$default  reason: not valid java name */
-    public static /* synthetic */ FloatingActionButtonElevation m2548bottomAppBarFabElevationa9UjIt4$default(FloatingActionButtonDefaults floatingActionButtonDefaults, float f, float f2, float f3, float f4, int i, Object obj) {
+    public static FloatingActionButtonElevation m2548bottomAppBarFabElevationa9UjIt4$default(FloatingActionButtonDefaults floatingActionButtonDefaults, float f, float f2, float f3, float f4, int i, Object obj) {
         if ((i & 1) != 0) {
             f = Dp.m8160constructorimpl(0.0f);
         }

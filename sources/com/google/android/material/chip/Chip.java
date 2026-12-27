@@ -7,7 +7,6 @@ import android.graphics.Outline;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -45,10 +44,8 @@ import com.google.android.material.ripple.RippleUtils;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import io.appmetrica.analytics.impl.M2;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Shapeable, MaterialCheckable<Chip> {
     private static final String BUTTON_ACCESSIBILITY_CLASS_NAME = "android.widget.Button";
     private static final int CHIP_BODY_VIRTUAL_ID = 0;
@@ -89,69 +86,81 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         this(context, attributeSet, R.attr.chipStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Chip(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.rect = new Rect();
-        this.rectF = new RectF();
-        this.fontCallback = new TextAppearanceFontCallback() { // from class: com.google.android.material.chip.Chip.1
-            @Override // com.google.android.material.resources.TextAppearanceFontCallback
-            public void onFontRetrievalFailed(int i3) {
-            }
-
-            @Override // com.google.android.material.resources.TextAppearanceFontCallback
-            public void onFontRetrieved(Typeface typeface, boolean z) {
-                Chip chip = Chip.this;
-                boolean shouldDrawText = chip.chipDrawable.shouldDrawText();
-                Chip chip2 = Chip.this;
-                chip.setText(shouldDrawText ? chip2.chipDrawable.getText() : chip2.getText());
-                Chip.this.requestLayout();
-                Chip.this.invalidate();
-            }
-        };
-        Context context2 = getContext();
-        validateAttributes(attributeSet);
-        ChipDrawable createFromAttributes = ChipDrawable.createFromAttributes(context2, attributeSet, i, i2);
-        initMinTouchTarget(context2, attributeSet, i);
-        setChipDrawable(createFromAttributes);
-        createFromAttributes.setElevation(getElevation());
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.Chip, i, i2, new int[0]);
-        boolean hasValue = obtainStyledAttributes.hasValue(R.styleable.Chip_shapeAppearance);
-        obtainStyledAttributes.recycle();
-        this.touchHelper = new ChipTouchHelper(this);
-        updateAccessibilityDelegate();
-        if (!hasValue) {
-            initOutlineProvider();
-        }
-        setChecked(this.deferredCheckedValue);
-        setText(createFromAttributes.getText());
-        setEllipsize(createFromAttributes.getEllipsize());
-        updateTextPaintDrawState();
-        if (!this.chipDrawable.shouldDrawText()) {
-            setLines(1);
-            setHorizontallyScrolling(true);
-        }
-        setGravity(NavigationBarView.ITEM_GRAVITY_START_CENTER);
-        updatePaddingInternal();
-        if (shouldEnsureMinTouchTargetSize()) {
-            setMinHeight(this.minTouchTargetSize);
-        }
-        this.lastLayoutDirection = getLayoutDirection();
-        super.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.google.android.material.chip.Chip$$ExternalSyntheticLambda0
-            @Override // android.widget.CompoundButton.OnCheckedChangeListener
-            public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                Chip.this.m9587lambda$new$0$comgoogleandroidmaterialchipChip(compoundButton, z);
-            }
-        });
+    public Chip(android.content.Context r7, android.util.AttributeSet r8, int r9) {
+        /*
+            r6 = this;
+            int r4 = com.google.android.material.chip.Chip.DEF_STYLE_RES
+            android.content.Context r7 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r7, r8, r9, r4)
+            r6.<init>(r7, r8, r9)
+            android.graphics.Rect r7 = new android.graphics.Rect
+            r7.<init>()
+            r6.rect = r7
+            android.graphics.RectF r7 = new android.graphics.RectF
+            r7.<init>()
+            r6.rectF = r7
+            com.google.android.material.chip.Chip$1 r7 = new com.google.android.material.chip.Chip$1
+            r7.<init>()
+            r6.fontCallback = r7
+            android.content.Context r0 = r6.getContext()
+            r6.validateAttributes(r8)
+            com.google.android.material.chip.ChipDrawable r7 = com.google.android.material.chip.ChipDrawable.createFromAttributes(r0, r8, r9, r4)
+            r6.initMinTouchTarget(r0, r8, r9)
+            r6.setChipDrawable(r7)
+            float r1 = r6.getElevation()
+            r7.setElevation(r1)
+            int[] r2 = com.google.android.material.R.styleable.Chip
+            r1 = 0
+            int[] r5 = new int[r1]
+            r1 = r8
+            r3 = r9
+            android.content.res.TypedArray r8 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r9 = com.google.android.material.R.styleable.Chip_shapeAppearance
+            boolean r9 = r8.hasValue(r9)
+            r8.recycle()
+            com.google.android.material.chip.Chip$ChipTouchHelper r8 = new com.google.android.material.chip.Chip$ChipTouchHelper
+            r8.<init>(r6)
+            r6.touchHelper = r8
+            r6.updateAccessibilityDelegate()
+            if (r9 != 0) goto L59
+            r6.initOutlineProvider()
+        L59:
+            boolean r8 = r6.deferredCheckedValue
+            r6.setChecked(r8)
+            java.lang.CharSequence r8 = r7.getText()
+            r6.setText(r8)
+            android.text.TextUtils$TruncateAt r7 = r7.getEllipsize()
+            r6.setEllipsize(r7)
+            r6.updateTextPaintDrawState()
+            com.google.android.material.chip.ChipDrawable r7 = r6.chipDrawable
+            boolean r7 = r7.shouldDrawText()
+            if (r7 != 0) goto L7e
+            r7 = 1
+            r6.setLines(r7)
+            r6.setHorizontallyScrolling(r7)
+        L7e:
+            r7 = 8388627(0x800013, float:1.175497E-38)
+            r6.setGravity(r7)
+            r6.updatePaddingInternal()
+            boolean r7 = r6.shouldEnsureMinTouchTargetSize()
+            if (r7 == 0) goto L92
+            int r7 = r6.minTouchTargetSize
+            r6.setMinHeight(r7)
+        L92:
+            int r7 = r6.getLayoutDirection()
+            r6.lastLayoutDirection = r7
+            com.google.android.material.chip.Chip$$ExternalSyntheticLambda0 r7 = new com.google.android.material.chip.Chip$$ExternalSyntheticLambda0
+            r7.<init>()
+            super.setOnCheckedChangeListener(r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.chip.Chip.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-chip-Chip  reason: not valid java name */
-    public /* synthetic */ void m9587lambda$new$0$comgoogleandroidmaterialchipChip(CompoundButton compoundButton, boolean z) {
+    void m9588lambda$new$0$comgoogleandroidmaterialchipChip(CompoundButton compoundButton, boolean z) {
         MaterialCheckable.OnCheckedChangeListener<Chip> onCheckedChangeListener = this.onCheckedChangeListenerInternal;
         if (onCheckedChangeListener != null) {
             onCheckedChangeListener.onCheckedChanged(this, z);
@@ -162,13 +171,13 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this, this.chipDrawable);
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -177,7 +186,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(getAccessibilityClassName());
@@ -222,7 +231,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         setPaddingRelative(chipStartPadding, getPaddingTop(), chipEndPadding, getPaddingBottom());
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         super.onRtlPropertiesChanged(i);
         if (this.lastLayoutDirection != i) {
@@ -259,8 +268,8 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
     }
 
     private void initOutlineProvider() {
-        setOutlineProvider(new ViewOutlineProvider() { // from class: com.google.android.material.chip.Chip.2
-            @Override // android.view.ViewOutlineProvider
+        setOutlineProvider(new ViewOutlineProvider() {
+            @Override
             public void getOutline(View view, Outline outline) {
                 if (Chip.this.chipDrawable != null) {
                     Chip.this.chipDrawable.getOutline(outline);
@@ -314,7 +323,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         chipDrawable.setDelegate(this);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 2);
         if (isChecked()) {
@@ -326,7 +335,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return onCreateDrawableState;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setGravity(int i) {
         if (i != 8388627) {
             Log.w(TAG, "Chip text must be vertically center and start aligned");
@@ -335,27 +344,27 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundTintList(ColorStateList colorStateList) {
         Log.w(TAG, "Do not set the background tint list; Chip manages its own background drawable.");
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundTintMode(PorterDuff.Mode mode) {
         Log.w(TAG, "Do not set the background tint mode; Chip manages its own background drawable.");
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundColor(int i) {
         Log.w(TAG, "Do not set the background color; Chip manages its own background drawable.");
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         Log.w(TAG, "Do not set the background resource; Chip manages its own background drawable.");
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackground(Drawable drawable) {
         if (drawable != getBackgroundDrawable() && drawable != this.ripple) {
             Log.w(TAG, "Do not set the background; Chip manages its own background drawable.");
@@ -364,7 +373,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         if (drawable != getBackgroundDrawable() && drawable != this.ripple) {
             Log.w(TAG, "Do not set the background drawable; Chip manages its own background drawable.");
@@ -373,7 +382,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.TextView
+    @Override
     public void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -384,7 +393,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         if (i != 0) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -395,7 +404,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawablesWithIntrinsicBounds(i, i2, i3, i4);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesWithIntrinsicBounds(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set left drawable using R.attr#chipIcon.");
@@ -406,7 +415,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawablesWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -417,7 +426,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         if (i != 0) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -428,7 +437,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawablesRelativeWithIntrinsicBounds(i, i2, i3, i4);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -439,7 +448,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public TextUtils.TruncateAt getEllipsize() {
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
@@ -448,7 +457,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return null;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setEllipsize(TextUtils.TruncateAt truncateAt) {
         if (this.chipDrawable == null) {
             return;
@@ -463,7 +472,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setSingleLine(boolean z) {
         if (!z) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
@@ -471,7 +480,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setSingleLine(z);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setLines(int i) {
         if (i > 1) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
@@ -479,7 +488,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setLines(i);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setMinLines(int i) {
         if (i > 1) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
@@ -487,7 +496,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setMinLines(i);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setMaxLines(int i) {
         if (i > 1) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
@@ -495,7 +504,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setMaxLines(i);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setMaxWidth(int i) {
         super.setMaxWidth(i);
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -504,14 +513,14 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // com.google.android.material.chip.ChipDrawable.Delegate
+    @Override
     public void onChipDrawableSizeChange() {
         ensureAccessibleTouchTarget(this.minTouchTargetSize);
         requestLayout();
         invalidateOutline();
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    @Override
     public void setChecked(boolean z) {
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable == null) {
@@ -521,7 +530,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public void setOnCheckedChangeListener(CompoundButton.OnCheckedChangeListener onCheckedChangeListener) {
         this.onCheckedChangeListener = onCheckedChangeListener;
     }
@@ -545,46 +554,67 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001e, code lost:
-        if (r0 != 3) goto L16;
-     */
-    @Override // android.widget.TextView, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        boolean contains = getCloseIconTouchBounds().contains(motionEvent.getX(), motionEvent.getY());
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked == 2) {
-                    if (this.closeIconPressed) {
-                        if (!contains) {
-                            setCloseIconPressed(false);
-                        }
-                        z = true;
-                    }
-                }
-                z = false;
-            } else if (this.closeIconPressed) {
-                performCloseIconClick();
-                z = true;
-                setCloseIconPressed(false);
-            }
-            z = false;
-            setCloseIconPressed(false);
-        } else {
-            if (contains) {
-                setCloseIconPressed(true);
-                z = true;
-            }
-            z = false;
-        }
-        return z || super.onTouchEvent(motionEvent);
+    public boolean onTouchEvent(android.view.MotionEvent r6) {
+        /*
+            r5 = this;
+            int r0 = r6.getActionMasked()
+            android.graphics.RectF r1 = r5.getCloseIconTouchBounds()
+            float r2 = r6.getX()
+            float r3 = r6.getY()
+            boolean r1 = r1.contains(r2, r3)
+            r2 = 1
+            r3 = 0
+            if (r0 == 0) goto L39
+            if (r0 == r2) goto L2b
+            r4 = 2
+            if (r0 == r4) goto L21
+            r1 = 3
+            if (r0 == r1) goto L34
+            goto L40
+        L21:
+            boolean r0 = r5.closeIconPressed
+            if (r0 == 0) goto L40
+            if (r1 != 0) goto L3e
+            r5.setCloseIconPressed(r3)
+            goto L3e
+        L2b:
+            boolean r0 = r5.closeIconPressed
+            if (r0 == 0) goto L34
+            r5.performCloseIconClick()
+            r0 = r2
+            goto L35
+        L34:
+            r0 = r3
+        L35:
+            r5.setCloseIconPressed(r3)
+            goto L41
+        L39:
+            if (r1 == 0) goto L40
+            r5.setCloseIconPressed(r2)
+        L3e:
+            r0 = r2
+            goto L41
+        L40:
+            r0 = r3
+        L41:
+            if (r0 != 0) goto L4b
+            boolean r5 = super.onTouchEvent(r6)
+            if (r5 == 0) goto L4a
+            goto L4b
+        L4a:
+            return r3
+        L4b:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.chip.Chip.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onHoverEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (actionMasked == 7) {
@@ -595,7 +625,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return super.onHoverEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean dispatchHoverEvent(MotionEvent motionEvent) {
         if (this.touchHelperEnabled) {
             return this.touchHelper.dispatchHoverEvent(motionEvent) || super.dispatchHoverEvent(motionEvent);
@@ -603,7 +633,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return super.dispatchHoverEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         if (!this.touchHelperEnabled) {
             return super.dispatchKeyEvent(keyEvent);
@@ -614,7 +644,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return true;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void onFocusChanged(boolean z, int i, Rect rect) {
         super.onFocusChanged(z, i, rect);
         if (this.touchHelperEnabled) {
@@ -622,7 +652,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void getFocusedRect(Rect rect) {
         if (this.touchHelperEnabled && (this.touchHelper.getKeyboardFocusedVirtualViewId() == 1 || this.touchHelper.getAccessibilityFocusedVirtualViewId() == 1)) {
             rect.set(getCloseIconTouchBoundsInt());
@@ -645,9 +675,8 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.CompoundButton, android.widget.TextView, android.view.View
-    public void drawableStateChanged() {
+    @Override
+    protected void drawableStateChanged() {
         super.drawableStateChanged();
         ChipDrawable chipDrawable = this.chipDrawable;
         if ((chipDrawable == null || !chipDrawable.isCloseIconStateful()) ? false : this.chipDrawable.setCloseIconState(createCloseIconDrawableState())) {
@@ -655,7 +684,6 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [int, boolean] */
     private int[] createCloseIconDrawableState() {
         ?? isEnabled = isEnabled();
         int i = isEnabled;
@@ -698,13 +726,11 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return iArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean hasCloseIcon() {
         ChipDrawable chipDrawable = this.chipDrawable;
         return (chipDrawable == null || chipDrawable.getCloseIcon() == null) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public RectF getCloseIconTouchBounds() {
         this.rectF.setEmpty();
         if (hasCloseIcon() && this.onCloseIconClickListener != null) {
@@ -713,14 +739,13 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return this.rectF;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Rect getCloseIconTouchBoundsInt() {
         RectF closeIconTouchBounds = getCloseIconTouchBounds();
         this.rect.set((int) closeIconTouchBounds.left, (int) closeIconTouchBounds.top, (int) closeIconTouchBounds.right, (int) closeIconTouchBounds.bottom);
         return this.rect;
     }
 
-    @Override // android.widget.Button, android.widget.TextView, android.view.View
+    @Override
     public PointerIcon onResolvePointerIcon(MotionEvent motionEvent, int i) {
         if (getCloseIconTouchBounds().contains(motionEvent.getX(), motionEvent.getY()) && isEnabled()) {
             return PointerIcon.getSystemIcon(getContext(), 1002);
@@ -728,24 +753,22 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return super.onResolvePointerIcon(motionEvent, i);
     }
 
-    @Override // com.google.android.material.internal.MaterialCheckable
+    @Override
     public void setInternalOnCheckedChangeListener(MaterialCheckable.OnCheckedChangeListener<Chip> onCheckedChangeListener) {
         this.onCheckedChangeListenerInternal = onCheckedChangeListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class ChipTouchHelper extends ExploreByTouchHelper {
+    private class ChipTouchHelper extends ExploreByTouchHelper {
         ChipTouchHelper(Chip chip) {
             super(chip);
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected int getVirtualViewAt(float f, float f2) {
             return (Chip.this.hasCloseIcon() && Chip.this.getCloseIconTouchBounds().contains(f, f2)) ? 1 : 0;
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected void getVisibleVirtualViews(List<Integer> list) {
             list.add(0);
             if (Chip.this.hasCloseIcon() && Chip.this.isCloseIconVisible() && Chip.this.onCloseIconClickListener != null) {
@@ -753,7 +776,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             }
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected void onVirtualViewKeyboardFocusChanged(int i, boolean z) {
             if (i == 1) {
                 Chip.this.closeIconFocused = z;
@@ -763,7 +786,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             }
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected void onPopulateNodeForVirtualView(int i, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             if (i == 1) {
                 CharSequence closeIconContentDescription = Chip.this.getCloseIconContentDescription();
@@ -783,7 +806,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             accessibilityNodeInfoCompat.setBoundsInParent(Chip.EMPTY_BOUNDS);
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected void onPopulateNodeForHost(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             accessibilityNodeInfoCompat.setCheckable(Chip.this.isCheckable());
             accessibilityNodeInfoCompat.setClickable(Chip.this.isClickable());
@@ -791,7 +814,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             accessibilityNodeInfoCompat.setText(Chip.this.getText());
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected boolean onPerformActionForVirtualView(int i, int i2, Bundle bundle) {
             if (i2 == 16) {
                 if (i == 0) {
@@ -866,12 +889,12 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public void setShapeAppearanceModel(ShapeAppearanceModel shapeAppearanceModel) {
         this.chipDrawable.setShapeAppearanceModel(shapeAppearanceModel);
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public ShapeAppearanceModel getShapeAppearanceModel() {
         return this.chipDrawable.getShapeAppearanceModel();
     }
@@ -963,7 +986,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return getText();
     }
 
-    @Override // android.view.View
+    @Override
     public void setLayoutDirection(int i) {
         if (this.chipDrawable == null) {
             return;
@@ -971,7 +994,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setLayoutDirection(i);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable == null) {
@@ -1009,7 +1032,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -1019,7 +1042,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextAppearance(int i) {
         super.setTextAppearance(i);
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -1029,7 +1052,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextSize(int i, float f) {
         super.setTextSize(i, f);
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -1039,7 +1062,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public String getFontVariationSettings() {
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
@@ -1048,7 +1071,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return super.getFontVariationSettings();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public boolean setFontVariationSettings(String str) {
         super.setFontVariationSettings(str);
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -1666,7 +1689,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         this.accessibilityClassName = charSequence;
     }
 
-    @Override // android.widget.CheckBox, android.widget.CompoundButton, android.widget.Button, android.widget.TextView, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         if (!TextUtils.isEmpty(this.accessibilityClassName)) {
             return this.accessibilityClassName;

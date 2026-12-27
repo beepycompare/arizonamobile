@@ -6,12 +6,10 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.view.animation.Interpolator;
 import java.lang.ref.WeakReference;
-/* loaded from: classes.dex */
 public final class ViewPropertyAnimatorCompat {
     private final WeakReference<View> mView;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ViewPropertyAnimatorCompat(View view) {
+    ViewPropertyAnimatorCompat(View view) {
         this.mView = new WeakReference<>(view);
     }
 
@@ -303,18 +301,18 @@ public final class ViewPropertyAnimatorCompat {
 
     private void setListenerInternal(final View view, final ViewPropertyAnimatorListener viewPropertyAnimatorListener) {
         if (viewPropertyAnimatorListener != null) {
-            view.animate().setListener(new AnimatorListenerAdapter() { // from class: androidx.core.view.ViewPropertyAnimatorCompat.1
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            view.animate().setListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationCancel(Animator animator) {
                     viewPropertyAnimatorListener.onAnimationCancel(view);
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     viewPropertyAnimatorListener.onAnimationEnd(view);
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationStart(Animator animator) {
                     viewPropertyAnimatorListener.onAnimationStart(view);
                 }
@@ -327,8 +325,8 @@ public final class ViewPropertyAnimatorCompat {
     public ViewPropertyAnimatorCompat setUpdateListener(final ViewPropertyAnimatorUpdateListener viewPropertyAnimatorUpdateListener) {
         final View view = this.mView.get();
         if (view != null) {
-            view.animate().setUpdateListener(viewPropertyAnimatorUpdateListener != null ? new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.core.view.ViewPropertyAnimatorCompat$$ExternalSyntheticLambda0
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            view.animate().setUpdateListener(viewPropertyAnimatorUpdateListener != null ? new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                     ViewPropertyAnimatorUpdateListener.this.onAnimationUpdate(view);
                 }

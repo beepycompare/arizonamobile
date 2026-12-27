@@ -1,17 +1,14 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzyn extends zzyq {
-    final /* synthetic */ zzyq zza;
-    final /* synthetic */ zzyq zzb;
+    final zzyq zza;
+    final zzyq zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzyn(zzyq zzyqVar, zzyq zzyqVar2) {
+    zzyn(zzyq zzyqVar, zzyq zzyqVar2) {
         this.zza = zzyqVar;
         this.zzb = zzyqVar2;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyq
+    @Override
     public final void zzb() {
         try {
             this.zza.zzb();

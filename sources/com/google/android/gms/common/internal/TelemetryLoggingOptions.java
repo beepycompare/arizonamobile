@@ -2,14 +2,10 @@ package com.google.android.gms.common.internal;
 
 import android.os.Bundle;
 import com.google.android.gms.common.api.Api;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class TelemetryLoggingOptions implements Api.ApiOptions.Optional {
     public static final TelemetryLoggingOptions zaa = builder().build();
     private final String zab;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class Builder {
         private String zaa;
 
@@ -17,7 +13,7 @@ public class TelemetryLoggingOptions implements Api.ApiOptions.Optional {
             throw null;
         }
 
-        /* synthetic */ Builder(byte[] bArr) {
+        Builder(byte[] bArr) {
         }
 
         public TelemetryLoggingOptions build() {
@@ -30,7 +26,7 @@ public class TelemetryLoggingOptions implements Api.ApiOptions.Optional {
         }
     }
 
-    /* synthetic */ TelemetryLoggingOptions(String str, byte[] bArr) {
+    TelemetryLoggingOptions(String str, byte[] bArr) {
         this.zab = str;
     }
 

@@ -14,20 +14,17 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.StringCompanionObject;
-/* loaded from: classes5.dex */
 public final class X8 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0495p7 f843a;
-    public final C0441n5 b;
+    public final C0496p7 f842a;
+    public final C0442n5 b;
     public final AtomicLong c;
     public final List d;
     public final Z6 e;
     public final ReentrantReadWriteLock.WriteLock f;
 
-    public X8(C0495p7 c0495p7, C0441n5 c0441n5, AtomicLong atomicLong, ArrayList arrayList, Z6 z6, ReentrantReadWriteLock reentrantReadWriteLock) {
-        this.f843a = c0495p7;
-        this.b = c0441n5;
+    public X8(C0496p7 c0496p7, C0442n5 c0442n5, AtomicLong atomicLong, ArrayList arrayList, Z6 z6, ReentrantReadWriteLock reentrantReadWriteLock) {
+        this.f842a = c0496p7;
+        this.b = c0442n5;
         this.c = atomicLong;
         this.d = arrayList;
         this.e = z6;
@@ -39,9 +36,9 @@ public final class X8 {
             StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
             return this.e.a(sQLiteDatabase, String.format("id IN (SELECT id FROM events ORDER BY CASE WHEN type IN (%1$s) THEN 2 WHEN type IN (%2$s) THEN 1 ELSE 0 END, id LIMIT (SELECT count() FROM events) / %3$s)", Arrays.copyOf(new Object[]{CollectionsKt.joinToString$default(Q9.i, ", ", null, null, 0, null, null, 62, null), CollectionsKt.joinToString$default(Q9.j, ", ", null, null, 0, null, null, 62, null), 10}, 3)), null, 2, this.b.b.b, true).b;
         } catch (Throwable th) {
-            C0534qk c0534qk = Oj.f711a;
-            c0534qk.getClass();
-            c0534qk.a(new Pj("deleteExcessiveReports exception", th));
+            C0535qk c0535qk = Oj.f710a;
+            c0535qk.getClass();
+            c0535qk.a(new Pj("deleteExcessiveReports exception", th));
             return 0;
         }
     }
@@ -57,7 +54,7 @@ public final class X8 {
         SQLiteDatabase sQLiteDatabase = null;
         try {
             try {
-                SQLiteDatabase writableDatabase = this.f843a.getWritableDatabase();
+                SQLiteDatabase writableDatabase = this.f842a.getWritableDatabase();
                 if (writableDatabase != null) {
                     try {
                         writableDatabase.beginTransaction();
@@ -76,8 +73,8 @@ public final class X8 {
                         }
                         writableDatabase.setTransactionSuccessful();
                         if (i != 0) {
-                            for (InterfaceC0419m9 interfaceC0419m9 : this.d) {
-                                interfaceC0419m9.a();
+                            for (InterfaceC0420m9 interfaceC0420m9 : this.d) {
+                                interfaceC0420m9.a();
                             }
                         }
                         Unit unit = Unit.INSTANCE;
@@ -98,11 +95,11 @@ public final class X8 {
     public final void a(ContentValues contentValues) {
         Integer asInteger = contentValues.getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
         if (Q9.d.contains(Db.a(asInteger != null ? asInteger.intValue() : -1))) {
-            C0650v7 model = new C0676w7(null, 1, null).toModel(contentValues);
+            C0651v7 model = new C0677w7(null, 1, null).toModel(contentValues);
             PublicLogger publicLogger = this.b.m;
             Db db = model.d;
-            C0624u7 c0624u7 = model.g;
-            publicLogger.info(AbstractC0555rg.a("Event saved to db", db, c0624u7.b, c0624u7.c), new Object[0]);
+            C0625u7 c0625u7 = model.g;
+            publicLogger.info(AbstractC0556rg.a("Event saved to db", db, c0625u7.b, c0625u7.c), new Object[0]);
         }
     }
 
@@ -113,8 +110,8 @@ public final class X8 {
             Integer asInteger = ((ContentValues) it.next()).getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
             arrayList.add(Integer.valueOf(asInteger != null ? asInteger.intValue() : -1));
         }
-        for (InterfaceC0419m9 interfaceC0419m9 : this.d) {
-            interfaceC0419m9.a(arrayList);
+        for (InterfaceC0420m9 interfaceC0420m9 : this.d) {
+            interfaceC0420m9.a(arrayList);
         }
         ((A5) this.b.p).e();
     }

@@ -7,16 +7,13 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Nf extends MessageNano {
     public static final int c = 0;
     public static final int d = 1;
     public static final int e = 2;
     public static final int f = 3;
     public static volatile Nf[] g;
-
-    /* renamed from: a  reason: collision with root package name */
-    public Lf f690a;
+    public Lf f689a;
     public Mf[] b;
 
     public Nf() {
@@ -35,16 +32,16 @@ public final class Nf extends MessageNano {
     }
 
     public final Nf a() {
-        this.f690a = null;
+        this.f689a = null;
         this.b = Mf.b();
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        Lf lf = this.f690a;
+        Lf lf = this.f689a;
         if (lf != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, lf);
         }
@@ -66,9 +63,9 @@ public final class Nf extends MessageNano {
         return computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        Lf lf = this.f690a;
+        Lf lf = this.f689a;
         if (lf != null) {
             codedOutputByteBufferNano.writeMessage(1, lf);
         }
@@ -90,18 +87,17 @@ public final class Nf extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Nf mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f690a == null) {
-                    this.f690a = new Lf();
+                if (this.f689a == null) {
+                    this.f689a = new Lf();
                 }
-                codedInputByteBufferNano.readMessage(this.f690a);
+                codedInputByteBufferNano.readMessage(this.f689a);
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

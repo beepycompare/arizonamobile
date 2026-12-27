@@ -6,17 +6,13 @@ import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.ResultCallback;
 import com.google.android.gms.common.api.Status;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zaaw implements ResultCallback {
-    final /* synthetic */ StatusPendingResult zaa;
-    final /* synthetic */ boolean zab;
-    final /* synthetic */ GoogleApiClient zac;
-    final /* synthetic */ zaaz zad;
+final class zaaw implements ResultCallback {
+    final StatusPendingResult zaa;
+    final boolean zab;
+    final GoogleApiClient zac;
+    final zaaz zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaaw(zaaz zaazVar, StatusPendingResult statusPendingResult, boolean z, GoogleApiClient googleApiClient) {
+    zaaw(zaaz zaazVar, StatusPendingResult statusPendingResult, boolean z, GoogleApiClient googleApiClient) {
         this.zaa = statusPendingResult;
         this.zab = z;
         this.zac = googleApiClient;
@@ -24,8 +20,8 @@ public final class zaaw implements ResultCallback {
         this.zad = zaazVar;
     }
 
-    @Override // com.google.android.gms.common.api.ResultCallback
-    public final /* bridge */ /* synthetic */ void onResult(Result result) {
+    @Override
+    public final void onResult(Result result) {
         Status status = (Status) result;
         zaaz zaazVar = this.zad;
         Storage.getInstance(zaazVar.zak()).zac();

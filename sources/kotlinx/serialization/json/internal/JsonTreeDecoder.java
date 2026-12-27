@@ -24,26 +24,22 @@ import kotlinx.serialization.json.JsonNull;
 import kotlinx.serialization.json.JsonObject;
 import kotlinx.serialization.json.JsonPrimitive;
 import kotlinx.serialization.json.JsonSchemaCacheKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TreeJsonDecoder.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\b\u0012\u0018\u00002\u00020\u0001B1\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\u0004\b\n\u0010\u000bJ\u0012\u0010\u0012\u001a\u00020\u000f2\u0006\u0010\u0013\u001a\u00020\tH\u0096\u0080\u0004J\u001a\u0010\u0014\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\t2\u0006\u0010\u0015\u001a\u00020\u000fH\u0082\u0080\u0004J\n\u0010\u0016\u001a\u00020\u0011H\u0096\u0080\u0004J\u001a\u0010\u0017\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\t2\u0006\u0010\u0015\u001a\u00020\u000fH\u0094\u0080\u0004J\u0012\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0007H\u0094\u0080\u0004J\u0014\u0010\u001b\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u001a\u001a\u00020\u0007H\u0086\u0080\u0004J\u0012\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0013\u001a\u00020\tH\u0096\u0080\u0004J\u0012\u0010\u001e\u001a\u00020\u001f2\u0006\u0010\u0013\u001a\u00020\tH\u0096\u0080\u0004R\u0015\u0010\u0004\u001a\u00020\u0005X\u0096\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u000e\u001a\u00020\u000fX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0010\u001a\u00020\u0011X\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lkotlinx/serialization/json/internal/JsonTreeDecoder;", "Lkotlinx/serialization/json/internal/AbstractJsonTreeDecoder;", "json", "Lkotlinx/serialization/json/Json;", "value", "Lkotlinx/serialization/json/JsonObject;", "polymorphicDiscriminator", "", "polyDescriptor", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "<init>", "(Lkotlinx/serialization/json/Json;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;Lkotlinx/serialization/descriptors/SerialDescriptor;)V", "getValue", "()Lkotlinx/serialization/json/JsonObject;", "position", "", "forceNull", "", "decodeElementIndex", "descriptor", "setForceNull", FirebaseAnalytics.Param.INDEX, "decodeNotNullMark", "elementName", "currentElement", "Lkotlinx/serialization/json/JsonElement;", "tag", "currentElementOrNull", "beginStructure", "Lkotlinx/serialization/encoding/CompositeDecoder;", "endStructure", "", "kotlinx-serialization-json"}, k = 1, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
-public class JsonTreeDecoder extends AbstractJsonTreeDecoder {
+class JsonTreeDecoder extends AbstractJsonTreeDecoder {
     private boolean forceNull;
     private final SerialDescriptor polyDescriptor;
     private int position;
     private final JsonObject value;
 
-    public /* synthetic */ JsonTreeDecoder(Json json, JsonObject jsonObject, String str, SerialDescriptor serialDescriptor, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public JsonTreeDecoder(Json json, JsonObject jsonObject, String str, SerialDescriptor serialDescriptor, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(json, jsonObject, (i & 4) != 0 ? null : str, (i & 8) != 0 ? null : serialDescriptor);
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonTreeDecoder
+    @Override
     public JsonObject getValue() {
         return this.value;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public JsonTreeDecoder(Json json, JsonObject value, String str, SerialDescriptor serialDescriptor) {
         super(json, value, str, null);
         Intrinsics.checkNotNullParameter(json, "json");
@@ -52,7 +48,7 @@ public class JsonTreeDecoder extends AbstractJsonTreeDecoder {
         this.polyDescriptor = serialDescriptor;
     }
 
-    @Override // kotlinx.serialization.encoding.CompositeDecoder
+    @Override
     public int decodeElementIndex(SerialDescriptor descriptor) {
         Intrinsics.checkNotNullParameter(descriptor, "descriptor");
         while (this.position < descriptor.getElementsCount()) {
@@ -97,12 +93,12 @@ public class JsonTreeDecoder extends AbstractJsonTreeDecoder {
         return z;
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonTreeDecoder, kotlinx.serialization.internal.TaggedDecoder, kotlinx.serialization.encoding.Decoder
+    @Override
     public boolean decodeNotNullMark() {
         return !this.forceNull && super.decodeNotNullMark();
     }
 
-    @Override // kotlinx.serialization.internal.NamedValueDecoder
+    @Override
     protected String elementName(SerialDescriptor descriptor, int i) {
         Object obj;
         Intrinsics.checkNotNullParameter(descriptor, "descriptor");
@@ -134,9 +130,8 @@ public class JsonTreeDecoder extends AbstractJsonTreeDecoder {
         return elementName;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlinx.serialization.json.internal.AbstractJsonTreeDecoder
-    public JsonElement currentElement(String tag) {
+    @Override
+    protected JsonElement currentElement(String tag) {
         Intrinsics.checkNotNullParameter(tag, "tag");
         return (JsonElement) MapsKt.getValue(getValue(), tag);
     }
@@ -146,7 +141,7 @@ public class JsonTreeDecoder extends AbstractJsonTreeDecoder {
         return (JsonElement) getValue().get((Object) tag);
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonTreeDecoder, kotlinx.serialization.internal.TaggedDecoder, kotlinx.serialization.encoding.Decoder
+    @Override
     public CompositeDecoder beginStructure(SerialDescriptor descriptor) {
         Intrinsics.checkNotNullParameter(descriptor, "descriptor");
         if (descriptor == this.polyDescriptor) {
@@ -166,7 +161,7 @@ public class JsonTreeDecoder extends AbstractJsonTreeDecoder {
         return super.beginStructure(descriptor);
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonTreeDecoder, kotlinx.serialization.internal.TaggedDecoder, kotlinx.serialization.encoding.CompositeDecoder
+    @Override
     public void endStructure(SerialDescriptor descriptor) {
         Set<String> plus;
         Intrinsics.checkNotNullParameter(descriptor, "descriptor");

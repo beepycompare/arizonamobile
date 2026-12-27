@@ -11,10 +11,8 @@ import com.google.android.gms.common.stats.ConnectionTracker;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zzo implements ServiceConnection, zzr {
-    final /* synthetic */ zzq zza;
+    final zzq zza;
     private final Map zzb;
     private int zzc;
     private boolean zzd;
@@ -30,12 +28,12 @@ final class zzo implements ServiceConnection, zzr {
         this.zzc = 2;
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onBindingDied(ComponentName componentName) {
         onServiceDisconnected(componentName);
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         zzq zzqVar = this.zza;
         synchronized (zzqVar.zzf()) {
@@ -49,7 +47,7 @@ final class zzo implements ServiceConnection, zzr {
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
         zzq zzqVar = this.zza;
         synchronized (zzqVar.zzf()) {
@@ -104,8 +102,7 @@ final class zzo implements ServiceConnection, zzr {
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ConnectionResult zzj(String str, Executor executor) {
+    final ConnectionResult zzj(String str, Executor executor) {
         try {
             Intent zza = zzah.zza(this.zza.zzg(), this.zzf);
             this.zzc = 3;

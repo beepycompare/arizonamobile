@@ -1,16 +1,13 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Y0 implements Runnable {
+    public final C0645v1 f851a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ C0644v1 f852a;
-
-    public Y0(C0644v1 c0644v1) {
-        this.f852a = c0644v1;
+    public Y0(C0645v1 c0645v1) {
+        this.f851a = c0645v1;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
-        C0644v1.a(this.f852a).sendEventsBuffer();
+        C0645v1.a(this.f851a).sendEventsBuffer();
     }
 }

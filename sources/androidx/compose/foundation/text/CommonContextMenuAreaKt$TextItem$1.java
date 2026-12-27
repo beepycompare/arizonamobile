@@ -4,18 +4,16 @@ import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function2;
-/* compiled from: CommonContextMenuArea.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class CommonContextMenuAreaKt$TextItem$1 implements Function2<Composer, Integer, String> {
-    final /* synthetic */ TextContextMenuItems $label;
+    final TextContextMenuItems $label;
 
     public CommonContextMenuAreaKt$TextItem$1(TextContextMenuItems textContextMenuItems) {
         this.$label = textContextMenuItems;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ String invoke(Composer composer, Integer num) {
+    @Override
+    public String invoke(Composer composer, Integer num) {
         return invoke(composer, num.intValue());
     }
 

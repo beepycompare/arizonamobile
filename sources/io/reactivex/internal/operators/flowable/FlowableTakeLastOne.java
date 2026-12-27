@@ -6,18 +6,16 @@ import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableTakeLastOne<T> extends AbstractFlowableWithUpstream<T, T> {
     public FlowableTakeLastOne(Flowable<T> flowable) {
         super(flowable);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new TakeLastOneSubscriber(subscriber));
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeLastOneSubscriber<T> extends DeferredScalarSubscription<T> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -5467847744262967226L;
         Subscription upstream;
@@ -26,7 +24,7 @@ public final class FlowableTakeLastOne<T> extends AbstractFlowableWithUpstream<T
             super(subscriber);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -35,18 +33,18 @@ public final class FlowableTakeLastOne<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.value = t;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.value = null;
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             T t = this.value;
             if (t != null) {
@@ -56,7 +54,7 @@ public final class FlowableTakeLastOne<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

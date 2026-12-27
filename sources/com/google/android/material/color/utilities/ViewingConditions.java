@@ -1,7 +1,6 @@
 package com.google.android.material.color.utilities;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes4.dex */
 public final class ViewingConditions {
     public static final ViewingConditions DEFAULT = defaultWithBackgroundLstar(50.0d);
     private final double aw;
@@ -27,18 +26,15 @@ public final class ViewingConditions {
         return this.nbb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double getNcb() {
+    double getNcb() {
         return this.ncb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double getC() {
+    double getC() {
         return this.c;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double getNc() {
+    double getNc() {
         return this.nc;
     }
 
@@ -46,8 +42,7 @@ public final class ViewingConditions {
         return this.rgbD;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double getFl() {
+    double getFl() {
         return this.fl;
     }
 
@@ -55,8 +50,7 @@ public final class ViewingConditions {
         return this.flRoot;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double getZ() {
+    double getZ() {
         return this.z;
     }
 

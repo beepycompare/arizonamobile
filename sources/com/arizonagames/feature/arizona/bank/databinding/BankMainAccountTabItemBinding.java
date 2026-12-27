@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankMainAccountTabItemBinding implements ViewBinding {
     public final TextView bankMainAccountTabText;
     private final CustomCardView rootView;
@@ -18,7 +17,7 @@ public final class BankMainAccountTabItemBinding implements ViewBinding {
         this.bankMainAccountTabText = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

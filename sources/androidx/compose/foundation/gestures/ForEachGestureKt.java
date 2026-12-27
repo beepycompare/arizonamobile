@@ -1,157 +1,135 @@
 package androidx.compose.foundation.gestures;
 
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope;
-import androidx.compose.ui.input.pointer.PointerEvent;
 import androidx.compose.ui.input.pointer.PointerEventPass;
 import androidx.compose.ui.input.pointer.PointerInputChange;
 import androidx.compose.ui.input.pointer.PointerInputScope;
 import java.util.List;
-import java.util.concurrent.CancellationException;
-import kotlin.Deprecated;
 import kotlin.Metadata;
-import kotlin.ReplaceWith;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function2;
-import kotlinx.coroutines.JobKt;
-/* compiled from: ForEachGesture.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a;\u0010\u0000\u001a\u00020\u0001*\u00020\u00022'\u0010\u0003\u001a#\b\u0001\u0012\u0004\u0012\u00020\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004¢\u0006\u0002\b\u0007H\u0087@¢\u0006\u0002\u0010\b\u001a\f\u0010\t\u001a\u00020\n*\u00020\u000bH\u0000\u001a\u0012\u0010\f\u001a\u00020\u0001*\u00020\u0002H\u0080@¢\u0006\u0002\u0010\r\u001a\u001c\u0010\f\u001a\u00020\u0001*\u00020\u000b2\b\b\u0002\u0010\u000e\u001a\u00020\u000fH\u0080@¢\u0006\u0002\u0010\u0010\u001a;\u0010\u0011\u001a\u00020\u0001*\u00020\u00022'\u0010\u0003\u001a#\b\u0001\u0012\u0004\u0012\u00020\u000b\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004¢\u0006\u0002\b\u0007H\u0086@¢\u0006\u0002\u0010\b¨\u0006\u0012"}, d2 = {"forEachGesture", "", "Landroidx/compose/ui/input/pointer/PointerInputScope;", "block", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/ui/input/pointer/PointerInputScope;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "allPointersUp", "", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;", "awaitAllPointersUp", "(Landroidx/compose/ui/input/pointer/PointerInputScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "pass", "Landroidx/compose/ui/input/pointer/PointerEventPass;", "(Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;Landroidx/compose/ui/input/pointer/PointerEventPass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "awaitEachGesture", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ForEachGestureKt {
-    /* JADX WARN: Can't wrap try/catch for region: R(6:1|(2:3|(4:5|6|7|(1:(4:(1:(1:12)(2:35|36))(2:37|38)|13|14|(4:19|20|(2:22|23)|26)(2:16|17))(3:39|40|23))(3:41|14|(0)(0))))|43|6|7|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0066, code lost:
-        r10 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0092, code lost:
-        if (r10 != r1) goto L13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00ac, code lost:
-        if (r10 == r1) goto L26;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00a0  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00af  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0075 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r2v0, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v2, types: [androidx.compose.ui.input.pointer.PointerInputScope, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r2v20 */
-    /* JADX WARN: Type inference failed for: r2v3, types: [androidx.compose.ui.input.pointer.PointerInputScope, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r2v8 */
-    /* JADX WARN: Type inference failed for: r8v1 */
-    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Object, kotlin.coroutines.CoroutineContext] */
-    /* JADX WARN: Type inference failed for: r8v22 */
-    /* JADX WARN: Type inference failed for: r8v3, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r8v6 */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:32:0x0092 -> B:18:0x0053). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:39:0x00ac -> B:18:0x0053). Please submit an issue!!! */
-    @Deprecated(message = "Use awaitEachGesture instead. forEachGesture() can drop events between gestures.", replaceWith = @ReplaceWith(expression = "awaitEachGesture(block)", imports = {}))
+    @kotlin.Deprecated(message = "Use awaitEachGesture instead. forEachGesture() can drop events between gestures.", replaceWith = @kotlin.ReplaceWith(expression = "awaitEachGesture(block)", imports = {}))
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object forEachGesture(PointerInputScope pointerInputScope, Function2<? super PointerInputScope, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super Unit> continuation) {
-        ForEachGestureKt$forEachGesture$1 forEachGestureKt$forEachGesture$1;
-        PointerInputScope pointerInputScope2;
-        CoroutineContext coroutineContext;
-        PointerInputScope pointerInputScope3;
-        CoroutineContext coroutineContext2;
-        PointerInputScope pointerInputScope4;
-        if (continuation instanceof ForEachGestureKt$forEachGesture$1) {
-            forEachGestureKt$forEachGesture$1 = (ForEachGestureKt$forEachGesture$1) continuation;
-            if ((forEachGestureKt$forEachGesture$1.label & Integer.MIN_VALUE) != 0) {
-                forEachGestureKt$forEachGesture$1.label -= Integer.MIN_VALUE;
-                Object obj = forEachGestureKt$forEachGesture$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                pointerInputScope2 = forEachGestureKt$forEachGesture$1.label;
-                if (pointerInputScope2 != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    coroutineContext = forEachGestureKt$forEachGesture$1.getContext();
-                    pointerInputScope3 = pointerInputScope;
-                    if (!JobKt.isActive(coroutineContext)) {
-                    }
-                } else if (pointerInputScope2 != 1) {
-                    if (pointerInputScope2 == 2) {
-                        CoroutineContext coroutineContext3 = (CoroutineContext) forEachGestureKt$forEachGesture$1.L$2;
-                        function2 = (Function2) forEachGestureKt$forEachGesture$1.L$1;
-                        PointerInputScope pointerInputScope5 = (PointerInputScope) forEachGestureKt$forEachGesture$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        pointerInputScope4 = pointerInputScope5;
-                        coroutineContext2 = coroutineContext3;
-                    } else if (pointerInputScope2 != 3) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        function2 = (Function2) forEachGestureKt$forEachGesture$1.L$1;
-                        ResultKt.throwOnFailure(obj);
-                        pointerInputScope4 = (PointerInputScope) forEachGestureKt$forEachGesture$1.L$0;
-                        coroutineContext2 = (CoroutineContext) forEachGestureKt$forEachGesture$1.L$2;
-                    }
-                    coroutineContext = coroutineContext2;
-                    pointerInputScope3 = pointerInputScope4;
-                    if (!JobKt.isActive(coroutineContext)) {
-                        try {
-                        } catch (CancellationException e) {
-                            pointerInputScope2 = pointerInputScope3;
-                            pointerInputScope = coroutineContext;
-                            e = e;
-                            if (!JobKt.isActive(pointerInputScope)) {
-                                forEachGestureKt$forEachGesture$1.L$0 = pointerInputScope2;
-                                forEachGestureKt$forEachGesture$1.L$1 = function2;
-                                forEachGestureKt$forEachGesture$1.L$2 = pointerInputScope;
-                                forEachGestureKt$forEachGesture$1.label = 3;
-                                Object awaitAllPointersUp = awaitAllPointersUp(pointerInputScope2, forEachGestureKt$forEachGesture$1);
-                                pointerInputScope4 = pointerInputScope2;
-                                coroutineContext2 = pointerInputScope;
-                            } else {
-                                throw e;
-                            }
-                        }
-                        forEachGestureKt$forEachGesture$1.L$0 = pointerInputScope3;
-                        forEachGestureKt$forEachGesture$1.L$1 = function2;
-                        forEachGestureKt$forEachGesture$1.L$2 = coroutineContext;
-                        forEachGestureKt$forEachGesture$1.label = 1;
-                        if (function2.invoke(pointerInputScope3, forEachGestureKt$forEachGesture$1) != coroutine_suspended) {
-                            pointerInputScope2 = pointerInputScope3;
-                            pointerInputScope = coroutineContext;
-                            forEachGestureKt$forEachGesture$1.L$0 = pointerInputScope2;
-                            forEachGestureKt$forEachGesture$1.L$1 = function2;
-                            forEachGestureKt$forEachGesture$1.L$2 = pointerInputScope;
-                            forEachGestureKt$forEachGesture$1.label = 2;
-                            Object awaitAllPointersUp2 = awaitAllPointersUp(pointerInputScope2, forEachGestureKt$forEachGesture$1);
-                            pointerInputScope4 = pointerInputScope2;
-                            coroutineContext2 = pointerInputScope;
-                        }
-                        return coroutine_suspended;
-                    }
-                    return Unit.INSTANCE;
-                } else {
-                    CoroutineContext coroutineContext4 = (CoroutineContext) forEachGestureKt$forEachGesture$1.L$2;
-                    function2 = (Function2) forEachGestureKt$forEachGesture$1.L$1;
-                    PointerInputScope pointerInputScope6 = (PointerInputScope) forEachGestureKt$forEachGesture$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    pointerInputScope2 = pointerInputScope6;
-                    pointerInputScope = coroutineContext4;
-                    forEachGestureKt$forEachGesture$1.L$0 = pointerInputScope2;
-                    forEachGestureKt$forEachGesture$1.L$1 = function2;
-                    forEachGestureKt$forEachGesture$1.L$2 = pointerInputScope;
-                    forEachGestureKt$forEachGesture$1.label = 2;
-                    Object awaitAllPointersUp22 = awaitAllPointersUp(pointerInputScope2, forEachGestureKt$forEachGesture$1);
-                    pointerInputScope4 = pointerInputScope2;
-                    coroutineContext2 = pointerInputScope;
-                }
-            }
-        }
-        forEachGestureKt$forEachGesture$1 = new ForEachGestureKt$forEachGesture$1(continuation);
-        Object obj2 = forEachGestureKt$forEachGesture$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        pointerInputScope2 = forEachGestureKt$forEachGesture$1.label;
-        if (pointerInputScope2 != 0) {
-        }
+    public static final java.lang.Object forEachGesture(androidx.compose.ui.input.pointer.PointerInputScope r8, kotlin.jvm.functions.Function2<? super androidx.compose.ui.input.pointer.PointerInputScope, ? super kotlin.coroutines.Continuation<? super kotlin.Unit>, ? extends java.lang.Object> r9, kotlin.coroutines.Continuation<? super kotlin.Unit> r10) {
+        /*
+            boolean r0 = r10 instanceof androidx.compose.foundation.gestures.ForEachGestureKt$forEachGesture$1
+            if (r0 == 0) goto L14
+            r0 = r10
+            androidx.compose.foundation.gestures.ForEachGestureKt$forEachGesture$1 r0 = (androidx.compose.foundation.gestures.ForEachGestureKt$forEachGesture$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r10 = r0.label
+            int r10 = r10 - r2
+            r0.label = r10
+            goto L19
+        L14:
+            androidx.compose.foundation.gestures.ForEachGestureKt$forEachGesture$1 r0 = new androidx.compose.foundation.gestures.ForEachGestureKt$forEachGesture$1
+            r0.<init>(r10)
+        L19:
+            java.lang.Object r10 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 3
+            r4 = 2
+            r5 = 1
+            if (r2 == 0) goto L68
+            if (r2 == r5) goto L56
+            if (r2 == r4) goto L44
+            if (r2 != r3) goto L3c
+            java.lang.Object r8 = r0.L$2
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            java.lang.Object r9 = r0.L$1
+            kotlin.jvm.functions.Function2 r9 = (kotlin.jvm.functions.Function2) r9
+            java.lang.Object r2 = r0.L$0
+            androidx.compose.ui.input.pointer.PointerInputScope r2 = (androidx.compose.ui.input.pointer.PointerInputScope) r2
+            kotlin.ResultKt.throwOnFailure(r10)
+            goto L53
+        L3c:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+            r8.<init>(r9)
+            throw r8
+        L44:
+            java.lang.Object r8 = r0.L$2
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            java.lang.Object r9 = r0.L$1
+            kotlin.jvm.functions.Function2 r9 = (kotlin.jvm.functions.Function2) r9
+            java.lang.Object r2 = r0.L$0
+            androidx.compose.ui.input.pointer.PointerInputScope r2 = (androidx.compose.ui.input.pointer.PointerInputScope) r2
+            kotlin.ResultKt.throwOnFailure(r10)     // Catch: java.util.concurrent.CancellationException -> L66
+        L53:
+            r10 = r8
+            r8 = r2
+            goto L6f
+        L56:
+            java.lang.Object r8 = r0.L$2
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            java.lang.Object r9 = r0.L$1
+            kotlin.jvm.functions.Function2 r9 = (kotlin.jvm.functions.Function2) r9
+            java.lang.Object r2 = r0.L$0
+            androidx.compose.ui.input.pointer.PointerInputScope r2 = (androidx.compose.ui.input.pointer.PointerInputScope) r2
+            kotlin.ResultKt.throwOnFailure(r10)     // Catch: java.util.concurrent.CancellationException -> L66
+            goto L86
+        L66:
+            r10 = move-exception
+            goto L9a
+        L68:
+            kotlin.ResultKt.throwOnFailure(r10)
+            kotlin.coroutines.CoroutineContext r10 = r0.getContext()
+        L6f:
+            boolean r2 = kotlinx.coroutines.JobKt.isActive(r10)
+            if (r2 == 0) goto Lb0
+            r0.L$0 = r8     // Catch: java.util.concurrent.CancellationException -> L95
+            r0.L$1 = r9     // Catch: java.util.concurrent.CancellationException -> L95
+            r0.L$2 = r10     // Catch: java.util.concurrent.CancellationException -> L95
+            r0.label = r5     // Catch: java.util.concurrent.CancellationException -> L95
+            java.lang.Object r2 = r9.invoke(r8, r0)     // Catch: java.util.concurrent.CancellationException -> L95
+            if (r2 != r1) goto L84
+            goto Lae
+        L84:
+            r2 = r8
+            r8 = r10
+        L86:
+            r0.L$0 = r2     // Catch: java.util.concurrent.CancellationException -> L66
+            r0.L$1 = r9     // Catch: java.util.concurrent.CancellationException -> L66
+            r0.L$2 = r8     // Catch: java.util.concurrent.CancellationException -> L66
+            r0.label = r4     // Catch: java.util.concurrent.CancellationException -> L66
+            java.lang.Object r10 = awaitAllPointersUp(r2, r0)     // Catch: java.util.concurrent.CancellationException -> L66
+            if (r10 != r1) goto L53
+            goto Lae
+        L95:
+            r2 = move-exception
+            r7 = r2
+            r2 = r8
+            r8 = r10
+            r10 = r7
+        L9a:
+            boolean r6 = kotlinx.coroutines.JobKt.isActive(r8)
+            if (r6 == 0) goto Laf
+            r0.L$0 = r2
+            r0.L$1 = r9
+            r0.L$2 = r8
+            r0.label = r3
+            java.lang.Object r10 = awaitAllPointersUp(r2, r0)
+            if (r10 != r1) goto L53
+        Lae:
+            return r1
+        Laf:
+            throw r10
+        Lb0:
+            kotlin.Unit r8 = kotlin.Unit.INSTANCE
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.ForEachGestureKt.forEachGesture(androidx.compose.ui.input.pointer.PointerInputScope, kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public static final boolean allPointersUp(AwaitPointerEventScope awaitPointerEventScope) {
@@ -177,69 +155,84 @@ public final class ForEachGestureKt {
         return awaitPointerEventScope == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitPointerEventScope : Unit.INSTANCE;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0044, code lost:
-        if (allPointersUp(r7) == false) goto L16;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003d  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0063  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:17:0x0050 -> B:19:0x0053). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object awaitAllPointersUp(AwaitPointerEventScope awaitPointerEventScope, PointerEventPass pointerEventPass, Continuation<? super Unit> continuation) {
-        ForEachGestureKt$awaitAllPointersUp$3 forEachGestureKt$awaitAllPointersUp$3;
-        int i;
-        if (continuation instanceof ForEachGestureKt$awaitAllPointersUp$3) {
-            forEachGestureKt$awaitAllPointersUp$3 = (ForEachGestureKt$awaitAllPointersUp$3) continuation;
-            if ((forEachGestureKt$awaitAllPointersUp$3.label & Integer.MIN_VALUE) != 0) {
-                forEachGestureKt$awaitAllPointersUp$3.label -= Integer.MIN_VALUE;
-                Object obj = forEachGestureKt$awaitAllPointersUp$3.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = forEachGestureKt$awaitAllPointersUp$3.label;
-                if (i == 0) {
-                    if (i == 1) {
-                        AwaitPointerEventScope awaitPointerEventScope2 = (AwaitPointerEventScope) forEachGestureKt$awaitAllPointersUp$3.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        pointerEventPass = (PointerEventPass) forEachGestureKt$awaitAllPointersUp$3.L$1;
-                        awaitPointerEventScope = awaitPointerEventScope2;
-                        List<PointerInputChange> changes = ((PointerEvent) obj).getChanges();
-                        int size = changes.size();
-                        int i2 = 0;
-                        while (i2 < size) {
-                            if (changes.get(i2).getPressed()) {
-                                forEachGestureKt$awaitAllPointersUp$3.L$0 = awaitPointerEventScope;
-                                forEachGestureKt$awaitAllPointersUp$3.L$1 = pointerEventPass;
-                                forEachGestureKt$awaitAllPointersUp$3.label = 1;
-                                obj = awaitPointerEventScope.awaitPointerEvent(pointerEventPass, forEachGestureKt$awaitAllPointersUp$3);
-                                if (obj == coroutine_suspended) {
-                                    return coroutine_suspended;
-                                }
-                                List<PointerInputChange> changes2 = ((PointerEvent) obj).getChanges();
-                                int size2 = changes2.size();
-                                int i22 = 0;
-                                while (i22 < size2) {
-                                }
-                            } else {
-                                i22++;
-                            }
-                        }
-                        return Unit.INSTANCE;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                }
-                ResultKt.throwOnFailure(obj);
-            }
-        }
-        forEachGestureKt$awaitAllPointersUp$3 = new ForEachGestureKt$awaitAllPointersUp$3(continuation);
-        Object obj2 = forEachGestureKt$awaitAllPointersUp$3.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = forEachGestureKt$awaitAllPointersUp$3.label;
-        if (i == 0) {
-        }
+    public static final java.lang.Object awaitAllPointersUp(androidx.compose.ui.input.pointer.AwaitPointerEventScope r7, androidx.compose.ui.input.pointer.PointerEventPass r8, kotlin.coroutines.Continuation<? super kotlin.Unit> r9) {
+        /*
+            boolean r0 = r9 instanceof androidx.compose.foundation.gestures.ForEachGestureKt$awaitAllPointersUp$3
+            if (r0 == 0) goto L14
+            r0 = r9
+            androidx.compose.foundation.gestures.ForEachGestureKt$awaitAllPointersUp$3 r0 = (androidx.compose.foundation.gestures.ForEachGestureKt$awaitAllPointersUp$3) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            androidx.compose.foundation.gestures.ForEachGestureKt$awaitAllPointersUp$3 r0 = new androidx.compose.foundation.gestures.ForEachGestureKt$awaitAllPointersUp$3
+            r0.<init>(r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3d
+            if (r2 != r3) goto L35
+            java.lang.Object r7 = r0.L$1
+            androidx.compose.ui.input.pointer.PointerEventPass r7 = (androidx.compose.ui.input.pointer.PointerEventPass) r7
+            java.lang.Object r8 = r0.L$0
+            androidx.compose.ui.input.pointer.AwaitPointerEventScope r8 = (androidx.compose.ui.input.pointer.AwaitPointerEventScope) r8
+            kotlin.ResultKt.throwOnFailure(r9)
+            r6 = r8
+            r8 = r7
+            r7 = r6
+            goto L53
+        L35:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L3d:
+            kotlin.ResultKt.throwOnFailure(r9)
+            boolean r9 = allPointersUp(r7)
+            if (r9 != 0) goto L73
+        L46:
+            r0.L$0 = r7
+            r0.L$1 = r8
+            r0.label = r3
+            java.lang.Object r9 = r7.awaitPointerEvent(r8, r0)
+            if (r9 != r1) goto L53
+            return r1
+        L53:
+            androidx.compose.ui.input.pointer.PointerEvent r9 = (androidx.compose.ui.input.pointer.PointerEvent) r9
+            java.util.List r9 = r9.getChanges()
+            r2 = r9
+            java.util.Collection r2 = (java.util.Collection) r2
+            int r2 = r2.size()
+            r4 = 0
+        L61:
+            if (r4 >= r2) goto L73
+            java.lang.Object r5 = r9.get(r4)
+            androidx.compose.ui.input.pointer.PointerInputChange r5 = (androidx.compose.ui.input.pointer.PointerInputChange) r5
+            boolean r5 = r5.getPressed()
+            if (r5 == 0) goto L70
+            goto L46
+        L70:
+            int r4 = r4 + 1
+            goto L61
+        L73:
+            kotlin.Unit r7 = kotlin.Unit.INSTANCE
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.ForEachGestureKt.awaitAllPointersUp(androidx.compose.ui.input.pointer.AwaitPointerEventScope, androidx.compose.ui.input.pointer.PointerEventPass, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object awaitAllPointersUp$default(AwaitPointerEventScope awaitPointerEventScope, PointerEventPass pointerEventPass, Continuation continuation, int i, Object obj) {
+    public static Object awaitAllPointersUp$default(AwaitPointerEventScope awaitPointerEventScope, PointerEventPass pointerEventPass, Continuation continuation, int i, Object obj) {
         if ((i & 1) != 0) {
             pointerEventPass = PointerEventPass.Final;
         }

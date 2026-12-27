@@ -5,34 +5,31 @@ import android.os.Bundle;
 import io.appmetrica.analytics.AppMetrica;
 import io.appmetrica.analytics.internal.CounterConfiguration;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public class Y3 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0168cg f855a;
+    public final C0169cg f854a;
     public final CounterConfiguration b;
 
-    public Y3(C0168cg c0168cg, CounterConfiguration counterConfiguration) {
-        this.f855a = c0168cg;
+    public Y3(C0169cg c0169cg, CounterConfiguration counterConfiguration) {
+        this.f854a = c0169cg;
         this.b = counterConfiguration;
     }
 
     public static Y3 a(Context context, Bundle bundle) {
-        C0168cg c0168cg;
+        C0169cg c0169cg;
         CounterConfiguration fromBundle;
-        String str = C0168cg.c;
+        String str = C0169cg.c;
         if (bundle != null) {
             try {
-                c0168cg = (C0168cg) bundle.getParcelable("PROCESS_CFG_OBJ");
+                c0169cg = (C0169cg) bundle.getParcelable("PROCESS_CFG_OBJ");
             } catch (Throwable unused) {
             }
             fromBundle = CounterConfiguration.fromBundle(bundle);
-            if (fromBundle == null && c0168cg != null && context.getPackageName().equals(c0168cg.f933a.getAsString("PROCESS_CFG_PACKAGE_NAME")) && c0168cg.f933a.getAsInteger("PROCESS_CFG_SDK_API_LEVEL").intValue() == AppMetrica.getLibraryApiLevel()) {
-                return new Y3(c0168cg, fromBundle);
+            if (fromBundle == null && c0169cg != null && context.getPackageName().equals(c0169cg.f932a.getAsString("PROCESS_CFG_PACKAGE_NAME")) && c0169cg.f932a.getAsInteger("PROCESS_CFG_SDK_API_LEVEL").intValue() == AppMetrica.getLibraryApiLevel()) {
+                return new Y3(c0169cg, fromBundle);
             }
             return null;
         }
-        c0168cg = null;
+        c0169cg = null;
         fromBundle = CounterConfiguration.fromBundle(bundle);
         if (fromBundle == null) {
         }
@@ -44,10 +41,10 @@ public class Y3 {
     }
 
     public final String toString() {
-        return "ClientConfiguration{mProcessConfiguration=" + this.f855a + ", mCounterConfiguration=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "ClientConfiguration{mProcessConfiguration=" + this.f854a + ", mCounterConfiguration=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 
-    public final C0168cg a() {
-        return this.f855a;
+    public final C0169cg a() {
+        return this.f854a;
     }
 }

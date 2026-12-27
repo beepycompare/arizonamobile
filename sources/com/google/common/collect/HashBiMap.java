@@ -18,7 +18,6 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K, V>, Serializable {
     private static final int ABSENT = -1;
     private static final int ENDPOINT = -2;
@@ -91,7 +90,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return copyOf;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         return this.size;
     }
@@ -157,17 +156,17 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return -1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return findEntryByKey(key) != -1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         return findEntryByValue(value) != -1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         int findEntryByKey = findEntryByKey(key);
@@ -186,7 +185,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return this.keys[findEntryByValue];
     }
 
-    @Override // java.util.AbstractMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     public V put(@ParametricNullness K key, @ParametricNullness V value) {
         return put(key, value, false);
@@ -225,7 +224,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return null;
     }
 
-    @Override // com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     public V forcePut(@ParametricNullness K key, @ParametricNullness V value) {
         return put(key, value, true);
@@ -358,7 +357,6 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void replaceValueInEntry(int entry, @ParametricNullness V newValue, boolean force) {
         Preconditions.checkArgument(entry != -1);
         int smearedHash = Hashing.smearedHash(newValue);
@@ -378,7 +376,6 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         insertIntoTableVToK(entry, smearedHash);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void replaceKeyInEntry(int entry, @ParametricNullness K newKey, boolean force) {
         int i;
         Preconditions.checkArgument(entry != -1);
@@ -415,7 +412,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         setSucceeds(entry, findEntryByKey);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V remove(@CheckForNull Object key) {
         int smearedHash = Hashing.smearedHash(key);
@@ -528,7 +525,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         iArr6[src] = -1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         Arrays.fill(this.keys, 0, this.size, (Object) null);
         Arrays.fill(this.values, 0, this.size, (Object) null);
@@ -544,9 +541,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         this.modCount++;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class View<K, V, T> extends AbstractSet<T> {
+    static abstract class View<K, V, T> extends AbstractSet<T> {
         final HashBiMap<K, V> biMap;
 
         @ParametricNullness
@@ -556,9 +551,9 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             this.biMap = biMap;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<T> iterator() {
-            return new Iterator<T>() { // from class: com.google.common.collect.HashBiMap.View.1
+            return new Iterator<T>() {
                 private int expectedModCount;
                 private int index;
                 private int indexToRemove = -1;
@@ -576,13 +571,13 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
                     }
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     checkForComodification();
                     return this.index != -2 && this.remaining > 0;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 @ParametricNullness
                 public T next() {
                     if (!hasNext()) {
@@ -595,7 +590,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
                     return t;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public void remove() {
                     checkForComodification();
                     CollectPreconditions.checkRemove(this.indexToRemove != -1);
@@ -609,18 +604,18 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return this.biMap.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             this.biMap.clear();
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         Set<K> set = this.keySet;
         if (set == null) {
@@ -631,25 +626,23 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class KeySet extends View<K, V, K> {
+    final class KeySet extends View<K, V, K> {
         KeySet() {
             super(HashBiMap.this);
         }
 
-        @Override // com.google.common.collect.HashBiMap.View
+        @Override
         @ParametricNullness
         K forEntry(int entry) {
             return (K) NullnessCasts.uncheckedCastNullableTToT(HashBiMap.this.keys[entry]);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return HashBiMap.this.containsKey(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             int smearedHash = Hashing.smearedHash(o);
             int findEntryByKey = HashBiMap.this.findEntryByKey(o, smearedHash);
@@ -661,7 +654,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     public Set<V> values() {
         Set<V> set = this.valueSet;
         if (set == null) {
@@ -672,25 +665,23 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class ValueSet extends View<K, V, V> {
+    final class ValueSet extends View<K, V, V> {
         ValueSet() {
             super(HashBiMap.this);
         }
 
-        @Override // com.google.common.collect.HashBiMap.View
+        @Override
         @ParametricNullness
         V forEntry(int entry) {
             return (V) NullnessCasts.uncheckedCastNullableTToT(HashBiMap.this.values[entry]);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return HashBiMap.this.containsValue(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             int smearedHash = Hashing.smearedHash(o);
             int findEntryByValue = HashBiMap.this.findEntryByValue(o, smearedHash);
@@ -702,7 +693,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         Set<Map.Entry<K, V>> set = this.entrySet;
         if (set == null) {
@@ -713,13 +704,12 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return set;
     }
 
-    /* loaded from: classes4.dex */
     final class EntrySet extends View<K, V, Map.Entry<K, V>> {
         EntrySet() {
             super(HashBiMap.this);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -733,7 +723,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -750,16 +740,13 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.HashBiMap.View
+        @Override
         public Map.Entry<K, V> forEntry(int entry) {
             return new EntryForKey(entry);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class EntryForKey extends AbstractMapEntry<K, V> {
+    final class EntryForKey extends AbstractMapEntry<K, V> {
         int index;
         @ParametricNullness
         final K key;
@@ -776,20 +763,20 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             }
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public K getKey() {
             return this.key;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V getValue() {
             updateIndex();
             return this.index == -1 ? (V) NullnessCasts.unsafeNull() : (V) NullnessCasts.uncheckedCastNullableTToT(HashBiMap.this.values[this.index]);
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V setValue(@ParametricNullness V value) {
             updateIndex();
@@ -808,7 +795,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         }
     }
 
-    @Override // com.google.common.collect.BiMap
+    @Override
     public BiMap<V, K> inverse() {
         BiMap<V, K> biMap = this.inverse;
         if (biMap == null) {
@@ -819,7 +806,6 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         return biMap;
     }
 
-    /* loaded from: classes4.dex */
     static class Inverse<K, V> extends AbstractMap<V, K> implements BiMap<V, K>, Serializable {
         private final HashBiMap<K, V> forward;
         private transient Set<Map.Entry<V, K>> inverseEntrySet;
@@ -828,66 +814,66 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             this.forward = forward;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.forward.size;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.forward.containsValue(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public K get(@CheckForNull Object key) {
             return this.forward.getInverse(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsValue(@CheckForNull Object value) {
             return this.forward.containsKey(value);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map, com.google.common.collect.BiMap
+        @Override
         @CheckForNull
         public K put(@ParametricNullness V value, @ParametricNullness K key) {
             return this.forward.putInverse(value, key, false);
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         @CheckForNull
         public K forcePut(@ParametricNullness V value, @ParametricNullness K key) {
             return this.forward.putInverse(value, key, true);
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         public BiMap<K, V> inverse() {
             return this.forward;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public K remove(@CheckForNull Object value) {
             return this.forward.removeInverse(value);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             this.forward.clear();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Set<V> keySet() {
             return this.forward.values();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map, com.google.common.collect.BiMap
+        @Override
         public Set<K> values() {
             return this.forward.keySet();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Set<Map.Entry<V, K>> entrySet() {
             Set<Map.Entry<V, K>> set = this.inverseEntrySet;
             if (set == null) {
@@ -904,13 +890,12 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
         }
     }
 
-    /* loaded from: classes4.dex */
     static class InverseEntrySet<K, V> extends View<K, V, Map.Entry<V, K>> {
         InverseEntrySet(HashBiMap<K, V> biMap) {
             super(biMap);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -924,7 +909,7 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -941,16 +926,13 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.HashBiMap.View
+        @Override
         public Map.Entry<V, K> forEntry(int entry) {
             return new EntryForValue(this.biMap, entry);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class EntryForValue<K, V> extends AbstractMapEntry<V, K> {
+    static final class EntryForValue<K, V> extends AbstractMapEntry<V, K> {
         final HashBiMap<K, V> biMap;
         int index;
         @ParametricNullness
@@ -969,20 +951,20 @@ public final class HashBiMap<K, V> extends AbstractMap<K, V> implements BiMap<K,
             }
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V getKey() {
             return this.value;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public K getValue() {
             updateIndex();
             return this.index == -1 ? (K) NullnessCasts.unsafeNull() : (K) NullnessCasts.uncheckedCastNullableTToT(this.biMap.keys[this.index]);
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public K setValue(@ParametricNullness K key) {
             updateIndex();

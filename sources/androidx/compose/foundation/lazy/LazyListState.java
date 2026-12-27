@@ -1,8 +1,6 @@
 package androidx.compose.foundation.lazy;
 
-import androidx.compose.foundation.MutatePriority;
 import androidx.compose.foundation.ScrollIndicatorState;
-import androidx.compose.foundation.gestures.ScrollScope;
 import androidx.compose.foundation.gestures.ScrollableState;
 import androidx.compose.foundation.gestures.ScrollableStateKt;
 import androidx.compose.foundation.interaction.InteractionSource;
@@ -34,7 +32,6 @@ import androidx.compose.ui.util.AndroidTrace_androidKt;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.List;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
@@ -44,22 +41,20 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.ranges.IntRange;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
-/* compiled from: LazyListState.kt */
 @Metadata(d1 = {"\u0000ÿ\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004*\u0001\\\b\u0007\u0018\u0000 ¬\u00012\u00020\u0001:\u0002¬\u0001B'\b\u0007\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bB%\b\u0017\u0012\u0006\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\u000bB\u001d\b\u0016\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\fJ\b\u0010^\u001a\u00020\u0003H\u0002J\"\u0010i\u001a\u00020j2\b\b\u0001\u0010k\u001a\u00020\u00032\b\b\u0002\u0010l\u001a\u00020\u0003H\u0086@¢\u0006\u0002\u0010mJ\u001a\u0010s\u001a\u00020j2\b\b\u0001\u0010k\u001a\u00020\u00032\b\b\u0002\u0010l\u001a\u00020\u0003J%\u0010t\u001a\u00020j2\u0006\u0010k\u001a\u00020\u00032\u0006\u0010l\u001a\u00020\u00032\u0006\u0010u\u001a\u00020\u0010H\u0000¢\u0006\u0002\bvJ@\u0010w\u001a\u00020j2\u0006\u0010x\u001a\u00020y2'\u0010z\u001a#\b\u0001\u0012\u0004\u0012\u00020|\u0012\n\u0012\b\u0012\u0004\u0012\u00020j0}\u0012\u0006\u0012\u0004\u0018\u00010~0{¢\u0006\u0002\b\u007fH\u0096@¢\u0006\u0003\u0010\u0080\u0001J\u0012\u0010\u0081\u0001\u001a\u00020,2\u0007\u0010\u0082\u0001\u001a\u00020,H\u0016J\u0018\u0010\u0097\u0001\u001a\u00020,2\u0007\u0010\u0098\u0001\u001a\u00020,H\u0000¢\u0006\u0003\b\u0099\u0001J\u001a\u0010\u009a\u0001\u001a\u00020j2\u0007\u0010\u0082\u0001\u001a\u00020,2\u0006\u0010 \u001a\u00020!H\u0002J#\u0010\u009b\u0001\u001a\u00020j2\b\b\u0001\u0010k\u001a\u00020\u00032\b\b\u0002\u0010l\u001a\u00020\u0003H\u0086@¢\u0006\u0002\u0010mJ,\u0010\u009c\u0001\u001a\u00020j2\u0007\u0010\u009d\u0001\u001a\u00020\u00142\u0007\u0010\u009e\u0001\u001a\u00020\u00102\t\b\u0002\u0010\u009f\u0001\u001a\u00020\u0010H\u0000¢\u0006\u0003\b \u0001J\u0012\u0010¡\u0001\u001a\u00020j2\u0007\u0010¢\u0001\u001a\u00020\u0014H\u0002J\"\u0010§\u0001\u001a\u00020\u00032\b\u0010¨\u0001\u001a\u00030©\u00012\u0007\u0010ª\u0001\u001a\u00020\u0003H\u0000¢\u0006\u0003\b«\u0001R\u0014\u0010\u0005\u001a\u00020\u0006X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u001e\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u000f\u001a\u00020\u0010@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\"\u0010\u0015\u001a\u0004\u0018\u00010\u00142\b\u0010\u000f\u001a\u0004\u0018\u00010\u0014@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u000e\u0010\u0018\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0002\u001a\u00020\u00038G¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\u0004\u001a\u00020\u00038G¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001cR\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00140\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010 \u001a\u00020!8G¢\u0006\u0006\u001a\u0004\b\"\u0010#R\u0011\u0010$\u001a\u00020%8F¢\u0006\u0006\u001a\u0004\b&\u0010'R\u0014\u0010(\u001a\u00020)X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R\u001e\u0010-\u001a\u00020,2\u0006\u0010\u000f\u001a\u00020,@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0014\u00100\u001a\u0002018@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b2\u00103R\u001a\u00104\u001a\u00020\u0010X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b5\u0010\u0013\"\u0004\b6\u00107R\u000e\u00108\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u00109\u001a\u00020\u00032\u0006\u0010\u000f\u001a\u00020\u0003@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b:\u0010\u001cR\u001a\u0010;\u001a\u00020\u0010X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b<\u0010\u0013\"\u0004\b=\u00107R\"\u0010?\u001a\u0004\u0018\u00010>2\b\u0010\u000f\u001a\u0004\u0018\u00010>@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b@\u0010AR\u0014\u0010B\u001a\u00020CX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bD\u0010ER\u0014\u0010F\u001a\u00020GX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bH\u0010IR\u001a\u0010J\u001a\b\u0012\u0004\u0012\u00020L0KX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bM\u0010NR\u0014\u0010O\u001a\u00020PX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bQ\u0010RR\u001a\u0010S\u001a\u00020TX\u0080\u0004¢\u0006\u000e\n\u0000\u0012\u0004\bU\u0010V\u001a\u0004\bW\u0010XR\u000e\u0010Y\u001a\u00020ZX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010[\u001a\u00020\\X\u0082\u0004¢\u0006\u0004\n\u0002\u0010]R\u0014\u0010_\u001a\u00020`X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\ba\u0010bR\u001b\u0010c\u001a\u00020d8@X\u0080\u0084\u0002¢\u0006\f\u001a\u0004\bg\u0010h*\u0004\be\u0010fR\u0016\u0010n\u001a\u00020oX\u0080\u0004¢\u0006\n\n\u0002\u0010r\u001a\u0004\bp\u0010qR\u0016\u0010\u0083\u0001\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u0083\u0001\u0010\u0013R0\u0010\u0085\u0001\u001a\u00020\u00102\u0007\u0010\u0084\u0001\u001a\u00020\u00108V@RX\u0096\u008e\u0002¢\u0006\u0015\n\u0005\b\u0088\u0001\u0010r\u001a\u0005\b\u0086\u0001\u0010\u0013\"\u0005\b\u0087\u0001\u00107R0\u0010\u0089\u0001\u001a\u00020\u00102\u0007\u0010\u0084\u0001\u001a\u00020\u00108V@RX\u0096\u008e\u0002¢\u0006\u0015\n\u0005\b\u008c\u0001\u0010r\u001a\u0005\b\u008a\u0001\u0010\u0013\"\u0005\b\u008b\u0001\u00107R\u0016\u0010\u008d\u0001\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u008e\u0001\u0010\u0013R\u0016\u0010\u008f\u0001\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u0090\u0001\u0010\u0013R\u001a\u0010\u0091\u0001\u001a\u0005\u0018\u00010\u0092\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u0093\u0001\u0010\u0094\u0001R\u0018\u0010\u0095\u0001\u001a\u00020oX\u0080\u0004¢\u0006\u000b\n\u0002\u0010r\u001a\u0005\b\u0096\u0001\u0010qR\u0016\u0010£\u0001\u001a\u00020,8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b¤\u0001\u0010/R\u0010\u0010¥\u0001\u001a\u00030¦\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u00ad\u0001"}, d2 = {"Landroidx/compose/foundation/lazy/LazyListState;", "Landroidx/compose/foundation/gestures/ScrollableState;", "firstVisibleItemIndex", "", "firstVisibleItemScrollOffset", "prefetchStrategy", "Landroidx/compose/foundation/lazy/LazyListPrefetchStrategy;", "<init>", "(IILandroidx/compose/foundation/lazy/LazyListPrefetchStrategy;)V", "cacheWindow", "Landroidx/compose/foundation/lazy/layout/LazyLayoutCacheWindow;", "(Landroidx/compose/foundation/lazy/layout/LazyLayoutCacheWindow;II)V", "(II)V", "getPrefetchStrategy$foundation", "()Landroidx/compose/foundation/lazy/LazyListPrefetchStrategy;", "value", "", "hasLookaheadOccurred", "getHasLookaheadOccurred$foundation", "()Z", "Landroidx/compose/foundation/lazy/LazyListMeasureResult;", "approachLayoutInfo", "getApproachLayoutInfo$foundation", "()Landroidx/compose/foundation/lazy/LazyListMeasureResult;", "executeRequestsInHighPriorityMode", "scrollPosition", "Landroidx/compose/foundation/lazy/LazyListScrollPosition;", "getFirstVisibleItemIndex", "()I", "getFirstVisibleItemScrollOffset", "layoutInfoState", "Landroidx/compose/runtime/MutableState;", "layoutInfo", "Landroidx/compose/foundation/lazy/LazyListLayoutInfo;", "getLayoutInfo", "()Landroidx/compose/foundation/lazy/LazyListLayoutInfo;", "interactionSource", "Landroidx/compose/foundation/interaction/InteractionSource;", "getInteractionSource", "()Landroidx/compose/foundation/interaction/InteractionSource;", "internalInteractionSource", "Landroidx/compose/foundation/interaction/MutableInteractionSource;", "getInternalInteractionSource$foundation", "()Landroidx/compose/foundation/interaction/MutableInteractionSource;", "", "scrollToBeConsumed", "getScrollToBeConsumed$foundation", "()F", "density", "Landroidx/compose/ui/unit/Density;", "getDensity$foundation", "()Landroidx/compose/ui/unit/Density;", "skipItemPlacementAnimation", "getSkipItemPlacementAnimation$foundation", "setSkipItemPlacementAnimation$foundation", "(Z)V", "scrollableState", "numMeasurePasses", "getNumMeasurePasses$foundation", "prefetchingEnabled", "getPrefetchingEnabled$foundation", "setPrefetchingEnabled$foundation", "Landroidx/compose/ui/layout/Remeasurement;", "remeasurement", "getRemeasurement$foundation", "()Landroidx/compose/ui/layout/Remeasurement;", "remeasurementModifier", "Landroidx/compose/ui/layout/RemeasurementModifier;", "getRemeasurementModifier$foundation", "()Landroidx/compose/ui/layout/RemeasurementModifier;", "awaitLayoutModifier", "Landroidx/compose/foundation/lazy/layout/AwaitFirstLayoutModifier;", "getAwaitLayoutModifier$foundation", "()Landroidx/compose/foundation/lazy/layout/AwaitFirstLayoutModifier;", "itemAnimator", "Landroidx/compose/foundation/lazy/layout/LazyLayoutItemAnimator;", "Landroidx/compose/foundation/lazy/LazyListMeasuredItem;", "getItemAnimator$foundation", "()Landroidx/compose/foundation/lazy/layout/LazyLayoutItemAnimator;", "beyondBoundsInfo", "Landroidx/compose/foundation/lazy/layout/LazyLayoutBeyondBoundsInfo;", "getBeyondBoundsInfo$foundation", "()Landroidx/compose/foundation/lazy/layout/LazyLayoutBeyondBoundsInfo;", "prefetchState", "Landroidx/compose/foundation/lazy/layout/LazyLayoutPrefetchState;", "getPrefetchState$foundation$annotations", "()V", "getPrefetchState$foundation", "()Landroidx/compose/foundation/lazy/layout/LazyLayoutPrefetchState;", "prefetchScope", "Landroidx/compose/foundation/lazy/LazyListPrefetchScope;", "_scrollIndicatorState", "androidx/compose/foundation/lazy/LazyListState$_scrollIndicatorState$1", "Landroidx/compose/foundation/lazy/LazyListState$_scrollIndicatorState$1;", "calculateScrollOffset", "pinnedItems", "Landroidx/compose/foundation/lazy/layout/LazyLayoutPinnedItemList;", "getPinnedItems$foundation", "()Landroidx/compose/foundation/lazy/layout/LazyLayoutPinnedItemList;", "nearestRange", "Lkotlin/ranges/IntRange;", "getNearestRange$foundation$delegate", "(Landroidx/compose/foundation/lazy/LazyListState;)Ljava/lang/Object;", "getNearestRange$foundation", "()Lkotlin/ranges/IntRange;", "scrollToItem", "", FirebaseAnalytics.Param.INDEX, "scrollOffset", "(IILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "measurementScopeInvalidator", "Landroidx/compose/foundation/lazy/layout/ObservableScopeInvalidator;", "getMeasurementScopeInvalidator-zYiylxw$foundation", "()Landroidx/compose/runtime/MutableState;", "Landroidx/compose/runtime/MutableState;", "requestScrollToItem", "snapToItemIndexInternal", "forceRemeasure", "snapToItemIndexInternal$foundation", "scroll", "scrollPriority", "Landroidx/compose/foundation/MutatePriority;", "block", "Lkotlin/Function2;", "Landroidx/compose/foundation/gestures/ScrollScope;", "Lkotlin/coroutines/Continuation;", "", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/foundation/MutatePriority;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "dispatchRawDelta", "delta", "isScrollInProgress", "<set-?>", "canScrollForward", "getCanScrollForward", "setCanScrollForward", "canScrollForward$delegate", "canScrollBackward", "getCanScrollBackward", "setCanScrollBackward", "canScrollBackward$delegate", "lastScrolledForward", "getLastScrolledForward", "lastScrolledBackward", "getLastScrolledBackward", "scrollIndicatorState", "Landroidx/compose/foundation/ScrollIndicatorState;", "getScrollIndicatorState", "()Landroidx/compose/foundation/ScrollIndicatorState;", "placementScopeInvalidator", "getPlacementScopeInvalidator-zYiylxw$foundation", "onScroll", "distance", "onScroll$foundation", "notifyPrefetchOnScroll", "animateScrollToItem", "applyMeasureResult", "result", "isLookingAhead", "visibleItemsStayedTheSame", "applyMeasureResult$foundation", "traceVisibleItems", "measureResult", "scrollDeltaBetweenPasses", "getScrollDeltaBetweenPasses$foundation", "_lazyLayoutScrollDeltaBetweenPasses", "Landroidx/compose/foundation/lazy/layout/LazyLayoutScrollDeltaBetweenPasses;", "updateScrollPositionIfTheFirstItemWasMoved", "itemProvider", "Landroidx/compose/foundation/lazy/LazyListItemProvider;", "firstItemIndex", "updateScrollPositionIfTheFirstItemWasMoved$foundation", "Companion", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyListState implements ScrollableState {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
-    private static final Saver<LazyListState, ?> Saver = ListSaverKt.listSaver(new Function2() { // from class: androidx.compose.foundation.lazy.LazyListState$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<LazyListState, ?> Saver = ListSaverKt.listSaver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             List listOf;
             SaverScope saverScope = (SaverScope) obj;
             listOf = CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(r2.getFirstVisibleItemIndex()), Integer.valueOf(((LazyListState) obj2).getFirstVisibleItemScrollOffset())});
             return listOf;
         }
-    }, new Function1() { // from class: androidx.compose.foundation.lazy.LazyListState$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return LazyListState.Saver$lambda$1((List) obj);
         }
@@ -95,10 +90,9 @@ public final class LazyListState implements ScrollableState {
         this(0, 0, (LazyListPrefetchStrategy) null, 7, (DefaultConstructorMarker) null);
     }
 
-    public static /* synthetic */ void getPrefetchState$foundation$annotations() {
+    public static void getPrefetchState$foundation$annotations() {
     }
 
-    /* JADX WARN: Type inference failed for: r4v3, types: [androidx.compose.foundation.lazy.LazyListState$_scrollIndicatorState$1] */
     public LazyListState(final int i, int i2, LazyListPrefetchStrategy lazyListPrefetchStrategy) {
         LazyListMeasureResult lazyListMeasureResult;
         MutableState mutableStateOf$default;
@@ -109,15 +103,15 @@ public final class LazyListState implements ScrollableState {
         lazyListMeasureResult = LazyListStateKt.EmptyLazyListMeasureResult;
         this.layoutInfoState = SnapshotStateKt.mutableStateOf(lazyListMeasureResult, SnapshotStateKt.neverEqualPolicy());
         this.internalInteractionSource = InteractionSourceKt.MutableInteractionSource();
-        this.scrollableState = ScrollableStateKt.ScrollableState(new Function1() { // from class: androidx.compose.foundation.lazy.LazyListState$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        this.scrollableState = ScrollableStateKt.ScrollableState(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Float.valueOf(LazyListState.scrollableState$lambda$0(LazyListState.this, ((Float) obj).floatValue()));
             }
         });
         this.prefetchingEnabled = true;
-        this.remeasurementModifier = new RemeasurementModifier() { // from class: androidx.compose.foundation.lazy.LazyListState$remeasurementModifier$1
-            @Override // androidx.compose.ui.layout.RemeasurementModifier
+        this.remeasurementModifier = new RemeasurementModifier() {
+            @Override
             public void onRemeasurementAvailable(Remeasurement remeasurement) {
                 LazyListState.this.remeasurement = remeasurement;
             }
@@ -125,27 +119,27 @@ public final class LazyListState implements ScrollableState {
         this.awaitLayoutModifier = new AwaitFirstLayoutModifier();
         this.itemAnimator = new LazyLayoutItemAnimator<>();
         this.beyondBoundsInfo = new LazyLayoutBeyondBoundsInfo();
-        this.prefetchState = new LazyLayoutPrefetchState(lazyListPrefetchStrategy.getPrefetchScheduler(), new Function1() { // from class: androidx.compose.foundation.lazy.LazyListState$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        this.prefetchState = new LazyLayoutPrefetchState(lazyListPrefetchStrategy.getPrefetchScheduler(), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return LazyListState.prefetchState$lambda$0(LazyListState.this, i, (NestedPrefetchScope) obj);
             }
         });
         this.prefetchScope = new LazyListState$prefetchScope$1(this);
-        this._scrollIndicatorState = new ScrollIndicatorState() { // from class: androidx.compose.foundation.lazy.LazyListState$_scrollIndicatorState$1
-            @Override // androidx.compose.foundation.ScrollIndicatorState
+        this._scrollIndicatorState = new ScrollIndicatorState() {
+            @Override
             public int getScrollOffset() {
                 int calculateScrollOffset;
                 calculateScrollOffset = LazyListState.this.calculateScrollOffset();
                 return calculateScrollOffset;
             }
 
-            @Override // androidx.compose.foundation.ScrollIndicatorState
+            @Override
             public int getContentSize() {
                 return LazyListLayoutInfoKt.calculateContentSize(LazyListState.this.getLayoutInfo());
             }
 
-            @Override // androidx.compose.foundation.ScrollIndicatorState
+            @Override
             public int getViewportSize() {
                 return LazyListLayoutInfoKt.getSingleAxisViewportSize(LazyListState.this.getLayoutInfo());
             }
@@ -161,7 +155,7 @@ public final class LazyListState implements ScrollableState {
         this._lazyLayoutScrollDeltaBetweenPasses = new LazyLayoutScrollDeltaBetweenPasses();
     }
 
-    public /* synthetic */ LazyListState(int i, int i2, LazyListPrefetchStrategy lazyListPrefetchStrategy, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public LazyListState(int i, int i2, LazyListPrefetchStrategy lazyListPrefetchStrategy, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? 0 : i2, (i3 & 4) != 0 ? LazyListPrefetchStrategyKt.LazyListPrefetchStrategy$default(0, 1, null) : lazyListPrefetchStrategy);
     }
 
@@ -169,7 +163,7 @@ public final class LazyListState implements ScrollableState {
         return this.prefetchStrategy;
     }
 
-    public /* synthetic */ LazyListState(LazyLayoutCacheWindow lazyLayoutCacheWindow, int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public LazyListState(LazyLayoutCacheWindow lazyLayoutCacheWindow, int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this(lazyLayoutCacheWindow, (i3 & 2) != 0 ? 0 : i, (i3 & 4) != 0 ? 0 : i2);
     }
 
@@ -177,7 +171,7 @@ public final class LazyListState implements ScrollableState {
         this(i, i2, new LazyListCacheWindowStrategy(lazyLayoutCacheWindow));
     }
 
-    public /* synthetic */ LazyListState(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public LazyListState(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? 0 : i2);
     }
 
@@ -229,8 +223,7 @@ public final class LazyListState implements ScrollableState {
         this.skipItemPlacementAnimation = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float scrollableState$lambda$0(LazyListState lazyListState, float f) {
+    static final float scrollableState$lambda$0(LazyListState lazyListState, float f) {
         return -lazyListState.onScroll$foundation(-f);
     }
 
@@ -270,8 +263,7 @@ public final class LazyListState implements ScrollableState {
         return this.prefetchState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit prefetchState$lambda$0(LazyListState lazyListState, int i, NestedPrefetchScope nestedPrefetchScope) {
+    static final Unit prefetchState$lambda$0(LazyListState lazyListState, int i, NestedPrefetchScope nestedPrefetchScope) {
         LazyListPrefetchStrategy lazyListPrefetchStrategy = lazyListState.prefetchStrategy;
         Snapshot.Companion companion = Snapshot.Companion;
         Snapshot currentThreadSnapshot = companion.getCurrentThreadSnapshot();
@@ -280,7 +272,6 @@ public final class LazyListState implements ScrollableState {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int calculateScrollOffset() {
         return (LazyListLayoutInfoKt.visibleItemsAverageSize(getLayoutInfo()) * getFirstVisibleItemIndex()) + getFirstVisibleItemScrollOffset();
     }
@@ -293,7 +284,7 @@ public final class LazyListState implements ScrollableState {
         return this.scrollPosition.getNearestRangeState().getValue();
     }
 
-    public static /* synthetic */ Object scrollToItem$default(LazyListState lazyListState, int i, int i2, Continuation continuation, int i3, Object obj) {
+    public static Object scrollToItem$default(LazyListState lazyListState, int i, int i2, Continuation continuation, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = 0;
         }
@@ -305,12 +296,11 @@ public final class LazyListState implements ScrollableState {
         return scroll$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? scroll$default : Unit.INSTANCE;
     }
 
-    /* renamed from: getMeasurementScopeInvalidator-zYiylxw$foundation  reason: not valid java name */
     public final MutableState<Unit> m1189getMeasurementScopeInvalidatorzYiylxw$foundation() {
         return this.measurementScopeInvalidator;
     }
 
-    public static /* synthetic */ void requestScrollToItem$default(LazyListState lazyListState, int i, int i2, int i3, Object obj) {
+    public static void requestScrollToItem$default(LazyListState lazyListState, int i, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = 0;
         }
@@ -345,78 +335,91 @@ public final class LazyListState implements ScrollableState {
         ObservableScopeInvalidator.m1265invalidateScopeimpl(this.measurementScopeInvalidator);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005f, code lost:
-        if (r9.waitForFirstLayout(r0) == r1) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x006f, code lost:
-        if (r6.scroll(r7, r8, r0) != r1) goto L11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0071, code lost:
-        return r1;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0044  */
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object scroll(MutatePriority mutatePriority, Function2<? super ScrollScope, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super Unit> continuation) {
-        LazyListState$scroll$1 lazyListState$scroll$1;
-        int i;
-        LazyListMeasureResult lazyListMeasureResult;
-        if (continuation instanceof LazyListState$scroll$1) {
-            lazyListState$scroll$1 = (LazyListState$scroll$1) continuation;
-            if ((lazyListState$scroll$1.label & Integer.MIN_VALUE) != 0) {
-                lazyListState$scroll$1.label -= Integer.MIN_VALUE;
-                Object obj = lazyListState$scroll$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = lazyListState$scroll$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    LazyListMeasureResult value = this.layoutInfoState.getValue();
-                    lazyListMeasureResult = LazyListStateKt.EmptyLazyListMeasureResult;
-                    if (value == lazyListMeasureResult) {
-                        AwaitFirstLayoutModifier awaitFirstLayoutModifier = this.awaitLayoutModifier;
-                        lazyListState$scroll$1.L$0 = mutatePriority;
-                        lazyListState$scroll$1.L$1 = function2;
-                        lazyListState$scroll$1.label = 1;
-                    }
-                } else if (i != 1) {
-                    if (i == 2) {
-                        ResultKt.throwOnFailure(obj);
-                        return Unit.INSTANCE;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    MutatePriority mutatePriority2 = (MutatePriority) lazyListState$scroll$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    function2 = (Function2) lazyListState$scroll$1.L$1;
-                    mutatePriority = mutatePriority2;
-                }
-                ScrollableState scrollableState = this.scrollableState;
-                lazyListState$scroll$1.L$0 = null;
-                lazyListState$scroll$1.L$1 = null;
-                lazyListState$scroll$1.label = 2;
-            }
-        }
-        lazyListState$scroll$1 = new LazyListState$scroll$1(this, continuation);
-        Object obj2 = lazyListState$scroll$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = lazyListState$scroll$1.label;
-        if (i != 0) {
-        }
-        ScrollableState scrollableState2 = this.scrollableState;
-        lazyListState$scroll$1.L$0 = null;
-        lazyListState$scroll$1.L$1 = null;
-        lazyListState$scroll$1.label = 2;
+    public java.lang.Object scroll(androidx.compose.foundation.MutatePriority r7, kotlin.jvm.functions.Function2<? super androidx.compose.foundation.gestures.ScrollScope, ? super kotlin.coroutines.Continuation<? super kotlin.Unit>, ? extends java.lang.Object> r8, kotlin.coroutines.Continuation<? super kotlin.Unit> r9) {
+        /*
+            r6 = this;
+            boolean r0 = r9 instanceof androidx.compose.foundation.lazy.LazyListState$scroll$1
+            if (r0 == 0) goto L14
+            r0 = r9
+            androidx.compose.foundation.lazy.LazyListState$scroll$1 r0 = (androidx.compose.foundation.lazy.LazyListState$scroll$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            androidx.compose.foundation.lazy.LazyListState$scroll$1 r0 = new androidx.compose.foundation.lazy.LazyListState$scroll$1
+            r0.<init>(r6, r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L44
+            if (r2 == r4) goto L35
+            if (r2 != r3) goto L2d
+            kotlin.ResultKt.throwOnFailure(r9)
+            goto L72
+        L2d:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L35:
+            java.lang.Object r7 = r0.L$1
+            kotlin.jvm.functions.Function2 r7 = (kotlin.jvm.functions.Function2) r7
+            java.lang.Object r8 = r0.L$0
+            androidx.compose.foundation.MutatePriority r8 = (androidx.compose.foundation.MutatePriority) r8
+            kotlin.ResultKt.throwOnFailure(r9)
+            r5 = r8
+            r8 = r7
+            r7 = r5
+            goto L62
+        L44:
+            kotlin.ResultKt.throwOnFailure(r9)
+            androidx.compose.runtime.MutableState<androidx.compose.foundation.lazy.LazyListMeasureResult> r9 = r6.layoutInfoState
+            java.lang.Object r9 = r9.getValue()
+            androidx.compose.foundation.lazy.LazyListMeasureResult r2 = androidx.compose.foundation.lazy.LazyListStateKt.access$getEmptyLazyListMeasureResult$p()
+            if (r9 != r2) goto L62
+            androidx.compose.foundation.lazy.layout.AwaitFirstLayoutModifier r9 = r6.awaitLayoutModifier
+            r0.L$0 = r7
+            r0.L$1 = r8
+            r0.label = r4
+            java.lang.Object r9 = r9.waitForFirstLayout(r0)
+            if (r9 != r1) goto L62
+            goto L71
+        L62:
+            androidx.compose.foundation.gestures.ScrollableState r6 = r6.scrollableState
+            r9 = 0
+            r0.L$0 = r9
+            r0.L$1 = r9
+            r0.label = r3
+            java.lang.Object r6 = r6.scroll(r7, r8, r0)
+            if (r6 != r1) goto L72
+        L71:
+            return r1
+        L72:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.lazy.LazyListState.scroll(androidx.compose.foundation.MutatePriority, kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public float dispatchRawDelta(float f) {
         return this.scrollableState.dispatchRawDelta(f);
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public boolean isScrollInProgress() {
         return this.scrollableState.isScrollInProgress();
     }
@@ -425,7 +428,7 @@ public final class LazyListState implements ScrollableState {
         this.canScrollForward$delegate.setValue(Boolean.valueOf(z));
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public boolean getCanScrollForward() {
         return ((Boolean) this.canScrollForward$delegate.getValue()).booleanValue();
     }
@@ -434,27 +437,26 @@ public final class LazyListState implements ScrollableState {
         this.canScrollBackward$delegate.setValue(Boolean.valueOf(z));
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public boolean getCanScrollBackward() {
         return ((Boolean) this.canScrollBackward$delegate.getValue()).booleanValue();
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public boolean getLastScrolledForward() {
         return this.scrollableState.getLastScrolledForward();
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public boolean getLastScrolledBackward() {
         return this.scrollableState.getLastScrolledBackward();
     }
 
-    @Override // androidx.compose.foundation.gestures.ScrollableState
+    @Override
     public ScrollIndicatorState getScrollIndicatorState() {
         return this._scrollIndicatorState;
     }
 
-    /* renamed from: getPlacementScopeInvalidator-zYiylxw$foundation  reason: not valid java name */
     public final MutableState<Unit> m1190getPlacementScopeInvalidatorzYiylxw$foundation() {
         return this.placementScopeInvalidator;
     }
@@ -508,66 +510,84 @@ public final class LazyListState implements ScrollableState {
         }
     }
 
-    public static /* synthetic */ Object animateScrollToItem$default(LazyListState lazyListState, int i, int i2, Continuation continuation, int i3, Object obj) {
+    public static Object animateScrollToItem$default(LazyListState lazyListState, int i, int i2, Continuation continuation, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = 0;
         }
         return lazyListState.animateScrollToItem(i, i2, continuation);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0037  */
-    /* JADX WARN: Type inference failed for: r8v2, types: [kotlin.Unit, java.lang.Object] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object animateScrollToItem(int i, int i2, Continuation<? super Unit> continuation) {
-        LazyListState$animateScrollToItem$1 lazyListState$animateScrollToItem$1;
-        int i3;
-        try {
-            if (continuation instanceof LazyListState$animateScrollToItem$1) {
-                lazyListState$animateScrollToItem$1 = (LazyListState$animateScrollToItem$1) continuation;
-                if ((lazyListState$animateScrollToItem$1.label & Integer.MIN_VALUE) != 0) {
-                    lazyListState$animateScrollToItem$1.label -= Integer.MIN_VALUE;
-                    LazyListState$animateScrollToItem$1 lazyListState$animateScrollToItem$12 = lazyListState$animateScrollToItem$1;
-                    Object obj = lazyListState$animateScrollToItem$12.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i3 = lazyListState$animateScrollToItem$12.label;
-                    if (i3 != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        this.skipItemPlacementAnimation = true;
-                        lazyListState$animateScrollToItem$12.label = 1;
-                        if (ScrollableState.scroll$default(this, null, new LazyListState$animateScrollToItem$2(this, i, i2, null), lazyListState$animateScrollToItem$12, 1, null) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } else if (i3 != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    this.skipItemPlacementAnimation = false;
-                    this = Unit.INSTANCE;
-                    return this;
-                }
-            }
-            if (i3 != 0) {
-            }
-            this.skipItemPlacementAnimation = false;
-            this = Unit.INSTANCE;
-            return this;
-        } catch (Throwable th) {
-            this.skipItemPlacementAnimation = false;
-            throw th;
-        }
-        lazyListState$animateScrollToItem$1 = new LazyListState$animateScrollToItem$1(this, continuation);
-        LazyListState$animateScrollToItem$1 lazyListState$animateScrollToItem$122 = lazyListState$animateScrollToItem$1;
-        Object obj2 = lazyListState$animateScrollToItem$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i3 = lazyListState$animateScrollToItem$122.label;
+    public final java.lang.Object animateScrollToItem(int r9, int r10, kotlin.coroutines.Continuation<? super kotlin.Unit> r11) {
+        /*
+            r8 = this;
+            boolean r0 = r11 instanceof androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$1
+            if (r0 == 0) goto L14
+            r0 = r11
+            androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$1 r0 = (androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r11 = r0.label
+            int r11 = r11 - r2
+            r0.label = r11
+            goto L19
+        L14:
+            androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$1 r0 = new androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$1
+            r0.<init>(r8, r11)
+        L19:
+            r4 = r0
+            java.lang.Object r11 = r4.result
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r4.label
+            r7 = 0
+            r2 = 1
+            if (r1 == 0) goto L37
+            if (r1 != r2) goto L2f
+            kotlin.ResultKt.throwOnFailure(r11)     // Catch: java.lang.Throwable -> L2c
+            goto L54
+        L2c:
+            r0 = move-exception
+            r9 = r0
+            goto L59
+        L2f:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+            r8.<init>(r9)
+            throw r8
+        L37:
+            kotlin.ResultKt.throwOnFailure(r11)
+            r8.skipItemPlacementAnimation = r2     // Catch: java.lang.Throwable -> L2c
+            r1 = r8
+            androidx.compose.foundation.gestures.ScrollableState r1 = (androidx.compose.foundation.gestures.ScrollableState) r1     // Catch: java.lang.Throwable -> L2c
+            androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$2 r11 = new androidx.compose.foundation.lazy.LazyListState$animateScrollToItem$2     // Catch: java.lang.Throwable -> L2c
+            r3 = 0
+            r11.<init>(r8, r9, r10, r3)     // Catch: java.lang.Throwable -> L2c
+            r3 = r11
+            kotlin.jvm.functions.Function2 r3 = (kotlin.jvm.functions.Function2) r3     // Catch: java.lang.Throwable -> L2c
+            r4.label = r2     // Catch: java.lang.Throwable -> L2c
+            r2 = 0
+            r5 = 1
+            r6 = 0
+            java.lang.Object r9 = androidx.compose.foundation.gestures.ScrollableState.scroll$default(r1, r2, r3, r4, r5, r6)     // Catch: java.lang.Throwable -> L2c
+            if (r9 != r0) goto L54
+            return r0
+        L54:
+            r8.skipItemPlacementAnimation = r7
+            kotlin.Unit r8 = kotlin.Unit.INSTANCE
+            return r8
+        L59:
+            r8.skipItemPlacementAnimation = r7
+            throw r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.lazy.LazyListState.animateScrollToItem(int, int, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ void applyMeasureResult$foundation$default(LazyListState lazyListState, LazyListMeasureResult lazyListMeasureResult, boolean z, boolean z2, int i, Object obj) {
+    public static void applyMeasureResult$foundation$default(LazyListState lazyListState, LazyListMeasureResult lazyListMeasureResult, boolean z, boolean z2, int i, Object obj) {
         if ((i & 4) != 0) {
             z2 = false;
         }
@@ -630,11 +650,9 @@ public final class LazyListState implements ScrollableState {
         return this.scrollPosition.updateScrollPositionIfTheFirstItemWasMoved(lazyListItemProvider, i);
     }
 
-    /* compiled from: LazyListState.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001f\u0010\t\u001a\f\u0012\u0004\u0012\u00020\u0006\u0012\u0002\b\u00030\u00052\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\fJ\u001f\u0010\t\u001a\f\u0012\u0004\u0012\u00020\u0006\u0012\u0002\b\u00030\u00052\u0006\u0010\r\u001a\u00020\u000eH\u0000¢\u0006\u0002\b\fR\u001b\u0010\u0004\u001a\f\u0012\u0004\u0012\u00020\u0006\u0012\u0002\b\u00030\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\u000f"}, d2 = {"Landroidx/compose/foundation/lazy/LazyListState$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/foundation/lazy/LazyListState;", "getSaver", "()Landroidx/compose/runtime/saveable/Saver;", "saver", "prefetchStrategy", "Landroidx/compose/foundation/lazy/LazyListPrefetchStrategy;", "saver$foundation", "cacheWindow", "Landroidx/compose/foundation/lazy/layout/LazyLayoutCacheWindow;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -646,52 +664,49 @@ public final class LazyListState implements ScrollableState {
         }
 
         public final Saver<LazyListState, ?> saver$foundation(final LazyListPrefetchStrategy lazyListPrefetchStrategy) {
-            return ListSaverKt.listSaver(new Function2() { // from class: androidx.compose.foundation.lazy.LazyListState$Companion$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            return ListSaverKt.listSaver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     List listOf;
                     SaverScope saverScope = (SaverScope) obj;
                     listOf = CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(r2.getFirstVisibleItemIndex()), Integer.valueOf(((LazyListState) obj2).getFirstVisibleItemScrollOffset())});
                     return listOf;
                 }
-            }, new Function1() { // from class: androidx.compose.foundation.lazy.LazyListState$Companion$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return LazyListState.Companion.saver$lambda$1(LazyListPrefetchStrategy.this, (List) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final LazyListState saver$lambda$1(LazyListPrefetchStrategy lazyListPrefetchStrategy, List list) {
+        static final LazyListState saver$lambda$1(LazyListPrefetchStrategy lazyListPrefetchStrategy, List list) {
             return new LazyListState(((Number) list.get(0)).intValue(), ((Number) list.get(1)).intValue(), lazyListPrefetchStrategy);
         }
 
         public final Saver<LazyListState, ?> saver$foundation(final LazyLayoutCacheWindow lazyLayoutCacheWindow) {
-            return ListSaverKt.listSaver(new Function2() { // from class: androidx.compose.foundation.lazy.LazyListState$Companion$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            return ListSaverKt.listSaver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     List listOf;
                     SaverScope saverScope = (SaverScope) obj;
                     listOf = CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(r2.getFirstVisibleItemIndex()), Integer.valueOf(((LazyListState) obj2).getFirstVisibleItemScrollOffset())});
                     return listOf;
                 }
-            }, new Function1() { // from class: androidx.compose.foundation.lazy.LazyListState$Companion$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return LazyListState.Companion.saver$lambda$3(LazyLayoutCacheWindow.this, (List) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final LazyListState saver$lambda$3(LazyLayoutCacheWindow lazyLayoutCacheWindow, List list) {
+        static final LazyListState saver$lambda$3(LazyLayoutCacheWindow lazyLayoutCacheWindow, List list) {
             return new LazyListState(lazyLayoutCacheWindow, ((Number) list.get(0)).intValue(), ((Number) list.get(1)).intValue());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final LazyListState Saver$lambda$1(List list) {
+    static final LazyListState Saver$lambda$1(List list) {
         return new LazyListState(((Number) list.get(0)).intValue(), ((Number) list.get(1)).intValue());
     }
 }

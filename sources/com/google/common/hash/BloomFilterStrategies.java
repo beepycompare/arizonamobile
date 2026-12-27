@@ -9,12 +9,10 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicLongArray;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public enum BloomFilterStrategies implements BloomFilter.Strategy {
-    MURMUR128_MITZ_32 { // from class: com.google.common.hash.BloomFilterStrategies.1
-        @Override // com.google.common.hash.BloomFilter.Strategy
+enum BloomFilterStrategies implements BloomFilter.Strategy {
+    MURMUR128_MITZ_32 {
+        @Override
         public <T> boolean put(@ParametricNullness T object, Funnel<? super T> funnel, int numHashFunctions, LockFreeBitArray bits) {
             long bitSize = bits.bitSize();
             long asLong = Hashing.murmur3_128().hashObject(object, funnel).asLong();
@@ -31,7 +29,7 @@ public enum BloomFilterStrategies implements BloomFilter.Strategy {
             return z;
         }
 
-        @Override // com.google.common.hash.BloomFilter.Strategy
+        @Override
         public <T> boolean mightContain(@ParametricNullness T object, Funnel<? super T> funnel, int numHashFunctions, LockFreeBitArray bits) {
             long bitSize = bits.bitSize();
             long asLong = Hashing.murmur3_128().hashObject(object, funnel).asLong();
@@ -49,8 +47,8 @@ public enum BloomFilterStrategies implements BloomFilter.Strategy {
             return true;
         }
     },
-    MURMUR128_MITZ_64 { // from class: com.google.common.hash.BloomFilterStrategies.2
-        @Override // com.google.common.hash.BloomFilter.Strategy
+    MURMUR128_MITZ_64 {
+        @Override
         public <T> boolean put(@ParametricNullness T object, Funnel<? super T> funnel, int numHashFunctions, LockFreeBitArray bits) {
             long bitSize = bits.bitSize();
             byte[] bytesInternal = Hashing.murmur3_128().hashObject(object, funnel).getBytesInternal();
@@ -65,7 +63,7 @@ public enum BloomFilterStrategies implements BloomFilter.Strategy {
             return z;
         }
 
-        @Override // com.google.common.hash.BloomFilter.Strategy
+        @Override
         public <T> boolean mightContain(@ParametricNullness T object, Funnel<? super T> funnel, int numHashFunctions, LockFreeBitArray bits) {
             long bitSize = bits.bitSize();
             byte[] bytesInternal = Hashing.murmur3_128().hashObject(object, funnel).getBytesInternal();
@@ -89,22 +87,18 @@ public enum BloomFilterStrategies implements BloomFilter.Strategy {
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class LockFreeBitArray {
+    static final class LockFreeBitArray {
         private static final int LONG_ADDRESSABLE_BITS = 6;
         private final LongAddable bitCount;
         final AtomicLongArray data;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LockFreeBitArray(long bits) {
+        LockFreeBitArray(long bits) {
             Preconditions.checkArgument(bits > 0, "data length is zero!");
             this.data = new AtomicLongArray(Ints.checkedCast(LongMath.divide(bits, 64L, RoundingMode.CEILING)));
             this.bitCount = LongAddables.create();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LockFreeBitArray(long[] data) {
+        LockFreeBitArray(long[] data) {
             Preconditions.checkArgument(data.length > 0, "data length is zero!");
             this.data = new AtomicLongArray(data);
             this.bitCount = LongAddables.create();
@@ -147,31 +141,26 @@ public enum BloomFilterStrategies implements BloomFilter.Strategy {
             return jArr;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public long bitSize() {
+        long bitSize() {
             return this.data.length() * 64;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public long bitCount() {
+        long bitCount() {
             return this.bitCount.sum();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LockFreeBitArray copy() {
+        LockFreeBitArray copy() {
             return new LockFreeBitArray(toPlainArray(this.data));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void putAll(LockFreeBitArray other) {
+        void putAll(LockFreeBitArray other) {
             Preconditions.checkArgument(this.data.length() == other.data.length(), "BitArrays must be of equal length (%s != %s)", this.data.length(), other.data.length());
             for (int i = 0; i < this.data.length(); i++) {
                 putData(i, other.data.get(i));
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void putData(int i, long longValue) {
+        void putData(int i, long longValue) {
             while (true) {
                 long j = this.data.get(i);
                 long j2 = j | longValue;

@@ -4,7 +4,6 @@ import android.os.Bundle;
 import com.google.firebase.crashlytics.internal.Logger;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 public class BlockingAnalyticsEventLogger implements AnalyticsEventReceiver, AnalyticsEventLogger {
     static final String APP_EXCEPTION_EVENT_NAME = "_ae";
     private final CrashlyticsOriginAnalyticsEventLogger baseAnalyticsEventLogger;
@@ -20,7 +19,7 @@ public class BlockingAnalyticsEventLogger implements AnalyticsEventReceiver, Ana
         this.timeUnit = timeUnit;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.analytics.AnalyticsEventLogger
+    @Override
     public void logEvent(String str, Bundle bundle) {
         synchronized (this.latchLock) {
             Logger.getLogger().v("Logging event " + str + " to Firebase Analytics with params " + bundle);
@@ -42,7 +41,7 @@ public class BlockingAnalyticsEventLogger implements AnalyticsEventReceiver, Ana
         }
     }
 
-    @Override // com.google.firebase.crashlytics.internal.analytics.AnalyticsEventReceiver
+    @Override
     public void onEvent(String str, Bundle bundle) {
         CountDownLatch countDownLatch = this.eventLatch;
         if (countDownLatch != null && APP_EXCEPTION_EVENT_NAME.equals(str)) {

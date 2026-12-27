@@ -10,18 +10,16 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-/* loaded from: classes3.dex */
 public final class TeeAudioProcessor extends BaseAudioProcessor {
     private final AudioBufferSink audioBufferSink;
 
-    /* loaded from: classes3.dex */
     public interface AudioBufferSink {
         void flush(int i, int i2, int i3);
 
         void handleBuffer(ByteBuffer byteBuffer);
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) {
         return audioFormat;
     }
@@ -30,7 +28,7 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
         this.audioBufferSink = (AudioBufferSink) Preconditions.checkNotNull(audioBufferSink);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         int remaining = byteBuffer.remaining();
         if (remaining == 0) {
@@ -40,17 +38,17 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
         replaceOutputBuffer(remaining).put(byteBuffer).flip();
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onFlush(AudioProcessor.StreamMetadata streamMetadata) {
         flushSinkIfActive();
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onQueueEndOfStream() {
         flushSinkIfActive();
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onReset() {
         flushSinkIfActive();
     }
@@ -61,7 +59,6 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class WavFileAudioBufferSink implements AudioBufferSink {
         private static final int FILE_SIZE_MINUS_44_OFFSET = 40;
         private static final int FILE_SIZE_MINUS_8_OFFSET = 4;
@@ -84,7 +81,7 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
             this.scratchByteBuffer = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
         }
 
-        @Override // androidx.media3.exoplayer.audio.TeeAudioProcessor.AudioBufferSink
+        @Override
         public void flush(int i, int i2, int i3) {
             try {
                 reset();
@@ -96,7 +93,7 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
             this.encoding = i3;
         }
 
-        @Override // androidx.media3.exoplayer.audio.TeeAudioProcessor.AudioBufferSink
+        @Override
         public void handleBuffer(ByteBuffer byteBuffer) {
             try {
                 maybePrepareFile();

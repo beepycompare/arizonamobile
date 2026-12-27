@@ -3,11 +3,9 @@ package com.google.android.gms.internal.measurement;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjr implements Parcelable.Creator {
-    @Override // android.os.Parcelable.Creator
-    public final /* bridge */ /* synthetic */ Object createFromParcel(Parcel parcel) {
+    @Override
+    public final Object createFromParcel(Parcel parcel) {
         int validateObjectHeader = SafeParcelReader.validateObjectHeader(parcel);
         boolean z = false;
         String str = null;
@@ -32,8 +30,8 @@ public final class zzjr implements Parcelable.Creator {
         return new zzjq(str, str2, zzjoVar, z);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* synthetic */ Object[] newArray(int i) {
+    @Override
+    public final Object[] newArray(int i) {
         return new zzjq[i];
     }
 }

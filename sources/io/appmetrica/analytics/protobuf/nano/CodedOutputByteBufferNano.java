@@ -6,14 +6,12 @@ import java.nio.BufferOverflowException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ReadOnlyBufferException;
-/* loaded from: classes5.dex */
 public final class CodedOutputByteBufferNano {
     public static final int LITTLE_ENDIAN_32_SIZE = 4;
     public static final int LITTLE_ENDIAN_64_SIZE = 8;
     private static final int MAX_UTF8_EXPANSION = 3;
     private final ByteBuffer buffer;
 
-    /* loaded from: classes5.dex */
     public static class OutOfSpaceException extends IOException {
         private static final long serialVersionUID = -6947486886997889499L;
 
@@ -58,8 +56,7 @@ public final class CodedOutputByteBufferNano {
         return computeRawVarint32Size(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeFieldSize(int i, int i2, Object obj) {
+    static int computeFieldSize(int i, int i2, Object obj) {
         switch (i2) {
             case 1:
                 return computeDoubleSize(i, ((Double) obj).doubleValue());
@@ -431,8 +428,7 @@ public final class CodedOutputByteBufferNano {
         writeRawVarint32(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeField(int i, int i2, Object obj) throws IOException {
+    void writeField(int i, int i2, Object obj) throws IOException {
         switch (i2) {
             case 1:
                 writeDouble(i, ((Double) obj).doubleValue());
@@ -715,63 +711,15 @@ public final class CodedOutputByteBufferNano {
         writeRawByte((byte) i);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001d, code lost:
-        return r9 + r0;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static int encode(CharSequence charSequence, byte[] bArr, int i, int i2) {
-        int i3;
-        char charAt;
-        int length = charSequence.length();
-        int i4 = i2 + i;
-        int i5 = 0;
-        while (i5 < length && (i3 = i5 + i) < i4 && (charAt = charSequence.charAt(i5)) < 128) {
-            bArr[i3] = (byte) charAt;
-            i5++;
-        }
-        int i6 = i + i5;
-        while (i5 < length) {
-            char charAt2 = charSequence.charAt(i5);
-            if (charAt2 < 128 && i6 < i4) {
-                bArr[i6] = (byte) charAt2;
-                i6++;
-            } else if (charAt2 < 2048 && i6 <= i4 - 2) {
-                int i7 = i6 + 1;
-                bArr[i6] = (byte) ((charAt2 >>> 6) | 960);
-                i6 += 2;
-                bArr[i7] = (byte) ((charAt2 & '?') | 128);
-            } else if ((charAt2 >= 55296 && 57343 >= charAt2) || i6 > i4 - 3) {
-                if (i6 <= i4 - 4) {
-                    int i8 = i5 + 1;
-                    if (i8 != charSequence.length()) {
-                        char charAt3 = charSequence.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i6] = (byte) ((codePoint >>> 18) | 240);
-                            bArr[i6 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            int i9 = i6 + 3;
-                            bArr[i6 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i6 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i5 = i8;
-                        } else {
-                            i5 = i8;
-                        }
-                    }
-                    throw new IllegalArgumentException("Unpaired surrogate at index " + (i5 - 1));
-                }
-                throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt2 + " at index " + i6);
-            } else {
-                bArr[i6] = (byte) ((charAt2 >>> '\f') | WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND);
-                int i10 = i6 + 2;
-                bArr[i6 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                i6 += 3;
-                bArr[i10] = (byte) ((charAt2 & '?') | 128);
-            }
-            i5++;
-        }
-        return i6;
+    private static int encode(java.lang.CharSequence r7, byte[] r8, int r9, int r10) {
+        /*
+            Method dump skipped, instructions count: 241
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.protobuf.nano.CodedOutputByteBufferNano.encode(java.lang.CharSequence, byte[], int, int):int");
     }
 }

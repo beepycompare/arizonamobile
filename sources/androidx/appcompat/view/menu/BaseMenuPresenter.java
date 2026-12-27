@@ -7,7 +7,6 @@ import android.view.ViewGroup;
 import androidx.appcompat.view.menu.MenuPresenter;
 import androidx.appcompat.view.menu.MenuView;
 import java.util.ArrayList;
-/* loaded from: classes.dex */
 public abstract class BaseMenuPresenter implements MenuPresenter {
     private MenuPresenter.Callback mCallback;
     protected Context mContext;
@@ -22,17 +21,17 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
 
     public abstract void bindItemView(MenuItemImpl menuItemImpl, MenuView.ItemView itemView);
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean flagActionItems() {
         return false;
     }
@@ -48,14 +47,14 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
         this.mItemLayoutRes = i2;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void initForMenu(Context context, MenuBuilder menuBuilder) {
         this.mContext = context;
         this.mInflater = LayoutInflater.from(context);
         this.mMenu = menuBuilder;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public MenuView getMenuView(ViewGroup viewGroup) {
         if (this.mMenuView == null) {
             MenuView menuView = (MenuView) this.mSystemInflater.inflate(this.mMenuLayoutRes, viewGroup, false);
@@ -66,7 +65,7 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
         return this.mMenuView;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void updateMenuView(boolean z) {
         ViewGroup viewGroup = (ViewGroup) this.mMenuView;
         if (viewGroup == null) {
@@ -112,13 +111,12 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
         ((ViewGroup) this.mMenuView).addView(view, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean filterLeftoverView(ViewGroup viewGroup, int i) {
+    protected boolean filterLeftoverView(ViewGroup viewGroup, int i) {
         viewGroup.removeViewAt(i);
         return true;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void setCallback(MenuPresenter.Callback callback) {
         this.mCallback = callback;
     }
@@ -142,7 +140,7 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
         return (View) createItemView;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         MenuPresenter.Callback callback = this.mCallback;
         if (callback != null) {
@@ -150,9 +148,7 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v2, types: [androidx.appcompat.view.menu.MenuBuilder] */
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
         MenuPresenter.Callback callback = this.mCallback;
         SubMenuBuilder subMenuBuilder2 = subMenuBuilder;
@@ -165,7 +161,7 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public int getId() {
         return this.mId;
     }

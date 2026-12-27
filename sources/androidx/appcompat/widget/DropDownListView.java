@@ -20,9 +20,7 @@ import androidx.core.widget.ListViewAutoScrollHelper;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class DropDownListView extends ListView {
+class DropDownListView extends ListView {
     public static final int INVALID_POSITION = -1;
     public static final int NO_POSITION = -1;
     private ViewPropertyAnimatorCompat mClickAnimation;
@@ -39,8 +37,7 @@ public class DropDownListView extends ListView {
     private GateKeeperDrawable mSelector;
     private final Rect mSelectorRect;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DropDownListView(Context context, boolean z) {
+    DropDownListView(Context context, boolean z) {
         super(context, null, R.attr.dropDownListViewStyle);
         this.mSelectorRect = new Rect();
         this.mSelectionLeftPadding = 0;
@@ -66,27 +63,27 @@ public class DropDownListView extends ListView {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean isInTouchMode() {
         return (this.mHijackFocus && this.mListSelectionHidden) || super.isInTouchMode();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean hasWindowFocus() {
         return this.mHijackFocus || super.hasWindowFocus();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean isFocused() {
         return this.mHijackFocus || super.isFocused();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean hasFocus() {
         return this.mHijackFocus || super.hasFocus();
     }
 
-    @Override // android.widget.AbsListView
+    @Override
     public void setSelector(Drawable drawable) {
         GateKeeperDrawable gateKeeperDrawable = drawable != null ? new GateKeeperDrawable(drawable) : null;
         this.mSelector = gateKeeperDrawable;
@@ -101,7 +98,7 @@ public class DropDownListView extends ListView {
         this.mSelectionBottomPadding = rect.bottom;
     }
 
-    @Override // android.widget.AbsListView, android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         if (this.mResolveHoverRunnable != null) {
             return;
@@ -111,13 +108,13 @@ public class DropDownListView extends ListView {
         updateSelectorStateCompat();
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
         drawSelectorCompat(canvas);
         super.dispatchDraw(canvas);
     }
 
-    @Override // android.widget.AbsListView, android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0) {
             this.mMotionPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
@@ -217,9 +214,7 @@ public class DropDownListView extends ListView {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class GateKeeperDrawable extends DrawableWrapperCompat {
+    private static class GateKeeperDrawable extends DrawableWrapperCompat {
         private boolean mEnabled;
 
         GateKeeperDrawable(Drawable drawable) {
@@ -231,7 +226,7 @@ public class DropDownListView extends ListView {
             this.mEnabled = z;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+        @Override
         public boolean setState(int[] iArr) {
             if (this.mEnabled) {
                 return super.setState(iArr);
@@ -239,28 +234,28 @@ public class DropDownListView extends ListView {
             return false;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+        @Override
         public void draw(Canvas canvas) {
             if (this.mEnabled) {
                 super.draw(canvas);
             }
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+        @Override
         public void setHotspot(float f, float f2) {
             if (this.mEnabled) {
                 super.setHotspot(f, f2);
             }
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+        @Override
         public void setHotspotBounds(int i, int i2, int i3, int i4) {
             if (this.mEnabled) {
                 super.setHotspotBounds(i, i2, i3, i4);
             }
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+        @Override
         public boolean setVisible(boolean z, boolean z2) {
             if (this.mEnabled) {
                 return super.setVisible(z, z2);
@@ -269,7 +264,7 @@ public class DropDownListView extends ListView {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onHoverEvent(MotionEvent motionEvent) {
         if (Build.VERSION.SDK_INT < 26) {
             return super.onHoverEvent(motionEvent);
@@ -301,85 +296,96 @@ public class DropDownListView extends ListView {
         return onHoverEvent;
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.widget.AdapterView, android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         this.mResolveHoverRunnable = null;
         super.onDetachedFromWindow();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x000c, code lost:
-        if (r0 != 3) goto L7;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0048 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0051  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onForwardedEvent(MotionEvent motionEvent, int i) {
-        boolean z;
-        boolean z2;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 1) {
-            z = false;
-        } else if (actionMasked == 2) {
-            z = true;
-        }
-        int findPointerIndex = motionEvent.findPointerIndex(i);
-        if (findPointerIndex >= 0) {
-            int x = (int) motionEvent.getX(findPointerIndex);
-            int y = (int) motionEvent.getY(findPointerIndex);
-            int pointToPosition = pointToPosition(x, y);
-            if (pointToPosition != -1) {
-                View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-                setPressedItem(childAt, pointToPosition, x, y);
-                if (actionMasked == 1) {
-                    clickPressedItem(childAt, pointToPosition);
-                }
-                z = true;
-                z2 = false;
-                if (z) {
-                }
-                clearPressedItem();
-                ListViewAutoScrollHelper listViewAutoScrollHelper = this.mScrollHelper;
-                if (!z) {
-                }
-            } else {
-                z2 = true;
-                if (z || z2) {
-                    clearPressedItem();
-                }
-                ListViewAutoScrollHelper listViewAutoScrollHelper2 = this.mScrollHelper;
-                if (!z) {
-                    if (listViewAutoScrollHelper2 != null) {
-                        listViewAutoScrollHelper2.setEnabled(false);
-                    }
-                    return z;
-                }
-                if (listViewAutoScrollHelper2 == null) {
-                    this.mScrollHelper = new ListViewAutoScrollHelper(this);
-                }
-                this.mScrollHelper.setEnabled(true);
-                this.mScrollHelper.onTouch(this, motionEvent);
-                return z;
-            }
-        }
-        z2 = false;
-        z = false;
-        if (z) {
-        }
-        clearPressedItem();
-        ListViewAutoScrollHelper listViewAutoScrollHelper22 = this.mScrollHelper;
-        if (!z) {
-        }
+    public boolean onForwardedEvent(android.view.MotionEvent r8, int r9) {
+        /*
+            r7 = this;
+            int r0 = r8.getActionMasked()
+            r1 = 1
+            r2 = 0
+            if (r0 == r1) goto L16
+            r3 = 2
+            if (r0 == r3) goto L14
+            r9 = 3
+            if (r0 == r9) goto L11
+        Le:
+            r3 = r1
+            r9 = r2
+            goto L46
+        L11:
+            r9 = r2
+            r3 = r9
+            goto L46
+        L14:
+            r3 = r1
+            goto L17
+        L16:
+            r3 = r2
+        L17:
+            int r9 = r8.findPointerIndex(r9)
+            if (r9 >= 0) goto L1e
+            goto L11
+        L1e:
+            float r4 = r8.getX(r9)
+            int r4 = (int) r4
+            float r9 = r8.getY(r9)
+            int r9 = (int) r9
+            int r5 = r7.pointToPosition(r4, r9)
+            r6 = -1
+            if (r5 != r6) goto L31
+            r9 = r1
+            goto L46
+        L31:
+            int r3 = r7.getFirstVisiblePosition()
+            int r3 = r5 - r3
+            android.view.View r3 = r7.getChildAt(r3)
+            float r4 = (float) r4
+            float r9 = (float) r9
+            r7.setPressedItem(r3, r5, r4, r9)
+            if (r0 != r1) goto Le
+            r7.clickPressedItem(r3, r5)
+            goto Le
+        L46:
+            if (r3 == 0) goto L4a
+            if (r9 == 0) goto L4d
+        L4a:
+            r7.clearPressedItem()
+        L4d:
+            androidx.core.widget.ListViewAutoScrollHelper r9 = r7.mScrollHelper
+            if (r3 == 0) goto L65
+            if (r9 != 0) goto L5a
+            androidx.core.widget.ListViewAutoScrollHelper r9 = new androidx.core.widget.ListViewAutoScrollHelper
+            r9.<init>(r7)
+            r7.mScrollHelper = r9
+        L5a:
+            androidx.core.widget.ListViewAutoScrollHelper r9 = r7.mScrollHelper
+            r9.setEnabled(r1)
+            androidx.core.widget.ListViewAutoScrollHelper r9 = r7.mScrollHelper
+            r9.onTouch(r7, r8)
+            return r3
+        L65:
+            if (r9 == 0) goto L6a
+            r9.setEnabled(r2)
+        L6a:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.DropDownListView.onForwardedEvent(android.view.MotionEvent, int):boolean");
     }
 
     private void clickPressedItem(View view, int i) {
         performItemClick(view, i, getItemIdAtPosition(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setListSelectionHidden(boolean z) {
+    void setListSelectionHidden(boolean z) {
         this.mListSelectionHidden = z;
     }
 
@@ -481,13 +487,11 @@ public class DropDownListView extends ListView {
         return this.mDrawsInPressedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ResolveHoverRunnable implements Runnable {
+    private class ResolveHoverRunnable implements Runnable {
         ResolveHoverRunnable() {
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             DropDownListView.this.mResolveHoverRunnable = null;
             DropDownListView.this.drawableStateChanged();
@@ -503,7 +507,6 @@ public class DropDownListView extends ListView {
         }
     }
 
-    /* loaded from: classes.dex */
     static class Api30Impl {
         private static boolean sHasMethods;
         private static Method sPositionSelector;
@@ -547,9 +550,7 @@ public class DropDownListView extends ListView {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api21Impl {
+    static class Api21Impl {
         private Api21Impl() {
         }
 
@@ -558,9 +559,7 @@ public class DropDownListView extends ListView {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class PreApi33Impl {
+    static class PreApi33Impl {
         private static final Field sIsChildViewEnabled;
 
         static {
@@ -602,9 +601,7 @@ public class DropDownListView extends ListView {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api33Impl {
+    static class Api33Impl {
         private Api33Impl() {
         }
 

@@ -5,7 +5,6 @@ import io.reactivex.FlowableSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSkip<T> extends AbstractFlowableWithUpstream<T, T> {
     final long n;
 
@@ -14,12 +13,11 @@ public final class FlowableSkip<T> extends AbstractFlowableWithUpstream<T, T> {
         this.n = j;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new SkipSubscriber(subscriber, this.n));
     }
 
-    /* loaded from: classes5.dex */
     static final class SkipSubscriber<T> implements FlowableSubscriber<T>, Subscription {
         final Subscriber<? super T> downstream;
         long remaining;
@@ -30,7 +28,7 @@ public final class FlowableSkip<T> extends AbstractFlowableWithUpstream<T, T> {
             this.remaining = j;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 long j = this.remaining;
@@ -40,7 +38,7 @@ public final class FlowableSkip<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             long j = this.remaining;
             if (j != 0) {
@@ -50,22 +48,22 @@ public final class FlowableSkip<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

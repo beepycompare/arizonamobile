@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemGuardViewBinding implements ViewBinding {
     public final ImageView ivGuardSkin;
     public final ConstraintLayout layoutGuardInfo;
@@ -27,7 +26,7 @@ public final class ItemGuardViewBinding implements ViewBinding {
         this.tvGuardType = tvGuardType;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

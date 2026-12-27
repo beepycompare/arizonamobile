@@ -4,14 +4,13 @@ import java.lang.reflect.Field;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.text.Charsets;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class Je {
-    public static final V9 a(Je je, EnumC0213ea enumC0213ea, Object obj) {
+    public static final V9 a(Je je, EnumC0214ea enumC0214ea, Object obj) {
         int i;
         Field[] fields;
         je.getClass();
         V9 v9 = new V9();
-        switch (enumC0213ea.ordinal()) {
+        switch (enumC0214ea.ordinal()) {
             case 0:
                 i = 0;
                 break;
@@ -36,7 +35,7 @@ public final class Je {
             default:
                 throw new NoWhenBranchMatchedException();
         }
-        v9.f812a = i;
+        v9.f811a = i;
         Ke.b.getClass();
         JSONObject jSONObject = new JSONObject();
         for (Field field : obj.getClass().getFields()) {

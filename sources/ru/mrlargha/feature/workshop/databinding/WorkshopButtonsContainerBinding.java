@@ -8,7 +8,6 @@ import android.widget.FrameLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class WorkshopButtonsContainerBinding implements ViewBinding {
     public final Button btnSharpenItem;
     public final WorkshopCostButtonsBinding paintButtons;
@@ -20,7 +19,7 @@ public final class WorkshopButtonsContainerBinding implements ViewBinding {
         this.paintButtons = workshopCostButtonsBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

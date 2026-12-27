@@ -5,11 +5,8 @@ import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import io.appmetrica.analytics.coreutils.internal.time.TimeProvider;
 import io.appmetrica.analytics.networktasks.internal.DefaultResponseParser;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public class SendingDataTaskHelper {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final RequestBodyEncrypter f1409a;
+    private final RequestBodyEncrypter f1408a;
     private final Compressor b;
     private final TimeProvider c;
     private final RequestDataHolder d;
@@ -33,7 +30,7 @@ public class SendingDataTaskHelper {
         byte[] encrypt;
         try {
             byte[] compress = this.b.compress(bArr);
-            if (compress != null && (encrypt = this.f1409a.encrypt(compress)) != null) {
+            if (compress != null && (encrypt = this.f1408a.encrypt(compress)) != null) {
                 this.d.setPostData(encrypt);
                 return true;
             }
@@ -43,7 +40,7 @@ public class SendingDataTaskHelper {
     }
 
     public SendingDataTaskHelper(RequestBodyEncrypter requestBodyEncrypter, Compressor compressor, TimeProvider timeProvider, RequestDataHolder requestDataHolder, ResponseDataHolder responseDataHolder, NetworkResponseHandler<DefaultResponseParser.Response> networkResponseHandler) {
-        this.f1409a = requestBodyEncrypter;
+        this.f1408a = requestBodyEncrypter;
         this.b = compressor;
         this.c = timeProvider;
         this.d = requestDataHolder;

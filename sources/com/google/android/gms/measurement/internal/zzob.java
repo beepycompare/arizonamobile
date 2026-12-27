@@ -4,20 +4,15 @@ import android.app.ActivityManager;
 import android.os.Bundle;
 import android.text.TextUtils;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzob {
-    final /* synthetic */ zzoc zza;
+final class zzob {
+    final zzoc zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzob(zzoc zzocVar) {
+    zzob(zzoc zzocVar) {
         Objects.requireNonNull(zzocVar);
         this.zza = zzocVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza() {
+    final void zza() {
         zzoc zzocVar = this.zza;
         zzocVar.zzg();
         zzic zzicVar = zzocVar.zzu;
@@ -32,8 +27,7 @@ public final class zzob {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzb(long j, long j2, boolean z) {
+    final void zzb(long j, long j2, boolean z) {
         zzoc zzocVar = this.zza;
         zzocVar.zzg();
         zzocVar.zzj();

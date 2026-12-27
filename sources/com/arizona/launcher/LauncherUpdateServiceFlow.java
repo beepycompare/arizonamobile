@@ -40,9 +40,7 @@ import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.CoroutineScope;
 import okhttp3.HttpUrl;
-/* compiled from: LauncherUpdateServiceFlow.kt */
 @Metadata(d1 = {"\u0000ì\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 ]2\u00020\u0001:\u0002\\]B\u008a\u0002\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012!\u0010\t\u001a\u001d\u0012\u0013\u0012\u00110\b¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\n\u0012\u0018\u0010\u000f\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000e0\u0007\u0012\u0004\u0012\u00020\u000e0\n\u0012\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110\u0007\u0012\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\u0007\u00126\u0010\u0014\u001a2\u0012\u0013\u0012\u00110\b¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u0016\u0012\u0013\u0012\u00110\u0013¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u000e0\u0015\u0012\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00190\u0007\u0012B\u0010\u001a\u001a>\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\u00130\n¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u001b\u0012\u0013\u0012\u00110\u001c¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u001d\u0012\u0004\u0012\u00020\u001e0\u0015¢\u0006\u0004\b\u001f\u0010 B¤\u0001\b\u0016\u0012\u0006\u0010!\u001a\u00020\"\u0012\u0006\u0010#\u001a\u00020$\u0012\u0006\u0010%\u001a\u00020&\u0012\u0006\u0010'\u001a\u00020(\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012!\u0010\t\u001a\u001d\u0012\u0013\u0012\u00110\b¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\n\u0012\u0018\u0010\u000f\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000e0\u0007\u0012\u0004\u0012\u00020\u000e0\n\u0012\u000e\b\u0002\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110\u0007\u0012\u000e\b\u0002\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\u0007¢\u0006\u0004\b\u001f\u0010)Bú\u0001\b\u0010\u0012\u0006\u0010!\u001a\u00020\"\u0012\"\u0010*\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020\b\u0012\n\u0012\b\u0012\u0004\u0012\u00020,0+\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0015\u0012(\u0010-\u001a$\b\u0001\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u000200\u0012\n\u0012\b\u0012\u0004\u0012\u0002010+\u0012\u0006\u0012\u0004\u0018\u00010\u00010.\u0012\u0006\u0010'\u001a\u00020(\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012!\u0010\t\u001a\u001d\u0012\u0013\u0012\u00110\b¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\n\u0012\u0018\u0010\u000f\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000e0\u0007\u0012\u0004\u0012\u00020\u000e0\n\u0012\u000e\b\u0002\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110\u0007\u0012\u000e\b\u0002\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\u0007\u0012\u0006\u00102\u001a\u00020\u000e\u0012\u000e\b\u0002\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00190\u0007¢\u0006\u0004\b\u001f\u00103J\u0006\u0010;\u001a\u00020\u000eJ\u0006\u0010<\u001a\u00020\u000eJ\u0006\u0010=\u001a\u00020\u0013J\u0006\u0010>\u001a\u00020\u0013J\b\u0010\u001d\u001a\u00020\u001cH\u0002J\u001a\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u00192\b\u0010A\u001a\u0004\u0018\u00010BH\u0002J\u0010\u0010C\u001a\u00020\u000e2\u0006\u0010A\u001a\u00020BH\u0002J\u0018\u0010D\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u00192\u0006\u0010E\u001a\u00020FH\u0002J8\u0010G\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u00192\u0006\u0010H\u001a\u00020I2\n\b\u0002\u0010J\u001a\u0004\u0018\u00010,2\b\b\u0002\u0010K\u001a\u00020\u00132\b\b\u0002\u0010L\u001a\u00020\bH\u0002J\u001a\u0010M\u001a\u00020\u000e2\b\u0010N\u001a\u0004\u0018\u0001062\u0006\u0010E\u001a\u00020FH\u0002J\u0018\u0010O\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u00192\u0006\u0010E\u001a\u00020PH\u0002J\u0018\u0010Q\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u00192\u0006\u0010R\u001a\u00020SH\u0002J \u0010T\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u00192\u0006\u0010R\u001a\u00020S2\u0006\u0010H\u001a\u00020UH\u0002J\u0010\u0010V\u001a\u00020\u00132\u0006\u0010@\u001a\u00020\u0019H\u0002J\u0018\u0010W\u001a\u00020\u00132\u0006\u0010H\u001a\u00020X2\u0006\u0010Y\u001a\u00020ZH\u0002J\u0010\u0010[\u001a\u00020\b2\u0006\u0010H\u001a\u00020XH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R)\u0010\t\u001a\u001d\u0012\u0013\u0012\u00110\b¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\nX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u000f\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000e0\u0007\u0012\u0004\u0012\u00020\u000e0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R>\u0010\u0014\u001a2\u0012\u0013\u0012\u00110\b¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u0016\u0012\u0013\u0012\u00110\u0013¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u000e0\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00104\u001a\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020605X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00107\u001a\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\b05X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u000209X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b_\u0012\b\b`\u0012\u0004\b\u0003\u0010\u0000¨\u0006^"}, d2 = {"Lcom/arizona/launcher/LauncherUpdateServiceFlow;", "", "analyticsReporter", "Lcom/arizona/launcher/UpdateAnalyticsReporter;", "host", "Lcom/arizona/launcher/LauncherUpdateServiceHost;", "currentServer", "Lkotlin/Function0;", "", "markCurrentServerUnreachable", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "failedServer", "", "postToMain", "mirrorCount", "", "hasValidatedNetwork", "", "logMetadataAttempt", "Lkotlin/Function2;", "message", FirebaseAnalytics.Param.SUCCESS, "progressClockMillis", "", "controllerFactory", "isCurrent", "Lcom/arizona/launcher/updater/apk/LauncherUpdateControllerCallbacks;", "callbacks", "Lcom/arizona/launcher/updater/apk/LauncherUpdateController;", "<init>", "(Lcom/arizona/launcher/UpdateAnalyticsReporter;Lcom/arizona/launcher/LauncherUpdateServiceHost;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V", "scope", "Lkotlinx/coroutines/CoroutineScope;", "metadataFetcher", "Lcom/arizona/launcher/updater/http/UpdateMetadataFetcher;", "launcherApkDownloader", "Lcom/arizona/launcher/updater/apk/LauncherApkDownloader;", "config", "Lcom/arizona/launcher/updater/apk/LauncherUpdateConfig;", "(Lkotlinx/coroutines/CoroutineScope;Lcom/arizona/launcher/updater/http/UpdateMetadataFetcher;Lcom/arizona/launcher/updater/apk/LauncherApkDownloader;Lcom/arizona/launcher/updater/apk/LauncherUpdateConfig;Lcom/arizona/launcher/UpdateAnalyticsReporter;Lcom/arizona/launcher/LauncherUpdateServiceHost;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V", "metadataRequest", "Lkotlin/coroutines/Continuation;", "Lcom/arizona/launcher/updater/http/UpdateMetadataHttpResult;", "apkDownload", "Lkotlin/Function3;", "Lcom/arizona/launcher/updater/apk/LauncherApkDownloadRequest;", "Lcom/arizona/launcher/updater/apk/LauncherApkDownloadObserver;", "Lcom/arizona/launcher/updater/apk/LauncherApkDownloadResult;", "testSeam", "(Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lcom/arizona/launcher/updater/apk/LauncherUpdateConfig;Lcom/arizona/launcher/UpdateAnalyticsReporter;Lcom/arizona/launcher/LauncherUpdateServiceHost;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/Unit;Lkotlin/jvm/functions/Function0;)V", "checkServers", "Ljava/util/concurrent/ConcurrentHashMap;", "Lcom/arizona/launcher/LauncherUpdateServiceFlow$LauncherCheckAttempt;", "apkServers", "apkProgressCoalescer", "Lcom/arizona/launcher/LauncherProgressPublicationCoalescer;", "controller", "requestCheck", "requestApkDownload", "cancelApkDownload", "replayLatestApkProgress", "publishApkProgressIfCurrent", "token", "progress", "Lcom/arizona/launcher/updater/apk/LauncherApkProgress;", "publishApkProgress", "handleCheckOutcome", "outcome", "Lcom/arizona/launcher/updater/apk/LauncherUpdateCheckOutcome;", "failLauncherCheck", "error", "Lcom/arizona/launcher/UpdateAnalyticsErrorEvent;", "result", "allowFallback", "failureSubtype", "logLauncherMetadataAttempt", "context", "handleApkOutcome", "Lcom/arizona/launcher/updater/apk/LauncherApkOutcome;", "handleCancellation", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizona/launcher/updater/apk/LauncherUpdatePhase;", "handleUnexpectedFailure", "", "isCurrentControllerOperation", "shouldMarkLauncherServerUnreachable", "Lcom/arizona/launcher/updater/apk/LauncherApkDownloadError;", "classification", "Lcom/arizona/launcher/updater/apk/LauncherApkFailureClassification;", "describeFailureCause", "LauncherCheckAttempt", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class LauncherUpdateServiceFlow {
     @Deprecated
     public static final String JSON_INVALID_SUBTYPE = "JSON_INVALID";
@@ -63,11 +61,9 @@ public final class LauncherUpdateServiceFlow {
     private static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
 
-    /* compiled from: LauncherUpdateServiceFlow.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[LauncherUpdatePhase.values().length];
@@ -83,27 +79,22 @@ public final class LauncherUpdateServiceFlow {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int _init_$lambda$0() {
+    static final int _init_$lambda$0() {
         return 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$1() {
+    static final boolean _init_$lambda$1() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int _init_$lambda$5() {
+    static final int _init_$lambda$5() {
         return 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$6() {
+    static final boolean _init_$lambda$6() {
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private LauncherUpdateServiceFlow(UpdateAnalyticsReporter updateAnalyticsReporter, LauncherUpdateServiceHost launcherUpdateServiceHost, Function0<String> function0, Function1<? super String, Unit> function1, Function1<? super Function0<Unit>, Unit> function12, Function0<Integer> function02, Function0<Boolean> function03, Function2<? super String, ? super Boolean, Unit> function2, Function0<Long> function04, Function2<? super Function1<? super Long, Boolean>, ? super LauncherUpdateControllerCallbacks, LauncherUpdateController> function22) {
         this.analyticsReporter = updateAnalyticsReporter;
         this.host = launcherUpdateServiceHost;
@@ -119,34 +110,33 @@ public final class LauncherUpdateServiceFlow {
         this.controller = function22.invoke(new LauncherUpdateServiceFlow$controller$1(this), callbacks());
     }
 
-    public /* synthetic */ LauncherUpdateServiceFlow(CoroutineScope coroutineScope, UpdateMetadataFetcher updateMetadataFetcher, LauncherApkDownloader launcherApkDownloader, LauncherUpdateConfig launcherUpdateConfig, UpdateAnalyticsReporter updateAnalyticsReporter, LauncherUpdateServiceHost launcherUpdateServiceHost, Function0 function0, Function1 function1, Function1 function12, Function0 function02, Function0 function03, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(coroutineScope, updateMetadataFetcher, launcherApkDownloader, launcherUpdateConfig, updateAnalyticsReporter, launcherUpdateServiceHost, function0, function1, function12, (i & 512) != 0 ? new Function0() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+    public LauncherUpdateServiceFlow(CoroutineScope coroutineScope, UpdateMetadataFetcher updateMetadataFetcher, LauncherApkDownloader launcherApkDownloader, LauncherUpdateConfig launcherUpdateConfig, UpdateAnalyticsReporter updateAnalyticsReporter, LauncherUpdateServiceHost launcherUpdateServiceHost, Function0 function0, Function1 function1, Function1 function12, Function0 function02, Function0 function03, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(coroutineScope, updateMetadataFetcher, launcherApkDownloader, launcherUpdateConfig, updateAnalyticsReporter, launcherUpdateServiceHost, function0, function1, function12, (i & 512) != 0 ? new Function0() {
+            @Override
             public final Object invoke() {
                 return Integer.valueOf(LauncherUpdateServiceFlow._init_$lambda$0());
             }
-        } : function02, (i & 1024) != 0 ? new Function0() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        } : function02, (i & 1024) != 0 ? new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(LauncherUpdateServiceFlow._init_$lambda$1());
             }
         } : function03);
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public LauncherUpdateServiceFlow(final CoroutineScope scope, final UpdateMetadataFetcher metadataFetcher, final LauncherApkDownloader launcherApkDownloader, final LauncherUpdateConfig config, UpdateAnalyticsReporter analyticsReporter, LauncherUpdateServiceHost host, Function0<String> currentServer, Function1<? super String, Unit> markCurrentServerUnreachable, Function1<? super Function0<Unit>, Unit> postToMain, Function0<Integer> mirrorCount, Function0<Boolean> hasValidatedNetwork) {
-        this(analyticsReporter, host, currentServer, markCurrentServerUnreachable, postToMain, mirrorCount, hasValidatedNetwork, new Function2() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function2
+        this(analyticsReporter, host, currentServer, markCurrentServerUnreachable, postToMain, mirrorCount, hasValidatedNetwork, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return LauncherUpdateServiceFlow._init_$lambda$2((String) obj, ((Boolean) obj2).booleanValue());
             }
-        }, new Function0() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return Long.valueOf(LauncherUpdateServiceFlow._init_$lambda$3());
             }
-        }, new Function2() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function2
+        }, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return LauncherUpdateServiceFlow._init_$lambda$4(CoroutineScope.this, metadataFetcher, launcherApkDownloader, config, (Function1) obj, (LauncherUpdateControllerCallbacks) obj2);
             }
@@ -164,8 +154,7 @@ public final class LauncherUpdateServiceFlow {
         Intrinsics.checkNotNullParameter(hasValidatedNetwork, "hasValidatedNetwork");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$2(String message, boolean z) {
+    static final Unit _init_$lambda$2(String message, boolean z) {
         Intrinsics.checkNotNullParameter(message, "message");
         if (z) {
             Log.i(TAG, message);
@@ -175,51 +164,47 @@ public final class LauncherUpdateServiceFlow {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final long _init_$lambda$3() {
+    static final long _init_$lambda$3() {
         return System.nanoTime() / 1000000;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final LauncherUpdateController _init_$lambda$4(CoroutineScope coroutineScope, UpdateMetadataFetcher updateMetadataFetcher, LauncherApkDownloader launcherApkDownloader, LauncherUpdateConfig launcherUpdateConfig, Function1 isCurrent, LauncherUpdateControllerCallbacks callbacks) {
+    static final LauncherUpdateController _init_$lambda$4(CoroutineScope coroutineScope, UpdateMetadataFetcher updateMetadataFetcher, LauncherApkDownloader launcherApkDownloader, LauncherUpdateConfig launcherUpdateConfig, Function1 isCurrent, LauncherUpdateControllerCallbacks callbacks) {
         Intrinsics.checkNotNullParameter(isCurrent, "isCurrent");
         Intrinsics.checkNotNullParameter(callbacks, "callbacks");
         return new LauncherUpdateController(coroutineScope, updateMetadataFetcher, launcherApkDownloader, launcherUpdateConfig, isCurrent, callbacks);
     }
 
-    public /* synthetic */ LauncherUpdateServiceFlow(CoroutineScope coroutineScope, Function2 function2, Function3 function3, LauncherUpdateConfig launcherUpdateConfig, UpdateAnalyticsReporter updateAnalyticsReporter, LauncherUpdateServiceHost launcherUpdateServiceHost, Function0 function0, Function1 function1, Function1 function12, Function0 function02, Function0 function03, Unit unit, Function0 function04, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(coroutineScope, function2, function3, launcherUpdateConfig, updateAnalyticsReporter, launcherUpdateServiceHost, function0, function1, function12, (i & 512) != 0 ? new Function0() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+    public LauncherUpdateServiceFlow(CoroutineScope coroutineScope, Function2 function2, Function3 function3, LauncherUpdateConfig launcherUpdateConfig, UpdateAnalyticsReporter updateAnalyticsReporter, LauncherUpdateServiceHost launcherUpdateServiceHost, Function0 function0, Function1 function1, Function1 function12, Function0 function02, Function0 function03, Unit unit, Function0 function04, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(coroutineScope, function2, function3, launcherUpdateConfig, updateAnalyticsReporter, launcherUpdateServiceHost, function0, function1, function12, (i & 512) != 0 ? new Function0() {
+            @Override
             public final Object invoke() {
                 return Integer.valueOf(LauncherUpdateServiceFlow._init_$lambda$5());
             }
-        } : function02, (i & 1024) != 0 ? new Function0() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        } : function02, (i & 1024) != 0 ? new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(LauncherUpdateServiceFlow._init_$lambda$6());
             }
-        } : function03, unit, (i & 4096) != 0 ? new Function0() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        } : function03, unit, (i & 4096) != 0 ? new Function0() {
+            @Override
             public final Object invoke() {
                 return Long.valueOf(LauncherUpdateServiceFlow._init_$lambda$7());
             }
         } : function04);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final long _init_$lambda$7() {
+    static final long _init_$lambda$7() {
         return System.nanoTime() / 1000000;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public LauncherUpdateServiceFlow(final CoroutineScope scope, final Function2<? super String, ? super Continuation<? super UpdateMetadataHttpResult>, ? extends Object> metadataRequest, final Function3<? super LauncherApkDownloadRequest, ? super LauncherApkDownloadObserver, ? super Continuation<? super LauncherApkDownloadResult>, ? extends Object> apkDownload, final LauncherUpdateConfig config, UpdateAnalyticsReporter analyticsReporter, LauncherUpdateServiceHost host, Function0<String> currentServer, Function1<? super String, Unit> markCurrentServerUnreachable, Function1<? super Function0<Unit>, Unit> postToMain, Function0<Integer> mirrorCount, Function0<Boolean> hasValidatedNetwork, Unit testSeam, Function0<Long> progressClockMillis) {
-        this(analyticsReporter, host, currentServer, markCurrentServerUnreachable, postToMain, mirrorCount, hasValidatedNetwork, new Function2() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function2
+        this(analyticsReporter, host, currentServer, markCurrentServerUnreachable, postToMain, mirrorCount, hasValidatedNetwork, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return LauncherUpdateServiceFlow._init_$lambda$8((String) obj, ((Boolean) obj2).booleanValue());
             }
-        }, progressClockMillis, new Function2() { // from class: com.arizona.launcher.LauncherUpdateServiceFlow$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function2
+        }, progressClockMillis, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return LauncherUpdateServiceFlow._init_$lambda$9(CoroutineScope.this, metadataRequest, apkDownload, config, (Function1) obj, (LauncherUpdateControllerCallbacks) obj2);
             }
@@ -239,14 +224,12 @@ public final class LauncherUpdateServiceFlow {
         Intrinsics.checkNotNullParameter(progressClockMillis, "progressClockMillis");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$8(String str, boolean z) {
+    static final Unit _init_$lambda$8(String str, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<unused var>");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final LauncherUpdateController _init_$lambda$9(CoroutineScope coroutineScope, Function2 function2, Function3 function3, LauncherUpdateConfig launcherUpdateConfig, Function1 isCurrent, LauncherUpdateControllerCallbacks callbacks) {
+    static final LauncherUpdateController _init_$lambda$9(CoroutineScope coroutineScope, Function2 function2, Function3 function3, LauncherUpdateConfig launcherUpdateConfig, Function1 isCurrent, LauncherUpdateControllerCallbacks callbacks) {
         Intrinsics.checkNotNullParameter(isCurrent, "isCurrent");
         Intrinsics.checkNotNullParameter(callbacks, "callbacks");
         return new LauncherUpdateController(coroutineScope, function2, function3, launcherUpdateConfig, isCurrent, callbacks, Unit.INSTANCE);
@@ -316,7 +299,6 @@ public final class LauncherUpdateServiceFlow {
         return new LauncherUpdateServiceFlow$callbacks$1(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void publishApkProgressIfCurrent(long j, LauncherApkProgress launcherApkProgress) {
         if (launcherApkProgress == null || !this.host.isCurrentLauncherApkOperation(j)) {
             return;
@@ -328,7 +310,6 @@ public final class LauncherUpdateServiceFlow {
         this.host.updateLauncherProgress(launcherApkProgress.getDownloadedBytes(), launcherApkProgress.getTotalBytes(), launcherApkProgress.getAttempt(), launcherApkProgress.getResumed());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleCheckOutcome(long j, LauncherUpdateCheckOutcome launcherUpdateCheckOutcome) {
         String invoke;
         boolean isCurrentLauncherCheckOperation = this.host.isCurrentLauncherCheckOperation(j);
@@ -369,7 +350,7 @@ public final class LauncherUpdateServiceFlow {
         }
     }
 
-    static /* synthetic */ void failLauncherCheck$default(LauncherUpdateServiceFlow launcherUpdateServiceFlow, long j, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, UpdateMetadataHttpResult updateMetadataHttpResult, boolean z, String str, int i, Object obj) {
+    static void failLauncherCheck$default(LauncherUpdateServiceFlow launcherUpdateServiceFlow, long j, UpdateAnalyticsErrorEvent updateAnalyticsErrorEvent, UpdateMetadataHttpResult updateMetadataHttpResult, boolean z, String str, int i, Object obj) {
         if ((i & 4) != 0) {
             updateMetadataHttpResult = null;
         }
@@ -438,7 +419,6 @@ public final class LauncherUpdateServiceFlow {
         this.logMetadataAttempt.invoke("stage=launcher_metadata attempt=" + attempt + " host=" + launcherMetadataHost + " " + str, Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleApkOutcome(long j, LauncherApkOutcome launcherApkOutcome) {
         boolean isCurrentLauncherApkOperation = this.host.isCurrentLauncherApkOperation(j);
         ConcurrentHashMap<Long, String> concurrentHashMap = this.apkServers;
@@ -470,7 +450,6 @@ public final class LauncherUpdateServiceFlow {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleCancellation(long j, LauncherUpdatePhase launcherUpdatePhase) {
         int i = WhenMappings.$EnumSwitchMapping$0[launcherUpdatePhase.ordinal()];
         if (i == 1) {
@@ -498,7 +477,6 @@ public final class LauncherUpdateServiceFlow {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleUnexpectedFailure(long j, LauncherUpdatePhase launcherUpdatePhase, Throwable th) {
         boolean isCurrentLauncherCheckOperation;
         int i = WhenMappings.$EnumSwitchMapping$0[launcherUpdatePhase.ordinal()];
@@ -539,7 +517,6 @@ public final class LauncherUpdateServiceFlow {
         Log.e(TAG, "Unexpected launcher " + launcherUpdatePhase + " failure", th);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isCurrentControllerOperation(long j) {
         return this.host.isCurrentLauncherCheckOperation(j) || this.host.isCurrentLauncherApkOperation(j);
     }
@@ -563,18 +540,14 @@ public final class LauncherUpdateServiceFlow {
         return "";
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: LauncherUpdateServiceFlow.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0082\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00030\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0005HÆ\u0003J\u000f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00030\bHÆ\u0003J7\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00030\bHÆ\u0001J\u0014\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001a\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010\u001b\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0017\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00030\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u001c"}, d2 = {"Lcom/arizona/launcher/LauncherUpdateServiceFlow$LauncherCheckAttempt;", "", "server", "", "attempt", "", "budget", "tried", "", "<init>", "(Ljava/lang/String;IILjava/util/Set;)V", "getServer", "()Ljava/lang/String;", "getAttempt", "()I", "getBudget", "getTried", "()Ljava/util/Set;", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class LauncherCheckAttempt {
+    private static final class LauncherCheckAttempt {
         private final int attempt;
         private final int budget;
         private final String server;
         private final Set<String> tried;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ LauncherCheckAttempt copy$default(LauncherCheckAttempt launcherCheckAttempt, String str, int i, int i2, Set set, int i3, Object obj) {
+        public static LauncherCheckAttempt copy$default(LauncherCheckAttempt launcherCheckAttempt, String str, int i, int i2, Set set, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 str = launcherCheckAttempt.server;
             }
@@ -660,12 +633,9 @@ public final class LauncherUpdateServiceFlow {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: LauncherUpdateServiceFlow.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0007\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\u0005R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/arizona/launcher/LauncherUpdateServiceFlow$Companion;", "", "<init>", "()V", "TAG", "", "JSON_INVALID_SUBTYPE", "launcherMetadataHost", ImagesContract.URL, "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -17,34 +17,30 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* compiled from: DownloadScreenComponent.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.download.screen.ui.DownloadScreenComponent$initVmState$2$1", f = "DownloadScreenComponent.kt", i = {0, 0}, l = {179}, m = "invokeSuspend", n = {"$this$getSuspend$iv", "key$iv"}, nl = {70}, s = {"L$0", "L$1"}, v = 2)
-/* loaded from: classes5.dex */
 final class DownloadScreenComponent$initVmState$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     Object L$0;
     Object L$1;
     int label;
-    final /* synthetic */ DownloadScreenComponent this$0;
+    final DownloadScreenComponent this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DownloadScreenComponent$initVmState$2$1(DownloadScreenComponent downloadScreenComponent, Continuation<? super DownloadScreenComponent$initVmState$2$1> continuation) {
+    DownloadScreenComponent$initVmState$2$1(DownloadScreenComponent downloadScreenComponent, Continuation<? super DownloadScreenComponent$initVmState$2$1> continuation) {
         super(2, continuation);
         this.this$0 = downloadScreenComponent;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DownloadScreenComponent$initVmState$2$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((DownloadScreenComponent$initVmState$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         LocalRepository localRepository;
         Object withContext;

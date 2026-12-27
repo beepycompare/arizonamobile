@@ -14,22 +14,18 @@ import androidx.media3.extractor.text.ttml.TtmlNode;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.functions.Function0;
-/* compiled from: Shapes.kt */
 @Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u0016\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u0003H\u0000\u001a\u0016\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0005\u001a\u00020\u0003H\u0000\u001a\u0016\u0010\u0006\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0007\u001a\u00020\u0003H\u0000\u001a\u0016\u0010\b\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\t\u001a\u00020\u0003H\u0000\u001a\u0014\u0010\n\u001a\u00020\u000b*\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0000\"\u0018\u0010\r\u001a\u00020\u000b*\u00020\u000e8AX\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010\"\u001a\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\f0\u0012X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014¨\u0006\u0015"}, d2 = {"top", "Landroidx/compose/foundation/shape/CornerBasedShape;", "bottomSize", "Landroidx/compose/foundation/shape/CornerSize;", "bottom", "topSize", TtmlNode.START, "endSize", TtmlNode.END, "startSize", "fromToken", "Landroidx/compose/ui/graphics/Shape;", "Landroidx/compose/material3/Shapes;", "value", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getValue", "(Landroidx/compose/material3/tokens/ShapeKeyTokens;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;", "LocalShapes", "Landroidx/compose/runtime/ProvidableCompositionLocal;", "getLocalShapes", "()Landroidx/compose/runtime/ProvidableCompositionLocal;", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ShapesKt {
-    private static final ProvidableCompositionLocal<Shapes> LocalShapes = CompositionLocalKt.staticCompositionLocalOf(new Function0() { // from class: androidx.compose.material3.ShapesKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function0
+    private static final ProvidableCompositionLocal<Shapes> LocalShapes = CompositionLocalKt.staticCompositionLocalOf(new Function0() {
+        @Override
         public final Object invoke() {
             return ShapesKt.LocalShapes$lambda$0();
         }
     });
 
-    /* compiled from: Shapes.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ShapeKeyTokens.values().length];
@@ -97,7 +93,7 @@ public final class ShapesKt {
         }
     }
 
-    public static /* synthetic */ CornerBasedShape top$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
+    public static CornerBasedShape top$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
         if ((i & 1) != 0) {
             cornerSize = ShapeDefaults.INSTANCE.getCornerNone$material3();
         }
@@ -108,7 +104,7 @@ public final class ShapesKt {
         return CornerBasedShape.copy$default(cornerBasedShape, null, null, cornerSize, cornerSize, 3, null);
     }
 
-    public static /* synthetic */ CornerBasedShape bottom$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
+    public static CornerBasedShape bottom$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
         if ((i & 1) != 0) {
             cornerSize = ShapeDefaults.INSTANCE.getCornerNone$material3();
         }
@@ -119,7 +115,7 @@ public final class ShapesKt {
         return CornerBasedShape.copy$default(cornerBasedShape, cornerSize, cornerSize, null, null, 12, null);
     }
 
-    public static /* synthetic */ CornerBasedShape start$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
+    public static CornerBasedShape start$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
         if ((i & 1) != 0) {
             cornerSize = ShapeDefaults.INSTANCE.getCornerNone$material3();
         }
@@ -130,7 +126,7 @@ public final class ShapesKt {
         return CornerBasedShape.copy$default(cornerBasedShape, null, cornerSize, cornerSize, null, 9, null);
     }
 
-    public static /* synthetic */ CornerBasedShape end$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
+    public static CornerBasedShape end$default(CornerBasedShape cornerBasedShape, CornerSize cornerSize, int i, Object obj) {
         if ((i & 1) != 0) {
             cornerSize = ShapeDefaults.INSTANCE.getCornerNone$material3();
         }
@@ -191,7 +187,7 @@ public final class ShapesKt {
         return fromToken;
     }
 
-    public static final Shapes LocalShapes$lambda$0() {
+    static final Shapes LocalShapes$lambda$0() {
         return new Shapes(null, null, null, null, null, 31, null);
     }
 

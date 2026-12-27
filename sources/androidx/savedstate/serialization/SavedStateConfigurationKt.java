@@ -16,9 +16,7 @@ import kotlinx.serialization.KSerializer;
 import kotlinx.serialization.modules.SerializersModule;
 import kotlinx.serialization.modules.SerializersModuleBuilder;
 import kotlinx.serialization.modules.SerializersModuleKt;
-/* compiled from: SavedStateConfiguration.kt */
 @Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a+\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00012\u0017\u0010\u0003\u001a\u0013\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0002\b\u0007H\u0007\"\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"SavedStateConfiguration", "Landroidx/savedstate/serialization/SavedStateConfiguration;", "from", "builderAction", "Lkotlin/Function1;", "Landroidx/savedstate/serialization/SavedStateConfiguration$Builder;", "", "Lkotlin/ExtensionFunctionType;", "DEFAULT_SERIALIZERS_MODULE", "Lkotlinx/serialization/modules/SerializersModule;", "savedstate"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class SavedStateConfigurationKt {
     private static final SerializersModule DEFAULT_SERIALIZERS_MODULE;
 
@@ -27,7 +25,7 @@ public final class SavedStateConfigurationKt {
         return SavedStateConfiguration$default(null, builderAction, 1, null);
     }
 
-    public static /* synthetic */ SavedStateConfiguration SavedStateConfiguration$default(SavedStateConfiguration savedStateConfiguration, Function1 function1, int i, Object obj) {
+    public static SavedStateConfiguration SavedStateConfiguration$default(SavedStateConfiguration savedStateConfiguration, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             savedStateConfiguration = SavedStateConfiguration.DEFAULT;
         }
@@ -42,8 +40,7 @@ public final class SavedStateConfigurationKt {
         return builder.build$savedstate();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final KSerializer DEFAULT_SERIALIZERS_MODULE$lambda$1$lambda$0(List elementSerializers) {
+    static final KSerializer DEFAULT_SERIALIZERS_MODULE$lambda$1$lambda$0(List elementSerializers) {
         Intrinsics.checkNotNullParameter(elementSerializers, "elementSerializers");
         return new MutableStateFlowSerializer((KSerializer) CollectionsKt.first((List<? extends Object>) elementSerializers));
     }
@@ -51,8 +48,8 @@ public final class SavedStateConfigurationKt {
     static {
         SerializersModuleBuilder serializersModuleBuilder = new SerializersModuleBuilder();
         serializersModuleBuilder.contextual(Reflection.getOrCreateKotlinClass(Bundle.class), SavedStateSerializer.INSTANCE);
-        serializersModuleBuilder.contextual(Reflection.getOrCreateKotlinClass(MutableStateFlow.class), new Function1() { // from class: androidx.savedstate.serialization.SavedStateConfigurationKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        serializersModuleBuilder.contextual(Reflection.getOrCreateKotlinClass(MutableStateFlow.class), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SavedStateConfigurationKt.DEFAULT_SERIALIZERS_MODULE$lambda$1$lambda$0((List) obj);
             }

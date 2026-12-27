@@ -15,7 +15,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class ExoPlaybackException extends PlaybackException {
     public static final int TYPE_REMOTE = 3;
     public static final int TYPE_RENDERER = 1;
@@ -32,7 +31,6 @@ public final class ExoPlaybackException extends PlaybackException {
     @Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.LOCAL_VARIABLE, ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Type {
     }
 
@@ -102,7 +100,7 @@ public final class ExoPlaybackException extends PlaybackException {
         return (RuntimeException) Preconditions.checkNotNull(getCause());
     }
 
-    @Override // androidx.media3.common.PlaybackException
+    @Override
     public boolean errorInfoEquals(PlaybackException playbackException) {
         if (super.errorInfoEquals(playbackException)) {
             ExoPlaybackException exoPlaybackException = (ExoPlaybackException) Util.castNonNull(playbackException);
@@ -111,8 +109,7 @@ public final class ExoPlaybackException extends PlaybackException {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ExoPlaybackException copyWithMediaPeriodId(MediaSource.MediaPeriodId mediaPeriodId) {
+    ExoPlaybackException copyWithMediaPeriodId(MediaSource.MediaPeriodId mediaPeriodId) {
         return new ExoPlaybackException((String) Util.castNonNull(getMessage()), getCause(), this.errorCode, this.type, this.rendererName, this.rendererIndex, this.rendererFormat, this.rendererFormatSupport, mediaPeriodId, this.timestampMs, this.isRecoverable);
     }
 

@@ -1,7 +1,6 @@
 package io.appmetrica.analytics.protobuf.nano;
 
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class WireFormatNano {
     static final int TAG_TYPE_BITS = 3;
     static final int TAG_TYPE_MASK = 7;
@@ -39,13 +38,11 @@ public final class WireFormatNano {
         return i >>> 3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getTagWireType(int i) {
+    static int getTagWireType(int i) {
         return i & 7;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int makeTag(int i, int i2) {
+    static int makeTag(int i, int i2) {
         return (i << 3) | i2;
     }
 

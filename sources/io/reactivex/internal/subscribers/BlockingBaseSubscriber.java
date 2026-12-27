@@ -6,7 +6,6 @@ import io.reactivex.internal.util.BlockingHelper;
 import io.reactivex.internal.util.ExceptionHelper;
 import java.util.concurrent.CountDownLatch;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class BlockingBaseSubscriber<T> extends CountDownLatch implements FlowableSubscriber<T> {
     volatile boolean cancelled;
     Throwable error;
@@ -17,7 +16,7 @@ public abstract class BlockingBaseSubscriber<T> extends CountDownLatch implement
         super(1);
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public final void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
@@ -32,7 +31,7 @@ public abstract class BlockingBaseSubscriber<T> extends CountDownLatch implement
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public final void onComplete() {
         countDown();
     }

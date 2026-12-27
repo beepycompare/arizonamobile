@@ -61,7 +61,6 @@ import java.util.UUID;
 import java.util.concurrent.Executor;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class MediaMetricsListener implements AnalyticsListener, PlaybackSessionManager.Listener {
     private String activeSessionId;
     private int audioUnderruns;
@@ -102,11 +101,11 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         return 2;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onAdPlaybackStarted(AnalyticsListener.EventTime eventTime, String str, String str2) {
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onSessionCreated(AnalyticsListener.EventTime eventTime, String str) {
     }
 
@@ -130,7 +129,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         return this.playbackSession.getSessionId();
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onSessionActive(AnalyticsListener.EventTime eventTime, String str) {
         if (eventTime.mediaPeriodId == null || !eventTime.mediaPeriodId.isAd()) {
             finishCurrentSession();
@@ -140,7 +139,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager.Listener
+    @Override
     public void onSessionFinished(AnalyticsListener.EventTime eventTime, String str, boolean z) {
         if ((eventTime.mediaPeriodId == null || !eventTime.mediaPeriodId.isAd()) && str.equals(this.activeSessionId)) {
             finishCurrentSession();
@@ -149,7 +148,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         this.bandwidthBytes.remove(str);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPositionDiscontinuity(AnalyticsListener.EventTime eventTime, Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, int i) {
         if (i == 1) {
             this.isSeeking = true;
@@ -157,13 +156,13 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         this.discontinuityReason = i;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoDisabled(AnalyticsListener.EventTime eventTime, DecoderCounters decoderCounters) {
         this.droppedFrames += decoderCounters.droppedBufferCount;
         this.playedFrames += decoderCounters.renderedOutputBufferCount;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onBandwidthEstimate(AnalyticsListener.EventTime eventTime, int i, long j, long j2) {
         if (eventTime.mediaPeriodId != null) {
             String sessionForMediaPeriodId = this.sessionManager.getSessionForMediaPeriodId(eventTime.timeline, (MediaSource.MediaPeriodId) Preconditions.checkNotNull(eventTime.mediaPeriodId));
@@ -174,7 +173,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDownstreamFormatChanged(AnalyticsListener.EventTime eventTime, MediaLoadData mediaLoadData) {
         if (eventTime.mediaPeriodId == null) {
             return;
@@ -196,7 +195,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         this.pendingVideoFormat = pendingFormatUpdate;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoSizeChanged(AnalyticsListener.EventTime eventTime, VideoSize videoSize) {
         PendingFormatUpdate pendingFormatUpdate = this.pendingVideoFormat;
         if (pendingFormatUpdate == null || pendingFormatUpdate.format.height != -1) {
@@ -205,17 +204,17 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         this.pendingVideoFormat = new PendingFormatUpdate(pendingFormatUpdate.format.buildUpon().setWidth(videoSize.width).setHeight(videoSize.height).build(), pendingFormatUpdate.selectionReason, pendingFormatUpdate.sessionId);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onLoadError(AnalyticsListener.EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
         this.ioErrorType = mediaLoadData.dataType;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPlayerError(AnalyticsListener.EventTime eventTime, PlaybackException playbackException) {
         this.pendingPlayerError = playbackException;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onEvents(Player player, AnalyticsListener.Events events) {
         if (events.size() == 0) {
             return;
@@ -272,8 +271,8 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
         ErrorInfo errorInfo = getErrorInfo(playbackException, this.context, this.ioErrorType == 4);
         final PlaybackErrorEvent build = new PlaybackErrorEvent.Builder().setTimeSinceCreatedMillis(j - this.startTimeMs).setErrorCode(errorInfo.errorCode).setSubErrorCode(errorInfo.subErrorCode).setException(playbackException).build();
-        this.backgroundExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.analytics.MediaMetricsListener$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.backgroundExecutor.execute(new Runnable() {
+            @Override
             public final void run() {
                 MediaMetricsListener.this.m8887xdf4bfb0e(build);
             }
@@ -282,9 +281,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         this.pendingPlayerError = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeReportPlaybackError$0$androidx-media3-exoplayer-analytics-MediaMetricsListener  reason: not valid java name */
-    public /* synthetic */ void m8887xdf4bfb0e(PlaybackErrorEvent playbackErrorEvent) {
+    void m8887xdf4bfb0e(PlaybackErrorEvent playbackErrorEvent) {
         this.playbackSession.reportPlaybackErrorEvent(playbackErrorEvent);
     }
 
@@ -330,8 +327,8 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         if (networkType != this.currentNetworkType) {
             this.currentNetworkType = networkType;
             final NetworkEvent build = new NetworkEvent.Builder().setNetworkType(networkType).setTimeSinceCreatedMillis(j - this.startTimeMs).build();
-            this.backgroundExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.analytics.MediaMetricsListener$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.backgroundExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     MediaMetricsListener.this.m8886xe45a00bc(build);
                 }
@@ -339,9 +336,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeReportNetworkChange$1$androidx-media3-exoplayer-analytics-MediaMetricsListener  reason: not valid java name */
-    public /* synthetic */ void m8886xe45a00bc(NetworkEvent networkEvent) {
+    void m8886xe45a00bc(NetworkEvent networkEvent) {
         this.playbackSession.reportNetworkEvent(networkEvent);
     }
 
@@ -359,8 +354,8 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
             this.currentPlaybackState = resolveNewPlaybackState;
             this.reportedEventsForCurrentSession = true;
             final PlaybackStateEvent build = new PlaybackStateEvent.Builder().setState(this.currentPlaybackState).setTimeSinceCreatedMillis(j - this.startTimeMs).build();
-            this.backgroundExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.analytics.MediaMetricsListener$$ExternalSyntheticLambda4
-                @Override // java.lang.Runnable
+            this.backgroundExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     MediaMetricsListener.this.m8888x6c41e093(build);
                 }
@@ -368,9 +363,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeReportPlaybackStateChange$2$androidx-media3-exoplayer-analytics-MediaMetricsListener  reason: not valid java name */
-    public /* synthetic */ void m8888x6c41e093(PlaybackStateEvent playbackStateEvent) {
+    void m8888x6c41e093(PlaybackStateEvent playbackStateEvent) {
         this.playbackSession.reportPlaybackStateEvent(playbackStateEvent);
     }
 
@@ -483,17 +476,15 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
         this.reportedEventsForCurrentSession = true;
         final TrackChangeEvent build = timeSinceCreatedMillis.build();
-        this.backgroundExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.analytics.MediaMetricsListener$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.backgroundExecutor.execute(new Runnable() {
+            @Override
             public final void run() {
                 MediaMetricsListener.this.m8889x86fc0269(build);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$reportTrackChangeEvent$3$androidx-media3-exoplayer-analytics-MediaMetricsListener  reason: not valid java name */
-    public /* synthetic */ void m8889x86fc0269(TrackChangeEvent trackChangeEvent) {
+    void m8889x86fc0269(TrackChangeEvent trackChangeEvent) {
         this.playbackSession.reportTrackChangeEvent(trackChangeEvent);
     }
 
@@ -526,8 +517,8 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
             this.metricsBuilder.setNetworkBytesRead(l2 == null ? 0L : l2.longValue());
             this.metricsBuilder.setStreamSource((l2 == null || l2.longValue() <= 0) ? 0 : 1);
             final PlaybackMetrics build = this.metricsBuilder.build();
-            this.backgroundExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.analytics.MediaMetricsListener$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            this.backgroundExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     MediaMetricsListener.this.m8885x9548dab(build);
                 }
@@ -544,9 +535,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         this.reportedEventsForCurrentSession = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$finishCurrentSession$4$androidx-media3-exoplayer-analytics-MediaMetricsListener  reason: not valid java name */
-    public /* synthetic */ void m8885x9548dab(PlaybackMetrics playbackMetrics) {
+    void m8885x9548dab(PlaybackMetrics playbackMetrics) {
         this.playbackSession.reportPlaybackMetrics(playbackMetrics);
     }
 
@@ -733,22 +722,20 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
 
     private static int getDrmErrorCode(int i) {
         switch (Util.getErrorCodeForMediaDrmErrorCode(i)) {
-            case PlaybackException.ERROR_CODE_DRM_PROVISIONING_FAILED /* 6002 */:
+            case PlaybackException.ERROR_CODE_DRM_PROVISIONING_FAILED:
                 return 24;
-            case PlaybackException.ERROR_CODE_DRM_CONTENT_ERROR /* 6003 */:
+            case PlaybackException.ERROR_CODE_DRM_CONTENT_ERROR:
                 return 28;
-            case PlaybackException.ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED /* 6004 */:
+            case PlaybackException.ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED:
                 return 25;
-            case PlaybackException.ERROR_CODE_DRM_DISALLOWED_OPERATION /* 6005 */:
+            case PlaybackException.ERROR_CODE_DRM_DISALLOWED_OPERATION:
                 return 26;
             default:
                 return 27;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ErrorInfo {
+    private static final class ErrorInfo {
         public final int errorCode;
         public final int subErrorCode;
 
@@ -758,9 +745,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PendingFormatUpdate {
+    private static final class PendingFormatUpdate {
         public final Format format;
         public final int selectionReason;
         public final String sessionId;

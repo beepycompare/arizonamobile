@@ -1,16 +1,13 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Yj implements InterfaceC0473ob {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ boolean f864a;
+public final class Yj implements InterfaceC0474ob {
+    public final boolean f863a;
 
     public Yj(boolean z) {
-        this.f864a = z;
+        this.f863a = z;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0473ob
-    public final void a(InterfaceC0499pb interfaceC0499pb) {
-        interfaceC0499pb.setDataSendingEnabled(this.f864a);
+    @Override
+    public final void a(InterfaceC0500pb interfaceC0500pb) {
+        interfaceC0500pb.setDataSendingEnabled(this.f863a);
     }
 }

@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Helper;
 import androidx.constraintlayout.core.widgets.analyzer.DependencyNode;
 import androidx.constraintlayout.core.widgets.analyzer.WidgetRun;
-/* loaded from: classes2.dex */
 public class HorizontalWidgetRun extends WidgetRun {
     private static int[] sTempDimensions = new int[2];
 
@@ -20,9 +19,8 @@ public class HorizontalWidgetRun extends WidgetRun {
         return "HorizontalRun " + this.mWidget.getDebugName();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void clear() {
+    @Override
+    void clear() {
         this.mRunGroup = null;
         this.start.clear();
         this.end.clear();
@@ -30,9 +28,8 @@ public class HorizontalWidgetRun extends WidgetRun {
         this.mResolved = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void reset() {
+    @Override
+    void reset() {
         this.mResolved = false;
         this.start.clear();
         this.start.resolved = false;
@@ -41,12 +38,12 @@ public class HorizontalWidgetRun extends WidgetRun {
         this.mDimension.resolved = false;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     boolean supportsWrapComputation() {
         return this.mDimensionBehavior != ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT || this.mWidget.mMatchConstraintDefaultWidth == 0;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     void apply() {
         ConstraintWidget parent;
         ConstraintWidget parent2;
@@ -221,10 +218,8 @@ public class HorizontalWidgetRun extends WidgetRun {
         }
     }
 
-    /* renamed from: androidx.constraintlayout.core.widgets.analyzer.HorizontalWidgetRun$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType;
 
         static {
             int[] iArr = new int[WidgetRun.RunType.values().length];
@@ -244,183 +239,20 @@ public class HorizontalWidgetRun extends WidgetRun {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:117:0x02cf, code lost:
-        if (r7 != 1) goto L132;
-     */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun, androidx.constraintlayout.core.widgets.analyzer.Dependency
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void update(Dependency dependency) {
-        float f;
-        float dimensionRatio;
-        float f2;
-        int i;
-        int i2 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[this.mRunType.ordinal()];
-        if (i2 == 1) {
-            updateRunStart(dependency);
-        } else if (i2 == 2) {
-            updateRunEnd(dependency);
-        } else if (i2 == 3) {
-            updateRunCenter(dependency, this.mWidget.mLeft, this.mWidget.mRight, 0);
-            return;
-        }
-        if (!this.mDimension.resolved && this.mDimensionBehavior == ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT) {
-            int i3 = this.mWidget.mMatchConstraintDefaultWidth;
-            if (i3 == 2) {
-                ConstraintWidget parent = this.mWidget.getParent();
-                if (parent != null && parent.mHorizontalRun.mDimension.resolved) {
-                    this.mDimension.resolve((int) ((parent.mHorizontalRun.mDimension.value * this.mWidget.mMatchConstraintPercentWidth) + 0.5f));
-                }
-            } else if (i3 == 3) {
-                if (this.mWidget.mMatchConstraintDefaultHeight == 0 || this.mWidget.mMatchConstraintDefaultHeight == 3) {
-                    DependencyNode dependencyNode = this.mWidget.mVerticalRun.start;
-                    DependencyNode dependencyNode2 = this.mWidget.mVerticalRun.end;
-                    boolean z = this.mWidget.mLeft.mTarget != null;
-                    boolean z2 = this.mWidget.mTop.mTarget != null;
-                    boolean z3 = this.mWidget.mRight.mTarget != null;
-                    boolean z4 = this.mWidget.mBottom.mTarget != null;
-                    int dimensionRatioSide = this.mWidget.getDimensionRatioSide();
-                    if (z && z2 && z3 && z4) {
-                        float dimensionRatio2 = this.mWidget.getDimensionRatio();
-                        if (dependencyNode.resolved && dependencyNode2.resolved) {
-                            if (this.start.readyToSolve && this.end.readyToSolve) {
-                                computeInsetRatio(sTempDimensions, this.start.mMargin + this.start.mTargets.get(0).value, this.end.mTargets.get(0).value - this.end.mMargin, dependencyNode.mMargin + dependencyNode.value, dependencyNode2.value - dependencyNode2.mMargin, dimensionRatio2, dimensionRatioSide);
-                                this.mDimension.resolve(sTempDimensions[0]);
-                                this.mWidget.mVerticalRun.mDimension.resolve(sTempDimensions[1]);
-                                return;
-                            }
-                            return;
-                        }
-                        if (this.start.resolved && this.end.resolved) {
-                            if (!dependencyNode.readyToSolve || !dependencyNode2.readyToSolve) {
-                                return;
-                            }
-                            computeInsetRatio(sTempDimensions, this.start.mMargin + this.start.value, this.end.value - this.end.mMargin, dependencyNode.mMargin + dependencyNode.mTargets.get(0).value, dependencyNode2.mTargets.get(0).value - dependencyNode2.mMargin, dimensionRatio2, dimensionRatioSide);
-                            this.mDimension.resolve(sTempDimensions[0]);
-                            this.mWidget.mVerticalRun.mDimension.resolve(sTempDimensions[1]);
-                        }
-                        if (!this.start.readyToSolve || !this.end.readyToSolve || !dependencyNode.readyToSolve || !dependencyNode2.readyToSolve) {
-                            return;
-                        }
-                        computeInsetRatio(sTempDimensions, this.start.mMargin + this.start.mTargets.get(0).value, this.end.mTargets.get(0).value - this.end.mMargin, dependencyNode.mMargin + dependencyNode.mTargets.get(0).value, dependencyNode2.mTargets.get(0).value - dependencyNode2.mMargin, dimensionRatio2, dimensionRatioSide);
-                        this.mDimension.resolve(sTempDimensions[0]);
-                        this.mWidget.mVerticalRun.mDimension.resolve(sTempDimensions[1]);
-                    } else if (z && z3) {
-                        if (!this.start.readyToSolve || !this.end.readyToSolve) {
-                            return;
-                        }
-                        float dimensionRatio3 = this.mWidget.getDimensionRatio();
-                        int i4 = this.start.mTargets.get(0).value + this.start.mMargin;
-                        int i5 = this.end.mTargets.get(0).value - this.end.mMargin;
-                        if (dimensionRatioSide == -1 || dimensionRatioSide == 0) {
-                            int limitedDimension = getLimitedDimension(i5 - i4, 0);
-                            int i6 = (int) ((limitedDimension * dimensionRatio3) + 0.5f);
-                            int limitedDimension2 = getLimitedDimension(i6, 1);
-                            if (i6 != limitedDimension2) {
-                                limitedDimension = (int) ((limitedDimension2 / dimensionRatio3) + 0.5f);
-                            }
-                            this.mDimension.resolve(limitedDimension);
-                            this.mWidget.mVerticalRun.mDimension.resolve(limitedDimension2);
-                        } else if (dimensionRatioSide == 1) {
-                            int limitedDimension3 = getLimitedDimension(i5 - i4, 0);
-                            int i7 = (int) ((limitedDimension3 / dimensionRatio3) + 0.5f);
-                            int limitedDimension4 = getLimitedDimension(i7, 1);
-                            if (i7 != limitedDimension4) {
-                                limitedDimension3 = (int) ((limitedDimension4 * dimensionRatio3) + 0.5f);
-                            }
-                            this.mDimension.resolve(limitedDimension3);
-                            this.mWidget.mVerticalRun.mDimension.resolve(limitedDimension4);
-                        }
-                    } else if (z2 && z4) {
-                        if (!dependencyNode.readyToSolve || !dependencyNode2.readyToSolve) {
-                            return;
-                        }
-                        float dimensionRatio4 = this.mWidget.getDimensionRatio();
-                        int i8 = dependencyNode.mTargets.get(0).value + dependencyNode.mMargin;
-                        int i9 = dependencyNode2.mTargets.get(0).value - dependencyNode2.mMargin;
-                        if (dimensionRatioSide != -1) {
-                            if (dimensionRatioSide == 0) {
-                                int limitedDimension5 = getLimitedDimension(i9 - i8, 1);
-                                int i10 = (int) ((limitedDimension5 * dimensionRatio4) + 0.5f);
-                                int limitedDimension6 = getLimitedDimension(i10, 0);
-                                if (i10 != limitedDimension6) {
-                                    limitedDimension5 = (int) ((limitedDimension6 / dimensionRatio4) + 0.5f);
-                                }
-                                this.mDimension.resolve(limitedDimension6);
-                                this.mWidget.mVerticalRun.mDimension.resolve(limitedDimension5);
-                            }
-                        }
-                        int limitedDimension7 = getLimitedDimension(i9 - i8, 1);
-                        int i11 = (int) ((limitedDimension7 / dimensionRatio4) + 0.5f);
-                        int limitedDimension8 = getLimitedDimension(i11, 0);
-                        if (i11 != limitedDimension8) {
-                            limitedDimension7 = (int) ((limitedDimension8 * dimensionRatio4) + 0.5f);
-                        }
-                        this.mDimension.resolve(limitedDimension8);
-                        this.mWidget.mVerticalRun.mDimension.resolve(limitedDimension7);
-                    }
-                } else {
-                    int dimensionRatioSide2 = this.mWidget.getDimensionRatioSide();
-                    if (dimensionRatioSide2 == -1) {
-                        f = this.mWidget.mVerticalRun.mDimension.value;
-                        dimensionRatio = this.mWidget.getDimensionRatio();
-                    } else if (dimensionRatioSide2 == 0) {
-                        f2 = this.mWidget.mVerticalRun.mDimension.value / this.mWidget.getDimensionRatio();
-                        i = (int) (f2 + 0.5f);
-                        this.mDimension.resolve(i);
-                    } else if (dimensionRatioSide2 == 1) {
-                        f = this.mWidget.mVerticalRun.mDimension.value;
-                        dimensionRatio = this.mWidget.getDimensionRatio();
-                    } else {
-                        i = 0;
-                        this.mDimension.resolve(i);
-                    }
-                    f2 = f * dimensionRatio;
-                    i = (int) (f2 + 0.5f);
-                    this.mDimension.resolve(i);
-                }
-            }
-        }
-        if (this.start.readyToSolve && this.end.readyToSolve) {
-            if (this.start.resolved && this.end.resolved && this.mDimension.resolved) {
-                return;
-            }
-            if (!this.mDimension.resolved && this.mDimensionBehavior == ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT && this.mWidget.mMatchConstraintDefaultWidth == 0 && !this.mWidget.isInHorizontalChain()) {
-                int i12 = this.start.mTargets.get(0).value + this.start.mMargin;
-                int i13 = this.end.mTargets.get(0).value + this.end.mMargin;
-                this.start.resolve(i12);
-                this.end.resolve(i13);
-                this.mDimension.resolve(i13 - i12);
-                return;
-            }
-            if (!this.mDimension.resolved && this.mDimensionBehavior == ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT && this.matchConstraintsType == 1 && this.start.mTargets.size() > 0 && this.end.mTargets.size() > 0) {
-                int min = Math.min((this.end.mTargets.get(0).value + this.end.mMargin) - (this.start.mTargets.get(0).value + this.start.mMargin), this.mDimension.wrapValue);
-                int i14 = this.mWidget.mMatchConstraintMaxWidth;
-                int max = Math.max(this.mWidget.mMatchConstraintMinWidth, min);
-                if (i14 > 0) {
-                    max = Math.min(i14, max);
-                }
-                this.mDimension.resolve(max);
-            }
-            if (this.mDimension.resolved) {
-                DependencyNode dependencyNode3 = this.start.mTargets.get(0);
-                DependencyNode dependencyNode4 = this.end.mTargets.get(0);
-                int i15 = dependencyNode3.value + this.start.mMargin;
-                int i16 = dependencyNode4.value + this.end.mMargin;
-                float horizontalBiasPercent = this.mWidget.getHorizontalBiasPercent();
-                if (dependencyNode3 == dependencyNode4) {
-                    i15 = dependencyNode3.value;
-                    i16 = dependencyNode4.value;
-                    horizontalBiasPercent = 0.5f;
-                }
-                this.start.resolve((int) (i15 + 0.5f + (((i16 - i15) - this.mDimension.value) * horizontalBiasPercent)));
-                this.end.resolve(this.start.value + this.mDimension.value);
-            }
-        }
+    public void update(androidx.constraintlayout.core.widgets.analyzer.Dependency r14) {
+        /*
+            Method dump skipped, instructions count: 1125
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.widgets.analyzer.HorizontalWidgetRun.update(androidx.constraintlayout.core.widgets.analyzer.Dependency):void");
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     public void applyToWidget() {
         if (this.start.resolved) {
             this.mWidget.setX(this.start.value);

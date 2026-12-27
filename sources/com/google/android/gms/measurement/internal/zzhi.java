@@ -12,22 +12,19 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzhi implements Runnable {
-    final /* synthetic */ com.google.android.gms.internal.measurement.zzbs zza;
-    final /* synthetic */ ServiceConnection zzb;
-    final /* synthetic */ zzhj zzc;
+    final com.google.android.gms.internal.measurement.zzbs zza;
+    final ServiceConnection zzb;
+    final zzhj zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzhi(zzhj zzhjVar, com.google.android.gms.internal.measurement.zzbs zzbsVar, ServiceConnection serviceConnection) {
+    zzhi(zzhj zzhjVar, com.google.android.gms.internal.measurement.zzbs zzbsVar, ServiceConnection serviceConnection) {
         this.zza = zzbsVar;
         this.zzb = serviceConnection;
         Objects.requireNonNull(zzhjVar);
         this.zzc = zzhjVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Bundle bundle;
         zzhj zzhjVar = this.zzc;

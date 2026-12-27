@@ -22,7 +22,6 @@ import android.view.WindowInsets;
 import android.widget.TextView;
 import androidx.preference.DialogPreference;
 @Deprecated
-/* loaded from: classes3.dex */
 public abstract class PreferenceDialogFragment extends DialogFragment implements DialogInterface.OnClickListener {
     @Deprecated
     protected static final String ARG_KEY = "key";
@@ -48,12 +47,11 @@ public abstract class PreferenceDialogFragment extends DialogFragment implements
     @Deprecated
     public abstract void onDialogClosed(boolean z);
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @Deprecated
-    public void onPrepareDialogBuilder(AlertDialog.Builder builder) {
+    protected void onPrepareDialogBuilder(AlertDialog.Builder builder) {
     }
 
-    @Override // android.app.DialogFragment, android.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Fragment targetFragment = getTargetFragment();
@@ -93,7 +91,7 @@ public abstract class PreferenceDialogFragment extends DialogFragment implements
         }
     }
 
-    @Override // android.app.DialogFragment, android.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putCharSequence(SAVE_STATE_TITLE, this.mDialogTitle);
@@ -107,7 +105,7 @@ public abstract class PreferenceDialogFragment extends DialogFragment implements
         }
     }
 
-    @Override // android.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         Activity activity = getActivity();
         this.mWhichButtonClicked = -2;
@@ -153,9 +151,8 @@ public abstract class PreferenceDialogFragment extends DialogFragment implements
         return LayoutInflater.from(context).inflate(i, (ViewGroup) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @Deprecated
-    public void onBindDialogView(View view) {
+    protected void onBindDialogView(View view) {
         int i;
         View findViewById = view.findViewById(16908299);
         if (findViewById != null) {
@@ -174,21 +171,19 @@ public abstract class PreferenceDialogFragment extends DialogFragment implements
         }
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
+    @Override
     @Deprecated
     public void onClick(DialogInterface dialogInterface, int i) {
         this.mWhichButtonClicked = i;
     }
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         onDialogClosed(this.mWhichButtonClicked == -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private Api30Impl() {
         }
 

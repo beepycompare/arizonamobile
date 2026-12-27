@@ -2,7 +2,6 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.AdvIdentifiersResult;
 import io.appmetrica.analytics.internal.IdentifiersResult;
-/* loaded from: classes5.dex */
 public final class Q {
     public static AdvIdentifiersResult.AdvId a(IdentifiersResult identifiersResult) {
         AdvIdentifiersResult.Details details;
@@ -10,7 +9,7 @@ public final class Q {
         if (identifiersResult == null) {
             details = AdvIdentifiersResult.Details.INTERNAL_ERROR;
         } else {
-            int i = P.f714a[identifiersResult.status.ordinal()];
+            int i = P.f713a[identifiersResult.status.ordinal()];
             if (i == 1) {
                 details = AdvIdentifiersResult.Details.OK;
             } else if (i == 2) {

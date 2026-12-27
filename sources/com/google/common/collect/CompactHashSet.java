@@ -19,10 +19,8 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
+class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
     static final double HASH_FLOODING_FPP = 0.001d;
     private static final int MAX_HASH_BUCKET_LENGTH = 9;
     @CheckForNull
@@ -59,29 +57,24 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return new CompactHashSet<>(expectedSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CompactHashSet() {
+    CompactHashSet() {
         init(3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CompactHashSet(int expectedSize) {
+    CompactHashSet(int expectedSize) {
         init(expectedSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void init(int expectedSize) {
+    void init(int expectedSize) {
         Preconditions.checkArgument(expectedSize >= 0, "Expected size must be >= 0");
         this.metadata = Ints.constrainToRange(expectedSize, 1, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean needsAllocArrays() {
+    boolean needsAllocArrays() {
         return this.table == null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int allocArrays() {
+    int allocArrays() {
         Preconditions.checkState(needsAllocArrays(), "Arrays already allocated");
         int i = this.metadata;
         int tableSize = CompactHashing.tableSize(i);
@@ -105,8 +98,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return new LinkedHashSet(tableSize, 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Set<E> convertToHashFloodingResistantImplementation() {
+    Set<E> convertToHashFloodingResistantImplementation() {
         Set<E> createHashFloodingResistantDelegate = createHashFloodingResistantDelegate(hashTableMask() + 1);
         int firstEntryIndex = firstEntryIndex();
         while (firstEntryIndex >= 0) {
@@ -136,7 +128,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         this.metadata += 32;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean add(@ParametricNullness E object) {
         if (needsAllocArrays()) {
             allocArrays();
@@ -188,8 +180,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void insertEntry(int entryIndex, @ParametricNullness E object, int hash, int mask) {
+    void insertEntry(int entryIndex, @ParametricNullness E object, int hash, int mask) {
         setEntry(entryIndex, CompactHashing.maskCombine(hash, 0, mask));
         setElement(entryIndex, object);
     }
@@ -203,8 +194,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         resizeEntries(min);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resizeEntries(int newCapacity) {
+    void resizeEntries(int newCapacity) {
         this.entries = Arrays.copyOf(requireEntries(), newCapacity);
         this.elements = Arrays.copyOf(requireElements(), newCapacity);
     }
@@ -235,7 +225,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object object) {
         if (needsAllocArrays()) {
             return false;
@@ -262,7 +252,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean remove(@CheckForNull Object object) {
         if (needsAllocArrays()) {
             return false;
@@ -282,8 +272,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void moveLastEntry(int dstIndex, int mask) {
+    void moveLastEntry(int dstIndex, int mask) {
         Object requireTable = requireTable();
         int[] requireEntries = requireEntries();
         Object[] requireElements = requireElements();
@@ -329,13 +318,13 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    @Override
     public Iterator<E> iterator() {
         Set<E> delegateOrNull = delegateOrNull();
         if (delegateOrNull != null) {
             return delegateOrNull.iterator();
         }
-        return new Iterator<E>() { // from class: com.google.common.collect.CompactHashSet.1
+        return new Iterator<E>() {
             int currentIndex;
             int expectedMetadata;
             int indexToRemove = -1;
@@ -345,12 +334,12 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
                 this.currentIndex = CompactHashSet.this.firstEntryIndex();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.currentIndex >= 0;
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public E next() {
                 checkForConcurrentModification();
@@ -364,7 +353,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
                 return e;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 checkForConcurrentModification();
                 CollectPreconditions.checkRemove(this.indexToRemove >= 0);
@@ -387,18 +376,18 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         };
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public int size() {
         Set<E> delegateOrNull = delegateOrNull();
         return delegateOrNull != null ? delegateOrNull.size() : this.size;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public Object[] toArray() {
         if (needsAllocArrays()) {
             return new Object[0];
@@ -407,7 +396,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return delegateOrNull != null ? delegateOrNull.toArray() : Arrays.copyOf(requireElements(), this.size);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public <T> T[] toArray(T[] a2) {
         if (needsAllocArrays()) {
             if (a2.length > 0) {
@@ -444,7 +433,7 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public void clear() {
         if (needsAllocArrays()) {
             return;
@@ -473,7 +462,6 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         int readInt = stream.readInt();
@@ -498,7 +486,6 @@ public class CompactHashSet<E> extends AbstractSet<E> implements Serializable {
         return (Object[]) java.util.Objects.requireNonNull(this.elements);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public E element(int i) {
         return (E) requireElements()[i];
     }

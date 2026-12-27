@@ -6,16 +6,12 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class ModuleAvailabilityResponse extends AbstractSafeParcelable {
     public static final Parcelable.Creator<ModuleAvailabilityResponse> CREATOR = new zaa();
     private final boolean zaa;
     private final int zab;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Retention(RetentionPolicy.CLASS)
-    /* loaded from: classes4.dex */
     public @interface AvailabilityStatus {
         public static final int STATUS_ALREADY_AVAILABLE = 0;
         public static final int STATUS_READY_TO_DOWNLOAD = 1;
@@ -35,7 +31,7 @@ public class ModuleAvailabilityResponse extends AbstractSafeParcelable {
         return this.zab;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeBoolean(parcel, 1, areModulesAvailable());

@@ -4,7 +4,6 @@ import android.app.Notification;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
-/* loaded from: classes2.dex */
 public abstract class NotificationCompatSideChannelService extends Service {
     public abstract void cancel(String str, int i, String str2);
 
@@ -12,7 +11,7 @@ public abstract class NotificationCompatSideChannelService extends Service {
 
     public abstract void notify(String str, int i, String str2, Notification notification);
 
-    @Override // android.app.Service
+    @Override
     public IBinder onBind(Intent intent) {
         return null;
     }

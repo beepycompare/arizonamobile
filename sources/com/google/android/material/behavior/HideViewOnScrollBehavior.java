@@ -19,7 +19,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
-/* loaded from: classes4.dex */
 public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
     private static final int DEFAULT_ENTER_ANIMATION_DURATION_MS = 225;
     private static final int DEFAULT_EXIT_ANIMATION_DURATION_MS = 175;
@@ -48,13 +47,11 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
     private static final int EXIT_ANIM_DURATION_ATTR = R.attr.motionDurationMedium4;
     private static final int ENTER_EXIT_ANIM_EASING_ATTR = R.attr.motionEasingEmphasizedInterpolator;
 
-    /* loaded from: classes4.dex */
     public interface OnScrollStateChangedListener {
         void onStateChanged(View view, int i);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ScrollState {
     }
 
@@ -66,7 +63,7 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
         return i == 3 || i == 19;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, View view2, int i, int i2) {
         return i == 2;
     }
@@ -138,20 +135,20 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
         if (this.accessibilityManager == null || this.touchExplorationListener != null) {
             return;
         }
-        AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() { // from class: com.google.android.material.behavior.HideViewOnScrollBehavior$$ExternalSyntheticLambda0
-            @Override // android.view.accessibility.AccessibilityManager.TouchExplorationStateChangeListener
+        AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() {
+            @Override
             public final void onTouchExplorationStateChanged(boolean z) {
-                HideViewOnScrollBehavior.this.m9573xa484d69d(v, z);
+                HideViewOnScrollBehavior.this.m9574xa484d69d(v, z);
             }
         };
         this.touchExplorationListener = touchExplorationStateChangeListener;
         this.accessibilityManager.addTouchExplorationStateChangeListener(touchExplorationStateChangeListener);
-        v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.google.android.material.behavior.HideViewOnScrollBehavior.1
-            @Override // android.view.View.OnAttachStateChangeListener
+        v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View view) {
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View view) {
                 if (HideViewOnScrollBehavior.this.touchExplorationListener == null || HideViewOnScrollBehavior.this.accessibilityManager == null) {
                     return;
@@ -162,16 +159,13 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* renamed from: lambda$disableIfTouchExplorationEnabled$0$com-google-android-material-behavior-HideViewOnScrollBehavior  reason: not valid java name */
-    public /* synthetic */ void m9573xa484d69d(View view, boolean z) {
+    void m9574xa484d69d(View view, boolean z) {
         if (this.disableOnTouchExploration && z && isScrolledOut()) {
             slideIn(view);
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         disableIfTouchExplorationEnabled(v);
         setViewEdge(v, i);
@@ -192,7 +186,7 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         if (i2 > 0) {
             slideOut(v);
@@ -292,8 +286,8 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
     }
 
     private void animateChildTo(final V v, int i, long j, TimeInterpolator timeInterpolator) {
-        this.currentAnimator = this.hideOnScrollViewDelegate.getViewTranslationAnimator(v, i).setInterpolator(timeInterpolator).setDuration(j).setListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.behavior.HideViewOnScrollBehavior.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        this.currentAnimator = this.hideOnScrollViewDelegate.getViewTranslationAnimator(v, i).setInterpolator(timeInterpolator).setDuration(j).setListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 HideViewOnScrollBehavior.this.currentAnimator = null;
                 if (HideViewOnScrollBehavior.this.currentState == 1 && v.getVisibility() == 0) {

@@ -9,7 +9,6 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class CompositeException extends RuntimeException {
     private static final long serialVersionUID = 3026362227162912146L;
     private Throwable cause;
@@ -49,12 +48,12 @@ public final class CompositeException extends RuntimeException {
         return this.exceptions;
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String getMessage() {
         return this.message;
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public synchronized Throwable getCause() {
         if (this.cause == null) {
             CompositeExceptionCausalChain compositeExceptionCausalChain = new CompositeExceptionCausalChain();
@@ -84,17 +83,17 @@ public final class CompositeException extends RuntimeException {
         return this.cause;
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public void printStackTrace() {
         printStackTrace(System.err);
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public void printStackTrace(PrintStream printStream) {
         printStackTrace(new WrappedPrintStream(printStream));
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public void printStackTrace(PrintWriter printWriter) {
         printStackTrace(new WrappedPrintWriter(printWriter));
     }
@@ -125,31 +124,26 @@ public final class CompositeException extends RuntimeException {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class PrintStreamOrWriter {
+    static abstract class PrintStreamOrWriter {
         abstract void println(Object obj);
 
         PrintStreamOrWriter() {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WrappedPrintStream extends PrintStreamOrWriter {
+    static final class WrappedPrintStream extends PrintStreamOrWriter {
         private final PrintStream printStream;
 
         WrappedPrintStream(PrintStream printStream) {
             this.printStream = printStream;
         }
 
-        @Override // io.reactivex.exceptions.CompositeException.PrintStreamOrWriter
+        @Override
         void println(Object obj) {
             this.printStream.println(obj);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WrappedPrintWriter extends PrintStreamOrWriter {
         private final PrintWriter printWriter;
 
@@ -157,13 +151,12 @@ public final class CompositeException extends RuntimeException {
             this.printWriter = printWriter;
         }
 
-        @Override // io.reactivex.exceptions.CompositeException.PrintStreamOrWriter
+        @Override
         void println(Object obj) {
             this.printWriter.println(obj);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class CompositeExceptionCausalChain extends RuntimeException {
         static final String MESSAGE = "Chain of Causes for CompositeException In Order Received =>";
         private static final long serialVersionUID = 3875212506787802066L;
@@ -171,7 +164,7 @@ public final class CompositeException extends RuntimeException {
         CompositeExceptionCausalChain() {
         }
 
-        @Override // java.lang.Throwable
+        @Override
         public String getMessage() {
             return MESSAGE;
         }

@@ -1,77 +1,95 @@
 package kotlinx.coroutines.flow;
 
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.internal.Ref;
-import kotlinx.coroutines.flow.internal.NullSurrogateKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Distinct.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class DistinctFlowImpl$collect$2<T> implements FlowCollector {
-    final /* synthetic */ FlowCollector<T> $collector;
-    final /* synthetic */ Ref.ObjectRef<Object> $previousKey;
-    final /* synthetic */ DistinctFlowImpl<T> this$0;
+final class DistinctFlowImpl$collect$2<T> implements FlowCollector {
+    final FlowCollector<T> $collector;
+    final Ref.ObjectRef<Object> $previousKey;
+    final DistinctFlowImpl<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public DistinctFlowImpl$collect$2(DistinctFlowImpl<T> distinctFlowImpl, Ref.ObjectRef<Object> objectRef, FlowCollector<? super T> flowCollector) {
+    DistinctFlowImpl$collect$2(DistinctFlowImpl<T> distinctFlowImpl, Ref.ObjectRef<Object> objectRef, FlowCollector<? super T> flowCollector) {
         this.this$0 = distinctFlowImpl;
         this.$previousKey = objectRef;
         this.$collector = flowCollector;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0036  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(T t, Continuation<? super Unit> continuation) {
-        DistinctFlowImpl$collect$2$emit$1 distinctFlowImpl$collect$2$emit$1;
-        int i;
-        if (continuation instanceof DistinctFlowImpl$collect$2$emit$1) {
-            distinctFlowImpl$collect$2$emit$1 = (DistinctFlowImpl$collect$2$emit$1) continuation;
-            if ((distinctFlowImpl$collect$2$emit$1.label & Integer.MIN_VALUE) != 0) {
-                distinctFlowImpl$collect$2$emit$1.label -= Integer.MIN_VALUE;
-                Object obj = distinctFlowImpl$collect$2$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = distinctFlowImpl$collect$2$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    T t2 = (T) this.this$0.keySelector.invoke(t);
-                    if (this.$previousKey.element == NullSurrogateKt.NULL || !this.this$0.areEquivalent.invoke(this.$previousKey.element, t2).booleanValue()) {
-                        this.$previousKey.element = t2;
-                        FlowCollector<T> flowCollector = this.$collector;
-                        distinctFlowImpl$collect$2$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                        distinctFlowImpl$collect$2$emit$1.L$1 = SpillingKt.nullOutSpilledVariable(t2);
-                        distinctFlowImpl$collect$2$emit$1.label = 1;
-                        if (flowCollector.emit(t, distinctFlowImpl$collect$2$emit$1) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } else {
-                        return Unit.INSTANCE;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    Object obj2 = distinctFlowImpl$collect$2$emit$1.L$1;
-                    Object obj3 = distinctFlowImpl$collect$2$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        distinctFlowImpl$collect$2$emit$1 = new DistinctFlowImpl$collect$2$emit$1(this, continuation);
-        Object obj4 = distinctFlowImpl$collect$2$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = distinctFlowImpl$collect$2$emit$1.label;
-        if (i != 0) {
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object emit(T r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+        /*
+            r5 = this;
+            boolean r0 = r7 instanceof kotlinx.coroutines.flow.DistinctFlowImpl$collect$2$emit$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            kotlinx.coroutines.flow.DistinctFlowImpl$collect$2$emit$1 r0 = (kotlinx.coroutines.flow.DistinctFlowImpl$collect$2$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.DistinctFlowImpl$collect$2$emit$1 r0 = new kotlinx.coroutines.flow.DistinctFlowImpl$collect$2$emit$1
+            r0.<init>(r5, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L36
+            if (r2 != r3) goto L2e
+            java.lang.Object r5 = r0.L$1
+            java.lang.Object r5 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L7c
+        L2e:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L36:
+            kotlin.ResultKt.throwOnFailure(r7)
+            kotlinx.coroutines.flow.DistinctFlowImpl<T> r7 = r5.this$0
+            kotlin.jvm.functions.Function1<T, java.lang.Object> r7 = r7.keySelector
+            java.lang.Object r7 = r7.invoke(r6)
+            kotlin.jvm.internal.Ref$ObjectRef<java.lang.Object> r2 = r5.$previousKey
+            T r2 = r2.element
+            kotlinx.coroutines.internal.Symbol r4 = kotlinx.coroutines.flow.internal.NullSurrogateKt.NULL
+            if (r2 == r4) goto L61
+            kotlinx.coroutines.flow.DistinctFlowImpl<T> r2 = r5.this$0
+            kotlin.jvm.functions.Function2<java.lang.Object, java.lang.Object, java.lang.Boolean> r2 = r2.areEquivalent
+            kotlin.jvm.internal.Ref$ObjectRef<java.lang.Object> r4 = r5.$previousKey
+            T r4 = r4.element
+            java.lang.Object r2 = r2.invoke(r4, r7)
+            java.lang.Boolean r2 = (java.lang.Boolean) r2
+            boolean r2 = r2.booleanValue()
+            if (r2 != 0) goto L5e
+            goto L61
+        L5e:
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        L61:
+            kotlin.jvm.internal.Ref$ObjectRef<java.lang.Object> r2 = r5.$previousKey
+            r2.element = r7
+            kotlinx.coroutines.flow.FlowCollector<T> r5 = r5.$collector
+            java.lang.Object r2 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$0 = r2
+            java.lang.Object r7 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$1 = r7
+            r0.label = r3
+            java.lang.Object r5 = r5.emit(r6, r0)
+            if (r5 != r1) goto L7c
+            return r1
+        L7c:
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.DistinctFlowImpl$collect$2.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

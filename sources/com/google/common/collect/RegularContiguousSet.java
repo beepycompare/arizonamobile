@@ -9,45 +9,37 @@ import java.lang.Comparable;
 import java.util.Collection;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class RegularContiguousSet<C extends Comparable> extends ContiguousSet<C> {
+final class RegularContiguousSet<C extends Comparable> extends ContiguousSet<C> {
     private static final long serialVersionUID = 0;
     private final Range<C> range;
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean isEmpty() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ContiguousSet, com.google.common.collect.ImmutableSortedSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet headSetImpl(Object toElement, boolean inclusive) {
+    @Override
+    ImmutableSortedSet headSetImpl(Object toElement, boolean inclusive) {
         return headSetImpl((RegularContiguousSet<C>) ((Comparable) toElement), inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ContiguousSet, com.google.common.collect.ImmutableSortedSet
-    /* bridge */ /* synthetic */ ImmutableSortedSet subSetImpl(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
+    @Override
+    ImmutableSortedSet subSetImpl(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
         return subSetImpl((boolean) ((Comparable) fromElement), fromInclusive, (boolean) ((Comparable) toElement), toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ContiguousSet, com.google.common.collect.ImmutableSortedSet
-    /* bridge */ /* synthetic */ ImmutableSortedSet tailSetImpl(Object fromElement, boolean inclusive) {
+    @Override
+    ImmutableSortedSet tailSetImpl(Object fromElement, boolean inclusive) {
         return tailSetImpl((RegularContiguousSet<C>) ((Comparable) fromElement), inclusive);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RegularContiguousSet(Range<C> range, DiscreteDomain<C> domain) {
+    RegularContiguousSet(Range<C> range, DiscreteDomain<C> domain) {
         super(domain);
         this.range = range;
     }
@@ -59,12 +51,12 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         return new EmptyContiguousSet(this.domain);
     }
 
-    @Override // com.google.common.collect.ContiguousSet
+    @Override
     ContiguousSet<C> headSetImpl(C toElement, boolean inclusive) {
         return intersectionInCurrentDomain(Range.upTo(toElement, BoundType.forBoolean(inclusive)));
     }
 
-    @Override // com.google.common.collect.ContiguousSet
+    @Override
     ContiguousSet<C> subSetImpl(C fromElement, boolean fromInclusive, C toElement, boolean toInclusive) {
         if (fromElement.compareTo(toElement) == 0 && !fromInclusive && !toInclusive) {
             return new EmptyContiguousSet(this.domain);
@@ -72,34 +64,31 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         return intersectionInCurrentDomain(Range.range(fromElement, BoundType.forBoolean(fromInclusive), toElement, BoundType.forBoolean(toInclusive)));
     }
 
-    @Override // com.google.common.collect.ContiguousSet
+    @Override
     ContiguousSet<C> tailSetImpl(C fromElement, boolean inclusive) {
         return intersectionInCurrentDomain(Range.downTo(fromElement, BoundType.forBoolean(inclusive)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet
-    public int indexOf(@CheckForNull Object target) {
+    @Override
+    int indexOf(@CheckForNull Object target) {
         if (contains(target)) {
             return (int) this.domain.distance(first(), (Comparable) Objects.requireNonNull(target));
         }
         return -1;
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public UnmodifiableIterator<C> iterator() {
-        return new AbstractSequentialIterator<C>(first()) { // from class: com.google.common.collect.RegularContiguousSet.1
+        return new AbstractSequentialIterator<C>(first()) {
             final C last;
 
             {
                 this.last = (C) RegularContiguousSet.this.last();
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.AbstractSequentialIterator
+            @Override
             @CheckForNull
-            protected /* bridge */ /* synthetic */ Object computeNext(Object previous) {
+            protected Object computeNext(Object previous) {
                 return computeNext((AnonymousClass1) ((Comparable) previous));
             }
 
@@ -113,19 +102,18 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         };
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+    @Override
     public UnmodifiableIterator<C> descendingIterator() {
-        return new AbstractSequentialIterator<C>(last()) { // from class: com.google.common.collect.RegularContiguousSet.2
+        return new AbstractSequentialIterator<C>(last()) {
             final C first;
 
             {
                 this.first = (C) RegularContiguousSet.this.first();
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.AbstractSequentialIterator
+            @Override
             @CheckForNull
-            protected /* bridge */ /* synthetic */ Object computeNext(Object previous) {
+            protected Object computeNext(Object previous) {
                 return computeNext((AnonymousClass2) ((Comparable) previous));
             }
 
@@ -139,42 +127,37 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean equalsOrThrow(Comparable<?> left, @CheckForNull Comparable<?> right) {
         return right != null && Range.compareOrThrow(left, right) == 0;
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.SortedSet
+    @Override
     public C first() {
         return (C) Objects.requireNonNull(this.range.lowerBound.leastValueAbove(this.domain));
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.SortedSet
+    @Override
     public C last() {
         return (C) Objects.requireNonNull(this.range.upperBound.greatestValueBelow(this.domain));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSet
-    public ImmutableList<C> createAsList() {
+    @Override
+    ImmutableList<C> createAsList() {
         if (this.domain.supportsFastOffset) {
-            return new ImmutableAsList<C>() { // from class: com.google.common.collect.RegularContiguousSet.3
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.ImmutableAsList
+            return new ImmutableAsList<C>() {
+                @Override
                 public ImmutableSortedSet<C> delegateCollection() {
                     return RegularContiguousSet.this;
                 }
 
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // java.util.List
+                @Override
                 public C get(int i) {
                     Preconditions.checkElementIndex(i, size());
                     return (C) RegularContiguousSet.this.domain.offset(RegularContiguousSet.this.first(), i);
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.ImmutableAsList, com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-                public Object writeReplace() {
+                @Override
+                Object writeReplace() {
                     return super.writeReplace();
                 }
             };
@@ -182,7 +165,7 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         return super.createAsList();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public int size() {
         long distance = this.domain.distance(first(), last());
         if (distance >= SieveCacheKt.NodeLinkMask) {
@@ -191,8 +174,7 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         return ((int) distance) + 1;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object object) {
         if (object == null) {
             return false;
@@ -204,12 +186,12 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean containsAll(Collection<?> targets) {
         return Collections2.containsAllImpl(this, targets);
     }
 
-    @Override // com.google.common.collect.ContiguousSet
+    @Override
     public ContiguousSet<C> intersection(ContiguousSet<C> other) {
         Preconditions.checkNotNull(other);
         Preconditions.checkArgument(this.domain.equals(other.domain));
@@ -224,17 +206,17 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         return new EmptyContiguousSet(this.domain);
     }
 
-    @Override // com.google.common.collect.ContiguousSet
+    @Override
     public Range<C> range() {
         return range(BoundType.CLOSED, BoundType.CLOSED);
     }
 
-    @Override // com.google.common.collect.ContiguousSet
+    @Override
     public Range<C> range(BoundType lowerBoundType, BoundType upperBoundType) {
         return Range.create(this.range.lowerBound.withLowerBoundType(lowerBoundType, this.domain), this.range.upperBound.withUpperBoundType(upperBoundType, this.domain));
     }
 
-    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;
@@ -248,12 +230,11 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         return super.equals(object);
     }
 
-    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         return Sets.hashCodeImpl(this);
     }
 
-    /* loaded from: classes4.dex */
     private static final class SerializedForm<C extends Comparable> implements Serializable {
         final DiscreteDomain<C> domain;
         final Range<C> range;
@@ -268,9 +249,8 @@ public final class RegularContiguousSet<C extends Comparable> extends Contiguous
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ContiguousSet, com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(this.range, this.domain);
     }
 

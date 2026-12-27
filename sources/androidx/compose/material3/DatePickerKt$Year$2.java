@@ -23,19 +23,15 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$Year$2 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ boolean $currentYear;
-    final /* synthetic */ boolean $enabled;
-    final /* synthetic */ boolean $selected;
-    final /* synthetic */ String $text;
+final class DatePickerKt$Year$2 implements Function2<Composer, Integer, Unit> {
+    final DatePickerColors $colors;
+    final boolean $currentYear;
+    final boolean $enabled;
+    final boolean $selected;
+    final String $text;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DatePickerKt$Year$2(String str, DatePickerColors datePickerColors, boolean z, boolean z2, boolean z3) {
+    DatePickerKt$Year$2(String str, DatePickerColors datePickerColors, boolean z, boolean z2, boolean z3) {
         this.$text = str;
         this.$colors = datePickerColors;
         this.$currentYear = z;
@@ -43,8 +39,8 @@ public final class DatePickerKt$Year$2 implements Function2<Composer, Integer, U
         this.$enabled = z3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -98,8 +94,8 @@ public final class DatePickerKt$Year$2 implements Function2<Composer, Integer, U
         ComposerKt.sourceInformationMarkerStart(composer, -1901556051, "CC(remember):DatePicker.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$Year$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit unit;
                     SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj;

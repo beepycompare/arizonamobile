@@ -13,33 +13,28 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: FilesUpdaterInteractor.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.files.updater.domain.FilesUpdaterInteractor$collectBytes$1", f = "FilesUpdaterInteractor.kt", i = {}, l = {41}, m = "invokeSuspend", n = {}, nl = {44}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class FilesUpdaterInteractor$collectBytes$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class FilesUpdaterInteractor$collectBytes$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ FilesUpdaterInteractor this$0;
+    final FilesUpdaterInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FilesUpdaterInteractor$collectBytes$1(FilesUpdaterInteractor filesUpdaterInteractor, Continuation<? super FilesUpdaterInteractor$collectBytes$1> continuation) {
+    FilesUpdaterInteractor$collectBytes$1(FilesUpdaterInteractor filesUpdaterInteractor, Continuation<? super FilesUpdaterInteractor$collectBytes$1> continuation) {
         super(2, continuation);
         this.this$0 = filesUpdaterInteractor;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new FilesUpdaterInteractor$collectBytes$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((FilesUpdaterInteractor$collectBytes$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         DownloaderSyncInteractor downloaderSyncInteractor;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -50,9 +45,9 @@ public final class FilesUpdaterInteractor$collectBytes$1 extends SuspendLambda i
             Flow<BytesAndSpeedState> downloadState = downloaderSyncInteractor.downloadState();
             final FilesUpdaterInteractor filesUpdaterInteractor = this.this$0;
             this.label = 1;
-            if (downloadState.collect(new FlowCollector() { // from class: com.miami.game.core.files.updater.domain.FilesUpdaterInteractor$collectBytes$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (downloadState.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit((BytesAndSpeedState) obj2, (Continuation<? super Unit>) continuation);
                 }
 

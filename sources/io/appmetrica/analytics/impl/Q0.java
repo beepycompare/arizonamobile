@@ -1,22 +1,19 @@
 package io.appmetrica.analytics.impl;
 
 import android.content.Intent;
-/* loaded from: classes5.dex */
 public final class Q0 implements Runnable {
+    public final Intent f727a;
+    public final C0645v1 b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Intent f728a;
-    public final /* synthetic */ C0644v1 b;
-
-    public Q0(C0644v1 c0644v1, Intent intent) {
-        this.b = c0644v1;
-        this.f728a = intent;
+    public Q0(C0645v1 c0645v1, Intent intent) {
+        this.b = c0645v1;
+        this.f727a = intent;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Q7 q7 = this.b.c().b;
-        Intent intent = this.f728a;
+        Intent intent = this.f727a;
         q7.getClass();
         if (intent != null) {
             q7.a(intent.getDataString(), false);

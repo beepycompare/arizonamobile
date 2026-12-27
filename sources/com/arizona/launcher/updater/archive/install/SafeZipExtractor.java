@@ -38,9 +38,7 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: SafeZipExtractor.kt */
 @Metadata(d1 = {"\u0000¨\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 C2\u00020\u0001:\u0003ABCB1\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\u0014\b\u0002\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005\u0012\b\b\u0002\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u0016\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u00062\u0006\u0010\u000f\u001a\u00020\u0006J\u0012\u0010\u0010\u001a\u0004\u0018\u00010\u00112\u0006\u0010\u000e\u001a\u00020\u0006H\u0002J\u0012\u0010\u0012\u001a\u0004\u0018\u00010\u00112\u0006\u0010\u0013\u001a\u00020\u0006H\u0002J&\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00192\u0006\u0010\u001b\u001a\u00020\u0006H\u0002J\u0018\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001a2\u0006\u0010\u001f\u001a\u00020 H\u0002J\u001a\u0010!\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001a2\b\u0010\"\u001a\u0004\u0018\u00010#H\u0002J\u0018\u0010$\u001a\u00020#2\u0006\u0010%\u001a\u00020#2\u0006\u0010&\u001a\u00020'H\u0002J \u0010(\u001a\u00020\u00062\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010)\u001a\u00020#2\u0006\u0010\"\u001a\u00020#H\u0002JL\u0010*\u001a\u00020\u001d2\u0006\u0010+\u001a\u00020,2\u0012\u0010-\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020,0.2\u0012\u0010/\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020,0.2\u0012\u00100\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020#0.H\u0002J$\u00101\u001a\u00020\u001d2\u0006\u0010+\u001a\u00020,2\u0012\u00100\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020#02H\u0002J\u0010\u00103\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020 H\u0002J\u0010\u00104\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020 H\u0002J\u0018\u00105\u001a\u0002062\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u00107\u001a\u00020\u0015H\u0002J$\u00108\u001a\u00020'2\u0006\u00109\u001a\u00020\u00062\u0006\u0010:\u001a\u00020;2\n\b\u0002\u0010\"\u001a\u0004\u0018\u00010#H\u0002J\u0018\u0010<\u001a\u00020=2\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010>\u001a\u00020,H\u0002J\f\u0010?\u001a\u00020#*\u00020@H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\bE\u0012\b\bF\u0012\u0004\b\u0003\u0010\u0000¨\u0006D"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor;", "", "limits", "Lcom/arizona/launcher/updater/archive/install/SafeZipLimits;", "fileOutputStreamFactory", "Lkotlin/Function1;", "Ljava/io/File;", "Ljava/io/FileOutputStream;", "directoryCreator", "Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;", "<init>", "(Lcom/arizona/launcher/updater/archive/install/SafeZipLimits;Lkotlin/jvm/functions/Function1;Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;)V", "extract", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractionResult;", "archive", "stagingRoot", "validateArchiveFile", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractionResult$Failure;", "validateStagingRoot", "root", "buildPlan", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor$ExtractionPlan;", "zipFile", "Ljava/util/zip/ZipFile;", "rawEntries", "", "Lcom/arizona/launcher/updater/archive/install/RawCentralDirectoryEntry;", "canonicalRoot", "validateRawEntry", "", "raw", "entry", "Ljava/util/zip/ZipEntry;", "validateRawSecurityMetadata", "entryName", "", "validateAndStripPath", "rawName", "isDirectory", "", "containedTarget", "relativePath", "detectPathCollisions", "candidate", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor$PlannedEntry;", "seenExact", "", "seenCaseInsensitive", "directoryCasing", "rememberDirectoryCasing", "", "validateEntryMetadata", "validateCompressionRatio", "extractPlan", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractionResult$Success;", "plan", "createDirectories", "directory", "fallbackCode", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractionErrorCode;", "extractFileEntry", "Lcom/arizona/launcher/updater/archive/install/ExtractedZipFile;", "planned", "toLowerHex", "", "PlannedEntry", "ExtractionPlan", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class SafeZipExtractor {
     @Deprecated
     public static final int BUFFER_SIZE = 65536;
@@ -75,7 +73,6 @@ public final class SafeZipExtractor {
         this(null, null, null, 7, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public SafeZipExtractor(SafeZipLimits limits, Function1<? super File, ? extends FileOutputStream> fileOutputStreamFactory, ArchiveDirectoryCreator directoryCreator) {
         Intrinsics.checkNotNullParameter(limits, "limits");
         Intrinsics.checkNotNullParameter(fileOutputStreamFactory, "fileOutputStreamFactory");
@@ -85,17 +82,16 @@ public final class SafeZipExtractor {
         this.directoryCreator = directoryCreator;
     }
 
-    public /* synthetic */ SafeZipExtractor(SafeZipLimits safeZipLimits, Function1 function1, JvmArchiveDirectoryCreator jvmArchiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i & 1) != 0 ? new SafeZipLimits(0, 0L, 0L, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, 15, null) : safeZipLimits, (i & 2) != 0 ? new Function1() { // from class: com.arizona.launcher.updater.archive.install.SafeZipExtractor$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+    public SafeZipExtractor(SafeZipLimits safeZipLimits, Function1 function1, JvmArchiveDirectoryCreator jvmArchiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? new SafeZipLimits(0, 0L, 0L, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, 15, null) : safeZipLimits, (i & 2) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SafeZipExtractor._init_$lambda$0((File) obj);
             }
         } : function1, (i & 4) != 0 ? JvmArchiveDirectoryCreator.INSTANCE : jvmArchiveDirectoryCreator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final FileOutputStream _init_$lambda$0(File target) {
+    static final FileOutputStream _init_$lambda$0(File target) {
         Intrinsics.checkNotNullParameter(target, "target");
         return new FileOutputStream(target, false);
     }
@@ -535,7 +531,7 @@ public final class SafeZipExtractor {
         return new SafeZipExtractionResult.Success(extractionPlan.getEntries().size(), i, i2, j, CollectionsKt.toList(arrayList));
     }
 
-    static /* synthetic */ boolean createDirectories$default(SafeZipExtractor safeZipExtractor, File file, SafeZipExtractionErrorCode safeZipExtractionErrorCode, String str, int i, Object obj) {
+    static boolean createDirectories$default(SafeZipExtractor safeZipExtractor, File file, SafeZipExtractionErrorCode safeZipExtractionErrorCode, String str, int i, Object obj) {
         if ((i & 4) != 0) {
             str = null;
         }
@@ -630,17 +626,14 @@ public final class SafeZipExtractor {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SafeZipExtractor.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0011\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0007HÆ\u0003J\t\u0010\u0016\u001a\u00020\tHÆ\u0003J1\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\tHÆ\u0001J\u0014\u0010\u0018\u001a\u00020\t2\b\u0010\u0019\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001a\u001a\u00020\u001bHÖ\u0081\u0004J\n\u0010\u001c\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0012¨\u0006\u001d"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor$PlannedEntry;", "", "entry", "Ljava/util/zip/ZipEntry;", "relativePath", "", TypedValues.AttributesType.S_TARGET, "Ljava/io/File;", "isDirectory", "", "<init>", "(Ljava/util/zip/ZipEntry;Ljava/lang/String;Ljava/io/File;Z)V", "getEntry", "()Ljava/util/zip/ZipEntry;", "getRelativePath", "()Ljava/lang/String;", "getTarget", "()Ljava/io/File;", "()Z", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class PlannedEntry {
+    private static final class PlannedEntry {
         private final ZipEntry entry;
         private final boolean isDirectory;
         private final String relativePath;
         private final File target;
 
-        public static /* synthetic */ PlannedEntry copy$default(PlannedEntry plannedEntry, ZipEntry zipEntry, String str, File file, boolean z, int i, Object obj) {
+        public static PlannedEntry copy$default(PlannedEntry plannedEntry, ZipEntry zipEntry, String str, File file, boolean z, int i, Object obj) {
             if ((i & 1) != 0) {
                 zipEntry = plannedEntry.entry;
             }
@@ -728,16 +721,12 @@ public final class SafeZipExtractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SafeZipExtractor.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001d\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u000f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0006HÆ\u0003J#\u0010\u000f\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0016HÖ\u0081\u0004R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0017"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor$ExtractionPlan;", "", RemoteConfigConstants.ResponseFieldKey.ENTRIES, "", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor$PlannedEntry;", "totalUncompressedBytes", "", "<init>", "(Ljava/util/List;J)V", "getEntries", "()Ljava/util/List;", "getTotalUncompressedBytes", "()J", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ExtractionPlan {
+    private static final class ExtractionPlan {
         private final List<PlannedEntry> entries;
         private final long totalUncompressedBytes;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ ExtractionPlan copy$default(ExtractionPlan extractionPlan, List list, long j, int i, Object obj) {
+        public static ExtractionPlan copy$default(ExtractionPlan extractionPlan, List list, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 list = extractionPlan.entries;
             }
@@ -795,11 +784,9 @@ public final class SafeZipExtractor {
         }
     }
 
-    /* compiled from: SafeZipExtractor.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0012\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/SafeZipExtractor$Companion;", "", "<init>", "()V", "REQUIRED_PREFIX", "", "BUFFER_SIZE", "", "MAX_CRC32", "", "ENCRYPTION_FLAGS_MASK", "UNSUPPORTED_FLAGS_MASK", "DEFLATE_OPTION_FLAGS_MASK", "UNIX_FILE_TYPE_MASK", "UNIX_REGULAR_FILE", "UNIX_DIRECTORY", "UNIX_SYMLINK", "HEX_DIGITS", "WINDOWS_ABSOLUTE_PATH", "Lkotlin/text/Regex;", "getWINDOWS_ABSOLUTE_PATH", "()Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

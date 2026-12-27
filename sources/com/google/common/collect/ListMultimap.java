@@ -5,32 +5,29 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface ListMultimap<K, V> extends Multimap<K, V> {
-    @Override // 
+    @Override
     Map<K, Collection<V>> asMap();
 
-    @Override // 
+    @Override
     boolean equals(@CheckForNull Object obj);
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     List<V> get(@ParametricNullness K key);
 
-    @Override // 
+    @Override
     List<V> removeAll(@CheckForNull Object key);
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     List<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // 
-    /* bridge */ /* synthetic */ default Collection get(@ParametricNullness Object key) {
+    @Override
+    default Collection get(@ParametricNullness Object key) {
         return get((ListMultimap<K, V>) key);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // 
-    /* bridge */ /* synthetic */ default Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+    @Override
+    default Collection replaceValues(@ParametricNullness Object key, Iterable values) {
         return replaceValues((ListMultimap<K, V>) key, values);
     }
 }

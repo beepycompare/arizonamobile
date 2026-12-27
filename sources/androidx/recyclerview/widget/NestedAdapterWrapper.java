@@ -5,29 +5,27 @@ import androidx.core.util.Preconditions;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StableIdStorage;
 import androidx.recyclerview.widget.ViewTypeStorage;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class NestedAdapterWrapper {
+class NestedAdapterWrapper {
     public final RecyclerView.Adapter<RecyclerView.ViewHolder> adapter;
-    private RecyclerView.AdapterDataObserver mAdapterObserver = new RecyclerView.AdapterDataObserver() { // from class: androidx.recyclerview.widget.NestedAdapterWrapper.1
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+    private RecyclerView.AdapterDataObserver mAdapterObserver = new RecyclerView.AdapterDataObserver() {
+        @Override
         public void onChanged() {
             NestedAdapterWrapper nestedAdapterWrapper = NestedAdapterWrapper.this;
             nestedAdapterWrapper.mCachedItemCount = nestedAdapterWrapper.adapter.getItemCount();
             NestedAdapterWrapper.this.mCallback.onChanged(NestedAdapterWrapper.this);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeChanged(int i, int i2) {
             NestedAdapterWrapper.this.mCallback.onItemRangeChanged(NestedAdapterWrapper.this, i, i2, null);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeChanged(int i, int i2, Object obj) {
             NestedAdapterWrapper.this.mCallback.onItemRangeChanged(NestedAdapterWrapper.this, i, i2, obj);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeInserted(int i, int i2) {
             NestedAdapterWrapper.this.mCachedItemCount += i2;
             NestedAdapterWrapper.this.mCallback.onItemRangeInserted(NestedAdapterWrapper.this, i, i2);
@@ -37,7 +35,7 @@ public class NestedAdapterWrapper {
             NestedAdapterWrapper.this.mCallback.onStateRestorationPolicyChanged(NestedAdapterWrapper.this);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeRemoved(int i, int i2) {
             NestedAdapterWrapper.this.mCachedItemCount -= i2;
             NestedAdapterWrapper.this.mCallback.onItemRangeRemoved(NestedAdapterWrapper.this, i, i2);
@@ -47,13 +45,13 @@ public class NestedAdapterWrapper {
             NestedAdapterWrapper.this.mCallback.onStateRestorationPolicyChanged(NestedAdapterWrapper.this);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeMoved(int i, int i2, int i3) {
             Preconditions.checkArgument(i3 == 1, "moving more than 1 item is not supported in RecyclerView");
             NestedAdapterWrapper.this.mCallback.onItemRangeMoved(NestedAdapterWrapper.this, i, i2);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onStateRestorationPolicyChanged() {
             NestedAdapterWrapper.this.mCallback.onStateRestorationPolicyChanged(NestedAdapterWrapper.this);
         }
@@ -63,7 +61,6 @@ public class NestedAdapterWrapper {
     private final StableIdStorage.StableIdLookup mStableIdLookup;
     private final ViewTypeStorage.ViewTypeLookup mViewTypeLookup;
 
-    /* loaded from: classes3.dex */
     interface Callback {
         void onChanged(NestedAdapterWrapper nestedAdapterWrapper);
 
@@ -80,8 +77,7 @@ public class NestedAdapterWrapper {
         void onStateRestorationPolicyChanged(NestedAdapterWrapper nestedAdapterWrapper);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NestedAdapterWrapper(RecyclerView.Adapter<RecyclerView.ViewHolder> adapter, Callback callback, ViewTypeStorage viewTypeStorage, StableIdStorage.StableIdLookup stableIdLookup) {
+    NestedAdapterWrapper(RecyclerView.Adapter<RecyclerView.ViewHolder> adapter, Callback callback, ViewTypeStorage viewTypeStorage, StableIdStorage.StableIdLookup stableIdLookup) {
         this.adapter = adapter;
         this.mCallback = callback;
         this.mViewTypeLookup = viewTypeStorage.createViewTypeWrapper(this);
@@ -90,29 +86,24 @@ public class NestedAdapterWrapper {
         adapter.registerAdapterDataObserver(this.mAdapterObserver);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispose() {
+    void dispose() {
         this.adapter.unregisterAdapterDataObserver(this.mAdapterObserver);
         this.mViewTypeLookup.dispose();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCachedItemCount() {
+    int getCachedItemCount() {
         return this.mCachedItemCount;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getItemViewType(int i) {
+    int getItemViewType(int i) {
         return this.mViewTypeLookup.localToGlobal(this.adapter.getItemViewType(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
+    RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         return this.adapter.onCreateViewHolder(viewGroup, this.mViewTypeLookup.globalToLocal(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
+    void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         this.adapter.bindViewHolder(viewHolder, i);
     }
 

@@ -4,16 +4,12 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
 import java.util.UUID;
 import java.util.function.Consumer;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzwa extends zzwb {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzwa() {
+final class zzwa extends zzwb {
+    zzwa() {
         super(null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwb
+    @Override
     public final zzwi zza(String str, zzxd zzxdVar) {
         boolean z;
         zzwq zzwqVar;
@@ -35,9 +31,9 @@ public final class zzwa extends zzwb {
             zzvq zzvqVar = zzwd.zza;
             ImmutableSet zza = zzvy.zza();
             if (!zza.isEmpty()) {
-                zza.forEach(new Consumer(zzc, null) { // from class: com.google.android.gms.internal.measurement.zzwe
-                    @Override // java.util.function.Consumer
-                    public final /* synthetic */ void accept(Object obj) {
+                zza.forEach(new Consumer(zzc, null) {
+                    @Override
+                    public final void accept(Object obj) {
                         ((zzwu) obj).zza();
                     }
                 });

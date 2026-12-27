@@ -21,8 +21,6 @@ import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjd extends zzga {
     private final zzpg zza;
     private Boolean zzb;
@@ -82,42 +80,42 @@ public final class zzjd extends zzga {
         throw new SecurityException("Measurement Service called without app package");
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzA(zzr zzrVar) {
         zzN(zzrVar, false);
         zzd(new zzif(this, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzB(zzr zzrVar, final zzoo zzooVar, final zzgh zzghVar) {
         zzN(zzrVar, false);
         final String str = (String) Preconditions.checkNotNull(zzrVar.zza);
-        this.zza.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zziz
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        this.zza.zzaX().zzj(new Runnable() {
+            @Override
+            public final void run() {
                 zzjd.this.zzI(str, zzooVar, zzghVar);
             }
         });
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzC(final zzr zzrVar, final zzaf zzafVar) {
         zzN(zzrVar, false);
-        zzd(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzja
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzd(new Runnable() {
+            @Override
+            public final void run() {
                 zzjd.this.zzJ(zzrVar, zzafVar);
             }
         });
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzD(final zzr zzrVar, final Bundle bundle, final zzge zzgeVar) {
         zzN(zzrVar, false);
         final String str = (String) Preconditions.checkNotNull(zzrVar.zza);
-        this.zza.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zziy
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        this.zza.zzaX().zzj(new Runnable() {
+            @Override
+            public final void run() {
                 zzjd.this.zzH(zzrVar, bundle, zzgeVar, str);
             }
         });
@@ -133,22 +131,19 @@ public final class zzjd extends zzga {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzF(zzr zzrVar) {
+    final void zzF(zzr zzrVar) {
         zzpg zzpgVar = this.zza;
         zzpgVar.zzaa();
         zzpgVar.zzv(zzrVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzG(zzr zzrVar) {
+    final void zzG(zzr zzrVar) {
         zzpg zzpgVar = this.zza;
         zzpgVar.zzaa();
         zzpgVar.zzw(zzrVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzH(zzr zzrVar, Bundle bundle, zzge zzgeVar, String str) {
+    final void zzH(zzr zzrVar, Bundle bundle, zzge zzgeVar, String str) {
         zzpg zzpgVar = this.zza;
         zzpgVar.zzaa();
         try {
@@ -158,8 +153,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzI(String str, zzoo zzooVar, zzgh zzghVar) {
+    final void zzI(String str, zzoo zzooVar, zzgh zzghVar) {
         zzpg zzpgVar = this.zza;
         zzpgVar.zzaa();
         zzpgVar.zzaX().zzg();
@@ -205,15 +199,13 @@ public final class zzjd extends zzga {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzJ(zzr zzrVar, zzaf zzafVar) {
+    final void zzJ(zzr zzrVar, zzaf zzafVar) {
         zzpg zzpgVar = this.zza;
         zzpgVar.zzaa();
         zzpgVar.zzas((String) Preconditions.checkNotNull(zzrVar.zza), zzafVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzK(Bundle bundle, String str, zzr zzrVar) {
+    final void zzK(Bundle bundle, String str, zzr zzrVar) {
         boolean isEmpty = bundle.isEmpty();
         zzpg zzpgVar = this.zza;
         if (isEmpty) {
@@ -252,13 +244,11 @@ public final class zzjd extends zzga {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzpg zzL() {
+    final zzpg zzL() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzb(zzbh zzbhVar, zzr zzrVar) {
+    final void zzb(zzbh zzbhVar, zzr zzrVar) {
         zzpg zzpgVar = this.zza;
         zzht zzh = zzpgVar.zzh();
         String str = zzrVar.zza;
@@ -300,8 +290,7 @@ public final class zzjd extends zzga {
         zzM(zzbhVar, zzrVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbh zzc(zzbh zzbhVar, zzr zzrVar) {
+    final zzbh zzc(zzbh zzbhVar, zzr zzrVar) {
         zzbf zzbfVar;
         if (Constants.ScionAnalytics.EVENT_FIREBASE_CAMPAIGN.equals(zzbhVar.zza) && (zzbfVar = zzbhVar.zzb) != null && zzbfVar.zze() != 0) {
             String zzd = zzbfVar.zzd("_cis");
@@ -323,27 +312,27 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zze(zzbh zzbhVar, zzr zzrVar) {
         Preconditions.checkNotNull(zzbhVar);
         zzN(zzrVar, false);
         zzd(new zzir(this, zzbhVar, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzf(zzpl zzplVar, zzr zzrVar) {
         Preconditions.checkNotNull(zzplVar);
         zzN(zzrVar, false);
         zzd(new zziu(this, zzplVar, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzg(zzr zzrVar) {
         zzN(zzrVar, false);
         zzd(new zzie(this, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzh(zzbh zzbhVar, String str, String str2) {
         Preconditions.checkNotNull(zzbhVar);
         Preconditions.checkNotEmpty(str);
@@ -351,13 +340,13 @@ public final class zzjd extends zzga {
         zzd(new zzis(this, zzbhVar, str));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzi(zzr zzrVar) {
         zzN(zzrVar, false);
         zzd(new zzin(this, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzj(zzr zzrVar, boolean z) {
         zzN(zzrVar, false);
         String str = zzrVar.zza;
@@ -377,7 +366,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final byte[] zzk(zzbh zzbhVar, String str) {
         Preconditions.checkNotEmpty(str);
         Preconditions.checkNotNull(zzbhVar);
@@ -403,18 +392,18 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzl(long j, String str, String str2, String str3) {
         zzd(new zzig(this, str2, str3, str, j));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final String zzm(zzr zzrVar) {
         zzN(zzrVar, false);
         return this.zza.zzaq(zzrVar);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzn(zzah zzahVar, zzr zzrVar) {
         Preconditions.checkNotNull(zzahVar);
         Preconditions.checkNotNull(zzahVar.zzc);
@@ -424,7 +413,7 @@ public final class zzjd extends zzga {
         zzd(new zzih(this, zzahVar2, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzo(zzah zzahVar) {
         Preconditions.checkNotNull(zzahVar);
         Preconditions.checkNotNull(zzahVar.zzc);
@@ -433,7 +422,7 @@ public final class zzjd extends zzga {
         zzd(new zzii(this, new zzah(zzahVar)));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzp(String str, String str2, boolean z, zzr zzrVar) {
         zzN(zzrVar, false);
         String str3 = zzrVar.zza;
@@ -453,7 +442,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzq(String str, String str2, String str3, boolean z) {
         zzO(str, true);
         try {
@@ -471,7 +460,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzr(String str, String str2, zzr zzrVar) {
         zzN(zzrVar, false);
         String str3 = zzrVar.zza;
@@ -484,7 +473,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzs(String str, String str2, String str3) {
         zzO(str, true);
         try {
@@ -495,7 +484,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzt(zzr zzrVar) {
         String str = zzrVar.zza;
         Preconditions.checkNotEmpty(str);
@@ -503,27 +492,27 @@ public final class zzjd extends zzga {
         zzd(new zzio(this, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzu(final Bundle bundle, final zzr zzrVar) {
         zzN(zzrVar, false);
         final String str = zzrVar.zza;
         Preconditions.checkNotNull(str);
-        zzd(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzjb
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzd(new Runnable() {
+            @Override
+            public final void run() {
                 zzjd.this.zzK(bundle, str, zzrVar);
             }
         });
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzv(zzr zzrVar) {
         Preconditions.checkNotEmpty(zzrVar.zza);
         Preconditions.checkNotNull(zzrVar.zzs);
         zzE(new zzip(this, zzrVar));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final zzao zzw(zzr zzrVar) {
         zzN(zzrVar, false);
         Preconditions.checkNotEmpty(zzrVar.zza);
@@ -535,7 +524,7 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzx(zzr zzrVar, Bundle bundle) {
         zzN(zzrVar, false);
         Preconditions.checkNotNull(zzrVar.zza);
@@ -556,25 +545,25 @@ public final class zzjd extends zzga {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzy(final zzr zzrVar) {
         Preconditions.checkNotEmpty(zzrVar.zza);
         Preconditions.checkNotNull(zzrVar.zzs);
-        zzE(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzjc
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzE(new Runnable() {
+            @Override
+            public final void run() {
                 zzjd.this.zzF(zzrVar);
             }
         });
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzz(final zzr zzrVar) {
         Preconditions.checkNotEmpty(zzrVar.zza);
         Preconditions.checkNotNull(zzrVar.zzs);
-        zzE(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzix
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzE(new Runnable() {
+            @Override
+            public final void run() {
                 zzjd.this.zzG(zzrVar);
             }
         });

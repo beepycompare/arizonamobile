@@ -3,14 +3,11 @@ package kotlinx.metadata.internal.protobuf;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import kotlinx.metadata.internal.protobuf.ByteString;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class BoundedByteString extends LiteralByteString {
+class BoundedByteString extends LiteralByteString {
     private final int bytesLength;
     private final int bytesOffset;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BoundedByteString(byte[] bArr, int i, int i2) {
+    BoundedByteString(byte[] bArr, int i, int i2) {
         super(bArr);
         if (i < 0) {
             throw new IllegalArgumentException(new StringBuilder(29).append("Offset too small: ").append(i).toString());
@@ -25,7 +22,7 @@ public class BoundedByteString extends LiteralByteString {
         this.bytesLength = i2;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LiteralByteString, kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public byte byteAt(int i) {
         if (i < 0) {
             throw new ArrayIndexOutOfBoundsException(new StringBuilder(28).append("Index too small: ").append(i).toString());
@@ -36,30 +33,27 @@ public class BoundedByteString extends LiteralByteString {
         return this.bytes[this.bytesOffset + i];
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LiteralByteString, kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public int size() {
         return this.bytesLength;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlinx.metadata.internal.protobuf.LiteralByteString
-    public int getOffsetIntoBytes() {
+    @Override
+    protected int getOffsetIntoBytes() {
         return this.bytesOffset;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LiteralByteString, kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected void copyToInternal(byte[] bArr, int i, int i2, int i3) {
         System.arraycopy(this.bytes, getOffsetIntoBytes() + i, bArr, i2, i3);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LiteralByteString, kotlinx.metadata.internal.protobuf.ByteString, java.lang.Iterable
+    @Override
     public Iterator<Byte> iterator() {
         return new BoundedByteIterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public class BoundedByteIterator implements ByteString.ByteIterator {
+    private class BoundedByteIterator implements ByteString.ByteIterator {
         private final int limit;
         private int position;
 
@@ -69,18 +63,17 @@ public class BoundedByteString extends LiteralByteString {
             this.limit = offsetIntoBytes + BoundedByteString.this.size();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.position < this.limit;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public Byte next() {
             return Byte.valueOf(nextByte());
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.ByteString.ByteIterator
+        @Override
         public byte nextByte() {
             if (this.position >= this.limit) {
                 throw new NoSuchElementException();
@@ -91,7 +84,7 @@ public class BoundedByteString extends LiteralByteString {
             return bArr[i];
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }

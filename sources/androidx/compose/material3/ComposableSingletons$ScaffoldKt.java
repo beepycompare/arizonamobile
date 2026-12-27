@@ -6,16 +6,12 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: Scaffold.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$ScaffoldKt {
     public static final ComposableSingletons$ScaffoldKt INSTANCE = new ComposableSingletons$ScaffoldKt();
-
-    /* renamed from: lambda$-39202156  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f31lambda$39202156 = ComposableLambdaKt.composableLambdaInstance(-39202156, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ScaffoldKt$lambda$-39202156$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f31lambda$39202156 = ComposableLambdaKt.composableLambdaInstance(-39202156, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -34,9 +30,9 @@ public final class ComposableSingletons$ScaffoldKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1582488484 = ComposableLambdaKt.composableLambdaInstance(1582488484, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ScaffoldKt$lambda$1582488484$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1582488484 = ComposableLambdaKt.composableLambdaInstance(1582488484, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -55,9 +51,9 @@ public final class ComposableSingletons$ScaffoldKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$414328099 = ComposableLambdaKt.composableLambdaInstance(414328099, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ScaffoldKt$lambda$414328099$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$414328099 = ComposableLambdaKt.composableLambdaInstance(414328099, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -76,11 +72,9 @@ public final class ComposableSingletons$ScaffoldKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1514016380  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f30lambda$1514016380 = ComposableLambdaKt.composableLambdaInstance(-1514016380, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ScaffoldKt$lambda$-1514016380$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f30lambda$1514016380 = ComposableLambdaKt.composableLambdaInstance(-1514016380, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -100,12 +94,10 @@ public final class ComposableSingletons$ScaffoldKt {
         }
     });
 
-    /* renamed from: getLambda$-1514016380$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2387getLambda$1514016380$material3() {
         return f30lambda$1514016380;
     }
 
-    /* renamed from: getLambda$-39202156$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2388getLambda$39202156$material3() {
         return f31lambda$39202156;
     }

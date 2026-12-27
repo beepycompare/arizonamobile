@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.starter_pack.R;
-/* loaded from: classes6.dex */
 public final class StarterPackBinding implements ViewBinding {
     public final ImageView bg1;
     public final ImageView bg2;
@@ -64,7 +63,7 @@ public final class StarterPackBinding implements ViewBinding {
         this.tvRich2 = textView11;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

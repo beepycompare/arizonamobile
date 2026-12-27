@@ -7,7 +7,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.RandomAccess;
-/* loaded from: classes5.dex */
 public class LazyStringArrayList extends AbstractList<String> implements LazyStringList, RandomAccess {
     public static final LazyStringList EMPTY = new LazyStringArrayList().getUnmodifiableView();
     private final List<Object> list;
@@ -25,7 +24,7 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         this.list = new ArrayList(list);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public String get(int i) {
         Object obj = this.list.get(i);
         if (obj instanceof String) {
@@ -47,28 +46,28 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return stringUtf82;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.list.size();
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public String set(int i, String str) {
         return asString(this.list.set(i, str));
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public void add(int i, String str) {
         this.list.add(i, str);
         this.modCount++;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends String> collection) {
         return addAll(size(), collection);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public boolean addAll(int i, Collection<? extends String> collection) {
         if (collection instanceof LazyStringList) {
             collection = ((LazyStringList) collection).getUnderlyingElements();
@@ -78,46 +77,46 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return addAll;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public boolean addAllByteString(Collection<? extends ByteString> collection) {
         boolean addAll = this.list.addAll(collection);
         this.modCount++;
         return addAll;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public boolean addAllByteArray(Collection<byte[]> collection) {
         boolean addAll = this.list.addAll(collection);
         this.modCount++;
         return addAll;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public String remove(int i) {
         Object remove = this.list.remove(i);
         this.modCount++;
         return asString(remove);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public void clear() {
         this.list.clear();
         this.modCount++;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void add(ByteString byteString) {
         this.list.add(byteString);
         this.modCount++;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void add(byte[] bArr) {
         this.list.add(bArr);
         this.modCount++;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public ByteString getByteString(int i) {
         Object obj = this.list.get(i);
         ByteString asByteString = asByteString(obj);
@@ -127,8 +126,7 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return asByteString;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public byte[] getByteArray(int i) {
         Object obj = this.list.get(i);
         byte[] asByteArray = asByteArray(obj);
@@ -138,12 +136,12 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return asByteArray;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void set(int i, ByteString byteString) {
         this.list.set(i, byteString);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void set(int i, byte[] bArr) {
         this.list.set(i, bArr);
     }
@@ -158,7 +156,6 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return Internal.toStringUtf8((byte[]) obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static ByteString asByteString(Object obj) {
         if (obj instanceof ByteString) {
             return (ByteString) obj;
@@ -169,7 +166,6 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return ByteString.copyFrom((byte[]) obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] asByteArray(Object obj) {
         if (obj instanceof byte[]) {
             return (byte[]) obj;
@@ -180,12 +176,12 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         return ((ByteString) obj).toByteArray();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public List<?> getUnderlyingElements() {
         return Collections.unmodifiableList(this.list);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public void mergeFrom(LazyStringList lazyStringList) {
         for (Object obj : lazyStringList.getUnderlyingElements()) {
             if (obj instanceof byte[]) {
@@ -197,7 +193,6 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         }
     }
 
-    /* loaded from: classes5.dex */
     private static class ByteArrayListView extends AbstractList<byte[]> implements RandomAccess {
         private final List<Object> list;
 
@@ -205,8 +200,7 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
             this.list = list;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public byte[] get(int i) {
             Object obj = this.list.get(i);
             byte[] asByteArray = LazyStringArrayList.asByteArray(obj);
@@ -216,25 +210,25 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
             return asByteArray;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.list.size();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public byte[] set(int i, byte[] bArr) {
             Object obj = this.list.set(i, bArr);
             this.modCount++;
             return LazyStringArrayList.asByteArray(obj);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public void add(int i, byte[] bArr) {
             this.list.add(i, bArr);
             this.modCount++;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public byte[] remove(int i) {
             Object remove = this.list.remove(i);
             this.modCount++;
@@ -242,12 +236,11 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public List<byte[]> asByteArrayList() {
         return new ByteArrayListView(this.list);
     }
 
-    /* loaded from: classes5.dex */
     private static class ByteStringListView extends AbstractList<ByteString> implements RandomAccess {
         private final List<Object> list;
 
@@ -255,7 +248,7 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
             this.list = list;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ByteString get(int i) {
             Object obj = this.list.get(i);
             ByteString asByteString = LazyStringArrayList.asByteString(obj);
@@ -265,25 +258,25 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
             return asByteString;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.list.size();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ByteString set(int i, ByteString byteString) {
             Object obj = this.list.set(i, byteString);
             this.modCount++;
             return LazyStringArrayList.asByteString(obj);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public void add(int i, ByteString byteString) {
             this.list.add(i, byteString);
             this.modCount++;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ByteString remove(int i) {
             Object remove = this.list.remove(i);
             this.modCount++;
@@ -291,12 +284,12 @@ public class LazyStringArrayList extends AbstractList<String> implements LazyStr
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ProtocolStringList
+    @Override
     public List<ByteString> asByteStringList() {
         return new ByteStringListView(this.list);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.LazyStringList
+    @Override
     public LazyStringList getUnmodifiableView() {
         return new UnmodifiableLazyStringList(this);
     }

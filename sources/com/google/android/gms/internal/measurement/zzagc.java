@@ -3,11 +3,12 @@ package com.google.android.gms.internal.measurement;
 import java.lang.reflect.Field;
 import java.security.PrivilegedExceptionAction;
 import sun.misc.Unsafe;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzagc implements PrivilegedExceptionAction {
-    @Override // java.security.PrivilegedExceptionAction
-    public final /* bridge */ /* synthetic */ Object run() throws Exception {
+    zzagc() {
+    }
+
+    @Override
+    public final Object run() throws Exception {
         Field[] declaredFields;
         for (Field field : Unsafe.class.getDeclaredFields()) {
             field.setAccessible(true);

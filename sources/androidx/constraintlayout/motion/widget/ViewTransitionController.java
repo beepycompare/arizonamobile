@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.SharedValues;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class ViewTransitionController {
     ArrayList<ViewTransition.Animate> mAnimations;
     private final MotionLayout mMotionLayout;
@@ -68,8 +67,7 @@ public class ViewTransitionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void enableViewTransition(int i, boolean z) {
+    void enableViewTransition(int i, boolean z) {
         Iterator<ViewTransition> it = this.mViewTransitions.iterator();
         while (it.hasNext()) {
             ViewTransition next = it.next();
@@ -80,8 +78,7 @@ public class ViewTransitionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isViewTransitionEnabled(int i) {
+    boolean isViewTransitionEnabled(int i) {
         Iterator<ViewTransition> it = this.mViewTransitions.iterator();
         while (it.hasNext()) {
             ViewTransition next = it.next();
@@ -92,8 +89,7 @@ public class ViewTransitionController {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void viewTransition(int i, View... viewArr) {
+    void viewTransition(int i, View... viewArr) {
         ArrayList arrayList = new ArrayList();
         Iterator<ViewTransition> it = this.mViewTransitions.iterator();
         ViewTransition viewTransition = null;
@@ -117,8 +113,7 @@ public class ViewTransitionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void touchEvent(MotionEvent motionEvent) {
+    void touchEvent(MotionEvent motionEvent) {
         ViewTransitionController viewTransitionController;
         int currentState = this.mMotionLayout.getCurrentState();
         if (currentState == -1) {
@@ -177,21 +172,18 @@ public class ViewTransitionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addAnimation(ViewTransition.Animate animate) {
+    void addAnimation(ViewTransition.Animate animate) {
         if (this.mAnimations == null) {
             this.mAnimations = new ArrayList<>();
         }
         this.mAnimations.add(animate);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeAnimation(ViewTransition.Animate animate) {
+    void removeAnimation(ViewTransition.Animate animate) {
         this.mRemoveList.add(animate);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void animate() {
+    void animate() {
         ArrayList<ViewTransition.Animate> arrayList = this.mAnimations;
         if (arrayList == null) {
             return;
@@ -207,13 +199,11 @@ public class ViewTransitionController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void invalidate() {
+    void invalidate() {
         this.mMotionLayout.invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean applyViewTransition(int i, MotionController motionController) {
+    boolean applyViewTransition(int i, MotionController motionController) {
         Iterator<ViewTransition> it = this.mViewTransitions.iterator();
         while (it.hasNext()) {
             ViewTransition next = it.next();
@@ -228,8 +218,8 @@ public class ViewTransitionController {
     private void listenForSharedVariable(final ViewTransition viewTransition, final boolean z) {
         final int sharedValueID = viewTransition.getSharedValueID();
         final int sharedValue = viewTransition.getSharedValue();
-        ConstraintLayout.getSharedValues().addListener(viewTransition.getSharedValueID(), new SharedValues.SharedValuesListener() { // from class: androidx.constraintlayout.motion.widget.ViewTransitionController.1
-            @Override // androidx.constraintlayout.widget.SharedValues.SharedValuesListener
+        ConstraintLayout.getSharedValues().addListener(viewTransition.getSharedValueID(), new SharedValues.SharedValuesListener() {
+            @Override
             public void onNewValue(int i, int i2, int i3) {
                 int sharedValueCurrent = viewTransition.getSharedValueCurrent();
                 viewTransition.setSharedValueCurrent(i2);

@@ -25,7 +25,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream<T, GroupedFlowable<K, V>> {
     final int bufferSize;
     final boolean delayError;
@@ -42,7 +41,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
         this.mapFactory = function3;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super GroupedFlowable<K, V>> subscriber) {
         Subscriber<? super GroupedFlowable<K, V>> subscriber2;
         Exception exc;
@@ -72,7 +71,6 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class GroupBySubscriber<T, K, V> extends BasicIntQueueSubscription<GroupedFlowable<K, V>> implements FlowableSubscriber<T> {
         static final Object NULL_KEY = new Object();
         private static final long serialVersionUID = -3688291656102519502L;
@@ -104,7 +102,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             this.queue = new SpscLinkedArrayQueue<>(i);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -113,8 +111,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             boolean z;
             if (this.done) {
@@ -154,7 +151,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -174,7 +171,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -192,7 +189,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -200,7 +197,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled.compareAndSet(false, true)) {
                 completeEvictions();
@@ -352,7 +349,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -361,28 +358,27 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public GroupedFlowable<K, V> poll() {
             return this.queue.poll();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.queue.isEmpty();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class EvictionAction<K, V> implements Consumer<GroupedUnicast<K, V>> {
         final Queue<GroupedUnicast<K, V>> evictedGroups;
 
-        @Override // io.reactivex.functions.Consumer
-        public /* bridge */ /* synthetic */ void accept(Object obj) throws Exception {
+        @Override
+        public void accept(Object obj) throws Exception {
             accept((GroupedUnicast) ((GroupedUnicast) obj));
         }
 
@@ -395,9 +391,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class GroupedUnicast<K, T> extends GroupedFlowable<K, T> {
+    static final class GroupedUnicast<K, T> extends GroupedFlowable<K, T> {
         final State<T, K> state;
 
         public static <T, K> GroupedUnicast<K, T> createWith(K k, int i, GroupBySubscriber<?, K, T> groupBySubscriber, boolean z) {
@@ -409,7 +403,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             this.state = state;
         }
 
-        @Override // io.reactivex.Flowable
+        @Override
         protected void subscribeActual(Subscriber<? super T> subscriber) {
             this.state.subscribe(subscriber);
         }
@@ -427,9 +421,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class State<T, K> extends BasicIntQueueSubscription<T> implements Publisher<T> {
+    static final class State<T, K> extends BasicIntQueueSubscription<T> implements Publisher<T> {
         private static final long serialVersionUID = -3852313036005250360L;
         final boolean delayError;
         volatile boolean done;
@@ -451,7 +443,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             this.delayError = z;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -459,7 +451,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled.compareAndSet(false, true)) {
                 this.parent.cancel(this.key);
@@ -467,7 +459,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Publisher
+        @Override
         public void subscribe(Subscriber<? super T> subscriber) {
             if (this.once.compareAndSet(false, true)) {
                 subscriber.onSubscribe(this);
@@ -543,65 +535,85 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x003c, code lost:
-            if (r14 != 0) goto L20;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:19:0x0048, code lost:
-            if (checkTerminated(r16.done, r7.isEmpty(), r3, r4, r5) == false) goto L20;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:22:0x004d, code lost:
-            if (r5 == 0) goto L30;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:24:0x0056, code lost:
-            if (r10 == Long.MAX_VALUE) goto L25;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:25:0x0058, code lost:
-            r16.requested.addAndGet(-r5);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:26:0x005e, code lost:
-            r16.parent.upstream.request(r5);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:29:0x006c, code lost:
-            return;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drainNormal() {
-            SpscLinkedArrayQueue<T> spscLinkedArrayQueue = this.queue;
-            boolean z = this.delayError;
-            Subscriber<? super T> subscriber = this.actual.get();
-            int i = 1;
-            while (true) {
-                if (subscriber != null) {
-                    long j = this.requested.get();
-                    long j2 = 0;
-                    while (true) {
-                        int i2 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
-                        if (i2 == 0) {
-                            break;
-                        }
-                        boolean z2 = this.done;
-                        Object obj = (T) spscLinkedArrayQueue.poll();
-                        boolean z3 = obj == null;
-                        if (checkTerminated(z2, z3, subscriber, z, j2)) {
-                            return;
-                        }
-                        if (z3) {
-                            break;
-                        }
-                        subscriber.onNext(obj);
-                        j2++;
-                    }
-                }
-                i = addAndGet(-i);
-                if (i == 0) {
-                    return;
-                }
-                if (subscriber == null) {
-                    subscriber = this.actual.get();
-                }
-            }
+            /*
+                r16 = this;
+                r0 = r16
+                io.reactivex.internal.queue.SpscLinkedArrayQueue<T> r7 = r0.queue
+                boolean r4 = r0.delayError
+                java.util.concurrent.atomic.AtomicReference<org.reactivestreams.Subscriber<? super T>> r1 = r0.actual
+                java.lang.Object r1 = r1.get()
+                org.reactivestreams.Subscriber r1 = (org.reactivestreams.Subscriber) r1
+                r8 = 1
+                r3 = r1
+                r9 = r8
+            L11:
+                if (r3 == 0) goto L65
+                java.util.concurrent.atomic.AtomicLong r1 = r0.requested
+                long r10 = r1.get()
+                r12 = 0
+                r5 = r12
+            L1c:
+                int r14 = (r5 > r10 ? 1 : (r5 == r10 ? 0 : -1))
+                if (r14 == 0) goto L3c
+                boolean r1 = r0.done
+                java.lang.Object r15 = r7.poll()
+                if (r15 != 0) goto L2a
+                r2 = r8
+                goto L2b
+            L2a:
+                r2 = 0
+            L2b:
+                boolean r1 = r0.checkTerminated(r1, r2, r3, r4, r5)
+                if (r1 == 0) goto L32
+                goto L6c
+            L32:
+                if (r2 == 0) goto L35
+                goto L3c
+            L35:
+                r3.onNext(r15)
+                r1 = 1
+                long r5 = r5 + r1
+                goto L1c
+            L3c:
+                if (r14 != 0) goto L4b
+                boolean r1 = r0.done
+                boolean r2 = r7.isEmpty()
+                boolean r1 = r0.checkTerminated(r1, r2, r3, r4, r5)
+                if (r1 == 0) goto L4b
+                goto L6c
+            L4b:
+                int r1 = (r5 > r12 ? 1 : (r5 == r12 ? 0 : -1))
+                if (r1 == 0) goto L65
+                r1 = 9223372036854775807(0x7fffffffffffffff, double:NaN)
+                int r1 = (r10 > r1 ? 1 : (r10 == r1 ? 0 : -1))
+                if (r1 == 0) goto L5e
+                java.util.concurrent.atomic.AtomicLong r1 = r0.requested
+                long r10 = -r5
+                r1.addAndGet(r10)
+            L5e:
+                io.reactivex.internal.operators.flowable.FlowableGroupBy$GroupBySubscriber<?, K, T> r1 = r0.parent
+                org.reactivestreams.Subscription r1 = r1.upstream
+                r1.request(r5)
+            L65:
+                int r1 = -r9
+                int r9 = r0.addAndGet(r1)
+                if (r9 != 0) goto L6d
+            L6c:
+                return
+            L6d:
+                if (r3 != 0) goto L11
+                java.util.concurrent.atomic.AtomicReference<org.reactivestreams.Subscriber<? super T>> r1 = r0.actual
+                java.lang.Object r1 = r1.get()
+                r3 = r1
+                org.reactivestreams.Subscriber r3 = (org.reactivestreams.Subscriber) r3
+                goto L11
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableGroupBy.State.drainNormal():void");
         }
 
         boolean checkTerminated(boolean z, boolean z2, Subscriber<? super T> subscriber, boolean z3, long j) {
@@ -642,7 +654,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -651,7 +663,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() {
             T poll = this.queue.poll();
             if (poll != null) {
@@ -662,7 +674,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             return null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             if (this.queue.isEmpty()) {
                 tryReplenish();
@@ -679,7 +691,7 @@ public final class FlowableGroupBy<T, K, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             SpscLinkedArrayQueue<T> spscLinkedArrayQueue = this.queue;
             while (spscLinkedArrayQueue.poll() != null) {

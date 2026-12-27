@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.widgets.analyzer;
 
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
-/* loaded from: classes2.dex */
 public abstract class WidgetRun implements Dependency {
     protected ConstraintWidget.DimensionBehaviour mDimensionBehavior;
     RunGroup mRunGroup;
@@ -15,7 +14,6 @@ public abstract class WidgetRun implements Dependency {
     public DependencyNode end = new DependencyNode(this);
     protected RunType mRunType = RunType.NONE;
 
-    /* loaded from: classes2.dex */
     enum RunType {
         NONE,
         START,
@@ -23,30 +21,24 @@ public abstract class WidgetRun implements Dependency {
         CENTER
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void apply();
+    abstract void apply();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void applyToWidget();
+    abstract void applyToWidget();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void clear();
+    abstract void clear();
 
     abstract void reset();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean supportsWrapComputation();
+    abstract boolean supportsWrapComputation();
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.Dependency
+    @Override
     public void update(Dependency dependency) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void updateRunEnd(Dependency dependency) {
+    protected void updateRunEnd(Dependency dependency) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void updateRunStart(Dependency dependency) {
+    protected void updateRunStart(Dependency dependency) {
     }
 
     public WidgetRun(ConstraintWidget constraintWidget) {
@@ -88,8 +80,7 @@ public abstract class WidgetRun implements Dependency {
         return 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final DependencyNode getTarget(ConstraintAnchor constraintAnchor) {
+    protected final DependencyNode getTarget(ConstraintAnchor constraintAnchor) {
         if (constraintAnchor.mTarget == null) {
             return null;
         }
@@ -113,11 +104,8 @@ public abstract class WidgetRun implements Dependency {
         return constraintWidget.mHorizontalRun.start;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.constraintlayout.core.widgets.analyzer.WidgetRun$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
 
         static {
             int[] iArr = new int[ConstraintAnchor.Type.values().length];
@@ -145,8 +133,7 @@ public abstract class WidgetRun implements Dependency {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void updateRunCenter(Dependency dependency, ConstraintAnchor constraintAnchor, ConstraintAnchor constraintAnchor2, int i) {
+    protected void updateRunCenter(Dependency dependency, ConstraintAnchor constraintAnchor, ConstraintAnchor constraintAnchor2, int i) {
         float verticalBiasPercent;
         DependencyNode target = getTarget(constraintAnchor);
         DependencyNode target2 = getTarget(constraintAnchor2);
@@ -226,8 +213,7 @@ public abstract class WidgetRun implements Dependency {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int getLimitedDimension(int i, int i2) {
+    protected final int getLimitedDimension(int i, int i2) {
         ConstraintWidget constraintWidget = this.mWidget;
         if (i2 == 0) {
             int i3 = constraintWidget.mMatchConstraintMaxWidth;
@@ -251,8 +237,7 @@ public abstract class WidgetRun implements Dependency {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final DependencyNode getTarget(ConstraintAnchor constraintAnchor, int i) {
+    protected final DependencyNode getTarget(ConstraintAnchor constraintAnchor, int i) {
         if (constraintAnchor.mTarget == null) {
             return null;
         }
@@ -272,15 +257,13 @@ public abstract class WidgetRun implements Dependency {
         return widgetRun.start;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void addTarget(DependencyNode dependencyNode, DependencyNode dependencyNode2, int i) {
+    protected final void addTarget(DependencyNode dependencyNode, DependencyNode dependencyNode2, int i) {
         dependencyNode.mTargets.add(dependencyNode2);
         dependencyNode.mMargin = i;
         dependencyNode2.mDependencies.add(dependencyNode);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void addTarget(DependencyNode dependencyNode, DependencyNode dependencyNode2, int i, DimensionDependency dimensionDependency) {
+    protected final void addTarget(DependencyNode dependencyNode, DependencyNode dependencyNode2, int i, DimensionDependency dimensionDependency) {
         dependencyNode.mTargets.add(dependencyNode2);
         dependencyNode.mTargets.add(this.mDimension);
         dependencyNode.mMarginFactor = i;

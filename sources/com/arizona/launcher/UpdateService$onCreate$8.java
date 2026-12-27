@@ -6,12 +6,9 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.SuspendFunction;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
-/* compiled from: UpdateService.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
-final /* synthetic */ class UpdateService$onCreate$8 extends FunctionReferenceImpl implements Function2<Long, Continuation<? super ArchiveUpdateCheckDecision.Block>, Object>, SuspendFunction {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UpdateService$onCreate$8(Object obj) {
+final class UpdateService$onCreate$8 extends FunctionReferenceImpl implements Function2<Long, Continuation<? super ArchiveUpdateCheckDecision.Block>, Object>, SuspendFunction {
+    UpdateService$onCreate$8(Object obj) {
         super(2, obj, UpdateService.class, "runPrimaryGameCheckPreflight", "runPrimaryGameCheckPreflight(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
     }
 
@@ -21,8 +18,8 @@ final /* synthetic */ class UpdateService$onCreate$8 extends FunctionReferenceIm
         return runPrimaryGameCheckPreflight;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Long l, Continuation<? super ArchiveUpdateCheckDecision.Block> continuation) {
+    @Override
+    public Object invoke(Long l, Continuation<? super ArchiveUpdateCheckDecision.Block> continuation) {
         return invoke(l.longValue(), continuation);
     }
 }

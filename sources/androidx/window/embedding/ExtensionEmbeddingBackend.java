@@ -36,9 +36,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
-/* compiled from: ExtensionEmbeddingBackend.kt */
 @Metadata(d1 = {"\u0000Î\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u0000 b2\u00020\u0001:\u0005bcdefB\u001b\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0017J\u0016\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0017J\u0010\u0010\u001d\u001a\u00020\u001b2\u0006\u0010\u001e\u001a\u00020\u0019H\u0017J\u0010\u0010\u001f\u001a\u00020\u001b2\u0006\u0010\u001e\u001a\u00020\u0019H\u0017J,\u0010 \u001a\u00020\u001b2\u0006\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020$2\u0012\u0010%\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020(0'0&H\u0016J\u001c\u0010)\u001a\u00020\u001b2\u0012\u0010*\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020(0'0&H\u0016J\b\u0010+\u001a\u00020,H\u0002J\u0010\u00103\u001a\u00020,2\u0006\u0010!\u001a\u00020\"H\u0016J\u0018\u00104\u001a\u00020,2\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u000208H\u0017J\u0010\u00109\u001a\u00020\u001b2\u0006\u00105\u001a\u000206H\u0017J\u001c\u0010:\u001a\u00020\u001b2\u0012\u0010;\u001a\u000e\u0012\u0004\u0012\u00020=\u0012\u0004\u0012\u00020>0<H\u0017J\b\u0010?\u001a\u00020\u001bH\u0017J\u0012\u0010@\u001a\u0004\u0018\u00010A2\u0006\u0010!\u001a\u00020\"H\u0016J\u0012\u0010B\u001a\u0004\u0018\u00010A2\u0006\u0010!\u001a\u00020\"H\u0003J\u0018\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020D2\u0006\u0010F\u001a\u00020AH\u0017J\u0018\u0010G\u001a\u00020D2\u0006\u0010E\u001a\u00020D2\u0006\u0010H\u001a\u00020IH\u0017J\u0016\u0010J\u001a\u00020\u001b2\f\u0010K\u001a\b\u0012\u0004\u0012\u00020A0\u0018H\u0017J\u0010\u0010L\u001a\u00020\u001b2\u0006\u0010M\u001a\u00020NH\u0017J\b\u0010O\u001a\u00020\u001bH\u0017J\u0018\u0010P\u001a\u00020\u001b2\u0006\u0010Q\u001a\u00020(2\u0006\u0010R\u001a\u00020>H\u0017J\u001c\u0010S\u001a\u00020\u001b2\u0012\u0010;\u001a\u000e\u0012\u0004\u0012\u00020T\u0012\u0004\u0012\u00020U0<H\u0017J\b\u0010V\u001a\u00020\u001bH\u0017J\u0018\u0010W\u001a\u00020\u001b2\u0006\u0010X\u001a\u00020Y2\u0006\u0010Z\u001a\u00020UH\u0017J&\u0010[\u001a\u00020\u001b2\u0006\u0010X\u001a\u00020Y2\u0006\u0010#\u001a\u00020$2\f\u0010\\\u001a\b\u0012\u0004\u0012\u00020]0&H\u0017J\u0016\u0010^\u001a\u00020\u001b2\f\u0010\\\u001a\b\u0012\u0004\u0012\u00020]0&H\u0017J\u001e\u0010_\u001a\u00020\u001b2\u0006\u0010!\u001a\u00020\"2\f\u0010%\u001a\b\u0012\u0004\u0012\u00020`0&H\u0017J\u0016\u0010a\u001a\u00020\u001b2\f\u0010%\u001a\b\u0012\u0004\u0012\u00020`0&H\u0017R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0004\u001a\u0004\u0018\u00010\u00058\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000bR\"\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r8\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u000f\u0010\u0010\u001a\u0004\b\u0011\u0010\u0012R\u0012\u0010\u0013\u001a\u00060\u0014R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u00020\u00168\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u001b\u0010-\u001a\u00020.8VX\u0096\u0084\u0002¢\u0006\f\n\u0004\b1\u00102\u001a\u0004\b/\u00100¨\u0006g"}, d2 = {"Landroidx/window/embedding/ExtensionEmbeddingBackend;", "Landroidx/window/embedding/EmbeddingBackend;", "applicationContext", "Landroid/content/Context;", "embeddingExtension", "Landroidx/window/embedding/EmbeddingInterfaceCompat;", "<init>", "(Landroid/content/Context;Landroidx/window/embedding/EmbeddingInterfaceCompat;)V", "getEmbeddingExtension", "()Landroidx/window/embedding/EmbeddingInterfaceCompat;", "setEmbeddingExtension", "(Landroidx/window/embedding/EmbeddingInterfaceCompat;)V", "splitChangeCallbacks", "Ljava/util/concurrent/CopyOnWriteArrayList;", "Landroidx/window/embedding/ExtensionEmbeddingBackend$SplitListenerWrapper;", "getSplitChangeCallbacks$annotations", "()V", "getSplitChangeCallbacks", "()Ljava/util/concurrent/CopyOnWriteArrayList;", "embeddingCallback", "Landroidx/window/embedding/ExtensionEmbeddingBackend$EmbeddingCallbackImpl;", "ruleTracker", "Landroidx/window/embedding/ExtensionEmbeddingBackend$RuleTracker;", "getRules", "", "Landroidx/window/embedding/EmbeddingRule;", "setRules", "", "rules", "addRule", "rule", "removeRule", "addSplitListenerForActivity", "activity", "Landroid/app/Activity;", "executor", "Ljava/util/concurrent/Executor;", "callback", "Landroidx/core/util/Consumer;", "", "Landroidx/window/embedding/SplitInfo;", "removeSplitListenerForActivity", "consumer", "areExtensionsAvailable", "", "splitSupportStatus", "Landroidx/window/embedding/SplitController$SplitSupportStatus;", "getSplitSupportStatus", "()Landroidx/window/embedding/SplitController$SplitSupportStatus;", "splitSupportStatus$delegate", "Lkotlin/Lazy;", "isActivityEmbedded", "pinTopActivityStack", "taskId", "", "splitPinRule", "Landroidx/window/embedding/SplitPinRule;", "unpinTopActivityStack", "setSplitAttributesCalculator", "calculator", "Lkotlin/Function1;", "Landroidx/window/embedding/SplitAttributesCalculatorParams;", "Landroidx/window/embedding/SplitAttributes;", "clearSplitAttributesCalculator", "getActivityStack", "Landroidx/window/embedding/ActivityStack;", "getActivityStackFromSplitInfoList", "setLaunchingActivityStack", "Landroid/os/Bundle;", "options", "activityStack", "setOverlayCreateParams", "overlayCreateParams", "Landroidx/window/embedding/OverlayCreateParams;", "finishActivityStacks", "activityStacks", "setEmbeddingConfiguration", "embeddingConfig", "Landroidx/window/embedding/EmbeddingConfiguration;", "invalidateVisibleActivityStacks", "updateSplitAttributes", "splitInfo", "splitAttributes", "setOverlayAttributesCalculator", "Landroidx/window/embedding/OverlayAttributesCalculatorParams;", "Landroidx/window/embedding/OverlayAttributes;", "clearOverlayAttributesCalculator", "updateOverlayAttributes", "overlayTag", "", "overlayAttributes", "addOverlayInfoCallback", "overlayInfoCallback", "Landroidx/window/embedding/OverlayInfo;", "removeOverlayInfoCallback", "addEmbeddedActivityWindowInfoCallbackForActivity", "Landroidx/window/embedding/EmbeddedActivityWindowInfo;", "removeEmbeddedActivityWindowInfoCallbackForActivity", "Companion", "RuleTracker", "SplitListenerWrapper", "EmbeddingCallbackImpl", "Api31Impl", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
     private static final String TAG = "EmbeddingBackend";
     private static volatile ExtensionEmbeddingBackend globalInstance;
@@ -51,7 +49,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
     public static final Companion Companion = new Companion(null);
     private static final ReentrantLock globalLock = new ReentrantLock();
 
-    public static /* synthetic */ void getSplitChangeCallbacks$annotations() {
+    public static void getSplitChangeCallbacks$annotations() {
     }
 
     public ExtensionEmbeddingBackend(Context applicationContext, EmbeddingInterfaceCompat embeddingInterfaceCompat) {
@@ -66,8 +64,8 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
             embeddingInterfaceCompat2.setEmbeddingCallback(embeddingCallbackImpl);
         }
         this.ruleTracker = new RuleTracker();
-        this.splitSupportStatus$delegate = LazyKt.lazy(new Function0() { // from class: androidx.window.embedding.ExtensionEmbeddingBackend$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.splitSupportStatus$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return ExtensionEmbeddingBackend.splitSupportStatus_delegate$lambda$6(ExtensionEmbeddingBackend.this);
             }
@@ -86,11 +84,9 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return this.splitChangeCallbacks;
     }
 
-    /* compiled from: ExtensionEmbeddingBackend.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u0012\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\rH\u0002J\u0017\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014H\u0007¢\u0006\u0002\u0010\u0015R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Landroidx/window/embedding/ExtensionEmbeddingBackend$Companion;", "", "<init>", "()V", "globalInstance", "Landroidx/window/embedding/ExtensionEmbeddingBackend;", "globalLock", "Ljava/util/concurrent/locks/ReentrantLock;", "TAG", "", "getInstance", "Landroidx/window/embedding/EmbeddingBackend;", "context", "Landroid/content/Context;", "initAndVerifyEmbeddingExtension", "Landroidx/window/embedding/EmbeddingInterfaceCompat;", "applicationContext", "isExtensionVersionSupported", "", "extensionVersion", "", "(Ljava/lang/Integer;)Z", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -151,7 +147,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public Set<EmbeddingRule> getRules() {
         ReentrantLock reentrantLock = globalLock;
         reentrantLock.lock();
@@ -162,7 +158,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void setRules(Set<? extends EmbeddingRule> rules) {
         Intrinsics.checkNotNullParameter(rules, "rules");
         ReentrantLock reentrantLock = globalLock;
@@ -179,7 +175,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void addRule(EmbeddingRule rule) {
         Intrinsics.checkNotNullParameter(rule, "rule");
         ReentrantLock reentrantLock = globalLock;
@@ -198,7 +194,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void removeRule(EmbeddingRule rule) {
         Intrinsics.checkNotNullParameter(rule, "rule");
         ReentrantLock reentrantLock = globalLock;
@@ -217,11 +213,8 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ExtensionEmbeddingBackend.kt */
     @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\"\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\r\u001a\u00020\u000e2\f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00060\u0010J\u0006\u0010\u0011\u001a\u00020\u000eJ\u0018\u0010\u0012\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00062\b\b\u0002\u0010\u0014\u001a\u00020\u0015J\u000e\u0010\u0016\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u0006J\u0011\u0010\u0017\u001a\u00020\u00152\u0006\u0010\u0013\u001a\u00020\u0006H\u0086\u0002R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR*\u0010\t\u001a\u001e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00060\nj\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u0006`\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Landroidx/window/embedding/ExtensionEmbeddingBackend$RuleTracker;", "", "<init>", "()V", "splitRules", "Landroidx/collection/ArraySet;", "Landroidx/window/embedding/EmbeddingRule;", "getSplitRules", "()Landroidx/collection/ArraySet;", "tagRuleMap", "Ljava/util/HashMap;", "", "Lkotlin/collections/HashMap;", "setRules", "", "rules", "", "clearRules", "addOrUpdateRule", "rule", "throwOnDuplicateTag", "", "removeRule", "contains", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class RuleTracker {
+    private static final class RuleTracker {
         private final ArraySet<EmbeddingRule> splitRules = new ArraySet<>(0, 1, null);
         private final HashMap<String, EmbeddingRule> tagRuleMap = new HashMap<>();
 
@@ -242,7 +235,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
             this.tagRuleMap.clear();
         }
 
-        public static /* synthetic */ void addOrUpdateRule$default(RuleTracker ruleTracker, EmbeddingRule embeddingRule, boolean z, int i, Object obj) {
+        public static void addOrUpdateRule$default(RuleTracker ruleTracker, EmbeddingRule embeddingRule, boolean z, int i, Object obj) {
             if ((i & 2) != 0) {
                 z = false;
             }
@@ -285,9 +278,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    /* compiled from: ExtensionEmbeddingBackend.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B+\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0012\u0010\u0006\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\t0\b0\u0007¢\u0006\u0004\b\n\u0010\u000bJ\u0014\u0010\u000f\u001a\u00020\u00102\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\t0\bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001d\u0010\u0006\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\t0\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0016\u0010\u000e\u001a\n\u0012\u0004\u0012\u00020\t\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Landroidx/window/embedding/ExtensionEmbeddingBackend$SplitListenerWrapper;", "", "activity", "Landroid/app/Activity;", "executor", "Ljava/util/concurrent/Executor;", "callback", "Landroidx/core/util/Consumer;", "", "Landroidx/window/embedding/SplitInfo;", "<init>", "(Landroid/app/Activity;Ljava/util/concurrent/Executor;Landroidx/core/util/Consumer;)V", "getCallback", "()Landroidx/core/util/Consumer;", "lastValue", "accept", "", "splitInfoList", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class SplitListenerWrapper {
         private final Activity activity;
         private final Consumer<List<SplitInfo>> callback;
@@ -320,8 +311,8 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
                 return;
             }
             this.lastValue = arrayList2;
-            this.executor.execute(new Runnable() { // from class: androidx.window.embedding.ExtensionEmbeddingBackend$SplitListenerWrapper$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     ExtensionEmbeddingBackend.SplitListenerWrapper.this.callback.accept(arrayList2);
                 }
@@ -329,7 +320,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void addSplitListenerForActivity(Activity activity, Executor executor, Consumer<List<SplitInfo>> callback) {
         Intrinsics.checkNotNullParameter(activity, "activity");
         Intrinsics.checkNotNullParameter(executor, "executor");
@@ -351,7 +342,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void removeSplitListenerForActivity(Consumer<List<SplitInfo>> consumer) {
         Intrinsics.checkNotNullParameter(consumer, "consumer");
         ReentrantLock reentrantLock = globalLock;
@@ -375,9 +366,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    /* compiled from: ExtensionEmbeddingBackend.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0080\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u000f\u001a\u00020\u00102\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005H\u0016J\u0016\u0010\u0012\u001a\u00020\u00102\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\f0\u0005H\u0016R \u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR \u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\b\"\u0004\b\u000e\u0010\n¨\u0006\u0014"}, d2 = {"Landroidx/window/embedding/ExtensionEmbeddingBackend$EmbeddingCallbackImpl;", "Landroidx/window/embedding/EmbeddingInterfaceCompat$EmbeddingCallbackInterface;", "<init>", "(Landroidx/window/embedding/ExtensionEmbeddingBackend;)V", "lastInfo", "", "Landroidx/window/embedding/SplitInfo;", "getLastInfo", "()Ljava/util/List;", "setLastInfo", "(Ljava/util/List;)V", "lastActivityStacks", "Landroidx/window/embedding/ActivityStack;", "getLastActivityStacks", "setLastActivityStacks", "onSplitInfoChanged", "", "splitInfo", "onActivityStackChanged", "activityStacks", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class EmbeddingCallbackImpl implements EmbeddingInterfaceCompat.EmbeddingCallbackInterface {
         private List<SplitInfo> lastInfo = CollectionsKt.emptyList();
         private List<ActivityStack> lastActivityStacks = CollectionsKt.emptyList();
@@ -403,7 +392,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
             this.lastActivityStacks = list;
         }
 
-        @Override // androidx.window.embedding.EmbeddingInterfaceCompat.EmbeddingCallbackInterface
+        @Override
         public void onSplitInfoChanged(List<SplitInfo> splitInfo) {
             Intrinsics.checkNotNullParameter(splitInfo, "splitInfo");
             this.lastInfo = splitInfo;
@@ -414,7 +403,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
             }
         }
 
-        @Override // androidx.window.embedding.EmbeddingInterfaceCompat.EmbeddingCallbackInterface
+        @Override
         public void onActivityStackChanged(List<ActivityStack> activityStacks) {
             Intrinsics.checkNotNullParameter(activityStacks, "activityStacks");
             this.lastActivityStacks = activityStacks;
@@ -425,13 +414,12 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return this.embeddingExtension != null;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public SplitController.SplitSupportStatus getSplitSupportStatus() {
         return (SplitController.SplitSupportStatus) this.splitSupportStatus$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SplitController.SplitSupportStatus splitSupportStatus_delegate$lambda$6(ExtensionEmbeddingBackend extensionEmbeddingBackend) {
+    static final SplitController.SplitSupportStatus splitSupportStatus_delegate$lambda$6(ExtensionEmbeddingBackend extensionEmbeddingBackend) {
         if (!extensionEmbeddingBackend.areExtensionsAvailable()) {
             return SplitController.SplitSupportStatus.SPLIT_UNAVAILABLE;
         }
@@ -441,7 +429,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return SplitController.SplitSupportStatus.SPLIT_AVAILABLE;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public boolean isActivityEmbedded(Activity activity) {
         Intrinsics.checkNotNullParameter(activity, "activity");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -451,7 +439,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return false;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public boolean pinTopActivityStack(int i, SplitPinRule splitPinRule) {
         Intrinsics.checkNotNullParameter(splitPinRule, "splitPinRule");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -461,7 +449,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return false;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void unpinTopActivityStack(int i) {
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
         if (embeddingInterfaceCompat != null) {
@@ -469,7 +457,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void setSplitAttributesCalculator(Function1<? super SplitAttributesCalculatorParams, SplitAttributes> calculator) {
         Intrinsics.checkNotNullParameter(calculator, "calculator");
         ReentrantLock reentrantLock = globalLock;
@@ -485,7 +473,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void clearSplitAttributesCalculator() {
         ReentrantLock reentrantLock = globalLock;
         reentrantLock.lock();
@@ -500,7 +488,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public ActivityStack getActivityStack(Activity activity) {
         Object obj;
         Intrinsics.checkNotNullParameter(activity, "activity");
@@ -542,7 +530,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return null;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public Bundle setLaunchingActivityStack(Bundle options, ActivityStack activityStack) {
         Bundle launchingActivityStack;
         Intrinsics.checkNotNullParameter(options, "options");
@@ -551,7 +539,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return (embeddingInterfaceCompat == null || (launchingActivityStack = embeddingInterfaceCompat.setLaunchingActivityStack(options, activityStack)) == null) ? options : launchingActivityStack;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public Bundle setOverlayCreateParams(Bundle options, OverlayCreateParams overlayCreateParams) {
         Bundle overlayCreateParams2;
         Intrinsics.checkNotNullParameter(options, "options");
@@ -560,7 +548,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         return (embeddingInterfaceCompat == null || (overlayCreateParams2 = embeddingInterfaceCompat.setOverlayCreateParams(options, overlayCreateParams)) == null) ? options : overlayCreateParams2;
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void finishActivityStacks(Set<ActivityStack> activityStacks) {
         Intrinsics.checkNotNullParameter(activityStacks, "activityStacks");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -569,7 +557,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void setEmbeddingConfiguration(EmbeddingConfiguration embeddingConfig) {
         Intrinsics.checkNotNullParameter(embeddingConfig, "embeddingConfig");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -578,7 +566,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void invalidateVisibleActivityStacks() {
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
         if (embeddingInterfaceCompat != null) {
@@ -586,7 +574,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void updateSplitAttributes(SplitInfo splitInfo, SplitAttributes splitAttributes) {
         Intrinsics.checkNotNullParameter(splitInfo, "splitInfo");
         Intrinsics.checkNotNullParameter(splitAttributes, "splitAttributes");
@@ -596,7 +584,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void setOverlayAttributesCalculator(Function1<? super OverlayAttributesCalculatorParams, OverlayAttributes> calculator) {
         Intrinsics.checkNotNullParameter(calculator, "calculator");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -605,7 +593,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void clearOverlayAttributesCalculator() {
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
         if (embeddingInterfaceCompat != null) {
@@ -613,7 +601,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void updateOverlayAttributes(String overlayTag, OverlayAttributes overlayAttributes) {
         Intrinsics.checkNotNullParameter(overlayTag, "overlayTag");
         Intrinsics.checkNotNullParameter(overlayAttributes, "overlayAttributes");
@@ -623,7 +611,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void addOverlayInfoCallback(String overlayTag, Executor executor, Consumer<OverlayInfo> overlayInfoCallback) {
         Intrinsics.checkNotNullParameter(overlayTag, "overlayTag");
         Intrinsics.checkNotNullParameter(executor, "executor");
@@ -636,7 +624,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void removeOverlayInfoCallback(Consumer<OverlayInfo> overlayInfoCallback) {
         Intrinsics.checkNotNullParameter(overlayInfoCallback, "overlayInfoCallback");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -645,7 +633,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void addEmbeddedActivityWindowInfoCallbackForActivity(Activity activity, Consumer<EmbeddedActivityWindowInfo> callback) {
         Intrinsics.checkNotNullParameter(activity, "activity");
         Intrinsics.checkNotNullParameter(callback, "callback");
@@ -655,7 +643,7 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    @Override // androidx.window.embedding.EmbeddingBackend
+    @Override
     public void removeEmbeddedActivityWindowInfoCallbackForActivity(Consumer<EmbeddedActivityWindowInfo> callback) {
         Intrinsics.checkNotNullParameter(callback, "callback");
         EmbeddingInterfaceCompat embeddingInterfaceCompat = this.embeddingExtension;
@@ -664,11 +652,8 @@ public final class ExtensionEmbeddingBackend implements EmbeddingBackend {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ExtensionEmbeddingBackend.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÃ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Landroidx/window/embedding/ExtensionEmbeddingBackend$Api31Impl;", "", "<init>", "()V", "isSplitPropertyEnabled", "Landroidx/window/embedding/SplitController$SplitSupportStatus;", "context", "Landroid/content/Context;", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class Api31Impl {
+    private static final class Api31Impl {
         public static final Api31Impl INSTANCE = new Api31Impl();
 
         private Api31Impl() {

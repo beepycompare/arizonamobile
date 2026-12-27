@@ -1,16 +1,14 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.Callable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzrd implements Callable {
-    static final /* synthetic */ zzrd zza = new zzrd();
+final class zzrd implements Callable {
+    static final zzrd zza = new zzrd();
 
-    private /* synthetic */ zzrd() {
+    private zzrd() {
     }
 
-    @Override // java.util.concurrent.Callable
-    public final /* synthetic */ Object call() {
+    @Override
+    public final Object call() {
         return null;
     }
 }

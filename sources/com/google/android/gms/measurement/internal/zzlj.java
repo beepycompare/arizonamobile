@@ -1,7 +1,6 @@
 package com.google.android.gms.measurement.internal;
 
 import android.app.Application;
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
@@ -12,8 +11,6 @@ import android.util.SparseArray;
 import androidx.collection.ArrayMap;
 import androidx.privacysandbox.ads.adservices.java.measurement.MeasurementManagerFutures;
 import com.google.android.gms.common.internal.Preconditions;
-import com.google.android.gms.common.util.CollectionUtils;
-import com.google.android.gms.common.util.Strings;
 import com.google.android.gms.internal.measurement.zzabw;
 import com.google.android.gms.internal.measurement.zzabx;
 import com.google.android.gms.internal.measurement.zzaif;
@@ -24,15 +21,12 @@ import com.google.common.collect.UnmodifiableIterator;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.google.firebase.messaging.Constants;
-import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -48,8 +42,6 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import kotlin.Unit;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzlj extends zzg {
     protected zzky zza;
     final zzx zzb;
@@ -72,8 +64,7 @@ public final class zzlj extends zzg {
     private zzaz zzs;
     private final zzpo zzt;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzlj(zzic zzicVar) {
+    protected zzlj(zzic zzicVar) {
         super(zzicVar);
         this.zze = new CopyOnWriteArraySet();
         this.zzh = new Object();
@@ -110,58 +101,87 @@ public final class zzlj extends zzg {
             }
             zzlo zzn = zzicVar.zzn();
             byte[] bArr = zzomVar.zzb;
-            zzll zzllVar = new zzll() { // from class: com.google.android.gms.measurement.internal.zzkz
-                /* JADX WARN: Removed duplicated region for block: B:13:0x0064  */
-                /* JADX WARN: Removed duplicated region for block: B:14:0x0067  */
-                /* JADX WARN: Removed duplicated region for block: B:24:0x0095 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-                @Override // com.google.android.gms.measurement.internal.zzll
+            zzll zzllVar = new zzll() {
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public final /* synthetic */ void zza(String str2, int i, Throwable th, byte[] bArr2, Map map) {
-                    zzlr zzlrVar;
-                    AtomicReference atomicReference2;
-                    zzlj zzljVar = zzlj.this;
-                    zzljVar.zzg();
-                    zzom zzomVar2 = zzomVar;
-                    if (i != 200 && i != 204) {
-                        if (i == 304) {
-                            i = 304;
-                        }
-                        zzljVar.zzu.zzaW().zze().zzd("[sgtm] Upload failed for row_id. response, exception", Long.valueOf(zzomVar2.zza), Integer.valueOf(i), th);
-                        zzlrVar = !Arrays.asList(((String) zzfy.zzt.zzb(null)).split(StringUtils.COMMA)).contains(String.valueOf(i)) ? zzlr.BACKOFF : zzlr.FAILURE;
-                        atomicReference2 = atomicReference;
-                        zznl zzt = zzljVar.zzu.zzt();
-                        long j = zzomVar2.zza;
-                        zzt.zzy(new zzaf(j, zzlrVar.zza(), zzomVar2.zzf));
-                        zzljVar.zzu.zzaW().zzk().zzc("[sgtm] Updated status for row_id", Long.valueOf(j), zzlrVar);
-                        synchronized (atomicReference2) {
-                            atomicReference2.set(zzlrVar);
-                            atomicReference2.notifyAll();
-                        }
-                        return;
-                    }
-                    if (th == null) {
-                        zzljVar.zzu.zzaW().zzk().zzb("[sgtm] Upload succeeded for row_id", Long.valueOf(zzomVar2.zza));
-                        zzlrVar = zzlr.SUCCESS;
-                        atomicReference2 = atomicReference;
-                        zznl zzt2 = zzljVar.zzu.zzt();
-                        long j2 = zzomVar2.zza;
-                        zzt2.zzy(new zzaf(j2, zzlrVar.zza(), zzomVar2.zzf));
-                        zzljVar.zzu.zzaW().zzk().zzc("[sgtm] Updated status for row_id", Long.valueOf(j2), zzlrVar);
-                        synchronized (atomicReference2) {
-                        }
-                    }
-                    zzljVar.zzu.zzaW().zze().zzd("[sgtm] Upload failed for row_id. response, exception", Long.valueOf(zzomVar2.zza), Integer.valueOf(i), th);
-                    if (!Arrays.asList(((String) zzfy.zzt.zzb(null)).split(StringUtils.COMMA)).contains(String.valueOf(i))) {
-                    }
-                    atomicReference2 = atomicReference;
-                    zznl zzt22 = zzljVar.zzu.zzt();
-                    long j22 = zzomVar2.zza;
-                    zzt22.zzy(new zzaf(j22, zzlrVar.zza(), zzomVar2.zzf));
-                    zzljVar.zzu.zzaW().zzk().zzc("[sgtm] Updated status for row_id", Long.valueOf(j22), zzlrVar);
-                    synchronized (atomicReference2) {
-                    }
+                public final void zza(java.lang.String r7, int r8, java.lang.Throwable r9, byte[] r10, java.util.Map r11) {
+                    /*
+                        r6 = this;
+                        com.google.android.gms.measurement.internal.zzlj r7 = com.google.android.gms.measurement.internal.zzlj.this
+                        r7.zzg()
+                        com.google.android.gms.measurement.internal.zzom r10 = r3
+                        r11 = 200(0xc8, float:2.8E-43)
+                        if (r8 == r11) goto L14
+                        r11 = 204(0xcc, float:2.86E-43)
+                        if (r8 == r11) goto L14
+                        r11 = 304(0x130, float:4.26E-43)
+                        if (r8 != r11) goto L2e
+                        r8 = r11
+                    L14:
+                        if (r9 != 0) goto L2e
+                        com.google.android.gms.measurement.internal.zzic r8 = r7.zzu
+                        com.google.android.gms.measurement.internal.zzgu r8 = r8.zzaW()
+                        com.google.android.gms.measurement.internal.zzgs r8 = r8.zzk()
+                        long r0 = r10.zza
+                        java.lang.Long r9 = java.lang.Long.valueOf(r0)
+                        java.lang.String r11 = "[sgtm] Upload succeeded for row_id"
+                        r8.zzb(r11, r9)
+                        com.google.android.gms.measurement.internal.zzlr r8 = com.google.android.gms.measurement.internal.zzlr.SUCCESS
+                        goto L69
+                    L2e:
+                        com.google.android.gms.measurement.internal.zzic r11 = r7.zzu
+                        com.google.android.gms.measurement.internal.zzgu r11 = r11.zzaW()
+                        com.google.android.gms.measurement.internal.zzgs r11 = r11.zze()
+                        long r0 = r10.zza
+                        java.lang.Long r0 = java.lang.Long.valueOf(r0)
+                        java.lang.Integer r1 = java.lang.Integer.valueOf(r8)
+                        java.lang.String r2 = "[sgtm] Upload failed for row_id. response, exception"
+                        r11.zzd(r2, r0, r1, r9)
+                        com.google.android.gms.measurement.internal.zzfx r9 = com.google.android.gms.measurement.internal.zzfy.zzt
+                        r11 = 0
+                        java.lang.Object r9 = r9.zzb(r11)
+                        java.lang.String r9 = (java.lang.String) r9
+                        java.lang.String r11 = ","
+                        java.lang.String[] r9 = r9.split(r11)
+                        java.util.List r9 = java.util.Arrays.asList(r9)
+                        java.lang.String r8 = java.lang.String.valueOf(r8)
+                        boolean r8 = r9.contains(r8)
+                        if (r8 == 0) goto L67
+                        com.google.android.gms.measurement.internal.zzlr r8 = com.google.android.gms.measurement.internal.zzlr.BACKOFF
+                        goto L69
+                    L67:
+                        com.google.android.gms.measurement.internal.zzlr r8 = com.google.android.gms.measurement.internal.zzlr.FAILURE
+                    L69:
+                        java.util.concurrent.atomic.AtomicReference r6 = r2
+                        com.google.android.gms.measurement.internal.zzic r9 = r7.zzu
+                        com.google.android.gms.measurement.internal.zznl r9 = r9.zzt()
+                        com.google.android.gms.measurement.internal.zzaf r0 = new com.google.android.gms.measurement.internal.zzaf
+                        long r1 = r10.zza
+                        int r3 = r8.zza()
+                        long r4 = r10.zzf
+                        r0.<init>(r1, r3, r4)
+                        r9.zzy(r0)
+                        com.google.android.gms.measurement.internal.zzic r7 = r7.zzu
+                        com.google.android.gms.measurement.internal.zzgu r7 = r7.zzaW()
+                        com.google.android.gms.measurement.internal.zzgs r7 = r7.zzk()
+                        java.lang.Long r9 = java.lang.Long.valueOf(r1)
+                        java.lang.String r10 = "[sgtm] Updated status for row_id"
+                        r7.zzc(r10, r9, r8)
+                        monitor-enter(r6)
+                        r6.set(r8)     // Catch: java.lang.Throwable -> L9d
+                        r6.notifyAll()     // Catch: java.lang.Throwable -> L9d
+                        monitor-exit(r6)     // Catch: java.lang.Throwable -> L9d
+                        return
+                    L9d:
+                        r0 = move-exception
+                        r7 = r0
+                        monitor-exit(r6)     // Catch: java.lang.Throwable -> L9d
+                        throw r7
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzkz.zza(java.lang.String, int, java.lang.Throwable, byte[], java.util.Map):void");
                 }
             };
             zzn.zzw();
@@ -210,8 +230,6 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzar */
     public final void zzak() {
         zzlj zzljVar;
         zzg();
@@ -368,9 +386,9 @@ public final class zzlj extends zzg {
         zzicVar.zzaW().zzj().zza("Register tcfPrefChangeListener.");
         if (this.zzr == null) {
             this.zzs = new zzkb(this, this.zzu);
-            this.zzr = new SharedPreferences.OnSharedPreferenceChangeListener() { // from class: com.google.android.gms.measurement.internal.zzle
-                @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener
-                public final /* synthetic */ void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String str) {
+            this.zzr = new SharedPreferences.OnSharedPreferenceChangeListener() {
+                @Override
+                public final void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String str) {
                     zzlj.this.zzaf(sharedPreferences, str);
                 }
             };
@@ -378,15 +396,13 @@ public final class zzlj extends zzg {
         zzicVar.zzd().zze().registerOnSharedPreferenceChangeListener(this.zzr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzE(String str, String str2, Bundle bundle) {
+    final void zzE(String str, String str2, Bundle bundle) {
         zzg();
         zzic zzicVar = this.zzu;
         zzF(str, str2, zzicVar.zzba().currentTimeMillis(), zzicVar.zzc().zzp(null, zzfy.zzbe) ? zzicVar.zzba().elapsedRealtime() : 0L, bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzF(String str, String str2, long j, long j2, Bundle bundle) {
+    final void zzF(String str, String str2, long j, long j2, Bundle bundle) {
         zzg();
         boolean z = true;
         if (this.zzd != null && !zzpp.zzac(str2)) {
@@ -395,293 +411,16 @@ public final class zzlj extends zzg {
         zzG(str, str2, j, j2, bundle, true, z, true, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x03d1  */
-    /* JADX WARN: Removed duplicated region for block: B:135:0x0403  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x0454  */
-    /* JADX WARN: Removed duplicated region for block: B:189:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x01f1  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzG(String str, String str2, long j, long j2, Bundle bundle, boolean z, boolean z2, boolean z3, String str3) {
-        char c;
-        zzlu zzh;
-        boolean equals;
-        boolean z4;
-        zzic zzicVar;
-        int i;
-        long j3;
-        boolean zza;
-        boolean z5;
-        long j4;
-        String str4;
-        ArrayList arrayList;
-        zzlj zzljVar;
-        int size;
-        int i2;
-        int i3;
-        Bundle[] bundleArr;
-        int i4;
-        Class<?> cls;
-        String str5 = str;
-        Preconditions.checkNotEmpty(str5);
-        Preconditions.checkNotNull(bundle);
-        zzg();
-        zzb();
-        zzic zzicVar2 = this.zzu;
-        if (zzicVar2.zzB()) {
-            List zzp = this.zzu.zzv().zzp();
-            if (zzp != null && !zzp.contains(str2)) {
-                this.zzu.zzaW().zzj().zzc("Dropping non-safelisted event. event name, origin", str2, str5);
-                return;
-            }
-            if (!this.zzf) {
-                this.zzf = true;
-                try {
-                    if (zzicVar2.zzp()) {
-                        cls = Class.forName("com.google.android.gms.tagmanager.TagManagerService");
-                    } else {
-                        cls = Class.forName("com.google.android.gms.tagmanager.TagManagerService", true, this.zzu.zzaZ().getClassLoader());
-                    }
-                    try {
-                        cls.getDeclaredMethod("initialize", Context.class).invoke(null, this.zzu.zzaZ());
-                    } catch (Exception e) {
-                        this.zzu.zzaW().zze().zzb("Failed to invoke Tag Manager's initialize() method", e);
-                    }
-                } catch (ClassNotFoundException unused) {
-                    this.zzu.zzaW().zzi().zza("Tag Manager is not found and thus will not be used");
-                }
-            }
-            zzic zzicVar3 = this.zzu;
-            if (!zzicVar3.zzc().zzp(null, zzfy.zzaZ) && Constants.ScionAnalytics.EVENT_FIREBASE_CAMPAIGN.equals(str2) && bundle.containsKey("gclid")) {
-                zzicVar3.zzaV();
-                zzM("auto", "_lgclid", bundle.getString("gclid"), zzicVar3.zzba().currentTimeMillis());
-            }
-            zzicVar3.zzaV();
-            if (z && zzpp.zzai(str2)) {
-                zzicVar3.zzk().zzK(bundle, zzicVar3.zzd().zzt.zza());
-            }
-            if (!z3) {
-                zzicVar3.zzaV();
-                if (!"_iap".equals(str2)) {
-                    zzic zzicVar4 = this.zzu;
-                    zzpp zzk = zzicVar4.zzk();
-                    if (zzk.zzk("event", str2)) {
-                        zzic zzicVar5 = zzk.zzu;
-                        c = 2;
-                        if (zzk.zzm("event", zzjm.zza, zzicVar5.zzc().zzp(null, zzfy.zzbf) ? zzjm.zzc : zzjm.zzb, str2)) {
-                            zzicVar5.zzc();
-                            i4 = !zzk.zzn("event", 40, str2) ? 2 : 0;
-                        } else {
-                            i4 = 13;
-                        }
-                    } else {
-                        i4 = 2;
-                        c = 2;
-                    }
-                    if (i4 != 0) {
-                        zzicVar3.zzaW().zzd().zzb("Invalid public event name. Event will not be logged (FE)", zzicVar3.zzl().zza(str2));
-                        zzpp zzk2 = zzicVar4.zzk();
-                        zzicVar4.zzc();
-                        zzicVar4.zzk().zzP(this.zzt, null, i4, "_ev", zzk2.zzE(str2, 40, true), str2 != null ? str2.length() : 0);
-                        return;
-                    }
-                    zzicVar3.zzaV();
-                    zzic zzicVar6 = this.zzu;
-                    zzh = zzicVar6.zzs().zzh(false);
-                    if (zzh != null && !bundle.containsKey("_sc")) {
-                        zzh.zzd = true;
-                    }
-                    zzpp.zzay(zzh, bundle, (z || z3) ? false : true);
-                    equals = "am".equals(str5);
-                    boolean zzac = zzpp.zzac(str2);
-                    if (z || this.zzd == null || zzac) {
-                        z4 = equals;
-                    } else if (!equals) {
-                        zzicVar3.zzaW().zzj().zzc("Passing event to registered event handler (FE)", zzicVar3.zzl().zza(str2), zzicVar3.zzl().zze(bundle));
-                        Preconditions.checkNotNull(this.zzd);
-                        this.zzd.interceptEvent(str5, str2, bundle, j);
-                        return;
-                    } else {
-                        z4 = true;
-                    }
-                    zzicVar = this.zzu;
-                    if (zzicVar.zzH()) {
-                        return;
-                    }
-                    int zzp2 = zzicVar3.zzk().zzp(str2);
-                    if (zzp2 != 0) {
-                        zzicVar3.zzaW().zzd().zzb("Invalid event name. Event will not be logged (FE)", zzicVar3.zzl().zza(str2));
-                        zzpp zzk3 = zzicVar3.zzk();
-                        zzicVar3.zzc();
-                        zzicVar.zzk().zzP(this.zzt, str3, zzp2, "_ev", zzk3.zzE(str2, 40, true), str2 != null ? str2.length() : 0);
-                        return;
-                    }
-                    String[] strArr = new String[4];
-                    strArr[0] = "_o";
-                    strArr[1] = "_sn";
-                    strArr[c] = "_sc";
-                    strArr[3] = "_si";
-                    Bundle zzH = zzicVar3.zzk().zzH(str3, str2, bundle, CollectionUtils.listOf((Object[]) strArr), z3);
-                    Preconditions.checkNotNull(zzH);
-                    zzicVar3.zzaV();
-                    if (zzicVar6.zzs().zzh(false) == null || !"_ae".equals(str2)) {
-                        i = 0;
-                        j3 = 0;
-                    } else {
-                        zzoa zzoaVar = zzicVar6.zzh().zzb;
-                        j3 = 0;
-                        long elapsedRealtime = zzoaVar.zzc.zzu.zzba().elapsedRealtime();
-                        i = 0;
-                        long j5 = elapsedRealtime - zzoaVar.zzb;
-                        zzoaVar.zzb = elapsedRealtime;
-                        if (j5 > 0) {
-                            zzicVar3.zzk().zzan(zzH, j5);
-                        }
-                    }
-                    if (!"auto".equals(str5) && "_ssr".equals(str2)) {
-                        zzpp zzk4 = zzicVar3.zzk();
-                        String string = zzH.getString("_ffr");
-                        if (Strings.isEmptyOrWhitespace(string)) {
-                            string = null;
-                        } else if (string != null) {
-                            string = string.trim();
-                        }
-                        zzic zzicVar7 = zzk4.zzu;
-                        if (!Objects.equals(string, zzicVar7.zzd().zzq.zza())) {
-                            zzicVar7.zzd().zzq.zzb(string);
-                        } else {
-                            zzicVar7.zzaW().zzj().zza("Not logging duplicate session_start_with_rollout event");
-                            return;
-                        }
-                    } else if ("_ae".equals(str2)) {
-                        String zza2 = zzicVar3.zzk().zzu.zzd().zzq.zza();
-                        if (!TextUtils.isEmpty(zza2)) {
-                            zzH.putString("_ffr", zza2);
-                        }
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    arrayList2.add(zzH);
-                    if (!zzicVar3.zzc().zzp(null, zzfy.zzaS)) {
-                        zza = zzicVar3.zzd().zzn.zza();
-                    } else {
-                        zza = zzicVar6.zzh().zzi();
-                    }
-                    if (zzicVar3.zzd().zzk.zza() > j3) {
-                        arrayList = arrayList2;
-                        if (zzicVar3.zzd().zzo(j) && zza) {
-                            zzicVar3.zzaW().zzk().zza("Current session is expired, remove the session number, ID, and engagement time");
-                            z5 = z4;
-                            j4 = j3;
-                            str4 = "_ae";
-                            zzM("auto", "_sid", null, zzicVar3.zzba().currentTimeMillis());
-                            zzM("auto", "_sno", null, zzicVar3.zzba().currentTimeMillis());
-                            zzM("auto", "_se", null, zzicVar3.zzba().currentTimeMillis());
-                            zzljVar = this;
-                            zzicVar3.zzd().zzl.zzb(j4);
-                            if (zzH.getLong(FirebaseAnalytics.Param.EXTEND_SESSION, j4) == 1) {
-                                zzicVar3.zzaW().zzk().zza("EXTEND_SESSION param attached: initiate a new session or extend the current active session");
-                                zzicVar.zzh().zza.zzb(j, j2, true);
-                            }
-                            ArrayList arrayList3 = new ArrayList(zzH.keySet());
-                            Collections.sort(arrayList3);
-                            size = arrayList3.size();
-                            for (i2 = i; i2 < size; i2++) {
-                                String str6 = (String) arrayList3.get(i2);
-                                if (str6 != null) {
-                                    zzicVar3.zzk();
-                                    Object obj = zzH.get(str6);
-                                    if (obj instanceof Bundle) {
-                                        bundleArr = new Bundle[1];
-                                        bundleArr[i] = (Bundle) obj;
-                                    } else if (obj instanceof Parcelable[]) {
-                                        Parcelable[] parcelableArr = (Parcelable[]) obj;
-                                        bundleArr = (Bundle[]) Arrays.copyOf(parcelableArr, parcelableArr.length, Bundle[].class);
-                                    } else if (obj instanceof ArrayList) {
-                                        ArrayList arrayList4 = (ArrayList) obj;
-                                        bundleArr = (Bundle[]) arrayList4.toArray(new Bundle[arrayList4.size()]);
-                                    } else {
-                                        bundleArr = null;
-                                    }
-                                    if (bundleArr != null) {
-                                        zzH.putParcelableArray(str6, bundleArr);
-                                    }
-                                }
-                            }
-                            i3 = i;
-                            while (i3 < arrayList.size()) {
-                                ArrayList arrayList5 = arrayList;
-                                Bundle bundle2 = (Bundle) arrayList5.get(i3);
-                                String str7 = i3 != 0 ? "_ep" : str2;
-                                bundle2.putString("_o", str5);
-                                if (z2) {
-                                    bundle2 = zzicVar3.zzk().zzae(bundle2, null);
-                                }
-                                Bundle bundle3 = bundle2;
-                                zzicVar6.zzt().zzn(new zzbh(str7, new zzbf(bundle2), str5, j, j2), str3);
-                                if (!z5) {
-                                    for (zzjq zzjqVar : zzljVar.zze) {
-                                        zzjqVar.onEvent(str, str2, new Bundle(bundle3), j);
-                                    }
-                                }
-                                i3++;
-                                str5 = str;
-                                arrayList = arrayList5;
-                            }
-                            zzicVar3.zzaV();
-                            if (zzicVar6.zzs().zzh(i) == null && str4.equals(str2)) {
-                                zzicVar6.zzh().zzb.zzd(true, true, zzicVar3.zzba().elapsedRealtime());
-                                return;
-                            }
-                            return;
-                        }
-                        z5 = z4;
-                        j4 = j3;
-                        str4 = "_ae";
-                    } else {
-                        z5 = z4;
-                        j4 = j3;
-                        str4 = "_ae";
-                        arrayList = arrayList2;
-                    }
-                    zzljVar = this;
-                    if (zzH.getLong(FirebaseAnalytics.Param.EXTEND_SESSION, j4) == 1) {
-                    }
-                    ArrayList arrayList32 = new ArrayList(zzH.keySet());
-                    Collections.sort(arrayList32);
-                    size = arrayList32.size();
-                    while (i2 < size) {
-                    }
-                    i3 = i;
-                    while (i3 < arrayList.size()) {
-                    }
-                    zzicVar3.zzaV();
-                    if (zzicVar6.zzs().zzh(i) == null) {
-                        return;
-                    }
-                    return;
-                }
-            }
-            c = 2;
-            zzicVar3.zzaV();
-            zzic zzicVar62 = this.zzu;
-            zzh = zzicVar62.zzs().zzh(false);
-            if (zzh != null) {
-                zzh.zzd = true;
-            }
-            zzpp.zzay(zzh, bundle, (z || z3) ? false : true);
-            equals = "am".equals(str5);
-            boolean zzac2 = zzpp.zzac(str2);
-            if (z) {
-            }
-            z4 = equals;
-            zzicVar = this.zzu;
-            if (zzicVar.zzH()) {
-            }
-        } else {
-            this.zzu.zzaW().zzj().zza("Event not sent since app measurement is disabled");
-        }
+    protected final void zzG(java.lang.String r27, java.lang.String r28, long r29, long r31, android.os.Bundle r33, boolean r34, boolean r35, boolean r36, java.lang.String r37) {
+        /*
+            Method dump skipped, instructions count: 1269
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzlj.zzG(java.lang.String, java.lang.String, long, long, android.os.Bundle, boolean, boolean, boolean, java.lang.String):void");
     }
 
     public final void zzH(String str, String str2, Bundle bundle, String str3) {
@@ -731,8 +470,7 @@ public final class zzlj extends zzg {
         this.zzu.zzaX().zzj(new zzkd(this, str, str2, obj, j));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzM(String str, String str2, Object obj, long j) {
+    final void zzM(String str, String str2, Object obj, long j) {
         Preconditions.checkNotEmpty(str);
         Preconditions.checkNotEmpty(str2);
         zzg();
@@ -821,8 +559,7 @@ public final class zzlj extends zzg {
         return (String) this.zzg.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzQ(String str) {
+    final void zzQ(String str) {
         this.zzg.set(str);
     }
 
@@ -862,9 +599,9 @@ public final class zzlj extends zzg {
             Boolean zzr = zzc.zzr("google_analytics_deferred_deep_link_enabled");
             if (zzr != null && zzr.booleanValue()) {
                 zzicVar.zzaW().zzj().zza("Deferred Deep Link feature enabled.");
-                zzicVar.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzlh
-                    @Override // java.lang.Runnable
-                    public final /* synthetic */ void run() {
+                zzicVar.zzaX().zzj(new Runnable() {
+                    @Override
+                    public final void run() {
                         zzlj.this.zzR();
                     }
                 });
@@ -1052,16 +789,14 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaf(SharedPreferences sharedPreferences, String str) {
+    final void zzaf(SharedPreferences sharedPreferences, String str) {
         if (Objects.equals(str, "IABTCF_TCString") || Objects.equals(str, "IABTCF_gdprApplies") || Objects.equals(str, "IABTCF_EnableAdvertiserConsentMode")) {
             this.zzu.zzaW().zzk().zza("IABTCF_TCString change picked up in listener.");
             ((zzaz) Preconditions.checkNotNull(this.zzs)).zzb(500L);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzag(Bundle bundle) {
+    final void zzag(Bundle bundle) {
         int i;
         if (!bundle.isEmpty()) {
             zzic zzicVar = this.zzu;
@@ -1105,21 +840,18 @@ public final class zzlj extends zzg {
         this.zzu.zzt().zzH(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzah(int i) {
+    final void zzah(int i) {
         if (this.zzk == null) {
             this.zzk = new zzjx(this, this.zzu);
         }
         this.zzk.zzb(i * 1000);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzai(Boolean bool, boolean z) {
+    final void zzai(Boolean bool, boolean z) {
         zzaq(bool, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaj(zzjl zzjlVar, long j, boolean z, boolean z2) {
+    final void zzaj(zzjl zzjlVar, long j, boolean z, boolean z2) {
         zzg();
         zzb();
         zzic zzicVar = this.zzu;
@@ -1154,27 +886,23 @@ public final class zzlj extends zzg {
         zzicVar.zzaW().zzi().zzb("Lower precedence consent source ignored, proposed source", Integer.valueOf(zzjlVar.zzb()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzal(boolean z) {
+    final void zzal(boolean z) {
         this.zzi = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ int zzam() {
+    final int zzam() {
         return this.zzj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzan(int i) {
+    final void zzan(int i) {
         this.zzj = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzaz zzao() {
+    final zzaz zzao() {
         return this.zzq;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzg
+    @Override
     protected final boolean zze() {
         return false;
     }
@@ -1217,8 +945,7 @@ public final class zzlj extends zzg {
         this.zzu.zzaX().zzj(new zzks(this, bool));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzp(Bundle bundle, int i, long j) {
+    final void zzp(Bundle bundle, int i, long j) {
         Object obj;
         String string;
         zzb();
@@ -1270,8 +997,7 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzq(zzba zzbaVar, boolean z) {
+    final void zzq(zzba zzbaVar, boolean z) {
         zzkt zzktVar = new zzkt(this, zzbaVar);
         if (!z) {
             this.zzu.zzaX().zzj(zzktVar);
@@ -1341,8 +1067,7 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzt(Runnable runnable) {
+    final void zzt(Runnable runnable) {
         zzb();
         zzic zzicVar = this.zzu;
         if (!zzicVar.zzaX().zze()) {
@@ -1356,9 +1081,9 @@ public final class zzlj extends zzg {
                     while (!z) {
                         zzicVar.zzaW().zzk().zza("[sgtm] Getting upload batches from service (FE)");
                         final AtomicReference atomicReference = new AtomicReference();
-                        zzicVar.zzaX().zzk(atomicReference, 10000L, "[sgtm] Getting upload batches", new Runnable() { // from class: com.google.android.gms.measurement.internal.zzli
-                            @Override // java.lang.Runnable
-                            public final /* synthetic */ void run() {
+                        zzicVar.zzaX().zzk(atomicReference, 10000L, "[sgtm] Getting upload batches", new Runnable() {
+                            @Override
+                            public final void run() {
                                 zzlj.this.zzu.zzt().zzx(atomicReference, zzoo.zza(zzls.SGTM_CLIENT));
                             }
                         });
@@ -1401,8 +1126,7 @@ public final class zzlj extends zzg {
         zzicVar.zzaW().zzb().zza("Cannot retrieve and upload batches from analytics worker thread");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzu(long j) {
+    final void zzu(long j) {
         zzg();
         if (this.zzl == null) {
             this.zzl = new zzju(this, this.zzu);
@@ -1410,8 +1134,7 @@ public final class zzlj extends zzg {
         this.zzl.zzb(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzv() {
+    final void zzv() {
         zzg();
         zzaz zzazVar = this.zzl;
         if (zzazVar != null) {
@@ -1419,8 +1142,7 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzw() {
+    final void zzw() {
         zzaif.zza();
         zzic zzicVar = this.zzu;
         if (zzicVar.zzc().zzp(null, zzfy.zzaP)) {
@@ -1430,9 +1152,9 @@ public final class zzlj extends zzg {
                     zzb();
                     zzicVar.zzaW().zzk().zza("Getting trigger URIs (FE)");
                     final AtomicReference atomicReference = new AtomicReference();
-                    zzicVar.zzaX().zzk(atomicReference, 10000L, "get trigger URIs", new Runnable() { // from class: com.google.android.gms.measurement.internal.zzla
-                        @Override // java.lang.Runnable
-                        public final /* synthetic */ void run() {
+                    zzicVar.zzaX().zzk(atomicReference, 10000L, "get trigger URIs", new Runnable() {
+                        @Override
+                        public final void run() {
                             zzlj zzljVar = zzlj.this;
                             zzljVar.zzu.zzt().zzw(atomicReference, zzljVar.zzu.zzd().zzi.zza());
                         }
@@ -1442,9 +1164,9 @@ public final class zzlj extends zzg {
                         zzicVar.zzaW().zzd().zza("Timed out waiting for get trigger URIs");
                         return;
                     } else {
-                        zzicVar.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzlb
-                            @Override // java.lang.Runnable
-                            public final /* synthetic */ void run() {
+                        zzicVar.zzaX().zzj(new Runnable() {
+                            @Override
+                            public final void run() {
                                 zzlj zzljVar = zzlj.this;
                                 zzljVar.zzg();
                                 if (Build.VERSION.SDK_INT < 30) {
@@ -1471,16 +1193,14 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final PriorityQueue zzx() {
+    final PriorityQueue zzx() {
         if (this.zzm == null) {
             this.zzm = new PriorityQueue(Comparator.comparing(zzlc.zza, zzld.zza));
         }
         return this.zzm;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzy() {
+    final void zzy() {
         zzoh zzohVar;
         zzg();
         if (zzx().isEmpty() || this.zzi || (zzohVar = (zzoh) zzx().poll()) == null) {
@@ -1503,8 +1223,7 @@ public final class zzlj extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzz(zzjl zzjlVar) {
+    final void zzz(zzjl zzjlVar) {
         zzg();
         boolean z = (zzjlVar.zzo(zzjk.ANALYTICS_STORAGE) && zzjlVar.zzo(zzjk.AD_STORAGE)) || this.zzu.zzt().zzO();
         zzic zzicVar = this.zzu;

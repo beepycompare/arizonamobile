@@ -4,11 +4,9 @@ import android.content.ClipDescription;
 import android.net.Uri;
 import android.os.Build;
 import android.view.inputmethod.InputContentInfo;
-/* loaded from: classes2.dex */
 public final class InputContentInfoCompat {
     private final InputContentInfoCompatImpl mImpl;
 
-    /* loaded from: classes2.dex */
     private interface InputContentInfoCompatImpl {
         Uri getContentUri();
 
@@ -23,22 +21,21 @@ public final class InputContentInfoCompat {
         void requestPermission();
     }
 
-    /* loaded from: classes2.dex */
     private static final class InputContentInfoCompatBaseImpl implements InputContentInfoCompatImpl {
         private final Uri mContentUri;
         private final ClipDescription mDescription;
         private final Uri mLinkUri;
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public Object getInputContentInfo() {
             return null;
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public void releasePermission() {
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public void requestPermission() {
         }
 
@@ -48,23 +45,22 @@ public final class InputContentInfoCompat {
             this.mLinkUri = uri2;
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public Uri getContentUri() {
             return this.mContentUri;
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public ClipDescription getDescription() {
             return this.mDescription;
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public Uri getLinkUri() {
             return this.mLinkUri;
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class InputContentInfoCompatApi25Impl implements InputContentInfoCompatImpl {
         final InputContentInfo mObject;
 
@@ -76,32 +72,32 @@ public final class InputContentInfoCompat {
             this.mObject = new InputContentInfo(uri, clipDescription, uri2);
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public Uri getContentUri() {
             return this.mObject.getContentUri();
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public ClipDescription getDescription() {
             return this.mObject.getDescription();
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public Uri getLinkUri() {
             return this.mObject.getLinkUri();
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public Object getInputContentInfo() {
             return this.mObject;
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public void requestPermission() {
             this.mObject.requestPermission();
         }
 
-        @Override // androidx.core.view.inputmethod.InputContentInfoCompat.InputContentInfoCompatImpl
+        @Override
         public void releasePermission() {
             this.mObject.releasePermission();
         }

@@ -13,36 +13,31 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import timber.log.Timber;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DownloadScreenComponent.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n"}, d2 = {"<anonymous>", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/miami/game/feature/download/screen/ui/model/DownloadExternalUiState;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.download.screen.ui.DownloadScreenComponent$observeExternal$1", f = "DownloadScreenComponent.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class DownloadScreenComponent$observeExternal$1 extends SuspendLambda implements Function2<DownloadExternalUiState, Continuation<? super Unit>, Object> {
-    /* synthetic */ Object L$0;
+final class DownloadScreenComponent$observeExternal$1 extends SuspendLambda implements Function2<DownloadExternalUiState, Continuation<? super Unit>, Object> {
+    Object L$0;
     int label;
-    final /* synthetic */ DownloadScreenComponent this$0;
+    final DownloadScreenComponent this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DownloadScreenComponent$observeExternal$1(DownloadScreenComponent downloadScreenComponent, Continuation<? super DownloadScreenComponent$observeExternal$1> continuation) {
+    DownloadScreenComponent$observeExternal$1(DownloadScreenComponent downloadScreenComponent, Continuation<? super DownloadScreenComponent$observeExternal$1> continuation) {
         super(2, continuation);
         this.this$0 = downloadScreenComponent;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         DownloadScreenComponent$observeExternal$1 downloadScreenComponent$observeExternal$1 = new DownloadScreenComponent$observeExternal$1(this.this$0, continuation);
         downloadScreenComponent$observeExternal$1.L$0 = obj;
         return downloadScreenComponent$observeExternal$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(DownloadExternalUiState downloadExternalUiState, Continuation<? super Unit> continuation) {
         return ((DownloadScreenComponent$observeExternal$1) create(downloadExternalUiState, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         MutableStateFlow mutableStateFlow;
         Object value;

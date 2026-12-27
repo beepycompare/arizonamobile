@@ -12,11 +12,9 @@ import kotlinx.serialization.json.JsonConfiguration;
 import kotlinx.serialization.json.JsonDecoder;
 import kotlinx.serialization.json.JsonDecodingException;
 import kotlinx.serialization.json.JsonEncodingException;
-/* compiled from: JsonExceptions.kt */
 @Metadata(d1 = {"\u0000N\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0001\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0004\n\u0002\b\u0007\u001a\u0012\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0080\u0080\u0004\u001a?\u0010\u0000\u001a\u00020\u0001*\u00020\u00042\u0006\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bH\u0080\u0088\u0004ø\u0001\u0000\u001a8\u0010\u0000\u001a\u00020\u0001*\u00020\n2\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0005\u001a\u00020\u00032\b\u0010\u0006\u001a\u0004\u0018\u00010\u00032\u0006\u0010\u0007\u001a\u00020\tH\u0080\u0080\u0004\u001a\u001e\u0010\r\u001a\u0004\u0018\u00010\u0003*\u00020\u000e2\f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00030\bH\u0082\u0088\u0004\u001a\u001c\u0010\u0010\u001a\u00020\u00032\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003H\u0080\u0080\u0004\u001a8\u0010\u0011\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u0005\u001a\u0004\u0018\u00010\u00032\b\u0010\u0006\u001a\u0004\u0018\u00010\u00032\b\u0010\u0007\u001a\u0004\u0018\u00010\u0003H\u0082\u0080\u0004\u001a\u0018\u0010\u0012\u001a\u00020\u0013*\u00020\n2\b\b\u0002\u0010\u0014\u001a\u00020\u0003H\u0080\u0080\u0004\u001a\u0012\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0080\u0080\u0004\u001a\u0016\u0010\u0019\u001a\u00020\u0013*\u00020\n2\u0006\u0010\u001a\u001a\u00020\u001bH\u0080\u0080\u0004\u001a\u001e\u0010\u001c\u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u001b2\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010\u0003H\u0080\u0080\u0004\u001a/\u0010\u001f\u001a\u00020\u0001*\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u001b2\u0006\u0010\u001e\u001a\u00020\u00032\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bH\u0080\u0088\u0004ø\u0001\u0000\u001a\u001c\u0010 \u001a\u00020\u00032\u0006\u0010\u001d\u001a\u00020\u001b2\b\u0010\u001e\u001a\u0004\u0018\u00010\u0003H\u0082\u0080\u0004\u001a\u0018\u0010!\u001a\u00020\t*\u00020\t2\b\b\u0002\u0010\u000b\u001a\u00020\fH\u0080\u0080\u0004\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\""}, d2 = {"decodingExceptionOf", "Lkotlinx/serialization/json/JsonDecodingException;", "shortMessage", "", "Lkotlinx/serialization/json/JsonDecoder;", "path", "hint", "input", "Lkotlin/Function0;", "", "Lkotlinx/serialization/json/internal/AbstractJsonLexer;", TypedValues.CycleType.S_WAVE_OFFSET, "", "ifDebugInput", "Lkotlinx/serialization/json/JsonConfiguration;", "block", "formatEncodingException", "formatDecodingException", "invalidTrailingComma", "", "entity", "InvalidKeyKindException", "Lkotlinx/serialization/json/JsonEncodingException;", "keyDescriptor", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "throwInvalidFloatingPointDecoded", "result", "", "InvalidFloatingPointEncoded", "value", "key", "InvalidFloatingPointDecoded", "nonFiniteFpMessage", "minify", "kotlinx-serialization-json"}, k = 2, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class JsonExceptionsKt {
-    public static final /* synthetic */ String access$formatDecodingException(int i, String str, String str2, String str3, String str4) {
+    public static final String access$formatDecodingException(int i, String str, String str2, String str3, String str4) {
         return formatDecodingException(i, str, str2, str3, str4);
     }
 
@@ -25,7 +23,7 @@ public final class JsonExceptionsKt {
         return new JsonDecodingException(formatDecodingException(-1, shortMessage, null, null, null), shortMessage, -1, null, null, null);
     }
 
-    public static /* synthetic */ JsonDecodingException decodingExceptionOf$default(JsonDecoder jsonDecoder, String shortMessage, String str, String str2, Function0 input, int i, Object obj) {
+    public static JsonDecodingException decodingExceptionOf$default(JsonDecoder jsonDecoder, String shortMessage, String str, String str2, Function0 input, int i, Object obj) {
         String str3 = (i & 2) != 0 ? null : str;
         String str4 = (i & 4) != 0 ? null : str2;
         Intrinsics.checkNotNullParameter(jsonDecoder, "<this>");
@@ -87,7 +85,7 @@ public final class JsonExceptionsKt {
         return sb.toString();
     }
 
-    public static /* synthetic */ Void invalidTrailingComma$default(AbstractJsonLexer abstractJsonLexer, String str, int i, Object obj) {
+    public static Void invalidTrailingComma$default(AbstractJsonLexer abstractJsonLexer, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "object";
         }
@@ -113,7 +111,7 @@ public final class JsonExceptionsKt {
         throw new KotlinNothingValueException();
     }
 
-    public static /* synthetic */ JsonEncodingException InvalidFloatingPointEncoded$default(Number number, String str, int i, Object obj) {
+    public static JsonEncodingException InvalidFloatingPointEncoded$default(Number number, String str, int i, Object obj) {
         if ((i & 2) != 0) {
             str = null;
         }
@@ -139,7 +137,7 @@ public final class JsonExceptionsKt {
         return "Unexpected special floating-point value " + number + (str != null ? " with key " + str + ". " : ". ") + "By default, non-finite floating point values are prohibited because they do not conform JSON specification.";
     }
 
-    public static /* synthetic */ CharSequence minify$default(CharSequence charSequence, int i, int i2, Object obj) {
+    public static CharSequence minify$default(CharSequence charSequence, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = -1;
         }

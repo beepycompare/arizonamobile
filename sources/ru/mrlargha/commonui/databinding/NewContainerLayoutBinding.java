@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class NewContainerLayoutBinding implements ViewBinding {
     public final CardView actionButton;
     public final TextView actionButtonText;
@@ -46,7 +45,7 @@ public final class NewContainerLayoutBinding implements ViewBinding {
         this.rightLine = rightLine;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

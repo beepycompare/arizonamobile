@@ -6,19 +6,15 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveManifestResolver.kt */
 @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bp\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult;", "", "Success", "Failure", "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult$Failure;", "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult$Success;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public interface OriginalTzArchivePackageIndexResult {
 
-    /* compiled from: ArchiveManifestResolver.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult$Success;", "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult;", FirebaseAnalytics.Param.INDEX, "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndex;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndex;)V", "getIndex", "()Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndex;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Success implements OriginalTzArchivePackageIndexResult {
         public static final int $stable = ArchiveResolvedZipIndexMetadata.$stable;
         private final OriginalTzArchivePackageIndex index;
 
-        public static /* synthetic */ Success copy$default(Success success, OriginalTzArchivePackageIndex originalTzArchivePackageIndex, int i, Object obj) {
+        public static Success copy$default(Success success, OriginalTzArchivePackageIndex originalTzArchivePackageIndex, int i, Object obj) {
             if ((i & 1) != 0) {
                 originalTzArchivePackageIndex = success.index;
             }
@@ -59,15 +55,13 @@ public interface OriginalTzArchivePackageIndexResult {
         }
     }
 
-    /* compiled from: ArchiveManifestResolver.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bÊ\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult$Failure;", "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult;", "code", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestResolutionErrorCode;", UpdateServiceContract.BundleKey.DETAIL, "", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestResolutionErrorCode;Ljava/lang/String;)V", "getCode", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestResolutionErrorCode;", "getDetail", "()Ljava/lang/String;", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Failure implements OriginalTzArchivePackageIndexResult {
         public static final int $stable = 0;
         private final ArchiveManifestResolutionErrorCode code;
         private final String detail;
 
-        public static /* synthetic */ Failure copy$default(Failure failure, ArchiveManifestResolutionErrorCode archiveManifestResolutionErrorCode, String str, int i, Object obj) {
+        public static Failure copy$default(Failure failure, ArchiveManifestResolutionErrorCode archiveManifestResolutionErrorCode, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 archiveManifestResolutionErrorCode = failure.code;
             }
@@ -118,7 +112,7 @@ public interface OriginalTzArchivePackageIndexResult {
             this.detail = str;
         }
 
-        public /* synthetic */ Failure(ArchiveManifestResolutionErrorCode archiveManifestResolutionErrorCode, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Failure(ArchiveManifestResolutionErrorCode archiveManifestResolutionErrorCode, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveManifestResolutionErrorCode, (i & 2) != 0 ? null : str);
         }
 

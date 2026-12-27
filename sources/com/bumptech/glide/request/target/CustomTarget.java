@@ -3,33 +3,32 @@ package com.bumptech.glide.request.target;
 import android.graphics.drawable.Drawable;
 import com.bumptech.glide.request.Request;
 import com.bumptech.glide.util.Util;
-/* loaded from: classes4.dex */
 public abstract class CustomTarget<T> implements Target<T> {
     private final int height;
     private Request request;
     private final int width;
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadFailed(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadStarted(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void removeCallback(SizeReadyCallback sizeReadyCallback) {
     }
 
@@ -45,17 +44,17 @@ public abstract class CustomTarget<T> implements Target<T> {
         this.height = i2;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void getSize(SizeReadyCallback sizeReadyCallback) {
         sizeReadyCallback.onSizeReady(this.width, this.height);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void setRequest(Request request) {
         this.request = request;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final Request getRequest() {
         return this.request;
     }

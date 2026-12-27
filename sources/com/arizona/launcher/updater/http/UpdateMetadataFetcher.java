@@ -5,16 +5,10 @@ import com.google.android.gms.common.internal.ImagesContract;
 import java.util.concurrent.TimeUnit;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.OkHttpClient;
-/* compiled from: UpdateMetadataFetcher.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0001¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0096@¢\u0006\u0002\u0010\nJ\u0015\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u0007H\u0000¢\u0006\u0002\b\u000eR\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0003\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0010"}, d2 = {"Lcom/arizona/launcher/updater/http/UpdateMetadataFetcher;", "Lcom/arizona/launcher/updater/http/UpdateMetadataRequest;", "firstAttempt", "retryAttempt", "<init>", "(Lcom/arizona/launcher/updater/http/UpdateMetadataRequest;Lcom/arizona/launcher/updater/http/UpdateMetadataRequest;)V", "get", "Lcom/arizona/launcher/updater/http/UpdateMetadataHttpResult;", ImagesContract.URL, "", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "shouldRetry", "", "result", "shouldRetry$app", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class UpdateMetadataFetcher implements UpdateMetadataRequest {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -30,67 +24,82 @@ public final class UpdateMetadataFetcher implements UpdateMetadataRequest {
         this.retryAttempt = retryAttempt;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0052, code lost:
-        if (r7 == r1) goto L20;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0075 A[RETURN] */
-    @Override // com.arizona.launcher.updater.http.UpdateMetadataRequest
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object get(String str, Continuation<? super UpdateMetadataHttpResult> continuation) {
-        UpdateMetadataFetcher$get$1 updateMetadataFetcher$get$1;
-        int i;
-        UpdateMetadataHttpResult updateMetadataHttpResult;
-        if (continuation instanceof UpdateMetadataFetcher$get$1) {
-            updateMetadataFetcher$get$1 = (UpdateMetadataFetcher$get$1) continuation;
-            if ((updateMetadataFetcher$get$1.label & Integer.MIN_VALUE) != 0) {
-                updateMetadataFetcher$get$1.label -= Integer.MIN_VALUE;
-                Object obj = updateMetadataFetcher$get$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = updateMetadataFetcher$get$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    UpdateMetadataRequest updateMetadataRequest = this.firstAttempt;
-                    updateMetadataFetcher$get$1.L$0 = str;
-                    updateMetadataFetcher$get$1.label = 1;
-                    obj = updateMetadataRequest.get(str, updateMetadataFetcher$get$1);
-                } else if (i != 1) {
-                    if (i == 2) {
-                        UpdateMetadataHttpResult updateMetadataHttpResult2 = (UpdateMetadataHttpResult) updateMetadataFetcher$get$1.L$1;
-                        String str2 = (String) updateMetadataFetcher$get$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        return obj;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    str = (String) updateMetadataFetcher$get$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                updateMetadataHttpResult = (UpdateMetadataHttpResult) obj;
-                if (shouldRetry$app(updateMetadataHttpResult)) {
-                    return updateMetadataHttpResult;
-                }
-                UpdateMetadataRequest updateMetadataRequest2 = this.retryAttempt;
-                updateMetadataFetcher$get$1.L$0 = SpillingKt.nullOutSpilledVariable(str);
-                updateMetadataFetcher$get$1.L$1 = SpillingKt.nullOutSpilledVariable(updateMetadataHttpResult);
-                updateMetadataFetcher$get$1.label = 2;
-                Object obj2 = updateMetadataRequest2.get(str, updateMetadataFetcher$get$1);
-                return obj2 == coroutine_suspended ? coroutine_suspended : obj2;
-            }
-        }
-        updateMetadataFetcher$get$1 = new UpdateMetadataFetcher$get$1(this, continuation);
-        Object obj3 = updateMetadataFetcher$get$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = updateMetadataFetcher$get$1.label;
-        if (i != 0) {
-        }
-        updateMetadataHttpResult = (UpdateMetadataHttpResult) obj3;
-        if (shouldRetry$app(updateMetadataHttpResult)) {
-        }
+    public java.lang.Object get(java.lang.String r6, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.http.UpdateMetadataHttpResult> r7) {
+        /*
+            r5 = this;
+            boolean r0 = r7 instanceof com.arizona.launcher.updater.http.UpdateMetadataFetcher$get$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            com.arizona.launcher.updater.http.UpdateMetadataFetcher$get$1 r0 = (com.arizona.launcher.updater.http.UpdateMetadataFetcher$get$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            com.arizona.launcher.updater.http.UpdateMetadataFetcher$get$1 r0 = new com.arizona.launcher.updater.http.UpdateMetadataFetcher$get$1
+            r0.<init>(r5, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L45
+            if (r2 == r4) goto L3d
+            if (r2 != r3) goto L35
+            java.lang.Object r5 = r0.L$1
+            com.arizona.launcher.updater.http.UpdateMetadataHttpResult r5 = (com.arizona.launcher.updater.http.UpdateMetadataHttpResult) r5
+            java.lang.Object r5 = r0.L$0
+            java.lang.String r5 = (java.lang.String) r5
+            kotlin.ResultKt.throwOnFailure(r7)
+            return r7
+        L35:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3d:
+            java.lang.Object r6 = r0.L$0
+            java.lang.String r6 = (java.lang.String) r6
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L55
+        L45:
+            kotlin.ResultKt.throwOnFailure(r7)
+            com.arizona.launcher.updater.http.UpdateMetadataRequest r7 = r5.firstAttempt
+            r0.L$0 = r6
+            r0.label = r4
+            java.lang.Object r7 = r7.get(r6, r0)
+            if (r7 != r1) goto L55
+            goto L73
+        L55:
+            com.arizona.launcher.updater.http.UpdateMetadataHttpResult r7 = (com.arizona.launcher.updater.http.UpdateMetadataHttpResult) r7
+            boolean r2 = r5.shouldRetry$app(r7)
+            if (r2 == 0) goto L75
+            com.arizona.launcher.updater.http.UpdateMetadataRequest r5 = r5.retryAttempt
+            java.lang.Object r2 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$0 = r2
+            java.lang.Object r7 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$1 = r7
+            r0.label = r3
+            java.lang.Object r5 = r5.get(r6, r0)
+            if (r5 != r1) goto L74
+        L73:
+            return r1
+        L74:
+            return r5
+        L75:
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.http.UpdateMetadataFetcher.get(java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public final boolean shouldRetry$app(UpdateMetadataHttpResult result) {
@@ -111,11 +120,9 @@ public final class UpdateMetadataFetcher implements UpdateMetadataRequest {
         }
     }
 
-    /* compiled from: UpdateMetadataFetcher.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u0014\u0010\u000b\u001a\u00020\n*\u00020\n2\u0006\u0010\f\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/arizona/launcher/updater/http/UpdateMetadataFetcher$Companion;", "", "<init>", "()V", "FIRST_TIMEOUT_SECONDS", "", "RETRY_TIMEOUT_SECONDS", "create", "Lcom/arizona/launcher/updater/http/UpdateMetadataFetcher;", "baseClient", "Lokhttp3/OkHttpClient;", "forMetadataTimeout", "timeoutSeconds", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

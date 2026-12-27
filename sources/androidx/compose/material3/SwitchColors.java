@@ -3,9 +3,7 @@ package androidx.compose.material3;
 import androidx.compose.ui.graphics.Color;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: Switch.kt */
 @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b(\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u0087\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\u0006\u0010\n\u001a\u00020\u0003\u0012\u0006\u0010\u000b\u001a\u00020\u0003\u0012\u0006\u0010\f\u001a\u00020\u0003\u0012\u0006\u0010\r\u001a\u00020\u0003\u0012\u0006\u0010\u000e\u001a\u00020\u0003\u0012\u0006\u0010\u000f\u001a\u00020\u0003\u0012\u0006\u0010\u0010\u001a\u00020\u0003\u0012\u0006\u0010\u0011\u001a\u00020\u0003\u0012\u0006\u0010\u0012\u001a\u00020\u0003¢\u0006\u0004\b\u0013\u0010\u0014J\u00ad\u0001\u0010'\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00032\b\b\u0002\u0010\t\u001a\u00020\u00032\b\b\u0002\u0010\n\u001a\u00020\u00032\b\b\u0002\u0010\u000b\u001a\u00020\u00032\b\b\u0002\u0010\f\u001a\u00020\u00032\b\b\u0002\u0010\r\u001a\u00020\u00032\b\b\u0002\u0010\u000e\u001a\u00020\u00032\b\b\u0002\u0010\u000f\u001a\u00020\u00032\b\b\u0002\u0010\u0010\u001a\u00020\u00032\b\b\u0002\u0010\u0011\u001a\u00020\u00032\b\b\u0002\u0010\u0012\u001a\u00020\u0003¢\u0006\u0004\b(\u0010)J\u001f\u0010*\u001a\u00020\u00032\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020,H\u0001¢\u0006\u0004\b.\u0010/J\u001f\u00100\u001a\u00020\u00032\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020,H\u0001¢\u0006\u0004\b1\u0010/J\u001f\u00102\u001a\u00020\u00032\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020,H\u0001¢\u0006\u0004\b3\u0010/J\u001f\u00104\u001a\u00020\u00032\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020,H\u0001¢\u0006\u0004\b5\u0010/J\u0013\u00106\u001a\u00020,2\b\u00107\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u00108\u001a\u000209H\u0016R\u0013\u0010\u0002\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0015\u0010\u0016R\u0013\u0010\u0004\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0018\u0010\u0016R\u0013\u0010\u0005\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0019\u0010\u0016R\u0013\u0010\u0006\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u001a\u0010\u0016R\u0013\u0010\u0007\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u001b\u0010\u0016R\u0013\u0010\b\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u001c\u0010\u0016R\u0013\u0010\t\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u001d\u0010\u0016R\u0013\u0010\n\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u001e\u0010\u0016R\u0013\u0010\u000b\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u001f\u0010\u0016R\u0013\u0010\f\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b \u0010\u0016R\u0013\u0010\r\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b!\u0010\u0016R\u0013\u0010\u000e\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\"\u0010\u0016R\u0013\u0010\u000f\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b#\u0010\u0016R\u0013\u0010\u0010\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b$\u0010\u0016R\u0013\u0010\u0011\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b%\u0010\u0016R\u0013\u0010\u0012\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b&\u0010\u0016¨\u0006:"}, d2 = {"Landroidx/compose/material3/SwitchColors;", "", "checkedThumbColor", "Landroidx/compose/ui/graphics/Color;", "checkedTrackColor", "checkedBorderColor", "checkedIconColor", "uncheckedThumbColor", "uncheckedTrackColor", "uncheckedBorderColor", "uncheckedIconColor", "disabledCheckedThumbColor", "disabledCheckedTrackColor", "disabledCheckedBorderColor", "disabledCheckedIconColor", "disabledUncheckedThumbColor", "disabledUncheckedTrackColor", "disabledUncheckedBorderColor", "disabledUncheckedIconColor", "<init>", "(JJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getCheckedThumbColor-0d7_KjU", "()J", "J", "getCheckedTrackColor-0d7_KjU", "getCheckedBorderColor-0d7_KjU", "getCheckedIconColor-0d7_KjU", "getUncheckedThumbColor-0d7_KjU", "getUncheckedTrackColor-0d7_KjU", "getUncheckedBorderColor-0d7_KjU", "getUncheckedIconColor-0d7_KjU", "getDisabledCheckedThumbColor-0d7_KjU", "getDisabledCheckedTrackColor-0d7_KjU", "getDisabledCheckedBorderColor-0d7_KjU", "getDisabledCheckedIconColor-0d7_KjU", "getDisabledUncheckedThumbColor-0d7_KjU", "getDisabledUncheckedTrackColor-0d7_KjU", "getDisabledUncheckedBorderColor-0d7_KjU", "getDisabledUncheckedIconColor-0d7_KjU", "copy", "copy-Q_H9qLU", "(JJJJJJJJJJJJJJJJ)Landroidx/compose/material3/SwitchColors;", "thumbColor", "enabled", "", "checked", "thumbColor-WaAFU9c$material3", "(ZZ)J", "trackColor", "trackColor-WaAFU9c$material3", "borderColor", "borderColor-WaAFU9c$material3", "iconColor", "iconColor-WaAFU9c$material3", "equals", "other", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SwitchColors {
     public static final int $stable = 0;
     private final long checkedBorderColor;
@@ -25,7 +23,7 @@ public final class SwitchColors {
     private final long uncheckedThumbColor;
     private final long uncheckedTrackColor;
 
-    public /* synthetic */ SwitchColors(long j, long j2, long j3, long j4, long j5, long j6, long j7, long j8, long j9, long j10, long j11, long j12, long j13, long j14, long j15, long j16, DefaultConstructorMarker defaultConstructorMarker) {
+    public SwitchColors(long j, long j2, long j3, long j4, long j5, long j6, long j7, long j8, long j9, long j10, long j11, long j12, long j13, long j14, long j15, long j16, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, j4, j5, j6, j7, j8, j9, j10, j11, j12, j13, j14, j15, j16);
     }
 
@@ -48,88 +46,71 @@ public final class SwitchColors {
         this.disabledUncheckedIconColor = j16;
     }
 
-    /* renamed from: getCheckedThumbColor-0d7_KjU  reason: not valid java name */
     public final long m3027getCheckedThumbColor0d7_KjU() {
         return this.checkedThumbColor;
     }
 
-    /* renamed from: getCheckedTrackColor-0d7_KjU  reason: not valid java name */
     public final long m3028getCheckedTrackColor0d7_KjU() {
         return this.checkedTrackColor;
     }
 
-    /* renamed from: getCheckedBorderColor-0d7_KjU  reason: not valid java name */
     public final long m3025getCheckedBorderColor0d7_KjU() {
         return this.checkedBorderColor;
     }
 
-    /* renamed from: getCheckedIconColor-0d7_KjU  reason: not valid java name */
     public final long m3026getCheckedIconColor0d7_KjU() {
         return this.checkedIconColor;
     }
 
-    /* renamed from: getUncheckedThumbColor-0d7_KjU  reason: not valid java name */
     public final long m3039getUncheckedThumbColor0d7_KjU() {
         return this.uncheckedThumbColor;
     }
 
-    /* renamed from: getUncheckedTrackColor-0d7_KjU  reason: not valid java name */
     public final long m3040getUncheckedTrackColor0d7_KjU() {
         return this.uncheckedTrackColor;
     }
 
-    /* renamed from: getUncheckedBorderColor-0d7_KjU  reason: not valid java name */
     public final long m3037getUncheckedBorderColor0d7_KjU() {
         return this.uncheckedBorderColor;
     }
 
-    /* renamed from: getUncheckedIconColor-0d7_KjU  reason: not valid java name */
     public final long m3038getUncheckedIconColor0d7_KjU() {
         return this.uncheckedIconColor;
     }
 
-    /* renamed from: getDisabledCheckedThumbColor-0d7_KjU  reason: not valid java name */
     public final long m3031getDisabledCheckedThumbColor0d7_KjU() {
         return this.disabledCheckedThumbColor;
     }
 
-    /* renamed from: getDisabledCheckedTrackColor-0d7_KjU  reason: not valid java name */
     public final long m3032getDisabledCheckedTrackColor0d7_KjU() {
         return this.disabledCheckedTrackColor;
     }
 
-    /* renamed from: getDisabledCheckedBorderColor-0d7_KjU  reason: not valid java name */
     public final long m3029getDisabledCheckedBorderColor0d7_KjU() {
         return this.disabledCheckedBorderColor;
     }
 
-    /* renamed from: getDisabledCheckedIconColor-0d7_KjU  reason: not valid java name */
     public final long m3030getDisabledCheckedIconColor0d7_KjU() {
         return this.disabledCheckedIconColor;
     }
 
-    /* renamed from: getDisabledUncheckedThumbColor-0d7_KjU  reason: not valid java name */
     public final long m3035getDisabledUncheckedThumbColor0d7_KjU() {
         return this.disabledUncheckedThumbColor;
     }
 
-    /* renamed from: getDisabledUncheckedTrackColor-0d7_KjU  reason: not valid java name */
     public final long m3036getDisabledUncheckedTrackColor0d7_KjU() {
         return this.disabledUncheckedTrackColor;
     }
 
-    /* renamed from: getDisabledUncheckedBorderColor-0d7_KjU  reason: not valid java name */
     public final long m3033getDisabledUncheckedBorderColor0d7_KjU() {
         return this.disabledUncheckedBorderColor;
     }
 
-    /* renamed from: getDisabledUncheckedIconColor-0d7_KjU  reason: not valid java name */
     public final long m3034getDisabledUncheckedIconColor0d7_KjU() {
         return this.disabledUncheckedIconColor;
     }
 
-    /* renamed from: copy-Q_H9qLU$default  reason: not valid java name */
-    public static /* synthetic */ SwitchColors m3022copyQ_H9qLU$default(SwitchColors switchColors, long j, long j2, long j3, long j4, long j5, long j6, long j7, long j8, long j9, long j10, long j11, long j12, long j13, long j14, long j15, long j16, int i, Object obj) {
+    public static SwitchColors m3022copyQ_H9qLU$default(SwitchColors switchColors, long j, long j2, long j3, long j4, long j5, long j6, long j7, long j8, long j9, long j10, long j11, long j12, long j13, long j14, long j15, long j16, int i, Object obj) {
         long j17;
         long j18;
         long j19;
@@ -200,27 +181,22 @@ public final class SwitchColors {
         return switchColors2.m3024copyQ_H9qLU(j39, j26, j27, j28, j29, j30, j31, j19, j20, j21, j22, j23, j24, j25, j18, j17);
     }
 
-    /* renamed from: copy-Q_H9qLU  reason: not valid java name */
     public final SwitchColors m3024copyQ_H9qLU(long j, long j2, long j3, long j4, long j5, long j6, long j7, long j8, long j9, long j10, long j11, long j12, long j13, long j14, long j15, long j16) {
         return new SwitchColors(j != 16 ? j : this.checkedThumbColor, j2 != 16 ? j2 : this.checkedTrackColor, j3 != 16 ? j3 : this.checkedBorderColor, j4 != 16 ? j4 : this.checkedIconColor, j5 != 16 ? j5 : this.uncheckedThumbColor, j6 != 16 ? j6 : this.uncheckedTrackColor, j7 != 16 ? j7 : this.uncheckedBorderColor, j8 != 16 ? j8 : this.uncheckedIconColor, j9 != 16 ? j9 : this.disabledCheckedThumbColor, j10 != 16 ? j10 : this.disabledCheckedTrackColor, j11 != 16 ? j11 : this.disabledCheckedBorderColor, j12 != 16 ? j12 : this.disabledCheckedIconColor, j13 != 16 ? j13 : this.disabledUncheckedThumbColor, j14 != 16 ? j14 : this.disabledUncheckedTrackColor, j15 != 16 ? j15 : this.disabledUncheckedBorderColor, j16 != 16 ? j16 : this.disabledUncheckedIconColor, null);
     }
 
-    /* renamed from: thumbColor-WaAFU9c$material3  reason: not valid java name */
     public final long m3042thumbColorWaAFU9c$material3(boolean z, boolean z2) {
         return z ? z2 ? this.checkedThumbColor : this.uncheckedThumbColor : z2 ? this.disabledCheckedThumbColor : this.disabledUncheckedThumbColor;
     }
 
-    /* renamed from: trackColor-WaAFU9c$material3  reason: not valid java name */
     public final long m3043trackColorWaAFU9c$material3(boolean z, boolean z2) {
         return z ? z2 ? this.checkedTrackColor : this.uncheckedTrackColor : z2 ? this.disabledCheckedTrackColor : this.disabledUncheckedTrackColor;
     }
 
-    /* renamed from: borderColor-WaAFU9c$material3  reason: not valid java name */
     public final long m3023borderColorWaAFU9c$material3(boolean z, boolean z2) {
         return z ? z2 ? this.checkedBorderColor : this.uncheckedBorderColor : z2 ? this.disabledCheckedBorderColor : this.disabledUncheckedBorderColor;
     }
 
-    /* renamed from: iconColor-WaAFU9c$material3  reason: not valid java name */
     public final long m3041iconColorWaAFU9c$material3(boolean z, boolean z2) {
         return z ? z2 ? this.checkedIconColor : this.uncheckedIconColor : z2 ? this.disabledCheckedIconColor : this.disabledUncheckedIconColor;
     }

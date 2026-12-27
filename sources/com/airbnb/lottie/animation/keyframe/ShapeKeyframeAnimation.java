@@ -7,7 +7,6 @@ import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ShapeKeyframeAnimation extends BaseKeyframeAnimation<ShapeData, Path> {
     private List<ShapeModifierContent> shapeModifiers;
     private final Path tempPath;
@@ -21,14 +20,13 @@ public class ShapeKeyframeAnimation extends BaseKeyframeAnimation<ShapeData, Pat
         this.tempPath = new Path();
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     protected boolean skipCache() {
         List<ShapeModifierContent> list = this.shapeModifiers;
         return (list == null || list.isEmpty()) ? false : true;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public Path getValue(Keyframe<ShapeData> keyframe, float f) {
         ShapeData shapeData = keyframe.startValue;
         ShapeData shapeData2 = keyframe.endValue;

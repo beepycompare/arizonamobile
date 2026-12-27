@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class WorkshopInfoContainerBinding implements ViewBinding {
     public final WorkshopInfoBinding info;
     private final LinearLayout rootView;
@@ -22,7 +21,7 @@ public final class WorkshopInfoContainerBinding implements ViewBinding {
         this.sharpingInfoContainer = workshopChanceCostInfoBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

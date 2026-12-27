@@ -16,7 +16,6 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class MultimapBuilder<K0, V0> {
     private static final int DEFAULT_EXPECTED_KEYS = 8;
 
@@ -31,8 +30,8 @@ public abstract class MultimapBuilder<K0, V0> {
 
     public static MultimapBuilderWithKeys<Object> hashKeys(final int expectedKeys) {
         CollectPreconditions.checkNonnegative(expectedKeys, "expectedKeys");
-        return new MultimapBuilderWithKeys<Object>() { // from class: com.google.common.collect.MultimapBuilder.1
-            @Override // com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys
+        return new MultimapBuilderWithKeys<Object>() {
+            @Override
             <K, V> Map<K, Collection<V>> createMap() {
                 return Platform.newHashMapWithExpectedSize(expectedKeys);
             }
@@ -45,8 +44,8 @@ public abstract class MultimapBuilder<K0, V0> {
 
     public static MultimapBuilderWithKeys<Object> linkedHashKeys(final int expectedKeys) {
         CollectPreconditions.checkNonnegative(expectedKeys, "expectedKeys");
-        return new MultimapBuilderWithKeys<Object>() { // from class: com.google.common.collect.MultimapBuilder.2
-            @Override // com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys
+        return new MultimapBuilderWithKeys<Object>() {
+            @Override
             <K, V> Map<K, Collection<V>> createMap() {
                 return Platform.newLinkedHashMapWithExpectedSize(expectedKeys);
             }
@@ -59,8 +58,8 @@ public abstract class MultimapBuilder<K0, V0> {
 
     public static <K0> MultimapBuilderWithKeys<K0> treeKeys(final Comparator<K0> comparator) {
         Preconditions.checkNotNull(comparator);
-        return new MultimapBuilderWithKeys<K0>() { // from class: com.google.common.collect.MultimapBuilder.3
-            @Override // com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys
+        return new MultimapBuilderWithKeys<K0>() {
+            @Override
             <K extends K0, V> Map<K, Collection<V>> createMap() {
                 return new TreeMap(comparator);
             }
@@ -69,105 +68,92 @@ public abstract class MultimapBuilder<K0, V0> {
 
     public static <K0 extends Enum<K0>> MultimapBuilderWithKeys<K0> enumKeys(final Class<K0> keyClass) {
         Preconditions.checkNotNull(keyClass);
-        return new MultimapBuilderWithKeys<K0>() { // from class: com.google.common.collect.MultimapBuilder.4
-            @Override // com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys
+        return new MultimapBuilderWithKeys<K0>() {
+            @Override
             <K extends K0, V> Map<K, Collection<V>> createMap() {
                 return new EnumMap(keyClass);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ArrayListSupplier<V> implements Supplier<List<V>>, Serializable {
+    private static final class ArrayListSupplier<V> implements Supplier<List<V>>, Serializable {
         private final int expectedValuesPerKey;
 
         ArrayListSupplier(int expectedValuesPerKey) {
             this.expectedValuesPerKey = CollectPreconditions.checkNonnegative(expectedValuesPerKey, "expectedValuesPerKey");
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public List<V> get() {
             return new ArrayList(this.expectedValuesPerKey);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum LinkedListSupplier implements Supplier<List<?>> {
+    private enum LinkedListSupplier implements Supplier<List<?>> {
         INSTANCE;
 
         public static <V> Supplier<List<V>> instance() {
             return INSTANCE;
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public List<?> get() {
             return new LinkedList();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class HashSetSupplier<V> implements Supplier<Set<V>>, Serializable {
+    private static final class HashSetSupplier<V> implements Supplier<Set<V>>, Serializable {
         private final int expectedValuesPerKey;
 
         HashSetSupplier(int expectedValuesPerKey) {
             this.expectedValuesPerKey = CollectPreconditions.checkNonnegative(expectedValuesPerKey, "expectedValuesPerKey");
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public Set<V> get() {
             return Platform.newHashSetWithExpectedSize(this.expectedValuesPerKey);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class LinkedHashSetSupplier<V> implements Supplier<Set<V>>, Serializable {
+    private static final class LinkedHashSetSupplier<V> implements Supplier<Set<V>>, Serializable {
         private final int expectedValuesPerKey;
 
         LinkedHashSetSupplier(int expectedValuesPerKey) {
             this.expectedValuesPerKey = CollectPreconditions.checkNonnegative(expectedValuesPerKey, "expectedValuesPerKey");
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public Set<V> get() {
             return Platform.newLinkedHashSetWithExpectedSize(this.expectedValuesPerKey);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class TreeSetSupplier<V> implements Supplier<SortedSet<V>>, Serializable {
+    private static final class TreeSetSupplier<V> implements Supplier<SortedSet<V>>, Serializable {
         private final Comparator<? super V> comparator;
 
         TreeSetSupplier(Comparator<? super V> comparator) {
             this.comparator = (Comparator) Preconditions.checkNotNull(comparator);
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public SortedSet<V> get() {
             return new TreeSet(this.comparator);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class EnumSetSupplier<V extends Enum<V>> implements Supplier<Set<V>>, Serializable {
+    private static final class EnumSetSupplier<V extends Enum<V>> implements Supplier<Set<V>>, Serializable {
         private final Class<V> clazz;
 
         EnumSetSupplier(Class<V> clazz) {
             this.clazz = (Class) Preconditions.checkNotNull(clazz);
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public Set<V> get() {
             return EnumSet.noneOf(this.clazz);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class MultimapBuilderWithKeys<K0> {
         private static final int DEFAULT_EXPECTED_VALUES_PER_KEY = 2;
 
@@ -182,14 +168,14 @@ public abstract class MultimapBuilder<K0, V0> {
 
         public ListMultimapBuilder<K0, Object> arrayListValues(final int expectedValuesPerKey) {
             CollectPreconditions.checkNonnegative(expectedValuesPerKey, "expectedValuesPerKey");
-            return new ListMultimapBuilder<K0, Object>(this) { // from class: com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys.1
-                final /* synthetic */ MultimapBuilderWithKeys this$0;
+            return new ListMultimapBuilder<K0, Object>(this) {
+                final MultimapBuilderWithKeys this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.MultimapBuilder.ListMultimapBuilder, com.google.common.collect.MultimapBuilder
+                @Override
                 public <K extends K0, V> ListMultimap<K, V> build() {
                     return Multimaps.newListMultimap(this.this$0.createMap(), new ArrayListSupplier(expectedValuesPerKey));
                 }
@@ -197,8 +183,8 @@ public abstract class MultimapBuilder<K0, V0> {
         }
 
         public ListMultimapBuilder<K0, Object> linkedListValues() {
-            return new ListMultimapBuilder<K0, Object>() { // from class: com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys.2
-                @Override // com.google.common.collect.MultimapBuilder.ListMultimapBuilder, com.google.common.collect.MultimapBuilder
+            return new ListMultimapBuilder<K0, Object>() {
+                @Override
                 public <K extends K0, V> ListMultimap<K, V> build() {
                     return Multimaps.newListMultimap(MultimapBuilderWithKeys.this.createMap(), LinkedListSupplier.instance());
                 }
@@ -211,14 +197,14 @@ public abstract class MultimapBuilder<K0, V0> {
 
         public SetMultimapBuilder<K0, Object> hashSetValues(final int expectedValuesPerKey) {
             CollectPreconditions.checkNonnegative(expectedValuesPerKey, "expectedValuesPerKey");
-            return new SetMultimapBuilder<K0, Object>(this) { // from class: com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys.3
-                final /* synthetic */ MultimapBuilderWithKeys this$0;
+            return new SetMultimapBuilder<K0, Object>(this) {
+                final MultimapBuilderWithKeys this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.MultimapBuilder.SetMultimapBuilder, com.google.common.collect.MultimapBuilder
+                @Override
                 public <K extends K0, V> SetMultimap<K, V> build() {
                     return Multimaps.newSetMultimap(this.this$0.createMap(), new HashSetSupplier(expectedValuesPerKey));
                 }
@@ -231,14 +217,14 @@ public abstract class MultimapBuilder<K0, V0> {
 
         public SetMultimapBuilder<K0, Object> linkedHashSetValues(final int expectedValuesPerKey) {
             CollectPreconditions.checkNonnegative(expectedValuesPerKey, "expectedValuesPerKey");
-            return new SetMultimapBuilder<K0, Object>(this) { // from class: com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys.4
-                final /* synthetic */ MultimapBuilderWithKeys this$0;
+            return new SetMultimapBuilder<K0, Object>(this) {
+                final MultimapBuilderWithKeys this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.MultimapBuilder.SetMultimapBuilder, com.google.common.collect.MultimapBuilder
+                @Override
                 public <K extends K0, V> SetMultimap<K, V> build() {
                     return Multimaps.newSetMultimap(this.this$0.createMap(), new LinkedHashSetSupplier(expectedValuesPerKey));
                 }
@@ -251,14 +237,14 @@ public abstract class MultimapBuilder<K0, V0> {
 
         public <V0> SortedSetMultimapBuilder<K0, V0> treeSetValues(final Comparator<V0> comparator) {
             Preconditions.checkNotNull(comparator, "comparator");
-            return new SortedSetMultimapBuilder<K0, V0>(this) { // from class: com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys.5
-                final /* synthetic */ MultimapBuilderWithKeys this$0;
+            return new SortedSetMultimapBuilder<K0, V0>(this) {
+                final MultimapBuilderWithKeys this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.MultimapBuilder.SortedSetMultimapBuilder, com.google.common.collect.MultimapBuilder.SetMultimapBuilder, com.google.common.collect.MultimapBuilder
+                @Override
                 public <K extends K0, V extends V0> SortedSetMultimap<K, V> build() {
                     return Multimaps.newSortedSetMultimap(this.this$0.createMap(), new TreeSetSupplier(comparator));
                 }
@@ -267,14 +253,14 @@ public abstract class MultimapBuilder<K0, V0> {
 
         public <V0 extends Enum<V0>> SetMultimapBuilder<K0, V0> enumSetValues(final Class<V0> valueClass) {
             Preconditions.checkNotNull(valueClass, "valueClass");
-            return new SetMultimapBuilder<K0, V0>(this) { // from class: com.google.common.collect.MultimapBuilder.MultimapBuilderWithKeys.6
-                final /* synthetic */ MultimapBuilderWithKeys this$0;
+            return new SetMultimapBuilder<K0, V0>(this) {
+                final MultimapBuilderWithKeys this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.MultimapBuilder.SetMultimapBuilder, com.google.common.collect.MultimapBuilder
+                @Override
                 public <K extends K0, V extends V0> SetMultimap<K, V> build() {
                     return Multimaps.newSetMultimap(this.this$0.createMap(), new EnumSetSupplier(valueClass));
                 }
@@ -288,45 +274,42 @@ public abstract class MultimapBuilder<K0, V0> {
         return build;
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class ListMultimapBuilder<K0, V0> extends MultimapBuilder<K0, V0> {
-        @Override // com.google.common.collect.MultimapBuilder
+        @Override
         public abstract <K extends K0, V extends V0> ListMultimap<K, V> build();
 
         ListMultimapBuilder() {
             super();
         }
 
-        @Override // com.google.common.collect.MultimapBuilder
+        @Override
         public <K extends K0, V extends V0> ListMultimap<K, V> build(Multimap<? extends K, ? extends V> multimap) {
             return (ListMultimap) super.build((Multimap) multimap);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class SetMultimapBuilder<K0, V0> extends MultimapBuilder<K0, V0> {
-        @Override // com.google.common.collect.MultimapBuilder
+        @Override
         public abstract <K extends K0, V extends V0> SetMultimap<K, V> build();
 
         SetMultimapBuilder() {
             super();
         }
 
-        @Override // com.google.common.collect.MultimapBuilder
+        @Override
         public <K extends K0, V extends V0> SetMultimap<K, V> build(Multimap<? extends K, ? extends V> multimap) {
             return (SetMultimap) super.build((Multimap) multimap);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class SortedSetMultimapBuilder<K0, V0> extends SetMultimapBuilder<K0, V0> {
-        @Override // com.google.common.collect.MultimapBuilder.SetMultimapBuilder, com.google.common.collect.MultimapBuilder
+        @Override
         public abstract <K extends K0, V extends V0> SortedSetMultimap<K, V> build();
 
         SortedSetMultimapBuilder() {
         }
 
-        @Override // com.google.common.collect.MultimapBuilder.SetMultimapBuilder, com.google.common.collect.MultimapBuilder
+        @Override
         public <K extends K0, V extends V0> SortedSetMultimap<K, V> build(Multimap<? extends K, ? extends V> multimap) {
             return (SortedSetMultimap) super.build((Multimap) multimap);
         }

@@ -12,15 +12,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class XYLegendWidget extends LegendWidget<XYLegendItem> {
     private XYPlot plot;
 
     public XYLegendWidget(LayoutManager layoutManager, XYPlot xYPlot, Size size, TableModel tableModel, Size size2) {
         super(tableModel, layoutManager, size, size2);
         this.plot = xYPlot;
-        setLegendItemComparator(new Comparator<XYLegendItem>() { // from class: com.androidplot.xy.XYLegendWidget.1
-            @Override // java.util.Comparator
+        setLegendItemComparator(new Comparator<XYLegendItem>() {
+            @Override
             public int compare(XYLegendItem xYLegendItem, XYLegendItem xYLegendItem2) {
                 if (xYLegendItem.type == xYLegendItem2.type) {
                     return xYLegendItem.getTitle().compareTo(xYLegendItem2.getTitle());
@@ -34,11 +33,8 @@ public class XYLegendWidget extends LegendWidget<XYLegendItem> {
         canvas.drawRect(rectF, xYRegionFormatter.getPaint());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.XYLegendWidget$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$XYLegendItem$Type;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$com$androidplot$xy$XYLegendItem$Type;
 
         static {
             int[] iArr = new int[XYLegendItem.Type.values().length];
@@ -54,8 +50,7 @@ public class XYLegendWidget extends LegendWidget<XYLegendItem> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.widget.LegendWidget
+    @Override
     public void drawIcon(Canvas canvas, RectF rectF, XYLegendItem xYLegendItem) {
         int i = AnonymousClass2.$SwitchMap$com$androidplot$xy$XYLegendItem$Type[xYLegendItem.type.ordinal()];
         if (i == 1) {
@@ -68,7 +63,7 @@ public class XYLegendWidget extends LegendWidget<XYLegendItem> {
         }
     }
 
-    @Override // com.androidplot.ui.widget.LegendWidget
+    @Override
     protected List<XYLegendItem> getLegendItems() {
         ArrayList arrayList = new ArrayList();
         for (SeriesBundle<XYSeries, XYSeriesFormatter> seriesBundle : this.plot.getRegistry().getLegendEnabledItems()) {

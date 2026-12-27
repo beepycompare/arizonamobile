@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Helper;
 import androidx.constraintlayout.core.widgets.analyzer.DependencyNode;
 import androidx.constraintlayout.core.widgets.analyzer.WidgetRun;
-/* loaded from: classes2.dex */
 public class VerticalWidgetRun extends WidgetRun {
     private static final boolean FORCE_USE = true;
     public DependencyNode baseline;
@@ -25,9 +24,8 @@ public class VerticalWidgetRun extends WidgetRun {
         return "VerticalRun " + this.mWidget.getDebugName();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void clear() {
+    @Override
+    void clear() {
         this.mRunGroup = null;
         this.start.clear();
         this.end.clear();
@@ -36,9 +34,8 @@ public class VerticalWidgetRun extends WidgetRun {
         this.mResolved = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void reset() {
+    @Override
+    void reset() {
         this.mResolved = false;
         this.start.clear();
         this.start.resolved = false;
@@ -49,15 +46,13 @@ public class VerticalWidgetRun extends WidgetRun {
         this.mDimension.resolved = false;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     boolean supportsWrapComputation() {
         return this.mDimensionBehavior != ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT || this.mWidget.mMatchConstraintDefaultHeight == 0;
     }
 
-    /* renamed from: androidx.constraintlayout.core.widgets.analyzer.VerticalWidgetRun$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType;
 
         static {
             int[] iArr = new int[WidgetRun.RunType.values().length];
@@ -77,7 +72,7 @@ public class VerticalWidgetRun extends WidgetRun {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun, androidx.constraintlayout.core.widgets.analyzer.Dependency
+    @Override
     public void update(Dependency dependency) {
         float f;
         float dimensionRatio;
@@ -159,7 +154,7 @@ public class VerticalWidgetRun extends WidgetRun {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     void apply() {
         ConstraintWidget parent;
         ConstraintWidget parent2;
@@ -343,7 +338,7 @@ public class VerticalWidgetRun extends WidgetRun {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     public void applyToWidget() {
         if (this.start.resolved) {
             this.mWidget.setY(this.start.value);

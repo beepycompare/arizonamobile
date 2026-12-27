@@ -6,48 +6,46 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class ForwardingFluentFuture<V> extends FluentFuture<V> {
     private final ListenableFuture<V> delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ForwardingFluentFuture(ListenableFuture<V> delegate) {
+    ForwardingFluentFuture(ListenableFuture<V> delegate) {
         this.delegate = (ListenableFuture) Preconditions.checkNotNull(delegate);
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture, com.google.common.util.concurrent.ListenableFuture
+    @Override
     public void addListener(Runnable listener, Executor executor) {
         this.delegate.addListener(listener, executor);
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    @Override
     public boolean cancel(boolean mayInterruptIfRunning) {
         return this.delegate.cancel(mayInterruptIfRunning);
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         return this.delegate.isCancelled();
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    @Override
     public boolean isDone() {
         return this.delegate.isDone();
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    @Override
     @ParametricNullness
     public V get() throws InterruptedException, ExecutionException {
         return this.delegate.get();
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    @Override
     @ParametricNullness
     public V get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
         return this.delegate.get(timeout, unit);
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture
+    @Override
     public String toString() {
         return this.delegate.toString();
     }

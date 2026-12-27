@@ -2,17 +2,14 @@ package io.appmetrica.analytics.impl;
 
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public abstract class Ne {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final int f689a = -1;
+    public final int f688a = -1;
     public final int b = 0;
     public final int c = 1;
 
     public final int a(Boolean bool) {
         if (bool == null) {
-            return this.f689a;
+            return this.f688a;
         }
         if (Intrinsics.areEqual(bool, Boolean.FALSE)) {
             return this.b;

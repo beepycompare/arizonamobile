@@ -12,26 +12,19 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: Add missing generic type declarations: [T, V] */
-/* compiled from: Animatable.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00030\u0001\"\u0004\b\u0000\u0010\u0002\"\b\b\u0001\u0010\u0003*\u00020\u0004H\n"}, d2 = {"<anonymous>", "Landroidx/compose/animation/core/AnimationResult;", ExifInterface.GPS_DIRECTION_TRUE, ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Landroidx/compose/animation/core/AnimationVector;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.animation.core.Animatable$runAnimation$2", f = "Animatable.kt", i = {0, 0}, l = {308}, m = "invokeSuspend", n = {"endState", "clampingNeeded"}, s = {"L$0", "L$1"}, v = 1)
-/* loaded from: classes.dex */
-public final class Animatable$runAnimation$2<T, V> extends SuspendLambda implements Function1<Continuation<? super AnimationResult<T, V>>, Object> {
-    final /* synthetic */ Animation<T, V> $animation;
-    final /* synthetic */ Function1<Animatable<T, V>, Unit> $block;
-    final /* synthetic */ T $initialVelocity;
-    final /* synthetic */ long $startTime;
+final class Animatable$runAnimation$2<T, V> extends SuspendLambda implements Function1<Continuation<? super AnimationResult<T, V>>, Object> {
+    final Animation<T, V> $animation;
+    final Function1<Animatable<T, V>, Unit> $block;
+    final T $initialVelocity;
+    final long $startTime;
     Object L$0;
     Object L$1;
     int label;
-    final /* synthetic */ Animatable<T, V> this$0;
+    final Animatable<T, V> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public Animatable$runAnimation$2(Animatable<T, V> animatable, T t, Animation<T, V> animation, long j, Function1<? super Animatable<T, V>, Unit> function1, Continuation<? super Animatable$runAnimation$2> continuation) {
+    Animatable$runAnimation$2(Animatable<T, V> animatable, T t, Animation<T, V> animation, long j, Function1<? super Animatable<T, V>, Unit> function1, Continuation<? super Animatable$runAnimation$2> continuation) {
         super(1, continuation);
         this.this$0 = animatable;
         this.$initialVelocity = t;
@@ -40,13 +33,13 @@ public final class Animatable$runAnimation$2<T, V> extends SuspendLambda impleme
         this.$block = function1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Continuation<?> continuation) {
         return new Animatable$runAnimation$2(this.this$0, this.$initialVelocity, this.$animation, this.$startTime, this.$block, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+    @Override
+    public Object invoke(Object obj) {
         return invoke((Continuation) ((Continuation) obj));
     }
 
@@ -54,7 +47,7 @@ public final class Animatable$runAnimation$2<T, V> extends SuspendLambda impleme
         return ((Animatable$runAnimation$2) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Ref.BooleanRef booleanRef;
         AnimationState animationState;
@@ -75,8 +68,8 @@ public final class Animatable$runAnimation$2<T, V> extends SuspendLambda impleme
                 this.L$0 = copy$default;
                 this.L$1 = booleanRef2;
                 this.label = 1;
-                if (SuspendAnimationKt.animate(copy$default, animation, j, new Function1() { // from class: androidx.compose.animation.core.Animatable$runAnimation$2$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                if (SuspendAnimationKt.animate(copy$default, animation, j, new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return Animatable$runAnimation$2.invokeSuspend$lambda$0(Animatable.this, copy$default, function1, booleanRef2, (AnimationScope) obj2);
                     }
@@ -101,9 +94,7 @@ public final class Animatable$runAnimation$2<T, V> extends SuspendLambda impleme
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public static final Unit invokeSuspend$lambda$0(Animatable animatable, AnimationState animationState, Function1 function1, Ref.BooleanRef booleanRef, AnimationScope animationScope) {
+    static final Unit invokeSuspend$lambda$0(Animatable animatable, AnimationState animationState, Function1 function1, Ref.BooleanRef booleanRef, AnimationScope animationScope) {
         Object clampToBounds;
         SuspendAnimationKt.updateState(animationScope, animatable.getInternalState$animation_core());
         clampToBounds = animatable.clampToBounds(animationScope.getValue());

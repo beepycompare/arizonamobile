@@ -8,7 +8,6 @@ import io.reactivex.functions.BiConsumer;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class BiConsumerSingleObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T>, Disposable {
     private static final long serialVersionUID = 4943102778943297569L;
     final BiConsumer<? super T, ? super Throwable> onCallback;
@@ -17,7 +16,7 @@ public final class BiConsumerSingleObserver<T> extends AtomicReference<Disposabl
         this.onCallback = biConsumer;
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onError(Throwable th) {
         try {
             lazySet(DisposableHelper.DISPOSED);
@@ -28,12 +27,12 @@ public final class BiConsumerSingleObserver<T> extends AtomicReference<Disposabl
         }
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         DisposableHelper.setOnce(this, disposable);
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSuccess(T t) {
         try {
             lazySet(DisposableHelper.DISPOSED);
@@ -44,12 +43,12 @@ public final class BiConsumerSingleObserver<T> extends AtomicReference<Disposabl
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get() == DisposableHelper.DISPOSED;
     }

@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class AuthorizationNewsBinding implements ViewBinding {
     public final ConstraintLayout authorizationNews;
     public final ConstraintLayout authorizationNewsCloseButton;
@@ -34,7 +33,7 @@ public final class AuthorizationNewsBinding implements ViewBinding {
         this.authorizationNewsTitle = authorizationNewsTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -27,19 +27,15 @@ import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.utils.ItemTypes;
 import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: util.kt */
 @Metadata(d1 = {"\u0000N\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0010\u0011\n\u0002\b\u0002\u001a\u0014\u0010\b\u001a\u0004\u0018\u00010\u0007*\u00020\t2\u0006\u0010\n\u001a\u00020\u000b\u001a\u0014\u0010\b\u001a\u0004\u0018\u00010\u0007*\u00020\f2\u0006\u0010\n\u001a\u00020\u000b\u001a\u001b\u0010\b\u001a\u0004\u0018\u00010\u0007*\u00020\t2\b\u0010\r\u001a\u0004\u0018\u00010\u0001¢\u0006\u0002\u0010\u000e\u001a\u001b\u0010\b\u001a\u0004\u0018\u00010\u0007*\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u0001¢\u0006\u0002\u0010\u000f\u001a\n\u0010\u0010\u001a\u00020\u0011*\u00020\t\u001a\n\u0010\u0010\u001a\u00020\u0011*\u00020\f\u001a\u001e\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u0006\u001a/\u0010\u0016\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u00062\b\u0010\r\u001a\u0004\u0018\u00010\u0001¢\u0006\u0002\u0010\u0017\u001a(\u0010\u0016\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u000b\u001a(\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u00062\u0006\u0010\u0019\u001a\u00020\u001aH\u0002\u001a\u0018\u0010\u001b\u001a\u00020\u00112\u0006\u0010\u001c\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u0003H\u0002\u001a5\u0010\u001e\u001a\u0004\u0018\u00010\u001a2\b\u0010\u001f\u001a\u0004\u0018\u00010 2\b\u0010!\u001a\u0004\u0018\u00010\u00012\b\u0010\"\u001a\u0004\u0018\u00010 2\b\u0010#\u001a\u0004\u0018\u00010\u0001¢\u0006\u0002\u0010$\u001a+\u0010%\u001a\u0004\u0018\u00010 2\b\u0010&\u001a\u0004\u0018\u00010 2\b\u0010'\u001a\u0004\u0018\u00010\u00012\b\u0010(\u001a\u0004\u0018\u00010\u0001¢\u0006\u0002\u0010)\u001a!\u0010*\u001a\u00020\u00112\u0012\u0010+\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060,\"\u00020\u0006H\u0002¢\u0006\u0002\u0010-\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006."}, d2 = {"INVENTORY_EFFECT_MAX_SIZE_PX", "", "effectLoadLock", "", "activeEffectLoads", "Ljava/util/WeakHashMap;", "Landroid/widget/ImageView;", "Lkotlinx/coroutines/Job;", "setInventoryItemEffect", "Lru/mrlargha/commonui/databinding/ItemInventoryBinding;", "item", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "Lru/mrlargha/commonui/databinding/ItemSubInventoryBinding;", "itemId", "(Lru/mrlargha/commonui/databinding/ItemInventoryBinding;Ljava/lang/Integer;)Lkotlinx/coroutines/Job;", "(Lru/mrlargha/commonui/databinding/ItemSubInventoryBinding;Ljava/lang/Integer;)Lkotlinx/coroutines/Job;", "clearInventoryItemEffect", "", "clearEffect", "ivEffectBackgroundTop", "ivEffectBackground", "ivEffectForeground", "setEffect", "(Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Ljava/lang/Integer;)Lkotlinx/coroutines/Job;", "loadResolvedEffect", "effect", "Lru/mrlargha/commonui/elements/inventory/presentation/ResolvedInventoryEffect;", "loadEffectModel", "imageView", CommonUrlParts.MODEL, "resolveInventoryEffect", "instanceEffect", "", "instanceEffectType", "catalogEffect", "catalogEffectType", "(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;)Lru/mrlargha/commonui/elements/inventory/presentation/ResolvedInventoryEffect;", "inventoryItemDisplayText", "fallback", "itemType", "enchant", "(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/lang/String;", "clearEffectViews", "views", "", "([Landroid/widget/ImageView;)V", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class UtilKt {
     private static final int INVENTORY_EFFECT_MAX_SIZE_PX = 192;
     private static final Object effectLoadLock = new Object();
     private static final WeakHashMap<ImageView, Job> activeEffectLoads = new WeakHashMap<>();
 
-    /* compiled from: util.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[InventoryEffectType.values().length];
@@ -183,8 +179,8 @@ public final class UtilKt {
             weakHashMap.put(imageView, launch$default);
             Unit unit = Unit.INSTANCE;
         }
-        launch$default.invokeOnCompletion(new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.UtilKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        launch$default.invokeOnCompletion(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtilKt.loadResolvedEffect$lambda$1(imageView, launch$default, (Throwable) obj);
             }
@@ -193,8 +189,7 @@ public final class UtilKt {
         return launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit loadResolvedEffect$lambda$1(ImageView imageView, Job job, Throwable th) {
+    static final Unit loadResolvedEffect$lambda$1(ImageView imageView, Job job, Throwable th) {
         synchronized (effectLoadLock) {
             WeakHashMap<ImageView, Job> weakHashMap = activeEffectLoads;
             if (weakHashMap.get(imageView) == job) {
@@ -205,17 +200,16 @@ public final class UtilKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void loadEffectModel(ImageView imageView, Object obj) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(Glide.with(imageView).asDrawable().load(obj).override(192, 192).disallowHardwareConfig().skipMemoryCache(true).diskCacheStrategy(DiskCacheStrategy.DATA).into(imageView));
+            m9975constructorimpl = Result.m9975constructorimpl(Glide.with(imageView).asDrawable().load(obj).override(192, 192).disallowHardwareConfig().skipMemoryCache(true).diskCacheStrategy(DiskCacheStrategy.DATA).into(imageView));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9977exceptionOrNullimpl(m9974constructorimpl) != null) {
+        if (Result.m9978exceptionOrNullimpl(m9975constructorimpl) != null) {
             imageView.setImageDrawable(null);
             imageView.setVisibility(8);
         }
@@ -269,10 +263,10 @@ public final class UtilKt {
             try {
                 Result.Companion companion = Result.Companion;
                 Glide.with(imageView).clear(imageView);
-                Result.m9974constructorimpl(Unit.INSTANCE);
+                Result.m9975constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                Result.m9974constructorimpl(ResultKt.createFailure(th));
+                Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
             imageView.setImageDrawable(null);
             imageView.setVisibility(8);

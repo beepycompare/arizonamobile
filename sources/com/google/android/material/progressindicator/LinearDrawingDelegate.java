@@ -10,7 +10,6 @@ import android.util.Pair;
 import androidx.core.math.MathUtils;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.progressindicator.DrawingDelegate;
-/* loaded from: classes4.dex */
 final class LinearDrawingDelegate extends DrawingDelegate<LinearProgressIndicatorSpec> {
     private float adjustedWavelength;
     private int cachedWavelength;
@@ -23,26 +22,23 @@ final class LinearDrawingDelegate extends DrawingDelegate<LinearProgressIndicato
     private float totalTrackLengthFraction;
     private float trackLength;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public int getPreferredWidth() {
+    @Override
+    int getPreferredWidth() {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LinearDrawingDelegate(LinearProgressIndicatorSpec linearProgressIndicatorSpec) {
+    LinearDrawingDelegate(LinearProgressIndicatorSpec linearProgressIndicatorSpec) {
         super(linearProgressIndicatorSpec);
         this.trackLength = 300.0f;
         this.endPoints = new Pair<>(new DrawingDelegate.PathPoint(), new DrawingDelegate.PathPoint());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public int getPreferredHeight() {
+    @Override
+    int getPreferredHeight() {
         return ((LinearProgressIndicatorSpec) this.spec).trackThickness + (((LinearProgressIndicatorSpec) this.spec).waveAmplitude * 2);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
+    @Override
     void adjustCanvas(Canvas canvas, Rect rect, float f, boolean z, boolean z2) {
         if (this.trackLength != rect.width()) {
             this.trackLength = rect.width();
@@ -75,17 +71,15 @@ final class LinearDrawingDelegate extends DrawingDelegate<LinearProgressIndicato
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void fillIndicator(Canvas canvas, Paint paint, DrawingDelegate.ActiveIndicator activeIndicator, int i) {
+    @Override
+    void fillIndicator(Canvas canvas, Paint paint, DrawingDelegate.ActiveIndicator activeIndicator, int i) {
         int compositeARGBWithAlpha = MaterialColors.compositeARGBWithAlpha(activeIndicator.color, i);
         this.drawingDeterminateIndicator = activeIndicator.isDeterminate;
         drawLine(canvas, paint, activeIndicator.startFraction, activeIndicator.endFraction, compositeARGBWithAlpha, activeIndicator.gapSize, activeIndicator.gapSize, activeIndicator.amplitudeFraction, activeIndicator.phaseFraction, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void fillTrack(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3) {
+    @Override
+    void fillTrack(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3) {
         int compositeARGBWithAlpha = MaterialColors.compositeARGBWithAlpha(i, i2);
         this.drawingDeterminateIndicator = false;
         drawLine(canvas, paint, f, f2, compositeARGBWithAlpha, i3, i3, 0.0f, 0.0f, false);
@@ -172,9 +166,8 @@ final class LinearDrawingDelegate extends DrawingDelegate<LinearProgressIndicato
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void drawStopIndicator(Canvas canvas, Paint paint, int i, int i2) {
+    @Override
+    void drawStopIndicator(Canvas canvas, Paint paint, int i, int i2) {
         float f;
         int compositeARGBWithAlpha = MaterialColors.compositeARGBWithAlpha(i, i2);
         this.drawingDeterminateIndicator = false;
@@ -255,9 +248,8 @@ final class LinearDrawingDelegate extends DrawingDelegate<LinearProgressIndicato
         canvas.restore();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void invalidateCachedPaths() {
+    @Override
+    void invalidateCachedPaths() {
         this.cachedActivePath.rewind();
         if (((LinearProgressIndicatorSpec) this.spec).hasWavyEffect(this.drawingDeterminateIndicator)) {
             int i = this.drawingDeterminateIndicator ? ((LinearProgressIndicatorSpec) this.spec).wavelengthDeterminate : ((LinearProgressIndicatorSpec) this.spec).wavelengthIndeterminate;

@@ -1,23 +1,20 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Ce implements Vo {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f501a;
+    public final String f500a;
 
     public Ce(String str) {
-        this.f501a = str;
+        this.f500a = str;
     }
 
-    @Override // io.appmetrica.analytics.impl.Vo
+    @Override
     public final To a(Object obj) {
         if (obj == null) {
-            return new To(this, false, this.f501a + " is null.");
+            return new To(this, false, this.f500a + " is null.");
         }
         return new To(this, true, "");
     }
 
     public final String a() {
-        return this.f501a;
+        return this.f500a;
     }
 }

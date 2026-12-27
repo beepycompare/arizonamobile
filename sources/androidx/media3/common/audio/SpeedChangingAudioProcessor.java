@@ -10,7 +10,6 @@ import java.math.RoundingMode;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.Queue;
-/* loaded from: classes2.dex */
 public final class SpeedChangingAudioProcessor implements AudioProcessor {
     private final boolean areInputTimestampsAdjusted;
     private float currentSpeed;
@@ -64,7 +63,7 @@ public final class SpeedChangingAudioProcessor implements AudioProcessor {
         return j3;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         this.pendingInputAudioFormat = audioFormat;
         AudioProcessor.AudioFormat configure = this.sonicAudioProcessor.configure(audioFormat);
@@ -72,17 +71,17 @@ public final class SpeedChangingAudioProcessor implements AudioProcessor {
         return configure;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isActive() {
         return !this.pendingOutputAudioFormat.equals(AudioProcessor.AudioFormat.NOT_SET);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public long getDurationAfterProcessorApplied(long j) {
         return this.areInputTimestampsAdjusted ? j : SpeedProviderUtil.getDurationAfterSpeedProviderApplied(this.speedProvider, j);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         AudioProcessor.AudioFormat audioFormat;
         int i;
@@ -111,7 +110,7 @@ public final class SpeedChangingAudioProcessor implements AudioProcessor {
         byteBuffer.limit(limit);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueEndOfStream() {
         this.inputEnded = true;
         if (this.endOfStreamQueuedToSonic) {
@@ -121,17 +120,17 @@ public final class SpeedChangingAudioProcessor implements AudioProcessor {
         this.endOfStreamQueuedToSonic = true;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public ByteBuffer getOutput() {
         return this.sonicAudioProcessor.getOutput();
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isEnded() {
         return this.inputEnded && this.sonicAudioProcessor.isEnded();
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void flush(AudioProcessor.StreamMetadata streamMetadata) {
         this.inputEnded = false;
         resetInternalState(false);
@@ -147,7 +146,7 @@ public final class SpeedChangingAudioProcessor implements AudioProcessor {
         }
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void reset() {
         flush(AudioProcessor.StreamMetadata.DEFAULT);
         this.pendingInputAudioFormat = AudioProcessor.AudioFormat.NOT_SET;

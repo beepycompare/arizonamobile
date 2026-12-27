@@ -3,7 +3,6 @@ package com.google.android.datatransport.runtime.backends;
 import com.google.android.datatransport.runtime.EventInternal;
 import com.google.android.datatransport.runtime.backends.BackendRequest;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 final class AutoValue_BackendRequest extends BackendRequest {
     private final Iterable<EventInternal> events;
     private final byte[] extras;
@@ -13,12 +12,12 @@ final class AutoValue_BackendRequest extends BackendRequest {
         this.extras = bArr;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.BackendRequest
+    @Override
     public Iterable<EventInternal> getEvents() {
         return this.events;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.BackendRequest
+    @Override
     public byte[] getExtras() {
         return this.extras;
     }
@@ -46,13 +45,14 @@ final class AutoValue_BackendRequest extends BackendRequest {
         return Arrays.hashCode(this.extras) ^ ((this.events.hashCode() ^ 1000003) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends BackendRequest.Builder {
+    static final class Builder extends BackendRequest.Builder {
         private Iterable<EventInternal> events;
         private byte[] extras;
 
-        @Override // com.google.android.datatransport.runtime.backends.BackendRequest.Builder
+        Builder() {
+        }
+
+        @Override
         public BackendRequest.Builder setEvents(Iterable<EventInternal> iterable) {
             if (iterable == null) {
                 throw new NullPointerException("Null events");
@@ -61,13 +61,13 @@ final class AutoValue_BackendRequest extends BackendRequest {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.backends.BackendRequest.Builder
+        @Override
         public BackendRequest.Builder setExtras(byte[] bArr) {
             this.extras = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.backends.BackendRequest.Builder
+        @Override
         public BackendRequest build() {
             String str;
             if (this.events != null) {

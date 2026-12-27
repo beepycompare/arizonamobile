@@ -5,18 +5,14 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.material.R;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class TimeModel implements Parcelable {
-    public static final Parcelable.Creator<TimeModel> CREATOR = new Parcelable.Creator<TimeModel>() { // from class: com.google.android.material.timepicker.TimeModel.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+class TimeModel implements Parcelable {
+    public static final Parcelable.Creator<TimeModel> CREATOR = new Parcelable.Creator<TimeModel>() {
+        @Override
         public TimeModel createFromParcel(Parcel parcel) {
             return new TimeModel(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public TimeModel[] newArray(int i) {
             return new TimeModel[i];
         }
@@ -33,7 +29,7 @@ public class TimeModel implements Parcelable {
         return i >= 12 ? 1 : 0;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -106,7 +102,7 @@ public class TimeModel implements Parcelable {
         return false;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(this.hour);
         parcel.writeInt(this.minute);

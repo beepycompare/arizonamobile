@@ -14,7 +14,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleUsing<T, U> extends Single<T> {
     final Consumer<? super U> disposer;
     final boolean eager;
@@ -28,7 +27,7 @@ public final class SingleUsing<T, U> extends Single<T> {
         this.eager = z;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         try {
             U call = this.resourceSupplier.call();
@@ -62,7 +61,6 @@ public final class SingleUsing<T, U> extends Single<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UsingSingleObserver<T, U> extends AtomicReference<Object> implements SingleObserver<T>, Disposable {
         private static final long serialVersionUID = -5331524057054083935L;
         final Consumer<? super U> disposer;
@@ -77,19 +75,19 @@ public final class SingleUsing<T, U> extends Single<T> {
             this.disposer = consumer;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
             disposeAfter();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -97,7 +95,7 @@ public final class SingleUsing<T, U> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {
@@ -120,7 +118,7 @@ public final class SingleUsing<T, U> extends Single<T> {
             disposeAfter();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {

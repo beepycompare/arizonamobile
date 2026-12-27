@@ -6,8 +6,6 @@ import com.google.android.gms.common.images.ImageManager;
 import com.google.android.gms.common.internal.Asserts;
 import com.google.android.gms.common.internal.Objects;
 import java.lang.ref.WeakReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaf extends zag {
     private final WeakReference zac;
 
@@ -34,9 +32,8 @@ public final class zaf extends zag {
         return Objects.hashCode(this.zaa);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.images.zag
-    public final void zaa(Drawable drawable, boolean z, boolean z2, boolean z3) {
+    @Override
+    protected final void zaa(Drawable drawable, boolean z, boolean z2, boolean z3) {
         ImageManager.OnImageLoadedListener onImageLoadedListener;
         if (z2 || (onImageLoadedListener = (ImageManager.OnImageLoadedListener) this.zac.get()) == null) {
             return;

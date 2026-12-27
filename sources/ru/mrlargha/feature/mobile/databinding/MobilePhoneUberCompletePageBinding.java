@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneUberCompletePageBinding implements ViewBinding {
     public final ConstraintLayout mpUberActionButton;
     public final TextView mpUberActionButtonText;
@@ -42,7 +41,7 @@ public final class MobilePhoneUberCompletePageBinding implements ViewBinding {
         this.mpUberRates = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

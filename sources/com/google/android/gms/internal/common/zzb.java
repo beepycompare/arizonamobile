@@ -5,20 +5,17 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class zzb extends Binder implements IInterface {
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzb(String str) {
+    protected zzb(String str) {
         attachInterface(this, str);
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
         return this;
     }
 
-    @Override // android.os.Binder
+    @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i > 16777215) {
             if (super.onTransact(i, parcel, parcel2, i2)) {

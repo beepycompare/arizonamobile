@@ -21,22 +21,19 @@ import java.net.MalformedURLException;
 import java.net.SocketTimeoutException;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 final class NetworkUtility {
     private static final int SLOW_REQUEST_THRESHOLD_MS = 3000;
 
     private NetworkUtility() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void logSlowRequests(long j, Request<?> request, byte[] bArr, int i) {
+    static void logSlowRequests(long j, Request<?> request, byte[] bArr, int i) {
         if (VolleyLog.DEBUG || j > C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
             VolleyLog.d("HTTP response for request=<%s> [lifetime=%d], [size=%s], [rc=%d], [retryCount=%s]", request, Long.valueOf(j), bArr != null ? Integer.valueOf(bArr.length) : AbstractJsonLexerKt.NULL, Integer.valueOf(i), Integer.valueOf(request.getRetryPolicy().getCurrentRetryCount()));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static NetworkResponse getNotModifiedNetworkResponse(Request<?> request, long j, List<Header> list) {
+    static NetworkResponse getNotModifiedNetworkResponse(Request<?> request, long j, List<Header> list) {
         Cache.Entry cacheEntry = request.getCacheEntry();
         if (cacheEntry == null) {
             return new NetworkResponse(304, (byte[]) null, true, j, list);
@@ -44,8 +41,7 @@ final class NetworkUtility {
         return new NetworkResponse(304, cacheEntry.data, true, j, HttpHeaderParser.combineHeaders(list, cacheEntry));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] inputStreamToBytes(InputStream inputStream, int i, ByteArrayPool byteArrayPool) throws IOException {
+    static byte[] inputStreamToBytes(InputStream inputStream, int i, ByteArrayPool byteArrayPool) throws IOException {
         byte[] bArr;
         PoolingByteArrayOutputStream poolingByteArrayOutputStream = new PoolingByteArrayOutputStream(byteArrayPool, i);
         try {
@@ -88,8 +84,7 @@ final class NetworkUtility {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void attemptRetryOnException(Request<?> request, RetryInfo retryInfo) throws VolleyError {
+    static void attemptRetryOnException(Request<?> request, RetryInfo retryInfo) throws VolleyError {
         RetryPolicy retryPolicy = request.getRetryPolicy();
         int timeoutMs = request.getTimeoutMs();
         try {
@@ -101,7 +96,6 @@ final class NetworkUtility {
         }
     }
 
-    /* loaded from: classes3.dex */
     static class RetryInfo {
         private final VolleyError errorToRetry;
         private final String logPrefix;
@@ -112,8 +106,7 @@ final class NetworkUtility {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RetryInfo shouldRetryException(Request<?> request, IOException iOException, long j, HttpResponse httpResponse, byte[] bArr) throws VolleyError {
+    static RetryInfo shouldRetryException(Request<?> request, IOException iOException, long j, HttpResponse httpResponse, byte[] bArr) throws VolleyError {
         if (iOException instanceof SocketTimeoutException) {
             return new RetryInfo("socket", new TimeoutError());
         }

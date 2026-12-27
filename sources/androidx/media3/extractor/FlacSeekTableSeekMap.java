@@ -3,12 +3,11 @@ package androidx.media3.extractor;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.SeekMap;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class FlacSeekTableSeekMap implements SeekMap {
     private final long firstFrameOffset;
     private final FlacStreamMetadata flacStreamMetadata;
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return true;
     }
@@ -18,12 +17,12 @@ public final class FlacSeekTableSeekMap implements SeekMap {
         this.firstFrameOffset = j;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.flacStreamMetadata.getDurationUs();
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         Preconditions.checkNotNull(this.flacStreamMetadata.seekTable);
         long[] jArr = this.flacStreamMetadata.seekTable.pointSampleNumbers;

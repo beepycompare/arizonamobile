@@ -7,19 +7,13 @@ import io.appmetrica.analytics.coreutils.internal.services.WaitForActivationDela
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public class FirstExecutionConditionServiceImpl implements FirstExecutionConditionService {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final ArrayList f370a = new ArrayList();
+    private final ArrayList f369a = new ArrayList();
     private UtilityServiceConfiguration b;
     final UtilityServiceProvider c;
 
-    /* loaded from: classes5.dex */
     public static class FirstExecutionConditionChecker {
-
-        /* renamed from: a  reason: collision with root package name */
-        private boolean f371a = false;
+        private boolean f370a = false;
         private long b;
         private long c;
         private long d;
@@ -39,14 +33,14 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
         }
 
         final boolean b() {
-            if (this.f371a) {
+            if (this.f370a) {
                 return true;
             }
             return this.e.delaySinceFirstStartupWasPassed(this.c, this.b, this.d);
         }
 
         final void a() {
-            this.f371a = true;
+            this.f370a = true;
         }
 
         final void a(UtilityServiceConfiguration utilityServiceConfiguration) {
@@ -55,55 +49,51 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class FirstExecutionDelayChecker {
         public boolean delaySinceFirstStartupWasPassed(long j, long j2, long j3) {
             return j2 - j >= j3;
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class FirstExecutionHandler implements FirstExecutionDelayedTask {
-
-        /* renamed from: a  reason: collision with root package name */
-        private final FirstExecutionConditionChecker f372a;
+        private final FirstExecutionConditionChecker f371a;
         private final WaitForActivationDelayBarrier.ActivationBarrierHelper b;
         private final ICommonExecutor c;
 
-        /* synthetic */ FirstExecutionHandler(ICommonExecutor iCommonExecutor, WaitForActivationDelayBarrier.ActivationBarrierHelper activationBarrierHelper, FirstExecutionConditionChecker firstExecutionConditionChecker, int i) {
+        FirstExecutionHandler(ICommonExecutor iCommonExecutor, WaitForActivationDelayBarrier.ActivationBarrierHelper activationBarrierHelper, FirstExecutionConditionChecker firstExecutionConditionChecker, int i) {
             this(iCommonExecutor, activationBarrierHelper, firstExecutionConditionChecker);
         }
 
         public boolean canExecute() {
-            boolean b = this.f372a.b();
+            boolean b = this.f371a.b();
             if (b) {
-                this.f372a.a();
+                this.f371a.a();
             }
             return b;
         }
 
-        @Override // io.appmetrica.analytics.coreapi.internal.servicecomponents.FirstExecutionDelayedTask
+        @Override
         public void setInitialDelaySeconds(long j) {
-            this.f372a.a(j);
+            this.f371a.a(j);
         }
 
-        @Override // io.appmetrica.analytics.coreapi.internal.servicecomponents.FirstExecutionDelayedTask
+        @Override
         public boolean tryExecute(long j) {
-            if (this.f372a.b()) {
+            if (this.f371a.b()) {
                 this.b.subscribeIfNeeded(TimeUnit.SECONDS.toMillis(j), this.c);
-                this.f372a.a();
+                this.f371a.a();
                 return true;
             }
             return false;
         }
 
         public void updateConfig(UtilityServiceConfiguration utilityServiceConfiguration) {
-            this.f372a.a(utilityServiceConfiguration);
+            this.f371a.a(utilityServiceConfiguration);
         }
 
         private FirstExecutionHandler(ICommonExecutor iCommonExecutor, WaitForActivationDelayBarrier.ActivationBarrierHelper activationBarrierHelper, FirstExecutionConditionChecker firstExecutionConditionChecker) {
             this.b = activationBarrierHelper;
-            this.f372a = firstExecutionConditionChecker;
+            this.f371a = firstExecutionConditionChecker;
             this.c = iCommonExecutor;
         }
     }
@@ -115,11 +105,11 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
     final synchronized FirstExecutionHandler a(ICommonExecutor iCommonExecutor, WaitForActivationDelayBarrier.ActivationBarrierHelper activationBarrierHelper, FirstExecutionConditionChecker firstExecutionConditionChecker) {
         FirstExecutionHandler firstExecutionHandler;
         firstExecutionHandler = new FirstExecutionHandler(iCommonExecutor, activationBarrierHelper, firstExecutionConditionChecker, 0);
-        this.f370a.add(firstExecutionHandler);
+        this.f369a.add(firstExecutionHandler);
         return firstExecutionHandler;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.servicecomponents.FirstExecutionConditionService
+    @Override
     public synchronized FirstExecutionDelayedTask createDelayedTask(String str, ICommonExecutor iCommonExecutor, Runnable runnable) {
         return a(iCommonExecutor, new WaitForActivationDelayBarrier.ActivationBarrierHelper(runnable, this.c.getActivationBarrier()), new FirstExecutionConditionChecker(this.b, new FirstExecutionDelayChecker(), str));
     }
@@ -128,7 +118,7 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
         ArrayList arrayList;
         synchronized (this) {
             this.b = utilityServiceConfiguration;
-            arrayList = new ArrayList(this.f370a);
+            arrayList = new ArrayList(this.f369a);
         }
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {

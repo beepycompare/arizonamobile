@@ -1,7 +1,6 @@
 package androidx.media3.exoplayer.source.chunk;
 
 import java.util.NoSuchElementException;
-/* loaded from: classes3.dex */
 public abstract class BaseMediaChunkIterator implements MediaChunkIterator {
     private long currentIndex;
     private final long fromIndex;
@@ -13,18 +12,18 @@ public abstract class BaseMediaChunkIterator implements MediaChunkIterator {
         reset();
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.MediaChunkIterator
+    @Override
     public boolean isEnded() {
         return this.currentIndex > this.toIndex;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.MediaChunkIterator
+    @Override
     public boolean next() {
         this.currentIndex++;
         return !isEnded();
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.MediaChunkIterator
+    @Override
     public void reset() {
         this.currentIndex = this.fromIndex - 1;
     }

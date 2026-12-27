@@ -8,7 +8,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscription {
     boolean done;
     final Subscriber<? super T> downstream;
@@ -18,7 +17,7 @@ public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscript
         this.downstream = subscriber;
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
@@ -38,7 +37,7 @@ public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscript
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.done) {
             return;
@@ -87,7 +86,7 @@ public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscript
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -123,7 +122,7 @@ public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscript
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -157,7 +156,7 @@ public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscript
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         try {
             this.upstream.request(j);
@@ -173,7 +172,7 @@ public final class SafeSubscriber<T> implements FlowableSubscriber<T>, Subscript
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         try {
             this.upstream.cancel();

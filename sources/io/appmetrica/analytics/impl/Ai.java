@@ -12,23 +12,20 @@ import io.appmetrica.analytics.ecommerce.ECommerceEvent;
 import io.appmetrica.analytics.plugins.IPluginReporter;
 import io.appmetrica.analytics.profile.UserProfile;
 import java.util.Map;
-/* loaded from: classes5.dex */
-public final class Ai implements InterfaceC0499pb {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final B0 f466a;
+public final class Ai implements InterfaceC0500pb {
+    public final B0 f465a;
     public final Uh b;
     public final IHandlerExecutor c;
     public final Context d;
     public final ReporterConfig e;
     public final Ki f;
-    public final C0503pf g;
+    public final C0504pf g;
 
     public Ai(ICommonExecutor iCommonExecutor, Context context, String str) {
         this(context.getApplicationContext(), str, new B0());
     }
 
-    public static InterfaceC0499pb a(B0 b0, Context context, ReporterConfig reporterConfig) {
+    public static InterfaceC0500pb a(B0 b0, Context context, ReporterConfig reporterConfig) {
         b0.getClass();
         return A0.a(context).f().c(reporterConfig);
     }
@@ -37,205 +34,205 @@ public final class Ai implements InterfaceC0499pb {
         ReporterConfig build = ReporterConfig.newConfigBuilder(str).build();
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0454ni(this, build));
+        this.c.execute(new RunnableC0455ni(this, build));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void clearAppEnvironment() {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0713xi(this));
+        this.c.execute(new RunnableC0714xi(this));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final IPluginReporter getPluginExtension() {
         return this.g;
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void pauseSession() {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0247fi(this));
+        this.c.execute(new RunnableC0248fi(this));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void putAppEnvironmentValue(String str, String str2) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0687wi(this, str, str2));
+        this.c.execute(new RunnableC0688wi(this, str, str2));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportAdRevenue(AdRevenue adRevenue) {
         this.b.h.a(adRevenue);
         this.f.getClass();
-        this.c.execute(new RunnableC0350ji(this, adRevenue));
+        this.c.execute(new RunnableC0351ji(this, adRevenue));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportAnr(Map<Thread, StackTraceElement[]> map) {
         this.b.j.a(map);
         this.f.getClass();
-        this.c.execute(new RunnableC0609ti(this, CollectionUtils.getListFromMap(map)));
+        this.c.execute(new RunnableC0610ti(this, CollectionUtils.getListFromMap(map)));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportECommerce(ECommerceEvent eCommerceEvent) {
         this.b.i.a(eCommerceEvent);
         this.f.getClass();
-        this.c.execute(new RunnableC0402li(this, eCommerceEvent));
+        this.c.execute(new RunnableC0403li(this, eCommerceEvent));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportError(String str, Throwable th) {
         this.b.b.a(str);
         this.f.getClass();
         if (th == null) {
-            th = new C0102a2();
+            th = new C0103a2();
             th.fillInStackTrace();
         }
-        this.c.execute(new RunnableC0144bi(this, str, th));
+        this.c.execute(new RunnableC0145bi(this, str, th));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportEvent(String str) {
-        this.b.f800a.a(str);
+        this.b.f799a.a(str);
         this.f.getClass();
-        this.c.execute(new RunnableC0739yi(this, str));
+        this.c.execute(new RunnableC0740yi(this, str));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportRevenue(Revenue revenue) {
         this.b.g.a(revenue);
         this.f.getClass();
-        this.c.execute(new RunnableC0324ii(this, revenue));
+        this.c.execute(new RunnableC0325ii(this, revenue));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportUnhandledException(Throwable th) {
         this.b.e.a(th);
         this.f.getClass();
-        this.c.execute(new RunnableC0196di(this, th));
+        this.c.execute(new RunnableC0197di(this, th));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportUserProfile(UserProfile userProfile) {
         this.b.f.a(userProfile);
         this.f.getClass();
-        this.c.execute(new RunnableC0299hi(this, userProfile));
+        this.c.execute(new RunnableC0300hi(this, userProfile));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void resumeSession() {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0221ei(this));
+        this.c.execute(new RunnableC0222ei(this));
     }
 
-    @Override // io.appmetrica.analytics.IReporter, io.appmetrica.analytics.IModuleReporter
+    @Override
     public final void sendEventsBuffer() {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0661vi(this));
+        this.c.execute(new RunnableC0662vi(this));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void setDataSendingEnabled(boolean z) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0428mi(this, z));
+        this.c.execute(new RunnableC0429mi(this, z));
     }
 
-    @Override // io.appmetrica.analytics.IModuleReporter
+    @Override
     public final void setSessionExtra(String str, byte[] bArr) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0532qi(this, str, bArr));
+        this.c.execute(new RunnableC0533qi(this, str, bArr));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void setUserProfileID(String str) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0273gi(this, str));
+        this.c.execute(new RunnableC0274gi(this, str));
     }
 
     public Ai(Context context, String str, B0 b0) {
         this(context, new Uh(), b0, new Ki(), ReporterConfig.newConfigBuilder(str).build());
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0499pb, io.appmetrica.analytics.impl.InterfaceC0602tb
-    public final void a(C0615to c0615to) {
-        this.b.d.a(c0615to);
+    @Override
+    public final void a(C0616to c0616to) {
+        this.b.d.a(c0616to);
         this.f.getClass();
-        this.c.execute(new RunnableC0583si(this, c0615to));
+        this.c.execute(new RunnableC0584si(this, c0616to));
     }
 
-    @Override // io.appmetrica.analytics.IModuleReporter
+    @Override
     public final void reportAdRevenue(AdRevenue adRevenue, boolean z) {
         this.b.h.a(adRevenue);
         this.f.getClass();
-        this.c.execute(new RunnableC0557ri(this, adRevenue, z));
+        this.c.execute(new RunnableC0558ri(this, adRevenue, z));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportEvent(String str, String str2) {
-        this.b.f800a.a(str);
+        this.b.f799a.a(str);
         this.f.getClass();
-        this.c.execute(new RunnableC0765zi(this, str, str2));
+        this.c.execute(new RunnableC0766zi(this, str, str2));
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportError(String str, String str2) {
         reportError(str, str2, null);
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportError(String str, String str2, Throwable th) {
         this.b.c.a(str);
         this.f.getClass();
-        this.c.execute(new RunnableC0170ci(this, str, str2, th));
+        this.c.execute(new RunnableC0171ci(this, str, str2, th));
     }
 
     public Ai(Context context, Uh uh, B0 b0, Ki ki, ReporterConfig reporterConfig) {
-        this(context, uh, b0, ki, reporterConfig, new C0503pf(new C0376ki(b0, context, reporterConfig)));
+        this(context, uh, b0, ki, reporterConfig, new C0504pf(new C0377ki(b0, context, reporterConfig)));
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0499pb, io.appmetrica.analytics.impl.InterfaceC0307i0
+    @Override
     public final void a(X x) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0635ui(this, x));
+        this.c.execute(new RunnableC0636ui(this, x));
     }
 
-    public Ai(Context context, Uh uh, B0 b0, Ki ki, ReporterConfig reporterConfig, C0503pf c0503pf) {
-        this.c = C0569s4.l().g().a();
+    public Ai(Context context, Uh uh, B0 b0, Ki ki, ReporterConfig reporterConfig, C0504pf c0504pf) {
+        this.c = C0570s4.l().g().a();
         this.d = context;
         this.b = uh;
-        this.f466a = b0;
+        this.f465a = b0;
         this.f = ki;
         this.e = reporterConfig;
-        this.g = c0503pf;
+        this.g = c0504pf;
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportEvent(String str, Map<String, Object> map) {
-        this.b.f800a.a(str);
+        this.b.f799a.a(str);
         this.f.getClass();
-        this.c.execute(new RunnableC0118ai(this, str, CollectionUtils.getListFromMap(map)));
+        this.c.execute(new RunnableC0119ai(this, str, CollectionUtils.getListFromMap(map)));
     }
 
     public final void a(ReporterConfig reporterConfig) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0480oi(this, reporterConfig));
+        this.c.execute(new RunnableC0481oi(this, reporterConfig));
     }
 
-    @Override // io.appmetrica.analytics.IModuleReporter
+    @Override
     public final void reportEvent(ModuleEvent moduleEvent) {
         this.b.getClass();
         this.f.getClass();
-        this.c.execute(new RunnableC0506pi(this, moduleEvent));
+        this.c.execute(new RunnableC0507pi(this, moduleEvent));
     }
 }

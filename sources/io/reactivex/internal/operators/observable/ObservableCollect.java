@@ -9,7 +9,6 @@ import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableCollect<T, U> extends AbstractObservableWithUpstream<T, U> {
     final BiConsumer<? super U, ? super T> collector;
     final Callable<? extends U> initialSupplier;
@@ -20,7 +19,7 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
         this.collector = biConsumer;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super U> observer) {
         try {
             this.source.subscribe(new CollectObserver(observer, ObjectHelper.requireNonNull(this.initialSupplier.call(), "The initialSupplier returned a null value"), this.collector));
@@ -29,7 +28,6 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class CollectObserver<T, U> implements Observer<T>, Disposable {
         final BiConsumer<? super U, ? super T> collector;
         boolean done;
@@ -43,7 +41,7 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
             this.u = u;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -51,17 +49,17 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -74,7 +72,7 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -84,7 +82,7 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

@@ -12,15 +12,13 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* compiled from: ConstraintLayout.kt */
 @Metadata(d1 = {"\u0000\u001e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042\u0006\u0010\u0006\u001a\u00020\u0007H\n¢\u0006\u0004\b\b\u0010\t"}, d2 = {"<anonymous>", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;"}, k = 3, mv = {1, 8, 0}, xi = 176)
-/* loaded from: classes2.dex */
 public final class ConstraintLayoutKt$ConstraintLayout$measurePolicy$1$1 implements MeasurePolicy {
-    final /* synthetic */ ConstraintSetForInlineDsl $constraintSet;
-    final /* synthetic */ MutableState<Unit> $contentTracker;
-    final /* synthetic */ Measurer2 $measurer;
-    final /* synthetic */ int $optimizationLevel;
-    final /* synthetic */ MutableState<Boolean> $remeasureRequesterState;
+    final ConstraintSetForInlineDsl $constraintSet;
+    final MutableState<Unit> $contentTracker;
+    final Measurer2 $measurer;
+    final int $optimizationLevel;
+    final MutableState<Boolean> $remeasureRequesterState;
 
     public ConstraintLayoutKt$ConstraintLayout$measurePolicy$1$1(MutableState<Unit> mutableState, Measurer2 measurer2, ConstraintSetForInlineDsl constraintSetForInlineDsl, int i, MutableState<Boolean> mutableState2) {
         this.$contentTracker = mutableState;
@@ -30,8 +28,7 @@ public final class ConstraintLayoutKt$ConstraintLayout$measurePolicy$1$1 impleme
         this.$remeasureRequesterState = mutableState2;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, final List<? extends Measurable> list, long j) {
         final LinkedHashMap linkedHashMap = new LinkedHashMap();
         this.$contentTracker.getValue();
@@ -40,20 +37,17 @@ public final class ConstraintLayoutKt$ConstraintLayout$measurePolicy$1$1 impleme
         int m8331getWidthimpl = IntSize.m8331getWidthimpl(m8560performMeasureDjhGOtQ);
         int m8330getHeightimpl = IntSize.m8330getHeightimpl(m8560performMeasureDjhGOtQ);
         final Measurer2 measurer2 = this.$measurer;
-        return MeasureScope.layout$default(measureScope, m8331getWidthimpl, m8330getHeightimpl, null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.constraintlayout.compose.ConstraintLayoutKt$ConstraintLayout$measurePolicy$1$1.1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return MeasureScope.layout$default(measureScope, m8331getWidthimpl, m8330getHeightimpl, null, new Function1<Placeable.PlacementScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+            @Override
+            public Unit invoke(Placeable.PlacementScope placementScope) {
                 invoke2(placementScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Placeable.PlacementScope placementScope) {
                 Measurer2.this.performLayout(placementScope, list, linkedHashMap);
             }

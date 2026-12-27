@@ -10,9 +10,7 @@ import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.SpringForce;
 import com.google.android.material.animation.ArgbEvaluatorCompat;
 import com.google.android.material.loadingindicator.LoadingIndicatorDrawingDelegate;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class LoadingIndicatorAnimatorDelegate {
+class LoadingIndicatorAnimatorDelegate {
     private static final int CONSTANT_ROTATION_PER_SHAPE_DEGREES = 50;
     private static final int DURATION_PER_SHAPE_IN_MS = 650;
     private static final int EXTRA_ROTATION_PER_SHAPE_DEGREES = 90;
@@ -26,30 +24,30 @@ public class LoadingIndicatorAnimatorDelegate {
     private int morphFactorTarget;
     LoadingIndicatorSpec specs;
     private SpringAnimation springAnimation;
-    private static final Property<LoadingIndicatorAnimatorDelegate, Float> ANIMATION_FRACTION = new Property<LoadingIndicatorAnimatorDelegate, Float>(Float.class, "animationFraction") { // from class: com.google.android.material.loadingindicator.LoadingIndicatorAnimatorDelegate.2
-        @Override // android.util.Property
+    private static final Property<LoadingIndicatorAnimatorDelegate, Float> ANIMATION_FRACTION = new Property<LoadingIndicatorAnimatorDelegate, Float>(Float.class, "animationFraction") {
+        @Override
         public Float get(LoadingIndicatorAnimatorDelegate loadingIndicatorAnimatorDelegate) {
             return Float.valueOf(loadingIndicatorAnimatorDelegate.getAnimationFraction());
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(LoadingIndicatorAnimatorDelegate loadingIndicatorAnimatorDelegate, Float f) {
             loadingIndicatorAnimatorDelegate.setAnimationFraction(f.floatValue());
         }
     };
-    private static final FloatPropertyCompat<LoadingIndicatorAnimatorDelegate> MORPH_FACTOR = new FloatPropertyCompat<LoadingIndicatorAnimatorDelegate>("morphFactor") { // from class: com.google.android.material.loadingindicator.LoadingIndicatorAnimatorDelegate.3
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    private static final FloatPropertyCompat<LoadingIndicatorAnimatorDelegate> MORPH_FACTOR = new FloatPropertyCompat<LoadingIndicatorAnimatorDelegate>("morphFactor") {
+        @Override
         public float getValue(LoadingIndicatorAnimatorDelegate loadingIndicatorAnimatorDelegate) {
             return loadingIndicatorAnimatorDelegate.getMorphFactor();
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public void setValue(LoadingIndicatorAnimatorDelegate loadingIndicatorAnimatorDelegate, float f) {
             loadingIndicatorAnimatorDelegate.setMorphFactor(f);
         }
     };
 
-    static /* synthetic */ int access$004(LoadingIndicatorAnimatorDelegate loadingIndicatorAnimatorDelegate) {
+    static int access$004(LoadingIndicatorAnimatorDelegate loadingIndicatorAnimatorDelegate) {
         int i = loadingIndicatorAnimatorDelegate.morphFactorTarget + 1;
         loadingIndicatorAnimatorDelegate.morphFactorTarget = i;
         return i;
@@ -59,21 +57,18 @@ public class LoadingIndicatorAnimatorDelegate {
         this.specs = loadingIndicatorSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void registerDrawable(LoadingIndicatorDrawable loadingIndicatorDrawable) {
+    protected void registerDrawable(LoadingIndicatorDrawable loadingIndicatorDrawable) {
         this.drawable = loadingIndicatorDrawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startAnimator() {
+    void startAnimator() {
         maybeInitializeAnimators();
         resetPropertiesForNewStart();
         this.springAnimation.animateToFinalPosition(this.morphFactorTarget);
         this.animator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void cancelAnimatorImmediately() {
+    void cancelAnimatorImmediately() {
         ObjectAnimator objectAnimator = this.animator;
         if (objectAnimator != null) {
             objectAnimator.cancel();
@@ -84,8 +79,7 @@ public class LoadingIndicatorAnimatorDelegate {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void invalidateSpecValues() {
+    void invalidateSpecValues() {
         resetPropertiesForNewStart();
     }
 
@@ -105,8 +99,8 @@ public class LoadingIndicatorAnimatorDelegate {
             ofFloat.setDuration(650L);
             this.animator.setInterpolator(null);
             this.animator.setRepeatCount(-1);
-            this.animator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.loadingindicator.LoadingIndicatorAnimatorDelegate.1
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            this.animator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationRepeat(Animator animator) {
                     super.onAnimationRepeat(animator);
                     LoadingIndicatorAnimatorDelegate.this.springAnimation.animateToFinalPosition(LoadingIndicatorAnimatorDelegate.access$004(LoadingIndicatorAnimatorDelegate.this));
@@ -137,7 +131,6 @@ public class LoadingIndicatorAnimatorDelegate {
         this.indicatorState.color = ArgbEvaluatorCompat.getInstance().evaluate(MathUtils.clamp(this.morphFactor - (this.morphFactorTarget - 1), 0.0f, 1.0f), Integer.valueOf(i), Integer.valueOf(i2)).intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getAnimationFraction() {
         return this.animationFraction;
     }
@@ -151,7 +144,6 @@ public class LoadingIndicatorAnimatorDelegate {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getMorphFactor() {
         return this.morphFactor;
     }

@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class DialogBankTaxPaymentItemBinding implements ViewBinding {
     public final CustomCardView bankTaxPaymentItem;
     public final TextView bankTaxPaymentItemAmount;
@@ -29,7 +28,7 @@ public final class DialogBankTaxPaymentItemBinding implements ViewBinding {
         this.bankTaxPaymentItemName = bankTaxPaymentItemName;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

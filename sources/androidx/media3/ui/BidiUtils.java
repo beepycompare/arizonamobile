@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 final class BidiUtils {
     private static final String TAG = "BidiUtils";
     private static final Splitter LF_SPLITTER = Splitter.on("\n");
@@ -22,9 +21,8 @@ final class BidiUtils {
     BidiUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @EnsuresNonNullIf(expression = {"#1"}, result = true)
-    public static boolean containsRtl(CharSequence charSequence) {
+    static boolean containsRtl(CharSequence charSequence) {
         if (charSequence == null) {
             return false;
         }

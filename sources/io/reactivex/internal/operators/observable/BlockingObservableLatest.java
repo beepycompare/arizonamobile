@@ -11,7 +11,6 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class BlockingObservableLatest<T> implements Iterable<T> {
     final ObservableSource<T> source;
 
@@ -19,28 +18,27 @@ public final class BlockingObservableLatest<T> implements Iterable<T> {
         this.source = observableSource;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         BlockingObservableLatestIterator blockingObservableLatestIterator = new BlockingObservableLatestIterator();
         Observable.wrap(this.source).materialize().subscribe(blockingObservableLatestIterator);
         return blockingObservableLatestIterator;
     }
 
-    /* loaded from: classes5.dex */
     static final class BlockingObservableLatestIterator<T> extends DisposableObserver<Notification<T>> implements Iterator<T> {
         Notification<T> iteratorNotification;
         final Semaphore notify = new Semaphore(0);
         final AtomicReference<Notification<T>> value = new AtomicReference<>();
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
         }
 
         BlockingObservableLatestIterator() {
         }
 
-        @Override // io.reactivex.Observer
-        public /* bridge */ /* synthetic */ void onNext(Object obj) {
+        @Override
+        public void onNext(Object obj) {
             onNext((Notification) ((Notification) obj));
         }
 
@@ -50,12 +48,12 @@ public final class BlockingObservableLatest<T> implements Iterable<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             Notification<T> notification = this.iteratorNotification;
             if (notification != null && notification.isOnError()) {
@@ -79,7 +77,7 @@ public final class BlockingObservableLatest<T> implements Iterable<T> {
             return this.iteratorNotification.isOnNext();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public T next() {
             if (hasNext()) {
                 T value = this.iteratorNotification.getValue();
@@ -89,7 +87,7 @@ public final class BlockingObservableLatest<T> implements Iterable<T> {
             throw new NoSuchElementException();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException("Read-only iterator.");
         }

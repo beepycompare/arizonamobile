@@ -35,19 +35,16 @@ import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.channels.Channel;
 import kotlinx.coroutines.channels.ChannelKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Transformable.kt */
 @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0002\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B3\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007\u0012\u0006\u0010\n\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\t¢\u0006\u0004\b\f\u0010\rJ\b\u0010\u0014\u001a\u00020\u0015H\u0016J2\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u0004\u001a\u00020\u00052\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u00072\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\tJ'\u0010\u001a\u001a\u00020\u00152\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0016¢\u0006\u0004\b!\u0010\"J\b\u0010#\u001a\u00020\u0015H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0002X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006$"}, d2 = {"Landroidx/compose/foundation/gestures/TransformableNode;", "Landroidx/compose/ui/node/DelegatingNode;", "Landroidx/compose/ui/node/PointerInputModifierNode;", "Landroidx/compose/ui/node/CompositionLocalConsumerModifierNode;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/gestures/TransformableState;", "canPan", "Lkotlin/Function1;", "Landroidx/compose/ui/geometry/Offset;", "", "lockRotationOnZoomPan", "enabled", "<init>", "(Landroidx/compose/foundation/gestures/TransformableState;Lkotlin/jvm/functions/Function1;ZZ)V", "updatedCanPan", "channel", "Lkotlinx/coroutines/channels/Channel;", "Landroidx/compose/foundation/gestures/TransformEvent;", "scrollConfig", "Landroidx/compose/foundation/gestures/ScrollConfig;", "onAttach", "", "pointerInputNode", "Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNode;", "pointerInputModifierMouse", "update", "onPointerEvent", "pointerEvent", "Landroidx/compose/ui/input/pointer/PointerEvent;", "pass", "Landroidx/compose/ui/input/pointer/PointerEventPass;", "bounds", "Landroidx/compose/ui/unit/IntSize;", "onPointerEvent-H0pRuoY", "(Landroidx/compose/ui/input/pointer/PointerEvent;Landroidx/compose/ui/input/pointer/PointerEventPass;J)V", "onCancelPointerInput", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TransformableNode extends DelegatingNode implements PointerInputModifierNode, CompositionLocalConsumerModifierNode {
+final class TransformableNode extends DelegatingNode implements PointerInputModifierNode, CompositionLocalConsumerModifierNode {
     private Function1<? super Offset, Boolean> canPan;
     private boolean enabled;
     private boolean lockRotationOnZoomPan;
     private PointerInputModifierNode pointerInputModifierMouse;
     private ScrollConfig scrollConfig;
     private TransformableState state;
-    private final Function1<Offset, Boolean> updatedCanPan = new Function1() { // from class: androidx.compose.foundation.gestures.TransformableNode$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function1
+    private final Function1<Offset, Boolean> updatedCanPan = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             boolean booleanValue;
             booleanValue = TransformableNode.this.canPan.invoke((Offset) obj).booleanValue();
@@ -55,228 +52,253 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
         }
     };
     private final Channel<TransformEvent> channel = ChannelKt.Channel$default(Integer.MAX_VALUE, null, null, 6, null);
-    private final SuspendingPointerInputModifierNode pointerInputNode = (SuspendingPointerInputModifierNode) delegate(SuspendingPointerInputFilterKt.SuspendingPointerInputModifierNode(new PointerInputEventHandler() { // from class: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1
+    private final SuspendingPointerInputModifierNode pointerInputNode = (SuspendingPointerInputModifierNode) delegate(SuspendingPointerInputFilterKt.SuspendingPointerInputModifierNode(new PointerInputEventHandler() {
 
-        /* compiled from: Transformable.kt */
         @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
         @DebugMetadata(c = "androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1", f = "Transformable.kt", i = {}, l = {199}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-        /* renamed from: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1  reason: invalid class name */
-        /* loaded from: classes.dex */
         static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            final /* synthetic */ PointerInputScope $this_SuspendingPointerInputModifierNode;
-            private /* synthetic */ Object L$0;
+            final PointerInputScope $this_SuspendingPointerInputModifierNode;
+            private Object L$0;
             int label;
-            final /* synthetic */ TransformableNode this$0;
+            final TransformableNode this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             AnonymousClass1(PointerInputScope pointerInputScope, TransformableNode transformableNode, Continuation<? super AnonymousClass1> continuation) {
                 super(2, continuation);
                 this.$this_SuspendingPointerInputModifierNode = pointerInputScope;
                 this.this$0 = transformableNode;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                 AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$this_SuspendingPointerInputModifierNode, this.this$0, continuation);
                 anonymousClass1.L$0 = obj;
                 return anonymousClass1;
             }
 
-            @Override // kotlin.jvm.functions.Function2
+            @Override
             public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                 return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* compiled from: Transformable.kt */
             @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
             @DebugMetadata(c = "androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$1", f = "Transformable.kt", i = {0, 0, 1}, l = {177, 180}, m = "invokeSuspend", n = {"$this$launch", "event", "$this$launch"}, s = {"L$0", "L$1", "L$0"}, v = 1)
-            /* renamed from: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$1  reason: invalid class name and collision with other inner class name */
-            /* loaded from: classes.dex */
-            public static final class C00081 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-                private /* synthetic */ Object L$0;
+            static final class C00081 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+                private Object L$0;
                 Object L$1;
                 Object L$2;
                 int label;
-                final /* synthetic */ TransformableNode this$0;
+                final TransformableNode this$0;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 C00081(TransformableNode transformableNode, Continuation<? super C00081> continuation) {
                     super(2, continuation);
                     this.this$0 = transformableNode;
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                     C00081 c00081 = new C00081(this.this$0, continuation);
                     c00081.L$0 = obj;
                     return c00081;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
+                @Override
                 public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                     return ((C00081) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
                 }
 
-                /* JADX WARN: Code restructure failed: missing block: B:22:0x0085, code lost:
-                    if (r10.transform(androidx.compose.foundation.MutatePriority.UserInput, new androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1.AnonymousClass1.C00081.C00091(r4, r9.this$0, null), r9) == r0) goto L22;
-                 */
-                /* JADX WARN: Multi-variable type inference failed */
-                /* JADX WARN: Removed duplicated region for block: B:15:0x003c  */
-                /* JADX WARN: Removed duplicated region for block: B:25:0x008a  */
-                /* JADX WARN: Removed duplicated region for block: B:29:0x0064 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-                /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:24:0x0088 -> B:13:0x0036). Please submit an issue!!! */
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public final Object invokeSuspend(Object obj) {
-                    CoroutineScope coroutineScope;
-                    T t;
-                    CoroutineScope coroutineScope2;
-                    Ref.ObjectRef objectRef;
-                    Ref.ObjectRef objectRef2;
-                    TransformableState transformableState;
-                    Channel channel;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    int i = this.label;
-                    if (i == 0) {
-                        ResultKt.throwOnFailure(obj);
-                        coroutineScope = (CoroutineScope) this.L$0;
-                    } else if (i == 1) {
-                        objectRef2 = (Ref.ObjectRef) this.L$2;
-                        objectRef = (Ref.ObjectRef) this.L$1;
-                        coroutineScope2 = (CoroutineScope) this.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        t = obj;
-                        objectRef2.element = t;
-                        if (objectRef.element instanceof TransformEvent.TransformStarted) {
-                            transformableState = this.this$0.state;
-                            this.L$0 = coroutineScope2;
-                            this.L$1 = null;
-                            this.L$2 = null;
-                            this.label = 2;
-                        }
-                        coroutineScope = coroutineScope2;
-                    } else if (i != 2) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        CoroutineScope coroutineScope3 = (CoroutineScope) this.L$0;
-                        try {
-                            ResultKt.throwOnFailure(obj);
-                        } catch (CancellationException unused) {
-                        }
-                        coroutineScope = coroutineScope3;
-                    }
-                    if (!CoroutineScopeKt.isActive(coroutineScope)) {
-                        objectRef2 = new Ref.ObjectRef();
-                        channel = this.this$0.channel;
-                        this.L$0 = coroutineScope;
-                        this.L$1 = objectRef2;
-                        this.L$2 = objectRef2;
-                        this.label = 1;
-                        Object receive = channel.receive(this);
-                        if (receive != coroutine_suspended) {
-                            coroutineScope2 = coroutineScope;
-                            t = receive;
-                            objectRef = objectRef2;
-                            objectRef2.element = t;
-                            if (objectRef.element instanceof TransformEvent.TransformStarted) {
-                            }
-                            coroutineScope = coroutineScope2;
-                            if (!CoroutineScopeKt.isActive(coroutineScope)) {
-                                return Unit.INSTANCE;
-                            }
-                        }
-                        return coroutine_suspended;
-                    }
+                public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+                    /*
+                        r9 = this;
+                        java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                        int r1 = r9.label
+                        r2 = 2
+                        r3 = 1
+                        if (r1 == 0) goto L2f
+                        if (r1 == r3) goto L1f
+                        if (r1 != r2) goto L17
+                        java.lang.Object r1 = r9.L$0
+                        kotlinx.coroutines.CoroutineScope r1 = (kotlinx.coroutines.CoroutineScope) r1
+                        kotlin.ResultKt.throwOnFailure(r10)     // Catch: java.util.concurrent.CancellationException -> L15
+                    L15:
+                        r10 = r1
+                        goto L36
+                    L17:
+                        java.lang.IllegalStateException r9 = new java.lang.IllegalStateException
+                        java.lang.String r10 = "call to 'resume' before 'invoke' with coroutine"
+                        r9.<init>(r10)
+                        throw r9
+                    L1f:
+                        java.lang.Object r1 = r9.L$2
+                        kotlin.jvm.internal.Ref$ObjectRef r1 = (kotlin.jvm.internal.Ref.ObjectRef) r1
+                        java.lang.Object r4 = r9.L$1
+                        kotlin.jvm.internal.Ref$ObjectRef r4 = (kotlin.jvm.internal.Ref.ObjectRef) r4
+                        java.lang.Object r5 = r9.L$0
+                        kotlinx.coroutines.CoroutineScope r5 = (kotlinx.coroutines.CoroutineScope) r5
+                        kotlin.ResultKt.throwOnFailure(r10)
+                        goto L5c
+                    L2f:
+                        kotlin.ResultKt.throwOnFailure(r10)
+                        java.lang.Object r10 = r9.L$0
+                        kotlinx.coroutines.CoroutineScope r10 = (kotlinx.coroutines.CoroutineScope) r10
+                    L36:
+                        boolean r1 = kotlinx.coroutines.CoroutineScopeKt.isActive(r10)
+                        if (r1 == 0) goto L8a
+                        kotlin.jvm.internal.Ref$ObjectRef r1 = new kotlin.jvm.internal.Ref$ObjectRef
+                        r1.<init>()
+                        androidx.compose.foundation.gestures.TransformableNode r4 = r9.this$0
+                        kotlinx.coroutines.channels.Channel r4 = androidx.compose.foundation.gestures.TransformableNode.access$getChannel$p(r4)
+                        r5 = r9
+                        kotlin.coroutines.Continuation r5 = (kotlin.coroutines.Continuation) r5
+                        r9.L$0 = r10
+                        r9.L$1 = r1
+                        r9.L$2 = r1
+                        r9.label = r3
+                        java.lang.Object r4 = r4.receive(r5)
+                        if (r4 != r0) goto L59
+                        goto L87
+                    L59:
+                        r5 = r10
+                        r10 = r4
+                        r4 = r1
+                    L5c:
+                        r1.element = r10
+                        T r10 = r4.element
+                        boolean r10 = r10 instanceof androidx.compose.foundation.gestures.TransformEvent.TransformStarted
+                        if (r10 == 0) goto L88
+                        androidx.compose.foundation.gestures.TransformableNode r10 = r9.this$0     // Catch: java.util.concurrent.CancellationException -> L88
+                        androidx.compose.foundation.gestures.TransformableState r10 = androidx.compose.foundation.gestures.TransformableNode.access$getState$p(r10)     // Catch: java.util.concurrent.CancellationException -> L88
+                        androidx.compose.foundation.MutatePriority r1 = androidx.compose.foundation.MutatePriority.UserInput     // Catch: java.util.concurrent.CancellationException -> L88
+                        androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$1$1 r6 = new androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$1$1     // Catch: java.util.concurrent.CancellationException -> L88
+                        androidx.compose.foundation.gestures.TransformableNode r7 = r9.this$0     // Catch: java.util.concurrent.CancellationException -> L88
+                        r8 = 0
+                        r6.<init>(r4, r7, r8)     // Catch: java.util.concurrent.CancellationException -> L88
+                        kotlin.jvm.functions.Function2 r6 = (kotlin.jvm.functions.Function2) r6     // Catch: java.util.concurrent.CancellationException -> L88
+                        r4 = r9
+                        kotlin.coroutines.Continuation r4 = (kotlin.coroutines.Continuation) r4     // Catch: java.util.concurrent.CancellationException -> L88
+                        r9.L$0 = r5     // Catch: java.util.concurrent.CancellationException -> L88
+                        r9.L$1 = r8     // Catch: java.util.concurrent.CancellationException -> L88
+                        r9.L$2 = r8     // Catch: java.util.concurrent.CancellationException -> L88
+                        r9.label = r2     // Catch: java.util.concurrent.CancellationException -> L88
+                        java.lang.Object r10 = r10.transform(r1, r6, r4)     // Catch: java.util.concurrent.CancellationException -> L88
+                        if (r10 != r0) goto L88
+                    L87:
+                        return r0
+                    L88:
+                        r10 = r5
+                        goto L36
+                    L8a:
+                        kotlin.Unit r9 = kotlin.Unit.INSTANCE
+                        return r9
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1.AnonymousClass1.C00081.invokeSuspend(java.lang.Object):java.lang.Object");
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* compiled from: Transformable.kt */
                 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/TransformScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
                 @DebugMetadata(c = "androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$1$1", f = "Transformable.kt", i = {0}, l = {190}, m = "invokeSuspend", n = {"$this$transform"}, s = {"L$0"}, v = 1)
-                /* renamed from: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$1$1  reason: invalid class name and collision with other inner class name */
-                /* loaded from: classes.dex */
-                public static final class C00091 extends SuspendLambda implements Function2<TransformScope, Continuation<? super Unit>, Object> {
-                    final /* synthetic */ Ref.ObjectRef<TransformEvent> $event;
-                    private /* synthetic */ Object L$0;
+                static final class C00091 extends SuspendLambda implements Function2<TransformScope, Continuation<? super Unit>, Object> {
+                    final Ref.ObjectRef<TransformEvent> $event;
+                    private Object L$0;
                     Object L$1;
                     int label;
-                    final /* synthetic */ TransformableNode this$0;
+                    final TransformableNode this$0;
 
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     C00091(Ref.ObjectRef<TransformEvent> objectRef, TransformableNode transformableNode, Continuation<? super C00091> continuation) {
                         super(2, continuation);
                         this.$event = objectRef;
                         this.this$0 = transformableNode;
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                         C00091 c00091 = new C00091(this.$event, this.this$0, continuation);
                         c00091.L$0 = obj;
                         return c00091;
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
+                    @Override
                     public final Object invoke(TransformScope transformScope, Continuation<? super Unit> continuation) {
                         return ((C00091) create(transformScope, continuation)).invokeSuspend(Unit.INSTANCE);
                     }
 
-                    /* JADX WARN: Multi-variable type inference failed */
-                    /* JADX WARN: Removed duplicated region for block: B:11:0x002f  */
-                    /* JADX WARN: Removed duplicated region for block: B:21:0x006b  */
-                    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:18:0x0065 -> B:20:0x0068). Please submit an issue!!! */
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     /*
                         Code decompiled incorrectly, please refer to instructions dump.
+                        To view partially-correct add '--show-bad-code' argument
                     */
-                    public final Object invokeSuspend(Object obj) {
-                        TransformScope transformScope;
-                        Channel channel;
-                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        int i = this.label;
-                        if (i == 0) {
-                            ResultKt.throwOnFailure(obj);
-                            transformScope = (TransformScope) this.L$0;
-                            if (!(this.$event.element instanceof TransformEvent.TransformStopped)) {
-                            }
-                        } else if (i != 1) {
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            Ref.ObjectRef<TransformEvent> objectRef = (Ref.ObjectRef) this.L$1;
-                            transformScope = (TransformScope) this.L$0;
-                            ResultKt.throwOnFailure(obj);
-                            T t = obj;
-                            objectRef.element = t;
-                            if (!(this.$event.element instanceof TransformEvent.TransformStopped)) {
-                                TransformEvent transformEvent = this.$event.element;
-                                TransformEvent.TransformDelta transformDelta = transformEvent instanceof TransformEvent.TransformDelta ? (TransformEvent.TransformDelta) transformEvent : null;
-                                if (transformDelta != null) {
-                                    transformScope.mo478transformByWithCentroidIEwrmTk(transformDelta.m644getCentroidF1C5BW0(), transformDelta.getZoomChange(), transformDelta.m645getPanChangeF1C5BW0(), transformDelta.getRotationChange());
-                                }
-                                objectRef = this.$event;
-                                channel = this.this$0.channel;
-                                this.L$0 = transformScope;
-                                this.L$1 = objectRef;
-                                this.label = 1;
-                                Object receive = channel.receive(this);
-                                t = receive;
-                                if (receive == coroutine_suspended) {
-                                    return coroutine_suspended;
-                                }
-                                objectRef.element = t;
-                                if (!(this.$event.element instanceof TransformEvent.TransformStopped)) {
-                                    return Unit.INSTANCE;
-                                }
-                            }
-                        }
+                    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+                        /*
+                            r10 = this;
+                            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                            int r1 = r10.label
+                            r2 = 1
+                            if (r1 == 0) goto L1f
+                            if (r1 != r2) goto L17
+                            java.lang.Object r1 = r10.L$1
+                            kotlin.jvm.internal.Ref$ObjectRef r1 = (kotlin.jvm.internal.Ref.ObjectRef) r1
+                            java.lang.Object r3 = r10.L$0
+                            androidx.compose.foundation.gestures.TransformScope r3 = (androidx.compose.foundation.gestures.TransformScope) r3
+                            kotlin.ResultKt.throwOnFailure(r11)
+                            goto L68
+                        L17:
+                            java.lang.IllegalStateException r10 = new java.lang.IllegalStateException
+                            java.lang.String r11 = "call to 'resume' before 'invoke' with coroutine"
+                            r10.<init>(r11)
+                            throw r10
+                        L1f:
+                            kotlin.ResultKt.throwOnFailure(r11)
+                            java.lang.Object r11 = r10.L$0
+                            androidx.compose.foundation.gestures.TransformScope r11 = (androidx.compose.foundation.gestures.TransformScope) r11
+                            r3 = r11
+                        L27:
+                            kotlin.jvm.internal.Ref$ObjectRef<androidx.compose.foundation.gestures.TransformEvent> r11 = r10.$event
+                            T r11 = r11.element
+                            boolean r11 = r11 instanceof androidx.compose.foundation.gestures.TransformEvent.TransformStopped
+                            if (r11 != 0) goto L6b
+                            kotlin.jvm.internal.Ref$ObjectRef<androidx.compose.foundation.gestures.TransformEvent> r11 = r10.$event
+                            T r11 = r11.element
+                            boolean r1 = r11 instanceof androidx.compose.foundation.gestures.TransformEvent.TransformDelta
+                            if (r1 == 0) goto L3a
+                            androidx.compose.foundation.gestures.TransformEvent$TransformDelta r11 = (androidx.compose.foundation.gestures.TransformEvent.TransformDelta) r11
+                            goto L3b
+                        L3a:
+                            r11 = 0
+                        L3b:
+                            if (r11 == 0) goto L50
+                            long r4 = r11.m644getCentroidF1C5BW0()
+                            float r6 = r11.getZoomChange()
+                            long r7 = r11.m645getPanChangeF1C5BW0()
+                            float r9 = r11.getRotationChange()
+                            r3.mo478transformByWithCentroidIEwrmTk(r4, r6, r7, r9)
+                        L50:
+                            kotlin.jvm.internal.Ref$ObjectRef<androidx.compose.foundation.gestures.TransformEvent> r1 = r10.$event
+                            androidx.compose.foundation.gestures.TransformableNode r11 = r10.this$0
+                            kotlinx.coroutines.channels.Channel r11 = androidx.compose.foundation.gestures.TransformableNode.access$getChannel$p(r11)
+                            r4 = r10
+                            kotlin.coroutines.Continuation r4 = (kotlin.coroutines.Continuation) r4
+                            r10.L$0 = r3
+                            r10.L$1 = r1
+                            r10.label = r2
+                            java.lang.Object r11 = r11.receive(r4)
+                            if (r11 != r0) goto L68
+                            return r0
+                        L68:
+                            r1.element = r11
+                            goto L27
+                        L6b:
+                            kotlin.Unit r10 = kotlin.Unit.INSTANCE
+                            return r10
+                        */
+                        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1.AnonymousClass1.C00081.C00091.invokeSuspend(java.lang.Object):java.lang.Object");
                     }
                 }
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Object invokeSuspend(Object obj) {
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 int i = this.label;
@@ -296,38 +318,33 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
                 return Unit.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* compiled from: Transformable.kt */
             @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
             @DebugMetadata(c = "androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$2", f = "Transformable.kt", i = {}, l = {201}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-            /* renamed from: androidx.compose.foundation.gestures.TransformableNode$pointerInputNode$1$1$2  reason: invalid class name */
-            /* loaded from: classes.dex */
-            public static final class AnonymousClass2 extends RestrictedSuspendLambda implements Function2<AwaitPointerEventScope, Continuation<? super Unit>, Object> {
-                final /* synthetic */ CoroutineScope $$this$coroutineScope;
-                private /* synthetic */ Object L$0;
+            static final class AnonymousClass2 extends RestrictedSuspendLambda implements Function2<AwaitPointerEventScope, Continuation<? super Unit>, Object> {
+                final CoroutineScope $$this$coroutineScope;
+                private Object L$0;
                 int label;
-                final /* synthetic */ TransformableNode this$0;
+                final TransformableNode this$0;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 AnonymousClass2(TransformableNode transformableNode, CoroutineScope coroutineScope, Continuation<? super AnonymousClass2> continuation) {
                     super(2, continuation);
                     this.this$0 = transformableNode;
                     this.$$this$coroutineScope = coroutineScope;
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                     AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.this$0, this.$$this$coroutineScope, continuation);
                     anonymousClass2.L$0 = obj;
                     return anonymousClass2;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
+                @Override
                 public final Object invoke(AwaitPointerEventScope awaitPointerEventScope, Continuation<? super Unit> continuation) {
                     return ((AnonymousClass2) create(awaitPointerEventScope, continuation)).invokeSuspend(Unit.INSTANCE);
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 public final Object invokeSuspend(Object obj) {
                     Channel channel;
                     boolean z;
@@ -368,7 +385,7 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
             }
         }
 
-        @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+        @Override
         public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
             boolean z;
             Object coroutineScope;
@@ -384,7 +401,7 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
         this.enabled = z2;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
         super.onAttach();
         this.scrollConfig = AndroidScrollable_androidKt.platformScrollConfig(this);
@@ -401,8 +418,7 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
         this.pointerInputNode.resetPointerInputHandler();
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
-    /* renamed from: onPointerEvent-H0pRuoY */
+    @Override
     public void mo257onPointerEventH0pRuoY(PointerEvent pointerEvent, PointerEventPass pointerEventPass, long j) {
         final ScrollConfig scrollConfig = this.scrollConfig;
         if (this.enabled) {
@@ -415,8 +431,8 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
                 } else if (!PointerType.m6758equalsimpl0(changes.get(i).m6688getTypeT8wyACA(), PointerType.Companion.m6763getMouseT8wyACA())) {
                     i++;
                 } else if (scrollConfig != null && this.pointerInputModifierMouse == null) {
-                    this.pointerInputModifierMouse = (PointerInputModifierNode) delegate(SuspendingPointerInputFilterKt.SuspendingPointerInputModifierNode(new PointerInputEventHandler() { // from class: androidx.compose.foundation.gestures.TransformableNode$onPointerEvent$2
-                        @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+                    this.pointerInputModifierMouse = (PointerInputModifierNode) delegate(SuspendingPointerInputFilterKt.SuspendingPointerInputModifierNode(new PointerInputEventHandler() {
+                        @Override
                         public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                             Channel channel;
                             Object detectNonTouchGestures;
@@ -435,7 +451,7 @@ public final class TransformableNode extends DelegatingNode implements PointerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onCancelPointerInput() {
         this.pointerInputNode.onCancelPointerInput();
         PointerInputModifierNode pointerInputModifierNode = this.pointerInputModifierMouse;

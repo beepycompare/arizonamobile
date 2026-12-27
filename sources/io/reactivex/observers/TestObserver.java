@@ -11,29 +11,27 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.internal.util.ExceptionHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implements Observer<T>, Disposable, MaybeObserver<T>, SingleObserver<T>, CompletableObserver {
     private final Observer<? super T> downstream;
     private QueueDisposable<T> qd;
     private final AtomicReference<Disposable> upstream;
 
-    /* loaded from: classes5.dex */
     enum EmptyObserver implements Observer<Object> {
         INSTANCE;
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
         }
     }
@@ -55,7 +53,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         this.downstream = observer;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         this.lastThread = Thread.currentThread();
         if (disposable == null) {
@@ -95,7 +93,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         if (!this.checkSubscriptionOnce) {
             this.checkSubscriptionOnce = true;
@@ -127,7 +125,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         if (!this.checkSubscriptionOnce) {
             this.checkSubscriptionOnce = true;
@@ -148,7 +146,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (!this.checkSubscriptionOnce) {
             this.checkSubscriptionOnce = true;
@@ -173,12 +171,12 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         dispose();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         DisposableHelper.dispose(this.upstream);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return DisposableHelper.isDisposed(this.upstream.get());
     }
@@ -187,7 +185,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         return this.upstream.get() != null;
     }
 
-    @Override // io.reactivex.observers.BaseTestConsumer
+    @Override
     public final TestObserver<T> assertSubscribed() {
         if (this.upstream.get() != null) {
             return this;
@@ -195,7 +193,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         throw fail("Not subscribed!");
     }
 
-    @Override // io.reactivex.observers.BaseTestConsumer
+    @Override
     public final TestObserver<T> assertNotSubscribed() {
         if (this.upstream.get() != null) {
             throw fail("Subscribed!");
@@ -258,7 +256,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         throw new AssertionError("Upstream is fuseable.");
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSuccess(T t) {
         onNext(t);
         onComplete();

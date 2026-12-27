@@ -3,7 +3,6 @@ package com.google.firebase.crashlytics.internal.model;
 import com.google.common.base.Ascii;
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_ApplicationExitInfo extends CrashlyticsReport.ApplicationExitInfo {
     private final List<CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch> buildIdMappingForArch;
     private final int importance;
@@ -27,47 +26,47 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo extends CrashlyticsR
         this.buildIdMappingForArch = list;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public int getPid() {
         return this.pid;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public String getProcessName() {
         return this.processName;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public int getReasonCode() {
         return this.reasonCode;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public int getImportance() {
         return this.importance;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public long getPss() {
         return this.pss;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public long getRss() {
         return this.rss;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public long getTimestamp() {
         return this.timestamp;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public String getTraceFile() {
         return this.traceFile;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo
+    @Override
     public List<CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch> getBuildIdMappingForArch() {
         return this.buildIdMappingForArch;
     }
@@ -102,9 +101,7 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo extends CrashlyticsR
         return hashCode2 ^ (list != null ? list.hashCode() : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.ApplicationExitInfo.Builder {
+    static final class Builder extends CrashlyticsReport.ApplicationExitInfo.Builder {
         private List<CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch> buildIdMappingForArch;
         private int importance;
         private int pid;
@@ -116,14 +113,17 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo extends CrashlyticsR
         private long timestamp;
         private String traceFile;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setPid(int i) {
             this.pid = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setProcessName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null processName");
@@ -132,54 +132,54 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo extends CrashlyticsR
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setReasonCode(int i) {
             this.reasonCode = i;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setImportance(int i) {
             this.importance = i;
             this.set$0 = (byte) (this.set$0 | 4);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setPss(long j) {
             this.pss = j;
             this.set$0 = (byte) (this.set$0 | 8);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setRss(long j) {
             this.rss = j;
             this.set$0 = (byte) (this.set$0 | Ascii.DLE);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setTimestamp(long j) {
             this.timestamp = j;
             this.set$0 = (byte) (this.set$0 | 32);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setTraceFile(String str) {
             this.traceFile = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.Builder setBuildIdMappingForArch(List<CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch> list) {
             this.buildIdMappingForArch = list;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo build() {
             if (this.set$0 != 63 || this.processName == null) {
                 StringBuilder sb = new StringBuilder();

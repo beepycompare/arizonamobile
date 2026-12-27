@@ -2,9 +2,11 @@ package com.google.common.collect;
 
 import java.util.Iterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class UnmodifiableIterator<E> implements Iterator<E> {
-    @Override // java.util.Iterator
+    protected UnmodifiableIterator() {
+    }
+
+    @Override
     @Deprecated
     public final void remove() {
         throw new UnsupportedOperationException();

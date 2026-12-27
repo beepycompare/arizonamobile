@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.cars.R;
-/* loaded from: classes3.dex */
 public final class CarsTextItemBinding implements ViewBinding {
     public final ConstraintLayout carsTextItem;
     public final TextView itemTitle;
@@ -22,7 +21,7 @@ public final class CarsTextItemBinding implements ViewBinding {
         this.itemValue = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -1,22 +1,19 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
-/* loaded from: classes5.dex */
 public final class Jd extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Nd f616a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ String c;
+    public final Nd f615a;
+    public final int b;
+    public final String c;
 
     public Jd(Nd nd, int i, String str) {
-        this.f616a = nd;
+        this.f615a = nd;
         this.b = i;
         this.c = str;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
-        Nd.a(this.f616a).a(new C0110aa(this.b, this.c));
+        Nd.a(this.f615a).a(new C0111aa(this.b, this.c));
     }
 }

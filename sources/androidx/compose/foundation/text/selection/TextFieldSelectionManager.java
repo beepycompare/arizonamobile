@@ -43,10 +43,7 @@ import androidx.compose.ui.unit.Dp;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import kotlin.Metadata;
 import kotlin.Pair;
-import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -56,9 +53,7 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
-/* compiled from: TextFieldSelectionManager.kt */
 @Metadata(d1 = {"\u0000\u0094\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b+\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0001\u0018\u00002\u00020\u0001B\u0013\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001a\u0010\u0099\u0001\u001a\u00020\u00112\t\u0010\u009a\u0001\u001a\u0004\u0018\u00010hH\u0002¢\u0006\u0003\b\u009b\u0001J\u0019\u0010\u009c\u0001\u001a\u00030\u0092\u00012\u0007\u0010\u009d\u0001\u001a\u00020XH\u0000¢\u0006\u0003\b\u009e\u0001J\u0010\u0010\u009f\u0001\u001a\u00030\u0092\u0001H\u0000¢\u0006\u0003\b \u0001J\u001a\u0010¡\u0001\u001a\u00020\u00112\t\b\u0002\u0010¢\u0001\u001a\u00020XH\u0000¢\u0006\u0003\b£\u0001J\u000f\u0010¤\u0001\u001a\u00020\u0011H\u0000¢\u0006\u0003\b¥\u0001J\u001c\u0010¦\u0001\u001a\u00020\u00112\u000b\b\u0002\u0010§\u0001\u001a\u0004\u0018\u00010eH\u0000¢\u0006\u0003\b¨\u0001J\u001b\u0010©\u0001\u001a\u00020\u00112\u0007\u0010ª\u0001\u001a\u00020hH\u0000¢\u0006\u0006\b«\u0001\u0010¬\u0001J\u001b\u0010\u00ad\u0001\u001a\u00020\u00112\u0007\u0010ª\u0001\u001a\u00020hH\u0000¢\u0006\u0006\b®\u0001\u0010¬\u0001J\u000f\u0010¯\u0001\u001a\u00020\u0011H\u0000¢\u0006\u0003\b°\u0001J\u000f\u0010º\u0001\u001a\u00020XH\u0000¢\u0006\u0003\b»\u0001J\u0010\u0010¼\u0001\u001a\u00020XH\u0080\b¢\u0006\u0003\b½\u0001J\u0013\u0010¾\u0001\u001a\u00020\u0011H\u0080@¢\u0006\u0006\b¿\u0001\u0010À\u0001J\u0019\u0010Á\u0001\u001a\u0012\u0012\u0005\u0012\u00030Ã\u0001\u0012\u0004\u0012\u00020h\u0018\u00010Â\u0001H\u0002J\u000f\u0010Ä\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bÅ\u0001J\u0010\u0010Æ\u0001\u001a\u00020XH\u0080\b¢\u0006\u0003\bÇ\u0001J\u000f\u0010È\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bÉ\u0001J\u0010\u0010Ê\u0001\u001a\u00020XH\u0080\b¢\u0006\u0003\bË\u0001J\u000f\u0010Ì\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bÍ\u0001J\u000f\u0010Î\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bÏ\u0001J\u001d\u0010Ð\u0001\u001a\u0005\u0018\u00010Ñ\u00012\t\b\u0002\u0010Ò\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bÓ\u0001J\u001c\u0010Ô\u0001\u001a\u0004\u0018\u00010$2\t\b\u0002\u0010Ò\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bÕ\u0001J\u0012\u0010Ö\u0001\u001a\u0005\u0018\u00010Ñ\u0001H\u0000¢\u0006\u0003\b×\u0001J\u0018\u0010Ö\u0001\u001a\u00020\u00112\u0007\u0010Ø\u0001\u001a\u00020$H\u0000¢\u0006\u0003\b×\u0001J\u0012\u0010Ù\u0001\u001a\u0005\u0018\u00010Ñ\u0001H\u0000¢\u0006\u0003\bÚ\u0001J\u0011\u0010Û\u0001\u001a\u0004\u0018\u00010$H\u0000¢\u0006\u0003\bÜ\u0001J\u000f\u0010Ý\u0001\u001a\u00020\u0011H\u0000¢\u0006\u0003\bÞ\u0001J\u000f\u0010ß\u0001\u001a\u00020\u0011H\u0000¢\u0006\u0003\bà\u0001J\u001b\u0010á\u0001\u001a\u00020e2\u0007\u0010\u009d\u0001\u001a\u00020XH\u0000¢\u0006\u0006\bâ\u0001\u0010ã\u0001J\u0019\u0010ä\u0001\u001a\u00030å\u00012\u0007\u0010\u009d\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bæ\u0001J\u001c\u0010ç\u0001\u001a\u00020e2\b\u0010è\u0001\u001a\u00030é\u0001H\u0000¢\u0006\u0006\bê\u0001\u0010ë\u0001J\u0012\u0010ì\u0001\u001a\u00020\u00112\u0007\u0010í\u0001\u001a\u00020XH\u0002J\u000f\u0010î\u0001\u001a\u00020\u0011H\u0000¢\u0006\u0003\bï\u0001J\f\u0010ð\u0001\u001a\u0005\u0018\u00010Ñ\u0001H\u0002J\u000f\u0010ñ\u0001\u001a\u00020\u0011H\u0000¢\u0006\u0003\bò\u0001J\u0019\u0010ó\u0001\u001a\u00020\u00112\u0007\u0010§\u0001\u001a\u00020e¢\u0006\u0006\bô\u0001\u0010¬\u0001J\u000f\u0010õ\u0001\u001a\u00020XH\u0000¢\u0006\u0003\bö\u0001J\n\u0010÷\u0001\u001a\u00030ø\u0001H\u0002JT\u0010ù\u0001\u001a\u00020h2\u0006\u0010\u001e\u001a\u00020\u00102\u0007\u0010ú\u0001\u001a\u00020e2\u0007\u0010û\u0001\u001a\u00020X2\u0007\u0010\u009d\u0001\u001a\u00020X2\b\u0010ü\u0001\u001a\u00030ý\u00012\u0007\u0010þ\u0001\u001a\u00020X2\n\u0010ÿ\u0001\u001a\u0005\u0018\u00010\u0080\u0002H\u0002¢\u0006\u0006\b\u0081\u0002\u0010\u0082\u0002J\u0013\u0010\u0083\u0002\u001a\u00020\u00112\b\u0010\u0084\u0002\u001a\u00030\u0085\u0002H\u0002J$\u0010\u0086\u0002\u001a\u00020\u00102\u0007\u0010\u0087\u0002\u001a\u00020$2\u0007\u0010\u009a\u0001\u001a\u00020hH\u0002¢\u0006\u0006\b\u0088\u0002\u0010\u0089\u0002R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u001a\u0010\b\u001a\u00020\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR&\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00110\u000fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001c\u0010\u0016\u001a\u0004\u0018\u00010\u0017X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00100\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u001e\u001a\u00020\u00102\u0006\u0010\u001e\u001a\u00020\u00108@@@X\u0080\u000e¢\u0006\f\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R\u0016\u0010#\u001a\u0004\u0018\u00010$8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b%\u0010&R\u001a\u0010'\u001a\u00020(X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R\"\u0010-\u001a\n\u0012\u0004\u0012\u00020\u0011\u0018\u00010.X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b/\u00100\"\u0004\b1\u00102R\u001c\u00103\u001a\u0004\u0018\u000104X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b5\u00106\"\u0004\b7\u00108R\u001c\u00109\u001a\u0004\u0018\u00010:X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u001c\u0010?\u001a\u0004\u0018\u00010@X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bA\u0010B\"\u0004\bC\u0010DR\u001c\u0010E\u001a\u0004\u0018\u00010FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bG\u0010H\"\u0004\bI\u0010JR\u001c\u0010K\u001a\u0004\u0018\u00010LX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bM\u0010N\"\u0004\bO\u0010PR\u001c\u0010Q\u001a\u0004\u0018\u00010RX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bS\u0010T\"\u0004\bU\u0010VR+\u0010Y\u001a\u00020X2\u0006\u0010W\u001a\u00020X8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b^\u0010_\u001a\u0004\bZ\u0010[\"\u0004\b\\\u0010]R+\u0010`\u001a\u00020X2\u0006\u0010W\u001a\u00020X8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bc\u0010_\u001a\u0004\ba\u0010[\"\u0004\bb\u0010]R\u0010\u0010d\u001a\u00020eX\u0082\u000e¢\u0006\u0004\n\u0002\u0010fR\u0010\u0010g\u001a\u0004\u0018\u00010hX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010i\u001a\u00020eX\u0082\u000e¢\u0006\u0004\n\u0002\u0010fR/\u0010k\u001a\u0004\u0018\u00010j2\b\u0010W\u001a\u0004\u0018\u00010j8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bp\u0010_\u001a\u0004\bl\u0010m\"\u0004\bn\u0010oR/\u0010q\u001a\u0004\u0018\u00010e2\b\u0010W\u001a\u0004\u0018\u00010e8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bv\u0010_\u001a\u0004\br\u0010s\"\u0004\bt\u0010uR\u000e\u0010w\u001a\u00020xX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010y\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010z\u001a\u0004\u0018\u00010{X\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010|\u001a\u0004\u0018\u00010hX\u0080\u000e¢\u0006\u000f\n\u0000\u001a\u0004\b}\u0010~\"\u0005\b\u007f\u0010\u0080\u0001R/\u0010\u0081\u0001\u001a\u00020X2\u0006\u0010W\u001a\u00020X8B@BX\u0082\u008e\u0002¢\u0006\u0015\n\u0005\b\u0084\u0001\u0010_\u001a\u0005\b\u0082\u0001\u0010[\"\u0005\b\u0083\u0001\u0010]R,\u0010\u0085\u0001\u001a\u00030\u0086\u00018\u0000@\u0000X\u0081\u000e¢\u0006\u001a\n\u0000\u0012\u0006\b\u0087\u0001\u0010\u0088\u0001\u001a\u0006\b\u0089\u0001\u0010\u008a\u0001\"\u0006\b\u008b\u0001\u0010\u008c\u0001R\u0015\u0010\u008d\u0001\u001a\u00030\u008e\u00018F¢\u0006\b\u001a\u0006\b\u008f\u0001\u0010\u0090\u0001R\u0018\u0010\u0091\u0001\u001a\u00030\u0092\u0001X\u0080\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0093\u0001\u0010\u0094\u0001R\u0018\u0010\u0095\u0001\u001a\u00030\u0096\u0001X\u0080\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0097\u0001\u0010\u0098\u0001R\u001d\u0010±\u0001\u001a\u00020XX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b²\u0001\u0010[\"\u0005\b³\u0001\u0010]R\u001e\u0010´\u0001\u001a\u00020X8@X\u0080\u0004¢\u0006\u000f\u0012\u0006\bµ\u0001\u0010\u0088\u0001\u001a\u0005\b¶\u0001\u0010[R\u0016\u0010·\u0001\u001a\u00020X8BX\u0082\u0004¢\u0006\u0007\u001a\u0005\b·\u0001\u0010[R\u0016\u0010¸\u0001\u001a\u00020X8BX\u0082\u0004¢\u0006\u0007\u001a\u0005\b¹\u0001\u0010[¨\u0006\u008a\u0002"}, d2 = {"Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;", "", "undoManager", "Landroidx/compose/foundation/text/UndoManager;", "<init>", "(Landroidx/compose/foundation/text/UndoManager;)V", "getUndoManager", "()Landroidx/compose/foundation/text/UndoManager;", "offsetMapping", "Landroidx/compose/ui/text/input/OffsetMapping;", "getOffsetMapping$foundation", "()Landroidx/compose/ui/text/input/OffsetMapping;", "setOffsetMapping$foundation", "(Landroidx/compose/ui/text/input/OffsetMapping;)V", "onValueChange", "Lkotlin/Function1;", "Landroidx/compose/ui/text/input/TextFieldValue;", "", "getOnValueChange$foundation", "()Lkotlin/jvm/functions/Function1;", "setOnValueChange$foundation", "(Lkotlin/jvm/functions/Function1;)V", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/text/LegacyTextFieldState;", "getState$foundation", "()Landroidx/compose/foundation/text/LegacyTextFieldState;", "setState$foundation", "(Landroidx/compose/foundation/text/LegacyTextFieldState;)V", "valueState", "Landroidx/compose/runtime/MutableState;", "value", "getValue$foundation", "()Landroidx/compose/ui/text/input/TextFieldValue;", "setValue$foundation", "(Landroidx/compose/ui/text/input/TextFieldValue;)V", "transformedText", "Landroidx/compose/ui/text/AnnotatedString;", "getTransformedText$foundation", "()Landroidx/compose/ui/text/AnnotatedString;", "visualTransformation", "Landroidx/compose/ui/text/input/VisualTransformation;", "getVisualTransformation$foundation", "()Landroidx/compose/ui/text/input/VisualTransformation;", "setVisualTransformation$foundation", "(Landroidx/compose/ui/text/input/VisualTransformation;)V", "requestAutofillAction", "Lkotlin/Function0;", "getRequestAutofillAction$foundation", "()Lkotlin/jvm/functions/Function0;", "setRequestAutofillAction$foundation", "(Lkotlin/jvm/functions/Function0;)V", "clipboard", "Landroidx/compose/ui/platform/Clipboard;", "getClipboard$foundation", "()Landroidx/compose/ui/platform/Clipboard;", "setClipboard$foundation", "(Landroidx/compose/ui/platform/Clipboard;)V", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "getCoroutineScope$foundation", "()Lkotlinx/coroutines/CoroutineScope;", "setCoroutineScope$foundation", "(Lkotlinx/coroutines/CoroutineScope;)V", "platformSelectionBehaviors", "Landroidx/compose/foundation/text/selection/PlatformSelectionBehaviors;", "getPlatformSelectionBehaviors$foundation", "()Landroidx/compose/foundation/text/selection/PlatformSelectionBehaviors;", "setPlatformSelectionBehaviors$foundation", "(Landroidx/compose/foundation/text/selection/PlatformSelectionBehaviors;)V", "textToolbar", "Landroidx/compose/ui/platform/TextToolbar;", "getTextToolbar", "()Landroidx/compose/ui/platform/TextToolbar;", "setTextToolbar", "(Landroidx/compose/ui/platform/TextToolbar;)V", "hapticFeedBack", "Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "getHapticFeedBack", "()Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "setHapticFeedBack", "(Landroidx/compose/ui/hapticfeedback/HapticFeedback;)V", "focusRequester", "Landroidx/compose/ui/focus/FocusRequester;", "getFocusRequester", "()Landroidx/compose/ui/focus/FocusRequester;", "setFocusRequester", "(Landroidx/compose/ui/focus/FocusRequester;)V", "<set-?>", "", "editable", "getEditable", "()Z", "setEditable", "(Z)V", "editable$delegate", "Landroidx/compose/runtime/MutableState;", "enabled", "getEnabled", "setEnabled", "enabled$delegate", "dragBeginPosition", "Landroidx/compose/ui/geometry/Offset;", "J", "dragBeginSelection", "Landroidx/compose/ui/text/TextRange;", "dragTotalDistance", "Landroidx/compose/foundation/text/Handle;", "draggingHandle", "getDraggingHandle", "()Landroidx/compose/foundation/text/Handle;", "setDraggingHandle", "(Landroidx/compose/foundation/text/Handle;)V", "draggingHandle$delegate", "currentDragPosition", "getCurrentDragPosition-_m7T9-E", "()Landroidx/compose/ui/geometry/Offset;", "setCurrentDragPosition-_kEHs6E", "(Landroidx/compose/ui/geometry/Offset;)V", "currentDragPosition$delegate", "previousRawDragOffset", "", "oldValue", "previousSelectionLayout", "Landroidx/compose/foundation/text/selection/SelectionLayout;", "latestSelection", "getLatestSelection-MzsxiRA$foundation", "()Landroidx/compose/ui/text/TextRange;", "setLatestSelection-OEnZFl4$foundation", "(Landroidx/compose/ui/text/TextRange;)V", "hasAvailableTextToPaste", "getHasAvailableTextToPaste", "setHasAvailableTextToPaste", "hasAvailableTextToPaste$delegate", "toolbarRequester", "Landroidx/compose/foundation/text/contextmenu/modifier/ToolbarRequester;", "getToolbarRequester$foundation$annotations", "()V", "getToolbarRequester$foundation", "()Landroidx/compose/foundation/text/contextmenu/modifier/ToolbarRequester;", "setToolbarRequester$foundation", "(Landroidx/compose/foundation/text/contextmenu/modifier/ToolbarRequester;)V", "contextMenuAreaModifier", "Landroidx/compose/ui/Modifier;", "getContextMenuAreaModifier", "()Landroidx/compose/ui/Modifier;", "touchSelectionObserver", "Landroidx/compose/foundation/text/TextDragObserver;", "getTouchSelectionObserver$foundation", "()Landroidx/compose/foundation/text/TextDragObserver;", "mouseSelectionObserver", "Landroidx/compose/foundation/text/selection/MouseSelectionObserver;", "getMouseSelectionObserver$foundation", "()Landroidx/compose/foundation/text/selection/MouseSelectionObserver;", "maybeSuggestSelection", "selection", "maybeSuggestSelection-OEnZFl4", "handleDragObserver", "isStartHandle", "handleDragObserver$foundation", "cursorDragObserver", "cursorDragObserver$foundation", "enterSelectionMode", "showFloatingToolbar", "enterSelectionMode$foundation", "exitSelectionMode", "exitSelectionMode$foundation", "deselect", "position", "deselect-_kEHs6E$foundation", "setSelectionPreviewHighlight", "range", "setSelectionPreviewHighlight-5zc-tL8$foundation", "(J)V", "setDeletionPreviewHighlight", "setDeletionPreviewHighlight-5zc-tL8$foundation", "clearPreviewHighlight", "clearPreviewHighlight$foundation", "textToolbarShownViaProvider", "getTextToolbarShownViaProvider$foundation", "setTextToolbarShownViaProvider$foundation", "textToolbarShown", "getTextToolbarShown$foundation$annotations", "getTextToolbarShown$foundation", "isPassword", "hasSelection", "getHasSelection", "canShowCopyMenuItem", "canShowCopyMenuItem$foundation", "isCopyAllowed", "isCopyAllowed$foundation", "updateClipboardEntry", "updateClipboardEntry$foundation", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getContextTextAndSelection", "Lkotlin/Pair;", "", "canShowPasteMenuItem", "canShowPasteMenuItem$foundation", "isPasteAllowed", "isPasteAllowed$foundation", "canShowCutMenuItem", "canShowCutMenuItem$foundation", "isCutAllowed", "isCutAllowed$foundation", "canShowSelectAllMenuItem", "canShowSelectAllMenuItem$foundation", "canShowAutofillMenuItem", "canShowAutofillMenuItem$foundation", "copy", "Lkotlinx/coroutines/Job;", "cancelSelection", "copy$foundation", "copyWithResult", "copyWithResult$foundation", "paste", "paste$foundation", "text", "cut", "cut$foundation", "cutWithResult", "cutWithResult$foundation", "selectAll", "selectAll$foundation", "autofill", "autofill$foundation", "getHandlePosition", "getHandlePosition-tuRUvjQ$foundation", "(Z)J", "getHandleLineHeight", "", "getHandleLineHeight$foundation", "getCursorPosition", "density", "Landroidx/compose/ui/unit/Density;", "getCursorPosition-tuRUvjQ$foundation", "(Landroidx/compose/ui/unit/Density;)J", "updateFloatingToolbar", "show", "showSelectionToolbar", "showSelectionToolbar$foundation", "showSelectionToolbarViaTextToolbar", "hideSelectionToolbar", "hideSelectionToolbar$foundation", "selectWordAtPositionIfNotAlreadySelected", "selectWordAtPositionIfNotAlreadySelected-k-4lQ0M", "isTextChanged", "isTextChanged$foundation", "getContentRect", "Landroidx/compose/ui/geometry/Rect;", "updateSelection", "currentPosition", "isStartOfSelection", "adjustment", "Landroidx/compose/foundation/text/selection/SelectionAdjustment;", "isTouchBasedSelection", "hapticFeedbackType", "Landroidx/compose/ui/hapticfeedback/HapticFeedbackType;", "updateSelection-jSglsI8", "(Landroidx/compose/ui/text/input/TextFieldValue;JZZLandroidx/compose/foundation/text/selection/SelectionAdjustment;ZLandroidx/compose/ui/hapticfeedback/HapticFeedbackType;)J", "setHandleState", "handleState", "Landroidx/compose/foundation/text/HandleState;", "createTextFieldValue", "annotatedString", "createTextFieldValue-FDrldGo", "(Landroidx/compose/ui/text/AnnotatedString;J)Landroidx/compose/ui/text/input/TextFieldValue;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TextFieldSelectionManager {
     public static final int $stable = 8;
     private Clipboard clipboard;
@@ -95,10 +90,10 @@ public final class TextFieldSelectionManager {
         this(null, 1, null);
     }
 
-    public static /* synthetic */ void getTextToolbarShown$foundation$annotations() {
+    public static void getTextToolbarShown$foundation$annotations() {
     }
 
-    public static /* synthetic */ void getToolbarRequester$foundation$annotations() {
+    public static void getToolbarRequester$foundation$annotations() {
     }
 
     public TextFieldSelectionManager(UndoManager undoManager) {
@@ -110,8 +105,8 @@ public final class TextFieldSelectionManager {
         MutableState mutableStateOf$default6;
         this.undoManager = undoManager;
         this.offsetMapping = ValidatingOffsetMappingKt.getValidatingEmptyOffsetMappingIdentity();
-        this.onValueChange = new Function1() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.onValueChange = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 TextFieldValue textFieldValue = (TextFieldValue) obj;
@@ -137,22 +132,20 @@ public final class TextFieldSelectionManager {
         mutableStateOf$default6 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
         this.hasAvailableTextToPaste$delegate = mutableStateOf$default6;
         this.toolbarRequester = new ToolbarRequesterImpl();
-        this.touchSelectionObserver = new TextDragObserver() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$touchSelectionObserver$1
+        this.touchSelectionObserver = new TextDragObserver() {
             private TextRange runningSelection;
             private boolean isLongPressSelectionOnly = true;
             private SelectionAdjustment selectionAdjustmentMode = SelectionAdjustment.Companion.getNone();
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDown-k-4lQ0M */
+            @Override
             public void mo1641onDownk4lQ0M(long j) {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onUp() {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onStart-3MmeM6k */
+            @Override
             public void mo1643onStart3MmeM6k(long j, SelectionAdjustment selectionAdjustment) {
                 long j2;
                 TextLayoutResultProxy layoutResult;
@@ -202,101 +195,25 @@ public final class TextFieldSelectionManager {
                 }
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:31:0x0121  */
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDrag-k-4lQ0M */
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public void mo1642onDragk4lQ0M(long j) {
-                long j2;
-                TextLayoutResultProxy layoutResult;
-                long j3;
-                long j4;
-                TextRange textRange;
-                TextFieldSelectionManager textFieldSelectionManager;
-                TextRange textRange2;
-                long j5;
-                int m1679getOffsetForPosition3MmeM6k;
-                TextRange textRange3;
-                long m2103updateSelectionjSglsI8;
-                TextRange textRange4;
-                long j6;
-                SelectionAdjustment word;
-                if (!TextFieldSelectionManager.this.getEnabled() || TextFieldSelectionManager.this.getValue$foundation().getText().length() == 0) {
-                    return;
-                }
-                TextFieldSelectionManager textFieldSelectionManager2 = TextFieldSelectionManager.this;
-                j2 = textFieldSelectionManager2.dragTotalDistance;
-                textFieldSelectionManager2.dragTotalDistance = Offset.m5108plusMKHz9U(j2, j);
-                LegacyTextFieldState state$foundation = TextFieldSelectionManager.this.getState$foundation();
-                if (state$foundation != null && (layoutResult = state$foundation.getLayoutResult()) != null) {
-                    TextFieldSelectionManager textFieldSelectionManager3 = TextFieldSelectionManager.this;
-                    j3 = textFieldSelectionManager3.dragBeginPosition;
-                    j4 = textFieldSelectionManager3.dragTotalDistance;
-                    textFieldSelectionManager3.m2102setCurrentDragPosition_kEHs6E(Offset.m5092boximpl(Offset.m5108plusMKHz9U(j3, j4)));
-                    textRange = textFieldSelectionManager3.dragBeginSelection;
-                    if (textRange == null) {
-                        Offset m2105getCurrentDragPosition_m7T9E = textFieldSelectionManager3.m2105getCurrentDragPosition_m7T9E();
-                        Intrinsics.checkNotNull(m2105getCurrentDragPosition_m7T9E);
-                        if (!layoutResult.m1680isPositionOnTextk4lQ0M(m2105getCurrentDragPosition_m7T9E.m5113unboximpl())) {
-                            OffsetMapping offsetMapping$foundation = textFieldSelectionManager3.getOffsetMapping$foundation();
-                            j6 = textFieldSelectionManager3.dragBeginPosition;
-                            int transformedToOriginal = offsetMapping$foundation.transformedToOriginal(TextLayoutResultProxy.m1678getOffsetForPosition3MmeM6k$default(layoutResult, j6, false, 2, null));
-                            OffsetMapping offsetMapping$foundation2 = textFieldSelectionManager3.getOffsetMapping$foundation();
-                            Offset m2105getCurrentDragPosition_m7T9E2 = textFieldSelectionManager3.m2105getCurrentDragPosition_m7T9E();
-                            Intrinsics.checkNotNull(m2105getCurrentDragPosition_m7T9E2);
-                            if (transformedToOriginal == offsetMapping$foundation2.transformedToOriginal(TextLayoutResultProxy.m1678getOffsetForPosition3MmeM6k$default(layoutResult, m2105getCurrentDragPosition_m7T9E2.m5113unboximpl(), false, 2, null))) {
-                                word = SelectionAdjustment.Companion.getNone();
-                            } else {
-                                word = SelectionAdjustment.Companion.getWord();
-                            }
-                            SelectionAdjustment selectionAdjustment = word;
-                            TextFieldValue value$foundation = textFieldSelectionManager3.getValue$foundation();
-                            Offset m2105getCurrentDragPosition_m7T9E3 = textFieldSelectionManager3.m2105getCurrentDragPosition_m7T9E();
-                            Intrinsics.checkNotNull(m2105getCurrentDragPosition_m7T9E3);
-                            textFieldSelectionManager = textFieldSelectionManager3;
-                            m2103updateSelectionjSglsI8 = textFieldSelectionManager.m2103updateSelectionjSglsI8(value$foundation, m2105getCurrentDragPosition_m7T9E3.m5113unboximpl(), false, false, selectionAdjustment, true, HapticFeedbackType.m6118boximpl(HapticFeedbackType.Companion.m6134getTextHandleMove5zf0vsI()));
-                            this.runningSelection = TextRange.m7596boximpl(m2103updateSelectionjSglsI8);
-                            textRange4 = textFieldSelectionManager.dragBeginSelection;
-                            if (!TextRange.m7600equalsimpl(m2103updateSelectionjSglsI8, textRange4)) {
-                                this.isLongPressSelectionOnly = false;
-                            }
-                        }
-                    }
-                    textFieldSelectionManager = textFieldSelectionManager3;
-                    textRange2 = textFieldSelectionManager.dragBeginSelection;
-                    if (textRange2 != null) {
-                        m1679getOffsetForPosition3MmeM6k = TextRange.m7608getStartimpl(textRange2.m7612unboximpl());
-                    } else {
-                        j5 = textFieldSelectionManager.dragBeginPosition;
-                        m1679getOffsetForPosition3MmeM6k = layoutResult.m1679getOffsetForPosition3MmeM6k(j5, false);
-                    }
-                    Offset m2105getCurrentDragPosition_m7T9E4 = textFieldSelectionManager.m2105getCurrentDragPosition_m7T9E();
-                    Intrinsics.checkNotNull(m2105getCurrentDragPosition_m7T9E4);
-                    int m1679getOffsetForPosition3MmeM6k2 = layoutResult.m1679getOffsetForPosition3MmeM6k(m2105getCurrentDragPosition_m7T9E4.m5113unboximpl(), false);
-                    textRange3 = textFieldSelectionManager.dragBeginSelection;
-                    if (textRange3 == null && m1679getOffsetForPosition3MmeM6k == m1679getOffsetForPosition3MmeM6k2) {
-                        return;
-                    }
-                    TextFieldValue value$foundation2 = textFieldSelectionManager.getValue$foundation();
-                    Offset m2105getCurrentDragPosition_m7T9E5 = textFieldSelectionManager.m2105getCurrentDragPosition_m7T9E();
-                    Intrinsics.checkNotNull(m2105getCurrentDragPosition_m7T9E5);
-                    m2103updateSelectionjSglsI8 = textFieldSelectionManager.m2103updateSelectionjSglsI8(value$foundation2, m2105getCurrentDragPosition_m7T9E5.m5113unboximpl(), false, false, this.selectionAdjustmentMode, true, HapticFeedbackType.m6118boximpl(HapticFeedbackType.Companion.m6134getTextHandleMove5zf0vsI()));
-                    this.runningSelection = TextRange.m7596boximpl(m2103updateSelectionjSglsI8);
-                    textRange4 = textFieldSelectionManager.dragBeginSelection;
-                    if (!TextRange.m7600equalsimpl(m2103updateSelectionjSglsI8, textRange4)) {
-                    }
-                }
-                TextFieldSelectionManager.this.updateFloatingToolbar(false);
+            public void mo1642onDragk4lQ0M(long r11) {
+                /*
+                    Method dump skipped, instructions count: 297
+                    To view this dump add '--comments-level debug' option
+                */
+                throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.TextFieldSelectionManager$touchSelectionObserver$1.mo1642onDragk4lQ0M(long):void");
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onStop() {
                 onEnd();
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onCancel() {
                 onEnd();
             }
@@ -334,7 +251,7 @@ public final class TextFieldSelectionManager {
                 TextFieldSelectionManager.this.dragBeginSelection = null;
             }
         };
-        this.mouseSelectionObserver = new MouseSelectionObserver() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$mouseSelectionObserver$1
+        this.mouseSelectionObserver = new MouseSelectionObserver() {
             private TextRange initialSelection;
             private boolean isDoubleOrTripleClickSelectionOnly = true;
 
@@ -354,8 +271,7 @@ public final class TextFieldSelectionManager {
                 this.initialSelection = textRange;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onExtend-k-4lQ0M */
+            @Override
             public boolean mo1947onExtendk4lQ0M(long j) {
                 LegacyTextFieldState state$foundation = TextFieldSelectionManager.this.getState$foundation();
                 if (state$foundation == null || state$foundation.getLayoutResult() == null || !TextFieldSelectionManager.this.getEnabled()) {
@@ -370,8 +286,7 @@ public final class TextFieldSelectionManager {
                 return true;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onExtendDrag-k-4lQ0M */
+            @Override
             public boolean mo1948onExtendDragk4lQ0M(long j) {
                 LegacyTextFieldState state$foundation;
                 if (!TextFieldSelectionManager.this.getEnabled() || TextFieldSelectionManager.this.getValue$foundation().getText().length() == 0 || (state$foundation = TextFieldSelectionManager.this.getState$foundation()) == null || state$foundation.getLayoutResult() == null) {
@@ -381,8 +296,7 @@ public final class TextFieldSelectionManager {
                 return true;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onStart-9KIMszo */
+            @Override
             public boolean mo1949onStart9KIMszo(long j, SelectionAdjustment selectionAdjustment, int i) {
                 LegacyTextFieldState state$foundation;
                 long j2;
@@ -406,8 +320,7 @@ public final class TextFieldSelectionManager {
                 return true;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
-            /* renamed from: onDrag-3MmeM6k */
+            @Override
             public boolean mo1946onDrag3MmeM6k(long j, SelectionAdjustment selectionAdjustment) {
                 LegacyTextFieldState state$foundation;
                 if (!TextFieldSelectionManager.this.getEnabled() || TextFieldSelectionManager.this.getValue$foundation().getText().length() == 0 || (state$foundation = TextFieldSelectionManager.this.getState$foundation()) == null || state$foundation.getLayoutResult() == null) {
@@ -427,7 +340,7 @@ public final class TextFieldSelectionManager {
                 return m2103updateSelectionjSglsI8;
             }
 
-            @Override // androidx.compose.foundation.text.selection.MouseSelectionObserver
+            @Override
             public void onDragDone() {
                 if (this.isDoubleOrTripleClickSelectionOnly) {
                     TextFieldSelectionManager.this.m2101maybeSuggestSelectionOEnZFl4(this.initialSelection);
@@ -436,7 +349,7 @@ public final class TextFieldSelectionManager {
         };
     }
 
-    public /* synthetic */ TextFieldSelectionManager(UndoManager undoManager, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public TextFieldSelectionManager(UndoManager undoManager, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? null : undoManager);
     }
 
@@ -566,7 +479,6 @@ public final class TextFieldSelectionManager {
         this.enabled$delegate.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setDraggingHandle(Handle handle) {
         this.draggingHandle$delegate.setValue(handle);
     }
@@ -575,23 +487,18 @@ public final class TextFieldSelectionManager {
         return (Handle) this.draggingHandle$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setCurrentDragPosition-_kEHs6E  reason: not valid java name */
     public final void m2102setCurrentDragPosition_kEHs6E(Offset offset) {
         this.currentDragPosition$delegate.setValue(offset);
     }
 
-    /* renamed from: getCurrentDragPosition-_m7T9-E  reason: not valid java name */
     public final Offset m2105getCurrentDragPosition_m7T9E() {
         return (Offset) this.currentDragPosition$delegate.getValue();
     }
 
-    /* renamed from: getLatestSelection-MzsxiRA$foundation  reason: not valid java name */
     public final TextRange m2108getLatestSelectionMzsxiRA$foundation() {
         return this.latestSelection;
     }
 
-    /* renamed from: setLatestSelection-OEnZFl4$foundation  reason: not valid java name */
     public final void m2111setLatestSelectionOEnZFl4$foundation(TextRange textRange) {
         this.latestSelection = textRange;
     }
@@ -613,16 +520,15 @@ public final class TextFieldSelectionManager {
     }
 
     public final Modifier getContextMenuAreaModifier() {
-        return !getEnabled() ? Modifier.Companion : TextContextMenuToolbarHandlerModifierKt.textContextMenuToolbarHandler(TextContextMenuGesturesModifierKt.showTextContextMenuOnSecondaryClick(Modifier.Companion, new TextFieldSelectionManager$contextMenuAreaModifier$1(this, null)), this.toolbarRequester, new TextFieldSelectionManager$contextMenuAreaModifier$2(this, null), new TextFieldSelectionManager$contextMenuAreaModifier$3(this, null), new Function1() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return !getEnabled() ? Modifier.Companion : TextContextMenuToolbarHandlerModifierKt.textContextMenuToolbarHandler(TextContextMenuGesturesModifierKt.showTextContextMenuOnSecondaryClick(Modifier.Companion, new TextFieldSelectionManager$contextMenuAreaModifier$1(this, null)), this.toolbarRequester, new TextFieldSelectionManager$contextMenuAreaModifier$2(this, null), new TextFieldSelectionManager$contextMenuAreaModifier$3(this, null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TextFieldSelectionManager._get_contextMenuAreaModifier_$lambda$0(TextFieldSelectionManager.this, (LayoutCoordinates) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Rect _get_contextMenuAreaModifier_$lambda$0(TextFieldSelectionManager textFieldSelectionManager, LayoutCoordinates layoutCoordinates) {
+    static final Rect _get_contextMenuAreaModifier_$lambda$0(TextFieldSelectionManager textFieldSelectionManager, LayoutCoordinates layoutCoordinates) {
         LayoutCoordinates layoutCoordinates2;
         Rect contentRect = textFieldSelectionManager.getContentRect();
         LegacyTextFieldState legacyTextFieldState = textFieldSelectionManager.state;
@@ -640,8 +546,6 @@ public final class TextFieldSelectionManager {
         return this.mouseSelectionObserver;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: maybeSuggestSelection-OEnZFl4  reason: not valid java name */
     public final void m2101maybeSuggestSelectionOEnZFl4(TextRange textRange) {
         PlatformSelectionBehaviors platformSelectionBehaviors;
         AnnotatedString transformedText$foundation;
@@ -659,18 +563,16 @@ public final class TextFieldSelectionManager {
     }
 
     public final TextDragObserver handleDragObserver$foundation(final boolean z) {
-        return new TextDragObserver() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$handleDragObserver$1
-            @Override // androidx.compose.foundation.text.TextDragObserver
+        return new TextDragObserver() {
+            @Override
             public void onCancel() {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onStart-3MmeM6k */
+            @Override
             public void mo1643onStart3MmeM6k(long j, SelectionAdjustment selectionAdjustment) {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDown-k-4lQ0M */
+            @Override
             public void mo1641onDownk4lQ0M(long j) {
                 TextLayoutResultProxy layoutResult;
                 TextFieldSelectionManager.this.setDraggingHandle(z ? Handle.SelectionStart : Handle.SelectionEnd);
@@ -691,15 +593,14 @@ public final class TextFieldSelectionManager {
                 TextFieldSelectionManager.this.updateFloatingToolbar(false);
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onUp() {
                 TextFieldSelectionManager.this.setDraggingHandle(null);
                 TextFieldSelectionManager.this.m2102setCurrentDragPosition_kEHs6E(null);
                 TextFieldSelectionManager.this.updateFloatingToolbar(true);
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDrag-k-4lQ0M */
+            @Override
             public void mo1642onDragk4lQ0M(long j) {
                 long j2;
                 long j3;
@@ -719,7 +620,7 @@ public final class TextFieldSelectionManager {
                 TextFieldSelectionManager.this.updateFloatingToolbar(false);
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onStop() {
                 TextFieldSelectionManager.this.setDraggingHandle(null);
                 TextFieldSelectionManager.this.m2102setCurrentDragPosition_kEHs6E(null);
@@ -729,24 +630,22 @@ public final class TextFieldSelectionManager {
     }
 
     public final TextDragObserver cursorDragObserver$foundation() {
-        return new TextDragObserver() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$cursorDragObserver$1
-            @Override // androidx.compose.foundation.text.TextDragObserver
+        return new TextDragObserver() {
+            @Override
             public void onCancel() {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDown-k-4lQ0M */
+            @Override
             public void mo1641onDownk4lQ0M(long j) {
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onUp() {
                 TextFieldSelectionManager.this.setDraggingHandle(null);
                 TextFieldSelectionManager.this.m2102setCurrentDragPosition_kEHs6E(null);
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onStart-3MmeM6k */
+            @Override
             public void mo1643onStart3MmeM6k(long j, SelectionAdjustment selectionAdjustment) {
                 TextLayoutResultProxy layoutResult;
                 long m2053getAdjustedCoordinatesk4lQ0M = SelectionHandlesKt.m2053getAdjustedCoordinatesk4lQ0M(TextFieldSelectionManager.this.m2107getHandlePositiontuRUvjQ$foundation(true));
@@ -762,8 +661,7 @@ public final class TextFieldSelectionManager {
                 TextFieldSelectionManager.this.updateFloatingToolbar(false);
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
-            /* renamed from: onDrag-k-4lQ0M */
+            @Override
             public void mo1642onDragk4lQ0M(long j) {
                 long j2;
                 TextLayoutResultProxy layoutResult;
@@ -800,7 +698,7 @@ public final class TextFieldSelectionManager {
                 textFieldSelectionManager2.m2111setLatestSelectionOEnZFl4$foundation(TextRange.m7596boximpl(TextRange));
             }
 
-            @Override // androidx.compose.foundation.text.TextDragObserver
+            @Override
             public void onStop() {
                 TextFieldSelectionManager.this.setDraggingHandle(null);
                 TextFieldSelectionManager.this.m2102setCurrentDragPosition_kEHs6E(null);
@@ -808,7 +706,7 @@ public final class TextFieldSelectionManager {
         };
     }
 
-    public static /* synthetic */ void enterSelectionMode$foundation$default(TextFieldSelectionManager textFieldSelectionManager, boolean z, int i, Object obj) {
+    public static void enterSelectionMode$foundation$default(TextFieldSelectionManager textFieldSelectionManager, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -831,15 +729,13 @@ public final class TextFieldSelectionManager {
         setHandleState(HandleState.None);
     }
 
-    /* renamed from: deselect-_kEHs6E$foundation$default  reason: not valid java name */
-    public static /* synthetic */ void m2100deselect_kEHs6E$foundation$default(TextFieldSelectionManager textFieldSelectionManager, Offset offset, int i, Object obj) {
+    public static void m2100deselect_kEHs6E$foundation$default(TextFieldSelectionManager textFieldSelectionManager, Offset offset, int i, Object obj) {
         if ((i & 1) != 0) {
             offset = null;
         }
         textFieldSelectionManager.m2104deselect_kEHs6E$foundation(offset);
     }
 
-    /* renamed from: deselect-_kEHs6E$foundation  reason: not valid java name */
     public final void m2104deselect_kEHs6E$foundation(Offset offset) {
         int m7605getMaximpl;
         if (!TextRange.m7602getCollapsedimpl(getValue$foundation().m7858getSelectiond9O1mEE())) {
@@ -858,7 +754,6 @@ public final class TextFieldSelectionManager {
         updateFloatingToolbar(false);
     }
 
-    /* renamed from: setSelectionPreviewHighlight-5zc-tL8$foundation  reason: not valid java name */
     public final void m2112setSelectionPreviewHighlight5zctL8$foundation(long j) {
         LegacyTextFieldState legacyTextFieldState = this.state;
         if (legacyTextFieldState != null) {
@@ -874,7 +769,6 @@ public final class TextFieldSelectionManager {
         exitSelectionMode$foundation();
     }
 
-    /* renamed from: setDeletionPreviewHighlight-5zc-tL8$foundation  reason: not valid java name */
     public final void m2110setDeletionPreviewHighlight5zctL8$foundation(long j) {
         LegacyTextFieldState legacyTextFieldState = this.state;
         if (legacyTextFieldState != null) {
@@ -917,12 +811,10 @@ public final class TextFieldSelectionManager {
         return (textToolbar != null ? textToolbar.getStatus() : null) == TextToolbarStatus.Shown;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isPassword() {
         return this.visualTransformation instanceof PasswordVisualTransformation;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean getHasSelection() {
         return !TextRange.m7602getCollapsedimpl(getValue$foundation().m7858getSelectiond9O1mEE());
     }
@@ -931,54 +823,66 @@ public final class TextFieldSelectionManager {
         return getHasSelection() && !isPassword();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object updateClipboardEntry$foundation(Continuation<? super Unit> continuation) {
-        TextFieldSelectionManager$updateClipboardEntry$1 textFieldSelectionManager$updateClipboardEntry$1;
-        int i;
-        if (continuation instanceof TextFieldSelectionManager$updateClipboardEntry$1) {
-            textFieldSelectionManager$updateClipboardEntry$1 = (TextFieldSelectionManager$updateClipboardEntry$1) continuation;
-            if ((textFieldSelectionManager$updateClipboardEntry$1.label & Integer.MIN_VALUE) != 0) {
-                textFieldSelectionManager$updateClipboardEntry$1.label -= Integer.MIN_VALUE;
-                Object obj = textFieldSelectionManager$updateClipboardEntry$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = textFieldSelectionManager$updateClipboardEntry$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    Clipboard clipboard = this.clipboard;
-                    if (clipboard != null && ClipboardUtils_androidKt.isReadSupported(clipboard)) {
-                        textFieldSelectionManager$updateClipboardEntry$1.L$0 = this;
-                        textFieldSelectionManager$updateClipboardEntry$1.label = 1;
-                        obj = TextFieldSelectionManager_androidKt.hasAvailableTextToPaste(this, textFieldSelectionManager$updateClipboardEntry$1);
-                        if (obj == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    }
-                    return Unit.INSTANCE;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    this = (TextFieldSelectionManager) textFieldSelectionManager$updateClipboardEntry$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                this.setHasAvailableTextToPaste(((Boolean) obj).booleanValue());
-                return Unit.INSTANCE;
-            }
-        }
-        textFieldSelectionManager$updateClipboardEntry$1 = new TextFieldSelectionManager$updateClipboardEntry$1(this, continuation);
-        Object obj2 = textFieldSelectionManager$updateClipboardEntry$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = textFieldSelectionManager$updateClipboardEntry$1.label;
-        if (i != 0) {
-        }
-        this.setHasAvailableTextToPaste(((Boolean) obj2).booleanValue());
-        return Unit.INSTANCE;
+    public final java.lang.Object updateClipboardEntry$foundation(kotlin.coroutines.Continuation<? super kotlin.Unit> r5) {
+        /*
+            r4 = this;
+            boolean r0 = r5 instanceof androidx.compose.foundation.text.selection.TextFieldSelectionManager$updateClipboardEntry$1
+            if (r0 == 0) goto L14
+            r0 = r5
+            androidx.compose.foundation.text.selection.TextFieldSelectionManager$updateClipboardEntry$1 r0 = (androidx.compose.foundation.text.selection.TextFieldSelectionManager$updateClipboardEntry$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r5 = r0.label
+            int r5 = r5 - r2
+            r0.label = r5
+            goto L19
+        L14:
+            androidx.compose.foundation.text.selection.TextFieldSelectionManager$updateClipboardEntry$1 r0 = new androidx.compose.foundation.text.selection.TextFieldSelectionManager$updateClipboardEntry$1
+            r0.<init>(r4, r5)
+        L19:
+            java.lang.Object r5 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L36
+            if (r2 != r3) goto L2e
+            java.lang.Object r4 = r0.L$0
+            androidx.compose.foundation.text.selection.TextFieldSelectionManager r4 = (androidx.compose.foundation.text.selection.TextFieldSelectionManager) r4
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L4e
+        L2e:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L36:
+            kotlin.ResultKt.throwOnFailure(r5)
+            androidx.compose.ui.platform.Clipboard r5 = r4.clipboard
+            if (r5 == 0) goto L57
+            boolean r5 = androidx.compose.foundation.internal.ClipboardUtils_androidKt.isReadSupported(r5)
+            if (r5 != r3) goto L57
+            r0.L$0 = r4
+            r0.label = r3
+            java.lang.Object r5 = androidx.compose.foundation.text.selection.TextFieldSelectionManager_androidKt.hasAvailableTextToPaste(r4, r0)
+            if (r5 != r1) goto L4e
+            return r1
+        L4e:
+            java.lang.Boolean r5 = (java.lang.Boolean) r5
+            boolean r5 = r5.booleanValue()
+            r4.setHasAvailableTextToPaste(r5)
+        L57:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.TextFieldSelectionManager.updateClipboardEntry$foundation(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Pair<String, TextRange> getContextTextAndSelection() {
         String text;
         TextRange textRange;
@@ -1006,7 +910,7 @@ public final class TextFieldSelectionManager {
         return getEditable() && TextRange.m7602getCollapsedimpl(getValue$foundation().m7858getSelectiond9O1mEE());
     }
 
-    public static /* synthetic */ Job copy$foundation$default(TextFieldSelectionManager textFieldSelectionManager, boolean z, int i, Object obj) {
+    public static Job copy$foundation$default(TextFieldSelectionManager textFieldSelectionManager, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -1023,7 +927,7 @@ public final class TextFieldSelectionManager {
         return null;
     }
 
-    public static /* synthetic */ AnnotatedString copyWithResult$foundation$default(TextFieldSelectionManager textFieldSelectionManager, boolean z, int i, Object obj) {
+    public static AnnotatedString copyWithResult$foundation$default(TextFieldSelectionManager textFieldSelectionManager, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -1065,7 +969,6 @@ public final class TextFieldSelectionManager {
         }
     }
 
-    /* renamed from: getHandlePosition-tuRUvjQ$foundation  reason: not valid java name */
     public final long m2107getHandlePositiontuRUvjQ$foundation(boolean z) {
         TextLayoutResultProxy layoutResult;
         TextLayoutResult value;
@@ -1095,7 +998,6 @@ public final class TextFieldSelectionManager {
         return TextLayoutHelperKt.getLineHeight(value, m7608getStartimpl);
     }
 
-    /* renamed from: getCursorPosition-tuRUvjQ$foundation  reason: not valid java name */
     public final long m2106getCursorPositiontuRUvjQ$foundation(Density density) {
         int originalToTransformed = this.offsetMapping.originalToTransformed(TextRange.m7608getStartimpl(getValue$foundation().m7858getSelectiond9O1mEE()));
         LegacyTextFieldState legacyTextFieldState = this.state;
@@ -1106,7 +1008,6 @@ public final class TextFieldSelectionManager {
         return Offset.m5095constructorimpl((Float.floatToRawIntBits(cursorRect.getBottom()) & 4294967295L) | (Float.floatToRawIntBits(cursorRect.getLeft() + (density.mo434toPx0680j_4(TextFieldCursor_androidKt.getDefaultCursorThickness()) / 2.0f)) << 32));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateFloatingToolbar(boolean z) {
         LegacyTextFieldState legacyTextFieldState = this.state;
         if (legacyTextFieldState != null) {
@@ -1163,7 +1064,6 @@ public final class TextFieldSelectionManager {
         textToolbar.hide();
     }
 
-    /* renamed from: selectWordAtPositionIfNotAlreadySelected-k-4lQ0M  reason: not valid java name */
     public final void m2109selectWordAtPositionIfNotAlreadySelectedk4lQ0M(long j) {
         TextLayoutResultProxy layoutResult;
         LegacyTextFieldState legacyTextFieldState = this.state;
@@ -1177,7 +1077,6 @@ public final class TextFieldSelectionManager {
         return !Intrinsics.areEqual(this.oldValue.getText(), getValue$foundation().getText());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Rect getContentRect() {
         char c;
         long j;
@@ -1227,8 +1126,6 @@ public final class TextFieldSelectionManager {
         return Rect.Companion.getZero();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: updateSelection-jSglsI8  reason: not valid java name */
     public final long m2103updateSelectionjSglsI8(TextFieldValue textFieldValue, long j, boolean z, boolean z2, SelectionAdjustment selectionAdjustment, boolean z3, HapticFeedbackType hapticFeedbackType) {
         TextLayoutResultProxy layoutResult;
         int i;
@@ -1289,7 +1186,6 @@ public final class TextFieldSelectionManager {
         return TextRange2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setHandleState(HandleState handleState) {
         LegacyTextFieldState legacyTextFieldState = this.state;
         if (legacyTextFieldState != null) {
@@ -1302,8 +1198,6 @@ public final class TextFieldSelectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: createTextFieldValue-FDrldGo  reason: not valid java name */
     public final TextFieldValue m2099createTextFieldValueFDrldGo(AnnotatedString annotatedString, long j) {
         return new TextFieldValue(annotatedString, j, (TextRange) null, 4, (DefaultConstructorMarker) null);
     }

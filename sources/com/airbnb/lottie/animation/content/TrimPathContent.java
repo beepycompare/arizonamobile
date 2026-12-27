@@ -6,7 +6,6 @@ import com.airbnb.lottie.model.content.ShapeTrimPath;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class TrimPathContent implements Content, BaseKeyframeAnimation.AnimationListener {
     private final BaseKeyframeAnimation<?, Float> endAnimation;
     private final boolean hidden;
@@ -16,7 +15,7 @@ public class TrimPathContent implements Content, BaseKeyframeAnimation.Animation
     private final BaseKeyframeAnimation<?, Float> startAnimation;
     private final ShapeTrimPath.Type type;
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
     }
 
@@ -38,25 +37,23 @@ public class TrimPathContent implements Content, BaseKeyframeAnimation.Animation
         createAnimation3.addUpdateListener(this);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         for (int i = 0; i < this.listeners.size(); i++) {
             this.listeners.get(i).onValueChanged();
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addListener(BaseKeyframeAnimation.AnimationListener animationListener) {
+    void addListener(BaseKeyframeAnimation.AnimationListener animationListener) {
         this.listeners.add(animationListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShapeTrimPath.Type getType() {
+    ShapeTrimPath.Type getType() {
         return this.type;
     }
 

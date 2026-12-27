@@ -1,5 +1,4 @@
 package androidx.appcompat.app;
-/* loaded from: classes.dex */
 class TwilightCalculator {
     private static final float ALTIDUTE_CORRECTION_CIVIL_TWILIGHT = -0.10471976f;
     private static final float C1 = 0.0334196f;
@@ -19,8 +18,7 @@ class TwilightCalculator {
     TwilightCalculator() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static TwilightCalculator getInstance() {
+    static TwilightCalculator getInstance() {
         if (sInstance == null) {
             sInstance = new TwilightCalculator();
         }

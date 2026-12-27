@@ -8,10 +8,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutionException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractCache<K, V> implements Cache<K, V> {
 
-    /* loaded from: classes4.dex */
     public interface StatsCounter {
         void recordEviction();
 
@@ -26,17 +24,19 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         CacheStats snapshot();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void cleanUp() {
     }
 
-    @Override // com.google.common.cache.Cache
+    protected AbstractCache() {
+    }
+
+    @Override
     public V get(K key, Callable<? extends V> valueLoader) throws ExecutionException {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.cache.Cache
+    @Override
     public ImmutableMap<K, V> getAllPresent(Iterable<? extends Object> keys) {
         V ifPresent;
         LinkedHashMap newLinkedHashMap = Maps.newLinkedHashMap();
@@ -48,51 +48,50 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         return ImmutableMap.copyOf((Map) newLinkedHashMap);
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void put(K key, V value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void putAll(Map<? extends K, ? extends V> m) {
         for (Map.Entry<? extends K, ? extends V> entry : m.entrySet()) {
             put(entry.getKey(), entry.getValue());
         }
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public long size() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void invalidate(Object key) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void invalidateAll(Iterable<? extends Object> keys) {
         for (Object obj : keys) {
             invalidate(obj);
         }
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public void invalidateAll() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public CacheStats stats() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.cache.Cache
+    @Override
     public ConcurrentMap<K, V> asMap() {
         throw new UnsupportedOperationException();
     }
 
-    /* loaded from: classes4.dex */
     public static final class SimpleStatsCounter implements StatsCounter {
         private final LongAddable hitCount = LongAddables.create();
         private final LongAddable missCount = LongAddables.create();
@@ -108,34 +107,34 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
             return Long.MAX_VALUE;
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordHits(int count) {
             this.hitCount.add(count);
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordMisses(int count) {
             this.missCount.add(count);
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordLoadSuccess(long loadTime) {
             this.loadSuccessCount.increment();
             this.totalLoadTime.add(loadTime);
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordLoadException(long loadTime) {
             this.loadExceptionCount.increment();
             this.totalLoadTime.add(loadTime);
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordEviction() {
             this.evictionCount.increment();
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public CacheStats snapshot() {
             return new CacheStats(negativeToMaxValue(this.hitCount.sum()), negativeToMaxValue(this.missCount.sum()), negativeToMaxValue(this.loadSuccessCount.sum()), negativeToMaxValue(this.loadExceptionCount.sum()), negativeToMaxValue(this.totalLoadTime.sum()), negativeToMaxValue(this.evictionCount.sum()));
         }

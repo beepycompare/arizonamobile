@@ -1,20 +1,19 @@
 package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 abstract class zzafz {
     private static volatile int zza = 100;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void zza(Object obj, int i, long j);
+    zzafz() {
+    }
+
+    abstract void zza(Object obj, int i, long j);
 
     abstract void zzb(Object obj, int i, int i2);
 
     abstract void zzc(Object obj, int i, long j);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void zzd(Object obj, int i, zzacr zzacrVar);
+    abstract void zzd(Object obj, int i, zzacr zzacrVar);
 
     abstract void zze(Object obj, int i, Object obj2);
 
@@ -22,17 +21,13 @@ abstract class zzafz {
 
     abstract Object zzg(Object obj);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract Object zzh(Object obj);
+    abstract Object zzh(Object obj);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void zzi(Object obj, Object obj2);
+    abstract void zzi(Object obj, Object obj2);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void zzj(Object obj);
+    abstract void zzj(Object obj);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzk(Object obj, zzafo zzafoVar, int i) throws IOException {
+    final boolean zzk(Object obj, zzafo zzafoVar, int i) throws IOException {
         int zzc = zzafoVar.zzc();
         int i2 = zzc >>> 3;
         int i3 = zzc & 7;

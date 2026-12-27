@@ -9,7 +9,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.FuseToObservable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableElementAtMaybe<T> extends Maybe<T> implements FuseToObservable<T> {
     final long index;
     final ObservableSource<T> source;
@@ -19,17 +18,16 @@ public final class ObservableElementAtMaybe<T> extends Maybe<T> implements FuseT
         this.index = j;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     public void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new ElementAtObserver(maybeObserver, this.index));
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToObservable
+    @Override
     public Observable<T> fuseToObservable() {
         return RxJavaPlugins.onAssembly(new ObservableElementAt(this.source, this.index, null, false));
     }
 
-    /* loaded from: classes5.dex */
     static final class ElementAtObserver<T> implements Observer<T>, Disposable {
         long count;
         boolean done;
@@ -42,7 +40,7 @@ public final class ObservableElementAtMaybe<T> extends Maybe<T> implements FuseT
             this.index = j;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -50,17 +48,17 @@ public final class ObservableElementAtMaybe<T> extends Maybe<T> implements FuseT
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -75,7 +73,7 @@ public final class ObservableElementAtMaybe<T> extends Maybe<T> implements FuseT
             this.count = j + 1;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -85,7 +83,7 @@ public final class ObservableElementAtMaybe<T> extends Maybe<T> implements FuseT
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

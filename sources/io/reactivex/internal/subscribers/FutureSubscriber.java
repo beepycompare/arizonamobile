@@ -15,17 +15,16 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FutureSubscriber<T> extends CountDownLatch implements FlowableSubscriber<T>, Future<T>, Subscription {
     Throwable error;
     final AtomicReference<Subscription> upstream;
     T value;
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
     }
 
@@ -34,7 +33,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
         this.upstream = new AtomicReference<>();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean cancel(boolean z) {
         Subscription subscription;
         do {
@@ -50,17 +49,17 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
         return true;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         return this.upstream.get() == SubscriptionHelper.CANCELLED;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isDone() {
         return getCount() == 0;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public T get() throws InterruptedException, ExecutionException {
         if (getCount() != 0) {
             BlockingHelper.verifyNonBlocking();
@@ -76,7 +75,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
         return this.value;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public T get(long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
         if (getCount() != 0) {
             BlockingHelper.verifyNonBlocking();
@@ -94,12 +93,12 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
         return this.value;
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         SubscriptionHelper.setOnce(this.upstream, subscription, Long.MAX_VALUE);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.value != null) {
             this.upstream.get().cancel();
@@ -109,7 +108,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
         this.value = t;
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         Subscription subscription;
         do {
@@ -123,7 +122,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
         countDown();
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         Subscription subscription;
         if (this.value == null) {

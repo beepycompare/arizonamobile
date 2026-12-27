@@ -15,32 +15,29 @@ import androidx.core.view.accessibility.AccessibilityNodeProviderCompat;
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class AccessibilityDelegateCompat {
     private static final View.AccessibilityDelegate DEFAULT_DELEGATE = new View.AccessibilityDelegate();
     private final View.AccessibilityDelegate mBridge;
     private final View.AccessibilityDelegate mOriginalDelegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class AccessibilityDelegateAdapter extends View.AccessibilityDelegate {
+    static final class AccessibilityDelegateAdapter extends View.AccessibilityDelegate {
         final AccessibilityDelegateCompat mCompat;
 
         AccessibilityDelegateAdapter(AccessibilityDelegateCompat accessibilityDelegateCompat) {
             this.mCompat = accessibilityDelegateCompat;
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public boolean dispatchPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             return this.mCompat.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             this.mCompat.onInitializeAccessibilityEvent(view, accessibilityEvent);
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
             AccessibilityNodeInfoCompat wrap = AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo);
             wrap.setScreenReaderFocusable(ViewCompat.isScreenReaderFocusable(view));
@@ -55,27 +52,27 @@ public class AccessibilityDelegateCompat {
             }
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             this.mCompat.onPopulateAccessibilityEvent(view, accessibilityEvent);
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public boolean onRequestSendAccessibilityEvent(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
             return this.mCompat.onRequestSendAccessibilityEvent(viewGroup, view, accessibilityEvent);
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public void sendAccessibilityEvent(View view, int i) {
             this.mCompat.sendAccessibilityEvent(view, i);
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public void sendAccessibilityEventUnchecked(View view, AccessibilityEvent accessibilityEvent) {
             this.mCompat.sendAccessibilityEventUnchecked(view, accessibilityEvent);
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public AccessibilityNodeProvider getAccessibilityNodeProvider(View view) {
             AccessibilityNodeProviderCompat accessibilityNodeProvider = this.mCompat.getAccessibilityNodeProvider(view);
             if (accessibilityNodeProvider != null) {
@@ -84,7 +81,7 @@ public class AccessibilityDelegateCompat {
             return null;
         }
 
-        @Override // android.view.View.AccessibilityDelegate
+        @Override
         public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
             return this.mCompat.performAccessibilityAction(view, i, bundle);
         }
@@ -99,8 +96,7 @@ public class AccessibilityDelegateCompat {
         this.mBridge = new AccessibilityDelegateAdapter(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View.AccessibilityDelegate getBridge() {
+    View.AccessibilityDelegate getBridge() {
         return this.mBridge;
     }
 

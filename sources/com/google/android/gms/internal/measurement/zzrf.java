@@ -19,8 +19,6 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzrf {
     private static final Object zza = new Object();
     private static final Object zzb = new Object();
@@ -51,15 +49,15 @@ public final class zzrf {
             zza3.zza();
         }
         this.zzk = zza3.zzd();
-        this.zzg = Suppliers.memoize(new Supplier() { // from class: com.google.android.gms.internal.measurement.zzre
-            @Override // com.google.common.base.Supplier
-            public final /* synthetic */ Object get() {
+        this.zzg = Suppliers.memoize(new Supplier() {
+            @Override
+            public final Object get() {
                 return zzrf.this.zzd();
             }
         });
-        this.zzh = Suppliers.memoize(new Supplier() { // from class: com.google.android.gms.internal.measurement.zzqy
-            @Override // com.google.common.base.Supplier
-            public final /* synthetic */ Object get() {
+        this.zzh = Suppliers.memoize(new Supplier() {
+            @Override
+            public final Object get() {
                 return ((ListeningScheduledExecutorService) Preconditions.checkNotNull((ListeningScheduledExecutorService) Supplier.this.get())).schedule((Callable) zzrd.zza, 10000L, TimeUnit.MILLISECONDS);
             }
         });
@@ -98,9 +96,9 @@ public final class zzrf {
 
     public final ListenableFuture zza() {
         if (!zzky.zzb(this.zzc) && zzg().zze() + TimeUnit.HOURS.toMillis(24L) < System.currentTimeMillis()) {
-            return FluentFuture.from(Futures.nonCancellationPropagating((ListenableFuture) this.zzh.get())).transformAsync(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzrc
-                @Override // com.google.common.util.concurrent.AsyncFunction
-                public final /* synthetic */ ListenableFuture apply(Object obj) {
+            return FluentFuture.from(Futures.nonCancellationPropagating((ListenableFuture) this.zzh.get())).transformAsync(new AsyncFunction() {
+                @Override
+                public final ListenableFuture apply(Object obj) {
                     return zzrf.this.zzf((Void) obj);
                 }
             }, (ListeningScheduledExecutorService) Preconditions.checkNotNull((ListeningScheduledExecutorService) this.zze.get()));
@@ -130,19 +128,18 @@ public final class zzrf {
         return new zzqn(zzc, copyOf, zzb2, zzd, str, copyOf2, copyOf3, zzg.zza(), zzg.zzm(), zzg.zzl(), zzg.zzn());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzd() {
+    final ListenableFuture zzd() {
         ListeningScheduledExecutorService listeningScheduledExecutorService = (ListeningScheduledExecutorService) Preconditions.checkNotNull((ListeningScheduledExecutorService) this.zze.get());
-        final FluentFuture transform = FluentFuture.from(((zzmj) Preconditions.checkNotNull((zzmj) this.zzd.get())).zzd()).catching(zzmk.class, zzqz.zza, listeningScheduledExecutorService).transform(new Function() { // from class: com.google.android.gms.internal.measurement.zzra
-            @Override // com.google.common.base.Function
-            public final /* synthetic */ Object apply(Object obj) {
+        final FluentFuture transform = FluentFuture.from(((zzmj) Preconditions.checkNotNull((zzmj) this.zzd.get())).zzd()).catching(zzmk.class, zzqz.zza, listeningScheduledExecutorService).transform(new Function() {
+            @Override
+            public final Object apply(Object obj) {
                 zzrf.this.zze((zzno) obj);
                 return null;
             }
         }, listeningScheduledExecutorService);
-        transform.addListener(new Runnable() { // from class: com.google.android.gms.internal.measurement.zzrb
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        transform.addListener(new Runnable() {
+            @Override
+            public final void run() {
                 try {
                     Futures.getDone(ListenableFuture.this);
                 } catch (Exception e) {
@@ -155,8 +152,7 @@ public final class zzrf {
         return transform;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Void zze(zzno zznoVar) {
+    final Void zze(zzno zznoVar) {
         zzse zzseVar = new zzse();
         StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder(threadPolicy).permitDiskWrites().build());
@@ -187,8 +183,7 @@ public final class zzrf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzf(Void r1) {
+    final ListenableFuture zzf(Void r1) {
         return Futures.nonCancellationPropagating((ListenableFuture) this.zzg.get());
     }
 }

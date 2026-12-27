@@ -27,20 +27,18 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.ranges.RangesKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: FlexBox.kt */
 @Metadata(d1 = {"\u0000j\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u001a@\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u001c\u0010\u0006\u001a\u0018\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00010\u0007¢\u0006\u0002\b\t¢\u0006\u0002\b\nH\u0087\b¢\u0006\u0002\u0010\u000b\u001a\u001b\u0010\f\u001a\u00020\r2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00050\u000fH\u0001¢\u0006\u0002\u0010\u0010\u001aF\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010\u0018\u001a\u00020\u00122\u001d\u0010\u0019\u001a\u0019\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u001a¢\u0006\u0002\b\nH\u0082\b\u001ae\u0010\u001b\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010\u001c\u001a\u00020\u00122\u001d\u0010\u0019\u001a\u0019\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u001a¢\u0006\u0002\b\n2\u001d\u0010\u001d\u001a\u0019\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u001a¢\u0006\u0002\b\nH\u0082\b\u001aR\u0010\"\u001a\u00020\u0001\"\u0004\b\u0000\u0010#*\u0012\u0012\u0004\u0012\u0002H#0$j\b\u0012\u0004\u0012\u0002H#`%2\u0006\u0010&\u001a\u00020\u00122\u0006\u0010'\u001a\u00020\u00122\u0012\u0010(\u001a\u000e\u0012\u0004\u0012\u0002H#\u0012\u0004\u0012\u00020\u00010\u0007H\u0082\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0003\u001aR\u0010)\u001a\u00020\u0012\"\u0004\b\u0000\u0010#*\u0012\u0012\u0004\u0012\u0002H#0$j\b\u0012\u0004\u0012\u0002H#`%2\u0006\u0010&\u001a\u00020\u00122\u0006\u0010'\u001a\u00020\u00122\u0012\u0010*\u001a\u000e\u0012\u0004\u0012\u0002H#\u0012\u0004\u0012\u00020\u00120\u0007H\u0082\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0003\"\u0014\u0010\u001e\u001a\u00020\u001fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b \u0010!¨\u0006+"}, d2 = {"FlexBox", "", "modifier", "Landroidx/compose/ui/Modifier;", "config", "Landroidx/compose/foundation/layout/FlexBoxConfig;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/FlexBoxScope;", "Landroidx/compose/runtime/Composable;", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/layout/FlexBoxConfig;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "flexMultiContentMeasurePolicy", "Landroidx/compose/ui/layout/MeasurePolicy;", "flexBoxConfigState", "Landroidx/compose/runtime/State;", "(Landroidx/compose/runtime/State;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/layout/MeasurePolicy;", "intrinsicMainAxisSize", "", "flexBoxConfig", "Landroidx/compose/foundation/layout/ResolvedFlexBoxConfig;", "measurables", "", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "crossAxisAvailable", "mainAxisSize", "Lkotlin/Function2;", "intrinsicCrossAxisSize", "mainAxisAvailable", "crossAxisSize", "DefaultDensity", "Landroidx/compose/ui/unit/Density;", "getDefaultDensity", "()Landroidx/compose/ui/unit/Density;", "fastForEachUntil", ExifInterface.GPS_DIRECTION_TRUE, "Ljava/util/ArrayList;", "Lkotlin/collections/ArrayList;", "fromIndex", "toIndex", "action", "fastSumBy", "selector", "foundation-layout"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class FlexBoxKt {
-    private static final Density DefaultDensity = new Density() { // from class: androidx.compose.foundation.layout.FlexBoxKt$DefaultDensity$1
+    private static final Density DefaultDensity = new Density() {
         private final float density = 1.0f;
         private final float fontScale = 1.0f;
 
-        @Override // androidx.compose.ui.unit.Density
+        @Override
         public float getDensity() {
             return this.density;
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
+        @Override
         public float getFontScale() {
             return this.fontScale;
         }
@@ -134,41 +132,72 @@ public final class FlexBoxKt {
         return i4;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0061, code lost:
-        if (androidx.compose.foundation.layout.FlexWrap.m886equalsimpl0(r9, androidx.compose.foundation.layout.FlexWrap.m884constructorimpl(2)) != false) goto L14;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final int intrinsicCrossAxisSize(ResolvedFlexBoxConfig resolvedFlexBoxConfig, List<? extends IntrinsicMeasurable> list, int i, Function2<? super IntrinsicMeasurable, ? super Integer, Integer> function2, Function2<? super IntrinsicMeasurable, ? super Integer, Integer> function22) {
-        if (list.isEmpty()) {
-            return 0;
-        }
-        int mainAxisGap = resolvedFlexBoxConfig.mainAxisGap();
-        int crossAxisGap = resolvedFlexBoxConfig.crossAxisGap();
-        int size = list.size();
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < size; i5++) {
-            IntrinsicMeasurable intrinsicMeasurable = list.get(i5);
-            int intValue = function2.invoke(intrinsicMeasurable, Integer.MAX_VALUE).intValue();
-            int intValue2 = function22.invoke(intrinsicMeasurable, Integer.valueOf(intValue)).intValue();
-            int m1081getWrap7ziDAWk$foundation_layout = resolvedFlexBoxConfig.m1081getWrap7ziDAWk$foundation_layout();
-            FlexWrap.Companion companion = FlexWrap.Companion;
-            if (!FlexWrap.m886equalsimpl0(m1081getWrap7ziDAWk$foundation_layout, FlexWrap.m884constructorimpl(1))) {
-                int m1081getWrap7ziDAWk$foundation_layout2 = resolvedFlexBoxConfig.m1081getWrap7ziDAWk$foundation_layout();
-                FlexWrap.Companion companion2 = FlexWrap.Companion;
-            }
-            if (i4 != 0 && i4 + intValue > i) {
-                i2 += i3 + crossAxisGap;
-                i3 = intValue2;
-                i4 = intValue + mainAxisGap;
-            }
-            i4 += intValue + mainAxisGap;
-            i3 = Math.max(i3, intValue2);
-        }
-        return i2 + i3;
+    private static final int intrinsicCrossAxisSize(androidx.compose.foundation.layout.ResolvedFlexBoxConfig r11, java.util.List<? extends androidx.compose.ui.layout.IntrinsicMeasurable> r12, int r13, kotlin.jvm.functions.Function2<? super androidx.compose.ui.layout.IntrinsicMeasurable, ? super java.lang.Integer, java.lang.Integer> r14, kotlin.jvm.functions.Function2<? super androidx.compose.ui.layout.IntrinsicMeasurable, ? super java.lang.Integer, java.lang.Integer> r15) {
+        /*
+            boolean r0 = r12.isEmpty()
+            r1 = 0
+            if (r0 == 0) goto L8
+            return r1
+        L8:
+            int r0 = r11.mainAxisGap()
+            int r2 = r11.crossAxisGap()
+            r3 = r12
+            java.util.Collection r3 = (java.util.Collection) r3
+            int r3 = r3.size()
+            r4 = r1
+            r5 = r4
+            r6 = r5
+        L1a:
+            if (r1 >= r3) goto L78
+            java.lang.Object r7 = r12.get(r1)
+            androidx.compose.ui.layout.IntrinsicMeasurable r7 = (androidx.compose.ui.layout.IntrinsicMeasurable) r7
+            r8 = 2147483647(0x7fffffff, float:NaN)
+            java.lang.Integer r8 = java.lang.Integer.valueOf(r8)
+            java.lang.Object r8 = r14.invoke(r7, r8)
+            java.lang.Number r8 = (java.lang.Number) r8
+            int r8 = r8.intValue()
+            java.lang.Integer r9 = java.lang.Integer.valueOf(r8)
+            java.lang.Object r7 = r15.invoke(r7, r9)
+            java.lang.Number r7 = (java.lang.Number) r7
+            int r7 = r7.intValue()
+            int r9 = r11.m1081getWrap7ziDAWk$foundation_layout()
+            androidx.compose.foundation.layout.FlexWrap$Companion r10 = androidx.compose.foundation.layout.FlexWrap.Companion
+            r10 = 1
+            int r10 = androidx.compose.foundation.layout.FlexWrap.m884constructorimpl(r10)
+            boolean r9 = androidx.compose.foundation.layout.FlexWrap.m886equalsimpl0(r9, r10)
+            if (r9 != 0) goto L63
+            int r9 = r11.m1081getWrap7ziDAWk$foundation_layout()
+            androidx.compose.foundation.layout.FlexWrap$Companion r10 = androidx.compose.foundation.layout.FlexWrap.Companion
+            r10 = 2
+            int r10 = androidx.compose.foundation.layout.FlexWrap.m884constructorimpl(r10)
+            boolean r9 = androidx.compose.foundation.layout.FlexWrap.m886equalsimpl0(r9, r10)
+            if (r9 == 0) goto L6f
+        L63:
+            if (r6 == 0) goto L6f
+            int r9 = r6 + r8
+            if (r9 <= r13) goto L6f
+            int r5 = r5 + r2
+            int r4 = r4 + r5
+            int r8 = r8 + r0
+            r5 = r7
+            r6 = r8
+            goto L75
+        L6f:
+            int r8 = r8 + r0
+            int r6 = r6 + r8
+            int r5 = java.lang.Math.max(r5, r7)
+        L75:
+            int r1 = r1 + 1
+            goto L1a
+        L78:
+            int r4 = r4 + r5
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.layout.FlexBoxKt.intrinsicCrossAxisSize(androidx.compose.foundation.layout.ResolvedFlexBoxConfig, java.util.List, int, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2):int");
     }
 
     public static final Density getDefaultDensity() {

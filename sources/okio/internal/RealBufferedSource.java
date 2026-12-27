@@ -15,10 +15,7 @@ import okio.PeekSource;
 import okio.SegmentedByteString;
 import okio.Sink;
 import okio.Timeout;
-/* compiled from: RealBufferedSource.kt */
 @Metadata(d1 = {"\u0000h\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0005\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\n\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u001d\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\r\u0010\u0006\u001a\u00020\u0007*\u00020\u0002H\u0080\b\u001a\u0015\u0010\b\u001a\u00020\t*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\u0015\u0010\n\u001a\u00020\u0007*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\r\u0010\u000b\u001a\u00020\f*\u00020\u0002H\u0080\b\u001a\r\u0010\r\u001a\u00020\u000e*\u00020\u0002H\u0080\b\u001a\u0015\u0010\r\u001a\u00020\u000e*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\u0015\u0010\u000f\u001a\u00020\u0010*\u00020\u00022\u0006\u0010\u0011\u001a\u00020\u0012H\u0080\b\u001a\r\u0010\u0013\u001a\u00020\u0014*\u00020\u0002H\u0080\b\u001a\u0015\u0010\u0013\u001a\u00020\u0014*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\u0015\u0010\u0015\u001a\u00020\t*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0014H\u0080\b\u001a%\u0010\u0000\u001a\u00020\u0010*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00142\u0006\u0010\u0016\u001a\u00020\u00102\u0006\u0010\u0005\u001a\u00020\u0010H\u0080\b\u001a\u001d\u0010\u0015\u001a\u00020\t*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\u0015\u0010\u0017\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0018H\u0080\b\u001a\r\u0010\u0019\u001a\u00020\u001a*\u00020\u0002H\u0080\b\u001a\u0015\u0010\u0019\u001a\u00020\u001a*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a\u000f\u0010\u001b\u001a\u0004\u0018\u00010\u001a*\u00020\u0002H\u0080\b\u001a\u0015\u0010\u001c\u001a\u00020\u001a*\u00020\u00022\u0006\u0010\u001d\u001a\u00020\u0001H\u0080\b\u001a\r\u0010\u001e\u001a\u00020\u0010*\u00020\u0002H\u0080\b\u001a\r\u0010\u001f\u001a\u00020 *\u00020\u0002H\u0080\b\u001a\r\u0010!\u001a\u00020 *\u00020\u0002H\u0080\b\u001a\r\u0010\"\u001a\u00020\u0010*\u00020\u0002H\u0080\b\u001a\r\u0010#\u001a\u00020\u0010*\u00020\u0002H\u0080\b\u001a\r\u0010$\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010%\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010&\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010'\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\u0015\u0010(\u001a\u00020\t*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0001H\u0080\b\u001a%\u0010)\u001a\u00020\u0001*\u00020\u00022\u0006\u0010*\u001a\u00020\f2\u0006\u0010+\u001a\u00020\u00012\u0006\u0010,\u001a\u00020\u0001H\u0080\b\u001a:\u0010)\u001a\u00020\u0001*\u00020\u00022\u0006\u0010-\u001a\u00020\u000e2\b\b\u0002\u0010.\u001a\u00020\u00102\b\b\u0002\u0010\u0005\u001a\u00020\u00102\u0006\u0010+\u001a\u00020\u00012\b\b\u0002\u0010,\u001a\u00020\u0001H\u0000\u001a4\u0010/\u001a\u00020\u0007*\u00020\u00042\u0006\u0010-\u001a\u00020\u000e2\u0006\u0010.\u001a\u00020\u00102\u0006\u0010\u0005\u001a\u00020\u00102\u0006\u0010+\u001a\u00020\u00012\u0006\u0010,\u001a\u00020\u0001H\u0002\u001a\u001d\u00100\u001a\u00020\u0001*\u00020\u00022\u0006\u00101\u001a\u00020\u000e2\u0006\u0010+\u001a\u00020\u0001H\u0080\b\u001a-\u00102\u001a\u00020\u0007*\u00020\u00022\u0006\u0010\u0016\u001a\u00020\u00012\u0006\u0010-\u001a\u00020\u000e2\u0006\u0010.\u001a\u00020\u00102\u0006\u0010\u0005\u001a\u00020\u0010H\u0080\b\u001a\r\u00103\u001a\u000204*\u00020\u0002H\u0080\b\u001a\r\u00105\u001a\u00020\t*\u00020\u0002H\u0080\b\u001a\r\u00106\u001a\u000207*\u00020\u0002H\u0080\b\u001a\r\u00108\u001a\u00020\u001a*\u00020\u0002H\u0080\b¨\u00069"}, d2 = {"commonRead", "", "Lokio/RealBufferedSource;", "sink", "Lokio/Buffer;", "byteCount", "commonExhausted", "", "commonRequire", "", "commonRequest", "commonReadByte", "", "commonReadByteString", "Lokio/ByteString;", "commonSelect", "", "options", "Lokio/Options;", "commonReadByteArray", "", "commonReadFully", TypedValues.CycleType.S_WAVE_OFFSET, "commonReadAll", "Lokio/Sink;", "commonReadUtf8", "", "commonReadUtf8Line", "commonReadUtf8LineStrict", "limit", "commonReadUtf8CodePoint", "commonReadShort", "", "commonReadShortLe", "commonReadInt", "commonReadIntLe", "commonReadLong", "commonReadLongLe", "commonReadDecimalLong", "commonReadHexadecimalUnsignedLong", "commonSkip", "commonIndexOf", "b", "fromIndex", "toIndex", "bytes", "bytesOffset", "isMatchPossibleByExpandingBuffer", "commonIndexOfElement", "targetBytes", "commonRangeEquals", "commonPeek", "Lokio/BufferedSource;", "commonClose", "commonTimeout", "Lokio/Timeout;", "commonToString", "okio"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* renamed from: okio.internal.-RealBufferedSource */
-/* loaded from: classes6.dex */
 public final class RealBufferedSource {
     public static final long commonRead(okio.RealBufferedSource realBufferedSource, Buffer sink, long j) {
         Intrinsics.checkNotNullParameter(realBufferedSource, "<this>");
@@ -261,68 +258,122 @@ public final class RealBufferedSource {
         return realBufferedSource.bufferField.readLongLe();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x002e, code lost:
-        if (r4 == 0) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0031, code lost:
-        r0 = new java.lang.StringBuilder("Expected a digit or '-' but was 0x");
-        r1 = java.lang.Integer.toString(r8, kotlin.text.CharsKt.checkRadix(16));
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, "toString(...)");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0054, code lost:
-        throw new java.lang.NumberFormatException(r0.append(r1).toString());
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final long commonReadDecimalLong(okio.RealBufferedSource realBufferedSource) {
-        Intrinsics.checkNotNullParameter(realBufferedSource, "<this>");
-        realBufferedSource.require(1L);
-        long j = 0;
-        while (true) {
-            long j2 = j + 1;
-            if (!realBufferedSource.request(j2)) {
-                break;
-            }
-            byte b = realBufferedSource.bufferField.getByte(j);
-            if ((b < 48 || b > 57) && !(j == 0 && b == 45)) {
-                break;
-            }
-            j = j2;
-        }
-        return realBufferedSource.bufferField.readDecimalLong();
+    public static final long commonReadDecimalLong(okio.RealBufferedSource r10) {
+        /*
+            java.lang.String r0 = "<this>"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r0)
+            r0 = 1
+            r10.require(r0)
+            r2 = 0
+            r4 = r2
+        Ld:
+            long r6 = r4 + r0
+            boolean r8 = r10.request(r6)
+            if (r8 == 0) goto L55
+            okio.Buffer r8 = r10.bufferField
+            byte r8 = r8.getByte(r4)
+            r9 = 48
+            if (r8 < r9) goto L23
+            r9 = 57
+            if (r8 <= r9) goto L2c
+        L23:
+            int r4 = (r4 > r2 ? 1 : (r4 == r2 ? 0 : -1))
+            if (r4 != 0) goto L2e
+            r5 = 45
+            if (r8 == r5) goto L2c
+            goto L2e
+        L2c:
+            r4 = r6
+            goto Ld
+        L2e:
+            if (r4 == 0) goto L31
+            goto L55
+        L31:
+            java.lang.NumberFormatException r10 = new java.lang.NumberFormatException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "Expected a digit or '-' but was 0x"
+            r0.<init>(r1)
+            r1 = 16
+            int r1 = kotlin.text.CharsKt.checkRadix(r1)
+            java.lang.String r1 = java.lang.Integer.toString(r8, r1)
+            java.lang.String r2 = "toString(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            r10.<init>(r0)
+            throw r10
+        L55:
+            okio.Buffer r10 = r10.bufferField
+            long r0 = r10.readDecimalLong()
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.internal.RealBufferedSource.commonReadDecimalLong(okio.RealBufferedSource):long");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0036, code lost:
-        if (r0 == 0) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0039, code lost:
-        r0 = new java.lang.StringBuilder("Expected leading [0-9a-fA-F] character but was 0x");
-        r1 = java.lang.Integer.toString(r2, kotlin.text.CharsKt.checkRadix(16));
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, "toString(...)");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x005c, code lost:
-        throw new java.lang.NumberFormatException(r0.append(r1).toString());
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final long commonReadHexadecimalUnsignedLong(okio.RealBufferedSource realBufferedSource) {
-        Intrinsics.checkNotNullParameter(realBufferedSource, "<this>");
-        realBufferedSource.require(1L);
-        int i = 0;
-        while (true) {
-            int i2 = i + 1;
-            if (!realBufferedSource.request(i2)) {
-                break;
-            }
-            byte b = realBufferedSource.bufferField.getByte(i);
-            if ((b < 48 || b > 57) && ((b < 97 || b > 102) && (b < 65 || b > 70))) {
-                break;
-            }
-            i = i2;
-        }
-        return realBufferedSource.bufferField.readHexadecimalUnsignedLong();
+    public static final long commonReadHexadecimalUnsignedLong(okio.RealBufferedSource r5) {
+        /*
+            java.lang.String r0 = "<this>"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            r0 = 1
+            r5.require(r0)
+            r0 = 0
+        Lb:
+            int r1 = r0 + 1
+            long r2 = (long) r1
+            boolean r2 = r5.request(r2)
+            if (r2 == 0) goto L5d
+            okio.Buffer r2 = r5.bufferField
+            long r3 = (long) r0
+            byte r2 = r2.getByte(r3)
+            r3 = 48
+            if (r2 < r3) goto L23
+            r3 = 57
+            if (r2 <= r3) goto L34
+        L23:
+            r3 = 97
+            if (r2 < r3) goto L2b
+            r3 = 102(0x66, float:1.43E-43)
+            if (r2 <= r3) goto L34
+        L2b:
+            r3 = 65
+            if (r2 < r3) goto L36
+            r3 = 70
+            if (r2 <= r3) goto L34
+            goto L36
+        L34:
+            r0 = r1
+            goto Lb
+        L36:
+            if (r0 == 0) goto L39
+            goto L5d
+        L39:
+            java.lang.NumberFormatException r5 = new java.lang.NumberFormatException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "Expected leading [0-9a-fA-F] character but was 0x"
+            r0.<init>(r1)
+            r1 = 16
+            int r1 = kotlin.text.CharsKt.checkRadix(r1)
+            java.lang.String r1 = java.lang.Integer.toString(r2, r1)
+            java.lang.String r2 = "toString(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            r5.<init>(r0)
+            throw r5
+        L5d:
+            okio.Buffer r5 = r5.bufferField
+            long r0 = r5.readHexadecimalUnsignedLong()
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.internal.RealBufferedSource.commonReadHexadecimalUnsignedLong(okio.RealBufferedSource):long");
     }
 
     public static final void commonSkip(okio.RealBufferedSource realBufferedSource, long j) {
@@ -368,7 +419,7 @@ public final class RealBufferedSource {
         return -1L;
     }
 
-    public static /* synthetic */ long commonIndexOf$default(okio.RealBufferedSource realBufferedSource, ByteString byteString, int i, int i2, long j, long j2, int i3, Object obj) {
+    public static long commonIndexOf$default(okio.RealBufferedSource realBufferedSource, ByteString byteString, int i, int i2, long j, long j2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i = 0;
         }

@@ -12,7 +12,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class SingleDelayWithPublisher<T, U> extends Single<T> {
     final Publisher<U> other;
     final SingleSource<T> source;
@@ -22,12 +21,11 @@ public final class SingleDelayWithPublisher<T, U> extends Single<T> {
         this.other = publisher;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.other.subscribe(new OtherSubscriber(singleObserver, this.source));
     }
 
-    /* loaded from: classes5.dex */
     static final class OtherSubscriber<T, U> extends AtomicReference<Disposable> implements FlowableSubscriber<U>, Disposable {
         private static final long serialVersionUID = -8565274649390031272L;
         boolean done;
@@ -40,7 +38,7 @@ public final class SingleDelayWithPublisher<T, U> extends Single<T> {
             this.source = singleSource;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -49,13 +47,13 @@ public final class SingleDelayWithPublisher<T, U> extends Single<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(U u) {
             this.upstream.cancel();
             onComplete();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -65,7 +63,7 @@ public final class SingleDelayWithPublisher<T, U> extends Single<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -74,13 +72,13 @@ public final class SingleDelayWithPublisher<T, U> extends Single<T> {
             this.source.subscribe(new ResumeSingleObserver(this, this.downstream));
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

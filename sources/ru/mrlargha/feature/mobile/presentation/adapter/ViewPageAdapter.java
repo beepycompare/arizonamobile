@@ -16,18 +16,14 @@ import ru.mrlargha.feature.mobile.R;
 import ru.mrlargha.feature.mobile.domain.obj.MobilePhoneCarousel;
 import ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneAdapter;
 import ru.mrlargha.feature.mobile.presentation.adapter.ViewPageAdapter;
-/* compiled from: ViewPageAdapter.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u001bB\u001d\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\u0004\b\b\u0010\tJ\u000e\u0010\u0010\u001a\u00020\u00112\u0006\u0010\n\u001a\u00020\u000bJ\u0018\u0010\u0012\u001a\u00020\u00022\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u000eH\u0016J\u0018\u0010\u0016\u001a\u00020\u00112\u0006\u0010\u0017\u001a\u00020\u00022\u0006\u0010\u0018\u001a\u00020\u000eH\u0016J\b\u0010\u0019\u001a\u00020\u000eH\u0016J\u0006\u0010\u001a\u001a\u00020\u0011R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082.¢\u0006\u0002\n\u0000R\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000f0\rX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/adapter/ViewPageAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/feature/mobile/presentation/adapter/Pager2ViewHolder;", "targetActivity", "Landroid/app/Activity;", "list", "", "Lru/mrlargha/feature/mobile/domain/obj/MobilePhoneCarousel;", "<init>", "(Landroid/app/Activity;Ljava/util/List;)V", "onApplicationClickListener", "Lru/mrlargha/feature/mobile/presentation/adapter/ViewPageAdapter$OnApplicationClickListener;", "adapterController", "", "", "Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneAdapter;", "setOnApplicationClickListener", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "getItemCount", "cleanMenu", "OnApplicationClickListener", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ViewPageAdapter extends RecyclerView.Adapter<Pager2ViewHolder> {
     private final Map<Integer, MobilePhoneAdapter> adapterController;
     private final List<MobilePhoneCarousel> list;
     private OnApplicationClickListener onApplicationClickListener;
     private final Activity targetActivity;
 
-    /* compiled from: ViewPageAdapter.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/adapter/ViewPageAdapter$OnApplicationClickListener;", "", "callback", "", "applicationName", "", TtmlNode.ATTR_ID, "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnApplicationClickListener {
         void callback(String str, int i);
     }
@@ -45,7 +41,7 @@ public final class ViewPageAdapter extends RecyclerView.Adapter<Pager2ViewHolder
         this.onApplicationClickListener = onApplicationClickListener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public Pager2ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.mobile_phone_main_applications, parent, false);
@@ -53,7 +49,7 @@ public final class ViewPageAdapter extends RecyclerView.Adapter<Pager2ViewHolder
         return new Pager2ViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(Pager2ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         MobilePhoneAdapter mobilePhoneAdapter = new MobilePhoneAdapter(this.targetActivity);
@@ -61,20 +57,20 @@ public final class ViewPageAdapter extends RecyclerView.Adapter<Pager2ViewHolder
         holder.getMobilePhoneMainApplicationsBinding().phoneApplicationList.setAdapter(mobilePhoneAdapter);
         RecyclerView recyclerView = holder.getMobilePhoneMainApplicationsBinding().phoneApplicationList;
         final Activity activity = this.targetActivity;
-        recyclerView.setLayoutManager(new GridLayoutManager(activity) { // from class: ru.mrlargha.feature.mobile.presentation.adapter.ViewPageAdapter$onBindViewHolder$1
-            @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+        recyclerView.setLayoutManager(new GridLayoutManager(activity) {
+            @Override
             public boolean canScrollHorizontally() {
                 return false;
             }
 
-            @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+            @Override
             public boolean canScrollVertically() {
                 return false;
             }
         });
         mobilePhoneAdapter.addToList(this.list.get(i).getMobilePhoneMenu());
-        mobilePhoneAdapter.setOnApplicationClickListener(new MobilePhoneAdapter.OnApplicationClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.ViewPageAdapter$onBindViewHolder$2
-            @Override // ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneAdapter.OnApplicationClickListener
+        mobilePhoneAdapter.setOnApplicationClickListener(new MobilePhoneAdapter.OnApplicationClickListener() {
+            @Override
             public void callback(String applicationName, int i2) {
                 ViewPageAdapter.OnApplicationClickListener onApplicationClickListener;
                 Intrinsics.checkNotNullParameter(applicationName, "applicationName");
@@ -88,7 +84,7 @@ public final class ViewPageAdapter extends RecyclerView.Adapter<Pager2ViewHolder
         });
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.list.size();
     }

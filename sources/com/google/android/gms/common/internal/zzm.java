@@ -9,11 +9,8 @@ import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzm implements Parcelable.Creator {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zza(GetServiceRequest getServiceRequest, Parcel parcel, int i) {
+    static void zza(GetServiceRequest getServiceRequest, Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, getServiceRequest.zzc);
         SafeParcelWriter.writeInt(parcel, 2, getServiceRequest.zzd);
@@ -32,8 +29,8 @@ public final class zzm implements Parcelable.Creator {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* bridge */ /* synthetic */ Object createFromParcel(Parcel parcel) {
+    @Override
+    public final Object createFromParcel(Parcel parcel) {
         int validateObjectHeader = SafeParcelReader.validateObjectHeader(parcel);
         Scope[] scopeArr = GetServiceRequest.zza;
         Bundle bundle = new Bundle();
@@ -104,8 +101,8 @@ public final class zzm implements Parcelable.Creator {
         return new GetServiceRequest(i, i2, i3, str, iBinder, scopeArr, bundle, account, featureArr, featureArr2, z, i4, z2, str2);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* synthetic */ Object[] newArray(int i) {
+    @Override
+    public final Object[] newArray(int i) {
         return new GetServiceRequest[i];
     }
 }

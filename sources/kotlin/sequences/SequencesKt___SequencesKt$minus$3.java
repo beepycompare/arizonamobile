@@ -5,22 +5,17 @@ import java.util.Iterator;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: _Sequences.kt */
 @Metadata(d1 = {"\u0000\u0011\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010(\n\u0000*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u0010\u0010\u0002\u001a\b\u0012\u0004\u0012\u00028\u00000\u0003H\u0096\u0082\u0004¨\u0006\u0004"}, d2 = {"kotlin/sequences/SequencesKt___SequencesKt$minus$3", "Lkotlin/sequences/Sequence;", "iterator", "", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SequencesKt___SequencesKt$minus$3<T> implements Sequence<T> {
-    final /* synthetic */ Iterable<T> $elements;
-    final /* synthetic */ Sequence<T> $this_minus;
+    final Iterable<T> $elements;
+    final Sequence<T> $this_minus;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public SequencesKt___SequencesKt$minus$3(Iterable<? extends T> iterable, Sequence<? extends T> sequence) {
+    SequencesKt___SequencesKt$minus$3(Iterable<? extends T> iterable, Sequence<? extends T> sequence) {
         this.$elements = iterable;
         this.$this_minus = sequence;
     }
 
-    @Override // kotlin.sequences.Sequence
+    @Override
     public Iterator<T> iterator() {
         final Collection convertToListIfNotCollection = CollectionsKt.convertToListIfNotCollection(this.$elements);
         boolean isEmpty = convertToListIfNotCollection.isEmpty();
@@ -28,8 +23,8 @@ public final class SequencesKt___SequencesKt$minus$3<T> implements Sequence<T> {
         if (isEmpty) {
             return sequence.iterator();
         }
-        return SequencesKt.filterNot(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt$minus$3$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return SequencesKt.filterNot(sequence, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 boolean contains;
                 contains = convertToListIfNotCollection.contains(obj);

@@ -5,7 +5,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Option extends GeneratedMessageLite<Option, Builder> implements OptionOrBuilder {
     private static final Option DEFAULT_INSTANCE;
     public static final int NAME_FIELD_NUMBER = 1;
@@ -18,52 +17,47 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
     private Option() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+    @Override
     public String getName() {
         return this.name_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+    @Override
     public ByteString getNameBytes() {
         return ByteString.copyFromUtf8(this.name_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName(String value) {
         value.getClass();
         this.name_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearName() {
         this.name_ = getDefaultInstance().getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.name_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+    @Override
     public boolean hasValue() {
         return (this.bitField0_ & 1) != 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+    @Override
     public Any getValue() {
         Any any = this.value_;
         return any == null ? Any.getDefaultInstance() : any;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(Any value) {
         value.getClass();
         this.value_ = value;
         this.bitField0_ |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void mergeValue(Any value) {
         value.getClass();
         Any any = this.value_;
@@ -75,7 +69,6 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
         this.bitField0_ |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValue() {
         this.value_ = null;
         this.bitField0_ &= -2;
@@ -137,9 +130,8 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Option, Builder> implements OptionOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -147,12 +139,12 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
             super(Option.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+        @Override
         public String getName() {
             return ((Option) this.instance).getName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ((Option) this.instance).getNameBytes();
         }
@@ -175,12 +167,12 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+        @Override
         public boolean hasValue() {
             return ((Option) this.instance).hasValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.OptionOrBuilder
+        @Override
         public Any getValue() {
             return ((Option) this.instance).getValue();
         }
@@ -210,10 +202,8 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Option$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -249,7 +239,7 @@ public final class Option extends GeneratedMessageLite<Option, Builder> implemen
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

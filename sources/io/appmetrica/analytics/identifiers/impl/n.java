@@ -5,7 +5,6 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* loaded from: classes5.dex */
 public abstract class n extends Binder implements o {
     public n() {
         attachInterface(this, "com.uodis.opendevice.aidl.OpenDeviceIdentifierService");
@@ -22,16 +21,16 @@ public abstract class n extends Binder implements o {
         return new m(iBinder);
     }
 
-    public abstract /* synthetic */ String a() throws RemoteException;
+    public abstract String a() throws RemoteException;
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
         return this;
     }
 
-    public abstract /* synthetic */ boolean b() throws RemoteException;
+    public abstract boolean b() throws RemoteException;
 
-    @Override // android.os.Binder
+    @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i == 1) {
             parcel.enforceInterface("com.uodis.opendevice.aidl.OpenDeviceIdentifierService");

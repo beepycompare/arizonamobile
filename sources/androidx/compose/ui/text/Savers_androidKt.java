@@ -14,74 +14,72 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Savers.android.kt */
 @Metadata(d1 = {"\u0000F\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\"$\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001*\u00020\u00048@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\"\u001a\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"$\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00030\u0001*\u00020\t8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\n\" \u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00030\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r\"$\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00030\u0001*\u00020\u000f8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0010\"\u001a\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00030\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"$\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00030\u0001*\u00020\u00138@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0014\"\u001a\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00030\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"$\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u00030\u0001*\u00020\u00178BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0018\"\u001a\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u00030\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/ui/text/PlatformParagraphStyle;", "", "Landroidx/compose/ui/text/PlatformParagraphStyle$Companion;", "getSaver", "(Landroidx/compose/ui/text/PlatformParagraphStyle$Companion;)Landroidx/compose/runtime/saveable/Saver;", "PlatformParagraphStyleSaver", "Landroidx/compose/ui/text/EmojiSupportMatch;", "Landroidx/compose/ui/text/EmojiSupportMatch$Companion;", "(Landroidx/compose/ui/text/EmojiSupportMatch$Companion;)Landroidx/compose/runtime/saveable/Saver;", "emojiSupportMatchSaver", "getEmojiSupportMatchSaver", "()Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/ui/text/style/LineBreak;", "Landroidx/compose/ui/text/style/LineBreak$Companion;", "(Landroidx/compose/ui/text/style/LineBreak$Companion;)Landroidx/compose/runtime/saveable/Saver;", "LineBreakSaver", "Landroidx/compose/ui/text/style/TextMotion;", "Landroidx/compose/ui/text/style/TextMotion$Companion;", "(Landroidx/compose/ui/text/style/TextMotion$Companion;)Landroidx/compose/runtime/saveable/Saver;", "TextMotionSaver", "Landroidx/compose/ui/text/style/TextMotion$Linearity;", "Landroidx/compose/ui/text/style/TextMotion$Linearity$Companion;", "(Landroidx/compose/ui/text/style/TextMotion$Linearity$Companion;)Landroidx/compose/runtime/saveable/Saver;", "TextMotionLinearitySaver", "ui-text"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class Savers_androidKt {
-    private static final Saver<PlatformParagraphStyle, Object> PlatformParagraphStyleSaver = SaverKt.Saver(new Function2() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<PlatformParagraphStyle, Object> PlatformParagraphStyleSaver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Object arrayListOf;
             arrayListOf = CollectionsKt.arrayListOf(SaversKt.save(Boolean.valueOf(r2.getIncludeFontPadding())), SaversKt.save(EmojiSupportMatch.m7455boximpl(((PlatformParagraphStyle) obj2).m7536getEmojiSupportMatch_3YsG6Y()), Savers_androidKt.getSaver(EmojiSupportMatch.Companion), (SaverScope) obj));
             return arrayListOf;
         }
-    }, new Function1() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return Savers_androidKt.PlatformParagraphStyleSaver$lambda$1(obj);
         }
     });
-    private static final Saver<EmojiSupportMatch, Object> emojiSupportMatchSaver = SaverKt.Saver(new Function2() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<EmojiSupportMatch, Object> emojiSupportMatchSaver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Object valueOf;
             SaverScope saverScope = (SaverScope) obj;
             valueOf = Integer.valueOf(((EmojiSupportMatch) obj2).m7461unboximpl());
             return valueOf;
         }
-    }, new Function1() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda3
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return Savers_androidKt.emojiSupportMatchSaver$lambda$1(obj);
         }
     });
-    private static final Saver<LineBreak, Object> LineBreakSaver = SaverKt.Saver(new Function2() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda4
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<LineBreak, Object> LineBreakSaver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Object valueOf;
             SaverScope saverScope = (SaverScope) obj;
             valueOf = Integer.valueOf(((LineBreak) obj2).m7948unboximpl());
             return valueOf;
         }
-    }, new Function1() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda5
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return Savers_androidKt.LineBreakSaver$lambda$1(obj);
         }
     });
-    private static final Saver<TextMotion, Object> TextMotionSaver = SaverKt.Saver(new Function2() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda6
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<TextMotion, Object> TextMotionSaver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Object arrayListOf;
             arrayListOf = CollectionsKt.arrayListOf(SaversKt.save(TextMotion.Linearity.m8073boximpl(r2.m8072getLinearity4e0Vf04$ui_text()), Savers_androidKt.getSaver(TextMotion.Linearity.Companion), (SaverScope) obj), SaversKt.save(Boolean.valueOf(((TextMotion) obj2).getSubpixelTextPositioning$ui_text())));
             return arrayListOf;
         }
-    }, new Function1() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda7
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return Savers_androidKt.TextMotionSaver$lambda$1(obj);
         }
     });
-    private static final Saver<TextMotion.Linearity, Object> TextMotionLinearitySaver = SaverKt.Saver(new Function2() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda8
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<TextMotion.Linearity, Object> TextMotionLinearitySaver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Object valueOf;
             SaverScope saverScope = (SaverScope) obj;
             valueOf = Integer.valueOf(((TextMotion.Linearity) obj2).m8079unboximpl());
             return valueOf;
         }
-    }, new Function1() { // from class: androidx.compose.ui.text.Savers_androidKt$$ExternalSyntheticLambda9
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return Savers_androidKt.TextMotionLinearitySaver$lambda$1(obj);
         }
@@ -91,8 +89,7 @@ public final class Savers_androidKt {
         return PlatformParagraphStyleSaver;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final PlatformParagraphStyle PlatformParagraphStyleSaver$lambda$1(Object obj) {
+    static final PlatformParagraphStyle PlatformParagraphStyleSaver$lambda$1(Object obj) {
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any>");
         List list = (List) obj;
         Object obj2 = list.get(0);
@@ -114,8 +111,7 @@ public final class Savers_androidKt {
         return emojiSupportMatchSaver;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final EmojiSupportMatch emojiSupportMatchSaver$lambda$1(Object obj) {
+    static final EmojiSupportMatch emojiSupportMatchSaver$lambda$1(Object obj) {
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Int");
         return EmojiSupportMatch.m7455boximpl(EmojiSupportMatch.m7456constructorimpl(((Integer) obj).intValue()));
     }
@@ -124,8 +120,7 @@ public final class Savers_androidKt {
         return LineBreakSaver;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final LineBreak LineBreakSaver$lambda$1(Object obj) {
+    static final LineBreak LineBreakSaver$lambda$1(Object obj) {
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Int");
         return LineBreak.m7936boximpl(LineBreak.m7937constructorimpl(((Integer) obj).intValue()));
     }
@@ -134,8 +129,7 @@ public final class Savers_androidKt {
         return TextMotionSaver;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final TextMotion TextMotionSaver$lambda$1(Object obj) {
+    static final TextMotion TextMotionSaver$lambda$1(Object obj) {
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any>");
         List list = (List) obj;
         Object obj2 = list.get(0);
@@ -153,8 +147,7 @@ public final class Savers_androidKt {
         return TextMotionLinearitySaver;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final TextMotion.Linearity TextMotionLinearitySaver$lambda$1(Object obj) {
+    static final TextMotion.Linearity TextMotionLinearitySaver$lambda$1(Object obj) {
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Int");
         return TextMotion.Linearity.m8073boximpl(TextMotion.Linearity.m8074constructorimpl(((Integer) obj).intValue()));
     }

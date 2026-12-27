@@ -5,7 +5,6 @@ import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.Comparator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class UnsignedLongs {
     public static final long MAX_VALUE = -1;
 
@@ -61,11 +60,10 @@ public final class UnsignedLongs {
         return LexicographicalComparator.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     enum LexicographicalComparator implements Comparator<long[]> {
         INSTANCE;
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(long[] left, long[] right) {
             int min = Math.min(left.length, right.length);
             for (int i = 0; i < min; i++) {
@@ -78,7 +76,7 @@ public final class UnsignedLongs {
             return left.length - right.length;
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "UnsignedLongs.lexicographicalComparator()";
         }
@@ -183,9 +181,7 @@ public final class UnsignedLongs {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ParseOverflowDetection {
+    private static final class ParseOverflowDetection {
         static final long[] maxValueDivs = new long[37];
         static final int[] maxValueMods = new int[37];
         static final int[] maxSafeDigits = new int[37];

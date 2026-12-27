@@ -2,7 +2,6 @@ package androidx.profileinstaller;
 
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public class ProfileVersion {
     public static final int MIN_SUPPORTED_SDK = 24;
     static final byte[] V015_S = {48, 49, 53, 0};
@@ -16,8 +15,7 @@ public class ProfileVersion {
     private ProfileVersion() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String dexKeySeparator(byte[] bArr) {
+    static String dexKeySeparator(byte[] bArr) {
         return (Arrays.equals(bArr, V001_N) || Arrays.equals(bArr, V005_O)) ? StringUtils.PROCESS_POSTFIX_DELIMITER : "!";
     }
 }

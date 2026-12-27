@@ -4,7 +4,6 @@ import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import java.io.UnsupportedEncodingException;
-/* loaded from: classes3.dex */
 public class StringRequest extends Request<String> {
     private Response.Listener<String> mListener;
     private final Object mLock;
@@ -19,7 +18,7 @@ public class StringRequest extends Request<String> {
         this(0, str, listener, errorListener);
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public void cancel() {
         super.cancel();
         synchronized (this.mLock) {
@@ -27,8 +26,7 @@ public class StringRequest extends Request<String> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
+    @Override
     public void deliverResponse(String str) {
         Response.Listener<String> listener;
         synchronized (this.mLock) {
@@ -39,9 +37,8 @@ public class StringRequest extends Request<String> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
-    public Response<String> parseNetworkResponse(NetworkResponse networkResponse) {
+    @Override
+    protected Response<String> parseNetworkResponse(NetworkResponse networkResponse) {
         String str;
         try {
             str = new String(networkResponse.data, HttpHeaderParser.parseCharset(networkResponse.headers));

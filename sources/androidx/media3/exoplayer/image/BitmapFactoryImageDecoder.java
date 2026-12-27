@@ -14,17 +14,15 @@ import androidx.media3.exoplayer.image.ImageDecoder;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public final class BitmapFactoryImageDecoder extends SimpleDecoder<DecoderInputBuffer, ImageOutputBuffer, ImageDecoderException> implements ImageDecoder {
     private final Context context;
     private final int maxOutputSize;
 
-    @Override // androidx.media3.decoder.SimpleDecoder, androidx.media3.decoder.Decoder
-    public /* bridge */ /* synthetic */ ImageOutputBuffer dequeueOutputBuffer() throws ImageDecoderException {
+    @Override
+    public ImageOutputBuffer dequeueOutputBuffer() throws ImageDecoderException {
         return (ImageOutputBuffer) super.dequeueOutputBuffer();
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements ImageDecoder.Factory {
         private final Context context;
         private int maxOutputSize;
@@ -46,7 +44,7 @@ public final class BitmapFactoryImageDecoder extends SimpleDecoder<DecoderInputB
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.image.ImageDecoder.Factory
+        @Override
         public int supportsFormat(Format format) {
             if (format.sampleMimeType == null || !MimeTypes.isImage(format.sampleMimeType)) {
                 return RendererCapabilities.create(0);
@@ -57,7 +55,7 @@ public final class BitmapFactoryImageDecoder extends SimpleDecoder<DecoderInputB
             return RendererCapabilities.create(1);
         }
 
-        @Override // androidx.media3.exoplayer.image.ImageDecoder.Factory
+        @Override
         public BitmapFactoryImageDecoder createImageDecoder() {
             return new BitmapFactoryImageDecoder(this.context, this.maxOutputSize);
         }
@@ -69,35 +67,32 @@ public final class BitmapFactoryImageDecoder extends SimpleDecoder<DecoderInputB
         this.maxOutputSize = i;
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public String getName() {
         return "BitmapFactoryImageDecoder";
     }
 
-    @Override // androidx.media3.decoder.SimpleDecoder
+    @Override
     protected DecoderInputBuffer createInputBuffer() {
         return new DecoderInputBuffer(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.decoder.SimpleDecoder
+    @Override
     public ImageOutputBuffer createOutputBuffer() {
-        return new ImageOutputBuffer() { // from class: androidx.media3.exoplayer.image.BitmapFactoryImageDecoder.1
-            @Override // androidx.media3.decoder.DecoderOutputBuffer
+        return new ImageOutputBuffer() {
+            @Override
             public void release() {
                 BitmapFactoryImageDecoder.this.releaseOutputBuffer(this);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.decoder.SimpleDecoder
+    @Override
     public ImageDecoderException createUnexpectedDecodeException(Throwable th) {
         return new ImageDecoderException("Unexpected decode error", th);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.decoder.SimpleDecoder
+    @Override
     public ImageDecoderException decode(DecoderInputBuffer decoderInputBuffer, ImageOutputBuffer imageOutputBuffer, boolean z) {
         ByteBuffer byteBuffer = (ByteBuffer) Preconditions.checkNotNull(decoderInputBuffer.data);
         Preconditions.checkState(byteBuffer.hasArray());

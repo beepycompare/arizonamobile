@@ -15,7 +15,6 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class BlockingFlowableIterable<T> implements Iterable<T> {
     final int bufferSize;
     final Flowable<T> source;
@@ -25,14 +24,13 @@ public final class BlockingFlowableIterable<T> implements Iterable<T> {
         this.bufferSize = i;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         BlockingFlowableIterator blockingFlowableIterator = new BlockingFlowableIterator(this.bufferSize);
         this.source.subscribe((FlowableSubscriber) blockingFlowableIterator);
         return blockingFlowableIterator;
     }
 
-    /* loaded from: classes5.dex */
     static final class BlockingFlowableIterator<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Iterator<T>, Runnable, Disposable {
         private static final long serialVersionUID = 6695226475494099826L;
         final long batchSize;
@@ -53,7 +51,7 @@ public final class BlockingFlowableIterable<T> implements Iterable<T> {
             this.condition = reentrantLock.newCondition();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             while (!isDisposed()) {
                 boolean z = this.done;
@@ -92,7 +90,7 @@ public final class BlockingFlowableIterable<T> implements Iterable<T> {
             throw ExceptionHelper.wrapOrThrow(th2);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public T next() {
             if (hasNext()) {
                 T poll = this.queue.poll();
@@ -108,12 +106,12 @@ public final class BlockingFlowableIterable<T> implements Iterable<T> {
             throw new NoSuchElementException();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, this.batchSize);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (!this.queue.offer(t)) {
                 SubscriptionHelper.cancel(this);
@@ -123,14 +121,14 @@ public final class BlockingFlowableIterable<T> implements Iterable<T> {
             signalConsumer();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             signalConsumer();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             signalConsumer();
@@ -145,24 +143,24 @@ public final class BlockingFlowableIterable<T> implements Iterable<T> {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             SubscriptionHelper.cancel(this);
             signalConsumer();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException("remove");
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             SubscriptionHelper.cancel(this);
             signalConsumer();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == SubscriptionHelper.CANCELLED;
         }

@@ -11,37 +11,32 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ArchiveMirrorExecutionCoordinator.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2", f = "ArchiveMirrorExecutionCoordinator.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super String>, Object> {
-    final /* synthetic */ String $failedServer;
-    final /* synthetic */ long $remainingBytes;
+final class ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super String>, Object> {
+    final String $failedServer;
+    final long $remainingBytes;
     int label;
-    final /* synthetic */ ArchiveMirrorExecutionCoordinator this$0;
+    final ArchiveMirrorExecutionCoordinator this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2(ArchiveMirrorExecutionCoordinator archiveMirrorExecutionCoordinator, long j, String str, Continuation<? super ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2> continuation) {
+    ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2(ArchiveMirrorExecutionCoordinator archiveMirrorExecutionCoordinator, long j, String str, Continuation<? super ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2> continuation) {
         super(2, continuation);
         this.this$0 = archiveMirrorExecutionCoordinator;
         this.$remainingBytes = j;
         this.$failedServer = str;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2(this.this$0, this.$remainingBytes, this.$failedServer, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super String> continuation) {
         return ((ArchiveMirrorExecutionCoordinator$prepareMirrorRetry$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Function0 function0;
         ArchiveMirrorExecutionCallbacks archiveMirrorExecutionCallbacks;

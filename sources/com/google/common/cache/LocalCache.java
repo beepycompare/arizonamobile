@@ -55,9 +55,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> {
+class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> {
     static final int CONTAINS_VALUE_RETRIES = 3;
     static final int DRAIN_MAX = 16;
     static final int DRAIN_THRESHOLD = 63;
@@ -93,170 +91,166 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
     Collection<V> values;
     final Weigher<K, V> weigher;
     static final Logger logger = Logger.getLogger(LocalCache.class.getName());
-    static final ValueReference<Object, Object> UNSET = new ValueReference<Object, Object>() { // from class: com.google.common.cache.LocalCache.1
-        @Override // com.google.common.cache.LocalCache.ValueReference
+    static final ValueReference<Object, Object> UNSET = new ValueReference<Object, Object>() {
+        @Override
         public ValueReference<Object, Object> copyFor(ReferenceQueue<Object> queue, @CheckForNull Object value, ReferenceEntry<Object, Object> entry) {
             return this;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         @CheckForNull
         public Object get() {
             return null;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         @CheckForNull
         public ReferenceEntry<Object, Object> getEntry() {
             return null;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return 0;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isActive() {
             return false;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isLoading() {
             return false;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public void notifyNewValue(Object newValue) {
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         @CheckForNull
         public Object waitForValue() {
             return null;
         }
     };
-    static final Queue<?> DISCARDING_QUEUE = new AbstractQueue<Object>() { // from class: com.google.common.cache.LocalCache.2
-        @Override // java.util.Queue
+    static final Queue<?> DISCARDING_QUEUE = new AbstractQueue<Object>() {
+        @Override
         public boolean offer(Object o) {
             return true;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public Object peek() {
             return null;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public Object poll() {
             return null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return 0;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<Object> iterator() {
             return ImmutableSet.of().iterator();
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum NullEntry implements ReferenceEntry<Object, Object> {
+    private enum NullEntry implements ReferenceEntry<Object, Object> {
         INSTANCE;
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public long getAccessTime() {
             return 0L;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public int getHash() {
             return 0;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         @CheckForNull
         public Object getKey() {
             return null;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         @CheckForNull
         public ReferenceEntry<Object, Object> getNext() {
             return null;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<Object, Object> getNextInAccessQueue() {
             return this;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<Object, Object> getNextInWriteQueue() {
             return this;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<Object, Object> getPreviousInAccessQueue() {
             return this;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<Object, Object> getPreviousInWriteQueue() {
             return this;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         @CheckForNull
         public ValueReference<Object, Object> getValueReference() {
             return null;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public long getWriteTime() {
             return 0L;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setAccessTime(long time) {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInAccessQueue(ReferenceEntry<Object, Object> next) {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInWriteQueue(ReferenceEntry<Object, Object> next) {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInAccessQueue(ReferenceEntry<Object, Object> previous) {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInWriteQueue(ReferenceEntry<Object, Object> previous) {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setValueReference(ValueReference<Object, Object> valueReference) {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setWriteTime(long time) {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum Strength {
-        STRONG { // from class: com.google.common.cache.LocalCache.Strength.1
-            @Override // com.google.common.cache.LocalCache.Strength
+    enum Strength {
+        STRONG {
+            @Override
             <K, V> ValueReference<K, V> referenceValue(Segment<K, V> segment, ReferenceEntry<K, V> entry, V value, int weight) {
                 if (weight == 1) {
                     return new StrongValueReference(value);
@@ -264,13 +258,13 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
                 return new WeightedStrongValueReference(value, weight);
             }
 
-            @Override // com.google.common.cache.LocalCache.Strength
+            @Override
             Equivalence<Object> defaultEquivalence() {
                 return Equivalence.equals();
             }
         },
-        SOFT { // from class: com.google.common.cache.LocalCache.Strength.2
-            @Override // com.google.common.cache.LocalCache.Strength
+        SOFT {
+            @Override
             <K, V> ValueReference<K, V> referenceValue(Segment<K, V> segment, ReferenceEntry<K, V> entry, V value, int weight) {
                 if (weight == 1) {
                     return new SoftValueReference(segment.valueReferenceQueue, value, entry);
@@ -278,13 +272,13 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
                 return new WeightedSoftValueReference(segment.valueReferenceQueue, value, entry, weight);
             }
 
-            @Override // com.google.common.cache.LocalCache.Strength
+            @Override
             Equivalence<Object> defaultEquivalence() {
                 return Equivalence.identity();
             }
         },
-        WEAK { // from class: com.google.common.cache.LocalCache.Strength.3
-            @Override // com.google.common.cache.LocalCache.Strength
+        WEAK {
+            @Override
             <K, V> ValueReference<K, V> referenceValue(Segment<K, V> segment, ReferenceEntry<K, V> entry, V value, int weight) {
                 if (weight == 1) {
                     return new WeakValueReference(segment.valueReferenceQueue, value, entry);
@@ -292,21 +286,18 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
                 return new WeightedWeakValueReference(segment.valueReferenceQueue, value, entry, weight);
             }
 
-            @Override // com.google.common.cache.LocalCache.Strength
+            @Override
             Equivalence<Object> defaultEquivalence() {
                 return Equivalence.identity();
             }
         };
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public abstract Equivalence<Object> defaultEquivalence();
+        abstract Equivalence<Object> defaultEquivalence();
 
         abstract <K, V> ValueReference<K, V> referenceValue(Segment<K, V> segment, ReferenceEntry<K, V> entry, V value, int weight);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface ValueReference<K, V> {
+    interface ValueReference<K, V> {
         ValueReference<K, V> copyFor(ReferenceQueue<V> queue, @CheckForNull V value, ReferenceEntry<K, V> entry);
 
         @CheckForNull
@@ -468,48 +459,46 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return this.valueStrength != Strength.STRONG;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum EntryFactory {
-        STRONG { // from class: com.google.common.cache.LocalCache.EntryFactory.1
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+    enum EntryFactory {
+        STRONG {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new StrongEntry(key, hash, next);
             }
         },
-        STRONG_ACCESS { // from class: com.google.common.cache.LocalCache.EntryFactory.2
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        STRONG_ACCESS {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new StrongAccessEntry(key, hash, next);
             }
 
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+            @Override
             <K, V> ReferenceEntry<K, V> copyEntry(Segment<K, V> segment, ReferenceEntry<K, V> original, ReferenceEntry<K, V> newNext, K key) {
                 ReferenceEntry<K, V> copyEntry = super.copyEntry(segment, original, newNext, key);
                 copyAccessEntry(original, copyEntry);
                 return copyEntry;
             }
         },
-        STRONG_WRITE { // from class: com.google.common.cache.LocalCache.EntryFactory.3
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        STRONG_WRITE {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new StrongWriteEntry(key, hash, next);
             }
 
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+            @Override
             <K, V> ReferenceEntry<K, V> copyEntry(Segment<K, V> segment, ReferenceEntry<K, V> original, ReferenceEntry<K, V> newNext, K key) {
                 ReferenceEntry<K, V> copyEntry = super.copyEntry(segment, original, newNext, key);
                 copyWriteEntry(original, copyEntry);
                 return copyEntry;
             }
         },
-        STRONG_ACCESS_WRITE { // from class: com.google.common.cache.LocalCache.EntryFactory.4
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        STRONG_ACCESS_WRITE {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new StrongAccessWriteEntry(key, hash, next);
             }
 
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+            @Override
             <K, V> ReferenceEntry<K, V> copyEntry(Segment<K, V> segment, ReferenceEntry<K, V> original, ReferenceEntry<K, V> newNext, K key) {
                 ReferenceEntry<K, V> copyEntry = super.copyEntry(segment, original, newNext, key);
                 copyAccessEntry(original, copyEntry);
@@ -517,45 +506,45 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
                 return copyEntry;
             }
         },
-        WEAK { // from class: com.google.common.cache.LocalCache.EntryFactory.5
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        WEAK {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new WeakEntry(segment.keyReferenceQueue, key, hash, next);
             }
         },
-        WEAK_ACCESS { // from class: com.google.common.cache.LocalCache.EntryFactory.6
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        WEAK_ACCESS {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new WeakAccessEntry(segment.keyReferenceQueue, key, hash, next);
             }
 
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+            @Override
             <K, V> ReferenceEntry<K, V> copyEntry(Segment<K, V> segment, ReferenceEntry<K, V> original, ReferenceEntry<K, V> newNext, K key) {
                 ReferenceEntry<K, V> copyEntry = super.copyEntry(segment, original, newNext, key);
                 copyAccessEntry(original, copyEntry);
                 return copyEntry;
             }
         },
-        WEAK_WRITE { // from class: com.google.common.cache.LocalCache.EntryFactory.7
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        WEAK_WRITE {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new WeakWriteEntry(segment.keyReferenceQueue, key, hash, next);
             }
 
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+            @Override
             <K, V> ReferenceEntry<K, V> copyEntry(Segment<K, V> segment, ReferenceEntry<K, V> original, ReferenceEntry<K, V> newNext, K key) {
                 ReferenceEntry<K, V> copyEntry = super.copyEntry(segment, original, newNext, key);
                 copyWriteEntry(original, copyEntry);
                 return copyEntry;
             }
         },
-        WEAK_ACCESS_WRITE { // from class: com.google.common.cache.LocalCache.EntryFactory.8
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+        WEAK_ACCESS_WRITE {
+            @Override
             <K, V> ReferenceEntry<K, V> newEntry(Segment<K, V> segment, K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
                 return new WeakAccessWriteEntry(segment.keyReferenceQueue, key, hash, next);
             }
 
-            @Override // com.google.common.cache.LocalCache.EntryFactory
+            @Override
             <K, V> ReferenceEntry<K, V> copyEntry(Segment<K, V> segment, ReferenceEntry<K, V> original, ReferenceEntry<K, V> newNext, K key) {
                 ReferenceEntry<K, V> copyEntry = super.copyEntry(segment, original, newNext, key);
                 copyAccessEntry(original, copyEntry);
@@ -563,7 +552,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
                 return copyEntry;
             }
         };
-        
+
         static final int ACCESS_MASK = 1;
         static final int WEAK_MASK = 4;
         static final int WRITE_MASK = 2;
@@ -582,7 +571,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             factories = new EntryFactory[]{r0, entryFactory, entryFactory2, entryFactory3, entryFactory4, entryFactory5, entryFactory6, entryFactory7};
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         static EntryFactory getFactory(Strength keyStrength, boolean usesAccessQueue, boolean usesWriteQueue) {
             return factories[(keyStrength == Strength.WEAK ? 4 : 0) | (usesAccessQueue ? 1 : 0) | (usesWriteQueue ? 2 : 0)];
         }
@@ -610,92 +598,91 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return (ValueReference<K, V>) UNSET;
     }
 
-    /* loaded from: classes4.dex */
     static abstract class AbstractReferenceEntry<K, V> implements ReferenceEntry<K, V> {
         AbstractReferenceEntry() {
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ValueReference<K, V> getValueReference() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setValueReference(ValueReference<K, V> valueReference) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNext() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public int getHash() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public K getKey() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public long getAccessTime() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setAccessTime(long time) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInAccessQueue() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInAccessQueue(ReferenceEntry<K, V> next) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInAccessQueue() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInAccessQueue(ReferenceEntry<K, V> previous) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public long getWriteTime() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setWriteTime(long time) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInWriteQueue() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInWriteQueue(ReferenceEntry<K, V> next) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInWriteQueue() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInWriteQueue(ReferenceEntry<K, V> previous) {
             throw new UnsupportedOperationException();
         }
@@ -709,7 +696,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return (Queue<E>) DISCARDING_QUEUE;
     }
 
-    /* loaded from: classes4.dex */
     static class StrongEntry<K, V> extends AbstractReferenceEntry<K, V> {
         final int hash;
         final K key;
@@ -723,33 +709,32 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.next = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public K getKey() {
             return this.key;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ValueReference<K, V> getValueReference() {
             return this.valueReference;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setValueReference(ValueReference<K, V> valueReference) {
             this.valueReference = valueReference;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public int getHash() {
             return this.hash;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNext() {
             return this.next;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class StrongAccessEntry<K, V> extends StrongEntry<K, V> {
         volatile long accessTime;
         ReferenceEntry<K, V> nextAccess;
@@ -762,38 +747,37 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.previousAccess = LocalCache.nullEntry();
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getAccessTime() {
             return this.accessTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setAccessTime(long time) {
             this.accessTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInAccessQueue() {
             return this.nextAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInAccessQueue(ReferenceEntry<K, V> next) {
             this.nextAccess = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInAccessQueue() {
             return this.previousAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInAccessQueue(ReferenceEntry<K, V> previous) {
             this.previousAccess = previous;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class StrongWriteEntry<K, V> extends StrongEntry<K, V> {
         ReferenceEntry<K, V> nextWrite;
         ReferenceEntry<K, V> previousWrite;
@@ -806,38 +790,37 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.previousWrite = LocalCache.nullEntry();
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getWriteTime() {
             return this.writeTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setWriteTime(long time) {
             this.writeTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInWriteQueue() {
             return this.nextWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInWriteQueue(ReferenceEntry<K, V> next) {
             this.nextWrite = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInWriteQueue() {
             return this.previousWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInWriteQueue(ReferenceEntry<K, V> previous) {
             this.previousWrite = previous;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class StrongAccessWriteEntry<K, V> extends StrongEntry<K, V> {
         volatile long accessTime;
         ReferenceEntry<K, V> nextAccess;
@@ -856,68 +839,67 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.previousWrite = LocalCache.nullEntry();
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getAccessTime() {
             return this.accessTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setAccessTime(long time) {
             this.accessTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInAccessQueue() {
             return this.nextAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInAccessQueue(ReferenceEntry<K, V> next) {
             this.nextAccess = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInAccessQueue() {
             return this.previousAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInAccessQueue(ReferenceEntry<K, V> previous) {
             this.previousAccess = previous;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getWriteTime() {
             return this.writeTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setWriteTime(long time) {
             this.writeTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInWriteQueue() {
             return this.nextWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInWriteQueue(ReferenceEntry<K, V> next) {
             this.nextWrite = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInWriteQueue() {
             return this.previousWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInWriteQueue(ReferenceEntry<K, V> previous) {
             this.previousWrite = previous;
         }
     }
 
-    /* loaded from: classes4.dex */
     static class WeakEntry<K, V> extends WeakReference<K> implements ReferenceEntry<K, V> {
         final int hash;
         @CheckForNull
@@ -931,7 +913,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.next = next;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public K getKey() {
             return (K) get();
         }
@@ -984,28 +966,27 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ValueReference<K, V> getValueReference() {
             return this.valueReference;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public void setValueReference(ValueReference<K, V> valueReference) {
             this.valueReference = valueReference;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public int getHash() {
             return this.hash;
         }
 
-        @Override // com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNext() {
             return this.next;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class WeakAccessEntry<K, V> extends WeakEntry<K, V> {
         volatile long accessTime;
         ReferenceEntry<K, V> nextAccess;
@@ -1018,38 +999,37 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.previousAccess = LocalCache.nullEntry();
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getAccessTime() {
             return this.accessTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setAccessTime(long time) {
             this.accessTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInAccessQueue() {
             return this.nextAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInAccessQueue(ReferenceEntry<K, V> next) {
             this.nextAccess = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInAccessQueue() {
             return this.previousAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInAccessQueue(ReferenceEntry<K, V> previous) {
             this.previousAccess = previous;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class WeakWriteEntry<K, V> extends WeakEntry<K, V> {
         ReferenceEntry<K, V> nextWrite;
         ReferenceEntry<K, V> previousWrite;
@@ -1062,38 +1042,37 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.previousWrite = LocalCache.nullEntry();
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getWriteTime() {
             return this.writeTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setWriteTime(long time) {
             this.writeTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInWriteQueue() {
             return this.nextWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInWriteQueue(ReferenceEntry<K, V> next) {
             this.nextWrite = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInWriteQueue() {
             return this.previousWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInWriteQueue(ReferenceEntry<K, V> previous) {
             this.previousWrite = previous;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class WeakAccessWriteEntry<K, V> extends WeakEntry<K, V> {
         volatile long accessTime;
         ReferenceEntry<K, V> nextAccess;
@@ -1112,87 +1091,86 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.previousWrite = LocalCache.nullEntry();
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getAccessTime() {
             return this.accessTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setAccessTime(long time) {
             this.accessTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInAccessQueue() {
             return this.nextAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInAccessQueue(ReferenceEntry<K, V> next) {
             this.nextAccess = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInAccessQueue() {
             return this.previousAccess;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInAccessQueue(ReferenceEntry<K, V> previous) {
             this.previousAccess = previous;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public long getWriteTime() {
             return this.writeTime;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setWriteTime(long time) {
             this.writeTime = time;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getNextInWriteQueue() {
             return this.nextWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setNextInWriteQueue(ReferenceEntry<K, V> next) {
             this.nextWrite = next;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public ReferenceEntry<K, V> getPreviousInWriteQueue() {
             return this.previousWrite;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakEntry, com.google.common.cache.ReferenceEntry
+        @Override
         public void setPreviousInWriteQueue(ReferenceEntry<K, V> previous) {
             this.previousWrite = previous;
         }
     }
 
-    /* loaded from: classes4.dex */
     static class WeakValueReference<K, V> extends WeakReference<V> implements ValueReference<K, V> {
         final ReferenceEntry<K, V> entry;
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return 1;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isActive() {
             return true;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isLoading() {
             return false;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public void notifyNewValue(V newValue) {
         }
 
@@ -1201,42 +1179,41 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.entry = entry;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ReferenceEntry<K, V> getEntry() {
             return this.entry;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ValueReference<K, V> copyFor(ReferenceQueue<V> queue, V value, ReferenceEntry<K, V> entry) {
             return new WeakValueReference(queue, value, entry);
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public V waitForValue() {
             return get();
         }
     }
 
-    /* loaded from: classes4.dex */
     static class SoftValueReference<K, V> extends SoftReference<V> implements ValueReference<K, V> {
         final ReferenceEntry<K, V> entry;
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return 1;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isActive() {
             return true;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isLoading() {
             return false;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public void notifyNewValue(V newValue) {
         }
 
@@ -1245,52 +1222,51 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.entry = entry;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ReferenceEntry<K, V> getEntry() {
             return this.entry;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ValueReference<K, V> copyFor(ReferenceQueue<V> queue, V value, ReferenceEntry<K, V> entry) {
             return new SoftValueReference(queue, value, entry);
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public V waitForValue() {
             return get();
         }
     }
 
-    /* loaded from: classes4.dex */
     static class StrongValueReference<K, V> implements ValueReference<K, V> {
         final V referent;
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ValueReference<K, V> copyFor(ReferenceQueue<V> queue, V value, ReferenceEntry<K, V> entry) {
             return this;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ReferenceEntry<K, V> getEntry() {
             return null;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return 1;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isActive() {
             return true;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isLoading() {
             return false;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public void notifyNewValue(V newValue) {
         }
 
@@ -1298,18 +1274,17 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.referent = referent;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public V get() {
             return this.referent;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public V waitForValue() {
             return get();
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class WeightedWeakValueReference<K, V> extends WeakValueReference<K, V> {
         final int weight;
 
@@ -1318,18 +1293,17 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.weight = weight;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakValueReference, com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return this.weight;
         }
 
-        @Override // com.google.common.cache.LocalCache.WeakValueReference, com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ValueReference<K, V> copyFor(ReferenceQueue<V> queue, V value, ReferenceEntry<K, V> entry) {
             return new WeightedWeakValueReference(queue, value, entry, this.weight);
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class WeightedSoftValueReference<K, V> extends SoftValueReference<K, V> {
         final int weight;
 
@@ -1338,18 +1312,17 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.weight = weight;
         }
 
-        @Override // com.google.common.cache.LocalCache.SoftValueReference, com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return this.weight;
         }
 
-        @Override // com.google.common.cache.LocalCache.SoftValueReference, com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ValueReference<K, V> copyFor(ReferenceQueue<V> queue, V value, ReferenceEntry<K, V> entry) {
             return new WeightedSoftValueReference(queue, value, entry, this.weight);
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class WeightedStrongValueReference<K, V> extends StrongValueReference<K, V> {
         final int weight;
 
@@ -1358,7 +1331,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.weight = weight;
         }
 
-        @Override // com.google.common.cache.LocalCache.StrongValueReference, com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return this.weight;
         }
@@ -1378,7 +1351,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(original.getHash()).copyEntry(original, newNext);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     ValueReference<K, V> newValueReference(ReferenceEntry<K, V> entry, V value, int weight) {
         return this.valueStrength.referenceValue(segmentFor(entry.getHash()), entry, Preconditions.checkNotNull(value), weight);
     }
@@ -1467,9 +1439,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return new Segment[ssize];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Segment<K, V> extends ReentrantLock {
+    static class Segment<K, V> extends ReentrantLock {
         final Queue<ReferenceEntry<K, V>> accessQueue;
         volatile int count;
         @CheckForNull
@@ -1515,7 +1485,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.table = newTable;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         ReferenceEntry<K, V> newEntry(K key, int hash, @CheckForNull ReferenceEntry<K, V> next) {
             return this.map.entryFactory.newEntry(this, Preconditions.checkNotNull(key), hash, next);
         }
@@ -1752,19 +1721,16 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
 
         ListenableFuture<V> loadAsync(final K key, final int hash, final LoadingValueReference<K, V> loadingValueReference, CacheLoader<? super K, V> loader) {
             final ListenableFuture<V> loadFuture = loadingValueReference.loadFuture(key, loader);
-            loadFuture.addListener(new Runnable() { // from class: com.google.common.cache.LocalCache$Segment$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            loadFuture.addListener(new Runnable() {
+                @Override
                 public final void run() {
-                    LocalCache.Segment.this.m9707lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(key, hash, loadingValueReference, loadFuture);
+                    LocalCache.Segment.this.m9708lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(key, hash, loadingValueReference, loadFuture);
                 }
             }, MoreExecutors.directExecutor());
             return loadFuture;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* renamed from: lambda$loadAsync$0$com-google-common-cache-LocalCache$Segment  reason: not valid java name */
-        public /* synthetic */ void m9707lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(Object obj, int i, LoadingValueReference loadingValueReference, ListenableFuture listenableFuture) {
+        void m9708lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(Object obj, int i, LoadingValueReference loadingValueReference, ListenableFuture listenableFuture) {
             try {
                 getAndRecordStats(obj, i, loadingValueReference, listenableFuture);
             } catch (Throwable th) {
@@ -2226,302 +2192,402 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.count = i;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x006c, code lost:
-            return false;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        boolean replace(K key, int hash, V oldValue, V newValue) {
-            int i = hash;
-            lock();
-            try {
-                long read = this.map.ticker.read();
-                preWriteCleanup(read);
-                AtomicReferenceArray<ReferenceEntry<K, V>> atomicReferenceArray = this.table;
-                int length = i & (atomicReferenceArray.length() - 1);
-                ReferenceEntry<K, V> referenceEntry = atomicReferenceArray.get(length);
-                ReferenceEntry<K, V> referenceEntry2 = referenceEntry;
-                while (true) {
-                    if (referenceEntry2 == null) {
-                        break;
-                    }
-                    ReferenceEntry<K, V> referenceEntry3 = referenceEntry2;
-                    K key2 = referenceEntry3.getKey();
-                    if (referenceEntry3.getHash() != i || key2 == null || !this.map.keyEquivalence.equivalent(key, key2)) {
-                        ReferenceEntry<K, V> referenceEntry4 = referenceEntry;
-                        long j = read;
-                        referenceEntry2 = referenceEntry3.getNext();
-                        referenceEntry = referenceEntry4;
-                        i = hash;
-                        read = j;
-                    } else {
-                        long j2 = read;
-                        ValueReference<K, V> valueReference = referenceEntry3.getValueReference();
-                        V v = valueReference.get();
-                        if (v == null) {
-                            if (valueReference.isActive()) {
-                                this.modCount++;
-                                atomicReferenceArray.set(length, removeValueFromChain(referenceEntry, referenceEntry3, key2, i, v, valueReference, RemovalCause.COLLECTED));
-                                this.count--;
-                            }
-                        } else if (this.map.valueEquivalence.equivalent(oldValue, v)) {
-                            this.modCount++;
-                            enqueueNotification(key, hash, v, valueReference.getWeight(), RemovalCause.REPLACED);
-                            setValue(referenceEntry3, key, newValue, j2);
-                            evictEntries(referenceEntry3);
-                            return true;
-                        } else {
-                            recordLockedRead(referenceEntry3, j2);
-                        }
-                    }
-                }
-            } finally {
-                unlock();
-                postWriteCleanup();
-            }
+        boolean replace(K r17, int r18, V r19, V r20) {
+            /*
+                r16 = this;
+                r1 = r16
+                r3 = r18
+                r1.lock()
+                com.google.common.cache.LocalCache<K, V> r0 = r1.map     // Catch: java.lang.Throwable -> Lb7
+                com.google.common.base.Ticker r0 = r0.ticker     // Catch: java.lang.Throwable -> Lb7
+                long r7 = r0.read()     // Catch: java.lang.Throwable -> Lb7
+                r1.preWriteCleanup(r7)     // Catch: java.lang.Throwable -> Lb7
+                java.util.concurrent.atomic.AtomicReferenceArray<com.google.common.cache.ReferenceEntry<K, V>> r0 = r1.table     // Catch: java.lang.Throwable -> Lb7
+                int r2 = r0.length()     // Catch: java.lang.Throwable -> Lb7
+                r9 = 1
+                int r2 = r2 - r9
+                r10 = r3 & r2
+                java.lang.Object r2 = r0.get(r10)     // Catch: java.lang.Throwable -> Lb7
+                com.google.common.cache.ReferenceEntry r2 = (com.google.common.cache.ReferenceEntry) r2     // Catch: java.lang.Throwable -> Lb7
+                r4 = r2
+            L23:
+                r11 = 0
+                if (r4 == 0) goto L66
+                r5 = r4
+                java.lang.Object r4 = r5.getKey()     // Catch: java.lang.Throwable -> Lb7
+                int r6 = r5.getHash()     // Catch: java.lang.Throwable -> Lb7
+                if (r6 != r3) goto La6
+                if (r4 == 0) goto La6
+                com.google.common.cache.LocalCache<K, V> r6 = r1.map     // Catch: java.lang.Throwable -> Lb7
+                com.google.common.base.Equivalence<java.lang.Object> r6 = r6.keyEquivalence     // Catch: java.lang.Throwable -> Lb7
+                r12 = r17
+                boolean r6 = r6.equivalent(r12, r4)     // Catch: java.lang.Throwable -> Lb7
+                if (r6 == 0) goto La6
+                r13 = r7
+                com.google.common.cache.LocalCache$ValueReference r7 = r5.getValueReference()     // Catch: java.lang.Throwable -> Lb7
+                java.lang.Object r6 = r7.get()     // Catch: java.lang.Throwable -> Lb7
+                if (r6 != 0) goto L6d
+                boolean r8 = r7.isActive()     // Catch: java.lang.Throwable -> Lb7
+                if (r8 == 0) goto L66
+                int r8 = r1.modCount     // Catch: java.lang.Throwable -> Lb7
+                int r8 = r8 + r9
+                r1.modCount = r8     // Catch: java.lang.Throwable -> Lb7
+                com.google.common.cache.RemovalCause r8 = com.google.common.cache.RemovalCause.COLLECTED     // Catch: java.lang.Throwable -> Lb7
+                r15 = r5
+                r5 = r3
+                r3 = r15
+                com.google.common.cache.ReferenceEntry r2 = r1.removeValueFromChain(r2, r3, r4, r5, r6, r7, r8)     // Catch: java.lang.Throwable -> Lb7
+                int r3 = r1.count     // Catch: java.lang.Throwable -> Lb7
+                int r3 = r3 - r9
+                r0.set(r10, r2)     // Catch: java.lang.Throwable -> Lb7
+                r1.count = r3     // Catch: java.lang.Throwable -> Lb7
+            L66:
+                r1.unlock()
+                r1.postWriteCleanup()
+                return r11
+            L6d:
+                r0 = r5
+                r4 = r6
+                com.google.common.cache.LocalCache<K, V> r2 = r1.map     // Catch: java.lang.Throwable -> Lb7
+                com.google.common.base.Equivalence<java.lang.Object> r2 = r2.valueEquivalence     // Catch: java.lang.Throwable -> Lb7
+                r3 = r19
+                boolean r2 = r2.equivalent(r3, r4)     // Catch: java.lang.Throwable -> Lb7
+                if (r2 == 0) goto La1
+                int r2 = r1.modCount     // Catch: java.lang.Throwable -> Lb7
+                int r2 = r2 + r9
+                r1.modCount = r2     // Catch: java.lang.Throwable -> Lb7
+                int r5 = r7.getWeight()     // Catch: java.lang.Throwable -> Lb7
+                com.google.common.cache.RemovalCause r6 = com.google.common.cache.RemovalCause.REPLACED     // Catch: java.lang.Throwable -> Lb7
+                r3 = r18
+                r2 = r12
+                r1.enqueueNotification(r2, r3, r4, r5, r6)     // Catch: java.lang.Throwable -> Lb7
+                r1 = r16
+                r3 = r17
+                r4 = r20
+                r2 = r0
+                r5 = r13
+                r1.setValue(r2, r3, r4, r5)     // Catch: java.lang.Throwable -> Lb7
+                r1.evictEntries(r2)     // Catch: java.lang.Throwable -> Lb7
+                r1.unlock()
+                r1.postWriteCleanup()
+                return r9
+            La1:
+                r2 = r0
+                r1.recordLockedRead(r2, r13)     // Catch: java.lang.Throwable -> Lb7
+                goto L66
+            La6:
+                r3 = r19
+                r4 = r2
+                r2 = r5
+                r13 = r7
+                com.google.common.cache.ReferenceEntry r2 = r2.getNext()     // Catch: java.lang.Throwable -> Lb7
+                r3 = r4
+                r4 = r2
+                r2 = r3
+                r3 = r18
+                r7 = r13
+                goto L23
+            Lb7:
+                r0 = move-exception
+                r1.unlock()
+                r1.postWriteCleanup()
+                throw r0
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.common.cache.LocalCache.Segment.replace(java.lang.Object, int, java.lang.Object, java.lang.Object):boolean");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x0068, code lost:
-            return null;
-         */
-        @CheckForNull
+        @javax.annotation.CheckForNull
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        V replace(K key, int hash, V newValue) {
-            lock();
-            try {
-                long read = this.map.ticker.read();
-                preWriteCleanup(read);
-                AtomicReferenceArray<ReferenceEntry<K, V>> atomicReferenceArray = this.table;
-                int length = hash & (atomicReferenceArray.length() - 1);
-                ReferenceEntry<K, V> referenceEntry = atomicReferenceArray.get(length);
-                ReferenceEntry<K, V> referenceEntry2 = referenceEntry;
-                while (true) {
-                    if (referenceEntry2 == null) {
-                        break;
-                    }
-                    K key2 = referenceEntry2.getKey();
-                    if (referenceEntry2.getHash() != hash || key2 == null || !this.map.keyEquivalence.equivalent(key, key2)) {
-                        ReferenceEntry<K, V> referenceEntry3 = referenceEntry;
-                        long j = read;
-                        referenceEntry2 = referenceEntry2.getNext();
-                        referenceEntry = referenceEntry3;
-                        read = j;
-                    } else {
-                        long j2 = read;
-                        ValueReference<K, V> valueReference = referenceEntry2.getValueReference();
-                        V v = valueReference.get();
-                        if (v == null) {
-                            if (valueReference.isActive()) {
-                                this.modCount++;
-                                atomicReferenceArray.set(length, removeValueFromChain(referenceEntry, referenceEntry2, key2, hash, v, valueReference, RemovalCause.COLLECTED));
-                                this.count--;
-                            }
-                        } else {
-                            ReferenceEntry<K, V> referenceEntry4 = referenceEntry2;
-                            this.modCount++;
-                            enqueueNotification(key, hash, v, valueReference.getWeight(), RemovalCause.REPLACED);
-                            setValue(referenceEntry4, key, newValue, j2);
-                            evictEntries(referenceEntry4);
-                            return v;
-                        }
-                    }
-                }
-            } finally {
-                unlock();
-                postWriteCleanup();
-            }
+        V replace(K r14, int r15, V r16) {
+            /*
+                r13 = this;
+                r13.lock()
+                com.google.common.cache.LocalCache<K, V> r0 = r13.map     // Catch: java.lang.Throwable -> L9c
+                com.google.common.base.Ticker r0 = r0.ticker     // Catch: java.lang.Throwable -> L9c
+                long r7 = r0.read()     // Catch: java.lang.Throwable -> L9c
+                r13.preWriteCleanup(r7)     // Catch: java.lang.Throwable -> L9c
+                java.util.concurrent.atomic.AtomicReferenceArray<com.google.common.cache.ReferenceEntry<K, V>> r0 = r13.table     // Catch: java.lang.Throwable -> L9c
+                int r1 = r0.length()     // Catch: java.lang.Throwable -> L9c
+                int r1 = r1 + (-1)
+                r9 = r15 & r1
+                java.lang.Object r1 = r0.get(r9)     // Catch: java.lang.Throwable -> L9c
+                r2 = r1
+                com.google.common.cache.ReferenceEntry r2 = (com.google.common.cache.ReferenceEntry) r2     // Catch: java.lang.Throwable -> L9c
+                r1 = r2
+            L20:
+                r10 = 0
+                if (r1 == 0) goto L62
+                java.lang.Object r4 = r1.getKey()     // Catch: java.lang.Throwable -> L9c
+                int r5 = r1.getHash()     // Catch: java.lang.Throwable -> L9c
+                if (r5 != r15) goto L91
+                if (r4 == 0) goto L91
+                com.google.common.cache.LocalCache<K, V> r5 = r13.map     // Catch: java.lang.Throwable -> L9c
+                com.google.common.base.Equivalence<java.lang.Object> r5 = r5.keyEquivalence     // Catch: java.lang.Throwable -> L9c
+                boolean r5 = r5.equivalent(r14, r4)     // Catch: java.lang.Throwable -> L9c
+                if (r5 == 0) goto L91
+                r11 = r7
+                com.google.common.cache.LocalCache$ValueReference r7 = r1.getValueReference()     // Catch: java.lang.Throwable -> L9c
+                java.lang.Object r6 = r7.get()     // Catch: java.lang.Throwable -> L9c
+                if (r6 != 0) goto L69
+                boolean r14 = r7.isActive()     // Catch: java.lang.Throwable -> L9c
+                if (r14 == 0) goto L62
+                int r14 = r13.modCount     // Catch: java.lang.Throwable -> L9c
+                int r14 = r14 + 1
+                r13.modCount = r14     // Catch: java.lang.Throwable -> L9c
+                com.google.common.cache.RemovalCause r8 = com.google.common.cache.RemovalCause.COLLECTED     // Catch: java.lang.Throwable -> L9c
+                r5 = r15
+                r3 = r1
+                r1 = r13
+                com.google.common.cache.ReferenceEntry r14 = r1.removeValueFromChain(r2, r3, r4, r5, r6, r7, r8)     // Catch: java.lang.Throwable -> L9c
+                int r2 = r13.count     // Catch: java.lang.Throwable -> L9c
+                int r2 = r2 + (-1)
+                r0.set(r9, r14)     // Catch: java.lang.Throwable -> L9c
+                r13.count = r2     // Catch: java.lang.Throwable -> L9c
+            L62:
+                r13.unlock()
+                r13.postWriteCleanup()
+                return r10
+            L69:
+                r0 = r1
+                r4 = r6
+                int r2 = r13.modCount     // Catch: java.lang.Throwable -> L9c
+                int r2 = r2 + 1
+                r13.modCount = r2     // Catch: java.lang.Throwable -> L9c
+                int r5 = r7.getWeight()     // Catch: java.lang.Throwable -> L9c
+                com.google.common.cache.RemovalCause r6 = com.google.common.cache.RemovalCause.REPLACED     // Catch: java.lang.Throwable -> L9c
+                r1 = r13
+                r2 = r14
+                r3 = r15
+                r1.enqueueNotification(r2, r3, r4, r5, r6)     // Catch: java.lang.Throwable -> L9c
+                r7 = r4
+                r1 = r13
+                r3 = r14
+                r4 = r16
+                r2 = r0
+                r5 = r11
+                r1.setValue(r2, r3, r4, r5)     // Catch: java.lang.Throwable -> L9c
+                r13.evictEntries(r2)     // Catch: java.lang.Throwable -> L9c
+                r13.unlock()
+                r13.postWriteCleanup()
+                return r7
+            L91:
+                r3 = r2
+                r5 = r7
+                r2 = r1
+                com.google.common.cache.ReferenceEntry r2 = r2.getNext()     // Catch: java.lang.Throwable -> L9c
+                r1 = r2
+                r2 = r3
+                r7 = r5
+                goto L20
+            L9c:
+                r0 = move-exception
+                r14 = r0
+                r13.unlock()
+                r13.postWriteCleanup()
+                throw r14
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.common.cache.LocalCache.Segment.replace(java.lang.Object, int, java.lang.Object):java.lang.Object");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
-            r9 = r5.getValueReference();
-            r8 = r9.get();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x0040, code lost:
-            if (r8 == null) goto L14;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:13:0x0042, code lost:
-            r12 = com.google.common.cache.RemovalCause.EXPLICIT;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:14:0x0044, code lost:
-            r10 = r12;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:15:0x0046, code lost:
-            r0 = move-exception;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
-            r12 = r0;
-            r3 = r11;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:18:0x004e, code lost:
-            if (r9.isActive() == false) goto L30;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:19:0x0050, code lost:
-            r12 = com.google.common.cache.RemovalCause.COLLECTED;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
-            r11.modCount++;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x0059, code lost:
-            r3 = r11;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:22:0x005b, code lost:
-            r0.set(r1, r3.removeValueFromChain(r4, r5, r6, r13, r8, r9, r10));
-            r3.count--;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:23:0x0068, code lost:
-            r3.unlock();
-            r3.postWriteCleanup();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:24:0x006e, code lost:
-            return r8;
-         */
-        @CheckForNull
+        @javax.annotation.CheckForNull
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        V remove(Object key, int hash) {
-            Segment<K, V> segment;
-            ReferenceEntry<K, V> referenceEntry;
-            lock();
-            try {
-                preWriteCleanup(this.map.ticker.read());
-                AtomicReferenceArray<ReferenceEntry<K, V>> atomicReferenceArray = this.table;
-                int length = (atomicReferenceArray.length() - 1) & hash;
-                ReferenceEntry<K, V> referenceEntry2 = atomicReferenceArray.get(length);
-                referenceEntry = referenceEntry2;
-            } catch (Throwable th) {
-                th = th;
-                segment = this;
-            }
-            while (true) {
-                if (referenceEntry == null) {
-                    break;
-                }
-                K key2 = referenceEntry.getKey();
-                if (referenceEntry.getHash() == hash && key2 != null && this.map.keyEquivalence.equivalent(key, key2)) {
-                    break;
-                }
-                segment = this;
-                int i = hash;
-                try {
-                    referenceEntry = referenceEntry.getNext();
-                    this = segment;
-                    hash = i;
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                th = th2;
-                Throwable th3 = th;
-                segment.unlock();
-                segment.postWriteCleanup();
-                throw th3;
-            }
-            Segment<K, V> segment2 = this;
-            segment2.unlock();
-            segment2.postWriteCleanup();
-            return null;
+        V remove(java.lang.Object r12, int r13) {
+            /*
+                r11 = this;
+                r11.lock()
+                com.google.common.cache.LocalCache<K, V> r0 = r11.map     // Catch: java.lang.Throwable -> L82
+                com.google.common.base.Ticker r0 = r0.ticker     // Catch: java.lang.Throwable -> L82
+                long r0 = r0.read()     // Catch: java.lang.Throwable -> L82
+                r11.preWriteCleanup(r0)     // Catch: java.lang.Throwable -> L82
+                java.util.concurrent.atomic.AtomicReferenceArray<com.google.common.cache.ReferenceEntry<K, V>> r0 = r11.table     // Catch: java.lang.Throwable -> L82
+                int r1 = r0.length()     // Catch: java.lang.Throwable -> L82
+                int r1 = r1 + (-1)
+                r1 = r1 & r13
+                java.lang.Object r2 = r0.get(r1)     // Catch: java.lang.Throwable -> L82
+                r4 = r2
+                com.google.common.cache.ReferenceEntry r4 = (com.google.common.cache.ReferenceEntry) r4     // Catch: java.lang.Throwable -> L82
+                r5 = r4
+            L1f:
+                r2 = 0
+                if (r5 == 0) goto L6f
+                java.lang.Object r6 = r5.getKey()     // Catch: java.lang.Throwable -> L82
+                int r3 = r5.getHash()     // Catch: java.lang.Throwable -> L82
+                if (r3 != r13) goto L77
+                if (r6 == 0) goto L77
+                com.google.common.cache.LocalCache<K, V> r3 = r11.map     // Catch: java.lang.Throwable -> L82
+                com.google.common.base.Equivalence<java.lang.Object> r3 = r3.keyEquivalence     // Catch: java.lang.Throwable -> L82
+                boolean r3 = r3.equivalent(r12, r6)     // Catch: java.lang.Throwable -> L82
+                if (r3 == 0) goto L77
+                com.google.common.cache.LocalCache$ValueReference r9 = r5.getValueReference()     // Catch: java.lang.Throwable -> L82
+                java.lang.Object r8 = r9.get()     // Catch: java.lang.Throwable -> L82
+                if (r8 == 0) goto L4a
+                com.google.common.cache.RemovalCause r12 = com.google.common.cache.RemovalCause.EXPLICIT     // Catch: java.lang.Throwable -> L46
+            L44:
+                r10 = r12
+                goto L53
+            L46:
+                r0 = move-exception
+                r12 = r0
+                r3 = r11
+                goto L85
+            L4a:
+                boolean r12 = r9.isActive()     // Catch: java.lang.Throwable -> L82
+                if (r12 == 0) goto L6f
+                com.google.common.cache.RemovalCause r12 = com.google.common.cache.RemovalCause.COLLECTED     // Catch: java.lang.Throwable -> L82
+                goto L44
+            L53:
+                int r12 = r11.modCount     // Catch: java.lang.Throwable -> L82
+                int r12 = r12 + 1
+                r11.modCount = r12     // Catch: java.lang.Throwable -> L82
+                r3 = r11
+                r7 = r13
+                com.google.common.cache.ReferenceEntry r11 = r3.removeValueFromChain(r4, r5, r6, r7, r8, r9, r10)     // Catch: java.lang.Throwable -> L80
+                int r12 = r3.count     // Catch: java.lang.Throwable -> L80
+                int r12 = r12 + (-1)
+                r0.set(r1, r11)     // Catch: java.lang.Throwable -> L80
+                r3.count = r12     // Catch: java.lang.Throwable -> L80
+                r3.unlock()
+                r3.postWriteCleanup()
+                return r8
+            L6f:
+                r3 = r11
+                r3.unlock()
+                r3.postWriteCleanup()
+                return r2
+            L77:
+                r3 = r11
+                r7 = r13
+                com.google.common.cache.ReferenceEntry r5 = r5.getNext()     // Catch: java.lang.Throwable -> L80
+                r11 = r3
+                r13 = r7
+                goto L1f
+            L80:
+                r0 = move-exception
+                goto L84
+            L82:
+                r0 = move-exception
+                r3 = r11
+            L84:
+                r12 = r0
+            L85:
+                r3.unlock()
+                r3.postWriteCleanup()
+                throw r12
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.common.cache.LocalCache.Segment.remove(java.lang.Object, int):java.lang.Object");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
-            r10 = r6.getValueReference();
-            r9 = r10.get();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x0048, code lost:
-            if (r12.map.valueEquivalence.equivalent(r15, r9) == false) goto L14;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:13:0x004a, code lost:
-            r13 = com.google.common.cache.RemovalCause.EXPLICIT;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:14:0x004c, code lost:
-            r11 = r13;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:15:0x004e, code lost:
-            r0 = move-exception;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:16:0x004f, code lost:
-            r13 = r0;
-            r4 = r12;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x0052, code lost:
-            if (r9 != null) goto L33;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:19:0x0058, code lost:
-            if (r10.isActive() == false) goto L33;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x005a, code lost:
-            r13 = com.google.common.cache.RemovalCause.COLLECTED;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x005d, code lost:
-            r12.modCount++;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:22:0x0062, code lost:
-            r4 = r12;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:23:0x0064, code lost:
-            r0.set(r1, r4.removeValueFromChain(r5, r6, r7, r14, r9, r10, r11));
-            r4.count--;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:24:0x0072, code lost:
-            if (r11 != com.google.common.cache.RemovalCause.EXPLICIT) goto L23;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:26:0x0075, code lost:
-            r2 = false;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:27:0x0076, code lost:
-            r4.unlock();
-            r4.postWriteCleanup();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:28:0x007c, code lost:
-            return r2;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        boolean remove(Object key, int hash, Object value) {
-            Segment<K, V> segment;
-            ReferenceEntry<K, V> referenceEntry;
-            lock();
-            try {
-                preWriteCleanup(this.map.ticker.read());
-                AtomicReferenceArray<ReferenceEntry<K, V>> atomicReferenceArray = this.table;
-                boolean z = true;
-                int length = (atomicReferenceArray.length() - 1) & hash;
-                ReferenceEntry<K, V> referenceEntry2 = atomicReferenceArray.get(length);
-                referenceEntry = referenceEntry2;
-            } catch (Throwable th) {
-                th = th;
-                segment = this;
-            }
-            while (true) {
-                if (referenceEntry == null) {
-                    break;
-                }
-                K key2 = referenceEntry.getKey();
-                if (referenceEntry.getHash() == hash && key2 != null && this.map.keyEquivalence.equivalent(key, key2)) {
-                    break;
-                }
-                segment = this;
-                int i = hash;
-                try {
-                    referenceEntry = referenceEntry.getNext();
-                    this = segment;
-                    hash = i;
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                th = th2;
-                Throwable th3 = th;
-                segment.unlock();
-                segment.postWriteCleanup();
-                throw th3;
-            }
-            Segment<K, V> segment2 = this;
-            segment2.unlock();
-            segment2.postWriteCleanup();
-            return false;
+        boolean remove(java.lang.Object r13, int r14, java.lang.Object r15) {
+            /*
+                r12 = this;
+                r12.lock()
+                com.google.common.cache.LocalCache<K, V> r0 = r12.map     // Catch: java.lang.Throwable -> L91
+                com.google.common.base.Ticker r0 = r0.ticker     // Catch: java.lang.Throwable -> L91
+                long r0 = r0.read()     // Catch: java.lang.Throwable -> L91
+                r12.preWriteCleanup(r0)     // Catch: java.lang.Throwable -> L91
+                java.util.concurrent.atomic.AtomicReferenceArray<com.google.common.cache.ReferenceEntry<K, V>> r0 = r12.table     // Catch: java.lang.Throwable -> L91
+                int r1 = r0.length()     // Catch: java.lang.Throwable -> L91
+                r2 = 1
+                int r1 = r1 - r2
+                r1 = r1 & r14
+                java.lang.Object r3 = r0.get(r1)     // Catch: java.lang.Throwable -> L91
+                r5 = r3
+                com.google.common.cache.ReferenceEntry r5 = (com.google.common.cache.ReferenceEntry) r5     // Catch: java.lang.Throwable -> L91
+                r6 = r5
+            L1f:
+                r3 = 0
+                if (r6 == 0) goto L8f
+                java.lang.Object r7 = r6.getKey()     // Catch: java.lang.Throwable -> L91
+                int r4 = r6.getHash()     // Catch: java.lang.Throwable -> L91
+                if (r4 != r14) goto L84
+                if (r7 == 0) goto L84
+                com.google.common.cache.LocalCache<K, V> r4 = r12.map     // Catch: java.lang.Throwable -> L91
+                com.google.common.base.Equivalence<java.lang.Object> r4 = r4.keyEquivalence     // Catch: java.lang.Throwable -> L91
+                boolean r4 = r4.equivalent(r13, r7)     // Catch: java.lang.Throwable -> L91
+                if (r4 == 0) goto L84
+                com.google.common.cache.LocalCache$ValueReference r10 = r6.getValueReference()     // Catch: java.lang.Throwable -> L91
+                java.lang.Object r9 = r10.get()     // Catch: java.lang.Throwable -> L91
+                com.google.common.cache.LocalCache<K, V> r13 = r12.map     // Catch: java.lang.Throwable -> L91
+                com.google.common.base.Equivalence<java.lang.Object> r13 = r13.valueEquivalence     // Catch: java.lang.Throwable -> L91
+                boolean r13 = r13.equivalent(r15, r9)     // Catch: java.lang.Throwable -> L91
+                if (r13 == 0) goto L52
+                com.google.common.cache.RemovalCause r13 = com.google.common.cache.RemovalCause.EXPLICIT     // Catch: java.lang.Throwable -> L4e
+            L4c:
+                r11 = r13
+                goto L5d
+            L4e:
+                r0 = move-exception
+                r13 = r0
+                r4 = r12
+                goto L94
+            L52:
+                if (r9 != 0) goto L8f
+                boolean r13 = r10.isActive()     // Catch: java.lang.Throwable -> L91
+                if (r13 == 0) goto L8f
+                com.google.common.cache.RemovalCause r13 = com.google.common.cache.RemovalCause.COLLECTED     // Catch: java.lang.Throwable -> L91
+                goto L4c
+            L5d:
+                int r13 = r12.modCount     // Catch: java.lang.Throwable -> L91
+                int r13 = r13 + r2
+                r12.modCount = r13     // Catch: java.lang.Throwable -> L91
+                r4 = r12
+                r8 = r14
+                com.google.common.cache.ReferenceEntry r12 = r4.removeValueFromChain(r5, r6, r7, r8, r9, r10, r11)     // Catch: java.lang.Throwable -> L8d
+                int r13 = r4.count     // Catch: java.lang.Throwable -> L8d
+                int r13 = r13 - r2
+                r0.set(r1, r12)     // Catch: java.lang.Throwable -> L8d
+                r4.count = r13     // Catch: java.lang.Throwable -> L8d
+                com.google.common.cache.RemovalCause r12 = com.google.common.cache.RemovalCause.EXPLICIT     // Catch: java.lang.Throwable -> L8d
+                if (r11 != r12) goto L75
+                goto L76
+            L75:
+                r2 = r3
+            L76:
+                r4.unlock()
+                r4.postWriteCleanup()
+                return r2
+            L7d:
+                r4.unlock()
+                r4.postWriteCleanup()
+                return r3
+            L84:
+                r4 = r12
+                r8 = r14
+                com.google.common.cache.ReferenceEntry r6 = r6.getNext()     // Catch: java.lang.Throwable -> L8d
+                r12 = r4
+                r14 = r8
+                goto L1f
+            L8d:
+                r0 = move-exception
+                goto L93
+            L8f:
+                r4 = r12
+                goto L7d
+            L91:
+                r0 = move-exception
+                r4 = r12
+            L93:
+                r13 = r0
+            L94:
+                r4.unlock()
+                r4.postWriteCleanup()
+                throw r13
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.common.cache.LocalCache.Segment.remove(java.lang.Object, int, java.lang.Object):boolean");
         }
 
         boolean storeLoadedValue(K key, int hash, LoadingValueReference<K, V> oldValueReference, V newValue) {
@@ -2867,24 +2933,22 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class LoadingValueReference<K, V> implements ValueReference<K, V> {
+    static class LoadingValueReference<K, V> implements ValueReference<K, V> {
         final SettableFuture<V> futureValue;
         volatile ValueReference<K, V> oldValue;
         final Stopwatch stopwatch;
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ValueReference<K, V> copyFor(ReferenceQueue<V> queue, @CheckForNull V value, ReferenceEntry<K, V> entry) {
             return this;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public ReferenceEntry<K, V> getEntry() {
             return null;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isLoading() {
             return true;
         }
@@ -2899,12 +2963,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.oldValue = oldValue;
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public boolean isActive() {
             return this.oldValue.isActive();
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public int getWeight() {
             return this.oldValue.getWeight();
         }
@@ -2921,7 +2985,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return Futures.immediateFailedFuture(t);
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public void notifyNewValue(@CheckForNull V newValue) {
             if (newValue != null) {
                 set(newValue);
@@ -2942,10 +3006,10 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
                 if (reload == null) {
                     return Futures.immediateFuture(null);
                 }
-                return Futures.transform(reload, new Function() { // from class: com.google.common.cache.LocalCache$LoadingValueReference$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                return Futures.transform(reload, new Function() {
+                    @Override
                     public final Object apply(Object obj) {
-                        return LocalCache.LoadingValueReference.this.m9706x59597480(obj);
+                        return LocalCache.LoadingValueReference.this.m9707x59597480(obj);
                     }
                 }, MoreExecutors.directExecutor());
             } catch (Throwable th) {
@@ -2957,10 +3021,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* renamed from: lambda$loadFuture$0$com-google-common-cache-LocalCache$LoadingValueReference  reason: not valid java name */
-        public /* synthetic */ Object m9706x59597480(Object obj) {
+        Object m9707x59597480(Object obj) {
             set(obj);
             return obj;
         }
@@ -2969,12 +3030,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return this.stopwatch.elapsed(TimeUnit.NANOSECONDS);
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public V waitForValue() throws ExecutionException {
             return (V) Uninterruptibles.getUninterruptibly(this.futureValue);
         }
 
-        @Override // com.google.common.cache.LocalCache.ValueReference
+        @Override
         public V get() {
             return this.oldValue.get();
         }
@@ -2984,38 +3045,36 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class WriteQueue<K, V> extends AbstractQueue<ReferenceEntry<K, V>> {
-        final ReferenceEntry<K, V> head = new AbstractReferenceEntry<K, V>() { // from class: com.google.common.cache.LocalCache.WriteQueue.1
+    static final class WriteQueue<K, V> extends AbstractQueue<ReferenceEntry<K, V>> {
+        final ReferenceEntry<K, V> head = new AbstractReferenceEntry<K, V>() {
             ReferenceEntry<K, V> nextWrite = this;
             ReferenceEntry<K, V> previousWrite = this;
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public long getWriteTime() {
                 return Long.MAX_VALUE;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public void setWriteTime(long time) {
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public ReferenceEntry<K, V> getNextInWriteQueue() {
                 return this.nextWrite;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public void setNextInWriteQueue(ReferenceEntry<K, V> next) {
                 this.nextWrite = next;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public ReferenceEntry<K, V> getPreviousInWriteQueue() {
                 return this.previousWrite;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public void setPreviousInWriteQueue(ReferenceEntry<K, V> previous) {
                 this.previousWrite = previous;
             }
@@ -3024,8 +3083,8 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         WriteQueue() {
         }
 
-        @Override // java.util.Queue
-        public /* bridge */ /* synthetic */ boolean offer(Object entry) {
+        @Override
+        public boolean offer(Object entry) {
             return offer((ReferenceEntry) ((ReferenceEntry) entry));
         }
 
@@ -3036,7 +3095,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return true;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public ReferenceEntry<K, V> peek() {
             ReferenceEntry<K, V> nextInWriteQueue = this.head.getNextInWriteQueue();
@@ -3046,7 +3105,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return nextInWriteQueue;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public ReferenceEntry<K, V> poll() {
             ReferenceEntry<K, V> nextInWriteQueue = this.head.getNextInWriteQueue();
@@ -3057,7 +3116,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return nextInWriteQueue;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(Object o) {
             ReferenceEntry referenceEntry = (ReferenceEntry) o;
             ReferenceEntry<K, V> previousInWriteQueue = referenceEntry.getPreviousInWriteQueue();
@@ -3067,17 +3126,17 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return nextInWriteQueue != NullEntry.INSTANCE;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(Object o) {
             return ((ReferenceEntry) o).getNextInWriteQueue() != NullEntry.INSTANCE;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.head.getNextInWriteQueue() == this.head;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             int i = 0;
             for (ReferenceEntry<K, V> nextInWriteQueue = this.head.getNextInWriteQueue(); nextInWriteQueue != this.head; nextInWriteQueue = nextInWriteQueue.getNextInWriteQueue()) {
@@ -3086,7 +3145,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return i;
         }
 
-        @Override // java.util.AbstractQueue, java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             ReferenceEntry<K, V> nextInWriteQueue = this.head.getNextInWriteQueue();
             while (true) {
@@ -3104,12 +3163,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<ReferenceEntry<K, V>> iterator() {
-            return new AbstractSequentialIterator<ReferenceEntry<K, V>>(peek()) { // from class: com.google.common.cache.LocalCache.WriteQueue.2
-                @Override // com.google.common.collect.AbstractSequentialIterator
+            return new AbstractSequentialIterator<ReferenceEntry<K, V>>(peek()) {
+                @Override
                 @CheckForNull
-                protected /* bridge */ /* synthetic */ Object computeNext(Object previous) {
+                protected Object computeNext(Object previous) {
                     return computeNext((ReferenceEntry) ((ReferenceEntry) previous));
                 }
 
@@ -3125,38 +3184,36 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class AccessQueue<K, V> extends AbstractQueue<ReferenceEntry<K, V>> {
-        final ReferenceEntry<K, V> head = new AbstractReferenceEntry<K, V>() { // from class: com.google.common.cache.LocalCache.AccessQueue.1
+    static final class AccessQueue<K, V> extends AbstractQueue<ReferenceEntry<K, V>> {
+        final ReferenceEntry<K, V> head = new AbstractReferenceEntry<K, V>() {
             ReferenceEntry<K, V> nextAccess = this;
             ReferenceEntry<K, V> previousAccess = this;
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public long getAccessTime() {
                 return Long.MAX_VALUE;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public void setAccessTime(long time) {
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public ReferenceEntry<K, V> getNextInAccessQueue() {
                 return this.nextAccess;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public void setNextInAccessQueue(ReferenceEntry<K, V> next) {
                 this.nextAccess = next;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public ReferenceEntry<K, V> getPreviousInAccessQueue() {
                 return this.previousAccess;
             }
 
-            @Override // com.google.common.cache.LocalCache.AbstractReferenceEntry, com.google.common.cache.ReferenceEntry
+            @Override
             public void setPreviousInAccessQueue(ReferenceEntry<K, V> previous) {
                 this.previousAccess = previous;
             }
@@ -3165,8 +3222,8 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         AccessQueue() {
         }
 
-        @Override // java.util.Queue
-        public /* bridge */ /* synthetic */ boolean offer(Object entry) {
+        @Override
+        public boolean offer(Object entry) {
             return offer((ReferenceEntry) ((ReferenceEntry) entry));
         }
 
@@ -3177,7 +3234,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return true;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public ReferenceEntry<K, V> peek() {
             ReferenceEntry<K, V> nextInAccessQueue = this.head.getNextInAccessQueue();
@@ -3187,7 +3244,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return nextInAccessQueue;
         }
 
-        @Override // java.util.Queue
+        @Override
         @CheckForNull
         public ReferenceEntry<K, V> poll() {
             ReferenceEntry<K, V> nextInAccessQueue = this.head.getNextInAccessQueue();
@@ -3198,7 +3255,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return nextInAccessQueue;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(Object o) {
             ReferenceEntry referenceEntry = (ReferenceEntry) o;
             ReferenceEntry<K, V> previousInAccessQueue = referenceEntry.getPreviousInAccessQueue();
@@ -3208,17 +3265,17 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return nextInAccessQueue != NullEntry.INSTANCE;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(Object o) {
             return ((ReferenceEntry) o).getNextInAccessQueue() != NullEntry.INSTANCE;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.head.getNextInAccessQueue() == this.head;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             int i = 0;
             for (ReferenceEntry<K, V> nextInAccessQueue = this.head.getNextInAccessQueue(); nextInAccessQueue != this.head; nextInAccessQueue = nextInAccessQueue.getNextInAccessQueue()) {
@@ -3227,7 +3284,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return i;
         }
 
-        @Override // java.util.AbstractQueue, java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             ReferenceEntry<K, V> nextInAccessQueue = this.head.getNextInAccessQueue();
             while (true) {
@@ -3245,12 +3302,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<ReferenceEntry<K, V>> iterator() {
-            return new AbstractSequentialIterator<ReferenceEntry<K, V>>(peek()) { // from class: com.google.common.cache.LocalCache.AccessQueue.2
-                @Override // com.google.common.collect.AbstractSequentialIterator
+            return new AbstractSequentialIterator<ReferenceEntry<K, V>>(peek()) {
+                @Override
                 @CheckForNull
-                protected /* bridge */ /* synthetic */ Object computeNext(Object previous) {
+                protected Object computeNext(Object previous) {
                     return computeNext((ReferenceEntry) ((ReferenceEntry) previous));
                 }
 
@@ -3272,7 +3329,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean isEmpty() {
         Segment<K, V>[] segmentArr = this.segments;
         long j = 0;
@@ -3303,12 +3360,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return j;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         return Ints.saturatedCast(longSize());
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         if (key == null) {
@@ -3336,7 +3393,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return v;
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     @CheckForNull
     public V getOrDefault(@CheckForNull Object key, @CheckForNull V defaultValue) {
         V v = get(key);
@@ -3347,7 +3404,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return get(key, this.defaultLoader);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     ImmutableMap<K, V> getAllPresent(Iterable<?> keys) {
         ImmutableMap.Builder builder = ImmutableMap.builder();
         int i = 0;
@@ -3366,7 +3422,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return builder.buildKeepingLast();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     ImmutableMap<K, V> getAll(Iterable<? extends K> keys) throws ExecutionException {
         LinkedHashMap newLinkedHashMap = Maps.newLinkedHashMap();
         LinkedHashSet newLinkedHashSet = Sets.newLinkedHashSet();
@@ -3409,75 +3464,115 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00bb  */
-    @CheckForNull
+    @javax.annotation.CheckForNull
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    Map<K, V> loadAll(Set<? extends K> keys, CacheLoader<? super K, V> loader) throws ExecutionException {
-        Preconditions.checkNotNull(loader);
-        Preconditions.checkNotNull(keys);
-        Stopwatch createStarted = Stopwatch.createStarted();
-        boolean z = true;
-        boolean z2 = false;
-        try {
-            try {
-                try {
-                    try {
-                        try {
-                            Map map = (Map<? super K, V>) loader.loadAll(keys);
-                            if (map == null) {
-                                this.globalStatsCounter.recordLoadException(createStarted.elapsed(TimeUnit.NANOSECONDS));
-                                throw new CacheLoader.InvalidCacheLoadException(loader + " returned null map from loadAll");
-                            }
-                            createStarted.stop();
-                            for (Map.Entry<K, V> entry : map.entrySet()) {
-                                K key = entry.getKey();
-                                V value = entry.getValue();
-                                if (key == null || value == null) {
-                                    z2 = true;
-                                } else {
-                                    put(key, value);
-                                }
-                            }
-                            AbstractCache.StatsCounter statsCounter = this.globalStatsCounter;
-                            if (z2) {
-                                statsCounter.recordLoadException(createStarted.elapsed(TimeUnit.NANOSECONDS));
-                                throw new CacheLoader.InvalidCacheLoadException(loader + " returned null keys or values from loadAll");
-                            }
-                            statsCounter.recordLoadSuccess(createStarted.elapsed(TimeUnit.NANOSECONDS));
-                            return map;
-                        } catch (Exception e) {
-                            throw new ExecutionException(e);
-                        }
-                    } catch (InterruptedException e2) {
-                        Thread.currentThread().interrupt();
-                        throw new ExecutionException(e2);
-                    }
-                } catch (Error e3) {
-                    throw new ExecutionError(e3);
-                }
-            } catch (CacheLoader.UnsupportedLoadingOperationException e4) {
-                try {
-                    throw e4;
-                } catch (Throwable th) {
-                    th = th;
-                    if (!z) {
-                    }
-                    throw th;
-                }
-            } catch (RuntimeException e5) {
-                throw new UncheckedExecutionException(e5);
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            z = false;
-            if (!z) {
-                this.globalStatsCounter.recordLoadException(createStarted.elapsed(TimeUnit.NANOSECONDS));
-            }
-            throw th;
-        }
+    java.util.Map<K, V> loadAll(java.util.Set<? extends K> r7, com.google.common.cache.CacheLoader<? super K, V> r8) throws java.util.concurrent.ExecutionException {
+        /*
+            r6 = this;
+            com.google.common.base.Preconditions.checkNotNull(r8)
+            com.google.common.base.Preconditions.checkNotNull(r7)
+            com.google.common.base.Stopwatch r0 = com.google.common.base.Stopwatch.createStarted()
+            r1 = 1
+            r2 = 0
+            java.util.Map r7 = r8.loadAll(r7)     // Catch: java.lang.Throwable -> L90 java.lang.Error -> L93 java.lang.Exception -> L9a java.lang.RuntimeException -> La1 java.lang.InterruptedException -> La8 com.google.common.cache.CacheLoader.UnsupportedLoadingOperationException -> Lb6
+            if (r7 == 0) goto L6c
+            r0.stop()
+            java.util.Set r3 = r7.entrySet()
+            java.util.Iterator r3 = r3.iterator()
+        L1d:
+            boolean r4 = r3.hasNext()
+            if (r4 == 0) goto L3c
+            java.lang.Object r4 = r3.next()
+            java.util.Map$Entry r4 = (java.util.Map.Entry) r4
+            java.lang.Object r5 = r4.getKey()
+            java.lang.Object r4 = r4.getValue()
+            if (r5 == 0) goto L3a
+            if (r4 != 0) goto L36
+            goto L3a
+        L36:
+            r6.put(r5, r4)
+            goto L1d
+        L3a:
+            r2 = r1
+            goto L1d
+        L3c:
+            com.google.common.cache.AbstractCache$StatsCounter r6 = r6.globalStatsCounter
+            if (r2 != 0) goto L4a
+            java.util.concurrent.TimeUnit r8 = java.util.concurrent.TimeUnit.NANOSECONDS
+            long r0 = r0.elapsed(r8)
+            r6.recordLoadSuccess(r0)
+            return r7
+        L4a:
+            java.util.concurrent.TimeUnit r7 = java.util.concurrent.TimeUnit.NANOSECONDS
+            long r0 = r0.elapsed(r7)
+            r6.recordLoadException(r0)
+            com.google.common.cache.CacheLoader$InvalidCacheLoadException r6 = new com.google.common.cache.CacheLoader$InvalidCacheLoadException
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder
+            r7.<init>()
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r8 = " returned null keys or values from loadAll"
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r7 = r7.toString()
+            r6.<init>(r7)
+            throw r6
+        L6c:
+            com.google.common.cache.AbstractCache$StatsCounter r6 = r6.globalStatsCounter
+            java.util.concurrent.TimeUnit r7 = java.util.concurrent.TimeUnit.NANOSECONDS
+            long r0 = r0.elapsed(r7)
+            r6.recordLoadException(r0)
+            com.google.common.cache.CacheLoader$InvalidCacheLoadException r6 = new com.google.common.cache.CacheLoader$InvalidCacheLoadException
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder
+            r7.<init>()
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r8 = " returned null map from loadAll"
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r7 = r7.toString()
+            r6.<init>(r7)
+            throw r6
+        L90:
+            r7 = move-exception
+            r1 = r2
+            goto Lb9
+        L93:
+            r7 = move-exception
+            com.google.common.util.concurrent.ExecutionError r8 = new com.google.common.util.concurrent.ExecutionError     // Catch: java.lang.Throwable -> L90
+            r8.<init>(r7)     // Catch: java.lang.Throwable -> L90
+            throw r8     // Catch: java.lang.Throwable -> L90
+        L9a:
+            r7 = move-exception
+            java.util.concurrent.ExecutionException r8 = new java.util.concurrent.ExecutionException     // Catch: java.lang.Throwable -> L90
+            r8.<init>(r7)     // Catch: java.lang.Throwable -> L90
+            throw r8     // Catch: java.lang.Throwable -> L90
+        La1:
+            r7 = move-exception
+            com.google.common.util.concurrent.UncheckedExecutionException r8 = new com.google.common.util.concurrent.UncheckedExecutionException     // Catch: java.lang.Throwable -> L90
+            r8.<init>(r7)     // Catch: java.lang.Throwable -> L90
+            throw r8     // Catch: java.lang.Throwable -> L90
+        La8:
+            r7 = move-exception
+            java.lang.Thread r8 = java.lang.Thread.currentThread()     // Catch: java.lang.Throwable -> L90
+            r8.interrupt()     // Catch: java.lang.Throwable -> L90
+            java.util.concurrent.ExecutionException r8 = new java.util.concurrent.ExecutionException     // Catch: java.lang.Throwable -> L90
+            r8.<init>(r7)     // Catch: java.lang.Throwable -> L90
+            throw r8     // Catch: java.lang.Throwable -> L90
+        Lb6:
+            r7 = move-exception
+            throw r7     // Catch: java.lang.Throwable -> Lb8
+        Lb8:
+            r7 = move-exception
+        Lb9:
+            if (r1 != 0) goto Lc6
+            com.google.common.cache.AbstractCache$StatsCounter r6 = r6.globalStatsCounter
+            java.util.concurrent.TimeUnit r8 = java.util.concurrent.TimeUnit.NANOSECONDS
+            long r0 = r0.elapsed(r8)
+            r6.recordLoadException(r0)
+        Lc6:
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.cache.LocalCache.loadAll(java.util.Set, com.google.common.cache.CacheLoader):java.util.Map");
     }
 
     @CheckForNull
@@ -3494,7 +3589,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         segmentFor(hash).refresh(key, hash, this.defaultLoader, false);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         if (key == null) {
             return false;
@@ -3503,12 +3598,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).containsKey(key, hash);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v0 */
-    /* JADX WARN: Type inference failed for: r12v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r15v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r15v3 */
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         boolean z = false;
         if (value == null) {
@@ -3555,7 +3645,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return z;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V put(K key, V value) {
         Preconditions.checkNotNull(key);
@@ -3564,7 +3654,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).put(key, hash, value, false);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     @CheckForNull
     public V putIfAbsent(K key, V value) {
         Preconditions.checkNotNull(key);
@@ -3573,14 +3663,14 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).put(key, hash, value, true);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void putAll(Map<? extends K, ? extends V> m) {
         for (Map.Entry<? extends K, ? extends V> entry : m.entrySet()) {
             put(entry.getKey(), entry.getValue());
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V remove(@CheckForNull Object key) {
         if (key == null) {
@@ -3590,7 +3680,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).remove(key, hash);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
         if (key == null || value == null) {
             return false;
@@ -3599,7 +3689,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).remove(key, hash, value);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     public boolean replace(K key, @CheckForNull V oldValue, V newValue) {
         Preconditions.checkNotNull(key);
         Preconditions.checkNotNull(newValue);
@@ -3610,7 +3700,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).replace(key, hash, oldValue, newValue);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     @CheckForNull
     public V replace(K key, V value) {
         Preconditions.checkNotNull(key);
@@ -3619,7 +3709,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return segmentFor(hash).replace(key, hash, value);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         for (Segment<K, V> segment : this.segments) {
             segment.clear();
@@ -3633,7 +3723,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         Set<K> set = this.keySet;
         if (set != null) {
@@ -3644,7 +3734,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return keySet;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Collection<V> values() {
         Collection<V> collection = this.values;
         if (collection != null) {
@@ -3655,7 +3745,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return values;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         Set<Map.Entry<K, V>> set = this.entrySet;
         if (set != null) {
@@ -3666,9 +3756,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         return entrySet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public abstract class HashIterator<T> implements Iterator<T> {
+    abstract class HashIterator<T> implements Iterator<T> {
         @CheckForNull
         Segment<K, V> currentSegment;
         @CheckForNull
@@ -3682,7 +3770,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         int nextSegmentIndex;
         int nextTableIndex = -1;
 
-        @Override // java.util.Iterator
+        @Override
         public abstract T next();
 
         HashIterator() {
@@ -3764,7 +3852,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.nextExternal != null;
         }
@@ -3779,7 +3867,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return this.lastReturned;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             Preconditions.checkState(this.lastReturned != null);
             LocalCache.this.remove(this.lastReturned.getKey());
@@ -3787,33 +3875,29 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* loaded from: classes4.dex */
     final class KeyIterator extends LocalCache<K, V>.HashIterator<K> {
         KeyIterator() {
             super();
         }
 
-        @Override // com.google.common.cache.LocalCache.HashIterator, java.util.Iterator
+        @Override
         public K next() {
             return nextEntry().getKey();
         }
     }
 
-    /* loaded from: classes4.dex */
     final class ValueIterator extends LocalCache<K, V>.HashIterator<V> {
         ValueIterator() {
             super();
         }
 
-        @Override // com.google.common.cache.LocalCache.HashIterator, java.util.Iterator
+        @Override
         public V next() {
             return nextEntry().getValue();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class WriteThroughEntry implements Map.Entry<K, V> {
+    final class WriteThroughEntry implements Map.Entry<K, V> {
         final K key;
         V value;
 
@@ -3822,17 +3906,17 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.value = value;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public K getKey() {
             return this.key;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.value;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) object;
@@ -3843,12 +3927,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return false;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public int hashCode() {
             return this.value.hashCode() ^ this.key.hashCode();
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V setValue(V newValue) {
             V v = (V) LocalCache.this.put(this.key, newValue);
             this.value = newValue;
@@ -3860,104 +3944,99 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* loaded from: classes4.dex */
     final class EntryIterator extends LocalCache<K, V>.HashIterator<Map.Entry<K, V>> {
         EntryIterator() {
             super();
         }
 
-        @Override // com.google.common.cache.LocalCache.HashIterator, java.util.Iterator
+        @Override
         public Map.Entry<K, V> next() {
             return nextEntry();
         }
     }
 
-    /* loaded from: classes4.dex */
     abstract class AbstractCacheSet<T> extends AbstractSet<T> {
         AbstractCacheSet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return LocalCache.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return LocalCache.this.isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             LocalCache.this.clear();
         }
     }
 
-    /* loaded from: classes4.dex */
     final class KeySet extends LocalCache<K, V>.AbstractCacheSet<K> {
         KeySet() {
             super();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
             return new KeyIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object o) {
             return LocalCache.this.containsKey(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object o) {
             return LocalCache.this.remove(o) != null;
         }
     }
 
-    /* loaded from: classes4.dex */
     final class Values extends AbstractCollection<V> {
         Values() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return LocalCache.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return LocalCache.this.isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             LocalCache.this.clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             return new ValueIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(Object o) {
             return LocalCache.this.containsValue(o);
         }
     }
 
-    /* loaded from: classes4.dex */
     final class EntrySet extends LocalCache<K, V>.AbstractCacheSet<Map.Entry<K, V>> {
         EntrySet() {
             super();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return new EntryIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object o) {
             Map.Entry entry;
             Object key;
@@ -3965,7 +4044,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return (o instanceof Map.Entry) && (key = (entry = (Map.Entry) o).getKey()) != null && (obj = LocalCache.this.get(key)) != null && LocalCache.this.valueEquivalence.equivalent(entry.getValue(), obj);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object o) {
             Map.Entry entry;
             Object key;
@@ -3973,7 +4052,6 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* loaded from: classes4.dex */
     static class ManualSerializationProxy<K, V> extends ForwardingCache<K, V> implements Serializable {
         private static final long serialVersionUID = 1;
         final int concurrencyLevel;
@@ -4050,14 +4128,12 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return this.delegate;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.cache.ForwardingCache, com.google.common.collect.ForwardingObject
+        @Override
         public Cache<K, V> delegate() {
             return this.delegate;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class LoadingSerializationProxy<K, V> extends ManualSerializationProxy<K, V> implements LoadingCache<K, V>, Serializable {
         private static final long serialVersionUID = 1;
         @CheckForNull
@@ -4072,27 +4148,27 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.autoDelegate = (LoadingCache<K, V>) recreateCacheBuilder().build((CacheLoader<? super K, V>) this.loader);
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public V get(K key) throws ExecutionException {
             return this.autoDelegate.get(key);
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public V getUnchecked(K key) {
             return this.autoDelegate.getUnchecked(key);
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public ImmutableMap<K, V> getAll(Iterable<? extends K> keys) throws ExecutionException {
             return this.autoDelegate.getAll(keys);
         }
 
-        @Override // com.google.common.cache.LoadingCache, com.google.common.base.Function
+        @Override
         public V apply(K key) {
             return this.autoDelegate.apply(key);
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public void refresh(K key) {
             this.autoDelegate.refresh(key);
         }
@@ -4102,14 +4178,11 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class LocalManualCache<K, V> implements Cache<K, V>, Serializable {
+    static class LocalManualCache<K, V> implements Cache<K, V>, Serializable {
         private static final long serialVersionUID = 1;
         final LocalCache<K, V> localCache;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LocalManualCache(CacheBuilder<? super K, ? super V> builder) {
+        LocalManualCache(CacheBuilder<? super K, ? super V> builder) {
             this(new LocalCache(builder, null));
         }
 
@@ -4117,71 +4190,71 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             this.localCache = localCache;
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         @CheckForNull
         public V getIfPresent(Object key) {
             return this.localCache.getIfPresent(key);
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public V get(K key, final Callable<? extends V> valueLoader) throws ExecutionException {
             Preconditions.checkNotNull(valueLoader);
-            return this.localCache.get(key, new CacheLoader<Object, V>(this) { // from class: com.google.common.cache.LocalCache.LocalManualCache.1
-                final /* synthetic */ LocalManualCache this$0;
+            return this.localCache.get(key, new CacheLoader<Object, V>(this) {
+                final LocalManualCache this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.cache.CacheLoader
+                @Override
                 public V load(Object key2) throws Exception {
                     return (V) valueLoader.call();
                 }
             });
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public ImmutableMap<K, V> getAllPresent(Iterable<?> keys) {
             return this.localCache.getAllPresent(keys);
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public void put(K key, V value) {
             this.localCache.put(key, value);
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public void putAll(Map<? extends K, ? extends V> m) {
             this.localCache.putAll(m);
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public void invalidate(Object key) {
             Preconditions.checkNotNull(key);
             this.localCache.remove(key);
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public void invalidateAll(Iterable<?> keys) {
             this.localCache.invalidateAll(keys);
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public void invalidateAll() {
             this.localCache.clear();
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public long size() {
             return this.localCache.longSize();
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public ConcurrentMap<K, V> asMap() {
             return this.localCache;
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public CacheStats stats() {
             AbstractCache.SimpleStatsCounter simpleStatsCounter = new AbstractCache.SimpleStatsCounter();
             simpleStatsCounter.incrementBy(this.localCache.globalStatsCounter);
@@ -4191,7 +4264,7 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             return simpleStatsCounter.snapshot();
         }
 
-        @Override // com.google.common.cache.Cache
+        @Override
         public void cleanUp() {
             this.localCache.cleanUp();
         }
@@ -4205,22 +4278,19 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class LocalLoadingCache<K, V> extends LocalManualCache<K, V> implements LoadingCache<K, V> {
+    static class LocalLoadingCache<K, V> extends LocalManualCache<K, V> implements LoadingCache<K, V> {
         private static final long serialVersionUID = 1;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LocalLoadingCache(CacheBuilder<? super K, ? super V> builder, CacheLoader<? super K, V> loader) {
+        LocalLoadingCache(CacheBuilder<? super K, ? super V> builder, CacheLoader<? super K, V> loader) {
             super();
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public V get(K key) throws ExecutionException {
             return this.localCache.getOrLoad(key);
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public V getUnchecked(K key) {
             try {
                 return get(key);
@@ -4229,22 +4299,22 @@ public class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap
             }
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public ImmutableMap<K, V> getAll(Iterable<? extends K> keys) throws ExecutionException {
             return this.localCache.getAll(keys);
         }
 
-        @Override // com.google.common.cache.LoadingCache
+        @Override
         public void refresh(K key) {
             this.localCache.refresh(key);
         }
 
-        @Override // com.google.common.cache.LoadingCache, com.google.common.base.Function
+        @Override
         public final V apply(K key) {
             return getUnchecked(key);
         }
 
-        @Override // com.google.common.cache.LocalCache.LocalManualCache
+        @Override
         Object writeReplace() {
             return new LoadingSerializationProxy(this.localCache);
         }

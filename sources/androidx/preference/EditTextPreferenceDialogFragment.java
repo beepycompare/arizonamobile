@@ -4,13 +4,12 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 @Deprecated
-/* loaded from: classes3.dex */
 public class EditTextPreferenceDialogFragment extends PreferenceDialogFragment {
     private static final String SAVE_STATE_TEXT = "EditTextPreferenceDialogFragment.text";
     private EditText mEditText;
     private CharSequence mText;
 
-    @Override // androidx.preference.PreferenceDialogFragment
+    @Override
     protected boolean needInputMethod() {
         return true;
     }
@@ -24,7 +23,7 @@ public class EditTextPreferenceDialogFragment extends PreferenceDialogFragment {
         return editTextPreferenceDialogFragment;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragment, android.app.DialogFragment, android.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -34,15 +33,14 @@ public class EditTextPreferenceDialogFragment extends PreferenceDialogFragment {
         }
     }
 
-    @Override // androidx.preference.PreferenceDialogFragment, android.app.DialogFragment, android.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putCharSequence(SAVE_STATE_TEXT, this.mText);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.PreferenceDialogFragment
-    public void onBindDialogView(View view) {
+    @Override
+    protected void onBindDialogView(View view) {
         super.onBindDialogView(view);
         EditText editText = (EditText) view.findViewById(16908291);
         this.mEditText = editText;
@@ -60,7 +58,7 @@ public class EditTextPreferenceDialogFragment extends PreferenceDialogFragment {
         return (EditTextPreference) getPreference();
     }
 
-    @Override // androidx.preference.PreferenceDialogFragment
+    @Override
     @Deprecated
     public void onDialogClosed(boolean z) {
         if (z) {

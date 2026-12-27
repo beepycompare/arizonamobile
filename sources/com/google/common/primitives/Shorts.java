@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.base.Converter;
 import com.google.common.base.Preconditions;
 import java.io.Serializable;
@@ -15,7 +14,6 @@ import javax.annotation.CheckForNull;
 import kotlin.jvm.internal.ShortCompanionObject;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Shorts extends ShortsMethodsForWeb {
     public static final int BYTES = 2;
     public static final short MAX_POWER_OF_TWO = 16384;
@@ -58,7 +56,6 @@ public final class Shorts extends ShortsMethodsForWeb {
         return indexOf(array, target, 0, array.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int indexOf(short[] array, short target, int start, int end) {
         while (start < end) {
             if (array[start] == target) {
@@ -69,35 +66,54 @@ public final class Shorts extends ShortsMethodsForWeb {
         return -1;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0023, code lost:
-        r0 = r0 + 1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int indexOf(short[] array, short[] target) {
-        Preconditions.checkNotNull(array, "array");
-        Preconditions.checkNotNull(target, TypedValues.AttributesType.S_TARGET);
-        if (target.length == 0) {
-            return 0;
-        }
-        int i = 0;
-        while (i < (array.length - target.length) + 1) {
-            for (int i2 = 0; i2 < target.length; i2++) {
-                if (array[i + i2] != target[i2]) {
-                    break;
-                }
-            }
-            return i;
-        }
-        return -1;
+    public static int indexOf(short[] r5, short[] r6) {
+        /*
+            java.lang.String r0 = "array"
+            com.google.common.base.Preconditions.checkNotNull(r5, r0)
+            java.lang.String r0 = "target"
+            com.google.common.base.Preconditions.checkNotNull(r6, r0)
+            int r0 = r6.length
+            r1 = 0
+            if (r0 != 0) goto Lf
+            return r1
+        Lf:
+            r0 = r1
+        L10:
+            int r2 = r5.length
+            int r3 = r6.length
+            int r2 = r2 - r3
+            int r2 = r2 + 1
+            if (r0 >= r2) goto L2a
+            r2 = r1
+        L18:
+            int r3 = r6.length
+            if (r2 >= r3) goto L29
+            int r3 = r0 + r2
+            short r3 = r5[r3]
+            short r4 = r6[r2]
+            if (r3 == r4) goto L26
+            int r0 = r0 + 1
+            goto L10
+        L26:
+            int r2 = r2 + 1
+            goto L18
+        L29:
+            return r0
+        L2a:
+            r5 = -1
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.primitives.Shorts.indexOf(short[], short[]):int");
     }
 
     public static int lastIndexOf(short[] array, short target) {
         return lastIndexOf(array, target, 0, array.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int lastIndexOf(short[] array, short target, int start, int end) {
         for (int i = end - 1; i >= start; i--) {
             if (array[i] == target) {
@@ -165,7 +181,6 @@ public final class Shorts extends ShortsMethodsForWeb {
         return fromBytes(bytes[0], bytes[1]);
     }
 
-    /* loaded from: classes4.dex */
     private static final class ShortConverter extends Converter<String, Short> implements Serializable {
         static final Converter<String, Short> INSTANCE = new ShortConverter();
         private static final long serialVersionUID = 1;
@@ -173,14 +188,12 @@ public final class Shorts extends ShortsMethodsForWeb {
         private ShortConverter() {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public Short doForward(String value) {
             return Short.decode(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public String doBackward(Short value) {
             return value.toString();
         }
@@ -221,11 +234,10 @@ public final class Shorts extends ShortsMethodsForWeb {
         return LexicographicalComparator.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum LexicographicalComparator implements Comparator<short[]> {
         INSTANCE;
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(short[] left, short[] right) {
             int min = Math.min(left.length, right.length);
             for (int i = 0; i < min; i++) {
@@ -237,7 +249,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return left.length - right.length;
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Shorts.lexicographicalComparator()";
         }
@@ -315,14 +327,13 @@ public final class Shorts extends ShortsMethodsForWeb {
         return new ShortArrayAsList(backingArray);
     }
 
-    /* loaded from: classes4.dex */
     private static class ShortArrayAsList extends AbstractList<Short> implements RandomAccess, Serializable {
         private static final long serialVersionUID = 0;
         final short[] array;
         final int end;
         final int start;
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean isEmpty() {
             return false;
         }
@@ -337,23 +348,23 @@ public final class Shorts extends ShortsMethodsForWeb {
             this.end = end;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.end - this.start;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Short get(int index) {
             Preconditions.checkElementIndex(index, size());
             return Short.valueOf(this.array[this.start + index]);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean contains(@CheckForNull Object target) {
             return (target instanceof Short) && Shorts.indexOf(this.array, ((Short) target).shortValue(), this.start, this.end) != -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int indexOf(@CheckForNull Object target) {
             int indexOf;
             if (!(target instanceof Short) || (indexOf = Shorts.indexOf(this.array, ((Short) target).shortValue(), this.start, this.end)) < 0) {
@@ -362,7 +373,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return indexOf - this.start;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object target) {
             int lastIndexOf;
             if (!(target instanceof Short) || (lastIndexOf = Shorts.lastIndexOf(this.array, ((Short) target).shortValue(), this.start, this.end)) < 0) {
@@ -371,7 +382,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return lastIndexOf - this.start;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Short set(int index, Short element) {
             Preconditions.checkElementIndex(index, size());
             short[] sArr = this.array;
@@ -381,7 +392,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return Short.valueOf(s);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<Short> subList(int fromIndex, int toIndex) {
             Preconditions.checkPositionIndexes(fromIndex, toIndex, size());
             if (fromIndex == toIndex) {
@@ -392,7 +403,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return new ShortArrayAsList(sArr, fromIndex + i, i + toIndex);
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object == this) {
                 return true;
@@ -413,7 +424,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return super.equals(object);
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public int hashCode() {
             int i = 1;
             for (int i2 = this.start; i2 < this.end; i2++) {
@@ -422,7 +433,7 @@ public final class Shorts extends ShortsMethodsForWeb {
             return i;
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 6);
             sb.append(AbstractJsonLexerKt.BEGIN_LIST).append((int) this.array[this.start]);

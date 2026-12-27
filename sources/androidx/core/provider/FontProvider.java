@@ -28,14 +28,12 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class FontProvider {
+import kotlin.UByte$$ExternalSyntheticBackportN;
+class FontProvider {
     private static final String VARIABLE_FONT_QUERY_PARAM = "VF";
     private static final LruCache<ProviderCacheKey, ProviderInfo> sProviderCache = new LruCache<>(2);
-    private static final Comparator<byte[]> sByteArrayComparator = new Comparator() { // from class: androidx.core.provider.FontProvider$$ExternalSyntheticLambda0
-        @Override // java.util.Comparator
+    private static final Comparator<byte[]> sByteArrayComparator = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             return FontProvider.lambda$static$0((byte[]) obj, (byte[]) obj2);
         }
@@ -44,8 +42,7 @@ public class FontProvider {
     private FontProvider() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static FontsContractCompat.FontFamilyResult getFontFamilyResult(Context context, List<FontRequest> list, CancellationSignal cancellationSignal) throws PackageManager.NameNotFoundException {
+    static FontsContractCompat.FontFamilyResult getFontFamilyResult(Context context, List<FontRequest> list, CancellationSignal cancellationSignal) throws PackageManager.NameNotFoundException {
         String systemFont;
         Typeface systemFontFamily;
         Trace.beginSection("FontProvider.getFontFamilyResult");
@@ -70,9 +67,7 @@ public class FontProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ProviderCacheKey {
+    private static class ProviderCacheKey {
         String mAuthority;
         List<List<byte[]>> mCertificates;
         String mPackageName;
@@ -103,8 +98,7 @@ public class FontProvider {
         sProviderCache.evictAll();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ProviderInfo getProvider(PackageManager packageManager, FontRequest fontRequest, Resources resources) throws PackageManager.NameNotFoundException {
+    static ProviderInfo getProvider(PackageManager packageManager, FontRequest fontRequest, Resources resources) throws PackageManager.NameNotFoundException {
         Trace.beginSection("FontProvider.getProvider");
         try {
             List<List<byte[]>> certificates = getCertificates(fontRequest, resources);
@@ -204,7 +198,7 @@ public class FontProvider {
 
     protected static String[] getSelectionArgs(FontRequest fontRequest) {
         String variationSettings = fontRequest.getVariationSettings();
-        return (variationSettings == null || UByte$$ExternalSyntheticBackport0.m10048m(variationSettings)) ? new String[]{fontRequest.getQuery()} : new String[]{fontRequest.getQuery(), VARIABLE_FONT_QUERY_PARAM};
+        return (variationSettings == null || UByte$$ExternalSyntheticBackportN.mNm(variationSettings)) ? new String[]{fontRequest.getQuery()} : new String[]{fontRequest.getQuery(), VARIABLE_FONT_QUERY_PARAM};
     }
 
     private static List<List<byte[]>> getCertificates(FontRequest fontRequest, Resources resources) {
@@ -214,8 +208,7 @@ public class FontProvider {
         return FontResourcesParserCompat.readCerts(resources, fontRequest.getCertificatesArrayResId());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$static$0(byte[] bArr, byte[] bArr2) {
+    static int lambda$static$0(byte[] bArr, byte[] bArr2) {
         if (bArr.length != bArr2.length) {
             return bArr.length - bArr2.length;
         }
@@ -249,9 +242,7 @@ public class FontProvider {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface ContentQueryWrapper {
+    private interface ContentQueryWrapper {
         void close();
 
         Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2, CancellationSignal cancellationSignal);
@@ -261,7 +252,6 @@ public class FontProvider {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class ContentQueryWrapperApi16Impl implements ContentQueryWrapper {
         private final ContentProviderClient mClient;
 
@@ -269,7 +259,7 @@ public class FontProvider {
             this.mClient = context.getContentResolver().acquireUnstableContentProviderClient(uri);
         }
 
-        @Override // androidx.core.provider.FontProvider.ContentQueryWrapper
+        @Override
         public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2, CancellationSignal cancellationSignal) {
             ContentProviderClient contentProviderClient = this.mClient;
             if (contentProviderClient == null) {
@@ -283,7 +273,7 @@ public class FontProvider {
             }
         }
 
-        @Override // androidx.core.provider.FontProvider.ContentQueryWrapper
+        @Override
         public void close() {
             ContentProviderClient contentProviderClient = this.mClient;
             if (contentProviderClient != null) {
@@ -292,16 +282,14 @@ public class FontProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ContentQueryWrapperApi24Impl implements ContentQueryWrapper {
+    private static class ContentQueryWrapperApi24Impl implements ContentQueryWrapper {
         private final ContentProviderClient mClient;
 
         ContentQueryWrapperApi24Impl(Context context, Uri uri) {
             this.mClient = context.getContentResolver().acquireUnstableContentProviderClient(uri);
         }
 
-        @Override // androidx.core.provider.FontProvider.ContentQueryWrapper
+        @Override
         public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2, CancellationSignal cancellationSignal) {
             ContentProviderClient contentProviderClient = this.mClient;
             if (contentProviderClient == null) {
@@ -315,7 +303,7 @@ public class FontProvider {
             }
         }
 
-        @Override // androidx.core.provider.FontProvider.ContentQueryWrapper
+        @Override
         public void close() {
             ContentProviderClient contentProviderClient = this.mClient;
             if (contentProviderClient != null) {

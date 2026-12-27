@@ -5,7 +5,6 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
-/* loaded from: classes4.dex */
 public final class NavigationBarMenu extends MenuBuilder {
     public static final int NO_MAX_ITEM_LIMIT = Integer.MAX_VALUE;
     private final int maxItemCount;
@@ -23,7 +22,7 @@ public final class NavigationBarMenu extends MenuBuilder {
         return this.maxItemCount;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder, android.view.Menu
+    @Override
     public SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
         if (!this.subMenuSupported) {
             throw new UnsupportedOperationException(this.viewClass.getSimpleName() + " does not support submenus");
@@ -34,9 +33,8 @@ public final class NavigationBarMenu extends MenuBuilder {
         return navigationBarSubMenu;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.view.menu.MenuBuilder
-    public MenuItem addInternal(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    protected MenuItem addInternal(int i, int i2, int i3, CharSequence charSequence) {
         if (size() + 1 > this.maxItemCount) {
             String simpleName = this.viewClass.getSimpleName();
             throw new IllegalArgumentException("Maximum number of items supported by " + simpleName + " is " + this.maxItemCount + ". Limit can be checked with " + simpleName + "#getMaxItemCount()");

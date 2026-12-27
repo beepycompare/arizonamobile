@@ -13,37 +13,35 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<? extends B>, B> implements TypeToInstanceMap<B> {
     private final Map<TypeToken<? extends B>, B> backingMap = Maps.newHashMap();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     @Deprecated
-    public /* bridge */ /* synthetic */ Object put(Object key, @ParametricNullness Object value) {
+    public Object put(Object key, @ParametricNullness Object value) {
         return put((TypeToken<? extends TypeToken<? extends B>>) key, (TypeToken<? extends B>) value);
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T getInstance(Class<T> type) {
         return (T) trustedGet(TypeToken.of((Class) type));
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T getInstance(TypeToken<T> type) {
         return (T) trustedGet(type.rejectTypeVariables());
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T putInstance(Class<T> type, @ParametricNullness T value) {
         return (T) trustedPut(TypeToken.of((Class) type), value);
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T putInstance(TypeToken<T> type, @ParametricNullness T value) {
         return (T) trustedPut(type.rejectTypeVariables(), value);
@@ -55,75 +53,68 @@ public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<?
         throw new UnsupportedOperationException("Please use putInstance() instead.");
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @Deprecated
     public void putAll(Map<? extends TypeToken<? extends B>, ? extends B> map) {
         throw new UnsupportedOperationException("Please use putInstance() instead.");
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     public Set<Map.Entry<TypeToken<? extends B>, B>> entrySet() {
         return UnmodifiableEntry.transformEntries(super.entrySet());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+    @Override
     public Map<TypeToken<? extends B>, B> delegate() {
         return this.backingMap;
     }
 
-    /* JADX WARN: Type inference failed for: r0v2, types: [T extends B, java.lang.Object] */
     @CheckForNull
     private <T extends B> T trustedPut(TypeToken<T> type, @ParametricNullness T value) {
         return this.backingMap.put(type, value);
     }
 
-    /* JADX WARN: Type inference failed for: r0v2, types: [T extends B, java.lang.Object] */
     @CheckForNull
     private <T extends B> T trustedGet(TypeToken<T> type) {
         return this.backingMap.get(type);
     }
 
-    /* loaded from: classes4.dex */
     private static final class UnmodifiableEntry<K, V> extends ForwardingMapEntry<K, V> {
         private final Map.Entry<K, V> delegate;
 
-        /* renamed from: $r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2p-q0  reason: not valid java name */
-        public static /* synthetic */ UnmodifiableEntry m9721$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0(Map.Entry entry) {
+        public static UnmodifiableEntry mN$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0(Map.Entry entry) {
             return new UnmodifiableEntry(entry);
         }
 
         static <K, V> Set<Map.Entry<K, V>> transformEntries(final Set<Map.Entry<K, V>> entries) {
-            return new ForwardingSet<Map.Entry<K, V>>() { // from class: com.google.common.reflect.MutableTypeToInstanceMap.UnmodifiableEntry.1
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+            return new ForwardingSet<Map.Entry<K, V>>() {
+                @Override
                 public Set<Map.Entry<K, V>> delegate() {
                     return entries;
                 }
 
-                @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                @Override
                 public Iterator<Map.Entry<K, V>> iterator() {
                     return UnmodifiableEntry.transformEntries(super.iterator());
                 }
 
-                @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+                @Override
                 public Object[] toArray() {
                     return standardToArray();
                 }
 
-                @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+                @Override
                 public <T> T[] toArray(T[] array) {
                     return (T[]) standardToArray(array);
                 }
             };
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static <K, V> Iterator<Map.Entry<K, V>> transformEntries(Iterator<Map.Entry<K, V>> entries) {
-            return Iterators.transform(entries, new Function() { // from class: com.google.common.reflect.MutableTypeToInstanceMap$UnmodifiableEntry$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
+            return Iterators.transform(entries, new Function() {
+                @Override
                 public final Object apply(Object obj) {
-                    return MutableTypeToInstanceMap.UnmodifiableEntry.m9721$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0((Map.Entry) obj);
+                    return MutableTypeToInstanceMap.UnmodifiableEntry.mN$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0((Map.Entry) obj);
                 }
             });
         }
@@ -132,13 +123,12 @@ public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<?
             this.delegate = (Map.Entry) Preconditions.checkNotNull(delegate);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMapEntry, com.google.common.collect.ForwardingObject
+        @Override
         public Map.Entry<K, V> delegate() {
             return this.delegate;
         }
 
-        @Override // com.google.common.collect.ForwardingMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V setValue(@ParametricNullness V value) {
             throw new UnsupportedOperationException();

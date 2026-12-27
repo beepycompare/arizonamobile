@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzin implements zzady {
     CLIENT_UPLOAD_ELIGIBILITY_UNKNOWN(0),
     CLIENT_UPLOAD_ELIGIBLE(1),
@@ -14,7 +12,7 @@ public enum zzin implements zzady {
     SERVICE_FLAG_OFF(20),
     PINNED_TO_SERVICE_UPLOAD(21),
     MISSING_SGTM_SERVER_URL(22);
-    
+
     private final int zzm;
 
     zzin(int i) {
@@ -55,12 +53,12 @@ public enum zzin implements zzady {
         }
     }
 
-    @Override // java.lang.Enum
+    @Override
     public final String toString() {
         return Integer.toString(this.zzm);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzady
+    @Override
     public final int zza() {
         return this.zzm;
     }

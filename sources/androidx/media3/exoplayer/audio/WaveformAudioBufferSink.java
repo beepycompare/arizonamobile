@@ -8,7 +8,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.audio.TeeAudioProcessor;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public class WaveformAudioBufferSink implements TeeAudioProcessor.AudioBufferSink {
     private final int barsPerSecond;
     private ChannelMixingMatrix channelMixingMatrix;
@@ -19,12 +18,10 @@ public class WaveformAudioBufferSink implements TeeAudioProcessor.AudioBufferSin
     private final SparseArray<WaveformBar> outputChannels;
     private int samplesPerBar;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onNewWaveformBar(int i, WaveformBar waveformBar);
     }
 
-    /* loaded from: classes3.dex */
     public static class WaveformBar {
         private int sampleCount;
         private double squareSum;
@@ -67,7 +64,7 @@ public class WaveformAudioBufferSink implements TeeAudioProcessor.AudioBufferSin
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.TeeAudioProcessor.AudioBufferSink
+    @Override
     public void flush(int i, int i2, int i3) {
         this.samplesPerBar = i / this.barsPerSecond;
         this.inputAudioFormat = new AudioProcessor.AudioFormat(i, i2, i3);
@@ -75,7 +72,7 @@ public class WaveformAudioBufferSink implements TeeAudioProcessor.AudioBufferSin
         this.channelMixingMatrix = ChannelMixingMatrix.createForConstantGain(i2, this.outputChannels.size());
     }
 
-    @Override // androidx.media3.exoplayer.audio.TeeAudioProcessor.AudioBufferSink
+    @Override
     public void handleBuffer(ByteBuffer byteBuffer) {
         Preconditions.checkNotNull(this.inputAudioFormat);
         Preconditions.checkNotNull(this.mixingAudioFormat);

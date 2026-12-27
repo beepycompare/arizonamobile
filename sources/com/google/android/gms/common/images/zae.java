@@ -7,8 +7,6 @@ import com.google.android.gms.common.internal.Asserts;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.internal.base.zai;
 import java.lang.ref.WeakReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zae extends zag {
     private final WeakReference zac;
 
@@ -34,9 +32,8 @@ public final class zae extends zag {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.images.zag
-    public final void zaa(Drawable drawable, boolean z, boolean z2, boolean z3) {
+    @Override
+    protected final void zaa(Drawable drawable, boolean z, boolean z2, boolean z3) {
         ImageView imageView = (ImageView) this.zac.get();
         if (imageView != null) {
             if (z2 || z3 || !(imageView instanceof zai)) {

@@ -4,8 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class MethodInvocation extends AbstractSafeParcelable {
     public static final Parcelable.Creator<MethodInvocation> CREATOR = new zaq();
     private final int zaa;
@@ -23,7 +21,7 @@ public class MethodInvocation extends AbstractSafeParcelable {
         this(i, i2, i3, j, j2, str, str2, i4, -1);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

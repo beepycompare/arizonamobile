@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneCallPageBinding implements ViewBinding {
     public final RecyclerView mpCallMenuRc;
     public final ConstraintLayout mpCallPage;
@@ -38,7 +37,7 @@ public final class MobilePhoneCallPageBinding implements ViewBinding {
         this.mpTypePhoneTitle = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

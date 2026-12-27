@@ -17,10 +17,9 @@ import com.google.common.util.concurrent.MoreExecutors;
 import java.io.IOException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
-/* loaded from: classes2.dex */
 public final class DataSourceBitmapLoader implements BitmapLoader {
-    public static final Supplier<ListeningExecutorService> DEFAULT_EXECUTOR_SERVICE = Suppliers.memoize(new Supplier() { // from class: androidx.media3.datasource.DataSourceBitmapLoader$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Supplier
+    public static final Supplier<ListeningExecutorService> DEFAULT_EXECUTOR_SERVICE = Suppliers.memoize(new Supplier() {
+        @Override
         public final Object get() {
             ListeningExecutorService listeningDecorator;
             listeningDecorator = MoreExecutors.listeningDecorator(Executors.newSingleThreadExecutor());
@@ -33,7 +32,6 @@ public final class DataSourceBitmapLoader implements BitmapLoader {
     private final int maximumOutputDimension;
     private final BitmapFactory.Options options;
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private final Context context;
         private DataSource.Factory dataSourceFactory;
@@ -125,40 +123,36 @@ public final class DataSourceBitmapLoader implements BitmapLoader {
         this.makeShared = builder.makeShared;
     }
 
-    @Override // androidx.media3.common.util.BitmapLoader
+    @Override
     public boolean supportsMimeType(String str) {
         return Util.isBitmapFactorySupportedMimeType(str);
     }
 
-    @Override // androidx.media3.common.util.BitmapLoader
+    @Override
     public ListenableFuture<Bitmap> decodeBitmap(final byte[] bArr) {
-        return this.listeningExecutorService.submit(new Callable() { // from class: androidx.media3.datasource.DataSourceBitmapLoader$$ExternalSyntheticLambda1
-            @Override // java.util.concurrent.Callable
+        return this.listeningExecutorService.submit(new Callable() {
+            @Override
             public final Object call() {
                 return DataSourceBitmapLoader.this.m8836xcc09b2d8(bArr);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$decodeBitmap$1$androidx-media3-datasource-DataSourceBitmapLoader  reason: not valid java name */
-    public /* synthetic */ Bitmap m8836xcc09b2d8(byte[] bArr) throws Exception {
+    Bitmap m8836xcc09b2d8(byte[] bArr) throws Exception {
         return maybeAsShared(this.makeShared, BitmapUtil.decode(bArr, bArr.length, this.options, this.maximumOutputDimension));
     }
 
-    @Override // androidx.media3.common.util.BitmapLoader
+    @Override
     public ListenableFuture<Bitmap> loadBitmap(final Uri uri) {
-        return this.listeningExecutorService.submit(new Callable() { // from class: androidx.media3.datasource.DataSourceBitmapLoader$$ExternalSyntheticLambda2
-            @Override // java.util.concurrent.Callable
+        return this.listeningExecutorService.submit(new Callable() {
+            @Override
             public final Object call() {
                 return DataSourceBitmapLoader.this.m8837x731908d1(uri);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$loadBitmap$2$androidx-media3-datasource-DataSourceBitmapLoader  reason: not valid java name */
-    public /* synthetic */ Bitmap m8837x731908d1(Uri uri) throws Exception {
+    Bitmap m8837x731908d1(Uri uri) throws Exception {
         return load(this.dataSourceFactory.createDataSource(), uri, this.options, this.maximumOutputDimension, this.makeShared);
     }
 

@@ -10,7 +10,6 @@ import com.airbnb.lottie.network.NetworkCache;
 import com.airbnb.lottie.network.NetworkFetcher;
 import com.airbnb.lottie.utils.LottieTrace;
 import java.io.File;
-/* loaded from: classes3.dex */
 public class L {
     public static boolean DBG = false;
     public static final String TAG = "LOTTIE";
@@ -123,8 +122,8 @@ public class L {
                     if (networkCache2 == null) {
                         LottieNetworkCacheProvider lottieNetworkCacheProvider = cacheProvider;
                         if (lottieNetworkCacheProvider == null) {
-                            lottieNetworkCacheProvider = new LottieNetworkCacheProvider() { // from class: com.airbnb.lottie.L$$ExternalSyntheticLambda0
-                                @Override // com.airbnb.lottie.network.LottieNetworkCacheProvider
+                            lottieNetworkCacheProvider = new LottieNetworkCacheProvider() {
+                                @Override
                                 public final File getCacheDir() {
                                     return L.lambda$networkCache$0(applicationContext);
                                 }
@@ -141,8 +140,7 @@ public class L {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ File lambda$networkCache$0(Context context) {
+    static File lambda$networkCache$0(Context context) {
         return new File(context.getCacheDir(), "lottie_network_cache");
     }
 

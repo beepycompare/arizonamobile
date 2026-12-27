@@ -10,8 +10,6 @@ import com.google.common.util.concurrent.SettableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzvm {
     private final zzvg zza;
     private final AtomicLong zzb = new AtomicLong(zzi(Integer.MIN_VALUE, Integer.MIN_VALUE));
@@ -28,8 +26,6 @@ public final class zzvm {
         create.addListener(zzvgVar, MoreExecutors.directExecutor());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzh */
     public final ListenableFuture zzd(int i) {
         AtomicReference atomicReference;
         zzvl zzvlVar;
@@ -83,33 +79,32 @@ public final class zzvm {
         final SettableFuture create = SettableFuture.create();
         ListenableFuture listenableFuture = (ListenableFuture) atomicReference.getAndSet(create);
         if (listenableFuture == null) {
-            catchingAsync = Futures.submitAsync(zzxa.zzb(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zzvi
-                @Override // com.google.common.util.concurrent.AsyncCallable
-                public final /* synthetic */ ListenableFuture call() {
+            catchingAsync = Futures.submitAsync(zzxa.zzb(new AsyncCallable() {
+                @Override
+                public final ListenableFuture call() {
                     return zzvm.this.zzd(i);
                 }
             }), MoreExecutors.directExecutor());
         } else {
-            catchingAsync = Futures.catchingAsync(listenableFuture, Throwable.class, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzvh
-                @Override // com.google.common.util.concurrent.AsyncFunction
-                public final /* synthetic */ ListenableFuture apply(Object obj) {
+            catchingAsync = Futures.catchingAsync(listenableFuture, Throwable.class, zzxa.zzc(new AsyncFunction() {
+                @Override
+                public final ListenableFuture apply(Object obj) {
                     return zzvm.this.zzc(i, (Throwable) obj);
                 }
             }), this.zze);
         }
         create.setFuture(catchingAsync);
         final zzvk zzvkVar = new zzvk(this, i, null);
-        create.addListener(new Runnable() { // from class: com.google.android.gms.internal.measurement.zzvj
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        create.addListener(new Runnable() {
+            @Override
+            public final void run() {
                 zzvm.this.zzb(create, zzvkVar);
             }
         }, MoreExecutors.directExecutor());
         return zzvkVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzb(SettableFuture settableFuture, zzvk zzvkVar) {
+    final void zzb(SettableFuture settableFuture, zzvk zzvkVar) {
         try {
             Object done = Futures.getDone(settableFuture);
             SettableFuture settableFuture2 = this.zzf;
@@ -120,13 +115,11 @@ public final class zzvm {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzc(int i, Throwable th) {
+    final ListenableFuture zzc(int i, Throwable th) {
         return zzd(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zze() {
+    final boolean zze() {
         AtomicLong atomicLong;
         long j;
         int i;
@@ -152,13 +145,11 @@ public final class zzvm {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzvg zzf() {
+    final zzvg zzf() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ AtomicReference zzg() {
+    final AtomicReference zzg() {
         return this.zzc;
     }
 }

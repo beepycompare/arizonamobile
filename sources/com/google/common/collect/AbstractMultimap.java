@@ -9,10 +9,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
+abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
     @CheckForNull
     @LazyInit
     private transient Map<K, Collection<V>> asMap;
@@ -41,12 +39,15 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
 
     abstract Iterator<Map.Entry<K, V>> entryIterator();
 
-    @Override // com.google.common.collect.Multimap
+    AbstractMultimap() {
+    }
+
+    @Override
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         for (Collection<V> collection : asMap().values()) {
             if (collection.contains(value)) {
@@ -56,24 +57,24 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return false;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
         Collection<V> collection = asMap().get(key);
         return collection != null && collection.contains(value);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
         Collection<V> collection = asMap().get(key);
         return collection != null && collection.remove(value);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean put(@ParametricNullness K key, @ParametricNullness V value) {
         return get(key).add(value);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean putAll(@ParametricNullness K key, Iterable<? extends V> values) {
         Preconditions.checkNotNull(values);
         if (values instanceof Collection) {
@@ -84,7 +85,7 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return it.hasNext() && Iterators.addAll(get(key), it);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean putAll(Multimap<? extends K, ? extends V> multimap) {
         boolean z = false;
         for (Map.Entry<? extends K, ? extends V> entry : multimap.entries()) {
@@ -93,7 +94,7 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return z;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
         Preconditions.checkNotNull(values);
         Collection<V> removeAll = removeAll(key);
@@ -101,7 +102,7 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return removeAll;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public Collection<Map.Entry<K, V>> entries() {
         Collection<Map.Entry<K, V>> collection = this.entries;
         if (collection == null) {
@@ -112,42 +113,38 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return collection;
     }
 
-    /* loaded from: classes4.dex */
     class Entries extends Multimaps.Entries<K, V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Entries() {
+        Entries() {
         }
 
-        @Override // com.google.common.collect.Multimaps.Entries
+        @Override
         Multimap<K, V> multimap() {
             return AbstractMultimap.this;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return AbstractMultimap.this.entryIterator();
         }
     }
 
-    /* loaded from: classes4.dex */
     class EntrySet extends AbstractMultimap<K, V>.Entries implements Set<Map.Entry<K, V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public EntrySet() {
+        EntrySet() {
             super();
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             return Sets.hashCodeImpl(this);
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             return Sets.equalsImpl(this, obj);
         }
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public Set<K> keySet() {
         Set<K> set = this.keySet;
         if (set == null) {
@@ -158,7 +155,7 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return set;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public Multiset<K> keys() {
         Multiset<K> multiset = this.keys;
         if (multiset == null) {
@@ -169,7 +166,7 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return multiset;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public Collection<V> values() {
         Collection<V> collection = this.values;
         if (collection == null) {
@@ -180,28 +177,26 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return collection;
     }
 
-    /* loaded from: classes4.dex */
     class Values extends AbstractCollection<V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Values() {
+        Values() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             return AbstractMultimap.this.valueIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return AbstractMultimap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return AbstractMultimap.this.containsValue(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             AbstractMultimap.this.clear();
         }
@@ -211,7 +206,7 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return Maps.valueIterator(entries().iterator());
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Map<K, Collection<V>> asMap() {
         Map<K, Collection<V>> map = this.asMap;
         if (map == null) {
@@ -222,12 +217,12 @@ public abstract class AbstractMultimap<K, V> implements Multimap<K, V> {
         return map;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return Multimaps.equalsImpl(this, object);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public int hashCode() {
         return asMap().hashCode();
     }

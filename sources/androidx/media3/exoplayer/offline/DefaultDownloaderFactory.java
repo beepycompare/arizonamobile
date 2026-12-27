@@ -7,7 +7,6 @@ import androidx.media3.datasource.cache.CacheDataSource;
 import androidx.media3.exoplayer.offline.DownloadRequest;
 import com.google.common.base.Preconditions;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public class DefaultDownloaderFactory implements DownloaderFactory {
     private final CacheDataSource.Factory cacheDataSourceFactory;
     private final Executor executor;
@@ -24,7 +23,7 @@ public class DefaultDownloaderFactory implements DownloaderFactory {
         this.segmentDownloaderFactories = new SparseArray<>();
     }
 
-    @Override // androidx.media3.exoplayer.offline.DownloaderFactory
+    @Override
     public Downloader createDownloader(DownloadRequest downloadRequest) {
         int inferContentTypeForUriAndMimeType = Util.inferContentTypeForUriAndMimeType(downloadRequest.uri, downloadRequest.mimeType);
         if (inferContentTypeForUriAndMimeType == 0 || inferContentTypeForUriAndMimeType == 1 || inferContentTypeForUriAndMimeType == 2) {

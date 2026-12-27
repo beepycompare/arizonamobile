@@ -2,19 +2,16 @@ package com.google.android.play.core.splitinstall.internal;
 
 import android.os.IBinder;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzab extends zzv {
-    final /* synthetic */ IBinder zza;
-    final /* synthetic */ zzae zzb;
+    final IBinder zza;
+    final zzae zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzab(zzae zzaeVar, IBinder iBinder) {
+    zzab(zzae zzaeVar, IBinder iBinder) {
         this.zzb = zzaeVar;
         this.zza = iBinder;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzv
+    @Override
     public final void zzc() {
         List<Runnable> list;
         List list2;

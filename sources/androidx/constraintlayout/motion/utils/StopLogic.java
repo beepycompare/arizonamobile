@@ -4,7 +4,6 @@ import androidx.constraintlayout.core.motion.utils.SpringStopEngine;
 import androidx.constraintlayout.core.motion.utils.StopEngine;
 import androidx.constraintlayout.core.motion.utils.StopLogicEngine;
 import androidx.constraintlayout.motion.widget.MotionInterpolator;
-/* loaded from: classes2.dex */
 public class StopLogic extends MotionInterpolator {
     private StopEngine mEngine;
     private SpringStopEngine mSpringStopEngine;
@@ -39,12 +38,12 @@ public class StopLogic extends MotionInterpolator {
         springStopEngine.springConfig(f, f2, f3, f4, f5, f6, f7, i);
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionInterpolator, android.animation.TimeInterpolator
+    @Override
     public float getInterpolation(float f) {
         return this.mEngine.getInterpolation(f);
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionInterpolator
+    @Override
     public float getVelocity() {
         return this.mEngine.getVelocity();
     }

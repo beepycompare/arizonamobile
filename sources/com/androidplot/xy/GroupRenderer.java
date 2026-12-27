@@ -9,15 +9,13 @@ import com.androidplot.ui.RenderStack;
 import com.androidplot.ui.SeriesBundle;
 import com.androidplot.xy.XYSeriesFormatter;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class GroupRenderer<FormatterType extends XYSeriesFormatter<XYRegionFormatter>> extends XYSeriesRenderer<XYSeries, FormatterType> {
     private static final String TAG = "com.androidplot.xy.GroupRenderer";
 
     public abstract void onRender(Canvas canvas, RectF rectF, List<SeriesBundle<XYSeries, ? extends FormatterType>> list, int i, RenderStack renderStack);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.SeriesRenderer
-    protected /* bridge */ /* synthetic */ void onRender(Canvas canvas, RectF rectF, Series series, Formatter formatter, RenderStack renderStack) {
+    @Override
+    protected void onRender(Canvas canvas, RectF rectF, Series series, Formatter formatter, RenderStack renderStack) {
         onRender(canvas, rectF, (XYSeries) series, (XYSeries) ((XYSeriesFormatter) formatter), renderStack);
     }
 
@@ -25,7 +23,6 @@ public abstract class GroupRenderer<FormatterType extends XYSeriesFormatter<XYRe
         super(xYPlot);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     protected void onRender(Canvas canvas, RectF rectF, XYSeries xYSeries, FormatterType formattertype, RenderStack renderStack) {
         List seriesAndFormatterList = getSeriesAndFormatterList();
         if (seriesAndFormatterList == null) {

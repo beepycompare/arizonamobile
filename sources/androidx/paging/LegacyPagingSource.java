@@ -16,9 +16,7 @@ import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt;
-/* compiled from: LegacyPagingSource.jvmAndAndroid.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0007\u0018\u0000  *\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u00042\u00020\u0005:\u0001 B#\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\t¢\u0006\u0004\b\n\u0010\u000bJ\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u000e\u001a\u00020\u000fH\u0017J\u0016\u0010\u0012\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014H\u0002J(\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00162\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014H\u0096@¢\u0006\u0002\u0010\u0017J#\u0010\u0018\u001a\u0004\u0018\u00018\u00002\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u001aH\u0016¢\u0006\u0002\u0010\u001bR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\b\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\tX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001c\u001a\u00020\u001d8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001f¨\u0006!"}, d2 = {"Landroidx/paging/LegacyPagingSource;", "Key", "", "Value", "Landroidx/paging/PagingSource;", "Landroidx/paging/CompatLegacyPagingSource;", "fetchContext", "Lkotlin/coroutines/CoroutineContext;", "dataSource", "Landroidx/paging/DataSource;", "<init>", "(Lkotlin/coroutines/CoroutineContext;Landroidx/paging/DataSource;)V", "getDataSource$paging_common", "()Landroidx/paging/DataSource;", "pageSize", "", "setPageSize", "", "guessPageSize", "params", "Landroidx/paging/PagingSource$LoadParams;", "load", "Landroidx/paging/PagingSource$LoadResult;", "(Landroidx/paging/PagingSource$LoadParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getRefreshKey", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/paging/PagingState;", "(Landroidx/paging/PagingState;)Ljava/lang/Object;", "jumpingSupported", "", "getJumpingSupported", "()Z", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Value> implements CompatLegacyPagingSource {
     private static final Companion Companion = new Companion(null);
     private static final int PAGE_SIZE_NOT_SET = Integer.MIN_VALUE;
@@ -26,11 +24,9 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
     private final CoroutineContext fetchContext;
     private int pageSize;
 
-    /* compiled from: LegacyPagingSource.jvmAndAndroid.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[DataSource.KeyType.values().length];
@@ -57,8 +53,8 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
         this.dataSource = dataSource;
         this.pageSize = Integer.MIN_VALUE;
         dataSource.addInvalidatedCallback(new AnonymousClass1(this));
-        registerInvalidatedCallback(new Function0() { // from class: androidx.paging.LegacyPagingSource$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        registerInvalidatedCallback(new Function0() {
+            @Override
             public final Object invoke() {
                 return LegacyPagingSource._init_$lambda$0(LegacyPagingSource.this);
             }
@@ -69,12 +65,9 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
         return this.dataSource;
     }
 
-    /* compiled from: LegacyPagingSource.jvmAndAndroid.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* renamed from: androidx.paging.LegacyPagingSource$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static final /* synthetic */ class AnonymousClass1 implements DataSource.InvalidatedCallback, FunctionAdapter {
-        final /* synthetic */ LegacyPagingSource<Key, Value> $tmp0;
+    static final class AnonymousClass1 implements DataSource.InvalidatedCallback, FunctionAdapter {
+        final LegacyPagingSource<Key, Value> $tmp0;
 
         AnonymousClass1(LegacyPagingSource<Key, Value> legacyPagingSource) {
             this.$tmp0 = legacyPagingSource;
@@ -87,7 +80,7 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
             return false;
         }
 
-        @Override // kotlin.jvm.internal.FunctionAdapter
+        @Override
         public final Function<?> getFunctionDelegate() {
             return new FunctionReferenceImpl(0, this.$tmp0, LegacyPagingSource.class, "invalidate", "invalidate()V", 0);
         }
@@ -96,20 +89,19 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
             return getFunctionDelegate().hashCode();
         }
 
-        @Override // androidx.paging.DataSource.InvalidatedCallback
+        @Override
         public final void onInvalidated() {
             this.$tmp0.invalidate();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(LegacyPagingSource legacyPagingSource) {
+    static final Unit _init_$lambda$0(LegacyPagingSource legacyPagingSource) {
         legacyPagingSource.dataSource.removeInvalidatedCallback(new LegacyPagingSource$2$1(legacyPagingSource));
         legacyPagingSource.dataSource.invalidate();
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.paging.CompatLegacyPagingSource
+    @Override
     public void setPageSize(int i) {
         int i2 = this.pageSize;
         if (i2 != Integer.MIN_VALUE && i != i2) {
@@ -128,7 +120,7 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
         return loadParams.getLoadSize();
     }
 
-    @Override // androidx.paging.PagingSource
+    @Override
     public Object load(PagingSource.LoadParams<Key> loadParams, Continuation<? super PagingSource.LoadResult<Key, Value>> continuation) {
         LoadType loadType;
         if (loadParams instanceof PagingSource.LoadParams.Refresh) {
@@ -148,7 +140,7 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
         return BuildersKt.withContext(this.fetchContext, new LegacyPagingSource$load$2(this, new DataSource.Params(loadType2, loadParams.getKey(), loadParams.getLoadSize(), loadParams.getPlaceholdersEnabled(), this.pageSize), loadParams, null), continuation);
     }
 
-    @Override // androidx.paging.PagingSource
+    @Override
     public Key getRefreshKey(PagingState<Key, Value> state) {
         Value closestItemToPosition;
         Intrinsics.checkNotNullParameter(state, "state");
@@ -181,16 +173,14 @@ public final class LegacyPagingSource<Key, Value> extends PagingSource<Key, Valu
         return null;
     }
 
-    @Override // androidx.paging.PagingSource
+    @Override
     public boolean getJumpingSupported() {
         return this.dataSource.getType$paging_common() == DataSource.KeyType.POSITIONAL;
     }
 
-    /* compiled from: LegacyPagingSource.jvmAndAndroid.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/paging/LegacyPagingSource$Companion;", "", "<init>", "()V", "PAGE_SIZE_NOT_SET", "", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

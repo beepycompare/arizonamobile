@@ -4,7 +4,6 @@ import android.os.Bundle;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class PercentageRating extends Rating {
     private static final String FIELD_PERCENT = Util.intToStringMaxRadix(1);
     private static final int TYPE = 1;
@@ -19,7 +18,7 @@ public final class PercentageRating extends Rating {
         this.percent = f;
     }
 
-    @Override // androidx.media3.common.Rating
+    @Override
     public boolean isRated() {
         return this.percent != -1.0f;
     }
@@ -36,7 +35,7 @@ public final class PercentageRating extends Rating {
         return (obj instanceof PercentageRating) && this.percent == ((PercentageRating) obj).percent;
     }
 
-    @Override // androidx.media3.common.Rating
+    @Override
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putInt(FIELD_RATING_TYPE, 1);

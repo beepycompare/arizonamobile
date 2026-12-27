@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.observers.LambdaConsumerIntrospection;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CallbackCompletableObserver extends AtomicReference<Disposable> implements CompletableObserver, Disposable, Consumer<Throwable>, LambdaConsumerIntrospection {
     private static final long serialVersionUID = -4361286194466301354L;
     final Action onComplete;
@@ -26,12 +25,12 @@ public final class CallbackCompletableObserver extends AtomicReference<Disposabl
         this.onComplete = action;
     }
 
-    @Override // io.reactivex.functions.Consumer
+    @Override
     public void accept(Throwable th) {
         RxJavaPlugins.onError(new OnErrorNotImplementedException(th));
     }
 
-    @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         try {
             this.onComplete.run();
@@ -42,7 +41,7 @@ public final class CallbackCompletableObserver extends AtomicReference<Disposabl
         lazySet(DisposableHelper.DISPOSED);
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onError(Throwable th) {
         try {
             this.onError.accept(th);
@@ -53,22 +52,22 @@ public final class CallbackCompletableObserver extends AtomicReference<Disposabl
         lazySet(DisposableHelper.DISPOSED);
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         DisposableHelper.setOnce(this, disposable);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get() == DisposableHelper.DISPOSED;
     }
 
-    @Override // io.reactivex.observers.LambdaConsumerIntrospection
+    @Override
     public boolean hasCustomOnError() {
         return this.onError != this;
     }

@@ -73,9 +73,7 @@ import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
-/* compiled from: Recomposer.kt */
 @Metadata(d1 = {"\u0000æ\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\b\u0007\u0018\u0000 â\u00012\u00020\u0001:\nÞ\u0001ß\u0001à\u0001á\u0001â\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010O\u001a\n\u0012\u0004\u0012\u000201\u0018\u000100H\u0002J\b\u0010P\u001a\u000201H\u0002J\u0006\u0010^\u001a\u00020_J\b\u0010`\u001a\u000205H\u0002J\u0010\u0010a\u001a\u0002012\u0006\u0010b\u001a\u00020\u0014H\u0002J\u000e\u0010c\u001a\u000201H\u0086@¢\u0006\u0002\u0010dJ&\u0010e\u001a\u0002012\u0006\u0010f\u001a\u00020\u00162\n\b\u0002\u0010g\u001a\u0004\u0018\u00010\u00192\b\b\u0002\u0010h\u001a\u000205H\u0002J\u0017\u0010i\u001a\u0002012\f\u0010j\u001a\b\u0012\u0004\u0012\u0002010kH\u0082\bJ\u000e\u0010l\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J\u000e\u0010m\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J\b\u0010n\u001a\u000201H\u0002J\u0010\u0010o\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0002J\u0010\u0010q\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0002J\u0010\u0010r\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0002J\u0010\u0010s\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0002J\u0015\u0010t\u001a\u00020u2\u0006\u0010v\u001a\u00020LH\u0000¢\u0006\u0002\bwJ\n\u0010x\u001a\u0004\u0018\u000108H\u0002J\b\u0010y\u001a\u000201H\u0002J\u0010\u0010z\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0002J\u000e\u0010}\u001a\u000201H\u0082@¢\u0006\u0002\u0010dJT\u0010~\u001a\u0002012C\u0010j\u001a?\b\u0001\u0012\u0005\u0012\u00030\u0080\u0001\u0012\u0017\u0012\u00150\u0081\u0001¢\u0006\u000f\b\u0082\u0001\u0012\n\b\u0083\u0001\u0012\u0005\b\b(\u0084\u0001\u0012\u000b\u0012\t\u0012\u0004\u0012\u0002010\u0085\u0001\u0012\u0006\u0012\u0004\u0018\u00010\u00100\u007f¢\u0006\u0003\b\u0086\u0001H\u0082@¢\u0006\u0003\u0010\u0087\u0001J\u0007\u0010\u0088\u0001\u001a\u000201J\u0007\u0010\u0089\u0001\u001a\u000201J\u000f\u0010\u008a\u0001\u001a\u000201H\u0086@¢\u0006\u0002\u0010dJ\u0019\u0010\u008b\u0001\u001a\u00030\u008c\u00012\r\u0010\u008d\u0001\u001a\b\u0012\u0004\u0012\u0002010kH\u0016J/\u0010\u008e\u0001\u001a\u0002012\u0006\u0010p\u001a\u00020\u00192\u0013\u0010\u008f\u0001\u001a\u000e\u0012\u0004\u0012\u0002010k¢\u0006\u0003\b\u0090\u0001H\u0011¢\u0006\u0006\b\u0091\u0001\u0010\u0092\u0001J@\u0010\u0093\u0001\u001a\t\u0012\u0004\u0012\u00020>0\u0094\u00012\u0006\u0010p\u001a\u00020\u00192\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u0013\u0010\u008f\u0001\u001a\u000e\u0012\u0004\u0012\u0002010k¢\u0006\u0003\b\u0090\u0001H\u0011¢\u0006\u0006\b\u0097\u0001\u0010\u0098\u0001J8\u0010\u0099\u0001\u001a\t\u0012\u0004\u0012\u00020>0\u0094\u00012\u0006\u0010p\u001a\u00020\u00192\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u000e\u0010\u009a\u0001\u001a\t\u0012\u0004\u0012\u00020>0\u0094\u0001H\u0010¢\u0006\u0003\b\u009b\u0001J\u0018\u0010\u009c\u0001\u001a\u0002012\u0007\u0010\u009d\u0001\u001a\u00020>H\u0010¢\u0006\u0003\b\u009e\u0001J\u0011\u0010\u009f\u0001\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0002J$\u0010 \u0001\u001a\u0004\u0018\u00010\u00192\u0006\u0010p\u001a\u00020\u00192\u000f\u0010¡\u0001\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u001dH\u0002J/\u0010¢\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190\u001b2\r\u0010£\u0001\u001a\b\u0012\u0004\u0012\u00020\"0\u001b2\u000f\u0010¡\u0001\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u001dH\u0002J\t\u0010¤\u0001\u001a\u000201H\u0002J\u001e\u0010¥\u0001\u001a\u000f\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u0002010¦\u00012\u0006\u0010p\u001a\u00020\u0019H\u0002J/\u0010§\u0001\u001a\u000f\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u0002010¦\u00012\u0006\u0010p\u001a\u00020\u00192\u000f\u0010¡\u0001\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u001dH\u0002J@\u0010¨\u0001\u001a\u0003H©\u0001\"\u0005\b\u0000\u0010©\u00012\u0006\u0010p\u001a\u00020\u00192\u000f\u0010¡\u0001\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u001d2\r\u0010j\u001a\t\u0012\u0005\u0012\u0003H©\u00010kH\u0082\b¢\u0006\u0003\u0010ª\u0001J\u0013\u0010«\u0001\u001a\u0002012\b\u0010¬\u0001\u001a\u00030\u00ad\u0001H\u0002J\u000f\u0010²\u0001\u001a\u000201H\u0086@¢\u0006\u0002\u0010dJ\u0007\u0010³\u0001\u001a\u000201J\u0007\u0010´\u0001\u001a\u000201J \u0010À\u0001\u001a\u0002012\u000f\u0010Á\u0001\u001a\n\u0012\u0005\u0012\u00030Ã\u00010Â\u0001H\u0010¢\u0006\u0003\bÄ\u0001J\u0017\u0010Å\u0001\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0010¢\u0006\u0003\bÆ\u0001J\u0017\u0010Ç\u0001\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0010¢\u0006\u0003\bÈ\u0001J\u0017\u0010É\u0001\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0010¢\u0006\u0003\bÊ\u0001J\u0018\u0010Ë\u0001\u001a\u0002012\u0007\u0010\u009d\u0001\u001a\u00020>H\u0010¢\u0006\u0003\bÌ\u0001J\u0018\u0010Í\u0001\u001a\u0002012\u0007\u0010Î\u0001\u001a\u00020\"H\u0010¢\u0006\u0003\bÏ\u0001J\u0018\u0010Ð\u0001\u001a\u0002012\u0007\u0010Î\u0001\u001a\u00020\"H\u0010¢\u0006\u0003\bÑ\u0001J/\u0010Ò\u0001\u001a\u0002012\u0007\u0010Î\u0001\u001a\u00020\"2\u0007\u0010Ó\u0001\u001a\u00020+2\f\u0010Ô\u0001\u001a\u0007\u0012\u0002\b\u00030Õ\u0001H\u0010¢\u0006\u0003\bÖ\u0001J\u0017\u0010×\u0001\u001a\u0002012\u0006\u0010p\u001a\u00020\u0019H\u0010¢\u0006\u0003\bØ\u0001J\u001a\u0010Ù\u0001\u001a\u0004\u0018\u00010+2\u0007\u0010Î\u0001\u001a\u00020\"H\u0010¢\u0006\u0003\bÚ\u0001R\u001e\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\u00060\u0010j\u0002`\u0011X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0012R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u0019\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00100\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00190\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\"0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010#\u001a\u0016\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00100%\u0012\u0004\u0012\u00020\"0$X\u0082\u0004¢\u0006\u0004\n\u0002\u0010&R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010)\u001a\u000e\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020+0*X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010,\u001a\u000e\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0$X\u0082\u0004¢\u0006\u0004\n\u0002\u0010&R\u0016\u0010-\u001a\n\u0012\u0004\u0012\u00020\u0019\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010.\u001a\n\u0012\u0004\u0012\u00020\u0019\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010/\u001a\n\u0012\u0004\u0012\u000201\u0018\u000100X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u000203X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u00106\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010807X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010:\u001a\b\u0012\u0004\u0012\u00020;07X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010<\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020>\u0018\u00010\u001d0=X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\bA\u0010BR\u0014\u0010C\u001a\u0002058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bD\u0010ER\u0014\u0010F\u001a\u0002058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bG\u0010ER\u0014\u0010H\u001a\u0002058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bI\u0010ER\u001c\u0010J\u001a\n\u0012\u0004\u0012\u00020L\u0018\u00010KX\u0082\u000e¢\u0006\b\n\u0000\u0012\u0004\bM\u0010NR\u0014\u0010Q\u001a\u0002058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bR\u0010ER \u0010S\u001a\b\u0012\u0004\u0012\u00020;0T8FX\u0087\u0004¢\u0006\f\u0012\u0004\bU\u0010N\u001a\u0004\bV\u0010WR\u0017\u0010X\u001a\b\u0012\u0004\u0012\u00020;0Y8F¢\u0006\u0006\u001a\u0004\bZ\u0010[R\u0012\u0010\\\u001a\u00060]R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010{\u001a\u0002058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b|\u0010ER\u0013\u0010®\u0001\u001a\u0002058F¢\u0006\u0007\u001a\u0005\b¯\u0001\u0010ER\u0016\u0010°\u0001\u001a\u0002058BX\u0082\u0004¢\u0006\u0007\u001a\u0005\b±\u0001\u0010ER\u001b\u0010µ\u0001\u001a\u00070\u0007j\u0003`¶\u00018PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b·\u0001\u0010\nR\u0016\u0010¸\u0001\u001a\u0002058PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b¹\u0001\u0010ER\u0016\u0010º\u0001\u001a\u0002058PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b»\u0001\u0010ER\u0016\u0010¼\u0001\u001a\u0002058PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b½\u0001\u0010ER\u0016\u0010¾\u0001\u001a\u0002058PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b¿\u0001\u0010ER\u0019\u0010p\u001a\u0005\u0018\u00010Û\u00018PX\u0090\u0004¢\u0006\b\u001a\u0006\bÜ\u0001\u0010Ý\u0001¨\u0006ã\u0001"}, d2 = {"Landroidx/compose/runtime/Recomposer;", "Landroidx/compose/runtime/CompositionContext;", "effectCoroutineContext", "Lkotlin/coroutines/CoroutineContext;", "<init>", "(Lkotlin/coroutines/CoroutineContext;)V", "value", "", "changeCount", "getChangeCount", "()J", "broadcastFrameClock", "Landroidx/compose/runtime/BroadcastFrameClock;", "nextFrameEndCallbackQueue", "Landroidx/compose/runtime/NextFrameEndCallbackQueue;", "stateLock", "", "Landroidx/compose/runtime/platform/SynchronizedObject;", "Ljava/lang/Object;", "runnerJob", "Lkotlinx/coroutines/Job;", "closeCause", "", "_knownCompositions", "", "Landroidx/compose/runtime/ControlledComposition;", "_knownCompositionsCache", "", "snapshotInvalidations", "Landroidx/collection/MutableScatterSet;", "compositionInvalidations", "Landroidx/compose/runtime/collection/MutableVector;", "compositionsAwaitingApply", "movableContentAwaitingInsert", "Landroidx/compose/runtime/MovableContentStateReference;", "movableContentRemoved", "Landroidx/compose/runtime/collection/MultiValueMap;", "Landroidx/compose/runtime/MovableContent;", "Landroidx/collection/MutableScatterMap;", "movableContentNestedStatesAvailable", "Landroidx/compose/runtime/NestedContentMap;", "movableContentStatesAvailable", "Landroidx/collection/MutableScatterMap;", "Landroidx/compose/runtime/MovableContentState;", "movableContentNestedExtractionsPending", "failedCompositions", "compositionsRemoved", "workContinuation", "Lkotlinx/coroutines/CancellableContinuation;", "", "concurrentCompositionsOutstanding", "", "isClosed", "", "errorState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Landroidx/compose/runtime/Recomposer$RecomposerErrorState;", "frameClockPaused", "_state", "Landroidx/compose/runtime/Recomposer$State;", "pausedScopes", "Landroidx/compose/runtime/internal/SnapshotThreadLocal;", "Landroidx/compose/runtime/RecomposeScopeImpl;", "effectJob", "Lkotlinx/coroutines/CompletableJob;", "getEffectCoroutineContext", "()Lkotlin/coroutines/CoroutineContext;", "hasBroadcastFrameClockAwaitersLocked", "getHasBroadcastFrameClockAwaitersLocked", "()Z", "hasNextFrameEndAwaitersLocked", "getHasNextFrameEndAwaitersLocked", "hasBroadcastFrameClockAwaiters", "getHasBroadcastFrameClockAwaiters", "registrationObservers", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/runtime/tooling/CompositionRegistrationObserver;", "getRegistrationObservers$annotations", "()V", "deriveStateLocked", "onNewFrameAwaiter", "shouldKeepRecomposing", "getShouldKeepRecomposing", RemoteConfigConstants.ResponseFieldKey.STATE, "Lkotlinx/coroutines/flow/Flow;", "getState$annotations", "getState", "()Lkotlinx/coroutines/flow/Flow;", "currentState", "Lkotlinx/coroutines/flow/StateFlow;", "getCurrentState", "()Lkotlinx/coroutines/flow/StateFlow;", "recomposerInfo", "Landroidx/compose/runtime/Recomposer$RecomposerInfoImpl;", "asRecomposerInfo", "Landroidx/compose/runtime/RecomposerInfo;", "recordComposerModifications", "registerRunnerJob", "callingJob", "runRecomposeAndApplyChanges", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processCompositionError", "e", "failedInitialComposition", "recoverable", "withTransparentSnapshot", "block", "Lkotlin/Function0;", "knownCompositions", "knownCompositionsLocked", "clearKnownCompositionsLocked", "removeKnownCompositionLocked", "composition", "addKnownCompositionLocked", "registerCompositionLocked", "unregisterCompositionLocked", "addCompositionRegistrationObserver", "Landroidx/compose/runtime/tooling/CompositionObserverHandle;", "observer", "addCompositionRegistrationObserver$runtime", "resetErrorState", "retryFailedCompositions", "recordFailedCompositionLocked", "hasSchedulingWork", "getHasSchedulingWork", "awaitWorkAvailable", "recompositionRunner", "Lkotlin/Function3;", "Lkotlinx/coroutines/CoroutineScope;", "Landroidx/compose/runtime/MonotonicFrameClock;", "Lkotlin/ParameterName;", "name", "parentFrameClock", "Lkotlin/coroutines/Continuation;", "Lkotlin/ExtensionFunctionType;", "(Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "cancel", "close", "join", "scheduleFrameEndCallback", "Landroidx/compose/runtime/CancellationHandle;", "action", "composeInitial", FirebaseAnalytics.Param.CONTENT, "Landroidx/compose/runtime/Composable;", "composeInitial$runtime", "(Landroidx/compose/runtime/ControlledComposition;Lkotlin/jvm/functions/Function2;)V", "composeInitialPaused", "Landroidx/collection/ScatterSet;", "shouldPause", "Landroidx/compose/runtime/ShouldPauseCallback;", "composeInitialPaused$runtime", "(Landroidx/compose/runtime/ControlledComposition;Landroidx/compose/runtime/ShouldPauseCallback;Lkotlin/jvm/functions/Function2;)Landroidx/collection/ScatterSet;", "recomposePaused", "invalidScopes", "recomposePaused$runtime", "reportPausedScope", "scope", "reportPausedScope$runtime", "performInitialMovableContentInserts", "performRecompose", "modifiedValues", "performInsertValues", "references", "discardUnusedMovableContentState", "readObserverOf", "Lkotlin/Function1;", "writeObserverOf", "composing", ExifInterface.GPS_DIRECTION_TRUE, "(Landroidx/compose/runtime/ControlledComposition;Landroidx/collection/MutableScatterSet;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "applyAndCheck", "snapshot", "Landroidx/compose/runtime/snapshots/MutableSnapshot;", "hasPendingWork", "getHasPendingWork", "hasFrameWorkLocked", "getHasFrameWorkLocked", "awaitIdle", "pauseCompositionFrameClock", "resumeCompositionFrameClock", "compositeKeyHashCode", "Landroidx/compose/runtime/CompositeKeyHashCode;", "getCompositeKeyHashCode$runtime", "collectingCallByInformation", "getCollectingCallByInformation$runtime", "collectingParameterInformation", "getCollectingParameterInformation$runtime", "collectingSourceInformation", "getCollectingSourceInformation$runtime", "stackTraceEnabled", "getStackTraceEnabled$runtime", "recordInspectionTable", "table", "", "Landroidx/compose/runtime/tooling/CompositionData;", "recordInspectionTable$runtime", "registerComposition", "registerComposition$runtime", "unregisterComposition", "unregisterComposition$runtime", "invalidate", "invalidate$runtime", "invalidateScope", "invalidateScope$runtime", "insertMovableContent", TypedValues.Custom.S_REFERENCE, "insertMovableContent$runtime", "deletedMovableContent", "deletedMovableContent$runtime", "movableContentStateReleased", "data", "applier", "Landroidx/compose/runtime/Applier;", "movableContentStateReleased$runtime", "reportRemovedComposition", "reportRemovedComposition$runtime", "movableContentStateResolve", "movableContentStateResolve$runtime", "Landroidx/compose/runtime/Composition;", "getComposition$runtime", "()Landroidx/compose/runtime/Composition;", "State", "RecomposerInfoImpl", "HotReloadable", "RecomposerErrorState", "Companion", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class Recomposer extends CompositionContext {
     private final List<ControlledComposition> _knownCompositions;
     private List<? extends ControlledComposition> _knownCompositionsCache;
@@ -111,46 +109,46 @@ public final class Recomposer extends CompositionContext {
     private static final MutableStateFlow<PersistentSet<RecomposerInfoImpl>> _runningRecomposers = StateFlowKt.MutableStateFlow(ExtensionsKt.persistentSetOf());
     private static final AtomicReference<Boolean> _hotReloadEnabled = new AtomicReference<>(false);
 
-    private static /* synthetic */ void getRegistrationObservers$annotations() {
+    private static void getRegistrationObservers$annotations() {
     }
 
     @Deprecated(message = "Replaced by currentState as a StateFlow", replaceWith = @ReplaceWith(expression = "currentState", imports = {}))
-    public static /* synthetic */ void getState$annotations() {
+    public static void getState$annotations() {
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public boolean getCollectingParameterInformation$runtime() {
         return false;
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public long getCompositeKeyHashCode$runtime() {
         return 1000L;
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public Composition getComposition$runtime() {
         return null;
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void recordInspectionTable$runtime(Set<CompositionData> set) {
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void registerComposition$runtime(ControlledComposition controlledComposition) {
     }
 
     public Recomposer(CoroutineContext coroutineContext) {
-        BroadcastFrameClock broadcastFrameClock = new BroadcastFrameClock(new Function0() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        BroadcastFrameClock broadcastFrameClock = new BroadcastFrameClock(new Function0() {
+            @Override
             public final Object invoke() {
                 return Recomposer.broadcastFrameClock$lambda$0(Recomposer.this);
             }
         });
         this.broadcastFrameClock = broadcastFrameClock;
-        this.nextFrameEndCallbackQueue = new NextFrameEndCallbackQueue(new Function0() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        this.nextFrameEndCallbackQueue = new NextFrameEndCallbackQueue(new Function0() {
+            @Override
             public final Object invoke() {
                 return Recomposer.nextFrameEndCallbackQueue$lambda$0(Recomposer.this);
             }
@@ -169,8 +167,8 @@ public final class Recomposer extends CompositionContext {
         this._state = StateFlowKt.MutableStateFlow(State.Inactive);
         this.pausedScopes = new SnapshotThreadLocal<>();
         CompletableJob Job = JobKt.Job((Job) coroutineContext.get(Job.Key));
-        Job.invokeOnCompletion(new Function1() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        Job.invokeOnCompletion(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit effectJob$lambda$0$0;
                 effectJob$lambda$0$0 = Recomposer.effectJob$lambda$0$0(Recomposer.this, (Throwable) obj);
@@ -186,26 +184,20 @@ public final class Recomposer extends CompositionContext {
         return this.changeCount;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit broadcastFrameClock$lambda$0(Recomposer recomposer) {
+    static final Unit broadcastFrameClock$lambda$0(Recomposer recomposer) {
         recomposer.onNewFrameAwaiter();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit nextFrameEndCallbackQueue$lambda$0(Recomposer recomposer) {
+    static final Unit nextFrameEndCallbackQueue$lambda$0(Recomposer recomposer) {
         recomposer.onNewFrameAwaiter();
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: Recomposer.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\t\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\t¨\u0006\n"}, d2 = {"Landroidx/compose/runtime/Recomposer$State;", "", "<init>", "(Ljava/lang/String;I)V", "ShutDown", "ShuttingDown", "Inactive", "InactivePendingWork", "Idle", "PendingWork", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class State {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ State[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final State[] $VALUES;
         public static final State ShutDown = new State("ShutDown", 0);
         public static final State ShuttingDown = new State("ShuttingDown", 1);
         public static final State Inactive = new State("Inactive", 2);
@@ -213,7 +205,7 @@ public final class Recomposer extends CompositionContext {
         public static final State Idle = new State("Idle", 4);
         public static final State PendingWork = new State("PendingWork", 5);
 
-        private static final /* synthetic */ State[] $values() {
+        private static final State[] $values() {
             return new State[]{ShutDown, ShuttingDown, Inactive, InactivePendingWork, Idle, PendingWork};
         }
 
@@ -239,7 +231,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit effectJob$lambda$0$0(final Recomposer recomposer, final Throwable th) {
         CancellableContinuation<? super Unit> cancellableContinuation;
         CancellableContinuation<? super Unit> cancellableContinuation2;
@@ -255,8 +246,8 @@ public final class Recomposer extends CompositionContext {
                     cancellableContinuation2 = recomposer.workContinuation;
                     if (cancellableContinuation2 != null) {
                         recomposer.workContinuation = null;
-                        job.invokeOnCompletion(new Function1() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function1
+                        job.invokeOnCompletion(new Function1() {
+                            @Override
                             public final Object invoke(Object obj) {
                                 Unit effectJob$lambda$0$0$0$0;
                                 effectJob$lambda$0$0$0$0 = Recomposer.effectJob$lambda$0$0$0$0(Recomposer.this, th, (Throwable) obj);
@@ -268,8 +259,8 @@ public final class Recomposer extends CompositionContext {
                 }
                 cancellableContinuation2 = null;
                 recomposer.workContinuation = null;
-                job.invokeOnCompletion(new Function1() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                job.invokeOnCompletion(new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit effectJob$lambda$0$0$0$0;
                         effectJob$lambda$0$0$0$0 = Recomposer.effectJob$lambda$0$0$0$0(Recomposer.this, th, (Throwable) obj);
@@ -285,12 +276,11 @@ public final class Recomposer extends CompositionContext {
         }
         if (cancellableContinuation != null) {
             Result.Companion companion = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            cancellableContinuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit effectJob$lambda$0$0$0$0(Recomposer recomposer, Throwable th, Throwable th2) {
         synchronized (recomposer.stateLock) {
             if (th == null) {
@@ -310,7 +300,7 @@ public final class Recomposer extends CompositionContext {
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public CoroutineContext getEffectCoroutineContext() {
         return this.effectCoroutineContext;
     }
@@ -323,7 +313,6 @@ public final class Recomposer extends CompositionContext {
         return !this.frameClockPaused && this.nextFrameEndCallbackQueue.getHasAwaiters();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean getHasBroadcastFrameClockAwaiters() {
         boolean hasBroadcastFrameClockAwaitersLocked;
         synchronized (this.stateLock) {
@@ -332,7 +321,6 @@ public final class Recomposer extends CompositionContext {
         return hasBroadcastFrameClockAwaitersLocked;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final CancellableContinuation<Unit> deriveStateLocked() {
         State state;
         if (this._state.getValue().compareTo(State.ShuttingDown) <= 0) {
@@ -384,11 +372,10 @@ public final class Recomposer extends CompositionContext {
         }
         if (deriveStateLocked != null) {
             Result.Companion companion = Result.Companion;
-            deriveStateLocked.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            deriveStateLocked.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean getShouldKeepRecomposing() {
         boolean z;
         synchronized (this.stateLock) {
@@ -413,36 +400,33 @@ public final class Recomposer extends CompositionContext {
         return this._state;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: Recomposer.kt */
     @Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0016J\u000e\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#J\f\u0010$\u001a\b\u0012\u0004\u0012\u00020&0%J\b\u0010'\u001a\u0004\u0018\u00010(J\u0006\u0010)\u001a\u00020!R\u001a\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\r\u001a\u00020\u000e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010R\"\u0010\u0011\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00130\u00128VX\u0097\u0004¢\u0006\f\u0012\u0004\b\u0014\u0010\u0015\u001a\u0004\b\u0016\u0010\u0017R\u001c\u0010\u0018\u001a\u0004\u0018\u00010\u00138FX\u0087\u0004¢\u0006\f\u0012\u0004\b\u0019\u0010\u0015\u001a\u0004\b\u001a\u0010\u001b¨\u0006*"}, d2 = {"Landroidx/compose/runtime/Recomposer$RecomposerInfoImpl;", "Landroidx/compose/runtime/RecomposerInfo;", "<init>", "(Landroidx/compose/runtime/Recomposer;)V", RemoteConfigConstants.ResponseFieldKey.STATE, "Lkotlinx/coroutines/flow/Flow;", "Landroidx/compose/runtime/Recomposer$State;", "getState", "()Lkotlinx/coroutines/flow/Flow;", "hasPendingWork", "", "getHasPendingWork", "()Z", "changeCount", "", "getChangeCount", "()J", "errorState", "Lkotlinx/coroutines/flow/StateFlow;", "Landroidx/compose/runtime/RecomposerErrorInformation;", "getErrorState$annotations", "()V", "getErrorState", "()Lkotlinx/coroutines/flow/StateFlow;", "currentError", "getCurrentError$annotations", "getCurrentError", "()Landroidx/compose/runtime/RecomposerErrorInformation;", "observe", "Landroidx/compose/runtime/tooling/CompositionObserverHandle;", "observer", "Landroidx/compose/runtime/tooling/CompositionRegistrationObserver;", "invalidateGroupsWithKey", "", "key", "", "saveStateAndDisposeForHotReload", "", "Landroidx/compose/runtime/Recomposer$HotReloadable;", "resetErrorState", "Landroidx/compose/runtime/Recomposer$RecomposerErrorState;", "retryFailedCompositions", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public final class RecomposerInfoImpl implements RecomposerInfo {
-        public static /* synthetic */ void getCurrentError$annotations() {
+    private final class RecomposerInfoImpl implements RecomposerInfo {
+        public static void getCurrentError$annotations() {
         }
 
-        public static /* synthetic */ void getErrorState$annotations() {
+        public static void getErrorState$annotations() {
         }
 
         public RecomposerInfoImpl() {
         }
 
-        @Override // androidx.compose.runtime.RecomposerInfo
+        @Override
         public Flow<State> getState() {
             return Recomposer.this.getCurrentState();
         }
 
-        @Override // androidx.compose.runtime.RecomposerInfo
+        @Override
         public boolean getHasPendingWork() {
             return Recomposer.this.getHasPendingWork();
         }
 
-        @Override // androidx.compose.runtime.RecomposerInfo
+        @Override
         public long getChangeCount() {
             return Recomposer.this.getChangeCount();
         }
 
-        @Override // androidx.compose.runtime.RecomposerInfo
+        @Override
         public StateFlow<RecomposerErrorInformation> getErrorState() {
             return Recomposer.this.errorState;
         }
@@ -457,7 +441,7 @@ public final class Recomposer extends CompositionContext {
             return recomposerErrorState;
         }
 
-        @Override // androidx.compose.runtime.RecomposerInfo
+        @Override
         public CompositionObserverHandle observe(CompositionRegistrationObserver compositionRegistrationObserver) {
             return CompositionObserverKt.observe(Recomposer.this, compositionRegistrationObserver);
         }
@@ -511,11 +495,8 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: Recomposer.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u000b\u001a\u00020\bJ\u0006\u0010\f\u001a\u00020\bJ\u0006\u0010\r\u001a\u00020\bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u0006\u001a\r\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\u0002\b\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\n¨\u0006\u000e"}, d2 = {"Landroidx/compose/runtime/Recomposer$HotReloadable;", "", "composition", "Landroidx/compose/runtime/CompositionImpl;", "<init>", "(Landroidx/compose/runtime/CompositionImpl;)V", ComposeNavigator.NAME, "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "Lkotlin/jvm/functions/Function2;", "clearContent", "resetContent", "recompose", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class HotReloadable {
+    private static final class HotReloadable {
         private Function2<? super Composer, ? super Integer, Unit> composable;
         private final CompositionImpl composition;
 
@@ -541,11 +522,8 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: Recomposer.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u000bR\u0014\u0010\f\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\u000b¨\u0006\u000e"}, d2 = {"Landroidx/compose/runtime/Recomposer$RecomposerErrorState;", "Landroidx/compose/runtime/RecomposerErrorInfo;", "Landroidx/compose/runtime/RecomposerErrorInformation;", "cause", "", "isRecoverable", "", "<init>", "(Ljava/lang/Throwable;Z)V", "getCause", "()Ljava/lang/Throwable;", "()Z", "recoverable", "getRecoverable", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class RecomposerErrorState implements RecomposerErrorInfo, RecomposerErrorInformation {
+    private static final class RecomposerErrorState implements RecomposerErrorInfo, RecomposerErrorInformation {
         private final Throwable cause;
         private final boolean isRecoverable;
 
@@ -554,17 +532,17 @@ public final class Recomposer extends CompositionContext {
             this.isRecoverable = z;
         }
 
-        @Override // androidx.compose.runtime.RecomposerErrorInfo, androidx.compose.runtime.RecomposerErrorInformation
+        @Override
         public Throwable getCause() {
             return this.cause;
         }
 
-        @Override // androidx.compose.runtime.RecomposerErrorInformation
+        @Override
         public boolean isRecoverable() {
             return this.isRecoverable;
         }
 
-        @Override // androidx.compose.runtime.RecomposerErrorInfo
+        @Override
         public boolean getRecoverable() {
             return isRecoverable();
         }
@@ -574,7 +552,6 @@ public final class Recomposer extends CompositionContext {
         return this.recomposerInfo;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean recordComposerModifications() {
         boolean hasFrameWorkLocked;
         CollectionsKt.emptyList();
@@ -610,7 +587,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void registerRunnerJob(Job job) {
         synchronized (this.stateLock) {
             Throwable th = this.closeCause;
@@ -636,8 +612,7 @@ public final class Recomposer extends CompositionContext {
         return recompositionRunner == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? recompositionRunner : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void processCompositionError$default(Recomposer recomposer, Throwable th, ControlledComposition controlledComposition, boolean z, int i, Object obj) {
+    static void processCompositionError$default(Recomposer recomposer, Throwable th, ControlledComposition controlledComposition, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             controlledComposition = null;
         }
@@ -698,7 +673,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<ControlledComposition> knownCompositions() {
         List<ControlledComposition> knownCompositionsLocked;
         synchronized (this.stateLock) {
@@ -707,7 +681,6 @@ public final class Recomposer extends CompositionContext {
         return knownCompositionsLocked;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<ControlledComposition> knownCompositionsLocked() {
         List list = this._knownCompositionsCache;
         if (list != null) {
@@ -789,8 +762,8 @@ public final class Recomposer extends CompositionContext {
             }
             Unit unit = Unit.INSTANCE;
         }
-        return new CompositionObserverHandle() { // from class: androidx.compose.runtime.Recomposer$addCompositionRegistrationObserver$2
-            @Override // androidx.compose.runtime.tooling.CompositionObserverHandle
+        return new CompositionObserverHandle() {
+            @Override
             public void dispose() {
                 MutableObjectList mutableObjectList2;
                 Object obj = Recomposer.this.stateLock;
@@ -806,7 +779,6 @@ public final class Recomposer extends CompositionContext {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final RecomposerErrorState resetErrorState() {
         RecomposerErrorState value;
         CancellableContinuation<Unit> cancellableContinuation;
@@ -820,12 +792,11 @@ public final class Recomposer extends CompositionContext {
         }
         if (cancellableContinuation != null) {
             Result.Companion companion = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            cancellableContinuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
         return value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void retryFailedCompositions() {
         List<ControlledComposition> list;
         int i;
@@ -877,7 +848,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void recordFailedCompositionLocked(ControlledComposition controlledComposition) {
         ArrayList arrayList = this.failedCompositions;
         if (arrayList == null) {
@@ -890,7 +860,6 @@ public final class Recomposer extends CompositionContext {
         removeKnownCompositionLocked(controlledComposition);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean getHasSchedulingWork() {
         boolean z;
         synchronized (this.stateLock) {
@@ -901,7 +870,6 @@ public final class Recomposer extends CompositionContext {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object awaitWorkAvailable(Continuation<? super Unit> continuation) {
         if (getHasSchedulingWork()) {
             return Unit.INSTANCE;
@@ -917,7 +885,7 @@ public final class Recomposer extends CompositionContext {
         }
         if (cancellableContinuationImpl2 != null) {
             Result.Companion companion = Result.Companion;
-            cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
         Object result = cancellableContinuationImpl.getResult();
         if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
@@ -926,7 +894,6 @@ public final class Recomposer extends CompositionContext {
         return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object recompositionRunner(Function3<? super CoroutineScope, ? super MonotonicFrameClock, ? super Continuation<? super Unit>, ? extends Object> function3, Continuation<? super Unit> continuation) {
         Object withContext = BuildersKt.withContext(this.broadcastFrameClock, new Recomposer$recompositionRunner$2(this, function3, MonotonicFrameClockKt.getMonotonicFrameClock(continuation.getContext()), null), continuation);
         return withContext == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? withContext : Unit.INSTANCE;
@@ -956,12 +923,12 @@ public final class Recomposer extends CompositionContext {
         return first == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? first : Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public CancellationHandle scheduleFrameEndCallback(Function0<Unit> function0) {
         return this.nextFrameEndCallbackQueue.scheduleFrameEndCallback(function0);
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void composeInitial$runtime(ControlledComposition controlledComposition, Function2<? super Composer, ? super Integer, Unit> function2) {
         boolean z;
         boolean isComposing = controlledComposition.isComposing();
@@ -1028,7 +995,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public ScatterSet<RecomposeScopeImpl> recomposePaused$runtime(ControlledComposition controlledComposition, ShouldPauseCallback shouldPauseCallback, ScatterSet<RecomposeScopeImpl> scatterSet) {
         try {
             recordComposerModifications();
@@ -1049,7 +1016,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void reportPausedScope$runtime(RecomposeScopeImpl recomposeScopeImpl) {
         MutableScatterSet<RecomposeScopeImpl> mutableScatterSet = this.pausedScopes.get();
         if (mutableScatterSet == null) {
@@ -1093,7 +1060,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ControlledComposition performRecompose(final ControlledComposition controlledComposition, final MutableScatterSet<Object> mutableScatterSet) {
         MutableScatterSet<ControlledComposition> mutableScatterSet2;
         if (controlledComposition.isComposing() || controlledComposition.isDisposed() || ((mutableScatterSet2 = this.compositionsRemoved) != null && mutableScatterSet2.contains(controlledComposition))) {
@@ -1104,8 +1070,8 @@ public final class Recomposer extends CompositionContext {
             MutableSnapshot mutableSnapshot = takeMutableSnapshot;
             Snapshot makeCurrent = mutableSnapshot.makeCurrent();
             if (mutableScatterSet != null && mutableScatterSet.isNotEmpty()) {
-                controlledComposition.prepareCompose(new Function0() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function0
+                controlledComposition.prepareCompose(new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit performRecompose$lambda$0$0;
                         performRecompose$lambda$0$0 = Recomposer.performRecompose$lambda$0$0(MutableScatterSet.this, controlledComposition);
@@ -1124,7 +1090,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit performRecompose$lambda$0$0(MutableScatterSet mutableScatterSet, ControlledComposition controlledComposition) {
         MutableScatterSet mutableScatterSet2 = mutableScatterSet;
         Object[] objArr = mutableScatterSet2.elements;
@@ -1155,7 +1120,6 @@ public final class Recomposer extends CompositionContext {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void discardUnusedMovableContentState() {
         int i;
         MutableObjectList emptyObjectList;
@@ -1191,31 +1155,29 @@ public final class Recomposer extends CompositionContext {
     }
 
     private final Function1<Object, Unit> readObserverOf(final ControlledComposition controlledComposition) {
-        return new Function1() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Recomposer.readObserverOf$lambda$0(ControlledComposition.this, obj);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit readObserverOf$lambda$0(ControlledComposition controlledComposition, Object obj) {
+    static final Unit readObserverOf$lambda$0(ControlledComposition controlledComposition, Object obj) {
         controlledComposition.recordReadOf(obj);
         return Unit.INSTANCE;
     }
 
     private final Function1<Object, Unit> writeObserverOf(final ControlledComposition controlledComposition, final MutableScatterSet<Object> mutableScatterSet) {
-        return new Function1() { // from class: androidx.compose.runtime.Recomposer$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Recomposer.writeObserverOf$lambda$0(ControlledComposition.this, mutableScatterSet, obj);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit writeObserverOf$lambda$0(ControlledComposition controlledComposition, MutableScatterSet mutableScatterSet, Object obj) {
+    static final Unit writeObserverOf$lambda$0(ControlledComposition controlledComposition, MutableScatterSet mutableScatterSet, Object obj) {
         controlledComposition.recordWriteOf(obj);
         if (mutableScatterSet != null) {
             mutableScatterSet.add(obj);
@@ -1284,26 +1246,26 @@ public final class Recomposer extends CompositionContext {
         }
         if (cancellableContinuation != null) {
             Result.Companion companion = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            cancellableContinuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public boolean getCollectingCallByInformation$runtime() {
         return _hotReloadEnabled.get().booleanValue();
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public boolean getCollectingSourceInformation$runtime() {
         return ComposeStackTraceMode.m4763equalsimpl0(ComposerKt.getComposeStackTraceMode(), ComposeStackTraceMode.Companion.m4770getSourceInformationMD5MrJc());
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public boolean getStackTraceEnabled$runtime() {
         return !ComposeStackTraceMode.m4763equalsimpl0(ComposerKt.getComposeStackTraceMode(), ComposeStackTraceMode.Companion.m4769getNoneMD5MrJc());
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void unregisterComposition$runtime(ControlledComposition controlledComposition) {
         synchronized (this.stateLock) {
             removeKnownCompositionLocked(controlledComposition);
@@ -1313,7 +1275,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void invalidate$runtime(ControlledComposition controlledComposition) {
         CancellableContinuation<Unit> cancellableContinuation;
         synchronized (this.stateLock) {
@@ -1326,11 +1288,11 @@ public final class Recomposer extends CompositionContext {
         }
         if (cancellableContinuation != null) {
             Result.Companion companion = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            cancellableContinuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void invalidateScope$runtime(RecomposeScopeImpl recomposeScopeImpl) {
         CancellableContinuation<Unit> deriveStateLocked;
         synchronized (this.stateLock) {
@@ -1339,11 +1301,11 @@ public final class Recomposer extends CompositionContext {
         }
         if (deriveStateLocked != null) {
             Result.Companion companion = Result.Companion;
-            deriveStateLocked.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            deriveStateLocked.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void insertMovableContent$runtime(MovableContentStateReference movableContentStateReference) {
         CancellableContinuation<Unit> deriveStateLocked;
         synchronized (this.stateLock) {
@@ -1352,11 +1314,11 @@ public final class Recomposer extends CompositionContext {
         }
         if (deriveStateLocked != null) {
             Result.Companion companion = Result.Companion;
-            deriveStateLocked.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            deriveStateLocked.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void deletedMovableContent$runtime(MovableContentStateReference movableContentStateReference) {
         CancellableContinuation<Unit> deriveStateLocked;
         synchronized (this.stateLock) {
@@ -1368,7 +1330,7 @@ public final class Recomposer extends CompositionContext {
         }
         if (deriveStateLocked != null) {
             Result.Companion companion = Result.Companion;
-            deriveStateLocked.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            deriveStateLocked.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 
@@ -1384,7 +1346,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void movableContentStateReleased$runtime(MovableContentStateReference movableContentStateReference, MovableContentState movableContentState, Applier<?> applier) {
         synchronized (this.stateLock) {
             this.movableContentStatesAvailable.set(movableContentStateReference, movableContentState);
@@ -1423,7 +1385,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public void reportRemovedComposition$runtime(ControlledComposition controlledComposition) {
         synchronized (this.stateLock) {
             MutableScatterSet<ControlledComposition> mutableScatterSet = this.compositionsRemoved;
@@ -1435,7 +1397,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public MovableContentState movableContentStateResolve$runtime(MovableContentStateReference movableContentStateReference) {
         MovableContentState remove;
         synchronized (this.stateLock) {
@@ -1444,11 +1406,9 @@ public final class Recomposer extends CompositionContext {
         return remove;
     }
 
-    /* compiled from: Recomposer.kt */
     @Metadata(d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0087\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\u0017J\u0014\u0010\u0018\u001a\u00020\u00152\n\u0010\u0019\u001a\u00060\u0007R\u00020\bH\u0002J\u0014\u0010\u001a\u001a\u00020\u00152\n\u0010\u0019\u001a\u00060\u0007R\u00020\bH\u0002J\r\u0010\u001b\u001a\u00020\u0001H\u0000¢\u0006\u0002\b\u001cJ\u0015\u0010\u001d\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u0001H\u0000¢\u0006\u0002\b\u001fJ\u0015\u0010 \u001a\u00020\u00152\u0006\u0010!\u001a\u00020\"H\u0000¢\u0006\u0002\b#J\u0013\u0010$\u001a\b\u0012\u0004\u0012\u00020&0%H\u0000¢\u0006\u0002\b'J\u0013\u0010(\u001a\b\u0012\u0004\u0012\u00020)0%H\u0000¢\u0006\u0002\b*J\r\u0010+\u001a\u00020\u0015H\u0000¢\u0006\u0002\b,R\u001e\u0010\u0004\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u00060\u0007R\u00020\b0\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\t\u001a\u0012\u0012\u0004\u0012\u00020\u000b0\nj\b\u0012\u0004\u0012\u00020\u000b`\fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\rR\u001d\u0010\u000e\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110\u00100\u000f8F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013¨\u0006-"}, d2 = {"Landroidx/compose/runtime/Recomposer$Companion;", "", "<init>", "()V", "_runningRecomposers", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/PersistentSet;", "Landroidx/compose/runtime/Recomposer$RecomposerInfoImpl;", "Landroidx/compose/runtime/Recomposer;", "_hotReloadEnabled", "Ljava/util/concurrent/atomic/AtomicReference;", "", "Landroidx/compose/runtime/internal/AtomicReference;", "Ljava/util/concurrent/atomic/AtomicReference;", "runningRecomposers", "Lkotlinx/coroutines/flow/StateFlow;", "", "Landroidx/compose/runtime/RecomposerInfo;", "getRunningRecomposers", "()Lkotlinx/coroutines/flow/StateFlow;", "setHotReloadEnabled", "", "value", "setHotReloadEnabled$runtime", "addRunning", "info", "removeRunning", "saveStateAndDisposeForHotReload", "saveStateAndDisposeForHotReload$runtime", "loadStateAndComposeForHotReload", "token", "loadStateAndComposeForHotReload$runtime", "invalidateGroupsWithKey", "key", "", "invalidateGroupsWithKey$runtime", "getCurrentErrors", "", "Landroidx/compose/runtime/RecomposerErrorInfo;", "getCurrentErrors$runtime", "getRecomposerErrors", "Landroidx/compose/runtime/RecomposerErrorInformation;", "getRecomposerErrors$runtime", "clearErrors", "clearErrors$runtime", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -1463,7 +1423,6 @@ public final class Recomposer extends CompositionContext {
             Recomposer._hotReloadEnabled.set(Boolean.valueOf(z));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void addRunning(RecomposerInfoImpl recomposerInfoImpl) {
             PersistentSet persistentSet;
             PersistentSet add;
@@ -1476,7 +1435,6 @@ public final class Recomposer extends CompositionContext {
             } while (!Recomposer._runningRecomposers.compareAndSet(persistentSet, add));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void removeRunning(RecomposerInfoImpl recomposerInfoImpl) {
             PersistentSet persistentSet;
             PersistentSet remove;
@@ -1565,7 +1523,7 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionContext
+    @Override
     public ScatterSet<RecomposeScopeImpl> composeInitialPaused$runtime(ControlledComposition controlledComposition, ShouldPauseCallback shouldPauseCallback, Function2<? super Composer, ? super Integer, Unit> function2) {
         try {
             ShouldPauseCallback andSetShouldPauseCallback = controlledComposition.getAndSetShouldPauseCallback(shouldPauseCallback);
@@ -1579,7 +1537,6 @@ public final class Recomposer extends CompositionContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<ControlledComposition> performInsertValues(List<MovableContentStateReference> list, MutableScatterSet<Object> mutableScatterSet) {
         Iterator it;
         HashMap hashMap;

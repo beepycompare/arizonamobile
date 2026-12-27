@@ -9,7 +9,6 @@ import android.widget.Checkable;
 import android.widget.CompoundButton;
 import android.widget.Switch;
 import androidx.core.content.res.TypedArrayUtils;
-/* loaded from: classes3.dex */
 public class SwitchPreference extends TwoStatePreference {
     private final Listener mListener;
     private CharSequence mSwitchOff;
@@ -39,7 +38,7 @@ public class SwitchPreference extends TwoStatePreference {
         this(context, null);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
         super.onBindViewHolder(preferenceViewHolder);
         syncSwitchView(preferenceViewHolder.findViewById(16908352));
@@ -72,9 +71,8 @@ public class SwitchPreference extends TwoStatePreference {
         setSwitchTextOff(getContext().getString(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void performClick(View view) {
+    @Override
+    protected void performClick(View view) {
         super.performClick(view);
         syncViewIfAccessibilityEnabled(view);
     }
@@ -102,13 +100,11 @@ public class SwitchPreference extends TwoStatePreference {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class Listener implements CompoundButton.OnCheckedChangeListener {
+    private class Listener implements CompoundButton.OnCheckedChangeListener {
         Listener() {
         }
 
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (!SwitchPreference.this.callChangeListener(Boolean.valueOf(z))) {
                 compoundButton.setChecked(!z);

@@ -8,7 +8,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.android.volley.AuthFailureError;
-/* loaded from: classes3.dex */
 public class AndroidAuthenticator implements Authenticator {
     private final Account mAccount;
     private final AccountManager mAccountManager;
@@ -38,7 +37,7 @@ public class AndroidAuthenticator implements Authenticator {
         return this.mAuthTokenType;
     }
 
-    @Override // com.android.volley.toolbox.Authenticator
+    @Override
     public String getAuthToken() throws AuthFailureError {
         String str;
         AccountManagerFuture<Bundle> authToken = this.mAccountManager.getAuthToken(this.mAccount, this.mAuthTokenType, this.mNotifyAuthFailure, null, null);
@@ -60,7 +59,7 @@ public class AndroidAuthenticator implements Authenticator {
         }
     }
 
-    @Override // com.android.volley.toolbox.Authenticator
+    @Override
     public void invalidateAuthToken(String str) {
         this.mAccountManager.invalidateAuthToken(this.mAccount.type, str);
     }

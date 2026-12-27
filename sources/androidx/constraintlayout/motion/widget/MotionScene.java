@@ -39,7 +39,6 @@ import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public class MotionScene {
     static final int ANTICIPATE = 6;
     static final int BOUNCE = 4;
@@ -98,58 +97,93 @@ public class MotionScene {
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0013, code lost:
-        if (r2 != (-1)) goto L9;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void setTransition(int i, int i2) {
-        int i3;
-        int i4;
-        StateSet stateSet = this.mStateSet;
-        if (stateSet != null) {
-            i3 = stateSet.stateGetConstraintID(i, -1, -1);
-            if (i3 == -1) {
-                i3 = i;
-            }
-            i4 = this.mStateSet.stateGetConstraintID(i2, -1, -1);
-        } else {
-            i3 = i;
-        }
-        i4 = i2;
-        Transition transition = this.mCurrentTransition;
-        if (transition != null && transition.mConstraintSetEnd == i2 && this.mCurrentTransition.mConstraintSetStart == i) {
-            return;
-        }
-        Iterator<Transition> it = this.mTransitionList.iterator();
-        while (it.hasNext()) {
-            Transition next = it.next();
-            if ((next.mConstraintSetEnd == i4 && next.mConstraintSetStart == i3) || (next.mConstraintSetEnd == i2 && next.mConstraintSetStart == i)) {
-                this.mCurrentTransition = next;
-                if (next == null || next.mTouchResponse == null) {
-                    return;
-                }
-                this.mCurrentTransition.mTouchResponse.setRTL(this.mRtl);
-                return;
-            }
-        }
-        Transition transition2 = this.mDefaultTransition;
-        Iterator<Transition> it2 = this.mAbstractTransitionList.iterator();
-        while (it2.hasNext()) {
-            Transition next2 = it2.next();
-            if (next2.mConstraintSetEnd == i2) {
-                transition2 = next2;
-            }
-        }
-        Transition transition3 = new Transition(this, transition2);
-        transition3.mConstraintSetStart = i3;
-        transition3.mConstraintSetEnd = i4;
-        if (i3 != -1) {
-            this.mTransitionList.add(transition3);
-        }
-        this.mCurrentTransition = transition3;
+    void setTransition(int r7, int r8) {
+        /*
+            r6 = this;
+            androidx.constraintlayout.widget.StateSet r0 = r6.mStateSet
+            r1 = -1
+            if (r0 == 0) goto L16
+            int r0 = r0.stateGetConstraintID(r7, r1, r1)
+            if (r0 == r1) goto Lc
+            goto Ld
+        Lc:
+            r0 = r7
+        Ld:
+            androidx.constraintlayout.widget.StateSet r2 = r6.mStateSet
+            int r2 = r2.stateGetConstraintID(r8, r1, r1)
+            if (r2 == r1) goto L17
+            goto L18
+        L16:
+            r0 = r7
+        L17:
+            r2 = r8
+        L18:
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r3 = r6.mCurrentTransition
+            if (r3 == 0) goto L2b
+            int r3 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$000(r3)
+            if (r3 != r8) goto L2b
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r3 = r6.mCurrentTransition
+            int r3 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$100(r3)
+            if (r3 != r7) goto L2b
+            goto L6a
+        L2b:
+            java.util.ArrayList<androidx.constraintlayout.motion.widget.MotionScene$Transition> r3 = r6.mTransitionList
+            java.util.Iterator r3 = r3.iterator()
+        L31:
+            boolean r4 = r3.hasNext()
+            if (r4 == 0) goto L6b
+            java.lang.Object r4 = r3.next()
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r4 = (androidx.constraintlayout.motion.widget.MotionScene.Transition) r4
+            int r5 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$000(r4)
+            if (r5 != r2) goto L49
+            int r5 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$100(r4)
+            if (r5 == r0) goto L55
+        L49:
+            int r5 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$000(r4)
+            if (r5 != r8) goto L31
+            int r5 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$100(r4)
+            if (r5 != r7) goto L31
+        L55:
+            r6.mCurrentTransition = r4
+            if (r4 == 0) goto L6a
+            androidx.constraintlayout.motion.widget.TouchResponse r7 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$200(r4)
+            if (r7 == 0) goto L6a
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r7 = r6.mCurrentTransition
+            androidx.constraintlayout.motion.widget.TouchResponse r7 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$200(r7)
+            boolean r6 = r6.mRtl
+            r7.setRTL(r6)
+        L6a:
+            return
+        L6b:
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r7 = r6.mDefaultTransition
+            java.util.ArrayList<androidx.constraintlayout.motion.widget.MotionScene$Transition> r3 = r6.mAbstractTransitionList
+            java.util.Iterator r3 = r3.iterator()
+        L73:
+            boolean r4 = r3.hasNext()
+            if (r4 == 0) goto L87
+            java.lang.Object r4 = r3.next()
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r4 = (androidx.constraintlayout.motion.widget.MotionScene.Transition) r4
+            int r5 = androidx.constraintlayout.motion.widget.MotionScene.Transition.access$000(r4)
+            if (r5 != r8) goto L73
+            r7 = r4
+            goto L73
+        L87:
+            androidx.constraintlayout.motion.widget.MotionScene$Transition r8 = new androidx.constraintlayout.motion.widget.MotionScene$Transition
+            r8.<init>(r6, r7)
+            androidx.constraintlayout.motion.widget.MotionScene.Transition.access$102(r8, r0)
+            androidx.constraintlayout.motion.widget.MotionScene.Transition.access$002(r8, r2)
+            if (r0 == r1) goto L99
+            java.util.ArrayList<androidx.constraintlayout.motion.widget.MotionScene$Transition> r7 = r6.mTransitionList
+            r7.add(r8)
+        L99:
+            r6.mCurrentTransition = r8
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.MotionScene.setTransition(int, int):void");
     }
 
     public void addTransition(Transition transition) {
@@ -329,8 +363,7 @@ public class MotionScene {
         return Arrays.copyOf(iArr, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean autoTransition(MotionLayout motionLayout, int i) {
+    boolean autoTransition(MotionLayout motionLayout, int i) {
         Transition transition;
         if (isProcessingTouch() || this.mDisableAutoTransition) {
             return false;
@@ -406,7 +439,6 @@ public class MotionScene {
         return this.mViewTransitionController.applyViewTransition(i, motionController);
     }
 
-    /* loaded from: classes2.dex */
     public static class Transition {
         public static final int AUTO_ANIMATE_TO_END = 4;
         public static final int AUTO_ANIMATE_TO_START = 3;
@@ -586,7 +618,6 @@ public class MotionScene {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static class TransitionOnClick implements View.OnClickListener {
             public static final int ANIM_TOGGLE = 17;
             public static final int ANIM_TO_END = 1;
@@ -671,70 +702,17 @@ public class MotionScene {
                 return i2 == -1 ? motionLayout.mCurrentState != i : motionLayout.mCurrentState == i2 || motionLayout.mCurrentState == i;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:41:0x009f  */
-            /* JADX WARN: Removed duplicated region for block: B:61:? A[RETURN, SYNTHETIC] */
-            @Override // android.view.View.OnClickListener
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public void onClick(View view) {
-                MotionLayout motionLayout = this.mTransition.mMotionScene.mMotionLayout;
-                if (!motionLayout.isInteractionEnabled()) {
-                    return;
-                }
-                if (this.mTransition.mConstraintSetStart != -1) {
-                    Transition transition = this.mTransition.mMotionScene.mCurrentTransition;
-                    int i = this.mMode;
-                    boolean z = false;
-                    boolean z2 = ((i & 1) == 0 && (i & 256) == 0) ? false : true;
-                    boolean z3 = ((i & 16) == 0 && (i & 4096) == 0) ? false : true;
-                    if (z2 && z3) {
-                        Transition transition2 = this.mTransition.mMotionScene.mCurrentTransition;
-                        Transition transition3 = this.mTransition;
-                        if (transition2 != transition3) {
-                            motionLayout.setTransition(transition3);
-                        }
-                        if (motionLayout.getCurrentState() != motionLayout.getEndState() && motionLayout.getProgress() <= 0.5f) {
-                            z3 = false;
-                        }
-                        if (isTransitionViable(transition, motionLayout)) {
-                            return;
-                        }
-                        if (z && (this.mMode & 1) != 0) {
-                            motionLayout.setTransition(this.mTransition);
-                            motionLayout.transitionToEnd();
-                            return;
-                        } else if (z3 && (this.mMode & 16) != 0) {
-                            motionLayout.setTransition(this.mTransition);
-                            motionLayout.transitionToStart();
-                            return;
-                        } else if (z && (this.mMode & 256) != 0) {
-                            motionLayout.setTransition(this.mTransition);
-                            motionLayout.setProgress(1.0f);
-                            return;
-                        } else if (!z3 || (this.mMode & 4096) == 0) {
-                            return;
-                        } else {
-                            motionLayout.setTransition(this.mTransition);
-                            motionLayout.setProgress(0.0f);
-                            return;
-                        }
-                    }
-                    z = z2;
-                    if (isTransitionViable(transition, motionLayout)) {
-                    }
-                } else {
-                    int currentState = motionLayout.getCurrentState();
-                    if (currentState == -1) {
-                        motionLayout.transitionToState(this.mTransition.mConstraintSetEnd);
-                        return;
-                    }
-                    Transition transition4 = new Transition(this.mTransition.mMotionScene, this.mTransition);
-                    transition4.mConstraintSetStart = currentState;
-                    transition4.mConstraintSetEnd = this.mTransition.mConstraintSetEnd;
-                    motionLayout.setTransition(transition4);
-                    motionLayout.transitionToEnd();
-                }
+            public void onClick(android.view.View r8) {
+                /*
+                    Method dump skipped, instructions count: 229
+                    To view this dump add '--comments-level debug' option
+                */
+                throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.MotionScene.Transition.TransitionOnClick.onClick(android.view.View):void");
             }
         }
 
@@ -911,8 +889,7 @@ public class MotionScene {
         this.mViewTransitionController = new ViewTransitionController(motionLayout);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MotionScene(Context context, MotionLayout motionLayout, int i) {
+    MotionScene(Context context, MotionLayout motionLayout, int i) {
         this.mMotionLayout = motionLayout;
         this.mViewTransitionController = new ViewTransitionController(motionLayout);
         load(context, i);
@@ -920,129 +897,16 @@ public class MotionScene {
         this.mConstraintSetIdMap.put("motion_base", Integer.valueOf(R.id.motion_base));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0138, code lost:
-        continue;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void load(Context context, int i) {
-        XmlResourceParser xml = context.getResources().getXml(i);
-        try {
-            Transition transition = null;
-            for (int eventType = xml.getEventType(); eventType != 1; eventType = xml.next()) {
-                if (eventType != 2) {
-                    continue;
-                } else {
-                    String name = xml.getName();
-                    switch (name.hashCode()) {
-                        case -1349929691:
-                            if (name.equals(CONSTRAINTSET_TAG)) {
-                                parseConstraintSet(context, xml);
-                                continue;
-                            } else {
-                                continue;
-                            }
-                        case -1239391468:
-                            if (name.equals("KeyFrameSet")) {
-                                KeyFrames keyFrames = new KeyFrames(context, xml);
-                                if (transition != null) {
-                                    transition.mKeyFramesList.add(keyFrames);
-                                    continue;
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        case -687739768:
-                            if (!name.equals(INCLUDE_TAG_UC)) {
-                                continue;
-                            }
-                            parseInclude(context, xml);
-                            continue;
-                        case 61998586:
-                            if (name.equals("ViewTransition")) {
-                                this.mViewTransitionController.add(new ViewTransition(context, xml));
-                                continue;
-                            } else {
-                                continue;
-                            }
-                        case 269306229:
-                            if (name.equals(TRANSITION_TAG)) {
-                                ArrayList<Transition> arrayList = this.mTransitionList;
-                                transition = new Transition(this, context, xml);
-                                arrayList.add(transition);
-                                if (this.mCurrentTransition == null && !transition.mIsAbstract) {
-                                    this.mCurrentTransition = transition;
-                                    if (transition.mTouchResponse != null) {
-                                        this.mCurrentTransition.mTouchResponse.setRTL(this.mRtl);
-                                    }
-                                }
-                                if (transition.mIsAbstract) {
-                                    if (transition.mConstraintSetEnd == -1) {
-                                        this.mDefaultTransition = transition;
-                                    } else {
-                                        this.mAbstractTransitionList.add(transition);
-                                    }
-                                    this.mTransitionList.remove(transition);
-                                    continue;
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        case 312750793:
-                            if (name.equals(ONCLICK_TAG) && transition != null && !this.mMotionLayout.isInEditMode()) {
-                                transition.addOnClick(context, xml);
-                                continue;
-                            }
-                            break;
-                        case 327855227:
-                            if (name.equals(ONSWIPE_TAG)) {
-                                if (transition == null) {
-                                    String resourceEntryName = context.getResources().getResourceEntryName(i);
-                                    Log.v(TypedValues.MotionScene.NAME, " OnSwipe (" + resourceEntryName + ".xml:" + xml.getLineNumber() + ")");
-                                }
-                                if (transition != null) {
-                                    transition.mTouchResponse = new TouchResponse(context, this.mMotionLayout, xml);
-                                    continue;
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        case 793277014:
-                            if (name.equals(TypedValues.MotionScene.NAME)) {
-                                parseMotionSceneTags(context, xml);
-                                continue;
-                            } else {
-                                continue;
-                            }
-                        case 1382829617:
-                            if (name.equals(STATESET_TAG)) {
-                                this.mStateSet = new StateSet(context, xml);
-                                continue;
-                            } else {
-                                continue;
-                            }
-                        case 1942574248:
-                            if (name.equals(INCLUDE_TAG)) {
-                                parseInclude(context, xml);
-                                continue;
-                            } else {
-                                continue;
-                            }
-                    }
-                }
-            }
-        } catch (IOException e) {
-            Log.e(TypedValues.MotionScene.NAME, "Error parsing resource: " + i, e);
-        } catch (XmlPullParserException e2) {
-            Log.e(TypedValues.MotionScene.NAME, "Error parsing resource: " + i, e2);
-        }
+    private void load(android.content.Context r9, int r10) {
+        /*
+            Method dump skipped, instructions count: 396
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.MotionScene.load(android.content.Context, int):void");
     }
 
     private void parseMotionSceneTags(Context context, XmlPullParser xmlPullParser) {
@@ -1091,7 +955,6 @@ public class MotionScene {
         obtainStyledAttributes.recycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int parseInclude(Context context, int i) {
         XmlResourceParser xml = context.getResources().getXml(i);
         try {
@@ -1111,7 +974,6 @@ public class MotionScene {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     private int parseConstraintSet(Context context, XmlPullParser xmlPullParser) {
         boolean z;
         boolean z2;
@@ -1259,8 +1121,7 @@ public class MotionScene {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConstraintSet getConstraintSet(int i) {
+    ConstraintSet getConstraintSet(int i) {
         return getConstraintSet(i, -1, -1);
     }
 
@@ -1300,8 +1161,7 @@ public class MotionScene {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Key getKeyFrame(Context context, int i, int i2, int i3) {
+    Key getKeyFrame(Context context, int i, int i2, int i3) {
         Transition transition = this.mCurrentTransition;
         if (transition == null) {
             return null;
@@ -1335,8 +1195,7 @@ public class MotionScene {
         return 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasKeyFramePosition(View view, int i) {
+    boolean hasKeyFramePosition(View view, int i) {
         Transition transition = this.mCurrentTransition;
         if (transition == null) {
             return false;
@@ -1369,8 +1228,7 @@ public class MotionScene {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean supportTouch() {
+    boolean supportTouch() {
         Iterator<Transition> it = this.mTransitionList.iterator();
         while (it.hasNext()) {
             if (it.next().mTouchResponse != null) {
@@ -1381,8 +1239,7 @@ public class MotionScene {
         return (transition == null || transition.mTouchResponse == null) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void processTouchEvent(MotionEvent motionEvent, int i, MotionLayout motionLayout) {
+    void processTouchEvent(MotionEvent motionEvent, int i, MotionLayout motionLayout) {
         MotionLayout.MotionTracker motionTracker;
         MotionEvent motionEvent2;
         RectF rectF = new RectF();
@@ -1452,8 +1309,7 @@ public class MotionScene {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void processScrollMove(float f, float f2) {
+    void processScrollMove(float f, float f2) {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return;
@@ -1461,8 +1317,7 @@ public class MotionScene {
         this.mCurrentTransition.mTouchResponse.scrollMove(f, f2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void processScrollUp(float f, float f2) {
+    void processScrollUp(float f, float f2) {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return;
@@ -1470,8 +1325,7 @@ public class MotionScene {
         this.mCurrentTransition.mTouchResponse.scrollUp(f, f2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getProgressDirection(float f, float f2) {
+    float getProgressDirection(float f, float f2) {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1479,8 +1333,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getProgressDirection(f, f2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getStartId() {
+    int getStartId() {
         Transition transition = this.mCurrentTransition;
         if (transition == null) {
             return -1;
@@ -1488,8 +1341,7 @@ public class MotionScene {
         return transition.mConstraintSetStart;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEndId() {
+    int getEndId() {
         Transition transition = this.mCurrentTransition;
         if (transition == null) {
             return -1;
@@ -1502,8 +1354,8 @@ public class MotionScene {
         if (i != -2) {
             if (i == -1) {
                 final Easing interpolator = Easing.getInterpolator(this.mCurrentTransition.mDefaultInterpolatorString);
-                return new Interpolator() { // from class: androidx.constraintlayout.motion.widget.MotionScene.1
-                    @Override // android.animation.TimeInterpolator
+                return new Interpolator() {
+                    @Override
                     public float getInterpolation(float f) {
                         return (float) interpolator.get(f);
                     }
@@ -1565,8 +1417,7 @@ public class MotionScene {
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getMaxAcceleration() {
+    float getMaxAcceleration() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1574,8 +1425,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getMaxAcceleration();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getMaxVelocity() {
+    float getMaxVelocity() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1583,8 +1433,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getMaxVelocity();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getSpringStiffiness() {
+    float getSpringStiffiness() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1592,8 +1441,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getSpringStiffness();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getSpringMass() {
+    float getSpringMass() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1601,8 +1449,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getSpringMass();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getSpringDamping() {
+    float getSpringDamping() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1610,8 +1457,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getSpringDamping();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getSpringStopThreshold() {
+    float getSpringStopThreshold() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0.0f;
@@ -1619,8 +1465,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getSpringStopThreshold();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSpringBoundary() {
+    int getSpringBoundary() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0;
@@ -1628,8 +1473,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getSpringBoundary();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAutoCompleteMode() {
+    int getAutoCompleteMode() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return 0;
@@ -1637,8 +1481,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getAutoCompleteMode();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setupTouch() {
+    void setupTouch() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return;
@@ -1646,8 +1489,7 @@ public class MotionScene {
         this.mCurrentTransition.mTouchResponse.setupTouch();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean getMoveWhenScrollAtTop() {
+    boolean getMoveWhenScrollAtTop() {
         Transition transition = this.mCurrentTransition;
         if (transition == null || transition.mTouchResponse == null) {
             return false;
@@ -1655,8 +1497,7 @@ public class MotionScene {
         return this.mCurrentTransition.mTouchResponse.getMoveWhenScrollAtTop();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void readFallback(MotionLayout motionLayout) {
+    void readFallback(MotionLayout motionLayout) {
         for (int i = 0; i < this.mConstraintSetMap.size(); i++) {
             int keyAt = this.mConstraintSetMap.keyAt(i);
             if (hasCycleDependency(keyAt)) {

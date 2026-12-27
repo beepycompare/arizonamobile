@@ -17,9 +17,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class SsaStyle {
+final class SsaStyle {
     public static final int SSA_ALIGNMENT_BOTTOM_CENTER = 2;
     public static final int SSA_ALIGNMENT_BOTTOM_LEFT = 1;
     public static final int SSA_ALIGNMENT_BOTTOM_RIGHT = 3;
@@ -48,14 +46,12 @@ public final class SsaStyle {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface SsaAlignment {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface SsaBorderStyle {
     }
 
@@ -132,7 +128,6 @@ public final class SsaStyle {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int parseAlignment(String str) {
         try {
             int parseInt = Integer.parseInt(str.trim());
@@ -192,7 +187,6 @@ public final class SsaStyle {
         }
     }
 
-    /* loaded from: classes3.dex */
     static final class Format {
         public final int alignmentIndex;
         public final int boldIndex;
@@ -220,7 +214,6 @@ public final class SsaStyle {
             this.length = i11;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         public static Format fromFormatLine(String str) {
             char c;
             String[] split = TextUtils.split(str.substring("Format:".length()), StringUtils.COMMA);
@@ -352,7 +345,6 @@ public final class SsaStyle {
         }
     }
 
-    /* loaded from: classes3.dex */
     static final class Overrides {
         private static final String TAG = "SsaStyle.Overrides";
         public final int alignment;

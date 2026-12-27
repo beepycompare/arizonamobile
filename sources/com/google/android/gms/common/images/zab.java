@@ -8,11 +8,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import kotlin.time.DurationKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zab implements Runnable {
-    final /* synthetic */ ImageManager zaa;
+final class zab implements Runnable {
+    final ImageManager zaa;
     private final zag zab;
 
     public zab(ImageManager imageManager, zag zagVar) {
@@ -21,7 +18,7 @@ public final class zab implements Runnable {
         this.zab = zagVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Object obj;
         HashSet hashSet;

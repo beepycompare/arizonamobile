@@ -24,7 +24,6 @@ import androidx.viewpager2.R;
 import androidx.viewpager2.adapter.StatefulAdapter;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes3.dex */
 public final class ViewPager2 extends ViewGroup {
     public static final int OFFSCREEN_PAGE_LIMIT_DEFAULT = -1;
     public static final int ORIENTATION_HORIZONTAL = 0;
@@ -55,11 +54,9 @@ public final class ViewPager2 extends ViewGroup {
     private boolean mUserInputEnabled;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface OffscreenPageLimit {
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class OnPageChangeCallback {
         public void onPageScrollStateChanged(int i) {
         }
@@ -72,17 +69,14 @@ public final class ViewPager2 extends ViewGroup {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Orientation {
     }
 
-    /* loaded from: classes3.dex */
     public interface PageTransformer {
         void transformPage(View view, float f);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ScrollState {
     }
 
@@ -92,8 +86,8 @@ public final class ViewPager2 extends ViewGroup {
         this.mTmpChildRect = new Rect();
         this.mExternalPageChangeCallbacks = new CompositeOnPageChangeCallback(3);
         this.mCurrentItemDirty = false;
-        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() { // from class: androidx.viewpager2.widget.ViewPager2.1
-            @Override // androidx.viewpager2.widget.ViewPager2.DataSetChangeObserver, androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() {
+            @Override
             public void onChanged() {
                 ViewPager2.this.mCurrentItemDirty = true;
                 ViewPager2.this.mScrollEventAdapter.notifyDataSetChangeHappened();
@@ -113,8 +107,8 @@ public final class ViewPager2 extends ViewGroup {
         this.mTmpChildRect = new Rect();
         this.mExternalPageChangeCallbacks = new CompositeOnPageChangeCallback(3);
         this.mCurrentItemDirty = false;
-        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() { // from class: androidx.viewpager2.widget.ViewPager2.1
-            @Override // androidx.viewpager2.widget.ViewPager2.DataSetChangeObserver, androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() {
+            @Override
             public void onChanged() {
                 ViewPager2.this.mCurrentItemDirty = true;
                 ViewPager2.this.mScrollEventAdapter.notifyDataSetChangeHappened();
@@ -134,8 +128,8 @@ public final class ViewPager2 extends ViewGroup {
         this.mTmpChildRect = new Rect();
         this.mExternalPageChangeCallbacks = new CompositeOnPageChangeCallback(3);
         this.mCurrentItemDirty = false;
-        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() { // from class: androidx.viewpager2.widget.ViewPager2.1
-            @Override // androidx.viewpager2.widget.ViewPager2.DataSetChangeObserver, androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() {
+            @Override
             public void onChanged() {
                 ViewPager2.this.mCurrentItemDirty = true;
                 ViewPager2.this.mScrollEventAdapter.notifyDataSetChangeHappened();
@@ -155,8 +149,8 @@ public final class ViewPager2 extends ViewGroup {
         this.mTmpChildRect = new Rect();
         this.mExternalPageChangeCallbacks = new CompositeOnPageChangeCallback(3);
         this.mCurrentItemDirty = false;
-        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() { // from class: androidx.viewpager2.widget.ViewPager2.1
-            @Override // androidx.viewpager2.widget.ViewPager2.DataSetChangeObserver, androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mCurrentItemDataSetChangeObserver = new DataSetChangeObserver() {
+            @Override
             public void onChanged() {
                 ViewPager2.this.mCurrentItemDirty = true;
                 ViewPager2.this.mScrollEventAdapter.notifyDataSetChangeHappened();
@@ -198,8 +192,8 @@ public final class ViewPager2 extends ViewGroup {
         CompositeOnPageChangeCallback compositeOnPageChangeCallback = new CompositeOnPageChangeCallback(3);
         this.mPageChangeEventDispatcher = compositeOnPageChangeCallback;
         this.mScrollEventAdapter.setOnPageChangeCallback(compositeOnPageChangeCallback);
-        OnPageChangeCallback onPageChangeCallback = new OnPageChangeCallback() { // from class: androidx.viewpager2.widget.ViewPager2.2
-            @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+        OnPageChangeCallback onPageChangeCallback = new OnPageChangeCallback() {
+            @Override
             public void onPageSelected(int i) {
                 if (ViewPager2.this.mCurrentItem != i) {
                     ViewPager2.this.mCurrentItem = i;
@@ -207,15 +201,15 @@ public final class ViewPager2 extends ViewGroup {
                 }
             }
 
-            @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+            @Override
             public void onPageScrollStateChanged(int i) {
                 if (i == 0) {
                     ViewPager2.this.updateCurrentItem();
                 }
             }
         };
-        OnPageChangeCallback onPageChangeCallback2 = new OnPageChangeCallback() { // from class: androidx.viewpager2.widget.ViewPager2.3
-            @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+        OnPageChangeCallback onPageChangeCallback2 = new OnPageChangeCallback() {
+            @Override
             public void onPageSelected(int i) {
                 ViewPager2.this.clearFocus();
                 if (ViewPager2.this.hasFocus()) {
@@ -235,12 +229,12 @@ public final class ViewPager2 extends ViewGroup {
     }
 
     private RecyclerView.OnChildAttachStateChangeListener enforceChildFillListener() {
-        return new RecyclerView.OnChildAttachStateChangeListener() { // from class: androidx.viewpager2.widget.ViewPager2.4
-            @Override // androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener
+        return new RecyclerView.OnChildAttachStateChangeListener() {
+            @Override
             public void onChildViewDetachedFromWindow(View view) {
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener
+            @Override
             public void onChildViewAttachedToWindow(View view) {
                 RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
                 if (layoutParams.width != -1 || layoutParams.height != -1) {
@@ -250,7 +244,7 @@ public final class ViewPager2 extends ViewGroup {
         };
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         if (this.mAccessibilityProvider.handlesGetAccessibilityClassName()) {
             return this.mAccessibilityProvider.onGetAccessibilityClassName();
@@ -268,7 +262,7 @@ public final class ViewPager2 extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.mRecyclerViewId = this.mRecyclerView.getId();
@@ -289,7 +283,7 @@ public final class ViewPager2 extends ViewGroup {
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -320,7 +314,7 @@ public final class ViewPager2 extends ViewGroup {
         this.mAccessibilityProvider.onRestorePendingState();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchRestoreInstanceState(SparseArray<Parcelable> sparseArray) {
         Parcelable parcelable = sparseArray.get(getId());
         if (parcelable instanceof SavedState) {
@@ -332,22 +326,19 @@ public final class ViewPager2 extends ViewGroup {
         restorePendingState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.viewpager2.widget.ViewPager2.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return createFromParcel(parcel, (ClassLoader) null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -376,7 +367,7 @@ public final class ViewPager2 extends ViewGroup {
             this.mAdapterState = parcel.readParcelable(classLoader);
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.mRecyclerViewId);
@@ -412,12 +403,12 @@ public final class ViewPager2 extends ViewGroup {
         return this.mRecyclerView.getAdapter();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewAdded(View view) {
         throw new IllegalStateException(getClass().getSimpleName() + " does not support direct child views");
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         measureChild(this.mRecyclerView, i, i2);
         int measuredWidth = this.mRecyclerView.getMeasuredWidth();
@@ -428,7 +419,7 @@ public final class ViewPager2 extends ViewGroup {
         setMeasuredDimension(resolveSizeAndState(Math.max(paddingLeft, getSuggestedMinimumWidth()), i, measuredState), resolveSizeAndState(Math.max(paddingTop, getSuggestedMinimumHeight()), i2, measuredState << 16));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int measuredWidth = this.mRecyclerView.getMeasuredWidth();
         int measuredHeight = this.mRecyclerView.getMeasuredHeight();
@@ -482,8 +473,7 @@ public final class ViewPager2 extends ViewGroup {
         return this.mLayoutManager.getOrientation() == 1 ? 1 : 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isRtl() {
+    boolean isRtl() {
         return this.mLayoutManager.getLayoutDirection() == 1;
     }
 
@@ -561,8 +551,7 @@ public final class ViewPager2 extends ViewGroup {
         return this.mFakeDragger.isFakeDragging();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void snapToPage() {
+    void snapToPage() {
         View findSnapView = this.mPagerSnapHelper.findSnapView(this.mLayoutManager);
         if (findSnapView == null) {
             return;
@@ -596,12 +585,12 @@ public final class ViewPager2 extends ViewGroup {
         return this.mOffscreenPageLimit;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean canScrollHorizontally(int i) {
         return this.mRecyclerView.canScrollHorizontally(i);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean canScrollVertically(int i) {
         return this.mRecyclerView.canScrollVertically(i);
     }
@@ -644,19 +633,19 @@ public final class ViewPager2 extends ViewGroup {
         this.mPageTransformerAdapter.onPageScrolled(i, f, Math.round(getPageSize() * f));
     }
 
-    @Override // android.view.View
+    @Override
     public void setLayoutDirection(int i) {
         super.setLayoutDirection(i);
         this.mAccessibilityProvider.onSetLayoutDirection();
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         this.mAccessibilityProvider.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean performAccessibilityAction(int i, Bundle bundle) {
         if (this.mAccessibilityProvider.handlesPerformAccessibilityAction(i, bundle)) {
             return this.mAccessibilityProvider.onPerformAccessibilityAction(i, bundle);
@@ -664,14 +653,12 @@ public final class ViewPager2 extends ViewGroup {
         return super.performAccessibilityAction(i, bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class RecyclerViewImpl extends RecyclerView {
+    private class RecyclerViewImpl extends RecyclerView {
         RecyclerViewImpl(Context context) {
             super(context);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+        @Override
         public CharSequence getAccessibilityClassName() {
             if (ViewPager2.this.mAccessibilityProvider.handlesRvGetAccessibilityClassName()) {
                 return ViewPager2.this.mAccessibilityProvider.onRvGetAccessibilityClassName();
@@ -679,7 +666,7 @@ public final class ViewPager2 extends ViewGroup {
             return super.getAccessibilityClassName();
         }
 
-        @Override // android.view.View
+        @Override
         public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
             super.onInitializeAccessibilityEvent(accessibilityEvent);
             accessibilityEvent.setFromIndex(ViewPager2.this.mCurrentItem);
@@ -687,21 +674,19 @@ public final class ViewPager2 extends ViewGroup {
             ViewPager2.this.mAccessibilityProvider.onRvInitializeAccessibilityEvent(accessibilityEvent);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+        @Override
         public boolean onTouchEvent(MotionEvent motionEvent) {
             return ViewPager2.this.isUserInputEnabled() && super.onTouchEvent(motionEvent);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+        @Override
         public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
             return ViewPager2.this.isUserInputEnabled() && super.onInterceptTouchEvent(motionEvent);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class LinearLayoutManagerImpl extends LinearLayoutManager {
-        @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    private class LinearLayoutManagerImpl extends LinearLayoutManager {
+        @Override
         public boolean requestChildRectangleOnScreen(RecyclerView recyclerView, View view, Rect rect, boolean z, boolean z2) {
             return false;
         }
@@ -710,7 +695,7 @@ public final class ViewPager2 extends ViewGroup {
             super(context);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+        @Override
         public boolean performAccessibilityAction(RecyclerView.Recycler recycler, RecyclerView.State state, int i, Bundle bundle) {
             if (ViewPager2.this.mAccessibilityProvider.handlesLmPerformAccessibilityAction(i)) {
                 return ViewPager2.this.mAccessibilityProvider.onLmPerformAccessibilityAction(i);
@@ -718,20 +703,19 @@ public final class ViewPager2 extends ViewGroup {
             return super.performAccessibilityAction(recycler, state, i, bundle);
         }
 
-        @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+        @Override
         public void onInitializeAccessibilityNodeInfo(RecyclerView.Recycler recycler, RecyclerView.State state, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(recycler, state, accessibilityNodeInfoCompat);
             ViewPager2.this.mAccessibilityProvider.onLmInitializeAccessibilityNodeInfo(accessibilityNodeInfoCompat);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+        @Override
         public void onInitializeAccessibilityNodeInfoForItem(RecyclerView.Recycler recycler, RecyclerView.State state, View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             ViewPager2.this.mAccessibilityProvider.onLmInitializeAccessibilityNodeInfoForItem(view, accessibilityNodeInfoCompat);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.recyclerview.widget.LinearLayoutManager
-        public void calculateExtraLayoutSpace(RecyclerView.State state, int[] iArr) {
+        @Override
+        protected void calculateExtraLayoutSpace(RecyclerView.State state, int[] iArr) {
             int offscreenPageLimit = ViewPager2.this.getOffscreenPageLimit();
             if (offscreenPageLimit == -1) {
                 super.calculateExtraLayoutSpace(state, iArr);
@@ -743,13 +727,11 @@ public final class ViewPager2 extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PagerSnapHelperImpl extends PagerSnapHelper {
+    private class PagerSnapHelperImpl extends PagerSnapHelper {
         PagerSnapHelperImpl() {
         }
 
-        @Override // androidx.recyclerview.widget.PagerSnapHelper, androidx.recyclerview.widget.SnapHelper
+        @Override
         public View findSnapView(RecyclerView.LayoutManager layoutManager) {
             if (ViewPager2.this.isFakeDragging()) {
                 return null;
@@ -758,9 +740,7 @@ public final class ViewPager2 extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SmoothScrollToPosition implements Runnable {
+    private static class SmoothScrollToPosition implements Runnable {
         private final int mPosition;
         private final RecyclerView mRecyclerView;
 
@@ -769,7 +749,7 @@ public final class ViewPager2 extends ViewGroup {
             this.mRecyclerView = recyclerView;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.mRecyclerView.smoothScrollToPosition(this.mPosition);
         }
@@ -803,9 +783,7 @@ public final class ViewPager2 extends ViewGroup {
         this.mRecyclerView.removeItemDecoration(itemDecoration);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public abstract class AccessibilityProvider {
+    private abstract class AccessibilityProvider {
         boolean handlesGetAccessibilityClassName() {
             return false;
         }
@@ -878,10 +856,8 @@ public final class ViewPager2 extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class BasicAccessibilityProvider extends AccessibilityProvider {
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+    class BasicAccessibilityProvider extends AccessibilityProvider {
+        @Override
         public boolean handlesRvGetAccessibilityClassName() {
             return true;
         }
@@ -890,12 +866,12 @@ public final class ViewPager2 extends ViewGroup {
             super();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public boolean handlesLmPerformAccessibilityAction(int i) {
             return (i == 8192 || i == 4096) && !ViewPager2.this.isUserInputEnabled();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public boolean onLmPerformAccessibilityAction(int i) {
             if (handlesLmPerformAccessibilityAction(i)) {
                 return false;
@@ -903,7 +879,7 @@ public final class ViewPager2 extends ViewGroup {
             throw new IllegalStateException();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onLmInitializeAccessibilityNodeInfo(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             if (ViewPager2.this.isUserInputEnabled()) {
                 return;
@@ -913,7 +889,7 @@ public final class ViewPager2 extends ViewGroup {
             accessibilityNodeInfoCompat.setScrollable(false);
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public CharSequence onRvGetAccessibilityClassName() {
             if (!handlesRvGetAccessibilityClassName()) {
                 throw new IllegalStateException();
@@ -922,34 +898,32 @@ public final class ViewPager2 extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class PageAwareAccessibilityProvider extends AccessibilityProvider {
+    class PageAwareAccessibilityProvider extends AccessibilityProvider {
         private final AccessibilityViewCommand mActionPageBackward;
         private final AccessibilityViewCommand mActionPageForward;
         private RecyclerView.AdapterDataObserver mAdapterDataObserver;
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public boolean handlesGetAccessibilityClassName() {
             return true;
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public boolean handlesPerformAccessibilityAction(int i, Bundle bundle) {
             return i == 8192 || i == 4096;
         }
 
         PageAwareAccessibilityProvider() {
             super();
-            this.mActionPageForward = new AccessibilityViewCommand() { // from class: androidx.viewpager2.widget.ViewPager2.PageAwareAccessibilityProvider.1
-                @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+            this.mActionPageForward = new AccessibilityViewCommand() {
+                @Override
                 public boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                     PageAwareAccessibilityProvider.this.setCurrentItemFromAccessibilityCommand(((ViewPager2) view).getCurrentItem() + 1);
                     return true;
                 }
             };
-            this.mActionPageBackward = new AccessibilityViewCommand() { // from class: androidx.viewpager2.widget.ViewPager2.PageAwareAccessibilityProvider.2
-                @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+            this.mActionPageBackward = new AccessibilityViewCommand() {
+                @Override
                 public boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                     PageAwareAccessibilityProvider.this.setCurrentItemFromAccessibilityCommand(((ViewPager2) view).getCurrentItem() - 1);
                     return true;
@@ -957,11 +931,11 @@ public final class ViewPager2 extends ViewGroup {
             };
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onInitialize(CompositeOnPageChangeCallback compositeOnPageChangeCallback, RecyclerView recyclerView) {
             recyclerView.setImportantForAccessibility(2);
-            this.mAdapterDataObserver = new DataSetChangeObserver() { // from class: androidx.viewpager2.widget.ViewPager2.PageAwareAccessibilityProvider.3
-                @Override // androidx.viewpager2.widget.ViewPager2.DataSetChangeObserver, androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            this.mAdapterDataObserver = new DataSetChangeObserver() {
+                @Override
                 public void onChanged() {
                     PageAwareAccessibilityProvider.this.updatePageAccessibilityActions();
                 }
@@ -971,7 +945,7 @@ public final class ViewPager2 extends ViewGroup {
             }
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public String onGetAccessibilityClassName() {
             if (!handlesGetAccessibilityClassName()) {
                 throw new IllegalStateException();
@@ -979,12 +953,12 @@ public final class ViewPager2 extends ViewGroup {
             return "androidx.viewpager.widget.ViewPager";
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onRestorePendingState() {
             updatePageAccessibilityActions();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onAttachAdapter(RecyclerView.Adapter<?> adapter) {
             updatePageAccessibilityActions();
             if (adapter != null) {
@@ -992,46 +966,46 @@ public final class ViewPager2 extends ViewGroup {
             }
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onDetachAdapter(RecyclerView.Adapter<?> adapter) {
             if (adapter != null) {
                 adapter.unregisterAdapterDataObserver(this.mAdapterDataObserver);
             }
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onSetOrientation() {
             updatePageAccessibilityActions();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onSetNewCurrentItem() {
             updatePageAccessibilityActions();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onSetUserInputEnabled() {
             updatePageAccessibilityActions();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onSetLayoutDirection() {
             updatePageAccessibilityActions();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
             AccessibilityNodeInfoCompat wrap = AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo);
             addCollectionInfo(wrap);
             addScrollActions(wrap);
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         void onLmInitializeAccessibilityNodeInfoForItem(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             addCollectionItemInfo(view, accessibilityNodeInfoCompat);
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public boolean onPerformAccessibilityAction(int i, Bundle bundle) {
             int currentItem;
             if (!handlesPerformAccessibilityAction(i, bundle)) {
@@ -1047,7 +1021,7 @@ public final class ViewPager2 extends ViewGroup {
             return true;
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.AccessibilityProvider
+        @Override
         public void onRvInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
             accessibilityEvent.setSource(ViewPager2.this);
             accessibilityEvent.setClassName(onGetAccessibilityClassName());
@@ -1132,35 +1106,34 @@ public final class ViewPager2 extends ViewGroup {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static abstract class DataSetChangeObserver extends RecyclerView.AdapterDataObserver {
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public abstract void onChanged();
 
         private DataSetChangeObserver() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeChanged(int i, int i2) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeChanged(int i, int i2, Object obj) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeInserted(int i, int i2) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeRemoved(int i, int i2) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeMoved(int i, int i2, int i3) {
             onChanged();
         }

@@ -1,14 +1,11 @@
 package okio;
 
-import androidx.media3.extractor.ts.PsExtractor;
 import com.google.common.base.Ascii;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Utf8.kt */
 @Metadata(d1 = {"\u0000>\n\u0000\n\u0002\u0010\t\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0005\n\u0000\n\u0002\u0010\f\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\n\u001a%\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u0004H\u0007¢\u0006\u0002\b\u0006\u001a\u0011\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0004H\u0080\b\u001a\u0011\u0010\u000f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\bH\u0080\b\u001a4\u0010\u0011\u001a\u00020\u0012*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\bø\u0001\u0000\u001a4\u0010\u0015\u001a\u00020\u0012*\u00020\u00162\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\bø\u0001\u0000\u001a4\u0010\u0019\u001a\u00020\u0012*\u00020\u00162\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\bø\u0001\u0000\u001a4\u0010\u001b\u001a\u00020\u0004*\u00020\u00162\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\bø\u0001\u0000\u001a4\u0010\u001d\u001a\u00020\u0004*\u00020\u00162\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\bø\u0001\u0000\u001a4\u0010\u001f\u001a\u00020\u0004*\u00020\u00162\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\bø\u0001\u0000\"\u000e\u0010\u0007\u001a\u00020\bX\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\t\u001a\u00020\nX\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000b\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0017\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0018\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u001a\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u001c\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u001e\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006 "}, d2 = {"utf8Size", "", "", "beginIndex", "", "endIndex", "size", "REPLACEMENT_BYTE", "", "REPLACEMENT_CHARACTER", "", "REPLACEMENT_CODE_POINT", "isIsoControl", "", "codePoint", "isUtf8Continuation", "byte", "processUtf8Bytes", "", "yield", "Lkotlin/Function1;", "processUtf8CodePoints", "", "HIGH_SURROGATE_HEADER", "LOG_SURROGATE_HEADER", "processUtf16Chars", "MASK_2BYTES", "process2Utf8Bytes", "MASK_3BYTES", "process3Utf8Bytes", "MASK_4BYTES", "process4Utf8Bytes", "okio"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Utf8 {
     public static final int HIGH_SURROGATE_HEADER = 55232;
     public static final int LOG_SURROGATE_HEADER = 56320;
@@ -40,7 +37,7 @@ public final class Utf8 {
         return size$default(str, i, 0, 2, null);
     }
 
-    public static /* synthetic */ long size$default(String str, int i, int i2, int i3, Object obj) {
+    public static long size$default(String str, int i, int i2, int i3, Object obj) {
         if ((i3 & 1) != 0) {
             i = 0;
         }
@@ -106,7 +103,7 @@ public final class Utf8 {
                 }
             } else {
                 if (Intrinsics.compare((int) charAt2, 2048) < 0) {
-                    yield.invoke(Byte.valueOf((byte) ((charAt2 >> 6) | PsExtractor.AUDIO_STREAM)));
+                    yield.invoke(Byte.valueOf((byte) ((charAt2 >> 6) | 192)));
                     yield.invoke(Byte.valueOf((byte) ((charAt2 & '?') | 128)));
                 } else if (55296 > charAt2 || charAt2 >= 57344) {
                     yield.invoke(Byte.valueOf((byte) ((charAt2 >> '\f') | 224)));
@@ -127,255 +124,28 @@ public final class Utf8 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0081, code lost:
-        if ((r11[r0] & 192) == 128) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x00ee, code lost:
-        if ((r11[r0] & 192) == 128) goto L30;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void processUtf8CodePoints(byte[] bArr, int i, int i2, Function1<? super Integer, Unit> yield) {
-        Intrinsics.checkNotNullParameter(bArr, "<this>");
-        Intrinsics.checkNotNullParameter(yield, "yield");
-        while (i < i2) {
-            byte b = bArr[i];
-            if (b >= 0) {
-                yield.invoke(Integer.valueOf(b));
-                i++;
-                while (i < i2) {
-                    byte b2 = bArr[i];
-                    if (b2 >= 0) {
-                        i++;
-                        yield.invoke(Integer.valueOf(b2));
-                    }
-                }
-            } else {
-                int i3 = 2;
-                if ((b >> 5) == -2) {
-                    int i4 = i + 1;
-                    if (i2 > i4) {
-                        byte b3 = bArr[i4];
-                        if ((b3 & 192) == 128) {
-                            int i5 = (b << 6) ^ (b3 ^ 3968);
-                            yield.invoke(i5 < 128 ? Integer.valueOf((int) REPLACEMENT_CODE_POINT) : Integer.valueOf(i5));
-                            Unit unit = Unit.INSTANCE;
-                            i += i3;
-                        }
-                    }
-                    yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                    Unit unit2 = Unit.INSTANCE;
-                    i3 = 1;
-                    i += i3;
-                } else if ((b >> 4) == -2) {
-                    int i6 = i + 2;
-                    if (i2 <= i6) {
-                        yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                        Unit unit3 = Unit.INSTANCE;
-                        int i7 = i + 1;
-                        if (i2 > i7) {
-                        }
-                        i3 = 1;
-                        i += i3;
-                    } else {
-                        byte b4 = bArr[i + 1];
-                        if ((b4 & 192) == 128) {
-                            byte b5 = bArr[i6];
-                            if ((b5 & 192) == 128) {
-                                int i8 = (b << Ascii.FF) ^ ((b5 ^ (-123008)) ^ (b4 << 6));
-                                yield.invoke((i8 >= 2048 && (55296 > i8 || i8 >= 57344)) ? Integer.valueOf(i8) : Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                                Unit unit4 = Unit.INSTANCE;
-                                i3 = 3;
-                                i += i3;
-                            } else {
-                                yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                                Unit unit5 = Unit.INSTANCE;
-                                i += i3;
-                            }
-                        } else {
-                            yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                            Unit unit6 = Unit.INSTANCE;
-                            i3 = 1;
-                            i += i3;
-                        }
-                    }
-                } else if ((b >> 3) == -2) {
-                    int i9 = i + 3;
-                    if (i2 <= i9) {
-                        yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                        Unit unit7 = Unit.INSTANCE;
-                        int i10 = i + 1;
-                        if (i2 > i10 && (bArr[i10] & 192) == 128) {
-                            int i11 = i + 2;
-                            if (i2 > i11) {
-                            }
-                            i += i3;
-                        }
-                        i3 = 1;
-                        i += i3;
-                    } else {
-                        byte b6 = bArr[i + 1];
-                        if ((b6 & 192) == 128) {
-                            byte b7 = bArr[i + 2];
-                            if ((b7 & 192) == 128) {
-                                byte b8 = bArr[i9];
-                                if ((b8 & 192) == 128) {
-                                    int i12 = (b << Ascii.DC2) ^ (((b8 ^ 3678080) ^ (b7 << 6)) ^ (b6 << Ascii.FF));
-                                    yield.invoke((i12 <= 1114111 && (55296 > i12 || i12 >= 57344) && i12 >= 65536) ? Integer.valueOf(i12) : Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                                    Unit unit8 = Unit.INSTANCE;
-                                    i3 = 4;
-                                } else {
-                                    yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                                    Unit unit9 = Unit.INSTANCE;
-                                    i3 = 3;
-                                }
-                            } else {
-                                yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                                Unit unit10 = Unit.INSTANCE;
-                            }
-                            i += i3;
-                        } else {
-                            yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                            Unit unit11 = Unit.INSTANCE;
-                            i3 = 1;
-                            i += i3;
-                        }
-                    }
-                } else {
-                    yield.invoke(Integer.valueOf((int) REPLACEMENT_CODE_POINT));
-                    i++;
-                }
-            }
-        }
+    public static final void processUtf8CodePoints(byte[] r11, int r12, int r13, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit> r14) {
+        /*
+            Method dump skipped, instructions count: 353
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.Utf8.processUtf8CodePoints(byte[], int, int, kotlin.jvm.functions.Function1):void");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0084, code lost:
-        if ((r11[r0] & 192) == 128) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x00f2, code lost:
-        if ((r11[r0] & 192) == 128) goto L30;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void processUtf16Chars(byte[] bArr, int i, int i2, Function1<? super Character, Unit> yield) {
-        Intrinsics.checkNotNullParameter(bArr, "<this>");
-        Intrinsics.checkNotNullParameter(yield, "yield");
-        while (i < i2) {
-            byte b = bArr[i];
-            if (b >= 0) {
-                yield.invoke(Character.valueOf((char) b));
-                i++;
-                while (i < i2) {
-                    byte b2 = bArr[i];
-                    if (b2 >= 0) {
-                        i++;
-                        yield.invoke(Character.valueOf((char) b2));
-                    }
-                }
-            } else {
-                int i3 = 2;
-                if ((b >> 5) == -2) {
-                    int i4 = i + 1;
-                    if (i2 > i4) {
-                        byte b3 = bArr[i4];
-                        if ((b3 & 192) == 128) {
-                            int i5 = (b << 6) ^ (b3 ^ 3968);
-                            yield.invoke(i5 < 128 ? Character.valueOf(REPLACEMENT_CHARACTER) : Character.valueOf((char) i5));
-                            Unit unit = Unit.INSTANCE;
-                            i += i3;
-                        }
-                    }
-                    yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                    Unit unit2 = Unit.INSTANCE;
-                    i3 = 1;
-                    i += i3;
-                } else if ((b >> 4) == -2) {
-                    int i6 = i + 2;
-                    if (i2 <= i6) {
-                        yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                        Unit unit3 = Unit.INSTANCE;
-                        int i7 = i + 1;
-                        if (i2 > i7) {
-                        }
-                        i3 = 1;
-                        i += i3;
-                    } else {
-                        byte b4 = bArr[i + 1];
-                        if ((b4 & 192) == 128) {
-                            byte b5 = bArr[i6];
-                            if ((b5 & 192) == 128) {
-                                int i8 = (b << Ascii.FF) ^ ((b5 ^ (-123008)) ^ (b4 << 6));
-                                yield.invoke((i8 >= 2048 && (55296 > i8 || i8 >= 57344)) ? Character.valueOf((char) i8) : Character.valueOf(REPLACEMENT_CHARACTER));
-                                Unit unit4 = Unit.INSTANCE;
-                                i3 = 3;
-                                i += i3;
-                            } else {
-                                yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                                Unit unit5 = Unit.INSTANCE;
-                                i += i3;
-                            }
-                        } else {
-                            yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                            Unit unit6 = Unit.INSTANCE;
-                            i3 = 1;
-                            i += i3;
-                        }
-                    }
-                } else if ((b >> 3) == -2) {
-                    int i9 = i + 3;
-                    if (i2 <= i9) {
-                        yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                        Unit unit7 = Unit.INSTANCE;
-                        int i10 = i + 1;
-                        if (i2 > i10 && (bArr[i10] & 192) == 128) {
-                            int i11 = i + 2;
-                            if (i2 > i11) {
-                            }
-                            i += i3;
-                        }
-                        i3 = 1;
-                        i += i3;
-                    } else {
-                        byte b6 = bArr[i + 1];
-                        if ((b6 & 192) == 128) {
-                            byte b7 = bArr[i + 2];
-                            if ((b7 & 192) == 128) {
-                                byte b8 = bArr[i9];
-                                if ((b8 & 192) == 128) {
-                                    int i12 = (b << Ascii.DC2) ^ (((b8 ^ 3678080) ^ (b7 << 6)) ^ (b6 << Ascii.FF));
-                                    if (i12 <= 1114111 && ((55296 > i12 || i12 >= 57344) && i12 >= 65536 && i12 != 65533)) {
-                                        yield.invoke(Character.valueOf((char) ((i12 >>> 10) + HIGH_SURROGATE_HEADER)));
-                                        yield.invoke(Character.valueOf((char) ((i12 & 1023) + LOG_SURROGATE_HEADER)));
-                                    } else {
-                                        yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                                    }
-                                    Unit unit8 = Unit.INSTANCE;
-                                    i3 = 4;
-                                } else {
-                                    yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                                    Unit unit9 = Unit.INSTANCE;
-                                    i3 = 3;
-                                }
-                            } else {
-                                yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                                Unit unit10 = Unit.INSTANCE;
-                            }
-                            i += i3;
-                        } else {
-                            yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                            Unit unit11 = Unit.INSTANCE;
-                            i3 = 1;
-                            i += i3;
-                        }
-                    }
-                } else {
-                    yield.invoke(Character.valueOf(REPLACEMENT_CHARACTER));
-                    i++;
-                }
-            }
-        }
+    public static final void processUtf16Chars(byte[] r11, int r12, int r13, kotlin.jvm.functions.Function1<? super java.lang.Character, kotlin.Unit> r14) {
+        /*
+            Method dump skipped, instructions count: 383
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.Utf8.processUtf16Chars(byte[], int, int, kotlin.jvm.functions.Function1):void");
     }
 
     public static final int process2Utf8Bytes(byte[] bArr, int i, int i2, Function1<? super Integer, Unit> yield) {

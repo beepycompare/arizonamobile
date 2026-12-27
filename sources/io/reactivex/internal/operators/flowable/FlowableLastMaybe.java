@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableLastMaybe<T> extends Maybe<T> {
     final Publisher<T> source;
 
@@ -15,12 +14,11 @@ public final class FlowableLastMaybe<T> extends Maybe<T> {
         this.source = publisher;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new LastSubscriber(maybeObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class LastSubscriber<T> implements FlowableSubscriber<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         T item;
@@ -30,18 +28,18 @@ public final class FlowableLastMaybe<T> extends Maybe<T> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.upstream = SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream == SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -50,19 +48,19 @@ public final class FlowableLastMaybe<T> extends Maybe<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.item = t;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.upstream = SubscriptionHelper.CANCELLED;
             this.item = null;
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.upstream = SubscriptionHelper.CANCELLED;
             T t = this.item;

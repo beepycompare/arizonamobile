@@ -6,16 +6,13 @@ import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateStorage;
 import io.appmetrica.analytics.coreutils.internal.parsing.JsonUtils;
 import java.util.concurrent.CopyOnWriteArrayList;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class Jm implements Mm {
-
-    /* renamed from: a  reason: collision with root package name */
-    public volatile Hm f623a;
+    public volatile Hm f622a;
     public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
 
-    @Override // io.appmetrica.analytics.impl.Mm
+    @Override
     public final void a(Hm hm) {
-        this.f623a = hm;
+        this.f622a = hm;
         for (Mm mm : this.b) {
             mm.a(hm);
         }
@@ -26,7 +23,7 @@ public final class Jm implements Mm {
     }
 
     public final Hm a() {
-        Hm hm = this.f623a;
+        Hm hm = this.f622a;
         if (hm == null) {
             Intrinsics.throwUninitializedPropertyAccessException("startupState");
             return null;
@@ -36,8 +33,8 @@ public final class Jm implements Mm {
 
     public final void a(Mm mm) {
         this.b.add(mm);
-        if (this.f623a != null) {
-            Hm hm = this.f623a;
+        if (this.f622a != null) {
+            Hm hm = this.f622a;
             if (hm == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("startupState");
                 hm = null;
@@ -48,10 +45,10 @@ public final class Jm implements Mm {
 
     public final void a(Context context) {
         String optStringOrNull;
-        ProtobufStateStorage<Object> create = ((AbstractC0614tn) C0562rn.a(Lm.class)).create(context);
+        ProtobufStateStorage<Object> create = ((AbstractC0615tn) C0563rn.a(Lm.class)).create(context);
         Zo a2 = Na.k().D().a();
         synchronized (a2) {
-            optStringOrNull = JsonUtils.optStringOrNull(a2.f881a.a(), NotificationStatsPayloadFactory.KEY_DEVICE_ID);
+            optStringOrNull = JsonUtils.optStringOrNull(a2.f880a.a(), NotificationStatsPayloadFactory.KEY_DEVICE_ID);
         }
         a(new Hm(optStringOrNull, a2.a(), (Lm) create.read()));
     }

@@ -9,8 +9,6 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzay implements zzan {
     zzay() {
     }
@@ -54,12 +52,12 @@ final class zzay implements zzan {
         return zzat.zze(classLoader, file, file2, z, new zzav(), "zip", new zzaq());
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzan
+    @Override
     public final void zza(ClassLoader classLoader, Set set) {
         zzc(classLoader, set, new zzaw());
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzan
+    @Override
     public final boolean zzb(ClassLoader classLoader, File file, File file2, boolean z) {
         return zzd(classLoader, file, file2, z, "zip");
     }

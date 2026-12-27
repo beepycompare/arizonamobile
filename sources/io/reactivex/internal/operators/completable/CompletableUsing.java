@@ -14,7 +14,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableUsing<R> extends Completable {
     final Function<? super R, ? extends CompletableSource> completableFunction;
     final Consumer<? super R> disposer;
@@ -28,7 +27,7 @@ public final class CompletableUsing<R> extends Completable {
         this.eager = z;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         try {
             R call = this.resourceSupplier.call();
@@ -62,7 +61,6 @@ public final class CompletableUsing<R> extends Completable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UsingObserver<R> extends AtomicReference<Object> implements CompletableObserver, Disposable {
         private static final long serialVersionUID = -674404550052917487L;
         final Consumer<? super R> disposer;
@@ -77,7 +75,7 @@ public final class CompletableUsing<R> extends Completable {
             this.eager = z;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
@@ -96,12 +94,12 @@ public final class CompletableUsing<R> extends Completable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -109,7 +107,7 @@ public final class CompletableUsing<R> extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {
@@ -131,7 +129,7 @@ public final class CompletableUsing<R> extends Completable {
             disposeResourceAfter();
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             if (this.eager) {

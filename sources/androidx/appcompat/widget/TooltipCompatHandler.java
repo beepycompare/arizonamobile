@@ -8,9 +8,7 @@ import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityManager;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewConfigurationCompat;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHoverListener, View.OnAttachStateChangeListener {
+class TooltipCompatHandler implements View.OnLongClickListener, View.OnHoverListener, View.OnAttachStateChangeListener {
     private static final long HOVER_HIDE_TIMEOUT_MS = 15000;
     private static final long HOVER_HIDE_TIMEOUT_SHORT_MS = 3000;
     private static final long LONG_CLICK_HIDE_TIMEOUT_MS = 2500;
@@ -25,26 +23,24 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
     private final int mHoverSlop;
     private TooltipPopup mPopup;
     private final CharSequence mTooltipText;
-    private final Runnable mShowRunnable = new Runnable() { // from class: androidx.appcompat.widget.TooltipCompatHandler$$ExternalSyntheticLambda0
-        @Override // java.lang.Runnable
+    private final Runnable mShowRunnable = new Runnable() {
+        @Override
         public final void run() {
             TooltipCompatHandler.this.m8lambda$new$0$androidxappcompatwidgetTooltipCompatHandler();
         }
     };
-    private final Runnable mHideRunnable = new Runnable() { // from class: androidx.appcompat.widget.TooltipCompatHandler$$ExternalSyntheticLambda1
-        @Override // java.lang.Runnable
+    private final Runnable mHideRunnable = new Runnable() {
+        @Override
         public final void run() {
             TooltipCompatHandler.this.hide();
         }
     };
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewAttachedToWindow(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-appcompat-widget-TooltipCompatHandler  reason: not valid java name */
-    public /* synthetic */ void m8lambda$new$0$androidxappcompatwidgetTooltipCompatHandler() {
+    void m8lambda$new$0$androidxappcompatwidgetTooltipCompatHandler() {
         show(false);
     }
 
@@ -75,7 +71,7 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
         view.setOnHoverListener(this);
     }
 
-    @Override // android.view.View.OnLongClickListener
+    @Override
     public boolean onLongClick(View view) {
         this.mAnchorX = view.getWidth() / 2;
         this.mAnchorY = view.getHeight() / 2;
@@ -83,7 +79,7 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
         return true;
     }
 
-    @Override // android.view.View.OnHoverListener
+    @Override
     public boolean onHover(View view, MotionEvent motionEvent) {
         if (this.mPopup == null || !this.mFromTouch) {
             AccessibilityManager accessibilityManager = (AccessibilityManager) this.mAnchor.getContext().getSystemService("accessibility");
@@ -104,7 +100,7 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
         return false;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewDetachedFromWindow(View view) {
         hide();
     }
@@ -126,7 +122,7 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
             tooltipPopup.show(this.mAnchor, this.mAnchorX, this.mAnchorY, this.mFromTouch, this.mTooltipText);
             this.mAnchor.addOnAttachStateChangeListener(this);
             if (this.mFromTouch) {
-                j2 = LONG_CLICK_HIDE_TIMEOUT_MS;
+                j2 = 2500;
             } else {
                 if ((ViewCompat.getWindowSystemUiVisibility(this.mAnchor) & 1) == 1) {
                     longPressTimeout = ViewConfiguration.getLongPressTimeout();
@@ -142,8 +138,7 @@ public class TooltipCompatHandler implements View.OnLongClickListener, View.OnHo
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void hide() {
+    void hide() {
         if (sActiveHandler == this) {
             sActiveHandler = null;
             TooltipPopup tooltipPopup = this.mPopup;

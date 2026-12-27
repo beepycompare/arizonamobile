@@ -1,14 +1,9 @@
 package androidx.room;
 
-import androidx.room.util.DBUtil;
-import java.util.ArrayList;
 import java.util.Set;
-import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.collections.ArraysKt;
-import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
@@ -17,22 +12,17 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowCollector;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: InvalidationTracker.kt */
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0010\u000e\u0010\u0000\u001a\u00020\u0001*\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040\u00030\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/flow/FlowCollector;", "", ""}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.room.TriggerBasedInvalidationTracker$createFlow$1", f = "InvalidationTracker.kt", i = {0, 1}, l = {239, 239, 243}, m = "invokeSuspend", n = {"$this$flow", "$this$flow"}, s = {"L$0", "L$0"})
-/* loaded from: classes3.dex */
-public final class TriggerBasedInvalidationTracker$createFlow$1 extends SuspendLambda implements Function2<FlowCollector<? super Set<? extends String>>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ boolean $emitInitialState;
-    final /* synthetic */ String[] $resolvedTableNames;
-    final /* synthetic */ int[] $tableIds;
-    private /* synthetic */ Object L$0;
+final class TriggerBasedInvalidationTracker$createFlow$1 extends SuspendLambda implements Function2<FlowCollector<? super Set<? extends String>>, Continuation<? super Unit>, Object> {
+    final boolean $emitInitialState;
+    final String[] $resolvedTableNames;
+    final int[] $tableIds;
+    private Object L$0;
     int label;
-    final /* synthetic */ TriggerBasedInvalidationTracker this$0;
+    final TriggerBasedInvalidationTracker this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TriggerBasedInvalidationTracker$createFlow$1(TriggerBasedInvalidationTracker triggerBasedInvalidationTracker, int[] iArr, boolean z, String[] strArr, Continuation<? super TriggerBasedInvalidationTracker$createFlow$1> continuation) {
+    TriggerBasedInvalidationTracker$createFlow$1(TriggerBasedInvalidationTracker triggerBasedInvalidationTracker, int[] iArr, boolean z, String[] strArr, Continuation<? super TriggerBasedInvalidationTracker$createFlow$1> continuation) {
         super(2, continuation);
         this.this$0 = triggerBasedInvalidationTracker;
         this.$tableIds = iArr;
@@ -40,117 +30,157 @@ public final class TriggerBasedInvalidationTracker$createFlow$1 extends SuspendL
         this.$resolvedTableNames = strArr;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         TriggerBasedInvalidationTracker$createFlow$1 triggerBasedInvalidationTracker$createFlow$1 = new TriggerBasedInvalidationTracker$createFlow$1(this.this$0, this.$tableIds, this.$emitInitialState, this.$resolvedTableNames, continuation);
         triggerBasedInvalidationTracker$createFlow$1.L$0 = obj;
         return triggerBasedInvalidationTracker$createFlow$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(FlowCollector<? super Set<? extends String>> flowCollector, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(FlowCollector<? super Set<? extends String>> flowCollector, Continuation<? super Unit> continuation) {
         return invoke2((FlowCollector<? super Set<String>>) flowCollector, continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(FlowCollector<? super Set<String>> flowCollector, Continuation<? super Unit> continuation) {
         return ((TriggerBasedInvalidationTracker$createFlow$1) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0076, code lost:
-        if (kotlinx.coroutines.BuildersKt.withContext((kotlin.coroutines.CoroutineContext) r12, new androidx.room.TriggerBasedInvalidationTracker$createFlow$1.AnonymousClass1(r11.this$0, null), r11) == r0) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x009f, code lost:
-        if (r12.collect(new androidx.room.TriggerBasedInvalidationTracker$createFlow$1.AnonymousClass2(r5, r11.$emitInitialState, r7, r11.$resolvedTableNames, r11.$tableIds), r11) != r0) goto L11;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        ObservedTableStates observedTableStates;
-        ObservedTableStates observedTableStates2;
-        FlowCollector flowCollector;
-        RoomDatabase roomDatabase;
-        FlowCollector flowCollector2;
-        ObservedTableVersions observedTableVersions;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        try {
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                FlowCollector flowCollector3 = (FlowCollector) this.L$0;
-                observedTableStates2 = this.this$0.observedTableStates;
-                if (observedTableStates2.onObserverAdded$room_runtime(this.$tableIds)) {
-                    roomDatabase = this.this$0.database;
-                    this.L$0 = flowCollector3;
-                    this.label = 1;
-                    Object coroutineContext = DBUtil.getCoroutineContext(roomDatabase, false, this);
-                    if (coroutineContext != coroutine_suspended) {
-                        flowCollector2 = flowCollector3;
-                        obj = coroutineContext;
-                    }
-                    return coroutine_suspended;
-                }
-                flowCollector = flowCollector3;
-                Ref.ObjectRef objectRef = new Ref.ObjectRef();
-                observedTableVersions = this.this$0.observedTableVersions;
-                this.L$0 = null;
-                this.label = 3;
-            } else if (i == 1) {
-                flowCollector2 = (FlowCollector) this.L$0;
-                ResultKt.throwOnFailure(obj);
-            } else if (i != 2) {
-                if (i != 3) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                }
-                ResultKt.throwOnFailure(obj);
-                throw new KotlinNothingValueException();
-            } else {
-                flowCollector2 = (FlowCollector) this.L$0;
-                ResultKt.throwOnFailure(obj);
-                flowCollector = flowCollector2;
-                Ref.ObjectRef objectRef2 = new Ref.ObjectRef();
-                observedTableVersions = this.this$0.observedTableVersions;
-                this.L$0 = null;
-                this.label = 3;
-            }
-            this.L$0 = flowCollector2;
-            this.label = 2;
-        } catch (Throwable th) {
-            observedTableStates = this.this$0.observedTableStates;
-            observedTableStates.onObserverRemoved$room_runtime(this.$tableIds);
-            throw th;
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+        /*
+            r11 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r11.label
+            r2 = 0
+            r3 = 3
+            r4 = 2
+            r5 = 1
+            if (r1 == 0) goto L33
+            if (r1 == r5) goto L2b
+            if (r1 == r4) goto L23
+            if (r1 == r3) goto L1a
+            java.lang.IllegalStateException r11 = new java.lang.IllegalStateException
+            java.lang.String r12 = "call to 'resume' before 'invoke' with coroutine"
+            r11.<init>(r12)
+            throw r11
+        L1a:
+            kotlin.ResultKt.throwOnFailure(r12)     // Catch: java.lang.Throwable -> L1f
+            goto La2
+        L1f:
+            r0 = move-exception
+            r12 = r0
+            goto La8
+        L23:
+            java.lang.Object r1 = r11.L$0
+            kotlinx.coroutines.flow.FlowCollector r1 = (kotlinx.coroutines.flow.FlowCollector) r1
+            kotlin.ResultKt.throwOnFailure(r12)
+            goto L79
+        L2b:
+            java.lang.Object r1 = r11.L$0
+            kotlinx.coroutines.flow.FlowCollector r1 = (kotlinx.coroutines.flow.FlowCollector) r1
+            kotlin.ResultKt.throwOnFailure(r12)
+            goto L60
+        L33:
+            kotlin.ResultKt.throwOnFailure(r12)
+            java.lang.Object r12 = r11.L$0
+            kotlinx.coroutines.flow.FlowCollector r12 = (kotlinx.coroutines.flow.FlowCollector) r12
+            androidx.room.TriggerBasedInvalidationTracker r1 = r11.this$0
+            androidx.room.ObservedTableStates r1 = androidx.room.TriggerBasedInvalidationTracker.access$getObservedTableStates$p(r1)
+            int[] r6 = r11.$tableIds
+            boolean r1 = r1.onObserverAdded$room_runtime(r6)
+            if (r1 == 0) goto L7b
+            androidx.room.TriggerBasedInvalidationTracker r1 = r11.this$0
+            androidx.room.RoomDatabase r1 = androidx.room.TriggerBasedInvalidationTracker.access$getDatabase$p(r1)
+            r6 = r11
+            kotlin.coroutines.Continuation r6 = (kotlin.coroutines.Continuation) r6
+            r11.L$0 = r12
+            r11.label = r5
+            r5 = 0
+            java.lang.Object r1 = androidx.room.util.DBUtil.getCoroutineContext(r1, r5, r6)
+            if (r1 != r0) goto L5d
+            goto La1
+        L5d:
+            r10 = r1
+            r1 = r12
+            r12 = r10
+        L60:
+            kotlin.coroutines.CoroutineContext r12 = (kotlin.coroutines.CoroutineContext) r12
+            androidx.room.TriggerBasedInvalidationTracker$createFlow$1$1 r5 = new androidx.room.TriggerBasedInvalidationTracker$createFlow$1$1
+            androidx.room.TriggerBasedInvalidationTracker r6 = r11.this$0
+            r5.<init>(r6, r2)
+            kotlin.jvm.functions.Function2 r5 = (kotlin.jvm.functions.Function2) r5
+            r6 = r11
+            kotlin.coroutines.Continuation r6 = (kotlin.coroutines.Continuation) r6
+            r11.L$0 = r1
+            r11.label = r4
+            java.lang.Object r12 = kotlinx.coroutines.BuildersKt.withContext(r12, r5, r6)
+            if (r12 != r0) goto L79
+            goto La1
+        L79:
+            r7 = r1
+            goto L7c
+        L7b:
+            r7 = r12
+        L7c:
+            kotlin.jvm.internal.Ref$ObjectRef r5 = new kotlin.jvm.internal.Ref$ObjectRef     // Catch: java.lang.Throwable -> L1f
+            r5.<init>()     // Catch: java.lang.Throwable -> L1f
+            androidx.room.TriggerBasedInvalidationTracker r12 = r11.this$0     // Catch: java.lang.Throwable -> L1f
+            androidx.room.ObservedTableVersions r12 = androidx.room.TriggerBasedInvalidationTracker.access$getObservedTableVersions$p(r12)     // Catch: java.lang.Throwable -> L1f
+            androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2 r4 = new androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2     // Catch: java.lang.Throwable -> L1f
+            boolean r6 = r11.$emitInitialState     // Catch: java.lang.Throwable -> L1f
+            java.lang.String[] r8 = r11.$resolvedTableNames     // Catch: java.lang.Throwable -> L1f
+            int[] r9 = r11.$tableIds     // Catch: java.lang.Throwable -> L1f
+            r4.<init>(r5, r6, r7, r8, r9)     // Catch: java.lang.Throwable -> L1f
+            kotlinx.coroutines.flow.FlowCollector r4 = (kotlinx.coroutines.flow.FlowCollector) r4     // Catch: java.lang.Throwable -> L1f
+            r1 = r11
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1     // Catch: java.lang.Throwable -> L1f
+            r11.L$0 = r2     // Catch: java.lang.Throwable -> L1f
+            r11.label = r3     // Catch: java.lang.Throwable -> L1f
+            java.lang.Object r12 = r12.collect(r4, r1)     // Catch: java.lang.Throwable -> L1f
+            if (r12 != r0) goto La2
+        La1:
+            return r0
+        La2:
+            kotlin.KotlinNothingValueException r12 = new kotlin.KotlinNothingValueException     // Catch: java.lang.Throwable -> L1f
+            r12.<init>()     // Catch: java.lang.Throwable -> L1f
+            throw r12     // Catch: java.lang.Throwable -> L1f
+        La8:
+            androidx.room.TriggerBasedInvalidationTracker r0 = r11.this$0
+            androidx.room.ObservedTableStates r0 = androidx.room.TriggerBasedInvalidationTracker.access$getObservedTableStates$p(r0)
+            int[] r11 = r11.$tableIds
+            r0.onObserverRemoved$room_runtime(r11)
+            throw r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.room.TriggerBasedInvalidationTracker$createFlow$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: InvalidationTracker.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.room.TriggerBasedInvalidationTracker$createFlow$1$1", f = "InvalidationTracker.kt", i = {}, l = {239}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: androidx.room.TriggerBasedInvalidationTracker$createFlow$1$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
-        final /* synthetic */ TriggerBasedInvalidationTracker this$0;
+        final TriggerBasedInvalidationTracker this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(TriggerBasedInvalidationTracker triggerBasedInvalidationTracker, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = triggerBasedInvalidationTracker;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -169,19 +199,14 @@ public final class TriggerBasedInvalidationTracker$createFlow$1 extends SuspendL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: InvalidationTracker.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* renamed from: androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass2<T> implements FlowCollector {
-        final /* synthetic */ FlowCollector<Set<String>> $$this$flow;
-        final /* synthetic */ Ref.ObjectRef<int[]> $currentVersions;
-        final /* synthetic */ boolean $emitInitialState;
-        final /* synthetic */ String[] $resolvedTableNames;
-        final /* synthetic */ int[] $tableIds;
+    static final class AnonymousClass2<T> implements FlowCollector {
+        final FlowCollector<Set<String>> $$this$flow;
+        final Ref.ObjectRef<int[]> $currentVersions;
+        final boolean $emitInitialState;
+        final String[] $resolvedTableNames;
+        final int[] $tableIds;
 
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass2(Ref.ObjectRef<int[]> objectRef, boolean z, FlowCollector<? super Set<String>> flowCollector, String[] strArr, int[] iArr) {
             this.$currentVersions = objectRef;
             this.$emitInitialState = z;
@@ -190,98 +215,122 @@ public final class TriggerBasedInvalidationTracker$createFlow$1 extends SuspendL
             this.$tableIds = iArr;
         }
 
-        @Override // kotlinx.coroutines.flow.FlowCollector
-        public /* bridge */ /* synthetic */ Object emit(Object obj, Continuation continuation) {
+        @Override
+        public Object emit(Object obj, Continuation continuation) {
             return emit((int[]) obj, (Continuation<? super Unit>) continuation);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x0058, code lost:
-            if (r14.emit(r2, r0) == r1) goto L22;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:36:0x00ad, code lost:
-            if (r14.emit(r2, r0) == r1) goto L22;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:37:0x00af, code lost:
-            return r1;
-         */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-        /* JADX WARN: Removed duplicated region for block: B:16:0x003b  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object emit(int[] iArr, Continuation<? super Unit> continuation) {
-            TriggerBasedInvalidationTracker$createFlow$1$2$emit$1 triggerBasedInvalidationTracker$createFlow$1$2$emit$1;
-            int i;
-            int[] iArr2;
-            if (continuation instanceof TriggerBasedInvalidationTracker$createFlow$1$2$emit$1) {
-                triggerBasedInvalidationTracker$createFlow$1$2$emit$1 = (TriggerBasedInvalidationTracker$createFlow$1$2$emit$1) continuation;
-                if ((triggerBasedInvalidationTracker$createFlow$1$2$emit$1.label & Integer.MIN_VALUE) != 0) {
-                    triggerBasedInvalidationTracker$createFlow$1$2$emit$1.label -= Integer.MIN_VALUE;
-                    Object obj = triggerBasedInvalidationTracker$createFlow$1$2$emit$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = triggerBasedInvalidationTracker$createFlow$1$2$emit$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        if (this.$currentVersions.element == null) {
-                            iArr2 = iArr;
-                            if (this.$emitInitialState) {
-                                FlowCollector<Set<String>> flowCollector = this.$$this$flow;
-                                Set<String> set = ArraysKt.toSet(this.$resolvedTableNames);
-                                triggerBasedInvalidationTracker$createFlow$1$2$emit$1.L$0 = iArr;
-                                triggerBasedInvalidationTracker$createFlow$1$2$emit$1.label = 1;
-                                iArr2 = iArr;
-                            }
-                        } else {
-                            String[] strArr = this.$resolvedTableNames;
-                            Ref.ObjectRef<int[]> objectRef = this.$currentVersions;
-                            int[] iArr3 = this.$tableIds;
-                            ArrayList arrayList = new ArrayList();
-                            int length = strArr.length;
-                            int i2 = 0;
-                            int i3 = 0;
-                            while (i2 < length) {
-                                String str = strArr[i2];
-                                int i4 = i3 + 1;
-                                int[] iArr4 = objectRef.element;
-                                if (iArr4 == null) {
-                                    throw new IllegalStateException("Required value was null.".toString());
-                                }
-                                int i5 = iArr3[i3];
-                                if (iArr4[i5] != iArr[i5]) {
-                                    arrayList.add(str);
-                                }
-                                i2++;
-                                i3 = i4;
-                            }
-                            ArrayList arrayList2 = arrayList;
-                            iArr2 = iArr;
-                            if (!arrayList2.isEmpty()) {
-                                FlowCollector<Set<String>> flowCollector2 = this.$$this$flow;
-                                Set<String> set2 = CollectionsKt.toSet(arrayList2);
-                                triggerBasedInvalidationTracker$createFlow$1$2$emit$1.L$0 = iArr;
-                                triggerBasedInvalidationTracker$createFlow$1$2$emit$1.label = 2;
-                                iArr2 = iArr;
-                            }
-                        }
-                    } else if (i != 1 && i != 2) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        ResultKt.throwOnFailure(obj);
-                        iArr2 = (T) ((int[]) triggerBasedInvalidationTracker$createFlow$1$2$emit$1.L$0);
-                    }
-                    this.$currentVersions.element = (T) iArr2;
-                    return Unit.INSTANCE;
-                }
-            }
-            triggerBasedInvalidationTracker$createFlow$1$2$emit$1 = new TriggerBasedInvalidationTracker$createFlow$1$2$emit$1(this, continuation);
-            Object obj2 = triggerBasedInvalidationTracker$createFlow$1$2$emit$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = triggerBasedInvalidationTracker$createFlow$1$2$emit$1.label;
-            if (i != 0) {
-            }
-            this.$currentVersions.element = (T) iArr2;
-            return Unit.INSTANCE;
+        public final java.lang.Object emit(int[] r13, kotlin.coroutines.Continuation<? super kotlin.Unit> r14) {
+            /*
+                r12 = this;
+                boolean r0 = r14 instanceof androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2$emit$1
+                if (r0 == 0) goto L14
+                r0 = r14
+                androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2$emit$1 r0 = (androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2$emit$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r14 = r0.label
+                int r14 = r14 - r2
+                r0.label = r14
+                goto L19
+            L14:
+                androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2$emit$1 r0 = new androidx.room.TriggerBasedInvalidationTracker$createFlow$1$2$emit$1
+                r0.<init>(r12, r14)
+            L19:
+                java.lang.Object r14 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 2
+                r4 = 1
+                if (r2 == 0) goto L3b
+                if (r2 == r4) goto L32
+                if (r2 != r3) goto L2a
+                goto L32
+            L2a:
+                java.lang.IllegalStateException r12 = new java.lang.IllegalStateException
+                java.lang.String r13 = "call to 'resume' before 'invoke' with coroutine"
+                r12.<init>(r13)
+                throw r12
+            L32:
+                java.lang.Object r13 = r0.L$0
+                int[] r13 = (int[]) r13
+                kotlin.ResultKt.throwOnFailure(r14)
+                goto Lb0
+            L3b:
+                kotlin.ResultKt.throwOnFailure(r14)
+                kotlin.jvm.internal.Ref$ObjectRef<int[]> r14 = r12.$currentVersions
+                T r14 = r14.element
+                if (r14 != 0) goto L5b
+                boolean r14 = r12.$emitInitialState
+                if (r14 == 0) goto Lb0
+                kotlinx.coroutines.flow.FlowCollector<java.util.Set<java.lang.String>> r14 = r12.$$this$flow
+                java.lang.String[] r2 = r12.$resolvedTableNames
+                java.util.Set r2 = kotlin.collections.ArraysKt.toSet(r2)
+                r0.L$0 = r13
+                r0.label = r4
+                java.lang.Object r14 = r14.emit(r2, r0)
+                if (r14 != r1) goto Lb0
+                goto Laf
+            L5b:
+                java.lang.String[] r14 = r12.$resolvedTableNames
+                kotlin.jvm.internal.Ref$ObjectRef<int[]> r2 = r12.$currentVersions
+                int[] r4 = r12.$tableIds
+                java.util.ArrayList r5 = new java.util.ArrayList
+                r5.<init>()
+                java.util.Collection r5 = (java.util.Collection) r5
+                int r6 = r14.length
+                r7 = 0
+                r8 = r7
+            L6b:
+                if (r7 >= r6) goto L92
+                r9 = r14[r7]
+                int r10 = r8 + 1
+                T r11 = r2.element
+                if (r11 == 0) goto L86
+                int[] r11 = (int[]) r11
+                r8 = r4[r8]
+                r11 = r11[r8]
+                r8 = r13[r8]
+                if (r11 == r8) goto L82
+                r5.add(r9)
+            L82:
+                int r7 = r7 + 1
+                r8 = r10
+                goto L6b
+            L86:
+                java.lang.IllegalStateException r12 = new java.lang.IllegalStateException
+                java.lang.String r13 = "Required value was null."
+                java.lang.String r13 = r13.toString()
+                r12.<init>(r13)
+                throw r12
+            L92:
+                java.util.List r5 = (java.util.List) r5
+                r14 = r5
+                java.util.Collection r14 = (java.util.Collection) r14
+                boolean r14 = r14.isEmpty()
+                if (r14 != 0) goto Lb0
+                kotlinx.coroutines.flow.FlowCollector<java.util.Set<java.lang.String>> r14 = r12.$$this$flow
+                java.lang.Iterable r5 = (java.lang.Iterable) r5
+                java.util.Set r2 = kotlin.collections.CollectionsKt.toSet(r5)
+                r0.L$0 = r13
+                r0.label = r3
+                java.lang.Object r14 = r14.emit(r2, r0)
+                if (r14 != r1) goto Lb0
+            Laf:
+                return r1
+            Lb0:
+                kotlin.jvm.internal.Ref$ObjectRef<int[]> r12 = r12.$currentVersions
+                r12.element = r13
+                kotlin.Unit r12 = kotlin.Unit.INSTANCE
+                return r12
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.room.TriggerBasedInvalidationTracker$createFlow$1.AnonymousClass2.emit(int[], kotlin.coroutines.Continuation):java.lang.Object");
         }
     }
 }

@@ -8,7 +8,6 @@ import android.widget.RelativeLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MessengerNewCorrespondenceLayoutBinding implements ViewBinding {
     public final LinearLayout addFromContactsContainer;
     public final LinearLayout findByNumberContainer;
@@ -20,7 +19,7 @@ public final class MessengerNewCorrespondenceLayoutBinding implements ViewBindin
         this.findByNumberContainer = linearLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public RelativeLayout getRoot() {
         return this.rootView;
     }

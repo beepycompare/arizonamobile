@@ -5,7 +5,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.TreeSet;
-/* loaded from: classes3.dex */
 public class SlidingPercentileBandwidthStatistic implements BandwidthStatistic {
     public static final int DEFAULT_MAX_SAMPLES_COUNT = 10;
     public static final double DEFAULT_PERCENTILE = 0.5d;
@@ -29,7 +28,7 @@ public class SlidingPercentileBandwidthStatistic implements BandwidthStatistic {
         this.bitrateEstimate = Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public void addSample(long j, long j2) {
         while (this.samples.size() >= this.maxSampleCount) {
             Sample remove = this.samples.remove();
@@ -44,12 +43,12 @@ public class SlidingPercentileBandwidthStatistic implements BandwidthStatistic {
         this.bitrateEstimate = calculateBitrateEstimate();
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public long getBandwidthEstimate() {
         return this.bitrateEstimate;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public void reset() {
         this.samples.clear();
         this.sortedSamples.clear();
@@ -79,9 +78,7 @@ public class SlidingPercentileBandwidthStatistic implements BandwidthStatistic {
         return j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Sample implements Comparable<Sample> {
+    private static class Sample implements Comparable<Sample> {
         private final long bitrate;
         private final double weight;
 
@@ -90,7 +87,7 @@ public class SlidingPercentileBandwidthStatistic implements BandwidthStatistic {
             this.weight = d;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(Sample sample) {
             return Long.compare(this.bitrate, sample.bitrate);
         }

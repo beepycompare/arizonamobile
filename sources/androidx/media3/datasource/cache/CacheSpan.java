@@ -2,7 +2,6 @@ package androidx.media3.datasource.cache;
 
 import androidx.media3.common.C;
 import java.io.File;
-/* loaded from: classes2.dex */
 public class CacheSpan implements Comparable<CacheSpan> {
     public final File file;
     public final boolean isCached;
@@ -32,7 +31,7 @@ public class CacheSpan implements Comparable<CacheSpan> {
         return !this.isCached;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(CacheSpan cacheSpan) {
         if (!this.key.equals(cacheSpan.key)) {
             return this.key.compareTo(cacheSpan.key);

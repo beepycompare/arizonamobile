@@ -12,7 +12,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
 import java.util.function.Function;
-/* loaded from: classes3.dex */
 final class SpeakerLayoutUtil {
     private static final ImmutableList<Integer> DEFAULT_CHANNEL_MASK = ImmutableList.of(12);
     private static final String TAG = "SpeakerLayoutUtil";
@@ -87,8 +86,8 @@ final class SpeakerLayoutUtil {
 
     private static ImmutableList<Integer> getChannelMasksFromPcmAudioProfiles(AudioDeviceInfo audioDeviceInfo) {
         List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
-        TreeSet treeSet = new TreeSet(Comparator.comparing(new Function() { // from class: androidx.media3.exoplayer.audio.SpeakerLayoutUtil$$ExternalSyntheticLambda0
-            @Override // java.util.function.Function
+        TreeSet treeSet = new TreeSet(Comparator.comparing(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 int bitCount;
                 bitCount = Integer.bitCount(((Integer) obj).intValue());

@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleSubscribeOn<T> extends Single<T> {
     final Scheduler scheduler;
     final SingleSource<? extends T> source;
@@ -18,14 +17,13 @@ public final class SingleSubscribeOn<T> extends Single<T> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         SubscribeOnObserver subscribeOnObserver = new SubscribeOnObserver(singleObserver, this.source);
         singleObserver.onSubscribe(subscribeOnObserver);
         subscribeOnObserver.task.replace(this.scheduler.scheduleDirect(subscribeOnObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscribeOnObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T>, Disposable, Runnable {
         private static final long serialVersionUID = 7000911171163930287L;
         final SingleObserver<? super T> downstream;
@@ -37,33 +35,33 @@ public final class SingleSubscribeOn<T> extends Single<T> {
             this.source = singleSource;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
             this.task.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.source.subscribe(this);
         }

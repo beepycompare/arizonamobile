@@ -6,22 +6,19 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.zay;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zak extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zak> CREATOR = new zal();
     final int zaa;
     private final ConnectionResult zab;
     private final zay zac;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zak(int i, ConnectionResult connectionResult, zay zayVar) {
+    zak(int i, ConnectionResult connectionResult, zay zayVar) {
         this.zaa = i;
         this.zab = connectionResult;
         this.zac = zayVar;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.zaa);

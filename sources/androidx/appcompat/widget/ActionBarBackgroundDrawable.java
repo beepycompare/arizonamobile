@@ -4,20 +4,19 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
-/* loaded from: classes.dex */
 class ActionBarBackgroundDrawable extends Drawable {
     final ActionBarContainer mContainer;
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
     }
 
@@ -25,7 +24,7 @@ class ActionBarBackgroundDrawable extends Drawable {
         this.mContainer = actionBarContainer;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         boolean z = this.mContainer.mIsSplit;
         ActionBarContainer actionBarContainer = this.mContainer;
@@ -45,7 +44,7 @@ class ActionBarBackgroundDrawable extends Drawable {
         this.mContainer.mStackedBackground.draw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void getOutline(Outline outline) {
         boolean z = this.mContainer.mIsSplit;
         ActionBarContainer actionBarContainer = this.mContainer;
@@ -58,7 +57,6 @@ class ActionBarBackgroundDrawable extends Drawable {
         }
     }
 
-    /* loaded from: classes.dex */
     private static class Api21Impl {
         private Api21Impl() {
         }

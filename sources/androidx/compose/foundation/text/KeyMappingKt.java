@@ -4,17 +4,13 @@ import android.view.KeyEvent;
 import androidx.compose.ui.input.key.Key;
 import androidx.compose.ui.input.key.KeyEvent_androidKt;
 import kotlin.Metadata;
-/* compiled from: KeyMapping.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\u001a\u0017\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0000¢\u0006\u0004\b\u0004\u0010\u0005\"\u0014\u0010\u0006\u001a\u00020\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"commonKeyMapping", "Landroidx/compose/foundation/text/KeyMapping;", "systemShortcutModifiers", "Landroidx/compose/foundation/text/KeyModifiers;", "commonKeyMapping-VSD1kLU", "(I)Landroidx/compose/foundation/text/KeyMapping;", "defaultKeyMapping", "getDefaultKeyMapping", "()Landroidx/compose/foundation/text/KeyMapping;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class KeyMappingKt {
     private static final KeyMapping defaultKeyMapping;
 
-    /* renamed from: commonKeyMapping-VSD1kLU  reason: not valid java name */
     public static final KeyMapping m1542commonKeyMappingVSD1kLU(final int i) {
-        return new KeyMapping() { // from class: androidx.compose.foundation.text.KeyMappingKt$commonKeyMapping$1
-            @Override // androidx.compose.foundation.text.KeyMapping
-            /* renamed from: map-ZmokQxo */
+        return new KeyMapping() {
+            @Override
             public KeyCommand mo1541mapZmokQxo(KeyEvent keyEvent) {
                 int m1586getModifiersZmokQxo = KeyModifiersKt.m1586getModifiersZmokQxo(keyEvent);
                 if (KeyModifiers.m1548equalsimpl0(m1586getModifiersZmokQxo, KeyModifiers.m1561plus1uj4btU(i, KeyModifiers.Companion.m1584getShiftAuQ4EfA()))) {
@@ -137,9 +133,8 @@ public final class KeyMappingKt {
 
     static {
         final KeyMapping m1542commonKeyMappingVSD1kLU = m1542commonKeyMappingVSD1kLU(KeyModifiers.Companion.m1578getCtrlAuQ4EfA());
-        defaultKeyMapping = new KeyMapping() { // from class: androidx.compose.foundation.text.KeyMappingKt$defaultKeyMapping$1$1
-            @Override // androidx.compose.foundation.text.KeyMapping
-            /* renamed from: map-ZmokQxo */
+        defaultKeyMapping = new KeyMapping() {
+            @Override
             public KeyCommand mo1541mapZmokQxo(KeyEvent keyEvent) {
                 KeyCommand keyCommand;
                 int m1586getModifiersZmokQxo = KeyModifiersKt.m1586getModifiersZmokQxo(keyEvent);

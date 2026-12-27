@@ -1,86 +1,104 @@
 package com.arizona.launcher.updater.archive.orchestrator;
 
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult;
-import java.io.ByteArrayInputStream;
-import java.io.InputStream;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
-import kotlin.jvm.functions.Function1;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ArchiveManifestResolver.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
-public final class ArchiveManifestResolverKt$asBufferedStreamer$1 implements ArchiveByteRangeStreamer {
-    final /* synthetic */ ArchiveByteRangeSource $this_asBufferedStreamer;
+final class ArchiveManifestResolverKt$asBufferedStreamer$1 implements ArchiveByteRangeStreamer {
+    final ArchiveByteRangeSource $this_asBufferedStreamer;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArchiveManifestResolverKt$asBufferedStreamer$1(ArchiveByteRangeSource archiveByteRangeSource) {
+    ArchiveManifestResolverKt$asBufferedStreamer$1(ArchiveByteRangeSource archiveByteRangeSource) {
         this.$this_asBufferedStreamer = archiveByteRangeSource;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0057  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x008b  */
-    @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamer
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object stream(ArchiveByteRangeRequest archiveByteRangeRequest, Function1<? super InputStream, Unit> function1, Continuation<? super ArchiveByteRangeStreamResult> continuation) {
-        ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1 archiveManifestResolverKt$asBufferedStreamer$1$stream$1;
-        int i;
-        ArchiveByteRangeResult archiveByteRangeResult;
-        if (continuation instanceof ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1) {
-            archiveManifestResolverKt$asBufferedStreamer$1$stream$1 = (ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1) continuation;
-            if ((archiveManifestResolverKt$asBufferedStreamer$1$stream$1.label & Integer.MIN_VALUE) != 0) {
-                archiveManifestResolverKt$asBufferedStreamer$1$stream$1.label -= Integer.MIN_VALUE;
-                Object obj = archiveManifestResolverKt$asBufferedStreamer$1$stream$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = archiveManifestResolverKt$asBufferedStreamer$1$stream$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    ArchiveByteRangeSource archiveByteRangeSource = this.$this_asBufferedStreamer;
-                    archiveManifestResolverKt$asBufferedStreamer$1$stream$1.L$0 = SpillingKt.nullOutSpilledVariable(archiveByteRangeRequest);
-                    archiveManifestResolverKt$asBufferedStreamer$1$stream$1.L$1 = function1;
-                    archiveManifestResolverKt$asBufferedStreamer$1$stream$1.label = 1;
-                    obj = archiveByteRangeSource.fetch(archiveByteRangeRequest, archiveManifestResolverKt$asBufferedStreamer$1$stream$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    function1 = (Function1) archiveManifestResolverKt$asBufferedStreamer$1$stream$1.L$1;
-                    ArchiveByteRangeRequest archiveByteRangeRequest2 = (ArchiveByteRangeRequest) archiveManifestResolverKt$asBufferedStreamer$1$stream$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                archiveByteRangeResult = (ArchiveByteRangeResult) obj;
-                if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Success)) {
-                    ArchiveByteRangeResult.Success success = (ArchiveByteRangeResult.Success) archiveByteRangeResult;
-                    function1.invoke(new ByteArrayInputStream(success.getResponse().getBytes()));
-                    return new ArchiveByteRangeStreamResult.Success(success.getResponse().getStrongEtag(), success.getResponse().getEffectiveUrl(), success.getResponse().getBytes().length);
-                } else if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Failure)) {
-                    throw new NoWhenBranchMatchedException();
-                } else {
-                    ArchiveByteRangeResult.Failure failure = (ArchiveByteRangeResult.Failure) archiveByteRangeResult;
-                    return new ArchiveByteRangeStreamResult.Failure(failure.getCode(), failure.getHttpStatus(), failure.getDetail());
-                }
-            }
-        }
-        archiveManifestResolverKt$asBufferedStreamer$1$stream$1 = new ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1(this, continuation);
-        Object obj2 = archiveManifestResolverKt$asBufferedStreamer$1$stream$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = archiveManifestResolverKt$asBufferedStreamer$1$stream$1.label;
-        if (i != 0) {
-        }
-        archiveByteRangeResult = (ArchiveByteRangeResult) obj2;
-        if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Success)) {
-        }
+    public final java.lang.Object stream(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest r5, kotlin.jvm.functions.Function1<? super java.io.InputStream, kotlin.Unit> r6, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult> r7) {
+        /*
+            r4 = this;
+            boolean r0 = r7 instanceof com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1 r0 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1 r0 = new com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolverKt$asBufferedStreamer$1$stream$1
+            r0.<init>(r4, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3b
+            if (r2 != r3) goto L33
+            java.lang.Object r4 = r0.L$1
+            r6 = r4
+            kotlin.jvm.functions.Function1 r6 = (kotlin.jvm.functions.Function1) r6
+            java.lang.Object r4 = r0.L$0
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest r4 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest) r4
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L51
+        L33:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L3b:
+            kotlin.ResultKt.throwOnFailure(r7)
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeSource r4 = r4.$this_asBufferedStreamer
+            java.lang.Object r7 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r5)
+            r0.L$0 = r7
+            r0.L$1 = r6
+            r0.label = r3
+            java.lang.Object r7 = r4.fetch(r5, r0)
+            if (r7 != r1) goto L51
+            return r1
+        L51:
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult r7 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult) r7
+            boolean r4 = r7 instanceof com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Success
+            if (r4 == 0) goto L8b
+            java.io.ByteArrayInputStream r4 = new java.io.ByteArrayInputStream
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult$Success r7 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Success) r7
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResponse r5 = r7.getResponse()
+            byte[] r5 = r5.getBytes()
+            r4.<init>(r5)
+            r6.invoke(r4)
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult$Success r4 = new com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult$Success
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResponse r5 = r7.getResponse()
+            com.arizona.launcher.updater.archive.range.StrongEtag r5 = r5.getStrongEtag()
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResponse r6 = r7.getResponse()
+            java.lang.String r6 = r6.getEffectiveUrl()
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResponse r7 = r7.getResponse()
+            byte[] r7 = r7.getBytes()
+            int r7 = r7.length
+            long r0 = (long) r7
+            r4.<init>(r5, r6, r0)
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult r4 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult) r4
+            return r4
+        L8b:
+            boolean r4 = r7 instanceof com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Failure
+            if (r4 == 0) goto La5
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult$Failure r4 = new com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult$Failure
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult$Failure r7 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeResult.Failure) r7
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeErrorCode r5 = r7.getCode()
+            java.lang.Integer r6 = r7.getHttpStatus()
+            java.lang.String r7 = r7.getDetail()
+            r4.<init>(r5, r6, r7)
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult r4 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamResult) r4
+            return r4
+        La5:
+            kotlin.NoWhenBranchMatchedException r4 = new kotlin.NoWhenBranchMatchedException
+            r4.<init>()
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolverKt$asBufferedStreamer$1.stream(com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeRequest, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

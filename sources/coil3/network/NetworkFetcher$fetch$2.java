@@ -12,36 +12,31 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NetworkFetcher.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n"}, d2 = {"<anonymous>", "Lcoil3/fetch/SourceFetchResult;", "response", "Lcoil3/network/NetworkResponse;"}, k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "coil3.network.NetworkFetcher$fetch$2", f = "NetworkFetcher.kt", i = {0}, l = {104}, m = "invokeSuspend", n = {"response"}, s = {"L$0"})
-/* loaded from: classes3.dex */
-public final class NetworkFetcher$fetch$2 extends SuspendLambda implements Function2<NetworkResponse, Continuation<? super SourceFetchResult>, Object> {
-    /* synthetic */ Object L$0;
+final class NetworkFetcher$fetch$2 extends SuspendLambda implements Function2<NetworkResponse, Continuation<? super SourceFetchResult>, Object> {
+    Object L$0;
     int label;
-    final /* synthetic */ NetworkFetcher this$0;
+    final NetworkFetcher this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public NetworkFetcher$fetch$2(NetworkFetcher networkFetcher, Continuation<? super NetworkFetcher$fetch$2> continuation) {
+    NetworkFetcher$fetch$2(NetworkFetcher networkFetcher, Continuation<? super NetworkFetcher$fetch$2> continuation) {
         super(2, continuation);
         this.this$0 = networkFetcher;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         NetworkFetcher$fetch$2 networkFetcher$fetch$2 = new NetworkFetcher$fetch$2(this.this$0, continuation);
         networkFetcher$fetch$2.L$0 = obj;
         return networkFetcher$fetch$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(NetworkResponse networkResponse, Continuation<? super SourceFetchResult> continuation) {
         return ((NetworkFetcher$fetch$2) create(networkResponse, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         String str;
         NetworkResponse networkResponse = (NetworkResponse) this.L$0;

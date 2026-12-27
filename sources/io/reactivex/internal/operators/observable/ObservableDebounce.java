@@ -13,7 +13,6 @@ import io.reactivex.observers.SerializedObserver;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstream<T, T> {
     final Function<? super T, ? extends ObservableSource<U>> debounceSelector;
 
@@ -22,14 +21,12 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
         this.debounceSelector = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new DebounceObserver(new SerializedObserver(observer), this.debounceSelector));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DebounceObserver<T, U> implements Observer<T>, Disposable {
+    static final class DebounceObserver<T, U> implements Observer<T>, Disposable {
         final Function<? super T, ? extends ObservableSource<U>> debounceSelector;
         final AtomicReference<Disposable> debouncer = new AtomicReference<>();
         boolean done;
@@ -42,7 +39,7 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
             this.debounceSelector = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -50,7 +47,7 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -74,13 +71,13 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             DisposableHelper.dispose(this.debouncer);
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -97,13 +94,13 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             DisposableHelper.dispose(this.debouncer);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
@@ -114,7 +111,6 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
             }
         }
 
-        /* loaded from: classes5.dex */
         static final class DebounceInnerObserver<T, U> extends DisposableObserver<U> {
             boolean done;
             final long index;
@@ -128,7 +124,7 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
                 this.value = t;
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onNext(U u) {
                 if (this.done) {
                     return;
@@ -144,7 +140,7 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
                 }
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onError(Throwable th) {
                 if (this.done) {
                     RxJavaPlugins.onError(th);
@@ -154,7 +150,7 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
                 this.parent.onError(th);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onComplete() {
                 if (this.done) {
                     return;

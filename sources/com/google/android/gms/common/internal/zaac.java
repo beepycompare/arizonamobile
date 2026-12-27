@@ -6,8 +6,6 @@ import android.os.IInterface;
 import android.view.View;
 import com.google.android.gms.dynamic.ObjectWrapper;
 import com.google.android.gms.dynamic.RemoteCreator;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaac extends RemoteCreator {
     private static final zaac zaa = new zaac();
 
@@ -30,8 +28,8 @@ public final class zaac extends RemoteCreator {
         }
     }
 
-    @Override // com.google.android.gms.dynamic.RemoteCreator
-    public final /* synthetic */ Object getRemoteCreator(IBinder iBinder) {
+    @Override
+    public final Object getRemoteCreator(IBinder iBinder) {
         if (iBinder == null) {
             return null;
         }

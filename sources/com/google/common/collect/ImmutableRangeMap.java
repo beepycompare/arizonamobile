@@ -16,7 +16,6 @@ import java.util.function.Function;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K, V>, Serializable {
     private static final ImmutableRangeMap<Comparable<?>, Object> EMPTY = new ImmutableRangeMap<>(ImmutableList.of(), ImmutableList.of());
     private static final long serialVersionUID = 0;
@@ -54,7 +53,6 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
     }
 
     @DoNotMock
-    /* loaded from: classes4.dex */
     public static final class Builder<K extends Comparable<?>, V> {
         private final List<Map.Entry<Range<K>, V>> entries = Lists.newArrayList();
 
@@ -73,8 +71,7 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder<K, V> combine(Builder<K, V> builder) {
+        Builder<K, V> combine(Builder<K, V> builder) {
             this.entries.addAll(builder.entries);
             return this;
         }
@@ -103,7 +100,7 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         this.values = values;
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @CheckForNull
     public V get(K key) {
         int binarySearch = SortedLists.binarySearch(this.ranges, new ImmutableRangeMap$$ExternalSyntheticLambda1(), Cut.belowValue(key), SortedLists.KeyPresentBehavior.ANY_PRESENT, SortedLists.KeyAbsentBehavior.NEXT_LOWER);
@@ -113,7 +110,7 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         return null;
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @CheckForNull
     public Map.Entry<Range<K>, V> getEntry(K key) {
         int binarySearch = SortedLists.binarySearch(this.ranges, new ImmutableRangeMap$$ExternalSyntheticLambda1(), Cut.belowValue(key), SortedLists.KeyPresentBehavior.ANY_PRESENT, SortedLists.KeyAbsentBehavior.NEXT_LOWER);
@@ -127,7 +124,7 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         return null;
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public Range<K> span() {
         if (this.ranges.isEmpty()) {
             throw new NoSuchElementException();
@@ -136,37 +133,37 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         return Range.create(this.ranges.get(0).lowerBound, immutableList.get(immutableList.size() - 1).upperBound);
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @Deprecated
     public final void put(Range<K> range, V value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @Deprecated
     public final void putCoalescing(Range<K> range, V value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @Deprecated
     public final void putAll(RangeMap<K, ? extends V> rangeMap) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @Deprecated
     public final void clear() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @Deprecated
     public final void remove(Range<K> range) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public ImmutableMap<Range<K>, V> asMapOfRanges() {
         if (this.ranges.isEmpty()) {
             return ImmutableMap.of();
@@ -174,7 +171,7 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         return new ImmutableSortedMap(new RegularImmutableSortedSet(this.ranges, Range.rangeLexOrdering()), this.values);
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public ImmutableMap<Range<K>, V> asDescendingMapOfRanges() {
         if (this.ranges.isEmpty()) {
             return ImmutableMap.of();
@@ -182,7 +179,7 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         return new ImmutableSortedMap(new RegularImmutableSortedSet(this.ranges.reverse(), Range.rangeLexOrdering().reverse()), this.values.reverse());
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public ImmutableRangeMap<K, V> subRangeMap(final Range<K> range) {
         if (((Range) Preconditions.checkNotNull(range)).isEmpty()) {
             return of();
@@ -196,12 +193,11 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
             return of();
         }
         final int i = binarySearch2 - binarySearch;
-        return (ImmutableRangeMap<K, V>) new ImmutableRangeMap<K, V>(this, new ImmutableList<Range<K>>(this) { // from class: com.google.common.collect.ImmutableRangeMap.1
-            final /* synthetic */ ImmutableRangeMap this$0;
+        return (ImmutableRangeMap<K, V>) new ImmutableRangeMap<K, V>(this, new ImmutableList<Range<K>>(this) {
+            final ImmutableRangeMap this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableCollection
-            public boolean isPartialView() {
+            @Override
+            boolean isPartialView() {
                 return true;
             }
 
@@ -209,40 +205,39 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+            @Override
             public int size() {
                 return i;
             }
 
-            @Override // java.util.List
+            @Override
             public Range<K> get(int index) {
                 Preconditions.checkElementIndex(index, i);
                 return (index == 0 || index == i + (-1)) ? ((Range) this.this$0.ranges.get(index + binarySearch)).intersection(range) : (Range) this.this$0.ranges.get(index + binarySearch);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-            public Object writeReplace() {
+            @Override
+            Object writeReplace() {
                 return super.writeReplace();
             }
-        }, this.values.subList(binarySearch, binarySearch2)) { // from class: com.google.common.collect.ImmutableRangeMap.2
-            final /* synthetic */ ImmutableRangeMap this$0;
+        }, this.values.subList(binarySearch, binarySearch2)) {
+            final ImmutableRangeMap this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.collect.ImmutableRangeMap, com.google.common.collect.RangeMap
-            public /* bridge */ /* synthetic */ Map asDescendingMapOfRanges() {
+            @Override
+            public Map asDescendingMapOfRanges() {
                 return super.asDescendingMapOfRanges();
             }
 
-            @Override // com.google.common.collect.ImmutableRangeMap, com.google.common.collect.RangeMap
-            public /* bridge */ /* synthetic */ Map asMapOfRanges() {
+            @Override
+            public Map asMapOfRanges() {
                 return super.asMapOfRanges();
             }
 
-            @Override // com.google.common.collect.ImmutableRangeMap, com.google.common.collect.RangeMap
+            @Override
             public ImmutableRangeMap<K, V> subRangeMap(Range<K> subRange) {
                 if (range.isConnected(subRange)) {
                     return this.subRangeMap((Range) subRange.intersection(range));
@@ -250,19 +245,19 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
                 return ImmutableRangeMap.of();
             }
 
-            @Override // com.google.common.collect.ImmutableRangeMap
+            @Override
             Object writeReplace() {
                 return super.writeReplace();
             }
         };
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public int hashCode() {
         return asMapOfRanges().hashCode();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public boolean equals(@CheckForNull Object o) {
         if (o instanceof RangeMap) {
             return asMapOfRanges().equals(((RangeMap) o).asMapOfRanges());
@@ -270,14 +265,12 @@ public class ImmutableRangeMap<K extends Comparable<?>, V> implements RangeMap<K
         return false;
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public String toString() {
         return asMapOfRanges().toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SerializedForm<K extends Comparable<?>, V> implements Serializable {
+    private static class SerializedForm<K extends Comparable<?>, V> implements Serializable {
         private static final long serialVersionUID = 0;
         private final ImmutableMap<Range<K>, V> mapOfRanges;
 

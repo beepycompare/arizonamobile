@@ -9,7 +9,6 @@ import android.util.AttributeSet;
 import android.view.ViewParent;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.R;
-/* loaded from: classes2.dex */
 public class MotionTelltales extends MockView {
     private static final String TAG = "MotionTelltales";
     Matrix mInvertMatrix;
@@ -73,7 +72,7 @@ public class MotionTelltales extends MockView {
         this.mPaintTelltales.setStrokeWidth(5.0f);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
     }
@@ -83,13 +82,13 @@ public class MotionTelltales extends MockView {
         requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         postInvalidate();
     }
 
-    @Override // androidx.constraintlayout.utils.widget.MockView, android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         getMatrix().invert(this.mInvertMatrix);

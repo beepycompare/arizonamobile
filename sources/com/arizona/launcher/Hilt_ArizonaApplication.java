@@ -6,27 +6,26 @@ import dagger.hilt.android.internal.managers.ComponentSupplier;
 import dagger.hilt.android.internal.modules.ApplicationContextModule;
 import dagger.hilt.internal.GeneratedComponentManagerHolder;
 import dagger.hilt.internal.UnsafeCasts;
-/* loaded from: classes3.dex */
 public abstract class Hilt_ArizonaApplication extends Application implements GeneratedComponentManagerHolder {
     private boolean injected = false;
-    private final ApplicationComponentManager componentManager = new ApplicationComponentManager(new ComponentSupplier() { // from class: com.arizona.launcher.Hilt_ArizonaApplication.1
-        @Override // dagger.hilt.android.internal.managers.ComponentSupplier
+    private final ApplicationComponentManager componentManager = new ApplicationComponentManager(new ComponentSupplier() {
+        @Override
         public Object get() {
             return DaggerArizonaApplication_HiltComponents_SingletonC.builder().applicationContextModule(new ApplicationContextModule(Hilt_ArizonaApplication.this)).build();
         }
     });
 
-    @Override // dagger.hilt.internal.GeneratedComponentManagerHolder
+    @Override
     public final ApplicationComponentManager componentManager() {
         return this.componentManager;
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public final Object generatedComponent() {
         return componentManager().generatedComponent();
     }
 
-    @Override // android.app.Application
+    @Override
     public void onCreate() {
         hiltInternalInject();
         super.onCreate();

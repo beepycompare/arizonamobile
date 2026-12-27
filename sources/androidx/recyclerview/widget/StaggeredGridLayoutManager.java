@@ -16,7 +16,6 @@ import java.util.Arrays;
 import java.util.BitSet;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager implements RecyclerView.SmoothScroller.ScrollVectorProvider {
     static final boolean DEBUG = false;
     @Deprecated
@@ -51,8 +50,8 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
     private final AnchorInfo mAnchorInfo = new AnchorInfo();
     private boolean mLaidOutInvalidFullSpan = false;
     private boolean mSmoothScrollbarEnabled = true;
-    private final Runnable mCheckForGapsRunnable = new Runnable() { // from class: androidx.recyclerview.widget.StaggeredGridLayoutManager.1
-        @Override // java.lang.Runnable
+    private final Runnable mCheckForGapsRunnable = new Runnable() {
+        @Override
         public void run() {
             StaggeredGridLayoutManager.this.checkForGaps();
         }
@@ -74,7 +73,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         createOrientationHelpers();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean isAutoMeasureEnabled() {
         return this.mGapStrategy != 0;
     }
@@ -126,14 +125,14 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onScrollStateChanged(int i) {
         if (i == 0) {
             checkForGaps();
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onDetachedFromWindow(RecyclerView recyclerView, RecyclerView.Recycler recycler) {
         super.onDetachedFromWindow(recyclerView, recycler);
         removeCallbacks(this.mCheckForGapsRunnable);
@@ -143,67 +142,116 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         recyclerView.requestLayout();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x009a  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x009f A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00a0 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    View hasGapsToFix() {
-        int i;
-        int childCount = getChildCount();
-        int i2 = childCount - 1;
-        BitSet bitSet = new BitSet(this.mSpanCount);
-        bitSet.set(0, this.mSpanCount, true);
-        char c = (this.mOrientation == 1 && isLayoutRTL()) ? (char) 1 : (char) 65535;
-        if (this.mShouldReverseLayout) {
-            childCount = -1;
-        } else {
-            i2 = 0;
-        }
-        int i3 = i2 < childCount ? 1 : -1;
-        while (i2 != childCount) {
-            View childAt = getChildAt(i2);
-            LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-            if (bitSet.get(layoutParams.mSpan.mIndex)) {
-                if (checkSpanForGap(layoutParams.mSpan)) {
-                    return childAt;
-                }
-                bitSet.clear(layoutParams.mSpan.mIndex);
-            }
-            if (!layoutParams.mFullSpan && (i = i2 + i3) != childCount) {
-                View childAt2 = getChildAt(i);
-                boolean z = this.mShouldReverseLayout;
-                OrientationHelper orientationHelper = this.mPrimaryOrientation;
-                if (z) {
-                    int decoratedEnd = orientationHelper.getDecoratedEnd(childAt);
-                    int decoratedEnd2 = this.mPrimaryOrientation.getDecoratedEnd(childAt2);
-                    if (decoratedEnd >= decoratedEnd2) {
-                        if (decoratedEnd != decoratedEnd2) {
-                            continue;
-                        }
-                        if ((layoutParams.mSpan.mIndex - ((LayoutParams) childAt2.getLayoutParams()).mSpan.mIndex >= 0) == (c >= 0)) {
-                        }
-                    }
-                } else {
-                    int decoratedStart = orientationHelper.getDecoratedStart(childAt);
-                    int decoratedStart2 = this.mPrimaryOrientation.getDecoratedStart(childAt2);
-                    if (decoratedStart <= decoratedStart2) {
-                        if (decoratedStart != decoratedStart2) {
-                            continue;
-                        }
-                        if ((layoutParams.mSpan.mIndex - ((LayoutParams) childAt2.getLayoutParams()).mSpan.mIndex >= 0) == (c >= 0)) {
-                        }
-                    }
-                }
-                return childAt;
-            }
-            i2 += i3;
-        }
-        return null;
+    android.view.View hasGapsToFix() {
+        /*
+            r12 = this;
+            int r0 = r12.getChildCount()
+            int r1 = r0 + (-1)
+            java.util.BitSet r2 = new java.util.BitSet
+            int r3 = r12.mSpanCount
+            r2.<init>(r3)
+            int r3 = r12.mSpanCount
+            r4 = 0
+            r5 = 1
+            r2.set(r4, r3, r5)
+            int r3 = r12.mOrientation
+            r6 = -1
+            if (r3 != r5) goto L21
+            boolean r3 = r12.isLayoutRTL()
+            if (r3 == 0) goto L21
+            r3 = r5
+            goto L22
+        L21:
+            r3 = r6
+        L22:
+            boolean r7 = r12.mShouldReverseLayout
+            if (r7 == 0) goto L28
+            r0 = r6
+            goto L29
+        L28:
+            r1 = r4
+        L29:
+            if (r1 >= r0) goto L2c
+            r6 = r5
+        L2c:
+            if (r1 == r0) goto La2
+            android.view.View r7 = r12.getChildAt(r1)
+            android.view.ViewGroup$LayoutParams r8 = r7.getLayoutParams()
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LayoutParams r8 = (androidx.recyclerview.widget.StaggeredGridLayoutManager.LayoutParams) r8
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$Span r9 = r8.mSpan
+            int r9 = r9.mIndex
+            boolean r9 = r2.get(r9)
+            if (r9 == 0) goto L52
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$Span r9 = r8.mSpan
+            boolean r9 = r12.checkSpanForGap(r9)
+            if (r9 == 0) goto L4b
+            goto L9f
+        L4b:
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$Span r9 = r8.mSpan
+            int r9 = r9.mIndex
+            r2.clear(r9)
+        L52:
+            boolean r9 = r8.mFullSpan
+            if (r9 == 0) goto L57
+            goto La0
+        L57:
+            int r9 = r1 + r6
+            if (r9 == r0) goto La0
+            android.view.View r9 = r12.getChildAt(r9)
+            boolean r10 = r12.mShouldReverseLayout
+            androidx.recyclerview.widget.OrientationHelper r11 = r12.mPrimaryOrientation
+            if (r10 == 0) goto L75
+            int r10 = r11.getDecoratedEnd(r7)
+            androidx.recyclerview.widget.OrientationHelper r11 = r12.mPrimaryOrientation
+            int r11 = r11.getDecoratedEnd(r9)
+            if (r10 >= r11) goto L72
+            goto L9f
+        L72:
+            if (r10 != r11) goto La0
+            goto L84
+        L75:
+            int r10 = r11.getDecoratedStart(r7)
+            androidx.recyclerview.widget.OrientationHelper r11 = r12.mPrimaryOrientation
+            int r11 = r11.getDecoratedStart(r9)
+            if (r10 <= r11) goto L82
+            goto L9f
+        L82:
+            if (r10 != r11) goto La0
+        L84:
+            android.view.ViewGroup$LayoutParams r9 = r9.getLayoutParams()
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LayoutParams r9 = (androidx.recyclerview.widget.StaggeredGridLayoutManager.LayoutParams) r9
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$Span r8 = r8.mSpan
+            int r8 = r8.mIndex
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$Span r9 = r9.mSpan
+            int r9 = r9.mIndex
+            int r8 = r8 - r9
+            if (r8 >= 0) goto L97
+            r8 = r5
+            goto L98
+        L97:
+            r8 = r4
+        L98:
+            if (r3 >= 0) goto L9c
+            r9 = r5
+            goto L9d
+        L9c:
+            r9 = r4
+        L9d:
+            if (r8 == r9) goto La0
+        L9f:
+            return r7
+        La0:
+            int r1 = r1 + r6
+            goto L2c
+        La2:
+            r12 = 0
+            return r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.StaggeredGridLayoutManager.hasGapsToFix():android.view.View");
     }
 
     private boolean checkSpanForGap(Span span) {
@@ -277,7 +325,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void assertNotInLayoutOrScroll(String str) {
         if (this.mPendingSavedState == null) {
             super.assertNotInLayoutOrScroll(str);
@@ -309,7 +357,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return this.mReverseLayout;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void setMeasuredDimension(Rect rect, int i, int i2) {
         int chooseSize;
         int chooseSize2;
@@ -325,12 +373,12 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         setMeasuredDimension(chooseSize, chooseSize2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {
         onLayoutChildren(recycler, state, true);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onAdapterChanged(RecyclerView.Adapter adapter, RecyclerView.Adapter adapter2) {
         this.mLazySpanLookup.clear();
         for (int i = 0; i < this.mSpanCount; i++) {
@@ -338,102 +386,19 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x015c, code lost:
-        if (checkForGaps() != false) goto L81;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state, boolean z) {
-        SavedState savedState;
-        AnchorInfo anchorInfo = this.mAnchorInfo;
-        if ((this.mPendingSavedState != null || this.mPendingScrollPosition != -1) && state.getItemCount() == 0) {
-            removeAndRecycleAllViews(recycler);
-            anchorInfo.reset();
-            return;
-        }
-        boolean z2 = true;
-        boolean z3 = (anchorInfo.mValid && this.mPendingScrollPosition == -1 && this.mPendingSavedState == null) ? false : true;
-        if (z3) {
-            anchorInfo.reset();
-            if (this.mPendingSavedState != null) {
-                applyPendingSavedState(anchorInfo);
-            } else {
-                resolveShouldLayoutReverse();
-                anchorInfo.mLayoutFromEnd = this.mShouldReverseLayout;
-            }
-            updateAnchorInfoForLayout(state, anchorInfo);
-            anchorInfo.mValid = true;
-        }
-        if (this.mPendingSavedState == null && this.mPendingScrollPosition == -1 && (anchorInfo.mLayoutFromEnd != this.mLastLayoutFromEnd || isLayoutRTL() != this.mLastLayoutRTL)) {
-            this.mLazySpanLookup.clear();
-            anchorInfo.mInvalidateOffsets = true;
-        }
-        if (getChildCount() > 0 && ((savedState = this.mPendingSavedState) == null || savedState.mSpanOffsetsSize < 1)) {
-            if (anchorInfo.mInvalidateOffsets) {
-                for (int i = 0; i < this.mSpanCount; i++) {
-                    this.mSpans[i].clear();
-                    if (anchorInfo.mOffset != Integer.MIN_VALUE) {
-                        this.mSpans[i].setLine(anchorInfo.mOffset);
-                    }
-                }
-            } else if (z3 || this.mAnchorInfo.mSpanReferenceLines == null) {
-                for (int i2 = 0; i2 < this.mSpanCount; i2++) {
-                    this.mSpans[i2].cacheReferenceLineAndClear(this.mShouldReverseLayout, anchorInfo.mOffset);
-                }
-                this.mAnchorInfo.saveSpanReferenceLines(this.mSpans);
-            } else {
-                for (int i3 = 0; i3 < this.mSpanCount; i3++) {
-                    Span span = this.mSpans[i3];
-                    span.clear();
-                    span.setLine(this.mAnchorInfo.mSpanReferenceLines[i3]);
-                }
-            }
-        }
-        detachAndScrapAttachedViews(recycler);
-        this.mLayoutState.mRecycle = false;
-        this.mLaidOutInvalidFullSpan = false;
-        updateMeasureSpecs(this.mSecondaryOrientation.getTotalSpace());
-        updateLayoutState(anchorInfo.mPosition, state);
-        if (anchorInfo.mLayoutFromEnd) {
-            setLayoutStateDirection(-1);
-            fill(recycler, this.mLayoutState, state);
-            setLayoutStateDirection(1);
-            this.mLayoutState.mCurrentPosition = anchorInfo.mPosition + this.mLayoutState.mItemDirection;
-            fill(recycler, this.mLayoutState, state);
-        } else {
-            setLayoutStateDirection(1);
-            fill(recycler, this.mLayoutState, state);
-            setLayoutStateDirection(-1);
-            this.mLayoutState.mCurrentPosition = anchorInfo.mPosition + this.mLayoutState.mItemDirection;
-            fill(recycler, this.mLayoutState, state);
-        }
-        repositionToWrapContentIfNecessary();
-        if (getChildCount() > 0) {
-            if (this.mShouldReverseLayout) {
-                fixEndGap(recycler, state, true);
-                fixStartGap(recycler, state, false);
-            } else {
-                fixStartGap(recycler, state, true);
-                fixEndGap(recycler, state, false);
-            }
-        }
-        if (z && !state.isPreLayout() && this.mGapStrategy != 0 && getChildCount() > 0 && (this.mLaidOutInvalidFullSpan || hasGapsToFix() != null)) {
-            removeCallbacks(this.mCheckForGapsRunnable);
-        }
-        z2 = false;
-        if (state.isPreLayout()) {
-            this.mAnchorInfo.reset();
-        }
-        this.mLastLayoutFromEnd = anchorInfo.mLayoutFromEnd;
-        this.mLastLayoutRTL = isLayoutRTL();
-        if (z2) {
-            this.mAnchorInfo.reset();
-            onLayoutChildren(recycler, state, false);
-        }
+    private void onLayoutChildren(androidx.recyclerview.widget.RecyclerView.Recycler r9, androidx.recyclerview.widget.RecyclerView.State r10, boolean r11) {
+        /*
+            Method dump skipped, instructions count: 384
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.StaggeredGridLayoutManager.onLayoutChildren(androidx.recyclerview.widget.RecyclerView$Recycler, androidx.recyclerview.widget.RecyclerView$State, boolean):void");
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutCompleted(RecyclerView.State state) {
         super.onLayoutCompleted(state);
         this.mPendingScrollPosition = -1;
@@ -617,7 +582,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         this.mFullSizeSpec = View.MeasureSpec.makeMeasureSpec(i, this.mSecondaryOrientation.getMode());
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean supportsPredictiveItemAnimations() {
         return this.mPendingSavedState == null;
     }
@@ -670,7 +635,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return iArr;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollOffset(RecyclerView.State state) {
         return computeScrollOffset(state);
     }
@@ -682,12 +647,12 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return ScrollbarHelper.computeScrollOffset(state, this.mPrimaryOrientation, findFirstVisibleItemClosestToStart(!this.mSmoothScrollbarEnabled), findFirstVisibleItemClosestToEnd(!this.mSmoothScrollbarEnabled), this, this.mSmoothScrollbarEnabled, this.mShouldReverseLayout);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollOffset(RecyclerView.State state) {
         return computeScrollOffset(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollExtent(RecyclerView.State state) {
         return computeScrollExtent(state);
     }
@@ -699,12 +664,12 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return ScrollbarHelper.computeScrollExtent(state, this.mPrimaryOrientation, findFirstVisibleItemClosestToStart(!this.mSmoothScrollbarEnabled), findFirstVisibleItemClosestToEnd(!this.mSmoothScrollbarEnabled), this, this.mSmoothScrollbarEnabled);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollExtent(RecyclerView.State state) {
         return computeScrollExtent(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollRange(RecyclerView.State state) {
         return computeScrollRange(state);
     }
@@ -716,7 +681,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return ScrollbarHelper.computeScrollRange(state, this.mPrimaryOrientation, findFirstVisibleItemClosestToStart(!this.mSmoothScrollbarEnabled), findFirstVisibleItemClosestToEnd(!this.mSmoothScrollbarEnabled), this, this.mSmoothScrollbarEnabled);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollRange(RecyclerView.State state) {
         return computeScrollRange(state);
     }
@@ -758,7 +723,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return (!(i2 == 0 && i3 == 0) && ((mode = View.MeasureSpec.getMode(i)) == Integer.MIN_VALUE || mode == 1073741824)) ? View.MeasureSpec.makeMeasureSpec(Math.max(0, (View.MeasureSpec.getSize(i) - i2) - i3), mode) : i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable instanceof SavedState) {
             SavedState savedState = (SavedState) parcelable;
@@ -771,7 +736,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public Parcelable onSaveInstanceState() {
         int startLine;
         int startAfterPadding;
@@ -826,13 +791,13 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return savedState;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityNodeInfo(RecyclerView.Recycler recycler, RecyclerView.State state, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(recycler, state, accessibilityNodeInfoCompat);
         accessibilityNodeInfoCompat.setClassName("androidx.recyclerview.widget.StaggeredGridLayoutManager");
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityNodeInfoForItem(RecyclerView.Recycler recycler, RecyclerView.State state, View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
         if (!(layoutParams instanceof LayoutParams)) {
@@ -847,7 +812,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         if (getChildCount() > 0) {
@@ -876,7 +841,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return getPosition(findFirstVisibleItemClosestToEnd);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int getRowCountForAccessibility(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (this.mOrientation == 0) {
             return Math.min(this.mSpanCount, state.getItemCount());
@@ -884,7 +849,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return -1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int getColumnCountForAccessibility(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (this.mOrientation == 1) {
             return Math.min(this.mSpanCount, state.getItemCount());
@@ -1001,7 +966,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         this.mLayoutState.mItemDirection = this.mShouldReverseLayout != (i == -1) ? -1 : 1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void offsetChildrenHorizontal(int i) {
         super.offsetChildrenHorizontal(i);
         for (int i2 = 0; i2 < this.mSpanCount; i2++) {
@@ -1009,7 +974,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void offsetChildrenVertical(int i) {
         super.offsetChildrenVertical(i);
         for (int i2 = 0; i2 < this.mSpanCount; i2++) {
@@ -1017,79 +982,100 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsRemoved(RecyclerView recyclerView, int i, int i2) {
         handleUpdate(i, i2, 2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsAdded(RecyclerView recyclerView, int i, int i2) {
         handleUpdate(i, i2, 1);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsChanged(RecyclerView recyclerView) {
         this.mLazySpanLookup.clear();
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsMoved(RecyclerView recyclerView, int i, int i2, int i3) {
         handleUpdate(i, i2, 8);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsUpdated(RecyclerView recyclerView, int i, int i2, Object obj) {
         handleUpdate(i, i2, 4);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:32:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void handleUpdate(int i, int i2, int i3) {
-        int i4;
-        int i5;
-        int lastChildPosition = this.mShouldReverseLayout ? getLastChildPosition() : getFirstChildPosition();
-        if (i3 != 8) {
-            i4 = i + i2;
-        } else if (i >= i2) {
-            i4 = i + 1;
-            i5 = i2;
-            this.mLazySpanLookup.invalidateAfter(i5);
-            if (i3 != 1) {
-                this.mLazySpanLookup.offsetForAddition(i, i2);
-            } else if (i3 == 2) {
-                this.mLazySpanLookup.offsetForRemoval(i, i2);
-            } else if (i3 == 8) {
-                this.mLazySpanLookup.offsetForRemoval(i, 1);
-                this.mLazySpanLookup.offsetForAddition(i2, 1);
-            }
-            if (i4 > lastChildPosition) {
-                return;
-            }
-            if (i5 <= (this.mShouldReverseLayout ? getFirstChildPosition() : getLastChildPosition())) {
-                requestLayout();
-                return;
-            }
-            return;
-        } else {
-            i4 = i2 + 1;
-        }
-        i5 = i;
-        this.mLazySpanLookup.invalidateAfter(i5);
-        if (i3 != 1) {
-        }
-        if (i4 > lastChildPosition) {
-        }
+    private void handleUpdate(int r7, int r8, int r9) {
+        /*
+            r6 = this;
+            boolean r0 = r6.mShouldReverseLayout
+            if (r0 == 0) goto L9
+            int r0 = r6.getLastChildPosition()
+            goto Ld
+        L9:
+            int r0 = r6.getFirstChildPosition()
+        Ld:
+            r1 = 8
+            if (r9 != r1) goto L1a
+            if (r7 >= r8) goto L16
+            int r2 = r8 + 1
+            goto L1c
+        L16:
+            int r2 = r7 + 1
+            r3 = r8
+            goto L1d
+        L1a:
+            int r2 = r7 + r8
+        L1c:
+            r3 = r7
+        L1d:
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup r4 = r6.mLazySpanLookup
+            r4.invalidateAfter(r3)
+            r4 = 1
+            if (r9 == r4) goto L3c
+            r5 = 2
+            if (r9 == r5) goto L36
+            if (r9 == r1) goto L2b
+            goto L41
+        L2b:
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup r9 = r6.mLazySpanLookup
+            r9.offsetForRemoval(r7, r4)
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup r7 = r6.mLazySpanLookup
+            r7.offsetForAddition(r8, r4)
+            goto L41
+        L36:
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup r9 = r6.mLazySpanLookup
+            r9.offsetForRemoval(r7, r8)
+            goto L41
+        L3c:
+            androidx.recyclerview.widget.StaggeredGridLayoutManager$LazySpanLookup r9 = r6.mLazySpanLookup
+            r9.offsetForAddition(r7, r8)
+        L41:
+            if (r2 > r0) goto L44
+            goto L56
+        L44:
+            boolean r7 = r6.mShouldReverseLayout
+            if (r7 == 0) goto L4d
+            int r7 = r6.getFirstChildPosition()
+            goto L51
+        L4d:
+            int r7 = r6.getLastChildPosition()
+        L51:
+            if (r3 > r7) goto L56
+            r6.requestLayout()
+        L56:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.StaggeredGridLayoutManager.handleUpdate(int, int, int):void");
     }
 
-    /* JADX WARN: Type inference failed for: r8v0 */
-    /* JADX WARN: Type inference failed for: r8v1, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r8v5 */
     private int fill(RecyclerView.Recycler recycler, LayoutState layoutState, RecyclerView.State state) {
         int i;
         int startAfterPadding;
@@ -1497,27 +1483,27 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return span;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollVertically() {
         return this.mOrientation == 1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollHorizontally() {
         return this.mOrientation == 0;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean isLayoutReversed() {
         return this.mReverseLayout;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollHorizontallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         return scrollBy(i, recycler, state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollVerticallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         return scrollBy(i, recycler, state);
     }
@@ -1529,7 +1515,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return (i < getFirstChildPosition()) != this.mShouldReverseLayout ? -1 : 1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller.ScrollVectorProvider
+    @Override
     public PointF computeScrollVectorForPosition(int i) {
         int calculateScrollDirectionForPosition = calculateScrollDirectionForPosition(i);
         PointF pointF = new PointF();
@@ -1546,14 +1532,14 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return pointF;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void smoothScrollToPosition(RecyclerView recyclerView, RecyclerView.State state, int i) {
         LinearSmoothScroller linearSmoothScroller = new LinearSmoothScroller(recyclerView.getContext());
         linearSmoothScroller.setTargetPosition(i);
         startSmoothScroll(linearSmoothScroller);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void scrollToPosition(int i) {
         SavedState savedState = this.mPendingSavedState;
         if (savedState != null && savedState.mAnchorPosition != i) {
@@ -1574,7 +1560,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void collectAdjacentPrefetchPositions(int i, int i2, RecyclerView.State state, RecyclerView.LayoutManager.LayoutPrefetchRegistry layoutPrefetchRegistry) {
         int endLine;
         int i3;
@@ -1681,7 +1667,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return 0;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         if (this.mOrientation == 0) {
             return new LayoutParams(-2, -1);
@@ -1689,12 +1675,12 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return new LayoutParams(-1, -2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateLayoutParams(Context context, AttributeSet attributeSet) {
         return new LayoutParams(context, attributeSet);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
             return new LayoutParams((ViewGroup.MarginLayoutParams) layoutParams);
@@ -1702,7 +1688,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return new LayoutParams(layoutParams);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean checkLayoutParams(RecyclerView.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
@@ -1711,7 +1697,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return this.mOrientation;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public View onFocusSearchFailed(View view, int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         View findContainingItemView;
         int firstChildPosition;
@@ -1810,7 +1796,6 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         return i != 1 ? i != 2 ? i != 17 ? i != 33 ? i != 66 ? (i == 130 && this.mOrientation == 1) ? 1 : Integer.MIN_VALUE : this.mOrientation == 0 ? 1 : Integer.MIN_VALUE : this.mOrientation == 1 ? -1 : Integer.MIN_VALUE : this.mOrientation == 0 ? -1 : Integer.MIN_VALUE : (this.mOrientation != 1 && isLayoutRTL()) ? -1 : 1 : (this.mOrientation != 1 && isLayoutRTL()) ? 1 : -1;
     }
 
-    /* loaded from: classes3.dex */
     public static class LayoutParams extends RecyclerView.LayoutParams {
         public static final int INVALID_SPAN_ID = -1;
         boolean mFullSpan;
@@ -1853,9 +1838,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class Span {
+    class Span {
         static final int INVALID_LINE = Integer.MIN_VALUE;
         final int mIndex;
         ArrayList<View> mViews = new ArrayList<>();
@@ -2162,9 +2145,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class LazySpanLookup {
+    static class LazySpanLookup {
         private static final int MIN_SIZE = 10;
         int[] mData;
         List<FullSpanItem> mFullSpanItems;
@@ -2386,18 +2367,14 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
             return null;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes3.dex */
-        public static class FullSpanItem implements Parcelable {
-            public static final Parcelable.Creator<FullSpanItem> CREATOR = new Parcelable.Creator<FullSpanItem>() { // from class: androidx.recyclerview.widget.StaggeredGridLayoutManager.LazySpanLookup.FullSpanItem.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // android.os.Parcelable.Creator
+        static class FullSpanItem implements Parcelable {
+            public static final Parcelable.Creator<FullSpanItem> CREATOR = new Parcelable.Creator<FullSpanItem>() {
+                @Override
                 public FullSpanItem createFromParcel(Parcel parcel) {
                     return new FullSpanItem(parcel);
                 }
 
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // android.os.Parcelable.Creator
+                @Override
                 public FullSpanItem[] newArray(int i) {
                     return new FullSpanItem[i];
                 }
@@ -2407,7 +2384,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
             boolean mHasUnwantedGapAfter;
             int mPosition;
 
-            @Override // android.os.Parcelable
+            @Override
             public int describeContents() {
                 return 0;
             }
@@ -2435,7 +2412,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
                 return iArr[i];
             }
 
-            @Override // android.os.Parcelable
+            @Override
             public void writeToParcel(Parcel parcel, int i) {
                 parcel.writeInt(this.mPosition);
                 parcel.writeInt(this.mGapDir);
@@ -2455,17 +2432,14 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class SavedState implements Parcelable {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.recyclerview.widget.StaggeredGridLayoutManager.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -2481,7 +2455,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         int mSpanOffsetsSize;
         int mVisibleAnchorPosition;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -2540,7 +2514,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
             this.mVisibleAnchorPosition = -1;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeInt(this.mAnchorPosition);
             parcel.writeInt(this.mVisibleAnchorPosition);
@@ -2559,9 +2533,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class AnchorInfo {
+    class AnchorInfo {
         boolean mInvalidateOffsets;
         boolean mLayoutFromEnd;
         int mOffset;

@@ -36,7 +36,6 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
-import androidx.media3.extractor.TrackAwareSeekMap;
 import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.mp4.PsshAtomUtil;
 import com.google.android.gms.common.Scopes;
@@ -55,7 +54,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 public class MediaExtractorCompatInternal {
     private static final long DEFAULT_LAST_SAMPLE_DURATION_US = 10000;
     private static final String TAG = "MediaExtractorCompatInt";
@@ -225,56 +223,92 @@ public class MediaExtractorCompatInternal {
         this.selectedTrackIndices.remove(Integer.valueOf(i));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x004a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0085 A[LOOP:0: B:27:0x007d->B:29:0x0085, LOOP_END] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void seekTo(long j, int i) {
-        SeekMap.SeekPoints seekPoints;
-        SeekPoint seekPoint;
-        int i2;
-        if (this.seekMap == null) {
-            return;
-        }
-        if (this.selectedTrackIndices.size() == 1) {
-            SeekMap seekMap = this.seekMap;
-            if (seekMap instanceof TrackAwareSeekMap) {
-                TrackAwareSeekMap trackAwareSeekMap = (TrackAwareSeekMap) seekMap;
-                int idOfBackingTrack = this.tracks.get(this.selectedTrackIndices.iterator().next().intValue()).getIdOfBackingTrack();
-                if (trackAwareSeekMap.isSeekable(idOfBackingTrack)) {
-                    seekPoints = trackAwareSeekMap.getSeekPoints(j, idOfBackingTrack);
-                } else {
-                    seekPoints = trackAwareSeekMap.getSeekPoints(j);
-                }
-                if (i != 0) {
-                    seekPoint = seekPoints.first;
-                } else if (i == 1) {
-                    seekPoint = seekPoints.second;
-                } else if (i == 2) {
-                    if (Math.abs(j - seekPoints.second.timeUs) < Math.abs(j - seekPoints.first.timeUs)) {
-                        seekPoint = seekPoints.second;
-                    } else {
-                        seekPoint = seekPoints.first;
-                    }
-                } else {
-                    throw new IllegalArgumentException();
-                }
-                this.sampleMetadataQueue.clear();
-                for (i2 = 0; i2 < this.sampleQueues.size(); i2++) {
-                    this.sampleQueues.valueAt(i2).reset();
-                }
-                this.pendingSeek = seekPoint;
-            }
-        }
-        seekPoints = this.seekMap.getSeekPoints(j);
-        if (i != 0) {
-        }
-        this.sampleMetadataQueue.clear();
-        while (i2 < this.sampleQueues.size()) {
-        }
-        this.pendingSeek = seekPoint;
+    public void seekTo(long r6, int r8) {
+        /*
+            r5 = this;
+            androidx.media3.extractor.SeekMap r0 = r5.seekMap
+            if (r0 != 0) goto L5
+            return
+        L5:
+            java.util.Set<java.lang.Integer> r0 = r5.selectedTrackIndices
+            int r0 = r0.size()
+            r1 = 1
+            if (r0 != r1) goto L42
+            androidx.media3.extractor.SeekMap r0 = r5.seekMap
+            boolean r2 = r0 instanceof androidx.media3.extractor.TrackAwareSeekMap
+            if (r2 == 0) goto L42
+            androidx.media3.extractor.TrackAwareSeekMap r0 = (androidx.media3.extractor.TrackAwareSeekMap) r0
+            java.util.ArrayList<androidx.media3.exoplayer.MediaExtractorCompatInternal$MediaExtractorTrack> r2 = r5.tracks
+            java.util.Set<java.lang.Integer> r3 = r5.selectedTrackIndices
+            java.util.Iterator r3 = r3.iterator()
+            java.lang.Object r3 = r3.next()
+            java.lang.Integer r3 = (java.lang.Integer) r3
+            int r3 = r3.intValue()
+            java.lang.Object r2 = r2.get(r3)
+            androidx.media3.exoplayer.MediaExtractorCompatInternal$MediaExtractorTrack r2 = (androidx.media3.exoplayer.MediaExtractorCompatInternal.MediaExtractorTrack) r2
+            int r2 = r2.getIdOfBackingTrack()
+            boolean r3 = r0.isSeekable(r2)
+            if (r3 == 0) goto L3d
+            androidx.media3.extractor.SeekMap$SeekPoints r0 = r0.getSeekPoints(r6, r2)
+            goto L48
+        L3d:
+            androidx.media3.extractor.SeekMap$SeekPoints r0 = r0.getSeekPoints(r6)
+            goto L48
+        L42:
+            androidx.media3.extractor.SeekMap r0 = r5.seekMap
+            androidx.media3.extractor.SeekMap$SeekPoints r0 = r0.getSeekPoints(r6)
+        L48:
+            if (r8 == 0) goto L75
+            if (r8 == r1) goto L72
+            r1 = 2
+            if (r8 != r1) goto L6c
+            androidx.media3.extractor.SeekPoint r8 = r0.second
+            long r1 = r8.timeUs
+            long r1 = r6 - r1
+            long r1 = java.lang.Math.abs(r1)
+            androidx.media3.extractor.SeekPoint r8 = r0.first
+            long r3 = r8.timeUs
+            long r6 = r6 - r3
+            long r6 = java.lang.Math.abs(r6)
+            int r6 = (r1 > r6 ? 1 : (r1 == r6 ? 0 : -1))
+            if (r6 >= 0) goto L69
+            androidx.media3.extractor.SeekPoint r6 = r0.second
+            goto L77
+        L69:
+            androidx.media3.extractor.SeekPoint r6 = r0.first
+            goto L77
+        L6c:
+            java.lang.IllegalArgumentException r5 = new java.lang.IllegalArgumentException
+            r5.<init>()
+            throw r5
+        L72:
+            androidx.media3.extractor.SeekPoint r6 = r0.second
+            goto L77
+        L75:
+            androidx.media3.extractor.SeekPoint r6 = r0.first
+        L77:
+            androidx.media3.exoplayer.MediaExtractorCompatInternal$SampleMetadataQueue r7 = r5.sampleMetadataQueue
+            r7.clear()
+            r7 = 0
+        L7d:
+            android.util.SparseArray<androidx.media3.exoplayer.MediaExtractorCompatInternal$MediaExtractorSampleQueue> r8 = r5.sampleQueues
+            int r8 = r8.size()
+            if (r7 >= r8) goto L93
+            android.util.SparseArray<androidx.media3.exoplayer.MediaExtractorCompatInternal$MediaExtractorSampleQueue> r8 = r5.sampleQueues
+            java.lang.Object r8 = r8.valueAt(r7)
+            androidx.media3.exoplayer.MediaExtractorCompatInternal$MediaExtractorSampleQueue r8 = (androidx.media3.exoplayer.MediaExtractorCompatInternal.MediaExtractorSampleQueue) r8
+            r8.reset()
+            int r7 = r7 + 1
+            goto L7d
+        L93:
+            r5.pendingSeek = r6
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.MediaExtractorCompatInternal.seekTo(long, int):void");
     }
 
     public boolean advance() {
@@ -495,7 +529,6 @@ public class MediaExtractorCompatInternal {
         this.progressiveMediaExtractor.init(dataSource, uri, dataSource.getResponseHeaders(), j, open, new ExtractorOutputImpl());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onSampleQueueFormatInitialized(MediaExtractorSampleQueue mediaExtractorSampleQueue, Format format) {
         this.upstreamFormatsCount++;
         mediaExtractorSampleQueue.setMainTrackIndex(this.tracks.size());
@@ -527,13 +560,11 @@ public class MediaExtractorCompatInternal {
         return flags.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class ExtractorOutputImpl implements ExtractorOutput {
+    private final class ExtractorOutputImpl implements ExtractorOutput {
         private ExtractorOutputImpl() {
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public TrackOutput track(int i, int i2) {
             MediaExtractorSampleQueue mediaExtractorSampleQueue = (MediaExtractorSampleQueue) MediaExtractorCompatInternal.this.sampleQueues.get(i);
             if (mediaExtractorSampleQueue != null) {
@@ -548,20 +579,18 @@ public class MediaExtractorCompatInternal {
             return mediaExtractorSampleQueue2;
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public void endTracks() {
             MediaExtractorCompatInternal.this.tracksEnded = true;
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public void seekMap(SeekMap seekMap) {
             MediaExtractorCompatInternal.this.seekMap = seekMap;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaExtractorTrack {
+    private static final class MediaExtractorTrack {
         public final String compatibilityTrackMimeType;
         public final boolean isCompatibilityTrack;
         public final MediaExtractorSampleQueue sampleQueue;
@@ -589,7 +618,6 @@ public class MediaExtractorCompatInternal {
             return createMediaFormatFromFormat;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public Format getFormat(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer) {
             formatHolder.clear();
             this.sampleQueue.read(formatHolder, decoderInputBuffer, 2, false);
@@ -612,9 +640,7 @@ public class MediaExtractorCompatInternal {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class MediaExtractorSampleQueue extends SampleQueue {
+    private final class MediaExtractorSampleQueue extends SampleQueue {
         private int compatibilityTrackIndex;
         private int mainTrackIndex;
         public long trackDurationUs;
@@ -636,13 +662,13 @@ public class MediaExtractorCompatInternal {
             this.compatibilityTrackIndex = i;
         }
 
-        @Override // androidx.media3.extractor.TrackOutput
+        @Override
         public void durationUs(long j) {
             this.trackDurationUs = j;
             super.durationUs(j);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleQueue
+        @Override
         public Format getAdjustedUpstreamFormat(Format format) {
             if (getUpstreamFormat() == null) {
                 MediaExtractorCompatInternal.this.onSampleQueueFormatInitialized(this, format);
@@ -650,7 +676,7 @@ public class MediaExtractorCompatInternal {
             return super.getAdjustedUpstreamFormat(format);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleQueue, androidx.media3.extractor.TrackOutput
+        @Override
         public void sampleMetadata(long j, int i, int i2, int i3, TrackOutput.CryptoData cryptoData) {
             int i4 = i & (-536870913);
             Preconditions.checkState(this.mainTrackIndex != -1);
@@ -674,9 +700,7 @@ public class MediaExtractorCompatInternal {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SampleMetadataQueue {
+    private static final class SampleMetadataQueue {
         private final ArrayDeque<SampleMetadata> sampleMetadataPool = new ArrayDeque<>();
         private final ArrayDeque<SampleMetadata> sampleMetadataQueue = new ArrayDeque<>();
 
@@ -717,9 +741,7 @@ public class MediaExtractorCompatInternal {
             return pop;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class SampleMetadata {
+        private static final class SampleMetadata {
             public int flags;
             public long timeUs;
             public int trackIndex;

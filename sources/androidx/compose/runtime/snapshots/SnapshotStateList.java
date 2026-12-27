@@ -20,29 +20,27 @@ import kotlin.jvm.internal.CollectionToArray;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMutableList;
-/* compiled from: SnapshotStateList.android.kt */
 @Metadata(d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0007\n\u0002\u0010)\n\u0002\b\u0002\n\u0002\u0010+\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 H*\u0004\b\u0000\u0010\u00012\u00020\u00022\u00020\u00032\b\u0012\u0004\u0012\u0002H\u00010\u00042\u00060\u0005j\u0002`\u0006:\u0001HB\u0017\b\u0000\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\b¢\u0006\u0004\b\t\u0010\nB\t\b\u0016¢\u0006\u0004\b\t\u0010\u000bJ\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\f\u001a\u00020\rH\u0016J\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014J\u0016\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u001cJ\u0016\u0010\u001d\u001a\u00020\u001a2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u001fH\u0016J\u0016\u0010 \u001a\u00028\u00002\u0006\u0010!\u001a\u00020\u0016H\u0096\u0002¢\u0006\u0002\u0010\"J\u0015\u0010#\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010$J\b\u0010%\u001a\u00020\u001aH\u0016J\u000f\u0010&\u001a\b\u0012\u0004\u0012\u00028\u00000'H\u0096\u0002J\u0015\u0010(\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010$J\u000e\u0010)\u001a\b\u0012\u0004\u0012\u00028\u00000*H\u0016J\u0016\u0010)\u001a\b\u0012\u0004\u0012\u00028\u00000*2\u0006\u0010!\u001a\u00020\u0016H\u0016J\u001e\u0010+\u001a\b\u0012\u0004\u0012\u00028\u00000\u00042\u0006\u0010,\u001a\u00020\u00162\u0006\u0010-\u001a\u00020\u0016H\u0016J\b\u0010.\u001a\u00020/H\u0016J\u0015\u00100\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u001cJ\u001d\u00100\u001a\u00020\u00122\u0006\u0010!\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00028\u0000H\u0016¢\u0006\u0002\u00101J\u001e\u00102\u001a\u00020\u001a2\u0006\u0010!\u001a\u00020\u00162\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u001fH\u0016J\u0016\u00102\u001a\u00020\u001a2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u001fH\u0016J\b\u00103\u001a\u00020\u0012H\u0016J\u0015\u00104\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u001cJ\u0016\u00105\u001a\u00020\u001a2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u001fH\u0016J\u0015\u00106\u001a\u00028\u00002\u0006\u0010!\u001a\u00020\u0016H\u0016¢\u0006\u0002\u0010\"J\u0016\u00107\u001a\u00020\u001a2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u001fH\u0016J\u001e\u00108\u001a\u00028\u00002\u0006\u0010!\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u00109J\u0016\u0010:\u001a\u00020\u00122\u0006\u0010,\u001a\u00020\u00162\u0006\u0010-\u001a\u00020\u0016J+\u0010;\u001a\u00020\u00162\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u001f2\u0006\u0010<\u001a\u00020\u00162\u0006\u0010=\u001a\u00020\u0016H\u0000¢\u0006\u0002\b>J\u0018\u0010C\u001a\u00020\u00122\u0006\u0010D\u001a\u00020E2\u0006\u0010F\u001a\u00020\u0016H\u0016J\b\u0010G\u001a\u00020\u0016H\u0016R\u001e\u0010\u000e\u001a\u00020\r2\u0006\u0010\f\u001a\u00020\r@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0015\u001a\u00020\u00168VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018R \u0010?\u001a\b\u0012\u0004\u0012\u00028\u00000\u00148AX\u0080\u0004¢\u0006\f\u0012\u0004\b@\u0010\u000b\u001a\u0004\bA\u0010B¨\u0006I"}, d2 = {"Landroidx/compose/runtime/snapshots/SnapshotStateList;", ExifInterface.GPS_DIRECTION_TRUE, "Landroid/os/Parcelable;", "Landroidx/compose/runtime/snapshots/StateObject;", "", "Ljava/util/RandomAccess;", "Lkotlin/collections/RandomAccess;", "persistentList", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/PersistentList;", "<init>", "(Landroidx/compose/runtime/external/kotlinx/collections/immutable/PersistentList;)V", "()V", "value", "Landroidx/compose/runtime/snapshots/StateRecord;", "firstStateRecord", "getFirstStateRecord", "()Landroidx/compose/runtime/snapshots/StateRecord;", "prependStateRecord", "", "toList", "", "size", "", "getSize", "()I", "contains", "", "element", "(Ljava/lang/Object;)Z", "containsAll", "elements", "", "get", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "isEmpty", "iterator", "", "lastIndexOf", "listIterator", "", "subList", "fromIndex", "toIndex", "toString", "", "add", "(ILjava/lang/Object;)V", "addAll", "clear", "remove", "removeAll", "removeAt", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "removeRange", "retainAllInRange", TtmlNode.START, TtmlNode.END, "retainAllInRange$runtime", "debuggerDisplayValue", "getDebuggerDisplayValue$annotations", "getDebuggerDisplayValue", "()Ljava/util/List;", "writeToParcel", "parcel", "Landroid/os/Parcel;", "flags", "describeContents", "Companion", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SnapshotStateList<T> implements Parcelable, StateObject, List<T>, RandomAccess, KMutableList {
     public static final int $stable = 0;
     private StateRecord firstStateRecord;
     public static final Companion Companion = new Companion(null);
     public static final Parcelable.Creator<SnapshotStateList<Object>> CREATOR = new SnapshotStateList$Companion$CREATOR$1();
 
-    public static /* synthetic */ void getDebuggerDisplayValue$annotations() {
+    public static void getDebuggerDisplayValue$annotations() {
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public Object[] toArray() {
         return CollectionToArray.toArray(this);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public <T> T[] toArray(T[] tArr) {
         return (T[]) CollectionToArray.toArray(this, tArr);
     }
@@ -51,13 +49,13 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         this.firstStateRecord = SnapshotStateListKt.stateRecordWith(this, persistentList);
     }
 
-    @Override // java.util.List
-    public final /* bridge */ T remove(int i) {
+    @Override
+    public final T remove(int i) {
         return removeAt(i);
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ int size() {
+    @Override
+    public final int size() {
         return getSize();
     }
 
@@ -65,12 +63,12 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         this(ExtensionsKt.persistentListOf());
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public StateRecord getFirstStateRecord() {
         return this.firstStateRecord;
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public void prependStateRecord(StateRecord stateRecord) {
         stateRecord.setNext$runtime(getFirstStateRecord());
         Intrinsics.checkNotNull(stateRecord, "null cannot be cast to non-null type androidx.compose.runtime.snapshots.StateListStateRecord<T of androidx.compose.runtime.snapshots.SnapshotStateList>");
@@ -85,52 +83,52 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return SnapshotStateListKt.getReadable(this).getList$runtime().size();
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean contains(Object obj) {
         return SnapshotStateListKt.getReadable(this).getList$runtime().contains(obj);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean containsAll(Collection<?> collection) {
         return SnapshotStateListKt.getReadable(this).getList$runtime().containsAll(collection);
     }
 
-    @Override // java.util.List
+    @Override
     public T get(int i) {
         return (T) SnapshotStateListKt.getReadable(this).getList$runtime().get(i);
     }
 
-    @Override // java.util.List
+    @Override
     public int indexOf(Object obj) {
         return SnapshotStateListKt.getReadable(this).getList$runtime().indexOf(obj);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean isEmpty() {
         return SnapshotStateListKt.getReadable(this).getList$runtime().isEmpty();
     }
 
-    @Override // java.util.List, java.util.Collection, java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         return listIterator();
     }
 
-    @Override // java.util.List
+    @Override
     public int lastIndexOf(Object obj) {
         return SnapshotStateListKt.getReadable(this).getList$runtime().lastIndexOf(obj);
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<T> listIterator() {
         return new StateListIterator(this, 0);
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<T> listIterator(int i) {
         return new StateListIterator(this, i);
     }
 
-    @Override // java.util.List
+    @Override
     public List<T> subList(int i, int i2) {
         if (!(i >= 0 && i <= i2 && i2 <= size())) {
             PreconditionsKt.throwIllegalArgumentException("fromIndex or toIndex are out of bounds");
@@ -144,10 +142,10 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return "SnapshotStateList(value=" + ((StateListStateRecord) SnapshotKt.current((StateListStateRecord) firstStateRecord)).getList$runtime() + ")@" + hashCode();
     }
 
-    @Override // java.util.List
+    @Override
     public boolean addAll(final int i, final Collection<? extends T> collection) {
-        return SnapshotStateListKt.mutateBoolean(this, new Function1() { // from class: androidx.compose.runtime.snapshots.SnapshotStateList$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return SnapshotStateListKt.mutateBoolean(this, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 boolean addAll;
                 addAll = ((List) obj).addAll(i, collection);
@@ -189,10 +187,10 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return t;
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean retainAll(final Collection<?> collection) {
-        return SnapshotStateListKt.mutateBoolean(this, new Function1() { // from class: androidx.compose.runtime.snapshots.SnapshotStateList$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return SnapshotStateListKt.mutateBoolean(this, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 boolean retainAll;
                 retainAll = ((List) obj).retainAll(collection);
@@ -201,7 +199,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         });
     }
 
-    @Override // java.util.List
+    @Override
     public T set(int i, T t) {
         int modification$runtime;
         PersistentList<T> list$runtime;
@@ -271,7 +269,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return size - size();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         List<T> list = toList();
         int size = list.size();
@@ -281,11 +279,9 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         }
     }
 
-    /* compiled from: SnapshotStateList.android.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001e\u0010\u0004\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u00060\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Landroidx/compose/runtime/snapshots/SnapshotStateList$Companion;", "", "<init>", "()V", "CREATOR", "Landroid/os/Parcelable$Creator;", "Landroidx/compose/runtime/snapshots/SnapshotStateList;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -293,7 +289,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         }
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean add(T t) {
         int modification$runtime;
         PersistentList<T> list$runtime;
@@ -326,7 +322,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return true;
     }
 
-    @Override // java.util.List
+    @Override
     public void add(int i, T t) {
         int modification$runtime;
         PersistentList<T> list$runtime;
@@ -358,7 +354,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         } while (!attemptUpdate);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean addAll(Collection<? extends T> collection) {
         int modification$runtime;
         PersistentList<T> list$runtime;
@@ -391,7 +387,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return true;
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public void clear() {
         Snapshot current;
         StateRecord firstStateRecord = getFirstStateRecord();
@@ -410,7 +406,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         SnapshotKt.notifyWrite(current, snapshotStateList);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean remove(Object obj) {
         int modification$runtime;
         PersistentList<T> list$runtime;
@@ -443,7 +439,7 @@ public final class SnapshotStateList<T> implements Parcelable, StateObject, List
         return true;
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean removeAll(Collection<?> collection) {
         int modification$runtime;
         PersistentList<T> list$runtime;

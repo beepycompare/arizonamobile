@@ -21,7 +21,6 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.resources.MaterialAttributes;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes.dex */
 public class MaterialAlertDialogBuilder extends AlertDialog.Builder {
     private static final int DEF_STYLE_ATTR = R.attr.alertDialogStyle;
     private static final int DEF_STYLE_RES = com.google.android.material.R.style.MaterialAlertDialog_MaterialComponents;
@@ -76,7 +75,7 @@ public class MaterialAlertDialogBuilder extends AlertDialog.Builder {
         this.background = materialShapeDrawable;
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public AlertDialog create() {
         AlertDialog create = super.create();
         Window window = create.getWindow();
@@ -131,177 +130,177 @@ public class MaterialAlertDialogBuilder extends AlertDialog.Builder {
         return this;
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setTitle(int i) {
         return (MaterialAlertDialogBuilder) super.setTitle(i);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setTitle(CharSequence charSequence) {
         return (MaterialAlertDialogBuilder) super.setTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setCustomTitle(View view) {
         return (MaterialAlertDialogBuilder) super.setCustomTitle(view);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setMessage(int i) {
         return (MaterialAlertDialogBuilder) super.setMessage(i);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setMessage(CharSequence charSequence) {
         return (MaterialAlertDialogBuilder) super.setMessage(charSequence);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setIcon(int i) {
         return (MaterialAlertDialogBuilder) super.setIcon(i);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setIcon(Drawable drawable) {
         return (MaterialAlertDialogBuilder) super.setIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setIconAttribute(int i) {
         return (MaterialAlertDialogBuilder) super.setIconAttribute(i);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setPositiveButton(int i, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setPositiveButton(i, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setPositiveButton(CharSequence charSequence, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setPositiveButton(charSequence, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setPositiveButtonIcon(Drawable drawable) {
         return (MaterialAlertDialogBuilder) super.setPositiveButtonIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setNegativeButton(int i, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setNegativeButton(i, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setNegativeButton(CharSequence charSequence, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setNegativeButton(charSequence, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setNegativeButtonIcon(Drawable drawable) {
         return (MaterialAlertDialogBuilder) super.setNegativeButtonIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setNeutralButton(int i, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setNeutralButton(i, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setNeutralButton(CharSequence charSequence, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setNeutralButton(charSequence, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setNeutralButtonIcon(Drawable drawable) {
         return (MaterialAlertDialogBuilder) super.setNeutralButtonIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setCancelable(boolean z) {
         return (MaterialAlertDialogBuilder) super.setCancelable(z);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setOnCancelListener(DialogInterface.OnCancelListener onCancelListener) {
         return (MaterialAlertDialogBuilder) super.setOnCancelListener(onCancelListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
         return (MaterialAlertDialogBuilder) super.setOnDismissListener(onDismissListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setOnKeyListener(DialogInterface.OnKeyListener onKeyListener) {
         return (MaterialAlertDialogBuilder) super.setOnKeyListener(onKeyListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setItems(int i, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setItems(i, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setItems(CharSequence[] charSequenceArr, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setItems(charSequenceArr, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setAdapter(ListAdapter listAdapter, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setAdapter(listAdapter, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setCursor(Cursor cursor, DialogInterface.OnClickListener onClickListener, String str) {
         return (MaterialAlertDialogBuilder) super.setCursor(cursor, onClickListener, str);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setMultiChoiceItems(int i, boolean[] zArr, DialogInterface.OnMultiChoiceClickListener onMultiChoiceClickListener) {
         return (MaterialAlertDialogBuilder) super.setMultiChoiceItems(i, zArr, onMultiChoiceClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setMultiChoiceItems(CharSequence[] charSequenceArr, boolean[] zArr, DialogInterface.OnMultiChoiceClickListener onMultiChoiceClickListener) {
         return (MaterialAlertDialogBuilder) super.setMultiChoiceItems(charSequenceArr, zArr, onMultiChoiceClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setMultiChoiceItems(Cursor cursor, String str, String str2, DialogInterface.OnMultiChoiceClickListener onMultiChoiceClickListener) {
         return (MaterialAlertDialogBuilder) super.setMultiChoiceItems(cursor, str, str2, onMultiChoiceClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setSingleChoiceItems(int i, int i2, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setSingleChoiceItems(i, i2, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setSingleChoiceItems(Cursor cursor, int i, String str, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setSingleChoiceItems(cursor, i, str, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setSingleChoiceItems(CharSequence[] charSequenceArr, int i, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setSingleChoiceItems(charSequenceArr, i, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setSingleChoiceItems(ListAdapter listAdapter, int i, DialogInterface.OnClickListener onClickListener) {
         return (MaterialAlertDialogBuilder) super.setSingleChoiceItems(listAdapter, i, onClickListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setOnItemSelectedListener(AdapterView.OnItemSelectedListener onItemSelectedListener) {
         return (MaterialAlertDialogBuilder) super.setOnItemSelectedListener(onItemSelectedListener);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setView(int i) {
         return (MaterialAlertDialogBuilder) super.setView(i);
     }
 
-    @Override // androidx.appcompat.app.AlertDialog.Builder
+    @Override
     public MaterialAlertDialogBuilder setView(View view) {
         return (MaterialAlertDialogBuilder) super.setView(view);
     }

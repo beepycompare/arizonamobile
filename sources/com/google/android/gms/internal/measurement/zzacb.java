@@ -5,17 +5,14 @@ import com.google.android.gms.internal.measurement.zzacb;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzacb<MessageType extends zzacb<MessageType, BuilderType>, BuilderType extends zzaca<MessageType, BuilderType>> implements zzafc {
     protected transient int zza = 0;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static void zzcg(Iterable iterable, List list) {
+    protected static void zzcg(Iterable iterable, List list) {
         zzaca.zzaV(iterable, list);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafc
+    @Override
     public final zzacr zzcc() {
         try {
             int zzcq = zzcq();
@@ -54,7 +51,7 @@ public abstract class zzacb<MessageType extends zzacb<MessageType, BuilderType>,
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafc
+    @Override
     public final void zzce(OutputStream outputStream) throws IOException {
         int zzcq = zzcq();
         int i = zzada.zzb;
@@ -66,8 +63,7 @@ public abstract class zzacb<MessageType extends zzacb<MessageType, BuilderType>,
         zzaczVar.zzx();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int zzcf(zzafp zzafpVar) {
+    int zzcf(zzafp zzafpVar) {
         throw null;
     }
 }

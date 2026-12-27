@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizona.common.ui.KeyboardButton;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class KeyboardContainerSymbolsBinding implements ViewBinding {
     public final KeyboardButton abcButtonKey;
     public final KeyboardButton andButtonKey;
@@ -90,7 +89,7 @@ public final class KeyboardContainerSymbolsBinding implements ViewBinding {
         this.zeroButtonKey = zeroButtonKey;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

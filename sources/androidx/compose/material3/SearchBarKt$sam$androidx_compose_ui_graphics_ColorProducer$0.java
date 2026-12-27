@@ -7,14 +7,11 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SearchBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class SearchBarKt$sam$androidx_compose_ui_graphics_ColorProducer$0 implements ColorProducer, FunctionAdapter {
-    private final /* synthetic */ Function0 function;
+    private final Function0 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SearchBarKt$sam$androidx_compose_ui_graphics_ColorProducer$0(Function0 function0) {
+    SearchBarKt$sam$androidx_compose_ui_graphics_ColorProducer$0(Function0 function0) {
         this.function = function0;
     }
 
@@ -25,7 +22,7 @@ final class SearchBarKt$sam$androidx_compose_ui_graphics_ColorProducer$0 impleme
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }
@@ -34,9 +31,8 @@ final class SearchBarKt$sam$androidx_compose_ui_graphics_ColorProducer$0 impleme
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.compose.ui.graphics.ColorProducer
-    /* renamed from: invoke-0d7_KjU */
-    public final /* synthetic */ long mo2472invoke0d7_KjU() {
+    @Override
+    public final long mo2472invoke0d7_KjU() {
         return ((Color) this.function.invoke()).m5358unboximpl();
     }
 }

@@ -8,19 +8,16 @@ import android.os.RemoteException;
 import com.google.android.a.a;
 import com.google.android.a.b;
 import com.google.android.a.c;
-/* loaded from: classes4.dex */
 public interface IGetInstallReferrerService extends IInterface {
 
-    /* loaded from: classes4.dex */
     public static abstract class Stub extends b implements IGetInstallReferrerService {
 
-        /* loaded from: classes4.dex */
         public static class Proxy extends a implements IGetInstallReferrerService {
             Proxy(IBinder iBinder) {
                 super(iBinder);
             }
 
-            @Override // com.google.android.finsky.externalreferrer.IGetInstallReferrerService
+            @Override
             public final Bundle c(Bundle bundle) throws RemoteException {
                 Parcel a2 = a();
                 c.b(a2, bundle);
@@ -42,7 +39,7 @@ public interface IGetInstallReferrerService extends IInterface {
             return new Proxy(iBinder);
         }
 
-        @Override // com.google.android.a.b
+        @Override
         protected final boolean a(int i, Parcel parcel, Parcel parcel2) throws RemoteException {
             if (i == 1) {
                 Bundle c = c((Bundle) c.a(parcel, Bundle.CREATOR));

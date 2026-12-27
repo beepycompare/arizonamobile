@@ -8,7 +8,6 @@ import androidx.media3.container.NalUnitUtil;
 import androidx.media3.extractor.AvcConfig;
 import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.flv.TagPayloadReader;
-/* loaded from: classes3.dex */
 final class VideoTagPayloadReader extends TagPayloadReader {
     private static final int AVC_PACKET_TYPE_AVC_NALU = 1;
     private static final int AVC_PACKET_TYPE_SEQUENCE_HEADER = 0;
@@ -28,12 +27,12 @@ final class VideoTagPayloadReader extends TagPayloadReader {
         this.nalLength = new ParsableByteArray(4);
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     public void seek() {
         this.hasOutputKeyframe = false;
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     protected boolean parseHeader(ParsableByteArray parsableByteArray) throws TagPayloadReader.UnsupportedFormatException {
         int readUnsignedByte = parsableByteArray.readUnsignedByte();
         int i = (readUnsignedByte >> 4) & 15;
@@ -45,7 +44,7 @@ final class VideoTagPayloadReader extends TagPayloadReader {
         return i != 5;
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     protected boolean parsePayload(ParsableByteArray parsableByteArray, long j) throws ParserException {
         int readUnsignedByte = parsableByteArray.readUnsignedByte();
         long readInt24 = j + (parsableByteArray.readInt24() * 1000);

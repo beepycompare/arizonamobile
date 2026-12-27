@@ -7,7 +7,6 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class ListenableFutureTask<V> extends FutureTask<V> implements ListenableFuture<V> {
     private final ExecutionList executionList;
 
@@ -29,12 +28,12 @@ public class ListenableFutureTask<V> extends FutureTask<V> implements Listenable
         this.executionList = new ExecutionList();
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
+    @Override
     public void addListener(Runnable listener, Executor exec) {
         this.executionList.add(listener, exec);
     }
 
-    @Override // java.util.concurrent.FutureTask, java.util.concurrent.Future
+    @Override
     @ParametricNullness
     public V get(long timeout, TimeUnit unit) throws TimeoutException, InterruptedException, ExecutionException {
         long nanos = unit.toNanos(timeout);
@@ -44,7 +43,7 @@ public class ListenableFutureTask<V> extends FutureTask<V> implements Listenable
         return (V) super.get(Math.min(nanos, 2147483647999999999L), TimeUnit.NANOSECONDS);
     }
 
-    @Override // java.util.concurrent.FutureTask
+    @Override
     protected void done() {
         this.executionList.execute();
     }

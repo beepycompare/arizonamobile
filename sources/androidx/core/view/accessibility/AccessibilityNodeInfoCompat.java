@@ -24,7 +24,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public class AccessibilityNodeInfoCompat {
     public static final int ACTION_ACCESSIBILITY_FOCUS = 64;
     public static final String ACTION_ARGUMENT_COLUMN_INT = "android.view.accessibility.action.ARGUMENT_COLUMN_INT";
@@ -122,12 +121,10 @@ public class AccessibilityNodeInfoCompat {
     private int mVirtualDescendantId = -1;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface CheckedState {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ExpandedState {
     }
 
@@ -135,7 +132,6 @@ public class AccessibilityNodeInfoCompat {
     public void recycle() {
     }
 
-    /* loaded from: classes2.dex */
     public static class AccessibilityActionCompat {
         public static final AccessibilityActionCompat ACTION_CONTEXT_CLICK;
         public static final AccessibilityActionCompat ACTION_DRAG_CANCEL;
@@ -302,7 +298,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CollectionInfoCompat {
         public static final int SELECTION_MODE_MULTIPLE = 2;
         public static final int SELECTION_MODE_NONE = 0;
@@ -352,7 +347,6 @@ public class AccessibilityNodeInfoCompat {
             return -1;
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private int mSelectionMode;
             private int mRowCount = 0;
@@ -402,7 +396,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CollectionItemInfoCompat {
         public static final int SORT_DIRECTION_ASCENDING = 1;
         public static final int SORT_DIRECTION_DESCENDING = 2;
@@ -411,7 +404,6 @@ public class AccessibilityNodeInfoCompat {
         final Object mInfo;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface SortDirection {
         }
 
@@ -473,7 +465,6 @@ public class AccessibilityNodeInfoCompat {
             return 0;
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private int mColumnIndex;
             private int mColumnSpan;
@@ -542,7 +533,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class StructuredDataInfoCompat {
         final AccessibilityNodeInfo.StructuredDataInfo mStructuredDataInfo;
 
@@ -598,7 +588,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class MathInfoCompat extends StructuredDataInfoCompat {
         public static final String MATH_ATTRIBUTE_ARG = "arg";
         public static final String MATH_ATTRIBUTE_INTENT = "intent";
@@ -626,12 +615,10 @@ public class AccessibilityNodeInfoCompat {
         public static final String MATH_TAG_UNDER_OVER = "munderover";
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface MathAttribute {
         }
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface MathTag {
         }
 
@@ -643,28 +630,27 @@ public class AccessibilityNodeInfoCompat {
             super(Build.VERSION.SDK_INT < 37 ? null : mathInfo);
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeInfoCompat.StructuredDataInfoCompat
+        @Override
         public String getTag() {
             return super.getTag();
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeInfoCompat.StructuredDataInfoCompat
+        @Override
         public void putAttribute(String str, String str2) {
             super.putAttribute(str, str2);
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeInfoCompat.StructuredDataInfoCompat
+        @Override
         public void removeAttribute(String str) {
             super.removeAttribute(str);
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeInfoCompat.StructuredDataInfoCompat
+        @Override
         public String getAttribute(String str) {
             return super.getAttribute(str);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class RangeInfoCompat {
         public static final int RANGE_TYPE_FLOAT = 1;
         public static final int RANGE_TYPE_INT = 0;
@@ -704,7 +690,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class TouchDelegateInfoCompat {
         final AccessibilityNodeInfo.TouchDelegateInfo mInfo;
 
@@ -743,7 +728,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class SelectionPositionCompat {
         final AccessibilityNodeInfo.SelectionPosition mPosition;
 
@@ -827,7 +811,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class SelectionCompat {
         final AccessibilityNodeInfo.Selection mSelection;
 
@@ -885,8 +868,7 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AccessibilityNodeInfoCompat wrapNonNullInstance(Object obj) {
+    static AccessibilityNodeInfoCompat wrapNonNullInstance(Object obj) {
         if (obj != null) {
             return new AccessibilityNodeInfoCompat(obj);
         }
@@ -2238,9 +2220,7 @@ public class AccessibilityNodeInfoCompat {
         return "UNDEFINED";
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -2257,9 +2237,7 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api33Impl {
+    private static class Api33Impl {
         private Api33Impl() {
         }
 
@@ -2304,9 +2282,7 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api34Impl {
+    private static class Api34Impl {
         private Api34Impl() {
         }
 
@@ -2359,7 +2335,6 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api35Impl {
         private Api35Impl() {
         }
@@ -2377,9 +2352,7 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api36Impl {
+    private static class Api36Impl {
         private Api36Impl() {
         }
 
@@ -2407,22 +2380,18 @@ public class AccessibilityNodeInfoCompat {
             accessibilityNodeInfo.setSupplementalDescription(charSequence);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static int getChecked(AccessibilityNodeInfo accessibilityNodeInfo) {
             return accessibilityNodeInfo.getChecked();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void setChecked(AccessibilityNodeInfo accessibilityNodeInfo, int i) {
             accessibilityNodeInfo.setChecked(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void addLabeledBy(AccessibilityNodeInfo accessibilityNodeInfo, View view, int i) {
             accessibilityNodeInfo.addLabeledBy(view, i);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static List<AccessibilityNodeInfoCompat> getLabeledByList(AccessibilityNodeInfo accessibilityNodeInfo) {
             List<AccessibilityNodeInfo> labeledByList = accessibilityNodeInfo.getLabeledByList();
             ArrayList arrayList = new ArrayList(labeledByList.size());
@@ -2434,13 +2403,11 @@ public class AccessibilityNodeInfoCompat {
             return arrayList;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static boolean removeLabeledBy(AccessibilityNodeInfo accessibilityNodeInfo, View view, int i) {
             return accessibilityNodeInfo.removeLabeledBy(view, i);
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api36MinorImpl {
         private Api36MinorImpl() {
         }
@@ -2458,9 +2425,7 @@ public class AccessibilityNodeInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api37Impl {
+    private static class Api37Impl {
         private Api37Impl() {
         }
 

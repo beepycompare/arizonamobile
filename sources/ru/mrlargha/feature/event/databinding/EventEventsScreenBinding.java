@@ -7,7 +7,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventEventsScreenBinding implements ViewBinding {
     public final EventEventsItemBinding event1;
     public final EventEventsItemBinding event2;
@@ -21,7 +20,7 @@ public final class EventEventsScreenBinding implements ViewBinding {
         this.event3 = eventEventsItemBinding3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

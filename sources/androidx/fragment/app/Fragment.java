@@ -68,7 +68,6 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes2.dex */
 public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuListener, LifecycleOwner, ViewModelStoreOwner, HasDefaultViewModelProviderFactory, SavedStateRegistryOwner, ActivityResultCaller {
     static final int ACTIVITY_CREATED = 4;
     static final int ATTACHED = 0;
@@ -194,16 +193,14 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
     public void onViewCreated(View view, Bundle bundle) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class OnPreAttachedListener {
+    private static abstract class OnPreAttachedListener {
         abstract void onPreAttached();
 
         private OnPreAttachedListener() {
         }
     }
 
-    @Override // androidx.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         return this.mLifecycleRegistry;
     }
@@ -220,7 +217,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mViewLifecycleOwnerLiveData;
     }
 
-    @Override // androidx.lifecycle.ViewModelStoreOwner
+    @Override
     public ViewModelStore getViewModelStore() {
         if (this.mFragmentManager == null) {
             throw new IllegalStateException("Can't access ViewModels from detached fragment");
@@ -238,7 +235,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return Math.min(this.mMaxState.ordinal(), this.mParentFragment.getMinimumMaxLifecycleState());
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public ViewModelProvider.Factory getDefaultViewModelProviderFactory() {
         Application application;
         if (this.mFragmentManager == null) {
@@ -265,7 +262,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mDefaultFactory;
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public CreationExtras getDefaultViewModelCreationExtras() {
         Application application;
         Context applicationContext = requireContext().getApplicationContext();
@@ -295,39 +292,36 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return mutableCreationExtras;
     }
 
-    @Override // androidx.savedstate.SavedStateRegistryOwner
+    @Override
     public final SavedStateRegistry getSavedStateRegistry() {
         return this.mSavedStateRegistryController.getSavedStateRegistry();
     }
 
-    /* loaded from: classes2.dex */
     public static class SavedState implements Parcelable {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.fragment.app.Fragment.SavedState.1
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
         };
         final Bundle mState;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SavedState(Bundle bundle) {
+        SavedState(Bundle bundle) {
             this.mState = bundle;
         }
 
@@ -340,13 +334,12 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
             readBundle.setClassLoader(classLoader);
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeBundle(this.mState);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class InstantiationException extends RuntimeException {
         public InstantiationException(String str, Exception exc) {
             super(str, exc);
@@ -361,8 +354,8 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager = new FragmentManagerImpl();
         this.mMenuVisible = true;
         this.mUserVisibleHint = true;
-        this.mPostponedDurationRunnable = new Runnable() { // from class: androidx.fragment.app.Fragment.1
-            @Override // java.lang.Runnable
+        this.mPostponedDurationRunnable = new Runnable() {
+            @Override
             public void run() {
                 Fragment.this.startPostponedEnterTransition();
             }
@@ -371,8 +364,8 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mViewLifecycleOwnerLiveData = new MutableLiveData<>();
         this.mNextLocalRequestCode = new AtomicInteger();
         this.mOnPreAttachedListeners = new ArrayList<>();
-        this.mSavedStateAttachListener = new OnPreAttachedListener() { // from class: androidx.fragment.app.Fragment.2
-            @Override // androidx.fragment.app.Fragment.OnPreAttachedListener
+        this.mSavedStateAttachListener = new OnPreAttachedListener() {
+            @Override
             void onPreAttached() {
                 Fragment.this.mSavedStateRegistryController.performAttach();
                 SavedStateHandleSupport.enableSavedStateHandles(Fragment.this);
@@ -438,8 +431,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean isInBackStack() {
+    final boolean isInBackStack() {
         return this.mBackStackNesting > 0;
     }
 
@@ -852,8 +844,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return layoutInflater == null ? performGetLayoutInflater(null) : layoutInflater;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LayoutInflater performGetLayoutInflater(Bundle bundle) {
+    LayoutInflater performGetLayoutInflater(Bundle bundle) {
         LayoutInflater onGetLayoutInflater = onGetLayoutInflater(bundle);
         this.mLayoutInflater = onGetLayoutInflater;
         return onGetLayoutInflater;
@@ -909,8 +900,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager.dispatchCreate();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreChildFragmentState() {
+    void restoreChildFragmentState() {
         Bundle bundle;
         Bundle bundle2 = this.mSavedFragmentState;
         if (bundle2 == null || (bundle = bundle2.getBundle("childFragmentManager")) == null) {
@@ -957,7 +947,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mCalled = true;
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         this.mCalled = true;
     }
@@ -970,7 +960,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mCalled = true;
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public void onLowMemory() {
         this.mCalled = true;
     }
@@ -983,8 +973,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mCalled = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void initState() {
+    void initState() {
         initLifecycle();
         this.mPreviousWho = this.mWho;
         this.mWho = UUID.randomUUID().toString();
@@ -1008,7 +997,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mCalled = true;
     }
 
-    @Override // android.view.View.OnCreateContextMenuListener
+    @Override
     public void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
         requireActivity().onCreateContextMenu(contextMenu, view, contextMenuInfo);
     }
@@ -1155,8 +1144,8 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         if (this.mHost == null) {
             ensureAnimationInfo().mEnterTransitionPostponed = false;
         } else if (Looper.myLooper() != this.mHost.getHandler().getLooper()) {
-            this.mHost.getHandler().postAtFrontOfQueue(new Runnable() { // from class: androidx.fragment.app.Fragment.3
-                @Override // java.lang.Runnable
+            this.mHost.getHandler().postAtFrontOfQueue(new Runnable() {
+                @Override
                 public void run() {
                     Fragment.this.callStartTransitionListener(false);
                 }
@@ -1179,8 +1168,8 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         final SpecialEffectsController orCreateController = SpecialEffectsController.getOrCreateController(viewGroup, fragmentManager);
         orCreateController.markPostponedState();
         if (z) {
-            this.mHost.getHandler().post(new Runnable() { // from class: androidx.fragment.app.Fragment.4
-                @Override // java.lang.Runnable
+            this.mHost.getHandler().post(new Runnable() {
+                @Override
                 public void run() {
                     orCreateController.executePendingOperations();
                 }
@@ -1322,15 +1311,13 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager.dump(str + "  ", fileDescriptor, printWriter, strArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findFragmentByWho(String str) {
+    Fragment findFragmentByWho(String str) {
         return str.equals(this.mWho) ? this : this.mChildFragmentManager.findFragmentByWho(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentContainer createFragmentContainer() {
-        return new FragmentContainer() { // from class: androidx.fragment.app.Fragment.5
-            @Override // androidx.fragment.app.FragmentContainer
+    FragmentContainer createFragmentContainer() {
+        return new FragmentContainer() {
+            @Override
             public View onFindViewById(int i) {
                 View view = Fragment.this.mView;
                 Fragment fragment = Fragment.this;
@@ -1340,15 +1327,14 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
                 return fragment.mView.findViewById(i);
             }
 
-            @Override // androidx.fragment.app.FragmentContainer
+            @Override
             public boolean onHasView() {
                 return Fragment.this.mView != null;
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performAttach() {
+    void performAttach() {
         Iterator<OnPreAttachedListener> it = this.mOnPreAttachedListeners.iterator();
         while (it.hasNext()) {
             it.next().onPreAttached();
@@ -1365,13 +1351,12 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager.dispatchAttach();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performCreate(Bundle bundle) {
+    void performCreate(Bundle bundle) {
         this.mChildFragmentManager.noteStateNotSaved();
         this.mState = 1;
         this.mCalled = false;
-        this.mLifecycleRegistry.addObserver(new LifecycleEventObserver() { // from class: androidx.fragment.app.Fragment.6
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        this.mLifecycleRegistry.addObserver(new LifecycleEventObserver() {
+            @Override
             public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 if (event != Lifecycle.Event.ON_STOP || Fragment.this.mView == null) {
                     return;
@@ -1387,12 +1372,11 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+    void performCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         this.mChildFragmentManager.noteStateNotSaved();
         this.mPerformedCreateView = true;
-        this.mViewLifecycleOwner = new FragmentViewLifecycleOwner(this, getViewModelStore(), new Runnable() { // from class: androidx.fragment.app.Fragment$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.mViewLifecycleOwner = new FragmentViewLifecycleOwner(this, getViewModelStore(), new Runnable() {
+            @Override
             public final void run() {
                 Fragment.this.m8738lambda$performCreateView$0$androidxfragmentappFragment();
             }
@@ -1416,22 +1400,18 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$performCreateView$0$androidx-fragment-app-Fragment  reason: not valid java name */
-    public /* synthetic */ void m8738lambda$performCreateView$0$androidxfragmentappFragment() {
+    void m8738lambda$performCreateView$0$androidxfragmentappFragment() {
         this.mViewLifecycleOwner.performRestore(this.mSavedViewRegistryState);
         this.mSavedViewRegistryState = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performViewCreated() {
+    void performViewCreated() {
         Bundle bundle = this.mSavedFragmentState;
         onViewCreated(this.mView, bundle != null ? bundle.getBundle("savedInstanceState") : null);
         this.mChildFragmentManager.dispatchViewCreated();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performActivityCreated(Bundle bundle) {
+    void performActivityCreated(Bundle bundle) {
         this.mChildFragmentManager.noteStateNotSaved();
         this.mState = 3;
         this.mCalled = false;
@@ -1454,8 +1434,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mSavedFragmentState = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performStart() {
+    void performStart() {
         this.mChildFragmentManager.noteStateNotSaved();
         this.mChildFragmentManager.execPendingActions(true);
         this.mState = 5;
@@ -1471,8 +1450,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager.dispatchStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performResume() {
+    void performResume() {
         this.mChildFragmentManager.noteStateNotSaved();
         this.mChildFragmentManager.execPendingActions(true);
         this.mState = 7;
@@ -1488,13 +1466,11 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager.dispatchResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void noteStateNotSaved() {
+    void noteStateNotSaved() {
         this.mChildFragmentManager.noteStateNotSaved();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performPrimaryNavigationFragmentChanged() {
+    void performPrimaryNavigationFragmentChanged() {
         boolean isPrimaryNavigation = this.mFragmentManager.isPrimaryNavigation(this);
         Boolean bool = this.mIsPrimaryNavigationFragment;
         if (bool == null || bool.booleanValue() != isPrimaryNavigation) {
@@ -1504,28 +1480,23 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performMultiWindowModeChanged(boolean z) {
+    void performMultiWindowModeChanged(boolean z) {
         onMultiWindowModeChanged(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performPictureInPictureModeChanged(boolean z) {
+    void performPictureInPictureModeChanged(boolean z) {
         onPictureInPictureModeChanged(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performConfigurationChanged(Configuration configuration) {
+    void performConfigurationChanged(Configuration configuration) {
         onConfigurationChanged(configuration);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performLowMemory() {
+    void performLowMemory() {
         onLowMemory();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean performCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
+    boolean performCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         boolean z = false;
         if (this.mHidden) {
             return false;
@@ -1537,8 +1508,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mChildFragmentManager.dispatchCreateOptionsMenu(menu, menuInflater) | z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean performPrepareOptionsMenu(Menu menu) {
+    boolean performPrepareOptionsMenu(Menu menu) {
         boolean z = false;
         if (this.mHidden) {
             return false;
@@ -1550,8 +1520,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mChildFragmentManager.dispatchPrepareOptionsMenu(menu) | z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean performOptionsItemSelected(MenuItem menuItem) {
+    boolean performOptionsItemSelected(MenuItem menuItem) {
         if (this.mHidden) {
             return false;
         }
@@ -1561,8 +1530,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mChildFragmentManager.dispatchOptionsItemSelected(menuItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean performContextItemSelected(MenuItem menuItem) {
+    boolean performContextItemSelected(MenuItem menuItem) {
         if (this.mHidden) {
             return false;
         }
@@ -1572,8 +1540,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mChildFragmentManager.dispatchContextItemSelected(menuItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performOptionsMenuClosed(Menu menu) {
+    void performOptionsMenuClosed(Menu menu) {
         if (this.mHidden) {
             return;
         }
@@ -1583,13 +1550,11 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mChildFragmentManager.dispatchOptionsMenuClosed(menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performSaveInstanceState(Bundle bundle) {
+    void performSaveInstanceState(Bundle bundle) {
         onSaveInstanceState(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performPause() {
+    void performPause() {
         this.mChildFragmentManager.dispatchPause();
         if (this.mView != null) {
             this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE);
@@ -1603,8 +1568,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performStop() {
+    void performStop() {
         this.mChildFragmentManager.dispatchStop();
         if (this.mView != null) {
             this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_STOP);
@@ -1618,8 +1582,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performDestroyView() {
+    void performDestroyView() {
         this.mChildFragmentManager.dispatchDestroyView();
         if (this.mView != null && this.mViewLifecycleOwner.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.CREATED)) {
             this.mViewLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY);
@@ -1634,8 +1597,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mPerformedCreateView = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performDestroy() {
+    void performDestroy() {
         this.mChildFragmentManager.dispatchDestroy();
         this.mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY);
         this.mState = 0;
@@ -1647,8 +1609,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performDetach() {
+    void performDetach() {
         this.mState = -1;
         this.mCalled = false;
         onDetach();
@@ -1670,8 +1631,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mAnimationInfo;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAnimations(int i, int i2, int i3, int i4) {
+    void setAnimations(int i, int i2, int i3, int i4) {
         if (this.mAnimationInfo == null && i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
             return;
         }
@@ -1681,8 +1641,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         ensureAnimationInfo().mPopExitAnim = i4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEnterAnim() {
+    int getEnterAnim() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return 0;
@@ -1690,8 +1649,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mEnterAnim;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getExitAnim() {
+    int getExitAnim() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return 0;
@@ -1699,8 +1657,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mExitAnim;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPopEnterAnim() {
+    int getPopEnterAnim() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return 0;
@@ -1708,8 +1665,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mPopEnterAnim;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPopExitAnim() {
+    int getPopExitAnim() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return 0;
@@ -1717,8 +1673,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mPopExitAnim;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean getPopDirection() {
+    boolean getPopDirection() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return false;
@@ -1726,16 +1681,14 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mIsPop;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPopDirection(boolean z) {
+    void setPopDirection(boolean z) {
         if (this.mAnimationInfo == null) {
             return;
         }
         ensureAnimationInfo().mIsPop = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getNextTransition() {
+    int getNextTransition() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return 0;
@@ -1743,8 +1696,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mNextTransition;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNextTransition(int i) {
+    void setNextTransition(int i) {
         if (this.mAnimationInfo == null && i == 0) {
             return;
         }
@@ -1752,8 +1704,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mAnimationInfo.mNextTransition = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayList<String> getSharedElementSourceNames() {
+    ArrayList<String> getSharedElementSourceNames() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null || animationInfo.mSharedElementSourceNames == null) {
             return new ArrayList<>();
@@ -1761,8 +1712,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mAnimationInfo.mSharedElementSourceNames;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayList<String> getSharedElementTargetNames() {
+    ArrayList<String> getSharedElementTargetNames() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null || animationInfo.mSharedElementTargetNames == null) {
             return new ArrayList<>();
@@ -1770,15 +1720,13 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mAnimationInfo.mSharedElementTargetNames;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSharedElementNames(ArrayList<String> arrayList, ArrayList<String> arrayList2) {
+    void setSharedElementNames(ArrayList<String> arrayList, ArrayList<String> arrayList2) {
         ensureAnimationInfo();
         this.mAnimationInfo.mSharedElementSourceNames = arrayList;
         this.mAnimationInfo.mSharedElementTargetNames = arrayList2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SharedElementCallback getEnterTransitionCallback() {
+    SharedElementCallback getEnterTransitionCallback() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return null;
@@ -1786,8 +1734,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mEnterTransitionCallback;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SharedElementCallback getExitTransitionCallback() {
+    SharedElementCallback getExitTransitionCallback() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return null;
@@ -1803,13 +1750,11 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mAnimatingAway;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPostOnViewCreatedAlpha(float f) {
+    void setPostOnViewCreatedAlpha(float f) {
         ensureAnimationInfo().mPostOnViewCreatedAlpha = f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPostOnViewCreatedAlpha() {
+    float getPostOnViewCreatedAlpha() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return 1.0f;
@@ -1817,13 +1762,11 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mPostOnViewCreatedAlpha;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setFocusedView(View view) {
+    void setFocusedView(View view) {
         ensureAnimationInfo().mFocusedView = view;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View getFocusedView() {
+    View getFocusedView() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return null;
@@ -1831,8 +1774,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mFocusedView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isPostponed() {
+    boolean isPostponed() {
         AnimationInfo animationInfo = this.mAnimationInfo;
         if (animationInfo == null) {
             return false;
@@ -1840,10 +1782,10 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return animationInfo.mEnterTransitionPostponed;
     }
 
-    @Override // androidx.activity.result.ActivityResultCaller
+    @Override
     public final <I, O> ActivityResultLauncher<I> registerForActivityResult(ActivityResultContract<I, O> activityResultContract, ActivityResultCallback<O> activityResultCallback) {
-        return prepareCallInternal(activityResultContract, new Function<Void, ActivityResultRegistry>() { // from class: androidx.fragment.app.Fragment.7
-            @Override // androidx.arch.core.util.Function
+        return prepareCallInternal(activityResultContract, new Function<Void, ActivityResultRegistry>() {
+            @Override
             public ActivityResultRegistry apply(Void r1) {
                 boolean z = Fragment.this.mHost instanceof ActivityResultRegistryOwner;
                 Fragment fragment = Fragment.this;
@@ -1855,10 +1797,10 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }, activityResultCallback);
     }
 
-    @Override // androidx.activity.result.ActivityResultCaller
+    @Override
     public final <I, O> ActivityResultLauncher<I> registerForActivityResult(ActivityResultContract<I, O> activityResultContract, final ActivityResultRegistry activityResultRegistry, ActivityResultCallback<O> activityResultCallback) {
-        return prepareCallInternal(activityResultContract, new Function<Void, ActivityResultRegistry>() { // from class: androidx.fragment.app.Fragment.8
-            @Override // androidx.arch.core.util.Function
+        return prepareCallInternal(activityResultContract, new Function<Void, ActivityResultRegistry>() {
+            @Override
             public ActivityResultRegistry apply(Void r1) {
                 return activityResultRegistry;
             }
@@ -1870,19 +1812,18 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
             throw new IllegalStateException("Fragment " + this + " is attempting to registerForActivityResult after being created. Fragments must call registerForActivityResult() before they are created (i.e. initialization, onAttach(), or onCreate()).");
         }
         final AtomicReference atomicReference = new AtomicReference();
-        registerOnPreAttachListener(new OnPreAttachedListener() { // from class: androidx.fragment.app.Fragment.9
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        registerOnPreAttachListener(new OnPreAttachedListener() {
             {
                 super();
             }
 
-            @Override // androidx.fragment.app.Fragment.OnPreAttachedListener
+            @Override
             void onPreAttached() {
                 atomicReference.set(((ActivityResultRegistry) function.apply(null)).register(Fragment.this.generateActivityResultKey(), Fragment.this, activityResultContract, activityResultCallback));
             }
         });
-        return new ActivityResultLauncher<I>() { // from class: androidx.fragment.app.Fragment.10
-            @Override // androidx.activity.result.ActivityResultLauncher
+        return new ActivityResultLauncher<I>() {
+            @Override
             public void launch(I i, ActivityOptionsCompat activityOptionsCompat) {
                 ActivityResultLauncher activityResultLauncher = (ActivityResultLauncher) atomicReference.get();
                 if (activityResultLauncher == null) {
@@ -1891,7 +1832,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
                 activityResultLauncher.launch(i, activityOptionsCompat);
             }
 
-            @Override // androidx.activity.result.ActivityResultLauncher
+            @Override
             public void unregister() {
                 ActivityResultLauncher activityResultLauncher = (ActivityResultLauncher) atomicReference.getAndSet(null);
                 if (activityResultLauncher != null) {
@@ -1899,7 +1840,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
                 }
             }
 
-            @Override // androidx.activity.result.ActivityResultLauncher
+            @Override
             public ActivityResultContract<I, ?> getContract() {
                 return activityResultContract;
             }
@@ -1918,9 +1859,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return "fragment_" + this.mWho + "_rq#" + this.mNextLocalRequestCode.getAndIncrement();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class AnimationInfo {
+    static class AnimationInfo {
         Boolean mAllowEnterTransitionOverlap;
         Boolean mAllowReturnTransitionOverlap;
         View mAnimatingAway;
@@ -1948,7 +1887,6 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api19Impl {
         private Api19Impl() {
         }

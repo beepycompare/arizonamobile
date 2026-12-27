@@ -4,7 +4,6 @@ import android.animation.AnimatorListenerAdapter;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
-import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
@@ -12,7 +11,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -21,7 +19,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.ActionMenuView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -32,14 +29,10 @@ import com.google.android.material.R;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.focus.FocusRingDrawable;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ToolbarUtils;
-import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class SearchBar extends Toolbar {
     private static final float ADAPTIVE_MAX_WIDTH_PERCENT_AFTER_BREAKPOINT = 0.5f;
     private static final int DEFAULT_SCROLL_FLAGS = 53;
@@ -74,7 +67,6 @@ public class SearchBar extends Toolbar {
     private final FrameLayout textViewContainer;
     private final boolean tintNavigationIcon;
 
-    /* loaded from: classes4.dex */
     public static abstract class OnLoadAnimationCallback {
         public void onAnimationEnd() {
         }
@@ -87,11 +79,11 @@ public class SearchBar extends Toolbar {
         return i == 0 ? i2 : i;
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
+    @Override
     public void setSubtitle(CharSequence charSequence) {
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
+    @Override
     public void setTitle(CharSequence charSequence) {
     }
 
@@ -103,70 +95,19 @@ public class SearchBar extends Toolbar {
         this(context, attributeSet, R.attr.materialSearchBarStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public SearchBar(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r5), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.menuResId = -1;
-        this.liftColorListener = new AppBarLayout.LiftOnScrollProgressListener() { // from class: com.google.android.material.search.SearchBar.1
-            @Override // com.google.android.material.appbar.AppBarLayout.LiftOnScrollProgressListener
-            public void onUpdate(float f, int i3, float f2) {
-                if (SearchBar.this.liftOnScrollColor != null) {
-                    SearchBar.this.backgroundShape.setFillColor(ColorStateList.valueOf(MaterialColors.layer(SearchBar.this.backgroundColor, SearchBar.this.liftOnScrollColor.getDefaultColor(), f2)));
-                }
-            }
-        };
-        Context context2 = getContext();
-        validateAttributes(attributeSet);
-        this.adaptiveMaxWidthParentBreakpoint = getResources().getDimensionPixelSize(R.dimen.m3_searchbar_parent_width_breakpoint);
-        this.defaultNavigationIcon = AppCompatResources.getDrawable(context2, getDefaultNavigationIconResource());
-        this.searchBarAnimationHelper = new SearchBarAnimationHelper();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.SearchBar, i, i2, new int[0]);
-        ShapeAppearanceModel build = ShapeAppearanceModel.builder(context2, attributeSet, i, i2).build();
-        int color = obtainStyledAttributes.getColor(R.styleable.SearchBar_backgroundTint, 0);
-        this.backgroundColor = color;
-        this.liftOnScrollColor = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.SearchBar_liftOnScrollColor);
-        float dimension = obtainStyledAttributes.getDimension(R.styleable.SearchBar_elevation, 0.0f);
-        this.defaultMarginsEnabled = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_defaultMarginsEnabled, true);
-        this.defaultScrollFlagsEnabled = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_defaultScrollFlagsEnabled, true);
-        boolean z = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_hideNavigationIcon, false);
-        this.forceDefaultNavigationOnClickListener = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_forceDefaultNavigationOnClickListener, false);
-        this.tintNavigationIcon = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_tintNavigationIcon, true);
-        if (obtainStyledAttributes.hasValue(R.styleable.SearchBar_navigationIconTint)) {
-            this.navigationIconTint = Integer.valueOf(obtainStyledAttributes.getColor(R.styleable.SearchBar_navigationIconTint, -1));
-        }
-        int resourceId = obtainStyledAttributes.getResourceId(R.styleable.SearchBar_android_textAppearance, -1);
-        String string = obtainStyledAttributes.getString(R.styleable.SearchBar_android_text);
-        String string2 = obtainStyledAttributes.getString(R.styleable.SearchBar_android_hint);
-        float dimension2 = obtainStyledAttributes.getDimension(R.styleable.SearchBar_strokeWidth, -1.0f);
-        int color2 = obtainStyledAttributes.getColor(R.styleable.SearchBar_strokeColor, 0);
-        this.textCentered = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_textCentered, false);
-        this.liftOnScroll = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_liftOnScroll, false);
-        this.maxWidth = obtainStyledAttributes.getDimensionPixelSize(R.styleable.SearchBar_android_maxWidth, -1);
-        this.adaptiveMaxWidthEnabled = obtainStyledAttributes.getBoolean(R.styleable.SearchBar_adaptiveMaxWidthEnabled, false);
-        this.startSiblingViewId = obtainStyledAttributes.getResourceId(R.styleable.SearchBar_startSiblingViewId, -1);
-        this.endSiblingViewId = obtainStyledAttributes.getResourceId(R.styleable.SearchBar_endSiblingViewId, -1);
-        obtainStyledAttributes.recycle();
-        if (!z) {
-            initNavigationIcon();
-        }
-        setClickable(true);
-        setFocusable(true);
-        LayoutInflater.from(context2).inflate(R.layout.mtrl_search_bar, this);
-        this.layoutInflated = true;
-        this.textView = (TextView) findViewById(R.id.open_search_bar_text_view);
-        this.placeholderTextView = (TextView) findViewById(R.id.open_search_bar_placeholder_text_view);
-        this.textViewContainer = (FrameLayout) findViewById(R.id.open_search_bar_text_view_container);
-        setElevation(dimension);
-        initTextView(resourceId, string, string2);
-        initBackground(build, color, dimension, dimension2, color2);
+    public SearchBar(android.content.Context r17, android.util.AttributeSet r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 312
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.search.SearchBar.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPlaceholderText(String str) {
+    void setPlaceholderText(String str) {
         this.placeholderTextView.setText(str);
     }
 
@@ -182,8 +123,7 @@ public class SearchBar extends Toolbar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppBarLayout getAppBarLayoutParentIfExists() {
+    AppBarLayout getAppBarLayoutParentIfExists() {
         for (ViewParent parent = getParent(); parent != null; parent = parent.getParent()) {
             if (parent instanceof AppBarLayout) {
                 return (AppBarLayout) parent;
@@ -224,7 +164,7 @@ public class SearchBar extends Toolbar {
         setBackground(rippleDrawable);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (this.layoutInflated && this.centerView == null && !(view instanceof ActionMenuView)) {
             this.centerView = view;
@@ -233,7 +173,7 @@ public class SearchBar extends Toolbar {
         super.addView(view, i, layoutParams);
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         MaterialShapeDrawable materialShapeDrawable = this.backgroundShape;
@@ -242,7 +182,7 @@ public class SearchBar extends Toolbar {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(EditText.class.getCanonicalName());
@@ -259,7 +199,7 @@ public class SearchBar extends Toolbar {
         accessibilityNodeInfo.setText(text);
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
+    @Override
     public void setNavigationOnClickListener(View.OnClickListener onClickListener) {
         if (this.forceDefaultNavigationOnClickListener) {
             return;
@@ -268,7 +208,7 @@ public class SearchBar extends Toolbar {
         setNavigationIconDecorative(onClickListener == null);
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
+    @Override
     public void setNavigationIcon(Drawable drawable) {
         super.setNavigationIcon(maybeTintNavigationIcon(drawable));
     }
@@ -310,15 +250,14 @@ public class SearchBar extends Toolbar {
         setHandwritingBoundsInsets();
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
+    @Override
     public void inflateMenu(int i) {
         super.inflateMenu(i);
         this.menuResId = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         int i3;
         int size = View.MeasureSpec.getSize(i);
         int mode = View.MeasureSpec.getMode(i);
@@ -332,9 +271,8 @@ public class SearchBar extends Toolbar {
         measureCenterView(i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         View view = this.centerView;
         if (view != null) {
@@ -375,9 +313,8 @@ public class SearchBar extends Toolbar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this, this.backgroundShape);
         setDefaultMargins();
@@ -387,9 +324,8 @@ public class SearchBar extends Toolbar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
+    @Override
+    protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         removeLiftOnScrollProgressListener();
     }
@@ -534,8 +470,7 @@ public class SearchBar extends Toolbar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TextView getPlaceholderTextView() {
+    TextView getPlaceholderTextView() {
         return this.placeholderTextView;
     }
 
@@ -645,17 +580,15 @@ public class SearchBar extends Toolbar {
         setOrClearDefaultScrollFlags();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$startOnLoadAnimation$0$com-google-android-material-search-SearchBar  reason: not valid java name */
-    public /* synthetic */ void m9648x9ebe9dc4() {
+    void m9649x9ebe9dc4() {
         this.searchBarAnimationHelper.startOnLoadAnimation(this);
     }
 
     public void startOnLoadAnimation() {
-        post(new Runnable() { // from class: com.google.android.material.search.SearchBar$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public final void run() {
-                SearchBar.this.m9648x9ebe9dc4();
+                SearchBar.this.m9649x9ebe9dc4();
             }
         });
     }
@@ -736,13 +669,11 @@ public class SearchBar extends Toolbar {
         return this.searchBarAnimationHelper.removeCollapseAnimationListener(animatorListenerAdapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMenuResId() {
+    int getMenuResId() {
         return this.menuResId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getCompatElevation() {
+    float getCompatElevation() {
         MaterialShapeDrawable materialShapeDrawable = this.backgroundShape;
         return materialShapeDrawable != null ? materialShapeDrawable.getElevation() : getElevation();
     }
@@ -758,11 +689,10 @@ public class SearchBar extends Toolbar {
         return this.maxWidth;
     }
 
-    /* loaded from: classes4.dex */
     public static class ScrollingViewBehavior extends AppBarLayout.ScrollingViewBehavior {
         private boolean initialized;
 
-        @Override // com.google.android.material.appbar.HeaderScrollingViewBehavior
+        @Override
         protected boolean shouldHeaderOverlapScrollingChild() {
             return true;
         }
@@ -776,7 +706,7 @@ public class SearchBar extends Toolbar {
             this.initialized = false;
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, View view, View view2) {
             boolean onDependentViewChanged = super.onDependentViewChanged(coordinatorLayout, view, view2);
             if (!this.initialized && (view2 instanceof AppBarLayout)) {
@@ -794,18 +724,16 @@ public class SearchBar extends Toolbar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.View
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         CharSequence text = getText();
         savedState.text = text == null ? null : text.toString();
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.View
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
             return;
@@ -815,22 +743,19 @@ public class SearchBar extends Toolbar {
         setText(savedState.text);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.search.SearchBar.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -850,7 +775,7 @@ public class SearchBar extends Toolbar {
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.text);

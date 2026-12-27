@@ -4,9 +4,8 @@ import android.content.Context;
 import android.os.Build;
 import android.util.AttributeSet;
 import androidx.core.content.res.TypedArrayUtils;
-/* loaded from: classes3.dex */
 public class PreferenceCategory extends PreferenceGroup {
-    @Override // androidx.preference.Preference
+    @Override
     public boolean isEnabled() {
         return false;
     }
@@ -27,12 +26,12 @@ public class PreferenceCategory extends PreferenceGroup {
         this(context, null);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public boolean shouldDisableDependents() {
         return !super.isEnabled();
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
         super.onBindViewHolder(preferenceViewHolder);
         if (Build.VERSION.SDK_INT >= 28) {

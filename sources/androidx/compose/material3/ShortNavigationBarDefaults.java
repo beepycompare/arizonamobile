@@ -8,9 +8,7 @@ import androidx.compose.material3.tokens.NavigationBarTokens;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import kotlin.Metadata;
-/* compiled from: ShortNavigationBar.kt */
 @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u00058G¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\u00058G¢\u0006\u0006\u001a\u0004\b\t\u0010\u0007R\u0011\u0010\n\u001a\u00020\u000b8F¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\u000f8G¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0012"}, d2 = {"Landroidx/compose/material3/ShortNavigationBarDefaults;", "", "<init>", "()V", "containerColor", "Landroidx/compose/ui/graphics/Color;", "getContainerColor", "(Landroidx/compose/runtime/Composer;I)J", "contentColor", "getContentColor", "arrangement", "Landroidx/compose/material3/ShortNavigationBarArrangement;", "getArrangement-LnnQw40", "()I", "windowInsets", "Landroidx/compose/foundation/layout/WindowInsets;", "getWindowInsets", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/layout/WindowInsets;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ShortNavigationBarDefaults {
     public static final int $stable = 0;
     public static final ShortNavigationBarDefaults INSTANCE = new ShortNavigationBarDefaults();
@@ -44,7 +42,6 @@ public final class ShortNavigationBarDefaults {
         return m2347contentColorForek8zF_U;
     }
 
-    /* renamed from: getArrangement-LnnQw40  reason: not valid java name */
     public final int m2933getArrangementLnnQw40() {
         return ShortNavigationBarArrangement.Companion.m2932getEqualWeightLnnQw40();
     }

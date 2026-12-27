@@ -3,16 +3,13 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.internal.CounterConfiguration;
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
-/* loaded from: classes5.dex */
 public final class C6 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Qi f494a;
+    public final Qi f493a;
     public final Zh b;
 
-    public C6(C0168cg c0168cg, W8 w8, Qi qi, AppMetricaConfig appMetricaConfig) {
-        this.f494a = qi;
-        this.b = new Zh(c0168cg, new CounterConfiguration(appMetricaConfig, CounterConfigurationReporterType.CRASH), w8, appMetricaConfig.userProfileID);
+    public C6(C0169cg c0169cg, W8 w8, Qi qi, AppMetricaConfig appMetricaConfig) {
+        this.f493a = qi;
+        this.b = new Zh(c0169cg, new CounterConfiguration(appMetricaConfig, CounterConfigurationReporterType.CRASH), w8, appMetricaConfig.userProfileID);
     }
 
     public final Zh a() {

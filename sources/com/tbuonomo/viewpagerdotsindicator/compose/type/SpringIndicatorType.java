@@ -47,9 +47,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SpringIndicatorType.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\b\u0007\u0018\u00002\u00020\u0001B\u0019\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005JN\u0010\u0006\u001a\u00020\u00072\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\u0014\u0010\u0011\u001a\u0010\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0012H\u0017ø\u0001\u0000¢\u0006\u0004\b\u0013\u0010\u0014JB\u0010\u0015\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0018\u001a\u00020\n2\u0006\u0010\u0019\u001a\u00020\n2\u0006\u0010\u001a\u001a\u00020\u0010H\u0002ø\u0001\u0000¢\u0006\u0004\b\u001b\u0010\u001cR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006\u001d²\u0006\n\u0010\u0016\u001a\u00020\nX\u008a\u008e\u0002²\u0006\n\u0010\u0017\u001a\u00020\nX\u008a\u008e\u0002²\u0006\n\u0010\u001a\u001a\u00020\u0010X\u008a\u0084\u0002²\u0006\n\u0010\u001e\u001a\u00020\u0010X\u008a\u0084\u0002"}, d2 = {"Lcom/tbuonomo/viewpagerdotsindicator/compose/type/SpringIndicatorType;", "Lcom/tbuonomo/viewpagerdotsindicator/compose/type/IndicatorType;", "dotsGraphic", "Lcom/tbuonomo/viewpagerdotsindicator/compose/model/DotGraphic;", "selectorDotGraphic", "(Lcom/tbuonomo/viewpagerdotsindicator/compose/model/DotGraphic;Lcom/tbuonomo/viewpagerdotsindicator/compose/model/DotGraphic;)V", "IndicatorTypeComposable", "", "globalOffsetProvider", "Lkotlin/Function0;", "", "modifier", "Landroidx/compose/ui/Modifier;", "dotCount", "", "dotSpacing", "Landroidx/compose/ui/unit/Dp;", "onDotClicked", "Lkotlin/Function1;", "IndicatorTypeComposable--jt2gSs", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;IFLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "computeSelectorDotPositionDp", "firstDotPositionX", "lastDotPositionX", "globalOffset", "density", "centeredOffset", "computeSelectorDotPositionDp-tI-LSbM", "(FFIFFF)F", "viewpagerdotsindicator_release", "foregroundDotPositionDp"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SpringIndicatorType extends IndicatorType {
     public static final int $stable = 0;
     private final DotGraphic dotsGraphic;
@@ -59,7 +57,7 @@ public final class SpringIndicatorType extends IndicatorType {
         this(null, null, 3, null);
     }
 
-    public /* synthetic */ SpringIndicatorType(DotGraphic dotGraphic, DotGraphic dotGraphic2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public SpringIndicatorType(DotGraphic dotGraphic, DotGraphic dotGraphic2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new DotGraphic(0.0f, 0L, null, null, 0L, 31, null) : dotGraphic, (i & 2) != 0 ? new DotGraphic(0.0f, Color.Companion.m5374getBlack0d7_KjU(), null, null, 0L, 29, null) : dotGraphic2);
     }
 
@@ -70,9 +68,8 @@ public final class SpringIndicatorType extends IndicatorType {
         this.selectorDotGraphic = selectorDotGraphic;
     }
 
-    @Override // com.tbuonomo.viewpagerdotsindicator.compose.type.IndicatorType
-    /* renamed from: IndicatorTypeComposable--jt2gSs */
-    public void mo9950IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
+    @Override
+    public void mo9951IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
         int i3;
         final MutableState mutableState;
         final MutableState mutableState2;
@@ -170,21 +167,17 @@ public final class SpringIndicatorType extends IndicatorType {
                 i4 = i7;
                 i5 = 4;
                 springIndicatorType = this;
-                function12 = new Function1<LazyListScope, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                    /* JADX WARN: Multi-variable type inference failed */
+                function12 = new Function1<LazyListScope, Unit>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ Unit invoke(LazyListScope lazyListScope) {
+                    @Override
+                    public Unit invoke(LazyListScope lazyListScope) {
                         invoke2(lazyListScope);
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2(LazyListScope LazyRow) {
                         Intrinsics.checkNotNullParameter(LazyRow, "$this$LazyRow");
                         int i8 = i;
@@ -193,15 +186,13 @@ public final class SpringIndicatorType extends IndicatorType {
                         final MutableState<Float> mutableState6 = mutableState2;
                         final SpringIndicatorType springIndicatorType2 = this;
                         final Function1<Integer, Unit> function13 = function1;
-                        LazyListScope.items$default(LazyRow, i8, null, null, ComposableLambdaKt.composableLambdaInstance(38602305, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$1$1.1
-                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                            /* JADX WARN: Multi-variable type inference failed */
+                        LazyListScope.items$default(LazyRow, i8, null, null, ComposableLambdaKt.composableLambdaInstance(38602305, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() {
                             {
                                 super(4);
                             }
 
-                            @Override // kotlin.jvm.functions.Function4
-                            public /* bridge */ /* synthetic */ Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer3, Integer num2) {
+                            @Override
+                            public Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer3, Integer num2) {
                                 invoke(lazyItemScope, num.intValue(), composer3, num2.intValue());
                                 return Unit.INSTANCE;
                             }
@@ -225,20 +216,17 @@ public final class SpringIndicatorType extends IndicatorType {
                                         final MutableState<Float> mutableState7 = mutableState5;
                                         Object rememberedValue4 = composer3.rememberedValue();
                                         if (changed4 || rememberedValue4 == Composer.Companion.getEmpty()) {
-                                            rememberedValue4 = (Function1) new Function1<LayoutCoordinates, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$1$1$1$dotModifier$1$1
-                                                /* JADX INFO: Access modifiers changed from: package-private */
-                                                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                                            rememberedValue4 = (Function1) new Function1<LayoutCoordinates, Unit>() {
                                                 {
                                                     super(1);
                                                 }
 
-                                                @Override // kotlin.jvm.functions.Function1
-                                                public /* bridge */ /* synthetic */ Unit invoke(LayoutCoordinates layoutCoordinates) {
+                                                @Override
+                                                public Unit invoke(LayoutCoordinates layoutCoordinates) {
                                                     invoke2(layoutCoordinates);
                                                     return Unit.INSTANCE;
                                                 }
 
-                                                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                                                 public final void invoke2(LayoutCoordinates it) {
                                                     Intrinsics.checkNotNullParameter(it, "it");
                                                     SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$2(mutableState7, Offset.m5103getXimpl(LayoutCoordinatesKt.positionInParent(it)));
@@ -257,20 +245,17 @@ public final class SpringIndicatorType extends IndicatorType {
                                         final MutableState<Float> mutableState8 = mutableState6;
                                         Object rememberedValue5 = composer3.rememberedValue();
                                         if (changed5 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                                            rememberedValue5 = (Function1) new Function1<LayoutCoordinates, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$1$1$1$dotModifier$2$1
-                                                /* JADX INFO: Access modifiers changed from: package-private */
-                                                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                                            rememberedValue5 = (Function1) new Function1<LayoutCoordinates, Unit>() {
                                                 {
                                                     super(1);
                                                 }
 
-                                                @Override // kotlin.jvm.functions.Function1
-                                                public /* bridge */ /* synthetic */ Unit invoke(LayoutCoordinates layoutCoordinates) {
+                                                @Override
+                                                public Unit invoke(LayoutCoordinates layoutCoordinates) {
                                                     invoke2(layoutCoordinates);
                                                     return Unit.INSTANCE;
                                                 }
 
-                                                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                                                 public final void invoke2(LayoutCoordinates it) {
                                                     Intrinsics.checkNotNullParameter(it, "it");
                                                     SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$5(mutableState8, Offset.m5103getXimpl(LayoutCoordinatesKt.positionInParent(it)));
@@ -293,21 +278,17 @@ public final class SpringIndicatorType extends IndicatorType {
                                     final Function1<Integer, Unit> function14 = function13;
                                     Object rememberedValue6 = composer3.rememberedValue();
                                     if (changed6 || rememberedValue6 == Composer.Companion.getEmpty()) {
-                                        rememberedValue6 = (Function0) new Function0<Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$1$1$1$1$1
-                                            /* JADX INFO: Access modifiers changed from: package-private */
-                                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                                            /* JADX WARN: Multi-variable type inference failed */
+                                        rememberedValue6 = (Function0) new Function0<Unit>() {
                                             {
                                                 super(0);
                                             }
 
-                                            @Override // kotlin.jvm.functions.Function0
-                                            public /* bridge */ /* synthetic */ Unit invoke() {
+                                            @Override
+                                            public Unit invoke() {
                                                 invoke2();
                                                 return Unit.INSTANCE;
                                             }
 
-                                            /* renamed from: invoke  reason: avoid collision after fix types in other method */
                                             public final void invoke2() {
                                                 Function1<Integer, Unit> function15 = function14;
                                                 if (function15 != null) {
@@ -347,25 +328,23 @@ public final class SpringIndicatorType extends IndicatorType {
                 composer2.startReplaceGroup(-1014764804);
                 Object rememberedValue4 = composer2.rememberedValue();
                 if (rememberedValue4 == Composer.Companion.getEmpty()) {
-                    rememberedValue4 = SnapshotStateKt.derivedStateOf(new Function0<Dp>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$centeredOffset$2$1
-                        /* JADX INFO: Access modifiers changed from: package-private */
+                    rememberedValue4 = SnapshotStateKt.derivedStateOf(new Function0<Dp>() {
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
-                        public /* bridge */ /* synthetic */ Dp invoke() {
-                            return Dp.m8158boximpl(m9956invokeD9Ej5fM());
+                        @Override
+                        public Dp invoke() {
+                            return Dp.m8158boximpl(m9957invokeD9Ej5fM());
                         }
 
-                        /* renamed from: invoke-D9Ej5fM  reason: not valid java name */
-                        public final float m9956invokeD9Ej5fM() {
+                        public final float m9957invokeD9Ej5fM() {
                             DotGraphic dotGraphic3;
                             DotGraphic dotGraphic4;
                             dotGraphic3 = SpringIndicatorType.this.dotsGraphic;
-                            float m9949getSizeD9Ej5fM = dotGraphic3.m9949getSizeD9Ej5fM();
+                            float m9950getSizeD9Ej5fM = dotGraphic3.m9950getSizeD9Ej5fM();
                             dotGraphic4 = SpringIndicatorType.this.selectorDotGraphic;
-                            return Dp.m8160constructorimpl(Dp.m8160constructorimpl(m9949getSizeD9Ej5fM - dotGraphic4.m9949getSizeD9Ej5fM()) / 2.0f);
+                            return Dp.m8160constructorimpl(Dp.m8160constructorimpl(m9950getSizeD9Ej5fM - dotGraphic4.m9950getSizeD9Ej5fM()) / 2.0f);
                         }
                     });
                     composer2.updateRememberedValue(rememberedValue4);
@@ -382,24 +361,21 @@ public final class SpringIndicatorType extends IndicatorType {
                 if (z || rememberedValue5 == Composer.Companion.getEmpty()) {
                     final MutableState mutableState5 = mutableState2;
                     final MutableState mutableState6 = mutableState;
-                    rememberedValue5 = SnapshotStateKt.derivedStateOf(new Function0<Dp>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$1$foregroundDotPositionDp$2$1
-                        /* JADX INFO: Access modifiers changed from: package-private */
-                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                    rememberedValue5 = SnapshotStateKt.derivedStateOf(new Function0<Dp>() {
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
-                        public /* bridge */ /* synthetic */ Dp invoke() {
-                            return Dp.m8158boximpl(m9957invokeD9Ej5fM());
+                        @Override
+                        public Dp invoke() {
+                            return Dp.m8158boximpl(m9958invokeD9Ej5fM());
                         }
 
-                        /* renamed from: invoke-D9Ej5fM  reason: not valid java name */
-                        public final float m9957invokeD9Ej5fM() {
+                        public final float m9958invokeD9Ej5fM() {
                             float IndicatorTypeComposable__jt2gSs$lambda$1;
                             float IndicatorTypeComposable__jt2gSs$lambda$4;
                             float IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8;
-                            float m9955computeSelectorDotPositionDptILSbM;
+                            float m9956computeSelectorDotPositionDptILSbM;
                             SpringIndicatorType springIndicatorType2 = SpringIndicatorType.this;
                             IndicatorTypeComposable__jt2gSs$lambda$1 = SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$1(mutableState6);
                             IndicatorTypeComposable__jt2gSs$lambda$4 = SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$4(mutableState5);
@@ -407,8 +383,8 @@ public final class SpringIndicatorType extends IndicatorType {
                             float floatValue = globalOffsetProvider.invoke().floatValue();
                             float f2 = density;
                             IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8 = SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8(state);
-                            m9955computeSelectorDotPositionDptILSbM = springIndicatorType2.m9955computeSelectorDotPositionDptILSbM(IndicatorTypeComposable__jt2gSs$lambda$1, IndicatorTypeComposable__jt2gSs$lambda$4, i8, floatValue, f2, IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8);
-                            return m9955computeSelectorDotPositionDptILSbM;
+                            m9956computeSelectorDotPositionDptILSbM = springIndicatorType2.m9956computeSelectorDotPositionDptILSbM(IndicatorTypeComposable__jt2gSs$lambda$1, IndicatorTypeComposable__jt2gSs$lambda$4, i8, floatValue, f2, IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8);
+                            return m9956computeSelectorDotPositionDptILSbM;
                         }
                     });
                     composer2.updateRememberedValue(rememberedValue5);
@@ -431,54 +407,44 @@ public final class SpringIndicatorType extends IndicatorType {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: com.tbuonomo.viewpagerdotsindicator.compose.type.SpringIndicatorType$IndicatorTypeComposable$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                @Override
+                public Unit invoke(Composer composer3, Integer num) {
                     invoke(composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
 
                 public final void invoke(Composer composer3, int i8) {
-                    SpringIndicatorType.this.mo9950IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
+                    SpringIndicatorType.this.mo9951IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float IndicatorTypeComposable__jt2gSs$lambda$1(MutableState<Float> mutableState) {
         return mutableState.getValue().floatValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void IndicatorTypeComposable__jt2gSs$lambda$2(MutableState<Float> mutableState, float f) {
         mutableState.setValue(Float.valueOf(f));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float IndicatorTypeComposable__jt2gSs$lambda$4(MutableState<Float> mutableState) {
         return mutableState.getValue().floatValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void IndicatorTypeComposable__jt2gSs$lambda$5(MutableState<Float> mutableState, float f) {
         mutableState.setValue(Float.valueOf(f));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: computeSelectorDotPositionDp-tI-LSbM  reason: not valid java name */
-    public final float m9955computeSelectorDotPositionDptILSbM(float f, float f2, int i, float f3, float f4, float f5) {
+    public final float m9956computeSelectorDotPositionDptILSbM(float f, float f2, int i, float f3, float f4, float f5) {
         return Dp.m8160constructorimpl(Dp.m8160constructorimpl((f + (((f2 - f) / (i - 1)) * f3)) / f4) + f5);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8(State<Dp> state) {
         return state.getValue().m8174unboximpl();
     }

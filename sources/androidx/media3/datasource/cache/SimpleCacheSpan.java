@@ -6,9 +6,7 @@ import com.google.common.base.Preconditions;
 import java.io.File;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class SimpleCacheSpan extends CacheSpan {
+final class SimpleCacheSpan extends CacheSpan {
     private static final Pattern CACHE_FILE_PATTERN_V1 = Pattern.compile("^(.+)\\.(\\d+)\\.(\\d+)\\.v1\\.exo$", 32);
     private static final Pattern CACHE_FILE_PATTERN_V2 = Pattern.compile("^(.+)\\.(\\d+)\\.(\\d+)\\.v2\\.exo$", 32);
     private static final Pattern CACHE_FILE_PATTERN_V3 = Pattern.compile("^(\\d+)\\.(\\d+)\\.(\\d+)\\.v3\\.exo$", 32);

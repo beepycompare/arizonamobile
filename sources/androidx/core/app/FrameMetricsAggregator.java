@@ -11,7 +11,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class FrameMetricsAggregator {
     public static final int ANIMATION_DURATION = 256;
     public static final int ANIMATION_INDEX = 8;
@@ -36,7 +35,6 @@ public class FrameMetricsAggregator {
     private final FrameMetricsBaseImpl mInstance;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface MetricType {
     }
 
@@ -68,7 +66,6 @@ public class FrameMetricsAggregator {
         return this.mInstance.getMetrics();
     }
 
-    /* loaded from: classes2.dex */
     private static class FrameMetricsBaseImpl {
         public void add(Activity activity) {
         }
@@ -93,7 +90,6 @@ public class FrameMetricsAggregator {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class FrameMetricsApi24Impl extends FrameMetricsBaseImpl {
         private static final int NANOS_PER_MS = 1000000;
         private static final int NANOS_ROUNDING_VALUE = 500000;
@@ -102,8 +98,8 @@ public class FrameMetricsAggregator {
         int mTrackingFlags;
         SparseIntArray[] mMetrics = new SparseIntArray[9];
         private final ArrayList<WeakReference<Activity>> mActivities = new ArrayList<>();
-        Window.OnFrameMetricsAvailableListener mListener = new Window.OnFrameMetricsAvailableListener() { // from class: androidx.core.app.FrameMetricsAggregator.FrameMetricsApi24Impl.1
-            @Override // android.view.Window.OnFrameMetricsAvailableListener
+        Window.OnFrameMetricsAvailableListener mListener = new Window.OnFrameMetricsAvailableListener() {
+            @Override
             public void onFrameMetricsAvailable(Window window, FrameMetrics frameMetrics, int i) {
                 if ((FrameMetricsApi24Impl.this.mTrackingFlags & 1) != 0) {
                     FrameMetricsApi24Impl frameMetricsApi24Impl = FrameMetricsApi24Impl.this;
@@ -157,7 +153,7 @@ public class FrameMetricsAggregator {
             }
         }
 
-        @Override // androidx.core.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        @Override
         public void add(Activity activity) {
             if (sHandlerThread == null) {
                 HandlerThread handlerThread = new HandlerThread("FrameMetricsAggregator");
@@ -175,7 +171,7 @@ public class FrameMetricsAggregator {
             this.mActivities.add(new WeakReference<>(activity));
         }
 
-        @Override // androidx.core.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        @Override
         public SparseIntArray[] remove(Activity activity) {
             Iterator<WeakReference<Activity>> it = this.mActivities.iterator();
             while (true) {
@@ -192,7 +188,7 @@ public class FrameMetricsAggregator {
             return this.mMetrics;
         }
 
-        @Override // androidx.core.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        @Override
         public SparseIntArray[] stop() {
             for (int size = this.mActivities.size() - 1; size >= 0; size--) {
                 WeakReference<Activity> weakReference = this.mActivities.get(size);
@@ -205,12 +201,12 @@ public class FrameMetricsAggregator {
             return this.mMetrics;
         }
 
-        @Override // androidx.core.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        @Override
         public SparseIntArray[] getMetrics() {
             return this.mMetrics;
         }
 
-        @Override // androidx.core.app.FrameMetricsAggregator.FrameMetricsBaseImpl
+        @Override
         public SparseIntArray[] reset() {
             SparseIntArray[] sparseIntArrayArr = this.mMetrics;
             this.mMetrics = new SparseIntArray[9];

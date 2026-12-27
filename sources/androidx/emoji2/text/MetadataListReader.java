@@ -7,16 +7,12 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import kotlin.UShort;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class MetadataListReader {
+class MetadataListReader {
     private static final int EMJI_TAG = 1164798569;
     private static final int EMJI_TAG_DEPRECATED = 1701669481;
     private static final int META_TABLE_NAME = 1835365473;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface OpenTypeReader {
+    private interface OpenTypeReader {
         public static final int UINT16_BYTE_COUNT = 2;
         public static final int UINT32_BYTE_COUNT = 4;
 
@@ -39,8 +35,7 @@ public class MetadataListReader {
         return s & UShort.MAX_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static MetadataList read(InputStream inputStream) throws IOException {
+    static MetadataList read(InputStream inputStream) throws IOException {
         InputStreamOpenTypeReader inputStreamOpenTypeReader = new InputStreamOpenTypeReader(inputStream);
         OffsetInfo findOffsetInfo = findOffsetInfo(inputStreamOpenTypeReader);
         inputStreamOpenTypeReader.skip((int) (findOffsetInfo.getStartOffset() - inputStreamOpenTypeReader.getPosition()));
@@ -52,15 +47,13 @@ public class MetadataListReader {
         return MetadataList.getRootAsMetadataList(allocate);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static MetadataList read(ByteBuffer byteBuffer) throws IOException {
+    static MetadataList read(ByteBuffer byteBuffer) throws IOException {
         ByteBuffer duplicate = byteBuffer.duplicate();
         duplicate.position((int) findOffsetInfo(new ByteBufferReader(duplicate)).getStartOffset());
         return MetadataList.getRootAsMetadataList(duplicate);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static MetadataList read(AssetManager assetManager, String str) throws IOException {
+    static MetadataList read(AssetManager assetManager, String str) throws IOException {
         InputStream open = assetManager.open(str);
         try {
             MetadataList read = read(open);
@@ -119,9 +112,7 @@ public class MetadataListReader {
         throw new IOException("Cannot read metadata.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class OffsetInfo {
+    private static class OffsetInfo {
         private final long mLength;
         private final long mStartOffset;
 
@@ -139,9 +130,7 @@ public class MetadataListReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class InputStreamOpenTypeReader implements OpenTypeReader {
+    private static class InputStreamOpenTypeReader implements OpenTypeReader {
         private final byte[] mByteArray;
         private final ByteBuffer mByteBuffer;
         private final InputStream mInputStream;
@@ -156,28 +145,28 @@ public class MetadataListReader {
             wrap.order(ByteOrder.BIG_ENDIAN);
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public int readUnsignedShort() throws IOException {
             this.mByteBuffer.position(0);
             read(2);
             return MetadataListReader.toUnsignedShort(this.mByteBuffer.getShort());
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public long readUnsignedInt() throws IOException {
             this.mByteBuffer.position(0);
             read(4);
             return MetadataListReader.toUnsignedInt(this.mByteBuffer.getInt());
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public int readTag() throws IOException {
             this.mByteBuffer.position(0);
             read(4);
             return this.mByteBuffer.getInt();
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public void skip(int i) throws IOException {
             while (i > 0) {
                 int skip = (int) this.mInputStream.skip(i);
@@ -189,7 +178,7 @@ public class MetadataListReader {
             }
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public long getPosition() {
             return this.mPosition;
         }
@@ -202,9 +191,7 @@ public class MetadataListReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ByteBufferReader implements OpenTypeReader {
+    private static class ByteBufferReader implements OpenTypeReader {
         private final ByteBuffer mByteBuffer;
 
         ByteBufferReader(ByteBuffer byteBuffer) {
@@ -212,28 +199,28 @@ public class MetadataListReader {
             byteBuffer.order(ByteOrder.BIG_ENDIAN);
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public int readUnsignedShort() throws IOException {
             return MetadataListReader.toUnsignedShort(this.mByteBuffer.getShort());
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public long readUnsignedInt() throws IOException {
             return MetadataListReader.toUnsignedInt(this.mByteBuffer.getInt());
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public int readTag() throws IOException {
             return this.mByteBuffer.getInt();
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public void skip(int i) throws IOException {
             ByteBuffer byteBuffer = this.mByteBuffer;
             byteBuffer.position(byteBuffer.position() + i);
         }
 
-        @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
+        @Override
         public long getPosition() {
             return this.mByteBuffer.position();
         }

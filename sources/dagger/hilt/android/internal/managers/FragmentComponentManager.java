@@ -12,13 +12,11 @@ import dagger.hilt.android.internal.managers.ViewComponentManager;
 import dagger.hilt.internal.GeneratedComponentManager;
 import dagger.hilt.internal.GeneratedComponentManagerHolder;
 import dagger.hilt.internal.Preconditions;
-/* loaded from: classes5.dex */
 public class FragmentComponentManager implements GeneratedComponentManager<Object> {
     private volatile Object component;
     private final Object componentLock = new Object();
     private final Fragment fragment;
 
-    /* loaded from: classes5.dex */
     public interface FragmentComponentBuilderEntryPoint {
         FragmentComponentBuilder fragmentComponentBuilder();
     }
@@ -30,7 +28,7 @@ public class FragmentComponentManager implements GeneratedComponentManager<Objec
         this.fragment = fragment;
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public Object generatedComponent() {
         if (this.component == null) {
             synchronized (this.componentLock) {

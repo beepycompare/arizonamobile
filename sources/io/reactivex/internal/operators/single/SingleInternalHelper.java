@@ -8,18 +8,15 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Publisher;
-/* loaded from: classes5.dex */
 public final class SingleInternalHelper {
     private SingleInternalHelper() {
         throw new IllegalStateException("No instances!");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public enum NoSuchElementCallable implements Callable<NoSuchElementException> {
+    enum NoSuchElementCallable implements Callable<NoSuchElementException> {
         INSTANCE;
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public NoSuchElementException call() throws Exception {
             return new NoSuchElementException();
         }
@@ -29,12 +26,10 @@ public final class SingleInternalHelper {
         return NoSuchElementCallable.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public enum ToFlowable implements Function<SingleSource, Publisher> {
+    enum ToFlowable implements Function<SingleSource, Publisher> {
         INSTANCE;
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Publisher apply(SingleSource singleSource) {
             return new SingleToFlowable(singleSource);
         }
@@ -44,7 +39,6 @@ public final class SingleInternalHelper {
         return ToFlowable.INSTANCE;
     }
 
-    /* loaded from: classes5.dex */
     static final class ToFlowableIterator<T> implements Iterator<Flowable<T>> {
         private final Iterator<? extends SingleSource<? extends T>> sit;
 
@@ -52,23 +46,22 @@ public final class SingleInternalHelper {
             this.sit = it;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.sit.hasNext();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public Flowable<T> next() {
             return new SingleToFlowable(this.sit.next());
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ToFlowableIterable<T> implements Iterable<Flowable<T>> {
         private final Iterable<? extends SingleSource<? extends T>> sources;
 
@@ -76,7 +69,7 @@ public final class SingleInternalHelper {
             this.sources = iterable;
         }
 
-        @Override // java.lang.Iterable
+        @Override
         public Iterator<Flowable<T>> iterator() {
             return new ToFlowableIterator(this.sources.iterator());
         }
@@ -86,12 +79,10 @@ public final class SingleInternalHelper {
         return new ToFlowableIterable(iterable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public enum ToObservable implements Function<SingleSource, Observable> {
+    enum ToObservable implements Function<SingleSource, Observable> {
         INSTANCE;
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Observable apply(SingleSource singleSource) {
             return new SingleToObservable(singleSource);
         }

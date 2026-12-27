@@ -2,7 +2,6 @@ package com.google.android.material.search;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Parcel;
@@ -42,7 +41,6 @@ import com.google.android.material.elevation.ElevationOverlayProvider;
 import com.google.android.material.internal.ClippableRoundedCornerLayout;
 import com.google.android.material.internal.ContextUtils;
 import com.google.android.material.internal.FadeThroughDrawable;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ToolbarUtils;
 import com.google.android.material.internal.TouchObserverFrameLayout;
 import com.google.android.material.internal.ViewUtils;
@@ -50,14 +48,12 @@ import com.google.android.material.motion.MaterialBackHandler;
 import com.google.android.material.motion.MaterialBackOrchestrator;
 import com.google.android.material.motion.MaterialMainContainerBackHelper;
 import com.google.android.material.shape.MaterialShapeUtils;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class SearchView extends FrameLayout implements CoordinatorLayout.AttachedBehavior, MaterialBackHandler {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_SearchView;
     private static final long TALKBACK_FOCUS_CHANGE_DELAY_MS = 100;
@@ -96,12 +92,10 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
     private final Set<TransitionListener> transitionListeners;
     private boolean useWindowInsetsController;
 
-    /* loaded from: classes4.dex */
     public interface TransitionListener {
         void onStateChanged(SearchView searchView, TransitionState transitionState, TransitionState transitionState2);
     }
 
-    /* loaded from: classes4.dex */
     public enum TransitionState {
         HIDING,
         HIDDEN,
@@ -109,18 +103,15 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         SHOWN
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$setUpRootView$0(View view, MotionEvent motionEvent) {
+    static boolean lambda$setUpRootView$0(View view, MotionEvent motionEvent) {
         return true;
     }
 
-    /* renamed from: com.google.android.material.search.SearchView$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
     class AnonymousClass1 implements ViewTreeObserver.OnTouchModeChangeListener {
         AnonymousClass1() {
         }
 
-        @Override // android.view.ViewTreeObserver.OnTouchModeChangeListener
+        @Override
         public void onTouchModeChanged(boolean z) {
             if (z || !SearchView.this.hasWindowFocus() || !SearchView.this.isShowing() || SearchView.this.editText == null || SearchView.this.editText.isFocused()) {
                 return;
@@ -128,8 +119,8 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             EditText editText = SearchView.this.editText;
             final EditText editText2 = SearchView.this.editText;
             Objects.requireNonNull(editText2);
-            editText.post(new Runnable() { // from class: com.google.android.material.search.SearchView$1$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            editText.post(new Runnable() {
+                @Override
                 public final void run() {
                     editText2.requestFocus();
                 }
@@ -145,73 +136,19 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this(context, attributeSet, R.attr.materialSearchViewStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public SearchView(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.backOrchestrator = new MaterialBackOrchestrator(this);
-        this.transitionListeners = new LinkedHashSet();
-        this.softInputMode = 16;
-        this.currentTransitionState = TransitionState.HIDDEN;
-        this.touchModeChangeListener = new AnonymousClass1();
-        Context context2 = getContext();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.SearchView, i, i2, new int[0]);
-        this.backgroundColor = obtainStyledAttributes.getColor(R.styleable.SearchView_backgroundTint, 0);
-        int resourceId = obtainStyledAttributes.getResourceId(R.styleable.SearchView_headerLayout, -1);
-        int resourceId2 = obtainStyledAttributes.getResourceId(R.styleable.SearchView_android_textAppearance, -1);
-        String string = obtainStyledAttributes.getString(R.styleable.SearchView_android_text);
-        String string2 = obtainStyledAttributes.getString(R.styleable.SearchView_android_hint);
-        String string3 = obtainStyledAttributes.getString(R.styleable.SearchView_searchPrefixText);
-        boolean z = obtainStyledAttributes.getBoolean(R.styleable.SearchView_useDrawerArrowDrawable, false);
-        this.animatedNavigationIcon = obtainStyledAttributes.getBoolean(R.styleable.SearchView_animateNavigationIcon, true);
-        this.animatedMenuItems = obtainStyledAttributes.getBoolean(R.styleable.SearchView_animateMenuItems, true);
-        boolean z2 = obtainStyledAttributes.getBoolean(R.styleable.SearchView_hideNavigationIcon, false);
-        this.autoShowKeyboard = obtainStyledAttributes.getBoolean(R.styleable.SearchView_autoShowKeyboard, true);
-        this.backHandlingEnabled = obtainStyledAttributes.getBoolean(R.styleable.SearchView_backHandlingEnabled, true);
-        this.dividerVisible = obtainStyledAttributes.getBoolean(R.styleable.SearchView_dividerVisible, true);
-        boolean z3 = obtainStyledAttributes.getBoolean(R.styleable.SearchView_containedAnimationEnabled, false);
-        this.containedAnimationEnabled = z3;
-        obtainStyledAttributes.recycle();
-        LayoutInflater.from(context2).inflate(R.layout.mtrl_search_view, this);
-        this.layoutInflated = true;
-        this.scrim = findViewById(R.id.open_search_view_scrim);
-        this.rootView = (ClippableRoundedCornerLayout) findViewById(R.id.open_search_view_root);
-        this.backgroundView = findViewById(R.id.open_search_view_background);
-        this.statusBarSpacer = findViewById(R.id.open_search_view_status_bar_spacer);
-        this.headerContainer = (FrameLayout) findViewById(R.id.open_search_view_header_container);
-        this.toolbarContainer = (FrameLayout) findViewById(R.id.open_search_view_toolbar_container);
-        this.toolbar = (MaterialToolbar) findViewById(R.id.open_search_view_toolbar);
-        this.dummyToolbar = (Toolbar) findViewById(R.id.open_search_view_dummy_toolbar);
-        this.dummyTextView = (TextView) findViewById(R.id.open_search_view_dummy_text_view);
-        this.searchPrefix = (TextView) findViewById(R.id.open_search_view_search_prefix);
-        this.textContainer = (LinearLayout) findViewById(R.id.open_search_view_text_container);
-        this.editText = (EditText) findViewById(R.id.open_search_view_edit_text);
-        this.clearButton = (ImageButton) findViewById(R.id.open_search_view_clear_button);
-        this.divider = findViewById(R.id.open_search_view_divider);
-        this.contentContainer = (TouchObserverFrameLayout) findViewById(R.id.open_search_view_content_container);
-        this.searchViewAnimationHelper = new SearchViewAnimationHelper(context2, this, z3);
-        this.elevationOverlayProvider = new ElevationOverlayProvider(context2);
-        setUpRootView();
-        setUpBackgroundViewElevationOverlay();
-        setUpHeaderLayout(resourceId);
-        setSearchPrefixText(string3);
-        setUpEditText(resourceId2, string, string2);
-        setUpBackButton(z, z2);
-        setUpClearButton();
-        setUpDivider();
-        setUpContentOnTouchListener();
-        setUpInsetListeners();
-        setToolbarTouchscreenBlocksFocus(false);
-        if (z3) {
-            setUpDummyToolbarForContainedAnimation();
-            setUpDummyTextForContainedAnimation(resourceId2, string, string2);
-        }
+    public SearchView(android.content.Context r11, android.util.AttributeSet r12, int r13) {
+        /*
+            Method dump skipped, instructions count: 365
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.search.SearchView.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (this.layoutInflated) {
             this.contentContainer.addView(view, i, layoutParams);
@@ -220,19 +157,19 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
         updateSoftInputMode();
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         setUpBackgroundViewElevationOverlay(f);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this);
@@ -242,7 +179,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         getViewTreeObserver().addOnTouchModeChangeListener(this.touchModeChangeListener);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         setModalForAccessibility(false);
@@ -250,12 +187,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         getViewTreeObserver().removeOnTouchModeChangeListener(this.touchModeChangeListener);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
+    @Override
     public CoordinatorLayout.Behavior<SearchView> getBehavior() {
         return new Behavior();
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void startBackProgress(BackEventCompat backEventCompat) {
         SearchBar searchBar;
         if (isHiddenOrHiding() || (searchBar = this.searchBar) == null) {
@@ -267,7 +204,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.searchViewAnimationHelper.startBackProgress(backEventCompat);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void updateBackProgress(BackEventCompat backEventCompat) {
         if (isHiddenOrHiding() || this.searchBar == null || Build.VERSION.SDK_INT < 34) {
             return;
@@ -275,7 +212,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.searchViewAnimationHelper.updateBackProgress(backEventCompat);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void handleBackInvoked() {
         if (isHiddenOrHiding()) {
             return;
@@ -288,7 +225,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void cancelBackProgress() {
         if (isHiddenOrHiding() || this.searchBar == null || Build.VERSION.SDK_INT < 34) {
             return;
@@ -313,8 +250,8 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
     }
 
     private void setUpRootView() {
-        this.rootView.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnTouchListener
+        this.rootView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return SearchView.lambda$setUpRootView$0(view, motionEvent);
             }
@@ -353,17 +290,15 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
         this.editText.setText(str);
         this.editText.setHint(str2);
-        this.editText.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnFocusChangeListener
+        this.editText.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
             public final void onFocusChange(View view, boolean z) {
-                SearchView.this.m9656xbd0827b2(view, z);
+                SearchView.this.m9657xbd0827b2(view, z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpEditText$1$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9656xbd0827b2(View view, boolean z) {
+    void m9657xbd0827b2(View view, boolean z) {
         if (z) {
             return;
         }
@@ -376,10 +311,10 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             materialToolbar.setNavigationIcon((Drawable) null);
             return;
         }
-        materialToolbar.setNavigationOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        materialToolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                SearchView.this.m9653xb663d695(view);
+                SearchView.this.m9654xb663d695(view);
             }
         });
         if (z) {
@@ -389,38 +324,34 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpBackButton$2$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9653xb663d695(View view) {
+    void m9654xb663d695(View view) {
         hide();
     }
 
     private void setUpClearButton() {
-        this.clearButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        this.clearButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                SearchView.this.m9654x6a21427c(view);
+                SearchView.this.m9655x6a21427c(view);
             }
         });
-        this.editText.addTextChangedListener(new TextWatcher() { // from class: com.google.android.material.search.SearchView.2
-            @Override // android.text.TextWatcher
+        this.editText.addTextChangedListener(new TextWatcher() {
+            @Override
             public void afterTextChanged(Editable editable) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 SearchView.this.clearButton.setVisibility(charSequence.length() > 0 ? 0 : 8);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpClearButton$3$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9654x6a21427c(View view) {
+    void m9655x6a21427c(View view) {
         clearText();
         requestFocusAndShowKeyboardIfNeeded();
     }
@@ -430,17 +361,15 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
     }
 
     private void setUpContentOnTouchListener() {
-        this.contentContainer.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda12
-            @Override // android.view.View.OnTouchListener
+        this.contentContainer.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return SearchView.this.m9655x924cf7d9(view, motionEvent);
+                return SearchView.this.m9656x924cf7d9(view, motionEvent);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpContentOnTouchListener$4$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ boolean m9655x924cf7d9(View view, MotionEvent motionEvent) {
+    boolean m9656x924cf7d9(View view, MotionEvent motionEvent) {
         if (isAdjustNothingSoftInputMode()) {
             this.editText.clearFocus();
             return false;
@@ -508,17 +437,15 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
     }
 
     private void setUpToolbarInsetListener() {
-        ViewUtils.doOnApplyWindowInsets(this.toolbar, new ViewUtils.OnApplyWindowInsetsListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda7
-            @Override // com.google.android.material.internal.ViewUtils.OnApplyWindowInsetsListener
+        ViewUtils.doOnApplyWindowInsets(this.toolbar, new ViewUtils.OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
-                return SearchView.this.m9658xe8ebe595(view, windowInsetsCompat, relativePadding);
+                return SearchView.this.m9659xe8ebe595(view, windowInsetsCompat, relativePadding);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpToolbarInsetListener$5$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ WindowInsetsCompat m9658xe8ebe595(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
+    WindowInsetsCompat m9659xe8ebe595(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
         boolean isLayoutRtl = ViewUtils.isLayoutRtl(this.toolbar);
         int i = isLayoutRtl ? relativePadding.end : relativePadding.start;
         int i2 = isLayoutRtl ? relativePadding.start : relativePadding.end;
@@ -529,17 +456,15 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
 
     private void setUpStatusBarSpacerInsetListener() {
         setUpStatusBarSpacer(getStatusBarHeight());
-        ViewCompat.setOnApplyWindowInsetsListener(this.statusBarSpacer, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda8
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(this.statusBarSpacer, new OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-                return SearchView.this.m9657x995aa44(view, windowInsetsCompat);
+                return SearchView.this.m9658x995aa44(view, windowInsetsCompat);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpStatusBarSpacerInsetListener$6$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ WindowInsetsCompat m9657x995aa44(View view, WindowInsetsCompat windowInsetsCompat) {
+    WindowInsetsCompat m9658x995aa44(View view, WindowInsetsCompat windowInsetsCompat) {
         int i = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()).top;
         setUpStatusBarSpacer(i);
         if (!this.statusBarSpacerEnabledOverride) {
@@ -552,16 +477,15 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         final ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.divider.getLayoutParams();
         final int i = marginLayoutParams.leftMargin;
         final int i2 = marginLayoutParams.rightMargin;
-        ViewCompat.setOnApplyWindowInsetsListener(this.divider, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda5
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(this.divider, new OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 return SearchView.lambda$setUpDividerInsetListener$7(marginLayoutParams, i, i2, view, windowInsetsCompat);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ WindowInsetsCompat lambda$setUpDividerInsetListener$7(ViewGroup.MarginLayoutParams marginLayoutParams, int i, int i2, View view, WindowInsetsCompat windowInsetsCompat) {
+    static WindowInsetsCompat lambda$setUpDividerInsetListener$7(ViewGroup.MarginLayoutParams marginLayoutParams, int i, int i2, View view, WindowInsetsCompat windowInsetsCompat) {
         Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
         marginLayoutParams.leftMargin = i + insets.left;
         marginLayoutParams.rightMargin = i2 + insets.right;
@@ -576,16 +500,16 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.searchBar = searchBar;
         this.searchViewAnimationHelper.setSearchBar(searchBar);
         if (searchBar != null) {
-            searchBar.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda9
-                @Override // android.view.View.OnClickListener
+            searchBar.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
-                    SearchView.this.m9659xde0bd27(view);
+                    SearchView.this.m9660xde0bd27(view);
                 }
             });
             if (Build.VERSION.SDK_INT >= 34) {
                 try {
-                    searchBar.setHandwritingDelegatorCallback(new Runnable() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda10
-                        @Override // java.lang.Runnable
+                    searchBar.setHandwritingDelegatorCallback(new Runnable() {
+                        @Override
                         public final void run() {
                             SearchView.this.show();
                         }
@@ -600,9 +524,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         updateListeningForBackCallbacks(getCurrentTransitionState());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setupWithSearchBar$8$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9659xde0bd27(View view) {
+    void m9660xde0bd27(View view) {
         show();
     }
 
@@ -753,8 +675,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         return this.currentTransitionState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setTransitionState(TransitionState transitionState) {
+    void setTransitionState(TransitionState transitionState) {
         setTransitionState(transitionState, true);
     }
 
@@ -819,8 +740,8 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             SearchBar searchBar2 = this.searchBar;
             final SearchViewAnimationHelper searchViewAnimationHelper = this.searchViewAnimationHelper;
             Objects.requireNonNull(searchViewAnimationHelper);
-            searchBar2.post(new Runnable() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            searchBar2.post(new Runnable() {
+                @Override
                 public final void run() {
                     SearchViewAnimationHelper.this.hide();
                 }
@@ -852,41 +773,36 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void requestFocusAndShowKeyboardIfNeeded() {
+    void requestFocusAndShowKeyboardIfNeeded() {
         if (this.autoShowKeyboard) {
             requestFocusAndShowKeyboard();
         } else if (isInTouchMode()) {
         } else {
-            this.editText.postDelayed(new Runnable() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda13
-                @Override // java.lang.Runnable
+            this.editText.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
-                    SearchView.this.m9652xad3c716a();
+                    SearchView.this.m9653xad3c716a();
                 }
             }, TALKBACK_FOCUS_CHANGE_DELAY_MS);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$requestFocusAndShowKeyboardIfNeeded$9$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9652xad3c716a() {
+    void m9653xad3c716a() {
         if (this.editText.requestFocus()) {
             this.editText.sendAccessibilityEvent(8);
         }
     }
 
     public void requestFocusAndShowKeyboard() {
-        this.editText.postDelayed(new Runnable() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        this.editText.postDelayed(new Runnable() {
+            @Override
             public final void run() {
-                SearchView.this.m9651x2938873c();
+                SearchView.this.m9652x2938873c();
             }
         }, TALKBACK_FOCUS_CHANGE_DELAY_MS);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$requestFocusAndShowKeyboard$10$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9651x2938873c() {
+    void m9652x2938873c() {
         if (this.editText.requestFocus()) {
             this.editText.sendAccessibilityEvent(8);
         }
@@ -894,23 +810,20 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
     }
 
     public void clearFocusAndHideKeyboard() {
-        this.editText.post(new Runnable() { // from class: com.google.android.material.search.SearchView$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.editText.post(new Runnable() {
+            @Override
             public final void run() {
-                SearchView.this.m9650x1729451a();
+                SearchView.this.m9651x1729451a();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$clearFocusAndHideKeyboard$11$com-google-android-material-search-SearchView  reason: not valid java name */
-    public /* synthetic */ void m9650x1729451a() {
+    void m9651x1729451a() {
         this.editText.clearFocus();
         ViewUtils.hideKeyboard(this.editText, this.useWindowInsetsController);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isAdjustNothingSoftInputMode() {
+    boolean isAdjustNothingSoftInputMode() {
         return this.softInputMode == 48;
     }
 
@@ -955,7 +868,6 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         return R.drawable.ic_arrow_back_black_24;
     }
 
-    /* loaded from: classes4.dex */
     public static class Behavior extends CoordinatorLayout.Behavior<SearchView> {
         public Behavior() {
         }
@@ -964,7 +876,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             super(context, attributeSet);
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, SearchView searchView, View view) {
             if (searchView.isSetupWithSearchBar() || !(view instanceof SearchBar)) {
                 return false;
@@ -974,7 +886,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         Editable text = getText();
@@ -983,7 +895,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -995,22 +907,19 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         setVisible(savedState.visibility == 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.search.SearchView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1032,7 +941,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.text);

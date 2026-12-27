@@ -10,7 +10,6 @@ import androidx.media3.exoplayer.DecoderCounters;
 import androidx.media3.exoplayer.DecoderReuseEvaluation;
 import androidx.media3.exoplayer.video.VideoRendererEventListener;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public interface VideoRendererEventListener {
     default void onDroppedFrames(int i, long j) {
     }
@@ -45,7 +44,6 @@ public interface VideoRendererEventListener {
     default void onVideoSizeChanged(VideoSize videoSize) {
     }
 
-    /* loaded from: classes3.dex */
     public static final class EventDispatcher {
         private final Handler handler;
         private final VideoRendererEventListener listener;
@@ -58,8 +56,8 @@ public interface VideoRendererEventListener {
         public void enabled(final DecoderCounters decoderCounters) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda7
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9005x7180d5d(decoderCounters);
                     }
@@ -67,17 +65,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$enabled$0$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9005x7180d5d(DecoderCounters decoderCounters) {
+        void m9005x7180d5d(DecoderCounters decoderCounters) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoEnabled(decoderCounters);
         }
 
         public void decoderInitialized(final String str, final long j, final long j2) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9001xffa420d3(str, j, j2);
                     }
@@ -85,17 +81,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$decoderInitialized$1$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9001xffa420d3(String str, long j, long j2) {
+        void m9001xffa420d3(String str, long j, long j2) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoDecoderInitialized(str, j, j2);
         }
 
         public void inputFormatChanged(final Format format, final DecoderReuseEvaluation decoderReuseEvaluation) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda8
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9006xd00d27ef(format, decoderReuseEvaluation);
                     }
@@ -103,17 +97,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$inputFormatChanged$2$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9006xd00d27ef(Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
+        void m9006xd00d27ef(Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoInputFormatChanged(format, decoderReuseEvaluation);
         }
 
         public void droppedFrames(final int i, final long j) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda3
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9004x9a4cf695(i, j);
                     }
@@ -121,17 +113,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$droppedFrames$3$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9004x9a4cf695(int i, long j) {
+        void m9004x9a4cf695(int i, long j) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onDroppedFrames(i, j);
         }
 
         public void reportVideoFrameProcessingOffset(final long j, final int i) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda5
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9008xc5ffb974(j, i);
                     }
@@ -139,17 +129,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$reportVideoFrameProcessingOffset$4$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9008xc5ffb974(long j, int i) {
+        void m9008xc5ffb974(long j, int i) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoFrameProcessingOffset(j, i);
         }
 
         public void videoSizeChanged(final VideoSize videoSize) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9011xad971007(videoSize);
                     }
@@ -157,17 +145,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$videoSizeChanged$5$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9011xad971007(VideoSize videoSize) {
+        void m9011xad971007(VideoSize videoSize) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoSizeChanged(videoSize);
         }
 
         public void renderedFirstFrame(final Object obj) {
             if (this.handler != null) {
                 final long elapsedRealtime = SystemClock.elapsedRealtime();
-                this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda4
-                    @Override // java.lang.Runnable
+                this.handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9007xb1e96bac(obj, elapsedRealtime);
                     }
@@ -175,17 +161,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$renderedFirstFrame$6$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9007xb1e96bac(Object obj, long j) {
+        void m9007xb1e96bac(Object obj, long j) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onRenderedFirstFrame(obj, j);
         }
 
         public void decoderReleased(final String str) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9002x45853f96(str);
                     }
@@ -193,9 +177,7 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$decoderReleased$7$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9002x45853f96(String str) {
+        void m9002x45853f96(String str) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoDecoderReleased(str);
         }
 
@@ -203,8 +185,8 @@ public interface VideoRendererEventListener {
             decoderCounters.ensureUpdated();
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda9
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9003x166f1720(decoderCounters);
                     }
@@ -212,9 +194,7 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$disabled$8$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9003x166f1720(DecoderCounters decoderCounters) {
+        void m9003x166f1720(DecoderCounters decoderCounters) {
             decoderCounters.ensureUpdated();
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoDisabled(decoderCounters);
         }
@@ -222,8 +202,8 @@ public interface VideoRendererEventListener {
         public void videoCodecError(final Exception exc) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda6
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9009x90ab4908(exc);
                     }
@@ -231,17 +211,15 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$videoCodecError$9$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9009x90ab4908(Exception exc) {
+        void m9009x90ab4908(Exception exc) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoCodecError(exc);
         }
 
         public void videoCodecParametersChanged(final CodecParameters codecParameters) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoRendererEventListener$EventDispatcher$$ExternalSyntheticLambda10
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         VideoRendererEventListener.EventDispatcher.this.m9010xca5b249c(codecParameters);
                     }
@@ -249,9 +227,7 @@ public interface VideoRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$videoCodecParametersChanged$10$androidx-media3-exoplayer-video-VideoRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m9010xca5b249c(CodecParameters codecParameters) {
+        void m9010xca5b249c(CodecParameters codecParameters) {
             ((VideoRendererEventListener) Util.castNonNull(this.listener)).onVideoCodecParametersChanged(codecParameters);
         }
     }

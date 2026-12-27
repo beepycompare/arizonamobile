@@ -7,7 +7,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableTakeUntilPredicate<T> extends AbstractObservableWithUpstream<T, T> {
     final Predicate<? super T> predicate;
 
@@ -16,12 +15,11 @@ public final class ObservableTakeUntilPredicate<T> extends AbstractObservableWit
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new TakeUntilPredicateObserver(observer, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeUntilPredicateObserver<T> implements Observer<T>, Disposable {
         boolean done;
         final Observer<? super T> downstream;
@@ -33,7 +31,7 @@ public final class ObservableTakeUntilPredicate<T> extends AbstractObservableWit
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -41,17 +39,17 @@ public final class ObservableTakeUntilPredicate<T> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -70,7 +68,7 @@ public final class ObservableTakeUntilPredicate<T> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (!this.done) {
                 this.done = true;
@@ -80,7 +78,7 @@ public final class ObservableTakeUntilPredicate<T> extends AbstractObservableWit
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

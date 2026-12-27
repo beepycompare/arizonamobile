@@ -13,14 +13,12 @@ import androidx.compose.ui.text.android.style.LineHeightStyleSpan;
 import kotlin.Metadata;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: TextLayout.android.kt */
 @Metadata(d1 = {"\u0000P\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0000\u001a\u001d\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\n2\u0006\u0010\u000e\u001a\u00020\nH\u0000¢\u0006\u0002\u0010\u000f\u001a\u0011\u0010\u0010\u001a\u00020\f*\u00020\u0011H\u0002¢\u0006\u0002\u0010\u0012\u001a\u0017\u0010\u0015\u001a\u00020\f*\b\u0012\u0004\u0012\u00020\u00170\u0016H\u0002¢\u0006\u0002\u0010\u0018\u001a3\u0010\u0019\u001a\u0004\u0018\u00010\u001a*\u00020\u00112\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\b2\u000e\u0010\u001e\u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u0016H\u0002¢\u0006\u0002\u0010\u001f\u001a\u0019\u0010 \u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u0016*\u00020\u0011H\u0002¢\u0006\u0002\u0010!\u001a\u0014\u0010\"\u001a\u00020#*\u00020$2\u0006\u0010%\u001a\u00020\nH\u0000\"\"\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0003\u0010\u0004\u001a\u0004\b\u0005\u0010\u0006\"\u0010\u0010\u0013\u001a\u00020\fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0014¨\u0006&"}, d2 = {"SharedTextAndroidCanvas", "Ljava/lang/ThreadLocal;", "Landroidx/compose/ui/text/android/TextAndroidCanvas;", "getSharedTextAndroidCanvas$annotations", "()V", "getSharedTextAndroidCanvas", "()Ljava/lang/ThreadLocal;", "getTextDirectionHeuristic", "Landroid/text/TextDirectionHeuristic;", "textDirectionHeuristic", "", "VerticalPaddings", "Landroidx/compose/ui/text/android/VerticalPaddings;", "topPadding", "bottomPadding", "(II)J", "getVerticalPaddings", "Landroidx/compose/ui/text/android/TextLayout;", "(Landroidx/compose/ui/text/android/TextLayout;)J", "ZeroVerticalPadding", "J", "getLineHeightPaddings", "", "Landroidx/compose/ui/text/android/style/LineHeightStyleSpan;", "([Landroidx/compose/ui/text/android/style/LineHeightStyleSpan;)J", "getLastLineMetrics", "Landroid/graphics/Paint$FontMetricsInt;", "textPaint", "Landroid/text/TextPaint;", "frameworkTextDir", "lineHeightSpans", "(Landroidx/compose/ui/text/android/TextLayout;Landroid/text/TextPaint;Landroid/text/TextDirectionHeuristic;[Landroidx/compose/ui/text/android/style/LineHeightStyleSpan;)Landroid/graphics/Paint$FontMetricsInt;", "getLineHeightSpans", "(Landroidx/compose/ui/text/android/TextLayout;)[Landroidx/compose/ui/text/android/style/LineHeightStyleSpan;", "isLineEllipsized", "", "Landroid/text/Layout;", "lineIndex", "ui-text"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class TextLayout_androidKt {
     private static final ThreadLocal<TextAndroidCanvas> SharedTextAndroidCanvas = new ThreadLocal<>();
     private static final long ZeroVerticalPadding = VerticalPaddings(0, 0);
 
-    public static /* synthetic */ void getSharedTextAndroidCanvas$annotations() {
+    public static void getSharedTextAndroidCanvas$annotations() {
     }
 
     public static final ThreadLocal<TextAndroidCanvas> getSharedTextAndroidCanvas() {
@@ -53,7 +51,6 @@ public final class TextLayout_androidKt {
         return VerticalPaddings.m7656constructorimpl((i2 & 4294967295L) | (i << 32));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final long getVerticalPaddings(TextLayout textLayout) {
         int topPadding;
         int bottomPadding;
@@ -85,7 +82,6 @@ public final class TextLayout_androidKt {
         return VerticalPaddings(topPadding, bottomPadding);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final long getLineHeightPaddings(LineHeightStyleSpan[] lineHeightStyleSpanArr) {
         int i = 0;
         int i2 = 0;
@@ -103,7 +99,6 @@ public final class TextLayout_androidKt {
         return VerticalPaddings(i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Paint.FontMetricsInt getLastLineMetrics(TextLayout textLayout, TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, LineHeightStyleSpan[] lineHeightStyleSpanArr) {
         int lineCount = textLayout.getLineCount() - 1;
         if (textLayout.getLayout().getLineStart(lineCount) != textLayout.getLayout().getLineEnd(lineCount) || lineHeightStyleSpanArr == null || lineHeightStyleSpanArr.length == 0) {
@@ -121,7 +116,6 @@ public final class TextLayout_androidKt {
         return fontMetricsInt;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LineHeightStyleSpan[] getLineHeightSpans(TextLayout textLayout) {
         if (textLayout.getText() instanceof Spanned) {
             CharSequence text = textLayout.getText();

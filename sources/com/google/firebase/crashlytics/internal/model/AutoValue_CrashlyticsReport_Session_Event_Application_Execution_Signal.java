@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Signal extends CrashlyticsReport.Session.Event.Application.Execution.Signal {
     private final long address;
     private final String code;
@@ -13,17 +12,17 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Sign
         this.address = j;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal
+    @Override
     public String getCode() {
         return this.code;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal
+    @Override
     public long getAddress() {
         return this.address;
     }
@@ -50,15 +49,16 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Sign
         return ((int) (j ^ (j >>> 32))) ^ ((((this.name.hashCode() ^ 1000003) * 1000003) ^ this.code.hashCode()) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder {
         private long address;
         private String code;
         private String name;
         private byte set$0;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder setName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null name");
@@ -67,7 +67,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Sign
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder setCode(String str) {
             if (str == null) {
                 throw new NullPointerException("Null code");
@@ -76,14 +76,14 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Sign
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder setAddress(long j) {
             this.address = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Signal.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Signal build() {
             if (this.set$0 != 1 || this.name == null || this.code == null) {
                 StringBuilder sb = new StringBuilder();

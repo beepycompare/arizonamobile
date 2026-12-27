@@ -5,7 +5,6 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.text.SubtitleParser;
-/* loaded from: classes3.dex */
 public final class SubtitleTranscodingExtractorOutput implements ExtractorOutput {
     private final ExtractorOutput delegate;
     private boolean hasTracksOtherThanTextAndMetadata;
@@ -23,7 +22,7 @@ public final class SubtitleTranscodingExtractorOutput implements ExtractorOutput
         }
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public TrackOutput track(int i, int i2) {
         if (i2 != 3 && i2 != 5) {
             this.hasTracksOtherThanTextAndMetadata = true;
@@ -40,7 +39,7 @@ public final class SubtitleTranscodingExtractorOutput implements ExtractorOutput
         return subtitleTranscodingTrackOutput2;
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void endTracks() {
         this.delegate.endTracks();
         if (this.hasTracksOtherThanTextAndMetadata) {
@@ -50,7 +49,7 @@ public final class SubtitleTranscodingExtractorOutput implements ExtractorOutput
         }
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void seekMap(SeekMap seekMap) {
         this.delegate.seekMap(seekMap);
     }

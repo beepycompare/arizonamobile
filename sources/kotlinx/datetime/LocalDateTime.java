@@ -3,7 +3,6 @@ package kotlinx.datetime;
 import androidx.exifinterface.media.ExifInterface;
 import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
-import java.time.DateTimeException;
 import java.time.chrono.ChronoLocalDateTime;
 import java.time.format.DateTimeParseException;
 import kotlin.Deprecated;
@@ -22,10 +21,8 @@ import kotlinx.datetime.internal.UtilKt;
 import kotlinx.datetime.serializers.LocalDateTimeSerializer;
 import kotlinx.serialization.KSerializer;
 import kotlinx.serialization.Serializable;
-/* compiled from: LocalDateTimeJvm.kt */
 @Metadata(d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0010\u000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 C2\b\u0012\u0004\u0012\u00020\u00000\u00012\u00020\u0002:\u0002CDB\u0011\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006BE\b\u0016\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\n\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\b\u0012\u0006\u0010\f\u001a\u00020\b\u0012\b\b\u0002\u0010\r\u001a\u00020\b\u0012\b\b\u0002\u0010\u000e\u001a\u00020\b¢\u0006\u0004\b\u0005\u0010\u000fBE\b\u0016\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\u0010\u0012\u0006\u0010\n\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\b\u0012\u0006\u0010\f\u001a\u00020\b\u0012\b\b\u0002\u0010\r\u001a\u00020\b\u0012\b\b\u0002\u0010\u000e\u001a\u00020\b¢\u0006\u0004\b\u0005\u0010\u0011B\u0019\b\u0016\u0012\u0006\u0010\u0012\u001a\u00020\u0013\u0012\u0006\u0010\u0014\u001a\u00020\u0015¢\u0006\u0004\b\u0005\u0010\u0016BE\b\u0017\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\u0017\u0012\u0006\u0010\u0018\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\b\u0012\u0006\u0010\f\u001a\u00020\b\u0012\b\b\u0002\u0010\r\u001a\u00020\b\u0012\b\b\u0002\u0010\u000e\u001a\u00020\b¢\u0006\u0004\b\u0005\u0010\u0019J\b\u0010\"\u001a\u00020\u0017H\u0001J\b\u0010)\u001a\u00020+H\u0001J\u0013\u00106\u001a\u0002072\b\u00108\u001a\u0004\u0018\u000109H\u0096\u0002J\b\u0010:\u001a\u00020\bH\u0016J\b\u0010;\u001a\u00020<H\u0016J\u0011\u0010=\u001a\u00020\b2\u0006\u00108\u001a\u00020\u0000H\u0096\u0002J\u0010\u0010>\u001a\u00020?2\u0006\u0010@\u001a\u00020AH\u0002J\b\u0010B\u001a\u000209H\u0002R\u0014\u0010\u0003\u001a\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0011\u0010\u0007\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u001a\u0010\u001e\u001a\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b\u001f\u0010 \u001a\u0004\b!\u0010\u001dR\u0011\u0010\t\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\"\u0010#R\u001a\u0010\u0018\u001a\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b$\u0010 \u001a\u0004\b%\u0010\u001dR\u0011\u0010\n\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b&\u0010\u001dR\u0011\u0010'\u001a\u00020(8F¢\u0006\u0006\u001a\u0004\b)\u0010*R\u0011\u0010,\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b-\u0010\u001dR\u0011\u0010\u000b\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b.\u0010\u001dR\u0011\u0010\f\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b/\u0010\u001dR\u0011\u0010\r\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b0\u0010\u001dR\u0011\u0010\u000e\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b1\u0010\u001dR\u0011\u0010\u0012\u001a\u00020\u00138F¢\u0006\u0006\u001a\u0004\b2\u00103R\u0011\u0010\u0014\u001a\u00020\u00158F¢\u0006\u0006\u001a\u0004\b4\u00105¨\u0006E"}, d2 = {"Lkotlinx/datetime/LocalDateTime;", "", "Ljava/io/Serializable;", "value", "Ljava/time/LocalDateTime;", "<init>", "(Ljava/time/LocalDateTime;)V", "year", "", "month", "day", "hour", "minute", "second", "nanosecond", "(IIIIIII)V", "Lkotlinx/datetime/Month;", "(ILkotlinx/datetime/Month;IIIII)V", "date", "Lkotlinx/datetime/LocalDate;", "time", "Lkotlinx/datetime/LocalTime;", "(Lkotlinx/datetime/LocalDate;Lkotlinx/datetime/LocalTime;)V", "Ljava/time/Month;", "dayOfMonth", "(ILjava/time/Month;IIIII)V", "getValue$kotlinx_datetime", "()Ljava/time/LocalDateTime;", "getYear", "()I", "monthNumber", "getMonthNumber$annotations", "()V", "getMonthNumber", "getMonth", "()Lkotlinx/datetime/Month;", "getDayOfMonth$annotations", "getDayOfMonth", "getDay", "dayOfWeek", "Lkotlinx/datetime/DayOfWeek;", "getDayOfWeek", "()Lkotlinx/datetime/DayOfWeek;", "Ljava/time/DayOfWeek;", "dayOfYear", "getDayOfYear", "getHour", "getMinute", "getSecond", "getNanosecond", "getDate", "()Lkotlinx/datetime/LocalDate;", "getTime", "()Lkotlinx/datetime/LocalTime;", "equals", "", "other", "", "hashCode", "toString", "", "compareTo", "readObject", "", "ois", "Ljava/io/ObjectInputStream;", "writeReplace", "Companion", "Formats", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
 @Serializable(with = LocalDateTimeSerializer.class)
-/* loaded from: classes5.dex */
 public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.Serializable {
     public static final Companion Companion = new Companion(null);
     private static final LocalDateTime MAX;
@@ -34,11 +31,11 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
     private final java.time.LocalDateTime value;
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Use the 'day' property instead", replaceWith = @ReplaceWith(expression = "this.day", imports = {}))
-    public static /* synthetic */ void getDayOfMonth$annotations() {
+    public static void getDayOfMonth$annotations() {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Use the 'month' property instead", replaceWith = @ReplaceWith(expression = "this.month.number", imports = {}))
-    public static /* synthetic */ void getMonthNumber$annotations() {
+    public static void getMonthNumber$annotations() {
     }
 
     public LocalDateTime(java.time.LocalDateTime value) {
@@ -50,51 +47,68 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
         return this.value;
     }
 
-    public /* synthetic */ LocalDateTime(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, DefaultConstructorMarker defaultConstructorMarker) {
+    public LocalDateTime(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, i2, i3, i4, i5, (i8 & 32) != 0 ? 0 : i6, (i8 & 64) != 0 ? 0 : i7);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public LocalDateTime(int i, int i2, int i3, int i4, int i5, int i6, int i7) {
-        this(r2);
-        try {
-            java.time.LocalDateTime of = java.time.LocalDateTime.of(i, i2, i3, i4, i5, i6, i7);
-            Intrinsics.checkNotNull(of);
-        } catch (DateTimeException e) {
-            throw new IllegalArgumentException(e);
-        }
+    public LocalDateTime(int r2, int r3, int r4, int r5, int r6, int r7, int r8) {
+        /*
+            r1 = this;
+            java.time.LocalDateTime r2 = java.time.LocalDateTime.of(r2, r3, r4, r5, r6, r7, r8)     // Catch: java.time.DateTimeException -> Lb
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r2)
+            r1.<init>(r2)
+            return
+        Lb:
+            r0 = move-exception
+            r1 = r0
+            java.lang.IllegalArgumentException r2 = new java.lang.IllegalArgumentException
+            r0 = r1
+            java.lang.Throwable r0 = (java.lang.Throwable) r0
+            r2.<init>(r0)
+            throw r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.datetime.LocalDateTime.<init>(int, int, int, int, int, int, int):void");
     }
 
-    public /* synthetic */ LocalDateTime(int i, Month month, int i2, int i3, int i4, int i5, int i6, int i7, DefaultConstructorMarker defaultConstructorMarker) {
+    public LocalDateTime(int i, Month month, int i2, int i3, int i4, int i5, int i6, int i7, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, month, i2, i3, i4, (i7 & 32) != 0 ? 0 : i5, (i7 & 64) != 0 ? 0 : i6);
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public LocalDateTime(int i, Month month, int i2, int i3, int i4, int i5, int i6) {
         this(i, MonthKt.getNumber(month), i2, i3, i4, i5, i6);
         Intrinsics.checkNotNullParameter(month, "month");
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public LocalDateTime(LocalDate date, LocalTime time) {
-        this(r2);
-        Intrinsics.checkNotNullParameter(date, "date");
-        Intrinsics.checkNotNullParameter(time, "time");
-        java.time.LocalDateTime of = java.time.LocalDateTime.of(date.getValue$kotlinx_datetime(), time.getValue$kotlinx_datetime());
-        Intrinsics.checkNotNullExpressionValue(of, "of(...)");
+    public LocalDateTime(kotlinx.datetime.LocalDate r2, kotlinx.datetime.LocalTime r3) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "date"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+            java.lang.String r0 = "time"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            java.time.LocalDate r2 = r2.getValue$kotlinx_datetime()
+            java.time.LocalTime r3 = r3.getValue$kotlinx_datetime()
+            java.time.LocalDateTime r2 = java.time.LocalDateTime.of(r2, r3)
+            java.lang.String r3 = "of(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r3)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.datetime.LocalDateTime.<init>(kotlinx.datetime.LocalDate, kotlinx.datetime.LocalTime):void");
     }
 
-    public /* synthetic */ LocalDateTime(int i, java.time.Month month, int i2, int i3, int i4, int i5, int i6, int i7, DefaultConstructorMarker defaultConstructorMarker) {
+    public LocalDateTime(int i, java.time.Month month, int i2, int i3, int i4, int i5, int i6, int i7, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, month, i2, i3, i4, (i7 & 32) != 0 ? 0 : i5, (i7 & 64) != 0 ? 0 : i6);
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     @Deprecated(message = "Use kotlinx.datetime.Month", replaceWith = @ReplaceWith(expression = "LocalDateTime(year, month.toKotlinMonth(), dayOfMonth, hour, minute, second, nanosecond)", imports = {}))
     public LocalDateTime(int i, java.time.Month month, int i2, int i3, int i4, int i5, int i6) {
         this(i, ConvertersKt.toKotlinMonth(month), i2, i3, i4, i5, i6);
@@ -109,8 +123,7 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
         return this.value.getMonthValue();
     }
 
-    /* renamed from: getMonth  reason: collision with other method in class */
-    public final Month m11600getMonth() {
+    public final Month m11601getMonth() {
         java.time.Month month = this.value.getMonth();
         Intrinsics.checkNotNullExpressionValue(month, "getMonth(...)");
         return ConvertersKt.toKotlinMonth(month);
@@ -130,8 +143,7 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
         return this.value.getDayOfMonth();
     }
 
-    /* renamed from: getDayOfWeek  reason: collision with other method in class */
-    public final DayOfWeek m11599getDayOfWeek() {
+    public final DayOfWeek m11600getDayOfWeek() {
         java.time.DayOfWeek dayOfWeek = this.value.getDayOfWeek();
         Intrinsics.checkNotNullExpressionValue(dayOfWeek, "getDayOfWeek(...)");
         return ConvertersKt.toKotlinDayOfWeek(dayOfWeek);
@@ -192,17 +204,15 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
         return localDateTime;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(LocalDateTime other) {
         Intrinsics.checkNotNullParameter(other, "other");
         return this.value.compareTo((ChronoLocalDateTime<?>) other.value);
     }
 
-    /* compiled from: LocalDateTimeJvm.kt */
     @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00050\tJ\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u000bH\u0007J%\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00050\t2\u0017\u0010\u0012\u001a\u0013\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00150\u0013¢\u0006\u0002\b\u0016J\f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00050\u001aR\u0014\u0010\f\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u000e\u0010\u0017\u001a\u00020\u0018X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Lkotlinx/datetime/LocalDateTime$Companion;", "", "<init>", "()V", "parse", "Lkotlinx/datetime/LocalDateTime;", "input", "", "format", "Lkotlinx/datetime/format/DateTimeFormat;", "isoString", "", "MIN", "getMIN$kotlinx_datetime", "()Lkotlinx/datetime/LocalDateTime;", "MAX", "getMAX$kotlinx_datetime", "Format", "builder", "Lkotlin/Function1;", "Lkotlinx/datetime/format/DateTimeFormatBuilder$WithDateTime;", "", "Lkotlin/ExtensionFunctionType;", "serialVersionUID", "", "serializer", "Lkotlinx/serialization/KSerializer;", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -227,7 +237,7 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
         }
 
         @Deprecated(level = DeprecationLevel.HIDDEN, message = "This overload is only kept for binary compatibility")
-        public final /* synthetic */ LocalDateTime parse(String isoString) {
+        public final LocalDateTime parse(String isoString) {
             Intrinsics.checkNotNullParameter(isoString, "isoString");
             return parse$default(this, isoString, null, 2, null);
         }
@@ -245,8 +255,7 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
             return LocalDateTimeFormat.Companion.build(builder);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ LocalDateTime parse$default(Companion companion, CharSequence charSequence, DateTimeFormat dateTimeFormat, int i, Object obj) {
+        public static LocalDateTime parse$default(Companion companion, CharSequence charSequence, DateTimeFormat dateTimeFormat, int i, Object obj) {
             if ((i & 2) != 0) {
                 dateTimeFormat = LocalDateTimeKt.getIsoDateTimeFormat();
             }
@@ -263,9 +272,7 @@ public final class LocalDateTime implements Comparable<LocalDateTime>, java.io.S
         MAX = new LocalDateTime(MAX2);
     }
 
-    /* compiled from: LocalDateTimeJvm.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lkotlinx/datetime/LocalDateTime$Formats;", "", "<init>", "()V", ExifInterface.TAG_RW2_ISO, "Lkotlinx/datetime/format/DateTimeFormat;", "Lkotlinx/datetime/LocalDateTime;", "getISO", "()Lkotlinx/datetime/format/DateTimeFormat;", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Formats {
         public static final Formats INSTANCE = new Formats();
         private static final DateTimeFormat<LocalDateTime> ISO = LocalDateTimeFormatKt.getISO_DATETIME();

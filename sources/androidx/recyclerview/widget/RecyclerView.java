@@ -21,8 +21,6 @@ import android.os.Trace;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.util.SparseArray;
-import android.view.Display;
-import android.view.FocusFinder;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
@@ -52,7 +50,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.widget.EdgeEffectCompat;
 import androidx.customview.poolingcontainer.PoolingContainer;
 import androidx.customview.view.AbsSavedState;
-import androidx.media3.extractor.ts.TsExtractor;
 import androidx.recyclerview.R;
 import androidx.recyclerview.widget.AdapterHelper;
 import androidx.recyclerview.widget.ChildHelper;
@@ -73,7 +70,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class RecyclerView extends ViewGroup implements ScrollingView, NestedScrollingChild2, NestedScrollingChild3 {
     static final int DEFAULT_ORIENTATION = 1;
     static final boolean DISPATCH_TEMP_DETACH = false;
@@ -192,8 +188,8 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     static final boolean ALLOW_SIZE_IN_UNSPECIFIED_SPEC = true;
     static final boolean ALLOW_THREAD_GAP_WORK = true;
     private static final Class<?>[] LAYOUT_MANAGER_CONSTRUCTOR_SIGNATURE = {Context.class, AttributeSet.class, Integer.TYPE, Integer.TYPE};
-    static final Interpolator sQuinticInterpolator = new Interpolator() { // from class: androidx.recyclerview.widget.RecyclerView.3
-        @Override // android.animation.TimeInterpolator
+    static final Interpolator sQuinticInterpolator = new Interpolator() {
+        @Override
         public float getInterpolation(float f) {
             float f2 = f - 1.0f;
             return (f2 * f2 * f2 * f2 * f2) + 1.0f;
@@ -201,24 +197,20 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     };
     static final StretchEdgeEffectFactory sDefaultEdgeEffectFactory = new StretchEdgeEffectFactory();
 
-    /* loaded from: classes3.dex */
     public interface ChildDrawingOrderCallback {
         int onGetChildDrawingOrder(int i, int i2);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnChildAttachStateChangeListener {
         void onChildViewAttachedToWindow(View view);
 
         void onChildViewDetachedFromWindow(View view);
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class OnFlingListener {
         public abstract boolean onFling(int i, int i2);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnItemTouchListener {
         boolean onInterceptTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent);
 
@@ -227,7 +219,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         void onTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent);
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class OnScrollListener {
         public void onScrollStateChanged(RecyclerView recyclerView, int i) {
         }
@@ -237,32 +228,28 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Orientation {
     }
 
-    /* loaded from: classes3.dex */
     public interface RecyclerListener {
         void onViewRecycled(ViewHolder viewHolder);
     }
 
-    /* loaded from: classes3.dex */
     public static class SimpleOnItemTouchListener implements OnItemTouchListener {
-        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override
         public boolean onInterceptTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
             return false;
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override
         public void onRequestDisallowInterceptTouchEvent(boolean z) {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override
         public void onTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class ViewCacheExtension {
         public abstract View getViewForPositionAndType(Recycler recycler, int i, int i2);
     }
@@ -300,8 +287,8 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mObserver = new RecyclerViewDataObserver();
         this.mRecycler = new Recycler();
         this.mViewInfoStore = new ViewInfoStore();
-        this.mUpdateChildViewsRunnable = new Runnable() { // from class: androidx.recyclerview.widget.RecyclerView.1
-            @Override // java.lang.Runnable
+        this.mUpdateChildViewsRunnable = new Runnable() {
+            @Override
             public void run() {
                 if (!RecyclerView.this.mFirstLayoutComplete || RecyclerView.this.isLayoutRequested()) {
                     return;
@@ -351,8 +338,8 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mNestedOffsets = new int[2];
         this.mReusableIntPair = new int[2];
         this.mPendingAccessibilityImportanceChange = new ArrayList();
-        this.mItemAnimatorRunner = new Runnable() { // from class: androidx.recyclerview.widget.RecyclerView.2
-            @Override // java.lang.Runnable
+        this.mItemAnimatorRunner = new Runnable() {
+            @Override
             public void run() {
                 if (RecyclerView.this.mItemAnimator != null) {
                     RecyclerView.this.mItemAnimator.runPendingAnimations();
@@ -362,19 +349,19 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         };
         this.mLastAutoMeasureNonExactMeasuredWidth = 0;
         this.mLastAutoMeasureNonExactMeasuredHeight = 0;
-        this.mViewInfoProcessCallback = new ViewInfoStore.ProcessCallback() { // from class: androidx.recyclerview.widget.RecyclerView.4
-            @Override // androidx.recyclerview.widget.ViewInfoStore.ProcessCallback
+        this.mViewInfoProcessCallback = new ViewInfoStore.ProcessCallback() {
+            @Override
             public void processDisappeared(ViewHolder viewHolder, ItemAnimator.ItemHolderInfo itemHolderInfo, ItemAnimator.ItemHolderInfo itemHolderInfo2) {
                 RecyclerView.this.mRecycler.unscrapView(viewHolder);
                 RecyclerView.this.animateDisappearance(viewHolder, itemHolderInfo, itemHolderInfo2);
             }
 
-            @Override // androidx.recyclerview.widget.ViewInfoStore.ProcessCallback
+            @Override
             public void processAppeared(ViewHolder viewHolder, ItemAnimator.ItemHolderInfo itemHolderInfo, ItemAnimator.ItemHolderInfo itemHolderInfo2) {
                 RecyclerView.this.animateAppearance(viewHolder, itemHolderInfo, itemHolderInfo2);
             }
 
-            @Override // androidx.recyclerview.widget.ViewInfoStore.ProcessCallback
+            @Override
             public void processPersistent(ViewHolder viewHolder, ItemAnimator.ItemHolderInfo itemHolderInfo, ItemAnimator.ItemHolderInfo itemHolderInfo2) {
                 viewHolder.setIsRecyclable(false);
                 boolean z = RecyclerView.this.mDataSetHasChangedAfterLayout;
@@ -388,13 +375,13 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 }
             }
 
-            @Override // androidx.recyclerview.widget.ViewInfoStore.ProcessCallback
+            @Override
             public void unused(ViewHolder viewHolder) {
                 RecyclerView.this.mLayout.removeAndRecycleView(viewHolder.itemView, RecyclerView.this.mRecycler);
             }
         };
-        DifferentialMotionFlingTarget differentialMotionFlingTarget = new DifferentialMotionFlingTarget() { // from class: androidx.recyclerview.widget.RecyclerView.5
-            @Override // androidx.core.view.DifferentialMotionFlingTarget
+        DifferentialMotionFlingTarget differentialMotionFlingTarget = new DifferentialMotionFlingTarget() {
+            @Override
             public boolean startDifferentialMotionFling(float f) {
                 int i2;
                 int i3;
@@ -415,12 +402,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 return RecyclerView.this.flingNoThresholdCheck(i2, i3);
             }
 
-            @Override // androidx.core.view.DifferentialMotionFlingTarget
+            @Override
             public void stopDifferentialMotionFling() {
                 RecyclerView.this.stopScroll();
             }
 
-            @Override // androidx.core.view.DifferentialMotionFlingTarget
+            @Override
             public float getScaledScrollFactor() {
                 float f;
                 boolean canScrollVertically = RecyclerView.this.mLayout.canScrollVertically();
@@ -499,7 +486,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         ViewCompat.setAccessibilityDelegate(this, recyclerViewAccessibilityDelegate);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return "androidx.recyclerview.widget.RecyclerView";
     }
@@ -557,24 +544,24 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     }
 
     private void initChildrenHelper() {
-        this.mChildHelper = new ChildHelper(new ChildHelper.Callback() { // from class: androidx.recyclerview.widget.RecyclerView.6
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+        this.mChildHelper = new ChildHelper(new ChildHelper.Callback() {
+            @Override
             public int getChildCount() {
                 return RecyclerView.this.getChildCount();
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void addView(View view, int i) {
                 RecyclerView.this.addView(view, i);
                 RecyclerView.this.dispatchChildAttached(view);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public int indexOfChild(View view) {
                 return RecyclerView.this.indexOfChild(view);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void removeViewAt(int i) {
                 View childAt = RecyclerView.this.getChildAt(i);
                 if (childAt != null) {
@@ -584,12 +571,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 RecyclerView.this.removeViewAt(i);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public View getChildAt(int i) {
                 return RecyclerView.this.getChildAt(i);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void removeAllViews() {
                 int childCount = getChildCount();
                 for (int i = 0; i < childCount; i++) {
@@ -600,12 +587,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 RecyclerView.this.removeAllViews();
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public ViewHolder getChildViewHolder(View view) {
                 return RecyclerView.getChildViewHolderInt(view);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void attachViewToParent(View view, int i, ViewGroup.LayoutParams layoutParams) {
                 ViewHolder childViewHolderInt = RecyclerView.getChildViewHolderInt(view);
                 if (childViewHolderInt != null) {
@@ -622,7 +609,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 RecyclerView.this.attachViewToParent(view, i, layoutParams);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void detachViewFromParent(int i) {
                 View childAt = getChildAt(i);
                 if (childAt != null) {
@@ -642,7 +629,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 RecyclerView.this.detachViewFromParent(i);
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void onEnteredHiddenState(View view) {
                 ViewHolder childViewHolderInt = RecyclerView.getChildViewHolderInt(view);
                 if (childViewHolderInt != null) {
@@ -650,7 +637,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 }
             }
 
-            @Override // androidx.recyclerview.widget.ChildHelper.Callback
+            @Override
             public void onLeftHiddenState(View view) {
                 ViewHolder childViewHolderInt = RecyclerView.getChildViewHolderInt(view);
                 if (childViewHolderInt != null) {
@@ -661,8 +648,8 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     }
 
     void initAdapterManager() {
-        this.mAdapterHelper = new AdapterHelper(new AdapterHelper.Callback() { // from class: androidx.recyclerview.widget.RecyclerView.7
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+        this.mAdapterHelper = new AdapterHelper(new AdapterHelper.Callback() {
+            @Override
             public ViewHolder findViewHolder(int i) {
                 ViewHolder findViewHolderForPosition = RecyclerView.this.findViewHolderForPosition(i, true);
                 if (findViewHolderForPosition == null) {
@@ -677,26 +664,26 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 return findViewHolderForPosition;
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void offsetPositionsForRemovingInvisible(int i, int i2) {
                 RecyclerView.this.offsetPositionRecordsForRemove(i, i2, true);
                 RecyclerView.this.mItemsAddedOrRemoved = true;
                 RecyclerView.this.mState.mDeletedInvisibleItemCountSincePreviousLayout += i2;
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void offsetPositionsForRemovingLaidOutOrNewView(int i, int i2) {
                 RecyclerView.this.offsetPositionRecordsForRemove(i, i2, false);
                 RecyclerView.this.mItemsAddedOrRemoved = true;
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void markViewHoldersUpdated(int i, int i2, Object obj) {
                 RecyclerView.this.viewRangeUpdate(i, i2, obj);
                 RecyclerView.this.mItemsChanged = true;
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void onDispatchFirstPass(AdapterHelper.UpdateOp updateOp) {
                 dispatchUpdate(updateOp);
             }
@@ -715,18 +702,18 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                 }
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void onDispatchSecondPass(AdapterHelper.UpdateOp updateOp) {
                 dispatchUpdate(updateOp);
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void offsetPositionsForAdd(int i, int i2) {
                 RecyclerView.this.offsetPositionRecordsForInsert(i, i2);
                 RecyclerView.this.mItemsAddedOrRemoved = true;
             }
 
-            @Override // androidx.recyclerview.widget.AdapterHelper.Callback
+            @Override
             public void offsetPositionsForMove(int i, int i2) {
                 RecyclerView.this.offsetPositionRecordsForMove(i, i2);
                 RecyclerView.this.mItemsAddedOrRemoved = true;
@@ -742,7 +729,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return this.mHasFixedSize;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void setClipToPadding(boolean z) {
         if (z != this.mClipToPadding) {
             invalidateGlows();
@@ -754,7 +741,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean getClipToPadding() {
         return this.mClipToPadding;
     }
@@ -786,8 +773,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         requestLayout();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeAndRecycleViews() {
+    void removeAndRecycleViews() {
         ItemAnimator itemAnimator = this.mItemAnimator;
         if (itemAnimator != null) {
             itemAnimator.endAnimations();
@@ -842,7 +828,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mRecyclerListeners.remove(recyclerListener);
     }
 
-    @Override // android.view.View
+    @Override
     public int getBaseline() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null) {
@@ -917,7 +903,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return this.mOnFlingListener;
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         SavedState savedState2 = this.mPendingSavedState;
@@ -934,7 +920,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -946,12 +932,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         requestLayout();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchSaveInstanceState(SparseArray<Parcelable> sparseArray) {
         dispatchFreezeSelfOnly(sparseArray);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchRestoreInstanceState(SparseArray<Parcelable> sparseArray) {
         dispatchThawSelfOnly(sparseArray);
     }
@@ -1149,12 +1135,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void scrollTo(int i, int i2) {
         Log.w(TAG, "RecyclerView does not support scrolling to an absolute position. Use scrollToPosition instead");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         if (super.dispatchKeyEvent(keyEvent)) {
             return true;
@@ -1212,7 +1198,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     public void scrollBy(int i, int i2) {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager == null) {
@@ -1466,7 +1452,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return Math.round(f2 * getHeight());
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeHorizontalScrollOffset() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null && layoutManager.canScrollHorizontally()) {
@@ -1475,7 +1461,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return 0;
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeHorizontalScrollExtent() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null && layoutManager.canScrollHorizontally()) {
@@ -1484,7 +1470,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return 0;
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeHorizontalScrollRange() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null && layoutManager.canScrollHorizontally()) {
@@ -1493,7 +1479,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return 0;
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeVerticalScrollOffset() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null && layoutManager.canScrollVertically()) {
@@ -1502,7 +1488,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return 0;
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeVerticalScrollExtent() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null && layoutManager.canScrollVertically()) {
@@ -1511,7 +1497,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return 0;
     }
 
-    @Override // android.view.View, androidx.core.view.ScrollingView
+    @Override
     public int computeVerticalScrollRange() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager != null && layoutManager.canScrollVertically()) {
@@ -1550,7 +1536,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mInterceptRequestLayoutDepth--;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public final void suppressLayout(boolean z) {
         if (z != this.mLayoutSuppressed) {
             assertNotInLayoutOrScroll("Do not suppressLayout in layout or scroll");
@@ -1570,7 +1556,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public final boolean isLayoutSuppressed() {
         return this.mLayoutSuppressed;
     }
@@ -1585,7 +1571,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return isLayoutSuppressed();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     @Deprecated
     public void setLayoutTransition(LayoutTransition layoutTransition) {
         if (layoutTransition == null) {
@@ -1645,141 +1631,16 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return fling(i, i2, 0, Integer.MAX_VALUE);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00bd A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00da A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00eb  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean fling(int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        float f;
-        float f2;
-        LayoutManager layoutManager = this.mLayout;
-        if (layoutManager == null) {
-            Log.e(TAG, "Cannot fling without a LayoutManager set. Call setLayoutManager with a non-null argument.");
-            return false;
-        } else if (this.mLayoutSuppressed) {
-            return false;
-        } else {
-            boolean canScrollHorizontally = layoutManager.canScrollHorizontally();
-            boolean canScrollVertically = this.mLayout.canScrollVertically();
-            if (!canScrollHorizontally || Math.abs(i) < i3) {
-                i = 0;
-            }
-            if (!canScrollVertically || Math.abs(i2) < i3) {
-                i2 = 0;
-            }
-            if (i == 0 && i2 == 0) {
-                return false;
-            }
-            if (i != 0) {
-                EdgeEffect edgeEffect = this.mLeftGlow;
-                if (edgeEffect != null && EdgeEffectCompat.getDistance(edgeEffect) != 0.0f) {
-                    int i7 = -i;
-                    if (shouldAbsorb(this.mLeftGlow, i7, getWidth())) {
-                        this.mLeftGlow.onAbsorb(i7);
-                        i = 0;
-                    }
-                    i5 = i;
-                    i = 0;
-                } else {
-                    EdgeEffect edgeEffect2 = this.mRightGlow;
-                    if (edgeEffect2 != null && EdgeEffectCompat.getDistance(edgeEffect2) != 0.0f) {
-                        if (shouldAbsorb(this.mRightGlow, i, getWidth())) {
-                            this.mRightGlow.onAbsorb(i);
-                            i = 0;
-                        }
-                        i5 = i;
-                        i = 0;
-                    }
-                }
-                if (i2 != 0) {
-                    EdgeEffect edgeEffect3 = this.mTopGlow;
-                    if (edgeEffect3 != null && EdgeEffectCompat.getDistance(edgeEffect3) != 0.0f) {
-                        int i8 = -i2;
-                        if (shouldAbsorb(this.mTopGlow, i8, getHeight())) {
-                            this.mTopGlow.onAbsorb(i8);
-                            i2 = 0;
-                        }
-                        i6 = 0;
-                    } else {
-                        EdgeEffect edgeEffect4 = this.mBottomGlow;
-                        if (edgeEffect4 != null && EdgeEffectCompat.getDistance(edgeEffect4) != 0.0f) {
-                            if (shouldAbsorb(this.mBottomGlow, i2, getHeight())) {
-                                this.mBottomGlow.onAbsorb(i2);
-                                i2 = 0;
-                            }
-                            i6 = 0;
-                        }
-                    }
-                    if (i5 == 0 || i2 != 0) {
-                        int i9 = -i4;
-                        i5 = Math.max(i9, Math.min(i5, i4));
-                        i2 = Math.max(i9, Math.min(i2, i4));
-                        startNestedScrollForType(1);
-                        this.mViewFlinger.fling(i5, i2);
-                    }
-                    if (i != 0 && i6 == 0) {
-                        return (i5 == 0 && i2 == 0) ? false : true;
-                    }
-                    f = i;
-                    f2 = i6;
-                    if (!dispatchNestedPreFling(f, f2)) {
-                        boolean z = canScrollHorizontally || canScrollVertically;
-                        dispatchNestedFling(f, f2, z);
-                        OnFlingListener onFlingListener = this.mOnFlingListener;
-                        if (onFlingListener != null && onFlingListener.onFling(i, i6)) {
-                            return true;
-                        }
-                        if (z) {
-                            startNestedScrollForType(1);
-                            int i10 = -i4;
-                            this.mViewFlinger.fling(Math.max(i10, Math.min(i, i4)), Math.max(i10, Math.min(i6, i4)));
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                i6 = i2;
-                i2 = 0;
-                if (i5 == 0) {
-                }
-                int i92 = -i4;
-                i5 = Math.max(i92, Math.min(i5, i4));
-                i2 = Math.max(i92, Math.min(i2, i4));
-                startNestedScrollForType(1);
-                this.mViewFlinger.fling(i5, i2);
-                if (i != 0) {
-                }
-                f = i;
-                f2 = i6;
-                if (!dispatchNestedPreFling(f, f2)) {
-                }
-                return false;
-            }
-            i5 = 0;
-            if (i2 != 0) {
-            }
-            i6 = i2;
-            i2 = 0;
-            if (i5 == 0) {
-            }
-            int i922 = -i4;
-            i5 = Math.max(i922, Math.min(i5, i4));
-            i2 = Math.max(i922, Math.min(i2, i4));
-            startNestedScrollForType(1);
-            this.mViewFlinger.fling(i5, i2);
-            if (i != 0) {
-            }
-            f = i;
-            f2 = i6;
-            if (!dispatchNestedPreFling(f, f2)) {
-            }
-            return false;
-        }
+    private boolean fling(int r7, int r8, int r9, int r10) {
+        /*
+            Method dump skipped, instructions count: 286
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.fling(int, int, int, int):boolean");
     }
 
     private void startNestedScrollForType(int i) {
@@ -1846,42 +1707,91 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return this.mMaxFlingVelocity;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0040  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0056  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void pullGlows(float f, float f2, float f3, float f4) {
-        boolean z;
-        boolean z2 = true;
-        if (f2 < 0.0f) {
-            ensureLeftGlow();
-            EdgeEffectCompat.onPullDistance(this.mLeftGlow, (-f2) / getWidth(), 1.0f - (f3 / getHeight()));
-        } else if (f2 <= 0.0f) {
-            z = false;
-            if (f4 >= 0.0f) {
-                ensureTopGlow();
-                EdgeEffectCompat.onPullDistance(this.mTopGlow, (-f4) / getHeight(), f / getWidth());
-            } else if (f4 > 0.0f) {
-                ensureBottomGlow();
-                EdgeEffectCompat.onPullDistance(this.mBottomGlow, f4 / getHeight(), 1.0f - (f / getWidth()));
-            } else {
-                z2 = z;
-            }
-            if (z2 && f2 == 0.0f && f4 == 0.0f) {
-                return;
-            }
-            postInvalidateOnAnimation();
-        } else {
-            ensureRightGlow();
-            EdgeEffectCompat.onPullDistance(this.mRightGlow, f2 / getWidth(), f3 / getHeight());
-        }
-        z = true;
-        if (f4 >= 0.0f) {
-        }
-        if (z2) {
-        }
-        postInvalidateOnAnimation();
+    private void pullGlows(float r7, float r8, float r9, float r10) {
+        /*
+            r6 = this;
+            r0 = 0
+            int r1 = (r8 > r0 ? 1 : (r8 == r0 ? 0 : -1))
+            r2 = 1065353216(0x3f800000, float:1.0)
+            r3 = 1
+            if (r1 >= 0) goto L21
+            r6.ensureLeftGlow()
+            android.widget.EdgeEffect r1 = r6.mLeftGlow
+            float r4 = -r8
+            int r5 = r6.getWidth()
+            float r5 = (float) r5
+            float r4 = r4 / r5
+            int r5 = r6.getHeight()
+            float r5 = (float) r5
+            float r9 = r9 / r5
+            float r9 = r2 - r9
+            androidx.core.widget.EdgeEffectCompat.onPullDistance(r1, r4, r9)
+        L1f:
+            r9 = r3
+            goto L3c
+        L21:
+            int r1 = (r8 > r0 ? 1 : (r8 == r0 ? 0 : -1))
+            if (r1 <= 0) goto L3b
+            r6.ensureRightGlow()
+            android.widget.EdgeEffect r1 = r6.mRightGlow
+            int r4 = r6.getWidth()
+            float r4 = (float) r4
+            float r4 = r8 / r4
+            int r5 = r6.getHeight()
+            float r5 = (float) r5
+            float r9 = r9 / r5
+            androidx.core.widget.EdgeEffectCompat.onPullDistance(r1, r4, r9)
+            goto L1f
+        L3b:
+            r9 = 0
+        L3c:
+            int r1 = (r10 > r0 ? 1 : (r10 == r0 ? 0 : -1))
+            if (r1 >= 0) goto L56
+            r6.ensureTopGlow()
+            android.widget.EdgeEffect r9 = r6.mTopGlow
+            float r1 = -r10
+            int r2 = r6.getHeight()
+            float r2 = (float) r2
+            float r1 = r1 / r2
+            int r2 = r6.getWidth()
+            float r2 = (float) r2
+            float r7 = r7 / r2
+            androidx.core.widget.EdgeEffectCompat.onPullDistance(r9, r1, r7)
+            goto L72
+        L56:
+            int r1 = (r10 > r0 ? 1 : (r10 == r0 ? 0 : -1))
+            if (r1 <= 0) goto L71
+            r6.ensureBottomGlow()
+            android.widget.EdgeEffect r9 = r6.mBottomGlow
+            int r1 = r6.getHeight()
+            float r1 = (float) r1
+            float r1 = r10 / r1
+            int r4 = r6.getWidth()
+            float r4 = (float) r4
+            float r7 = r7 / r4
+            float r2 = r2 - r7
+            androidx.core.widget.EdgeEffectCompat.onPullDistance(r9, r1, r2)
+            goto L72
+        L71:
+            r3 = r9
+        L72:
+            if (r3 != 0) goto L7e
+            int r7 = (r8 > r0 ? 1 : (r8 == r0 ? 0 : -1))
+            if (r7 != 0) goto L7e
+            int r7 = (r10 > r0 ? 1 : (r10 == r0 ? 0 : -1))
+            if (r7 == 0) goto L7d
+            goto L7e
+        L7d:
+            return
+        L7e:
+            r6.postInvalidateOnAnimation()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.pullGlows(float, float, float, float):void");
     }
 
     private void releaseGlows() {
@@ -2040,75 +1950,17 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return this.mEdgeEffectFactory;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0061  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0071  */
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public View focusSearch(View view, int i) {
-        View view2;
-        boolean z;
-        View onInterceptFocusSearch = this.mLayout.onInterceptFocusSearch(view, i);
-        if (onInterceptFocusSearch != null) {
-            return onInterceptFocusSearch;
-        }
-        boolean z2 = (this.mAdapter == null || this.mLayout == null || isComputingLayout() || this.mLayoutSuppressed) ? false : true;
-        FocusFinder focusFinder = FocusFinder.getInstance();
-        if (z2 && (i == 2 || i == 1)) {
-            if (this.mLayout.canScrollVertically()) {
-                if (focusFinder.findNextFocus(this, view, i == 2 ? TsExtractor.TS_STREAM_TYPE_HDMV_DTS : 33) == null) {
-                    z = true;
-                    if (!z && this.mLayout.canScrollHorizontally()) {
-                        z = focusFinder.findNextFocus(this, view, !((this.mLayout.getLayoutDirection() != 1) ^ (i != 2)) ? 66 : 17) == null;
-                    }
-                    if (z) {
-                        consumePendingUpdateOperations();
-                        if (findContainingItemView(view) == null) {
-                            return null;
-                        }
-                        startInterceptRequestLayout();
-                        this.mLayout.onFocusSearchFailed(view, i, this.mRecycler, this.mState);
-                        stopInterceptRequestLayout(false);
-                    }
-                    view2 = focusFinder.findNextFocus(this, view, i);
-                }
-            }
-            z = false;
-            if (!z) {
-                z = focusFinder.findNextFocus(this, view, !((this.mLayout.getLayoutDirection() != 1) ^ (i != 2)) ? 66 : 17) == null;
-            }
-            if (z) {
-            }
-            view2 = focusFinder.findNextFocus(this, view, i);
-        } else {
-            View findNextFocus = focusFinder.findNextFocus(this, view, i);
-            if (findNextFocus == null && z2) {
-                consumePendingUpdateOperations();
-                if (findContainingItemView(view) == null) {
-                    return null;
-                }
-                startInterceptRequestLayout();
-                view2 = this.mLayout.onFocusSearchFailed(view, i, this.mRecycler, this.mState);
-                stopInterceptRequestLayout(false);
-            } else {
-                view2 = findNextFocus;
-            }
-        }
-        if (view2 == null || view2.hasFocusable()) {
-            return isPreferredNextFocus(view, view2, i) ? view2 : super.focusSearch(view, i);
-        } else if (getFocusedChild() == null) {
-            return super.focusSearch(view, i);
-        } else {
-            requestChildOnScreen(view2, null);
-            return view;
-        }
+    public android.view.View focusSearch(android.view.View r8, int r9) {
+        /*
+            Method dump skipped, instructions count: 214
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.focusSearch(android.view.View, int):android.view.View");
     }
 
     private boolean isPreferredNextFocus(View view, View view2, int i) {
@@ -2152,7 +2004,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestChildFocus(View view, View view2) {
         if (!this.mLayout.onRequestChildFocus(this, this.mState, view, view2) && view2 != null) {
             requestChildOnScreen(view, view2);
@@ -2181,12 +2033,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mLayout.requestChildRectangleOnScreen(this, view, this.mTempRect, !this.mFirstLayoutComplete, view2 == null);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         return this.mLayout.requestChildRectangleOnScreen(this, view, rect, z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void addFocusables(ArrayList<View> arrayList, int i, int i2) {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager == null || !layoutManager.onAddFocusables(this, arrayList, i, i2)) {
@@ -2194,7 +2046,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean onRequestFocusInDescendants(int i, Rect rect) {
         if (isComputingLayout()) {
             return false;
@@ -2202,47 +2054,75 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return super.onRequestFocusInDescendants(i, rect);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0050, code lost:
-        if (r0 >= 30.0f) goto L17;
-     */
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     protected void onAttachedToWindow() {
-        float f;
-        super.onAttachedToWindow();
-        this.mLayoutOrScrollCounter = 0;
-        boolean z = true;
-        this.mIsAttached = true;
-        if (!this.mFirstLayoutComplete || isLayoutRequested()) {
-            z = false;
-        }
-        this.mFirstLayoutComplete = z;
-        this.mRecycler.onAttachedToWindow();
-        LayoutManager layoutManager = this.mLayout;
-        if (layoutManager != null) {
-            layoutManager.dispatchAttachedToWindow(this);
-        }
-        this.mPostedAnimatorRunner = false;
-        if (ALLOW_THREAD_GAP_WORK) {
-            GapWorker gapWorker = GapWorker.sGapWorker.get();
-            this.mGapWorker = gapWorker;
-            if (gapWorker == null) {
-                this.mGapWorker = new GapWorker();
-                Display display = ViewCompat.getDisplay(this);
-                if (!isInEditMode() && display != null) {
-                    f = display.getRefreshRate();
-                }
-                f = 60.0f;
-                this.mGapWorker.mFrameIntervalNs = 1.0E9f / f;
-                GapWorker.sGapWorker.set(this.mGapWorker);
-            }
-            this.mGapWorker.add(this);
-        }
+        /*
+            r4 = this;
+            super.onAttachedToWindow()
+            r0 = 0
+            r4.mLayoutOrScrollCounter = r0
+            r1 = 1
+            r4.mIsAttached = r1
+            boolean r2 = r4.mFirstLayoutComplete
+            if (r2 == 0) goto L14
+            boolean r2 = r4.isLayoutRequested()
+            if (r2 != 0) goto L14
+            goto L15
+        L14:
+            r1 = r0
+        L15:
+            r4.mFirstLayoutComplete = r1
+            androidx.recyclerview.widget.RecyclerView$Recycler r1 = r4.mRecycler
+            r1.onAttachedToWindow()
+            androidx.recyclerview.widget.RecyclerView$LayoutManager r1 = r4.mLayout
+            if (r1 == 0) goto L23
+            r1.dispatchAttachedToWindow(r4)
+        L23:
+            r4.mPostedAnimatorRunner = r0
+            boolean r0 = androidx.recyclerview.widget.RecyclerView.ALLOW_THREAD_GAP_WORK
+            if (r0 == 0) goto L6a
+            java.lang.ThreadLocal<androidx.recyclerview.widget.GapWorker> r0 = androidx.recyclerview.widget.GapWorker.sGapWorker
+            java.lang.Object r0 = r0.get()
+            androidx.recyclerview.widget.GapWorker r0 = (androidx.recyclerview.widget.GapWorker) r0
+            r4.mGapWorker = r0
+            if (r0 != 0) goto L65
+            androidx.recyclerview.widget.GapWorker r0 = new androidx.recyclerview.widget.GapWorker
+            r0.<init>()
+            r4.mGapWorker = r0
+            android.view.Display r0 = androidx.core.view.ViewCompat.getDisplay(r4)
+            boolean r1 = r4.isInEditMode()
+            if (r1 != 0) goto L53
+            if (r0 == 0) goto L53
+            float r0 = r0.getRefreshRate()
+            r1 = 1106247680(0x41f00000, float:30.0)
+            int r1 = (r0 > r1 ? 1 : (r0 == r1 ? 0 : -1))
+            if (r1 < 0) goto L53
+            goto L55
+        L53:
+            r0 = 1114636288(0x42700000, float:60.0)
+        L55:
+            androidx.recyclerview.widget.GapWorker r1 = r4.mGapWorker
+            r2 = 1315859240(0x4e6e6b28, float:1.0E9)
+            float r2 = r2 / r0
+            long r2 = (long) r2
+            r1.mFrameIntervalNs = r2
+            java.lang.ThreadLocal<androidx.recyclerview.widget.GapWorker> r0 = androidx.recyclerview.widget.GapWorker.sGapWorker
+            androidx.recyclerview.widget.GapWorker r1 = r4.mGapWorker
+            r0.set(r1)
+        L65:
+            androidx.recyclerview.widget.GapWorker r0 = r4.mGapWorker
+            r0.add(r4)
+        L6a:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.onAttachedToWindow():void");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         GapWorker gapWorker;
         super.onDetachedFromWindow();
@@ -2268,7 +2148,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mGapWorker = null;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean isAttachedToWindow() {
         return this.mIsAttached;
     }
@@ -2334,7 +2214,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return false;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         boolean z;
         if (this.mLayoutSuppressed) {
@@ -2448,7 +2328,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestDisallowInterceptTouchEvent(boolean z) {
         int size = this.mOnItemTouchListeners.size();
         for (int i = 0; i < size; i++) {
@@ -2457,146 +2337,17 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00f3  */
-    @Override // android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        if (this.mLayoutSuppressed || this.mIgnoreMotionEventTillDown) {
-            return false;
-        }
-        if (dispatchToOnItemTouchListeners(motionEvent)) {
-            cancelScroll();
-            return true;
-        }
-        LayoutManager layoutManager = this.mLayout;
-        if (layoutManager == null) {
-            return false;
-        }
-        boolean canScrollHorizontally = layoutManager.canScrollHorizontally();
-        boolean canScrollVertically = this.mLayout.canScrollVertically();
-        if (this.mVelocityTracker == null) {
-            this.mVelocityTracker = VelocityTracker.obtain();
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        int actionIndex = motionEvent.getActionIndex();
-        if (actionMasked == 0) {
-            int[] iArr = this.mNestedOffsets;
-            iArr[1] = 0;
-            iArr[0] = 0;
-        }
-        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-        int[] iArr2 = this.mNestedOffsets;
-        obtain.offsetLocation(iArr2[0], iArr2[1]);
-        if (actionMasked == 0) {
-            this.mScrollPointerId = motionEvent.getPointerId(0);
-            int x = (int) (motionEvent.getX() + 0.5f);
-            this.mLastTouchX = x;
-            this.mInitialTouchX = x;
-            int y = (int) (motionEvent.getY() + 0.5f);
-            this.mLastTouchY = y;
-            this.mInitialTouchY = y;
-            startNestedScrollForType(0);
-        } else if (actionMasked == 1) {
-            this.mVelocityTracker.addMovement(obtain);
-            this.mVelocityTracker.computeCurrentVelocity(1000, this.mMaxFlingVelocity);
-            float f = canScrollHorizontally ? -this.mVelocityTracker.getXVelocity(this.mScrollPointerId) : 0.0f;
-            float f2 = canScrollVertically ? -this.mVelocityTracker.getYVelocity(this.mScrollPointerId) : 0.0f;
-            if ((f == 0.0f && f2 == 0.0f) || !fling((int) f, (int) f2)) {
-                setScrollState(0);
-            }
-            resetScroll();
-            obtain.recycle();
-            return true;
-        } else if (actionMasked == 2) {
-            int findPointerIndex = motionEvent.findPointerIndex(this.mScrollPointerId);
-            if (findPointerIndex < 0) {
-                Log.e(TAG, "Error processing scroll; pointer index for id " + this.mScrollPointerId + " not found. Did any MotionEvents get skipped?");
-                return false;
-            }
-            int x2 = (int) (motionEvent.getX(findPointerIndex) + 0.5f);
-            int y2 = (int) (motionEvent.getY(findPointerIndex) + 0.5f);
-            int i = this.mLastTouchX - x2;
-            int i2 = this.mLastTouchY - y2;
-            if (this.mScrollState != 1) {
-                if (canScrollHorizontally) {
-                    int i3 = this.mTouchSlop;
-                    if (i > 0) {
-                        i = Math.max(0, i - i3);
-                    } else {
-                        i = Math.min(0, i + i3);
-                    }
-                    if (i != 0) {
-                        z = true;
-                        if (canScrollVertically) {
-                            int i4 = this.mTouchSlop;
-                            if (i2 > 0) {
-                                i2 = Math.max(0, i2 - i4);
-                            } else {
-                                i2 = Math.min(0, i2 + i4);
-                            }
-                            if (i2 != 0) {
-                                z = true;
-                            }
-                        }
-                        if (z) {
-                            setScrollState(1);
-                        }
-                    }
-                }
-                z = false;
-                if (canScrollVertically) {
-                }
-                if (z) {
-                }
-            }
-            if (this.mScrollState == 1) {
-                int[] iArr3 = this.mReusableIntPair;
-                iArr3[0] = 0;
-                iArr3[1] = 0;
-                int releaseHorizontalGlow = i - releaseHorizontalGlow(i, motionEvent.getY());
-                int releaseVerticalGlow = i2 - releaseVerticalGlow(i2, motionEvent.getX());
-                if (dispatchNestedPreScroll(canScrollHorizontally ? releaseHorizontalGlow : 0, canScrollVertically ? releaseVerticalGlow : 0, this.mReusableIntPair, this.mScrollOffset, 0)) {
-                    int[] iArr4 = this.mReusableIntPair;
-                    releaseHorizontalGlow -= iArr4[0];
-                    releaseVerticalGlow -= iArr4[1];
-                    int[] iArr5 = this.mNestedOffsets;
-                    int i5 = iArr5[0];
-                    int[] iArr6 = this.mScrollOffset;
-                    iArr5[0] = i5 + iArr6[0];
-                    iArr5[1] = iArr5[1] + iArr6[1];
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                int[] iArr7 = this.mScrollOffset;
-                this.mLastTouchX = x2 - iArr7[0];
-                this.mLastTouchY = y2 - iArr7[1];
-                if (scrollByInternal(canScrollHorizontally ? releaseHorizontalGlow : 0, canScrollVertically ? releaseVerticalGlow : 0, motionEvent, 0)) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                GapWorker gapWorker = this.mGapWorker;
-                if (gapWorker != null && (releaseHorizontalGlow != 0 || releaseVerticalGlow != 0)) {
-                    gapWorker.postFromTraversal(this, releaseHorizontalGlow, releaseVerticalGlow);
-                }
-            }
-        } else if (actionMasked == 3) {
-            cancelScroll();
-        } else if (actionMasked == 5) {
-            this.mScrollPointerId = motionEvent.getPointerId(actionIndex);
-            int x3 = (int) (motionEvent.getX(actionIndex) + 0.5f);
-            this.mLastTouchX = x3;
-            this.mInitialTouchX = x3;
-            int y3 = (int) (motionEvent.getY(actionIndex) + 0.5f);
-            this.mLastTouchY = y3;
-            this.mInitialTouchY = y3;
-        } else if (actionMasked == 6) {
-            onPointerUp(motionEvent);
-        }
-        this.mVelocityTracker.addMovement(obtain);
-        obtain.recycle();
-        return true;
+    public boolean onTouchEvent(android.view.MotionEvent r17) {
+        /*
+            Method dump skipped, instructions count: 481
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
     private void resetScroll() {
@@ -2627,7 +2378,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onGenericMotionEvent(MotionEvent motionEvent) {
         int i;
         boolean z;
@@ -2673,7 +2424,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager == null) {
@@ -2745,7 +2496,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         setMeasuredDimension(LayoutManager.chooseSize(i, getPaddingLeft() + getPaddingRight(), ViewCompat.getMinimumWidth(this)), LayoutManager.chooseSize(i2, getPaddingTop() + getPaddingBottom(), ViewCompat.getMinimumHeight(this)));
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i == i3 && i2 == i4) {
@@ -2766,8 +2517,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onEnterLayoutOrScroll() {
+    void onEnterLayoutOrScroll() {
         this.mLayoutOrScrollCounter++;
     }
 
@@ -2775,8 +2525,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         onExitLayoutOrScroll(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onExitLayoutOrScroll(boolean z) {
+    void onExitLayoutOrScroll(boolean z) {
         int i = this.mLayoutOrScrollCounter - 1;
         this.mLayoutOrScrollCounter = i;
         if (i < 1) {
@@ -2821,7 +2570,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return false;
     }
 
-    @Override // android.view.View, android.view.accessibility.AccessibilityEventSource
+    @Override
     public void sendAccessibilityEventUnchecked(AccessibilityEvent accessibilityEvent) {
         if (shouldDeferAccessibilityEvent(accessibilityEvent)) {
             return;
@@ -2829,7 +2578,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         super.sendAccessibilityEventUnchecked(accessibilityEvent);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         onPopulateAccessibilityEvent(accessibilityEvent);
         return true;
@@ -3214,7 +2963,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return (iArr[0] == i && iArr[1] == i2) ? false : true;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected void removeDetachedView(View view, boolean z) {
         ViewHolder childViewHolderInt = getChildViewHolderInt(view);
         if (childViewHolderInt != null) {
@@ -3270,7 +3019,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         Trace.beginSection(TRACE_ON_LAYOUT_TAG);
         dispatchLayout();
@@ -3278,7 +3027,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mFirstLayoutComplete = true;
     }
 
-    @Override // android.view.View, android.view.ViewParent
+    @Override
     public void requestLayout() {
         if (this.mInterceptRequestLayoutDepth == 0 && !this.mLayoutSuppressed) {
             super.requestLayout();
@@ -3295,7 +3044,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mRecycler.markItemDecorInsetsDirty();
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         boolean z;
         super.draw(canvas);
@@ -3362,7 +3111,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         int size = this.mItemDecorations.size();
@@ -3371,12 +3120,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return (layoutParams instanceof LayoutParams) && this.mLayout.checkLayoutParams((LayoutParams) layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager == null) {
@@ -3385,7 +3134,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return layoutManager.generateDefaultLayoutParams();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager == null) {
@@ -3394,7 +3143,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return layoutManager.generateLayoutParams(getContext(), attributeSet);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         LayoutManager layoutManager = this.mLayout;
         if (layoutManager == null) {
@@ -3571,19 +3320,31 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return getChildViewHolderInt(view);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0016, code lost:
-        return r3;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public View findContainingItemView(View view) {
-        ViewParent parent = view.getParent();
-        while (parent != null && parent != this && (parent instanceof View)) {
-            view = (View) parent;
-            parent = view.getParent();
-        }
-        return null;
+    public android.view.View findContainingItemView(android.view.View r3) {
+        /*
+            r2 = this;
+            android.view.ViewParent r0 = r3.getParent()
+        L4:
+            if (r0 == 0) goto L14
+            if (r0 == r2) goto L14
+            boolean r1 = r0 instanceof android.view.View
+            if (r1 == 0) goto L14
+            r3 = r0
+            android.view.View r3 = (android.view.View) r3
+            android.view.ViewParent r0 = r3.getParent()
+            goto L4
+        L14:
+            if (r0 != r2) goto L17
+            return r3
+        L17:
+            r2 = 0
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.findContainingItemView(android.view.View):android.view.View");
     }
 
     public ViewHolder findContainingViewHolder(View view) {
@@ -3594,8 +3355,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return getChildViewHolder(findContainingItemView);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ViewHolder getChildViewHolderInt(View view) {
+    static ViewHolder getChildViewHolderInt(View view) {
         if (view == null) {
             return null;
         }
@@ -3659,35 +3419,49 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return viewHolder;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0036 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    ViewHolder findViewHolderForPosition(int i, boolean z) {
-        int unfilteredChildCount = this.mChildHelper.getUnfilteredChildCount();
-        ViewHolder viewHolder = null;
-        for (int i2 = 0; i2 < unfilteredChildCount; i2++) {
-            ViewHolder childViewHolderInt = getChildViewHolderInt(this.mChildHelper.getUnfilteredChildAt(i2));
-            if (childViewHolderInt != null && !childViewHolderInt.isRemoved()) {
-                if (z) {
-                    if (childViewHolderInt.mPosition != i) {
-                        continue;
-                    }
-                    if (this.mChildHelper.isHidden(childViewHolderInt.itemView)) {
-                        return childViewHolderInt;
-                    }
-                    viewHolder = childViewHolderInt;
-                } else {
-                    if (childViewHolderInt.getLayoutPosition() != i) {
-                        continue;
-                    }
-                    if (this.mChildHelper.isHidden(childViewHolderInt.itemView)) {
-                    }
-                }
-            }
-        }
-        return viewHolder;
+    androidx.recyclerview.widget.RecyclerView.ViewHolder findViewHolderForPosition(int r6, boolean r7) {
+        /*
+            r5 = this;
+            androidx.recyclerview.widget.ChildHelper r0 = r5.mChildHelper
+            int r0 = r0.getUnfilteredChildCount()
+            r1 = 0
+            r2 = 0
+        L8:
+            if (r2 >= r0) goto L3a
+            androidx.recyclerview.widget.ChildHelper r3 = r5.mChildHelper
+            android.view.View r3 = r3.getUnfilteredChildAt(r2)
+            androidx.recyclerview.widget.RecyclerView$ViewHolder r3 = getChildViewHolderInt(r3)
+            if (r3 == 0) goto L37
+            boolean r4 = r3.isRemoved()
+            if (r4 != 0) goto L37
+            if (r7 == 0) goto L23
+            int r4 = r3.mPosition
+            if (r4 == r6) goto L2a
+            goto L37
+        L23:
+            int r4 = r3.getLayoutPosition()
+            if (r4 == r6) goto L2a
+            goto L37
+        L2a:
+            androidx.recyclerview.widget.ChildHelper r1 = r5.mChildHelper
+            android.view.View r4 = r3.itemView
+            boolean r1 = r1.isHidden(r4)
+            if (r1 == 0) goto L36
+            r1 = r3
+            goto L37
+        L36:
+            return r3
+        L37:
+            int r2 = r2 + 1
+            goto L8
+        L3a:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.findViewHolderForPosition(int, boolean):androidx.recyclerview.widget.RecyclerView$ViewHolder");
     }
 
     public ViewHolder findViewHolderForItemId(long j) {
@@ -3720,7 +3494,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return null;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean drawChild(Canvas canvas, View view, long j) {
         return super.drawChild(canvas, view, j);
     }
@@ -3819,9 +3593,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return !this.mFirstLayoutComplete || this.mDataSetHasChangedAfterLayout || this.mAdapterHelper.hasPendingUpdates();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class ViewFlinger implements Runnable {
+    class ViewFlinger implements Runnable {
         private int mLastFlingX;
         private int mLastFlingY;
         OverScroller mOverScroller;
@@ -3833,7 +3605,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             this.mOverScroller = new OverScroller(RecyclerView.this.getContext(), RecyclerView.sQuinticInterpolator);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             int i;
             int i2;
@@ -4024,13 +3796,11 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class RecyclerViewDataObserver extends AdapterDataObserver {
+    private class RecyclerViewDataObserver extends AdapterDataObserver {
         RecyclerViewDataObserver() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onChanged() {
             RecyclerView.this.assertNotInLayoutOrScroll(null);
             RecyclerView.this.mState.mStructureChanged = true;
@@ -4041,7 +3811,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             RecyclerView.this.requestLayout();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeChanged(int i, int i2, Object obj) {
             RecyclerView.this.assertNotInLayoutOrScroll(null);
             if (RecyclerView.this.mAdapterHelper.onItemRangeChanged(i, i2, obj)) {
@@ -4049,7 +3819,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeInserted(int i, int i2) {
             RecyclerView.this.assertNotInLayoutOrScroll(null);
             if (RecyclerView.this.mAdapterHelper.onItemRangeInserted(i, i2)) {
@@ -4057,7 +3827,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeRemoved(int i, int i2) {
             RecyclerView.this.assertNotInLayoutOrScroll(null);
             if (RecyclerView.this.mAdapterHelper.onItemRangeRemoved(i, i2)) {
@@ -4065,7 +3835,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeMoved(int i, int i2, int i3) {
             RecyclerView.this.assertNotInLayoutOrScroll(null);
             if (RecyclerView.this.mAdapterHelper.onItemRangeMoved(i, i2, i3)) {
@@ -4083,7 +3853,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             RecyclerView.this.requestLayout();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onStateRestorationPolicyChanged() {
             Adapter adapter;
             if (RecyclerView.this.mPendingSavedState == null || (adapter = RecyclerView.this.mAdapter) == null || !adapter.canRestoreState()) {
@@ -4093,7 +3863,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class EdgeEffectFactory {
         public static final int DIRECTION_BOTTOM = 3;
         public static final int DIRECTION_LEFT = 0;
@@ -4101,7 +3870,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         public static final int DIRECTION_TOP = 1;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface EdgeDirection {
         }
 
@@ -4110,27 +3878,23 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     static class StretchEdgeEffectFactory extends EdgeEffectFactory {
         StretchEdgeEffectFactory() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.EdgeEffectFactory
+        @Override
         protected EdgeEffect createEdgeEffect(RecyclerView recyclerView, int i) {
             return new EdgeEffect(recyclerView.getContext());
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class RecycledViewPool {
         private static final int DEFAULT_MAX_SCRAP = 5;
         SparseArray<ScrapData> mScrap = new SparseArray<>();
         int mAttachCountForClearing = 0;
         Set<Adapter<?>> mAttachedAdaptersForPoolingContainer = Collections.newSetFromMap(new IdentityHashMap());
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes3.dex */
-        public static class ScrapData {
+        static class ScrapData {
             final ArrayList<ViewHolder> mScrapHeap = new ArrayList<>();
             int mMaxScrap = 5;
             long mCreateRunningAverageNs = 0;
@@ -4307,15 +4071,13 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getNanoTime() {
+    long getNanoTime() {
         if (ALLOW_THREAD_GAP_WORK) {
             return System.nanoTime();
         }
         return 0L;
     }
 
-    /* loaded from: classes3.dex */
     public final class Recycler {
         static final int DEFAULT_CACHE_SIZE = 2;
         final ArrayList<ViewHolder> mAttachedScrap;
@@ -4347,8 +4109,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             updateViewCacheSize();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void updateViewCacheSize() {
+        void updateViewCacheSize() {
             this.mViewCacheMax = this.mRequestedCacheMax + (RecyclerView.this.mLayout != null ? RecyclerView.this.mLayout.mPrefetchMaxCountObserved : 0);
             for (int size = this.mCachedViews.size() - 1; size >= 0 && this.mCachedViews.size() > this.mViewCacheMax; size--) {
                 recycleCachedViewAt(size);
@@ -4443,178 +4204,16 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return tryGetViewHolderForPositionByDeadline(i, z, Long.MAX_VALUE).itemView;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Removed duplicated region for block: B:110:0x024d  */
-        /* JADX WARN: Removed duplicated region for block: B:111:0x0259  */
-        /* JADX WARN: Removed duplicated region for block: B:117:0x0274 A[ADDED_TO_REGION] */
-        /* JADX WARN: Removed duplicated region for block: B:18:0x0037  */
-        /* JADX WARN: Removed duplicated region for block: B:27:0x005c  */
-        /* JADX WARN: Removed duplicated region for block: B:29:0x005f  */
-        /* JADX WARN: Removed duplicated region for block: B:86:0x01c8  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public ViewHolder tryGetViewHolderForPositionByDeadline(int i, boolean z, long j) {
-            ViewHolder viewHolder;
-            boolean z2;
-            ViewHolder viewHolder2;
-            boolean z3;
-            boolean tryBindViewHolderByDeadline;
-            ViewGroup.LayoutParams layoutParams;
-            LayoutParams layoutParams2;
-            RecyclerView findNestedRecyclerView;
-            ViewCacheExtension viewCacheExtension;
-            View viewForPositionAndType;
-            if (i < 0 || i >= RecyclerView.this.mState.getItemCount()) {
-                throw new IndexOutOfBoundsException("Invalid item position " + i + "(" + i + "). Item count:" + RecyclerView.this.mState.getItemCount() + RecyclerView.this.exceptionLabel());
-            }
-            boolean z4 = true;
-            if (RecyclerView.this.mState.isPreLayout()) {
-                viewHolder = getChangedScrapViewForPosition(i);
-                if (viewHolder != null) {
-                    z2 = true;
-                    if (viewHolder == null && (viewHolder = getScrapOrHiddenOrCachedHolderForPosition(i, z)) != null) {
-                        if (validateViewHolderForOffsetPosition(viewHolder)) {
-                            if (!z) {
-                                viewHolder.addFlags(4);
-                                if (viewHolder.isScrap()) {
-                                    RecyclerView.this.removeDetachedView(viewHolder.itemView, false);
-                                    viewHolder.unScrap();
-                                } else if (viewHolder.wasReturnedFromScrap()) {
-                                    viewHolder.clearReturnedFromScrapFlag();
-                                }
-                                recycleViewHolderInternal(viewHolder);
-                            }
-                            viewHolder = null;
-                        } else {
-                            z2 = true;
-                        }
-                    }
-                    if (viewHolder == null) {
-                        int findPositionOffset = RecyclerView.this.mAdapterHelper.findPositionOffset(i);
-                        if (findPositionOffset < 0 || findPositionOffset >= RecyclerView.this.mAdapter.getItemCount()) {
-                            throw new IndexOutOfBoundsException("Inconsistency detected. Invalid item position " + i + "(offset:" + findPositionOffset + ").state:" + RecyclerView.this.mState.getItemCount() + RecyclerView.this.exceptionLabel());
-                        }
-                        int itemViewType = RecyclerView.this.mAdapter.getItemViewType(findPositionOffset);
-                        if (RecyclerView.this.mAdapter.hasStableIds() && (viewHolder = getScrapOrCachedViewForId(RecyclerView.this.mAdapter.getItemId(findPositionOffset), itemViewType, z)) != null) {
-                            viewHolder.mPosition = findPositionOffset;
-                            z2 = true;
-                        }
-                        if (viewHolder == null && (viewCacheExtension = this.mViewCacheExtension) != null && (viewForPositionAndType = viewCacheExtension.getViewForPositionAndType(this, i, itemViewType)) != null) {
-                            viewHolder = RecyclerView.this.getChildViewHolder(viewForPositionAndType);
-                            if (viewHolder == null) {
-                                throw new IllegalArgumentException("getViewForPositionAndType returned a view which does not have a ViewHolder" + RecyclerView.this.exceptionLabel());
-                            }
-                            if (viewHolder.shouldIgnore()) {
-                                throw new IllegalArgumentException("getViewForPositionAndType returned a view that is ignored. You must call stopIgnoring before returning this view." + RecyclerView.this.exceptionLabel());
-                            }
-                        }
-                        if (viewHolder == null) {
-                            if (RecyclerView.sVerboseLoggingEnabled) {
-                                Log.d(RecyclerView.TAG, "tryGetViewHolderForPositionByDeadline(" + i + ") fetching from shared pool");
-                            }
-                            viewHolder = getRecycledViewPool().getRecycledView(itemViewType);
-                            if (viewHolder != null) {
-                                viewHolder.resetInternal();
-                                if (RecyclerView.FORCE_INVALIDATE_DISPLAY_LIST) {
-                                    invalidateDisplayListInt(viewHolder);
-                                }
-                            }
-                        }
-                        if (viewHolder == null) {
-                            long nanoTime = RecyclerView.this.getNanoTime();
-                            if (j != Long.MAX_VALUE && !this.mRecyclerPool.willCreateInTime(itemViewType, nanoTime, j)) {
-                                return null;
-                            }
-                            viewHolder = RecyclerView.this.mAdapter.createViewHolder(RecyclerView.this, itemViewType);
-                            if (RecyclerView.ALLOW_THREAD_GAP_WORK && (findNestedRecyclerView = RecyclerView.findNestedRecyclerView(viewHolder.itemView)) != null) {
-                                viewHolder.mNestedRecyclerView = new WeakReference<>(findNestedRecyclerView);
-                            }
-                            this.mRecyclerPool.factorInCreateTime(itemViewType, RecyclerView.this.getNanoTime() - nanoTime);
-                            if (RecyclerView.sVerboseLoggingEnabled) {
-                                Log.d(RecyclerView.TAG, "tryGetViewHolderForPositionByDeadline created new ViewHolder");
-                            }
-                        }
-                    }
-                    viewHolder2 = viewHolder;
-                    z3 = z2;
-                    if (z3 && !RecyclerView.this.mState.isPreLayout() && viewHolder2.hasAnyOfTheFlags(8192)) {
-                        viewHolder2.setFlags(0, 8192);
-                        if (RecyclerView.this.mState.mRunSimpleAnimations) {
-                            RecyclerView.this.recordAnimationInfoIfBouncedHiddenView(viewHolder2, RecyclerView.this.mItemAnimator.recordPreLayoutInformation(RecyclerView.this.mState, viewHolder2, ItemAnimator.buildAdapterChangeFlagsForAnimations(viewHolder2) | 4096, viewHolder2.getUnmodifiedPayloads()));
-                        }
-                    }
-                    if (!RecyclerView.this.mState.isPreLayout() && viewHolder2.isBound()) {
-                        viewHolder2.mPreLayoutPosition = i;
-                    } else if (viewHolder2.isBound() || viewHolder2.needsUpdate() || viewHolder2.isInvalid()) {
-                        if (!RecyclerView.sDebugAssertionsEnabled && viewHolder2.isRemoved()) {
-                            throw new IllegalStateException("Removed holder should be bound and it should come here only in pre-layout. Holder: " + viewHolder2 + RecyclerView.this.exceptionLabel());
-                        }
-                        tryBindViewHolderByDeadline = tryBindViewHolderByDeadline(viewHolder2, RecyclerView.this.mAdapterHelper.findPositionOffset(i), i, j);
-                        layoutParams = viewHolder2.itemView.getLayoutParams();
-                        RecyclerView recyclerView = RecyclerView.this;
-                        if (layoutParams == null) {
-                            layoutParams2 = (LayoutParams) recyclerView.generateDefaultLayoutParams();
-                            viewHolder2.itemView.setLayoutParams(layoutParams2);
-                        } else if (!recyclerView.checkLayoutParams(layoutParams)) {
-                            layoutParams2 = (LayoutParams) RecyclerView.this.generateLayoutParams(layoutParams);
-                            viewHolder2.itemView.setLayoutParams(layoutParams2);
-                        } else {
-                            layoutParams2 = (LayoutParams) layoutParams;
-                        }
-                        layoutParams2.mViewHolder = viewHolder2;
-                        if (z3 || !tryBindViewHolderByDeadline) {
-                            z4 = false;
-                        }
-                        layoutParams2.mPendingInvalidate = z4;
-                        return viewHolder2;
-                    }
-                    tryBindViewHolderByDeadline = false;
-                    layoutParams = viewHolder2.itemView.getLayoutParams();
-                    RecyclerView recyclerView2 = RecyclerView.this;
-                    if (layoutParams == null) {
-                    }
-                    layoutParams2.mViewHolder = viewHolder2;
-                    if (z3) {
-                    }
-                    z4 = false;
-                    layoutParams2.mPendingInvalidate = z4;
-                    return viewHolder2;
-                }
-            } else {
-                viewHolder = null;
-            }
-            z2 = false;
-            if (viewHolder == null) {
-                if (validateViewHolderForOffsetPosition(viewHolder)) {
-                }
-            }
-            if (viewHolder == null) {
-            }
-            viewHolder2 = viewHolder;
-            z3 = z2;
-            if (z3) {
-                viewHolder2.setFlags(0, 8192);
-                if (RecyclerView.this.mState.mRunSimpleAnimations) {
-                }
-            }
-            if (!RecyclerView.this.mState.isPreLayout()) {
-            }
-            if (viewHolder2.isBound()) {
-            }
-            if (!RecyclerView.sDebugAssertionsEnabled) {
-            }
-            tryBindViewHolderByDeadline = tryBindViewHolderByDeadline(viewHolder2, RecyclerView.this.mAdapterHelper.findPositionOffset(i), i, j);
-            layoutParams = viewHolder2.itemView.getLayoutParams();
-            RecyclerView recyclerView22 = RecyclerView.this;
-            if (layoutParams == null) {
-            }
-            layoutParams2.mViewHolder = viewHolder2;
-            if (z3) {
-            }
-            z4 = false;
-            layoutParams2.mPendingInvalidate = z4;
-            return viewHolder2;
+        androidx.recyclerview.widget.RecyclerView.ViewHolder tryGetViewHolderForPositionByDeadline(int r17, boolean r18, long r19) {
+            /*
+                Method dump skipped, instructions count: 694
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.Recycler.tryGetViewHolderForPositionByDeadline(int, boolean, long):androidx.recyclerview.widget.RecyclerView$ViewHolder");
         }
 
         private void attachAccessibilityDelegateOnBind(ViewHolder viewHolder) {
@@ -4758,8 +4357,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void addViewHolderToRecycledViewPool(ViewHolder viewHolder, boolean z) {
+        void addViewHolderToRecycledViewPool(ViewHolder viewHolder, boolean z) {
             RecyclerView.clearNestedRecyclerViewIfNotNested(viewHolder);
             View view = viewHolder.itemView;
             if (RecyclerView.this.mAccessibilityDelegate != null) {
@@ -5130,13 +4728,11 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class Adapter<VH extends ViewHolder> {
         private final AdapterDataObservable mObservable = new AdapterDataObservable();
         private boolean mHasStableIds = false;
         private StateRestorationPolicy mStateRestorationPolicy = StateRestorationPolicy.ALLOW;
 
-        /* loaded from: classes3.dex */
         public enum StateRestorationPolicy {
             ALLOW,
             PREVENT_WHEN_EMPTY,
@@ -5307,8 +4903,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return this.mStateRestorationPolicy;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean canRestoreState() {
+        boolean canRestoreState() {
             int ordinal = this.mStateRestorationPolicy.ordinal();
             return ordinal != 1 ? ordinal != 2 : getItemCount() > 0;
         }
@@ -5344,7 +4939,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class LayoutManager {
         boolean mAutoMeasure;
         ChildHelper mChildHelper;
@@ -5365,12 +4959,10 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         private int mWidth;
         private int mWidthMode;
 
-        /* loaded from: classes3.dex */
         public interface LayoutPrefetchRegistry {
             void addPosition(int i, int i2);
         }
 
-        /* loaded from: classes3.dex */
         public static class Properties {
             public int orientation;
             public boolean reverseLayout;
@@ -5509,55 +5101,55 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
 
         public LayoutManager() {
-            ViewBoundsCheck.Callback callback = new ViewBoundsCheck.Callback() { // from class: androidx.recyclerview.widget.RecyclerView.LayoutManager.1
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+            ViewBoundsCheck.Callback callback = new ViewBoundsCheck.Callback() {
+                @Override
                 public View getChildAt(int i) {
                     return LayoutManager.this.getChildAt(i);
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getParentStart() {
                     return LayoutManager.this.getPaddingLeft();
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getParentEnd() {
                     return LayoutManager.this.getWidth() - LayoutManager.this.getPaddingRight();
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getChildStart(View view) {
                     return LayoutManager.this.getDecoratedLeft(view) - ((LayoutParams) view.getLayoutParams()).leftMargin;
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getChildEnd(View view) {
                     return LayoutManager.this.getDecoratedRight(view) + ((LayoutParams) view.getLayoutParams()).rightMargin;
                 }
             };
             this.mHorizontalBoundCheckCallback = callback;
-            ViewBoundsCheck.Callback callback2 = new ViewBoundsCheck.Callback() { // from class: androidx.recyclerview.widget.RecyclerView.LayoutManager.2
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+            ViewBoundsCheck.Callback callback2 = new ViewBoundsCheck.Callback() {
+                @Override
                 public View getChildAt(int i) {
                     return LayoutManager.this.getChildAt(i);
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getParentStart() {
                     return LayoutManager.this.getPaddingTop();
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getParentEnd() {
                     return LayoutManager.this.getHeight() - LayoutManager.this.getPaddingBottom();
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getChildStart(View view) {
                     return LayoutManager.this.getDecoratedTop(view) - ((LayoutParams) view.getLayoutParams()).topMargin;
                 }
 
-                @Override // androidx.recyclerview.widget.ViewBoundsCheck.Callback
+                @Override
                 public int getChildEnd(View view) {
                     return LayoutManager.this.getDecoratedBottom(view) + ((LayoutParams) view.getLayoutParams()).bottomMargin;
                 }
@@ -6156,13 +5748,11 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean shouldReMeasureChild(View view, int i, int i2, LayoutParams layoutParams) {
+        boolean shouldReMeasureChild(View view, int i, int i2, LayoutParams layoutParams) {
             return (this.mMeasurementCacheEnabled && isMeasurementUpToDate(view.getMeasuredWidth(), i, layoutParams.width) && isMeasurementUpToDate(view.getMeasuredHeight(), i2, layoutParams.height)) ? false : true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean shouldMeasureChild(View view, int i, int i2, LayoutParams layoutParams) {
+        boolean shouldMeasureChild(View view, int i, int i2, LayoutParams layoutParams) {
             return (!view.isLayoutRequested() && this.mMeasurementCacheEnabled && isMeasurementUpToDate(view.getWidth(), i, layoutParams.width) && isMeasurementUpToDate(view.getHeight(), i2, layoutParams.height)) ? false : true;
         }
 
@@ -6201,75 +5791,98 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:4:0x000a, code lost:
-            if (r3 >= 0) goto L8;
-         */
-        @Deprecated
+        @java.lang.Deprecated
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public static int getChildMeasureSpec(int i, int i2, int i3, boolean z) {
-            int i4 = i - i2;
-            int i5 = 0;
-            int max = Math.max(0, i4);
-            if (!z) {
-                if (i3 < 0) {
-                    if (i3 == -1) {
-                        i3 = max;
-                    } else {
-                        if (i3 == -2) {
-                            i5 = Integer.MIN_VALUE;
-                            i3 = max;
-                        }
-                        i3 = 0;
-                    }
-                }
-                i5 = 1073741824;
-            }
-            return View.MeasureSpec.makeMeasureSpec(i3, i5);
+        public static int getChildMeasureSpec(int r1, int r2, int r3, boolean r4) {
+            /*
+                int r1 = r1 - r2
+                r2 = 0
+                int r1 = java.lang.Math.max(r2, r1)
+                r0 = 1073741824(0x40000000, float:2.0)
+                if (r4 == 0) goto Lf
+                if (r3 < 0) goto Ld
+                goto L11
+            Ld:
+                r3 = r2
+                goto L1e
+            Lf:
+                if (r3 < 0) goto L13
+            L11:
+                r2 = r0
+                goto L1e
+            L13:
+                r4 = -1
+                if (r3 != r4) goto L18
+                r3 = r1
+                goto L11
+            L18:
+                r4 = -2
+                if (r3 != r4) goto Ld
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r3 = r1
+            L1e:
+                int r1 = android.view.View.MeasureSpec.makeMeasureSpec(r3, r2)
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.LayoutManager.getChildMeasureSpec(int, int, int, boolean):int");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:9:0x0017, code lost:
-            if (r5 == 1073741824) goto L8;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public static int getChildMeasureSpec(int i, int i2, int i3, int i4, boolean z) {
-            int max = Math.max(0, i - i3);
-            if (z) {
-                if (i4 < 0) {
-                    if (i4 == -1) {
-                        if (i2 != Integer.MIN_VALUE) {
-                            if (i2 != 0) {
-                            }
-                        }
-                        i4 = max;
-                    }
-                    i2 = 0;
-                    i4 = 0;
-                }
-                i2 = 1073741824;
-            } else {
-                if (i4 < 0) {
-                    if (i4 != -1) {
-                        if (i4 == -2) {
-                            if (i2 == Integer.MIN_VALUE || i2 == 1073741824) {
-                                i4 = max;
-                                i2 = Integer.MIN_VALUE;
-                            } else {
-                                i4 = max;
-                                i2 = 0;
-                            }
-                        }
-                        i2 = 0;
-                        i4 = 0;
-                    }
-                    i4 = max;
-                }
-                i2 = 1073741824;
-            }
-            return View.MeasureSpec.makeMeasureSpec(i4, i2);
+        public static int getChildMeasureSpec(int r4, int r5, int r6, int r7, boolean r8) {
+            /*
+                int r4 = r4 - r6
+                r6 = 0
+                int r4 = java.lang.Math.max(r6, r4)
+                r0 = -2
+                r1 = -1
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r3 = 1073741824(0x40000000, float:2.0)
+                if (r8 == 0) goto L1a
+                if (r7 < 0) goto L11
+                goto L1c
+            L11:
+                if (r7 != r1) goto L2f
+                if (r5 == r2) goto L20
+                if (r5 == 0) goto L2f
+                if (r5 == r3) goto L20
+                goto L2f
+            L1a:
+                if (r7 < 0) goto L1e
+            L1c:
+                r5 = r3
+                goto L31
+            L1e:
+                if (r7 != r1) goto L22
+            L20:
+                r7 = r4
+                goto L31
+            L22:
+                if (r7 != r0) goto L2f
+                if (r5 == r2) goto L2c
+                if (r5 != r3) goto L29
+                goto L2c
+            L29:
+                r7 = r4
+                r5 = r6
+                goto L31
+            L2c:
+                r7 = r4
+                r5 = r2
+                goto L31
+            L2f:
+                r5 = r6
+                r7 = r5
+            L31:
+                int r4 = android.view.View.MeasureSpec.makeMeasureSpec(r7, r5)
+                return r4
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.RecyclerView.LayoutManager.getChildMeasureSpec(int, int, int, int, boolean):int");
         }
 
         public int getDecoratedMeasuredWidth(View view) {
@@ -6473,8 +6086,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
+        void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             onInitializeAccessibilityNodeInfo(this.mRecyclerView.mRecycler, this.mRecyclerView.mState, accessibilityNodeInfoCompat);
         }
 
@@ -6511,8 +6123,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void onInitializeAccessibilityNodeInfoForItem(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
+        void onInitializeAccessibilityNodeInfoForItem(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             ViewHolder childViewHolderInt = RecyclerView.getChildViewHolderInt(view);
             if (childViewHolderInt == null || childViewHolderInt.isRemoved() || this.mChildHelper.isHidden(childViewHolderInt.itemView)) {
                 return;
@@ -6544,8 +6155,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return this.mRecyclerView.mAdapter.getItemCount();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean performAccessibilityAction(int i, Bundle bundle) {
+        boolean performAccessibilityAction(int i, Bundle bundle) {
             return performAccessibilityAction(this.mRecyclerView.mRecycler, this.mRecyclerView.mState, i, bundle);
         }
 
@@ -6613,8 +6223,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean performAccessibilityActionForItem(View view, int i, Bundle bundle) {
+        boolean performAccessibilityActionForItem(View view, int i, Bundle bundle) {
             return performAccessibilityActionForItem(this.mRecyclerView.mRecycler, this.mRecyclerView.mState, view, i, bundle);
         }
 
@@ -6633,8 +6242,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             setMeasureSpecs(View.MeasureSpec.makeMeasureSpec(recyclerView.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(recyclerView.getHeight(), 1073741824));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasFlexibleChildInBothOrientations() {
+        boolean hasFlexibleChildInBothOrientations() {
             int childCount = getChildCount();
             for (int i = 0; i < childCount; i++) {
                 ViewGroup.LayoutParams layoutParams = getChildAt(i).getLayoutParams();
@@ -6646,7 +6254,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class ItemDecoration {
         @Deprecated
         public void onDraw(Canvas canvas, RecyclerView recyclerView) {
@@ -6674,7 +6281,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class ViewHolder {
         static final int FLAG_ADAPTER_FULLUPDATE = 1024;
         static final int FLAG_ADAPTER_POSITION_UNKNOWN = 512;
@@ -6751,8 +6357,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean shouldIgnore() {
+        boolean shouldIgnore() {
             return (this.mFlags & 128) != 0;
         }
 
@@ -6835,8 +6440,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             this.mInChangeScrap = z;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean isInvalid() {
+        boolean isInvalid() {
             return (this.mFlags & 4) != 0;
         }
 
@@ -6844,13 +6448,11 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return (this.mFlags & 2) != 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean isBound() {
+        boolean isBound() {
             return (this.mFlags & 1) != 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean isRemoved() {
+        boolean isRemoved() {
             return (this.mFlags & 8) != 0;
         }
 
@@ -7064,82 +6666,81 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         new FastScroller(this, stateListDrawable, drawable, stateListDrawable2, drawable2, resources.getDimensionPixelSize(R.dimen.fastscroll_default_thickness), resources.getDimensionPixelSize(R.dimen.fastscroll_minimum_range), resources.getDimensionPixelOffset(R.dimen.fastscroll_margin));
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public void setNestedScrollingEnabled(boolean z) {
         getScrollingChildHelper().setNestedScrollingEnabled(z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean isNestedScrollingEnabled() {
         return getScrollingChildHelper().isNestedScrollingEnabled();
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean startNestedScroll(int i) {
         return getScrollingChildHelper().startNestedScroll(i);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean startNestedScroll(int i, int i2) {
         return getScrollingChildHelper().startNestedScroll(i, i2);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public void stopNestedScroll() {
         getScrollingChildHelper().stopNestedScroll();
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public void stopNestedScroll(int i) {
         getScrollingChildHelper().stopNestedScroll(i);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean hasNestedScrollingParent() {
         return getScrollingChildHelper().hasNestedScrollingParent();
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean hasNestedScrollingParent(int i) {
         return getScrollingChildHelper().hasNestedScrollingParent(i);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr) {
         return getScrollingChildHelper().dispatchNestedScroll(i, i2, i3, i4, iArr);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr, int i5) {
         return getScrollingChildHelper().dispatchNestedScroll(i, i2, i3, i4, iArr, i5);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild3
+    @Override
     public final void dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
         getScrollingChildHelper().dispatchNestedScroll(i, i2, i3, i4, iArr, i5, iArr2);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedPreScroll(int i, int i2, int[] iArr, int[] iArr2) {
         return getScrollingChildHelper().dispatchNestedPreScroll(i, i2, iArr, iArr2);
     }
 
-    @Override // androidx.core.view.NestedScrollingChild2
+    @Override
     public boolean dispatchNestedPreScroll(int i, int i2, int[] iArr, int[] iArr2, int i3) {
         return getScrollingChildHelper().dispatchNestedPreScroll(i, i2, iArr, iArr2, i3);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedFling(float f, float f2, boolean z) {
         return getScrollingChildHelper().dispatchNestedFling(f, f2, z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedPreFling(float f, float f2) {
         return getScrollingChildHelper().dispatchNestedPreFling(f, f2);
     }
 
-    /* loaded from: classes3.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         final Rect mDecorInsets;
         boolean mInsetsDirty;
@@ -7220,7 +6821,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class AdapterDataObserver {
         public void onChanged() {
         }
@@ -7245,7 +6845,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class SmoothScroller {
         private LayoutManager mLayoutManager;
         private boolean mPendingInitialRun;
@@ -7256,7 +6855,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         private int mTargetPosition = -1;
         private final Action mRecyclingAction = new Action(0, 0);
 
-        /* loaded from: classes3.dex */
         public interface ScrollVectorProvider {
             PointF computeScrollVectorForPosition(int i);
         }
@@ -7305,8 +6903,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return this.mLayoutManager;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public final void stop() {
+        protected final void stop() {
             if (this.mRunning) {
                 this.mRunning = false;
                 onStop();
@@ -7390,14 +6987,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public void normalize(PointF pointF) {
+        protected void normalize(PointF pointF) {
             float sqrt = (float) Math.sqrt((pointF.x * pointF.x) + (pointF.y * pointF.y));
             pointF.x /= sqrt;
             pointF.y /= sqrt;
         }
 
-        /* loaded from: classes3.dex */
         public static class Action {
             public static final int UNDEFINED_DURATION = Integer.MIN_VALUE;
             private boolean mChanged;
@@ -7509,9 +7104,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class AdapterDataObservable extends Observable<AdapterDataObserver> {
+    static class AdapterDataObservable extends Observable<AdapterDataObserver> {
         AdapterDataObservable() {
         }
 
@@ -7560,21 +7153,19 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.recyclerview.widget.RecyclerView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -7590,7 +7181,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeParcelable(this.mLayoutState, 0);
@@ -7601,7 +7192,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class State {
         static final int STEP_ANIMATIONS = 4;
         static final int STEP_LAYOUT = 2;
@@ -7630,8 +7220,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void prepareForNestedPrefetch(Adapter adapter) {
+        void prepareForNestedPrefetch(Adapter adapter) {
             this.mLayoutStep = 1;
             this.mItemCount = adapter.getItemCount();
             this.mInPreLayout = false;
@@ -7710,12 +7299,11 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     private class ItemAnimatorRestoreListener implements ItemAnimator.ItemAnimatorListener {
         ItemAnimatorRestoreListener() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator.ItemAnimatorListener
+        @Override
         public void onAnimationFinished(ViewHolder viewHolder) {
             viewHolder.setIsRecyclable(true);
             if (viewHolder.mShadowedHolder != null && viewHolder.mShadowingHolder == null) {
@@ -7729,7 +7317,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class ItemAnimator {
         public static final int FLAG_APPEARED_IN_PRE_LAYOUT = 4096;
         public static final int FLAG_CHANGED = 2;
@@ -7744,18 +7331,14 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         private long mChangeDuration = 250;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface AdapterChanges {
         }
 
-        /* loaded from: classes3.dex */
         public interface ItemAnimatorFinishedListener {
             void onAnimationsFinished();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes3.dex */
-        public interface ItemAnimatorListener {
+        interface ItemAnimatorListener {
             void onAnimationFinished(ViewHolder viewHolder);
         }
 
@@ -7892,7 +7475,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             return new ItemHolderInfo();
         }
 
-        /* loaded from: classes3.dex */
         public static class ItemHolderInfo {
             public int bottom;
             public int changeFlags;
@@ -7915,7 +7497,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected int getChildDrawingOrder(int i, int i2) {
         ChildDrawingOrderCallback childDrawingOrderCallback = this.mChildDrawingOrderCallback;
         if (childDrawingOrderCallback == null) {
@@ -7931,7 +7513,6 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         return this.mScrollingChildHelper;
     }
 
-    /* loaded from: classes3.dex */
     private static final class Api35Impl {
         private Api35Impl() {
         }

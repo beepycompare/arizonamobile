@@ -6,14 +6,13 @@ import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes4.dex */
 public class NavigationMenuView extends RecyclerView implements MenuView {
-    @Override // androidx.appcompat.view.menu.MenuView
+    @Override
     public int getWindowAnimations() {
         return 0;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView
+    @Override
     public void initialize(MenuBuilder menuBuilder) {
     }
 

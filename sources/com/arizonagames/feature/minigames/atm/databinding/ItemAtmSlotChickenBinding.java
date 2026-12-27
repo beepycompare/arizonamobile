@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.atm.R;
-/* loaded from: classes.dex */
 public final class ItemAtmSlotChickenBinding implements ViewBinding {
     public final ConstraintLayout billsContainer;
     private final FrameLayout rootView;
@@ -25,7 +24,7 @@ public final class ItemAtmSlotChickenBinding implements ViewBinding {
         this.tray = frameLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

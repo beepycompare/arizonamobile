@@ -11,117 +11,109 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class DelegatingScheduledExecutorService implements ScheduledExecutorService {
+class DelegatingScheduledExecutorService implements ScheduledExecutorService {
     private final ExecutorService delegate;
     private final ScheduledExecutorService scheduler;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DelegatingScheduledExecutorService(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
+    DelegatingScheduledExecutorService(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
         this.delegate = executorService;
         this.scheduler = scheduledExecutorService;
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public void shutdown() {
         throw new UnsupportedOperationException("Shutting down is not allowed.");
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public List<Runnable> shutdownNow() {
         throw new UnsupportedOperationException("Shutting down is not allowed.");
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isShutdown() {
         return this.delegate.isShutdown();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isTerminated() {
         return this.delegate.isTerminated();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean awaitTermination(long j, TimeUnit timeUnit) throws InterruptedException {
         return this.delegate.awaitTermination(j, timeUnit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> Future<T> submit(Callable<T> callable) {
         return this.delegate.submit(callable);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> Future<T> submit(Runnable runnable, T t) {
         return this.delegate.submit(runnable, t);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public Future<?> submit(Runnable runnable) {
         return this.delegate.submit(runnable);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection) throws InterruptedException {
         return this.delegate.invokeAll(collection);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws InterruptedException {
         return this.delegate.invokeAll(collection, j, timeUnit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> collection) throws ExecutionException, InterruptedException {
         return (T) this.delegate.invokeAny(collection);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
         return (T) this.delegate.invokeAny(collection, j, timeUnit);
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public void execute(Runnable runnable) {
         this.delegate.execute(runnable);
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
+    @Override
     public ScheduledFuture<?> schedule(final Runnable runnable, final long j, final TimeUnit timeUnit) {
-        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.concurrent.DelegatingScheduledFuture.Resolver
+        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() {
+            @Override
             public final ScheduledFuture addCompleter(DelegatingScheduledFuture.Completer completer) {
-                return DelegatingScheduledExecutorService.this.m9740x1338b4cd(runnable, j, timeUnit, completer);
+                return DelegatingScheduledExecutorService.this.m9741x1338b4cd(runnable, j, timeUnit, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$schedule$2$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ ScheduledFuture m9740x1338b4cd(final Runnable runnable, long j, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
-        return this.scheduler.schedule(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+    ScheduledFuture m9741x1338b4cd(final Runnable runnable, long j, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
+        return this.scheduler.schedule(new Runnable() {
+            @Override
             public final void run() {
-                DelegatingScheduledExecutorService.this.m9739x3777390c(runnable, completer);
+                DelegatingScheduledExecutorService.this.m9740x3777390c(runnable, completer);
             }
         }, j, timeUnit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$schedule$1$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ void m9739x3777390c(final Runnable runnable, final DelegatingScheduledFuture.Completer completer) {
-        this.delegate.execute(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+    void m9740x3777390c(final Runnable runnable, final DelegatingScheduledFuture.Completer completer) {
+        this.delegate.execute(new Runnable() {
+            @Override
             public final void run() {
                 DelegatingScheduledExecutorService.lambda$schedule$0(runnable, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$schedule$0(Runnable runnable, DelegatingScheduledFuture.Completer completer) {
+    static void lambda$schedule$0(Runnable runnable, DelegatingScheduledFuture.Completer completer) {
         try {
             runnable.run();
             completer.set(null);
@@ -130,40 +122,35 @@ public class DelegatingScheduledExecutorService implements ScheduledExecutorServ
         }
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
+    @Override
     public <V> ScheduledFuture<V> schedule(final Callable<V> callable, final long j, final TimeUnit timeUnit) {
-        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda8
-            @Override // com.google.firebase.concurrent.DelegatingScheduledFuture.Resolver
+        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() {
+            @Override
             public final ScheduledFuture addCompleter(DelegatingScheduledFuture.Completer completer) {
-                return DelegatingScheduledExecutorService.this.m9742xa67d2810(callable, j, timeUnit, completer);
+                return DelegatingScheduledExecutorService.this.m9743xa67d2810(callable, j, timeUnit, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$schedule$5$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ ScheduledFuture m9742xa67d2810(final Callable callable, long j, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
-        return this.scheduler.schedule(new Callable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda10
-            @Override // java.util.concurrent.Callable
+    ScheduledFuture m9743xa67d2810(final Callable callable, long j, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
+        return this.scheduler.schedule(new Callable() {
+            @Override
             public final Object call() {
-                return DelegatingScheduledExecutorService.this.m9741xcabbac4f(callable, completer);
+                return DelegatingScheduledExecutorService.this.m9742xcabbac4f(callable, completer);
             }
         }, j, timeUnit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$schedule$4$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ Future m9741xcabbac4f(final Callable callable, final DelegatingScheduledFuture.Completer completer) throws Exception {
-        return this.delegate.submit(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda9
-            @Override // java.lang.Runnable
+    Future m9742xcabbac4f(final Callable callable, final DelegatingScheduledFuture.Completer completer) throws Exception {
+        return this.delegate.submit(new Runnable() {
+            @Override
             public final void run() {
                 DelegatingScheduledExecutorService.lambda$schedule$3(callable, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$schedule$3(Callable callable, DelegatingScheduledFuture.Completer completer) {
+    static void lambda$schedule$3(Callable callable, DelegatingScheduledFuture.Completer completer) {
         try {
             completer.set(callable.call());
         } catch (Exception e) {
@@ -171,40 +158,35 @@ public class DelegatingScheduledExecutorService implements ScheduledExecutorServ
         }
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
+    @Override
     public ScheduledFuture<?> scheduleAtFixedRate(final Runnable runnable, final long j, final long j2, final TimeUnit timeUnit) {
-        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda5
-            @Override // com.google.firebase.concurrent.DelegatingScheduledFuture.Resolver
+        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() {
+            @Override
             public final ScheduledFuture addCompleter(DelegatingScheduledFuture.Completer completer) {
-                return DelegatingScheduledExecutorService.this.m9744xa2ce000c(runnable, j, j2, timeUnit, completer);
+                return DelegatingScheduledExecutorService.this.m9745xa2ce000c(runnable, j, j2, timeUnit, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$scheduleAtFixedRate$8$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ ScheduledFuture m9744xa2ce000c(final Runnable runnable, long j, long j2, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
-        return this.scheduler.scheduleAtFixedRate(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+    ScheduledFuture m9745xa2ce000c(final Runnable runnable, long j, long j2, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
+        return this.scheduler.scheduleAtFixedRate(new Runnable() {
+            @Override
             public final void run() {
-                DelegatingScheduledExecutorService.this.m9743xc70c844b(runnable, completer);
+                DelegatingScheduledExecutorService.this.m9744xc70c844b(runnable, completer);
             }
         }, j, j2, timeUnit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$scheduleAtFixedRate$7$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ void m9743xc70c844b(final Runnable runnable, final DelegatingScheduledFuture.Completer completer) {
-        this.delegate.execute(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda11
-            @Override // java.lang.Runnable
+    void m9744xc70c844b(final Runnable runnable, final DelegatingScheduledFuture.Completer completer) {
+        this.delegate.execute(new Runnable() {
+            @Override
             public final void run() {
                 DelegatingScheduledExecutorService.lambda$scheduleAtFixedRate$6(runnable, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$scheduleAtFixedRate$6(Runnable runnable, DelegatingScheduledFuture.Completer completer) {
+    static void lambda$scheduleAtFixedRate$6(Runnable runnable, DelegatingScheduledFuture.Completer completer) {
         try {
             runnable.run();
         } catch (Exception e) {
@@ -213,40 +195,35 @@ public class DelegatingScheduledExecutorService implements ScheduledExecutorServ
         }
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
+    @Override
     public ScheduledFuture<?> scheduleWithFixedDelay(final Runnable runnable, final long j, final long j2, final TimeUnit timeUnit) {
-        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda7
-            @Override // com.google.firebase.concurrent.DelegatingScheduledFuture.Resolver
+        return new DelegatingScheduledFuture(new DelegatingScheduledFuture.Resolver() {
+            @Override
             public final ScheduledFuture addCompleter(DelegatingScheduledFuture.Completer completer) {
-                return DelegatingScheduledExecutorService.this.m9746x88d94906(runnable, j, j2, timeUnit, completer);
+                return DelegatingScheduledExecutorService.this.m9747x88d94906(runnable, j, j2, timeUnit, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$scheduleWithFixedDelay$11$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ ScheduledFuture m9746x88d94906(final Runnable runnable, long j, long j2, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
-        return this.scheduler.scheduleWithFixedDelay(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+    ScheduledFuture m9747x88d94906(final Runnable runnable, long j, long j2, TimeUnit timeUnit, final DelegatingScheduledFuture.Completer completer) {
+        return this.scheduler.scheduleWithFixedDelay(new Runnable() {
+            @Override
             public final void run() {
-                DelegatingScheduledExecutorService.this.m9745xad17cd45(runnable, completer);
+                DelegatingScheduledExecutorService.this.m9746xad17cd45(runnable, completer);
             }
         }, j, j2, timeUnit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$scheduleWithFixedDelay$10$com-google-firebase-concurrent-DelegatingScheduledExecutorService  reason: not valid java name */
-    public /* synthetic */ void m9745xad17cd45(final Runnable runnable, final DelegatingScheduledFuture.Completer completer) {
-        this.delegate.execute(new Runnable() { // from class: com.google.firebase.concurrent.DelegatingScheduledExecutorService$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+    void m9746xad17cd45(final Runnable runnable, final DelegatingScheduledFuture.Completer completer) {
+        this.delegate.execute(new Runnable() {
+            @Override
             public final void run() {
                 DelegatingScheduledExecutorService.lambda$scheduleWithFixedDelay$9(runnable, completer);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$scheduleWithFixedDelay$9(Runnable runnable, DelegatingScheduledFuture.Completer completer) {
+    static void lambda$scheduleWithFixedDelay$9(Runnable runnable, DelegatingScheduledFuture.Completer completer) {
         try {
             runnable.run();
         } catch (Exception e) {

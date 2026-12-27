@@ -23,15 +23,12 @@ import java.util.HashMap;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class MediaCodecUtil {
     private static final String TAG = "MediaCodecUtil";
     private static final HashMap<CodecKey, List<MediaCodecInfo>> decoderInfosCache = new HashMap<>();
     private static int maxH264DecodableFrameSize = -1;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface MediaCodecListCompat {
+    private interface MediaCodecListCompat {
         int getCodecCount();
 
         android.media.MediaCodecInfo getCodecInfoAt(int i);
@@ -43,9 +40,7 @@ public final class MediaCodecUtil {
         boolean secureDecodersExplicit();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface ScoreProvider<T> {
+    private interface ScoreProvider<T> {
         int getScore(T t);
     }
 
@@ -86,7 +81,6 @@ public final class MediaCodecUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class DecoderQueryException extends Exception {
         private DecoderQueryException(Throwable th) {
             super("Failed to query underlying media codecs", th);
@@ -157,8 +151,8 @@ public final class MediaCodecUtil {
 
     public static List<MediaCodecInfo> getDecoderInfosSortedByFormatSupport(final Context context, List<MediaCodecInfo> list, final Format format) {
         ArrayList arrayList = new ArrayList(list);
-        sortByScore(arrayList, new ScoreProvider() { // from class: androidx.media3.exoplayer.mediacodec.MediaCodecUtil$$ExternalSyntheticLambda3
-            @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.ScoreProvider
+        sortByScore(arrayList, new ScoreProvider() {
+            @Override
             public final int getScore(Object obj) {
                 return MediaCodecUtil.lambda$getDecoderInfosSortedByFormatSupport$0(context, format, (MediaCodecInfo) obj);
             }
@@ -166,15 +160,14 @@ public final class MediaCodecUtil {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$getDecoderInfosSortedByFormatSupport$0(Context context, Format format, MediaCodecInfo mediaCodecInfo) {
+    static int lambda$getDecoderInfosSortedByFormatSupport$0(Context context, Format format, MediaCodecInfo mediaCodecInfo) {
         return mediaCodecInfo.isFormatFunctionallySupported(context, format) ? 1 : 0;
     }
 
     public static List<MediaCodecInfo> getDecoderInfosSortedByFullFormatSupport(final Context context, List<MediaCodecInfo> list, final Format format) {
         ArrayList arrayList = new ArrayList(list);
-        sortByScore(arrayList, new ScoreProvider() { // from class: androidx.media3.exoplayer.mediacodec.MediaCodecUtil$$ExternalSyntheticLambda1
-            @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.ScoreProvider
+        sortByScore(arrayList, new ScoreProvider() {
+            @Override
             public final int getScore(Object obj) {
                 return MediaCodecUtil.lambda$getDecoderInfosSortedByFullFormatSupport$1(context, format, (MediaCodecInfo) obj);
             }
@@ -182,15 +175,14 @@ public final class MediaCodecUtil {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$getDecoderInfosSortedByFullFormatSupport$1(Context context, Format format, MediaCodecInfo mediaCodecInfo) {
+    static int lambda$getDecoderInfosSortedByFullFormatSupport$1(Context context, Format format, MediaCodecInfo mediaCodecInfo) {
         return mediaCodecInfo.isFormatSupported(context, format) ? 1 : 0;
     }
 
     public static List<MediaCodecInfo> getDecoderInfosSortedBySoftwareOnly(List<MediaCodecInfo> list) {
         ArrayList arrayList = new ArrayList(list);
-        sortByScore(arrayList, new ScoreProvider() { // from class: androidx.media3.exoplayer.mediacodec.MediaCodecUtil$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.ScoreProvider
+        sortByScore(arrayList, new ScoreProvider() {
+            @Override
             public final int getScore(Object obj) {
                 return MediaCodecUtil.lambda$getDecoderInfosSortedBySoftwareOnly$2((MediaCodecInfo) obj);
             }
@@ -198,8 +190,7 @@ public final class MediaCodecUtil {
         return ImmutableList.copyOf((Collection) arrayList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$getDecoderInfosSortedBySoftwareOnly$2(MediaCodecInfo mediaCodecInfo) {
+    static int lambda$getDecoderInfosSortedBySoftwareOnly$2(MediaCodecInfo mediaCodecInfo) {
         return (mediaCodecInfo.softwareOnly ? 2 : 0) + (!mediaCodecInfo.vendor ? 1 : 0);
     }
 
@@ -406,8 +397,8 @@ public final class MediaCodecUtil {
             if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && list.size() == 1 && list.get(0).name.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
                 list.add(MediaCodecInfo.newInstance("OMX.google.raw.decoder", MimeTypes.AUDIO_RAW, MimeTypes.AUDIO_RAW, null, false, true, false, false, false));
             }
-            sortByScore(list, new ScoreProvider() { // from class: androidx.media3.exoplayer.mediacodec.MediaCodecUtil$$ExternalSyntheticLambda4
-                @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.ScoreProvider
+            sortByScore(list, new ScoreProvider() {
+                @Override
                 public final int getScore(Object obj) {
                     return MediaCodecUtil.lambda$applyWorkarounds$3((MediaCodecInfo) obj);
                 }
@@ -419,8 +410,7 @@ public final class MediaCodecUtil {
         list.add(list.remove(0));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$applyWorkarounds$3(MediaCodecInfo mediaCodecInfo) {
+    static int lambda$applyWorkarounds$3(MediaCodecInfo mediaCodecInfo) {
         String str = mediaCodecInfo.name;
         if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
             return 1;
@@ -477,27 +467,24 @@ public final class MediaCodecUtil {
         return mediaCodecInfo.isVendor();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$sortByScore$4(ScoreProvider scoreProvider, Object obj, Object obj2) {
+    static int lambda$sortByScore$4(ScoreProvider scoreProvider, Object obj, Object obj2) {
         return scoreProvider.getScore(obj2) - scoreProvider.getScore(obj);
     }
 
     private static <T> void sortByScore(List<T> list, final ScoreProvider<T> scoreProvider) {
-        Collections.sort(list, new Comparator() { // from class: androidx.media3.exoplayer.mediacodec.MediaCodecUtil$$ExternalSyntheticLambda2
-            @Override // java.util.Comparator
+        Collections.sort(list, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return MediaCodecUtil.lambda$sortByScore$4(MediaCodecUtil.ScoreProvider.this, obj, obj2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaCodecListCompatV21 implements MediaCodecListCompat {
+    private static final class MediaCodecListCompatV21 implements MediaCodecListCompat {
         private final int codecKind;
         private android.media.MediaCodecInfo[] mediaCodecInfos;
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public boolean secureDecodersExplicit() {
             return true;
         }
@@ -506,24 +493,24 @@ public final class MediaCodecUtil {
             this.codecKind = (z || z2 || z3) ? 1 : 0;
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public int getCodecCount() {
             ensureMediaCodecInfosInitialized();
             return this.mediaCodecInfos.length;
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public android.media.MediaCodecInfo getCodecInfoAt(int i) {
             ensureMediaCodecInfosInitialized();
             return this.mediaCodecInfos[i];
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public boolean isFeatureSupported(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
             return codecCapabilities.isFeatureSupported(str);
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public boolean isFeatureRequired(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
             return codecCapabilities.isFeatureRequired(str);
         }
@@ -536,14 +523,13 @@ public final class MediaCodecUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class MediaCodecListCompatV16 implements MediaCodecListCompat {
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public boolean isFeatureRequired(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
             return false;
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public boolean secureDecodersExplicit() {
             return false;
         }
@@ -551,25 +537,23 @@ public final class MediaCodecUtil {
         private MediaCodecListCompatV16() {
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public int getCodecCount() {
             return MediaCodecList.getCodecCount();
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public android.media.MediaCodecInfo getCodecInfoAt(int i) {
             return MediaCodecList.getCodecInfoAt(i);
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecUtil.MediaCodecListCompat
+        @Override
         public boolean isFeatureSupported(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
             return "secure-playback".equals(str) && MimeTypes.VIDEO_H264.equals(str2);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CodecKey {
+    private static final class CodecKey {
         public final String mimeType;
         public final boolean secure;
         public final boolean tunneling;

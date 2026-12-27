@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public class MotionKeyCycle extends MotionKey {
     public static final int KEY_TYPE = 4;
     static final String NAME = "KeyCycle";
@@ -46,12 +45,11 @@ public class MotionKeyCycle extends MotionKey {
     private float mTranslationY = Float.NaN;
     private float mTranslationZ = Float.NaN;
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void addValues(HashMap<String, SplineSet> hashMap) {
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
-    /* renamed from: clone */
+    @Override
     public MotionKey mo8640clone() {
         return null;
     }
@@ -61,7 +59,7 @@ public class MotionKeyCycle extends MotionKey {
         this.mCustom = new HashMap<>();
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
         if (!Float.isNaN(this.mAlpha)) {
             hashSet.add("alpha");
@@ -104,7 +102,7 @@ public class MotionKeyCycle extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (i == 401) {
             this.mCurveFit = i2;
@@ -119,7 +117,7 @@ public class MotionKeyCycle extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i == 420) {
             this.mTransitionEasing = str;
@@ -132,7 +130,7 @@ public class MotionKeyCycle extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         if (i == 315) {
             this.mProgress = f;
@@ -171,13 +169,13 @@ public class MotionKeyCycle extends MotionKey {
                     return true;
                 default:
                     switch (i) {
-                        case TypedValues.CycleType.TYPE_WAVE_PERIOD /* 423 */:
+                        case TypedValues.CycleType.TYPE_WAVE_PERIOD:
                             this.mWavePeriod = f;
                             return true;
-                        case TypedValues.CycleType.TYPE_WAVE_OFFSET /* 424 */:
+                        case TypedValues.CycleType.TYPE_WAVE_OFFSET:
                             this.mWaveOffset = f;
                             return true;
-                        case TypedValues.CycleType.TYPE_WAVE_PHASE /* 425 */:
+                        case TypedValues.CycleType.TYPE_WAVE_PHASE:
                             this.mWavePhase = f;
                             return true;
                         default:
@@ -313,8 +311,7 @@ public class MotionKeyCycle extends MotionKey {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         char c;
         str.hashCode();

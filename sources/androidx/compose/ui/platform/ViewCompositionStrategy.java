@@ -13,19 +13,15 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Ref;
-/* compiled from: ViewCompositionStrategy.android.kt */
 @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\bf\u0018\u0000 \u00072\u00020\u0001:\u0005\u0007\b\t\n\u000bJ\u0016\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u0006\u0010\u0005\u001a\u00020\u0006H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\fÀ\u0006\u0001"}, d2 = {"Landroidx/compose/ui/platform/ViewCompositionStrategy;", "", "installFor", "Lkotlin/Function0;", "", "view", "Landroidx/compose/ui/platform/AbstractComposeView;", "Companion", "DisposeOnDetachedFromWindowOrReleasedFromPool", "DisposeOnDetachedFromWindow", "DisposeOnLifecycleDestroyed", "DisposeOnViewTreeLifecycleDestroyed", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public interface ViewCompositionStrategy {
     public static final Companion Companion = Companion.$$INSTANCE;
 
     Function0<Unit> installFor(AbstractComposeView abstractComposeView);
 
-    /* compiled from: ViewCompositionStrategy.android.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Landroidx/compose/ui/platform/ViewCompositionStrategy$Companion;", "", "<init>", "()V", MessagingService.CHANNEL_ID, "Landroidx/compose/ui/platform/ViewCompositionStrategy;", "getDefault", "()Landroidx/compose/ui/platform/ViewCompositionStrategy;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        static final /* synthetic */ Companion $$INSTANCE = new Companion();
+        static final Companion $$INSTANCE = new Companion();
 
         private Companion() {
         }
@@ -35,9 +31,7 @@ public interface ViewCompositionStrategy {
         }
     }
 
-    /* compiled from: ViewCompositionStrategy.android.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0016¨\u0006\t"}, d2 = {"Landroidx/compose/ui/platform/ViewCompositionStrategy$DisposeOnDetachedFromWindowOrReleasedFromPool;", "Landroidx/compose/ui/platform/ViewCompositionStrategy;", "<init>", "()V", "installFor", "Lkotlin/Function0;", "", "view", "Landroidx/compose/ui/platform/AbstractComposeView;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class DisposeOnDetachedFromWindowOrReleasedFromPool implements ViewCompositionStrategy {
         public static final int $stable = 0;
         public static final DisposeOnDetachedFromWindowOrReleasedFromPool INSTANCE = new DisposeOnDetachedFromWindowOrReleasedFromPool();
@@ -45,15 +39,14 @@ public interface ViewCompositionStrategy {
         private DisposeOnDetachedFromWindowOrReleasedFromPool() {
         }
 
-        /* JADX WARN: Type inference failed for: r2v1, types: [androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindowOrReleasedFromPool$installFor$listener$1] */
-        @Override // androidx.compose.ui.platform.ViewCompositionStrategy
+        @Override
         public Function0<Unit> installFor(final AbstractComposeView abstractComposeView) {
-            final ?? r2 = new View.OnAttachStateChangeListener() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindowOrReleasedFromPool$installFor$listener$1
-                @Override // android.view.View.OnAttachStateChangeListener
+            final ?? r2 = new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewAttachedToWindow(View view) {
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewDetachedFromWindow(View view) {
                     if (PoolingContainer.isWithinPoolingContainer(AbstractComposeView.this)) {
                         return;
@@ -62,27 +55,24 @@ public interface ViewCompositionStrategy {
                 }
             };
             abstractComposeView.addOnAttachStateChangeListener((View.OnAttachStateChangeListener) r2);
-            final PoolingContainerListener poolingContainerListener = new PoolingContainerListener() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindowOrReleasedFromPool$$ExternalSyntheticLambda0
-                @Override // androidx.customview.poolingcontainer.PoolingContainerListener
+            final PoolingContainerListener poolingContainerListener = new PoolingContainerListener() {
+                @Override
                 public final void onRelease() {
                     AbstractComposeView.this.disposeComposition();
                 }
             };
             PoolingContainer.addPoolingContainerListener(abstractComposeView, poolingContainerListener);
-            return new Function0<Unit>() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindowOrReleasedFromPool$installFor$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     AbstractComposeView.this.removeOnAttachStateChangeListener(r2);
                     PoolingContainer.removePoolingContainerListener(AbstractComposeView.this, poolingContainerListener);
@@ -91,9 +81,7 @@ public interface ViewCompositionStrategy {
         }
     }
 
-    /* compiled from: ViewCompositionStrategy.android.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0016¨\u0006\t"}, d2 = {"Landroidx/compose/ui/platform/ViewCompositionStrategy$DisposeOnDetachedFromWindow;", "Landroidx/compose/ui/platform/ViewCompositionStrategy;", "<init>", "()V", "installFor", "Lkotlin/Function0;", "", "view", "Landroidx/compose/ui/platform/AbstractComposeView;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class DisposeOnDetachedFromWindow implements ViewCompositionStrategy {
         public static final int $stable = 0;
         public static final DisposeOnDetachedFromWindow INSTANCE = new DisposeOnDetachedFromWindow();
@@ -101,34 +89,30 @@ public interface ViewCompositionStrategy {
         private DisposeOnDetachedFromWindow() {
         }
 
-        /* JADX WARN: Type inference failed for: r1v1, types: [androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindow$installFor$listener$1] */
-        @Override // androidx.compose.ui.platform.ViewCompositionStrategy
+        @Override
         public Function0<Unit> installFor(final AbstractComposeView abstractComposeView) {
-            final ?? r1 = new View.OnAttachStateChangeListener() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindow$installFor$listener$1
-                @Override // android.view.View.OnAttachStateChangeListener
+            final ?? r1 = new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewAttachedToWindow(View view) {
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewDetachedFromWindow(View view) {
                     AbstractComposeView.this.disposeComposition();
                 }
             };
             abstractComposeView.addOnAttachStateChangeListener((View.OnAttachStateChangeListener) r1);
-            return new Function0<Unit>() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnDetachedFromWindow$installFor$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     AbstractComposeView.this.removeOnAttachStateChangeListener(r1);
                 }
@@ -136,9 +120,7 @@ public interface ViewCompositionStrategy {
         }
     }
 
-    /* compiled from: ViewCompositionStrategy.android.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\u0011\b\u0016\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\u0004\u0010\bJ\u0016\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u0006\u0010\f\u001a\u00020\rH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Landroidx/compose/ui/platform/ViewCompositionStrategy$DisposeOnLifecycleDestroyed;", "Landroidx/compose/ui/platform/ViewCompositionStrategy;", "lifecycle", "Landroidx/lifecycle/Lifecycle;", "<init>", "(Landroidx/lifecycle/Lifecycle;)V", "lifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "(Landroidx/lifecycle/LifecycleOwner;)V", "installFor", "Lkotlin/Function0;", "", "view", "Landroidx/compose/ui/platform/AbstractComposeView;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class DisposeOnLifecycleDestroyed implements ViewCompositionStrategy {
         public static final int $stable = 8;
         private final Lifecycle lifecycle;
@@ -151,15 +133,13 @@ public interface ViewCompositionStrategy {
             this(lifecycleOwner.getLifecycle());
         }
 
-        @Override // androidx.compose.ui.platform.ViewCompositionStrategy
+        @Override
         public Function0<Unit> installFor(AbstractComposeView abstractComposeView) {
             return ViewCompositionStrategy_androidKt.access$installForLifecycle(abstractComposeView, this.lifecycle);
         }
     }
 
-    /* compiled from: ViewCompositionStrategy.android.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0016¨\u0006\t"}, d2 = {"Landroidx/compose/ui/platform/ViewCompositionStrategy$DisposeOnViewTreeLifecycleDestroyed;", "Landroidx/compose/ui/platform/ViewCompositionStrategy;", "<init>", "()V", "installFor", "Lkotlin/Function0;", "", "view", "Landroidx/compose/ui/platform/AbstractComposeView;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class DisposeOnViewTreeLifecycleDestroyed implements ViewCompositionStrategy {
         public static final int $stable = 0;
         public static final DisposeOnViewTreeLifecycleDestroyed INSTANCE = new DisposeOnViewTreeLifecycleDestroyed();
@@ -167,9 +147,7 @@ public interface ViewCompositionStrategy {
         private DisposeOnViewTreeLifecycleDestroyed() {
         }
 
-        /* JADX WARN: Type inference failed for: r0v0, types: [androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnViewTreeLifecycleDestroyed$installFor$listener$1] */
-        /* JADX WARN: Type inference failed for: r1v2, types: [T, androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnViewTreeLifecycleDestroyed$installFor$1] */
-        @Override // androidx.compose.ui.platform.ViewCompositionStrategy
+        @Override
         public Function0<Unit> installFor(final AbstractComposeView abstractComposeView) {
             if (abstractComposeView.isAttachedToWindow()) {
                 LifecycleOwner lifecycleOwner = ViewTreeLifecycleOwner.get(abstractComposeView);
@@ -180,13 +158,12 @@ public interface ViewCompositionStrategy {
                 throw new KotlinNothingValueException();
             }
             final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-            final ?? r0 = new View.OnAttachStateChangeListener() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnViewTreeLifecycleDestroyed$installFor$listener$1
-                @Override // android.view.View.OnAttachStateChangeListener
+            final ?? r0 = new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewDetachedFromWindow(View view) {
                 }
 
-                /* JADX WARN: Type inference failed for: r3v7, types: [T, kotlin.jvm.functions.Function0] */
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewAttachedToWindow(View view) {
                     ?? installForLifecycle;
                     LifecycleOwner lifecycleOwner2 = ViewTreeLifecycleOwner.get(AbstractComposeView.this);
@@ -203,38 +180,32 @@ public interface ViewCompositionStrategy {
                 }
             };
             abstractComposeView.addOnAttachStateChangeListener((View.OnAttachStateChangeListener) r0);
-            objectRef.element = new Function0<Unit>() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnViewTreeLifecycleDestroyed$installFor$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            objectRef.element = new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     AbstractComposeView.this.removeOnAttachStateChangeListener(r0);
                 }
             };
-            return new Function0<Unit>() { // from class: androidx.compose.ui.platform.ViewCompositionStrategy$DisposeOnViewTreeLifecycleDestroyed$installFor$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     objectRef.element.invoke();
                 }

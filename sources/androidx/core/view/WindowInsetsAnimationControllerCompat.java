@@ -2,12 +2,10 @@ package androidx.core.view;
 
 import android.view.WindowInsetsAnimationController;
 import androidx.core.graphics.Insets;
-/* loaded from: classes2.dex */
 public final class WindowInsetsAnimationControllerCompat {
     private final Impl mImpl;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WindowInsetsAnimationControllerCompat(WindowInsetsAnimationController windowInsetsAnimationController) {
+    WindowInsetsAnimationControllerCompat(WindowInsetsAnimationController windowInsetsAnimationController) {
         this.mImpl = new Impl30(windowInsetsAnimationController);
     }
 
@@ -55,9 +53,7 @@ public final class WindowInsetsAnimationControllerCompat {
         return this.mImpl.isCancelled();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl {
+    private static class Impl {
         void finish(boolean z) {
         }
 
@@ -100,7 +96,6 @@ public final class WindowInsetsAnimationControllerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl30 extends Impl {
         private final WindowInsetsAnimationController mController;
 
@@ -108,52 +103,52 @@ public final class WindowInsetsAnimationControllerCompat {
             this.mController = windowInsetsAnimationController;
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public Insets getHiddenStateInsets() {
             return Insets.toCompatInsets(this.mController.getHiddenStateInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public Insets getShownStateInsets() {
             return Insets.toCompatInsets(this.mController.getShownStateInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public Insets getCurrentInsets() {
             return Insets.toCompatInsets(this.mController.getCurrentInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public float getCurrentFraction() {
             return this.mController.getCurrentFraction();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public float getCurrentAlpha() {
             return this.mController.getCurrentAlpha();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public int getTypes() {
             return this.mController.getTypes();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         public void setInsetsAndAlpha(Insets insets, float f, float f2) {
             this.mController.setInsetsAndAlpha(insets == null ? null : insets.toPlatformInsets(), f, f2);
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         void finish(boolean z) {
             this.mController.finish(z);
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         boolean isFinished() {
             return this.mController.isFinished();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationControllerCompat.Impl
+        @Override
         boolean isCancelled() {
             return this.mController.isCancelled();
         }

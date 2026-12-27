@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.Arrays;
 import java.util.logging.Level;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzxz implements zzyi, zzzd {
     private static final String zza = new String();
     private final Level zzb;
@@ -15,8 +13,7 @@ public abstract class zzxz implements zzyi, zzzd {
     private zzaaf zzg;
     private Object[] zzh;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzxz(Level level, boolean z) {
+    protected zzxz(Level level, boolean z) {
         long zzk = zzaad.zzk();
         this.zzd = null;
         this.zze = null;
@@ -30,8 +27,7 @@ public abstract class zzxz implements zzyi, zzzd {
 
     protected abstract zzabn zza();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean zzb(zzyd zzydVar) {
+    protected boolean zzb(zzyd zzydVar) {
         zzxy zzxyVar = this.zzd;
         if (zzxyVar != null) {
             if (zzydVar != null) {
@@ -61,17 +57,17 @@ public abstract class zzxz implements zzyi, zzzd {
 
     protected abstract zzyi zzd();
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final Level zze() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final long zzf() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final zzyc zzg() {
         zzyc zzycVar = this.zze;
         if (zzycVar != null) {
@@ -80,12 +76,12 @@ public abstract class zzxz implements zzyi, zzzd {
         throw new IllegalStateException("cannot request log site information prior to postProcess()");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final zzaaf zzh() {
         return this.zzg;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final Object[] zzi() {
         zzabr.zzc(this.zzg != null, "cannot get arguments unless a template context exists");
         Object[] objArr = this.zzh;
@@ -95,7 +91,7 @@ public abstract class zzxz implements zzyi, zzzd {
         throw new IllegalStateException("cannot get arguments before calling log()");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final Object zzj() {
         zzabr.zzc(this.zzg == null, "cannot get literal argument if a template context exists");
         Object[] objArr = this.zzh;
@@ -105,26 +101,25 @@ public abstract class zzxz implements zzyi, zzzd {
         return objArr[0];
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final boolean zzk() {
         return this.zzd != null && Boolean.TRUE.equals(this.zzd.zzd(zzxx.zzg));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzd
+    @Override
     public final zzzj zzl() {
         zzxy zzxyVar = this.zzd;
         return zzxyVar != null ? zzxyVar : zzzj.zzg();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzm(zzyl zzylVar, Object obj) {
+    protected final void zzm(zzyl zzylVar, Object obj) {
         if (this.zzd == null) {
             this.zzd = new zzxy();
         }
         this.zzd.zze(zzylVar, obj);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyi
+    @Override
     public final zzyi zzn(String str, String str2, int i, String str3) {
         zzyc zzycVar = zzyc.zza;
         zzyb zzybVar = new zzyb("com/google/android/libraries/phenotype/client/Phlogger", "logInternal", 44, "Phlogger.java", null);
@@ -134,7 +129,7 @@ public abstract class zzxz implements zzyi, zzzd {
         return zzd();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyi
+    @Override
     public final zzyi zzo(Throwable th) {
         zzyl zzylVar = zzxx.zza;
         zzabr.zza(zzylVar, "metadata key");
@@ -144,7 +139,7 @@ public abstract class zzxz implements zzyi, zzzd {
         return zzd();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyi
+    @Override
     public final void zzp(String str, Object[] objArr) {
         zzyd zzydVar;
         zzxy zzxyVar;

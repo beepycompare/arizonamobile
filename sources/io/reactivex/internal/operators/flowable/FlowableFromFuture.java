@@ -6,7 +6,6 @@ import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableFromFuture<T> extends Flowable<T> {
     final Future<? extends T> future;
     final long timeout;
@@ -18,7 +17,7 @@ public final class FlowableFromFuture<T> extends Flowable<T> {
         this.unit = timeUnit;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         DeferredScalarSubscription deferredScalarSubscription = new DeferredScalarSubscription(subscriber);
         subscriber.onSubscribe(deferredScalarSubscription);

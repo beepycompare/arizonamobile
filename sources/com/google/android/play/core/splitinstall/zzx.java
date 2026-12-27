@@ -9,8 +9,6 @@ import android.os.Looper;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzx extends com.google.android.play.core.splitinstall.internal.zzs {
     private static zzx zzc;
     private final Handler zzd;
@@ -35,7 +33,7 @@ public final class zzx extends com.google.android.play.core.splitinstall.interna
         return zzxVar;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzs
+    @Override
     protected final void zza(Context context, Intent intent) {
         Bundle bundleExtra = intent.getBundleExtra("session_state");
         if (bundleExtra == null) {
@@ -51,13 +49,11 @@ public final class zzx extends com.google.android.play.core.splitinstall.interna
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized void zzi(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
+    final synchronized void zzi(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
         this.zzf.add(splitInstallStateUpdatedListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized void zzj(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
+    final synchronized void zzj(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
         this.zzf.remove(splitInstallStateUpdatedListener);
     }
 

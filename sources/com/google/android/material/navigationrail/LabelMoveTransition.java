@@ -6,22 +6,24 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.transition.Transition;
 import androidx.transition.TransitionValues;
-/* loaded from: classes4.dex */
 class LabelMoveTransition extends Transition {
     private static final float HORIZONTAL_DISTANCE = -30.0f;
     private static final String LABEL_VISIBILITY = "NavigationRailLabelVisibility";
 
-    @Override // androidx.transition.Transition
+    LabelMoveTransition() {
+    }
+
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         transitionValues.values.put(LABEL_VISIBILITY, Integer.valueOf(transitionValues.view.getVisibility()));
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         transitionValues.values.put(LABEL_VISIBILITY, Integer.valueOf(transitionValues.view.getVisibility()));
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues != null && transitionValues2 != null && transitionValues.values.get(LABEL_VISIBILITY) != null && transitionValues2.values.get(LABEL_VISIBILITY) != null) {
             if (((Integer) transitionValues.values.get(LABEL_VISIBILITY)).intValue() != 8 || ((Integer) transitionValues2.values.get(LABEL_VISIBILITY)).intValue() != 0) {
@@ -29,8 +31,8 @@ class LabelMoveTransition extends Transition {
             }
             final View view = transitionValues2.view;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.navigationrail.LabelMoveTransition$$ExternalSyntheticLambda0
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                     view.setTranslationX((1.0f - valueAnimator.getAnimatedFraction()) * LabelMoveTransition.HORIZONTAL_DISTANCE);
                 }

@@ -3,7 +3,6 @@ package com.google.android.material.internal;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.ImageButton;
-/* loaded from: classes4.dex */
 public class VisibilityAwareImageButton extends ImageButton {
     private int userSetVisibility;
 
@@ -20,7 +19,7 @@ public class VisibilityAwareImageButton extends ImageButton {
         this.userSetVisibility = getVisibility();
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     public void setVisibility(int i) {
         internalSetVisibility(i, true);
     }

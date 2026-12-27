@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.io.Writer;
-/* loaded from: classes5.dex */
 public abstract class TypeAdapter<T> {
     public abstract T read(JsonReader jsonReader) throws IOException;
 
@@ -60,12 +59,11 @@ public abstract class TypeAdapter<T> {
         return !(this instanceof NullSafeTypeAdapter) ? new NullSafeTypeAdapter() : this;
     }
 
-    /* loaded from: classes5.dex */
     private final class NullSafeTypeAdapter extends TypeAdapter<T> {
         private NullSafeTypeAdapter() {
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, T t) throws IOException {
             if (t == null) {
                 jsonWriter.nullValue();
@@ -74,7 +72,7 @@ public abstract class TypeAdapter<T> {
             }
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public T read(JsonReader jsonReader) throws IOException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();

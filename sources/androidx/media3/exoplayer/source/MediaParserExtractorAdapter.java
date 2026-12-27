@@ -17,11 +17,10 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class MediaParserExtractorAdapter implements ProgressiveMediaExtractor {
     @Deprecated
-    public static final ProgressiveMediaExtractor.Factory FACTORY = new ProgressiveMediaExtractor.Factory() { // from class: androidx.media3.exoplayer.source.MediaParserExtractorAdapter$$ExternalSyntheticLambda0
-        @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor.Factory
+    public static final ProgressiveMediaExtractor.Factory FACTORY = new ProgressiveMediaExtractor.Factory() {
+        @Override
         public final ProgressiveMediaExtractor createProgressiveMediaExtractor(PlayerId playerId) {
             return MediaParserExtractorAdapter.lambda$static$0(playerId);
         }
@@ -31,12 +30,10 @@ public final class MediaParserExtractorAdapter implements ProgressiveMediaExtrac
     private final OutputConsumerAdapterV30 outputConsumerAdapter;
     private String parserName;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ ProgressiveMediaExtractor lambda$static$0(PlayerId playerId) {
+    static ProgressiveMediaExtractor lambda$static$0(PlayerId playerId) {
         return new MediaParserExtractorAdapter(playerId, ImmutableMap.of());
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements ProgressiveMediaExtractor.Factory {
         private static final Map<String, Object> parameters = new HashMap();
 
@@ -54,7 +51,7 @@ public final class MediaParserExtractorAdapter implements ProgressiveMediaExtrac
             map2.remove("android.media.mediaparser.mp3.enableCbrSeeking");
         }
 
-        @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor.Factory
+        @Override
         public MediaParserExtractorAdapter createProgressiveMediaExtractor(PlayerId playerId) {
             return new MediaParserExtractorAdapter(playerId, parameters);
         }
@@ -83,7 +80,7 @@ public final class MediaParserExtractorAdapter implements ProgressiveMediaExtrac
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public void init(DataReader dataReader, Uri uri, Map<String, List<String>> map, long j, long j2, ExtractorOutput extractorOutput) throws IOException {
         this.outputConsumerAdapter.setExtractorOutput(extractorOutput);
         this.inputReaderAdapter.setDataReader(dataReader, j2);
@@ -102,31 +99,31 @@ public final class MediaParserExtractorAdapter implements ProgressiveMediaExtrac
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public void release() {
         this.mediaParser.release();
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public void disableSeekingOnMp3Streams() {
         if ("android.media.mediaparser.Mp3Parser".equals(this.parserName)) {
             this.outputConsumerAdapter.disableSeeking();
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public long getCurrentInputPosition() {
         return this.inputReaderAdapter.getPosition();
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public void seek(long j, long j2) {
         this.inputReaderAdapter.setCurrentPosition(j);
         Pair<MediaParser.SeekPoint, MediaParser.SeekPoint> seekPoints = this.outputConsumerAdapter.getSeekPoints(j2);
         this.mediaParser.seek((MediaParser.SeekPoint) (((MediaParser.SeekPoint) seekPoints.second).position == j ? seekPoints.second : seekPoints.first));
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public int read(PositionHolder positionHolder) throws IOException {
         boolean advance = this.mediaParser.advance(this.inputReaderAdapter);
         positionHolder.position = this.inputReaderAdapter.getAndResetSeekPosition();
@@ -136,7 +133,7 @@ public final class MediaParserExtractorAdapter implements ProgressiveMediaExtrac
         return -1;
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
+    @Override
     public String getUnderlyingImplementationName() {
         if (this.mediaParser.getParserName().equals("android.media.mediaparser.UNKNOWN")) {
             return null;

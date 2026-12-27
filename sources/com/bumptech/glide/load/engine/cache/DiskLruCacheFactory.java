@@ -2,19 +2,17 @@ package com.bumptech.glide.load.engine.cache;
 
 import com.bumptech.glide.load.engine.cache.DiskCache;
 import java.io.File;
-/* loaded from: classes4.dex */
 public class DiskLruCacheFactory implements DiskCache.Factory {
     private final CacheDirectoryGetter cacheDirectoryGetter;
     private final long diskCacheSize;
 
-    /* loaded from: classes4.dex */
     public interface CacheDirectoryGetter {
         File getCacheDirectory();
     }
 
     public DiskLruCacheFactory(final String str, long j) {
-        this(new CacheDirectoryGetter() { // from class: com.bumptech.glide.load.engine.cache.DiskLruCacheFactory.1
-            @Override // com.bumptech.glide.load.engine.cache.DiskLruCacheFactory.CacheDirectoryGetter
+        this(new CacheDirectoryGetter() {
+            @Override
             public File getCacheDirectory() {
                 return new File(str);
             }
@@ -22,8 +20,8 @@ public class DiskLruCacheFactory implements DiskCache.Factory {
     }
 
     public DiskLruCacheFactory(final String str, final String str2, long j) {
-        this(new CacheDirectoryGetter() { // from class: com.bumptech.glide.load.engine.cache.DiskLruCacheFactory.2
-            @Override // com.bumptech.glide.load.engine.cache.DiskLruCacheFactory.CacheDirectoryGetter
+        this(new CacheDirectoryGetter() {
+            @Override
             public File getCacheDirectory() {
                 return new File(str, str2);
             }
@@ -35,7 +33,7 @@ public class DiskLruCacheFactory implements DiskCache.Factory {
         this.cacheDirectoryGetter = cacheDirectoryGetter;
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache.Factory
+    @Override
     public DiskCache build() {
         File cacheDirectory = this.cacheDirectoryGetter.getCacheDirectory();
         if (cacheDirectory == null) {

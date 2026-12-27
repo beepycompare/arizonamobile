@@ -7,14 +7,11 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import kotlin.text.Charsets;
-/* loaded from: classes5.dex */
 public final class Dl {
+    public final InterfaceC0698x2 f520a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final InterfaceC0697x2 f521a;
-
-    public Dl(InterfaceC0697x2 interfaceC0697x2) {
-        this.f521a = interfaceC0697x2;
+    public Dl(InterfaceC0698x2 interfaceC0698x2) {
+        this.f520a = interfaceC0698x2;
     }
 
     public final ArrayList a(Iterable iterable) {
@@ -25,7 +22,7 @@ public final class Dl {
         while (it.hasNext()) {
             String str2 = (String) it.next();
             try {
-                a2 = this.f521a.a(str2);
+                a2 = this.f520a.a(str2);
             } catch (NoSuchAlgorithmException unused) {
             }
             if (a2 == null || (str = StringUtils.toHexString(MessageDigest.getInstance("SHA-256").digest(a2.getBytes(Charsets.UTF_8)))) == null) {

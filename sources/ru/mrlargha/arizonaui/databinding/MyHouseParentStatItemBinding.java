@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class MyHouseParentStatItemBinding implements ViewBinding {
     public final RecyclerView childStatRc;
     public final ConstraintLayout myHouseParentStatItem;
@@ -23,7 +22,7 @@ public final class MyHouseParentStatItemBinding implements ViewBinding {
         this.title = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

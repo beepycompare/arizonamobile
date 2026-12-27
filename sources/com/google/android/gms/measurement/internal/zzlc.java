@@ -1,16 +1,14 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.function.Function;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzlc implements Function {
-    static final /* synthetic */ zzlc zza = new zzlc();
+final class zzlc implements Function {
+    static final zzlc zza = new zzlc();
 
-    private /* synthetic */ zzlc() {
+    private zzlc() {
     }
 
-    @Override // java.util.function.Function
-    public final /* synthetic */ Object apply(Object obj) {
+    @Override
+    public final Object apply(Object obj) {
         return Long.valueOf(((zzoh) obj).zzb);
     }
 }

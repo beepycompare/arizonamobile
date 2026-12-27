@@ -5,7 +5,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsHealthBarItemBinding implements ViewBinding {
     public final View bar;
     private final View rootView;
@@ -15,7 +14,7 @@ public final class DocumentsHealthBarItemBinding implements ViewBinding {
         this.bar = view2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public View getRoot() {
         return this.rootView;
     }

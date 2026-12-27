@@ -23,10 +23,8 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public class SplitCompat {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final AtomicReference zzb = new AtomicReference(null);
     private final zze zzc;
     private final zzbe zzd;
@@ -70,7 +68,6 @@ public class SplitCompat {
         return zzb.get() != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Set zzf() {
         HashSet hashSet;
         synchronized (this.zze) {
@@ -79,7 +76,6 @@ public class SplitCompat {
         return hashSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void zzg(Set set) throws IOException {
         Iterator it = set.iterator();
         while (it.hasNext()) {
@@ -232,8 +228,8 @@ public class SplitCompat {
             context2 = context;
             com.google.android.play.core.splitinstall.zzo.INSTANCE.zzb(new zzak(context2, zzd.zza(), new zzam(context, splitCompat2.zzc, new zzah()), splitCompat2.zzc, new zzs()));
             com.google.android.play.core.splitinstall.zzr.zzb(new zzp(splitCompat2));
-            zzd.zza().execute(new Runnable() { // from class: com.google.android.play.core.splitcompat.zzo
-                @Override // java.lang.Runnable
+            zzd.zza().execute(new Runnable() {
+                @Override
                 public final void run() {
                     Context context3 = context2;
                     int i = SplitCompat.zza;

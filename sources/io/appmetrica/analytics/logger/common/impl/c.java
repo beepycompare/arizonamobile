@@ -1,14 +1,11 @@
 package io.appmetrica.analytics.logger.common.impl;
-/* loaded from: classes5.dex */
 public final class c {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final d f1358a;
+    public final d f1357a;
     public final a b;
     public final b c;
 
     public c(d dVar, a aVar, b bVar) {
-        this.f1358a = dVar;
+        this.f1357a = dVar;
         this.b = aVar;
         this.c = bVar;
     }

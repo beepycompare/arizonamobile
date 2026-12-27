@@ -34,9 +34,7 @@ import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.utils.MapperKt;
-/* compiled from: MyHouseScreen.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u0000 /2\u00020\u0001:\u0002/0B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\u0016\u0010\u001e\u001a\u00020\u001b2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0 H\u0002J\u0010\u0010\"\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020#H\u0002J\u0010\u0010$\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020%H\u0002J\u0016\u0010&\u001a\u00020\u001b2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020(0 H\u0002J\u0016\u0010)\u001a\u00020\u001b2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020*0 H\u0002J\u0018\u0010+\u001a\u00020\u001b2\u0006\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020\u0005H\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "myBizScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/arizonaui/databinding/MyHouseScreenBinding;", "houseListAdapter", "Lru/mrlargha/arizonaui/house/MyHousesListAdapter;", "mainHouseStatAdapter", "Lru/mrlargha/arizonaui/house/MyHouseMainInfoAdapter;", "parentStatAdapter", "Lru/mrlargha/arizonaui/house/MyHouseParentStatAdapter;", "menuAdapter", "Lru/mrlargha/arizonaui/house/MyHouseMenuAdapter;", "tenantsAdapter", "Lru/mrlargha/arizonaui/house/MyHousesTenantsAdapter;", "upgradeAdapter", "Lru/mrlargha/arizonaui/house/MyHousesUpgradesAdapter;", "currentPage", "currentHouseId", "setCheckInfo", "", "isOpened", "", "setHouseList", "info", "", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseItemInfo;", "setMainHouseInfo", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$MainHouseInfo;", "setHouseStat", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseDetailInfo;", "setMenuList", "items", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$MenuItem;", "setHouseUpgrades", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$UpgradeItem;", "onBackendMessageHandled", "data", "", "subId", "Companion", "Spawner", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MyHouseScreen extends SAMPUIElement {
     public static final Companion Companion = new Companion(null);
     private final MyHouseScreenBinding binding;
@@ -50,7 +48,6 @@ public final class MyHouseScreen extends SAMPUIElement {
     private final MyHousesTenantsAdapter tenantsAdapter;
     private final MyHousesUpgradesAdapter upgradeAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public MyHouseScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -82,32 +79,32 @@ public final class MyHouseScreen extends SAMPUIElement {
         bind.menuRc.setAdapter(myHouseMenuAdapter);
         bind.tenantsRc.setAdapter(myHousesTenantsAdapter);
         bind.upgradesRc.setAdapter(myHousesUpgradesAdapter);
-        myHousesListAdapter.setOnBizClickListener(new MyHousesListAdapter.OnHouseClickListener() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$1$1
-            @Override // ru.mrlargha.arizonaui.house.MyHousesListAdapter.OnHouseClickListener
+        myHousesListAdapter.setOnBizClickListener(new MyHousesListAdapter.OnHouseClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyHouseScreen.this, i2, 0, null, 4, null);
             }
         });
-        myHousesTenantsAdapter.setOnTenantClickListener(new MyHousesTenantsAdapter.OnTenantClickListener() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$1$2
-            @Override // ru.mrlargha.arizonaui.house.MyHousesTenantsAdapter.OnTenantClickListener
+        myHousesTenantsAdapter.setOnTenantClickListener(new MyHousesTenantsAdapter.OnTenantClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyHouseScreen.this, i2, 4, null, 4, null);
             }
         });
-        myHouseMenuAdapter.setOnParentItemClickListener(new MyHouseMenuAdapter.OnParentItemClickListener() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$1$3
-            @Override // ru.mrlargha.arizonaui.house.MyHouseMenuAdapter.OnParentItemClickListener
+        myHouseMenuAdapter.setOnParentItemClickListener(new MyHouseMenuAdapter.OnParentItemClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyHouseScreen.this, i2, 1, null, 4, null);
             }
         });
-        myHousesUpgradesAdapter.setOnUpgradeClickListener(new MyHousesUpgradesAdapter.OnUpgradeClickListener() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$1$4
-            @Override // ru.mrlargha.arizonaui.house.MyHousesUpgradesAdapter.OnUpgradeClickListener
+        myHousesUpgradesAdapter.setOnUpgradeClickListener(new MyHousesUpgradesAdapter.OnUpgradeClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyHouseScreen.this, i2, 3, null, 4, null);
             }
         });
-        myHousesUpgradesAdapter.setOnInfoClickListener(new MyHousesUpgradesAdapter.OnInfoClickListener() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$1$5
-            @Override // ru.mrlargha.arizonaui.house.MyHousesUpgradesAdapter.OnInfoClickListener
+        myHousesUpgradesAdapter.setOnInfoClickListener(new MyHousesUpgradesAdapter.OnInfoClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyHouseScreen.this, i2, 2, null, 4, null);
             }
@@ -115,8 +112,8 @@ public final class MyHouseScreen extends SAMPUIElement {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         ImageView backButton = bind.backButton;
         Intrinsics.checkNotNullExpressionValue(backButton, "backButton");
-        EasyAnimation.animateClick$default(easyAnimation, backButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, backButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return MyHouseScreen.lambda$0$0(MyHouseScreen.this);
             }
@@ -124,36 +121,33 @@ public final class MyHouseScreen extends SAMPUIElement {
         EasyAnimation easyAnimation2 = EasyAnimation.INSTANCE;
         ImageView exitButton = bind.exitButton;
         Intrinsics.checkNotNullExpressionValue(exitButton, "exitButton");
-        EasyAnimation.animateClick$default(easyAnimation2, exitButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation2, exitButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return MyHouseScreen.lambda$0$1(MyHouseScreenBinding.this, this);
             }
         }, 3, null);
-        bind.switchBiz.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: ru.mrlargha.arizonaui.house.MyHouseScreen$$ExternalSyntheticLambda2
-            @Override // android.widget.CompoundButton.OnCheckedChangeListener
+        bind.switchBiz.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                 MyHouseScreen.lambda$0$2(MyHouseScreen.this, compoundButton, z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$0(MyHouseScreen myHouseScreen) {
+    static final Unit lambda$0$0(MyHouseScreen myHouseScreen) {
         SAMPUIElement.notifyClick$default(myHouseScreen, 0, 5, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$1(MyHouseScreenBinding myHouseScreenBinding, MyHouseScreen myHouseScreen) {
+    static final Unit lambda$0$1(MyHouseScreenBinding myHouseScreenBinding, MyHouseScreen myHouseScreen) {
         myHouseScreenBinding.housesRc.getRecycledViewPool().clear();
         myHouseScreen.houseListAdapter.clearHouses();
         SAMPUIElement.notifyClick$default(myHouseScreen, 1, 5, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$2(MyHouseScreen myHouseScreen, CompoundButton compoundButton, boolean z) {
+    static final void lambda$0$2(MyHouseScreen myHouseScreen, CompoundButton compoundButton, boolean z) {
         Intrinsics.checkNotNullParameter(compoundButton, "<unused var>");
         Log.e("check", "isChecked");
         myHouseScreen.setCheckInfo(z);
@@ -261,7 +255,7 @@ public final class MyHouseScreen extends SAMPUIElement {
         this.upgradeAdapter.addUpgrades(list);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -278,17 +272,13 @@ public final class MyHouseScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: MyHouseScreen.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\r\b\u0086\u0003\u0018\u00002\u00020\u0001:\n\u0004\u0005\u0006\u0007\b\t\n\u000b\f\rB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u000e"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion;", "", "<init>", "()V", "HouseItemInfo", "HouseItemStatInfo", "MainHouseInfo", "MainHouseInfoStat", "TenantsInformation", "HouseDetailInfo", "HouseDetailInfoItem", "MenuItem", "SubMenuItem", "UpgradeItem", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001BE\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0005\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\u0004\b\r\u0010\u000eJ\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001e\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\f0\u000bHÆ\u0003JU\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00052\b\b\u0002\u0010\t\u001a\u00020\u00032\u000e\b\u0002\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bHÆ\u0001J\u0014\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010$\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010%\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0012R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0010R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0012R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0010R\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018¨\u0006&"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseItemInfo;", "", TtmlNode.ATTR_ID, "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "title", NotificationStatsPayloadFactory.API_EVENT_OPENED, "status", "distance", "stats", "", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseItemStatInfo;", "<init>", "(ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;ILjava/util/List;)V", "getId", "()I", "getType", "()Ljava/lang/String;", "getTitle", "getOpened", "getStatus", "getDistance", "getStats", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "equals", "", "other", "hashCode", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class HouseItemInfo {
             private final int distance;
             private final int id;
@@ -298,7 +288,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             private final String title;
             private final String type;
 
-            public static /* synthetic */ HouseItemInfo copy$default(HouseItemInfo houseItemInfo, int i, String str, String str2, int i2, String str3, int i3, List list, int i4, Object obj) {
+            public static HouseItemInfo copy$default(HouseItemInfo houseItemInfo, int i, String str, String str2, int i2, String str3, int i3, List list, int i4, Object obj) {
                 if ((i4 & 1) != 0) {
                     i = houseItemInfo.id;
                 }
@@ -435,14 +425,12 @@ public final class MyHouseScreen extends SAMPUIElement {
         private Companion() {
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004J\n\u0010\u0012\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0013"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseItemStatInfo;", "", "title", "", "value", "<init>", "(Ljava/lang/String;Ljava/lang/String;)V", "getTitle", "()Ljava/lang/String;", "getValue", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class HouseItemStatInfo {
             private final String title;
             private final String value;
 
-            public static /* synthetic */ HouseItemStatInfo copy$default(HouseItemStatInfo houseItemStatInfo, String str, String str2, int i, Object obj) {
+            public static HouseItemStatInfo copy$default(HouseItemStatInfo houseItemStatInfo, String str, String str2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = houseItemStatInfo.title;
                 }
@@ -502,9 +490,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001BS\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b\u0012\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000e0\u000b¢\u0006\u0004\b\u000f\u0010\u0010J\t\u0010\u001c\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001e\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001f\u001a\u00020\u0003HÆ\u0003J\t\u0010 \u001a\u00020\u0003HÆ\u0003J\t\u0010!\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\"\u001a\b\u0012\u0004\u0012\u00020\f0\u000bHÆ\u0003J\u000f\u0010#\u001a\b\u0012\u0004\u0012\u00020\u000e0\u000bHÆ\u0003Je\u0010$\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00032\b\b\u0002\u0010\t\u001a\u00020\u00032\u000e\b\u0002\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b2\u000e\b\u0002\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000e0\u000bHÆ\u0001J\u0014\u0010%\u001a\u00020&2\b\u0010'\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010(\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010)\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0014R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0012R\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0012R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0012R\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0017\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000e0\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001a¨\u0006*"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$MainHouseInfo;", "", TtmlNode.ATTR_ID, "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "title", "balance", NotificationStatsPayloadFactory.API_EVENT_OPENED, "maxTenants", "stats", "", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$MainHouseInfoStat;", "tenantsInformation", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$TenantsInformation;", "<init>", "(ILjava/lang/String;Ljava/lang/String;IIILjava/util/List;Ljava/util/List;)V", "getId", "()I", "getType", "()Ljava/lang/String;", "getTitle", "getBalance", "getOpened", "getMaxTenants", "getStats", "()Ljava/util/List;", "getTenantsInformation", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "copy", "equals", "", "other", "hashCode", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class MainHouseInfo {
             private final int balance;
             private final int id;
@@ -515,7 +501,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             private final String title;
             private final String type;
 
-            public static /* synthetic */ MainHouseInfo copy$default(MainHouseInfo mainHouseInfo, int i, String str, String str2, int i2, int i3, int i4, List list, List list2, int i5, Object obj) {
+            public static MainHouseInfo copy$default(MainHouseInfo mainHouseInfo, int i, String str, String str2, int i2, int i3, int i4, List list, List list2, int i5, Object obj) {
                 if ((i5 & 1) != 0) {
                     i = mainHouseInfo.id;
                 }
@@ -663,16 +649,14 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B+\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0003J5\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u0019"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$MainHouseInfoStat;", "", "title", "", "value", Constants.ScionAnalytics.PARAM_LABEL, "maxValue", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getTitle", "()Ljava/lang/String;", "getValue", "getLabel", "getMaxValue", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class MainHouseInfoStat {
             private final String label;
             private final String maxValue;
             private final String title;
             private final String value;
 
-            public static /* synthetic */ MainHouseInfoStat copy$default(MainHouseInfoStat mainHouseInfoStat, String str, String str2, String str3, String str4, int i, Object obj) {
+            public static MainHouseInfoStat copy$default(MainHouseInfoStat mainHouseInfoStat, String str, String str2, String str3, String str4, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = mainHouseInfoStat.title;
                 }
@@ -762,9 +746,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0012\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\b\u001a\u00020\u0006¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0006HÆ\u0003J;\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001c\u001a\u00020\u0006HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u0011\u0010\b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000f¨\u0006\u001d"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$TenantsInformation;", "", TtmlNode.ATTR_ID, "", "daysInRent", "name", "", FirebaseAnalytics.Param.PRICE, "alreadyPayedAmount", "<init>", "(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getId", "()I", "getDaysInRent", "getName", "()Ljava/lang/String;", "getPrice", "getAlreadyPayedAmount", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "hashCode", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class TenantsInformation {
             private final String alreadyPayedAmount;
             private final int daysInRent;
@@ -772,7 +754,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             private final String name;
             private final String price;
 
-            public static /* synthetic */ TenantsInformation copy$default(TenantsInformation tenantsInformation, int i, int i2, String str, String str2, String str3, int i3, Object obj) {
+            public static TenantsInformation copy$default(TenantsInformation tenantsInformation, int i, int i2, String str, String str2, String str3, int i3, Object obj) {
                 if ((i3 & 1) != 0) {
                     i = tenantsInformation.id;
                 }
@@ -875,16 +857,13 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006HÆ\u0003J-\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006HÆ\u0001J\u0014\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0019"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseDetailInfo;", "", TtmlNode.ATTR_ID, "", "title", "items", "", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseDetailInfoItem;", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V", "getId", "()Ljava/lang/String;", "getTitle", "getItems", "()Ljava/util/List;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class HouseDetailInfo {
             private final String id;
             private final List<HouseDetailInfoItem> items;
             private final String title;
 
-            /* JADX WARN: Multi-variable type inference failed */
-            public static /* synthetic */ HouseDetailInfo copy$default(HouseDetailInfo houseDetailInfo, String str, String str2, List list, int i, Object obj) {
+            public static HouseDetailInfo copy$default(HouseDetailInfo houseDetailInfo, String str, String str2, List list, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = houseDetailInfo.id;
                 }
@@ -959,14 +938,12 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004J\n\u0010\u0012\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0013"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$HouseDetailInfoItem;", "", "title", "", "value", "<init>", "(Ljava/lang/String;Ljava/lang/String;)V", "getTitle", "()Ljava/lang/String;", "getValue", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class HouseDetailInfoItem {
             private final String title;
             private final String value;
 
-            public static /* synthetic */ HouseDetailInfoItem copy$default(HouseDetailInfoItem houseDetailInfoItem, String str, String str2, int i, Object obj) {
+            public static HouseDetailInfoItem copy$default(HouseDetailInfoItem houseDetailInfoItem, String str, String str2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = houseDetailInfoItem.title;
                 }
@@ -1026,17 +1003,14 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0015\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0007HÆ\u0003J\u000f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0003J7\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0001J\u0014\u0010\u001b\u001a\u00020\u00072\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001d\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001e\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0006\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006\u001f"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$MenuItem;", "", TtmlNode.ATTR_ID, "", "title", "", "isPressed", "", "items", "", "Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$SubMenuItem;", "<init>", "(ILjava/lang/String;ZLjava/util/List;)V", "getId", "()I", "getTitle", "()Ljava/lang/String;", "()Z", "setPressed", "(Z)V", "getItems", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class MenuItem {
             private final int id;
             private boolean isPressed;
             private final List<SubMenuItem> items;
             private final String title;
 
-            /* JADX WARN: Multi-variable type inference failed */
-            public static /* synthetic */ MenuItem copy$default(MenuItem menuItem, int i, String str, boolean z, List list, int i2, Object obj) {
+            public static MenuItem copy$default(MenuItem menuItem, int i, String str, boolean z, List list, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     i = menuItem.id;
                 }
@@ -1105,7 +1079,7 @@ public final class MyHouseScreen extends SAMPUIElement {
                 this.items = items;
             }
 
-            public /* synthetic */ MenuItem(int i, String str, boolean z, List list, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+            public MenuItem(int i, String str, boolean z, List list, int i2, DefaultConstructorMarker defaultConstructorMarker) {
                 this(i, str, (i2 & 4) != 0 ? false : z, list);
             }
 
@@ -1130,15 +1104,13 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0012\b\u0086\b\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0007HÆ\u0003J'\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00072\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0017\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001a\u0010\u0006\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u000e\"\u0004\b\u000f\u0010\u0010¨\u0006\u0019"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$SubMenuItem;", "", TtmlNode.ATTR_ID, "", "title", "", "isPressed", "", "<init>", "(ILjava/lang/String;Z)V", "getId", "()I", "getTitle", "()Ljava/lang/String;", "()Z", "setPressed", "(Z)V", "component1", "component2", "component3", "copy", "equals", "other", "hashCode", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class SubMenuItem {
             private final int id;
             private boolean isPressed;
             private final String title;
 
-            public static /* synthetic */ SubMenuItem copy$default(SubMenuItem subMenuItem, int i, String str, boolean z, int i2, Object obj) {
+            public static SubMenuItem copy$default(SubMenuItem subMenuItem, int i, String str, boolean z, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     i = subMenuItem.id;
                 }
@@ -1196,7 +1168,7 @@ public final class MyHouseScreen extends SAMPUIElement {
                 this.isPressed = z;
             }
 
-            public /* synthetic */ SubMenuItem(int i, String str, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+            public SubMenuItem(int i, String str, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
                 this(i, str, (i2 & 4) != 0 ? false : z);
             }
 
@@ -1217,9 +1189,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyHouseScreen.kt */
         @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0003¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J;\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001c\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\f¨\u0006\u001d"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Companion$UpgradeItem;", "", TtmlNode.ATTR_ID, "", "title", "", "shortDescription", FirebaseAnalytics.Param.PRICE, "purchased", "<init>", "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V", "getId", "()I", "getTitle", "()Ljava/lang/String;", "getShortDescription", "getPrice", "getPurchased", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "hashCode", "toString", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class UpgradeItem {
             private final int id;
             private final String price;
@@ -1227,7 +1197,7 @@ public final class MyHouseScreen extends SAMPUIElement {
             private final String shortDescription;
             private final String title;
 
-            public static /* synthetic */ UpgradeItem copy$default(UpgradeItem upgradeItem, int i, String str, String str2, String str3, int i2, int i3, Object obj) {
+            public static UpgradeItem copy$default(UpgradeItem upgradeItem, int i, String str, String str2, String str3, int i2, int i3, Object obj) {
                 if ((i3 & 1) != 0) {
                     i = upgradeItem.id;
                 }
@@ -1331,19 +1301,17 @@ public final class MyHouseScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: MyHouseScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/arizonaui/house/MyHouseScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.HOUSES);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new MyHouseScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

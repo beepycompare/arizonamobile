@@ -20,7 +20,6 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import com.google.android.material.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
-/* loaded from: classes4.dex */
 public class Snackbar extends BaseTransientBottomBar<Snackbar> {
     private static final int[] SNACKBAR_BUTTON_STYLE_ATTR = {R.attr.snackbarButtonStyle};
     private static final int[] SNACKBAR_CONTENT_STYLE_ATTRS = {R.attr.snackbarButtonStyle, R.attr.snackbarTextViewStyle};
@@ -28,7 +27,6 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
     private BaseTransientBottomBar.BaseCallback<Snackbar> callback;
     private boolean hasAction;
 
-    /* loaded from: classes4.dex */
     public static class Callback extends BaseTransientBottomBar.BaseCallback<Snackbar> {
         public static final int DISMISS_EVENT_ACTION = 1;
         public static final int DISMISS_EVENT_CONSECUTIVE = 4;
@@ -36,11 +34,11 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         public static final int DISMISS_EVENT_SWIPE = 0;
         public static final int DISMISS_EVENT_TIMEOUT = 2;
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.BaseCallback
+        @Override
         public void onDismissed(Snackbar snackbar, int i) {
         }
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.BaseCallback
+        @Override
         public void onShown(Snackbar snackbar) {
         }
     }
@@ -50,17 +48,17 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         this.accessibilityManager = (AccessibilityManager) viewGroup.getContext().getSystemService("accessibility");
     }
 
-    @Override // com.google.android.material.snackbar.BaseTransientBottomBar
+    @Override
     public void show() {
         super.show();
     }
 
-    @Override // com.google.android.material.snackbar.BaseTransientBottomBar
+    @Override
     public void dismiss() {
         super.dismiss();
     }
 
-    @Override // com.google.android.material.snackbar.BaseTransientBottomBar
+    @Override
     public boolean isShown() {
         return super.isShown();
     }
@@ -165,18 +163,16 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         this.hasAction = true;
         actionView.setVisibility(0);
         actionView.setText(charSequence);
-        actionView.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.snackbar.Snackbar$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        actionView.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                Snackbar.this.m9677lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(onClickListener, view);
+                Snackbar.this.m9678lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(onClickListener, view);
             }
         });
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setAction$0$com-google-android-material-snackbar-Snackbar  reason: not valid java name */
-    public /* synthetic */ void m9677lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(View.OnClickListener onClickListener, View view) {
+    void m9678lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(View.OnClickListener onClickListener, View view) {
         onClickListener.onClick(view);
         dispatchDismiss(1);
     }
@@ -184,19 +180,17 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
     public Snackbar setCloseIconVisible(boolean z) {
         MaterialButton closeViewOrThrow = getCloseViewOrThrow();
         closeViewOrThrow.setVisibility(z ? 0 : 8);
-        closeViewOrThrow.setOnClickListener(z ? new View.OnClickListener() { // from class: com.google.android.material.snackbar.Snackbar$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        closeViewOrThrow.setOnClickListener(z ? new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                Snackbar.this.m9678x429a879c(view);
+                Snackbar.this.m9679x429a879c(view);
             }
         } : null);
         getSnackbarLayout().removeOrRestorePaddingEnd(z);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setCloseIconVisible$1$com-google-android-material-snackbar-Snackbar  reason: not valid java name */
-    public /* synthetic */ void m9678x429a879c(View view) {
+    void m9679x429a879c(View view) {
         dismiss();
     }
 
@@ -210,7 +204,7 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
     }
 
     public Snackbar setCloseIconDrawable(Drawable drawable) {
-        getCloseViewOrThrow().m9580x11712a47(drawable);
+        getCloseViewOrThrow().m9581x11712a47(drawable);
         return this;
     }
 
@@ -219,7 +213,7 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         return this;
     }
 
-    @Override // com.google.android.material.snackbar.BaseTransientBottomBar
+    @Override
     public int getDuration() {
         int duration = super.getDuration();
         if (duration == -2) {
@@ -293,35 +287,34 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         return this;
     }
 
-    /* loaded from: classes4.dex */
     public static final class SnackbarLayout extends BaseTransientBottomBar.SnackbarBaseLayout {
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.view.View
-        public /* bridge */ /* synthetic */ void setBackground(Drawable drawable) {
+        @Override
+        public void setBackground(Drawable drawable) {
             super.setBackground(drawable);
         }
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.view.View
-        public /* bridge */ /* synthetic */ void setBackgroundDrawable(Drawable drawable) {
+        @Override
+        public void setBackgroundDrawable(Drawable drawable) {
             super.setBackgroundDrawable(drawable);
         }
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.view.View
-        public /* bridge */ /* synthetic */ void setBackgroundTintList(ColorStateList colorStateList) {
+        @Override
+        public void setBackgroundTintList(ColorStateList colorStateList) {
             super.setBackgroundTintList(colorStateList);
         }
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.view.View
-        public /* bridge */ /* synthetic */ void setBackgroundTintMode(PorterDuff.Mode mode) {
+        @Override
+        public void setBackgroundTintMode(PorterDuff.Mode mode) {
             super.setBackgroundTintMode(mode);
         }
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.view.View
-        public /* bridge */ /* synthetic */ void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        @Override
+        public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
             super.setLayoutParams(layoutParams);
         }
 
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.view.View
-        public /* bridge */ /* synthetic */ void setOnClickListener(View.OnClickListener onClickListener) {
+        @Override
+        public void setOnClickListener(View.OnClickListener onClickListener) {
             super.setOnClickListener(onClickListener);
         }
 
@@ -333,9 +326,8 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
             super(context, attributeSet);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout, android.widget.FrameLayout, android.view.View
-        public void onMeasure(int i, int i2) {
+        @Override
+        protected void onMeasure(int i, int i2) {
             super.onMeasure(i, i2);
             int childCount = getChildCount();
             int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();

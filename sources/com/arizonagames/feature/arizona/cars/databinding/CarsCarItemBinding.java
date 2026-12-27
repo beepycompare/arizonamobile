@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.cars.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class CarsCarItemBinding implements ViewBinding {
     public final ImageView carFavIc;
     public final ImageView carIc;
@@ -56,7 +55,7 @@ public final class CarsCarItemBinding implements ViewBinding {
         this.statusContainer = constraintLayout5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

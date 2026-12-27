@@ -9,13 +9,12 @@ import com.google.common.base.Preconditions;
 import java.util.HashMap;
 import java.util.Map;
 @Deprecated
-/* loaded from: classes3.dex */
 public final class LoopingMediaSource extends WrappingMediaSource {
     private final Map<MediaSource.MediaPeriodId, MediaSource.MediaPeriodId> childMediaPeriodIdToMediaPeriodId;
     private final int loopCount;
     private final Map<MediaPeriod, MediaSource.MediaPeriodId> mediaPeriodToChildMediaPeriodId;
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean isSingleWindow() {
         return false;
     }
@@ -32,7 +31,7 @@ public final class LoopingMediaSource extends WrappingMediaSource {
         this.mediaPeriodToChildMediaPeriodId = new HashMap();
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public Timeline getInitialTimeline() {
         MaskingMediaSource maskingMediaSource = (MaskingMediaSource) this.mediaSource;
         if (this.loopCount != Integer.MAX_VALUE) {
@@ -41,7 +40,7 @@ public final class LoopingMediaSource extends WrappingMediaSource {
         return new InfinitelyLoopingTimeline(maskingMediaSource.getTimeline());
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         if (this.loopCount == Integer.MAX_VALUE) {
             return this.mediaSource.createPeriod(mediaPeriodId, allocator, j);
@@ -53,7 +52,7 @@ public final class LoopingMediaSource extends WrappingMediaSource {
         return createPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         this.mediaSource.releasePeriod(mediaPeriod);
         MediaSource.MediaPeriodId remove = this.mediaPeriodToChildMediaPeriodId.remove(mediaPeriod);
@@ -62,7 +61,7 @@ public final class LoopingMediaSource extends WrappingMediaSource {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected void onChildSourceInfoRefreshed(Timeline timeline) {
         Timeline infinitelyLoopingTimeline;
         if (this.loopCount != Integer.MAX_VALUE) {
@@ -73,12 +72,11 @@ public final class LoopingMediaSource extends WrappingMediaSource {
         refreshSourceInfo(infinitelyLoopingTimeline);
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(MediaSource.MediaPeriodId mediaPeriodId) {
         return this.loopCount != Integer.MAX_VALUE ? this.childMediaPeriodIdToMediaPeriodId.get(mediaPeriodId) : mediaPeriodId;
     }
 
-    /* loaded from: classes3.dex */
     private static final class LoopingTimeline extends AbstractConcatenatedTimeline {
         private final int childPeriodCount;
         private final Timeline childTimeline;
@@ -97,27 +95,27 @@ public final class LoopingMediaSource extends WrappingMediaSource {
             }
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getWindowCount() {
             return this.childWindowCount * this.loopCount;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPeriodCount() {
             return this.childPeriodCount * this.loopCount;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getChildIndexByPeriodIndex(int i) {
             return i / this.childPeriodCount;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getChildIndexByWindowIndex(int i) {
             return i / this.childWindowCount;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getChildIndexByChildUid(Object obj) {
             if (obj instanceof Integer) {
                 return ((Integer) obj).intValue();
@@ -125,40 +123,39 @@ public final class LoopingMediaSource extends WrappingMediaSource {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected Timeline getTimelineByChildIndex(int i) {
             return this.childTimeline;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getFirstPeriodIndexByChildIndex(int i) {
             return i * this.childPeriodCount;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getFirstWindowIndexByChildIndex(int i) {
             return i * this.childWindowCount;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected Object getChildUidByChildIndex(int i) {
             return Integer.valueOf(i);
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class InfinitelyLoopingTimeline extends ForwardingTimeline {
         public InfinitelyLoopingTimeline(Timeline timeline) {
             super(timeline);
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public int getNextWindowIndex(int i, int i2, boolean z) {
             int nextWindowIndex = this.timeline.getNextWindowIndex(i, i2, z);
             return nextWindowIndex == -1 ? getFirstWindowIndex(z) : nextWindowIndex;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public int getPreviousWindowIndex(int i, int i2, boolean z) {
             int previousWindowIndex = this.timeline.getPreviousWindowIndex(i, i2, z);
             return previousWindowIndex == -1 ? getLastWindowIndex(z) : previousWindowIndex;

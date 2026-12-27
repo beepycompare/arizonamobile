@@ -22,9 +22,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KClass;
 import kotlinx.coroutines.flow.Flow;
-/* compiled from: DownloaderInfoDao_Impl.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\u0018\u0000 #2\u00020\u0001:\u0001#B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\bH\u0096@¢\u0006\u0002\u0010\fJ\u0018\u0010\r\u001a\u0004\u0018\u00010\b2\u0006\u0010\u000e\u001a\u00020\nH\u0096@¢\u0006\u0002\u0010\u000fJ\u001e\u0010\u0010\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0096@¢\u0006\u0002\u0010\u0014J\u0014\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\b0\u0011H\u0096@¢\u0006\u0002\u0010\u0016J\u0014\u0010\u0017\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\b0\u00110\u0018H\u0016J\u000e\u0010\u0019\u001a\u00020\nH\u0096@¢\u0006\u0002\u0010\u0016J\u001e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u000e\u001a\u00020\n2\u0006\u0010\u0012\u001a\u00020\u0013H\u0096@¢\u0006\u0002\u0010\u001cJ\u000e\u0010\u001d\u001a\u00020\u001eH\u0096@¢\u0006\u0002\u0010\u0016J\u0016\u0010\u001f\u001a\u00020\u001b2\u0006\u0010 \u001a\u00020!H\u0096@¢\u0006\u0002\u0010\"R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006$"}, d2 = {"Lcom/miami/game/core/downloader/database/dao/DownloaderInfoDao_Impl;", "Lcom/miami/game/core/downloader/database/dao/DownloaderInfoDao;", "__db", "Landroidx/room/RoomDatabase;", "<init>", "(Landroidx/room/RoomDatabase;)V", "__insertAdapterOfDownloaderInfoDbModel", "Landroidx/room/EntityInsertAdapter;", "Lcom/miami/game/core/downloader/database/entity/DownloaderInfoDbModel;", "insert", "", "data", "(Lcom/miami/game/core/downloader/database/entity/DownloaderInfoDbModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "get", TtmlNode.ATTR_ID, "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getAllNotCompletedTasks", "", "isCompleted", "", "(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getAll", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getAllFlow", "Lkotlinx/coroutines/flow/Flow;", "getCountAllTasks", "updateCompleted", "", "(JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "wipeData", "", "deleteDownloaderInfo", "name", "", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "downloader-database"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
     public static final Companion Companion = new Companion(null);
     private final RoomDatabase __db;
@@ -33,14 +31,13 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
     public DownloaderInfoDao_Impl(RoomDatabase __db) {
         Intrinsics.checkNotNullParameter(__db, "__db");
         this.__db = __db;
-        this.__insertAdapterOfDownloaderInfoDbModel = new EntityInsertAdapter<DownloaderInfoDbModel>() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl.1
-            @Override // androidx.room.EntityInsertAdapter
+        this.__insertAdapterOfDownloaderInfoDbModel = new EntityInsertAdapter<DownloaderInfoDbModel>() {
+            @Override
             protected String createQuery() {
                 return "INSERT OR REPLACE INTO `downloader_info_table` (`id`,`path`,`name_from_game_info_file`,`size_from_game_info_file`,`hash_from_game_info_file`,`date_change_from_game_info_file`,`gpu_type_from_game_info_file`,`is_completed_download`,`download_start_at`,`download_finish_at`,`created_at`) VALUES (?,?,?,?,?,?,?,?,?,?,?)";
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // androidx.room.EntityInsertAdapter
+            @Override
             public void bind(SQLiteStatement statement, DownloaderInfoDbModel entity) {
                 Intrinsics.checkNotNullParameter(statement, "statement");
                 Intrinsics.checkNotNullParameter(entity, "entity");
@@ -104,34 +101,32 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         };
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object insert(final DownloaderInfoDbModel downloaderInfoDbModel, Continuation<? super Long> continuation) {
-        return DBUtil.performSuspending(this.__db, false, true, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Long.valueOf(DownloaderInfoDao_Impl.insert$lambda$0(DownloaderInfoDao_Impl.this, downloaderInfoDbModel, (SQLiteConnection) obj));
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final long insert$lambda$0(DownloaderInfoDao_Impl downloaderInfoDao_Impl, DownloaderInfoDbModel downloaderInfoDbModel, SQLiteConnection _connection) {
+    static final long insert$lambda$0(DownloaderInfoDao_Impl downloaderInfoDao_Impl, DownloaderInfoDbModel downloaderInfoDbModel, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         return downloaderInfoDao_Impl.__insertAdapterOfDownloaderInfoDbModel.insertAndReturnId(_connection, downloaderInfoDbModel);
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object get(final long j, Continuation<? super DownloaderInfoDbModel> continuation) {
-        return DBUtil.performSuspending(this.__db, true, true, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, true, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DownloaderInfoDao_Impl.get$lambda$0(r1, j, (SQLiteConnection) obj);
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DownloaderInfoDbModel get$lambda$0(String str, long j, SQLiteConnection _connection) {
+    static final DownloaderInfoDbModel get$lambda$0(String str, long j, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         boolean z = true;
@@ -168,18 +163,17 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object getAllNotCompletedTasks(final boolean z, Continuation<? super List<Long>> continuation) {
-        return DBUtil.performSuspending(this.__db, true, false, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, true, false, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DownloaderInfoDao_Impl.getAllNotCompletedTasks$lambda$0(r1, z, (SQLiteConnection) obj);
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List getAllNotCompletedTasks$lambda$0(String str, boolean z, SQLiteConnection _connection) {
+    static final List getAllNotCompletedTasks$lambda$0(String str, boolean z, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -194,18 +188,17 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object getAll(Continuation<? super List<DownloaderInfoDbModel>> continuation) {
-        return DBUtil.performSuspending(this.__db, true, false, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, true, false, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DownloaderInfoDao_Impl.getAll$lambda$0(r1, (SQLiteConnection) obj);
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List getAll$lambda$0(String str, SQLiteConnection _connection) {
+    static final List getAll$lambda$0(String str, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -230,18 +223,17 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Flow<List<DownloaderInfoDbModel>> getAllFlow() {
-        return FlowUtil.createFlow(this.__db, false, new String[]{"downloader_info_table"}, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        return FlowUtil.createFlow(this.__db, false, new String[]{"downloader_info_table"}, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DownloaderInfoDao_Impl.getAllFlow$lambda$0(r1, (SQLiteConnection) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List getAllFlow$lambda$0(String str, SQLiteConnection _connection) {
+    static final List getAllFlow$lambda$0(String str, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -266,18 +258,17 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object getCountAllTasks(Continuation<? super Long> continuation) {
-        return DBUtil.performSuspending(this.__db, true, false, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, true, false, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Long.valueOf(DownloaderInfoDao_Impl.getCountAllTasks$lambda$0(r1, (SQLiteConnection) obj));
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final long getCountAllTasks$lambda$0(String str, SQLiteConnection _connection) {
+    static final long getCountAllTasks$lambda$0(String str, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -287,10 +278,10 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object updateCompleted(final long j, final boolean z, Continuation<? super Unit> continuation) {
-        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DownloaderInfoDao_Impl.updateCompleted$lambda$0(r1, z, j, (SQLiteConnection) obj);
             }
@@ -298,8 +289,7 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         return performSuspending == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? performSuspending : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit updateCompleted$lambda$0(String str, boolean z, long j, SQLiteConnection _connection) {
+    static final Unit updateCompleted$lambda$0(String str, boolean z, long j, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -314,18 +304,17 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object wipeData(Continuation<? super Integer> continuation) {
-        return DBUtil.performSuspending(this.__db, false, true, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Integer.valueOf(DownloaderInfoDao_Impl.wipeData$lambda$0(r1, (SQLiteConnection) obj));
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int wipeData$lambda$0(String str, SQLiteConnection _connection) {
+    static final int wipeData$lambda$0(String str, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -336,10 +325,10 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    @Override // com.miami.game.core.downloader.database.dao.DownloaderInfoDao
+    @Override
     public Object deleteDownloaderInfo(final String str, Continuation<? super Unit> continuation) {
-        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() { // from class: com.miami.game.core.downloader.database.dao.DownloaderInfoDao_Impl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DownloaderInfoDao_Impl.deleteDownloaderInfo$lambda$0(r1, str, (SQLiteConnection) obj);
             }
@@ -347,8 +336,7 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         return performSuspending == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? performSuspending : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit deleteDownloaderInfo$lambda$0(String str, String str2, SQLiteConnection _connection) {
+    static final Unit deleteDownloaderInfo$lambda$0(String str, String str2, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -362,11 +350,9 @@ public final class DownloaderInfoDao_Impl implements DownloaderInfoDao {
         }
     }
 
-    /* compiled from: DownloaderInfoDao_Impl.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00060\u0005¨\u0006\u0007"}, d2 = {"Lcom/miami/game/core/downloader/database/dao/DownloaderInfoDao_Impl$Companion;", "", "<init>", "()V", "getRequiredConverters", "", "Lkotlin/reflect/KClass;", "downloader-database"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

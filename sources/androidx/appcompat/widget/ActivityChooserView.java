@@ -28,7 +28,6 @@ import androidx.appcompat.widget.ActivityChooserModel;
 import androidx.core.view.ActionProvider;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-/* loaded from: classes.dex */
 public class ActivityChooserView extends ViewGroup implements ActivityChooserModel.ActivityChooserModelClient {
     private final View mActivityChooserContent;
     private final Drawable mActivityChooserContentBackground;
@@ -59,21 +58,21 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
 
     public ActivityChooserView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.mModelDataSetObserver = new DataSetObserver() { // from class: androidx.appcompat.widget.ActivityChooserView.1
-            @Override // android.database.DataSetObserver
+        this.mModelDataSetObserver = new DataSetObserver() {
+            @Override
             public void onChanged() {
                 super.onChanged();
                 ActivityChooserView.this.mAdapter.notifyDataSetChanged();
             }
 
-            @Override // android.database.DataSetObserver
+            @Override
             public void onInvalidated() {
                 super.onInvalidated();
                 ActivityChooserView.this.mAdapter.notifyDataSetInvalidated();
             }
         };
-        this.mOnGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: androidx.appcompat.widget.ActivityChooserView.2
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        this.mOnGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 if (ActivityChooserView.this.isShowingPopup()) {
                     boolean isShown = ActivityChooserView.this.isShown();
@@ -108,26 +107,26 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         this.mDefaultActivityButtonImage = (ImageView) frameLayout.findViewById(R.id.image);
         FrameLayout frameLayout2 = (FrameLayout) findViewById(R.id.expand_activities_button);
         frameLayout2.setOnClickListener(callbacks);
-        frameLayout2.setAccessibilityDelegate(new View.AccessibilityDelegate() { // from class: androidx.appcompat.widget.ActivityChooserView.3
-            @Override // android.view.View.AccessibilityDelegate
+        frameLayout2.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
                 AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo).setCanOpenPopup(true);
             }
         });
-        frameLayout2.setOnTouchListener(new ForwardingListener(frameLayout2) { // from class: androidx.appcompat.widget.ActivityChooserView.4
-            @Override // androidx.appcompat.widget.ForwardingListener
+        frameLayout2.setOnTouchListener(new ForwardingListener(frameLayout2) {
+            @Override
             public ShowableListMenu getPopup() {
                 return ActivityChooserView.this.getListPopupWindow();
             }
 
-            @Override // androidx.appcompat.widget.ForwardingListener
+            @Override
             protected boolean onForwardingStarted() {
                 ActivityChooserView.this.showPopup();
                 return true;
             }
 
-            @Override // androidx.appcompat.widget.ForwardingListener
+            @Override
             protected boolean onForwardingStopped() {
                 ActivityChooserView.this.dismissPopup();
                 return true;
@@ -139,8 +138,8 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         imageView.setImageDrawable(drawable);
         ActivityChooserViewAdapter activityChooserViewAdapter = new ActivityChooserViewAdapter();
         this.mAdapter = activityChooserViewAdapter;
-        activityChooserViewAdapter.registerDataSetObserver(new DataSetObserver() { // from class: androidx.appcompat.widget.ActivityChooserView.5
-            @Override // android.database.DataSetObserver
+        activityChooserViewAdapter.registerDataSetObserver(new DataSetObserver() {
+            @Override
             public void onChanged() {
                 super.onChanged();
                 ActivityChooserView.this.updateAppearance();
@@ -150,7 +149,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         this.mListPopupMaxWidth = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
     }
 
-    @Override // androidx.appcompat.widget.ActivityChooserModel.ActivityChooserModelClient
+    @Override
     public void setActivityChooserModel(ActivityChooserModel activityChooserModel) {
         this.mAdapter.setDataModel(activityChooserModel);
         if (isShowingPopup()) {
@@ -180,10 +179,6 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v13 */
-    /* JADX WARN: Type inference failed for: r0v5 */
-    /* JADX WARN: Type inference failed for: r0v6, types: [int, boolean] */
     void showPopupUnchecked(int i) {
         if (this.mAdapter.getDataModel() == null) {
             throw new IllegalStateException("No data model. Did you call #setDataModel?");
@@ -234,7 +229,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         return getListPopupWindow().isShowing();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         ActivityChooserModel dataModel = this.mAdapter.getDataModel();
@@ -244,7 +239,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         this.mIsAttachedToWindow = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         ActivityChooserModel dataModel = this.mAdapter.getDataModel();
@@ -261,7 +256,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         this.mIsAttachedToWindow = false;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         View view = this.mActivityChooserContent;
         if (this.mDefaultActivityButton.getVisibility() != 0) {
@@ -271,7 +266,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         setMeasuredDimension(view.getMeasuredWidth(), view.getMeasuredHeight());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         this.mActivityChooserContent.layout(0, 0, i3 - i, i4 - i2);
         if (isShowingPopup()) {
@@ -339,13 +334,11 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class Callbacks implements AdapterView.OnItemClickListener, View.OnClickListener, View.OnLongClickListener, PopupWindow.OnDismissListener {
+    private class Callbacks implements AdapterView.OnItemClickListener, View.OnClickListener, View.OnLongClickListener, PopupWindow.OnDismissListener {
         Callbacks() {
         }
 
-        @Override // android.widget.AdapterView.OnItemClickListener
+        @Override
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
             int itemViewType = ((ActivityChooserViewAdapter) adapterView.getAdapter()).getItemViewType(i);
             if (itemViewType != 0) {
@@ -373,7 +366,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             }
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             FrameLayout frameLayout = ActivityChooserView.this.mDefaultActivityButton;
             ActivityChooserView activityChooserView = ActivityChooserView.this;
@@ -393,7 +386,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             }
         }
 
-        @Override // android.view.View.OnLongClickListener
+        @Override
         public boolean onLongClick(View view) {
             if (view == ActivityChooserView.this.mDefaultActivityButton) {
                 if (ActivityChooserView.this.mAdapter.getCount() > 0) {
@@ -406,7 +399,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             throw new IllegalArgumentException();
         }
 
-        @Override // android.widget.PopupWindow.OnDismissListener
+        @Override
         public void onDismiss() {
             notifyOnDismissListener();
             if (ActivityChooserView.this.mProvider != null) {
@@ -421,9 +414,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ActivityChooserViewAdapter extends BaseAdapter {
+    private class ActivityChooserViewAdapter extends BaseAdapter {
         private static final int ITEM_VIEW_TYPE_ACTIVITY = 0;
         private static final int ITEM_VIEW_TYPE_COUNT = 3;
         private static final int ITEM_VIEW_TYPE_FOOTER = 1;
@@ -435,12 +426,12 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         private boolean mShowDefaultActivity;
         private boolean mShowFooterView;
 
-        @Override // android.widget.Adapter
+        @Override
         public long getItemId(int i) {
             return i;
         }
 
-        @Override // android.widget.BaseAdapter, android.widget.Adapter
+        @Override
         public int getViewTypeCount() {
             return 3;
         }
@@ -460,12 +451,12 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             notifyDataSetChanged();
         }
 
-        @Override // android.widget.BaseAdapter, android.widget.Adapter
+        @Override
         public int getItemViewType(int i) {
             return (this.mShowFooterView && i == getCount() - 1) ? 1 : 0;
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public int getCount() {
             int activityCount = this.mDataModel.getActivityCount();
             if (!this.mShowDefaultActivity && this.mDataModel.getDefaultActivity() != null) {
@@ -475,7 +466,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             return this.mShowFooterView ? min + 1 : min;
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public Object getItem(int i) {
             int itemViewType = getItemViewType(i);
             if (itemViewType != 0) {
@@ -490,7 +481,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             return this.mDataModel.getActivity(i);
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             int itemViewType = getItemViewType(i);
             if (itemViewType != 0) {
@@ -581,7 +572,6 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         }
     }
 
-    /* loaded from: classes.dex */
     public static class InnerLayout extends LinearLayout {
         private static final int[] TINT_ATTRS = {16842964};
 

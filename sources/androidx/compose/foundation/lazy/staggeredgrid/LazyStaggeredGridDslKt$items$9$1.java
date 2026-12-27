@@ -2,14 +2,11 @@ package androidx.compose.foundation.lazy.staggeredgrid;
 
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
-/* compiled from: LazyStaggeredGridDsl.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class LazyStaggeredGridDslKt$items$9$1 implements Function1<Integer, StaggeredGridItemSpan> {
-    final /* synthetic */ T[] $items;
-    final /* synthetic */ Function1<T, StaggeredGridItemSpan> $span;
+    final T[] $items;
+    final Function1<T, StaggeredGridItemSpan> $span;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public LazyStaggeredGridDslKt$items$9$1(Function1<? super T, StaggeredGridItemSpan> function1, T[] tArr) {
         this.$span = function1;
         this.$items = tArr;
@@ -19,8 +16,8 @@ public final class LazyStaggeredGridDslKt$items$9$1 implements Function1<Integer
         return this.$span.invoke(this.$items[i]);
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ StaggeredGridItemSpan invoke(Integer num) {
+    @Override
+    public StaggeredGridItemSpan invoke(Integer num) {
         return invoke(num.intValue());
     }
 }

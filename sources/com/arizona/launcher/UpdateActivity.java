@@ -89,10 +89,8 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* compiled from: UpdateActivity.kt */
 @Metadata(d1 = {"\u0000»\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000*\u0001Y\b\u0007\u0018\u0000 \u0086\u00012\u00020\u0001:\u0004\u0086\u0001\u0087\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J$\u0010&\u001a\u00020'2\b\u0010(\u001a\u0004\u0018\u00010)H\u0015b\u0010\b*\u0012\f\b+\u0012\b\b\fJ\u0004\b\b(,J\u0010\u0010-\u001a\u00020'2\u0006\u0010.\u001a\u00020)H\u0014J\b\u0010/\u001a\u00020'H\u0014J\u0010\u00100\u001a\u00020'2\u0006\u00101\u001a\u00020\u000fH\u0016J\b\u00102\u001a\u00020'H\u0002J\b\u00103\u001a\u00020\u000fH\u0002J\b\u00104\u001a\u00020\u000fH\u0002J\b\u00105\u001a\u00020'H\u0014J\b\u00106\u001a\u00020'H\u0002J(\u00107\u001a\u00020'2\u0006\u00108\u001a\u00020\u00172\u0006\u00109\u001a\u00020\u00172\u0006\u0010:\u001a\u00020\u00172\u0006\u0010;\u001a\u00020\u000fH\u0002J7\u0010<\u001a\u00020'2\u0006\u00108\u001a\u00020\u00172\n\b\u0002\u00109\u001a\u0004\u0018\u00010\u00172\n\b\u0002\u0010:\u001a\u0004\u0018\u00010\u00172\b\b\u0002\u0010;\u001a\u00020\u000fH\u0002¢\u0006\u0002\u0010=J\b\u0010>\u001a\u00020'H\u0002J\b\u0010?\u001a\u00020'H\u0002J3\u0010@\u001a\u0004\u0018\u00010\u00052\u0006\u00108\u001a\u00020\u00172\b\u00109\u001a\u0004\u0018\u00010\u00172\b\u0010:\u001a\u0004\u0018\u00010\u00172\u0006\u0010;\u001a\u00020\u000fH\u0002¢\u0006\u0002\u0010AJ\u0019\u0010B\u001a\u0004\u0018\u00010\u00172\b\u0010C\u001a\u0004\u0018\u00010\u0017H\u0002¢\u0006\u0002\u0010DJ\u0010\u0010E\u001a\u00020'2\u0006\u0010F\u001a\u00020\u000fH\u0002J\u0010\u0010G\u001a\u00020\u00052\u0006\u0010H\u001a\u00020\u0017H\u0002J\"\u0010I\u001a\u00020'2\u0006\u0010J\u001a\u00020KH\u0003b\u0010\b*\u0012\f\b+\u0012\b\b\fJ\u0004\b\b(LJ\u0010\u0010M\u001a\u00020'2\u0006\u0010J\u001a\u00020KH\u0002J\f\u0010N\u001a\u00020O*\u00020PH\u0002J\b\u0010Q\u001a\u00020'H\u0002J\b\u0010R\u001a\u00020'H\u0002J\b\u0010S\u001a\u00020\u000fH\u0002J\b\u0010T\u001a\u00020'H\u0002J\b\u0010U\u001a\u00020'H\u0002J\b\u0010V\u001a\u00020'H\u0002J\b\u0010W\u001a\u00020'H\u0002J\b\u0010[\u001a\u00020'H\u0002J\b\u0010\\\u001a\u00020'H\u0002J\b\u0010]\u001a\u00020'H\u0002J\b\u0010^\u001a\u00020'H\u0002J\b\u0010_\u001a\u00020\u000fH\u0002J\b\u0010`\u001a\u00020\u0005H\u0002J\u0012\u0010a\u001a\u00020'2\b\u0010(\u001a\u0004\u0018\u00010)H\u0002J\u0018\u0010b\u001a\u00020'2\u0006\u0010c\u001a\u00020d2\u0006\u0010e\u001a\u00020\u000fH\u0002J\b\u0010f\u001a\u00020'H\u0002J\b\u0010g\u001a\u00020'H\u0002J\b\u0010h\u001a\u00020'H\u0002J\u0010\u0010i\u001a\u00020'2\u0006\u0010j\u001a\u00020kH\u0002J\u0014\u0010l\u001a\u00020'2\n\u0010m\u001a\u00060nj\u0002`oH\u0002J\u0010\u0010p\u001a\u00020'2\u0006\u0010q\u001a\u00020OH\u0002J\b\u0010r\u001a\u00020'H\u0002J\b\u0010s\u001a\u00020'H\u0002J\b\u0010t\u001a\u00020'H\u0002J\b\u0010u\u001a\u00020'H\u0002J\u0018\u0010v\u001a\u00020'2\u0006\u0010w\u001a\u00020O2\u0006\u0010x\u001a\u00020OH\u0002J\b\u0010y\u001a\u00020'H\u0002J\b\u0010z\u001a\u00020'H\u0002J\b\u0010{\u001a\u00020'H\u0002J\n\u0010|\u001a\u0004\u0018\u00010kH\u0002J\u001c\u0010}\u001a\u00020d2\b\u0010j\u001a\u0004\u0018\u00010k2\b\b\u0002\u0010~\u001a\u00020\u000fH\u0002J\b\u0010\u007f\u001a\u00020'H\u0002J\u0015\u0010\u0080\u0001\u001a\u0005\u0018\u00010\u0081\u00012\u0007\u0010\u0082\u0001\u001a\u00020kH\u0002J\u0013\u0010\u0083\u0001\u001a\u00020\u00172\b\u0010\u0084\u0001\u001a\u00030\u0081\u0001H\u0002J\f\u0010\u0085\u0001\u001a\u0005\u0018\u00010\u0081\u0001H\u0002R\u0016\u0010\u0004\u001a\n \u0006*\u0004\u0018\u00010\u00050\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u001f\u001a\u00020 8\u0006@\u0006X\u0087.\u0092\u0002\u0002\b%¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R\u0010\u0010X\u001a\u00020YX\u0082\u0004¢\u0006\u0004\n\u0002\u0010ZÊ\u0001\u0003\b\u0089\u0001Ê\u0001\u000e\b\u008a\u0001\u0012\t\b\u008b\u0001\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0088\u0001"}, d2 = {"Lcom/arizona/launcher/UpdateActivity;", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "tag", "", "kotlin.jvm.PlatformType", "mService", "Landroid/os/Messenger;", "mMessenger", "archiveStorageSpaceChecker", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageSpaceChecker;", "exoplayer", "Landroidx/media3/exoplayer/ExoPlayer;", "mUpdateServiceBound", "", "mUpdateMode", "Lcom/arizona/launcher/UpdateMode;", "mIsStartingUpdate", "launcherApkUiPhase", "Lcom/arizona/launcher/LauncherApkUiPhase;", "launcherReadyFileName", "launcherReadyFileLength", "", "launcherReadyLastModified", "autoLaunchLauncherInstaller", "pendingForceLauncherApkRedownload", "launcherInstallLauncher", "Landroidx/activity/result/ActivityResultLauncher;", "Landroid/content/Intent;", "unknownSourcesLauncher", "rootFactory", "Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent$Factory;", "getRootFactory", "()Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent$Factory;", "setRootFactory", "(Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent$Factory;)V", "Ljavax/inject/Inject;", "onCreate", "", "savedInstanceState", "Landroid/os/Bundle;", "Landroid/annotation/SuppressLint;", "value", "SourceLockedOrientationActivity", "onSaveInstanceState", "outState", "onResume", "onWindowFocusChanged", "hasFocus", "restoreLauncherApkDialogIfNeeded", "startUpdateService", "bindUpdateService", "onDestroy", "startDownloadLauncherUpdate", "checkFreeSpace", "combinedBytes", "gameBytes", "downloadBytes", "sameStorageDevice", "showInsufficientSpaceDialog", "(JLjava/lang/Long;Ljava/lang/Long;Z)V", "showStorageInspectionFailedDialog", "retryStoragePrecheck", "insufficientSpaceDescription", "(JLjava/lang/Long;Ljava/lang/Long;Z)Ljava/lang/String;", "requiredBytesForDisplay", "requiredBytes", "(Ljava/lang/Long;)Ljava/lang/Long;", "showForegroundServiceUnavailableDialog", "retryCurrentOperation", "convertBytesToHumanReadable", "bytes", "updateViewInformation", NotificationCompat.CATEGORY_MESSAGE, "Landroid/os/Message;", "SetTextI18n", "updateArchiveViewInformation", "labelRes", "", "Lcom/arizona/launcher/ArchiveProgressPresentation;", "requestUpdateGameData", "requestReUpdateGameData", "isOnline", "setUpdateServiceAsBackground", "resetProgress", "prepareLauncherUpdateUi", "finishLauncherUpdateUi", "mConnection", "com/arizona/launcher/UpdateActivity$mConnection$1", "Lcom/arizona/launcher/UpdateActivity$mConnection$1;", "requestUpdateInfo", "requestUpdateStatus", "showDialog", "hideDialog", "shouldStartLauncherTransport", "expectedLauncherApkFileName", "restoreLauncherApkState", "applyPersistedLauncherApkInspection", "inspection", "Lcom/arizona/launcher/PersistedLauncherApkInspection;", "awaitingUnknownSources", "markLauncherApkProgressComplete", "onLauncherApkDownloadSucceeded", "proceedLauncherInstall", "launchLauncherInstaller", UtilsKt.SCHEME_FILE, "Ljava/io/File;", "handleLauncherInstallLaunchFailure", "exception", "Ljava/lang/Exception;", "Lkotlin/Exception;", "handleLauncherInstallResult", "resultCode", "handleUnknownSourcesResult", "showLauncherInstallRetryDialog", "showLauncherApkInvalidPackageDialog", "showLauncherApkConnectionErrorDialog", "showLauncherApkStorageDialog", "titleRes", "descriptionRes", "retryLauncherApkDownload", "recoverLauncherApkDownload", "clearLauncherApkReadyState", "launcherReadyApkFile", "inspectPersistedLauncherApk", "allowAlreadyInstalled", "returnToNormalLauncherEntry", "packageArchiveInfo", "Landroid/content/pm/PackageInfo;", "apk", "packageVersionCode", "info", "installedPackageInfo", "Companion", "IncomingHandler", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 @AndroidEntryPoint
-/* loaded from: classes3.dex */
 public final class UpdateActivity extends Hilt_UpdateActivity {
     private static final String STATE_FORCE_LAUNCHER_APK_REDOWNLOAD = "force_launcher_apk_redownload";
     private static final String STATE_LAUNCHER_APK_LENGTH = "launcher_apk_length";
@@ -114,8 +112,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     private static final byte[] APK_ZIP_MAGIC = {80, 75, 3, 4};
     private final String tag = UpdateActivity.class.getCanonicalName();
     private final Messenger mMessenger = new Messenger(new IncomingHandler(this));
-    private final ArchiveStorageSpaceChecker archiveStorageSpaceChecker = ArchiveStorageSpaceChecker.Companion.android(new Function2() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda16
-        @Override // kotlin.jvm.functions.Function2
+    private final ArchiveStorageSpaceChecker archiveStorageSpaceChecker = ArchiveStorageSpaceChecker.Companion.android(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return UpdateActivity.archiveStorageSpaceChecker$lambda$0(UpdateActivity.this, (String) obj, (Exception) obj2);
         }
@@ -124,20 +122,20 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     private LauncherApkUiPhase launcherApkUiPhase = LauncherApkUiPhase.Idle;
     private long launcherReadyFileLength = -1;
     private long launcherReadyLastModified = -1;
-    private final ActivityResultLauncher<Intent> launcherInstallLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda17
-        @Override // androidx.activity.result.ActivityResultCallback
+    private final ActivityResultLauncher<Intent> launcherInstallLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback() {
+        @Override
         public final void onActivityResult(Object obj) {
             UpdateActivity.launcherInstallLauncher$lambda$0(UpdateActivity.this, (ActivityResult) obj);
         }
     });
-    private final ActivityResultLauncher<Intent> unknownSourcesLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda18
-        @Override // androidx.activity.result.ActivityResultCallback
+    private final ActivityResultLauncher<Intent> unknownSourcesLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback() {
+        @Override
         public final void onActivityResult(Object obj) {
             UpdateActivity.unknownSourcesLauncher$lambda$0(UpdateActivity.this, (ActivityResult) obj);
         }
     });
-    private final UpdateActivity$mConnection$1 mConnection = new ServiceConnection() { // from class: com.arizona.launcher.UpdateActivity$mConnection$1
-        @Override // android.content.ServiceConnection
+    private final UpdateActivity$mConnection$1 mConnection = new ServiceConnection() {
+        @Override
         public void onServiceConnected(ComponentName componentName, IBinder service) {
             UpdateMode updateMode;
             UpdateMode updateMode2;
@@ -168,7 +166,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             }
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public void onServiceDisconnected(ComponentName componentName) {
             Intrinsics.checkNotNullParameter(componentName, "componentName");
             UpdateActivity.this.mService = null;
@@ -176,13 +174,11 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     };
 
-    /* compiled from: UpdateActivity.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
 
         static {
             int[] iArr = new int[ArchiveStorageSpaceCheckResult.values().length];
@@ -242,19 +238,16 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit archiveStorageSpaceChecker$lambda$0(UpdateActivity updateActivity, String message, Exception error) {
+    static final Unit archiveStorageSpaceChecker$lambda$0(UpdateActivity updateActivity, String message, Exception error) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(error, "error");
         Log.e(updateActivity.tag, message, error);
         return Unit.INSTANCE;
     }
 
-    /* compiled from: UpdateActivity.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u0012\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/arizona/launcher/UpdateActivity$Companion;", "", "<init>", "()V", "UPDATE_MODE", "", "STATE_LAUNCHER_APK_PHASE", "STATE_LAUNCHER_APK_NAME", "STATE_LAUNCHER_APK_LENGTH", "STATE_LAUNCHER_APK_MODIFIED", "STATE_FORCE_LAUNCHER_APK_REDOWNLOAD", "APK_ZIP_MAGIC", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -262,14 +255,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void launcherInstallLauncher$lambda$0(UpdateActivity updateActivity, ActivityResult result) {
+    static final void launcherInstallLauncher$lambda$0(UpdateActivity updateActivity, ActivityResult result) {
         Intrinsics.checkNotNullParameter(result, "result");
         updateActivity.handleLauncherInstallResult(result.getResultCode());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void unknownSourcesLauncher$lambda$0(UpdateActivity updateActivity, ActivityResult it) {
+    static final void unknownSourcesLauncher$lambda$0(UpdateActivity updateActivity, ActivityResult it) {
         Intrinsics.checkNotNullParameter(it, "it");
         updateActivity.handleUnknownSourcesResult();
     }
@@ -288,9 +279,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         this.rootFactory = factory;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.arizona.launcher.Hilt_UpdateActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         UpdateMode updateMode;
         super.onCreate(bundle);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
@@ -302,8 +292,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         insetsController.setSystemBarsBehavior(2);
         insetsController.hide(WindowInsetsCompat.Type.systemBars());
         getWindow().addFlags(128);
-        ComponentActivityKt.setContent$default(updateActivity, null, ComposableLambdaKt.composableLambdaInstance(-1020785817, true, new Function2() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function2
+        ComponentActivityKt.setContent$default(updateActivity, null, ComposableLambdaKt.composableLambdaInstance(-1020785817, true, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return UpdateActivity.onCreate$lambda$0(DownloadScreenComponent.this, (Composer) obj, ((Integer) obj2).intValue());
             }
@@ -324,8 +314,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$0(final DownloadScreenComponent downloadScreenComponent, Composer composer, int i) {
+    static final Unit onCreate$lambda$0(final DownloadScreenComponent downloadScreenComponent, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C131@5591L175,131@5566L200:UpdateActivity.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -333,8 +322,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1020785817, i, -1, "com.arizona.launcher.UpdateActivity.onCreate.<anonymous> (UpdateActivity.kt:131)");
             }
-            CompositionLocalKt.CompositionLocalProvider(new ProvidedValue[0], ComposableLambdaKt.rememberComposableLambda(-413695961, true, new Function2() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            CompositionLocalKt.CompositionLocalProvider(new ProvidedValue[0], ComposableLambdaKt.rememberComposableLambda(-413695961, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit onCreate$lambda$0$0;
                     onCreate$lambda$0$0 = UpdateActivity.onCreate$lambda$0$0(DownloadScreenComponent.this, (Composer) obj, ((Integer) obj2).intValue());
@@ -348,7 +337,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onCreate$lambda$0$0(final DownloadScreenComponent downloadScreenComponent, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C132@5628L124,132@5609L143:UpdateActivity.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -357,8 +345,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-413695961, i, -1, "com.arizona.launcher.UpdateActivity.onCreate.<anonymous>.<anonymous> (UpdateActivity.kt:132)");
             }
-            ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(-298306341, true, new Function2() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(-298306341, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit onCreate$lambda$0$0$0;
                     onCreate$lambda$0$0$0 = UpdateActivity.onCreate$lambda$0$0$0(DownloadScreenComponent.this, (Composer) obj, ((Integer) obj2).intValue());
@@ -372,7 +360,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onCreate$lambda$0$0$0(DownloadScreenComponent downloadScreenComponent, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C133@5650L84:UpdateActivity.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -389,9 +376,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
-    public void onSaveInstanceState(Bundle outState) {
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
         Intrinsics.checkNotNullParameter(outState, "outState");
         super.onSaveInstanceState(outState);
         if (this.pendingForceLauncherApkRedownload) {
@@ -405,9 +391,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onResume() {
+    @Override
+    protected void onResume() {
         super.onResume();
         if (shouldStartLauncherTransport() && (!startUpdateService() || !bindUpdateService())) {
             showForegroundServiceUnavailableDialog(false);
@@ -415,7 +400,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         restoreLauncherApkDialogIfNeeded();
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public void onWindowFocusChanged(boolean z) {
         super.onWindowFocusChanged(z);
         if (z) {
@@ -467,9 +452,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return this.mUpdateServiceBound;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.arizona.launcher.Hilt_UpdateActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onDestroy() {
+    @Override
+    protected void onDestroy() {
         if (this.mUpdateServiceBound) {
             unbindService(this.mConnection);
             this.mUpdateServiceBound = false;
@@ -481,7 +465,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         super.onDestroy();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void startDownloadLauncherUpdate() {
         Messenger messenger = this.mService;
         if (messenger == null) {
@@ -496,17 +479,13 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         this.pendingForceLauncherApkRedownload = false;
     }
 
-    /* compiled from: UpdateActivity.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\"\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0017b\u0010\b\f\u0012\f\b\r\u0012\b\b\fJ\u0004\b\b(\u000eR\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/arizona/launcher/UpdateActivity$IncomingHandler;", "Landroid/os/Handler;", "ref", "Lcom/arizona/launcher/UpdateActivity;", "<init>", "(Lcom/arizona/launcher/UpdateActivity;)V", "activityRef", "Ljava/lang/ref/WeakReference;", "handleMessage", "", NotificationCompat.CATEGORY_MESSAGE, "Landroid/os/Message;", "Landroid/annotation/SuppressLint;", "value", "SetTextI18n", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class IncomingHandler extends Handler {
         private final WeakReference<UpdateActivity> activityRef;
 
-        /* compiled from: UpdateActivity.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[UpdateService.UpdateStatus.values().length];
@@ -534,14 +513,13 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             }
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public IncomingHandler(UpdateActivity ref) {
             super(Looper.getMainLooper());
             Intrinsics.checkNotNullParameter(ref, "ref");
             this.activityRef = new WeakReference<>(ref);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message msg) {
             HomeExternalUiState value;
             DownloadExternalUiState value2;
@@ -559,14 +537,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                         Serializable serializable = msg.getData().getSerializable("errno");
                         if (serializable == UpdateService.Errno.UpdateServerUnreachable || serializable == UpdateService.Errno.ArchiveRecoveryBlocked) {
                             updateActivity.showDialog();
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda0
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$0(UpdateActivity.this);
                                 }
                             });
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda1
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$1(UpdateActivity.this);
                                 }
@@ -577,14 +555,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                             return;
                         } else if (serializable == UpdateService.Errno.ConnectionRefused) {
                             updateActivity.showDialog();
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda2
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$3(UpdateActivity.this);
                                 }
                             });
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda3
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$4(UpdateActivity.this);
                                 }
@@ -604,14 +582,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                             return;
                         } else if (serializable == UpdateService.Errno.CorruptedFilesFound) {
                             updateActivity.showDialog();
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda4
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$6(UpdateActivity.this);
                                 }
                             });
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda5
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$7(UpdateActivity.this);
                                 }
@@ -622,8 +600,8 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                             return;
                         } else if (!msg.getData().getBoolean("status", false)) {
                             updateActivity.showDialog();
-                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$IncomingHandler$$ExternalSyntheticLambda6
-                                @Override // kotlin.jvm.functions.Function0
+                            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return UpdateActivity.IncomingHandler.handleMessage$lambda$9(UpdateActivity.this);
                                 }
@@ -722,15 +700,13 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$0(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$0(UpdateActivity updateActivity) {
             updateActivity.setUpdateServiceAsBackground();
             updateActivity.finishAffinity();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$1(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$1(UpdateActivity updateActivity) {
             DownloadExternalUiState value;
             if (updateActivity.isOnline()) {
                 MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
@@ -747,15 +723,13 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$3(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$3(UpdateActivity updateActivity) {
             updateActivity.setUpdateServiceAsBackground();
             updateActivity.finishAffinity();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$4(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$4(UpdateActivity updateActivity) {
             DownloadExternalUiState value;
             if (updateActivity.isOnline()) {
                 MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
@@ -772,30 +746,26 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$6(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$6(UpdateActivity updateActivity) {
             updateActivity.setUpdateServiceAsBackground();
             updateActivity.finishAffinity();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$7(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$7(UpdateActivity updateActivity) {
             updateActivity.mIsStartingUpdate = false;
             updateActivity.requestUpdateGameData();
             updateActivity.hideDialog();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$9(UpdateActivity updateActivity) {
+        static final Unit handleMessage$lambda$9(UpdateActivity updateActivity) {
             updateActivity.setUpdateServiceAsBackground();
             updateActivity.finishAffinity();
             return Unit.INSTANCE;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkFreeSpace(long j, long j2, long j3, boolean z) {
         File externalFilesDir = getExternalFilesDir(null);
         File resolveAnchor = ArchiveDownloadRootResolver.Companion.getProcess().resolveAnchor(this);
@@ -814,7 +784,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    static /* synthetic */ void showInsufficientSpaceDialog$default(UpdateActivity updateActivity, long j, Long l, Long l2, boolean z, int i, Object obj) {
+    static void showInsufficientSpaceDialog$default(UpdateActivity updateActivity, long j, Long l, Long l2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             l = null;
         }
@@ -839,14 +809,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             return;
         }
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda19
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showInsufficientSpaceDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showInsufficientSpaceDialog$lambda$1(UpdateActivity.this);
             }
@@ -864,20 +834,17 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, new ErrorDialogExternalUiState(errorDialogType, string3, string2, string, insufficientSpaceDescription)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showInsufficientSpaceDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showInsufficientSpaceDialog$lambda$0(UpdateActivity updateActivity) {
         updateActivity.setUpdateServiceAsBackground();
         updateActivity.finishAffinity();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showInsufficientSpaceDialog$lambda$1(UpdateActivity updateActivity) {
+    static final Unit showInsufficientSpaceDialog$lambda$1(UpdateActivity updateActivity) {
         updateActivity.retryStoragePrecheck();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showStorageInspectionFailedDialog() {
         ErrorDialogExternalUiState value;
         ErrorDialogType errorDialogType;
@@ -886,14 +853,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         String string3;
         String string4;
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showStorageInspectionFailedDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showStorageInspectionFailedDialog$lambda$1(UpdateActivity.this);
             }
@@ -913,15 +880,13 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, new ErrorDialogExternalUiState(errorDialogType, string4, string3, string, string2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showStorageInspectionFailedDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showStorageInspectionFailedDialog$lambda$0(UpdateActivity updateActivity) {
         updateActivity.setUpdateServiceAsBackground();
         updateActivity.finishAffinity();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showStorageInspectionFailedDialog$lambda$1(UpdateActivity updateActivity) {
+    static final Unit showStorageInspectionFailedDialog$lambda$1(UpdateActivity updateActivity) {
         updateActivity.retryStoragePrecheck();
         return Unit.INSTANCE;
     }
@@ -966,17 +931,16 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showForegroundServiceUnavailableDialog(final boolean z) {
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showForegroundServiceUnavailableDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showForegroundServiceUnavailableDialog$lambda$1(UpdateActivity.this, z);
             }
@@ -986,8 +950,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(stateStore.getValue(), new ErrorDialogExternalUiState(ErrorDialogType.Download, "Повторить", "Выйти", "Обновление приостановлено", "Не удалось безопасно продолжить загрузку в фоне. Оставьте лаунчер открытым и повторите.")));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showForegroundServiceUnavailableDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showForegroundServiceUnavailableDialog$lambda$0(UpdateActivity updateActivity) {
         if (updateActivity.mUpdateMode == UpdateMode.LauncherUpdate) {
             updateActivity.finishLauncherUpdateUi();
         }
@@ -996,8 +959,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showForegroundServiceUnavailableDialog$lambda$1(UpdateActivity updateActivity, boolean z) {
+    static final Unit showForegroundServiceUnavailableDialog$lambda$1(UpdateActivity updateActivity, boolean z) {
         updateActivity.hideDialog();
         if (!updateActivity.startUpdateService() || !updateActivity.bindUpdateService()) {
             updateActivity.showForegroundServiceUnavailableDialog(z);
@@ -1029,7 +991,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateViewInformation(Message message) {
         long j = 0;
         long j2 = message.getData().getLong(UpdateServiceContract.BundleKey.CURRENT_LENGTH, 0L);
@@ -1053,33 +1014,70 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0069 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x006a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void updateArchiveViewInformation(Message message) {
-        DownloadExternalUiState value;
-        DownloadExternalUiState downloadExternalUiState;
-        String string;
-        ArchiveProgressPresentation fromWirePhase = ArchiveProgressPresentation.Companion.fromWirePhase(message.getData().getString(UpdateServiceContract.BundleKey.ARCHIVE_PHASE));
-        if (fromWirePhase != null) {
-            MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
-            do {
-                value = stateStore.getValue();
-                downloadExternalUiState = value;
-                string = getString(labelRes(fromWirePhase));
-                Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
-            } while (!stateStore.compareAndSet(value, DownloadExternalUiState.copy$default(downloadExternalUiState, string, fromWirePhase.getShowsTransferDetails() ? downloadExternalUiState.getTimeRemainingString() : "", fromWirePhase.getShowsTransferDetails() ? downloadExternalUiState.getDownloadingStringState() : "", FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, false, null, false, false, false, TypedValues.PositionType.TYPE_PERCENT_HEIGHT, null)));
-            if (message.getData().getBoolean(UpdateServiceContract.BundleKey.WITH_PROGRESS, false)) {
-                return;
-            }
-            if (fromWirePhase == null || fromWirePhase.getShowsTransferDetails()) {
-                updateViewInformation(message);
-            }
-        } else if (message.getData().getBoolean(UpdateServiceContract.BundleKey.WITH_PROGRESS, false)) {
-        }
+    public final void updateArchiveViewInformation(android.os.Message r18) {
+        /*
+            r17 = this;
+            r0 = r17
+            com.arizona.launcher.ArchiveProgressPresentation$Companion r1 = com.arizona.launcher.ArchiveProgressPresentation.Companion
+            android.os.Bundle r2 = r18.getData()
+            java.lang.String r3 = "archive_phase"
+            java.lang.String r2 = r2.getString(r3)
+            com.arizona.launcher.ArchiveProgressPresentation r1 = r1.fromWirePhase(r2)
+            if (r1 == 0) goto L5b
+            com.miami.game.feature.download.screen.ui.model.DownloadExternalUiStateHolder r2 = com.miami.game.feature.download.screen.ui.model.DownloadExternalUiStateHolder.INSTANCE
+            kotlinx.coroutines.flow.MutableStateFlow r2 = r2.getStateStore()
+        L1a:
+            java.lang.Object r3 = r2.getValue()
+            r4 = r3
+            com.miami.game.feature.download.screen.ui.model.DownloadExternalUiState r4 = (com.miami.game.feature.download.screen.ui.model.DownloadExternalUiState) r4
+            int r5 = r0.labelRes(r1)
+            java.lang.String r5 = r0.getString(r5)
+            java.lang.String r6 = "getString(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r6)
+            boolean r6 = r1.getShowsTransferDetails()
+            java.lang.String r7 = ""
+            if (r6 == 0) goto L3b
+            java.lang.String r6 = r4.getTimeRemainingString()
+            goto L3c
+        L3b:
+            r6 = r7
+        L3c:
+            boolean r8 = r1.getShowsTransferDetails()
+            if (r8 == 0) goto L46
+            java.lang.String r7 = r4.getDownloadingStringState()
+        L46:
+            r15 = 504(0x1f8, float:7.06E-43)
+            r16 = 0
+            r8 = 0
+            r10 = 0
+            r11 = 0
+            r12 = 0
+            r13 = 0
+            r14 = 0
+            com.miami.game.feature.download.screen.ui.model.DownloadExternalUiState r4 = com.miami.game.feature.download.screen.ui.model.DownloadExternalUiState.copy$default(r4, r5, r6, r7, r8, r10, r11, r12, r13, r14, r15, r16)
+            boolean r3 = r2.compareAndSet(r3, r4)
+            if (r3 == 0) goto L1a
+        L5b:
+            android.os.Bundle r2 = r18.getData()
+            java.lang.String r3 = "withProgress"
+            r4 = 0
+            boolean r2 = r2.getBoolean(r3, r4)
+            if (r2 != 0) goto L6a
+            return
+        L6a:
+            if (r1 == 0) goto L73
+            boolean r1 = r1.getShowsTransferDetails()
+            if (r1 != 0) goto L73
+            return
+        L73:
+            r17.updateViewInformation(r18)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.UpdateActivity.updateArchiveViewInformation(android.os.Message):void");
     }
 
     private final int labelRes(ArchiveProgressPresentation archiveProgressPresentation) {
@@ -1102,7 +1100,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return R.string.archive_phase_downloading;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestUpdateGameData() {
         if (this.mIsStartingUpdate) {
             return;
@@ -1116,7 +1113,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestReUpdateGameData() {
         Log.d("test", "requestReUpdateGameData: requestReUpdateGameData");
         if (this.mIsStartingUpdate) {
@@ -1131,7 +1127,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isOnline() {
         Network activeNetwork;
         NetworkCapabilities networkCapabilities;
@@ -1143,14 +1138,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return networkCapabilities.hasCapability(12);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setUpdateServiceAsBackground() {
         Intent intent = new Intent(this, UpdateService.class);
         intent.setAction(UpdateService.ACTION_STOP_FOREGROUND_SERVICE);
         stopService(intent);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void resetProgress() {
         DownloadExternalUiState value;
         MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
@@ -1159,7 +1152,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, DownloadExternalUiState.copy$default(value, null, null, null, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, false, null, false, false, false, TypedValues.PositionType.TYPE_PERCENT_WIDTH, null)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void prepareLauncherUpdateUi() {
         DownloadExternalUiState value;
         MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
@@ -1176,7 +1168,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, DownloadExternalUiState.copy$default(value, "", "", "", FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, false, null, false, false, false, 112, null)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestUpdateInfo() {
         Message obtain = Message.obtain((Handler) null, 7);
         obtain.replyTo = this.mMessenger;
@@ -1186,7 +1177,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestUpdateStatus() {
         Message obtain = Message.obtain((Handler) null, 4);
         obtain.replyTo = this.mMessenger;
@@ -1196,7 +1186,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showDialog() {
         DownloadExternalUiState value;
         MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
@@ -1205,7 +1194,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, DownloadExternalUiState.copy$default(value, null, null, null, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, false, null, false, true, false, 383, null)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void hideDialog() {
         DownloadExternalUiState value;
         MutableStateFlow<DownloadExternalUiState> stateStore = DownloadExternalUiStateHolder.INSTANCE.getStateStore();
@@ -1214,7 +1202,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, DownloadExternalUiState.copy$default(value, null, null, null, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, false, null, false, false, false, 383, null)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean shouldStartLauncherTransport() {
         if (isFinishing() || isDestroyed()) {
             return false;
@@ -1235,12 +1222,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                 try {
                     Result.Companion companion = Result.Companion;
                     UpdateActivity updateActivity = this;
-                    obj = Result.m9974constructorimpl(LauncherApkUiPhase.valueOf(string));
+                    obj = Result.m9975constructorimpl(LauncherApkUiPhase.valueOf(string));
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    obj = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                    obj = Result.m9975constructorimpl(ResultKt.createFailure(th));
                 }
-                r2 = (LauncherApkUiPhase) (Result.m9980isFailureimpl(obj) ? null : obj);
+                r2 = (LauncherApkUiPhase) (Result.m9981isFailureimpl(obj) ? null : obj);
             }
             if (r2 == LauncherApkUiPhase.Ready || r2 == LauncherApkUiPhase.Installing || r2 == LauncherApkUiPhase.AwaitingUnknownSources || r2 == LauncherApkUiPhase.Invalid) {
                 this.launcherReadyFileName = bundle.getString(STATE_LAUNCHER_APK_NAME);
@@ -1284,7 +1271,6 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, DownloadExternalUiState.copy$default(value, null, null, null, 1.0d, false, null, false, false, true, 247, null)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onLauncherApkDownloadSucceeded() {
         DownloadExternalUiState value;
         String expectedLauncherApkFileName = expectedLauncherApkFileName();
@@ -1418,14 +1404,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             return;
         }
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherInstallRetryDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherInstallRetryDialog$lambda$1(UpdateActivity.this);
             }
@@ -1445,14 +1431,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, new ErrorDialogExternalUiState(errorDialogType, string4, string3, string, string2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherInstallRetryDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showLauncherInstallRetryDialog$lambda$0(UpdateActivity updateActivity) {
         updateActivity.finishAffinity();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherInstallRetryDialog$lambda$1(UpdateActivity updateActivity) {
+    static final Unit showLauncherInstallRetryDialog$lambda$1(UpdateActivity updateActivity) {
         updateActivity.hideDialog();
         updateActivity.proceedLauncherInstall();
         return Unit.INSTANCE;
@@ -1468,14 +1452,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         this.launcherApkUiPhase = LauncherApkUiPhase.Invalid;
         this.autoLaunchLauncherInstaller = false;
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherApkInvalidPackageDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherApkInvalidPackageDialog$lambda$1(UpdateActivity.this);
             }
@@ -1495,31 +1479,28 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, new ErrorDialogExternalUiState(errorDialogType, string4, string3, string, string2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherApkInvalidPackageDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showLauncherApkInvalidPackageDialog$lambda$0(UpdateActivity updateActivity) {
         updateActivity.finishAffinity();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherApkInvalidPackageDialog$lambda$1(UpdateActivity updateActivity) {
+    static final Unit showLauncherApkInvalidPackageDialog$lambda$1(UpdateActivity updateActivity) {
         updateActivity.hideDialog();
         updateActivity.retryLauncherApkDownload();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showLauncherApkConnectionErrorDialog() {
         clearLauncherApkReadyState();
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherApkConnectionErrorDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherApkConnectionErrorDialog$lambda$1(UpdateActivity.this);
             }
@@ -1529,20 +1510,17 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(stateStore.getValue(), new ErrorDialogExternalUiState(ErrorDialogType.ConnectionError, "Повторить", "Выйти", "Ошибка подключения", "Ошибка подключения к серверу обновления, \nпроверьте ваше интернет соединение")));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherApkConnectionErrorDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showLauncherApkConnectionErrorDialog$lambda$0(UpdateActivity updateActivity) {
         updateActivity.finishAffinity();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherApkConnectionErrorDialog$lambda$1(UpdateActivity updateActivity) {
+    static final Unit showLauncherApkConnectionErrorDialog$lambda$1(UpdateActivity updateActivity) {
         updateActivity.hideDialog();
         updateActivity.retryLauncherApkDownload();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showLauncherApkStorageDialog(int i, int i2) {
         ErrorDialogExternalUiState value;
         ErrorDialogType errorDialogType;
@@ -1552,14 +1530,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         String string4;
         clearLauncherApkReadyState();
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherApkStorageDialog$lambda$0(UpdateActivity.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.UpdateActivity$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return UpdateActivity.showLauncherApkStorageDialog$lambda$1(UpdateActivity.this);
             }
@@ -1579,14 +1557,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         } while (!stateStore.compareAndSet(value, new ErrorDialogExternalUiState(errorDialogType, string4, string3, string, string2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherApkStorageDialog$lambda$0(UpdateActivity updateActivity) {
+    static final Unit showLauncherApkStorageDialog$lambda$0(UpdateActivity updateActivity) {
         updateActivity.finishAffinity();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showLauncherApkStorageDialog$lambda$1(UpdateActivity updateActivity) {
+    static final Unit showLauncherApkStorageDialog$lambda$1(UpdateActivity updateActivity) {
         updateActivity.hideDialog();
         updateActivity.retryLauncherApkDownload();
         return Unit.INSTANCE;
@@ -1627,7 +1603,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         return new File(externalFilesDir, str);
     }
 
-    static /* synthetic */ PersistedLauncherApkInspection inspectPersistedLauncherApk$default(UpdateActivity updateActivity, File file, boolean z, int i, Object obj) {
+    static PersistedLauncherApkInspection inspectPersistedLauncherApk$default(UpdateActivity updateActivity, File file, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -1635,7 +1611,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     private final PersistedLauncherApkInspection inspectPersistedLauncherApk(File file, boolean z) {
-        Integer m9974constructorimpl;
+        Integer m9975constructorimpl;
         PackageInfo installedPackageInfo;
         if (file == null || !file.isFile()) {
             return PersistedLauncherApkInspection.MissingOrChanged;
@@ -1656,15 +1632,15 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             FileInputStream fileInputStream = new FileInputStream(file);
             int read = fileInputStream.read(bArr);
             CloseableKt.closeFinally(fileInputStream, null);
-            m9974constructorimpl = Result.m9974constructorimpl(Integer.valueOf(read));
+            m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(read));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-            m9974constructorimpl = -1;
+        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+            m9975constructorimpl = -1;
         }
-        int intValue = ((Number) m9974constructorimpl).intValue();
+        int intValue = ((Number) m9975constructorimpl).intValue();
         byte[] bArr2 = APK_ZIP_MAGIC;
         if (intValue != bArr2.length || !Arrays.equals(bArr, bArr2)) {
             return PersistedLauncherApkInspection.MissingOrChanged;
@@ -1712,7 +1688,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     private final PackageInfo installedPackageInfo() {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         PackageInfo packageInfo;
         try {
             Result.Companion companion = Result.Companion;
@@ -1722,14 +1698,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             } else {
                 packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
             }
-            m9974constructorimpl = Result.m9974constructorimpl(packageInfo);
+            m9975constructorimpl = Result.m9975constructorimpl(packageInfo);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-            m9974constructorimpl = null;
+        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+            m9975constructorimpl = null;
         }
-        return (PackageInfo) m9974constructorimpl;
+        return (PackageInfo) m9975constructorimpl;
     }
 }

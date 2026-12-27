@@ -5,34 +5,24 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
-import android.os.Bundle;
 import android.text.TextUtils;
-import androidx.collection.SieveCacheKt;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.internal.measurement.zzahk;
 import com.google.android.gms.internal.measurement.zzaif;
 import com.google.android.gms.measurement.api.AppMeasurementSdk;
-import com.google.firebase.messaging.Constants;
 import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory;
 import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzaw extends zzos {
+final class zzaw extends zzos {
     private final zzav zzm;
     private final zzog zzn;
     private static final String[] zzb = {"last_bundled_timestamp", "ALTER TABLE events ADD COLUMN last_bundled_timestamp INTEGER;", "last_bundled_day", "ALTER TABLE events ADD COLUMN last_bundled_day INTEGER;", "last_sampled_complex_event_id", "ALTER TABLE events ADD COLUMN last_sampled_complex_event_id INTEGER;", "last_sampling_rate", "ALTER TABLE events ADD COLUMN last_sampling_rate INTEGER;", "last_exempt_from_sampling", "ALTER TABLE events ADD COLUMN last_exempt_from_sampling INTEGER;", "current_session_count", "ALTER TABLE events ADD COLUMN current_session_count INTEGER;"};
@@ -47,8 +37,7 @@ public final class zzaw extends zzos {
     private static final String[] zzk = {"consent_source", "ALTER TABLE consent_settings ADD COLUMN consent_source INTEGER;", "dma_consent_settings", "ALTER TABLE consent_settings ADD COLUMN dma_consent_settings TEXT;", "storage_consent_at_bundling", "ALTER TABLE consent_settings ADD COLUMN storage_consent_at_bundling TEXT;"};
     private static final String[] zzl = {"idempotent", "CREATE INDEX IF NOT EXISTS trigger_uris_index ON trigger_uris (app_id);"};
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaw(zzpg zzpgVar) {
+    zzaw(zzpg zzpgVar) {
         super(zzpgVar);
         this.zzn = new zzog(this.zzu.zzba());
         this.zzu.zzc();
@@ -143,102 +132,16 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:63:0x016a  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0173  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final zzbd zzaE(String str, String str2, String str3) {
-        String str4;
-        Cursor cursor;
-        Cursor cursor2;
-        Boolean bool;
-        Preconditions.checkNotEmpty(str2);
-        Preconditions.checkNotEmpty(str3);
-        zzg();
-        zzay();
-        Cursor cursor3 = null;
-        try {
-            cursor = zze().query(str, (String[]) new ArrayList(Arrays.asList("lifetime_count", "current_bundle_count", "last_fire_timestamp", "last_bundled_timestamp", "last_bundled_day", "last_sampled_complex_event_id", "last_sampling_rate", "last_exempt_from_sampling", "current_session_count")).toArray(new String[0]), "app_id=? and name=?", new String[]{str2, str3}, null, null, null);
-            try {
-            } catch (SQLiteException e) {
-                e = e;
-                str4 = str3;
-                cursor2 = cursor;
-            } catch (Throwable th) {
-                th = th;
-                cursor2 = cursor;
-            }
-        } catch (SQLiteException e2) {
-            e = e2;
-            str4 = str3;
-            cursor = null;
-        } catch (Throwable th2) {
-            th = th2;
-        }
-        if (!cursor.moveToFirst()) {
-            if (cursor != null) {
-                cursor.close();
-            }
-            return null;
-        }
-        long j = cursor.getLong(0);
-        long j2 = cursor.getLong(1);
-        long j3 = cursor.getLong(2);
-        long j4 = cursor.isNull(3) ? 0L : cursor.getLong(3);
-        Long valueOf = cursor.isNull(4) ? null : Long.valueOf(cursor.getLong(4));
-        Long valueOf2 = cursor.isNull(5) ? null : Long.valueOf(cursor.getLong(5));
-        Long valueOf3 = cursor.isNull(6) ? null : Long.valueOf(cursor.getLong(6));
-        if (cursor.isNull(7)) {
-            bool = null;
-        } else {
-            bool = Boolean.valueOf(cursor.getLong(7) == 1);
-        }
-        try {
-            cursor2 = cursor;
-            Long l = valueOf2;
-            str4 = str3;
-            try {
-                zzbd zzbdVar = new zzbd(str2, str4, j, j2, cursor.isNull(8) ? 0L : cursor.getLong(8), j3, j4, valueOf, l, valueOf3, bool);
-                if (cursor2.moveToNext()) {
-                    this.zzu.zzaW().zzb().zzb("Got multiple records for event aggregates, expected one. appId", zzgu.zzl(str2));
-                }
-                if (cursor2 != null) {
-                    cursor2.close();
-                }
-                return zzbdVar;
-            } catch (SQLiteException e3) {
-                e = e3;
-                cursor = cursor2;
-                try {
-                    zzic zzicVar = this.zzu;
-                    zzicVar.zzaW().zzb().zzd("Error querying events. appId", zzgu.zzl(str2), zzicVar.zzl().zza(str4), e);
-                    if (cursor != null) {
-                    }
-                    return null;
-                } catch (Throwable th3) {
-                    th = th3;
-                    cursor3 = cursor;
-                    if (cursor3 != null) {
-                        cursor3.close();
-                    }
-                    throw th;
-                }
-            } catch (Throwable th4) {
-                th = th4;
-                cursor3 = cursor2;
-                if (cursor3 != null) {
-                }
-                throw th;
-            }
-        } catch (SQLiteException e4) {
-            e = e4;
-            str4 = str3;
-            cursor2 = cursor;
-        } catch (Throwable th5) {
-            th = th5;
-            cursor2 = cursor;
-        }
+    private final com.google.android.gms.measurement.internal.zzbd zzaE(java.lang.String r34, java.lang.String r35, java.lang.String r36) {
+        /*
+            Method dump skipped, instructions count: 375
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzaE(java.lang.String, java.lang.String, java.lang.String):com.google.android.gms.measurement.internal.zzbd");
     }
 
     private final void zzaF(String str, zzbd zzbdVar) {
@@ -448,195 +351,28 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00da  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzpj zzB(long j) {
-        Cursor cursor;
-        Cursor cursor2;
-        Cursor cursor3;
-        Cursor cursor4;
-        zzpj zzpjVar;
-        zzg();
-        zzay();
-        try {
-            cursor = null;
-            zzpjVar = 0;
-            cursor2 = null;
-            cursor2 = null;
-        } catch (SQLiteException e) {
-            e = e;
-            cursor2 = null;
-        } catch (Throwable th) {
-            th = th;
-            cursor = null;
-        }
-        try {
-            cursor4 = zze().query("upload_queue", new String[]{"rowId", CommonUrlParts.APP_ID, "measurement_batch", "upload_uri", "upload_headers", "upload_type", "retry_count", AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP, "associated_row_id", "last_upload_timestamp"}, "rowId=?", new String[]{String.valueOf(j)}, null, null, null, "1");
-            try {
-                try {
-                } catch (SQLiteException e2) {
-                    e = e2;
-                    this.zzu.zzaW().zzb().zzc("Error to querying MeasurementBatch from upload_queue. rowId", Long.valueOf(j), e);
-                    zzpjVar = cursor2;
-                    if (cursor4 != null) {
-                    }
-                    return zzpjVar;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                cursor3 = cursor4;
-                if (cursor3 != null) {
-                    cursor3.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            cursor4 = cursor2;
-            this.zzu.zzaW().zzb().zzc("Error to querying MeasurementBatch from upload_queue. rowId", Long.valueOf(j), e);
-            zzpjVar = cursor2;
-            if (cursor4 != null) {
-            }
-            return zzpjVar;
-        } catch (Throwable th3) {
-            th = th3;
-            cursor3 = cursor;
-            if (cursor3 != null) {
-            }
-            throw th;
-        }
-        if (!cursor4.moveToFirst()) {
-            if (cursor4 != null) {
-                cursor4.close();
-            }
-            return zzpjVar;
-        }
-        zzpj zzaH = zzaH((String) Preconditions.checkNotNull(cursor4.getString(1)), j, cursor4.getBlob(2), cursor4.getString(3), cursor4.getString(4), cursor4.getInt(5), cursor4.getInt(6), cursor4.getLong(7), cursor4.getLong(8), cursor4.getLong(9));
-        if (cursor4 != null) {
-            cursor4.close();
-        }
-        return zzaH;
+    public final com.google.android.gms.measurement.internal.zzpj zzB(long r35) {
+        /*
+            Method dump skipped, instructions count: 222
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzB(long):com.google.android.gms.measurement.internal.zzpj");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x013f  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0148  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final List zzC(String str, zzoo zzooVar, int i) {
-        Cursor cursor;
-        String str2;
-        Cursor cursor2;
-        List list;
-        Cursor cursor3;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        Preconditions.checkNotEmpty(str);
-        zzg();
-        zzay();
-        try {
-            try {
-                SQLiteDatabase zze2 = zze();
-                i2 = 0;
-                i3 = 2;
-                i4 = 3;
-                String[] strArr = {"rowId", CommonUrlParts.APP_ID, "measurement_batch", "upload_uri", "upload_headers", "upload_type", "retry_count", AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP, "associated_row_id", "last_upload_timestamp"};
-                String zzaJ = zzaJ(zzooVar.zza);
-                String zzaI = zzaI();
-                StringBuilder sb = new StringBuilder(String.valueOf(zzaJ).length() + 17 + zzaI.length());
-                sb.append("app_id=?");
-                sb.append(zzaJ);
-                sb.append(" AND NOT ");
-                sb.append(zzaI);
-                i5 = 7;
-                i6 = 8;
-                i7 = 6;
-                i8 = 5;
-                cursor3 = zze2.query("upload_queue", strArr, sb.toString(), new String[]{str}, null, null, "creation_timestamp ASC", i > 0 ? String.valueOf(i) : null);
-            } catch (Throwable th) {
-                th = th;
-            }
-            try {
-                list = new ArrayList();
-                while (cursor3.moveToNext()) {
-                    long j = cursor3.getLong(i2);
-                    byte[] blob = cursor3.getBlob(i3);
-                    String string = cursor3.getString(i4);
-                    String string2 = cursor3.getString(4);
-                    int i9 = cursor3.getInt(i8);
-                    int i10 = cursor3.getInt(i7);
-                    long j2 = cursor3.getLong(i5);
-                    int i11 = i2;
-                    int i12 = i3;
-                    long j3 = cursor3.getLong(i6);
-                    int i13 = i4;
-                    int i14 = i8;
-                    int i15 = i5;
-                    cursor2 = cursor3;
-                    int i16 = i7;
-                    str2 = str;
-                    List list2 = list;
-                    try {
-                        zzpj zzaH = zzaH(str2, j, blob, string, string2, i9, i10, j2, j3, cursor3.getLong(9));
-                        if (zzaH != null) {
-                            list2.add(zzaH);
-                        }
-                        list = list2;
-                        cursor3 = cursor2;
-                        i5 = i15;
-                        i7 = i16;
-                        i8 = i14;
-                        i4 = i13;
-                        i3 = i12;
-                        i2 = i11;
-                        i6 = 8;
-                    } catch (SQLiteException e) {
-                        e = e;
-                        this.zzu.zzaW().zzb().zzc("Error to querying MeasurementBatch from upload_queue. appId", str2, e);
-                        list = Collections.emptyList();
-                        cursor3 = cursor2;
-                        if (cursor3 != null) {
-                        }
-                        return list;
-                    }
-                }
-            } catch (SQLiteException e2) {
-                e = e2;
-                str2 = str;
-                cursor2 = cursor3;
-            } catch (Throwable th2) {
-                th = th2;
-                Cursor cursor4 = cursor3;
-                cursor = cursor4;
-                if (cursor != null) {
-                    cursor.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            str2 = str;
-            cursor2 = null;
-        } catch (Throwable th3) {
-            th = th3;
-            cursor = null;
-            if (cursor != null) {
-            }
-            throw th;
-        }
-        if (cursor3 != null) {
-            cursor3.close();
-        }
-        return list;
+    public final java.util.List zzC(java.lang.String r28, com.google.android.gms.measurement.internal.zzoo r29, int r30) {
+        /*
+            Method dump skipped, instructions count: 332
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzC(java.lang.String, com.google.android.gms.measurement.internal.zzoo, int):java.util.List");
     }
 
     public final boolean zzD(String str) {
@@ -667,59 +403,56 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x003c  */
-    /* JADX WARN: Type inference failed for: r1v0 */
-    /* JADX WARN: Type inference failed for: r1v1, types: [android.database.Cursor] */
-    /* JADX WARN: Type inference failed for: r1v2 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final String zzF() {
-        SQLiteException e;
-        Cursor cursor;
-        SQLiteDatabase zze2 = zze();
-        ?? r1 = 0;
-        try {
-            try {
-                cursor = zze2.rawQuery("select app_id from queue order by has_realtime desc, rowid asc limit 1;", null);
-                try {
-                    if (cursor.moveToFirst()) {
-                        String string = cursor.getString(0);
-                        if (cursor != null) {
-                            cursor.close();
-                        }
-                        return string;
-                    }
-                } catch (SQLiteException e2) {
-                    e = e2;
-                    this.zzu.zzaW().zzb().zzb("Database error getting next bundle app id", e);
-                    if (cursor != null) {
-                    }
-                    return null;
-                }
-            } catch (Throwable th) {
-                th = th;
-                r1 = zze2;
-                if (r1 != 0) {
-                    r1.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            cursor = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (r1 != 0) {
-            }
-            throw th;
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        return null;
+    public final java.lang.String zzF() {
+        /*
+            r4 = this;
+            android.database.sqlite.SQLiteDatabase r0 = r4.zze()
+            r1 = 0
+            java.lang.String r2 = "select app_id from queue order by has_realtime desc, rowid asc limit 1;"
+            android.database.Cursor r0 = r0.rawQuery(r2, r1)     // Catch: java.lang.Throwable -> L1e android.database.sqlite.SQLiteException -> L20
+            boolean r2 = r0.moveToFirst()     // Catch: android.database.sqlite.SQLiteException -> L1c java.lang.Throwable -> L38
+            if (r2 == 0) goto L32
+            r2 = 0
+            java.lang.String r4 = r0.getString(r2)     // Catch: android.database.sqlite.SQLiteException -> L1c java.lang.Throwable -> L38
+            if (r0 == 0) goto L1b
+            r0.close()
+        L1b:
+            return r4
+        L1c:
+            r2 = move-exception
+            goto L23
+        L1e:
+            r4 = move-exception
+            goto L3a
+        L20:
+            r0 = move-exception
+            r2 = r0
+            r0 = r1
+        L23:
+            com.google.android.gms.measurement.internal.zzic r4 = r4.zzu     // Catch: java.lang.Throwable -> L38
+            com.google.android.gms.measurement.internal.zzgu r4 = r4.zzaW()     // Catch: java.lang.Throwable -> L38
+            com.google.android.gms.measurement.internal.zzgs r4 = r4.zzb()     // Catch: java.lang.Throwable -> L38
+            java.lang.String r3 = "Database error getting next bundle app id"
+            r4.zzb(r3, r2)     // Catch: java.lang.Throwable -> L38
+        L32:
+            if (r0 == 0) goto L37
+            r0.close()
+        L37:
+            return r1
+        L38:
+            r4 = move-exception
+            r1 = r0
+        L3a:
+            if (r1 == 0) goto L3f
+            r1.close()
+        L3f:
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzF():java.lang.String");
     }
 
     public final boolean zzG() {
@@ -740,8 +473,7 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzI() {
+    final void zzI() {
         zzg();
         zzay();
         if (zzai()) {
@@ -767,8 +499,7 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzJ(List list) {
+    final void zzJ(List list) {
         zzg();
         zzay();
         Preconditions.checkNotNull(list);
@@ -800,8 +531,7 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzK(Long l) {
+    final void zzK(Long l) {
         zzg();
         zzay();
         Preconditions.checkNotNull(l);
@@ -860,66 +590,109 @@ public final class zzaw extends zzos {
         return zzaB("select max(bundle_end_timestamp) from queue", null, 0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Can't wrap try/catch for region: R(10:1|(3:2|3|4)|(2:6|(3:8|9|10)(1:14))|15|16|(1:18)(2:21|22)|19|9|10|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x00a8, code lost:
-        r15 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x00a9, code lost:
-        r2 = r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x00ae, code lost:
-        r13.zzu.zzaW().zzb().zzd("Error inserting column. appId", com.google.android.gms.measurement.internal.zzgu.zzl(r14), "first_open_count", r15);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x00c1, code lost:
-        r7 = r2;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final long zzN(String str, String str2) {
-        long j;
-        long zzaB;
-        Preconditions.checkNotEmpty(str);
-        Preconditions.checkNotEmpty("first_open_count");
-        zzg();
-        zzay();
-        SQLiteDatabase zze2 = zze();
-        zze2.beginTransaction();
-        long j2 = 0;
-        try {
-            try {
-                StringBuilder sb = new StringBuilder(48);
-                sb.append("select first_open_count from app2 where app_id=?");
-                j = -1;
-                zzaB = zzaB(sb.toString(), new String[]{str}, -1L);
-            } finally {
-                zze2.endTransaction();
-            }
-        } catch (SQLiteException e) {
-            e = e;
-        }
-        if (zzaB == -1) {
-            ContentValues contentValues = new ContentValues();
-            contentValues.put(CommonUrlParts.APP_ID, str);
-            contentValues.put("first_open_count", (Integer) 0);
-            contentValues.put("previous_install_count", (Integer) 0);
-            if (zze2.insertWithOnConflict("app2", null, contentValues, 5) == -1) {
-                this.zzu.zzaW().zzb().zzc("Failed to insert column (got -1). appId", zzgu.zzl(str), "first_open_count");
-                return j;
-            }
-            zzaB = 0;
-        }
-        ContentValues contentValues2 = new ContentValues();
-        contentValues2.put(CommonUrlParts.APP_ID, str);
-        contentValues2.put("first_open_count", Long.valueOf(1 + zzaB));
-        if (zze2.update("app2", contentValues2, "app_id = ?", new String[]{str}) == 0) {
-            this.zzu.zzaW().zzb().zzc("Failed to update column (got 0). appId", zzgu.zzl(str), "first_open_count");
-        } else {
-            zze2.setTransactionSuccessful();
-            j = zzaB;
-        }
-        return j;
+    protected final long zzN(java.lang.String r14, java.lang.String r15) {
+        /*
+            r13 = this;
+            java.lang.String r15 = "select first_open_count from app2 where app_id=?"
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r14)
+            java.lang.String r0 = "first_open_count"
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r0)
+            r13.zzg()
+            r13.zzay()
+            android.database.sqlite.SQLiteDatabase r1 = r13.zze()
+            r1.beginTransaction()
+            r2 = 0
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r5 = 48
+            r4.<init>(r5)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r4.append(r15)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            java.lang.String r15 = r4.toString()     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r4 = 1
+            java.lang.String[] r5 = new java.lang.String[r4]     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r6 = 0
+            r5[r6] = r14     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r7 = -1
+            long r9 = r13.zzaB(r15, r5, r7)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            int r15 = (r9 > r7 ? 1 : (r9 == r7 ? 0 : -1))
+            java.lang.String r5 = "app2"
+            java.lang.String r11 = "app_id"
+            if (r15 != 0) goto L6e
+            android.content.ContentValues r15 = new android.content.ContentValues     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r15.<init>()     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r15.put(r11, r14)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            java.lang.Integer r9 = java.lang.Integer.valueOf(r6)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r15.put(r0, r9)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            java.lang.String r10 = "previous_install_count"
+            r15.put(r10, r9)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r9 = 0
+            r10 = 5
+            long r9 = r1.insertWithOnConflict(r5, r9, r15, r10)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            int r15 = (r9 > r7 ? 1 : (r9 == r7 ? 0 : -1))
+            if (r15 != 0) goto L6d
+            com.google.android.gms.measurement.internal.zzic r15 = r13.zzu     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            com.google.android.gms.measurement.internal.zzgu r15 = r15.zzaW()     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            com.google.android.gms.measurement.internal.zzgs r15 = r15.zzb()     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            java.lang.String r4 = "Failed to insert column (got -1). appId"
+            java.lang.Object r5 = com.google.android.gms.measurement.internal.zzgu.zzl(r14)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            r15.zzc(r4, r5, r0)     // Catch: java.lang.Throwable -> Lab android.database.sqlite.SQLiteException -> Lad
+            goto Lc2
+        L6d:
+            r9 = r2
+        L6e:
+            android.content.ContentValues r15 = new android.content.ContentValues     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r15.<init>()     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r15.put(r11, r14)     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r11 = 1
+            long r11 = r11 + r9
+            java.lang.Long r11 = java.lang.Long.valueOf(r11)     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r15.put(r0, r11)     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            java.lang.String r11 = "app_id = ?"
+            java.lang.String[] r4 = new java.lang.String[r4]     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r4[r6] = r14     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            int r15 = r1.update(r5, r15, r11, r4)     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            long r4 = (long) r15     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            int r15 = (r4 > r2 ? 1 : (r4 == r2 ? 0 : -1))
+            if (r15 != 0) goto La3
+            com.google.android.gms.measurement.internal.zzic r15 = r13.zzu     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            com.google.android.gms.measurement.internal.zzgu r15 = r15.zzaW()     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            com.google.android.gms.measurement.internal.zzgs r15 = r15.zzb()     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            java.lang.String r2 = "Failed to update column (got 0). appId"
+            java.lang.Object r3 = com.google.android.gms.measurement.internal.zzgu.zzl(r14)     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r15.zzc(r2, r3, r0)     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            goto Lc2
+        La3:
+            r1.setTransactionSuccessful()     // Catch: android.database.sqlite.SQLiteException -> La8 java.lang.Throwable -> Lab
+            r7 = r9
+            goto Lc2
+        La8:
+            r15 = move-exception
+            r2 = r9
+            goto Lae
+        Lab:
+            r13 = move-exception
+            goto Lc6
+        Lad:
+            r15 = move-exception
+        Lae:
+            com.google.android.gms.measurement.internal.zzic r13 = r13.zzu     // Catch: java.lang.Throwable -> Lab
+            com.google.android.gms.measurement.internal.zzgu r13 = r13.zzaW()     // Catch: java.lang.Throwable -> Lab
+            com.google.android.gms.measurement.internal.zzgs r13 = r13.zzb()     // Catch: java.lang.Throwable -> Lab
+            java.lang.String r4 = "Error inserting column. appId"
+            java.lang.Object r14 = com.google.android.gms.measurement.internal.zzgu.zzl(r14)     // Catch: java.lang.Throwable -> Lab
+            r13.zzd(r4, r14, r0, r15)     // Catch: java.lang.Throwable -> Lab
+            r7 = r2
+        Lc2:
+            r1.endTransaction()
+            return r7
+        Lc6:
+            r1.endTransaction()
+            throw r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzN(java.lang.String, java.lang.String):long");
     }
 
     public final long zzO() {
@@ -987,69 +760,88 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Not initialized variable reg: 1, insn: 0x0085: MOVE  (r0 I:??[OBJECT, ARRAY]) = (r1 I:??[OBJECT, ARRAY]), block:B:27:0x0085 */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0080  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0088  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Bundle zzV(String str) {
-        Cursor cursor;
-        Cursor cursor2;
-        zzg();
-        zzay();
-        Cursor cursor3 = null;
-        try {
-            try {
-                cursor = zze().rawQuery("select parameters from default_event_params where app_id=?", new String[]{str});
-                try {
-                    if (!cursor.moveToFirst()) {
-                        this.zzu.zzaW().zzk().zza("Default event parameters not found");
-                    } else {
-                        try {
-                            com.google.android.gms.internal.measurement.zzhs zzhsVar = (com.google.android.gms.internal.measurement.zzhs) ((com.google.android.gms.internal.measurement.zzhr) zzpk.zzw(com.google.android.gms.internal.measurement.zzhs.zzp(), cursor.getBlob(0))).zzbd();
-                            this.zzg.zzp();
-                            Bundle zzH = zzpk.zzH(zzhsVar.zza());
-                            if (cursor != null) {
-                                cursor.close();
-                            }
-                            return zzH;
-                        } catch (IOException e) {
-                            this.zzu.zzaW().zzb().zzc("Failed to retrieve default event parameters. appId", zzgu.zzl(str), e);
-                        }
-                    }
-                } catch (SQLiteException e2) {
-                    e = e2;
-                    this.zzu.zzaW().zzb().zzb("Error selecting default event parameters", e);
-                    if (cursor != null) {
-                    }
-                    return null;
-                }
-            } catch (Throwable th) {
-                th = th;
-                cursor3 = cursor2;
-                if (cursor3 != null) {
-                    cursor3.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            cursor = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (cursor3 != null) {
-            }
-            throw th;
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        return null;
+    public final android.os.Bundle zzV(java.lang.String r6) {
+        /*
+            r5 = this;
+            r5.zzg()
+            r5.zzay()
+            r0 = 0
+            android.database.sqlite.SQLiteDatabase r1 = r5.zze()     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6d
+            java.lang.String r2 = "select parameters from default_event_params where app_id=?"
+            r3 = 1
+            java.lang.String[] r3 = new java.lang.String[r3]     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6d
+            r4 = 0
+            r3[r4] = r6     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6d
+            android.database.Cursor r1 = r1.rawQuery(r2, r3)     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6d
+            boolean r2 = r1.moveToFirst()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            if (r2 != 0) goto L2d
+            com.google.android.gms.measurement.internal.zzic r6 = r5.zzu     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzgu r6 = r6.zzaW()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzgs r6 = r6.zzk()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            java.lang.String r2 = "Default event parameters not found"
+            r6.zza(r2)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            goto L7e
+        L2d:
+            byte[] r2 = r1.getBlob(r4)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.internal.measurement.zzhr r3 = com.google.android.gms.internal.measurement.zzhs.zzp()     // Catch: java.io.IOException -> L54 android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.internal.measurement.zzafb r2 = com.google.android.gms.measurement.internal.zzpk.zzw(r3, r2)     // Catch: java.io.IOException -> L54 android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.internal.measurement.zzhr r2 = (com.google.android.gms.internal.measurement.zzhr) r2     // Catch: java.io.IOException -> L54 android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.internal.measurement.zzadu r2 = r2.zzbd()     // Catch: java.io.IOException -> L54 android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.internal.measurement.zzhs r2 = (com.google.android.gms.internal.measurement.zzhs) r2     // Catch: java.io.IOException -> L54 android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzpg r6 = r5.zzg     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            r6.zzp()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            java.util.List r6 = r2.zza()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            android.os.Bundle r5 = com.google.android.gms.measurement.internal.zzpk.zzH(r6)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            if (r1 == 0) goto L53
+            r1.close()
+        L53:
+            return r5
+        L54:
+            r2 = move-exception
+            com.google.android.gms.measurement.internal.zzic r3 = r5.zzu     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzgu r3 = r3.zzaW()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzgs r3 = r3.zzb()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            java.lang.String r4 = "Failed to retrieve default event parameters. appId"
+            java.lang.Object r6 = com.google.android.gms.measurement.internal.zzgu.zzl(r6)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            r3.zzc(r4, r6, r2)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L84
+            goto L7e
+        L69:
+            r6 = move-exception
+            goto L6f
+        L6b:
+            r5 = move-exception
+            goto L86
+        L6d:
+            r6 = move-exception
+            r1 = r0
+        L6f:
+            com.google.android.gms.measurement.internal.zzic r5 = r5.zzu     // Catch: java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzgu r5 = r5.zzaW()     // Catch: java.lang.Throwable -> L84
+            com.google.android.gms.measurement.internal.zzgs r5 = r5.zzb()     // Catch: java.lang.Throwable -> L84
+            java.lang.String r2 = "Error selecting default event parameters"
+            r5.zzb(r2, r6)     // Catch: java.lang.Throwable -> L84
+        L7e:
+            if (r1 == 0) goto L83
+            r1.close()
+        L83:
+            return r0
+        L84:
+            r5 = move-exception
+            r0 = r1
+        L86:
+            if (r0 == 0) goto L8b
+            r0.close()
+        L8b:
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzV(java.lang.String):android.os.Bundle");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzW(String str, long j) {
+    final boolean zzW(String str, long j) {
         try {
             if (zzaB("select count(*) from raw_events where app_id=? and timestamp >= ? and name not like '!_%' escape '!' limit 1;", new String[]{str, String.valueOf(j)}, 0L) > 0) {
                 return false;
@@ -1061,291 +853,88 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0087, code lost:
-        if (r6 != null) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0089, code lost:
-        r6.close();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x00db, code lost:
-        if (r6 == null) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x012c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x01d4  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x01fa  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0200  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x02d9 A[Catch: SQLiteException -> 0x02ef, TRY_LEAVE, TryCatch #4 {SQLiteException -> 0x02ef, blocks: (B:93:0x02be, B:95:0x02d9), top: B:108:0x02be }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzX(String str, Long l, String str2, Bundle bundle) {
-        String string;
-        String str3;
-        Bundle bundle2;
-        long update;
-        com.google.android.gms.internal.measurement.zzid zzidVar;
-        Cursor query;
-        String str4 = str;
-        Preconditions.checkNotNull(bundle);
-        zzg();
-        zzay();
-        zzau zzauVar = l != null ? new zzau(this, str4, l.longValue()) : new zzau(this, str4);
-        List zza2 = zzauVar.zza();
-        while (!zza2.isEmpty()) {
-            Iterator it = zza2.iterator();
-            while (it.hasNext()) {
-                zzat zzatVar = (zzat) it.next();
-                if (!TextUtils.isEmpty(str2)) {
-                    Cursor cursor = null;
-                    r8 = null;
-                    r8 = null;
-                    com.google.android.gms.internal.measurement.zzid zzidVar2 = null;
-                    Cursor cursor2 = null;
-                    try {
-                        try {
-                            query = zze().query("raw_events_metadata", new String[]{TtmlNode.TAG_METADATA}, "app_id = ? and metadata_fingerprint = ?", new String[]{str4, Long.toString(zzatVar.zzb)}, null, null, "rowid", ExifInterface.GPS_MEASUREMENT_2D);
-                        } catch (SQLiteException e) {
-                            e = e;
-                            zzidVar = null;
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                    }
-                    try {
-                        try {
-                        } catch (SQLiteException e2) {
-                            e = e2;
-                            zzidVar = null;
-                        }
-                        if (query.moveToFirst()) {
-                            try {
-                                zzidVar = (com.google.android.gms.internal.measurement.zzid) ((com.google.android.gms.internal.measurement.zzic) zzpk.zzw(com.google.android.gms.internal.measurement.zzid.zzaE(), query.getBlob(0))).zzbd();
-                            } catch (IOException e3) {
-                                this.zzu.zzaW().zzb().zzc("Data loss. Failed to merge raw event metadata. appId", zzgu.zzl(str4), e3);
-                            }
-                            try {
-                                if (query.moveToNext()) {
-                                    this.zzu.zzaW().zze().zzb("Get multiple raw event metadata records, expected one. appId", zzgu.zzl(str4));
-                                }
-                                query.close();
-                                if (query != null) {
-                                    query.close();
-                                }
-                            } catch (SQLiteException e4) {
-                                e = e4;
-                                cursor2 = query;
-                                this.zzu.zzaW().zzb().zzc("Data loss. Error selecting raw event. appId", zzgu.zzl(str4), e);
-                                if (cursor2 != null) {
-                                    cursor2.close();
-                                }
-                                zzidVar2 = zzidVar;
-                                if (zzidVar2 == null) {
-                                }
-                                zzpg zzpgVar = this.zzg;
-                                zzpk zzp = zzpgVar.zzp();
-                                com.google.android.gms.internal.measurement.zzhs zzhsVar = zzatVar.zzd;
-                                Bundle bundle3 = new Bundle();
-                                while (r10.hasNext()) {
-                                }
-                                string = bundle3.getString("_o");
-                                bundle3.remove("_o");
-                                String zzd2 = zzhsVar.zzd();
-                                if (string == null) {
-                                }
-                                zzgv zzgvVar = new zzgv(zzd2, string, bundle3, zzhsVar.zzf(), zzhsVar.zzo());
-                                zzic zzicVar = this.zzu;
-                                Bundle bundle4 = zzgvVar.zze;
-                                str3 = zzgvVar.zza;
-                                zzpp zzk2 = zzicVar.zzk();
-                                if (str3.equals(Constants.ScionAnalytics.EVENT_FIREBASE_CAMPAIGN)) {
-                                }
-                                zzpg zzpgVar2 = zzpgVar;
-                                zzk2.zzK(bundle4, bundle2);
-                                zzau zzauVar2 = zzauVar;
-                                Iterator it2 = it;
-                                zzbc zzbcVar = new zzbc(this.zzu, zzgvVar.zzb, str4, zzhsVar.zzd(), zzhsVar.zzf(), zzhsVar.zzo(), zzhsVar.zzi(), bundle4);
-                                long j = zzatVar.zza;
-                                long j2 = zzatVar.zzb;
-                                boolean z = zzatVar.zzc;
-                                zzg();
-                                zzay();
-                                Preconditions.checkNotNull(zzbcVar);
-                                String str5 = zzbcVar.zza;
-                                Preconditions.checkNotEmpty(str5);
-                                byte[] zzcd = zzpgVar2.zzp().zzh(zzbcVar).zzcd();
-                                ContentValues contentValues = new ContentValues();
-                                contentValues.put(CommonUrlParts.APP_ID, str5);
-                                contentValues.put("name", zzbcVar.zzb);
-                                contentValues.put("timestamp", Long.valueOf(zzbcVar.zzd));
-                                contentValues.put("metadata_fingerprint", Long.valueOf(j2));
-                                contentValues.put("data", zzcd);
-                                contentValues.put("realtime", Integer.valueOf(z ? 1 : 0));
-                                contentValues.put("elapsed_time", Long.valueOf(zzbcVar.zze));
-                                update = zze().update("raw_events", contentValues, "rowid = ?", new String[]{String.valueOf(j)});
-                                if (update != 1) {
-                                }
-                                str4 = str;
-                                zzauVar = zzauVar2;
-                                it = it2;
-                            }
-                            zzidVar2 = zzidVar;
-                            if (zzidVar2 == null) {
-                                for (com.google.android.gms.internal.measurement.zziu zziuVar : zzidVar2.zzf()) {
-                                    if (zziuVar.zzc().equals(str2)) {
-                                        break;
-                                    }
-                                }
-                            }
-                        } else {
-                            this.zzu.zzaW().zzb().zzb("Raw event metadata record is missing. appId", zzgu.zzl(str4));
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        cursor = query;
-                        if (cursor != null) {
-                            cursor.close();
-                        }
-                        throw th;
-                    }
-                }
-                zzpg zzpgVar3 = this.zzg;
-                zzpk zzp2 = zzpgVar3.zzp();
-                com.google.android.gms.internal.measurement.zzhs zzhsVar2 = zzatVar.zzd;
-                Bundle bundle32 = new Bundle();
-                for (com.google.android.gms.internal.measurement.zzhw zzhwVar : zzhsVar2.zza()) {
-                    if (zzhwVar.zzj()) {
-                        bundle32.putDouble(zzhwVar.zzb(), zzhwVar.zzk());
-                    } else if (zzhwVar.zzh()) {
-                        bundle32.putFloat(zzhwVar.zzb(), zzhwVar.zzi());
-                    } else if (zzhwVar.zze()) {
-                        bundle32.putLong(zzhwVar.zzb(), zzhwVar.zzf());
-                    } else if (zzhwVar.zzc()) {
-                        bundle32.putString(zzhwVar.zzb(), zzhwVar.zzd());
-                    } else if (zzhwVar.zzl().isEmpty()) {
-                        zzp2.zzu.zzaW().zzb().zzb("Unexpected parameter type for parameter", zzhwVar);
-                    } else {
-                        bundle32.putParcelableArray(zzhwVar.zzb(), zzpk.zzy(zzhwVar.zzl()));
-                    }
-                }
-                string = bundle32.getString("_o");
-                bundle32.remove("_o");
-                String zzd22 = zzhsVar2.zzd();
-                if (string == null) {
-                    string = "";
-                }
-                zzgv zzgvVar2 = new zzgv(zzd22, string, bundle32, zzhsVar2.zzf(), zzhsVar2.zzo());
-                zzic zzicVar2 = this.zzu;
-                Bundle bundle42 = zzgvVar2.zze;
-                str3 = zzgvVar2.zza;
-                zzpp zzk22 = zzicVar2.zzk();
-                if (str3.equals(Constants.ScionAnalytics.EVENT_FIREBASE_CAMPAIGN)) {
-                    bundle2 = bundle;
-                } else {
-                    bundle2 = new Bundle(bundle);
-                    for (String str6 : bundle.keySet()) {
-                        zzpg zzpgVar4 = zzpgVar3;
-                        if (str6.startsWith("gad_")) {
-                            bundle2.remove(str6);
-                        }
-                        zzpgVar3 = zzpgVar4;
-                    }
-                }
-                zzpg zzpgVar22 = zzpgVar3;
-                zzk22.zzK(bundle42, bundle2);
-                zzau zzauVar22 = zzauVar;
-                Iterator it22 = it;
-                zzbc zzbcVar2 = new zzbc(this.zzu, zzgvVar2.zzb, str4, zzhsVar2.zzd(), zzhsVar2.zzf(), zzhsVar2.zzo(), zzhsVar2.zzi(), bundle42);
-                long j3 = zzatVar.zza;
-                long j22 = zzatVar.zzb;
-                boolean z2 = zzatVar.zzc;
-                zzg();
-                zzay();
-                Preconditions.checkNotNull(zzbcVar2);
-                String str52 = zzbcVar2.zza;
-                Preconditions.checkNotEmpty(str52);
-                byte[] zzcd2 = zzpgVar22.zzp().zzh(zzbcVar2).zzcd();
-                ContentValues contentValues2 = new ContentValues();
-                contentValues2.put(CommonUrlParts.APP_ID, str52);
-                contentValues2.put("name", zzbcVar2.zzb);
-                contentValues2.put("timestamp", Long.valueOf(zzbcVar2.zzd));
-                contentValues2.put("metadata_fingerprint", Long.valueOf(j22));
-                contentValues2.put("data", zzcd2);
-                contentValues2.put("realtime", Integer.valueOf(z2 ? 1 : 0));
-                contentValues2.put("elapsed_time", Long.valueOf(zzbcVar2.zze));
-                try {
-                    update = zze().update("raw_events", contentValues2, "rowid = ?", new String[]{String.valueOf(j3)});
-                    if (update != 1) {
-                        zzicVar2.zzaW().zzb().zzc("Failed to update raw event. appId, updatedRows", zzgu.zzl(str52), Long.valueOf(update));
-                    }
-                } catch (SQLiteException e5) {
-                    this.zzu.zzaW().zzb().zzc("Error updating raw event. appId", zzgu.zzl(zzbcVar2.zza), e5);
-                }
-                str4 = str;
-                zzauVar = zzauVar22;
-                it = it22;
-            }
-            zza2 = zzauVar.zza();
-            str4 = str;
-        }
+    public final void zzX(java.lang.String r26, java.lang.Long r27, java.lang.String r28, android.os.Bundle r29) {
+        /*
+            Method dump skipped, instructions count: 792
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzX(java.lang.String, java.lang.Long, java.lang.String, android.os.Bundle):void");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x003e, code lost:
-        if (r6 != null) goto L10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0057, code lost:
-        if (r6 == null) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0069  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzjl zzY(String str) {
-        SQLiteException e;
-        Cursor cursor;
-        Preconditions.checkNotNull(str);
-        zzg();
-        zzay();
-        Cursor cursor2 = null;
-        r3 = null;
-        r3 = null;
-        r3 = null;
-        zzjl zzjlVar = null;
-        try {
-            try {
-                cursor = zze().rawQuery("select consent_state, consent_source from consent_settings where app_id=? limit 1;", new String[]{str});
-                try {
-                } catch (SQLiteException e2) {
-                    e = e2;
-                    this.zzu.zzaW().zzb().zzb("Error querying database.", e);
-                }
-            } catch (Throwable th) {
-                th = th;
-                cursor2 = "select consent_state, consent_source from consent_settings where app_id=? limit 1;";
-                if (cursor2 != null) {
-                    cursor2.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            cursor = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (cursor2 != null) {
-            }
-            throw th;
-        }
-        if (cursor.moveToFirst()) {
-            zzjlVar = zzjl.zzf(cursor.getString(0), cursor.getInt(1));
-        } else {
-            this.zzu.zzaW().zzk().zza("No data found");
-            if (cursor != null) {
-                cursor.close();
-            }
-            return zzjlVar == null ? zzjl.zza : zzjlVar;
-        }
+    public final com.google.android.gms.measurement.internal.zzjl zzY(java.lang.String r6) {
+        /*
+            r5 = this;
+            com.google.android.gms.common.internal.Preconditions.checkNotNull(r6)
+            r5.zzg()
+            r5.zzay()
+            r0 = 1
+            java.lang.String[] r1 = new java.lang.String[r0]
+            r2 = 0
+            r1[r2] = r6
+            java.lang.String r6 = "select consent_state, consent_source from consent_settings where app_id=? limit 1;"
+            r3 = 0
+            android.database.sqlite.SQLiteDatabase r4 = r5.zze()     // Catch: java.lang.Throwable -> L43 android.database.sqlite.SQLiteException -> L45
+            android.database.Cursor r6 = r4.rawQuery(r6, r1)     // Catch: java.lang.Throwable -> L43 android.database.sqlite.SQLiteException -> L45
+            boolean r1 = r6.moveToFirst()     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            if (r1 != 0) goto L32
+            com.google.android.gms.measurement.internal.zzic r0 = r5.zzu     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            com.google.android.gms.measurement.internal.zzgu r0 = r0.zzaW()     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            com.google.android.gms.measurement.internal.zzgs r0 = r0.zzk()     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            java.lang.String r1 = "No data found"
+            r0.zza(r1)     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            if (r6 == 0) goto L5c
+            goto L59
+        L32:
+            java.lang.String r1 = r6.getString(r2)     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            int r0 = r6.getInt(r0)     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            com.google.android.gms.measurement.internal.zzjl r3 = com.google.android.gms.measurement.internal.zzjl.zzf(r1, r0)     // Catch: android.database.sqlite.SQLiteException -> L41 java.lang.Throwable -> L65
+            if (r6 == 0) goto L5c
+            goto L59
+        L41:
+            r0 = move-exception
+            goto L48
+        L43:
+            r5 = move-exception
+            goto L67
+        L45:
+            r6 = move-exception
+            r0 = r6
+            r6 = r3
+        L48:
+            com.google.android.gms.measurement.internal.zzic r5 = r5.zzu     // Catch: java.lang.Throwable -> L65
+            com.google.android.gms.measurement.internal.zzgu r5 = r5.zzaW()     // Catch: java.lang.Throwable -> L65
+            com.google.android.gms.measurement.internal.zzgs r5 = r5.zzb()     // Catch: java.lang.Throwable -> L65
+            java.lang.String r1 = "Error querying database."
+            r5.zzb(r1, r0)     // Catch: java.lang.Throwable -> L65
+            if (r6 == 0) goto L5c
+        L59:
+            r6.close()
+        L5c:
+            r5 = r3
+            com.google.android.gms.measurement.internal.zzjl r5 = (com.google.android.gms.measurement.internal.zzjl) r5
+            if (r3 != 0) goto L64
+            com.google.android.gms.measurement.internal.zzjl r5 = com.google.android.gms.measurement.internal.zzjl.zza
+            return r5
+        L64:
+            return r3
+        L65:
+            r5 = move-exception
+            r3 = r6
+        L67:
+            if (r3 == 0) goto L6c
+            r3.close()
+        L6c:
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzY(java.lang.String):com.google.android.gms.measurement.internal.zzjl");
     }
 
     public final boolean zzZ(String str, zzoh zzohVar) {
@@ -1489,361 +1078,19 @@ public final class zzaw extends zzos {
         return zzjl.zzf(zzaC("select storage_consent_at_bundling from consent_settings where app_id=? limit 1;", new String[]{str}, ""), 100);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x0345, code lost:
-        if (zze().insertWithOnConflict("property_filters", null, r13, 5) != (-1)) goto L128;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0347, code lost:
-        r25.zzu.zzaW().zzb().zzb("Failed to insert property filter (got -1). appId", com.google.android.gms.measurement.internal.zzgu.zzl(r26));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:104:0x035b, code lost:
-        r0 = r22;
-        r3 = r24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x0361, code lost:
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x0362, code lost:
-        r25.zzu.zzaW().zzb().zzc("Error storing property filter. appId", com.google.android.gms.measurement.internal.zzgu.zzl(r26), r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x0375, code lost:
-        zzay();
-        zzg();
-        com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r26);
-        r0 = zze();
-        r0.delete("property_filters", "app_id=? and audience_id=?", new java.lang.String[]{r26, java.lang.String.valueOf(r11)});
-        r0.delete("event_filters", "app_id=? and audience_id=?", new java.lang.String[]{r26, java.lang.String.valueOf(r11)});
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x039f, code lost:
-        r7 = r23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x049e, code lost:
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x04a3, code lost:
-        r23.endTransaction();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:139:0x04a6, code lost:
-        throw r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0174, code lost:
-        r12 = r0.zzc().iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0180, code lost:
-        if (r12.hasNext() == false) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x018c, code lost:
-        if (((com.google.android.gms.internal.measurement.zzfn) r12.next()).zza() != false) goto L63;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x018e, code lost:
-        r25.zzu.zzaW().zze().zzc("Property filter with no ID. Audience definition ignored. appId, audienceId", com.google.android.gms.measurement.internal.zzgu.zzl(r26), java.lang.Integer.valueOf(r11));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x01a7, code lost:
-        r12 = r0.zzf().iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x01af, code lost:
-        r13 = r12.hasNext();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x01b3, code lost:
-        r22 = r0;
-        r0 = io.appmetrica.analytics.networktasks.internal.CommonUrlParts.APP_ID;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x01c1, code lost:
-        if (r13 == false) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x01c3, code lost:
-        r13 = (com.google.android.gms.internal.measurement.zzff) r12.next();
-        zzay();
-        zzg();
-        com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r26);
-        com.google.android.gms.common.internal.Preconditions.checkNotNull(r13);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x01dd, code lost:
-        if (r13.zzc().isEmpty() == false) goto L77;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x01df, code lost:
-        r0 = r25.zzu.zzaW().zze();
-        r10 = com.google.android.gms.measurement.internal.zzgu.zzl(r26);
-        r12 = java.lang.Integer.valueOf(r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x01f7, code lost:
-        if (r13.zza() == false) goto L111;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x01f9, code lost:
-        r13 = java.lang.Integer.valueOf(r13.zzb());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0202, code lost:
-        r13 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x0203, code lost:
-        r0.zzd("Event filter had no event name. Audience definition ignored. appId, audienceId, filterId", r10, r12, java.lang.String.valueOf(r13));
-        r23 = r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x020e, code lost:
-        r3 = r13.zzcd();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x0212, code lost:
-        r23 = r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x0214, code lost:
-        r7 = new android.content.ContentValues();
-        r7.put(io.appmetrica.analytics.networktasks.internal.CommonUrlParts.APP_ID, r26);
-        r7.put("audience_id", java.lang.Integer.valueOf(r11));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x0227, code lost:
-        if (r13.zza() == false) goto L101;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x0229, code lost:
-        r0 = java.lang.Integer.valueOf(r13.zzb());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x0232, code lost:
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0233, code lost:
-        r7.put("filter_id", r0);
-        r7.put("event_name", r13.zzc());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0243, code lost:
-        if (r13.zzl() == false) goto L100;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x0245, code lost:
-        r0 = java.lang.Boolean.valueOf(r13.zzm());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x024e, code lost:
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x024f, code lost:
-        r7.put("session_scoped", r0);
-        r7.put("data", r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0261, code lost:
-        if (zze().insertWithOnConflict("event_filters", null, r7, 5) != (-1)) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x0263, code lost:
-        r25.zzu.zzaW().zzb().zzb("Failed to insert event filter (got -1). appId", com.google.android.gms.measurement.internal.zzgu.zzl(r26));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x0276, code lost:
-        r0 = r22;
-        r7 = r23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x027e, code lost:
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x027f, code lost:
-        r25.zzu.zzaW().zzb().zzc("Error storing event filter. appId", com.google.android.gms.measurement.internal.zzgu.zzl(r26), r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:81:0x0294, code lost:
-        r23 = r7;
-        r3 = r22.zzc().iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x02a2, code lost:
-        if (r3.hasNext() == false) goto L142;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x02a4, code lost:
-        r7 = (com.google.android.gms.internal.measurement.zzfn) r3.next();
-        zzay();
-        zzg();
-        com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r26);
-        com.google.android.gms.common.internal.Preconditions.checkNotNull(r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x02be, code lost:
-        if (r7.zzc().isEmpty() == false) goto L118;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x02c0, code lost:
-        r0 = r25.zzu.zzaW().zze();
-        r9 = com.google.android.gms.measurement.internal.zzgu.zzl(r26);
-        r10 = java.lang.Integer.valueOf(r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:87:0x02d8, code lost:
-        if (r7.zza() == false) goto L141;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x02da, code lost:
-        r21 = java.lang.Integer.valueOf(r7.zzb());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:89:0x02e5, code lost:
-        r21 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x02e7, code lost:
-        r0.zzd("Property filter had no property name. Audience definition ignored. appId, audienceId, filterId", r9, r10, java.lang.String.valueOf(r21));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x02f0, code lost:
-        r12 = r7.zzcd();
-        r13 = new android.content.ContentValues();
-        r13.put(r0, r26);
-        r22 = r0;
-        r13.put("audience_id", java.lang.Integer.valueOf(r11));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x0309, code lost:
-        if (r7.zza() == false) goto L135;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x030b, code lost:
-        r0 = java.lang.Integer.valueOf(r7.zzb());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x0314, code lost:
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x0315, code lost:
-        r13.put("filter_id", r0);
-        r24 = r3;
-        r13.put("property_name", r7.zzc());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x0327, code lost:
-        if (r7.zzh() == false) goto L134;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0329, code lost:
-        r0 = java.lang.Boolean.valueOf(r7.zzi());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x0332, code lost:
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x0333, code lost:
-        r13.put("session_scoped", r0);
-        r13.put("data", r12);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzag(String str, List list) {
-        SQLiteDatabase sQLiteDatabase;
-        boolean z;
-        Preconditions.checkNotNull(list);
-        for (int i = 0; i < list.size(); i++) {
-            com.google.android.gms.internal.measurement.zzfc zzfcVar = (com.google.android.gms.internal.measurement.zzfc) ((com.google.android.gms.internal.measurement.zzfd) list.get(i)).zzco();
-            if (zzfcVar.zzd() != 0) {
-                for (int i2 = 0; i2 < zzfcVar.zzd(); i2++) {
-                    com.google.android.gms.internal.measurement.zzfe zzfeVar = (com.google.android.gms.internal.measurement.zzfe) zzfcVar.zze(i2).zzco();
-                    com.google.android.gms.internal.measurement.zzfe zzfeVar2 = (com.google.android.gms.internal.measurement.zzfe) zzfeVar.zzaS();
-                    String zzb2 = zzjm.zzb(zzfeVar.zza());
-                    if (zzb2 != null) {
-                        zzfeVar2.zzb(zzb2);
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    int i3 = 0;
-                    while (i3 < zzfeVar.zzc()) {
-                        com.google.android.gms.internal.measurement.zzfh zzd2 = zzfeVar.zzd(i3);
-                        com.google.android.gms.internal.measurement.zzfe zzfeVar3 = zzfeVar;
-                        String zzc2 = zzlt.zzc(zzd2.zzi(), zzjn.zza, zzjn.zzb);
-                        if (zzc2 != null) {
-                            com.google.android.gms.internal.measurement.zzfg zzfgVar = (com.google.android.gms.internal.measurement.zzfg) zzd2.zzco();
-                            zzfgVar.zza(zzc2);
-                            zzfeVar2.zze(i3, (com.google.android.gms.internal.measurement.zzfh) zzfgVar.zzbd());
-                            z = true;
-                        }
-                        i3++;
-                        zzfeVar = zzfeVar3;
-                    }
-                    if (z) {
-                        zzfcVar.zzf(i2, zzfeVar2);
-                        list.set(i, (com.google.android.gms.internal.measurement.zzfd) zzfcVar.zzbd());
-                    }
-                }
-            }
-            if (zzfcVar.zza() != 0) {
-                for (int i4 = 0; i4 < zzfcVar.zza(); i4++) {
-                    com.google.android.gms.internal.measurement.zzfn zzb3 = zzfcVar.zzb(i4);
-                    String zzc3 = zzlt.zzc(zzb3.zzc(), zzjo.zza, zzjo.zzb);
-                    if (zzc3 != null) {
-                        com.google.android.gms.internal.measurement.zzfm zzfmVar = (com.google.android.gms.internal.measurement.zzfm) zzb3.zzco();
-                        zzfmVar.zza(zzc3);
-                        zzfcVar.zzc(i4, zzfmVar);
-                        list.set(i, (com.google.android.gms.internal.measurement.zzfd) zzfcVar.zzbd());
-                    }
-                }
-            }
-        }
-        zzay();
-        zzg();
-        Preconditions.checkNotEmpty(str);
-        Preconditions.checkNotNull(list);
-        SQLiteDatabase zze2 = zze();
-        zze2.beginTransaction();
-        try {
-            zzay();
-            zzg();
-            Preconditions.checkNotEmpty(str);
-            SQLiteDatabase zze3 = zze();
-            zze3.delete("property_filters", "app_id=?", new String[]{str});
-            zze3.delete("event_filters", "app_id=?", new String[]{str});
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                com.google.android.gms.internal.measurement.zzfd zzfdVar = (com.google.android.gms.internal.measurement.zzfd) it.next();
-                zzay();
-                zzg();
-                Preconditions.checkNotEmpty(str);
-                Preconditions.checkNotNull(zzfdVar);
-                if (!zzfdVar.zza()) {
-                    this.zzu.zzaW().zze().zzb("Audience with no ID. appId", zzgu.zzl(str));
-                } else {
-                    int zzb4 = zzfdVar.zzb();
-                    Iterator it2 = zzfdVar.zzf().iterator();
-                    while (true) {
-                        if (it2.hasNext()) {
-                            if (!((com.google.android.gms.internal.measurement.zzff) it2.next()).zza()) {
-                                this.zzu.zzaW().zze().zzc("Event filter with no ID. Audience definition ignored. appId, audienceId", zzgu.zzl(str), Integer.valueOf(zzb4));
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-            sQLiteDatabase = zze2;
-            ArrayList arrayList = new ArrayList();
-            Iterator it3 = list.iterator();
-            while (it3.hasNext()) {
-                com.google.android.gms.internal.measurement.zzfd zzfdVar2 = (com.google.android.gms.internal.measurement.zzfd) it3.next();
-                arrayList.add(zzfdVar2.zza() ? Integer.valueOf(zzfdVar2.zzb()) : null);
-            }
-            Preconditions.checkNotEmpty(str);
-            zzay();
-            zzg();
-            SQLiteDatabase zze4 = zze();
-            try {
-                long zzaA = zzaA("select count(1) from audience_filter_values where app_id=?", new String[]{str});
-                int max = Math.max(0, Math.min(2000, this.zzu.zzc().zzm(str, zzfy.zzU)));
-                if (zzaA > max) {
-                    ArrayList arrayList2 = new ArrayList();
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 < arrayList.size()) {
-                            Integer num = (Integer) arrayList.get(i5);
-                            if (num == null) {
-                                break;
-                            }
-                            arrayList2.add(Integer.toString(num.intValue()));
-                            i5++;
-                        } else {
-                            String join = TextUtils.join(StringUtils.COMMA, arrayList2);
-                            StringBuilder sb = new StringBuilder(String.valueOf(join).length() + 2);
-                            sb.append("(");
-                            sb.append(join);
-                            sb.append(")");
-                            String sb2 = sb.toString();
-                            StringBuilder sb3 = new StringBuilder(sb2.length() + TrainSpeedGaugeView.MAX_SPEED_KMH);
-                            sb3.append("audience_id in (select audience_id from audience_filter_values where app_id=? and audience_id not in ");
-                            sb3.append(sb2);
-                            sb3.append(" order by rowid desc limit -1 offset ?)");
-                            zze4.delete("audience_filter_values", sb3.toString(), new String[]{str, Integer.toString(max)});
-                            break;
-                        }
-                    }
-                }
-            } catch (SQLiteException e) {
-                this.zzu.zzaW().zzb().zzc("Database error querying filters. appId", zzgu.zzl(str), e);
-            }
-            sQLiteDatabase.setTransactionSuccessful();
-            sQLiteDatabase.endTransaction();
-        } catch (Throwable th) {
-            th = th;
-            sQLiteDatabase = zze2;
-        }
+    final void zzag(java.lang.String r26, java.util.List r27) {
+        /*
+            Method dump skipped, instructions count: 1191
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzag(java.lang.String, java.util.List):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbd zzah(String str, com.google.android.gms.internal.measurement.zzhs zzhsVar, String str2) {
+    final zzbd zzah(String str, com.google.android.gms.internal.measurement.zzhs zzhsVar, String str2) {
         zzbd zzaE = zzaE(NotificationStatsStore.KEY_EVENTS, str, zzhsVar.zzd());
         if (zzaE == null) {
             zzic zzicVar = this.zzu;
@@ -1855,159 +1102,31 @@ public final class zzaw extends zzos {
         return new zzbd(zzaE.zza, zzaE.zzb, zzaE.zzc + 1, j2, j, zzaE.zzf, zzaE.zzg, zzaE.zzh, zzaE.zzi, zzaE.zzj, zzaE.zzk);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean zzai() {
+    protected final boolean zzai() {
         zzic zzicVar = this.zzu;
         Context zzaZ = zzicVar.zzaZ();
         zzicVar.zzc();
         return zzaZ.getDatabasePath("google_app_measurement.db").exists();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ long zzaj(String str, String[] strArr, long j) {
+    final long zzaj(String str, String[] strArr, long j) {
         return zzaB("select rowid from raw_events where app_id = ? and timestamp < ? order by rowid desc limit 1", strArr, -1L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzog zzau() {
+    final zzog zzau() {
         return this.zzn;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:58:0x01a8 A[Catch: SQLiteException -> 0x0076, all -> 0x0079, LOOP:0: B:58:0x01a8->B:69:0x01fe, LOOP_START, PHI: r18 
-      PHI: (r18v1 int) = (r18v0 int), (r18v2 int) binds: [B:57:0x01a6, B:69:0x01fe] A[DONT_GENERATE, DONT_INLINE], TRY_LEAVE, TryCatch #2 {SQLiteException -> 0x0076, blocks: (B:16:0x006e, B:33:0x00c0, B:35:0x00eb, B:36:0x0100, B:37:0x0104, B:38:0x0114, B:40:0x011a, B:41:0x012d, B:52:0x0163, B:55:0x016b, B:56:0x0179, B:58:0x01a8, B:59:0x01b5, B:61:0x01c1, B:66:0x01f7, B:65:0x01e1, B:70:0x0201, B:46:0x014e, B:72:0x0216), top: B:86:0x006e }] */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0201 A[Catch: SQLiteException -> 0x0076, all -> 0x0079, TryCatch #2 {SQLiteException -> 0x0076, blocks: (B:16:0x006e, B:33:0x00c0, B:35:0x00eb, B:36:0x0100, B:37:0x0104, B:38:0x0114, B:40:0x011a, B:41:0x012d, B:52:0x0163, B:55:0x016b, B:56:0x0179, B:58:0x01a8, B:59:0x01b5, B:61:0x01c1, B:66:0x01f7, B:65:0x01e1, B:70:0x0201, B:46:0x014e, B:72:0x0216), top: B:86:0x006e }] */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x0242 A[DONT_GENERATE] */
-    /* JADX WARN: Removed duplicated region for block: B:91:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzav(String str, long j, long j2, zzpc zzpcVar) {
-        String str2;
-        SQLiteDatabase zze2;
-        String str3;
-        String string;
-        long j3;
-        String[] strArr;
-        String str4;
-        int i;
-        Preconditions.checkNotNull(zzpcVar);
-        zzg();
-        zzay();
-        Cursor cursor = null;
-        try {
-            try {
-                zze2 = zze();
-            } catch (SQLiteException e) {
-                e = e;
-                str2 = str;
-            }
-            if (TextUtils.isEmpty(str)) {
-                int i2 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-                String[] strArr2 = i2 != 0 ? new String[]{String.valueOf(j2), String.valueOf(j)} : new String[]{String.valueOf(j)};
-                str3 = i2 != 0 ? "rowid <= ? and " : "";
-                StringBuilder sb = new StringBuilder(str3.length() + 148);
-                sb.append("select app_id, metadata_fingerprint from raw_events where ");
-                sb.append(str3);
-                sb.append("app_id in (select app_id from apps where config_fetched_time >= ?) order by rowid limit 1;");
-                cursor = zze2.rawQuery(sb.toString(), strArr2);
-                if (!cursor.moveToFirst()) {
-                    if (cursor == null) {
-                        return;
-                    }
-                    return;
-                }
-                str2 = cursor.getString(0);
-                try {
-                    string = cursor.getString(1);
-                    cursor.close();
-                } catch (SQLiteException e2) {
-                    e = e2;
-                    this.zzu.zzaW().zzb().zzc("Data loss. Error selecting raw event. appId", zzgu.zzl(str2), e);
-                }
-            } else {
-                int i3 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-                String[] strArr3 = i3 != 0 ? new String[]{str, String.valueOf(j2)} : new String[]{str};
-                str3 = i3 != 0 ? " and rowid <= ?" : "";
-                StringBuilder sb2 = new StringBuilder(str3.length() + 84);
-                sb2.append("select metadata_fingerprint from raw_events where app_id = ?");
-                sb2.append(str3);
-                sb2.append(" order by rowid limit 1;");
-                cursor = zze2.rawQuery(sb2.toString(), strArr3);
-                if (cursor.moveToFirst()) {
-                    string = cursor.getString(0);
-                    cursor.close();
-                    str2 = str;
-                }
-            }
-            int i4 = 1;
-            cursor = zze2.query("raw_events_metadata", new String[]{TtmlNode.TAG_METADATA}, "app_id = ? and metadata_fingerprint = ?", new String[]{str2, string}, null, null, "rowid", ExifInterface.GPS_MEASUREMENT_2D);
-            if (!cursor.moveToFirst()) {
-                this.zzu.zzaW().zzb().zzb("Raw event metadata record is missing. appId", zzgu.zzl(str2));
-            } else {
-                try {
-                    com.google.android.gms.internal.measurement.zzid zzidVar = (com.google.android.gms.internal.measurement.zzid) ((com.google.android.gms.internal.measurement.zzic) zzpk.zzw(com.google.android.gms.internal.measurement.zzid.zzaE(), cursor.getBlob(0))).zzbd();
-                    if (cursor.moveToNext()) {
-                        this.zzu.zzaW().zze().zzb("Get multiple raw event metadata records, expected one. appId", zzgu.zzl(str2));
-                    }
-                    cursor.close();
-                    Preconditions.checkNotNull(zzidVar);
-                    zzpcVar.zza = zzidVar;
-                    long zzaB = zzaB("select (rowid - 1) as max_rowid from raw_events where app_id = ? and metadata_fingerprint != ? order by rowid limit 1;", new String[]{str2, string}, -1L);
-                    if (j2 != -1) {
-                        j3 = j2;
-                    } else if (zzaB != -1) {
-                        j3 = -1;
-                    } else {
-                        str4 = "app_id = ? and metadata_fingerprint = ?";
-                        strArr = new String[]{str2, string};
-                        cursor = zze2.query("raw_events", new String[]{"rowid", "name", "timestamp", "data", "elapsed_time"}, str4, strArr, null, null, "rowid", null);
-                        if (cursor.moveToFirst()) {
-                            this.zzu.zzaW().zze().zzb("Raw event data disappeared while in transaction. appId", zzgu.zzl(str2));
-                        } else {
-                            while (true) {
-                                long j4 = cursor.getLong(0);
-                                byte[] blob = cursor.getBlob(3);
-                                long j5 = cursor.getLong(4);
-                                try {
-                                    com.google.android.gms.internal.measurement.zzhr zzhrVar = (com.google.android.gms.internal.measurement.zzhr) zzpk.zzw(com.google.android.gms.internal.measurement.zzhs.zzp(), blob);
-                                    i = i4;
-                                    zzhrVar.zzl(cursor.getString(i));
-                                    zzhrVar.zzo(cursor.getLong(2));
-                                    zzhrVar.zzw(j5);
-                                    if (!zzpcVar.zza(j4, (com.google.android.gms.internal.measurement.zzhs) zzhrVar.zzbd())) {
-                                        break;
-                                    }
-                                } catch (IOException e3) {
-                                    i = i4;
-                                    this.zzu.zzaW().zzb().zzc("Data loss. Failed to merge raw event. appId", zzgu.zzl(str2), e3);
-                                }
-                                if (!cursor.moveToNext()) {
-                                    break;
-                                }
-                                i4 = i;
-                            }
-                        }
-                    }
-                    int i5 = (j3 > (-1L) ? 1 : (j3 == (-1L) ? 0 : -1));
-                    if (i5 != 0 && zzaB != -1) {
-                        zzaB = Math.min(j3, zzaB);
-                    } else if (i5 != 0) {
-                        zzaB = j3;
-                    }
-                    str4 = "app_id = ? and metadata_fingerprint = ? and rowid <= ?";
-                    strArr = new String[]{str2, string, String.valueOf(zzaB)};
-                    cursor = zze2.query("raw_events", new String[]{"rowid", "name", "timestamp", "data", "elapsed_time"}, str4, strArr, null, null, "rowid", null);
-                    if (cursor.moveToFirst()) {
-                    }
-                } catch (IOException e4) {
-                    this.zzu.zzaW().zzb().zzc("Data loss. Failed to merge raw event metadata. appId", zzgu.zzl(str2), e4);
-                }
-            }
-        } finally {
-            if (0 != 0) {
-                cursor.close();
-            }
-        }
+    public final void zzav(java.lang.String r21, long r22, long r24, com.google.android.gms.measurement.internal.zzpc r26) {
+        /*
+            Method dump skipped, instructions count: 588
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzav(java.lang.String, long, long, com.google.android.gms.measurement.internal.zzpc):void");
     }
 
     public final void zzb() {
@@ -2015,13 +1134,13 @@ public final class zzaw extends zzos {
         zze().beginTransaction();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzos
+    @Override
     protected final boolean zzbc() {
         zzic zzicVar = this.zzu;
         if (zzicVar.zzc().zzp(null, zzfy.zzbe)) {
-            zzicVar.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzas
-                @Override // java.lang.Runnable
-                public final /* synthetic */ void run() {
+            zzicVar.zzaX().zzj(new Runnable() {
+                @Override
+                public final void run() {
                     zzaw zzawVar = zzaw.this;
                     try {
                         SQLiteDatabase zze2 = zzawVar.zze();
@@ -2048,8 +1167,7 @@ public final class zzaw extends zzos {
         zze().endTransaction();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final SQLiteDatabase zze() {
+    final SQLiteDatabase zze() {
         zzg();
         try {
             return this.zzm.getWritableDatabase();
@@ -2096,113 +1214,16 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00c3, code lost:
-        if (r10 != null) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00c5, code lost:
-        zzaF(com.miami.game.core.firebase.notification.NotificationStatsStore.KEY_EVENTS, r10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x005e, code lost:
-        if (r10 != null) goto L12;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00c3  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00cf  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzj(String str) {
-        boolean z;
-        zzbd zzaE;
-        boolean z2 = false;
-        ArrayList arrayList = new ArrayList(Arrays.asList("name", "lifetime_count"));
-        zzbd zzaE2 = zzaE(NotificationStatsStore.KEY_EVENTS, str, "_f");
-        zzbd zzaE3 = zzaE(NotificationStatsStore.KEY_EVENTS, str, "_v");
-        zzaG(NotificationStatsStore.KEY_EVENTS, str);
-        Cursor cursor = null;
-        try {
-            cursor = zze().query("events_snapshot", (String[]) arrayList.toArray(new String[0]), "app_id=?", new String[]{str}, null, null, null);
-        } catch (SQLiteException e) {
-            e = e;
-            z = false;
-        } catch (Throwable th) {
-            th = th;
-            z = false;
-        }
-        if (!cursor.moveToFirst()) {
-            if (cursor != null) {
-                cursor.close();
-            }
-            if (zzaE2 == null) {
-            }
-            zzaF(NotificationStatsStore.KEY_EVENTS, zzaE2);
-            zzaG("events_snapshot", str);
-        }
-        boolean z3 = false;
-        z = false;
-        do {
-            try {
-                String string = cursor.getString(0);
-                if (cursor.getLong(1) >= 1) {
-                    if ("_f".equals(string)) {
-                        z3 = true;
-                    } else if ("_v".equals(string)) {
-                        z = true;
-                    }
-                }
-                if (string != null && (zzaE = zzaE("events_snapshot", str, string)) != null) {
-                    zzaF(NotificationStatsStore.KEY_EVENTS, zzaE);
-                }
-            } catch (SQLiteException e2) {
-                e = e2;
-                z2 = z3;
-                try {
-                    this.zzu.zzaW().zzb().zzc("Error querying snapshot. appId", zzgu.zzl(str), e);
-                    z3 = z2;
-                    if (cursor != null) {
-                    }
-                    if (!z3) {
-                    }
-                    if (!z) {
-                    }
-                    zzaG("events_snapshot", str);
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (cursor != null) {
-                        cursor.close();
-                    }
-                    if (z2 && zzaE2 != null) {
-                        zzaF(NotificationStatsStore.KEY_EVENTS, zzaE2);
-                    } else if (!z && zzaE3 != null) {
-                        zzaF(NotificationStatsStore.KEY_EVENTS, zzaE3);
-                    }
-                    zzaG("events_snapshot", str);
-                    throw th;
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                z2 = z3;
-                if (cursor != null) {
-                }
-                if (z2) {
-                }
-                if (!z) {
-                    zzaF(NotificationStatsStore.KEY_EVENTS, zzaE3);
-                }
-                zzaG("events_snapshot", str);
-                throw th;
-            }
-        } while (cursor.moveToNext());
-        if (cursor != null) {
-            cursor.close();
-        }
-        if (!z3 || zzaE2 == null) {
-            if (!z) {
-            }
-            zzaG("events_snapshot", str);
-        }
-        zzaF(NotificationStatsStore.KEY_EVENTS, zzaE2);
-        zzaG("events_snapshot", str);
+    public final void zzj(java.lang.String r21) {
+        /*
+            Method dump skipped, instructions count: 230
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzj(java.lang.String):void");
     }
 
     public final void zzk(String str, String str2) {
@@ -2253,82 +1274,111 @@ public final class zzaw extends zzos {
         return true;
     }
 
-    /* JADX WARN: Not initialized variable reg: 2, insn: 0x00a3: MOVE  (r1 I:??[OBJECT, ARRAY]) = (r2 I:??[OBJECT, ARRAY]), block:B:32:0x00a2 */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x009d  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00a6  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzpn zzm(String str, String str2) {
-        Throwable th;
-        String str3;
-        String str4;
-        SQLiteException sQLiteException;
-        Cursor cursor;
-        Cursor cursor2;
-        Preconditions.checkNotEmpty(str);
-        Preconditions.checkNotEmpty(str2);
-        zzg();
-        zzay();
-        Cursor cursor3 = null;
-        try {
-            try {
-                cursor = zze().query("user_attributes", new String[]{"set_timestamp", "value", "origin"}, "app_id=? and name=?", new String[]{str, str2}, null, null, null);
-                try {
-                    if (cursor.moveToFirst()) {
-                        long j = cursor.getLong(0);
-                        Object zzL = zzL(cursor, 1);
-                        if (zzL != null) {
-                            str3 = str;
-                            str4 = str2;
-                            try {
-                                zzpn zzpnVar = new zzpn(str3, cursor.getString(2), str4, j, zzL);
-                                if (cursor.moveToNext()) {
-                                    this.zzu.zzaW().zzb().zzb("Got multiple records for user property, expected one. appId", zzgu.zzl(str3));
-                                }
-                                if (cursor != null) {
-                                    cursor.close();
-                                }
-                                return zzpnVar;
-                            } catch (SQLiteException e) {
-                                e = e;
-                                sQLiteException = e;
-                                zzic zzicVar = this.zzu;
-                                zzicVar.zzaW().zzb().zzd("Error querying user property. appId", zzgu.zzl(str3), zzicVar.zzl().zzc(str4), sQLiteException);
-                                if (cursor != null) {
-                                }
-                                return null;
-                            }
-                        }
-                    }
-                } catch (SQLiteException e2) {
-                    e = e2;
-                    str3 = str;
-                    str4 = str2;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                cursor3 = cursor2;
-                if (cursor3 != null) {
-                    cursor3.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            str3 = str;
-            str4 = str2;
-            sQLiteException = e3;
-            cursor = null;
-        } catch (Throwable th3) {
-            th = th3;
-            if (cursor3 != null) {
-            }
-            throw th;
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        return null;
+    public final com.google.android.gms.measurement.internal.zzpn zzm(java.lang.String r14, java.lang.String r15) {
+        /*
+            r13 = this;
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r14)
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r15)
+            r13.zzg()
+            r13.zzay()
+            r1 = 0
+            android.database.sqlite.SQLiteDatabase r2 = r13.zze()     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            java.lang.String r3 = "user_attributes"
+            r0 = 3
+            java.lang.String[] r4 = new java.lang.String[r0]     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            java.lang.String r0 = "set_timestamp"
+            r10 = 0
+            r4[r10] = r0     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            java.lang.String r0 = "value"
+            r11 = 1
+            r4[r11] = r0     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            java.lang.String r0 = "origin"
+            r12 = 2
+            r4[r12] = r0     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            java.lang.String r5 = "app_id=? and name=?"
+            java.lang.String[] r6 = new java.lang.String[r12]     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            r6[r10] = r14     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            r6[r11] = r15     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            r8 = 0
+            r9 = 0
+            r7 = 0
+            android.database.Cursor r2 = r2.query(r3, r4, r5, r6, r7, r8, r9)     // Catch: java.lang.Throwable -> L78 android.database.sqlite.SQLiteException -> L7b
+            boolean r0 = r2.moveToFirst()     // Catch: android.database.sqlite.SQLiteException -> L73 java.lang.Throwable -> La1
+            if (r0 != 0) goto L3c
+            goto L9b
+        L3c:
+            long r7 = r2.getLong(r10)     // Catch: android.database.sqlite.SQLiteException -> L73 java.lang.Throwable -> La1
+            java.lang.Object r9 = r13.zzL(r2, r11)     // Catch: android.database.sqlite.SQLiteException -> L73 java.lang.Throwable -> La1
+            if (r9 != 0) goto L47
+            goto L9b
+        L47:
+            java.lang.String r5 = r2.getString(r12)     // Catch: android.database.sqlite.SQLiteException -> L73 java.lang.Throwable -> La1
+            com.google.android.gms.measurement.internal.zzpn r3 = new com.google.android.gms.measurement.internal.zzpn     // Catch: android.database.sqlite.SQLiteException -> L73 java.lang.Throwable -> La1
+            r4 = r14
+            r6 = r15
+            r3.<init>(r4, r5, r6, r7, r9)     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+            boolean r14 = r2.moveToNext()     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+            if (r14 == 0) goto L6b
+            com.google.android.gms.measurement.internal.zzic r14 = r13.zzu     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+            com.google.android.gms.measurement.internal.zzgu r14 = r14.zzaW()     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+            com.google.android.gms.measurement.internal.zzgs r14 = r14.zzb()     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+            java.lang.String r15 = "Got multiple records for user property, expected one. appId"
+            java.lang.Object r0 = com.google.android.gms.measurement.internal.zzgu.zzl(r4)     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+            r14.zzb(r15, r0)     // Catch: android.database.sqlite.SQLiteException -> L71 java.lang.Throwable -> La1
+        L6b:
+            if (r2 == 0) goto L70
+            r2.close()
+        L70:
+            return r3
+        L71:
+            r0 = move-exception
+            goto L76
+        L73:
+            r0 = move-exception
+            r4 = r14
+            r6 = r15
+        L76:
+            r14 = r0
+            goto L80
+        L78:
+            r0 = move-exception
+            r13 = r0
+            goto La4
+        L7b:
+            r0 = move-exception
+            r4 = r14
+            r6 = r15
+            r14 = r0
+            r2 = r1
+        L80:
+            com.google.android.gms.measurement.internal.zzic r13 = r13.zzu     // Catch: java.lang.Throwable -> La1
+            com.google.android.gms.measurement.internal.zzgu r15 = r13.zzaW()     // Catch: java.lang.Throwable -> La1
+            com.google.android.gms.measurement.internal.zzgs r15 = r15.zzb()     // Catch: java.lang.Throwable -> La1
+            java.lang.String r0 = "Error querying user property. appId"
+            java.lang.Object r3 = com.google.android.gms.measurement.internal.zzgu.zzl(r4)     // Catch: java.lang.Throwable -> La1
+            com.google.android.gms.measurement.internal.zzgn r13 = r13.zzl()     // Catch: java.lang.Throwable -> La1
+            java.lang.String r13 = r13.zzc(r6)     // Catch: java.lang.Throwable -> La1
+            r15.zzd(r0, r3, r13, r14)     // Catch: java.lang.Throwable -> La1
+        L9b:
+            if (r2 == 0) goto La0
+            r2.close()
+        La0:
+            return r1
+        La1:
+            r0 = move-exception
+            r13 = r0
+            r1 = r2
+        La4:
+            if (r1 == 0) goto La9
+            r1.close()
+        La9:
+            throw r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzm(java.lang.String, java.lang.String):com.google.android.gms.measurement.internal.zzpn");
     }
 
     public final List zzn(String str) {
@@ -2371,144 +1421,16 @@ public final class zzaw extends zzos {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x00b9, code lost:
-        r0 = r13.zzaW().zzb();
-        r13.zzc();
-        r0.zzb("Read more than the max allowed user properties, ignoring excess", 1000);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0140  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0147  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final List zzo(String str, String str2, String str3) {
-        Cursor cursor;
-        String str4;
-        Cursor cursor2;
-        String str5;
-        Preconditions.checkNotEmpty(str);
-        zzg();
-        zzay();
-        List arrayList = new ArrayList();
-        try {
-            try {
-                ArrayList arrayList2 = new ArrayList(3);
-                String str6 = str;
-                arrayList2.add(str6);
-                StringBuilder sb = new StringBuilder("app_id=?");
-                if (TextUtils.isEmpty(str2)) {
-                    str4 = str2;
-                } else {
-                    str4 = str2;
-                    try {
-                        arrayList2.add(str4);
-                        sb.append(" and origin=?");
-                    } catch (SQLiteException e) {
-                        e = e;
-                        cursor = null;
-                        try {
-                            this.zzu.zzaW().zzb().zzd("(2)Error querying user properties", zzgu.zzl(str), str4, e);
-                            arrayList = Collections.emptyList();
-                            cursor2 = cursor;
-                            if (cursor2 != null) {
-                            }
-                            return arrayList;
-                        } catch (Throwable th) {
-                            th = th;
-                            if (cursor != null) {
-                                cursor.close();
-                            }
-                            throw th;
-                        }
-                    }
-                }
-                if (!TextUtils.isEmpty(str3)) {
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(str3).length() + 1);
-                    sb2.append(str3);
-                    sb2.append("*");
-                    arrayList2.add(sb2.toString());
-                    sb.append(" and name glob ?");
-                }
-                String[] strArr = (String[]) arrayList2.toArray(new String[arrayList2.size()]);
-                String sb3 = sb.toString();
-                zzic zzicVar = this.zzu;
-                zzicVar.zzc();
-                cursor2 = zze().query("user_attributes", new String[]{"name", "set_timestamp", "value", "origin"}, sb3, strArr, null, null, "rowid", "1001");
-                try {
-                    try {
-                        if (cursor2.moveToFirst()) {
-                            while (true) {
-                                int size = arrayList.size();
-                                zzicVar.zzc();
-                                if (size >= 1000) {
-                                    break;
-                                }
-                                String string = cursor2.getString(0);
-                                long j = cursor2.getLong(1);
-                                Object zzL = zzL(cursor2, 2);
-                                String string2 = cursor2.getString(3);
-                                if (zzL != null) {
-                                    str5 = string2;
-                                    try {
-                                        arrayList.add(new zzpn(str6, str5, string, j, zzL));
-                                    } catch (SQLiteException e2) {
-                                        e = e2;
-                                        cursor = cursor2;
-                                        str4 = str5;
-                                        this.zzu.zzaW().zzb().zzd("(2)Error querying user properties", zzgu.zzl(str), str4, e);
-                                        arrayList = Collections.emptyList();
-                                        cursor2 = cursor;
-                                        if (cursor2 != null) {
-                                        }
-                                        return arrayList;
-                                    }
-                                } else {
-                                    try {
-                                        zzicVar.zzaW().zzb().zzd("(2)Read invalid user property value, ignoring it", zzgu.zzl(str6), string2, str3);
-                                        str5 = string2;
-                                    } catch (SQLiteException e3) {
-                                        e = e3;
-                                        str5 = string2;
-                                        cursor = cursor2;
-                                        str4 = str5;
-                                        this.zzu.zzaW().zzb().zzd("(2)Error querying user properties", zzgu.zzl(str), str4, e);
-                                        arrayList = Collections.emptyList();
-                                        cursor2 = cursor;
-                                        if (cursor2 != null) {
-                                        }
-                                        return arrayList;
-                                    }
-                                }
-                                if (!cursor2.moveToNext()) {
-                                    break;
-                                }
-                                str6 = str;
-                                str4 = str5;
-                            }
-                        }
-                    } catch (SQLiteException e4) {
-                        e = e4;
-                        cursor = cursor2;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    cursor = cursor2;
-                    if (cursor != null) {
-                    }
-                    throw th;
-                }
-            } catch (SQLiteException e5) {
-                e = e5;
-                str4 = str2;
-            }
-            if (cursor2 != null) {
-                cursor2.close();
-            }
-            return arrayList;
-        } catch (Throwable th3) {
-            th = th3;
-            cursor = null;
-        }
+    public final java.util.List zzo(java.lang.String r22, java.lang.String r23, java.lang.String r24) {
+        /*
+            Method dump skipped, instructions count: 331
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzo(java.lang.String, java.lang.String, java.lang.String):java.util.List");
     }
 
     public final boolean zzp(zzah zzahVar) {
@@ -2549,123 +1471,16 @@ public final class zzaw extends zzos {
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Not initialized variable reg: 9, insn: 0x0157: MOVE  (r8 I:??[OBJECT, ARRAY]) = (r9 I:??[OBJECT, ARRAY]), block:B:43:0x0157 */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0152  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x015a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzah zzq(String str, String str2) {
-        Cursor cursor;
-        String str3;
-        Cursor cursor2;
-        Cursor cursor3;
-        Cursor cursor4;
-        Cursor cursor5;
-        zzah zzahVar;
-        SQLiteDatabase zze2;
-        String[] strArr;
-        Preconditions.checkNotEmpty(str);
-        Preconditions.checkNotEmpty(str2);
-        zzg();
-        zzay();
-        try {
-            try {
-                zze2 = zze();
-                strArr = new String[11];
-                strArr[0] = "origin";
-                strArr[1] = "value";
-                strArr[2] = AppMeasurementSdk.ConditionalUserProperty.ACTIVE;
-                strArr[3] = AppMeasurementSdk.ConditionalUserProperty.TRIGGER_EVENT_NAME;
-                strArr[4] = AppMeasurementSdk.ConditionalUserProperty.TRIGGER_TIMEOUT;
-                strArr[5] = "timed_out_event";
-                strArr[6] = AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP;
-                strArr[7] = "triggered_event";
-                strArr[8] = AppMeasurementSdk.ConditionalUserProperty.TRIGGERED_TIMESTAMP;
-                strArr[9] = AppMeasurementSdk.ConditionalUserProperty.TIME_TO_LIVE;
-                cursor = null;
-                zzahVar = 0;
-                cursor2 = null;
-                cursor2 = null;
-                cursor2 = null;
-            } catch (Throwable th) {
-                th = th;
-                cursor4 = cursor3;
-                if (cursor4 != null) {
-                    cursor4.close();
-                }
-                throw th;
-            }
-            try {
-                strArr[10] = "expired_event";
-                cursor5 = zze2.query("conditional_properties", strArr, "app_id=? and name=?", new String[]{str, str2}, null, null, null);
-                try {
-                } catch (SQLiteException e) {
-                    e = e;
-                    str3 = str2;
-                }
-            } catch (SQLiteException e2) {
-                e = e2;
-                str3 = str2;
-                cursor5 = cursor2;
-                zzic zzicVar = this.zzu;
-                zzicVar.zzaW().zzb().zzd("Error querying conditional property", zzgu.zzl(str), zzicVar.zzl().zzc(str3), e);
-                zzahVar = cursor2;
-                if (cursor5 != null) {
-                }
-                return zzahVar;
-            } catch (Throwable th2) {
-                th = th2;
-                cursor4 = cursor;
-                if (cursor4 != null) {
-                }
-                throw th;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            str3 = str2;
-            cursor2 = null;
-        } catch (Throwable th3) {
-            th = th3;
-            cursor = null;
-        }
-        if (!cursor5.moveToFirst()) {
-            if (cursor5 != null) {
-                cursor5.close();
-            }
-            return zzahVar;
-        }
-        String string = cursor5.getString(0);
-        if (string == null) {
-            string = "";
-        }
-        Object zzL = zzL(cursor5, 1);
-        boolean z = cursor5.getInt(2) != 0;
-        String string2 = cursor5.getString(3);
-        long j = cursor5.getLong(4);
-        zzpg zzpgVar = this.zzg;
-        str3 = str2;
-        String str4 = string;
-        try {
-            zzah zzahVar2 = new zzah(str, str4, new zzpl(str3, cursor5.getLong(8), zzL, str4), cursor5.getLong(6), z, string2, (zzbh) zzpgVar.zzp().zzl(cursor5.getBlob(5), zzbh.CREATOR), j, (zzbh) zzpgVar.zzp().zzl(cursor5.getBlob(7), zzbh.CREATOR), cursor5.getLong(9), (zzbh) zzpgVar.zzp().zzl(cursor5.getBlob(10), zzbh.CREATOR));
-            if (cursor5.moveToNext()) {
-                zzic zzicVar2 = this.zzu;
-                zzicVar2.zzaW().zzb().zzc("Got multiple records for conditional property, expected one", zzgu.zzl(str), zzicVar2.zzl().zzc(str3));
-            }
-            if (cursor5 != null) {
-                cursor5.close();
-            }
-            return zzahVar2;
-        } catch (SQLiteException e4) {
-            e = e4;
-            zzic zzicVar3 = this.zzu;
-            zzicVar3.zzaW().zzb().zzd("Error querying conditional property", zzgu.zzl(str), zzicVar3.zzl().zzc(str3), e);
-            zzahVar = cursor2;
-            if (cursor5 != null) {
-            }
-            return zzahVar;
-        }
+    public final com.google.android.gms.measurement.internal.zzah zzq(java.lang.String r34, java.lang.String r35) {
+        /*
+            Method dump skipped, instructions count: 350
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzq(java.lang.String, java.lang.String):com.google.android.gms.measurement.internal.zzah");
     }
 
     public final int zzr(String str, String str2) {
@@ -2701,451 +1516,28 @@ public final class zzaw extends zzos {
         return zzt(sb.toString(), (String[]) arrayList.toArray(new String[arrayList.size()]));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0086, code lost:
-        r3 = r11.zzaW().zzb();
-        r11.zzc();
-        r3.zzb("Read more than the max allowed conditional properties, ignoring extra", 1000);
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0163  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x016a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final List zzt(String str, String[] strArr) {
-        Cursor cursor;
-        Cursor cursor2;
-        zzg();
-        zzay();
-        List arrayList = new ArrayList();
-        try {
-            SQLiteDatabase zze2 = zze();
-            int i = 0;
-            int i2 = 1;
-            String[] strArr2 = {CommonUrlParts.APP_ID, "origin", "name", "value", AppMeasurementSdk.ConditionalUserProperty.ACTIVE, AppMeasurementSdk.ConditionalUserProperty.TRIGGER_EVENT_NAME, AppMeasurementSdk.ConditionalUserProperty.TRIGGER_TIMEOUT, "timed_out_event", AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP, "triggered_event", AppMeasurementSdk.ConditionalUserProperty.TRIGGERED_TIMESTAMP, AppMeasurementSdk.ConditionalUserProperty.TIME_TO_LIVE, "expired_event"};
-            zzic zzicVar = this.zzu;
-            zzicVar.zzc();
-            cursor2 = zze2.query("conditional_properties", strArr2, str, strArr, null, null, "rowid", "1001");
-            try {
-                if (cursor2.moveToFirst()) {
-                    while (true) {
-                        int size = arrayList.size();
-                        zzicVar.zzc();
-                        if (size >= 1000) {
-                            break;
-                        }
-                        String string = cursor2.getString(i);
-                        String string2 = cursor2.getString(i2);
-                        String string3 = cursor2.getString(2);
-                        Object zzL = zzL(cursor2, 3);
-                        boolean z = cursor2.getInt(4) != 0 ? i2 : i;
-                        String string4 = cursor2.getString(5);
-                        long j = cursor2.getLong(6);
-                        zzpg zzpgVar = this.zzg;
-                        arrayList.add(new zzah(string, string2, new zzpl(string3, cursor2.getLong(10), zzL, string2), cursor2.getLong(8), z, string4, (zzbh) zzpgVar.zzp().zzl(cursor2.getBlob(7), zzbh.CREATOR), j, (zzbh) zzpgVar.zzp().zzl(cursor2.getBlob(9), zzbh.CREATOR), cursor2.getLong(11), (zzbh) zzpgVar.zzp().zzl(cursor2.getBlob(12), zzbh.CREATOR)));
-                        if (!cursor2.moveToNext()) {
-                            break;
-                        }
-                        i = 0;
-                        i2 = 1;
-                    }
-                }
-            } catch (SQLiteException e) {
-                e = e;
-                cursor = cursor2;
-                try {
-                    this.zzu.zzaW().zzb().zzb("Error querying conditional user property value", e);
-                    arrayList = Collections.emptyList();
-                    cursor2 = cursor;
-                    if (cursor2 != null) {
-                    }
-                    return arrayList;
-                } catch (Throwable th) {
-                    th = th;
-                    if (cursor != null) {
-                        cursor.close();
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                cursor = cursor2;
-                if (cursor != null) {
-                }
-                throw th;
-            }
-        } catch (SQLiteException e2) {
-            e = e2;
-            cursor = null;
-        } catch (Throwable th3) {
-            th = th3;
-            cursor = null;
-        }
-        if (cursor2 != null) {
-            cursor2.close();
-        }
-        return arrayList;
+    public final java.util.List zzt(java.lang.String r34, java.lang.String[] r35) {
+        /*
+            Method dump skipped, instructions count: 366
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzt(java.lang.String, java.lang.String[]):java.util.List");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Not initialized variable reg: 4, insn: 0x03e2: MOVE  (r3 I:??[OBJECT, ARRAY]) = (r4 I:??[OBJECT, ARRAY]), block:B:106:0x03e2 */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x03dd  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x03e5  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0208  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x020c A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0255  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0258 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0267 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0283 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0294 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x02d5 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x02ef A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0303  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0306 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x032e  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0331 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0346 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0359 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0375 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0388 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x03a0 A[Catch: SQLiteException -> 0x03b7, all -> 0x03e1, TRY_LEAVE, TryCatch #0 {all -> 0x03e1, blocks: (B:6:0x013e, B:9:0x0146, B:11:0x015d, B:12:0x0164, B:14:0x0177, B:15:0x017e, B:17:0x01bd, B:22:0x01c7, B:26:0x0211, B:28:0x0240, B:33:0x024a, B:37:0x025c, B:39:0x0267, B:40:0x0279, B:42:0x0283, B:43:0x028c, B:45:0x0294, B:49:0x029d, B:51:0x02d5, B:52:0x02e7, B:54:0x02ef, B:58:0x02f8, B:65:0x0311, B:69:0x033b, B:71:0x0346, B:72:0x0351, B:74:0x0359, B:75:0x0364, B:77:0x0375, B:78:0x037c, B:80:0x0388, B:82:0x0390, B:83:0x0397, B:85:0x03a0, B:68:0x0331, B:61:0x0306, B:64:0x030d, B:36:0x0258, B:25:0x020c, B:101:0x03c8), top: B:110:0x000d }] */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x03b3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzh zzu(String str) {
-        Cursor cursor;
-        Cursor cursor2;
-        Cursor cursor3;
-        Cursor cursor4;
-        Cursor cursor5;
-        zzh zzhVar;
-        SQLiteDatabase zze2;
-        String[] strArr;
-        boolean z;
-        boolean z2;
-        zzic zzicVar;
-        Boolean valueOf;
-        Preconditions.checkNotEmpty(str);
-        zzg();
-        zzay();
-        try {
-            try {
-                zze2 = zze();
-                strArr = new String[46];
-                strArr[0] = "app_instance_id";
-                strArr[1] = "gmp_app_id";
-                strArr[2] = "resettable_device_id_hash";
-                strArr[3] = "last_bundle_index";
-                strArr[4] = "last_bundle_start_timestamp";
-                strArr[5] = "last_bundle_end_timestamp";
-                strArr[6] = NotificationStatsPayloadFactory.KEY_APP_VERSION;
-                strArr[7] = "app_store";
-                strArr[8] = "gmp_version";
-                strArr[9] = "dev_cert_hash";
-                strArr[10] = "measurement_enabled";
-                strArr[11] = "day";
-                strArr[12] = "daily_public_events_count";
-                strArr[13] = "daily_events_count";
-                strArr[14] = "daily_conversions_count";
-                strArr[15] = "config_fetched_time";
-                strArr[16] = "failed_config_fetch_time";
-                cursor = null;
-                zzhVar = 0;
-                cursor2 = null;
-                cursor2 = null;
-            } catch (Throwable th) {
-                th = th;
-                cursor4 = cursor3;
-                if (cursor4 != null) {
-                    cursor4.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e) {
-            e = e;
-            cursor2 = null;
-        } catch (Throwable th2) {
-            th = th2;
-            cursor = null;
-        }
-        try {
-            strArr[17] = "app_version_int";
-            strArr[18] = "firebase_instance_id";
-            strArr[19] = "daily_error_events_count";
-            strArr[20] = "daily_realtime_events_count";
-            strArr[21] = "health_monitor_sample";
-            strArr[22] = "android_id";
-            strArr[23] = "adid_reporting_enabled";
-            strArr[24] = "admob_app_id";
-            strArr[25] = "dynamite_version";
-            strArr[26] = "safelisted_events";
-            strArr[27] = "ga_app_id";
-            strArr[28] = "session_stitching_token";
-            strArr[29] = "sgtm_upload_enabled";
-            strArr[30] = "target_os_version";
-            strArr[31] = "session_stitching_token_hash";
-            strArr[32] = "ad_services_version";
-            strArr[33] = "unmatched_first_open_without_ad_id";
-            strArr[34] = "npa_metadata_value";
-            strArr[35] = "attribution_eligibility_status";
-            strArr[36] = "sgtm_preview_key";
-            strArr[37] = "dma_consent_state";
-            strArr[38] = "daily_realtime_dcu_count";
-            strArr[39] = "bundle_delivery_index";
-            strArr[40] = "serialized_npa_metadata";
-            strArr[41] = "unmatched_pfo";
-            strArr[42] = "unmatched_uwa";
-            strArr[43] = "ad_campaign_info";
-            strArr[44] = "client_upload_eligibility";
-            strArr[45] = "last_diagnostics_signal_upload_timestamp";
-            cursor5 = zze2.query("apps", strArr, "app_id=?", new String[]{str}, null, null, null);
-            try {
-            } catch (SQLiteException e2) {
-                e = e2;
-                this.zzu.zzaW().zzb().zzc("Error querying app. appId", zzgu.zzl(str), e);
-                zzhVar = cursor2;
-                if (cursor5 != null) {
-                }
-                return zzhVar;
-            }
-        } catch (SQLiteException e3) {
-            e = e3;
-            cursor5 = cursor2;
-            this.zzu.zzaW().zzb().zzc("Error querying app. appId", zzgu.zzl(str), e);
-            zzhVar = cursor2;
-            if (cursor5 != null) {
-            }
-            return zzhVar;
-        } catch (Throwable th3) {
-            th = th3;
-            cursor4 = cursor;
-            if (cursor4 != null) {
-            }
-            throw th;
-        }
-        if (!cursor5.moveToFirst()) {
-            if (cursor5 != null) {
-                cursor5.close();
-            }
-            return zzhVar;
-        }
-        zzpg zzpgVar = this.zzg;
-        zzh zzhVar2 = new zzh(zzpgVar.zzah(), str);
-        zzjl zzB = zzpgVar.zzB(str);
-        zzjk zzjkVar = zzjk.ANALYTICS_STORAGE;
-        if (zzB.zzo(zzjkVar)) {
-            zzhVar2.zze(cursor5.getString(0));
-        }
-        zzhVar2.zzg(cursor5.getString(1));
-        if (zzpgVar.zzB(str).zzo(zzjk.AD_STORAGE)) {
-            zzhVar2.zzk(cursor5.getString(2));
-        }
-        zzhVar2.zzF(cursor5.getLong(3));
-        zzhVar2.zzo(cursor5.getLong(4));
-        zzhVar2.zzq(cursor5.getLong(5));
-        zzhVar2.zzs(cursor5.getString(6));
-        zzhVar2.zzw(cursor5.getString(7));
-        zzhVar2.zzy(cursor5.getLong(8));
-        zzhVar2.zzA(cursor5.getLong(9));
-        if (!cursor5.isNull(10) && cursor5.getInt(10) == 0) {
-            z = false;
-            zzhVar2.zzE(z);
-            zzhVar2.zzO(cursor5.getLong(11));
-            zzhVar2.zzQ(cursor5.getLong(12));
-            zzhVar2.zzS(cursor5.getLong(13));
-            zzhVar2.zzU(cursor5.getLong(14));
-            zzhVar2.zzI(cursor5.getLong(15));
-            zzhVar2.zzK(cursor5.getLong(16));
-            zzhVar2.zzu(!cursor5.isNull(17) ? SieveCacheKt.NodeMetaAndPreviousMask : cursor5.getInt(17));
-            zzhVar2.zzm(cursor5.getString(18));
-            zzhVar2.zzY(cursor5.getLong(19));
-            zzhVar2.zzW(cursor5.getLong(20));
-            zzhVar2.zzab(cursor5.getString(21));
-            if (!cursor5.isNull(23) && cursor5.getInt(23) == 0) {
-                z2 = false;
-                zzhVar2.zzad(z2);
-                zzhVar2.zzC(!cursor5.isNull(25) ? 0L : cursor5.getLong(25));
-                if (!cursor5.isNull(26)) {
-                    zzhVar2.zzah(Arrays.asList(cursor5.getString(26).split(StringUtils.COMMA, -1)));
-                }
-                if (zzpgVar.zzB(str).zzo(zzjkVar)) {
-                    zzhVar2.zzi(cursor5.getString(28));
-                }
-                zzhVar2.zzaj(cursor5.isNull(29) && cursor5.getInt(29) != 0);
-                zzhVar2.zzaE(cursor5.getLong(39));
-                zzhVar2.zzaz(cursor5.getString(36));
-                zzhVar2.zzal(cursor5.getLong(30));
-                zzhVar2.zzan(cursor5.getLong(31));
-                zzaif.zza();
-                zzicVar = this.zzu;
-                if (zzicVar.zzc().zzp(str, zzfy.zzaO)) {
-                    zzhVar2.zzap(cursor5.getInt(32));
-                    zzhVar2.zzax(cursor5.getLong(35));
-                }
-                zzhVar2.zzar(cursor5.isNull(33) && cursor5.getInt(33) != 0);
-                if (cursor5.isNull(34)) {
-                    valueOf = Boolean.valueOf(cursor5.getInt(34) != 0);
-                } else {
-                    valueOf = null;
-                }
-                zzhVar2.zzaf(valueOf);
-                zzhVar2.zzaB(cursor5.getInt(37));
-                zzhVar2.zzaD(cursor5.getInt(38));
-                zzhVar2.zzaG(!cursor5.isNull(40) ? "" : (String) Preconditions.checkNotNull(cursor5.getString(40)));
-                if (!cursor5.isNull(41)) {
-                    zzhVar2.zzat(Long.valueOf(cursor5.getLong(41)));
-                }
-                if (!cursor5.isNull(42)) {
-                    zzhVar2.zzav(Long.valueOf(cursor5.getLong(42)));
-                }
-                zzhVar2.zzaI(cursor5.getBlob(43));
-                if (!cursor5.isNull(44)) {
-                    zzhVar2.zzaK(cursor5.getInt(44));
-                }
-                if (zzicVar.zzc().zzp(str, zzfy.zzbj) && !cursor5.isNull(45)) {
-                    zzhVar2.zzaM(cursor5.getLong(45));
-                }
-                zzhVar2.zzb();
-                if (cursor5.moveToNext()) {
-                    zzicVar.zzaW().zzb().zzb("Got multiple records for app, expected one. appId", zzgu.zzl(str));
-                }
-                if (cursor5 != null) {
-                    cursor5.close();
-                }
-                return zzhVar2;
-            }
-            z2 = true;
-            zzhVar2.zzad(z2);
-            zzhVar2.zzC(!cursor5.isNull(25) ? 0L : cursor5.getLong(25));
-            if (!cursor5.isNull(26)) {
-            }
-            if (zzpgVar.zzB(str).zzo(zzjkVar)) {
-            }
-            zzhVar2.zzaj(cursor5.isNull(29) && cursor5.getInt(29) != 0);
-            zzhVar2.zzaE(cursor5.getLong(39));
-            zzhVar2.zzaz(cursor5.getString(36));
-            zzhVar2.zzal(cursor5.getLong(30));
-            zzhVar2.zzan(cursor5.getLong(31));
-            zzaif.zza();
-            zzicVar = this.zzu;
-            if (zzicVar.zzc().zzp(str, zzfy.zzaO)) {
-            }
-            zzhVar2.zzar(cursor5.isNull(33) && cursor5.getInt(33) != 0);
-            if (cursor5.isNull(34)) {
-            }
-            zzhVar2.zzaf(valueOf);
-            zzhVar2.zzaB(cursor5.getInt(37));
-            zzhVar2.zzaD(cursor5.getInt(38));
-            zzhVar2.zzaG(!cursor5.isNull(40) ? "" : (String) Preconditions.checkNotNull(cursor5.getString(40)));
-            if (!cursor5.isNull(41)) {
-            }
-            if (!cursor5.isNull(42)) {
-            }
-            zzhVar2.zzaI(cursor5.getBlob(43));
-            if (!cursor5.isNull(44)) {
-            }
-            if (zzicVar.zzc().zzp(str, zzfy.zzbj)) {
-                zzhVar2.zzaM(cursor5.getLong(45));
-            }
-            zzhVar2.zzb();
-            if (cursor5.moveToNext()) {
-            }
-            if (cursor5 != null) {
-            }
-            return zzhVar2;
-        }
-        z = true;
-        zzhVar2.zzE(z);
-        zzhVar2.zzO(cursor5.getLong(11));
-        zzhVar2.zzQ(cursor5.getLong(12));
-        zzhVar2.zzS(cursor5.getLong(13));
-        zzhVar2.zzU(cursor5.getLong(14));
-        zzhVar2.zzI(cursor5.getLong(15));
-        zzhVar2.zzK(cursor5.getLong(16));
-        zzhVar2.zzu(!cursor5.isNull(17) ? SieveCacheKt.NodeMetaAndPreviousMask : cursor5.getInt(17));
-        zzhVar2.zzm(cursor5.getString(18));
-        zzhVar2.zzY(cursor5.getLong(19));
-        zzhVar2.zzW(cursor5.getLong(20));
-        zzhVar2.zzab(cursor5.getString(21));
-        if (!cursor5.isNull(23)) {
-            z2 = false;
-            zzhVar2.zzad(z2);
-            zzhVar2.zzC(!cursor5.isNull(25) ? 0L : cursor5.getLong(25));
-            if (!cursor5.isNull(26)) {
-            }
-            if (zzpgVar.zzB(str).zzo(zzjkVar)) {
-            }
-            zzhVar2.zzaj(cursor5.isNull(29) && cursor5.getInt(29) != 0);
-            zzhVar2.zzaE(cursor5.getLong(39));
-            zzhVar2.zzaz(cursor5.getString(36));
-            zzhVar2.zzal(cursor5.getLong(30));
-            zzhVar2.zzan(cursor5.getLong(31));
-            zzaif.zza();
-            zzicVar = this.zzu;
-            if (zzicVar.zzc().zzp(str, zzfy.zzaO)) {
-            }
-            zzhVar2.zzar(cursor5.isNull(33) && cursor5.getInt(33) != 0);
-            if (cursor5.isNull(34)) {
-            }
-            zzhVar2.zzaf(valueOf);
-            zzhVar2.zzaB(cursor5.getInt(37));
-            zzhVar2.zzaD(cursor5.getInt(38));
-            zzhVar2.zzaG(!cursor5.isNull(40) ? "" : (String) Preconditions.checkNotNull(cursor5.getString(40)));
-            if (!cursor5.isNull(41)) {
-            }
-            if (!cursor5.isNull(42)) {
-            }
-            zzhVar2.zzaI(cursor5.getBlob(43));
-            if (!cursor5.isNull(44)) {
-            }
-            if (zzicVar.zzc().zzp(str, zzfy.zzbj)) {
-            }
-            zzhVar2.zzb();
-            if (cursor5.moveToNext()) {
-            }
-            if (cursor5 != null) {
-            }
-            return zzhVar2;
-        }
-        z2 = true;
-        zzhVar2.zzad(z2);
-        zzhVar2.zzC(!cursor5.isNull(25) ? 0L : cursor5.getLong(25));
-        if (!cursor5.isNull(26)) {
-        }
-        if (zzpgVar.zzB(str).zzo(zzjkVar)) {
-        }
-        zzhVar2.zzaj(cursor5.isNull(29) && cursor5.getInt(29) != 0);
-        zzhVar2.zzaE(cursor5.getLong(39));
-        zzhVar2.zzaz(cursor5.getString(36));
-        zzhVar2.zzal(cursor5.getLong(30));
-        zzhVar2.zzan(cursor5.getLong(31));
-        zzaif.zza();
-        zzicVar = this.zzu;
-        if (zzicVar.zzc().zzp(str, zzfy.zzaO)) {
-        }
-        zzhVar2.zzar(cursor5.isNull(33) && cursor5.getInt(33) != 0);
-        if (cursor5.isNull(34)) {
-        }
-        zzhVar2.zzaf(valueOf);
-        zzhVar2.zzaB(cursor5.getInt(37));
-        zzhVar2.zzaD(cursor5.getInt(38));
-        zzhVar2.zzaG(!cursor5.isNull(40) ? "" : (String) Preconditions.checkNotNull(cursor5.getString(40)));
-        if (!cursor5.isNull(41)) {
-        }
-        if (!cursor5.isNull(42)) {
-        }
-        zzhVar2.zzaI(cursor5.getBlob(43));
-        if (!cursor5.isNull(44)) {
-        }
-        if (zzicVar.zzc().zzp(str, zzfy.zzbj)) {
-        }
-        zzhVar2.zzb();
-        if (cursor5.moveToNext()) {
-        }
-        if (cursor5 != null) {
-        }
-        return zzhVar2;
+    public final com.google.android.gms.measurement.internal.zzh zzu(java.lang.String r28) {
+        /*
+            Method dump skipped, instructions count: 1001
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzu(java.lang.String):com.google.android.gms.measurement.internal.zzh");
     }
 
     public final void zzv(zzh zzhVar, boolean z, boolean z2) {
@@ -3240,210 +1632,221 @@ public final class zzaw extends zzos {
         return zzx(j, str, 1L, false, false, z3, false, z5, z6, z7);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:37:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0164  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzar zzx(long j, String str, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, boolean z7) {
-        Cursor cursor;
-        Cursor cursor2;
-        String[] strArr;
-        Preconditions.checkNotEmpty(str);
-        zzg();
-        zzay();
-        String[] strArr2 = {str};
-        zzar zzarVar = new zzar();
-        try {
-            try {
-                SQLiteDatabase zze2 = zze();
-                cursor2 = zze2.query("apps", new String[]{"day", "daily_events_count", "daily_public_events_count", "daily_conversions_count", "daily_error_events_count", "daily_realtime_events_count", "daily_realtime_dcu_count", "daily_registered_triggers_count"}, "app_id=?", new String[]{str}, null, null, null);
-                try {
-                    if (!cursor2.moveToFirst()) {
-                        this.zzu.zzaW().zze().zzb("Not updating daily counts, app is not known. appId", zzgu.zzl(str));
-                    } else {
-                        if (cursor2.getLong(0) == j) {
-                            strArr = strArr2;
-                            zzarVar.zzb = cursor2.getLong(1);
-                            zzarVar.zza = cursor2.getLong(2);
-                            zzarVar.zzc = cursor2.getLong(3);
-                            zzarVar.zzd = cursor2.getLong(4);
-                            zzarVar.zze = cursor2.getLong(5);
-                            zzarVar.zzf = cursor2.getLong(6);
-                            zzarVar.zzg = cursor2.getLong(7);
-                        } else {
-                            strArr = strArr2;
-                        }
-                        if (z) {
-                            zzarVar.zzb += j2;
-                        }
-                        if (z2) {
-                            zzarVar.zza += j2;
-                        }
-                        if (z3) {
-                            zzarVar.zzc += j2;
-                        }
-                        if (z4) {
-                            zzarVar.zzd += j2;
-                        }
-                        if (z5) {
-                            zzarVar.zze += j2;
-                        }
-                        if (z6) {
-                            zzarVar.zzf += j2;
-                        }
-                        if (z7) {
-                            zzarVar.zzg += j2;
-                        }
-                        ContentValues contentValues = new ContentValues();
-                        contentValues.put("day", Long.valueOf(j));
-                        contentValues.put("daily_public_events_count", Long.valueOf(zzarVar.zza));
-                        contentValues.put("daily_events_count", Long.valueOf(zzarVar.zzb));
-                        contentValues.put("daily_conversions_count", Long.valueOf(zzarVar.zzc));
-                        contentValues.put("daily_error_events_count", Long.valueOf(zzarVar.zzd));
-                        contentValues.put("daily_realtime_events_count", Long.valueOf(zzarVar.zze));
-                        contentValues.put("daily_realtime_dcu_count", Long.valueOf(zzarVar.zzf));
-                        contentValues.put("daily_registered_triggers_count", Long.valueOf(zzarVar.zzg));
-                        zze2.update("apps", contentValues, "app_id=?", strArr);
-                    }
-                } catch (SQLiteException e) {
-                    e = e;
-                    this.zzu.zzaW().zzb().zzc("Error updating daily counts. appId", zzgu.zzl(str), e);
-                    if (cursor2 != null) {
-                    }
-                    return zzarVar;
-                }
-            } catch (Throwable th) {
-                th = th;
-                if (0 != 0) {
-                    cursor.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e2) {
-            e = e2;
-            cursor2 = null;
-        } catch (Throwable th2) {
-            th = th2;
-            cursor = null;
-            if (0 != 0) {
-            }
-            throw th;
-        }
-        if (cursor2 != null) {
-            cursor2.close();
-        }
-        return zzarVar;
+    public final com.google.android.gms.measurement.internal.zzar zzx(long r24, java.lang.String r26, long r27, boolean r29, boolean r30, boolean r31, boolean r32, boolean r33, boolean r34, boolean r35) {
+        /*
+            Method dump skipped, instructions count: 360
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzx(long, java.lang.String, long, boolean, boolean, boolean, boolean, boolean, boolean, boolean):com.google.android.gms.measurement.internal.zzar");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x008e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzaq zzy(String str) {
-        Throwable th;
-        Cursor cursor;
-        Preconditions.checkNotEmpty(str);
-        zzg();
-        zzay();
-        Cursor cursor2 = null;
-        try {
-            cursor = zze().query("apps", new String[]{"remote_config", "config_last_modified_time", "e_tag"}, "app_id=?", new String[]{str}, null, null, null);
-            try {
-                try {
-                    if (cursor.moveToFirst()) {
-                        byte[] blob = cursor.getBlob(0);
-                        String string = cursor.getString(1);
-                        String string2 = cursor.getString(2);
-                        if (cursor.moveToNext()) {
-                            this.zzu.zzaW().zzb().zzb("Got multiple records for app config, expected one. appId", zzgu.zzl(str));
-                        }
-                        if (blob != null) {
-                            zzaq zzaqVar = new zzaq(blob, string, string2);
-                            if (cursor != null) {
-                                cursor.close();
-                            }
-                            return zzaqVar;
-                        }
-                    }
-                } catch (SQLiteException e) {
-                    e = e;
-                    this.zzu.zzaW().zzb().zzc("Error querying remote config. appId", zzgu.zzl(str), e);
-                    if (cursor != null) {
-                    }
-                    return null;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                cursor2 = cursor;
-                if (cursor2 != null) {
-                    cursor2.close();
-                }
-                throw th;
-            }
-        } catch (SQLiteException e2) {
-            e = e2;
-            cursor = null;
-        } catch (Throwable th3) {
-            th = th3;
-            if (cursor2 != null) {
-            }
-            throw th;
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        return null;
+    public final com.google.android.gms.measurement.internal.zzaq zzy(java.lang.String r14) {
+        /*
+            r13 = this;
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r14)
+            r13.zzg()
+            r13.zzay()
+            r1 = 0
+            android.database.sqlite.SQLiteDatabase r2 = r13.zze()     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            java.lang.String r3 = "apps"
+            r0 = 3
+            java.lang.String[] r4 = new java.lang.String[r0]     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            java.lang.String r0 = "remote_config"
+            r10 = 0
+            r4[r10] = r0     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            java.lang.String r0 = "config_last_modified_time"
+            r11 = 1
+            r4[r11] = r0     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            java.lang.String r0 = "e_tag"
+            r12 = 2
+            r4[r12] = r0     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            java.lang.String r5 = "app_id=?"
+            java.lang.String[] r6 = new java.lang.String[r11]     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            r6[r10] = r14     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            r8 = 0
+            r9 = 0
+            r7 = 0
+            android.database.Cursor r2 = r2.query(r3, r4, r5, r6, r7, r8, r9)     // Catch: java.lang.Throwable -> L6b android.database.sqlite.SQLiteException -> L6e
+            boolean r0 = r2.moveToFirst()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            if (r0 != 0) goto L36
+            goto L83
+        L36:
+            byte[] r0 = r2.getBlob(r10)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            java.lang.String r3 = r2.getString(r11)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            java.lang.String r4 = r2.getString(r12)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            boolean r5 = r2.moveToNext()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            if (r5 == 0) goto L5b
+            com.google.android.gms.measurement.internal.zzic r5 = r13.zzu     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            com.google.android.gms.measurement.internal.zzgu r5 = r5.zzaW()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            com.google.android.gms.measurement.internal.zzgs r5 = r5.zzb()     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            java.lang.String r6 = "Got multiple records for app config, expected one. appId"
+            java.lang.Object r7 = com.google.android.gms.measurement.internal.zzgu.zzl(r14)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            r5.zzb(r6, r7)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+        L5b:
+            if (r0 != 0) goto L5e
+            goto L83
+        L5e:
+            com.google.android.gms.measurement.internal.zzaq r5 = new com.google.android.gms.measurement.internal.zzaq     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            r5.<init>(r0, r3, r4)     // Catch: android.database.sqlite.SQLiteException -> L69 java.lang.Throwable -> L89
+            if (r2 == 0) goto L68
+            r2.close()
+        L68:
+            return r5
+        L69:
+            r0 = move-exception
+            goto L70
+        L6b:
+            r0 = move-exception
+            r13 = r0
+            goto L8c
+        L6e:
+            r0 = move-exception
+            r2 = r1
+        L70:
+            com.google.android.gms.measurement.internal.zzic r13 = r13.zzu     // Catch: java.lang.Throwable -> L89
+            com.google.android.gms.measurement.internal.zzgu r13 = r13.zzaW()     // Catch: java.lang.Throwable -> L89
+            com.google.android.gms.measurement.internal.zzgs r13 = r13.zzb()     // Catch: java.lang.Throwable -> L89
+            java.lang.String r3 = "Error querying remote config. appId"
+            java.lang.Object r14 = com.google.android.gms.measurement.internal.zzgu.zzl(r14)     // Catch: java.lang.Throwable -> L89
+            r13.zzc(r3, r14, r0)     // Catch: java.lang.Throwable -> L89
+        L83:
+            if (r2 == 0) goto L88
+            r2.close()
+        L88:
+            return r1
+        L89:
+            r0 = move-exception
+            r13 = r0
+            r1 = r2
+        L8c:
+            if (r1 == 0) goto L91
+            r1.close()
+        L91:
+            throw r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzy(java.lang.String):com.google.android.gms.measurement.internal.zzaq");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0043, code lost:
-        if (r3 > (com.google.android.gms.measurement.internal.zzal.zzI() + r1)) goto L26;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean zzz(com.google.android.gms.internal.measurement.zzid zzidVar, boolean z) {
-        zzg();
-        zzay();
-        Preconditions.checkNotNull(zzidVar);
-        Preconditions.checkNotEmpty(zzidVar.zzA());
-        Preconditions.checkState(zzidVar.zzn());
-        zzI();
-        zzic zzicVar = this.zzu;
-        long currentTimeMillis = zzicVar.zzba().currentTimeMillis();
-        long zzo = zzidVar.zzo();
-        zzicVar.zzc();
-        if (zzo >= currentTimeMillis - zzal.zzI()) {
-            long zzo2 = zzidVar.zzo();
-            zzicVar.zzc();
-        }
-        zzicVar.zzaW().zze().zzd("Storing bundle outside of the max uploading time span. appId, now, timestamp", zzgu.zzl(zzidVar.zzA()), Long.valueOf(currentTimeMillis), Long.valueOf(zzidVar.zzo()));
-        try {
-            byte[] zzv = this.zzg.zzp().zzv(zzidVar.zzcd());
-            zzic zzicVar2 = this.zzu;
-            zzicVar2.zzaW().zzk().zzb("Saving bundle, size", Integer.valueOf(zzv.length));
-            ContentValues contentValues = new ContentValues();
-            contentValues.put(CommonUrlParts.APP_ID, zzidVar.zzA());
-            contentValues.put("bundle_end_timestamp", Long.valueOf(zzidVar.zzo()));
-            contentValues.put("data", zzv);
-            contentValues.put("has_realtime", Integer.valueOf(z ? 1 : 0));
-            if (zzidVar.zzaa()) {
-                contentValues.put("retry_count", Integer.valueOf(zzidVar.zzab()));
-            }
-            try {
-                if (zze().insert("queue", null, contentValues) == -1) {
-                    zzicVar2.zzaW().zzb().zzb("Failed to insert bundle (got -1). appId", zzgu.zzl(zzidVar.zzA()));
-                    return false;
-                }
-                return true;
-            } catch (SQLiteException e) {
-                this.zzu.zzaW().zzb().zzc("Error storing bundle. appId", zzgu.zzl(zzidVar.zzA()), e);
-                return false;
-            }
-        } catch (IOException e2) {
-            this.zzu.zzaW().zzb().zzc("Data loss. Failed to serialize bundle. appId", zzgu.zzl(zzidVar.zzA()), e2);
-            return false;
-        }
+    public final boolean zzz(com.google.android.gms.internal.measurement.zzid r8, boolean r9) {
+        /*
+            r7 = this;
+            r7.zzg()
+            r7.zzay()
+            com.google.android.gms.common.internal.Preconditions.checkNotNull(r8)
+            java.lang.String r0 = r8.zzA()
+            com.google.android.gms.common.internal.Preconditions.checkNotEmpty(r0)
+            boolean r0 = r8.zzn()
+            com.google.android.gms.common.internal.Preconditions.checkState(r0)
+            r7.zzI()
+            com.google.android.gms.measurement.internal.zzic r0 = r7.zzu
+            com.google.android.gms.common.util.Clock r1 = r0.zzba()
+            long r1 = r1.currentTimeMillis()
+            long r3 = r8.zzo()
+            r0.zzc()
+            long r5 = com.google.android.gms.measurement.internal.zzal.zzI()
+            long r5 = r1 - r5
+            int r3 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r3 < 0) goto L45
+            long r3 = r8.zzo()
+            r0.zzc()
+            long r5 = com.google.android.gms.measurement.internal.zzal.zzI()
+            long r5 = r5 + r1
+            int r3 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r3 <= 0) goto L66
+        L45:
+            com.google.android.gms.measurement.internal.zzgu r0 = r0.zzaW()
+            com.google.android.gms.measurement.internal.zzgs r0 = r0.zze()
+            java.lang.String r3 = r8.zzA()
+            java.lang.Object r3 = com.google.android.gms.measurement.internal.zzgu.zzl(r3)
+            java.lang.Long r1 = java.lang.Long.valueOf(r1)
+            long r4 = r8.zzo()
+            java.lang.Long r2 = java.lang.Long.valueOf(r4)
+            java.lang.String r4 = "Storing bundle outside of the max uploading time span. appId, now, timestamp"
+            r0.zzd(r4, r3, r1, r2)
+        L66:
+            byte[] r0 = r8.zzcd()
+            r1 = 0
+            com.google.android.gms.measurement.internal.zzpg r2 = r7.zzg     // Catch: java.io.IOException -> L107
+            com.google.android.gms.measurement.internal.zzpk r2 = r2.zzp()     // Catch: java.io.IOException -> L107
+            byte[] r0 = r2.zzv(r0)     // Catch: java.io.IOException -> L107
+            com.google.android.gms.measurement.internal.zzic r2 = r7.zzu
+            com.google.android.gms.measurement.internal.zzgu r3 = r2.zzaW()
+            com.google.android.gms.measurement.internal.zzgs r3 = r3.zzk()
+            int r4 = r0.length
+            java.lang.Integer r4 = java.lang.Integer.valueOf(r4)
+            java.lang.String r5 = "Saving bundle, size"
+            r3.zzb(r5, r4)
+            android.content.ContentValues r3 = new android.content.ContentValues
+            r3.<init>()
+            java.lang.String r4 = r8.zzA()
+            java.lang.String r5 = "app_id"
+            r3.put(r5, r4)
+            long r4 = r8.zzo()
+            java.lang.Long r4 = java.lang.Long.valueOf(r4)
+            java.lang.String r5 = "bundle_end_timestamp"
+            r3.put(r5, r4)
+            java.lang.String r4 = "data"
+            r3.put(r4, r0)
+            java.lang.Integer r9 = java.lang.Integer.valueOf(r9)
+            java.lang.String r0 = "has_realtime"
+            r3.put(r0, r9)
+            boolean r9 = r8.zzaa()
+            if (r9 == 0) goto Lc5
+            int r9 = r8.zzab()
+            java.lang.Integer r9 = java.lang.Integer.valueOf(r9)
+            java.lang.String r0 = "retry_count"
+            r3.put(r0, r9)
+        Lc5:
+            android.database.sqlite.SQLiteDatabase r9 = r7.zze()     // Catch: android.database.sqlite.SQLiteException -> Lee
+            java.lang.String r0 = "queue"
+            r4 = 0
+            long r3 = r9.insert(r0, r4, r3)     // Catch: android.database.sqlite.SQLiteException -> Lee
+            r5 = -1
+            int r9 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r9 != 0) goto Lec
+            com.google.android.gms.measurement.internal.zzgu r9 = r2.zzaW()     // Catch: android.database.sqlite.SQLiteException -> Lee
+            com.google.android.gms.measurement.internal.zzgs r9 = r9.zzb()     // Catch: android.database.sqlite.SQLiteException -> Lee
+            java.lang.String r0 = "Failed to insert bundle (got -1). appId"
+            java.lang.String r2 = r8.zzA()     // Catch: android.database.sqlite.SQLiteException -> Lee
+            java.lang.Object r2 = com.google.android.gms.measurement.internal.zzgu.zzl(r2)     // Catch: android.database.sqlite.SQLiteException -> Lee
+            r9.zzb(r0, r2)     // Catch: android.database.sqlite.SQLiteException -> Lee
+            return r1
+        Lec:
+            r7 = 1
+            return r7
+        Lee:
+            r9 = move-exception
+            com.google.android.gms.measurement.internal.zzic r7 = r7.zzu
+            com.google.android.gms.measurement.internal.zzgu r7 = r7.zzaW()
+            com.google.android.gms.measurement.internal.zzgs r7 = r7.zzb()
+            java.lang.String r8 = r8.zzA()
+            java.lang.Object r8 = com.google.android.gms.measurement.internal.zzgu.zzl(r8)
+            java.lang.String r0 = "Error storing bundle. appId"
+            r7.zzc(r0, r8, r9)
+            return r1
+        L107:
+            r9 = move-exception
+            com.google.android.gms.measurement.internal.zzic r7 = r7.zzu
+            com.google.android.gms.measurement.internal.zzgu r7 = r7.zzaW()
+            com.google.android.gms.measurement.internal.zzgs r7 = r7.zzb()
+            java.lang.String r8 = r8.zzA()
+            java.lang.Object r8 = com.google.android.gms.measurement.internal.zzgu.zzl(r8)
+            java.lang.String r0 = "Data loss. Failed to serialize bundle. appId"
+            r7.zzc(r0, r8, r9)
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzaw.zzz(com.google.android.gms.internal.measurement.zzid, boolean):boolean");
     }
 }

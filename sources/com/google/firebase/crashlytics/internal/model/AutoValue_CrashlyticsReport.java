@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
     private final CrashlyticsReport.ApplicationExitInfo appExitInfo;
     private final String appQualitySessionId;
@@ -31,62 +30,62 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
         this.appExitInfo = applicationExitInfo;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getSdkVersion() {
         return this.sdkVersion;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getGmpAppId() {
         return this.gmpAppId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public int getPlatform() {
         return this.platform;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getInstallationUuid() {
         return this.installationUuid;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getFirebaseInstallationId() {
         return this.firebaseInstallationId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getFirebaseAuthenticationToken() {
         return this.firebaseAuthenticationToken;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getAppQualitySessionId() {
         return this.appQualitySessionId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getBuildVersion() {
         return this.buildVersion;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public String getDisplayVersion() {
         return this.displayVersion;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public CrashlyticsReport.Session getSession() {
         return this.session;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public CrashlyticsReport.FilesPayload getNdkPayload() {
         return this.ndkPayload;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     public CrashlyticsReport.ApplicationExitInfo getAppExitInfo() {
         return this.appExitInfo;
     }
@@ -130,14 +129,12 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
         return hashCode6 ^ (applicationExitInfo != null ? applicationExitInfo.hashCode() : 0);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport
+    @Override
     protected CrashlyticsReport.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Builder {
+    static final class Builder extends CrashlyticsReport.Builder {
         private CrashlyticsReport.ApplicationExitInfo appExitInfo;
         private String appQualitySessionId;
         private String buildVersion;
@@ -152,8 +149,7 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
         private CrashlyticsReport.Session session;
         private byte set$0;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(CrashlyticsReport crashlyticsReport) {
@@ -172,7 +168,7 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
             this.set$0 = (byte) 1;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setSdkVersion(String str) {
             if (str == null) {
                 throw new NullPointerException("Null sdkVersion");
@@ -181,7 +177,7 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setGmpAppId(String str) {
             if (str == null) {
                 throw new NullPointerException("Null gmpAppId");
@@ -190,14 +186,14 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setPlatform(int i) {
             this.platform = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setInstallationUuid(String str) {
             if (str == null) {
                 throw new NullPointerException("Null installationUuid");
@@ -206,25 +202,25 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setFirebaseInstallationId(String str) {
             this.firebaseInstallationId = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setFirebaseAuthenticationToken(String str) {
             this.firebaseAuthenticationToken = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setAppQualitySessionId(String str) {
             this.appQualitySessionId = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setBuildVersion(String str) {
             if (str == null) {
                 throw new NullPointerException("Null buildVersion");
@@ -233,7 +229,7 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setDisplayVersion(String str) {
             if (str == null) {
                 throw new NullPointerException("Null displayVersion");
@@ -242,25 +238,25 @@ final class AutoValue_CrashlyticsReport extends CrashlyticsReport {
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setSession(CrashlyticsReport.Session session) {
             this.session = session;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setNdkPayload(CrashlyticsReport.FilesPayload filesPayload) {
             this.ndkPayload = filesPayload;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport.Builder setAppExitInfo(CrashlyticsReport.ApplicationExitInfo applicationExitInfo) {
             this.appExitInfo = applicationExitInfo;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Builder
+        @Override
         public CrashlyticsReport build() {
             if (this.set$0 != 1 || this.sdkVersion == null || this.gmpAppId == null || this.installationUuid == null || this.buildVersion == null || this.displayVersion == null) {
                 StringBuilder sb = new StringBuilder();

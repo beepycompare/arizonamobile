@@ -6,7 +6,6 @@ import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
-/* loaded from: classes4.dex */
 public final class RoundedCorners extends BitmapTransformation {
     private static final String ID = "com.bumptech.glide.load.resource.bitmap.RoundedCorners";
     private static final byte[] ID_BYTES = ID.getBytes(CHARSET);
@@ -17,22 +16,22 @@ public final class RoundedCorners extends BitmapTransformation {
         this.roundingRadius = i;
     }
 
-    @Override // com.bumptech.glide.load.resource.bitmap.BitmapTransformation
+    @Override
     protected Bitmap transform(BitmapPool bitmapPool, Bitmap bitmap, int i, int i2) {
         return TransformationUtils.roundedCorners(bitmapPool, bitmap, this.roundingRadius);
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         return (obj instanceof RoundedCorners) && this.roundingRadius == ((RoundedCorners) obj).roundingRadius;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return Util.hashCode(ID.hashCode(), Util.hashCode(this.roundingRadius));
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         messageDigest.update(ID_BYTES);
         messageDigest.update(ByteBuffer.allocate(4).putInt(this.roundingRadius).array());

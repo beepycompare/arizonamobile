@@ -5,15 +5,14 @@ import com.bumptech.glide.util.Preconditions;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class DataRewinderRegistry {
-    private static final DataRewinder.Factory<?> DEFAULT_FACTORY = new DataRewinder.Factory<Object>() { // from class: com.bumptech.glide.load.data.DataRewinderRegistry.1
-        @Override // com.bumptech.glide.load.data.DataRewinder.Factory
+    private static final DataRewinder.Factory<?> DEFAULT_FACTORY = new DataRewinder.Factory<Object>() {
+        @Override
         public DataRewinder<Object> build(Object obj) {
             return new DefaultRewinder(obj);
         }
 
-        @Override // com.bumptech.glide.load.data.DataRewinder.Factory
+        @Override
         public Class<Object> getDataClass() {
             throw new UnsupportedOperationException("Not implemented");
         }
@@ -47,11 +46,10 @@ public class DataRewinderRegistry {
         return (DataRewinder<T>) factory.build(t);
     }
 
-    /* loaded from: classes4.dex */
     private static final class DefaultRewinder implements DataRewinder<Object> {
         private final Object data;
 
-        @Override // com.bumptech.glide.load.data.DataRewinder
+        @Override
         public void cleanup() {
         }
 
@@ -59,7 +57,7 @@ public class DataRewinderRegistry {
             this.data = obj;
         }
 
-        @Override // com.bumptech.glide.load.data.DataRewinder
+        @Override
         public Object rewindAndGet() {
             return this.data;
         }

@@ -9,7 +9,6 @@ import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
 import androidx.constraintlayout.core.widgets.HelperWidget;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
-/* loaded from: classes2.dex */
 public class Barrier extends ConstraintHelper {
     public static final int BOTTOM = 3;
     public static final int END = 6;
@@ -63,14 +62,13 @@ public class Barrier extends ConstraintHelper {
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void resolveRtl(ConstraintWidget constraintWidget, boolean z) {
         updateType(constraintWidget, this.mIndicatedType, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         this.mBarrier = new androidx.constraintlayout.core.widgets.Barrier();
         if (attributeSet != null) {
@@ -118,7 +116,7 @@ public class Barrier extends ConstraintHelper {
         this.mBarrier.setMargin(i);
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void loadParameters(ConstraintSet.Constraint constraint, HelperWidget helperWidget, ConstraintLayout.LayoutParams layoutParams, SparseArray<ConstraintWidget> sparseArray) {
         super.loadParameters(constraint, helperWidget, layoutParams, sparseArray);
         if (helperWidget instanceof androidx.constraintlayout.core.widgets.Barrier) {

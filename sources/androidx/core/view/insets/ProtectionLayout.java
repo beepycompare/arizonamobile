@@ -1,17 +1,13 @@
 package androidx.core.view.insets;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.core.R;
-import androidx.core.graphics.Insets;
-import androidx.core.view.insets.Protection;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class ProtectionLayout extends FrameLayout {
     private static final Object PROTECTION_VIEW = new Object();
     private ProtectionGroup mGroup;
@@ -74,14 +70,14 @@ public class ProtectionLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         addProtectionViews();
         requestApplyInsets();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         removeProtectionViews();
@@ -123,161 +119,91 @@ public class ProtectionLayout extends FrameLayout {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0089  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void addProtectionView(Context context, int i, Protection protection) {
-        int width;
-        int i2;
-        int i3;
-        Protection.Attributes attributes = protection.getAttributes();
-        int side = protection.getSide();
-        int i4 = -1;
-        if (side == 1) {
-            width = attributes.getWidth();
-            i2 = 3;
-        } else {
-            if (side == 2) {
-                i3 = attributes.getHeight();
-                i2 = 48;
-            } else if (side == 4) {
-                width = attributes.getWidth();
-                i2 = 5;
-            } else if (side == 8) {
-                i3 = attributes.getHeight();
-                i2 = 80;
-            } else {
-                throw new IllegalArgumentException("Unexpected side: " + protection.getSide());
-            }
-            final FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(i4, i3, i2);
-            Insets margin = attributes.getMargin();
-            layoutParams.leftMargin = margin.left;
-            layoutParams.topMargin = margin.top;
-            layoutParams.rightMargin = margin.right;
-            layoutParams.bottomMargin = margin.bottom;
-            final View view = new View(context);
-            view.setTag(PROTECTION_VIEW);
-            view.setTranslationX(attributes.getTranslationX());
-            view.setTranslationY(attributes.getTranslationY());
-            view.setAlpha(attributes.getAlpha());
-            view.setVisibility(attributes.isVisible() ? 0 : 8);
-            view.setBackground(attributes.getDrawable());
-            attributes.setCallback(new Protection.Attributes.Callback() { // from class: androidx.core.view.insets.ProtectionLayout.1
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onWidthChanged(int i5) {
-                    layoutParams.width = i5;
-                    view.setLayoutParams(layoutParams);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onHeightChanged(int i5) {
-                    layoutParams.height = i5;
-                    view.setLayoutParams(layoutParams);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onMarginChanged(Insets insets) {
-                    layoutParams.leftMargin = insets.left;
-                    layoutParams.topMargin = insets.top;
-                    layoutParams.rightMargin = insets.right;
-                    layoutParams.bottomMargin = insets.bottom;
-                    view.setLayoutParams(layoutParams);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onVisibilityChanged(boolean z) {
-                    view.setVisibility(z ? 0 : 8);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onDrawableChanged(Drawable drawable) {
-                    view.setBackground(drawable);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onTranslationXChanged(float f) {
-                    view.setTranslationX(f);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onTranslationYChanged(float f) {
-                    view.setTranslationY(f);
-                }
-
-                @Override // androidx.core.view.insets.Protection.Attributes.Callback
-                public void onAlphaChanged(float f) {
-                    view.setAlpha(f);
-                }
-            });
-            addView(view, i, layoutParams);
-        }
-        i4 = width;
-        i3 = -1;
-        final FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(i4, i3, i2);
-        Insets margin2 = attributes.getMargin();
-        layoutParams2.leftMargin = margin2.left;
-        layoutParams2.topMargin = margin2.top;
-        layoutParams2.rightMargin = margin2.right;
-        layoutParams2.bottomMargin = margin2.bottom;
-        final View view2 = new View(context);
-        view2.setTag(PROTECTION_VIEW);
-        view2.setTranslationX(attributes.getTranslationX());
-        view2.setTranslationY(attributes.getTranslationY());
-        view2.setAlpha(attributes.getAlpha());
-        view2.setVisibility(attributes.isVisible() ? 0 : 8);
-        view2.setBackground(attributes.getDrawable());
-        attributes.setCallback(new Protection.Attributes.Callback() { // from class: androidx.core.view.insets.ProtectionLayout.1
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onWidthChanged(int i5) {
-                layoutParams2.width = i5;
-                view2.setLayoutParams(layoutParams2);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onHeightChanged(int i5) {
-                layoutParams2.height = i5;
-                view2.setLayoutParams(layoutParams2);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onMarginChanged(Insets insets) {
-                layoutParams2.leftMargin = insets.left;
-                layoutParams2.topMargin = insets.top;
-                layoutParams2.rightMargin = insets.right;
-                layoutParams2.bottomMargin = insets.bottom;
-                view2.setLayoutParams(layoutParams2);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onVisibilityChanged(boolean z) {
-                view2.setVisibility(z ? 0 : 8);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onDrawableChanged(Drawable drawable) {
-                view2.setBackground(drawable);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onTranslationXChanged(float f) {
-                view2.setTranslationX(f);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onTranslationYChanged(float f) {
-                view2.setTranslationY(f);
-            }
-
-            @Override // androidx.core.view.insets.Protection.Attributes.Callback
-            public void onAlphaChanged(float f) {
-                view2.setAlpha(f);
-            }
-        });
-        addView(view2, i, layoutParams2);
+    private void addProtectionView(android.content.Context r7, int r8, androidx.core.view.insets.Protection r9) {
+        /*
+            r6 = this;
+            androidx.core.view.insets.Protection$Attributes r0 = r9.getAttributes()
+            int r1 = r9.getSide()
+            r2 = 1
+            r3 = 8
+            r4 = -1
+            if (r1 == r2) goto L43
+            r2 = 2
+            if (r1 == r2) goto L3c
+            r2 = 4
+            if (r1 == r2) goto L36
+            if (r1 != r3) goto L1d
+            int r9 = r0.getHeight()
+            r1 = 80
+            goto L4b
+        L1d:
+            java.lang.IllegalArgumentException r6 = new java.lang.IllegalArgumentException
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder
+            java.lang.String r8 = "Unexpected side: "
+            r7.<init>(r8)
+            int r8 = r9.getSide()
+            java.lang.StringBuilder r7 = r7.append(r8)
+            java.lang.String r7 = r7.toString()
+            r6.<init>(r7)
+            throw r6
+        L36:
+            int r9 = r0.getWidth()
+            r1 = 5
+            goto L48
+        L3c:
+            int r9 = r0.getHeight()
+            r1 = 48
+            goto L4b
+        L43:
+            int r9 = r0.getWidth()
+            r1 = 3
+        L48:
+            r5 = r4
+            r4 = r9
+            r9 = r5
+        L4b:
+            android.widget.FrameLayout$LayoutParams r2 = new android.widget.FrameLayout$LayoutParams
+            r2.<init>(r4, r9, r1)
+            androidx.core.graphics.Insets r9 = r0.getMargin()
+            int r1 = r9.left
+            r2.leftMargin = r1
+            int r1 = r9.top
+            r2.topMargin = r1
+            int r1 = r9.right
+            r2.rightMargin = r1
+            int r9 = r9.bottom
+            r2.bottomMargin = r9
+            android.view.View r9 = new android.view.View
+            r9.<init>(r7)
+            java.lang.Object r7 = androidx.core.view.insets.ProtectionLayout.PROTECTION_VIEW
+            r9.setTag(r7)
+            float r7 = r0.getTranslationX()
+            r9.setTranslationX(r7)
+            float r7 = r0.getTranslationY()
+            r9.setTranslationY(r7)
+            float r7 = r0.getAlpha()
+            r9.setAlpha(r7)
+            boolean r7 = r0.isVisible()
+            if (r7 == 0) goto L8a
+            r3 = 0
+        L8a:
+            r9.setVisibility(r3)
+            android.graphics.drawable.Drawable r7 = r0.getDrawable()
+            r9.setBackground(r7)
+            androidx.core.view.insets.ProtectionLayout$1 r7 = new androidx.core.view.insets.ProtectionLayout$1
+            r7.<init>()
+            r0.setCallback(r7)
+            r6.addView(r9, r8, r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.view.insets.ProtectionLayout.addProtectionView(android.content.Context, int, androidx.core.view.insets.Protection):void");
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (view != null && view.getTag() != PROTECTION_VIEW) {
             ProtectionGroup protectionGroup = this.mGroup;

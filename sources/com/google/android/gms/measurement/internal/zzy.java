@@ -8,11 +8,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzy {
-    final /* synthetic */ zzad zza;
+final class zzy {
+    final zzad zza;
     private String zzb;
     private boolean zzc;
     private com.google.android.gms.internal.measurement.zzii zzd;
@@ -21,8 +18,7 @@ public final class zzy {
     private Map zzg;
     private Map zzh;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzy(zzad zzadVar, String str, com.google.android.gms.internal.measurement.zzii zziiVar, BitSet bitSet, BitSet bitSet2, Map map, Map map2, byte[] bArr) {
+    zzy(zzad zzadVar, String str, com.google.android.gms.internal.measurement.zzii zziiVar, BitSet bitSet, BitSet bitSet2, Map map, Map map2, byte[] bArr) {
         Objects.requireNonNull(zzadVar);
         this.zza = zzadVar;
         this.zzb = str;
@@ -39,8 +35,7 @@ public final class zzy {
         this.zzd = zziiVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza(zzab zzabVar) {
+    final void zza(zzab zzabVar) {
         int zza = zzabVar.zza();
         Boolean bool = zzabVar.zzd;
         if (bool != null) {
@@ -93,8 +88,7 @@ public final class zzy {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final com.google.android.gms.internal.measurement.zzhg zzb(int i) {
+    final com.google.android.gms.internal.measurement.zzhg zzb(int i) {
         ArrayList arrayList;
         List list;
         com.google.android.gms.internal.measurement.zzhf zzi = com.google.android.gms.internal.measurement.zzhg.zzi();
@@ -149,13 +143,11 @@ public final class zzy {
         return (com.google.android.gms.internal.measurement.zzhg) zzi.zzbd();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ BitSet zzc() {
+    final BitSet zzc() {
         return this.zze;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzy(zzad zzadVar, String str, byte[] bArr) {
+    zzy(zzad zzadVar, String str, byte[] bArr) {
         Objects.requireNonNull(zzadVar);
         this.zza = zzadVar;
         this.zzb = str;

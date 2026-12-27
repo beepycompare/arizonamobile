@@ -1,23 +1,17 @@
 package com.google.android.gms.measurement.internal;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public abstract class zzos extends zzol {
+abstract class zzos extends zzol {
     private boolean zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzos(zzpg zzpgVar) {
+    zzos(zzpg zzpgVar) {
         super(zzpgVar);
         this.zzg.zzaf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzax() {
+    final boolean zzax() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzay() {
+    protected final void zzay() {
         if (!zzax()) {
             throw new IllegalStateException("Not initialized");
         }

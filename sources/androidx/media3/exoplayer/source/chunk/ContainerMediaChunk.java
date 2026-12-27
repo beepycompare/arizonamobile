@@ -11,7 +11,6 @@ import androidx.media3.exoplayer.source.chunk.ChunkExtractor;
 import androidx.media3.extractor.DefaultExtractorInput;
 import androidx.media3.extractor.TrackOutput;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class ContainerMediaChunk extends BaseMediaChunk {
     private final int chunkCount;
     private final ChunkExtractor chunkExtractor;
@@ -34,22 +33,22 @@ public class ContainerMediaChunk extends BaseMediaChunk {
         this.chunkExtractor = chunkExtractor;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.MediaChunk
+    @Override
     public long getNextChunkIndex() {
         return this.chunkIndex + this.chunkCount;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.MediaChunk
+    @Override
     public boolean isLoadCompleted() {
         return this.loadCompleted;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public final void cancelLoad() {
         this.loadCanceled = true;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public final void load() throws IOException {
         BaseMediaChunkOutput output = getOutput();
         if (this.nextLoadPosition == 0) {

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.blueprint.R;
-/* loaded from: classes.dex */
 public final class BlueprintPipeThreeBinding implements ViewBinding {
     public final ImageView ivDrawing;
     private final ConstraintLayout rootView;
@@ -64,7 +63,7 @@ public final class BlueprintPipeThreeBinding implements ViewBinding {
         this.touchTwo = frameLayout5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

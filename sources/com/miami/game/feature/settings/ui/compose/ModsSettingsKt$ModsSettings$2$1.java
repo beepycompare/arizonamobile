@@ -14,26 +14,20 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ModsSettings.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.settings.ui.compose.ModsSettingsKt$ModsSettings$2$1", f = "ModsSettings.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class ModsSettingsKt$ModsSettings$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ MutableState<Boolean> $busy$delegate;
-    final /* synthetic */ Context $context;
-    final /* synthetic */ boolean $debugModeAvailable;
-    final /* synthetic */ Function1<ModsInstructionsActions, Unit> $onShowModsInstructions;
-    final /* synthetic */ ManagedActivityResultLauncher<Uri, Uri> $picker;
-    final /* synthetic */ MutableState<Boolean> $pickerCancelled$delegate;
-    final /* synthetic */ MutableState<Uri> $pickerInitialUri$delegate;
-    final /* synthetic */ CoroutineScope $scope;
+final class ModsSettingsKt$ModsSettings$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final MutableState<Boolean> $busy$delegate;
+    final Context $context;
+    final boolean $debugModeAvailable;
+    final Function1<ModsInstructionsActions, Unit> $onShowModsInstructions;
+    final ManagedActivityResultLauncher<Uri, Uri> $picker;
+    final MutableState<Boolean> $pickerCancelled$delegate;
+    final MutableState<Uri> $pickerInitialUri$delegate;
+    final CoroutineScope $scope;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ModsSettingsKt$ModsSettings$2$1(MutableState<Boolean> mutableState, MutableState<Uri> mutableState2, Function1<? super ModsInstructionsActions, Unit> function1, boolean z, ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher, Context context, CoroutineScope coroutineScope, MutableState<Boolean> mutableState3, Continuation<? super ModsSettingsKt$ModsSettings$2$1> continuation) {
+    ModsSettingsKt$ModsSettings$2$1(MutableState<Boolean> mutableState, MutableState<Uri> mutableState2, Function1<? super ModsInstructionsActions, Unit> function1, boolean z, ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher, Context context, CoroutineScope coroutineScope, MutableState<Boolean> mutableState3, Continuation<? super ModsSettingsKt$ModsSettings$2$1> continuation) {
         super(2, continuation);
         this.$pickerCancelled$delegate = mutableState;
         this.$pickerInitialUri$delegate = mutableState2;
@@ -45,17 +39,17 @@ public final class ModsSettingsKt$ModsSettings$2$1 extends SuspendLambda impleme
         this.$busy$delegate = mutableState3;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ModsSettingsKt$ModsSettings$2$1(this.$pickerCancelled$delegate, this.$pickerInitialUri$delegate, this.$onShowModsInstructions, this.$debugModeAvailable, this.$picker, this.$context, this.$scope, this.$busy$delegate, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ModsSettingsKt$ModsSettings$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         boolean ModsSettings$lambda$15;
         Uri ModsSettings$lambda$12;

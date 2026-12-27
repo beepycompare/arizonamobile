@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class FlowLayout extends ViewGroup {
     private int itemSpacing;
     private int lineSpacing;
@@ -44,8 +43,7 @@ public class FlowLayout extends ViewGroup {
         return this.lineSpacing;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setLineSpacing(int i) {
+    protected void setLineSpacing(int i) {
         this.lineSpacing = i;
     }
 
@@ -53,8 +51,7 @@ public class FlowLayout extends ViewGroup {
         return this.itemSpacing;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setItemSpacing(int i) {
+    protected void setItemSpacing(int i) {
         this.itemSpacing = i;
     }
 
@@ -66,7 +63,7 @@ public class FlowLayout extends ViewGroup {
         this.singleLine = z;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int i3;
         int i4;
@@ -123,7 +120,7 @@ public class FlowLayout extends ViewGroup {
         return Math.min(i3, i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         int i6;
@@ -181,8 +178,7 @@ public class FlowLayout extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int getRowCount() {
+    protected int getRowCount() {
         return this.rowCount;
     }
 

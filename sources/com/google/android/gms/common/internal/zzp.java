@@ -4,19 +4,15 @@ import android.content.ComponentName;
 import android.os.Handler;
 import android.os.Message;
 import android.util.Log;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzp implements Handler.Callback {
-    final /* synthetic */ zzq zza;
+final class zzp implements Handler.Callback {
+    final zzq zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzp(zzq zzqVar, byte[] bArr) {
+    zzp(zzq zzqVar, byte[] bArr) {
         java.util.Objects.requireNonNull(zzqVar);
         this.zza = zzqVar;
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     public final boolean handleMessage(Message message) {
         int i = message.what;
         if (i == 0) {

@@ -1,14 +1,14 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.atomic.AtomicLong;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzxn extends zzyq {
     private static final zzyf zza = new zzxl();
     private final AtomicLong zzb = new AtomicLong(-1);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzyq zza(zzzj zzzjVar, zzyd zzydVar, long j) {
+    zzxn() {
+    }
+
+    static zzyq zza(zzzj zzzjVar, zzyd zzydVar, long j) {
         if (((zzxm) zzzjVar.zzd(zzxx.zzd)) == null) {
             return null;
         }
@@ -23,7 +23,7 @@ final class zzxn extends zzyq {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyq
+    @Override
     public final void zzb() {
         AtomicLong atomicLong = this.zzb;
         atomicLong.set(Math.max(-atomicLong.get(), 0L));

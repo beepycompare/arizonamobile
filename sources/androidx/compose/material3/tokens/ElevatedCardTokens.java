@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: ElevatedCardTokens.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\u0010\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0011\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0007R\u0013\u0010\u0013\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u0014\u0010\u000bR\u0014\u0010\u0015\u001a\u00020\u0016X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u000bR\u0013\u0010\u0018\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u0019\u0010\u000bR\u0013\u0010\u001a\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u001b\u0010\u000bR\u0011\u0010\u001c\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0007R\u0013\u0010\u001e\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u001f\u0010\u000bR\u0011\u0010 \u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0007R\u0013\u0010\"\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b#\u0010\u000bR\u0013\u0010$\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b%\u0010\u000b¨\u0006&"}, d2 = {"Landroidx/compose/material3/tokens/ElevatedCardTokens;", "", "<init>", "()V", "ContainerColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getContainerColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "ContainerElevation", "Landroidx/compose/ui/unit/Dp;", "getContainerElevation-D9Ej5fM", "()F", "F", "ContainerShape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getContainerShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "DisabledContainerColor", "getDisabledContainerColor", "DisabledContainerElevation", "getDisabledContainerElevation-D9Ej5fM", "DisabledContainerOpacity", "", "getDisabledContainerOpacity", "DraggedContainerElevation", "getDraggedContainerElevation-D9Ej5fM", "FocusContainerElevation", "getFocusContainerElevation-D9Ej5fM", "FocusIndicatorColor", "getFocusIndicatorColor", "HoverContainerElevation", "getHoverContainerElevation-D9Ej5fM", "IconColor", "getIconColor", "IconSize", "getIconSize-D9Ej5fM", "PressedContainerElevation", "getPressedContainerElevation-D9Ej5fM", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ElevatedCardTokens {
     public static final int $stable = 0;
     public static final ElevatedCardTokens INSTANCE = new ElevatedCardTokens();
@@ -29,7 +27,6 @@ public final class ElevatedCardTokens {
         return ContainerColor;
     }
 
-    /* renamed from: getContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3797getContainerElevationD9Ej5fM() {
         return ContainerElevation;
     }
@@ -42,7 +39,6 @@ public final class ElevatedCardTokens {
         return DisabledContainerColor;
     }
 
-    /* renamed from: getDisabledContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3798getDisabledContainerElevationD9Ej5fM() {
         return DisabledContainerElevation;
     }
@@ -51,12 +47,10 @@ public final class ElevatedCardTokens {
         return DisabledContainerOpacity;
     }
 
-    /* renamed from: getDraggedContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3799getDraggedContainerElevationD9Ej5fM() {
         return DraggedContainerElevation;
     }
 
-    /* renamed from: getFocusContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3800getFocusContainerElevationD9Ej5fM() {
         return FocusContainerElevation;
     }
@@ -65,7 +59,6 @@ public final class ElevatedCardTokens {
         return FocusIndicatorColor;
     }
 
-    /* renamed from: getHoverContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3801getHoverContainerElevationD9Ej5fM() {
         return HoverContainerElevation;
     }
@@ -74,12 +67,10 @@ public final class ElevatedCardTokens {
         return IconColor;
     }
 
-    /* renamed from: getIconSize-D9Ej5fM  reason: not valid java name */
     public final float m3802getIconSizeD9Ej5fM() {
         return IconSize;
     }
 
-    /* renamed from: getPressedContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m3803getPressedContainerElevationD9Ej5fM() {
         return PressedContainerElevation;
     }

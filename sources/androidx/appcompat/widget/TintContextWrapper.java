@@ -6,7 +6,6 @@ import android.content.res.AssetManager;
 import android.content.res.Resources;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-/* loaded from: classes.dex */
 public class TintContextWrapper extends ContextWrapper {
     private static final Object CACHE_LOCK = new Object();
     private static ArrayList<WeakReference<TintContextWrapper>> sCache;
@@ -60,13 +59,13 @@ public class TintContextWrapper extends ContextWrapper {
         this.mTheme = null;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public Resources.Theme getTheme() {
         Resources.Theme theme = this.mTheme;
         return theme == null ? super.getTheme() : theme;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public void setTheme(int i) {
         Resources.Theme theme = this.mTheme;
         if (theme == null) {
@@ -76,12 +75,12 @@ public class TintContextWrapper extends ContextWrapper {
         }
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public Resources getResources() {
         return this.mResources;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public AssetManager getAssets() {
         return this.mResources.getAssets();
     }

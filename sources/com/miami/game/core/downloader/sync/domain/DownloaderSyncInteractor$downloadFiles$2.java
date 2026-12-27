@@ -14,38 +14,33 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DownloaderSyncInteractor.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.downloader.sync.domain.DownloaderSyncInteractor$downloadFiles$2", f = "DownloaderSyncInteractor.kt", i = {}, l = {93}, m = "invokeSuspend", n = {}, nl = {97}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class DownloaderSyncInteractor$downloadFiles$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ long $currentTime;
-    final /* synthetic */ List<GameInfoFile> $gameInfoFiles;
+final class DownloaderSyncInteractor$downloadFiles$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final long $currentTime;
+    final List<GameInfoFile> $gameInfoFiles;
     Object L$0;
     int label;
-    final /* synthetic */ DownloaderSyncInteractor this$0;
+    final DownloaderSyncInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DownloaderSyncInteractor$downloadFiles$2(List<GameInfoFile> list, DownloaderSyncInteractor downloaderSyncInteractor, long j, Continuation<? super DownloaderSyncInteractor$downloadFiles$2> continuation) {
+    DownloaderSyncInteractor$downloadFiles$2(List<GameInfoFile> list, DownloaderSyncInteractor downloaderSyncInteractor, long j, Continuation<? super DownloaderSyncInteractor$downloadFiles$2> continuation) {
         super(2, continuation);
         this.$gameInfoFiles = list;
         this.this$0 = downloaderSyncInteractor;
         this.$currentTime = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DownloaderSyncInteractor$downloadFiles$2(this.$gameInfoFiles, this.this$0, this.$currentTime, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((DownloaderSyncInteractor$downloadFiles$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         DownloaderSyncRepository downloaderSyncRepository;
         LinkedList linkedList;

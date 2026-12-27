@@ -11,9 +11,7 @@ import androidx.lifecycle.LifecycleOwner;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: RememberLifecycleOwner.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a#\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010\u0005¨\u0006\u0006"}, d2 = {"rememberLifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "maxLifecycle", "Landroidx/lifecycle/Lifecycle$State;", "parent", "(Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/LifecycleOwner;Landroidx/compose/runtime/Composer;II)Landroidx/lifecycle/LifecycleOwner;", "lifecycle-runtime-compose"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class RememberLifecycleOwnerKt {
     public static final LifecycleOwner rememberLifecycleOwner(Lifecycle.State state, final LifecycleOwner lifecycleOwner, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, -1501509168, "C(rememberLifecycleOwner)N(maxLifecycle,parent)77@3569L7,79@3628L44,82@3787L899,82@3741L945,107@4812L68,107@4762L118:RememberLifecycleOwner.kt#2vxrgp");
@@ -42,8 +40,8 @@ public final class RememberLifecycleOwnerKt {
         boolean changedInstance = composer.changedInstance(composeLifecycleOwner) | composer.changedInstance(lifecycleOwner);
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.lifecycle.compose.RememberLifecycleOwnerKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult rememberLifecycleOwner$lambda$1$0;
                     rememberLifecycleOwner$lambda$1$0 = RememberLifecycleOwnerKt.rememberLifecycleOwner$lambda$1$0(LifecycleOwner.this, composeLifecycleOwner, (DisposableEffectScope) obj);
@@ -70,11 +68,10 @@ public final class RememberLifecycleOwnerKt {
         return composeLifecycleOwner;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult rememberLifecycleOwner$lambda$1$0(final LifecycleOwner lifecycleOwner, final ComposeLifecycleOwner composeLifecycleOwner, DisposableEffectScope disposableEffectScope) {
         Lifecycle lifecycle;
-        final LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.lifecycle.compose.RememberLifecycleOwnerKt$$ExternalSyntheticLambda0
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        final LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 ComposeLifecycleOwner.this.handleLifecycleEvent(event);
             }
@@ -85,8 +82,8 @@ public final class RememberLifecycleOwnerKt {
         if (lifecycleOwner == null) {
             composeLifecycleOwner.handleLifecycleEvent(Lifecycle.Event.ON_RESUME);
         }
-        return new DisposableEffectResult() { // from class: androidx.lifecycle.compose.RememberLifecycleOwnerKt$rememberLifecycleOwner$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Lifecycle lifecycle2;
                 LifecycleOwner lifecycleOwner2 = LifecycleOwner.this;

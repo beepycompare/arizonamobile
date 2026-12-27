@@ -7,7 +7,6 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class A9 extends MessageNano {
     public static final int d = 0;
     public static final int e = 1;
@@ -23,11 +22,9 @@ public final class A9 extends MessageNano {
     public static final int o = 11;
     public static final int p = 12;
     public static volatile A9[] q;
-
-    /* renamed from: a  reason: collision with root package name */
-    public long f460a;
-    public C0756z9 b;
-    public C0730y9[] c;
+    public long f459a;
+    public C0757z9 b;
+    public C0731y9[] c;
 
     public A9() {
         a();
@@ -45,31 +42,31 @@ public final class A9 extends MessageNano {
     }
 
     public final A9 a() {
-        this.f460a = 0L;
+        this.f459a = 0L;
         this.b = null;
-        this.c = C0730y9.b();
+        this.c = C0731y9.b();
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
-        int computeUInt64Size = CodedOutputByteBufferNano.computeUInt64Size(1, this.f460a) + super.computeSerializedSize();
-        C0756z9 c0756z9 = this.b;
-        if (c0756z9 != null) {
-            computeUInt64Size += CodedOutputByteBufferNano.computeMessageSize(2, c0756z9);
+        int computeUInt64Size = CodedOutputByteBufferNano.computeUInt64Size(1, this.f459a) + super.computeSerializedSize();
+        C0757z9 c0757z9 = this.b;
+        if (c0757z9 != null) {
+            computeUInt64Size += CodedOutputByteBufferNano.computeMessageSize(2, c0757z9);
         }
-        C0730y9[] c0730y9Arr = this.c;
-        if (c0730y9Arr != null && c0730y9Arr.length > 0) {
+        C0731y9[] c0731y9Arr = this.c;
+        if (c0731y9Arr != null && c0731y9Arr.length > 0) {
             int i2 = 0;
             while (true) {
-                C0730y9[] c0730y9Arr2 = this.c;
-                if (i2 >= c0730y9Arr2.length) {
+                C0731y9[] c0731y9Arr2 = this.c;
+                if (i2 >= c0731y9Arr2.length) {
                     break;
                 }
-                C0730y9 c0730y9 = c0730y9Arr2[i2];
-                if (c0730y9 != null) {
-                    computeUInt64Size = CodedOutputByteBufferNano.computeMessageSize(3, c0730y9) + computeUInt64Size;
+                C0731y9 c0731y9 = c0731y9Arr2[i2];
+                if (c0731y9 != null) {
+                    computeUInt64Size = CodedOutputByteBufferNano.computeMessageSize(3, c0731y9) + computeUInt64Size;
                 }
                 i2++;
             }
@@ -77,24 +74,24 @@ public final class A9 extends MessageNano {
         return computeUInt64Size;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeUInt64(1, this.f460a);
-        C0756z9 c0756z9 = this.b;
-        if (c0756z9 != null) {
-            codedOutputByteBufferNano.writeMessage(2, c0756z9);
+        codedOutputByteBufferNano.writeUInt64(1, this.f459a);
+        C0757z9 c0757z9 = this.b;
+        if (c0757z9 != null) {
+            codedOutputByteBufferNano.writeMessage(2, c0757z9);
         }
-        C0730y9[] c0730y9Arr = this.c;
-        if (c0730y9Arr != null && c0730y9Arr.length > 0) {
+        C0731y9[] c0731y9Arr = this.c;
+        if (c0731y9Arr != null && c0731y9Arr.length > 0) {
             int i2 = 0;
             while (true) {
-                C0730y9[] c0730y9Arr2 = this.c;
-                if (i2 >= c0730y9Arr2.length) {
+                C0731y9[] c0731y9Arr2 = this.c;
+                if (i2 >= c0731y9Arr2.length) {
                     break;
                 }
-                C0730y9 c0730y9 = c0730y9Arr2[i2];
-                if (c0730y9 != null) {
-                    codedOutputByteBufferNano.writeMessage(3, c0730y9);
+                C0731y9 c0731y9 = c0731y9Arr2[i2];
+                if (c0731y9 != null) {
+                    codedOutputByteBufferNano.writeMessage(3, c0731y9);
                 }
                 i2++;
             }
@@ -102,18 +99,17 @@ public final class A9 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final A9 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f460a = codedInputByteBufferNano.readUInt64();
+                this.f459a = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 18) {
                 if (this.b == null) {
-                    this.b = new C0756z9();
+                    this.b = new C0757z9();
                 }
                 codedInputByteBufferNano.readMessage(this.b);
             } else if (readTag != 26) {
@@ -122,24 +118,24 @@ public final class A9 extends MessageNano {
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 26);
-                C0730y9[] c0730y9Arr = this.c;
-                int length = c0730y9Arr == null ? 0 : c0730y9Arr.length;
+                C0731y9[] c0731y9Arr = this.c;
+                int length = c0731y9Arr == null ? 0 : c0731y9Arr.length;
                 int i2 = repeatedFieldArrayLength + length;
-                C0730y9[] c0730y9Arr2 = new C0730y9[i2];
+                C0731y9[] c0731y9Arr2 = new C0731y9[i2];
                 if (length != 0) {
-                    System.arraycopy(c0730y9Arr, 0, c0730y9Arr2, 0, length);
+                    System.arraycopy(c0731y9Arr, 0, c0731y9Arr2, 0, length);
                 }
                 while (length < i2 - 1) {
-                    C0730y9 c0730y9 = new C0730y9();
-                    c0730y9Arr2[length] = c0730y9;
-                    codedInputByteBufferNano.readMessage(c0730y9);
+                    C0731y9 c0731y9 = new C0731y9();
+                    c0731y9Arr2[length] = c0731y9;
+                    codedInputByteBufferNano.readMessage(c0731y9);
                     codedInputByteBufferNano.readTag();
                     length++;
                 }
-                C0730y9 c0730y92 = new C0730y9();
-                c0730y9Arr2[length] = c0730y92;
-                codedInputByteBufferNano.readMessage(c0730y92);
-                this.c = c0730y9Arr2;
+                C0731y9 c0731y92 = new C0731y9();
+                c0731y9Arr2[length] = c0731y92;
+                codedInputByteBufferNano.readMessage(c0731y92);
+                this.c = c0731y9Arr2;
             }
         }
         return this;

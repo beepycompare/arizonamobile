@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.ListIterator;
-/* loaded from: classes3.dex */
 public class RepeaterContent implements DrawingContent, PathContent, GreedyContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
     private ContentGroup contentGroup;
     private final BaseKeyframeAnimation<Float, Float> copies;
@@ -51,7 +50,7 @@ public class RepeaterContent implements DrawingContent, PathContent, GreedyConte
         createAnimation3.addListener(this);
     }
 
-    @Override // com.airbnb.lottie.animation.content.GreedyContent
+    @Override
     public void absorbContent(ListIterator<Content> listIterator) {
         if (this.contentGroup != null) {
             return;
@@ -67,17 +66,17 @@ public class RepeaterContent implements DrawingContent, PathContent, GreedyConte
         this.contentGroup = new ContentGroup(this.lottieDrawable, this.layer, "Repeater", this.hidden, arrayList, null);
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         this.contentGroup.setContents(list, list2);
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         Path path = this.contentGroup.getPath();
         this.path.reset();
@@ -90,7 +89,7 @@ public class RepeaterContent implements DrawingContent, PathContent, GreedyConte
         return this.path;
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         float floatValue = this.copies.getValue().floatValue();
         float floatValue2 = this.offset.getValue().floatValue();
@@ -104,17 +103,17 @@ public class RepeaterContent implements DrawingContent, PathContent, GreedyConte
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         this.contentGroup.getBounds(rectF, matrix, z);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
         for (int i2 = 0; i2 < this.contentGroup.getContents().size(); i2++) {
@@ -125,7 +124,7 @@ public class RepeaterContent implements DrawingContent, PathContent, GreedyConte
         }
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         if (this.transform.applyValueCallback(t, lottieValueCallback)) {
             return;

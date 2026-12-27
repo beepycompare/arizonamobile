@@ -6,7 +6,6 @@ import android.view.View;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SnapHelper;
-/* loaded from: classes3.dex */
 public class CarouselSnapHelper extends SnapHelper {
     private static final float HORIZONTAL_SNAP_SPEED = 100.0f;
     private static final float VERTICAL_SNAP_SPEED = 50.0f;
@@ -21,18 +20,17 @@ public class CarouselSnapHelper extends SnapHelper {
         this.disableFling = z;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public void attachToRecyclerView(RecyclerView recyclerView) {
         super.attachToRecyclerView(recyclerView);
         this.recyclerView = recyclerView;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public int[] calculateDistanceToFinalSnap(RecyclerView.LayoutManager layoutManager, View view) {
         return calculateDistanceToSnap(layoutManager, view, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int[] calculateDistanceToSnap(RecyclerView.LayoutManager layoutManager, View view, boolean z) {
         if (!(layoutManager instanceof CarouselLayoutManager)) {
             return new int[]{0, 0};
@@ -51,7 +49,7 @@ public class CarouselSnapHelper extends SnapHelper {
         return carouselLayoutManager.getOffsetToScrollToPositionForSnap(carouselLayoutManager.getPosition(view), z);
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public View findSnapView(RecyclerView.LayoutManager layoutManager) {
         return findViewNearestFirstKeyline(layoutManager);
     }
@@ -74,7 +72,7 @@ public class CarouselSnapHelper extends SnapHelper {
         return view;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2) {
         int itemCount;
         if (this.disableFling && (itemCount = layoutManager.getItemCount()) != 0) {
@@ -132,11 +130,11 @@ public class CarouselSnapHelper extends SnapHelper {
         return computeScrollVectorForPosition.x < 0.0f || computeScrollVectorForPosition.y < 0.0f;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     protected RecyclerView.SmoothScroller createScroller(final RecyclerView.LayoutManager layoutManager) {
         if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
-            return new LinearSmoothScroller(this.recyclerView.getContext()) { // from class: com.google.android.material.carousel.CarouselSnapHelper.1
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller, androidx.recyclerview.widget.RecyclerView.SmoothScroller
+            return new LinearSmoothScroller(this.recyclerView.getContext()) {
+                @Override
                 protected void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {
                     if (CarouselSnapHelper.this.recyclerView != null) {
                         CarouselSnapHelper carouselSnapHelper = CarouselSnapHelper.this;
@@ -150,7 +148,7 @@ public class CarouselSnapHelper extends SnapHelper {
                     }
                 }
 
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller
+                @Override
                 protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {
                     float f;
                     float f2;

@@ -10,7 +10,6 @@ import java.util.concurrent.Executor;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class EventBus {
     private static final Logger logger = Logger.getLogger(EventBus.class.getName());
     private final Dispatcher dispatcher;
@@ -31,8 +30,7 @@ public class EventBus {
         this("default", MoreExecutors.directExecutor(), Dispatcher.perThreadDispatchQueue(), exceptionHandler);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EventBus(String identifier, Executor executor, Dispatcher dispatcher, SubscriberExceptionHandler exceptionHandler) {
+    EventBus(String identifier, Executor executor, Dispatcher dispatcher, SubscriberExceptionHandler exceptionHandler) {
         this.subscribers = new SubscriberRegistry(this);
         this.identifier = (String) Preconditions.checkNotNull(identifier);
         this.executor = (Executor) Preconditions.checkNotNull(executor);
@@ -44,13 +42,11 @@ public class EventBus {
         return this.identifier;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Executor executor() {
+    final Executor executor() {
         return this.executor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void handleSubscriberException(Throwable e, SubscriberExceptionContext context) {
+    void handleSubscriberException(Throwable e, SubscriberExceptionContext context) {
         Preconditions.checkNotNull(e);
         Preconditions.checkNotNull(context);
         try {
@@ -82,14 +78,13 @@ public class EventBus {
         return MoreObjects.toStringHelper(this).addValue(this.identifier).toString();
     }
 
-    /* loaded from: classes4.dex */
     static final class LoggingHandler implements SubscriberExceptionHandler {
         static final LoggingHandler INSTANCE = new LoggingHandler();
 
         LoggingHandler() {
         }
 
-        @Override // com.google.common.eventbus.SubscriberExceptionHandler
+        @Override
         public void handleException(Throwable exception, SubscriberExceptionContext context) {
             Logger logger = logger(context);
             if (logger.isLoggable(Level.SEVERE)) {

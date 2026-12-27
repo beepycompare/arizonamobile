@@ -15,37 +15,34 @@ import com.google.android.play.core.common.IntentSenderForResultStarter;
 import com.google.android.play.core.common.PlayCoreDialogWrapperActivity;
 import com.google.android.play.core.install.InstallException;
 import com.google.android.play.core.install.InstallStateUpdatedListener;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzg implements AppUpdateManager {
     private final zzr zza;
     private final zzc zzb;
     private final Context zzc;
     private final Handler zzd = new Handler(Looper.getMainLooper());
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzg(zzr zzrVar, zzc zzcVar, Context context) {
+    zzg(zzr zzrVar, zzc zzcVar, Context context) {
         this.zza = zzrVar;
         this.zzb = zzcVar;
         this.zzc = context;
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final Task<Void> completeUpdate() {
         return this.zza.zzd(this.zzc.getPackageName());
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final Task<AppUpdateInfo> getAppUpdateInfo() {
         return this.zza.zze(this.zzc.getPackageName());
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final synchronized void registerListener(InstallStateUpdatedListener installStateUpdatedListener) {
         this.zzb.zzb(installStateUpdatedListener);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final Task<Integer> startUpdateFlow(AppUpdateInfo appUpdateInfo, Activity activity, AppUpdateOptions appUpdateOptions) {
         if (appUpdateInfo == null || activity == null || appUpdateOptions == null || appUpdateInfo.zzd()) {
             return Tasks.forException(new InstallException(-4));
@@ -62,7 +59,7 @@ final class zzg implements AppUpdateManager {
         return taskCompletionSource.getTask();
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, int i, Activity activity, int i2) throws IntentSender.SendIntentException {
         AppUpdateOptions defaultOptions = AppUpdateOptions.defaultOptions(i);
         if (activity == null) {
@@ -71,17 +68,17 @@ final class zzg implements AppUpdateManager {
         return startUpdateFlowForResult(appUpdateInfo, new zzf(this, activity), defaultOptions, i2);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final synchronized void unregisterListener(InstallStateUpdatedListener installStateUpdatedListener) {
         this.zzb.zzc(installStateUpdatedListener);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, int i, IntentSenderForResultStarter intentSenderForResultStarter, int i2) throws IntentSender.SendIntentException {
         return startUpdateFlowForResult(appUpdateInfo, intentSenderForResultStarter, AppUpdateOptions.defaultOptions(i), i2);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, Activity activity, AppUpdateOptions appUpdateOptions, int i) throws IntentSender.SendIntentException {
         if (activity == null) {
             return false;
@@ -89,7 +86,7 @@ final class zzg implements AppUpdateManager {
         return startUpdateFlowForResult(appUpdateInfo, new zzf(this, activity), appUpdateOptions, i);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, ActivityResultLauncher<IntentSenderRequest> activityResultLauncher, AppUpdateOptions appUpdateOptions) {
         if (appUpdateInfo == null || activityResultLauncher == null || appUpdateOptions == null || !appUpdateInfo.isUpdateTypeAllowed(appUpdateOptions) || appUpdateInfo.zzd()) {
             return false;
@@ -99,7 +96,7 @@ final class zzg implements AppUpdateManager {
         return true;
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, IntentSenderForResultStarter intentSenderForResultStarter, AppUpdateOptions appUpdateOptions, int i) throws IntentSender.SendIntentException {
         if (appUpdateInfo == null || intentSenderForResultStarter == null || appUpdateOptions == null || !appUpdateInfo.isUpdateTypeAllowed(appUpdateOptions) || appUpdateInfo.zzd()) {
             return false;

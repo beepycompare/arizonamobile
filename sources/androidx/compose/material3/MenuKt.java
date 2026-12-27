@@ -50,12 +50,10 @@ import androidx.compose.ui.graphics.GraphicsLayerModifierKt;
 import androidx.compose.ui.graphics.GraphicsLayerScope;
 import androidx.compose.ui.graphics.Shape;
 import androidx.compose.ui.graphics.TransformOrigin;
-import androidx.compose.ui.graphics.TransformOriginKt;
 import androidx.compose.ui.layout.MeasurePolicy;
 import androidx.compose.ui.node.ComposeUiNode;
 import androidx.compose.ui.platform.InspectionModeKt;
 import androidx.compose.ui.unit.Dp;
-import androidx.compose.ui.unit.IntRect;
 import androidx.media3.exoplayer.RendererCapabilities;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import kotlin.Metadata;
@@ -66,9 +64,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FloatCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Menu.kt */
 @Metadata(d1 = {"\u0000\u0082\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u0007\n\u0002\b\u0006\u001a\u0083\u0001\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00112\b\u0010\u0013\u001a\u0004\u0018\u00010\u00142\u001c\u0010\u0015\u001a\u0018\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00010\u0016¢\u0006\u0002\b\u0018¢\u0006\u0002\b\u0019H\u0001¢\u0006\u0004\b\u001a\u0010\u001b\u001a\u0082\u0001\u0010\u001c\u001a\u00020\u00012\u0011\u0010\u001d\u001a\r\u0012\u0004\u0012\u00020\u00010\u001e¢\u0006\u0002\b\u00182\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00010\u001e2\u0006\u0010\u0002\u001a\u00020\u00032\u0013\u0010 \u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u001e¢\u0006\u0002\b\u00182\u0013\u0010!\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u001e¢\u0006\u0002\b\u00182\u0006\u0010\"\u001a\u00020\u00062\u0006\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&2\b\u0010'\u001a\u0004\u0018\u00010(H\u0001¢\u0006\u0002\u0010)\u001a\u001d\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020,H\u0000¢\u0006\u0002\u0010.\"\u0016\u0010/\u001a\u00020\u0011X\u0080\u0004¢\u0006\n\n\u0002\u00102\u001a\u0004\b0\u00101\"\u0010\u00103\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0004\n\u0002\u00102\"\u0010\u00104\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0004\n\u0002\u00102\"\u0016\u00105\u001a\u00020\u0011X\u0080\u0004¢\u0006\n\n\u0002\u00102\u001a\u0004\b6\u00101\"\u0010\u00107\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0004\n\u0002\u00102\"\u0010\u00108\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0004\n\u0002\u00102\"\u000e\u00109\u001a\u00020:X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010;\u001a\u00020:X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010<\u001a\u00020:X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010=\u001a\u00020:X\u0080T¢\u0006\u0002\n\u0000¨\u0006>²\u0006\n\u0010?\u001a\u00020:X\u008a\u0084\u0002²\u0006\n\u0010@\u001a\u00020:X\u008a\u0084\u0002"}, d2 = {"DropdownMenuContent", "", "modifier", "Landroidx/compose/ui/Modifier;", "expandedState", "Landroidx/compose/animation/core/MutableTransitionState;", "", "transformOriginState", "Landroidx/compose/runtime/MutableState;", "Landroidx/compose/ui/graphics/TransformOrigin;", "scrollState", "Landroidx/compose/foundation/ScrollState;", "shape", "Landroidx/compose/ui/graphics/Shape;", "containerColor", "Landroidx/compose/ui/graphics/Color;", "tonalElevation", "Landroidx/compose/ui/unit/Dp;", "shadowElevation", "border", "Landroidx/compose/foundation/BorderStroke;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/ColumnScope;", "Landroidx/compose/runtime/Composable;", "Lkotlin/ExtensionFunctionType;", "DropdownMenuContent-Qj0Zi0g", "(Landroidx/compose/ui/Modifier;Landroidx/compose/animation/core/MutableTransitionState;Landroidx/compose/runtime/MutableState;Landroidx/compose/foundation/ScrollState;Landroidx/compose/ui/graphics/Shape;JFFLandroidx/compose/foundation/BorderStroke;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "DropdownMenuItemContent", "text", "Lkotlin/Function0;", "onClick", "leadingIcon", "trailingIcon", "enabled", "colors", "Landroidx/compose/material3/MenuItemColors;", "contentPadding", "Landroidx/compose/foundation/layout/PaddingValues;", "interactionSource", "Landroidx/compose/foundation/interaction/MutableInteractionSource;", "(Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ZLandroidx/compose/material3/MenuItemColors;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;I)V", "calculateTransformOrigin", "anchorBounds", "Landroidx/compose/ui/unit/IntRect;", "menuBounds", "(Landroidx/compose/ui/unit/IntRect;Landroidx/compose/ui/unit/IntRect;)J", "MenuVerticalMargin", "getMenuVerticalMargin", "()F", "F", "MenuListItemContainerHeight", "DropdownMenuItemHorizontalPadding", "DropdownMenuVerticalPadding", "getDropdownMenuVerticalPadding", "DropdownMenuItemDefaultMinWidth", "DropdownMenuItemDefaultMaxWidth", "ExpandedScaleTarget", "", "ClosedScaleTarget", "ExpandedAlphaTarget", "ClosedAlphaTarget", "material3", "scale", "alpha"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MenuKt {
     public static final float ClosedAlphaTarget = 0.0f;
     public static final float ClosedScaleTarget = 0.8f;
@@ -81,21 +77,20 @@ public final class MenuKt {
     private static final float DropdownMenuItemDefaultMinWidth = Dp.m8160constructorimpl(112.0f);
     private static final float DropdownMenuItemDefaultMaxWidth = Dp.m8160constructorimpl(280.0f);
 
-    public static final Unit DropdownMenuContent_Qj0Zi0g$lambda$6(Modifier modifier, MutableTransitionState mutableTransitionState, MutableState mutableState, ScrollState scrollState, Shape shape, long j, float f, float f2, BorderStroke borderStroke, Function3 function3, int i, Composer composer, int i2) {
+    static final Unit DropdownMenuContent_Qj0Zi0g$lambda$6(Modifier modifier, MutableTransitionState mutableTransitionState, MutableState mutableState, ScrollState scrollState, Shape shape, long j, float f, float f2, BorderStroke borderStroke, Function3 function3, int i, Composer composer, int i2) {
         m2693DropdownMenuContentQj0Zi0g(modifier, mutableTransitionState, mutableState, scrollState, shape, j, f, f2, borderStroke, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    public static final Unit DropdownMenuItemContent$lambda$8(Function2 function2, Function0 function0, Modifier modifier, Function2 function22, Function2 function23, boolean z, MenuItemColors menuItemColors, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, int i, Composer composer, int i2) {
+    static final Unit DropdownMenuItemContent$lambda$8(Function2 function2, Function0 function0, Modifier modifier, Function2 function22, Function2 function23, boolean z, MenuItemColors menuItemColors, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, int i, Composer composer, int i2) {
         DropdownMenuItemContent(function2, function0, modifier, function22, function23, z, menuItemColors, paddingValues, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    public static final /* synthetic */ float access$getDropdownMenuItemHorizontalPadding$p() {
+    public static final float access$getDropdownMenuItemHorizontalPadding$p() {
         return DropdownMenuItemHorizontalPadding;
     }
 
-    /* renamed from: DropdownMenuContent-Qj0Zi0g */
     public static final void m2693DropdownMenuContentQj0Zi0g(final Modifier modifier, final MutableTransitionState<Boolean> mutableTransitionState, final MutableState<TransformOrigin> mutableState, final ScrollState scrollState, final Shape shape, final long j, final float f, final float f2, final BorderStroke borderStroke, final Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3, Composer composer, final int i) {
         int i2;
         Composer composer2;
@@ -147,7 +142,7 @@ public final class MenuKt {
             Transition updateTransition = TransitionKt.updateTransition((MutableTransitionState) mutableTransitionState, "DropDownMenu", startRestartGroup, MutableTransitionState.$stable | 48 | ((i2 >> 3) & 14), 0);
             final FiniteAnimationSpec value = MotionSchemeKt.value(MotionSchemeKeyTokens.FastSpatial, startRestartGroup, 6);
             final FiniteAnimationSpec value2 = MotionSchemeKt.value(MotionSchemeKeyTokens.FastEffects, startRestartGroup, 6);
-            Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>> function32 = new Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuContent$scale$2
+            Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>> function32 = new Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>>() {
                 public final FiniteAnimationSpec<Float> invoke(Transition.Segment<Boolean> segment, Composer composer3, int i4) {
                     composer3.startReplaceGroup(-745957716);
                     if (ComposerKt.isTraceInProgress()) {
@@ -161,8 +156,8 @@ public final class MenuKt {
                     return finiteAnimationSpec;
                 }
 
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ FiniteAnimationSpec<Float> invoke(Transition.Segment<Boolean> segment, Composer composer3, Integer num) {
+                @Override
+                public FiniteAnimationSpec<Float> invoke(Transition.Segment<Boolean> segment, Composer composer3, Integer num) {
                     return invoke(segment, composer3, num.intValue());
                 }
             };
@@ -200,7 +195,7 @@ public final class MenuKt {
             final State createTransitionAnimation = TransitionKt.createTransitionAnimation(updateTransition, f3, Float.valueOf(f5), function32.invoke(updateTransition.getSegment(), startRestartGroup, 0), vectorConverter, "FloatAnimation", startRestartGroup, 0);
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>> function33 = new Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuContent$alpha$2
+            Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>> function33 = new Function3<Transition.Segment<Boolean>, Composer, Integer, FiniteAnimationSpec<Float>>() {
                 public final FiniteAnimationSpec<Float> invoke(Transition.Segment<Boolean> segment, Composer composer3, int i4) {
                     composer3.startReplaceGroup(2839488);
                     if (ComposerKt.isTraceInProgress()) {
@@ -214,8 +209,8 @@ public final class MenuKt {
                     return finiteAnimationSpec;
                 }
 
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ FiniteAnimationSpec<Float> invoke(Transition.Segment<Boolean> segment, Composer composer3, Integer num) {
+                @Override
+                public FiniteAnimationSpec<Float> invoke(Transition.Segment<Boolean> segment, Composer composer3, Integer num) {
                     return invoke(segment, composer3, num.intValue());
                 }
             };
@@ -258,8 +253,8 @@ public final class MenuKt {
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
                 i3 = i2;
-                function1 = new Function1() { // from class: androidx.compose.material3.MenuKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                function1 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return MenuKt.DropdownMenuContent_Qj0Zi0g$lambda$5$lambda$4(booleanValue5, mutableTransitionState, mutableState, createTransitionAnimation, createTransitionAnimation2, (GraphicsLayerScope) obj);
                     }
@@ -272,9 +267,9 @@ public final class MenuKt {
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             int i4 = i3 >> 9;
             int i5 = i3 >> 6;
-            SurfaceKt.m3014SurfaceT9BRK9s(GraphicsLayerModifierKt.graphicsLayer(companion, function1), shape, j, 0L, f, f2, borderStroke, ComposableLambdaKt.rememberComposableLambda(-1463404422, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuContent$2
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+            SurfaceKt.m3014SurfaceT9BRK9s(GraphicsLayerModifierKt.graphicsLayer(companion, function1), shape, j, 0L, f, f2, borderStroke, ComposableLambdaKt.rememberComposableLambda(-1463404422, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer3, Integer num) {
                     invoke(composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -335,8 +330,8 @@ public final class MenuKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.MenuKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return MenuKt.DropdownMenuContent_Qj0Zi0g$lambda$6(Modifier.this, mutableTransitionState, mutableState, scrollState, shape, j, f, f2, borderStroke, function3, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -344,7 +339,7 @@ public final class MenuKt {
         }
     }
 
-    public static final Unit DropdownMenuContent_Qj0Zi0g$lambda$5$lambda$4(boolean z, MutableTransitionState mutableTransitionState, MutableState mutableState, State state, State state2, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit DropdownMenuContent_Qj0Zi0g$lambda$5$lambda$4(boolean z, MutableTransitionState mutableTransitionState, MutableState mutableState, State state, State state2, GraphicsLayerScope graphicsLayerScope) {
         float f;
         float f2 = 0.8f;
         float f3 = 1.0f;
@@ -467,9 +462,9 @@ public final class MenuKt {
             final Function2<? super Composer, ? super Integer, Unit> function25 = obj4;
             final MenuItemColors menuItemColors2 = obj5;
             final Function2<? super Composer, ? super Integer, Unit> function26 = obj3;
-            TextKt.ProvideTextStyle(MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getLabelLarge(), ComposableLambdaKt.rememberComposableLambda(865999929, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuItemContent$1$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            TextKt.ProvideTextStyle(MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getLabelLarge(), ComposableLambdaKt.rememberComposableLambda(865999929, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -488,9 +483,9 @@ public final class MenuKt {
                         ComposerKt.sourceInformation(composer2, "453@20561L177,451@20437L301");
                         ProvidedValue<Color> provides = ContentColorKt.getLocalContentColor().provides(Color.m5338boximpl(menuItemColors2.m2690leadingIconColorvNxB06k$material3(z)));
                         final Function2<Composer, Integer, Unit> function27 = function26;
-                        CompositionLocalKt.CompositionLocalProvider(provides, ComposableLambdaKt.rememberComposableLambda(1241781204, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuItemContent$1$1.1
-                            @Override // kotlin.jvm.functions.Function2
-                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                        CompositionLocalKt.CompositionLocalProvider(provides, ComposableLambdaKt.rememberComposableLambda(1241781204, true, new Function2<Composer, Integer, Unit>() {
+                            @Override
+                            public Unit invoke(Composer composer3, Integer num) {
                                 invoke(composer3, num.intValue());
                                 return Unit.INSTANCE;
                             }
@@ -557,9 +552,9 @@ public final class MenuKt {
                     final Function2<Composer, Integer, Unit> function28 = function26;
                     final Function2<Composer, Integer, Unit> function29 = function25;
                     final Function2<Composer, Integer, Unit> function210 = function24;
-                    CompositionLocalKt.CompositionLocalProvider(provides2, ComposableLambdaKt.rememberComposableLambda(-893579015, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuItemContent$1$1.2
-                        @Override // kotlin.jvm.functions.Function2
-                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                    CompositionLocalKt.CompositionLocalProvider(provides2, ComposableLambdaKt.rememberComposableLambda(-893579015, true, new Function2<Composer, Integer, Unit>() {
+                        @Override
+                        public Unit invoke(Composer composer3, Integer num) {
                             invoke(composer3, num.intValue());
                             return Unit.INSTANCE;
                         }
@@ -635,9 +630,9 @@ public final class MenuKt {
                         ComposerKt.sourceInformation(composer2, "483@21790L179,481@21665L304");
                         ProvidedValue<Color> provides3 = ContentColorKt.getLocalContentColor().provides(Color.m5338boximpl(menuItemColors2.m2692trailingIconColorvNxB06k$material3(z)));
                         final Function2<Composer, Integer, Unit> function211 = function25;
-                        CompositionLocalKt.CompositionLocalProvider(provides3, ComposableLambdaKt.rememberComposableLambda(-782441013, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.MenuKt$DropdownMenuItemContent$1$1.3
-                            @Override // kotlin.jvm.functions.Function2
-                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                        CompositionLocalKt.CompositionLocalProvider(provides3, ComposableLambdaKt.rememberComposableLambda(-782441013, true, new Function2<Composer, Integer, Unit>() {
+                            @Override
+                            public Unit invoke(Composer composer3, Integer num) {
                                 invoke(composer3, num.intValue());
                                 return Unit.INSTANCE;
                             }
@@ -716,8 +711,8 @@ public final class MenuKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.MenuKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj7, Object obj8) {
                     return MenuKt.DropdownMenuItemContent$lambda$8(Function2.this, function0, modifier, function22, function23, z, menuItemColors, paddingValues, mutableInteractionSource, i, (Composer) obj7, ((Integer) obj8).intValue());
                 }
@@ -725,35 +720,81 @@ public final class MenuKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0055  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final long calculateTransformOrigin(IntRect intRect, IntRect intRect2) {
-        float max;
-        float f = 1.0f;
-        if (intRect2.getLeft() < intRect.getRight()) {
-            if (intRect2.getRight() <= intRect.getLeft()) {
-                max = 1.0f;
-            } else if (intRect2.getWidth() != 0) {
-                max = (((Math.max(intRect.getLeft(), intRect2.getLeft()) + Math.min(intRect.getRight(), intRect2.getRight())) / 2) - intRect2.getLeft()) / intRect2.getWidth();
-            }
-            if (intRect2.getTop() < intRect.getBottom()) {
-                if (intRect2.getBottom() > intRect.getTop()) {
-                    if (intRect2.getHeight() != 0) {
-                        f = (((Math.max(intRect.getTop(), intRect2.getTop()) + Math.min(intRect.getBottom(), intRect2.getBottom())) / 2) - intRect2.getTop()) / intRect2.getHeight();
-                    }
-                }
-                return TransformOriginKt.TransformOrigin(max, f);
-            }
-            f = 0.0f;
-            return TransformOriginKt.TransformOrigin(max, f);
-        }
-        max = 0.0f;
-        if (intRect2.getTop() < intRect.getBottom()) {
-        }
-        f = 0.0f;
-        return TransformOriginKt.TransformOrigin(max, f);
+    public static final long calculateTransformOrigin(androidx.compose.ui.unit.IntRect r5, androidx.compose.ui.unit.IntRect r6) {
+        /*
+            int r0 = r6.getLeft()
+            int r1 = r5.getRight()
+            r2 = 1065353216(0x3f800000, float:1.0)
+            r3 = 0
+            if (r0 < r1) goto Lf
+        Ld:
+            r0 = r3
+            goto L49
+        Lf:
+            int r0 = r6.getRight()
+            int r1 = r5.getLeft()
+            if (r0 > r1) goto L1b
+            r0 = r2
+            goto L49
+        L1b:
+            int r0 = r6.getWidth()
+            if (r0 != 0) goto L22
+            goto Ld
+        L22:
+            int r0 = r5.getLeft()
+            int r1 = r6.getLeft()
+            int r0 = java.lang.Math.max(r0, r1)
+            int r1 = r5.getRight()
+            int r4 = r6.getRight()
+            int r1 = java.lang.Math.min(r1, r4)
+            int r0 = r0 + r1
+            int r0 = r0 / 2
+            int r1 = r6.getLeft()
+            int r0 = r0 - r1
+            float r0 = (float) r0
+            int r1 = r6.getWidth()
+            float r1 = (float) r1
+            float r0 = r0 / r1
+        L49:
+            int r1 = r6.getTop()
+            int r4 = r5.getBottom()
+            if (r1 < r4) goto L55
+        L53:
+            r2 = r3
+            goto L8f
+        L55:
+            int r1 = r6.getBottom()
+            int r4 = r5.getTop()
+            if (r1 > r4) goto L60
+            goto L8f
+        L60:
+            int r1 = r6.getHeight()
+            if (r1 != 0) goto L67
+            goto L53
+        L67:
+            int r1 = r5.getTop()
+            int r2 = r6.getTop()
+            int r1 = java.lang.Math.max(r1, r2)
+            int r5 = r5.getBottom()
+            int r2 = r6.getBottom()
+            int r5 = java.lang.Math.min(r5, r2)
+            int r1 = r1 + r5
+            int r1 = r1 / 2
+            int r5 = r6.getTop()
+            int r1 = r1 - r5
+            float r5 = (float) r1
+            int r6 = r6.getHeight()
+            float r6 = (float) r6
+            float r2 = r5 / r6
+        L8f:
+            long r5 = androidx.compose.ui.graphics.TransformOriginKt.TransformOrigin(r0, r2)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.MenuKt.calculateTransformOrigin(androidx.compose.ui.unit.IntRect, androidx.compose.ui.unit.IntRect):long");
     }
 
     public static final float getMenuVerticalMargin() {

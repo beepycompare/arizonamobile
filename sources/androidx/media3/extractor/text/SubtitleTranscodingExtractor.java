@@ -7,7 +7,6 @@ import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.text.SubtitleParser;
 import java.io.IOException;
 @Deprecated
-/* loaded from: classes3.dex */
 public class SubtitleTranscodingExtractor implements Extractor {
     private final Extractor delegate;
     private final SubtitleParser.Factory subtitleParserFactory;
@@ -18,24 +17,24 @@ public class SubtitleTranscodingExtractor implements Extractor {
         this.subtitleParserFactory = factory;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         return this.delegate.sniff(extractorInput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         SubtitleTranscodingExtractorOutput subtitleTranscodingExtractorOutput = new SubtitleTranscodingExtractorOutput(extractorOutput, this.subtitleParserFactory);
         this.transcodingExtractorOutput = subtitleTranscodingExtractorOutput;
         this.delegate.init(subtitleTranscodingExtractorOutput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         return this.delegate.read(extractorInput, positionHolder);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         SubtitleTranscodingExtractorOutput subtitleTranscodingExtractorOutput = this.transcodingExtractorOutput;
         if (subtitleTranscodingExtractorOutput != null) {
@@ -44,12 +43,12 @@ public class SubtitleTranscodingExtractor implements Extractor {
         this.delegate.seek(j, j2);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
         this.delegate.release();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public Extractor getUnderlyingImplementation() {
         return this.delegate;
     }

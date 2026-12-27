@@ -3,10 +3,8 @@ package com.google.common.collect;
 import com.google.common.base.Preconditions;
 import java.util.Comparator;
 import java.util.SortedSet;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class SortedIterables {
+final class SortedIterables {
     private SortedIterables() {
     }
 

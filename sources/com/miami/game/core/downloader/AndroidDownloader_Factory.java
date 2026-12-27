@@ -3,7 +3,6 @@ package com.miami.game.core.downloader;
 import android.content.Context;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class AndroidDownloader_Factory implements Factory<AndroidDownloader> {
     private final Provider<Context> applicationContextProvider;
 
@@ -11,7 +10,7 @@ public final class AndroidDownloader_Factory implements Factory<AndroidDownloade
         this.applicationContextProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public AndroidDownloader get() {
         return newInstance(this.applicationContextProvider.get());
     }

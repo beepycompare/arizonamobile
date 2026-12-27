@@ -2,7 +2,6 @@ package androidx.media3.database;
 
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-/* loaded from: classes3.dex */
 public final class DefaultDatabaseProvider implements DatabaseProvider {
     private final SQLiteOpenHelper sqliteOpenHelper;
 
@@ -10,12 +9,12 @@ public final class DefaultDatabaseProvider implements DatabaseProvider {
         this.sqliteOpenHelper = sQLiteOpenHelper;
     }
 
-    @Override // androidx.media3.database.DatabaseProvider
+    @Override
     public SQLiteDatabase getWritableDatabase() {
         return this.sqliteOpenHelper.getWritableDatabase();
     }
 
-    @Override // androidx.media3.database.DatabaseProvider
+    @Override
     public SQLiteDatabase getReadableDatabase() {
         return this.sqliteOpenHelper.getReadableDatabase();
     }

@@ -6,11 +6,10 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.EndConsumerHelper;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class DisposableSubscriber<T> implements FlowableSubscriber<T>, Disposable {
     final AtomicReference<Subscription> upstream = new AtomicReference<>();
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public final void onSubscribe(Subscription subscription) {
         if (EndConsumerHelper.setOnce(this.upstream, subscription, getClass())) {
             onStart();
@@ -25,17 +24,16 @@ public abstract class DisposableSubscriber<T> implements FlowableSubscriber<T>, 
         this.upstream.get().request(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void cancel() {
+    protected final void cancel() {
         dispose();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return this.upstream.get() == SubscriptionHelper.CANCELLED;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         SubscriptionHelper.cancel(this.upstream);
     }

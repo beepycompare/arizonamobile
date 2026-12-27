@@ -11,9 +11,7 @@ import android.widget.EditText;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.motion.MotionUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class ClearTextEndIconDelegate extends EndIconDelegate {
+class ClearTextEndIconDelegate extends EndIconDelegate {
     private static final float ANIMATION_SCALE_FROM_VALUE = 0.8f;
     private static final int DEFAULT_ANIMATION_FADE_DURATION = 100;
     private static final int DEFAULT_ANIMATION_SCALE_DURATION = 150;
@@ -27,9 +25,7 @@ public class ClearTextEndIconDelegate extends EndIconDelegate {
     private final View.OnFocusChangeListener onFocusChangeListener;
     private final View.OnClickListener onIconClickListener;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-textfield-ClearTextEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9681xfc81bd94(View view) {
+    void m9682xfc81bd94(View view) {
         EditText editText = this.editText;
         if (editText == null) {
             return;
@@ -44,25 +40,22 @@ public class ClearTextEndIconDelegate extends EndIconDelegate {
         refreshIconState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$com-google-android-material-textfield-ClearTextEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9682x7ae2c173(View view, boolean z) {
+    void m9683x7ae2c173(View view, boolean z) {
         animateIcon(shouldBeVisible());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ClearTextEndIconDelegate(EndCompoundLayout endCompoundLayout) {
+    ClearTextEndIconDelegate(EndCompoundLayout endCompoundLayout) {
         super(endCompoundLayout);
-        this.onIconClickListener = new View.OnClickListener() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.onIconClickListener = new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                ClearTextEndIconDelegate.this.m9681xfc81bd94(view);
+                ClearTextEndIconDelegate.this.m9682xfc81bd94(view);
             }
         };
-        this.onFocusChangeListener = new View.OnFocusChangeListener() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnFocusChangeListener
+        this.onFocusChangeListener = new View.OnFocusChangeListener() {
+            @Override
             public final void onFocusChange(View view, boolean z) {
-                ClearTextEndIconDelegate.this.m9682x7ae2c173(view, z);
+                ClearTextEndIconDelegate.this.m9683x7ae2c173(view, z);
             }
         };
         this.animationFadeDuration = MotionUtils.resolveThemeDuration(endCompoundLayout.getContext(), R.attr.motionDurationShort3, 100);
@@ -71,83 +64,72 @@ public class ClearTextEndIconDelegate extends EndIconDelegate {
         this.animationScaleInterpolator = MotionUtils.resolveThemeInterpolator(endCompoundLayout.getContext(), R.attr.motionEasingEmphasizedInterpolator, AnimationUtils.LINEAR_OUT_SLOW_IN_INTERPOLATOR);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void setUp() {
+    @Override
+    void setUp() {
         initAnimators();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void tearDown() {
+    @Override
+    void tearDown() {
         EditText editText = this.editText;
         if (editText != null) {
-            editText.post(new Runnable() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            editText.post(new Runnable() {
+                @Override
                 public final void run() {
-                    ClearTextEndIconDelegate.this.m9683x26d8c5f4();
+                    ClearTextEndIconDelegate.this.m9684x26d8c5f4();
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$tearDown$2$com-google-android-material-textfield-ClearTextEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9683x26d8c5f4() {
+    void m9684x26d8c5f4() {
         animateIcon(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public int getIconDrawableResId() {
+    @Override
+    int getIconDrawableResId() {
         return R.drawable.mtrl_ic_cancel;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public int getIconContentDescriptionResId() {
+    @Override
+    int getIconContentDescriptionResId() {
         return R.string.clear_text_end_icon_content_description;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void onSuffixVisibilityChanged(boolean z) {
+    @Override
+    void onSuffixVisibilityChanged(boolean z) {
         if (this.endLayout.getSuffixText() == null) {
             return;
         }
         animateIcon(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public View.OnClickListener getOnIconClickListener() {
+    @Override
+    View.OnClickListener getOnIconClickListener() {
         return this.onIconClickListener;
     }
 
-    @Override // com.google.android.material.textfield.EndIconDelegate
+    @Override
     public void onEditTextAttached(EditText editText) {
         this.editText = editText;
         this.textInputLayout.setEndIconVisible(shouldBeVisible());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void afterEditTextChanged(Editable editable) {
+    @Override
+    void afterEditTextChanged(Editable editable) {
         if (this.endLayout.getSuffixText() != null) {
             return;
         }
         animateIcon(shouldBeVisible());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public View.OnFocusChangeListener getOnEditTextFocusChangeListener() {
+    @Override
+    View.OnFocusChangeListener getOnEditTextFocusChangeListener() {
         return this.onFocusChangeListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public View.OnFocusChangeListener getOnIconViewFocusChangeListener() {
+    @Override
+    View.OnFocusChangeListener getOnIconViewFocusChangeListener() {
         return this.onFocusChangeListener;
     }
 
@@ -175,16 +157,16 @@ public class ClearTextEndIconDelegate extends EndIconDelegate {
         AnimatorSet animatorSet = new AnimatorSet();
         this.iconInAnim = animatorSet;
         animatorSet.playTogether(scaleAnimator, alphaAnimator);
-        this.iconInAnim.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        this.iconInAnim.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 ClearTextEndIconDelegate.this.endLayout.setEndIconVisible(true);
             }
         });
         ValueAnimator alphaAnimator2 = getAlphaAnimator(1.0f, 0.0f);
         this.iconOutAnim = alphaAnimator2;
-        alphaAnimator2.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        alphaAnimator2.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 ClearTextEndIconDelegate.this.endLayout.setEndIconVisible(false);
             }
@@ -195,18 +177,16 @@ public class ClearTextEndIconDelegate extends EndIconDelegate {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
         ofFloat.setInterpolator(this.animationFadeInterpolator);
         ofFloat.setDuration(this.animationFadeDuration);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate$$ExternalSyntheticLambda2
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ClearTextEndIconDelegate.this.m9679xa5c23ba8(valueAnimator);
+                ClearTextEndIconDelegate.this.m9680xa5c23ba8(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getAlphaAnimator$3$com-google-android-material-textfield-ClearTextEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9679xa5c23ba8(ValueAnimator valueAnimator) {
+    void m9680xa5c23ba8(ValueAnimator valueAnimator) {
         this.endIconView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
@@ -214,18 +194,16 @@ public class ClearTextEndIconDelegate extends EndIconDelegate {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.8f, 1.0f);
         ofFloat.setInterpolator(this.animationScaleInterpolator);
         ofFloat.setDuration(this.animationScaleDuration);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate$$ExternalSyntheticLambda4
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ClearTextEndIconDelegate.this.m9680x3819711b(valueAnimator);
+                ClearTextEndIconDelegate.this.m9681x3819711b(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getScaleAnimator$4$com-google-android-material-textfield-ClearTextEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9680x3819711b(ValueAnimator valueAnimator) {
+    void m9681x3819711b(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.endIconView.setScaleX(floatValue);
         this.endIconView.setScaleY(floatValue);

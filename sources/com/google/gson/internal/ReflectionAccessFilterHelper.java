@@ -2,9 +2,7 @@ package com.google.gson.internal;
 
 import com.google.gson.ReflectionAccessFilter;
 import java.lang.reflect.AccessibleObject;
-import java.lang.reflect.Method;
 import java.util.List;
-/* loaded from: classes5.dex */
 public class ReflectionAccessFilterHelper {
     private ReflectionAccessFilterHelper() {
     }
@@ -44,7 +42,6 @@ public class ReflectionAccessFilterHelper {
         return AccessChecker.INSTANCE.canAccess(accessibleObject, obj);
     }
 
-    /* loaded from: classes5.dex */
     private static abstract class AccessChecker {
         static final AccessChecker INSTANCE;
 
@@ -53,43 +50,32 @@ public class ReflectionAccessFilterHelper {
         private AccessChecker() {
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
         static {
-            AccessChecker accessChecker;
-            if (JavaVersion.isJava9OrLater()) {
-                try {
-                    final Method declaredMethod = AccessibleObject.class.getDeclaredMethod("canAccess", Object.class);
-                    accessChecker = new AccessChecker() { // from class: com.google.gson.internal.ReflectionAccessFilterHelper.AccessChecker.1
-                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                        {
-                            super();
-                        }
-
-                        @Override // com.google.gson.internal.ReflectionAccessFilterHelper.AccessChecker
-                        public boolean canAccess(AccessibleObject accessibleObject, Object obj) {
-                            try {
-                                return ((Boolean) declaredMethod.invoke(accessibleObject, obj)).booleanValue();
-                            } catch (Exception e) {
-                                throw new RuntimeException("Failed invoking canAccess", e);
-                            }
-                        }
-                    };
-                } catch (NoSuchMethodException unused) {
-                }
-                if (accessChecker == null) {
-                    accessChecker = new AccessChecker() { // from class: com.google.gson.internal.ReflectionAccessFilterHelper.AccessChecker.2
-                        @Override // com.google.gson.internal.ReflectionAccessFilterHelper.AccessChecker
-                        public boolean canAccess(AccessibleObject accessibleObject, Object obj) {
-                            return true;
-                        }
-                    };
-                }
-                INSTANCE = accessChecker;
-            }
-            accessChecker = null;
-            if (accessChecker == null) {
-            }
-            INSTANCE = accessChecker;
+            /*
+                boolean r0 = com.google.gson.internal.JavaVersion.isJava9OrLater()
+                if (r0 == 0) goto L1c
+                java.lang.Class<java.lang.reflect.AccessibleObject> r0 = java.lang.reflect.AccessibleObject.class
+                java.lang.String r1 = "canAccess"
+                r2 = 1
+                java.lang.Class[] r2 = new java.lang.Class[r2]     // Catch: java.lang.NoSuchMethodException -> L1c
+                java.lang.Class<java.lang.Object> r3 = java.lang.Object.class
+                r4 = 0
+                r2[r4] = r3     // Catch: java.lang.NoSuchMethodException -> L1c
+                java.lang.reflect.Method r0 = r0.getDeclaredMethod(r1, r2)     // Catch: java.lang.NoSuchMethodException -> L1c
+                com.google.gson.internal.ReflectionAccessFilterHelper$AccessChecker$1 r1 = new com.google.gson.internal.ReflectionAccessFilterHelper$AccessChecker$1     // Catch: java.lang.NoSuchMethodException -> L1c
+                r1.<init>()     // Catch: java.lang.NoSuchMethodException -> L1c
+                goto L1d
+            L1c:
+                r1 = 0
+            L1d:
+                if (r1 != 0) goto L24
+                com.google.gson.internal.ReflectionAccessFilterHelper$AccessChecker$2 r1 = new com.google.gson.internal.ReflectionAccessFilterHelper$AccessChecker$2
+                r1.<init>()
+            L24:
+                com.google.gson.internal.ReflectionAccessFilterHelper.AccessChecker.INSTANCE = r1
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.gson.internal.ReflectionAccessFilterHelper.AccessChecker.<clinit>():void");
         }
     }
 }

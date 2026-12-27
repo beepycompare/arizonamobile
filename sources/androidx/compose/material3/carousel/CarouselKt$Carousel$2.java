@@ -24,24 +24,20 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Carousel.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class CarouselKt$Carousel$2 implements Function4<PagerScope, Integer, Composer, Integer, Unit> {
-    final /* synthetic */ Function4<CarouselItemScope, Integer, Composer, Integer, Unit> $content;
-    final /* synthetic */ CarouselPageSize $pageSize;
-    final /* synthetic */ CarouselState $state;
+    final Function4<CarouselItemScope, Integer, Composer, Integer, Unit> $content;
+    final CarouselPageSize $pageSize;
+    final CarouselState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public CarouselKt$Carousel$2(CarouselState carouselState, CarouselPageSize carouselPageSize, Function4<? super CarouselItemScope, ? super Integer, ? super Composer, ? super Integer, Unit> function4) {
+    CarouselKt$Carousel$2(CarouselState carouselState, CarouselPageSize carouselPageSize, Function4<? super CarouselItemScope, ? super Integer, ? super Composer, ? super Integer, Unit> function4) {
         this.$state = carouselState;
         this.$pageSize = carouselPageSize;
         this.$content = function4;
     }
 
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Unit invoke(PagerScope pagerScope, Integer num, Composer composer, Integer num2) {
+    @Override
+    public Unit invoke(PagerScope pagerScope, Integer num, Composer composer, Integer num2) {
         invoke(pagerScope, num.intValue(), composer, num2.intValue());
         return Unit.INSTANCE;
     }
@@ -70,9 +66,8 @@ final class CarouselKt$Carousel$2 implements Function4<PagerScope, Integer, Comp
         ComposerKt.sourceInformationMarkerStart(composer, 1802497622, "CC(remember):Carousel.kt#9igjgp");
         Object rememberedValue3 = composer.rememberedValue();
         if (rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = new Shape() { // from class: androidx.compose.material3.carousel.CarouselKt$Carousel$2$clipShape$1$1
-                @Override // androidx.compose.ui.graphics.Shape
-                /* renamed from: createOutline-Pq9zytI */
+            rememberedValue3 = new Shape() {
+                @Override
                 public Outline mo344createOutlinePq9zytI(long j, LayoutDirection layoutDirection, Density density) {
                     return new Outline.Rectangle(CarouselItemDrawInfoImpl.this.getMaskRect());
                 }
@@ -88,8 +83,8 @@ final class CarouselKt$Carousel$2 implements Function4<PagerScope, Integer, Comp
         final CarouselPageSize carouselPageSize = this.$pageSize;
         Object rememberedValue4 = composer.rememberedValue();
         if (changed || rememberedValue4 == Composer.Companion.getEmpty()) {
-            rememberedValue4 = new Function0() { // from class: androidx.compose.material3.carousel.CarouselKt$Carousel$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue4 = new Function0() {
+                @Override
                 public final Object invoke() {
                     Strategy strategy;
                     strategy = CarouselPageSize.this.getStrategy();

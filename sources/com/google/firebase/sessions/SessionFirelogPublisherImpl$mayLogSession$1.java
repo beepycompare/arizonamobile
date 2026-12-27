@@ -1,27 +1,17 @@
 package com.google.firebase.sessions;
 
 import androidx.media3.extractor.ts.TsExtractor;
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.installations.FirebaseInstallationsApi;
-import com.google.firebase.sessions.InstallationId;
-import com.google.firebase.sessions.api.FirebaseSessionsDependencies;
-import com.google.firebase.sessions.settings.SessionsSettings;
-import java.util.Map;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: SessionFirelogPublisher.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "com.google.firebase.sessions.SessionFirelogPublisherImpl$mayLogSession$1", f = "SessionFirelogPublisher.kt", i = {2}, l = {70, TsExtractor.TS_SYNC_BYTE, 77}, m = "invokeSuspend", n = {"installationId"}, s = {"L$0"})
-/* loaded from: classes5.dex */
 final class SessionFirelogPublisherImpl$mayLogSession$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ SessionDetails $sessionDetails;
+    final SessionDetails $sessionDetails;
     Object L$0;
     Object L$1;
     Object L$2;
@@ -29,102 +19,138 @@ final class SessionFirelogPublisherImpl$mayLogSession$1 extends SuspendLambda im
     Object L$4;
     Object L$5;
     int label;
-    final /* synthetic */ SessionFirelogPublisherImpl this$0;
+    final SessionFirelogPublisherImpl this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SessionFirelogPublisherImpl$mayLogSession$1(SessionFirelogPublisherImpl sessionFirelogPublisherImpl, SessionDetails sessionDetails, Continuation<? super SessionFirelogPublisherImpl$mayLogSession$1> continuation) {
+    SessionFirelogPublisherImpl$mayLogSession$1(SessionFirelogPublisherImpl sessionFirelogPublisherImpl, SessionDetails sessionDetails, Continuation<? super SessionFirelogPublisherImpl$mayLogSession$1> continuation) {
         super(2, continuation);
         this.this$0 = sessionFirelogPublisherImpl;
         this.$sessionDetails = sessionDetails;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SessionFirelogPublisherImpl$mayLogSession$1(this.this$0, this.$sessionDetails, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SessionFirelogPublisherImpl$mayLogSession$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0053, code lost:
-        if (r10 == r0) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x006f, code lost:
-        if (r10 == r0) goto L17;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        FirebaseInstallationsApi firebaseInstallationsApi;
-        SessionFirelogPublisherImpl sessionFirelogPublisherImpl;
-        FirebaseApp firebaseApp;
-        SessionsSettings sessionsSettings;
-        InstallationId installationId;
-        SessionEvents sessionEvents;
-        SessionDetails sessionDetails;
-        SessionsSettings sessionsSettings2;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            this.label = 1;
-            obj = this.this$0.shouldLogSession(this);
-        } else if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    FirebaseApp firebaseApp2 = (FirebaseApp) this.L$3;
-                    SessionEvents sessionEvents2 = (SessionEvents) this.L$2;
-                    sessionFirelogPublisherImpl = (SessionFirelogPublisherImpl) this.L$1;
-                    installationId = (InstallationId) this.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    sessionsSettings2 = (SessionsSettings) this.L$5;
-                    sessionEvents = sessionEvents2;
-                    sessionDetails = (SessionDetails) this.L$4;
-                    firebaseApp = firebaseApp2;
-                    sessionFirelogPublisherImpl.attemptLoggingSessionEvent(sessionEvents.buildSession(firebaseApp, sessionDetails, sessionsSettings2, (Map) obj, installationId.getFid(), installationId.getAuthToken()));
-                    return Unit.INSTANCE;
-                }
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            }
-            ResultKt.throwOnFailure(obj);
-            InstallationId installationId2 = (InstallationId) obj;
-            sessionFirelogPublisherImpl = this.this$0;
-            SessionEvents sessionEvents3 = SessionEvents.INSTANCE;
-            firebaseApp = this.this$0.firebaseApp;
-            SessionDetails sessionDetails2 = this.$sessionDetails;
-            sessionsSettings = this.this$0.sessionSettings;
-            this.L$0 = installationId2;
-            this.L$1 = sessionFirelogPublisherImpl;
-            this.L$2 = sessionEvents3;
-            this.L$3 = firebaseApp;
-            this.L$4 = sessionDetails2;
-            this.L$5 = sessionsSettings;
-            this.label = 3;
-            Object registeredSubscribers$com_google_firebase_firebase_sessions = FirebaseSessionsDependencies.INSTANCE.getRegisteredSubscribers$com_google_firebase_firebase_sessions(this);
-            if (registeredSubscribers$com_google_firebase_firebase_sessions != coroutine_suspended) {
-                obj = registeredSubscribers$com_google_firebase_firebase_sessions;
-                installationId = installationId2;
-                sessionEvents = sessionEvents3;
-                sessionDetails = sessionDetails2;
-                sessionsSettings2 = sessionsSettings;
-                sessionFirelogPublisherImpl.attemptLoggingSessionEvent(sessionEvents.buildSession(firebaseApp, sessionDetails, sessionsSettings2, (Map) obj, installationId.getFid(), installationId.getAuthToken()));
-                return Unit.INSTANCE;
-            }
-            return coroutine_suspended;
-        } else {
-            ResultKt.throwOnFailure(obj);
-        }
-        if (((Boolean) obj).booleanValue()) {
-            InstallationId.Companion companion = InstallationId.Companion;
-            firebaseInstallationsApi = this.this$0.firebaseInstallations;
-            this.label = 2;
-            obj = companion.create(firebaseInstallationsApi, this);
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+        /*
+            r9 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r9.label
+            r2 = 3
+            r3 = 2
+            r4 = 1
+            if (r1 == 0) goto L45
+            if (r1 == r4) goto L41
+            if (r1 == r3) goto L3d
+            if (r1 != r2) goto L35
+            java.lang.Object r0 = r9.L$5
+            com.google.firebase.sessions.settings.SessionsSettings r0 = (com.google.firebase.sessions.settings.SessionsSettings) r0
+            java.lang.Object r1 = r9.L$4
+            com.google.firebase.sessions.SessionDetails r1 = (com.google.firebase.sessions.SessionDetails) r1
+            java.lang.Object r2 = r9.L$3
+            com.google.firebase.FirebaseApp r2 = (com.google.firebase.FirebaseApp) r2
+            java.lang.Object r3 = r9.L$2
+            com.google.firebase.sessions.SessionEvents r3 = (com.google.firebase.sessions.SessionEvents) r3
+            java.lang.Object r4 = r9.L$1
+            com.google.firebase.sessions.SessionFirelogPublisherImpl r4 = (com.google.firebase.sessions.SessionFirelogPublisherImpl) r4
+            java.lang.Object r9 = r9.L$0
+            com.google.firebase.sessions.InstallationId r9 = (com.google.firebase.sessions.InstallationId) r9
+            kotlin.ResultKt.throwOnFailure(r10)
+            r7 = r3
+            r3 = r0
+            r0 = r7
+            r7 = r2
+            r2 = r1
+            r1 = r7
+        L32:
+            r7 = r4
+            goto La7
+        L35:
+            java.lang.IllegalStateException r9 = new java.lang.IllegalStateException
+            java.lang.String r10 = "call to 'resume' before 'invoke' with coroutine"
+            r9.<init>(r10)
+            throw r9
+        L3d:
+            kotlin.ResultKt.throwOnFailure(r10)
+            goto L72
+        L41:
+            kotlin.ResultKt.throwOnFailure(r10)
+            goto L56
+        L45:
+            kotlin.ResultKt.throwOnFailure(r10)
+            com.google.firebase.sessions.SessionFirelogPublisherImpl r10 = r9.this$0
+            r1 = r9
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r9.label = r4
+            java.lang.Object r10 = com.google.firebase.sessions.SessionFirelogPublisherImpl.access$shouldLogSession(r10, r1)
+            if (r10 != r0) goto L56
+            goto L9f
+        L56:
+            java.lang.Boolean r10 = (java.lang.Boolean) r10
+            boolean r10 = r10.booleanValue()
+            if (r10 == 0) goto Lb9
+            com.google.firebase.sessions.InstallationId$Companion r10 = com.google.firebase.sessions.InstallationId.Companion
+            com.google.firebase.sessions.SessionFirelogPublisherImpl r1 = r9.this$0
+            com.google.firebase.installations.FirebaseInstallationsApi r1 = com.google.firebase.sessions.SessionFirelogPublisherImpl.access$getFirebaseInstallations$p(r1)
+            r4 = r9
+            kotlin.coroutines.Continuation r4 = (kotlin.coroutines.Continuation) r4
+            r9.label = r3
+            java.lang.Object r10 = r10.create(r1, r4)
+            if (r10 != r0) goto L72
+            goto L9f
+        L72:
+            com.google.firebase.sessions.InstallationId r10 = (com.google.firebase.sessions.InstallationId) r10
+            com.google.firebase.sessions.SessionFirelogPublisherImpl r4 = r9.this$0
+            com.google.firebase.sessions.SessionEvents r3 = com.google.firebase.sessions.SessionEvents.INSTANCE
+            com.google.firebase.sessions.SessionFirelogPublisherImpl r1 = r9.this$0
+            com.google.firebase.FirebaseApp r1 = com.google.firebase.sessions.SessionFirelogPublisherImpl.access$getFirebaseApp$p(r1)
+            com.google.firebase.sessions.SessionDetails r5 = r9.$sessionDetails
+            com.google.firebase.sessions.SessionFirelogPublisherImpl r6 = r9.this$0
+            com.google.firebase.sessions.settings.SessionsSettings r6 = com.google.firebase.sessions.SessionFirelogPublisherImpl.access$getSessionSettings$p(r6)
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies r7 = com.google.firebase.sessions.api.FirebaseSessionsDependencies.INSTANCE
+            r8 = r9
+            kotlin.coroutines.Continuation r8 = (kotlin.coroutines.Continuation) r8
+            r9.L$0 = r10
+            r9.L$1 = r4
+            r9.L$2 = r3
+            r9.L$3 = r1
+            r9.L$4 = r5
+            r9.L$5 = r6
+            r9.label = r2
+            java.lang.Object r9 = r7.getRegisteredSubscribers$com_google_firebase_firebase_sessions(r8)
+            if (r9 != r0) goto La0
+        L9f:
+            return r0
+        La0:
+            r0 = r10
+            r10 = r9
+            r9 = r0
+            r0 = r3
+            r2 = r5
+            r3 = r6
+            goto L32
+        La7:
+            r4 = r10
+            java.util.Map r4 = (java.util.Map) r4
+            java.lang.String r5 = r9.getFid()
+            java.lang.String r6 = r9.getAuthToken()
+            com.google.firebase.sessions.SessionEvent r9 = r0.buildSession(r1, r2, r3, r4, r5, r6)
+            com.google.firebase.sessions.SessionFirelogPublisherImpl.access$attemptLoggingSessionEvent(r7, r9)
+        Lb9:
+            kotlin.Unit r9 = kotlin.Unit.INSTANCE
+            return r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.sessions.SessionFirelogPublisherImpl$mayLogSession$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

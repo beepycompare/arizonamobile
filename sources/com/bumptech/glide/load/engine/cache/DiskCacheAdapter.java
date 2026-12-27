@@ -3,28 +3,26 @@ package com.bumptech.glide.load.engine.cache;
 import com.bumptech.glide.load.Key;
 import com.bumptech.glide.load.engine.cache.DiskCache;
 import java.io.File;
-/* loaded from: classes4.dex */
 public class DiskCacheAdapter implements DiskCache {
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public void clear() {
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public void delete(Key key) {
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public File get(Key key) {
         return null;
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public void put(Key key, DiskCache.Writer writer) {
     }
 
-    /* loaded from: classes4.dex */
     public static final class Factory implements DiskCache.Factory {
-        @Override // com.bumptech.glide.load.engine.cache.DiskCache.Factory
+        @Override
         public DiskCache build() {
             return new DiskCacheAdapter();
         }

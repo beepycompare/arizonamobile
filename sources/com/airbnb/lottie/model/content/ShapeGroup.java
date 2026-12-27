@@ -8,7 +8,6 @@ import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.Arrays;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class ShapeGroup implements ContentModel {
     private final boolean hidden;
     private final List<ContentModel> items;
@@ -32,7 +31,7 @@ public class ShapeGroup implements ContentModel {
         return this.hidden;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new ContentGroup(lottieDrawable, baseLayer, this, lottieComposition);
     }

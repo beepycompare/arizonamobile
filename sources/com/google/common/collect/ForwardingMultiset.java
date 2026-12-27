@@ -8,23 +8,24 @@ import java.util.Iterator;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingMultiset<E> extends ForwardingCollection<E> implements Multiset<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract Multiset<E> delegate();
 
-    @Override // com.google.common.collect.Multiset
+    protected ForwardingMultiset() {
+    }
+
+    @Override
     public int count(@CheckForNull Object element) {
         return delegate().count(element);
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int add(@ParametricNullness E element, int occurrences) {
         return delegate().add(element, occurrences);
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int remove(@CheckForNull Object element, int occurrences) {
         return delegate().remove(element, occurrences);
     }
@@ -37,32 +38,32 @@ public abstract class ForwardingMultiset<E> extends ForwardingCollection<E> impl
         return delegate().entrySet();
     }
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return object == this || delegate().equals(object);
     }
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public int hashCode() {
         return delegate().hashCode();
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int setCount(@ParametricNullness E element, int count) {
         return delegate().setCount(element, count);
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public boolean setCount(@ParametricNullness E element, int oldCount, int newCount) {
         return delegate().setCount(element, oldCount, newCount);
     }
 
-    @Override // com.google.common.collect.ForwardingCollection
+    @Override
     protected boolean standardContains(@CheckForNull Object object) {
         return count(object) > 0;
     }
 
-    @Override // com.google.common.collect.ForwardingCollection
+    @Override
     protected void standardClear() {
         Iterators.clear(entrySet().iterator());
     }
@@ -81,25 +82,23 @@ public abstract class ForwardingMultiset<E> extends ForwardingCollection<E> impl
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection
-    public boolean standardAddAll(Collection<? extends E> elementsToAdd) {
+    @Override
+    protected boolean standardAddAll(Collection<? extends E> elementsToAdd) {
         return Multisets.addAllImpl(this, elementsToAdd);
     }
 
-    @Override // com.google.common.collect.ForwardingCollection
+    @Override
     protected boolean standardRemove(@CheckForNull Object element) {
         return remove(element, 1) > 0;
     }
 
-    @Override // com.google.common.collect.ForwardingCollection
+    @Override
     protected boolean standardRemoveAll(Collection<?> elementsToRemove) {
         return Multisets.removeAllImpl(this, elementsToRemove);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection
-    public boolean standardRetainAll(Collection<?> elementsToRetain) {
+    @Override
+    protected boolean standardRetainAll(Collection<?> elementsToRetain) {
         return Multisets.retainAllImpl(this, elementsToRetain);
     }
 
@@ -111,17 +110,16 @@ public abstract class ForwardingMultiset<E> extends ForwardingCollection<E> impl
         return Multisets.setCountImpl(this, element, oldCount, newCount);
     }
 
-    /* loaded from: classes4.dex */
     protected class StandardElementSet extends Multisets.ElementSet<E> {
         public StandardElementSet() {
         }
 
-        @Override // com.google.common.collect.Multisets.ElementSet
+        @Override
         Multiset<E> multiset() {
             return ForwardingMultiset.this;
         }
 
-        @Override // com.google.common.collect.Multisets.ElementSet, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<E> iterator() {
             return Multisets.elementIterator(multiset().entrySet().iterator());
         }
@@ -143,9 +141,8 @@ public abstract class ForwardingMultiset<E> extends ForwardingCollection<E> impl
         return entrySet().hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection
-    public String standardToString() {
+    @Override
+    protected String standardToString() {
         return entrySet().toString();
     }
 }

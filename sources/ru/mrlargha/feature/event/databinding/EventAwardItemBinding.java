@@ -11,7 +11,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventAwardItemBinding implements ViewBinding {
     public final CardView button;
     public final ImageView itemLevelIcUsually;
@@ -43,7 +42,7 @@ public final class EventAwardItemBinding implements ViewBinding {
         this.viewBeforeLevel = view2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

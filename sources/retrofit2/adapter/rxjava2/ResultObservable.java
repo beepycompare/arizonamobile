@@ -7,26 +7,23 @@ import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import retrofit2.Response;
-/* loaded from: classes6.dex */
 final class ResultObservable<T> extends Observable<Result<T>> {
     private final Observable<Response<T>> upstream;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ResultObservable(Observable<Response<T>> observable) {
+    ResultObservable(Observable<Response<T>> observable) {
         this.upstream = observable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super Result<T>> observer) {
         this.upstream.subscribe(new ResultObserver(observer));
     }
 
-    /* loaded from: classes6.dex */
     private static class ResultObserver<R> implements Observer<Response<R>> {
         private final Observer<? super Result<R>> observer;
 
-        @Override // io.reactivex.Observer
-        public /* bridge */ /* synthetic */ void onNext(Object obj) {
+        @Override
+        public void onNext(Object obj) {
             onNext((Response) ((Response) obj));
         }
 
@@ -34,7 +31,7 @@ final class ResultObservable<T> extends Observable<Result<T>> {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.observer.onSubscribe(disposable);
         }
@@ -43,7 +40,7 @@ final class ResultObservable<T> extends Observable<Result<T>> {
             this.observer.onNext(Result.response(response));
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             try {
                 this.observer.onNext(Result.error(th));
@@ -58,7 +55,7 @@ final class ResultObservable<T> extends Observable<Result<T>> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.observer.onComplete();
         }

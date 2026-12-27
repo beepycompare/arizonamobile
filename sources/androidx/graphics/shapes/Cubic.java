@@ -10,9 +10,7 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Cubic.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0014\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\u0015\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0016\u0018\u0000 C2\u00020\u0001:\u0001CB\u0013\b\u0000\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005B9\b\u0010\u0012\n\u0010\u0006\u001a\u00060\u0007j\u0002`\b\u0012\n\u0010\t\u001a\u00060\u0007j\u0002`\b\u0012\n\u0010\n\u001a\u00060\u0007j\u0002`\b\u0012\n\u0010\u000b\u001a\u00060\u0007j\u0002`\b¢\u0006\u0004\b\u0004\u0010\fJ\u001b\u0010!\u001a\u00060\u0007j\u0002`\b2\u0006\u0010\"\u001a\u00020\u0010H\u0000¢\u0006\u0004\b#\u0010$J\r\u0010%\u001a\u00020&H\u0000¢\u0006\u0002\b'J\u0015\u0010(\u001a\u00020&2\u0006\u0010)\u001a\u00020\u0000H\u0000¢\u0006\u0002\b*J\u0010\u0010+\u001a\u00020&2\u0006\u0010,\u001a\u00020\u0010H\u0002J!\u0010-\u001a\u00020.2\b\b\u0002\u0010/\u001a\u00020\u00032\b\b\u0002\u00100\u001a\u00020&H\u0000¢\u0006\u0002\b1J\u001a\u00102\u001a\u000e\u0012\u0004\u0012\u00020\u0000\u0012\u0004\u0012\u00020\u0000032\u0006\u0010\"\u001a\u00020\u0010J\u0006\u00104\u001a\u00020\u0000J\u0011\u00105\u001a\u00020\u00002\u0006\u00106\u001a\u00020\u0000H\u0086\u0002J\u0011\u00107\u001a\u00020\u00002\u0006\u00108\u001a\u00020\u0010H\u0086\u0002J\u0011\u00107\u001a\u00020\u00002\u0006\u00108\u001a\u000209H\u0086\u0002J\u0011\u0010:\u001a\u00020\u00002\u0006\u00108\u001a\u00020\u0010H\u0086\u0002J\u0011\u0010:\u001a\u00020\u00002\u0006\u00108\u001a\u000209H\u0086\u0002J\b\u0010;\u001a\u00020<H\u0016J\u0013\u0010=\u001a\u00020&2\b\u0010>\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\u000e\u0010?\u001a\u00020\u00002\u0006\u0010@\u001a\u00020AJ\b\u0010B\u001a\u000209H\u0016R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0012R\u0011\u0010\u0015\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0012R\u0011\u0010\u0017\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0012R\u0011\u0010\u0019\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0012R\u0011\u0010\u001b\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u0012R\u0011\u0010\u001d\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u0012R\u0011\u0010\u001f\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b \u0010\u0012¨\u0006D"}, d2 = {"Landroidx/graphics/shapes/Cubic;", "", "points", "", "<init>", "([F)V", "anchor0", "Landroidx/collection/FloatFloatPair;", "Landroidx/graphics/shapes/Point;", "control0", "control1", "anchor1", "(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getPoints$graphics_shapes", "()[F", "anchor0X", "", "getAnchor0X", "()F", "anchor0Y", "getAnchor0Y", "control0X", "getControl0X", "control0Y", "getControl0Y", "control1X", "getControl1X", "control1Y", "getControl1Y", "anchor1X", "getAnchor1X", "anchor1Y", "getAnchor1Y", "pointOnCurve", "t", "pointOnCurve-OOQOV4g$graphics_shapes", "(F)J", "zeroLength", "", "zeroLength$graphics_shapes", "convexTo", "next", "convexTo$graphics_shapes", "zeroIsh", "value", "calculateBounds", "", "bounds", "approximate", "calculateBounds$graphics_shapes", "split", "Lkotlin/Pair;", "reverse", "plus", "o", "times", "x", "", TtmlNode.TAG_DIV, "toString", "", "equals", "other", "transformed", "f", "Landroidx/graphics/shapes/PointTransformer;", "hashCode", "Companion", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public class Cubic {
     public static final Companion Companion = new Companion(null);
     private final float[] points;
@@ -21,7 +19,7 @@ public class Cubic {
         this(null, 1, null);
     }
 
-    public /* synthetic */ Cubic(long j, long j2, long j3, long j4, DefaultConstructorMarker defaultConstructorMarker) {
+    public Cubic(long j, long j2, long j3, long j4, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, j4);
     }
 
@@ -43,7 +41,7 @@ public class Cubic {
         }
     }
 
-    public /* synthetic */ Cubic(float[] fArr, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public Cubic(float[] fArr, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new float[8] : fArr);
     }
 
@@ -87,7 +85,6 @@ public class Cubic {
         this(new float[]{PointKt.m8763getXDnnuFBc(j), PointKt.m8764getYDnnuFBc(j), PointKt.m8763getXDnnuFBc(j2), PointKt.m8764getYDnnuFBc(j2), PointKt.m8763getXDnnuFBc(j3), PointKt.m8764getYDnnuFBc(j3), PointKt.m8763getXDnnuFBc(j4), PointKt.m8764getYDnnuFBc(j4)});
     }
 
-    /* renamed from: pointOnCurve-OOQOV4g$graphics_shapes  reason: not valid java name */
     public final long m8752pointOnCurveOOQOV4g$graphics_shapes(float f) {
         float f2 = 1.0f - f;
         float f3 = f2 * f2 * f2;
@@ -111,7 +108,7 @@ public class Cubic {
         return Math.abs(f) < 1.0E-4f;
     }
 
-    public static /* synthetic */ void calculateBounds$graphics_shapes$default(Cubic cubic, float[] fArr, boolean z, int i, Object obj) {
+    public static void calculateBounds$graphics_shapes$default(Cubic cubic, float[] fArr, boolean z, int i, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: calculateBounds");
         }
@@ -124,148 +121,16 @@ public class Cubic {
         cubic.calculateBounds$graphics_shapes(fArr, z);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x01c7, code lost:
-        if (r0 > r9) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x01c9, code lost:
-        r9 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x0216, code lost:
-        if (r0 > r9) goto L38;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x01a5  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x01cb  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void calculateBounds$graphics_shapes(float[] bounds, boolean z) {
-        char c;
-        char c2;
-        char c3;
-        char c4;
-        float control0Y;
-        float m8764getYDnnuFBc;
-        Intrinsics.checkNotNullParameter(bounds, "bounds");
-        if (zeroLength$graphics_shapes()) {
-            bounds[0] = getAnchor0X();
-            bounds[1] = getAnchor0Y();
-            bounds[2] = getAnchor0X();
-            bounds[3] = getAnchor0Y();
-            return;
-        }
-        float min = Math.min(getAnchor0X(), getAnchor1X());
-        float min2 = Math.min(getAnchor0Y(), getAnchor1Y());
-        float max = Math.max(getAnchor0X(), getAnchor1X());
-        float max2 = Math.max(getAnchor0Y(), getAnchor1Y());
-        if (z) {
-            bounds[0] = Math.min(min, Math.min(getControl0X(), getControl1X()));
-            bounds[1] = Math.min(min2, Math.min(getControl0Y(), getControl1Y()));
-            bounds[2] = Math.max(max, Math.max(getControl0X(), getControl1X()));
-            bounds[3] = Math.max(max2, Math.max(getControl0Y(), getControl1Y()));
-            return;
-        }
-        float control0X = (((-getAnchor0X()) + (getControl0X() * 3.0f)) - (getControl1X() * 3.0f)) + getAnchor1X();
-        float anchor0X = ((getAnchor0X() * 2.0f) - (getControl0X() * 4.0f)) + (getControl1X() * 2.0f);
-        float control0X2 = (-getAnchor0X()) + getControl0X();
-        if (!zeroIsh(control0X)) {
-            float f = (anchor0X * anchor0X) - ((4.0f * control0X) * control0X2);
-            if (f >= 0.0f) {
-                float f2 = -anchor0X;
-                c = 3;
-                c2 = 2;
-                double d = f;
-                c3 = 1;
-                c4 = 0;
-                float f3 = control0X * 2.0f;
-                float sqrt = (((float) Math.sqrt(d)) + f2) / f3;
-                if (0.0f <= sqrt && sqrt <= 1.0f) {
-                    float m8763getXDnnuFBc = PointKt.m8763getXDnnuFBc(m8752pointOnCurveOOQOV4g$graphics_shapes(sqrt));
-                    if (m8763getXDnnuFBc < min) {
-                        min = m8763getXDnnuFBc;
-                    }
-                    if (m8763getXDnnuFBc > max) {
-                        max = m8763getXDnnuFBc;
-                    }
-                }
-                float sqrt2 = (f2 - ((float) Math.sqrt(d))) / f3;
-                if (0.0f <= sqrt2 && sqrt2 <= 1.0f) {
-                    float m8763getXDnnuFBc2 = PointKt.m8763getXDnnuFBc(m8752pointOnCurveOOQOV4g$graphics_shapes(sqrt2));
-                    if (m8763getXDnnuFBc2 < min) {
-                        min = m8763getXDnnuFBc2;
-                    }
-                    if (m8763getXDnnuFBc2 > max) {
-                        max = m8763getXDnnuFBc2;
-                    }
-                }
-                control0Y = (((-getAnchor0Y()) + (getControl0Y() * 3.0f)) - (3.0f * getControl1Y())) + getAnchor1Y();
-                float anchor0Y = ((getAnchor0Y() * 2.0f) - (getControl0Y() * 4.0f)) + (getControl1Y() * 2.0f);
-                float control0Y2 = (-getAnchor0Y()) + getControl0Y();
-                if (!zeroIsh(control0Y)) {
-                    if (anchor0Y != 0.0f) {
-                        float f4 = (2.0f * control0Y2) / ((-2.0f) * anchor0Y);
-                        if (0.0f <= f4 && f4 <= 1.0f) {
-                            m8764getYDnnuFBc = PointKt.m8764getYDnnuFBc(m8752pointOnCurveOOQOV4g$graphics_shapes(f4));
-                            if (m8764getYDnnuFBc < min2) {
-                                min2 = m8764getYDnnuFBc;
-                            }
-                        }
-                    }
-                    bounds[c4] = min;
-                    bounds[c3] = min2;
-                    bounds[c2] = max;
-                    bounds[c] = max2;
-                    return;
-                }
-                float f5 = (anchor0Y * anchor0Y) - ((4.0f * control0Y) * control0Y2);
-                if (f5 >= 0.0f) {
-                    float f6 = -anchor0Y;
-                    double d2 = f5;
-                    float f7 = 2.0f * control0Y;
-                    float sqrt3 = (((float) Math.sqrt(d2)) + f6) / f7;
-                    if (0.0f <= sqrt3 && sqrt3 <= 1.0f) {
-                        float m8764getYDnnuFBc2 = PointKt.m8764getYDnnuFBc(m8752pointOnCurveOOQOV4g$graphics_shapes(sqrt3));
-                        if (m8764getYDnnuFBc2 < min2) {
-                            min2 = m8764getYDnnuFBc2;
-                        }
-                        if (m8764getYDnnuFBc2 > max2) {
-                            max2 = m8764getYDnnuFBc2;
-                        }
-                    }
-                    float sqrt4 = (f6 - ((float) Math.sqrt(d2))) / f7;
-                    if (0.0f <= sqrt4 && sqrt4 <= 1.0f) {
-                        m8764getYDnnuFBc = PointKt.m8764getYDnnuFBc(m8752pointOnCurveOOQOV4g$graphics_shapes(sqrt4));
-                        if (m8764getYDnnuFBc < min2) {
-                            min2 = m8764getYDnnuFBc;
-                        }
-                    }
-                }
-                bounds[c4] = min;
-                bounds[c3] = min2;
-                bounds[c2] = max;
-                bounds[c] = max2;
-                return;
-            }
-        } else if (anchor0X != 0.0f) {
-            float f8 = (control0X2 * 2.0f) / (anchor0X * (-2.0f));
-            if (0.0f <= f8 && f8 <= 1.0f) {
-                float m8763getXDnnuFBc3 = PointKt.m8763getXDnnuFBc(m8752pointOnCurveOOQOV4g$graphics_shapes(f8));
-                if (m8763getXDnnuFBc3 < min) {
-                    min = m8763getXDnnuFBc3;
-                }
-                if (m8763getXDnnuFBc3 > max) {
-                    max = m8763getXDnnuFBc3;
-                }
-            }
-        }
-        c = 3;
-        c2 = 2;
-        c3 = 1;
-        c4 = 0;
-        control0Y = (((-getAnchor0Y()) + (getControl0Y() * 3.0f)) - (3.0f * getControl1Y())) + getAnchor1Y();
-        float anchor0Y2 = ((getAnchor0Y() * 2.0f) - (getControl0Y() * 4.0f)) + (getControl1Y() * 2.0f);
-        float control0Y22 = (-getAnchor0Y()) + getControl0Y();
-        if (!zeroIsh(control0Y)) {
-        }
+    public final void calculateBounds$graphics_shapes(float[] r23, boolean r24) {
+        /*
+            Method dump skipped, instructions count: 546
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.graphics.shapes.Cubic.calculateBounds$graphics_shapes(float[], boolean):void");
     }
 
     public final Pair<Cubic, Cubic> split(float f) {
@@ -336,11 +201,9 @@ public class Cubic {
         return Arrays.hashCode(this.points);
     }
 
-    /* compiled from: Cubic.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J(\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u0007H\u0007J8\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u00072\u0006\u0010\r\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u0007H\u0007J\u001d\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007H\u0001¢\u0006\u0002\b\u000f¨\u0006\u0010"}, d2 = {"Landroidx/graphics/shapes/Cubic$Companion;", "", "<init>", "()V", "straightLine", "Landroidx/graphics/shapes/Cubic;", "x0", "", "y0", "x1", "y1", "circularArc", "centerX", "centerY", "empty", "empty$graphics_shapes", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

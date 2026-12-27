@@ -7,13 +7,11 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class PriorityDataSource implements DataSource {
     private final int priority;
     private final PriorityTaskManager priorityTaskManager;
     private final DataSource upstream;
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements DataSource.Factory {
         private final int priority;
         private final PriorityTaskManager priorityTaskManager;
@@ -25,7 +23,7 @@ public final class PriorityDataSource implements DataSource {
             this.priority = i;
         }
 
-        @Override // androidx.media3.datasource.DataSource.Factory
+        @Override
         public PriorityDataSource createDataSource() {
             return new PriorityDataSource(this.upstreamFactory.createDataSource(), this.priorityTaskManager, this.priority);
         }
@@ -37,35 +35,35 @@ public final class PriorityDataSource implements DataSource {
         this.priority = i;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.upstream.addTransferListener(transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         this.priorityTaskManager.proceedOrThrow(this.priority);
         return this.upstream.open(dataSpec);
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         this.priorityTaskManager.proceedOrThrow(this.priority);
         return this.upstream.read(bArr, i, i2);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.upstream.getUri();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         return this.upstream.getResponseHeaders();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         this.upstream.close();
     }

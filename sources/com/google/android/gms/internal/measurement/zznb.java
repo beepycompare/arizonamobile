@@ -1,9 +1,7 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zznb implements zzmt {
-    static final /* synthetic */ zznb zza = new zznb();
+final class zznb implements zzmt {
+    static final zznb zza = new zznb();
 
-    private /* synthetic */ zznb() {
+    private zznb() {
     }
 }

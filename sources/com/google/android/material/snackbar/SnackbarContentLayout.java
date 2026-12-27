@@ -12,7 +12,6 @@ import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.motion.MotionUtils;
-/* loaded from: classes4.dex */
 public class SnackbarContentLayout extends LinearLayout implements ContentViewCallback {
     private Button actionView;
     private Button closeView;
@@ -29,7 +28,7 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
         this.contentInterpolator = MotionUtils.resolveThemeInterpolator(context, R.attr.motionEasingEmphasizedInterpolator, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
         this.messageView = (TextView) findViewById(R.id.snackbar_text);
@@ -49,14 +48,13 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
         return this.closeView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateActionTextColorAlphaIfNeeded(float f) {
+    void updateActionTextColorAlphaIfNeeded(float f) {
         if (f != 1.0f) {
             this.actionView.setTextColor(MaterialColors.layer(MaterialColors.getColor(this, R.attr.colorSurface), this.actionView.getCurrentTextColor(), f));
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (getOrientation() == 1) {
@@ -104,7 +102,7 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
         }
     }
 
-    @Override // com.google.android.material.snackbar.ContentViewCallback
+    @Override
     public void animateContentIn(int i, int i2) {
         this.messageView.setAlpha(0.0f);
         long j = i2;
@@ -116,7 +114,7 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
         }
     }
 
-    @Override // com.google.android.material.snackbar.ContentViewCallback
+    @Override
     public void animateContentOut(int i, int i2) {
         this.messageView.setAlpha(1.0f);
         long j = i2;

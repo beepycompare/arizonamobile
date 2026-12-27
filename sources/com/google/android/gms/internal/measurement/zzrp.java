@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzrp extends zzsn {
     private final List zza;
 
@@ -33,7 +31,7 @@ final class zzrp extends zzsn {
         return new zzrp(inputStream, arrayList);
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() throws IOException {
         for (zzsz zzszVar : this.zza) {
             try {
@@ -44,7 +42,7 @@ final class zzrp extends zzsn {
         super.close();
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public final int read() throws IOException {
         int read = this.in.read();
         if (read != -1) {
@@ -55,7 +53,7 @@ final class zzrp extends zzsn {
         return read;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsn, java.io.FilterInputStream, java.io.InputStream
+    @Override
     public final int read(byte[] bArr) throws IOException {
         int read = this.in.read(bArr);
         if (read != -1) {
@@ -66,7 +64,7 @@ final class zzrp extends zzsn {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public final int read(byte[] bArr, int i, int i2) throws IOException {
         int read = this.in.read(bArr, i, i2);
         if (read != -1) {

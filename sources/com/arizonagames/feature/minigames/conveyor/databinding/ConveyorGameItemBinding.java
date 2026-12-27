@@ -8,7 +8,6 @@ import android.widget.ImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.conveyor.R;
-/* loaded from: classes.dex */
 public final class ConveyorGameItemBinding implements ViewBinding {
     public final ImageView ivItem;
     private final FrameLayout rootView;
@@ -18,7 +17,7 @@ public final class ConveyorGameItemBinding implements ViewBinding {
         this.ivItem = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -1,6 +1,4 @@
 package com.google.android.gms.tasks;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 public class NativeOnCompleteListener implements OnCompleteListener<Object> {
     private final long zza;
 
@@ -14,7 +12,7 @@ public class NativeOnCompleteListener implements OnCompleteListener<Object> {
 
     public native void nativeOnComplete(long j, Object obj, boolean z, boolean z2, String str);
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
+    @Override
     public void onComplete(Task<Object> task) {
         Object obj;
         String str;

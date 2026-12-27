@@ -1,16 +1,15 @@
 package io.appmetrica.analytics.impl;
 
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class Xg extends Wg {
     public Xg(Li li) {
         super(li);
     }
 
-    @Override // io.appmetrica.analytics.impl.Wg, io.appmetrica.analytics.impl.Ra
-    public final void a(List<AbstractC0298hh> list) {
-        list.add(this.f748a.i);
-        list.add(this.f748a.j);
+    @Override
+    public final void a(List<AbstractC0299hh> list) {
+        list.add(this.f747a.i);
+        list.add(this.f747a.j);
         super.a(list);
     }
 }

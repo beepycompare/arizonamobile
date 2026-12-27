@@ -22,21 +22,19 @@ import kotlinx.serialization.internal.HashMapClassDesc;
 import kotlinx.serialization.internal.HashSetClassDesc;
 import kotlinx.serialization.internal.PrimitivesKt;
 import kotlinx.serialization.internal.SerialDescriptorForNullable;
-/* compiled from: SerialDescriptors.kt */
 @Metadata(d1 = {"\u0000P\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010 \n\u0002\u0010\u001b\n\u0000\n\u0002\u0010\u000b\n\u0000\u001aF\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0012\u0010\u0004\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010\u0005\"\u00020\u00012\u0019\b\u0002\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\u0080\u0004¢\u0006\u0002\u0010\u000b\u001a\u001a\u0010\f\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\u000eH\u0086\u0080\u0004\u001a\u001a\u0010\u000f\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0001H\u0086\u0080\u0004\u001aN\u0010\u0011\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\u00122\u0012\u0010\u0004\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010\u0005\"\u00020\u00012\u0019\b\u0002\u0010\u0013\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0087\u0080\u0004¢\u0006\u0002\u0010\u0014\u001a\u0012\u0010\u0015\u001a\u00020\u0001\"\u0006\b\u0000\u0010\u0016\u0018\u0001H\u0086\u0088\u0004\u001a\u0012\u0010\u0015\u001a\u00020\u00012\u0006\u0010\u0017\u001a\u00020\u0018H\u0086\u0080\u0004\u001a\u0012\u0010\u0019\u001a\u00020\u00012\u0006\u0010\u001a\u001a\u00020\u0001H\u0087\u0080\u0004\u001a\u0012\u0010\u0019\u001a\u00020\u0001\"\u0006\b\u0000\u0010\u0016\u0018\u0001H\u0087\u0088\u0004\u001a\u001a\u0010\u001b\u001a\u00020\u00012\u0006\u0010\u001c\u001a\u00020\u00012\u0006\u0010\u001d\u001a\u00020\u0001H\u0087\u0080\u0004\u001a\u001a\u0010\u001b\u001a\u00020\u0001\"\u0006\b\u0000\u0010\u001e\u0018\u0001\"\u0006\b\u0001\u0010\u001f\u0018\u0001H\u0087\u0088\u0004\u001a\u0012\u0010 \u001a\u00020\u00012\u0006\u0010\u001a\u001a\u00020\u0001H\u0087\u0080\u0004\u001a\u0012\u0010 \u001a\u00020\u0001\"\u0006\b\u0000\u0010\u0016\u0018\u0001H\u0087\u0088\u0004\u001a8\u0010)\u001a\u00020\t\"\u0006\b\u0000\u0010\u0016\u0018\u0001*\u00020\b2\u0006\u0010*\u001a\u00020\u00032\u000e\b\u0002\u0010+\u001a\b\u0012\u0004\u0012\u00020-0,2\b\b\u0002\u0010.\u001a\u00020/H\u0086\u0088\u0004\"\u001f\u0010!\u001a\u00020\u0001*\u00020\u00018FX\u0086\u0084\b¢\u0006\f\u0012\u0004\b\"\u0010#\u001a\u0004\b$\u0010%\"\u001f\u0010&\u001a\u00020\u0001*\u00020\u00018FX\u0087\u0084\b¢\u0006\f\u0012\u0004\b'\u0010#\u001a\u0004\b(\u0010%¨\u00060"}, d2 = {"buildClassSerialDescriptor", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "serialName", "", "typeParameters", "", "builderAction", "Lkotlin/Function1;", "Lkotlinx/serialization/descriptors/ClassSerialDescriptorBuilder;", "", "Lkotlin/ExtensionFunctionType;", "(Ljava/lang/String;[Lkotlinx/serialization/descriptors/SerialDescriptor;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/descriptors/SerialDescriptor;", "PrimitiveSerialDescriptor", "kind", "Lkotlinx/serialization/descriptors/PrimitiveKind;", "SerialDescriptor", "original", "buildSerialDescriptor", "Lkotlinx/serialization/descriptors/SerialKind;", "builder", "(Ljava/lang/String;Lkotlinx/serialization/descriptors/SerialKind;[Lkotlinx/serialization/descriptors/SerialDescriptor;Lkotlin/jvm/functions/Function1;)Lkotlinx/serialization/descriptors/SerialDescriptor;", "serialDescriptor", ExifInterface.GPS_DIRECTION_TRUE, ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lkotlin/reflect/KType;", "listSerialDescriptor", "elementDescriptor", "mapSerialDescriptor", "keyDescriptor", "valueDescriptor", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "setSerialDescriptor", "nullable", "getNullable$annotations", "(Lkotlinx/serialization/descriptors/SerialDescriptor;)V", "getNullable", "(Lkotlinx/serialization/descriptors/SerialDescriptor;)Lkotlinx/serialization/descriptors/SerialDescriptor;", "nonNullOriginal", "getNonNullOriginal$annotations", "getNonNullOriginal", "element", "elementName", "annotations", "", "", "isOptional", "", "kotlinx-serialization-core"}, k = 2, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class SerialDescriptorsKt {
     @ExperimentalSerializationApi
-    public static /* synthetic */ void getNonNullOriginal$annotations(SerialDescriptor serialDescriptor) {
+    public static void getNonNullOriginal$annotations(SerialDescriptor serialDescriptor) {
     }
 
-    public static /* synthetic */ void getNullable$annotations(SerialDescriptor serialDescriptor) {
+    public static void getNullable$annotations(SerialDescriptor serialDescriptor) {
     }
 
-    public static /* synthetic */ SerialDescriptor buildClassSerialDescriptor$default(String str, SerialDescriptor[] serialDescriptorArr, Function1 function1, int i, Object obj) {
+    public static SerialDescriptor buildClassSerialDescriptor$default(String str, SerialDescriptor[] serialDescriptorArr, Function1 function1, int i, Object obj) {
         if ((i & 4) != 0) {
-            function1 = new Function1() { // from class: kotlinx.serialization.descriptors.SerialDescriptorsKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return SerialDescriptorsKt.buildClassSerialDescriptor$lambda$0((ClassSerialDescriptorBuilder) obj2);
                 }
@@ -45,8 +43,7 @@ public final class SerialDescriptorsKt {
         return buildClassSerialDescriptor(str, serialDescriptorArr, function1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit buildClassSerialDescriptor$lambda$0(ClassSerialDescriptorBuilder classSerialDescriptorBuilder) {
+    static final Unit buildClassSerialDescriptor$lambda$0(ClassSerialDescriptorBuilder classSerialDescriptorBuilder) {
         Intrinsics.checkNotNullParameter(classSerialDescriptorBuilder, "<this>");
         return Unit.INSTANCE;
     }
@@ -87,10 +84,10 @@ public final class SerialDescriptorsKt {
         return new WrappedSerialDescriptor(serialName, original);
     }
 
-    public static /* synthetic */ SerialDescriptor buildSerialDescriptor$default(String str, SerialKind serialKind, SerialDescriptor[] serialDescriptorArr, Function1 function1, int i, Object obj) {
+    public static SerialDescriptor buildSerialDescriptor$default(String str, SerialKind serialKind, SerialDescriptor[] serialDescriptorArr, Function1 function1, int i, Object obj) {
         if ((i & 8) != 0) {
-            function1 = new Function1() { // from class: kotlinx.serialization.descriptors.SerialDescriptorsKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return SerialDescriptorsKt.buildSerialDescriptor$lambda$0((ClassSerialDescriptorBuilder) obj2);
                 }
@@ -99,8 +96,7 @@ public final class SerialDescriptorsKt {
         return buildSerialDescriptor(str, serialKind, serialDescriptorArr, function1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit buildSerialDescriptor$lambda$0(ClassSerialDescriptorBuilder classSerialDescriptorBuilder) {
+    static final Unit buildSerialDescriptor$lambda$0(ClassSerialDescriptorBuilder classSerialDescriptorBuilder) {
         Intrinsics.checkNotNullParameter(classSerialDescriptorBuilder, "<this>");
         return Unit.INSTANCE;
     }
@@ -122,7 +118,7 @@ public final class SerialDescriptorsKt {
         return new SerialDescriptorImpl(serialName, kind, classSerialDescriptorBuilder.getElementNames$kotlinx_serialization_core().size(), ArraysKt.toList(typeParameters), classSerialDescriptorBuilder);
     }
 
-    public static final /* synthetic */ <T> SerialDescriptor serialDescriptor() {
+    public static final <T> SerialDescriptor serialDescriptor() {
         Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
         return SerializersKt.serializer((KType) null).getDescriptor();
@@ -140,7 +136,7 @@ public final class SerialDescriptorsKt {
     }
 
     @ExperimentalSerializationApi
-    public static final /* synthetic */ <T> SerialDescriptor listSerialDescriptor() {
+    public static final <T> SerialDescriptor listSerialDescriptor() {
         Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
         return listSerialDescriptor(SerializersKt.serializer((KType) null).getDescriptor());
@@ -154,7 +150,7 @@ public final class SerialDescriptorsKt {
     }
 
     @ExperimentalSerializationApi
-    public static final /* synthetic */ <K, V> SerialDescriptor mapSerialDescriptor() {
+    public static final <K, V> SerialDescriptor mapSerialDescriptor() {
         Intrinsics.reifiedOperationMarker(6, "K");
         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
         SerialDescriptor descriptor = SerializersKt.serializer((KType) null).getDescriptor();
@@ -170,7 +166,7 @@ public final class SerialDescriptorsKt {
     }
 
     @ExperimentalSerializationApi
-    public static final /* synthetic */ <T> SerialDescriptor setSerialDescriptor() {
+    public static final <T> SerialDescriptor setSerialDescriptor() {
         Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
         return setSerialDescriptor(SerializersKt.serializer((KType) null).getDescriptor());
@@ -186,8 +182,7 @@ public final class SerialDescriptorsKt {
         return serialDescriptor instanceof SerialDescriptorForNullable ? ((SerialDescriptorForNullable) serialDescriptor).getOriginal$kotlinx_serialization_core() : serialDescriptor;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void element$default(ClassSerialDescriptorBuilder classSerialDescriptorBuilder, String elementName, List annotations, boolean z, int i, Object obj) {
+    public static void element$default(ClassSerialDescriptorBuilder classSerialDescriptorBuilder, String elementName, List annotations, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             annotations = CollectionsKt.emptyList();
         }
@@ -202,7 +197,7 @@ public final class SerialDescriptorsKt {
         classSerialDescriptorBuilder.element(elementName, SerializersKt.serializer((KType) null).getDescriptor(), annotations, z);
     }
 
-    public static final /* synthetic */ <T> void element(ClassSerialDescriptorBuilder classSerialDescriptorBuilder, String elementName, List<? extends Annotation> annotations, boolean z) {
+    public static final <T> void element(ClassSerialDescriptorBuilder classSerialDescriptorBuilder, String elementName, List<? extends Annotation> annotations, boolean z) {
         Intrinsics.checkNotNullParameter(classSerialDescriptorBuilder, "<this>");
         Intrinsics.checkNotNullParameter(elementName, "elementName");
         Intrinsics.checkNotNullParameter(annotations, "annotations");

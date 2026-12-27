@@ -7,10 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public class zzafv extends AbstractMap {
+class zzafv extends AbstractMap {
     private Object[] zza;
     private int zzb;
     private boolean zzd;
@@ -21,8 +18,6 @@ public class zzafv extends AbstractMap {
     private zzafv() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzl */
     public final Object zzg(int i) {
         zzh();
         Object value = ((zzafs) this.zza[i]).getValue();
@@ -68,8 +63,6 @@ public class zzafv extends AbstractMap {
         return -(i3 + 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzn */
     public final void zzh() {
         if (this.zzd) {
             throw new UnsupportedOperationException();
@@ -86,7 +79,7 @@ public class zzafv extends AbstractMap {
         return (SortedMap) this.zzc;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final void clear() {
         zzh();
         if (this.zzb != 0) {
@@ -99,13 +92,13 @@ public class zzafv extends AbstractMap {
         this.zzc.clear();
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final boolean containsKey(Object obj) {
         Comparable comparable = (Comparable) obj;
         return zzm(comparable) >= 0 || this.zzc.containsKey(comparable);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final Set entrySet() {
         if (this.zze == null) {
             this.zze = new zzafu(this, null);
@@ -113,7 +106,7 @@ public class zzafv extends AbstractMap {
         return this.zze;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -141,7 +134,7 @@ public class zzafv extends AbstractMap {
         return super.equals(obj);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final Object get(Object obj) {
         Comparable comparable = (Comparable) obj;
         int zzm = zzm(comparable);
@@ -151,7 +144,7 @@ public class zzafv extends AbstractMap {
         return this.zzc.get(comparable);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final int hashCode() {
         int i = this.zzb;
         int i2 = 0;
@@ -161,7 +154,7 @@ public class zzafv extends AbstractMap {
         return this.zzc.size() > 0 ? i2 + this.zzc.hashCode() : i2;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final Object remove(Object obj) {
         zzh();
         Comparable comparable = (Comparable) obj;
@@ -175,7 +168,7 @@ public class zzafv extends AbstractMap {
         return this.zzc.remove(comparable);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final int size() {
         return this.zzb + this.zzc.size();
     }
@@ -223,8 +216,7 @@ public class zzafv extends AbstractMap {
         return this.zzc.entrySet();
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    /* renamed from: zzf */
+    @Override
     public final Object put(Comparable comparable, Object obj) {
         zzh();
         int zzm = zzm(comparable);
@@ -252,22 +244,18 @@ public class zzafv extends AbstractMap {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object[] zzi() {
+    final Object[] zzi() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ int zzj() {
+    final int zzj() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zzk() {
+    final Map zzk() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzafv(byte[] bArr) {
+    zzafv(byte[] bArr) {
     }
 }

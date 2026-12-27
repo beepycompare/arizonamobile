@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassRoulettePriseNameItemBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final TextView tvPriseName;
@@ -18,7 +17,7 @@ public final class WinterBattlepassRoulettePriseNameItemBinding implements ViewB
         this.tvPriseName = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

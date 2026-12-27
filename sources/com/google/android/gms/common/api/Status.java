@@ -16,8 +16,6 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.util.PlatformVersion;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Status extends AbstractSafeParcelable implements Result, ReflectedParcelable {
     private final int zza;
     private final String zzb;
@@ -37,8 +35,7 @@ public final class Status extends AbstractSafeParcelable implements Result, Refl
         this(i, (String) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Status(int i, String str, PendingIntent pendingIntent, ConnectionResult connectionResult) {
+    Status(int i, String str, PendingIntent pendingIntent, ConnectionResult connectionResult) {
         this.zza = i;
         this.zzb = str;
         this.zzc = pendingIntent;
@@ -65,7 +62,7 @@ public final class Status extends AbstractSafeParcelable implements Result, Refl
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.common.api.Result
+    @Override
     public Status getStatus() {
         return this;
     }
@@ -114,7 +111,7 @@ public final class Status extends AbstractSafeParcelable implements Result, Refl
         return stringHelper.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, getStatusCode());

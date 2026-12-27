@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzado implements zzafa {
     private static final zzado zza = new zzado();
 
@@ -11,12 +9,12 @@ final class zzado implements zzafa {
         return zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafa
+    @Override
     public final boolean zzb(Class cls) {
         return zzadu.class.isAssignableFrom(cls);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafa
+    @Override
     public final zzaez zzc(Class cls) {
         if (!zzadu.class.isAssignableFrom(cls)) {
             String name = cls.getName();

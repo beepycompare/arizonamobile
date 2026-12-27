@@ -2,7 +2,6 @@ package com.androidplot.xy;
 
 import android.graphics.Paint;
 import com.androidplot.util.PixelUtils;
-/* loaded from: classes3.dex */
 public class PointLabelFormatter {
     private static final float DEFAULT_H_OFFSET_DP = 0.0f;
     private static final float DEFAULT_TEXT_SIZE_SP = 12.0f;
@@ -49,6 +48,6 @@ public class PointLabelFormatter {
         getTextPaint().setAntiAlias(true);
         getTextPaint().setColor(num.intValue());
         getTextPaint().setTextAlign(Paint.Align.CENTER);
-        getTextPaint().setTextSize(PixelUtils.spToPix(DEFAULT_TEXT_SIZE_SP));
+        getTextPaint().setTextSize(PixelUtils.spToPix(12.0f));
     }
 }

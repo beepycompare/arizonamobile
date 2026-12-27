@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class DonatePayPassTierBinding implements ViewBinding {
     public final CustomCardView paypassTierButton;
     public final ImageView paypassTierButtonIcon;
@@ -33,7 +32,7 @@ public final class DonatePayPassTierBinding implements ViewBinding {
         this.paypassTierPrizesScroll = paypassTierPrizesScroll;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

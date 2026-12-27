@@ -21,10 +21,9 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class WavExtractor implements Extractor {
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.wav.WavExtractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return WavExtractor.lambda$static$0();
         }
@@ -44,9 +43,7 @@ public final class WavExtractor implements Extractor {
     private int dataStartPosition = -1;
     private long dataEndPosition = -1;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface OutputWriter {
+    private interface OutputWriter {
         void init(int i, long j) throws ParserException;
 
         void reset(long j);
@@ -54,28 +51,27 @@ public final class WavExtractor implements Extractor {
         boolean sampleData(ExtractorInput extractorInput, long j) throws IOException;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new WavExtractor()};
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         return WavHeaderReader.checkFileType(extractorInput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
         this.trackOutput = extractorOutput.track(0, 1);
         extractorOutput.endTracks();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.state = j == 0 ? 0 : 4;
         OutputWriter outputWriter = this.outputWriter;
@@ -84,7 +80,7 @@ public final class WavExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         assertInitialized();
         int i = this.state;
@@ -174,9 +170,7 @@ public final class WavExtractor implements Extractor {
         return ((OutputWriter) Preconditions.checkNotNull(this.outputWriter)).sampleData(extractorInput, this.dataEndPosition - extractorInput.getPosition()) ? -1 : 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PassthroughOutputWriter implements OutputWriter {
+    private static final class PassthroughOutputWriter implements OutputWriter {
         private final ExtractorOutput extractorOutput;
         private final Format format;
         private long outputFrameCount;
@@ -200,14 +194,14 @@ public final class WavExtractor implements Extractor {
             this.format = new Format.Builder().setContainerMimeType(MimeTypes.AUDIO_WAV).setSampleMimeType(str).setAverageBitrate(i3).setPeakBitrate(i3).setMaxInputSize(max).setChannelCount(wavFormat.numChannels).setSampleRate(wavFormat.frameRateHz).setPcmEncoding(i).build();
         }
 
-        @Override // androidx.media3.extractor.wav.WavExtractor.OutputWriter
+        @Override
         public void reset(long j) {
             this.startTimeUs = j;
             this.pendingOutputBytes = 0;
             this.outputFrameCount = 0L;
         }
 
-        @Override // androidx.media3.extractor.wav.WavExtractor.OutputWriter
+        @Override
         public void init(int i, long j) {
             WavSeekMap wavSeekMap = new WavSeekMap(this.wavFormat, 1, i, j);
             this.extractorOutput.seekMap(wavSeekMap);
@@ -215,7 +209,7 @@ public final class WavExtractor implements Extractor {
             this.trackOutput.durationUs(wavSeekMap.getDurationUs());
         }
 
-        @Override // androidx.media3.extractor.wav.WavExtractor.OutputWriter
+        @Override
         public boolean sampleData(ExtractorInput extractorInput, long j) throws IOException {
             int i;
             int i2;
@@ -247,9 +241,7 @@ public final class WavExtractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ImaAdPcmOutputWriter implements OutputWriter {
+    private static final class ImaAdPcmOutputWriter implements OutputWriter {
         private static final int[] INDEX_TABLE = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
         private static final int[] STEP_TABLE = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, TsExtractor.TS_STREAM_TYPE_HDMV_DTS, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
         private final ParsableByteArray decodedData;
@@ -291,7 +283,7 @@ public final class WavExtractor implements Extractor {
             this.format = new Format.Builder().setSampleMimeType(MimeTypes.AUDIO_RAW).setAverageBitrate(i3).setPeakBitrate(i3).setMaxInputSize(numOutputFramesToBytes(max, i)).setChannelCount(wavFormat.numChannels).setSampleRate(wavFormat.frameRateHz).setPcmEncoding(2).build();
         }
 
-        @Override // androidx.media3.extractor.wav.WavExtractor.OutputWriter
+        @Override
         public void reset(long j) {
             this.pendingInputBytes = 0;
             this.startTimeUs = j;
@@ -299,7 +291,7 @@ public final class WavExtractor implements Extractor {
             this.outputFrameCount = 0L;
         }
 
-        @Override // androidx.media3.extractor.wav.WavExtractor.OutputWriter
+        @Override
         public void init(int i, long j) {
             WavSeekMap wavSeekMap = new WavSeekMap(this.wavFormat, this.framesPerBlock, i, j);
             this.extractorOutput.seekMap(wavSeekMap);
@@ -307,59 +299,88 @@ public final class WavExtractor implements Extractor {
             this.trackOutput.durationUs(wavSeekMap.getDurationUs());
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:15:0x0047  */
-        /* JADX WARN: Removed duplicated region for block: B:7:0x0020  */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x0035 -> B:4:0x001b). Please submit an issue!!! */
-        @Override // androidx.media3.extractor.wav.WavExtractor.OutputWriter
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public boolean sampleData(ExtractorInput extractorInput, long j) throws IOException {
-            boolean z;
-            int i;
-            int numOutputBytesToFrames;
-            int i2;
-            int ceilDivide = Util.ceilDivide(this.targetSampleSizeFrames - numOutputBytesToFrames(this.pendingOutputBytes), this.framesPerBlock) * this.wavFormat.blockSize;
-            if (j != 0) {
-                z = false;
-                while (!z) {
-                    if (this.pendingInputBytes >= ceilDivide) {
-                        break;
-                    }
-                    int read = extractorInput.read(this.inputData, this.pendingInputBytes, (int) Math.min(ceilDivide - i2, j));
-                    if (read != -1) {
-                        this.pendingInputBytes += read;
-                    }
-                }
-                i = this.pendingInputBytes / this.wavFormat.blockSize;
-                if (i > 0) {
-                    decode(this.inputData, i, this.decodedData);
-                    this.pendingInputBytes -= i * this.wavFormat.blockSize;
-                    int limit = this.decodedData.limit();
-                    this.trackOutput.sampleData(this.decodedData, limit);
-                    int i3 = this.pendingOutputBytes + limit;
-                    this.pendingOutputBytes = i3;
-                    int numOutputBytesToFrames2 = numOutputBytesToFrames(i3);
-                    int i4 = this.targetSampleSizeFrames;
-                    if (numOutputBytesToFrames2 >= i4) {
-                        writeSampleMetadata(i4);
-                    }
-                }
-                if (z && (numOutputBytesToFrames = numOutputBytesToFrames(this.pendingOutputBytes)) > 0) {
-                    writeSampleMetadata(numOutputBytesToFrames);
-                }
-                return z;
-            }
-            z = true;
-            while (!z) {
-            }
-            i = this.pendingInputBytes / this.wavFormat.blockSize;
-            if (i > 0) {
-            }
-            if (z) {
-                writeSampleMetadata(numOutputBytesToFrames);
-            }
-            return z;
+        public boolean sampleData(androidx.media3.extractor.ExtractorInput r7, long r8) throws java.io.IOException {
+            /*
+                r6 = this;
+                int r0 = r6.targetSampleSizeFrames
+                int r1 = r6.pendingOutputBytes
+                int r1 = r6.numOutputBytesToFrames(r1)
+                int r0 = r0 - r1
+                int r1 = r6.framesPerBlock
+                int r0 = androidx.media3.common.util.Util.ceilDivide(r0, r1)
+                androidx.media3.extractor.wav.WavFormat r1 = r6.wavFormat
+                int r1 = r1.blockSize
+                int r0 = r0 * r1
+                r1 = 0
+                int r1 = (r8 > r1 ? 1 : (r8 == r1 ? 0 : -1))
+                r2 = 1
+                if (r1 != 0) goto L1d
+            L1b:
+                r1 = r2
+                goto L1e
+            L1d:
+                r1 = 0
+            L1e:
+                if (r1 != 0) goto L3e
+                int r3 = r6.pendingInputBytes
+                if (r3 >= r0) goto L3e
+                int r3 = r0 - r3
+                long r3 = (long) r3
+                long r3 = java.lang.Math.min(r3, r8)
+                int r3 = (int) r3
+                byte[] r4 = r6.inputData
+                int r5 = r6.pendingInputBytes
+                int r3 = r7.read(r4, r5, r3)
+                r4 = -1
+                if (r3 != r4) goto L38
+                goto L1b
+            L38:
+                int r4 = r6.pendingInputBytes
+                int r4 = r4 + r3
+                r6.pendingInputBytes = r4
+                goto L1e
+            L3e:
+                int r7 = r6.pendingInputBytes
+                androidx.media3.extractor.wav.WavFormat r8 = r6.wavFormat
+                int r8 = r8.blockSize
+                int r7 = r7 / r8
+                if (r7 <= 0) goto L75
+                byte[] r8 = r6.inputData
+                androidx.media3.common.util.ParsableByteArray r9 = r6.decodedData
+                r6.decode(r8, r7, r9)
+                int r8 = r6.pendingInputBytes
+                androidx.media3.extractor.wav.WavFormat r9 = r6.wavFormat
+                int r9 = r9.blockSize
+                int r7 = r7 * r9
+                int r8 = r8 - r7
+                r6.pendingInputBytes = r8
+                androidx.media3.common.util.ParsableByteArray r7 = r6.decodedData
+                int r7 = r7.limit()
+                androidx.media3.extractor.TrackOutput r8 = r6.trackOutput
+                androidx.media3.common.util.ParsableByteArray r9 = r6.decodedData
+                r8.sampleData(r9, r7)
+                int r8 = r6.pendingOutputBytes
+                int r8 = r8 + r7
+                r6.pendingOutputBytes = r8
+                int r7 = r6.numOutputBytesToFrames(r8)
+                int r8 = r6.targetSampleSizeFrames
+                if (r7 < r8) goto L75
+                r6.writeSampleMetadata(r8)
+            L75:
+                if (r1 == 0) goto L82
+                int r7 = r6.pendingOutputBytes
+                int r7 = r6.numOutputBytesToFrames(r7)
+                if (r7 <= 0) goto L82
+                r6.writeSampleMetadata(r7)
+            L82:
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.wav.WavExtractor.ImaAdPcmOutputWriter.sampleData(androidx.media3.extractor.ExtractorInput, long):boolean");
         }
 
         private void writeSampleMetadata(int i) {

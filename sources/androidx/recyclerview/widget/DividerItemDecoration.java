@@ -8,7 +8,6 @@ import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public class DividerItemDecoration extends RecyclerView.ItemDecoration {
     private static final int[] ATTRS = {16843284};
     public static final int HORIZONTAL = 0;
@@ -47,7 +46,7 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration {
         return this.mDivider;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
         if (recyclerView.getLayoutManager() == null || this.mDivider == null) {
             return;
@@ -105,7 +104,7 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration {
         canvas.restore();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.State state) {
         Drawable drawable = this.mDivider;
         if (drawable == null) {

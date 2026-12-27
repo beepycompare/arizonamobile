@@ -4,37 +4,38 @@ import android.os.Build;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import javax.annotation.Nullable;
-/* loaded from: classes6.dex */
 class Reflection {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isDefaultMethod(Method method) {
+    boolean isDefaultMethod(Method method) {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
+    Reflection() {
+    }
+
     @Nullable
-    public Object invokeDefaultMethod(Method method, Class<?> cls, Object obj, @Nullable Object[] objArr) throws Throwable {
+    Object invokeDefaultMethod(Method method, Class<?> cls, Object obj, @Nullable Object[] objArr) throws Throwable {
         throw new AssertionError();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String describeMethodParameter(Method method, int i) {
+    String describeMethodParameter(Method method, int i) {
         return "parameter #" + (i + 1);
     }
 
-    /* loaded from: classes6.dex */
     static class Java8 extends Reflection {
-        @Override // retrofit2.Reflection
+        Java8() {
+        }
+
+        @Override
         boolean isDefaultMethod(Method method) {
             return method.isDefault();
         }
 
-        @Override // retrofit2.Reflection
+        @Override
         Object invokeDefaultMethod(Method method, Class<?> cls, Object obj, @Nullable Object[] objArr) throws Throwable {
             return DefaultMethodSupport.invoke(method, cls, obj, objArr);
         }
 
-        @Override // retrofit2.Reflection
+        @Override
         String describeMethodParameter(Method method, int i) {
             Parameter parameter = method.getParameters()[i];
             if (parameter.isNamePresent()) {
@@ -44,14 +45,16 @@ class Reflection {
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class Android24 extends Reflection {
-        @Override // retrofit2.Reflection
+        Android24() {
+        }
+
+        @Override
         boolean isDefaultMethod(Method method) {
             return method.isDefault();
         }
 
-        @Override // retrofit2.Reflection
+        @Override
         Object invokeDefaultMethod(Method method, Class<?> cls, Object obj, @Nullable Object[] objArr) throws Throwable {
             if (Build.VERSION.SDK_INT < 26) {
                 throw new UnsupportedOperationException("Calling default methods on API 24 and 25 is not supported");

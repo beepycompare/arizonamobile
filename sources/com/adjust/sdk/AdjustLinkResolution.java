@@ -6,13 +6,11 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-/* loaded from: classes3.dex */
 public final class AdjustLinkResolution {
     private static volatile ExecutorService executor = null;
     private static final String[] expectedUrlHostSuffixArray = {"adjust.com", "adj.st", "go.link", "adjust.net.in", "adjust.cn", "adjust.world", "adjust.io"};
     private static final int maxRecursions = 10;
 
-    /* loaded from: classes3.dex */
     public interface AdjustLinkResolutionCallback {
         void resolvedLinkCallback(Uri uri);
     }
@@ -42,7 +40,6 @@ public final class AdjustLinkResolution {
         return urlMatchesSuffix(str, expectedUrlHostSuffixArray);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void requestAndResolve(URL url, int i, AdjustLinkResolutionCallback adjustLinkResolutionCallback) {
         HttpURLConnection httpURLConnection;
         URL convertToHttps = convertToHttps(url);
@@ -92,8 +89,8 @@ public final class AdjustLinkResolution {
                     }
                 }
             }
-            executor.execute(new Runnable() { // from class: com.adjust.sdk.AdjustLinkResolution.1
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     AdjustLinkResolution.requestAndResolve(url, 0, adjustLinkResolutionCallback);
                 }

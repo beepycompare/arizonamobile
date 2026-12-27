@@ -43,9 +43,7 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonatePayPassTie
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: DonatePayPassAdapter.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\u0010\u0000\n\u0002\b\u0004\u0018\u0000 \u001d2\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0002\u001c\u001dBQ\u0012\u0014\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0005\u0012\u001e\u0010\b\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00070\t\u0012\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00070\u0005¢\u0006\u0004\b\r\u0010\u000eJ\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0006H\u0016J\u0018\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0006H\u0016J\u0018\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u0017\u001a\u00020\u00032\u0006\u0010\u0011\u001a\u00020\u0006H\u0016J&\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u0017\u001a\u00020\u00032\u0006\u0010\u0011\u001a\u00020\u00062\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019H\u0016J\u0010\u0010\u001b\u001a\u00020\u00072\u0006\u0010\u0017\u001a\u00020\u0003H\u0016R\u001c\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\b\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00070\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassColumn;", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter$ColumnViewHolder;", "onClaimLevel", "Lkotlin/Function1;", "", "", "onShowTooltip", "Lkotlin/Function3;", "Landroid/view/View;", "", "onAnchorDetached", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;)V", "getItemId", "", "position", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "payloads", "", "", "onViewRecycled", "ColumnViewHolder", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn, ColumnViewHolder> {
     public static final int AVAILABLE_BUTTON_BORDER = 1308622847;
     public static final int AVAILABLE_BUTTON_END = -3968512;
@@ -53,22 +51,22 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
     public static final int AVAILABLE_CARD_END = -2131185151;
     public static final int AVAILABLE_CARD_START = Integer.MIN_VALUE;
     public static final Companion Companion = new Companion(null);
-    private static final DonatePayPassAdapter$Companion$DIFF_CALLBACK$1 DIFF_CALLBACK = new DiffUtil.ItemCallback<DonatePayPassColumn>() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonatePayPassAdapter$Companion$DIFF_CALLBACK$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final DonatePayPassAdapter$Companion$DIFF_CALLBACK$1 DIFF_CALLBACK = new DiffUtil.ItemCallback<DonatePayPassColumn>() {
+        @Override
         public boolean areItemsTheSame(DonatePayPassColumn oldItem, DonatePayPassColumn newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return oldItem.getReward().getId() == newItem.getReward().getId();
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(DonatePayPassColumn oldItem, DonatePayPassColumn newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return Intrinsics.areEqual(oldItem, newItem);
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public Object getChangePayload(DonatePayPassColumn oldItem, DonatePayPassColumn newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -88,13 +86,11 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
     private final Function1<Integer, Unit> onClaimLevel;
     private final Function3<View, String, String, Unit> onShowTooltip;
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
-    public /* bridge */ /* synthetic */ void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i, List list) {
+    @Override
+    public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i, List list) {
         onBindViewHolder((ColumnViewHolder) viewHolder, i, (List<Object>) list);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public DonatePayPassAdapter(Function1<? super Integer, Unit> function1, Function3<? super View, ? super String, ? super String, Unit> onShowTooltip, Function1<? super View, Unit> onAnchorDetached) {
         super(DIFF_CALLBACK);
         Intrinsics.checkNotNullParameter(onShowTooltip, "onShowTooltip");
@@ -105,12 +101,12 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
         setHasStableIds(true);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public long getItemId(int i) {
         return getItem(i).getReward().getId();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public ColumnViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         DonatePayPassColumnBinding inflate = DonatePayPassColumnBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
@@ -118,7 +114,7 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
         return new ColumnViewHolder(inflate, this.onClaimLevel, this.onShowTooltip, this.onAnchorDetached);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(ColumnViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         DonatePayPassColumn item = getItem(i);
@@ -151,16 +147,14 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
         holder.bindStatus(item3);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onViewRecycled(ColumnViewHolder holder) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.recycle();
         super.onViewRecycled((DonatePayPassAdapter) holder);
     }
 
-    /* compiled from: DonatePayPassAdapter.kt */
     @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001BY\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0014\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0005\u0012\u001e\u0010\b\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00070\t\u0012\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00070\u0005¢\u0006\u0004\b\r\u0010\u000eJ\u000e\u0010\u0015\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0017J\u000e\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0017J\u0006\u0010\u0019\u001a\u00020\u0007J\u0010\u0010\u001a\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0010\u0010\u001b\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0010\u0010\u001c\u001a\u00020\u00072\u0006\u0010\u001d\u001a\u00020\u001eH\u0002J\u0018\u0010\u001f\u001a\u00020\u00072\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010$\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0010\u0010%\u001a\u00020\u00072\u0006\u0010&\u001a\u00020'H\u0002J\u0010\u0010(\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J$\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\u00062\b\b\u0002\u0010,\u001a\u00020'2\b\b\u0002\u0010-\u001a\u00020'H\u0002J\b\u0010.\u001a\u00020\u0007H\u0002J\u0010\u0010/\u001a\u00020\u00072\u0006\u00100\u001a\u000201H\u0002J\u0010\u00102\u001a\u00020\u00072\u0006\u00103\u001a\u000204H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\b\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00070\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000f\u001a\n \u0011*\u0004\u0018\u00010\u00100\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00065"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter$ColumnViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DonatePayPassColumnBinding;", "onClaimLevel", "Lkotlin/Function1;", "", "", "onShowTooltip", "Lkotlin/Function3;", "Landroid/view/View;", "", "onAnchorDetached", "<init>", "(Lru/mrlargha/commonui/databinding/DonatePayPassColumnBinding;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;)V", "inflater", "Landroid/view/LayoutInflater;", "kotlin.jvm.PlatformType", "cornerRadius", "", "prizeGap", "bind", "item", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassColumn;", "bindStatus", "recycle", "bindPrice", "bindClaim", "bindPrizes", "reward", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassReward;", "bindPrize", "prizeBinding", "Lru/mrlargha/commonui/databinding/DonatePayPassPrizeBinding;", "prize", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassPrize;", "bindTierVisuals", "applyMarker", "reached", "", "applyProgress", "progressFill", "Landroid/graphics/drawable/Drawable;", "color", "leftRound", "rightRound", "clearPrizeImages", "clearImage", "image", "Landroid/widget/ImageView;", "preferVerticalScroll", "scroll", "Landroidx/core/widget/NestedScrollView;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ColumnViewHolder extends RecyclerView.ViewHolder {
         private final DonatePayPassColumnBinding binding;
         private final float cornerRadius;
@@ -170,11 +164,9 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
         private final Function3<View, String, String, Unit> onShowTooltip;
         private final int prizeGap;
 
-        /* compiled from: DonatePayPassAdapter.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[DonatePayPassTierStatus.values().length];
@@ -194,8 +186,6 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
             }
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         public ColumnViewHolder(DonatePayPassColumnBinding binding, Function1<? super Integer, Unit> function1, Function3<? super View, ? super String, ? super String, Unit> onShowTooltip, Function1<? super View, Unit> onAnchorDetached) {
             super(binding.getRoot());
             Intrinsics.checkNotNullParameter(binding, "binding");
@@ -275,8 +265,8 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
             paypassTierButton.setAlpha(donatePayPassColumn.getPending() ? 0.7f : 1.0f);
             if (z) {
                 final int id = donatePayPassColumn.getReward().getId();
-                paypassTierButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonatePayPassAdapter$ColumnViewHolder$$ExternalSyntheticLambda0
-                    @Override // android.view.View.OnClickListener
+                paypassTierButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         DonatePayPassAdapter.ColumnViewHolder.bindClaim$lambda$0(DonatePayPassAdapter.ColumnViewHolder.this, id, view);
                     }
@@ -286,8 +276,7 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
             paypassTierButton.setOnClickListener(null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void bindClaim$lambda$0(ColumnViewHolder columnViewHolder, int i, View view) {
+        static final void bindClaim$lambda$0(ColumnViewHolder columnViewHolder, int i, View view) {
             Function1<Integer, Unit> function1 = columnViewHolder.onClaimLevel;
             if (function1 != null) {
                 function1.invoke(Integer.valueOf(i));
@@ -354,30 +343,28 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
                 donatePayPassPrizeBinding.getRoot().setOnLongClickListener(null);
                 return;
             }
-            donatePayPassPrizeBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonatePayPassAdapter$ColumnViewHolder$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
+            donatePayPassPrizeBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DonatePayPassAdapter.ColumnViewHolder.bindPrize$lambda$1(DonatePayPassAdapter.ColumnViewHolder.this, donatePayPassPrizeBinding, title2, description, view);
                 }
             });
-            donatePayPassPrizeBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonatePayPassAdapter$ColumnViewHolder$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnLongClickListener
+            donatePayPassPrizeBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
                 public final boolean onLongClick(View view) {
                     return DonatePayPassAdapter.ColumnViewHolder.bindPrize$lambda$2(DonatePayPassAdapter.ColumnViewHolder.this, donatePayPassPrizeBinding, title2, description, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void bindPrize$lambda$1(ColumnViewHolder columnViewHolder, DonatePayPassPrizeBinding donatePayPassPrizeBinding, String str, String str2, View view) {
+        static final void bindPrize$lambda$1(ColumnViewHolder columnViewHolder, DonatePayPassPrizeBinding donatePayPassPrizeBinding, String str, String str2, View view) {
             Function3<View, String, String, Unit> function3 = columnViewHolder.onShowTooltip;
             CustomCardView root = donatePayPassPrizeBinding.getRoot();
             Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
             function3.invoke(root, str, str2);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean bindPrize$lambda$2(ColumnViewHolder columnViewHolder, DonatePayPassPrizeBinding donatePayPassPrizeBinding, String str, String str2, View view) {
+        static final boolean bindPrize$lambda$2(ColumnViewHolder columnViewHolder, DonatePayPassPrizeBinding donatePayPassPrizeBinding, String str, String str2, View view) {
             Function3<View, String, String, Unit> function3 = columnViewHolder.onShowTooltip;
             CustomCardView root = donatePayPassPrizeBinding.getRoot();
             Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
@@ -456,7 +443,7 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
             paypassProgressGap.setVisibility(donatePayPassColumn.isLast() ? 8 : 0);
         }
 
-        static /* synthetic */ Drawable progressFill$default(ColumnViewHolder columnViewHolder, int i, boolean z, boolean z2, int i2, Object obj) {
+        static Drawable progressFill$default(ColumnViewHolder columnViewHolder, int i, boolean z, boolean z2, int i2, Object obj) {
             if ((i2 & 2) != 0) {
                 z = false;
             }
@@ -512,49 +499,75 @@ public final class DonatePayPassAdapter extends ListAdapter<DonatePayPassColumn,
             final Ref.FloatRef floatRef = new Ref.FloatRef();
             final Ref.FloatRef floatRef2 = new Ref.FloatRef();
             final int scaledTouchSlop = ViewConfiguration.get(nestedScrollView.getContext()).getScaledTouchSlop();
-            nestedScrollView.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonatePayPassAdapter$ColumnViewHolder$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnTouchListener
+            nestedScrollView.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     return DonatePayPassAdapter.ColumnViewHolder.preferVerticalScroll$lambda$0(Ref.FloatRef.this, floatRef2, scaledTouchSlop, view, motionEvent);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Code restructure failed: missing block: B:8:0x000e, code lost:
-            if (r0 != 3) goto L8;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public static final boolean preferVerticalScroll$lambda$0(Ref.FloatRef floatRef, Ref.FloatRef floatRef2, int i, View view, MotionEvent motionEvent) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                floatRef.element = motionEvent.getX();
-                floatRef2.element = motionEvent.getY();
-                view.getParent().requestDisallowInterceptTouchEvent(true);
-            } else {
-                if (actionMasked != 1) {
-                    if (actionMasked == 2) {
-                        float abs = Math.abs(motionEvent.getX() - floatRef.element);
-                        float abs2 = Math.abs(motionEvent.getY() - floatRef2.element);
-                        float f = i;
-                        if (abs > f || abs2 > f) {
-                            view.getParent().requestDisallowInterceptTouchEvent(abs2 > abs);
-                        }
-                    }
-                }
-                view.getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            return false;
+        static final boolean preferVerticalScroll$lambda$0(kotlin.jvm.internal.Ref.FloatRef r4, kotlin.jvm.internal.Ref.FloatRef r5, int r6, android.view.View r7, android.view.MotionEvent r8) {
+            /*
+                int r0 = r8.getActionMasked()
+                r1 = 0
+                r2 = 1
+                if (r0 == 0) goto L46
+                if (r0 == r2) goto L3e
+                r3 = 2
+                if (r0 == r3) goto L11
+                r4 = 3
+                if (r0 == r4) goto L3e
+                goto L59
+            L11:
+                float r0 = r8.getX()
+                float r4 = r4.element
+                float r0 = r0 - r4
+                float r4 = java.lang.Math.abs(r0)
+                float r8 = r8.getY()
+                float r5 = r5.element
+                float r8 = r8 - r5
+                float r5 = java.lang.Math.abs(r8)
+                float r6 = (float) r6
+                int r8 = (r4 > r6 ? 1 : (r4 == r6 ? 0 : -1))
+                if (r8 > 0) goto L30
+                int r6 = (r5 > r6 ? 1 : (r5 == r6 ? 0 : -1))
+                if (r6 <= 0) goto L59
+            L30:
+                android.view.ViewParent r6 = r7.getParent()
+                int r4 = (r5 > r4 ? 1 : (r5 == r4 ? 0 : -1))
+                if (r4 <= 0) goto L39
+                goto L3a
+            L39:
+                r2 = r1
+            L3a:
+                r6.requestDisallowInterceptTouchEvent(r2)
+                goto L59
+            L3e:
+                android.view.ViewParent r4 = r7.getParent()
+                r4.requestDisallowInterceptTouchEvent(r1)
+                goto L59
+            L46:
+                float r6 = r8.getX()
+                r4.element = r6
+                float r4 = r8.getY()
+                r5.element = r4
+                android.view.ViewParent r4 = r7.getParent()
+                r4.requestDisallowInterceptTouchEvent(r2)
+            L59:
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonatePayPassAdapter.ColumnViewHolder.preferVerticalScroll$lambda$0(kotlin.jvm.internal.Ref$FloatRef, kotlin.jvm.internal.Ref$FloatRef, int, android.view.View, android.view.MotionEvent):boolean");
         }
     }
 
-    /* compiled from: DonatePayPassAdapter.kt */
     @Metadata(d1 = {"\u0000!\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\n\n\u0002\b\u0003*\u0001\u0012\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0013¨\u0006\u0014"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter$Companion;", "", "<init>", "()V", "PAYLOAD_STATUS", "", "GOLD", "", "HEADER_DARK", "AVAILABLE_CARD_START", "AVAILABLE_CARD_END", "AVAILABLE_BUTTON_START", "AVAILABLE_BUTTON_END", "AVAILABLE_BUTTON_BORDER", "LOCKED_CARD_END", "LOCKED_BUTTON", "RECEIVED_BUTTON", "DIFF_CALLBACK", "ru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter$Companion$DIFF_CALLBACK$1", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter$Companion$DIFF_CALLBACK$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

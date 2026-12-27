@@ -8,7 +8,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.lang.reflect.Array;
 import java.text.DecimalFormat;
-/* loaded from: classes2.dex */
 public abstract class TimeCycleSplineSet {
     protected static final int CURVE_OFFSET = 2;
     protected static final int CURVE_PERIOD = 1;
@@ -39,8 +38,7 @@ public abstract class TimeCycleSplineSet {
         this.mType = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float calcWave(float f) {
+    protected float calcWave(float f) {
         switch (this.mWaveShape) {
             case 1:
                 return Math.signum(f * sVal2PI);
@@ -64,8 +62,7 @@ public abstract class TimeCycleSplineSet {
         return this.mCurveFit;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setStartTime(long j) {
+    protected void setStartTime(long j) {
         this.mLastTime = j;
     }
 
@@ -81,7 +78,6 @@ public abstract class TimeCycleSplineSet {
         this.mCount++;
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomSet extends TimeCycleSplineSet {
         String mAttributeName;
         KeyFrameArray.CustomArray mConstraintAttributeList;
@@ -94,7 +90,7 @@ public abstract class TimeCycleSplineSet {
             this.mConstraintAttributeList = customArray;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet
+        @Override
         public void setup(int i) {
             float[] fArr;
             int size = this.mConstraintAttributeList.size();
@@ -124,7 +120,7 @@ public abstract class TimeCycleSplineSet {
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet
+        @Override
         public void setPoint(int i, float f, float f2, int i2, float f3) {
             throw new RuntimeException("don't call for custom attribute call setPoint(pos, ConstraintAttribute,...)");
         }
@@ -205,7 +201,6 @@ public abstract class TimeCycleSplineSet {
         this.mCurveFit = CurveFit.get(i, dArr, dArr2);
     }
 
-    /* loaded from: classes2.dex */
     protected static class Sort {
         protected Sort() {
         }
@@ -257,7 +252,6 @@ public abstract class TimeCycleSplineSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomVarSet extends TimeCycleSplineSet {
         String mAttributeName;
         KeyFrameArray.CustomVar mConstraintAttributeList;
@@ -270,7 +264,7 @@ public abstract class TimeCycleSplineSet {
             this.mConstraintAttributeList = customVar;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet
+        @Override
         public void setup(int i) {
             float[] fArr;
             int size = this.mConstraintAttributeList.size();
@@ -300,7 +294,7 @@ public abstract class TimeCycleSplineSet {
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet
+        @Override
         public void setPoint(int i, float f, float f2, int i2, float f3) {
             throw new RuntimeException("don't call for custom attribute call setPoint(pos, ConstraintAttribute,...)");
         }

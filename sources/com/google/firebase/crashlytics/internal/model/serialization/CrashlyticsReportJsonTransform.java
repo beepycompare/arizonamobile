@@ -22,12 +22,10 @@ import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class CrashlyticsReportJsonTransform {
     private static final DataEncoder CRASHLYTICS_REPORT_JSON_ENCODER = new JsonDataEncoderBuilder().configureWith(AutoCrashlyticsReportEncoder.CONFIG).ignoreNullValues(true).build();
 
-    /* loaded from: classes4.dex */
-    public interface ObjectParser<T> {
+    private interface ObjectParser<T> {
         T parse(JsonReader jsonReader) throws IOException;
     }
 
@@ -301,8 +299,8 @@ public class CrashlyticsReportJsonTransform {
                     builder.setDevice(parseDevice(jsonReader));
                     break;
                 case 5:
-                    builder.setEvents(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda4
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setEvents(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.Session.Event parseEvent;
                             parseEvent = CrashlyticsReportJsonTransform.parseEvent(jsonReader2);
@@ -344,8 +342,8 @@ public class CrashlyticsReportJsonTransform {
             String nextName = jsonReader.nextName();
             nextName.hashCode();
             if (nextName.equals(OriginalTzArchiveManifestParser.FILES_ROOT)) {
-                builder.setFiles(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda7
-                    @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                builder.setFiles(parseArray(jsonReader, new ObjectParser() {
+                    @Override
                     public final Object parse(JsonReader jsonReader2) {
                         CrashlyticsReport.FilesPayload.File parseFile;
                         parseFile = CrashlyticsReportJsonTransform.parseFile(jsonReader2);
@@ -427,8 +425,8 @@ public class CrashlyticsReportJsonTransform {
             }
             switch (c) {
                 case 0:
-                    builder.setBuildIdMappingForArch(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda1
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setBuildIdMappingForArch(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch parseBuildIdMappingForArch;
                             parseBuildIdMappingForArch = CrashlyticsReportJsonTransform.parseBuildIdMappingForArch(jsonReader2);
@@ -855,8 +853,8 @@ public class CrashlyticsReportJsonTransform {
             }
             switch (c) {
                 case 0:
-                    builder.setAppProcessDetails(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda3
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setAppProcessDetails(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.Session.Event.Application.ProcessDetails parseProcessDetails;
                             parseProcessDetails = CrashlyticsReportJsonTransform.parseProcessDetails(jsonReader2);
@@ -871,8 +869,8 @@ public class CrashlyticsReportJsonTransform {
                     builder.setExecution(parseEventExecution(jsonReader));
                     break;
                 case 3:
-                    builder.setInternalKeys(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda2
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setInternalKeys(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.CustomAttribute parseCustomAttribute;
                             parseCustomAttribute = CrashlyticsReportJsonTransform.parseCustomAttribute(jsonReader2);
@@ -881,8 +879,8 @@ public class CrashlyticsReportJsonTransform {
                     }));
                     break;
                 case 4:
-                    builder.setCustomAttributes(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda2
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setCustomAttributes(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.CustomAttribute parseCustomAttribute;
                             parseCustomAttribute = CrashlyticsReportJsonTransform.parseCustomAttribute(jsonReader2);
@@ -1004,8 +1002,8 @@ public class CrashlyticsReportJsonTransform {
                     builder.setAppExitInfo(parseAppExitInfo(jsonReader));
                     break;
                 case 1:
-                    builder.setThreads(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda5
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setThreads(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.Session.Event.Application.Execution.Thread parseEventThread;
                             parseEventThread = CrashlyticsReportJsonTransform.parseEventThread(jsonReader2);
@@ -1017,8 +1015,8 @@ public class CrashlyticsReportJsonTransform {
                     builder.setSignal(parseEventSignal(jsonReader));
                     break;
                 case 3:
-                    builder.setBinaries(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda6
-                        @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                    builder.setBinaries(parseArray(jsonReader, new ObjectParser() {
+                        @Override
                         public final Object parse(JsonReader jsonReader2) {
                             CrashlyticsReport.Session.Event.Application.Execution.BinaryImage parseEventBinaryImage;
                             parseEventBinaryImage = CrashlyticsReportJsonTransform.parseEventBinaryImage(jsonReader2);
@@ -1407,8 +1405,8 @@ public class CrashlyticsReportJsonTransform {
             String nextName = jsonReader.nextName();
             nextName.hashCode();
             if (nextName.equals("assignments")) {
-                builder.setRolloutAssignments(parseArray(jsonReader, new ObjectParser() { // from class: com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform$$ExternalSyntheticLambda8
-                    @Override // com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform.ObjectParser
+                builder.setRolloutAssignments(parseArray(jsonReader, new ObjectParser() {
+                    @Override
                     public final Object parse(JsonReader jsonReader2) {
                         CrashlyticsReport.Session.Event.RolloutAssignment parseEventRolloutsAssignment;
                         parseEventRolloutsAssignment = CrashlyticsReportJsonTransform.parseEventRolloutsAssignment(jsonReader2);

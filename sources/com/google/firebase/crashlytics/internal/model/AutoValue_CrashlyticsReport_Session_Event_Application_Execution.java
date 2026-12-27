@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution extends CrashlyticsReport.Session.Event.Application.Execution {
     private final CrashlyticsReport.ApplicationExitInfo appExitInfo;
     private final List<CrashlyticsReport.Session.Event.Application.Execution.BinaryImage> binaries;
@@ -18,27 +17,27 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution exte
         this.binaries = list2;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution
+    @Override
     public List<CrashlyticsReport.Session.Event.Application.Execution.Thread> getThreads() {
         return this.threads;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution
+    @Override
     public CrashlyticsReport.Session.Event.Application.Execution.Exception getException() {
         return this.exception;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution
+    @Override
     public CrashlyticsReport.ApplicationExitInfo getAppExitInfo() {
         return this.appExitInfo;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution
+    @Override
     public CrashlyticsReport.Session.Event.Application.Execution.Signal getSignal() {
         return this.signal;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution
+    @Override
     public List<CrashlyticsReport.Session.Event.Application.Execution.BinaryImage> getBinaries() {
         return this.binaries;
     }
@@ -78,34 +77,35 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution exte
         return this.binaries.hashCode() ^ ((((hashCode2 ^ (applicationExitInfo != null ? applicationExitInfo.hashCode() : 0)) * 1000003) ^ this.signal.hashCode()) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Builder {
         private CrashlyticsReport.ApplicationExitInfo appExitInfo;
         private List<CrashlyticsReport.Session.Event.Application.Execution.BinaryImage> binaries;
         private CrashlyticsReport.Session.Event.Application.Execution.Exception exception;
         private CrashlyticsReport.Session.Event.Application.Execution.Signal signal;
         private List<CrashlyticsReport.Session.Event.Application.Execution.Thread> threads;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Builder setThreads(List<CrashlyticsReport.Session.Event.Application.Execution.Thread> list) {
             this.threads = list;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Builder setException(CrashlyticsReport.Session.Event.Application.Execution.Exception exception) {
             this.exception = exception;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Builder setAppExitInfo(CrashlyticsReport.ApplicationExitInfo applicationExitInfo) {
             this.appExitInfo = applicationExitInfo;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Builder setSignal(CrashlyticsReport.Session.Event.Application.Execution.Signal signal) {
             if (signal == null) {
                 throw new NullPointerException("Null signal");
@@ -114,7 +114,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution exte
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Builder setBinaries(List<CrashlyticsReport.Session.Event.Application.Execution.BinaryImage> list) {
             if (list == null) {
                 throw new NullPointerException("Null binaries");
@@ -123,7 +123,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution exte
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution build() {
             if (this.signal == null || this.binaries == null) {
                 StringBuilder sb = new StringBuilder();

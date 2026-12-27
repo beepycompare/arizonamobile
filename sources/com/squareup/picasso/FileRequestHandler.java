@@ -8,20 +8,17 @@ import com.squareup.picasso.Picasso;
 import com.squareup.picasso.RequestHandler;
 import java.io.IOException;
 import okio.Okio;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class FileRequestHandler extends ContentStreamRequestHandler {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FileRequestHandler(Context context) {
+class FileRequestHandler extends ContentStreamRequestHandler {
+    FileRequestHandler(Context context) {
         super(context);
     }
 
-    @Override // com.squareup.picasso.ContentStreamRequestHandler, com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         return UtilsKt.SCHEME_FILE.equals(request.uri.getScheme());
     }
 
-    @Override // com.squareup.picasso.ContentStreamRequestHandler, com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         return new RequestHandler.Result(null, Okio.source(getInputStream(request)), Picasso.LoadedFrom.DISK, getFileExifRotation(request.uri));
     }

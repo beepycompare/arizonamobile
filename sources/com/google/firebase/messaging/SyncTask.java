@@ -14,9 +14,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class SyncTask implements Runnable {
+class SyncTask implements Runnable {
     private final FirebaseMessaging firebaseMessaging;
     private final long nextDelaySeconds;
     ExecutorService processorExecutor = new ThreadPoolExecutor(0, 1, 30, TimeUnit.SECONDS, new LinkedBlockingQueue(), new NamedThreadFactory("firebase-iid-executor"));
@@ -30,7 +28,7 @@ public class SyncTask implements Runnable {
         newWakeLock.setReferenceCounted(false);
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         if (ServiceStarter.getInstance().hasWakeLockPermission(getContext())) {
             this.syncWakeLock.acquire();
@@ -113,7 +111,6 @@ public class SyncTask implements Runnable {
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
     }
 
-    /* loaded from: classes4.dex */
     static class ConnectivityChangeReceiver extends BroadcastReceiver {
         private Context receiverContext;
         private SyncTask task;
@@ -135,7 +132,7 @@ public class SyncTask implements Runnable {
             }
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             SyncTask syncTask = this.task;
             if (syncTask != null && syncTask.isDeviceConnected()) {

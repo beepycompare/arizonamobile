@@ -65,7 +65,6 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public abstract class FragmentManager implements FragmentResultOwner {
     private static boolean DEBUG = false;
     private static final String EXTRA_CREATED_FILLIN_INTENT = "androidx.fragment.extra.ACTIVITY_OPTIONS_BUNDLE";
@@ -100,8 +99,8 @@ public abstract class FragmentManager implements FragmentResultOwner {
     private final ArrayList<OpGenerator> mPendingActions = new ArrayList<>();
     private final FragmentStore mFragmentStore = new FragmentStore();
     private final FragmentLayoutInflaterFactory mLayoutInflaterFactory = new FragmentLayoutInflaterFactory(this);
-    private final OnBackPressedCallback mOnBackPressedCallback = new OnBackPressedCallback(false) { // from class: androidx.fragment.app.FragmentManager.1
-        @Override // androidx.activity.OnBackPressedCallback
+    private final OnBackPressedCallback mOnBackPressedCallback = new OnBackPressedCallback(false) {
+        @Override
         public void handleOnBackPressed() {
             FragmentManager.this.handleOnBackPressed();
         }
@@ -112,75 +111,74 @@ public abstract class FragmentManager implements FragmentResultOwner {
     private final Map<String, LifecycleAwareResultListener> mResultListeners = Collections.synchronizedMap(new HashMap());
     private final FragmentLifecycleCallbacksDispatcher mLifecycleCallbacksDispatcher = new FragmentLifecycleCallbacksDispatcher(this);
     private final CopyOnWriteArrayList<FragmentOnAttachListener> mOnAttachListeners = new CopyOnWriteArrayList<>();
-    private final Consumer<Configuration> mOnConfigurationChangedListener = new Consumer() { // from class: androidx.fragment.app.FragmentManager$$ExternalSyntheticLambda0
-        @Override // androidx.core.util.Consumer
+    private final Consumer<Configuration> mOnConfigurationChangedListener = new Consumer() {
+        @Override
         public final void accept(Object obj) {
             FragmentManager.this.m8744lambda$new$0$androidxfragmentappFragmentManager((Configuration) obj);
         }
     };
-    private final Consumer<Integer> mOnTrimMemoryListener = new Consumer() { // from class: androidx.fragment.app.FragmentManager$$ExternalSyntheticLambda1
-        @Override // androidx.core.util.Consumer
+    private final Consumer<Integer> mOnTrimMemoryListener = new Consumer() {
+        @Override
         public final void accept(Object obj) {
             FragmentManager.this.m8745lambda$new$1$androidxfragmentappFragmentManager((Integer) obj);
         }
     };
-    private final Consumer<MultiWindowModeChangedInfo> mOnMultiWindowModeChangedListener = new Consumer() { // from class: androidx.fragment.app.FragmentManager$$ExternalSyntheticLambda2
-        @Override // androidx.core.util.Consumer
+    private final Consumer<MultiWindowModeChangedInfo> mOnMultiWindowModeChangedListener = new Consumer() {
+        @Override
         public final void accept(Object obj) {
             FragmentManager.this.m8746lambda$new$2$androidxfragmentappFragmentManager((MultiWindowModeChangedInfo) obj);
         }
     };
-    private final Consumer<PictureInPictureModeChangedInfo> mOnPictureInPictureModeChangedListener = new Consumer() { // from class: androidx.fragment.app.FragmentManager$$ExternalSyntheticLambda3
-        @Override // androidx.core.util.Consumer
+    private final Consumer<PictureInPictureModeChangedInfo> mOnPictureInPictureModeChangedListener = new Consumer() {
+        @Override
         public final void accept(Object obj) {
             FragmentManager.this.m8747lambda$new$3$androidxfragmentappFragmentManager((PictureInPictureModeChangedInfo) obj);
         }
     };
-    private final MenuProvider mMenuProvider = new MenuProvider() { // from class: androidx.fragment.app.FragmentManager.2
-        @Override // androidx.core.view.MenuProvider
+    private final MenuProvider mMenuProvider = new MenuProvider() {
+        @Override
         public void onPrepareMenu(Menu menu) {
             FragmentManager.this.dispatchPrepareOptionsMenu(menu);
         }
 
-        @Override // androidx.core.view.MenuProvider
+        @Override
         public void onCreateMenu(Menu menu, MenuInflater menuInflater) {
             FragmentManager.this.dispatchCreateOptionsMenu(menu, menuInflater);
         }
 
-        @Override // androidx.core.view.MenuProvider
+        @Override
         public boolean onMenuItemSelected(MenuItem menuItem) {
             return FragmentManager.this.dispatchOptionsItemSelected(menuItem);
         }
 
-        @Override // androidx.core.view.MenuProvider
+        @Override
         public void onMenuClosed(Menu menu) {
             FragmentManager.this.dispatchOptionsMenuClosed(menu);
         }
     };
     int mCurState = -1;
     private FragmentFactory mFragmentFactory = null;
-    private FragmentFactory mHostFragmentFactory = new FragmentFactory() { // from class: androidx.fragment.app.FragmentManager.3
-        @Override // androidx.fragment.app.FragmentFactory
+    private FragmentFactory mHostFragmentFactory = new FragmentFactory() {
+        @Override
         public Fragment instantiate(ClassLoader classLoader, String str) {
             return FragmentManager.this.getHost().instantiate(FragmentManager.this.getHost().getContext(), str, null);
         }
     };
     private SpecialEffectsControllerFactory mSpecialEffectsControllerFactory = null;
-    private SpecialEffectsControllerFactory mDefaultSpecialEffectsControllerFactory = new SpecialEffectsControllerFactory() { // from class: androidx.fragment.app.FragmentManager.4
-        @Override // androidx.fragment.app.SpecialEffectsControllerFactory
+    private SpecialEffectsControllerFactory mDefaultSpecialEffectsControllerFactory = new SpecialEffectsControllerFactory() {
+        @Override
         public SpecialEffectsController createController(ViewGroup viewGroup) {
             return new DefaultSpecialEffectsController(viewGroup);
         }
     };
     ArrayDeque<LaunchedFragmentInfo> mLaunchedFragments = new ArrayDeque<>();
-    private Runnable mExecCommit = new Runnable() { // from class: androidx.fragment.app.FragmentManager.5
-        @Override // java.lang.Runnable
+    private Runnable mExecCommit = new Runnable() {
+        @Override
         public void run() {
             FragmentManager.this.execPendingActions(true);
         }
     };
 
-    /* loaded from: classes2.dex */
     public interface BackStackEntry {
         @Deprecated
         CharSequence getBreadCrumbShortTitle();
@@ -199,7 +197,6 @@ public abstract class FragmentManager implements FragmentResultOwner {
         String getName();
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class FragmentLifecycleCallbacks {
         @Deprecated
         public void onFragmentActivityCreated(FragmentManager fragmentManager, Fragment fragment, Bundle bundle) {
@@ -245,7 +242,6 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface OnBackStackChangedListener {
         default void onBackStackChangeCommitted(Fragment fragment, boolean z) {
         }
@@ -256,14 +252,11 @@ public abstract class FragmentManager implements FragmentResultOwner {
         void onBackStackChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface OpGenerator {
+    interface OpGenerator {
         boolean generateOps(ArrayList<BackStackRecord> arrayList, ArrayList<Boolean> arrayList2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int reverseTransit(int i) {
+    static int reverseTransit(int i) {
         if (i != 4097) {
             if (i != 8194) {
                 if (i != 8197) {
@@ -291,7 +284,6 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return DEBUG || Log.isLoggable(TAG, i);
     }
 
-    /* loaded from: classes2.dex */
     private static class LifecycleAwareResultListener implements FragmentResultListener {
         private final Lifecycle mLifecycle;
         private final FragmentResultListener mListener;
@@ -307,7 +299,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             return this.mLifecycle.getCurrentState().isAtLeast(state);
         }
 
-        @Override // androidx.fragment.app.FragmentResultListener
+        @Override
         public void onFragmentResult(String str, Bundle bundle) {
             this.mListener.onFragmentResult(str, bundle);
         }
@@ -317,33 +309,25 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-fragment-app-FragmentManager  reason: not valid java name */
-    public /* synthetic */ void m8744lambda$new$0$androidxfragmentappFragmentManager(Configuration configuration) {
+    void m8744lambda$new$0$androidxfragmentappFragmentManager(Configuration configuration) {
         if (isParentAdded()) {
             dispatchConfigurationChanged(configuration, false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$androidx-fragment-app-FragmentManager  reason: not valid java name */
-    public /* synthetic */ void m8745lambda$new$1$androidxfragmentappFragmentManager(Integer num) {
+    void m8745lambda$new$1$androidxfragmentappFragmentManager(Integer num) {
         if (isParentAdded() && num.intValue() == 80) {
             dispatchLowMemory(false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$androidx-fragment-app-FragmentManager  reason: not valid java name */
-    public /* synthetic */ void m8746lambda$new$2$androidxfragmentappFragmentManager(MultiWindowModeChangedInfo multiWindowModeChangedInfo) {
+    void m8746lambda$new$2$androidxfragmentappFragmentManager(MultiWindowModeChangedInfo multiWindowModeChangedInfo) {
         if (isParentAdded()) {
             dispatchMultiWindowModeChanged(multiWindowModeChangedInfo.isInMultiWindowMode(), false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$3$androidx-fragment-app-FragmentManager  reason: not valid java name */
-    public /* synthetic */ void m8747lambda$new$3$androidxfragmentappFragmentManager(PictureInPictureModeChangedInfo pictureInPictureModeChangedInfo) {
+    void m8747lambda$new$3$androidxfragmentappFragmentManager(PictureInPictureModeChangedInfo pictureInPictureModeChangedInfo) {
         if (isParentAdded()) {
             dispatchPictureInPictureModeChanged(pictureInPictureModeChangedInfo.isInPictureInPictureMode(), false);
         }
@@ -396,8 +380,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isPrimaryNavigation(Fragment fragment) {
+    boolean isPrimaryNavigation(Fragment fragment) {
         if (fragment == null) {
             return true;
         }
@@ -405,16 +388,14 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return fragment.equals(fragmentManager.getPrimaryNavigationFragment()) && isPrimaryNavigation(fragmentManager.mParent);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isParentMenuVisible(Fragment fragment) {
+    boolean isParentMenuVisible(Fragment fragment) {
         if (fragment == null) {
             return true;
         }
         return fragment.isMenuVisible();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isParentHidden(Fragment fragment) {
+    boolean isParentHidden(Fragment fragment) {
         if (fragment == null) {
             return false;
         }
@@ -462,8 +443,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         popBackStack(i, i2, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void popBackStack(int i, int i2, boolean z) {
+    void popBackStack(int i, int i2, boolean z) {
         if (i < 0) {
             throw new IllegalArgumentException("Bad id: " + i);
         }
@@ -525,7 +505,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    @Override // androidx.fragment.app.FragmentResultOwner
+    @Override
     public final void setFragmentResult(String str, Bundle bundle) {
         LifecycleAwareResultListener lifecycleAwareResultListener = this.mResultListeners.get(str);
         if (lifecycleAwareResultListener != null && lifecycleAwareResultListener.isAtLeast(Lifecycle.State.STARTED)) {
@@ -538,7 +518,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    @Override // androidx.fragment.app.FragmentResultOwner
+    @Override
     public final void clearFragmentResult(String str) {
         this.mResults.remove(str);
         if (isLoggingEnabled(2)) {
@@ -546,14 +526,14 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    @Override // androidx.fragment.app.FragmentResultOwner
+    @Override
     public final void setFragmentResultListener(final String str, LifecycleOwner lifecycleOwner, final FragmentResultListener fragmentResultListener) {
         final Lifecycle lifecycle = lifecycleOwner.getLifecycle();
         if (lifecycle.getCurrentState() == Lifecycle.State.DESTROYED) {
             return;
         }
-        LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.fragment.app.FragmentManager.6
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+            @Override
             public void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 Bundle bundle;
                 if (event == Lifecycle.Event.ON_START && (bundle = (Bundle) FragmentManager.this.mResults.get(str)) != null) {
@@ -576,7 +556,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         lifecycle.addObserver(lifecycleEventObserver);
     }
 
-    @Override // androidx.fragment.app.FragmentResultOwner
+    @Override
     public final void clearFragmentResultListener(String str) {
         LifecycleAwareResultListener remove = this.mResultListeners.remove(str);
         if (remove != null) {
@@ -614,8 +594,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         throw new IllegalStateException("View " + view + " does not have a Fragment set");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Fragment findViewFragment(View view) {
+    static Fragment findViewFragment(View view) {
         while (view != null) {
             Fragment viewFragment = getViewFragment(view);
             if (viewFragment != null) {
@@ -627,8 +606,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Fragment getViewFragment(View view) {
+    static Fragment getViewFragment(View view) {
         Object tag = view.getTag(R.id.fragment_container_view_tag);
         if (tag instanceof Fragment) {
             return (Fragment) tag;
@@ -636,8 +614,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onContainerAvailable(FragmentContainerView fragmentContainerView) {
+    void onContainerAvailable(FragmentContainerView fragmentContainerView) {
         for (FragmentStateManager fragmentStateManager : this.mFragmentStore.getActiveFragmentStateManagers()) {
             Fragment fragment = fragmentStateManager.getFragment();
             if (fragment.mContainerId == fragmentContainerView.getId() && fragment.mView != null && fragment.mView.getParent() == null) {
@@ -647,8 +624,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static FragmentManager findFragmentManager(View view) {
+    static FragmentManager findFragmentManager(View view) {
         FragmentActivity fragmentActivity;
         Fragment findViewFragment = findViewFragment(view);
         if (findViewFragment != null) {
@@ -679,8 +655,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mFragmentStore.getFragments();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ViewModelStore getViewModelStore(Fragment fragment) {
+    ViewModelStore getViewModelStore(Fragment fragment) {
         return this.mNonConfig.getViewModelStore(fragment);
     }
 
@@ -688,23 +663,19 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mNonConfig.getChildNonConfig(fragment);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addRetainedFragment(Fragment fragment) {
+    void addRetainedFragment(Fragment fragment) {
         this.mNonConfig.addRetainedFragment(fragment);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeRetainedFragment(Fragment fragment) {
+    void removeRetainedFragment(Fragment fragment) {
         this.mNonConfig.removeRetainedFragment(fragment);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Fragment> getActiveFragments() {
+    List<Fragment> getActiveFragments() {
         return this.mFragmentStore.getActiveFragments();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getActiveFragmentCount() {
+    int getActiveFragmentCount() {
         return this.mFragmentStore.getActiveFragmentCount();
     }
 
@@ -839,8 +810,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performPendingDeferredStart(FragmentStateManager fragmentStateManager) {
+    void performPendingDeferredStart(FragmentStateManager fragmentStateManager) {
         Fragment fragment = fragmentStateManager.getFragment();
         if (fragment.mDeferStart) {
             if (this.mExecutingActions) {
@@ -852,13 +822,11 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isStateAtLeast(int i) {
+    boolean isStateAtLeast(int i) {
         return this.mCurState >= i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setExitAnimationOrder(Fragment fragment, boolean z) {
+    void setExitAnimationOrder(Fragment fragment, boolean z) {
         ViewGroup fragmentContainer = getFragmentContainer(fragment);
         if (fragmentContainer == null || !(fragmentContainer instanceof FragmentContainerView)) {
             return;
@@ -888,8 +856,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStateManager createOrGetFragmentStateManager(Fragment fragment) {
+    FragmentStateManager createOrGetFragmentStateManager(Fragment fragment) {
         FragmentStateManager fragmentStateManager = this.mFragmentStore.getFragmentStateManager(fragment.mWho);
         if (fragmentStateManager != null) {
             return fragmentStateManager;
@@ -900,8 +867,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return fragmentStateManager2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStateManager addFragment(Fragment fragment) {
+    FragmentStateManager addFragment(Fragment fragment) {
         if (fragment.mPreviousWho != null) {
             FragmentStrictMode.onFragmentReuse(fragment, fragment.mPreviousWho);
         }
@@ -924,8 +890,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return createOrGetFragmentStateManager;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeFragment(Fragment fragment) {
+    void removeFragment(Fragment fragment) {
         if (isLoggingEnabled(2)) {
             Log.v(TAG, "remove: " + fragment + " nesting=" + fragment.mBackStackNesting);
         }
@@ -941,8 +906,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         setVisibleRemovingFragment(fragment);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void hideFragment(Fragment fragment) {
+    void hideFragment(Fragment fragment) {
         if (isLoggingEnabled(2)) {
             Log.v(TAG, "hide: " + fragment);
         }
@@ -954,8 +918,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         setVisibleRemovingFragment(fragment);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void showFragment(Fragment fragment) {
+    void showFragment(Fragment fragment) {
         if (isLoggingEnabled(2)) {
             Log.v(TAG, "show: " + fragment);
         }
@@ -965,8 +928,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void detachFragment(Fragment fragment) {
+    void detachFragment(Fragment fragment) {
         if (isLoggingEnabled(2)) {
             Log.v(TAG, "detach: " + fragment);
         }
@@ -986,8 +948,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void attachFragment(Fragment fragment) {
+    void attachFragment(Fragment fragment) {
         if (isLoggingEnabled(2)) {
             Log.v(TAG, "attach: " + fragment);
         }
@@ -1014,13 +975,11 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mFragmentStore.findFragmentByTag(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findFragmentByWho(String str) {
+    Fragment findFragmentByWho(String str) {
         return this.mFragmentStore.findFragmentByWho(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findActiveFragment(String str) {
+    Fragment findActiveFragment(String str) {
         return this.mFragmentStore.findActiveFragment(str);
     }
 
@@ -1034,8 +993,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mStateSaved || this.mStopped;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void enqueueAction(OpGenerator opGenerator, boolean z) {
+    void enqueueAction(OpGenerator opGenerator, boolean z) {
         if (!z) {
             if (this.mHost == null) {
                 if (this.mDestroyed) {
@@ -1067,8 +1025,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int allocBackStackIndex() {
+    int allocBackStackIndex() {
         return this.mBackStackIndex.getAndIncrement();
     }
 
@@ -1094,8 +1051,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void execSingleAction(OpGenerator opGenerator, boolean z) {
+    void execSingleAction(OpGenerator opGenerator, boolean z) {
         if (z && (this.mHost == null || this.mDestroyed)) {
             return;
         }
@@ -1119,8 +1075,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mTmpRecords.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean execPendingActions(boolean z) {
+    boolean execPendingActions(boolean z) {
         ensureExecReady(z);
         boolean z2 = false;
         while (generateOpsForPendingActions(this.mTmpRecords, this.mTmpIsPop)) {
@@ -1390,8 +1345,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return hashSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addBackStackState(BackStackRecord backStackRecord) {
+    void addBackStackState(BackStackRecord backStackRecord) {
         if (this.mBackStack == null) {
             this.mBackStack = new ArrayList<>();
         }
@@ -1567,17 +1521,15 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return size;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public FragmentManagerNonConfig retainNonConfig() {
+    FragmentManagerNonConfig retainNonConfig() {
         if (this.mHost instanceof ViewModelStoreOwner) {
             throwException(new IllegalStateException("You cannot use retainNonConfig when your FragmentHostCallback implements ViewModelStoreOwner."));
         }
         return this.mNonConfig.getSnapshot();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Parcelable saveAllState() {
+    Parcelable saveAllState() {
         if (this.mHost instanceof SavedStateRegistryOwner) {
             throwException(new IllegalStateException("You cannot use saveAllState when your FragmentHostCallback implements SavedStateRegistryOwner."));
         }
@@ -1588,8 +1540,6 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return m8743lambda$attachController$4$androidxfragmentappFragmentManager;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: saveAllStateInternal */
     public Bundle m8743lambda$attachController$4$androidxfragmentappFragmentManager() {
         BackStackRecordState[] backStackRecordStateArr;
         int size;
@@ -1643,8 +1593,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreAllState(Parcelable parcelable, FragmentManagerNonConfig fragmentManagerNonConfig) {
+    void restoreAllState(Parcelable parcelable, FragmentManagerNonConfig fragmentManagerNonConfig) {
         if (this.mHost instanceof ViewModelStoreOwner) {
             throwException(new IllegalStateException("You must use restoreSaveState when your FragmentHostCallback implements ViewModelStoreOwner"));
         }
@@ -1652,16 +1601,14 @@ public abstract class FragmentManager implements FragmentResultOwner {
         restoreSaveStateInternal(parcelable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreSaveState(Parcelable parcelable) {
+    void restoreSaveState(Parcelable parcelable) {
         if (this.mHost instanceof SavedStateRegistryOwner) {
             throwException(new IllegalStateException("You cannot use restoreSaveState when your FragmentHostCallback implements SavedStateRegistryOwner."));
         }
         restoreSaveStateInternal(parcelable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreSaveStateInternal(Parcelable parcelable) {
+    void restoreSaveStateInternal(Parcelable parcelable) {
         FragmentStateManager fragmentStateManager;
         Bundle bundle;
         Bundle bundle2;
@@ -1761,23 +1708,19 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mHost;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment getParent() {
+    Fragment getParent() {
         return this.mParent;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentContainer getContainer() {
+    FragmentContainer getContainer() {
         return this.mContainer;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStore getFragmentStore() {
+    FragmentStore getFragmentStore() {
         return this.mFragmentStore;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void attachController(FragmentHostCallback<?> fragmentHostCallback, FragmentContainer fragmentContainer, final Fragment fragment) {
+    void attachController(FragmentHostCallback<?> fragmentHostCallback, FragmentContainer fragmentContainer, final Fragment fragment) {
         if (this.mHost != null) {
             throw new IllegalStateException("Already attached");
         }
@@ -1785,8 +1728,8 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mContainer = fragmentContainer;
         this.mParent = fragment;
         if (fragment != null) {
-            addFragmentOnAttachListener(new FragmentOnAttachListener() { // from class: androidx.fragment.app.FragmentManager.7
-                @Override // androidx.fragment.app.FragmentOnAttachListener
+            addFragmentOnAttachListener(new FragmentOnAttachListener() {
+                @Override
                 public void onAttachFragment(FragmentManager fragmentManager, Fragment fragment2) {
                     fragment.onAttachFragment(fragment2);
                 }
@@ -1819,8 +1762,8 @@ public abstract class FragmentManager implements FragmentResultOwner {
         FragmentHostCallback<?> fragmentHostCallback2 = this.mHost;
         if ((fragmentHostCallback2 instanceof SavedStateRegistryOwner) && fragment == null) {
             SavedStateRegistry savedStateRegistry = ((SavedStateRegistryOwner) fragmentHostCallback2).getSavedStateRegistry();
-            savedStateRegistry.registerSavedStateProvider(SAVED_STATE_KEY, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.fragment.app.FragmentManager$$ExternalSyntheticLambda4
-                @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+            savedStateRegistry.registerSavedStateProvider(SAVED_STATE_KEY, new SavedStateRegistry.SavedStateProvider() {
+                @Override
                 public final Bundle saveState() {
                     return FragmentManager.this.m8743lambda$attachController$4$androidxfragmentappFragmentManager();
                 }
@@ -1834,8 +1777,8 @@ public abstract class FragmentManager implements FragmentResultOwner {
         if (fragmentHostCallback3 instanceof ActivityResultRegistryOwner) {
             ActivityResultRegistry activityResultRegistry = ((ActivityResultRegistryOwner) fragmentHostCallback3).getActivityResultRegistry();
             String str = "FragmentManager:" + (fragment != null ? fragment.mWho + StringUtils.PROCESS_POSTFIX_DELIMITER : "");
-            this.mStartActivityForResult = activityResultRegistry.register(str + "StartActivityForResult", new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() { // from class: androidx.fragment.app.FragmentManager.8
-                @Override // androidx.activity.result.ActivityResultCallback
+            this.mStartActivityForResult = activityResultRegistry.register(str + "StartActivityForResult", new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() {
+                @Override
                 public void onActivityResult(ActivityResult activityResult) {
                     LaunchedFragmentInfo pollLast = FragmentManager.this.mLaunchedFragments.pollLast();
                     if (pollLast == null) {
@@ -1852,8 +1795,8 @@ public abstract class FragmentManager implements FragmentResultOwner {
                     }
                 }
             });
-            this.mStartIntentSenderForResult = activityResultRegistry.register(str + "StartIntentSenderForResult", new FragmentIntentSenderContract(), new ActivityResultCallback<ActivityResult>() { // from class: androidx.fragment.app.FragmentManager.9
-                @Override // androidx.activity.result.ActivityResultCallback
+            this.mStartIntentSenderForResult = activityResultRegistry.register(str + "StartIntentSenderForResult", new FragmentIntentSenderContract(), new ActivityResultCallback<ActivityResult>() {
+                @Override
                 public void onActivityResult(ActivityResult activityResult) {
                     LaunchedFragmentInfo pollFirst = FragmentManager.this.mLaunchedFragments.pollFirst();
                     if (pollFirst == null) {
@@ -1870,8 +1813,8 @@ public abstract class FragmentManager implements FragmentResultOwner {
                     }
                 }
             });
-            this.mRequestPermissions = activityResultRegistry.register(str + "RequestPermissions", new ActivityResultContracts.RequestMultiplePermissions(), new ActivityResultCallback<Map<String, Boolean>>() { // from class: androidx.fragment.app.FragmentManager.10
-                @Override // androidx.activity.result.ActivityResultCallback
+            this.mRequestPermissions = activityResultRegistry.register(str + "RequestPermissions", new ActivityResultContracts.RequestMultiplePermissions(), new ActivityResultCallback<Map<String, Boolean>>() {
+                @Override
                 public void onActivityResult(Map<String, Boolean> map) {
                     String[] strArr = (String[]) map.keySet().toArray(new String[0]);
                     ArrayList arrayList = new ArrayList(map.values());
@@ -1917,8 +1860,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void noteStateNotSaved() {
+    void noteStateNotSaved() {
         if (this.mHost == null) {
             return;
         }
@@ -1932,8 +1874,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void launchStartActivityForResult(Fragment fragment, Intent intent, int i, Bundle bundle) {
+    void launchStartActivityForResult(Fragment fragment, Intent intent, int i, Bundle bundle) {
         if (this.mStartActivityForResult != null) {
             this.mLaunchedFragments.addLast(new LaunchedFragmentInfo(fragment.mWho, i));
             if (bundle != null) {
@@ -1945,8 +1886,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mHost.onStartActivityFromFragment(fragment, intent, i, bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void launchStartIntentSenderForResult(Fragment fragment, IntentSender intentSender, int i, Intent intent, int i2, int i3, int i4, Bundle bundle) throws IntentSender.SendIntentException {
+    void launchStartIntentSenderForResult(Fragment fragment, IntentSender intentSender, int i, Intent intent, int i2, int i3, int i4, Bundle bundle) throws IntentSender.SendIntentException {
         if (this.mStartIntentSenderForResult != null) {
             if (bundle != null) {
                 if (intent == null) {
@@ -1969,8 +1909,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mHost.onStartIntentSenderFromFragment(fragment, intentSender, i, intent, i2, i3, i4, bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void launchRequestPermissions(Fragment fragment, String[] strArr, int i) {
+    void launchRequestPermissions(Fragment fragment, String[] strArr, int i) {
         if (this.mRequestPermissions != null) {
             this.mLaunchedFragments.addLast(new LaunchedFragmentInfo(fragment.mWho, i));
             this.mRequestPermissions.launch(strArr);
@@ -1979,70 +1918,60 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mHost.onRequestPermissionsFromFragment(fragment, strArr, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchAttach() {
+    void dispatchAttach() {
         this.mStateSaved = false;
         this.mStopped = false;
         this.mNonConfig.setIsStateSaved(false);
         dispatchStateChange(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchCreate() {
+    void dispatchCreate() {
         this.mStateSaved = false;
         this.mStopped = false;
         this.mNonConfig.setIsStateSaved(false);
         dispatchStateChange(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchViewCreated() {
+    void dispatchViewCreated() {
         dispatchStateChange(2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchActivityCreated() {
+    void dispatchActivityCreated() {
         this.mStateSaved = false;
         this.mStopped = false;
         this.mNonConfig.setIsStateSaved(false);
         dispatchStateChange(4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchStart() {
+    void dispatchStart() {
         this.mStateSaved = false;
         this.mStopped = false;
         this.mNonConfig.setIsStateSaved(false);
         dispatchStateChange(5);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchResume() {
+    void dispatchResume() {
         this.mStateSaved = false;
         this.mStopped = false;
         this.mNonConfig.setIsStateSaved(false);
         dispatchStateChange(7);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchPause() {
+    void dispatchPause() {
         dispatchStateChange(5);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchStop() {
+    void dispatchStop() {
         this.mStopped = true;
         this.mNonConfig.setIsStateSaved(true);
         dispatchStateChange(4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchDestroyView() {
+    void dispatchDestroyView() {
         dispatchStateChange(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchDestroy() {
+    void dispatchDestroy() {
         this.mDestroyed = true;
         execPendingActions(true);
         endAnimatingAwayFragments();
@@ -2099,8 +2028,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchMultiWindowModeChanged(boolean z, boolean z2) {
+    void dispatchMultiWindowModeChanged(boolean z, boolean z2) {
         if (z2 && (this.mHost instanceof OnMultiWindowModeChangedProvider)) {
             throwException(new IllegalStateException("Do not call dispatchMultiWindowModeChanged() on host. Host implements OnMultiWindowModeChangedProvider and automatically dispatches multi-window mode changes to fragments."));
         }
@@ -2114,8 +2042,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchPictureInPictureModeChanged(boolean z, boolean z2) {
+    void dispatchPictureInPictureModeChanged(boolean z, boolean z2) {
         if (z2 && (this.mHost instanceof OnPictureInPictureModeChangedProvider)) {
             throwException(new IllegalStateException("Do not call dispatchPictureInPictureModeChanged() on host. Host implements OnPictureInPictureModeChangedProvider and automatically dispatches picture-in-picture mode changes to fragments."));
         }
@@ -2129,8 +2056,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchConfigurationChanged(Configuration configuration, boolean z) {
+    void dispatchConfigurationChanged(Configuration configuration, boolean z) {
         if (z && (this.mHost instanceof OnConfigurationChangedProvider)) {
             throwException(new IllegalStateException("Do not call dispatchConfigurationChanged() on host. Host implements OnConfigurationChangedProvider and automatically dispatches configuration changes to fragments."));
         }
@@ -2144,8 +2070,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchLowMemory(boolean z) {
+    void dispatchLowMemory(boolean z) {
         if (z && (this.mHost instanceof OnTrimMemoryProvider)) {
             throwException(new IllegalStateException("Do not call dispatchLowMemory() on host. Host implements OnTrimMemoryProvider and automatically dispatches low memory callbacks to fragments."));
         }
@@ -2159,8 +2084,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean dispatchCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
+    boolean dispatchCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
         if (this.mCurState < 1) {
             return false;
         }
@@ -2187,8 +2111,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean dispatchPrepareOptionsMenu(Menu menu) {
+    boolean dispatchPrepareOptionsMenu(Menu menu) {
         boolean z = false;
         if (this.mCurState < 1) {
             return false;
@@ -2201,8 +2124,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean dispatchOptionsItemSelected(MenuItem menuItem) {
+    boolean dispatchOptionsItemSelected(MenuItem menuItem) {
         if (this.mCurState < 1) {
             return false;
         }
@@ -2214,8 +2136,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean dispatchContextItemSelected(MenuItem menuItem) {
+    boolean dispatchContextItemSelected(MenuItem menuItem) {
         if (this.mCurState < 1) {
             return false;
         }
@@ -2227,8 +2148,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchOptionsMenuClosed(Menu menu) {
+    void dispatchOptionsMenuClosed(Menu menu) {
         if (this.mCurState < 1) {
             return;
         }
@@ -2239,8 +2159,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPrimaryNavigationFragment(Fragment fragment) {
+    void setPrimaryNavigationFragment(Fragment fragment) {
         if (fragment != null && (!fragment.equals(findActiveFragment(fragment.mWho)) || (fragment.mHost != null && fragment.mFragmentManager != this))) {
             throw new IllegalArgumentException("Fragment " + fragment + " is not an active fragment of FragmentManager " + this);
         }
@@ -2257,8 +2176,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         fragment.performPrimaryNavigationFragmentChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchPrimaryNavigationFragmentChanged() {
+    void dispatchPrimaryNavigationFragmentChanged() {
         updateOnBackPressedCallbackEnabled();
         dispatchParentPrimaryNavigationFragmentChanged(this.mPrimaryNav);
     }
@@ -2267,8 +2185,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mPrimaryNav;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMaxLifecycle(Fragment fragment, Lifecycle.State state) {
+    void setMaxLifecycle(Fragment fragment, Lifecycle.State state) {
         if (!fragment.equals(findActiveFragment(fragment.mWho)) || (fragment.mHost != null && fragment.mFragmentManager != this)) {
             throw new IllegalArgumentException("Fragment " + fragment + " is not an active fragment of FragmentManager " + this);
         }
@@ -2295,8 +2212,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mSpecialEffectsControllerFactory = specialEffectsControllerFactory;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SpecialEffectsControllerFactory getSpecialEffectsControllerFactory() {
+    SpecialEffectsControllerFactory getSpecialEffectsControllerFactory() {
         SpecialEffectsControllerFactory specialEffectsControllerFactory = this.mSpecialEffectsControllerFactory;
         if (specialEffectsControllerFactory != null) {
             return specialEffectsControllerFactory;
@@ -2308,8 +2224,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return this.mDefaultSpecialEffectsControllerFactory;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentLifecycleCallbacksDispatcher getLifecycleCallbacksDispatcher() {
+    FragmentLifecycleCallbacksDispatcher getLifecycleCallbacksDispatcher() {
         return this.mLifecycleCallbacksDispatcher;
     }
 
@@ -2325,8 +2240,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mOnAttachListeners.add(fragmentOnAttachListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchOnAttachFragment(Fragment fragment) {
+    void dispatchOnAttachFragment(Fragment fragment) {
         Iterator<FragmentOnAttachListener> it = this.mOnAttachListeners.iterator();
         while (it.hasNext()) {
             it.next().onAttachFragment(this, fragment);
@@ -2337,8 +2251,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mOnAttachListeners.remove(fragmentOnAttachListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchOnHiddenChanged() {
+    void dispatchOnHiddenChanged() {
         for (Fragment fragment : this.mFragmentStore.getActiveFragments()) {
             if (fragment != null) {
                 fragment.onHiddenChanged(fragment.isHidden());
@@ -2365,8 +2278,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return (fragment.mHasMenu && fragment.mMenuVisible) || fragment.mChildFragmentManager.checkForMenus();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void invalidateMenuForFragment(Fragment fragment) {
+    void invalidateMenuForFragment(Fragment fragment) {
         if (fragment.mAdded && isMenuAvailable(fragment)) {
             this.mNeedMenuInvalidate = true;
         }
@@ -2380,8 +2292,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         return fragment.isAdded() && this.mParent.getParentFragmentManager().isParentAdded();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LayoutInflater.Factory2 getLayoutInflaterFactory() {
+    LayoutInflater.Factory2 getLayoutInflaterFactory() {
         return this.mLayoutInflaterFactory;
     }
 
@@ -2393,9 +2304,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mStrictModePolicy = policy;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class PopBackStackState implements OpGenerator {
+    private class PopBackStackState implements OpGenerator {
         final int mFlags;
         final int mId;
         final String mName;
@@ -2406,7 +2315,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             this.mFlags = i2;
         }
 
-        @Override // androidx.fragment.app.FragmentManager.OpGenerator
+        @Override
         public boolean generateOps(ArrayList<BackStackRecord> arrayList, ArrayList<Boolean> arrayList2) {
             if (FragmentManager.this.mPrimaryNav == null || this.mId >= 0 || this.mName != null || !FragmentManager.this.mPrimaryNav.getChildFragmentManager().popBackStackImmediate()) {
                 return FragmentManager.this.popBackStackState(arrayList, arrayList2, this.mName, this.mId, this.mFlags);
@@ -2415,7 +2324,6 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
     }
 
-    /* loaded from: classes2.dex */
     private class RestoreBackStackState implements OpGenerator {
         private final String mName;
 
@@ -2423,13 +2331,12 @@ public abstract class FragmentManager implements FragmentResultOwner {
             this.mName = str;
         }
 
-        @Override // androidx.fragment.app.FragmentManager.OpGenerator
+        @Override
         public boolean generateOps(ArrayList<BackStackRecord> arrayList, ArrayList<Boolean> arrayList2) {
             return FragmentManager.this.restoreBackStackState(arrayList, arrayList2, this.mName);
         }
     }
 
-    /* loaded from: classes2.dex */
     private class SaveBackStackState implements OpGenerator {
         private final String mName;
 
@@ -2437,13 +2344,12 @@ public abstract class FragmentManager implements FragmentResultOwner {
             this.mName = str;
         }
 
-        @Override // androidx.fragment.app.FragmentManager.OpGenerator
+        @Override
         public boolean generateOps(ArrayList<BackStackRecord> arrayList, ArrayList<Boolean> arrayList2) {
             return FragmentManager.this.saveBackStackState(arrayList, arrayList2, this.mName);
         }
     }
 
-    /* loaded from: classes2.dex */
     private class ClearBackStackState implements OpGenerator {
         private final String mName;
 
@@ -2451,24 +2357,20 @@ public abstract class FragmentManager implements FragmentResultOwner {
             this.mName = str;
         }
 
-        @Override // androidx.fragment.app.FragmentManager.OpGenerator
+        @Override
         public boolean generateOps(ArrayList<BackStackRecord> arrayList, ArrayList<Boolean> arrayList2) {
             return FragmentManager.this.clearBackStackState(arrayList, arrayList2, this.mName);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class LaunchedFragmentInfo implements Parcelable {
-        public static final Parcelable.Creator<LaunchedFragmentInfo> CREATOR = new Parcelable.Creator<LaunchedFragmentInfo>() { // from class: androidx.fragment.app.FragmentManager.LaunchedFragmentInfo.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class LaunchedFragmentInfo implements Parcelable {
+        public static final Parcelable.Creator<LaunchedFragmentInfo> CREATOR = new Parcelable.Creator<LaunchedFragmentInfo>() {
+            @Override
             public LaunchedFragmentInfo createFromParcel(Parcel parcel) {
                 return new LaunchedFragmentInfo(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public LaunchedFragmentInfo[] newArray(int i) {
                 return new LaunchedFragmentInfo[i];
             }
@@ -2476,7 +2378,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         int mRequestCode;
         String mWho;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -2491,20 +2393,18 @@ public abstract class FragmentManager implements FragmentResultOwner {
             this.mRequestCode = parcel.readInt();
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeString(this.mWho);
             parcel.writeInt(this.mRequestCode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class FragmentIntentSenderContract extends ActivityResultContract<IntentSenderRequest, ActivityResult> {
+    static class FragmentIntentSenderContract extends ActivityResultContract<IntentSenderRequest, ActivityResult> {
         FragmentIntentSenderContract() {
         }
 
-        @Override // androidx.activity.result.contract.ActivityResultContract
+        @Override
         public Intent createIntent(Context context, IntentSenderRequest intentSenderRequest) {
             Bundle bundleExtra;
             Intent intent = new Intent(ActivityResultContracts.StartIntentSenderForResult.ACTION_INTENT_SENDER_REQUEST);
@@ -2523,8 +2423,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             return intent;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.activity.result.contract.ActivityResultContract
+        @Override
         public ActivityResult parseResult(int i, Intent intent) {
             return new ActivityResult(i, intent);
         }

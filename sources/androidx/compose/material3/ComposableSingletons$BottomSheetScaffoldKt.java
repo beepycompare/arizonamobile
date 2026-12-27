@@ -8,14 +8,12 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: BottomSheetScaffold.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$BottomSheetScaffoldKt {
     public static final ComposableSingletons$BottomSheetScaffoldKt INSTANCE = new ComposableSingletons$BottomSheetScaffoldKt();
-    private static Function2<Composer, Integer, Unit> lambda$1392012807 = ComposableLambdaKt.composableLambdaInstance(1392012807, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$BottomSheetScaffoldKt$lambda$1392012807$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1392012807 = ComposableLambdaKt.composableLambdaInstance(1392012807, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -35,9 +33,9 @@ public final class ComposableSingletons$BottomSheetScaffoldKt {
             }
         }
     });
-    private static Function3<SnackbarHostState, Composer, Integer, Unit> lambda$1768941633 = ComposableLambdaKt.composableLambdaInstance(1768941633, false, new Function3<SnackbarHostState, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$BottomSheetScaffoldKt$lambda$1768941633$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(SnackbarHostState snackbarHostState, Composer composer, Integer num) {
+    private static Function3<SnackbarHostState, Composer, Integer, Unit> lambda$1768941633 = ComposableLambdaKt.composableLambdaInstance(1768941633, false, new Function3<SnackbarHostState, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(SnackbarHostState snackbarHostState, Composer composer, Integer num) {
             invoke(snackbarHostState, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -60,11 +58,9 @@ public final class ComposableSingletons$BottomSheetScaffoldKt {
             }
         }
     });
-
-    /* renamed from: lambda$-788244078  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f24lambda$788244078 = ComposableLambdaKt.composableLambdaInstance(-788244078, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$BottomSheetScaffoldKt$lambda$-788244078$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f24lambda$788244078 = ComposableLambdaKt.composableLambdaInstance(-788244078, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -84,7 +80,6 @@ public final class ComposableSingletons$BottomSheetScaffoldKt {
         }
     });
 
-    /* renamed from: getLambda$-788244078$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2381getLambda$788244078$material3() {
         return f24lambda$788244078;
     }

@@ -7,8 +7,6 @@ import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestPa
 import com.google.common.collect.ImmutableList;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzrz {
     private final String zza;
     private String zzb = OriginalTzArchiveManifestParser.FILES_ROOT;
@@ -17,8 +15,7 @@ public final class zzrz {
     private String zze = "";
     private final ImmutableList.Builder zzf = ImmutableList.builder();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzrz(Context context, byte[] bArr) {
+    zzrz(Context context, byte[] bArr) {
         zzsq.zza(context != null, "Context cannot be null", new Object[0]);
         this.zza = context.getPackageName();
     }

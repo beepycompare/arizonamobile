@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class CatalogItemLayoutBinding implements ViewBinding {
     public final View brightness;
     public final ImageView catalogImage;
@@ -28,7 +27,7 @@ public final class CatalogItemLayoutBinding implements ViewBinding {
         this.catalogProgressBar = catalogProgressBar;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

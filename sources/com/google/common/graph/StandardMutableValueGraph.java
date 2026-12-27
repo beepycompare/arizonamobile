@@ -6,24 +6,21 @@ import com.google.common.collect.UnmodifiableIterator;
 import java.util.Collection;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class StandardMutableValueGraph<N, V> extends StandardValueGraph<N, V> implements MutableValueGraph<N, V> {
+final class StandardMutableValueGraph<N, V> extends StandardValueGraph<N, V> implements MutableValueGraph<N, V> {
     private final ElementOrder<N> incidentEdgeOrder;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StandardMutableValueGraph(AbstractGraphBuilder<? super N> builder) {
+    StandardMutableValueGraph(AbstractGraphBuilder<? super N> builder) {
         super(builder);
         this.incidentEdgeOrder = (ElementOrder<N>) builder.incidentEdgeOrder.cast();
     }
 
-    @Override // com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+    @Override
     public ElementOrder<N> incidentEdgeOrder() {
         return this.incidentEdgeOrder;
     }
 
-    @Override // com.google.common.graph.MutableValueGraph
+    @Override
     public boolean addNode(N node) {
         Preconditions.checkNotNull(node, "node");
         if (containsNode(node)) {
@@ -39,7 +36,7 @@ public final class StandardMutableValueGraph<N, V> extends StandardValueGraph<N,
         return newConnections;
     }
 
-    @Override // com.google.common.graph.MutableValueGraph
+    @Override
     @CheckForNull
     public V putEdgeValue(N nodeU, N nodeV, V value) {
         Preconditions.checkNotNull(nodeU, "nodeU");
@@ -66,14 +63,14 @@ public final class StandardMutableValueGraph<N, V> extends StandardValueGraph<N,
         return addSuccessor;
     }
 
-    @Override // com.google.common.graph.MutableValueGraph
+    @Override
     @CheckForNull
     public V putEdgeValue(EndpointPair<N> endpoints, V value) {
         validateEndpoints(endpoints);
         return putEdgeValue(endpoints.nodeU(), endpoints.nodeV(), value);
     }
 
-    @Override // com.google.common.graph.MutableValueGraph
+    @Override
     public boolean removeNode(N node) {
         Preconditions.checkNotNull(node, "node");
         GraphConnections<N, V> graphConnections = this.nodeConnections.get(node);
@@ -105,7 +102,7 @@ public final class StandardMutableValueGraph<N, V> extends StandardValueGraph<N,
         return true;
     }
 
-    @Override // com.google.common.graph.MutableValueGraph
+    @Override
     @CheckForNull
     public V removeEdge(N nodeU, N nodeV) {
         Preconditions.checkNotNull(nodeU, "nodeU");
@@ -125,7 +122,7 @@ public final class StandardMutableValueGraph<N, V> extends StandardValueGraph<N,
         return removeSuccessor;
     }
 
-    @Override // com.google.common.graph.MutableValueGraph
+    @Override
     @CheckForNull
     public V removeEdge(EndpointPair<N> endpoints) {
         validateEndpoints(endpoints);

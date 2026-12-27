@@ -11,30 +11,29 @@ import java.io.Writer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes5.dex */
 public final class JsonTreeWriter extends JsonWriter {
     private String pendingName;
     private JsonElement product;
     private final List<JsonElement> stack;
-    private static final Writer UNWRITABLE_WRITER = new Writer() { // from class: com.google.gson.internal.bind.JsonTreeWriter.1
-        @Override // java.io.Writer
+    private static final Writer UNWRITABLE_WRITER = new Writer() {
+        @Override
         public void write(char[] cArr, int i, int i2) {
             throw new AssertionError();
         }
 
-        @Override // java.io.Writer, java.io.Flushable
+        @Override
         public void flush() {
             throw new AssertionError();
         }
 
-        @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             throw new AssertionError();
         }
     };
     private static final JsonPrimitive SENTINEL_CLOSED = new JsonPrimitive("closed");
 
-    @Override // com.google.gson.stream.JsonWriter, java.io.Flushable
+    @Override
     public void flush() throws IOException {
     }
 
@@ -74,7 +73,7 @@ public final class JsonTreeWriter extends JsonWriter {
         }
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter beginArray() throws IOException {
         JsonArray jsonArray = new JsonArray();
         put(jsonArray);
@@ -82,7 +81,7 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter endArray() throws IOException {
         if (this.stack.isEmpty() || this.pendingName != null) {
             throw new IllegalStateException();
@@ -95,7 +94,7 @@ public final class JsonTreeWriter extends JsonWriter {
         throw new IllegalStateException();
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter beginObject() throws IOException {
         JsonObject jsonObject = new JsonObject();
         put(jsonObject);
@@ -103,7 +102,7 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter endObject() throws IOException {
         if (this.stack.isEmpty() || this.pendingName != null) {
             throw new IllegalStateException();
@@ -116,7 +115,7 @@ public final class JsonTreeWriter extends JsonWriter {
         throw new IllegalStateException();
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter name(String str) throws IOException {
         Objects.requireNonNull(str, "name == null");
         if (this.stack.isEmpty() || this.pendingName != null) {
@@ -129,7 +128,7 @@ public final class JsonTreeWriter extends JsonWriter {
         throw new IllegalStateException("Please begin an object before writing a name.");
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(String str) throws IOException {
         if (str == null) {
             return nullValue();
@@ -138,13 +137,13 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(boolean z) throws IOException {
         put(new JsonPrimitive(Boolean.valueOf(z)));
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(Boolean bool) throws IOException {
         if (bool == null) {
             return nullValue();
@@ -153,7 +152,7 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(float f) throws IOException {
         if (!isLenient() && (Float.isNaN(f) || Float.isInfinite(f))) {
             throw new IllegalArgumentException("JSON forbids NaN and infinities: " + f);
@@ -162,7 +161,7 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(double d) throws IOException {
         if (!isLenient() && (Double.isNaN(d) || Double.isInfinite(d))) {
             throw new IllegalArgumentException("JSON forbids NaN and infinities: " + d);
@@ -171,13 +170,13 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(long j) throws IOException {
         put(new JsonPrimitive(Long.valueOf(j)));
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter value(Number number) throws IOException {
         if (number == null) {
             return nullValue();
@@ -192,18 +191,18 @@ public final class JsonTreeWriter extends JsonWriter {
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter nullValue() throws IOException {
         put(JsonNull.INSTANCE);
         return this;
     }
 
-    @Override // com.google.gson.stream.JsonWriter
+    @Override
     public JsonWriter jsonValue(String str) throws IOException {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.gson.stream.JsonWriter, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         if (!this.stack.isEmpty()) {
             throw new IOException("Incomplete document");

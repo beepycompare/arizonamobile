@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsTransportBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final TextView transportEmpty;
@@ -21,7 +20,7 @@ public final class DocumentsTransportBinding implements ViewBinding {
         this.transportRecycleView = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

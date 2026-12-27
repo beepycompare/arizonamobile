@@ -5,7 +5,6 @@ import android.graphics.Paint;
 import androidx.core.internal.view.SupportMenu;
 import com.androidplot.ui.SeriesRenderer;
 import com.androidplot.util.PixelUtils;
-/* loaded from: classes3.dex */
 public class LineAndPointFormatter extends XYSeriesFormatter<XYRegionFormatter> {
     private static final float DEFAULT_LINE_STROKE_WIDTH_DP = 1.5f;
     private static final float DEFAULT_VERTEX_STROKE_WIDTH_DP = 4.5f;
@@ -45,19 +44,17 @@ public class LineAndPointFormatter extends XYSeriesFormatter<XYRegionFormatter> 
         setPointLabelFormatter(pointLabelFormatter);
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public Class<? extends SeriesRenderer> getRendererClass() {
         return LineAndPointRenderer.class;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public SeriesRenderer doGetRendererInstance(XYPlot xYPlot) {
         return new LineAndPointRenderer(xYPlot);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void initLinePaint(Integer num) {
+    protected void initLinePaint(Integer num) {
         if (num == null) {
             this.linePaint = null;
             return;
@@ -65,7 +62,7 @@ public class LineAndPointFormatter extends XYSeriesFormatter<XYRegionFormatter> 
         Paint paint = new Paint();
         this.linePaint = paint;
         paint.setAntiAlias(true);
-        this.linePaint.setStrokeWidth(PixelUtils.dpToPix(DEFAULT_LINE_STROKE_WIDTH_DP));
+        this.linePaint.setStrokeWidth(PixelUtils.dpToPix(1.5f));
         this.linePaint.setColor(num.intValue());
         this.linePaint.setStyle(Paint.Style.STROKE);
     }
@@ -83,8 +80,7 @@ public class LineAndPointFormatter extends XYSeriesFormatter<XYRegionFormatter> 
         this.vertexPaint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void initFillPaint(Integer num) {
+    protected void initFillPaint(Integer num) {
         if (num == null) {
             this.fillPaint = null;
             return;

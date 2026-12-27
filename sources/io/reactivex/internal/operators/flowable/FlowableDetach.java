@@ -6,18 +6,16 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.EmptyComponent;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableDetach<T> extends AbstractFlowableWithUpstream<T, T> {
     public FlowableDetach(Flowable<T> flowable) {
         super(flowable);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new DetachSubscriber(subscriber));
     }
 
-    /* loaded from: classes5.dex */
     static final class DetachSubscriber<T> implements FlowableSubscriber<T>, Subscription {
         Subscriber<? super T> downstream;
         Subscription upstream;
@@ -26,12 +24,12 @@ public final class FlowableDetach<T> extends AbstractFlowableWithUpstream<T, T> 
             this.downstream = subscriber;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             Subscription subscription = this.upstream;
             this.upstream = EmptyComponent.INSTANCE;
@@ -39,7 +37,7 @@ public final class FlowableDetach<T> extends AbstractFlowableWithUpstream<T, T> 
             subscription.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -47,12 +45,12 @@ public final class FlowableDetach<T> extends AbstractFlowableWithUpstream<T, T> 
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             Subscriber<? super T> subscriber = this.downstream;
             this.upstream = EmptyComponent.INSTANCE;
@@ -60,7 +58,7 @@ public final class FlowableDetach<T> extends AbstractFlowableWithUpstream<T, T> 
             subscriber.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             Subscriber<? super T> subscriber = this.downstream;
             this.upstream = EmptyComponent.INSTANCE;

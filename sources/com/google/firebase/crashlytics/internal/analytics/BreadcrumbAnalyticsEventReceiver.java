@@ -6,14 +6,13 @@ import com.google.firebase.crashlytics.internal.breadcrumbs.BreadcrumbHandler;
 import com.google.firebase.crashlytics.internal.breadcrumbs.BreadcrumbSource;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes4.dex */
 public class BreadcrumbAnalyticsEventReceiver implements AnalyticsEventReceiver, BreadcrumbSource {
     private static final String BREADCRUMB_NAME_KEY = "name";
     private static final String BREADCRUMB_PARAMS_KEY = "parameters";
     private static final String BREADCRUMB_PREFIX = "$A$:";
     private BreadcrumbHandler breadcrumbHandler;
 
-    @Override // com.google.firebase.crashlytics.internal.analytics.AnalyticsEventReceiver
+    @Override
     public void onEvent(String str, Bundle bundle) {
         BreadcrumbHandler breadcrumbHandler = this.breadcrumbHandler;
         if (breadcrumbHandler != null) {
@@ -25,7 +24,7 @@ public class BreadcrumbAnalyticsEventReceiver implements AnalyticsEventReceiver,
         }
     }
 
-    @Override // com.google.firebase.crashlytics.internal.breadcrumbs.BreadcrumbSource
+    @Override
     public void registerBreadcrumbHandler(BreadcrumbHandler breadcrumbHandler) {
         this.breadcrumbHandler = breadcrumbHandler;
         Logger.getLogger().d("Registered Firebase Analytics event receiver for breadcrumbs");

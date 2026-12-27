@@ -1,10 +1,8 @@
 package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzada extends zzacj {
-    public static final /* synthetic */ int zzb = 0;
+    public static final int zzb = 0;
     private static final boolean zzc = zzagg.zza();
     Object zza;
 
@@ -12,8 +10,7 @@ public abstract class zzada extends zzacj {
         throw null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzada(byte[] bArr) {
+    zzada(byte[] bArr) {
     }
 
     public static int zzE(int i) {
@@ -58,8 +55,7 @@ public abstract class zzada extends zzacj {
 
     public abstract void zzk(zzacr zzacrVar) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void zzl(byte[] bArr, int i, int i2) throws IOException;
+    abstract void zzl(byte[] bArr, int i, int i2) throws IOException;
 
     public abstract void zzm(int i, zzafc zzafcVar) throws IOException;
 

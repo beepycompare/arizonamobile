@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Action;
-/* loaded from: classes5.dex */
 public final class MaybeDoOnTerminate<T> extends Maybe<T> {
     final Action onTerminate;
     final MaybeSource<T> source;
@@ -17,12 +16,11 @@ public final class MaybeDoOnTerminate<T> extends Maybe<T> {
         this.onTerminate = action;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new DoOnTerminate(maybeObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class DoOnTerminate implements MaybeObserver<T> {
         final MaybeObserver<? super T> downstream;
 
@@ -30,12 +28,12 @@ public final class MaybeDoOnTerminate<T> extends Maybe<T> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.downstream.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 MaybeDoOnTerminate.this.onTerminate.run();
@@ -46,7 +44,7 @@ public final class MaybeDoOnTerminate<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             try {
                 MaybeDoOnTerminate.this.onTerminate.run();
@@ -57,7 +55,7 @@ public final class MaybeDoOnTerminate<T> extends Maybe<T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             try {
                 MaybeDoOnTerminate.this.onTerminate.run();

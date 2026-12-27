@@ -7,9 +7,7 @@ import kotlin.time.Instant;
 import kotlinx.datetime.DateTimeUnit;
 import kotlinx.datetime.format.DateTimeComponents;
 import kotlinx.datetime.format.DateTimeFormat;
-/* compiled from: Instant.kt */
 @Metadata(d1 = {"kotlinx/datetime/InstantKt__InstantKt"}, k = 4, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class InstantKt {
     public static final long DISTANT_FUTURE_SECONDS = 3093527980800L;
     public static final long DISTANT_PAST_SECONDS = -3217862419201L;

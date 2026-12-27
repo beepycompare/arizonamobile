@@ -11,20 +11,18 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: CarInfoMainPageListAdapter.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\u0018\u0000 \u000f2\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0002\u000f\u0010B\u0007¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0016J\u0018\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\nH\u0016¨\u0006\u0011"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarInfoMainPageListAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lcom/arizonagames/feature/arizona/cars/LabelInfo;", "Lcom/arizonagames/feature/arizona/cars/CarInfoMainPageListAdapter$ViewHolder;", "<init>", "()V", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "", "holder", "position", "Companion", "ViewHolder", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class CarInfoMainPageListAdapter extends ListAdapter<LabelInfo, ViewHolder> {
     public static final Companion Companion = new Companion(null);
-    private static final CarInfoMainPageListAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<LabelInfo>() { // from class: com.arizonagames.feature.arizona.cars.CarInfoMainPageListAdapter$Companion$COMPARATOR$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final CarInfoMainPageListAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<LabelInfo>() {
+        @Override
         public boolean areItemsTheSame(LabelInfo oldItem, LabelInfo newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return Intrinsics.areEqual(oldItem.getTitle(), newItem.getTitle());
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(LabelInfo oldItem, LabelInfo newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -36,7 +34,7 @@ public final class CarInfoMainPageListAdapter extends ListAdapter<LabelInfo, Vie
         super(COMPARATOR);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.cars_first_screen_car_param_item, parent, false);
@@ -44,7 +42,7 @@ public final class CarInfoMainPageListAdapter extends ListAdapter<LabelInfo, Vie
         return new ViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         CarsFirstScreenCarParamItemBinding binding = holder.getBinding();
@@ -65,11 +63,9 @@ public final class CarInfoMainPageListAdapter extends ListAdapter<LabelInfo, Vie
         }
     }
 
-    /* compiled from: CarInfoMainPageListAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarInfoMainPageListAdapter$Companion;", "", "<init>", "()V", "COMPARATOR", "com/arizonagames/feature/arizona/cars/CarInfoMainPageListAdapter$Companion$COMPARATOR$1", "Lcom/arizonagames/feature/arizona/cars/CarInfoMainPageListAdapter$Companion$COMPARATOR$1;", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -77,13 +73,10 @@ public final class CarInfoMainPageListAdapter extends ListAdapter<LabelInfo, Vie
         }
     }
 
-    /* compiled from: CarInfoMainPageListAdapter.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarInfoMainPageListAdapter$ViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "view", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "binding", "Lcom/arizonagames/feature/arizona/cars/databinding/CarsFirstScreenCarParamItemBinding;", "getBinding", "()Lcom/arizonagames/feature/arizona/cars/databinding/CarsFirstScreenCarParamItemBinding;", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class ViewHolder extends RecyclerView.ViewHolder {
         private final CarsFirstScreenCarParamItemBinding binding;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public ViewHolder(View view) {
             super(view);
             Intrinsics.checkNotNullParameter(view, "view");

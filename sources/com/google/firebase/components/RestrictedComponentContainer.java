@@ -7,7 +7,6 @@ import com.google.firebase.inject.Provider;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 final class RestrictedComponentContainer implements ComponentContainer {
     private final Set<Qualified<?>> allowedDeferredInterfaces;
     private final Set<Qualified<?>> allowedDirectInterfaces;
@@ -17,8 +16,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
     private final Set<Qualified<?>> allowedSetProviderInterfaces;
     private final ComponentContainer delegateContainer;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RestrictedComponentContainer(Component<?> component, ComponentContainer componentContainer) {
+    RestrictedComponentContainer(Component<?> component, ComponentContainer componentContainer) {
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
@@ -51,7 +49,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
         this.delegateContainer = componentContainer;
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> T get(Class<T> cls) {
         if (!this.allowedDirectInterfaces.contains(Qualified.unqualified(cls))) {
             throw new DependencyException(String.format("Attempting to request an undeclared dependency %s.", cls));
@@ -60,7 +58,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
         return !cls.equals(Publisher.class) ? t : (T) new RestrictedPublisher(this.allowedPublishedEvents, (Publisher) t);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> T get(Qualified<T> qualified) {
         if (!this.allowedDirectInterfaces.contains(qualified)) {
             throw new DependencyException(String.format("Attempting to request an undeclared dependency %s.", qualified));
@@ -68,22 +66,22 @@ final class RestrictedComponentContainer implements ComponentContainer {
         return (T) this.delegateContainer.get(qualified);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Provider<T> getProvider(Class<T> cls) {
         return getProvider(Qualified.unqualified(cls));
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Deferred<T> getDeferred(Class<T> cls) {
         return getDeferred(Qualified.unqualified(cls));
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Provider<Set<T>> setOfProvider(Class<T> cls) {
         return setOfProvider(Qualified.unqualified(cls));
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Provider<T> getProvider(Qualified<T> qualified) {
         if (!this.allowedProviderInterfaces.contains(qualified)) {
             throw new DependencyException(String.format("Attempting to request an undeclared dependency Provider<%s>.", qualified));
@@ -91,7 +89,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
         return this.delegateContainer.getProvider(qualified);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Deferred<T> getDeferred(Qualified<T> qualified) {
         if (!this.allowedDeferredInterfaces.contains(qualified)) {
             throw new DependencyException(String.format("Attempting to request an undeclared dependency Deferred<%s>.", qualified));
@@ -99,7 +97,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
         return this.delegateContainer.getDeferred(qualified);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Provider<Set<T>> setOfProvider(Qualified<T> qualified) {
         if (!this.allowedSetProviderInterfaces.contains(qualified)) {
             throw new DependencyException(String.format("Attempting to request an undeclared dependency Provider<Set<%s>>.", qualified));
@@ -107,7 +105,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
         return this.delegateContainer.setOfProvider(qualified);
     }
 
-    @Override // com.google.firebase.components.ComponentContainer
+    @Override
     public <T> Set<T> setOf(Qualified<T> qualified) {
         if (!this.allowedSetDirectInterfaces.contains(qualified)) {
             throw new DependencyException(String.format("Attempting to request an undeclared dependency Set<%s>.", qualified));
@@ -115,7 +113,6 @@ final class RestrictedComponentContainer implements ComponentContainer {
         return this.delegateContainer.setOf(qualified);
     }
 
-    /* loaded from: classes4.dex */
     private static class RestrictedPublisher implements Publisher {
         private final Set<Class<?>> allowedPublishedEvents;
         private final Publisher delegate;
@@ -125,7 +122,7 @@ final class RestrictedComponentContainer implements ComponentContainer {
             this.delegate = publisher;
         }
 
-        @Override // com.google.firebase.events.Publisher
+        @Override
         public void publish(Event<?> event) {
             if (!this.allowedPublishedEvents.contains(event.getType())) {
                 throw new DependencyException(String.format("Attempting to publish an undeclared event %s.", event));

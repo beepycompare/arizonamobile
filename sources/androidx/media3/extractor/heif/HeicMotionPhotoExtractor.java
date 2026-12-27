@@ -16,7 +16,6 @@ import androidx.media3.extractor.mp4.Mp4Extractor;
 import androidx.media3.extractor.text.SubtitleParser;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 final class HeicMotionPhotoExtractor implements Extractor {
     private static final int STATE_ENDED = 4;
     private static final int STATE_READING_ATOM_HEADER = 0;
@@ -35,17 +34,17 @@ final class HeicMotionPhotoExtractor implements Extractor {
     private long mp4StartPosition = -1;
     private int state = 0;
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         return HeifSniffer.sniff(extractorInput, true);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         while (true) {
             int i = this.state;
@@ -70,7 +69,7 @@ final class HeicMotionPhotoExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         if (j == 0) {
             this.state = 0;
@@ -86,7 +85,7 @@ final class HeicMotionPhotoExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
         Mp4Extractor mp4Extractor = this.mp4Extractor;
         if (mp4Extractor != null) {

@@ -5,9 +5,7 @@ import com.google.gson.annotations.SerializedName;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: data.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u001b\b\u0086\b\u0018\u00002\u00020\u0001BE\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003¢\u0006\u0004\b\r\u0010\u000eJ\t\u0010 \u001a\u00020\u0003HÆ\u0003J\t\u0010!\u001a\u00020\u0005HÆ\u0003J\t\u0010\"\u001a\u00020\u0007HÆ\u0003J\u0010\u0010#\u001a\u0004\u0018\u00010\tHÆ\u0003¢\u0006\u0002\u0010\u0018J\t\u0010$\u001a\u00020\u000bHÆ\u0003J\t\u0010%\u001a\u00020\u0003HÆ\u0003JL\u0010&\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\u0003HÆ\u0001¢\u0006\u0002\u0010'J\u0014\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010*\u001a\u00020\u0007HÖ\u0081\u0004J\n\u0010+\u001a\u00020\u0003HÖ\u0081\u0004R%\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0002¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R%\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R%\u0010\u0006\u001a\u00020\u00078\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R)\u0010\b\u001a\u0004\u0018\u00010\t8\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\b¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018R%\u0010\n\u001a\u00020\u000b8\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\n¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR%\u0010\f\u001a\u00020\u00038\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\f¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0010R\u0011\u0010\u001d\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001f¨\u0006,"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayDeposit;", "", RemoteConfigConstants.ResponseFieldKey.STATE, "", "income", "", "percent", "", "percentFloat", "", "hasAgenda", "", "taxWarningProperty", "<init>", "(Ljava/lang/String;JILjava/lang/Float;ZLjava/lang/String;)V", "getState", "()Ljava/lang/String;", "Lcom/google/gson/annotations/SerializedName;", "value", "getIncome", "()J", "getPercent", "()I", "getPercentFloat", "()Ljava/lang/Float;", "Ljava/lang/Float;", "getHasAgenda", "()Z", "getTaxWarningProperty", "actualPercent", "getActualPercent", "()F", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/String;JILjava/lang/Float;ZLjava/lang/String;)Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayDeposit;", "equals", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class PaydayDeposit {
     @SerializedName("hasAgenda")
     private final boolean hasAgenda;
@@ -26,7 +24,7 @@ public final class PaydayDeposit {
         this(null, 0L, 0, null, false, null, 63, null);
     }
 
-    public static /* synthetic */ PaydayDeposit copy$default(PaydayDeposit paydayDeposit, String str, long j, int i, Float f, boolean z, String str2, int i2, Object obj) {
+    public static PaydayDeposit copy$default(PaydayDeposit paydayDeposit, String str, long j, int i, Float f, boolean z, String str2, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             str = paydayDeposit.state;
         }
@@ -115,7 +113,7 @@ public final class PaydayDeposit {
         this.taxWarningProperty = taxWarningProperty;
     }
 
-    public /* synthetic */ PaydayDeposit(String str, long j, int i, Float f, boolean z, String str2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public PaydayDeposit(String str, long j, int i, Float f, boolean z, String str2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? "inactive" : str, (i2 & 2) != 0 ? 0L : j, (i2 & 4) != 0 ? 0 : i, (i2 & 8) != 0 ? null : f, (i2 & 16) != 0 ? false : z, (i2 & 32) != 0 ? "" : str2);
     }
 

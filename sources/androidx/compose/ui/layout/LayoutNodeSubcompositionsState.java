@@ -55,9 +55,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SubcomposeLayout.kt */
 @Metadata(d1 = {"\u0000¸\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0011\b\u0001\u0018\u00002\u00020\u0001:\u0003opqB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010(\u001a\u00020)H\u0016J\b\u0010*\u001a\u00020)H\u0016J\b\u0010+\u001a\u00020)H\u0016J.\u0010,\u001a\b\u0012\u0004\u0012\u00020.0-2\b\u0010/\u001a\u0004\u0018\u00010\u001a2\u0011\u00100\u001a\r\u0012\u0004\u0012\u00020)01¢\u0006\u0002\b2¢\u0006\u0002\u00103J:\u0010,\u001a\u00020)2\u0006\u00104\u001a\u00020\u00032\b\u0010/\u001a\u0004\u0018\u00010\u001a2\u0006\u00105\u001a\u0002062\u0011\u00100\u001a\r\u0012\u0004\u0012\u00020)01¢\u0006\u0002\b2H\u0002¢\u0006\u0002\u00107J \u0010,\u001a\u00020)2\u0006\u00104\u001a\u00020\u00032\u0006\u0010<\u001a\u00020\u00182\u0006\u00105\u001a\u000206H\u0002J \u0010=\u001a\u0004\u0018\u00010\u001a2\f\u0010>\u001a\b\u0012\u0004\u0012\u00020\u00030-2\u0006\u0010?\u001a\u00020\u0014H\u0002J\u000e\u0010@\u001a\u00020)2\u0006\u0010A\u001a\u00020\u0014J\u0014\u0010B\u001a\u00020)*\u00020\u00182\u0006\u0010C\u001a\u000209H\u0002J\u0010\u0010D\u001a\u00020)2\u0006\u0010E\u001a\u000206H\u0002J\b\u0010F\u001a\u00020)H\u0002J\u0006\u0010G\u001a\u00020)J\f\u0010H\u001a\u00020)*\u00020\u0003H\u0002J\u0014\u0010I\u001a\u0004\u0018\u00010\u00032\b\u0010/\u001a\u0004\u0018\u00010\u001aH\u0002J%\u0010J\u001a\u00020K2\u001d\u0010L\u001a\u0019\u0012\u0004\u0012\u00020N\u0012\u0004\u0012\u00020O\u0012\u0004\u0012\u00020P0M¢\u0006\u0002\bQJ\b\u0010R\u001a\u00020)H\u0002J!\u0010S\u001a\u00020P2\u0006\u0010T\u001a\u00020P2\u000e\b\u0004\u0010U\u001a\b\u0012\u0004\u0012\u00020)01H\u0082\bJ(\u0010X\u001a\u00020#2\b\u0010/\u001a\u0004\u0018\u00010\u001a2\u0011\u00100\u001a\r\u0012\u0004\u0012\u00020)01¢\u0006\u0002\b2¢\u0006\u0002\u0010YJ2\u0010X\u001a\u00020)2\b\u0010/\u001a\u0004\u0018\u00010\u001a2\u0011\u00100\u001a\r\u0012\u0004\u0012\u00020)01¢\u0006\u0002\b22\u0006\u00105\u001a\u000206H\u0002¢\u0006\u0002\u0010ZJ\u0014\u0010[\u001a\u00020)*\u00020\u00182\u0006\u0010\\\u001a\u000206H\u0002J\f\u0010]\u001a\u00020)*\u00020\u0018H\u0002J\u0012\u0010^\u001a\u00020)2\b\u0010/\u001a\u0004\u0018\u00010\u001aH\u0002J\u0012\u0010_\u001a\u00020#2\b\u0010/\u001a\u0004\u0018\u00010\u001aH\u0002J(\u0010`\u001a\u00020a2\b\u0010/\u001a\u0004\u0018\u00010\u001a2\u0011\u00100\u001a\r\u0012\u0004\u0012\u00020)01¢\u0006\u0002\b2¢\u0006\u0002\u0010bJ\u0006\u0010c\u001a\u00020)J\u0010\u0010d\u001a\u00020\u00032\u0006\u0010?\u001a\u00020\u0014H\u0002J\"\u0010e\u001a\u00020)2\u0006\u0010f\u001a\u00020\u00142\u0006\u0010g\u001a\u00020\u00142\b\b\u0002\u0010h\u001a\u00020\u0014H\u0002J\"\u0010i\u001a\u0002Hj\"\u0004\b\u0000\u0010j2\f\u0010L\u001a\b\u0012\u0004\u0012\u0002Hj01H\u0082\b¢\u0006\u0002\u0010kJ\u0014\u0010l\u001a\u00020)*\u00020\u00182\u0006\u0010m\u001a\u000206H\u0002J0\u0010n\u001a\b\u0012\u0004\u0012\u00020.0-2\b\u0010/\u001a\u0004\u0018\u00010\u001a2\u0011\u00100\u001a\r\u0012\u0004\u0012\u00020)01¢\u0006\u0002\b2H\u0002¢\u0006\u0002\u00103R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\b\u001a\u0004\u0018\u00010\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR$\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0005@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00180\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0019\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u001a\u0012\u0004\u0012\u00020\u00030\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u001b\u001a\u00060\u001cR\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u001d\u001a\u00060\u001eR\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u001f\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u001a\u0012\u0004\u0012\u00020\u00030\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\"\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u001a\u0012\u0004\u0012\u00020#0\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010$\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001a0%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u00108\u001a\u0004\u0018\u0001098BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b:\u0010;R\u000e\u0010V\u001a\u00020WX\u0082D¢\u0006\u0002\n\u0000¨\u0006r"}, d2 = {"Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState;", "Landroidx/compose/runtime/ComposeNodeLifecycleCallback;", "root", "Landroidx/compose/ui/node/LayoutNode;", "slotReusePolicy", "Landroidx/compose/ui/layout/SubcomposeSlotReusePolicy;", "<init>", "(Landroidx/compose/ui/node/LayoutNode;Landroidx/compose/ui/layout/SubcomposeSlotReusePolicy;)V", "compositionContext", "Landroidx/compose/runtime/CompositionContext;", "getCompositionContext", "()Landroidx/compose/runtime/CompositionContext;", "setCompositionContext", "(Landroidx/compose/runtime/CompositionContext;)V", "value", "getSlotReusePolicy", "()Landroidx/compose/ui/layout/SubcomposeSlotReusePolicy;", "setSlotReusePolicy", "(Landroidx/compose/ui/layout/SubcomposeSlotReusePolicy;)V", "currentIndex", "", "currentApproachIndex", "nodeToNodeState", "Landroidx/collection/MutableScatterMap;", "Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState$NodeState;", "slotIdToNode", "", "scope", "Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState$Scope;", "approachMeasureScope", "Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState$ApproachMeasureScopeImpl;", "precomposeMap", "reusableSlotIdsSet", "Landroidx/compose/ui/layout/SubcomposeSlotReusePolicy$SlotIdsSet;", "approachPrecomposeSlotHandleMap", "Landroidx/compose/ui/layout/SubcomposeLayoutState$PrecomposedSlotHandle;", "slotIdsOfCompositionsNeededInApproach", "Landroidx/compose/runtime/collection/MutableVector;", "reusableCount", "precomposedCount", "onReuse", "", "onDeactivate", "onRelease", "subcompose", "", "Landroidx/compose/ui/layout/Measurable;", "slotId", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/util/List;", "node", "pausable", "", "(Landroidx/compose/ui/node/LayoutNode;Ljava/lang/Object;ZLkotlin/jvm/functions/Function2;)V", "outOfFrameExecutor", "Landroidx/compose/ui/node/OutOfFrameExecutor;", "getOutOfFrameExecutor", "()Landroidx/compose/ui/node/OutOfFrameExecutor;", "nodeState", "getSlotIdAtIndex", "foldedChildren", FirebaseAnalytics.Param.INDEX, "disposeOrReuseStartingFromIndex", "startIndex", "deactivateOutOfFrame", "executor", "markActiveNodesAsReused", "deactivate", "disposeCurrentNodes", "makeSureStateIsConsistent", "resetLayoutState", "takeNodeFromReusables", "createMeasurePolicy", "Landroidx/compose/ui/layout/MeasurePolicy;", "block", "Lkotlin/Function2;", "Landroidx/compose/ui/layout/SubcomposeMeasureScope;", "Landroidx/compose/ui/unit/Constraints;", "Landroidx/compose/ui/layout/MeasureResult;", "Lkotlin/ExtensionFunctionType;", "disposeUnusedSlotsInApproach", "createMeasureResult", "result", "placeChildrenBlock", "NoIntrinsicsMessage", "", "precompose", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Landroidx/compose/ui/layout/SubcomposeLayoutState$PrecomposedSlotHandle;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Z)V", "reuseComposition", "forceDeactivate", "cancelPausedPrecomposition", "disposePrecomposedSlot", "createPrecomposedSlotHandle", "precomposePaused", "Landroidx/compose/ui/layout/SubcomposeLayoutState$PausedPrecomposition;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Landroidx/compose/ui/layout/SubcomposeLayoutState$PausedPrecomposition;", "forceRecomposeChildren", "createNodeAt", "move", "from", TypedValues.TransitionType.S_TO, "count", "ignoreRemeasureRequests", ExifInterface.GPS_DIRECTION_TRUE, "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "applyPausedPrecomposition", "shouldComplete", "approachSubcompose", "NodeState", "Scope", "ApproachMeasureScopeImpl", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycleCallback {
     public static final int $stable = 8;
     private CompositionContext compositionContext;
@@ -77,7 +75,6 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
     private final MutableVector<Object> slotIdsOfCompositionsNeededInApproach = new MutableVector<>(new Object[16], 0);
     private final String NoIntrinsicsMessage = "Asking for intrinsic measurements of SubcomposeLayout layouts is not supported. This includes components that are built on top of SubcomposeLayout, such as lazy lists, BoxWithConstraints, TabRow, etc. To mitigate this:\n- if intrinsic measurements are used to achieve 'match parent' sizing, consider replacing the parent of the component with a custom layout which controls the order in which children are measured, making intrinsic measurement not needed\n- adding a size modifier to the component, in order to fast return the queried intrinsic measurement.";
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean applyPausedPrecomposition$lambda$0$0$0() {
         return false;
     }
@@ -107,17 +104,17 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onReuse() {
         markActiveNodesAsReused(false);
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onDeactivate() {
         markActiveNodesAsReused(true);
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onRelease() {
         disposeCurrentNodes();
     }
@@ -235,16 +232,13 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 nodeState.setComposedWithReusableContentHost(false);
             } else {
                 nodeState.setComposedWithReusableContentHost(true);
-                content = ComposableLambdaKt.composableLambdaInstance(1524156494, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$subcompose$4$1$composable$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                    /* JADX WARN: Multi-variable type inference failed */
+                content = ComposableLambdaKt.composableLambdaInstance(1524156494, true, new Function2<Composer, Integer, Unit>() {
                     {
                         super(2);
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+                    @Override
+                    public Unit invoke(Composer composer, Integer num) {
                         invoke(composer, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -374,19 +368,17 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
     }
 
     private final void deactivateOutOfFrame(final NodeState nodeState, OutOfFrameExecutor outOfFrameExecutor) {
-        outOfFrameExecutor.schedule(new Function0<Unit>() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$deactivateOutOfFrame$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        outOfFrameExecutor.schedule(new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 ReusableComposition composition;
                 if (LayoutNodeSubcompositionsState.NodeState.this.getActive() || (composition = LayoutNodeSubcompositionsState.NodeState.this.getComposition()) == null) {
@@ -549,9 +541,8 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
 
     public final MeasurePolicy createMeasurePolicy(final Function2<? super SubcomposeMeasureScope, ? super Constraints, ? extends MeasureResult> function2) {
         final String str = this.NoIntrinsicsMessage;
-        return new LayoutNode.NoIntrinsicsMeasurePolicy(str) { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createMeasurePolicy$1
-            @Override // androidx.compose.ui.layout.MeasurePolicy
-            /* renamed from: measure-3p2s80s */
+        return new LayoutNode.NoIntrinsicsMeasurePolicy(str) {
+            @Override
             public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
                 LayoutNodeSubcompositionsState.ApproachMeasureScopeImpl approachMeasureScopeImpl;
                 final int i;
@@ -563,28 +554,28 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                     final MeasureResult invoke = function2.invoke(LayoutNodeSubcompositionsState.this.scope, Constraints.m8100boximpl(j));
                     final int i2 = LayoutNodeSubcompositionsState.this.currentIndex;
                     final LayoutNodeSubcompositionsState layoutNodeSubcompositionsState = LayoutNodeSubcompositionsState.this;
-                    return new MeasureResult() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createMeasurePolicy$1$measure-3p2s80s$$inlined$createMeasureResult$2
-                        @Override // androidx.compose.ui.layout.MeasureResult
+                    return new MeasureResult() {
+                        @Override
                         public Map<AlignmentLine, Integer> getAlignmentLines() {
                             return invoke.getAlignmentLines();
                         }
 
-                        @Override // androidx.compose.ui.layout.MeasureResult
+                        @Override
                         public int getHeight() {
                             return invoke.getHeight();
                         }
 
-                        @Override // androidx.compose.ui.layout.MeasureResult
+                        @Override
                         public Function1<RulerScope, Unit> getRulers() {
                             return invoke.getRulers();
                         }
 
-                        @Override // androidx.compose.ui.layout.MeasureResult
+                        @Override
                         public int getWidth() {
                             return invoke.getWidth();
                         }
 
-                        @Override // androidx.compose.ui.layout.MeasureResult
+                        @Override
                         public void placeChildren() {
                             layoutNodeSubcompositionsState.currentIndex = i2;
                             invoke.placeChildren();
@@ -601,28 +592,28 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 final MeasureResult invoke2 = function22.invoke(approachMeasureScopeImpl, Constraints.m8100boximpl(j));
                 i = LayoutNodeSubcompositionsState.this.currentApproachIndex;
                 final LayoutNodeSubcompositionsState layoutNodeSubcompositionsState2 = LayoutNodeSubcompositionsState.this;
-                return new MeasureResult() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createMeasurePolicy$1$measure-3p2s80s$$inlined$createMeasureResult$1
-                    @Override // androidx.compose.ui.layout.MeasureResult
+                return new MeasureResult() {
+                    @Override
                     public Map<AlignmentLine, Integer> getAlignmentLines() {
                         return invoke2.getAlignmentLines();
                     }
 
-                    @Override // androidx.compose.ui.layout.MeasureResult
+                    @Override
                     public int getHeight() {
                         return invoke2.getHeight();
                     }
 
-                    @Override // androidx.compose.ui.layout.MeasureResult
+                    @Override
                     public Function1<RulerScope, Unit> getRulers() {
                         return invoke2.getRulers();
                     }
 
-                    @Override // androidx.compose.ui.layout.MeasureResult
+                    @Override
                     public int getWidth() {
                         return invoke2.getWidth();
                     }
 
-                    @Override // androidx.compose.ui.layout.MeasureResult
+                    @Override
                     public void placeChildren() {
                         layoutNodeSubcompositionsState2.currentApproachIndex = i;
                         invoke2.placeChildren();
@@ -635,7 +626,6 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disposeUnusedSlotsInApproach() {
         MutableScatterMap<Object, SubcomposeLayoutState.PrecomposedSlotHandle> mutableScatterMap = this.approachPrecomposeSlotHandleMap;
         long[] jArr = mutableScatterMap.metadata;
@@ -678,28 +668,28 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
     }
 
     private final MeasureResult createMeasureResult(final MeasureResult measureResult, final Function0<Unit> function0) {
-        return new MeasureResult() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createMeasureResult$1
-            @Override // androidx.compose.ui.layout.MeasureResult
+        return new MeasureResult() {
+            @Override
             public Map<AlignmentLine, Integer> getAlignmentLines() {
                 return measureResult.getAlignmentLines();
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getHeight() {
                 return measureResult.getHeight();
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public Function1<RulerScope, Unit> getRulers() {
                 return measureResult.getRulers();
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getWidth() {
                 return measureResult.getWidth();
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public void placeChildren() {
                 function0.invoke();
             }
@@ -776,7 +766,6 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disposePrecomposedSlot(Object obj) {
         makeSureStateIsConsistent();
         LayoutNode remove = this.precomposeMap.remove(obj);
@@ -803,28 +792,27 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final SubcomposeLayoutState.PrecomposedSlotHandle createPrecomposedSlotHandle(final Object obj) {
         if (!this.root.isAttached()) {
-            return new SubcomposeLayoutState.PrecomposedSlotHandle() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createPrecomposedSlotHandle$1
-                @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PrecomposedSlotHandle
+            return new SubcomposeLayoutState.PrecomposedSlotHandle() {
+                @Override
                 public void dispose() {
                 }
             };
         }
-        return new SubcomposeLayoutState.PrecomposedSlotHandle() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$createPrecomposedSlotHandle$2
+        return new SubcomposeLayoutState.PrecomposedSlotHandle() {
             private final MutableIntSet hasPremeasured = IntSetKt.mutableIntSetOf();
 
             public final MutableIntSet getHasPremeasured() {
                 return this.hasPremeasured;
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PrecomposedSlotHandle
+            @Override
             public void dispose() {
                 LayoutNodeSubcompositionsState.this.disposePrecomposedSlot(obj);
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PrecomposedSlotHandle
+            @Override
             public int getPlaceablesCount() {
                 MutableScatterMap mutableScatterMap;
                 List<LayoutNode> children$ui;
@@ -836,8 +824,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 return children$ui.size();
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PrecomposedSlotHandle
-            /* renamed from: premeasure-0kLqBqw  reason: not valid java name */
+            @Override
             public void mo6846premeasure0kLqBqw(int i, long j) {
                 MutableScatterMap mutableScatterMap;
                 mutableScatterMap = LayoutNodeSubcompositionsState.this.precomposeMap;
@@ -860,7 +847,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 this.hasPremeasured.add(i);
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PrecomposedSlotHandle
+            @Override
             public void traverseDescendants(Object obj2, Function1<? super TraversableNode, ? extends TraversableNode.Companion.TraverseDescendantsAction> function1) {
                 MutableScatterMap mutableScatterMap;
                 NodeChain nodes$ui;
@@ -873,8 +860,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 TraversableNodeKt.traverseDescendants(head$ui, obj2, function1);
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PrecomposedSlotHandle
-            /* renamed from: getSize-YEO4UFw  reason: not valid java name */
+            @Override
             public long mo6845getSizeYEO4UFw(int i) {
                 MutableScatterMap mutableScatterMap;
                 mutableScatterMap = LayoutNodeSubcompositionsState.this.precomposeMap;
@@ -896,24 +882,24 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
 
     public final SubcomposeLayoutState.PausedPrecomposition precomposePaused(final Object obj, Function2<? super Composer, ? super Integer, Unit> function2) {
         if (!this.root.isAttached()) {
-            return new PausedPrecompositionImpl() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$precomposePaused$1
+            return new PausedPrecompositionImpl() {
                 private final boolean isComplete = true;
 
-                @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+                @Override
                 public void cancel() {
                 }
 
-                @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+                @Override
                 public boolean resume(ShouldPauseCallback shouldPauseCallback) {
                     return true;
                 }
 
-                @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+                @Override
                 public boolean isComplete() {
                     return this.isComplete;
                 }
 
-                @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+                @Override
                 public SubcomposeLayoutState.PrecomposedSlotHandle apply() {
                     SubcomposeLayoutState.PrecomposedSlotHandle createPrecomposedSlotHandle;
                     createPrecomposedSlotHandle = LayoutNodeSubcompositionsState.this.createPrecomposedSlotHandle(obj);
@@ -922,8 +908,8 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             };
         }
         precompose(obj, function2, true);
-        return new PausedPrecompositionImpl() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$precomposePaused$2
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+        return new PausedPrecompositionImpl() {
+            @Override
             public void cancel() {
                 LayoutNodeSubcompositionsState.NodeState nodeState = getNodeState();
                 if ((nodeState != null ? nodeState.getPausedComposition() : null) != null) {
@@ -943,7 +929,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 return null;
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+            @Override
             public boolean isComplete() {
                 PausedComposition pausedComposition;
                 LayoutNodeSubcompositionsState.NodeState nodeState = getNodeState();
@@ -953,7 +939,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 return pausedComposition.isComplete();
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+            @Override
             public boolean resume(ShouldPauseCallback shouldPauseCallback) {
                 LayoutNodeSubcompositionsState.NodeState nodeState = getNodeState();
                 PausedComposition pausedComposition = nodeState != null ? nodeState.getPausedComposition() : null;
@@ -979,7 +965,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 }
             }
 
-            @Override // androidx.compose.ui.layout.SubcomposeLayoutState.PausedPrecomposition
+            @Override
             public SubcomposeLayoutState.PrecomposedSlotHandle apply() {
                 SubcomposeLayoutState.PrecomposedSlotHandle createPrecomposedSlotHandle;
                 LayoutNodeSubcompositionsState.NodeState nodeState = getNodeState();
@@ -1043,7 +1029,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         return layoutNode;
     }
 
-    static /* synthetic */ void move$default(LayoutNodeSubcompositionsState layoutNodeSubcompositionsState, int i, int i2, int i3, int i4, Object obj) {
+    static void move$default(LayoutNodeSubcompositionsState layoutNodeSubcompositionsState, int i, int i2, int i3, int i4, Object obj) {
         if ((i4 & 4) != 0) {
             i3 = 1;
         }
@@ -1058,7 +1044,6 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         return invoke;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void applyPausedPrecomposition(NodeState nodeState, boolean z) {
         PausedComposition pausedComposition = nodeState.getPausedComposition();
         if (pausedComposition != null) {
@@ -1071,8 +1056,8 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
                 layoutNode.ignoreRemeasureRequests = true;
                 if (z) {
                     while (!pausedComposition.isComplete()) {
-                        pausedComposition.resume(new ShouldPauseCallback() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$$ExternalSyntheticLambda0
-                            @Override // androidx.compose.runtime.ShouldPauseCallback
+                        pausedComposition.resume(new ShouldPauseCallback() {
+                            @Override
                             public final boolean shouldPause() {
                                 boolean applyPausedPrecomposition$lambda$0$0$0;
                                 applyPausedPrecomposition$lambda$0$0$0 = LayoutNodeSubcompositionsState.applyPausedPrecomposition$lambda$0$0$0();
@@ -1092,11 +1077,8 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SubcomposeLayout.kt */
     @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B0\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0001\u0012\u0011\u0010\u0003\u001a\r\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0002\b\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\u0004\b\t\u0010\nJ\u0015\u00108\u001a\u00020\u00052\u0006\u00109\u001a\u00020:¢\u0006\u0004\b;\u0010<R\u001c\u0010\u0002\u001a\u0004\u0018\u00010\u0001X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR'\u0010\u0003\u001a\r\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0002\b\u0006X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0013\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001c\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001a\u0010\u0018\u001a\u00020\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u001a\u0010\u001e\u001a\u00020\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010\u001b\"\u0004\b \u0010\u001dR\u001c\u0010!\u001a\u0004\u0018\u00010\"X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R \u0010'\u001a\b\u0012\u0004\u0012\u00020\u00190(X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R\u001a\u0010-\u001a\u00020\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010\u001b\"\u0004\b/\u0010\u001dR$\u00101\u001a\u00020\u00192\u0006\u00100\u001a\u00020\u00198F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b2\u0010\u001b\"\u0004\b3\u0010\u001dR\u0013\u00104\u001a\u0004\u0018\u000105¢\u0006\b\n\u0000\u001a\u0004\b6\u00107¨\u0006="}, d2 = {"Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState$NodeState;", "", "slotId", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "composition", "Landroidx/compose/runtime/ReusableComposition;", "<init>", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/ReusableComposition;)V", "getSlotId", "()Ljava/lang/Object;", "setSlotId", "(Ljava/lang/Object;)V", "getContent", "()Lkotlin/jvm/functions/Function2;", "setContent", "(Lkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "getComposition", "()Landroidx/compose/runtime/ReusableComposition;", "setComposition", "(Landroidx/compose/runtime/ReusableComposition;)V", "forceRecompose", "", "getForceRecompose", "()Z", "setForceRecompose", "(Z)V", "forceReuse", "getForceReuse", "setForceReuse", "pausedComposition", "Landroidx/compose/runtime/PausedComposition;", "getPausedComposition", "()Landroidx/compose/runtime/PausedComposition;", "setPausedComposition", "(Landroidx/compose/runtime/PausedComposition;)V", "activeState", "Landroidx/compose/runtime/MutableState;", "getActiveState", "()Landroidx/compose/runtime/MutableState;", "setActiveState", "(Landroidx/compose/runtime/MutableState;)V", "composedWithReusableContentHost", "getComposedWithReusableContentHost", "setComposedWithReusableContentHost", "value", AppMeasurementSdk.ConditionalUserProperty.ACTIVE, "getActive", "setActive", "operations", "Landroidx/collection/MutableIntList;", "getOperations", "()Landroidx/collection/MutableIntList;", "record", "op", "Landroidx/compose/ui/layout/SLOperation;", "record-Fsph7yY", "(I)V", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class NodeState {
+    private static final class NodeState {
         private MutableState<Boolean> activeState;
         private boolean composedWithReusableContentHost;
         private ReusableComposition composition;
@@ -1117,7 +1099,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             this.operations = null;
         }
 
-        public /* synthetic */ NodeState(Object obj, Function2 function2, ReusableComposition reusableComposition, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public NodeState(Object obj, Function2 function2, ReusableComposition reusableComposition, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(obj, function2, (i & 4) != 0 ? null : reusableComposition);
         }
 
@@ -1197,7 +1179,6 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             return this.operations;
         }
 
-        /* renamed from: record-Fsph7yY  reason: not valid java name */
         public final void m6844recordFsph7yY(int i) {
             MutableIntList mutableIntList = this.operations;
             if (mutableIntList == null) {
@@ -1210,11 +1191,8 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SubcomposeLayout.kt */
     @Metadata(d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J0\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00180\u00172\b\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0011\u0010\u001b\u001a\r\u0012\u0004\u0012\u00020\u001d0\u001c¢\u0006\u0002\b\u001eH\u0016¢\u0006\u0002\u0010\u001fJ`\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#2\u0006\u0010$\u001a\u00020#2\u0012\u0010%\u001a\u000e\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020#0&2\u0019\u0010(\u001a\u0015\u0012\u0004\u0012\u00020*\u0012\u0004\u0012\u00020\u001d\u0018\u00010)¢\u0006\u0002\b+2\u0017\u0010,\u001a\u0013\u0012\u0004\u0012\u00020-\u0012\u0004\u0012\u00020\u001d0)¢\u0006\u0002\b+H\u0016R\u001a\u0010\u0004\u001a\u00020\u0005X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u001a\u0010\n\u001a\u00020\u000bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR\u001a\u0010\u0010\u001a\u00020\u000bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\r\"\u0004\b\u0012\u0010\u000fR\u0014\u0010\u0013\u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0015¨\u0006."}, d2 = {"Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState$Scope;", "Landroidx/compose/ui/layout/SubcomposeMeasureScope;", "<init>", "(Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState;)V", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "getLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "setLayoutDirection", "(Landroidx/compose/ui/unit/LayoutDirection;)V", "density", "", "getDensity", "()F", "setDensity", "(F)V", "fontScale", "getFontScale", "setFontScale", "isLookingAhead", "", "()Z", "subcompose", "", "Landroidx/compose/ui/layout/Measurable;", "slotId", "", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/util/List;", "layout", "Landroidx/compose/ui/layout/MeasureResult;", "width", "", "height", "alignmentLines", "", "Landroidx/compose/ui/layout/AlignmentLine;", "rulers", "Lkotlin/Function1;", "Landroidx/compose/ui/layout/RulerScope;", "Lkotlin/ExtensionFunctionType;", "placementBlock", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public final class Scope implements SubcomposeMeasureScope {
+    private final class Scope implements SubcomposeMeasureScope {
         private float density;
         private float fontScale;
         private LayoutDirection layoutDirection = LayoutDirection.Rtl;
@@ -1222,7 +1200,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         public Scope() {
         }
 
-        @Override // androidx.compose.ui.layout.IntrinsicMeasureScope
+        @Override
         public LayoutDirection getLayoutDirection() {
             return this.layoutDirection;
         }
@@ -1231,7 +1209,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             this.layoutDirection = layoutDirection;
         }
 
-        @Override // androidx.compose.ui.unit.Density
+        @Override
         public float getDensity() {
             return this.density;
         }
@@ -1240,7 +1218,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             this.density = f;
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
+        @Override
         public float getFontScale() {
             return this.fontScale;
         }
@@ -1249,44 +1227,44 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             this.fontScale = f;
         }
 
-        @Override // androidx.compose.ui.layout.IntrinsicMeasureScope
+        @Override
         public boolean isLookingAhead() {
             return LayoutNodeSubcompositionsState.this.root.getLayoutState$ui() == LayoutNode.LayoutState.LookaheadLayingOut || LayoutNodeSubcompositionsState.this.root.getLayoutState$ui() == LayoutNode.LayoutState.LookaheadMeasuring;
         }
 
-        @Override // androidx.compose.ui.layout.SubcomposeMeasureScope
+        @Override
         public List<Measurable> subcompose(Object obj, Function2<? super Composer, ? super Integer, Unit> function2) {
             return LayoutNodeSubcompositionsState.this.subcompose(obj, function2);
         }
 
-        @Override // androidx.compose.ui.layout.MeasureScope
+        @Override
         public MeasureResult layout(final int i, final int i2, final Map<AlignmentLine, Integer> map, final Function1<? super RulerScope, Unit> function1, final Function1<? super Placeable.PlacementScope, Unit> function12) {
             if (!((i & (-16777216)) == 0 && ((-16777216) & i2) == 0)) {
                 InlineClassHelperKt.throwIllegalStateException("Size(" + i + " x " + i2 + ") is out of range. Each dimension must be between 0 and 16777215.");
             }
             final LayoutNodeSubcompositionsState layoutNodeSubcompositionsState = LayoutNodeSubcompositionsState.this;
-            return new MeasureResult() { // from class: androidx.compose.ui.layout.LayoutNodeSubcompositionsState$Scope$layout$1
-                @Override // androidx.compose.ui.layout.MeasureResult
+            return new MeasureResult() {
+                @Override
                 public int getWidth() {
                     return i;
                 }
 
-                @Override // androidx.compose.ui.layout.MeasureResult
+                @Override
                 public int getHeight() {
                     return i2;
                 }
 
-                @Override // androidx.compose.ui.layout.MeasureResult
+                @Override
                 public Map<AlignmentLine, Integer> getAlignmentLines() {
                     return map;
                 }
 
-                @Override // androidx.compose.ui.layout.MeasureResult
+                @Override
                 public Function1<RulerScope, Unit> getRulers() {
                     return function1;
                 }
 
-                @Override // androidx.compose.ui.layout.MeasureResult
+                @Override
                 public void placeChildren() {
                     LookaheadDelegate lookaheadDelegate;
                     if (!this.isLookingAhead() || (lookaheadDelegate = layoutNodeSubcompositionsState.root.getInnerCoordinator$ui().getLookaheadDelegate()) == null) {
@@ -1299,116 +1277,101 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SubcomposeLayout.kt */
     @Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u00020\u00012\u00020\u0002B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J0\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u00062\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0011\u0010\n\u001a\r\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\u0002\b\rH\u0016¢\u0006\u0002\u0010\u000eJF\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00122\u0012\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u00120\u00152\u0017\u0010\u0017\u001a\u0013\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\f0\u0018¢\u0006\u0002\b\u001aH\u0096\u0001Ja\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00122\u0012\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u00120\u00152\u0019\u0010\u001b\u001a\u0015\u0012\u0004\u0012\u00020\u001c\u0012\u0004\u0012\u00020\f\u0018\u00010\u0018¢\u0006\u0002\b\u001a2\u0017\u0010\u0017\u001a\u0013\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\f0\u0018¢\u0006\u0002\b\u001aH\u0096\u0001J\u0014\u0010\u001d\u001a\u00020\u0012*\u00020\u001eH\u0097\u0001¢\u0006\u0004\b\u001f\u0010 J\u0014\u0010\u001d\u001a\u00020\u0012*\u00020!H\u0097\u0001¢\u0006\u0004\b\"\u0010#J\u0014\u0010$\u001a\u00020\u001e*\u00020\u0012H\u0097\u0001¢\u0006\u0004\b%\u0010&J\u0014\u0010$\u001a\u00020\u001e*\u00020'H\u0097\u0001¢\u0006\u0004\b%\u0010(J\u0014\u0010$\u001a\u00020\u001e*\u00020!H\u0097\u0001¢\u0006\u0004\b)\u0010*J\u0014\u0010+\u001a\u00020,*\u00020-H\u0097\u0001¢\u0006\u0004\b.\u0010/J\u0014\u00100\u001a\u00020'*\u00020\u001eH\u0097\u0001¢\u0006\u0004\b1\u0010(J\u0014\u00100\u001a\u00020'*\u00020!H\u0097\u0001¢\u0006\u0004\b2\u0010*J\r\u00103\u001a\u000204*\u000205H\u0097\u0001J\u0014\u00106\u001a\u00020-*\u00020,H\u0097\u0001¢\u0006\u0004\b7\u0010/J\u0014\u00108\u001a\u00020!*\u00020\u0012H\u0097\u0001¢\u0006\u0004\b9\u0010:J\u0014\u00108\u001a\u00020!*\u00020'H\u0097\u0001¢\u0006\u0004\b9\u0010;J\u0014\u00108\u001a\u00020!*\u00020\u001eH\u0097\u0001¢\u0006\u0004\b<\u0010;R\u0014\u0010=\u001a\u00020'8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\b>\u0010?R\u0014\u0010@\u001a\u00020'8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\bA\u0010?R\u0014\u0010B\u001a\u00020C8VX\u0096\u0005¢\u0006\u0006\u001a\u0004\bB\u0010DR\u0012\u0010E\u001a\u00020FX\u0096\u0005¢\u0006\u0006\u001a\u0004\bG\u0010H¨\u0006I"}, d2 = {"Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState$ApproachMeasureScopeImpl;", "Landroidx/compose/ui/layout/SubcomposeMeasureScope;", "Landroidx/compose/ui/layout/MeasureScope;", "<init>", "(Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState;)V", "subcompose", "", "Landroidx/compose/ui/layout/Measurable;", "slotId", "", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/util/List;", "layout", "Landroidx/compose/ui/layout/MeasureResult;", "width", "", "height", "alignmentLines", "", "Landroidx/compose/ui/layout/AlignmentLine;", "placementBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "Lkotlin/ExtensionFunctionType;", "rulers", "Landroidx/compose/ui/layout/RulerScope;", "roundToPx", "Landroidx/compose/ui/unit/Dp;", "roundToPx-0680j_4", "(F)I", "Landroidx/compose/ui/unit/TextUnit;", "roundToPx--R2X_6o", "(J)I", "toDp", "toDp-u2uoSUM", "(I)F", "", "(F)F", "toDp-GaN1DYA", "(J)F", "toDpSize", "Landroidx/compose/ui/unit/DpSize;", "Landroidx/compose/ui/geometry/Size;", "toDpSize-k-rfVVM", "(J)J", "toPx", "toPx-0680j_4", "toPx--R2X_6o", "toRect", "Landroidx/compose/ui/geometry/Rect;", "Landroidx/compose/ui/unit/DpRect;", "toSize", "toSize-XkaWNTQ", "toSp", "toSp-kPz2Gy4", "(I)J", "(F)J", "toSp-0xMU5do", "density", "getDensity", "()F", "fontScale", "getFontScale", "isLookingAhead", "", "()Z", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "getLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public final class ApproachMeasureScopeImpl implements SubcomposeMeasureScope, MeasureScope {
-        private final /* synthetic */ Scope $$delegate_0;
+    private final class ApproachMeasureScopeImpl implements SubcomposeMeasureScope, MeasureScope {
+        private final Scope $$delegate_0;
 
-        @Override // androidx.compose.ui.unit.Density
+        @Override
         public float getDensity() {
             return this.$$delegate_0.getDensity();
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
+        @Override
         public float getFontScale() {
             return this.$$delegate_0.getFontScale();
         }
 
-        @Override // androidx.compose.ui.layout.IntrinsicMeasureScope
+        @Override
         public LayoutDirection getLayoutDirection() {
             return this.$$delegate_0.getLayoutDirection();
         }
 
-        @Override // androidx.compose.ui.layout.IntrinsicMeasureScope
+        @Override
         public boolean isLookingAhead() {
             return this.$$delegate_0.isLookingAhead();
         }
 
-        @Override // androidx.compose.ui.layout.MeasureScope
+        @Override
         public MeasureResult layout(int i, int i2, Map<AlignmentLine, Integer> map, Function1<? super Placeable.PlacementScope, Unit> function1) {
             return this.$$delegate_0.layout(i, i2, map, function1);
         }
 
-        @Override // androidx.compose.ui.layout.MeasureScope
+        @Override
         public MeasureResult layout(int i, int i2, Map<AlignmentLine, Integer> map, Function1<? super RulerScope, Unit> function1, Function1<? super Placeable.PlacementScope, Unit> function12) {
             return this.$$delegate_0.layout(i, i2, map, function1, function12);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: roundToPx--R2X_6o */
+        @Override
         public int mo427roundToPxR2X_6o(long j) {
             return this.$$delegate_0.mo427roundToPxR2X_6o(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: roundToPx-0680j_4 */
+        @Override
         public int mo428roundToPx0680j_4(float f) {
             return this.$$delegate_0.mo428roundToPx0680j_4(f);
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
-        /* renamed from: toDp-GaN1DYA */
+        @Override
         public float mo429toDpGaN1DYA(long j) {
             return this.$$delegate_0.mo429toDpGaN1DYA(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toDp-u2uoSUM */
+        @Override
         public float mo430toDpu2uoSUM(float f) {
             return this.$$delegate_0.mo430toDpu2uoSUM(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toDp-u2uoSUM */
+        @Override
         public float mo431toDpu2uoSUM(int i) {
             return this.$$delegate_0.mo431toDpu2uoSUM(i);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toDpSize-k-rfVVM */
+        @Override
         public long mo432toDpSizekrfVVM(long j) {
             return this.$$delegate_0.mo432toDpSizekrfVVM(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toPx--R2X_6o */
+        @Override
         public float mo433toPxR2X_6o(long j) {
             return this.$$delegate_0.mo433toPxR2X_6o(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toPx-0680j_4 */
+        @Override
         public float mo434toPx0680j_4(float f) {
             return this.$$delegate_0.mo434toPx0680j_4(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
+        @Override
         public Rect toRect(DpRect dpRect) {
             return this.$$delegate_0.toRect(dpRect);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toSize-XkaWNTQ */
+        @Override
         public long mo435toSizeXkaWNTQ(long j) {
             return this.$$delegate_0.mo435toSizeXkaWNTQ(j);
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
-        /* renamed from: toSp-0xMU5do */
+        @Override
         public long mo436toSp0xMU5do(float f) {
             return this.$$delegate_0.mo436toSp0xMU5do(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toSp-kPz2Gy4 */
+        @Override
         public long mo437toSpkPz2Gy4(float f) {
             return this.$$delegate_0.mo437toSpkPz2Gy4(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toSp-kPz2Gy4 */
+        @Override
         public long mo438toSpkPz2Gy4(int i) {
             return this.$$delegate_0.mo438toSpkPz2Gy4(i);
         }
@@ -1417,7 +1380,7 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
             this.$$delegate_0 = LayoutNodeSubcompositionsState.this.scope;
         }
 
-        @Override // androidx.compose.ui.layout.SubcomposeMeasureScope
+        @Override
         public List<Measurable> subcompose(Object obj, Function2<? super Composer, ? super Integer, Unit> function2) {
             LayoutNode layoutNode = (LayoutNode) LayoutNodeSubcompositionsState.this.slotIdToNode.get(obj);
             if (layoutNode == null || LayoutNodeSubcompositionsState.this.root.getFoldedChildren$ui().indexOf(layoutNode) >= LayoutNodeSubcompositionsState.this.currentIndex) {
@@ -1427,7 +1390,6 @@ public final class LayoutNodeSubcompositionsState implements ComposeNodeLifecycl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<Measurable> approachSubcompose(Object obj, Function2<? super Composer, ? super Integer, Unit> function2) {
         if (!(this.slotIdsOfCompositionsNeededInApproach.getSize() >= this.currentApproachIndex)) {
             InlineClassHelperKt.throwIllegalArgumentException("Error: currentApproachIndex cannot be greater than the size of theapproachComposedSlotIds list.");

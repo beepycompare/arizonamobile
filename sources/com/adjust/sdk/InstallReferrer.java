@@ -9,7 +9,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes3.dex */
 public class InstallReferrer implements InvocationHandler {
     private static final String PACKAGE_BASE_NAME = "com.android.installreferrer.";
     private static final int STATUS_DEVELOPER_ERROR = 3;
@@ -24,8 +23,8 @@ public class InstallReferrer implements InvocationHandler {
     private ILogger logger = AdjustFactory.getLogger();
     private final AtomicBoolean shouldTryToRead = new AtomicBoolean(true);
     private int retries = 0;
-    private TimerOnce retryTimer = new TimerOnce(new Runnable() { // from class: com.adjust.sdk.InstallReferrer.1
-        @Override // java.lang.Runnable
+    private TimerOnce retryTimer = new TimerOnce(new Runnable() {
+        @Override
         public final void run() {
             InstallReferrer.this.startConnection();
         }
@@ -179,7 +178,6 @@ public class InstallReferrer implements InvocationHandler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object invokeI(Object obj, Method method, Object[] objArr) {
         if (method == null) {
             this.referrerCallback.onFail("InstallReferrer invoke method null");
@@ -278,10 +276,10 @@ public class InstallReferrer implements InvocationHandler {
         }
     }
 
-    @Override // java.lang.reflect.InvocationHandler
+    @Override
     public Object invoke(final Object obj, final Method method, final Object[] objArr) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.InstallReferrer.2
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 try {
                     InstallReferrer.this.invokeI(obj, method, objArr);

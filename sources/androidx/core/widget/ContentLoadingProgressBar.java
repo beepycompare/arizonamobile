@@ -3,7 +3,6 @@ package androidx.core.widget;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.ProgressBar;
-/* loaded from: classes2.dex */
 public class ContentLoadingProgressBar extends ProgressBar {
     private static final int MIN_DELAY_MS = 500;
     private static final int MIN_SHOW_TIME_MS = 500;
@@ -14,17 +13,13 @@ public class ContentLoadingProgressBar extends ProgressBar {
     boolean mPostedShow;
     long mStartTime;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-core-widget-ContentLoadingProgressBar  reason: not valid java name */
-    public /* synthetic */ void m8729lambda$new$0$androidxcorewidgetContentLoadingProgressBar() {
+    void m8729lambda$new$0$androidxcorewidgetContentLoadingProgressBar() {
         this.mPostedHide = false;
         this.mStartTime = -1L;
         setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$androidx-core-widget-ContentLoadingProgressBar  reason: not valid java name */
-    public /* synthetic */ void m8730lambda$new$1$androidxcorewidgetContentLoadingProgressBar() {
+    void m8730lambda$new$1$androidxcorewidgetContentLoadingProgressBar() {
         this.mPostedShow = false;
         if (this.mDismissed) {
             return;
@@ -43,27 +38,27 @@ public class ContentLoadingProgressBar extends ProgressBar {
         this.mPostedHide = false;
         this.mPostedShow = false;
         this.mDismissed = false;
-        this.mDelayedHide = new Runnable() { // from class: androidx.core.widget.ContentLoadingProgressBar$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.mDelayedHide = new Runnable() {
+            @Override
             public final void run() {
                 ContentLoadingProgressBar.this.m8729lambda$new$0$androidxcorewidgetContentLoadingProgressBar();
             }
         };
-        this.mDelayedShow = new Runnable() { // from class: androidx.core.widget.ContentLoadingProgressBar$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.mDelayedShow = new Runnable() {
+            @Override
             public final void run() {
                 ContentLoadingProgressBar.this.m8730lambda$new$1$androidxcorewidgetContentLoadingProgressBar();
             }
         };
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         removeCallbacks();
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         removeCallbacks();
@@ -75,15 +70,14 @@ public class ContentLoadingProgressBar extends ProgressBar {
     }
 
     public void hide() {
-        post(new Runnable() { // from class: androidx.core.widget.ContentLoadingProgressBar$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public final void run() {
                 ContentLoadingProgressBar.this.hideOnUiThread();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideOnUiThread() {
         this.mDismissed = true;
         removeCallbacks(this.mDelayedShow);
@@ -101,15 +95,14 @@ public class ContentLoadingProgressBar extends ProgressBar {
     }
 
     public void show() {
-        post(new Runnable() { // from class: androidx.core.widget.ContentLoadingProgressBar$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public final void run() {
                 ContentLoadingProgressBar.this.showOnUiThread();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void showOnUiThread() {
         this.mStartTime = -1L;
         this.mDismissed = false;

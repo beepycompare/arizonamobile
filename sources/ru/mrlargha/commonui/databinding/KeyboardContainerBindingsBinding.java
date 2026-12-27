@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizona.common.ui.KeyboardButton;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class KeyboardContainerBindingsBinding implements ViewBinding {
     public final RecyclerView bindersList;
     private final LinearLayout rootView;
@@ -21,7 +20,7 @@ public final class KeyboardContainerBindingsBinding implements ViewBinding {
         this.settingsButton = settingsButton;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

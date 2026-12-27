@@ -3,28 +3,23 @@ package androidx.constraintlayout.core.widgets.analyzer;
 import androidx.constraintlayout.core.widgets.Barrier;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.analyzer.DependencyNode;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class HelperReferences extends WidgetRun {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public boolean supportsWrapComputation() {
+class HelperReferences extends WidgetRun {
+    @Override
+    boolean supportsWrapComputation() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public HelperReferences(ConstraintWidget constraintWidget) {
+    HelperReferences(ConstraintWidget constraintWidget) {
         super(constraintWidget);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void clear() {
+    @Override
+    void clear() {
         this.mRunGroup = null;
         this.start.clear();
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     void reset() {
         this.start.resolved = false;
     }
@@ -34,9 +29,8 @@ public class HelperReferences extends WidgetRun {
         dependencyNode.mTargets.add(this.start);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void apply() {
+    @Override
+    void apply() {
         if (this.mWidget instanceof Barrier) {
             this.start.delegateToWidgetRun = true;
             Barrier barrier = (Barrier) this.mWidget;
@@ -100,7 +94,7 @@ public class HelperReferences extends WidgetRun {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun, androidx.constraintlayout.core.widgets.analyzer.Dependency
+    @Override
     public void update(Dependency dependency) {
         Barrier barrier = (Barrier) this.mWidget;
         int barrierType = barrier.getBarrierType();
@@ -122,7 +116,7 @@ public class HelperReferences extends WidgetRun {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     public void applyToWidget() {
         if (this.mWidget instanceof Barrier) {
             int barrierType = ((Barrier) this.mWidget).getBarrierType();

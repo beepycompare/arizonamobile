@@ -17,7 +17,6 @@ import androidx.appcompat.widget.AppCompatEditText;
 import com.google.android.material.internal.ManufacturerUtils;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class TextInputEditText extends AppCompatEditText {
     private final Rect parentRect;
     private boolean textInputLayoutFocusedRectEnabled;
@@ -38,7 +37,7 @@ public class TextInputEditText extends AppCompatEditText {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         TextInputLayout textInputLayout = getTextInputLayout();
@@ -47,7 +46,7 @@ public class TextInputEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public CharSequence getHint() {
         TextInputLayout textInputLayout = getTextInputLayout();
         if (textInputLayout != null && textInputLayout.isProvidingHint()) {
@@ -56,7 +55,7 @@ public class TextInputEditText extends AppCompatEditText {
         return super.getHint();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatEditText, android.widget.TextView, android.view.View
+    @Override
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         if (onCreateInputConnection != null && editorInfo.hintText == null) {
@@ -94,7 +93,7 @@ public class TextInputEditText extends AppCompatEditText {
         return textInputLayout != null && this.textInputLayoutFocusedRectEnabled;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void getFocusedRect(Rect rect) {
         super.getFocusedRect(rect);
         TextInputLayout textInputLayout = getTextInputLayout();
@@ -105,7 +104,7 @@ public class TextInputEditText extends AppCompatEditText {
         rect.bottom = this.parentRect.bottom;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean getGlobalVisibleRect(Rect rect, Point point) {
         TextInputLayout textInputLayout = getTextInputLayout();
         if (shouldUseTextInputLayoutFocusedRect(textInputLayout)) {
@@ -118,7 +117,7 @@ public class TextInputEditText extends AppCompatEditText {
         return super.getGlobalVisibleRect(rect, point);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean requestRectangleOnScreen(Rect rect) {
         TextInputLayout textInputLayout = getTextInputLayout();
         if (shouldUseTextInputLayoutFocusedRect(textInputLayout) && rect != null) {
@@ -128,7 +127,7 @@ public class TextInputEditText extends AppCompatEditText {
         return super.requestRectangleOnScreen(rect);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         getTextInputLayout();

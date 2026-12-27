@@ -7,11 +7,10 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 final class ReplacingCuesResolver implements CuesResolver {
     private final ArrayList<CuesWithTiming> cuesWithTimingList = new ArrayList<>();
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public boolean addCues(CuesWithTiming cuesWithTiming, long j) {
         Preconditions.checkArgument(cuesWithTiming.startTimeUs != C.TIME_UNSET);
         boolean z = cuesWithTiming.startTimeUs <= j && (cuesWithTiming.endTimeUs == C.TIME_UNSET || j < cuesWithTiming.endTimeUs);
@@ -30,7 +29,7 @@ final class ReplacingCuesResolver implements CuesResolver {
         return z;
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public ImmutableList<Cue> getCuesAtTimeUs(long j) {
         int indexOfCuesStartingAfter = getIndexOfCuesStartingAfter(j);
         if (indexOfCuesStartingAfter == 0) {
@@ -43,7 +42,7 @@ final class ReplacingCuesResolver implements CuesResolver {
         return ImmutableList.of();
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public void discardCuesBeforeTimeUs(long j) {
         int indexOfCuesStartingAfter = getIndexOfCuesStartingAfter(j);
         if (indexOfCuesStartingAfter == 0) {
@@ -56,7 +55,7 @@ final class ReplacingCuesResolver implements CuesResolver {
         this.cuesWithTimingList.subList(0, indexOfCuesStartingAfter).clear();
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public long getPreviousCueChangeTimeUs(long j) {
         if (this.cuesWithTimingList.isEmpty() || j < this.cuesWithTimingList.get(0).startTimeUs) {
             return C.TIME_UNSET;
@@ -89,7 +88,7 @@ final class ReplacingCuesResolver implements CuesResolver {
         }
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public long getNextCueChangeTimeUs(long j) {
         if (this.cuesWithTimingList.isEmpty()) {
             return Long.MIN_VALUE;
@@ -121,7 +120,7 @@ final class ReplacingCuesResolver implements CuesResolver {
         }
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public void clear() {
         this.cuesWithTimingList.clear();
     }

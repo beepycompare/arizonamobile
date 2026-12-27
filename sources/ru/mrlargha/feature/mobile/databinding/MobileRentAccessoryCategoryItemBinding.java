@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryCategoryItemBinding implements ViewBinding {
     public final CustomCardView container;
     public final ImageView ivIcon;
@@ -25,7 +24,7 @@ public final class MobileRentAccessoryCategoryItemBinding implements ViewBinding
         this.tvName = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

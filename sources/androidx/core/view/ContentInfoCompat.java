@@ -14,7 +14,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class ContentInfoCompat {
     public static final int FLAG_CONVERT_TO_PLAIN_TEXT = 1;
     public static final int SOURCE_APP = 0;
@@ -25,9 +24,7 @@ public final class ContentInfoCompat {
     public static final int SOURCE_PROCESS_TEXT = 5;
     private final Compat mCompat;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface BuilderCompat {
+    private interface BuilderCompat {
         ContentInfoCompat build();
 
         void setClip(ClipData clipData);
@@ -41,9 +38,7 @@ public final class ContentInfoCompat {
         void setSource(int i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface Compat {
+    private interface Compat {
         ClipData getClip();
 
         Bundle getExtras();
@@ -58,12 +53,10 @@ public final class ContentInfoCompat {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Flags {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Source {
     }
 
@@ -190,7 +183,6 @@ public final class ContentInfoCompat {
         return Api31Impl.partition(contentInfo, predicate);
     }
 
-    /* loaded from: classes2.dex */
     private static final class Api31Impl {
         private Api31Impl() {
         }
@@ -206,8 +198,8 @@ public final class ContentInfoCompat {
                 return Pair.create(contentInfo2, contentInfo);
             }
             Objects.requireNonNull(predicate);
-            Pair<ClipData, ClipData> partition = ContentInfoCompat.partition(clip, new Predicate() { // from class: androidx.core.view.ContentInfoCompat$Api31Impl$$ExternalSyntheticLambda0
-                @Override // androidx.core.util.Predicate
+            Pair<ClipData, ClipData> partition = ContentInfoCompat.partition(clip, new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     return predicate.test((ClipData.Item) obj);
                 }
@@ -222,7 +214,6 @@ public final class ContentInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class CompatImpl implements Compat {
         private final ClipData mClip;
         private final Bundle mExtras;
@@ -230,7 +221,7 @@ public final class ContentInfoCompat {
         private final Uri mLinkUri;
         private final int mSource;
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public ContentInfo getWrapped() {
             return null;
         }
@@ -243,27 +234,27 @@ public final class ContentInfoCompat {
             this.mExtras = builderCompatImpl.mExtras;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public ClipData getClip() {
             return this.mClip;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public int getSource() {
             return this.mSource;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public int getFlags() {
             return this.mFlags;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public Uri getLinkUri() {
             return this.mLinkUri;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public Bundle getExtras() {
             return this.mExtras;
         }
@@ -273,41 +264,39 @@ public final class ContentInfoCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Compat31Impl implements Compat {
+    private static final class Compat31Impl implements Compat {
         private final ContentInfo mWrapped;
 
         Compat31Impl(ContentInfo contentInfo) {
             this.mWrapped = (ContentInfo) Preconditions.checkNotNull(contentInfo);
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public ContentInfo getWrapped() {
             return this.mWrapped;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public ClipData getClip() {
             return this.mWrapped.getClip();
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public int getSource() {
             return this.mWrapped.getSource();
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public int getFlags() {
             return this.mWrapped.getFlags();
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public Uri getLinkUri() {
             return this.mWrapped.getLinkUri();
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.Compat
+        @Override
         public Bundle getExtras() {
             return this.mWrapped.getExtras();
         }
@@ -317,7 +306,6 @@ public final class ContentInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private final BuilderCompat mBuilderCompat;
 
@@ -367,7 +355,6 @@ public final class ContentInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class BuilderCompatImpl implements BuilderCompat {
         ClipData mClip;
         Bundle mExtras;
@@ -388,38 +375,37 @@ public final class ContentInfoCompat {
             this.mExtras = contentInfoCompat.getExtras();
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setClip(ClipData clipData) {
             this.mClip = clipData;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setSource(int i) {
             this.mSource = i;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setFlags(int i) {
             this.mFlags = i;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setLinkUri(Uri uri) {
             this.mLinkUri = uri;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setExtras(Bundle bundle) {
             this.mExtras = bundle;
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public ContentInfoCompat build() {
             return new ContentInfoCompat(new CompatImpl(this));
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class BuilderCompat31Impl implements BuilderCompat {
         private final ContentInfo.Builder mPlatformBuilder;
 
@@ -431,32 +417,32 @@ public final class ContentInfoCompat {
             this.mPlatformBuilder = new ContentInfo.Builder(contentInfoCompat.toContentInfo());
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setClip(ClipData clipData) {
             this.mPlatformBuilder.setClip(clipData);
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setSource(int i) {
             this.mPlatformBuilder.setSource(i);
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setFlags(int i) {
             this.mPlatformBuilder.setFlags(i);
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setLinkUri(Uri uri) {
             this.mPlatformBuilder.setLinkUri(uri);
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public void setExtras(Bundle bundle) {
             this.mPlatformBuilder.setExtras(bundle);
         }
 
-        @Override // androidx.core.view.ContentInfoCompat.BuilderCompat
+        @Override
         public ContentInfoCompat build() {
             return new ContentInfoCompat(new Compat31Impl(this.mPlatformBuilder.build()));
         }

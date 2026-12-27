@@ -1,16 +1,13 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgs {
-    final /* synthetic */ zzgu zza;
+    final zzgu zza;
     private final int zzb;
     private final boolean zzc;
     private final boolean zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzgs(zzgu zzguVar, int i, boolean z, boolean z2) {
+    zzgs(zzgu zzguVar, int i, boolean z, boolean z2) {
         Objects.requireNonNull(zzguVar);
         this.zza = zzguVar;
         this.zzb = i;

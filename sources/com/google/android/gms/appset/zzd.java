@@ -3,11 +3,9 @@ package com.google.android.gms.appset;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
-/* compiled from: com.google.android.gms:play-services-appset@@16.0.0 */
-/* loaded from: classes4.dex */
 public final class zzd implements Parcelable.Creator<zzc> {
-    @Override // android.os.Parcelable.Creator
-    public final /* bridge */ /* synthetic */ zzc createFromParcel(Parcel parcel) {
+    @Override
+    public final zzc createFromParcel(Parcel parcel) {
         int validateObjectHeader = SafeParcelReader.validateObjectHeader(parcel);
         String str = null;
         int i = 0;
@@ -26,8 +24,8 @@ public final class zzd implements Parcelable.Creator<zzc> {
         return new zzc(str, i);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* synthetic */ zzc[] newArray(int i) {
+    @Override
+    public final zzc[] newArray(int i) {
         return new zzc[i];
     }
 }

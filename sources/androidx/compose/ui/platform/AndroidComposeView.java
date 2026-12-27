@@ -99,9 +99,7 @@ import androidx.compose.ui.input.pointer.MotionEventAdapter;
 import androidx.compose.ui.input.pointer.PointerIcon;
 import androidx.compose.ui.input.pointer.PointerIconService;
 import androidx.compose.ui.input.pointer.PointerInputEvent;
-import androidx.compose.ui.input.pointer.PointerInputEventData;
 import androidx.compose.ui.input.pointer.PointerInputEventProcessor;
-import androidx.compose.ui.input.pointer.PointerInputEventProcessorKt;
 import androidx.compose.ui.input.pointer.PointerKeyboardModifiers;
 import androidx.compose.ui.input.rotary.RotaryInputModifierNode;
 import androidx.compose.ui.input.rotary.RotaryScrollEvent;
@@ -166,7 +164,6 @@ import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.InputDeviceCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewConfigurationCompat;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
@@ -193,7 +190,6 @@ import kotlin.Deprecated;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.ReplaceWith;
-import kotlin.ResultKt;
 import kotlin.ULong;
 import kotlin.Unit;
 import kotlin.collections.ArrayDeque;
@@ -208,10 +204,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlin.jvm.internal.Reflection;
 import kotlin.jvm.internal.TypeIntrinsics;
-import kotlinx.coroutines.CoroutineScope;
-/* compiled from: AndroidComposeView.android.kt */
 @Metadata(d1 = {"\u0000¬\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0016\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b!*\u0002ó\u0002\b\u0001\u0018\u0000 ¢\u00052\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u00062\u00020\u00072\u00020\b2\u00020\t2\u00020\n2\u00020\u000b2\u00020\f:\u0006¢\u0005£\u0005¤\u0005B\u0017\u0012\u0006\u0010\r\u001a\u00020\u000e\u0012\u0006\u0010\u000f\u001a\u00020\u0010¢\u0006\u0004\b\u0011\u0010\u0012J\b\u0010T\u001a\u00020UH\u0016J\u0017\u0010p\u001a\u00020\"2\u0006\u0010q\u001a\u00020rH\u0002¢\u0006\u0004\bs\u0010tJ\u0017\u0010u\u001a\u00020\"2\u0006\u0010q\u001a\u00020rH\u0002¢\u0006\u0004\bv\u0010tJ\u0017\u0010w\u001a\u00020\"2\u0006\u0010q\u001a\u00020rH\u0002¢\u0006\u0004\bx\u0010tJ\u0017\u0010y\u001a\u00020\"2\u0006\u0010q\u001a\u00020rH\u0016¢\u0006\u0004\bz\u0010tJ\u0019\u0010{\u001a\u0004\u0018\u0001002\u0006\u0010q\u001a\u00020rH\u0002¢\u0006\u0004\b|\u0010}J\n\u0010~\u001a\u0004\u0018\u00010\u007fH\u0016J\t\u0010\u0080\u0001\u001a\u00020BH\u0016J\u0014\u0010\u0081\u0001\u001a\u0004\u0018\u0001002\u0007\u0010\u0082\u0001\u001a\u00020UH\u0002JA\u0010¸\u0002\u001a\u00030¹\u00022.\u0010º\u0002\u001a)\b\u0001\u0012\u0005\u0012\u00030¼\u0002\u0012\f\u0012\n\u0012\u0005\u0012\u00030¹\u00020½\u0002\u0012\u0007\u0012\u0005\u0018\u00010¾\u00020»\u0002¢\u0006\u0003\b¿\u0002H\u0096@¢\u0006\u0003\u0010À\u0002J\u0007\u0010\u0080\u0003\u001a\u00020BJ\u0013\u0010\u0081\u0003\u001a\u00020B2\b\u0010\u0082\u0003\u001a\u00030\u0083\u0003H\u0016J>\u0010\u0084\u0003\u001a\u00020B2!\u0010\u0085\u0003\u001a\u001c\u0012\u0006\u0012\u0004\u0018\u000100\u0018\u00010\u0086\u0003j\r\u0012\u0006\u0012\u0004\u0018\u000100\u0018\u0001`\u0087\u00032\u0007\u0010\u0082\u0001\u001a\u00020U2\u0007\u0010\u0088\u0003\u001a\u00020UH\u0016J\u0013\u0010\u0089\u0003\u001a\u00020B2\b\u0010\u008a\u0003\u001a\u00030\u008b\u0003H\u0016J.\u0010\u0090\u0003\u001a\u00020B2\b\u0010\u0091\u0003\u001a\u00030\u0083\u00032\b\u0010\u0092\u0003\u001a\u00030\u0093\u00032\u000f\u0010\u0094\u0003\u001a\n\u0012\u0005\u0012\u00030\u0096\u00030\u0095\u0003H\u0016J\u0013\u0010\u0097\u0003\u001a\u00020B2\b\u0010\u0098\u0003\u001a\u00030\u0099\u0003H\u0016J\u0013\u0010\u009a\u0003\u001a\u00020B2\b\u0010\u0098\u0003\u001a\u00030\u0099\u0003H\u0016J\u001f\u0010\u009b\u0003\u001a\u0004\u0018\u0001002\t\u0010\u009c\u0003\u001a\u0004\u0018\u0001002\u0007\u0010\u0082\u0001\u001a\u00020UH\u0016J\u001c\u0010\u009d\u0003\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020U2\n\u0010\u009e\u0003\u001a\u0005\u0018\u00010\u0083\u0003J\u001c\u0010\u009f\u0003\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020U2\n\u0010\u009e\u0003\u001a\u0005\u0018\u00010\u0083\u0003J\u001c\u0010 \u0003\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020U2\n\u0010\u009e\u0003\u001a\u0005\u0018\u00010\u0083\u0003J\u001e\u0010¡\u0003\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020U2\n\u0010\u009e\u0003\u001a\u0005\u0018\u00010\u0083\u0003H\u0016J$\u0010¢\u0003\u001a\u00020\"2\b\u0010q\u001a\u0004\u0018\u00010r2\t\u0010\u009e\u0003\u001a\u0004\u0018\u00010\u007fH\u0016¢\u0006\u0003\b£\u0003J\t\u0010¤\u0003\u001a\u00020BH\u0016J'\u0010¥\u0003\u001a\u00020B2\u0007\u0010¦\u0003\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020U2\n\u0010\u009e\u0003\u001a\u0005\u0018\u00010\u0083\u0003H\u0014J!\u0010¥\u0003\u001a\u00020B2\n\u0010§\u0003\u001a\u0005\u0018\u00010¨\u00032\n\u0010©\u0003\u001a\u0005\u0018\u00010¨\u0003H\u0016J\u0012\u0010ª\u0003\u001a\u00020B2\u0007\u0010«\u0003\u001a\u00020\"H\u0016J\u001c\u0010¬\u0003\u001a\u00020\"2\b\u0010\u00ad\u0003\u001a\u00030®\u0003H\u0016¢\u0006\u0006\b¯\u0003\u0010°\u0003J\u0013\u0010±\u0003\u001a\u00020\"2\b\u0010²\u0003\u001a\u00030³\u0003H\u0017J\u0013\u0010´\u0003\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030¶\u0003H\u0016J\u0013\u0010·\u0003\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030¶\u0003H\u0016J\u0012\u0010¸\u0003\u001a\u00020B2\u0007\u0010¹\u0003\u001a\u00020\"H\u0016J\u0013\u0010º\u0003\u001a\u00020B2\b\u0010»\u0003\u001a\u00030þ\u0001H\u0016J\u0013\u0010¼\u0003\u001a\u00020B2\b\u0010½\u0003\u001a\u00030\u008e\u0001H\u0016J\u0013\u0010¾\u0003\u001a\u00020B2\b\u0010½\u0003\u001a\u00030\u008e\u0001H\u0016J\u0013\u0010¿\u0003\u001a\u00020B2\b\u0010½\u0003\u001a\u00030\u008e\u0001H\u0016J\u0013\u0010À\u0003\u001a\u00020B2\b\u0010½\u0003\u001a\u00030\u008e\u0001H\u0016J\u0007\u0010Á\u0003\u001a\u00020BJ\t\u0010Â\u0003\u001a\u00020BH\u0016J\u0018\u0010Ã\u0003\u001a\u00020B2\r\u0010Ä\u0003\u001a\b\u0012\u0004\u0012\u00020B0AH\u0016JC\u0010Å\u0003\u001a\u00020\"2\b\u0010Æ\u0003\u001a\u00030Ç\u00032\b\u0010È\u0003\u001a\u00030É\u00032\u001b\u0010Ê\u0003\u001a\u0016\u0012\u0005\u0012\u00030Ë\u0003\u0012\u0004\u0012\u00020B0\u009f\u0002¢\u0006\u0003\b¿\u0002H\u0002¢\u0006\u0006\bÌ\u0003\u0010Í\u0003J\u0012\u0010Î\u0003\u001a\u00020B2\u0007\u0010Ï\u0003\u001a\u00020\u0001H\u0002J&\u0010Ð\u0003\u001a\u00020B2\u0007\u0010Ñ\u0003\u001a\u00020U2\b\u0010Ò\u0003\u001a\u00030Ó\u00032\b\u0010Ô\u0003\u001a\u00030Õ\u0003H\u0002J\u0014\u0010Ö\u0003\u001a\u00020B2\t\u0010×\u0003\u001a\u0004\u0018\u000100H\u0016J\u001d\u0010Ö\u0003\u001a\u00020B2\t\u0010×\u0003\u001a\u0004\u0018\u0001002\u0007\u0010Ø\u0003\u001a\u00020UH\u0016J&\u0010Ö\u0003\u001a\u00020B2\t\u0010×\u0003\u001a\u0004\u0018\u0001002\u0007\u0010Ù\u0003\u001a\u00020U2\u0007\u0010Ú\u0003\u001a\u00020UH\u0016J \u0010Ö\u0003\u001a\u00020B2\t\u0010×\u0003\u001a\u0004\u0018\u0001002\n\u0010Û\u0003\u001a\u0005\u0018\u00010Ü\u0003H\u0016J)\u0010Ö\u0003\u001a\u00020B2\t\u0010×\u0003\u001a\u0004\u0018\u0001002\u0007\u0010Ø\u0003\u001a\u00020U2\n\u0010Û\u0003\u001a\u0005\u0018\u00010Ü\u0003H\u0016J\u001a\u0010Ý\u0003\u001a\u00020B2\u0007\u0010/\u001a\u00030Þ\u00032\b\u0010ß\u0003\u001a\u00030\u008e\u0001J\u0010\u0010à\u0003\u001a\u00020B2\u0007\u0010/\u001a\u00030Þ\u0003J\u001a\u0010á\u0003\u001a\u00020B2\u0007\u0010/\u001a\u00030Þ\u00032\b\u0010â\u0003\u001a\u00030ã\u0003J\u0017\u0010ä\u0003\u001a\u00020B2\f\b\u0002\u0010å\u0003\u001a\u0005\u0018\u00010\u008e\u0001H\u0002J\u000e\u0010æ\u0003\u001a\u00020\"*\u00030\u008e\u0001H\u0002J\u0012\u0010ç\u0003\u001a\u00020B2\u0007\u0010è\u0003\u001a\u00020\"H\u0016J&\u0010ç\u0003\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u00012\b\u0010é\u0003\u001a\u00030ù\u0001H\u0016¢\u0006\u0006\bê\u0003\u0010ë\u0003J\t\u0010ì\u0003\u001a\u00020BH\u0002J\u001c\u0010í\u0003\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u00012\u0007\u0010î\u0003\u001a\u00020\"H\u0016J.\u0010ï\u0003\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u00012\u0007\u0010î\u0003\u001a\u00020\"2\u0007\u0010ð\u0003\u001a\u00020\"2\u0007\u0010ä\u0003\u001a\u00020\"H\u0016J%\u0010ñ\u0003\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u00012\u0007\u0010î\u0003\u001a\u00020\"2\u0007\u0010ð\u0003\u001a\u00020\"H\u0016J\u0013\u0010ò\u0003\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u0001H\u0016J\t\u0010ó\u0003\u001a\u00020BH\u0016J\u0015\u0010ô\u0003\u001a\u00020B2\n\u0010õ\u0003\u001a\u0005\u0018\u00010\u009f\u0001H\u0016J\u001b\u0010ö\u0003\u001a\u00020B2\u0007\u0010÷\u0003\u001a\u00020U2\u0007\u0010ø\u0003\u001a\u00020UH\u0014J\u0018\u0010ù\u0003\u001a\u00020U*\u00030ú\u0003H\u0082\n¢\u0006\u0006\bû\u0003\u0010ü\u0003J\u0018\u0010ý\u0003\u001a\u00020U*\u00030ú\u0003H\u0082\n¢\u0006\u0006\bþ\u0003\u0010ü\u0003J%\u0010ÿ\u0003\u001a\u00030ú\u00032\u0007\u0010\u0080\u0004\u001a\u00020U2\u0007\u0010\u0081\u0004\u001a\u00020UH\u0002¢\u0006\u0006\b\u0082\u0004\u0010\u0083\u0004J\u001c\u0010\u0084\u0004\u001a\u00030ú\u00032\u0007\u0010\u0085\u0004\u001a\u00020UH\u0002¢\u0006\u0006\b\u0086\u0004\u0010\u0087\u0004J6\u0010\u0088\u0004\u001a\u00020B2\u0007\u0010\u0089\u0004\u001a\u00020\"2\u0007\u0010\u008a\u0004\u001a\u00020U2\u0007\u0010\u008b\u0004\u001a\u00020U2\u0007\u0010\u008c\u0004\u001a\u00020U2\u0007\u0010\u0081\u0004\u001a\u00020UH\u0014J\t\u0010\u008e\u0004\u001a\u00020BH\u0002J\u0013\u0010\u008f\u0004\u001a\u00020B2\b\u0010â\u0003\u001a\u00030ã\u0003H\u0014Ji\u0010\u0090\u0004\u001a\u00030¾\u00012B\u0010\u0091\u0004\u001a=\u0012\u0017\u0012\u00150\u0092\u0004¢\u0006\u000f\b\u0093\u0004\u0012\n\b\u0094\u0004\u0012\u0005\b\b(â\u0003\u0012\u0019\u0012\u0017\u0018\u00010\u0095\u0004¢\u0006\u000f\b\u0093\u0004\u0012\n\b\u0094\u0004\u0012\u0005\b\b(\u0096\u0004\u0012\u0004\u0012\u00020B0»\u00022\r\u0010\u0097\u0004\u001a\b\u0012\u0004\u0012\u00020B0A2\n\u0010\u0098\u0004\u001a\u0005\u0018\u00010\u0095\u0004H\u0016J\u0019\u0010\u0099\u0004\u001a\u00020\"2\b\u0010\u009a\u0004\u001a\u00030¾\u0001H\u0000¢\u0006\u0003\b\u009b\u0004J\t\u0010\u009c\u0004\u001a\u00020BH\u0016J\u0013\u0010\u009d\u0004\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u0001H\u0016J\u0013\u0010\u009e\u0004\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u0001H\u0016J\u001c\u0010\u009f\u0004\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u00012\u0007\u0010 \u0004\u001a\u00020UH\u0016J\u001c\u0010¡\u0004\u001a\u00020B2\b\u0010ß\u0003\u001a\u00030\u008e\u00012\u0007\u0010 \u0004\u001a\u00020UH\u0016J\u0016\u0010¢\u0004\u001a\u00020B2\u000b\u0010/\u001a\u000700j\u0003`£\u0004H\u0016J\u0013\u0010¤\u0004\u001a\u00020B2\b\u0010Ä\u0003\u001a\u00030¥\u0004H\u0016J\u0013\u0010¦\u0004\u001a\u00020B2\b\u0010â\u0003\u001a\u00030ã\u0003H\u0014J\"\u0010§\u0004\u001a\u00020B2\b\u0010\u009a\u0004\u001a\u00030¾\u00012\u0007\u0010¨\u0004\u001a\u00020\"H\u0000¢\u0006\u0003\b©\u0004J\u001d\u0010ª\u0004\u001a\u00020B2\u0014\u0010«\u0004\u001a\u000f\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020B0\u009f\u0002J\u0010\u0010¬\u0004\u001a\u00020BH\u0086@¢\u0006\u0003\u0010\u00ad\u0004J\u0010\u0010®\u0004\u001a\u00020BH\u0086@¢\u0006\u0003\u0010\u00ad\u0004J\u0013\u0010¯\u0004\u001a\u00020B2\b\u0010½\u0003\u001a\u00030\u008e\u0001H\u0002J\u0013\u0010°\u0004\u001a\u00020B2\b\u0010½\u0003\u001a\u00030\u008e\u0001H\u0002J\t\u0010±\u0004\u001a\u00020BH\u0016J\t\u0010²\u0004\u001a\u00020BH\u0016J\t\u0010³\u0004\u001a\u00020BH\u0014J#\u0010´\u0004\u001a\u0004\u0018\u00010;2\n\u0010µ\u0004\u001a\u0005\u0018\u00010\u0099\u00032\n\u0010¶\u0004\u001a\u0005\u0018\u00010·\u0004H\u0002J\t\u0010¸\u0004\u001a\u00020BH\u0014J\u001e\u0010¹\u0004\u001a\u00020B2\n\u0010\u008a\u0003\u001a\u0005\u0018\u00010\u008b\u00032\u0007\u0010º\u0004\u001a\u00020UH\u0016J\u001a\u0010Ø\u0001\u001a\u00020B2\u000f\u0010»\u0004\u001a\n\u0012\u0005\u0012\u00030½\u00040¼\u0004H\u0016J0\u0010¾\u0004\u001a\u00020B2\b\u0010¿\u0004\u001a\u00030À\u00042\b\u0010Á\u0004\u001a\u00030\u0086\u00022\u0011\u0010Â\u0004\u001a\f\u0012\u0007\u0012\u0005\u0018\u00010Ã\u00040\u0095\u0003H\u0017J\u001c\u0010Ä\u0004\u001a\u00020B2\u0011\u0010Å\u0004\u001a\f\u0012\u0007\u0012\u0005\u0018\u00010Ç\u00040Æ\u0004H\u0017J\u0013\u0010È\u0004\u001a\u00020\"2\b\u0010É\u0004\u001a\u00030ê\u0002H\u0016J\u0013\u0010Ê\u0004\u001a\u00020\"2\b\u0010²\u0003\u001a\u00030³\u0003H\u0002J\u0013\u0010Ë\u0004\u001a\u00020\"2\b\u0010É\u0004\u001a\u00030ê\u0002H\u0016J\u0013\u0010Ì\u0004\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030ê\u0002H\u0002J\u001d\u0010Í\u0004\u001a\u00030Î\u00042\b\u0010É\u0004\u001a\u00030ê\u0002H\u0002¢\u0006\u0006\bÏ\u0004\u0010Ð\u0004J\u001d\u0010Ñ\u0004\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030ê\u00022\b\u0010Ò\u0004\u001a\u00030ê\u0002H\u0002J\u0013\u0010Ó\u0004\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030ê\u0002H\u0002J\u001d\u0010Ô\u0004\u001a\u00030Î\u00042\b\u0010É\u0004\u001a\u00030ê\u0002H\u0002¢\u0006\u0006\bÕ\u0004\u0010Ð\u0004J1\u0010Ö\u0004\u001a\u00020B2\b\u0010É\u0004\u001a\u00030ê\u00022\u0007\u0010×\u0004\u001a\u00020U2\b\u0010Ø\u0004\u001a\u00030þ\u00012\t\b\u0002\u0010Ù\u0004\u001a\u00020\"H\u0002J\u0012\u0010Ú\u0004\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020UH\u0016J\u0012\u0010Û\u0004\u001a\u00020\"2\u0007\u0010\u0082\u0001\u001a\u00020UH\u0016J\u0013\u0010Ü\u0004\u001a\u00020\"2\b\u0010É\u0004\u001a\u00030ê\u0002H\u0002J\u001b\u0010Ý\u0004\u001a\u00020\u001f2\u0007\u0010Þ\u0004\u001a\u00020\u001fH\u0016¢\u0006\u0006\bß\u0004\u0010à\u0004J\u001c\u0010Ý\u0004\u001a\u00020B2\b\u0010á\u0004\u001a\u00030\u0088\u0002H\u0016¢\u0006\u0006\bâ\u0004\u0010ã\u0004J\u001b\u0010ä\u0004\u001a\u00020\u001f2\u0007\u0010å\u0004\u001a\u00020\u001fH\u0016¢\u0006\u0006\bæ\u0004\u0010à\u0004J\t\u0010ç\u0004\u001a\u00020BH\u0002J\u0013\u0010ç\u0004\u001a\u00020B2\b\u0010É\u0004\u001a\u00030ê\u0002H\u0002J\t\u0010è\u0004\u001a\u00020BH\u0002J\t\u0010é\u0004\u001a\u00020BH\u0002J\t\u0010ê\u0004\u001a\u00020\"H\u0016J\u0016\u0010ë\u0004\u001a\u0005\u0018\u00010ì\u00042\b\u0010í\u0004\u001a\u00030î\u0004H\u0016J\u001b\u0010ï\u0004\u001a\u00020\u001f2\u0007\u0010ð\u0004\u001a\u00020\u001fH\u0016¢\u0006\u0006\bñ\u0004\u0010à\u0004J\u001b\u0010ò\u0004\u001a\u00020\u001f2\u0007\u0010Þ\u0004\u001a\u00020\u001fH\u0016¢\u0006\u0006\bó\u0004\u0010à\u0004J\u0013\u0010ô\u0004\u001a\u00020B2\b\u0010õ\u0004\u001a\u00030Æ\u0001H\u0014J\t\u0010ö\u0004\u001a\u00020BH\u0002J\u0013\u0010÷\u0004\u001a\u00020B2\b\u0010õ\u0004\u001a\u00030Æ\u0001H\u0002J\u0012\u0010ø\u0004\u001a\u00020B2\u0007\u0010Ñ\u0002\u001a\u00020UH\u0016J\t\u0010ù\u0004\u001a\u00020\"H\u0002J\u0013\u0010ú\u0004\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030ê\u0002H\u0016J\u0013\u0010û\u0004\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030ê\u0002H\u0002J\u0013\u0010ü\u0004\u001a\u00020\"2\b\u0010µ\u0003\u001a\u00030ê\u0002H\u0002J\u001d\u0010ý\u0004\u001a\u0004\u0018\u0001002\u0007\u0010þ\u0004\u001a\u00020U2\u0007\u0010ÿ\u0004\u001a\u000200H\u0002J\u001d\u0010\u0080\u0005\u001a\u00030\u0081\u00052\b\u0010µ\u0003\u001a\u00030ê\u00022\u0007\u0010\u0082\u0005\u001a\u00020UH\u0017J\u0012\u0010\u0087\u0005\u001a\u0004\u0018\u0001002\u0007\u0010þ\u0004\u001a\u00020UJ\t\u0010\u0089\u0005\u001a\u00020\"H\u0016J\t\u0010\u008b\u0005\u001a\u00020BH\u0016J\t\u0010\u008c\u0005\u001a\u00020BH\u0016J\t\u0010\u008e\u0005\u001a\u00020BH\u0016J\t\u0010\u008f\u0005\u001a\u00020BH\u0016J\u0018\u0010\u0093\u0005\u001a\u00020B2\r\u0010\u0094\u0005\u001a\b\u0012\u0004\u0012\u00020B0AH\u0016J\u0013\u0010\u0095\u0005\u001a\u00020B2\b\u0010\u0096\u0005\u001a\u00030ð\u0002H\u0017J\u001b\u0010\u0097\u0005\u001a\u00020B2\u0007\u0010\u0098\u0005\u001a\u00020\u001fH\u0016¢\u0006\u0006\b\u0099\u0005\u0010\u0090\u0002J\t\u0010\u009a\u0005\u001a\u00020BH\u0016J\t\u0010\u009b\u0005\u001a\u00020BH\u0016J\u0012\u0010\u009c\u0005\u001a\u00020B2\u0007\u0010\u009d\u0005\u001a\u00020\"H\u0016J#\u0010\u009e\u0005\u001a\u00030¾\u00022\b\u0010\u009f\u0005\u001a\u00030þ\u00012\r\u0010\u0094\u0005\u001a\b\u0012\u0004\u0012\u00020B0AH\u0016J\u0013\u0010 \u0005\u001a\u00020B2\b\u0010¡\u0005\u001a\u00030¾\u0002H\u0016R+\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0013\u001a\u00020\u00108B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R$\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u001b\u001a\u00020\u00108F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u001c\u0010\u0016\"\u0004\b\u001d\u0010\u0018R\u0010\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010 R\u000e\u0010!\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R&\u0010#\u001a\u0004\u0018\u00010$8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b%\u0010&\u001a\u0004\b'\u0010(\"\u0004\b)\u0010*R\u0014\u0010+\u001a\u00020,X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b-\u0010.R\u0014\u0010/\u001a\u0002008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b1\u00102R\u001c\u00103\u001a\u0004\u0018\u000104X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b5\u00106\"\u0004\b7\u00108R\u0010\u00109\u001a\u0004\u0018\u00010:X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010<\u001a\u00020;2\u0006\u0010\u001b\u001a\u00020;@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b=\u0010>R\u001a\u0010?\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020B0A0@X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u00020DX\u0082\u0004¢\u0006\u0002\n\u0000R+\u0010F\u001a\u00020E2\u0006\u0010\u0013\u001a\u00020E8V@RX\u0096\u008e\u0002¢\u0006\u0012\n\u0004\bK\u0010\u001a\u001a\u0004\bG\u0010H\"\u0004\bI\u0010JR\u0010\u0010L\u001a\u0004\u0018\u000100X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010M\u001a\u00020\"8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bN\u0010OR\u0014\u0010P\u001a\u00020QX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\bR\u0010SR\u001a\u0010V\u001a\u00020WX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bX\u0010Y\"\u0004\bZ\u0010[R\u0014\u0010\\\u001a\u00020]X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b^\u0010_R\u000e\u0010`\u001a\u00020aX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010b\u001a\u00020c8VX\u0096\u0004¢\u0006\f\u0012\u0004\bd\u0010&\u001a\u0004\be\u0010fR+\u0010g\u001a\u00020\"2\u0006\u0010\u0013\u001a\u00020\"8B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\bj\u0010\u001a\u001a\u0004\bg\u0010O\"\u0004\bh\u0010iR\u001b\u0010k\u001a\u00020\"8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bm\u0010n\u001a\u0004\bl\u0010OR\u000e\u0010o\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0083\u0001\u001a\u00030\u0084\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010\u0085\u0001\u001a\u00030\u0086\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0087\u0001\u0010\u0088\u0001R\u0015\u0010\u0089\u0001\u001a\u00030\u008a\u0001¢\u0006\n\n\u0000\u001a\u0006\b\u008b\u0001\u0010\u008c\u0001R\u001f\u0010\u008d\u0001\u001a\u00030\u008e\u0001X\u0096\u0004¢\u0006\u0011\n\u0000\u0012\u0005\b\u008f\u0001\u0010&\u001a\u0006\b\u0090\u0001\u0010\u0091\u0001R\u001f\u0010\u0092\u0001\u001a\n\u0012\u0005\u0012\u00030\u008e\u00010\u0093\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0094\u0001\u0010\u0095\u0001R\u0018\u0010\u0096\u0001\u001a\u00030\u0097\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0098\u0001\u0010\u0099\u0001R\u0018\u0010\u009a\u0001\u001a\u00030\u009b\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u009c\u0001\u0010\u009d\u0001R\"\u0010\u009e\u0001\u001a\u0005\u0018\u00010\u009f\u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b \u0001\u0010¡\u0001\"\u0006\b¢\u0001\u0010£\u0001R\u0018\u0010¤\u0001\u001a\u00030¥\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b¦\u0001\u0010§\u0001R\u0010\u0010¨\u0001\u001a\u00030©\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010ª\u0001\u001a\u00030«\u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b¬\u0001\u0010\u00ad\u0001\"\u0006\b®\u0001\u0010¯\u0001R\u0018\u0010°\u0001\u001a\u00030±\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b²\u0001\u0010³\u0001R\u0018\u0010´\u0001\u001a\u00030µ\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b¶\u0001\u0010·\u0001R\u0018\u0010¸\u0001\u001a\u00030¹\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bº\u0001\u0010»\u0001R\u0017\u0010¼\u0001\u001a\n\u0012\u0005\u0012\u00030¾\u00010½\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0019\u0010¿\u0001\u001a\f\u0012\u0005\u0012\u00030¾\u0001\u0018\u00010½\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010À\u0001\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010Á\u0001\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010Â\u0001\u001a\u00030Ã\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010Ä\u0001\u001a\u00030Å\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R3\u0010Ç\u0001\u001a\u00030Æ\u00012\u0007\u0010\u0013\u001a\u00030Æ\u00018F@FX\u0086\u008e\u0002¢\u0006\u0017\n\u0005\bÌ\u0001\u0010\u001a\u001a\u0006\bÈ\u0001\u0010É\u0001\"\u0006\bÊ\u0001\u0010Ë\u0001R \u0010Í\u0001\u001a\u00030Î\u00018VX\u0096\u0084\u0002¢\u0006\u000f\n\u0005\bÑ\u0001\u0010n\u001a\u0006\bÏ\u0001\u0010Ð\u0001R\u0012\u0010Ò\u0001\u001a\u0005\u0018\u00010Ó\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010Ô\u0001\u001a\u0005\u0018\u00010Õ\u0001X\u0080\u0004¢\u0006\n\n\u0000\u001a\u0006\bÖ\u0001\u0010×\u0001R\u001a\u0010Ø\u0001\u001a\u0005\u0018\u00010Ù\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bÚ\u0001\u0010Û\u0001R\u001a\u0010Ü\u0001\u001a\u0005\u0018\u00010Ý\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bÞ\u0001\u0010ß\u0001R\u000f\u0010à\u0001\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010á\u0001\u001a\u00030â\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bã\u0001\u0010ä\u0001R\u0018\u0010å\u0001\u001a\u00030æ\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bç\u0001\u0010è\u0001R\u0018\u0010é\u0001\u001a\u00030ê\u0001X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bë\u0001\u0010ì\u0001R&\u0010í\u0001\u001a\u00020\"8VX\u0096\u000e¢\u0006\u0017\n\u0000\u0012\u0005\bî\u0001\u0010&\u001a\u0005\bï\u0001\u0010O\"\u0005\bð\u0001\u0010iR\u0012\u0010ñ\u0001\u001a\u0005\u0018\u00010ò\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010ó\u0001\u001a\u00030ò\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\bô\u0001\u0010õ\u0001R\u0012\u0010ö\u0001\u001a\u0005\u0018\u00010÷\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010ø\u0001\u001a\u0005\u0018\u00010ù\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010ú\u0001\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010û\u0001\u001a\u00030ü\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010ý\u0001\u001a\u00030þ\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bÿ\u0001\u0010\u0080\u0002R\u0016\u0010\u0081\u0002\u001a\u00020\"8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u0082\u0002\u0010OR\u0012\u0010\u0083\u0002\u001a\u00030\u0084\u0002X\u0082\u000e¢\u0006\u0004\n\u0002\u0010 R\u0010\u0010\u0085\u0002\u001a\u00030\u0086\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\u0087\u0002\u001a\u00030\u0088\u0002X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u0089\u0002R\u0013\u0010\u008a\u0002\u001a\u00030\u0088\u0002X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u0089\u0002R\u0013\u0010\u008b\u0002\u001a\u00030\u0088\u0002X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u0089\u0002R+\u0010\u008c\u0002\u001a\u00030þ\u00018\u0000@\u0000X\u0081\u000e¢\u0006\u0019\n\u0000\u0012\u0005\b\u008d\u0002\u0010&\u001a\u0006\b\u008e\u0002\u0010\u0080\u0002\"\u0006\b\u008f\u0002\u0010\u0090\u0002R\u000f\u0010\u0091\u0002\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0092\u0002\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010 R\u000f\u0010\u0093\u0002\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R7\u0010\u0095\u0002\u001a\u0005\u0018\u00010\u0094\u00022\t\u0010\u0013\u001a\u0005\u0018\u00010\u0094\u00028B@BX\u0082\u008e\u0002¢\u0006\u0017\n\u0005\b\u009a\u0002\u0010\u001a\u001a\u0006\b\u0096\u0002\u0010\u0097\u0002\"\u0006\b\u0098\u0002\u0010\u0099\u0002R\"\u0010\u009b\u0002\u001a\u0005\u0018\u00010\u0094\u00028FX\u0086\u0084\u0002¢\u0006\u000f\n\u0005\b\u009d\u0002\u0010n\u001a\u0006\b\u009c\u0002\u0010\u0097\u0002R\u001e\u0010\u009e\u0002\u001a\u0011\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020B\u0018\u00010\u009f\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010 \u0002\u001a\u0005\u0018\u00010¡\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010¢\u0002\u001a\u00030¡\u00028BX\u0082\u0004¢\u0006\b\u001a\u0006\b£\u0002\u0010¤\u0002R\u0012\u0010¥\u0002\u001a\u0005\u0018\u00010¦\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u001f\u0010§\u0002\u001a\u00030¦\u00028VX\u0097\u0004¢\u0006\u000f\u0012\u0005\b¨\u0002\u0010&\u001a\u0006\b©\u0002\u0010ª\u0002R\u001a\u0010«\u0002\u001a\n\u0012\u0005\u0012\u00030\u00ad\u00020¬\u0002X\u0082\u0004¢\u0006\u0005\n\u0003\u0010®\u0002R\u0012\u0010¯\u0002\u001a\u0005\u0018\u00010°\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010±\u0002\u001a\u00030°\u00028VX\u0096\u0004¢\u0006\b\u001a\u0006\b²\u0002\u0010³\u0002R\u0018\u0010´\u0002\u001a\u00030µ\u00028VX\u0096\u0004¢\u0006\b\u001a\u0006\b¶\u0002\u0010·\u0002R!\u0010Á\u0002\u001a\u00030Â\u00028\u0016X\u0097\u0004¢\u0006\u0011\n\u0000\u0012\u0005\bÃ\u0002\u0010&\u001a\u0006\bÄ\u0002\u0010Å\u0002R3\u0010Ç\u0002\u001a\u00030Æ\u00022\u0007\u0010\u0013\u001a\u00030Æ\u00028V@RX\u0096\u008e\u0002¢\u0006\u0017\n\u0005\bÌ\u0002\u0010\u001a\u001a\u0006\bÈ\u0002\u0010É\u0002\"\u0006\bÊ\u0002\u0010Ë\u0002R\u001c\u0010Í\u0002\u001a\u00020U*\u00030Æ\u00018BX\u0082\u0004¢\u0006\b\u001a\u0006\bÎ\u0002\u0010Ï\u0002R3\u0010Ñ\u0002\u001a\u00030Ð\u00022\u0007\u0010\u0013\u001a\u00030Ð\u00028V@RX\u0096\u008e\u0002¢\u0006\u0017\n\u0005\bÖ\u0002\u0010\u001a\u001a\u0006\bÒ\u0002\u0010Ó\u0002\"\u0006\bÔ\u0002\u0010Õ\u0002R\u0018\u0010×\u0002\u001a\u00030Ø\u0002X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bÙ\u0002\u0010Ú\u0002R\u0010\u0010Û\u0002\u001a\u00030Ü\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010Ý\u0002\u001a\u00030Þ\u00028VX\u0096\u0004¢\u0006\b\u001a\u0006\bß\u0002\u0010à\u0002R\u0018\u0010á\u0002\u001a\u00030â\u0002X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bã\u0002\u0010ä\u0002R\u0018\u0010å\u0002\u001a\u00030æ\u0002X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\bç\u0002\u0010è\u0002R\u0012\u0010é\u0002\u001a\u0005\u0018\u00010ê\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010ë\u0002\u001a\u00030þ\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u0017\u0010ì\u0002\u001a\n\u0012\u0005\u0012\u00030¾\u00010í\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010î\u0002\u001a\u0011\u0012\f\u0012\n\u0012\u0004\u0012\u00020B\u0018\u00010A0½\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010ï\u0002\u001a\u00030ð\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010ñ\u0002\u001a\u00030ð\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0013\u0010ò\u0002\u001a\u00030ó\u0002X\u0082\u0004¢\u0006\u0005\n\u0003\u0010ô\u0002R\u000f\u0010õ\u0002\u001a\u00020DX\u0082\u0004¢\u0006\u0002\n\u0000R\u000f\u0010ö\u0002\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010÷\u0002\u001a\u00030ø\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u0015\u0010ù\u0002\u001a\b\u0012\u0004\u0012\u00020B0AX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010ú\u0002\u001a\u00030û\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u000f\u0010ü\u0002\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010ý\u0002\u001a\u00020\"X\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\bþ\u0002\u0010O\"\u0005\bÿ\u0002\u0010iR\u0012\u0010\u008c\u0003\u001a\u0005\u0018\u00010\u008d\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u008e\u0003\u001a\u00020\"8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b\u008f\u0003\u0010OR\u0011\u0010\u008d\u0004\u001a\u0004\u0018\u000100X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010\u0083\u0005\u001a\u00030\u0084\u0005X\u0096\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0085\u0005\u0010\u0086\u0005R\u0016\u0010\u0088\u0005\u001a\u00020\"8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u0088\u0005\u0010OR\u000f\u0010\u008a\u0005\u001a\u00020UX\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u008d\u0005\u001a\u00020UX\u0082\u000e¢\u0006\u0002\n\u0000R\u0019\u0010\u0090\u0005\u001a\u0004\u0018\u00010\u00008VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u0091\u0005\u0010\u0092\u0005¨\u0006¥\u0005"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeView;", "Landroid/view/ViewGroup;", "Landroidx/compose/ui/node/Owner;", "Landroidx/compose/ui/focus/PlatformFocusOwner;", "Landroidx/compose/ui/platform/ViewRootForTest;", "Landroidx/compose/ui/input/pointer/MatrixPositionCalculator;", "Landroidx/lifecycle/DefaultLifecycleObserver;", "Landroidx/compose/ui/node/OutOfFrameExecutor;", "Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;", "Landroid/view/ViewTreeObserver$OnScrollChangedListener;", "Landroid/view/ViewTreeObserver$OnTouchModeChangeListener;", "Landroidx/compose/ui/focus/FocusListener;", "Landroidx/compose/ui/spatial/ExecuteDelayed;", "context", "Landroid/content/Context;", "composeViewContext", "Landroidx/compose/ui/platform/ComposeViewContext;", "<init>", "(Landroid/content/Context;Landroidx/compose/ui/platform/ComposeViewContext;)V", "<set-?>", "_composeViewContext", "get_composeViewContext", "()Landroidx/compose/ui/platform/ComposeViewContext;", "set_composeViewContext", "(Landroidx/compose/ui/platform/ComposeViewContext;)V", "_composeViewContext$delegate", "Landroidx/compose/runtime/MutableState;", "value", "getComposeViewContext", "setComposeViewContext", "lastDownPointerPosition", "Landroidx/compose/ui/geometry/Offset;", "J", "superclassInitComplete", "", "primaryDirectionalMotionAxisOverride", "Landroidx/compose/ui/input/indirect/IndirectPointerEventPrimaryDirectionalMotionAxis;", "getPrimaryDirectionalMotionAxisOverride-dqNNBbU$ui$annotations", "()V", "getPrimaryDirectionalMotionAxisOverride-dqNNBbU$ui", "()Landroidx/compose/ui/input/indirect/IndirectPointerEventPrimaryDirectionalMotionAxis;", "setPrimaryDirectionalMotionAxisOverride-r2epLt8$ui", "(Landroidx/compose/ui/input/indirect/IndirectPointerEventPrimaryDirectionalMotionAxis;)V", "sharedDrawScope", "Landroidx/compose/ui/node/LayoutNodeDrawScope;", "getSharedDrawScope", "()Landroidx/compose/ui/node/LayoutNodeDrawScope;", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "frameEndScheduler", "Landroidx/compose/ui/platform/LifecycleRetainedValuesStoreOwner$FrameEndScheduler;", "getFrameEndScheduler$ui", "()Landroidx/compose/ui/platform/LifecycleRetainedValuesStoreOwner$FrameEndScheduler;", "setFrameEndScheduler$ui", "(Landroidx/compose/ui/platform/LifecycleRetainedValuesStoreOwner$FrameEndScheduler;)V", "lifecycleRetainedValuesStoreOwnerEntry", "Landroidx/compose/ui/platform/LifecycleRetainedValuesStoreOwner$RetainedValuesStoreEntry;", "Landroidx/compose/runtime/retain/RetainedValuesStore;", "retainedValuesStore", "getRetainedValuesStore", "()Landroidx/compose/runtime/retain/RetainedValuesStore;", "outOfFrameQueue", "Lkotlin/collections/ArrayDeque;", "Lkotlin/Function0;", "", "outOfFrameRunnable", "Ljava/lang/Runnable;", "Landroidx/compose/ui/unit/Density;", "density", "getDensity", "()Landroidx/compose/ui/unit/Density;", "setDensity", "(Landroidx/compose/ui/unit/Density;)V", "density$delegate", "frameRateCategoryView", "isArrEnabled", "isArrEnabled$ui", "()Z", "focusOwner", "Landroidx/compose/ui/focus/FocusOwner;", "getFocusOwner", "()Landroidx/compose/ui/focus/FocusOwner;", "getImportantForAutofill", "", "coroutineContext", "Lkotlin/coroutines/CoroutineContext;", "getCoroutineContext", "()Lkotlin/coroutines/CoroutineContext;", "setCoroutineContext", "(Lkotlin/coroutines/CoroutineContext;)V", "dragAndDropManager", "Landroidx/compose/ui/draganddrop/AndroidDragAndDropManager;", "getDragAndDropManager", "()Landroidx/compose/ui/draganddrop/AndroidDragAndDropManager;", "_windowInfo", "Landroidx/compose/ui/platform/LazyWindowInfo;", "windowInfo", "Landroidx/compose/ui/platform/WindowInfo;", "getWindowInfo$annotations", "getWindowInfo", "()Landroidx/compose/ui/platform/WindowInfo;", "isAttached", "setAttached", "(Z)V", "isAttached$delegate", "derivedIsAttached", "getDerivedIsAttached", "derivedIsAttached$delegate", "Landroidx/compose/runtime/State;", "processingRequestFocusForNextNonChildView", "moveFocusInChildrenCurrent", "focusDirection", "Landroidx/compose/ui/focus/FocusDirection;", "moveFocusInChildrenCurrent-3ESFkO8", "(I)Z", "moveFocusInChildrenViewFocusFix", "moveFocusInChildrenViewFocusFix-3ESFkO8", "moveFocusInChildrenBypassUnfocusableComposeView", "moveFocusInChildrenBypassUnfocusableComposeView-3ESFkO8", "moveFocusInChildren", "moveFocusInChildren-3ESFkO8", "findNextViewInEmbeddedView", "findNextViewInEmbeddedView-3ESFkO8", "(I)Landroid/view/View;", "getEmbeddedViewFocusRect", "Landroidx/compose/ui/geometry/Rect;", "focusTargetAvailable", "findNextNonChildView", "direction", "canvasHolder", "Landroidx/compose/ui/graphics/CanvasHolder;", "viewConfiguration", "Landroidx/compose/ui/platform/ViewConfiguration;", "getViewConfiguration", "()Landroidx/compose/ui/platform/ViewConfiguration;", "insetsListener", "Landroidx/compose/ui/layout/InsetsListener;", "getInsetsListener", "()Landroidx/compose/ui/layout/InsetsListener;", "root", "Landroidx/compose/ui/node/LayoutNode;", "getRoot$annotations", "getRoot", "()Landroidx/compose/ui/node/LayoutNode;", "layoutNodes", "Landroidx/collection/MutableIntObjectMap;", "getLayoutNodes", "()Landroidx/collection/MutableIntObjectMap;", "rectManager", "Landroidx/compose/ui/spatial/RectManager;", "getRectManager", "()Landroidx/compose/ui/spatial/RectManager;", "rootForTest", "Landroidx/compose/ui/node/RootForTest;", "getRootForTest", "()Landroidx/compose/ui/node/RootForTest;", "uncaughtExceptionHandler", "Landroidx/compose/ui/node/RootForTest$UncaughtExceptionHandler;", "getUncaughtExceptionHandler$ui", "()Landroidx/compose/ui/node/RootForTest$UncaughtExceptionHandler;", "setUncaughtExceptionHandler$ui", "(Landroidx/compose/ui/node/RootForTest$UncaughtExceptionHandler;)V", "semanticsOwner", "Landroidx/compose/ui/semantics/SemanticsOwner;", "getSemanticsOwner", "()Landroidx/compose/ui/semantics/SemanticsOwner;", "composeAccessibilityDelegate", "Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat;", "contentCaptureManager", "Landroidx/compose/ui/contentcapture/AndroidContentCaptureManager;", "getContentCaptureManager$ui", "()Landroidx/compose/ui/contentcapture/AndroidContentCaptureManager;", "setContentCaptureManager$ui", "(Landroidx/compose/ui/contentcapture/AndroidContentCaptureManager;)V", "accessibilityManager", "Landroidx/compose/ui/platform/AndroidAccessibilityManager;", "getAccessibilityManager", "()Landroidx/compose/ui/platform/AndroidAccessibilityManager;", "graphicsContext", "Landroidx/compose/ui/graphics/GraphicsContext;", "getGraphicsContext", "()Landroidx/compose/ui/graphics/GraphicsContext;", "autofillTree", "Landroidx/compose/ui/autofill/AutofillTree;", "getAutofillTree", "()Landroidx/compose/ui/autofill/AutofillTree;", "dirtyLayers", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/ui/node/OwnedLayer;", "postponedDirtyLayers", "isDrawingContent", "isPendingInteropViewLayoutChangeDispatch", "motionEventAdapter", "Landroidx/compose/ui/input/pointer/MotionEventAdapter;", "pointerInputEventProcessor", "Landroidx/compose/ui/input/pointer/PointerInputEventProcessor;", "Landroid/content/res/Configuration;", "configuration", "getConfiguration", "()Landroid/content/res/Configuration;", "setConfiguration", "(Landroid/content/res/Configuration;)V", "configuration$delegate", "localeList", "Landroidx/compose/ui/text/intl/LocaleList;", "getLocaleList", "()Landroidx/compose/ui/text/intl/LocaleList;", "localeList$delegate", "_autofill", "Landroidx/compose/ui/autofill/AndroidAutofill;", "_autofillManager", "Landroidx/compose/ui/autofill/AndroidAutofillManager;", "get_autofillManager$ui", "()Landroidx/compose/ui/autofill/AndroidAutofillManager;", "autofill", "Landroidx/compose/ui/autofill/Autofill;", "getAutofill", "()Landroidx/compose/ui/autofill/Autofill;", "autofillManager", "Landroidx/compose/ui/autofill/AutofillManager;", "getAutofillManager", "()Landroidx/compose/ui/autofill/AutofillManager;", "observationClearRequested", "clipboardManager", "Landroidx/compose/ui/platform/AndroidClipboardManager;", "getClipboardManager", "()Landroidx/compose/ui/platform/AndroidClipboardManager;", "clipboard", "Landroidx/compose/ui/platform/AndroidClipboard;", "getClipboard", "()Landroidx/compose/ui/platform/AndroidClipboard;", "snapshotObserver", "Landroidx/compose/ui/node/OwnerSnapshotObserver;", "getSnapshotObserver", "()Landroidx/compose/ui/node/OwnerSnapshotObserver;", "showLayoutBounds", "getShowLayoutBounds$annotations", "getShowLayoutBounds", "setShowLayoutBounds", "_androidViewsHandler", "Landroidx/compose/ui/platform/AndroidViewsHandler;", "androidViewsHandler", "getAndroidViewsHandler$ui", "()Landroidx/compose/ui/platform/AndroidViewsHandler;", "viewLayersContainer", "Landroidx/compose/ui/platform/DrawChildContainer;", "onMeasureConstraints", "Landroidx/compose/ui/unit/Constraints;", "wasMeasuredWithMultipleConstraints", "measureAndLayoutDelegate", "Landroidx/compose/ui/node/MeasureAndLayoutDelegate;", "measureIteration", "", "getMeasureIteration", "()J", "hasPendingMeasureOrLayout", "getHasPendingMeasureOrLayout", "globalPosition", "Landroidx/compose/ui/unit/IntOffset;", "tmpPositionArray", "", "tmpMatrix", "Landroidx/compose/ui/graphics/Matrix;", "[F", "viewToWindowMatrix", "windowToViewMatrix", "lastMatrixRecalculationAnimationTime", "getLastMatrixRecalculationAnimationTime$ui$annotations", "getLastMatrixRecalculationAnimationTime$ui", "setLastMatrixRecalculationAnimationTime$ui", "(J)V", "forceUseMatrixCache", "windowPosition", "isRenderNodeCompatible", "Landroidx/compose/ui/platform/AndroidComposeView$ViewTreeOwners;", "_viewTreeOwners", "get_viewTreeOwners", "()Landroidx/compose/ui/platform/AndroidComposeView$ViewTreeOwners;", "set_viewTreeOwners", "(Landroidx/compose/ui/platform/AndroidComposeView$ViewTreeOwners;)V", "_viewTreeOwners$delegate", "viewTreeOwners", "getViewTreeOwners", "viewTreeOwners$delegate", "onReadyForComposition", "Lkotlin/Function1;", "_legacyTextInputServiceAndroid", "Landroidx/compose/ui/text/input/TextInputServiceAndroid;", "legacyTextInputServiceAndroid", "getLegacyTextInputServiceAndroid", "()Landroidx/compose/ui/text/input/TextInputServiceAndroid;", "_textInputService", "Landroidx/compose/ui/text/input/TextInputService;", "textInputService", "getTextInputService$annotations", "getTextInputService", "()Landroidx/compose/ui/text/input/TextInputService;", "textInputSessionMutex", "Landroidx/compose/ui/SessionMutex;", "Landroidx/compose/ui/platform/AndroidPlatformTextInputSession;", "Ljava/util/concurrent/atomic/AtomicReference;", "_softwareKeyboardController", "Landroidx/compose/ui/platform/SoftwareKeyboardController;", "softwareKeyboardController", "getSoftwareKeyboardController", "()Landroidx/compose/ui/platform/SoftwareKeyboardController;", "placementScope", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "getPlacementScope", "()Landroidx/compose/ui/layout/Placeable$PlacementScope;", "textInputSession", "", "session", "Lkotlin/Function2;", "Landroidx/compose/ui/platform/PlatformTextInputSessionScope;", "Lkotlin/coroutines/Continuation;", "", "Lkotlin/ExtensionFunctionType;", "(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "fontLoader", "Landroidx/compose/ui/text/font/Font$ResourceLoader;", "getFontLoader$annotations", "getFontLoader", "()Landroidx/compose/ui/text/font/Font$ResourceLoader;", "Landroidx/compose/ui/text/font/FontFamily$Resolver;", "fontFamilyResolver", "getFontFamilyResolver", "()Landroidx/compose/ui/text/font/FontFamily$Resolver;", "setFontFamilyResolver", "(Landroidx/compose/ui/text/font/FontFamily$Resolver;)V", "fontFamilyResolver$delegate", "fontWeightAdjustmentCompat", "getFontWeightAdjustmentCompat", "(Landroid/content/res/Configuration;)I", "Landroidx/compose/ui/unit/LayoutDirection;", "layoutDirection", "getLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "setLayoutDirection", "(Landroidx/compose/ui/unit/LayoutDirection;)V", "layoutDirection$delegate", "hapticFeedBack", "Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "getHapticFeedBack", "()Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "_inputModeManager", "Landroidx/compose/ui/input/InputModeManagerImpl;", "inputModeManager", "Landroidx/compose/ui/input/InputModeManager;", "getInputModeManager", "()Landroidx/compose/ui/input/InputModeManager;", "modifierLocalManager", "Landroidx/compose/ui/modifier/ModifierLocalManager;", "getModifierLocalManager", "()Landroidx/compose/ui/modifier/ModifierLocalManager;", "textToolbar", "Landroidx/compose/ui/platform/TextToolbar;", "getTextToolbar", "()Landroidx/compose/ui/platform/TextToolbar;", "previousMotionEvent", "Landroid/view/MotionEvent;", "relayoutTime", "layerCache", "Landroidx/compose/ui/platform/WeakCache;", "endApplyChangesListeners", "currentFrameRate", "", "currentFrameRateCategory", "resendMotionEventRunnable", "androidx/compose/ui/platform/AndroidComposeView$resendMotionEventRunnable$1", "Landroidx/compose/ui/platform/AndroidComposeView$resendMotionEventRunnable$1;", "sendHoverExitEvent", "hoverExitReceived", "indirectPointerNavigationGestureDetector", "Landroidx/compose/ui/platform/IndirectPointerNavigationGestureDetector;", "resendMotionEventOnLayout", "matrixToWindow", "Landroidx/compose/ui/platform/CalculateMatrixToWindow;", "keyboardModifiersRequireUpdate", "composeViewContextIncrementedDuringInit", "getComposeViewContextIncrementedDuringInit$ui", "setComposeViewContextIncrementedDuringInit$ui", "removeConnectionToComposeViewContext", "getFocusedRect", "rect", "Landroid/graphics/Rect;", "addFocusables", "views", "Ljava/util/ArrayList;", "Lkotlin/collections/ArrayList;", "focusableMode", "dispatchProvideStructure", "structure", "Landroid/view/ViewStructure;", "scrollCapture", "Landroidx/compose/ui/scrollcapture/ScrollCapture;", "scrollCaptureInProgress", "getScrollCaptureInProgress$ui", "onScrollCaptureSearch", "localVisibleRect", "windowOffset", "Landroid/graphics/Point;", "targets", "Ljava/util/function/Consumer;", "Landroid/view/ScrollCaptureTarget;", "onResume", "owner", "Landroidx/lifecycle/LifecycleOwner;", "onStop", "focusSearch", "focused", "requestFocusCurrent", "previouslyFocusedRect", "requestFocusViewFocusFix", "requestFocusBypassUnfocusableComposeView", "requestFocus", "requestOwnerFocus", "requestOwnerFocus-7o62pno", "clearOwnerFocus", "onFocusChanged", "gainFocus", "previous", "Landroidx/compose/ui/focus/FocusTargetModifierNode;", UpdateServiceContract.BundleKey.CURRENT, "onWindowFocusChanged", "hasWindowFocus", "sendKeyEvent", "keyEvent", "Landroidx/compose/ui/input/key/KeyEvent;", "sendKeyEvent-ZmokQxo", "(Landroid/view/KeyEvent;)Z", "sendIndirectPointerEvent", "indirectPointerEvent", "Landroidx/compose/ui/input/indirect/IndirectPointerEvent;", "dispatchKeyEvent", "event", "Landroid/view/KeyEvent;", "dispatchKeyEventPreIme", "forceAccessibilityForTesting", "enable", "setAccessibilityEventBatchIntervalMillis", "intervalMillis", "onPreAttach", "node", "onPostAttach", "onDetach", "requestAutofill", "requestClearInvalidObservations", "onEndApplyChanges", "registerOnEndApplyChangesListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "startDrag", "transferData", "Landroidx/compose/ui/draganddrop/DragAndDropTransferData;", "decorationSize", "Landroidx/compose/ui/geometry/Size;", "drawDragDecoration", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "startDrag-12SF9DM", "(Landroidx/compose/ui/draganddrop/DragAndDropTransferData;JLkotlin/jvm/functions/Function1;)Z", "clearChildInvalidObservations", "viewGroup", "addExtraDataToAccessibilityNodeInfoHelper", "virtualViewId", "info", "Landroid/view/accessibility/AccessibilityNodeInfo;", "extraDataKey", "", "addView", "child", FirebaseAnalytics.Param.INDEX, "width", "height", "params", "Landroid/view/ViewGroup$LayoutParams;", "addAndroidView", "Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "layoutNode", "removeAndroidView", "drawAndroidView", "canvas", "Landroid/graphics/Canvas;", "scheduleMeasureAndLayout", "nodeToRemeasure", "childSizeCanAffectParentSize", "measureAndLayout", "sendPointerUpdate", "constraints", "measureAndLayout-0kLqBqw", "(Landroidx/compose/ui/node/LayoutNode;J)V", "dispatchPendingInteropLayoutCallbacks", "forceMeasureTheSubtree", "affectsLookahead", "onRequestMeasure", "forceRequest", "onRequestRelayout", "requestOnPositionedCallback", "measureAndLayoutForTest", "setUncaughtExceptionHandler", "handler", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "component1", "Lkotlin/ULong;", "component1-VKZWuLQ", "(J)I", "component2", "component2-VKZWuLQ", "pack", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "b", "pack-ZIaKswc", "(II)J", "convertMeasureSpec", "measureSpec", "convertMeasureSpec-I7RO_PI", "(I)J", "onLayout", "changed", CmcdData.STREAM_TYPE_LIVE, "t", "r", "_rootView", "updatePositionCacheAndDispatch", "onDraw", "createLayer", "drawBlock", "Landroidx/compose/ui/graphics/Canvas;", "Lkotlin/ParameterName;", "name", "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "parentLayer", "invalidateParentLayer", "explicitLayer", "recycle", AdRevenueConstants.LAYER_KEY, "recycle$ui", "onSemanticsChange", "onLayoutChange", "onLayoutNodeDeactivated", "onPreLayoutNodeReused", "oldSemanticsId", "onPostLayoutNodeReused", "onInteropViewLayoutChange", "Landroidx/compose/ui/viewinterop/InteropView;", "registerOnLayoutCompletedListener", "Landroidx/compose/ui/node/Owner$OnLayoutCompletedListener;", "dispatchDraw", "notifyLayerIsDirty", "isDirty", "notifyLayerIsDirty$ui", "setOnReadyForComposition", "callback", "boundsUpdatesContentCaptureEventLoop", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "boundsUpdatesAccessibilityEventLoop", "invalidateLayoutNodeMeasurement", "invalidateLayers", "invalidateDescendants", "invalidateRootLayer", "onAttachedToWindow", "installLocalRetainedValuesStore", "lifecycleOwner", "viewModelStoreOwner", "Landroidx/lifecycle/ViewModelStoreOwner;", "onDetachedFromWindow", "onProvideAutofillVirtualStructure", "flags", "values", "Landroid/util/SparseArray;", "Landroid/view/autofill/AutofillValue;", "onCreateVirtualViewTranslationRequests", "virtualIds", "", "supportedFormats", "requestsCollector", "Landroid/view/translation/ViewTranslationRequest;", "onVirtualViewTranslationResponses", "response", "Landroid/util/LongSparseArray;", "Landroid/view/translation/ViewTranslationResponse;", "dispatchGenericMotionEvent", "motionEvent", "handleIndirectPointerEvent", "dispatchTouchEvent", "handleRotaryEvent", "handleMotionEvent", "Landroidx/compose/ui/input/pointer/ProcessResult;", "handleMotionEvent-8iAsVTc", "(Landroid/view/MotionEvent;)I", "hasChangedDevices", "lastEvent", "isDevicePressEvent", "sendMotionEvent", "sendMotionEvent-8iAsVTc", "sendSimulatedEvent", "action", "eventTime", "forceHover", "canScrollHorizontally", "canScrollVertically", "isInBounds", "localToScreen", "localPosition", "localToScreen-MK-Hz9U", "(J)J", "localTransform", "localToScreen-58bKbWc", "([F)V", "screenToLocal", "positionOnScreen", "screenToLocal-MK-Hz9U", "recalculateWindowPosition", "recalculateWindowViewTransforms", "updateWindowMetrics", "onCheckIsTextEditor", "onCreateInputConnection", "Landroid/view/inputmethod/InputConnection;", "outAttrs", "Landroid/view/inputmethod/EditorInfo;", "calculateLocalPosition", "positionInWindow", "calculateLocalPosition-MK-Hz9U", "calculatePositionInWindow", "calculatePositionInWindow-MK-Hz9U", "onConfigurationChanged", "newConfig", "dispatchConfigurationChangeIfNeeded", "updateConfiguration", "onRtlPropertiesChanged", "autofillSupported", "dispatchHoverEvent", "isBadMotionEvent", "isPositionChanged", "findViewByAccessibilityIdRootedAtCurrentView", "accessibilityId", "currentView", "onResolvePointerIcon", "Landroid/view/PointerIcon;", "pointerIndex", "pointerIconService", "Landroidx/compose/ui/input/pointer/PointerIconService;", "getPointerIconService", "()Landroidx/compose/ui/input/pointer/PointerIconService;", "findViewByAccessibilityIdTraversal", "isLifecycleInResumedState", "shouldDelayChildPressedState", "sensitiveComponentCount", "incrementSensitiveComponentCount", "decrementSensitiveComponentCount", "keepScreenOnCount", "incrementKeepScreenOnCount", "decrementKeepScreenOnCount", "outOfFrameExecutor", "getOutOfFrameExecutor", "()Landroidx/compose/ui/platform/AndroidComposeView;", "schedule", "block", "voteFrameRate", "frameRate", "dispatchOnScrollChanged", "delta", "dispatchOnScrollChanged-k-4lQ0M", "onGlobalLayout", "onScrollChanged", "onTouchModeChanged", "isInTouchMode", "executeDelayed", "delayMillis", "removeDelayedExecution", "token", "Companion", "ViewTreeOwners", "RootModifierNode", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidComposeView extends ViewGroup implements Owner, PlatformFocusOwner, ViewRootForTest, MatrixPositionCalculator, DefaultLifecycleObserver, OutOfFrameExecutor, ViewTreeObserver.OnGlobalLayoutListener, ViewTreeObserver.OnScrollChangedListener, ViewTreeObserver.OnTouchModeChangeListener, FocusListener, ExecuteDelayed {
     private static Method addChangeCallbackMethod;
     private static Method dispatchOnScrollChangedMethod;
@@ -317,44 +310,42 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
     private static final MutableObjectList<AndroidComposeView> composeViews = new MutableObjectList<>(0, 1, null);
 
     @Deprecated(message = "fontLoader is deprecated, use fontFamilyResolver", replaceWith = @ReplaceWith(expression = "fontFamilyResolver", imports = {}))
-    public static /* synthetic */ void getFontLoader$annotations() {
+    public static void getFontLoader$annotations() {
     }
 
-    public static /* synthetic */ void getLastMatrixRecalculationAnimationTime$ui$annotations() {
+    public static void getLastMatrixRecalculationAnimationTime$ui$annotations() {
     }
 
-    /* renamed from: getPrimaryDirectionalMotionAxisOverride-dqNNBbU$ui$annotations  reason: not valid java name */
-    public static /* synthetic */ void m7246getPrimaryDirectionalMotionAxisOverridedqNNBbU$ui$annotations() {
+    public static void m7246getPrimaryDirectionalMotionAxisOverridedqNNBbU$ui$annotations() {
     }
 
-    public static /* synthetic */ void getRoot$annotations() {
+    public static void getRoot$annotations() {
     }
 
-    public static /* synthetic */ void getShowLayoutBounds$annotations() {
+    public static void getShowLayoutBounds$annotations() {
     }
 
     @Deprecated(message = "Use PlatformTextInputModifierNode instead.")
-    public static /* synthetic */ void getTextInputService$annotations() {
+    public static void getTextInputService$annotations() {
     }
 
-    public static /* synthetic */ void getWindowInfo$annotations() {
+    public static void getWindowInfo$annotations() {
     }
 
-    @Override // android.view.View
+    @Override
     public int getImportantForAutofill() {
         return 1;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return false;
     }
 
-    /* JADX WARN: Type inference failed for: r15v10, types: [androidx.compose.ui.platform.AndroidComposeView$resendMotionEventRunnable$1] */
     public AndroidComposeView(Context context, ComposeViewContext composeViewContext) {
         super(context);
         LayoutNodeDrawScope layoutNodeDrawScope;
@@ -378,8 +369,8 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.sharedDrawScope = layoutNodeDrawScope;
         this.retainedValuesStore = ForgetfulRetainedValuesStore.INSTANCE;
         this.outOfFrameQueue = new ArrayDeque<>();
-        this.outOfFrameRunnable = new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.outOfFrameRunnable = new Runnable() {
+            @Override
             public final void run() {
                 AndroidComposeView.outOfFrameRunnable$lambda$0(AndroidComposeView.this);
             }
@@ -391,14 +382,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.dragAndDropManager = new AndroidDragAndDropManager(new AndroidComposeView$dragAndDropManager$1(this));
         this._windowInfo = new LazyWindowInfo();
         this.isAttached$delegate = SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
-        this.derivedIsAttached$delegate = SnapshotStateKt.derivedStateOf(new Function0<Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$derivedIsAttached$2
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.derivedIsAttached$delegate = SnapshotStateKt.derivedStateOf(new Function0<Boolean>() {
             {
                 super(0);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final Boolean invoke() {
                 boolean isAttached;
                 isAttached = AndroidComposeView.this.isAttached();
@@ -422,27 +411,27 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         layoutNode.setMeasurePolicy(RootMeasurePolicy.INSTANCE);
         layoutNode.setDensity(getDensity());
         layoutNode.setViewConfiguration(getViewConfiguration());
-        layoutNode.setModifier(new ModifierNodeElement<RootModifierNode>() { // from class: androidx.compose.ui.platform.AndroidComposeView$root$1$1
-            @Override // androidx.compose.ui.node.ModifierNodeElement
+        layoutNode.setModifier(new ModifierNodeElement<RootModifierNode>() {
+            @Override
             public boolean equals(Object obj) {
                 return obj == this;
             }
 
-            @Override // androidx.compose.ui.node.ModifierNodeElement
+            @Override
             public void update(AndroidComposeView.RootModifierNode rootModifierNode) {
             }
 
-            @Override // androidx.compose.ui.node.ModifierNodeElement
+            @Override
             public AndroidComposeView.RootModifierNode create() {
                 return new AndroidComposeView.RootModifierNode();
             }
 
-            @Override // androidx.compose.ui.node.ModifierNodeElement
+            @Override
             public void inspectableProperties(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("rootModifier");
             }
 
-            @Override // androidx.compose.ui.node.ModifierNodeElement
+            @Override
             public int hashCode() {
                 return AndroidComposeView.this.hashCode();
             }
@@ -466,14 +455,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.motionEventAdapter = new MotionEventAdapter();
         this.pointerInputEventProcessor = new PointerInputEventProcessor(getRoot());
         this.configuration$delegate = SnapshotStateKt.mutableStateOf$default(new Configuration(context.getResources().getConfiguration()), null, 2, null);
-        this.localeList$delegate = SnapshotStateKt.derivedStateOf(new Function0<LocaleList>() { // from class: androidx.compose.ui.platform.AndroidComposeView$localeList$2
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.localeList$delegate = SnapshotStateKt.derivedStateOf(new Function0<LocaleList>() {
             {
                 super(0);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final LocaleList invoke() {
                 LocaleListCompat locales = ConfigurationCompat.getLocales(AndroidComposeView.this.getConfiguration());
                 if (locales.isEmpty()) {
@@ -526,14 +513,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.windowPosition = Offset.Companion.m5117getInfiniteF1C5BW0();
         this.isRenderNodeCompatible = true;
         this._viewTreeOwners$delegate = SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
-        this.viewTreeOwners$delegate = SnapshotStateKt.derivedStateOf(new Function0<ViewTreeOwners>() { // from class: androidx.compose.ui.platform.AndroidComposeView$viewTreeOwners$2
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.viewTreeOwners$delegate = SnapshotStateKt.derivedStateOf(new Function0<ViewTreeOwners>() {
             {
                 super(0);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final AndroidComposeView.ViewTreeOwners invoke() {
                 AndroidComposeView.ViewTreeOwners viewTreeOwners;
                 viewTreeOwners = AndroidComposeView.this.get_viewTreeOwners();
@@ -561,9 +546,8 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             platformHapticFeedback = new PlatformHapticFeedback(this);
         }
         this.hapticFeedBack = platformHapticFeedback;
-        this._inputModeManager = new InputModeManagerImpl(isInTouchMode() ? InputMode.Companion.m6159getTouchaOaMEAU() : InputMode.Companion.m6158getKeyboardaOaMEAU(), new InputModeChangeRequester() { // from class: androidx.compose.ui.platform.AndroidComposeView$_inputModeManager$1
-            @Override // androidx.compose.ui.input.InputModeChangeRequester
-            /* renamed from: request-iuPiT84 */
+        this._inputModeManager = new InputModeManagerImpl(isInTouchMode() ? InputMode.Companion.m6159getTouchaOaMEAU() : InputMode.Companion.m6158getKeyboardaOaMEAU(), new InputModeChangeRequester() {
+            @Override
             public final boolean mo6160requestiuPiT84(int i) {
                 if (InputMode.m6154equalsimpl0(i, InputMode.Companion.m6159getTouchaOaMEAU())) {
                     return AndroidComposeView.this.isInTouchMode();
@@ -582,8 +566,8 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.textToolbar = new AndroidTextToolbar(androidComposeView2);
         this.layerCache = new WeakCache<>();
         this.endApplyChangesListeners = new MutableObjectList<>(0, 1, null);
-        this.resendMotionEventRunnable = new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$resendMotionEventRunnable$1
-            @Override // java.lang.Runnable
+        this.resendMotionEventRunnable = new Runnable() {
+            @Override
             public void run() {
                 MotionEvent motionEvent;
                 int actionMasked;
@@ -603,42 +587,38 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                 androidComposeView3.sendSimulatedEvent(motionEvent, i2, j, false);
             }
         };
-        this.sendHoverExitEvent = new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.sendHoverExitEvent = new Runnable() {
+            @Override
             public final void run() {
                 AndroidComposeView.sendHoverExitEvent$lambda$0(AndroidComposeView.this);
             }
         };
-        this.indirectPointerNavigationGestureDetector = new IndirectPointerNavigationGestureDetector(context, new Function1<FocusDirection, Unit>() { // from class: androidx.compose.ui.platform.AndroidComposeView$indirectPointerNavigationGestureDetector$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.indirectPointerNavigationGestureDetector = new IndirectPointerNavigationGestureDetector(context, new Function1<FocusDirection, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(FocusDirection focusDirection) {
+            @Override
+            public Unit invoke(FocusDirection focusDirection) {
                 m7258invoke3ESFkO8(focusDirection.m4981unboximpl());
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke-3ESFkO8  reason: not valid java name */
             public final void m7258invoke3ESFkO8(int i) {
                 AndroidComposeView.this.getFocusOwner().mo4998moveFocusaToIllA(i, false);
             }
         });
-        this.resendMotionEventOnLayout = new Function0<Unit>() { // from class: androidx.compose.ui.platform.AndroidComposeView$resendMotionEventOnLayout$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.resendMotionEventOnLayout = new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 MotionEvent motionEvent;
                 AndroidComposeView$resendMotionEventRunnable$1 androidComposeView$resendMotionEventRunnable$1;
@@ -681,16 +661,16 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             addView(view);
         }
         this.scrollCapture = Build.VERSION.SDK_INT >= 31 ? new ScrollCapture() : null;
-        this.pointerIconService = new PointerIconService() { // from class: androidx.compose.ui.platform.AndroidComposeView$pointerIconService$1
+        this.pointerIconService = new PointerIconService() {
             private PointerIcon currentMouseCursorIcon = PointerIcon.Companion.getDefault();
             private PointerIcon currentStylusHoverIcon;
 
-            @Override // androidx.compose.ui.input.pointer.PointerIconService
+            @Override
             public PointerIcon getIcon() {
                 return this.currentMouseCursorIcon;
             }
 
-            @Override // androidx.compose.ui.input.pointer.PointerIconService
+            @Override
             public void setIcon(PointerIcon pointerIcon) {
                 if (pointerIcon == null) {
                     pointerIcon = PointerIcon.Companion.getDefault();
@@ -699,12 +679,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                 AndroidComposeViewVerificationHelperMethodsN.INSTANCE.setPointerIcon(AndroidComposeView.this, this.currentMouseCursorIcon);
             }
 
-            @Override // androidx.compose.ui.input.pointer.PointerIconService
+            @Override
             public PointerIcon getStylusHoverIcon() {
                 return this.currentStylusHoverIcon;
             }
 
-            @Override // androidx.compose.ui.input.pointer.PointerIconService
+            @Override
             public void setStylusHoverIcon(PointerIcon pointerIcon) {
                 this.currentStylusHoverIcon = pointerIcon;
             }
@@ -749,22 +729,20 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    /* renamed from: getPrimaryDirectionalMotionAxisOverride-dqNNBbU$ui  reason: not valid java name */
     public final IndirectPointerEventPrimaryDirectionalMotionAxis m7254getPrimaryDirectionalMotionAxisOverridedqNNBbU$ui() {
         return this.primaryDirectionalMotionAxisOverride;
     }
 
-    /* renamed from: setPrimaryDirectionalMotionAxisOverride-r2epLt8$ui  reason: not valid java name */
     public final void m7255setPrimaryDirectionalMotionAxisOverrider2epLt8$ui(IndirectPointerEventPrimaryDirectionalMotionAxis indirectPointerEventPrimaryDirectionalMotionAxis) {
         this.primaryDirectionalMotionAxisOverride = indirectPointerEventPrimaryDirectionalMotionAxis;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public LayoutNodeDrawScope getSharedDrawScope() {
         return this.sharedDrawScope;
     }
 
-    @Override // androidx.compose.ui.platform.ViewRootForTest
+    @Override
     public View getView() {
         return this;
     }
@@ -777,13 +755,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.frameEndScheduler = frameEndScheduler;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public RetainedValuesStore getRetainedValuesStore() {
         return this.retainedValuesStore;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void outOfFrameRunnable$lambda$0(AndroidComposeView androidComposeView) {
+    static final void outOfFrameRunnable$lambda$0(AndroidComposeView androidComposeView) {
         Trace.beginSection("AndroidOwner:outOfFrameExecutor");
         while (!androidComposeView.outOfFrameQueue.isEmpty()) {
             try {
@@ -799,7 +776,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.density$delegate.setValue(density);
     }
 
-    @Override // androidx.compose.ui.node.Owner, androidx.compose.ui.node.RootForTest
+    @Override
     public Density getDensity() {
         return (Density) this.density$delegate.getValue();
     }
@@ -808,12 +785,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return Build.VERSION.SDK_INT >= 35;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public FocusOwner getFocusOwner() {
         return this.focusOwner;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public CoroutineContext getCoroutineContext() {
         return this.coroutineContext;
     }
@@ -822,12 +799,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.coroutineContext = coroutineContext;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public AndroidDragAndDropManager getDragAndDropManager() {
         return this.dragAndDropManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public WindowInfo getWindowInfo() {
         if (AndroidComposeUiFlags.isSharedWindowInfoEnabled) {
             return getComposeViewContext().getWindowInfo$ui();
@@ -835,7 +812,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return this._windowInfo;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isAttached() {
         return ((Boolean) this.isAttached$delegate.getValue()).booleanValue();
     }
@@ -848,7 +824,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return ((Boolean) this.derivedIsAttached$delegate.getValue()).booleanValue();
     }
 
-    /* renamed from: moveFocusInChildrenCurrent-3ESFkO8  reason: not valid java name */
     private final boolean m7249moveFocusInChildrenCurrent3ESFkO8(int i) {
         View findNextFocusFromRect;
         if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4983getEnterdhqQ8s()) || FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4984getExitdhqQ8s())) {
@@ -874,7 +849,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         throw new KotlinNothingValueException();
     }
 
-    /* renamed from: moveFocusInChildrenViewFocusFix-3ESFkO8  reason: not valid java name */
     private final boolean m7250moveFocusInChildrenViewFocusFix3ESFkO8(int i) {
         AndroidViewsHandler androidViewsHandler;
         if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4983getEnterdhqQ8s()) || FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4984getExitdhqQ8s()) || !hasFocus() || (androidViewsHandler = this._androidViewsHandler) == null) {
@@ -916,7 +890,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         throw new KotlinNothingValueException();
     }
 
-    /* renamed from: moveFocusInChildrenBypassUnfocusableComposeView-3ESFkO8  reason: not valid java name */
     private final boolean m7248moveFocusInChildrenBypassUnfocusableComposeView3ESFkO8(int i) {
         if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4983getEnterdhqQ8s()) || FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4984getExitdhqQ8s())) {
             return false;
@@ -934,8 +907,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.ui.focus.PlatformFocusOwner
-    /* renamed from: moveFocusInChildren-3ESFkO8 */
+    @Override
     public boolean mo5044moveFocusInChildren3ESFkO8(int i) {
         if (ComposeUiFlags.isViewFocusFixEnabled) {
             return m7250moveFocusInChildrenViewFocusFix3ESFkO8(i);
@@ -946,7 +918,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return m7249moveFocusInChildrenCurrent3ESFkO8(i);
     }
 
-    /* renamed from: findNextViewInEmbeddedView-3ESFkO8  reason: not valid java name */
     private final View m7245findNextViewInEmbeddedView3ESFkO8(int i) {
         FocusTargetNode activeFocusTargetNode = getFocusOwner().getActiveFocusTargetNode();
         if (activeFocusTargetNode == null) {
@@ -970,7 +941,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.ui.focus.PlatformFocusOwner
+    @Override
     public Rect getEmbeddedViewFocusRect() {
         if (isFocused()) {
             return getFocusOwner().getFocusRect();
@@ -982,7 +953,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return null;
     }
 
-    @Override // androidx.compose.ui.focus.PlatformFocusOwner
+    @Override
     public void focusTargetAvailable() {
         if (getFocusOwner().getRootState().getHasFocus()) {
             return;
@@ -990,7 +961,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         focusableViewAvailable(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final View findNextNonChildView(int i) {
         AndroidComposeView androidComposeView = this;
         FocusFinder focusFinder = FocusFinder.getInstance();
@@ -1006,7 +976,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return null;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public ViewConfiguration getViewConfiguration() {
         return this.viewConfiguration;
     }
@@ -1015,22 +985,22 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return this.insetsListener;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public LayoutNode getRoot() {
         return this.root;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public MutableIntObjectMap<LayoutNode> getLayoutNodes() {
         return this.layoutNodes;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public RectManager getRectManager() {
         return this.rectManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public RootForTest getRootForTest() {
         return this;
     }
@@ -1043,7 +1013,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.uncaughtExceptionHandler = uncaughtExceptionHandler;
     }
 
-    @Override // androidx.compose.ui.node.Owner, androidx.compose.ui.node.RootForTest
+    @Override
     public SemanticsOwner getSemanticsOwner() {
         return this.semanticsOwner;
     }
@@ -1056,17 +1026,17 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.contentCaptureManager = androidContentCaptureManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public AndroidAccessibilityManager getAccessibilityManager() {
         return this.accessibilityManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public GraphicsContext getGraphicsContext() {
         return this.graphicsContext;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public AutofillTree getAutofillTree() {
         return this.autofillTree;
     }
@@ -1079,7 +1049,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.configuration$delegate.setValue(configuration);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public LocaleList getLocaleList() {
         return (LocaleList) this.localeList$delegate.getValue();
     }
@@ -1088,37 +1058,37 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return this._autofillManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public Autofill getAutofill() {
         return this._autofill;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public androidx.compose.ui.autofill.AutofillManager getAutofillManager() {
         return this._autofillManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public AndroidClipboardManager getClipboardManager() {
         return this.clipboardManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public AndroidClipboard getClipboard() {
         return this.clipboard;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public OwnerSnapshotObserver getSnapshotObserver() {
         return this.snapshotObserver;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void setShowLayoutBounds(boolean z) {
         this.showLayoutBounds = z;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public boolean getShowLayoutBounds() {
         return Build.VERSION.SDK_INT >= 30 ? Api30Impl.INSTANCE.isShowingLayoutBounds(this) : this.showLayoutBounds;
     }
@@ -1135,12 +1105,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return androidViewsHandler2;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public long getMeasureIteration() {
         return this.measureAndLayoutDelegate.getMeasureIteration();
     }
 
-    @Override // androidx.compose.ui.platform.ViewRootForTest
+    @Override
     public boolean getHasPendingMeasureOrLayout() {
         return this.measureAndLayoutDelegate.getHasPendingMeasureOrLayout() || !this.outOfFrameQueue.isEmpty();
     }
@@ -1153,7 +1123,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.lastMatrixRecalculationAnimationTime = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ViewTreeOwners get_viewTreeOwners() {
         return (ViewTreeOwners) this._viewTreeOwners$delegate.getValue();
     }
@@ -1176,7 +1145,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return textInputServiceAndroid;
     }
 
-    @Override // androidx.compose.ui.node.Owner, androidx.compose.ui.node.RootForTest
+    @Override
     public TextInputService getTextInputService() {
         TextInputService textInputService = this._textInputService;
         if (textInputService == null) {
@@ -1187,7 +1156,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return textInputService;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public SoftwareKeyboardController getSoftwareKeyboardController() {
         SoftwareKeyboardController softwareKeyboardController = this._softwareKeyboardController;
         if (softwareKeyboardController == null) {
@@ -1198,62 +1167,67 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return softwareKeyboardController;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public Placeable.PlacementScope getPlacementScope() {
         return PlaceableKt.PlacementScope(this);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0032  */
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object textInputSession(Function2<? super PlatformTextInputSessionScope, ? super Continuation<?>, ? extends Object> function2, Continuation<?> continuation) {
-        AndroidComposeView$textInputSession$1 androidComposeView$textInputSession$1;
-        int i;
-        if (continuation instanceof AndroidComposeView$textInputSession$1) {
-            androidComposeView$textInputSession$1 = (AndroidComposeView$textInputSession$1) continuation;
-            if ((androidComposeView$textInputSession$1.label & Integer.MIN_VALUE) != 0) {
-                androidComposeView$textInputSession$1.label -= Integer.MIN_VALUE;
-                Object obj = androidComposeView$textInputSession$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = androidComposeView$textInputSession$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    androidComposeView$textInputSession$1.label = 1;
-                    if (SessionMutex.m4792withSessionCancellingPreviousimpl(this.textInputSessionMutex, new Function1<CoroutineScope, AndroidPlatformTextInputSession>() { // from class: androidx.compose.ui.platform.AndroidComposeView$textInputSession$2
-                        /* JADX INFO: Access modifiers changed from: package-private */
-                        {
-                            super(1);
-                        }
-
-                        @Override // kotlin.jvm.functions.Function1
-                        public final AndroidPlatformTextInputSession invoke(CoroutineScope coroutineScope) {
-                            AndroidComposeView androidComposeView = AndroidComposeView.this;
-                            return new AndroidPlatformTextInputSession(androidComposeView, androidComposeView.getTextInputService(), coroutineScope);
-                        }
-                    }, function2, androidComposeView$textInputSession$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                }
-                throw new KotlinNothingValueException();
-            }
-        }
-        androidComposeView$textInputSession$1 = new AndroidComposeView$textInputSession$1(this, continuation);
-        Object obj2 = androidComposeView$textInputSession$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = androidComposeView$textInputSession$1.label;
-        if (i != 0) {
-        }
-        throw new KotlinNothingValueException();
+    public java.lang.Object textInputSession(kotlin.jvm.functions.Function2<? super androidx.compose.ui.platform.PlatformTextInputSessionScope, ? super kotlin.coroutines.Continuation<?>, ? extends java.lang.Object> r5, kotlin.coroutines.Continuation<?> r6) {
+        /*
+            r4 = this;
+            boolean r0 = r6 instanceof androidx.compose.ui.platform.AndroidComposeView$textInputSession$1
+            if (r0 == 0) goto L14
+            r0 = r6
+            androidx.compose.ui.platform.AndroidComposeView$textInputSession$1 r0 = (androidx.compose.ui.platform.AndroidComposeView$textInputSession$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r6 = r0.label
+            int r6 = r6 - r2
+            r0.label = r6
+            goto L19
+        L14:
+            androidx.compose.ui.platform.AndroidComposeView$textInputSession$1 r0 = new androidx.compose.ui.platform.AndroidComposeView$textInputSession$1
+            r0.<init>(r4, r6)
+        L19:
+            java.lang.Object r6 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L32
+            if (r2 == r3) goto L2e
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L2e:
+            kotlin.ResultKt.throwOnFailure(r6)
+            goto L47
+        L32:
+            kotlin.ResultKt.throwOnFailure(r6)
+            java.util.concurrent.atomic.AtomicReference<androidx.compose.ui.SessionMutex$Session<androidx.compose.ui.platform.AndroidPlatformTextInputSession>> r6 = r4.textInputSessionMutex
+            androidx.compose.ui.platform.AndroidComposeView$textInputSession$2 r2 = new androidx.compose.ui.platform.AndroidComposeView$textInputSession$2
+            r2.<init>()
+            kotlin.jvm.functions.Function1 r2 = (kotlin.jvm.functions.Function1) r2
+            r0.label = r3
+            java.lang.Object r4 = androidx.compose.ui.SessionMutex.m4792withSessionCancellingPreviousimpl(r6, r2, r5, r0)
+            if (r4 != r1) goto L47
+            return r1
+        L47:
+            kotlin.KotlinNothingValueException r4 = new kotlin.KotlinNothingValueException
+            r4.<init>()
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeView.textInputSession(kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public Font.ResourceLoader getFontLoader() {
         return this.fontLoader;
     }
@@ -1262,7 +1236,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.fontFamilyResolver$delegate.setValue(resolver);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public FontFamily.Resolver getFontFamilyResolver() {
         return (FontFamily.Resolver) this.fontFamilyResolver$delegate.getValue();
     }
@@ -1278,33 +1252,32 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.layoutDirection$delegate.setValue(layoutDirection);
     }
 
-    @Override // android.view.View, android.view.ViewParent, androidx.compose.ui.node.Owner
+    @Override
     public LayoutDirection getLayoutDirection() {
         return (LayoutDirection) this.layoutDirection$delegate.getValue();
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public HapticFeedback getHapticFeedBack() {
         return this.hapticFeedBack;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public InputModeManager getInputModeManager() {
         return this._inputModeManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public ModifierLocalManager getModifierLocalManager() {
         return this.modifierLocalManager;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public TextToolbar getTextToolbar() {
         return this.textToolbar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void sendHoverExitEvent$lambda$0(AndroidComposeView androidComposeView) {
+    static final void sendHoverExitEvent$lambda$0(AndroidComposeView androidComposeView) {
         androidComposeView.hoverExitReceived = false;
         MotionEvent motionEvent = androidComposeView.previousMotionEvent;
         Intrinsics.checkNotNull(motionEvent);
@@ -1329,7 +1302,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void getFocusedRect(android.graphics.Rect rect) {
         Rect embeddedViewFocusRect = getEmbeddedViewFocusRect();
         if (embeddedViewFocusRect != null) {
@@ -1337,8 +1310,8 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             rect.top = Math.round(embeddedViewFocusRect.getTop());
             rect.right = Math.round(embeddedViewFocusRect.getRight());
             rect.bottom = Math.round(embeddedViewFocusRect.getBottom());
-        } else if (!Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(FocusDirection.Companion.m4982getDowndhqQ8s(), null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$getFocusedRect$1
-            @Override // kotlin.jvm.functions.Function1
+        } else if (!Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(FocusDirection.Companion.m4982getDowndhqQ8s(), null, new Function1<FocusTargetNode, Boolean>() {
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 return true;
             }
@@ -1349,7 +1322,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void addFocusables(ArrayList<View> arrayList, int i, int i2) {
         if (ComposeUiFlags.isBypassUnfocusableComposeViewEnabled) {
             if (getFocusOwner().hasFocusableContent()) {
@@ -1365,7 +1338,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         super.addFocusables(arrayList, i, i2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void dispatchProvideStructure(ViewStructure viewStructure) {
         if (Build.VERSION.SDK_INT < 28) {
             AndroidComposeViewAssistHelperMethodsO.INSTANCE.setClassName(viewStructure, getView());
@@ -1382,7 +1355,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return scrollCapture.getScrollCaptureInProgress();
     }
 
-    @Override // android.view.View
+    @Override
     public void onScrollCaptureSearch(android.graphics.Rect rect, Point point, Consumer<ScrollCaptureTarget> consumer) {
         ScrollCapture scrollCapture;
         if (Build.VERSION.SDK_INT < 31 || (scrollCapture = this.scrollCapture) == null) {
@@ -1391,7 +1364,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         scrollCapture.onScrollCaptureSearch(this, getSemanticsOwner(), getCoroutineContext(), consumer);
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
+    @Override
     public void onResume(LifecycleOwner lifecycleOwner) {
         if (Build.VERSION.SDK_INT < 30) {
             setShowLayoutBounds(Companion.getIsShowingLayoutBounds());
@@ -1404,7 +1377,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
+    @Override
     public void onStop(LifecycleOwner lifecycleOwner) {
         LifecycleRetainedValuesStoreOwner.RetainedValuesStoreEntry retainedValuesStoreEntry = this.lifecycleRetainedValuesStoreOwnerEntry;
         if (retainedValuesStoreEntry != null) {
@@ -1412,7 +1385,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public View focusSearch(View view, int i) {
         Rect calculateFocusRectRelativeTo;
         if (view == null || this.measureAndLayoutDelegate.getDuringMeasureLayout$ui()) {
@@ -1435,15 +1408,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         FocusDirection focusDirection = FocusInteropUtils_androidKt.toFocusDirection(i);
         int m4981unboximpl = focusDirection != null ? focusDirection.m4981unboximpl() : FocusDirection.Companion.m4982getDowndhqQ8s();
         final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-        if (getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, calculateFocusRectRelativeTo, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$focusSearch$searchResult$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        if (getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, calculateFocusRectRelativeTo, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 objectRef.element = focusTargetNode;
                 return true;
@@ -1481,14 +1451,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
         FocusDirection focusDirection = FocusInteropUtils_androidKt.toFocusDirection(i);
         final int m4981unboximpl = focusDirection != null ? focusDirection.m4981unboximpl() : FocusDirection.Companion.m4983getEnterdhqQ8s();
-        return Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, rect != null ? RectHelper_androidKt.toComposeRect(rect) : null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$requestFocusCurrent$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, rect != null ? RectHelper_androidKt.toComposeRect(rect) : null, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(m4981unboximpl));
             }
@@ -1509,14 +1477,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             return true;
         }
         final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-        Boolean mo4997focusSearchULY8qGw = getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, rect != null ? RectHelper_androidKt.toComposeRect(rect) : null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$requestFocusViewFocusFix$focusSearchResult$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        Boolean mo4997focusSearchULY8qGw = getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, rect != null ? RectHelper_androidKt.toComposeRect(rect) : null, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 Ref.BooleanRef.this.element = true;
                 return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(m4981unboximpl));
@@ -1531,14 +1497,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         if (booleanRef.element) {
             return false;
         }
-        if ((rect != null && !hasFocus() && Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$requestFocusViewFocusFix$altFocus$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        if ((rect != null && !hasFocus() && Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, null, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(m4981unboximpl));
             }
@@ -1557,25 +1521,21 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
         FocusDirection focusDirection = FocusInteropUtils_androidKt.toFocusDirection(i);
         final int m4981unboximpl = focusDirection != null ? focusDirection.m4981unboximpl() : FocusDirection.Companion.m4983getEnterdhqQ8s();
-        if (Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, rect != null ? RectHelper_androidKt.toComposeRect(rect) : null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$requestFocusBypassUnfocusableComposeView$requestFocusWithPrevRect$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        if (Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, rect != null ? RectHelper_androidKt.toComposeRect(rect) : null, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(m4981unboximpl));
             }
-        }), (Object) true) || Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$requestFocusBypassUnfocusableComposeView$requestFocusWithoutPrevRect$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        }), (Object) true) || Intrinsics.areEqual((Object) getFocusOwner().mo4997focusSearchULY8qGw(m4981unboximpl, null, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(m4981unboximpl));
             }
@@ -1588,7 +1548,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean requestFocus(int i, android.graphics.Rect rect) {
         if (ComposeUiFlags.isViewFocusFixEnabled) {
             return requestFocusViewFocusFix(i, rect);
@@ -1599,8 +1559,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return requestFocusCurrent(i, rect);
     }
 
-    @Override // androidx.compose.ui.focus.PlatformFocusOwner
-    /* renamed from: requestOwnerFocus-7o62pno */
+    @Override
     public boolean mo5045requestOwnerFocus7o62pno(FocusDirection focusDirection, Rect rect) {
         Integer m4990toAndroidFocusDirection3ESFkO8;
         if (ComposeUiFlags.isBypassUnfocusableComposeViewEnabled) {
@@ -1613,7 +1572,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return super.requestFocus((focusDirection == null || (m4990toAndroidFocusDirection3ESFkO8 = FocusInteropUtils_androidKt.m4990toAndroidFocusDirection3ESFkO8(focusDirection.m4981unboximpl())) == null) ? TsExtractor.TS_STREAM_TYPE_HDMV_DTS : m4990toAndroidFocusDirection3ESFkO8.intValue(), rect != null ? RectHelper_androidKt.toAndroidRect(rect) : null);
     }
 
-    @Override // androidx.compose.ui.focus.PlatformFocusOwner
+    @Override
     public void clearOwnerFocus() {
         if (isFocused() || (!ComposeUiFlags.isViewFocusFixEnabled && hasFocus())) {
             super.clearFocus();
@@ -1626,7 +1585,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFocusChanged(boolean z, int i, android.graphics.Rect rect) {
         super.onFocusChanged(z, i, rect);
         if (z || hasFocus()) {
@@ -1635,7 +1594,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         getFocusOwner().releaseFocus();
     }
 
-    @Override // androidx.compose.ui.focus.FocusListener
+    @Override
     public void onFocusChanged(FocusTargetModifierNode focusTargetModifierNode, FocusTargetModifierNode focusTargetModifierNode2) {
         NodeChain nodes$ui;
         boolean z;
@@ -1778,7 +1737,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onWindowFocusChanged(boolean z) {
         boolean isShowingLayoutBounds;
         if (!AndroidComposeUiFlags.isSharedWindowInfoEnabled) {
@@ -1793,13 +1752,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         invalidateDescendants();
     }
 
-    @Override // androidx.compose.ui.node.RootForTest
-    /* renamed from: sendKeyEvent-ZmokQxo */
+    @Override
     public boolean mo7203sendKeyEventZmokQxo(KeyEvent keyEvent) {
         return getFocusOwner().mo4995dispatchInterceptedSoftKeyboardEventZmokQxo(keyEvent) || FocusOwner.m4993dispatchKeyEventYhN2O0w$default(getFocusOwner(), keyEvent, null, 2, null);
     }
 
-    @Override // androidx.compose.ui.node.RootForTest
+    @Override
     public boolean sendIndirectPointerEvent(IndirectPointerEvent indirectPointerEvent) {
         if (AndroidIndirectPointerEvent_androidKt.getNativeEvent(indirectPointerEvent).getActionMasked() == 3) {
             getFocusOwner().dispatchIndirectPointerCancel();
@@ -1808,7 +1766,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return handleIndirectPointerEvent(indirectPointerEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(final KeyEvent keyEvent) {
         if (isFocused()) {
             if (AndroidComposeUiFlags.isSharedWindowInfoEnabled) {
@@ -1818,15 +1776,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             }
             return FocusOwner.m4993dispatchKeyEventYhN2O0w$default(getFocusOwner(), androidx.compose.ui.input.key.KeyEvent.m6501constructorimpl(keyEvent), null, 2, null) || super.dispatchKeyEvent(keyEvent);
         }
-        return getFocusOwner().mo4996dispatchKeyEventYhN2O0w(androidx.compose.ui.input.key.KeyEvent.m6501constructorimpl(keyEvent), new Function0<Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$dispatchKeyEvent$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return getFocusOwner().mo4996dispatchKeyEventYhN2O0w(androidx.compose.ui.input.key.KeyEvent.m6501constructorimpl(keyEvent), new Function0<Boolean>() {
             {
                 super(0);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final Boolean invoke() {
                 boolean dispatchKeyEvent;
                 dispatchKeyEvent = super/*android.view.ViewGroup*/.dispatchKeyEvent(keyEvent);
@@ -1835,27 +1790,27 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         });
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
         return (isFocused() && getFocusOwner().mo4995dispatchInterceptedSoftKeyboardEventZmokQxo(androidx.compose.ui.input.key.KeyEvent.m6501constructorimpl(keyEvent))) || super.dispatchKeyEventPreIme(keyEvent);
     }
 
-    @Override // androidx.compose.ui.node.RootForTest
+    @Override
     public void forceAccessibilityForTesting(boolean z) {
         this.composeAccessibilityDelegate.setAccessibilityForceEnabledForTesting$ui(z);
     }
 
-    @Override // androidx.compose.ui.node.RootForTest
+    @Override
     public void setAccessibilityEventBatchIntervalMillis(long j) {
         this.composeAccessibilityDelegate.setSendRecurringAccessibilityEventsIntervalMillis$ui(j);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onPreAttach(LayoutNode layoutNode) {
         getLayoutNodes().set(layoutNode.getSemanticsId(), layoutNode);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onPostAttach(LayoutNode layoutNode) {
         AndroidAutofillManager androidAutofillManager;
         if (!autofillSupported() || (androidAutofillManager = this._autofillManager) == null) {
@@ -1864,7 +1819,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         androidAutofillManager.onPostAttach$ui(layoutNode);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onDetach(LayoutNode layoutNode) {
         AndroidAutofillManager androidAutofillManager;
         getLayoutNodes().remove(layoutNode.getSemanticsId());
@@ -1876,7 +1831,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         androidAutofillManager.onDetach$ui(layoutNode);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void requestAutofill(LayoutNode layoutNode) {
         AndroidAutofillManager androidAutofillManager;
         if (!autofillSupported() || (androidAutofillManager = this._autofillManager) == null) {
@@ -1889,7 +1844,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.observationClearRequested = true;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onEndApplyChanges() {
         MutableObjectList<Function0<Unit>> mutableObjectList;
         AndroidAutofillManager androidAutofillManager;
@@ -1922,7 +1877,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void registerOnEndApplyChangesListener(Function0<Unit> function0) {
         if (this.endApplyChangesListeners.contains(function0)) {
             return;
@@ -1930,8 +1885,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.endApplyChangesListeners.add(function0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: startDrag-12SF9DM  reason: not valid java name */
     public final boolean m7253startDrag12SF9DM(DragAndDropTransferData dragAndDropTransferData, long j, Function1<? super DrawScope, Unit> function1) {
         Resources resources = getContext().getResources();
         return AndroidComposeViewStartDragAndDropN.INSTANCE.startDragAndDrop(this, dragAndDropTransferData, new ComposeDragShadowBuilder(DensityKt.Density(resources.getDisplayMetrics().density, resources.getConfiguration().fontScale), j, function1, null));
@@ -1949,7 +1902,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addExtraDataToAccessibilityNodeInfoHelper(int i, AccessibilityNodeInfo accessibilityNodeInfo, String str) {
         int orDefault;
         boolean areEqual = Intrinsics.areEqual(str, this.composeAccessibilityDelegate.getExtraDataTestTraversalBeforeVal$ui());
@@ -1965,12 +1917,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view) {
         addView(view, -1);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i) {
         Intrinsics.checkNotNull(view);
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
@@ -1980,7 +1932,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         addView(view, i, layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, int i2) {
         ViewGroup.LayoutParams generateDefaultLayoutParams = generateDefaultLayoutParams();
         generateDefaultLayoutParams.width = i;
@@ -1989,12 +1941,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         addView(view, -1, generateDefaultLayoutParams);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
+    @Override
     public void addView(View view, ViewGroup.LayoutParams layoutParams) {
         addView(view, -1, layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         addViewInLayout(view, i, layoutParams, true);
     }
@@ -2005,70 +1957,110 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         getAndroidViewsHandler$ui().addView(androidViewHolder2);
         getAndroidViewsHandler$ui().getLayoutNodeToHolder().put(layoutNode, androidViewHolder);
         androidViewHolder.setImportantForAccessibility(1);
-        ViewCompat.setAccessibilityDelegate(androidViewHolder2, new AccessibilityDelegateCompat() { // from class: androidx.compose.ui.platform.AndroidComposeView$addAndroidView$1
-            /* JADX WARN: Code restructure failed: missing block: B:18:0x0052, code lost:
-                if (r0.intValue() == r4.this$0.getSemanticsOwner().getUnmergedRootSemanticsNode().getId()) goto L34;
-             */
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(androidViewHolder2, new AccessibilityDelegateCompat() {
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
-                AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat;
-                AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat2;
-                AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat3;
-                AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat4;
-                AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat5;
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
-                androidComposeViewAccessibilityDelegateCompat = AndroidComposeView.this.composeAccessibilityDelegate;
-                if (androidComposeViewAccessibilityDelegateCompat.isEnabled$ui()) {
-                    accessibilityNodeInfoCompat.setVisibleToUser(false);
-                }
-                LayoutNode parent$ui = layoutNode.getParent$ui();
-                while (true) {
-                    if (parent$ui == null) {
-                        parent$ui = null;
-                        break;
-                    } else if (parent$ui.getNodes$ui().m7095hasH91voCI$ui(NodeKind.m7135constructorimpl(8))) {
-                        break;
-                    } else {
-                        parent$ui = parent$ui.getParent$ui();
-                    }
-                }
-                Integer valueOf = parent$ui != null ? Integer.valueOf(parent$ui.getSemanticsId()) : null;
-                if (valueOf != null) {
-                }
-                valueOf = -1;
-                accessibilityNodeInfoCompat.setParent(this, valueOf.intValue());
-                int semanticsId = layoutNode.getSemanticsId();
-                androidComposeViewAccessibilityDelegateCompat2 = AndroidComposeView.this.composeAccessibilityDelegate;
-                int orDefault = androidComposeViewAccessibilityDelegateCompat2.getIdToBeforeMap$ui().getOrDefault(semanticsId, -1);
-                if (orDefault != -1) {
-                    View semanticsIdToView = SemanticsUtils_androidKt.semanticsIdToView(AndroidComposeView.this.getAndroidViewsHandler$ui(), orDefault);
-                    if (semanticsIdToView != null) {
-                        accessibilityNodeInfoCompat.setTraversalBefore(semanticsIdToView);
-                    } else {
-                        accessibilityNodeInfoCompat.setTraversalBefore(this, orDefault);
-                    }
-                    AndroidComposeView androidComposeView = AndroidComposeView.this;
-                    AccessibilityNodeInfo unwrap = accessibilityNodeInfoCompat.unwrap();
-                    androidComposeViewAccessibilityDelegateCompat5 = AndroidComposeView.this.composeAccessibilityDelegate;
-                    androidComposeView.addExtraDataToAccessibilityNodeInfoHelper(semanticsId, unwrap, androidComposeViewAccessibilityDelegateCompat5.getExtraDataTestTraversalBeforeVal$ui());
-                }
-                androidComposeViewAccessibilityDelegateCompat3 = AndroidComposeView.this.composeAccessibilityDelegate;
-                int orDefault2 = androidComposeViewAccessibilityDelegateCompat3.getIdToAfterMap$ui().getOrDefault(semanticsId, -1);
-                if (orDefault2 != -1) {
-                    View semanticsIdToView2 = SemanticsUtils_androidKt.semanticsIdToView(AndroidComposeView.this.getAndroidViewsHandler$ui(), orDefault2);
-                    if (semanticsIdToView2 != null) {
-                        accessibilityNodeInfoCompat.setTraversalAfter(semanticsIdToView2);
-                    } else {
-                        accessibilityNodeInfoCompat.setTraversalAfter(this, orDefault2);
-                    }
-                    AndroidComposeView androidComposeView2 = AndroidComposeView.this;
-                    AccessibilityNodeInfo unwrap2 = accessibilityNodeInfoCompat.unwrap();
-                    androidComposeViewAccessibilityDelegateCompat4 = AndroidComposeView.this.composeAccessibilityDelegate;
-                    androidComposeView2.addExtraDataToAccessibilityNodeInfoHelper(semanticsId, unwrap2, androidComposeViewAccessibilityDelegateCompat4.getExtraDataTestTraversalAfterVal$ui());
-                }
+            public void onInitializeAccessibilityNodeInfo(android.view.View r5, androidx.core.view.accessibility.AccessibilityNodeInfoCompat r6) {
+                /*
+                    r4 = this;
+                    super.onInitializeAccessibilityNodeInfo(r5, r6)
+                    androidx.compose.ui.platform.AndroidComposeView r5 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat r5 = androidx.compose.ui.platform.AndroidComposeView.access$getComposeAccessibilityDelegate$p(r5)
+                    boolean r5 = r5.isEnabled$ui()
+                    if (r5 == 0) goto L13
+                    r5 = 0
+                    r6.setVisibleToUser(r5)
+                L13:
+                    androidx.compose.ui.node.LayoutNode r5 = r2
+                    androidx.compose.ui.node.LayoutNode r5 = r5.getParent$ui()
+                L19:
+                    r0 = 0
+                    if (r5 == 0) goto L32
+                    androidx.compose.ui.node.NodeChain r1 = r5.getNodes$ui()
+                    r2 = 8
+                    int r2 = androidx.compose.ui.node.NodeKind.m7135constructorimpl(r2)
+                    boolean r1 = r1.m7095hasH91voCI$ui(r2)
+                    if (r1 == 0) goto L2d
+                    goto L33
+                L2d:
+                    androidx.compose.ui.node.LayoutNode r5 = r5.getParent$ui()
+                    goto L19
+                L32:
+                    r5 = r0
+                L33:
+                    if (r5 == 0) goto L3d
+                    int r5 = r5.getSemanticsId()
+                    java.lang.Integer r0 = java.lang.Integer.valueOf(r5)
+                L3d:
+                    r5 = -1
+                    if (r0 == 0) goto L54
+                    androidx.compose.ui.platform.AndroidComposeView r1 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.semantics.SemanticsOwner r1 = r1.getSemanticsOwner()
+                    androidx.compose.ui.semantics.SemanticsNode r1 = r1.getUnmergedRootSemanticsNode()
+                    int r1 = r1.getId()
+                    int r2 = r0.intValue()
+                    if (r2 != r1) goto L58
+                L54:
+                    java.lang.Integer r0 = java.lang.Integer.valueOf(r5)
+                L58:
+                    androidx.compose.ui.platform.AndroidComposeView r1 = r3
+                    android.view.View r1 = (android.view.View) r1
+                    int r0 = r0.intValue()
+                    r6.setParent(r1, r0)
+                    androidx.compose.ui.node.LayoutNode r0 = r2
+                    int r0 = r0.getSemanticsId()
+                    androidx.compose.ui.platform.AndroidComposeView r1 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat r1 = androidx.compose.ui.platform.AndroidComposeView.access$getComposeAccessibilityDelegate$p(r1)
+                    androidx.collection.MutableIntIntMap r1 = r1.getIdToBeforeMap$ui()
+                    int r1 = r1.getOrDefault(r0, r5)
+                    if (r1 == r5) goto La3
+                    androidx.compose.ui.platform.AndroidComposeView r2 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidViewsHandler r2 = r2.getAndroidViewsHandler$ui()
+                    android.view.View r2 = androidx.compose.ui.platform.SemanticsUtils_androidKt.semanticsIdToView(r2, r1)
+                    if (r2 == 0) goto L89
+                    r6.setTraversalBefore(r2)
+                    goto L90
+                L89:
+                    androidx.compose.ui.platform.AndroidComposeView r2 = r3
+                    android.view.View r2 = (android.view.View) r2
+                    r6.setTraversalBefore(r2, r1)
+                L90:
+                    androidx.compose.ui.platform.AndroidComposeView r1 = androidx.compose.ui.platform.AndroidComposeView.this
+                    android.view.accessibility.AccessibilityNodeInfo r2 = r6.unwrap()
+                    androidx.compose.ui.platform.AndroidComposeView r3 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat r3 = androidx.compose.ui.platform.AndroidComposeView.access$getComposeAccessibilityDelegate$p(r3)
+                    java.lang.String r3 = r3.getExtraDataTestTraversalBeforeVal$ui()
+                    androidx.compose.ui.platform.AndroidComposeView.access$addExtraDataToAccessibilityNodeInfoHelper(r1, r0, r2, r3)
+                La3:
+                    androidx.compose.ui.platform.AndroidComposeView r1 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat r1 = androidx.compose.ui.platform.AndroidComposeView.access$getComposeAccessibilityDelegate$p(r1)
+                    androidx.collection.MutableIntIntMap r1 = r1.getIdToAfterMap$ui()
+                    int r1 = r1.getOrDefault(r0, r5)
+                    if (r1 == r5) goto Ldd
+                    androidx.compose.ui.platform.AndroidComposeView r5 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidViewsHandler r5 = r5.getAndroidViewsHandler$ui()
+                    android.view.View r5 = androidx.compose.ui.platform.SemanticsUtils_androidKt.semanticsIdToView(r5, r1)
+                    if (r5 == 0) goto Lc3
+                    r6.setTraversalAfter(r5)
+                    goto Lca
+                Lc3:
+                    androidx.compose.ui.platform.AndroidComposeView r5 = r3
+                    android.view.View r5 = (android.view.View) r5
+                    r6.setTraversalAfter(r5, r1)
+                Lca:
+                    androidx.compose.ui.platform.AndroidComposeView r5 = androidx.compose.ui.platform.AndroidComposeView.this
+                    android.view.accessibility.AccessibilityNodeInfo r6 = r6.unwrap()
+                    androidx.compose.ui.platform.AndroidComposeView r4 = androidx.compose.ui.platform.AndroidComposeView.this
+                    androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat r4 = androidx.compose.ui.platform.AndroidComposeView.access$getComposeAccessibilityDelegate$p(r4)
+                    java.lang.String r4 = r4.getExtraDataTestTraversalAfterVal$ui()
+                    androidx.compose.ui.platform.AndroidComposeView.access$addExtraDataToAccessibilityNodeInfoHelper(r5, r0, r6, r4)
+                Ldd:
+                    return
+                */
+                throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeView$addAndroidView$1.onInitializeAccessibilityNodeInfo(android.view.View, androidx.core.view.accessibility.AccessibilityNodeInfoCompat):void");
             }
         });
     }
@@ -2083,7 +2075,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         getAndroidViewsHandler$ui().drawView(androidViewHolder, canvas);
     }
 
-    static /* synthetic */ void scheduleMeasureAndLayout$default(AndroidComposeView androidComposeView, LayoutNode layoutNode, int i, Object obj) {
+    static void scheduleMeasureAndLayout$default(AndroidComposeView androidComposeView, LayoutNode layoutNode, int i, Object obj) {
         if ((i & 1) != 0) {
             layoutNode = null;
         }
@@ -2118,7 +2110,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return (parent$ui == null || parent$ui.getHasFixedInnerContentConstraints$ui()) ? false : true;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void measureAndLayout(boolean z) {
         Function0<Unit> function0;
         if (this.measureAndLayoutDelegate.getHasPendingMeasureOrLayout() || this.measureAndLayoutDelegate.getHasPendingOnPositionedCallbacks()) {
@@ -2142,8 +2134,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
-    /* renamed from: measureAndLayout-0kLqBqw */
+    @Override
     public void mo7202measureAndLayout0kLqBqw(LayoutNode layoutNode, long j) {
         Trace.beginSection("AndroidOwner:measureAndLayout");
         try {
@@ -2166,12 +2157,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void forceMeasureTheSubtree(LayoutNode layoutNode, boolean z) {
         this.measureAndLayoutDelegate.forceMeasureTheSubtree(layoutNode, z);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onRequestMeasure(LayoutNode layoutNode, boolean z, boolean z2, boolean z3) {
         MeasureAndLayoutDelegate measureAndLayoutDelegate = this.measureAndLayoutDelegate;
         if (z) {
@@ -2183,7 +2174,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onRequestRelayout(LayoutNode layoutNode, boolean z, boolean z2) {
         MeasureAndLayoutDelegate measureAndLayoutDelegate = this.measureAndLayoutDelegate;
         if (z) {
@@ -2195,13 +2186,13 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void requestOnPositionedCallback(LayoutNode layoutNode) {
         this.measureAndLayoutDelegate.requestOnPositionedCallback(layoutNode);
         scheduleMeasureAndLayout$default(this, null, 1, null);
     }
 
-    @Override // androidx.compose.ui.node.RootForTest
+    @Override
     public void measureAndLayoutForTest() {
         Owner.measureAndLayout$default(this, false, 1, null);
         Handler handler = getHandler();
@@ -2211,13 +2202,13 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.outOfFrameRunnable.run();
     }
 
-    @Override // androidx.compose.ui.node.RootForTest
+    @Override
     public void setUncaughtExceptionHandler(RootForTest.UncaughtExceptionHandler uncaughtExceptionHandler) {
         this.uncaughtExceptionHandler = uncaughtExceptionHandler;
         this.measureAndLayoutDelegate.setUncaughtExceptionHandler$ui(uncaughtExceptionHandler);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         Trace.beginSection("AndroidOwner:onMeasure");
         try {
@@ -2226,7 +2217,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             }
             long m7244convertMeasureSpecI7RO_PI = m7244convertMeasureSpecI7RO_PI(i);
             long m7244convertMeasureSpecI7RO_PI2 = m7244convertMeasureSpecI7RO_PI(i2);
-            long m8121fitPrioritizingHeightZbe2FdA = Constraints.Companion.m8121fitPrioritizingHeightZbe2FdA((int) ULong.m10154constructorimpl(m7244convertMeasureSpecI7RO_PI >>> 32), (int) ULong.m10154constructorimpl(m7244convertMeasureSpecI7RO_PI & 4294967295L), (int) ULong.m10154constructorimpl(m7244convertMeasureSpecI7RO_PI2 >>> 32), (int) ULong.m10154constructorimpl(4294967295L & m7244convertMeasureSpecI7RO_PI2));
+            long m8121fitPrioritizingHeightZbe2FdA = Constraints.Companion.m8121fitPrioritizingHeightZbe2FdA((int) ULong.m10155constructorimpl(m7244convertMeasureSpecI7RO_PI >>> 32), (int) ULong.m10155constructorimpl(m7244convertMeasureSpecI7RO_PI & 4294967295L), (int) ULong.m10155constructorimpl(m7244convertMeasureSpecI7RO_PI2 >>> 32), (int) ULong.m10155constructorimpl(4294967295L & m7244convertMeasureSpecI7RO_PI2));
             Constraints constraints = this.onMeasureConstraints;
             boolean z = false;
             if (constraints == null) {
@@ -2255,22 +2246,18 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    /* renamed from: component1-VKZWuLQ  reason: not valid java name */
     private final int m7242component1VKZWuLQ(long j) {
-        return (int) ULong.m10154constructorimpl(j >>> 32);
+        return (int) ULong.m10155constructorimpl(j >>> 32);
     }
 
-    /* renamed from: component2-VKZWuLQ  reason: not valid java name */
     private final int m7243component2VKZWuLQ(long j) {
-        return (int) ULong.m10154constructorimpl(j & 4294967295L);
+        return (int) ULong.m10155constructorimpl(j & 4294967295L);
     }
 
-    /* renamed from: pack-ZIaKswc  reason: not valid java name */
     private final long m7251packZIaKswc(int i, int i2) {
-        return ULong.m10154constructorimpl(ULong.m10154constructorimpl(ULong.m10154constructorimpl(i) << 32) | ULong.m10154constructorimpl(i2));
+        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(ULong.m10155constructorimpl(i) << 32) | ULong.m10155constructorimpl(i2));
     }
 
-    /* renamed from: convertMeasureSpec-I7RO_PI  reason: not valid java name */
     private final long m7244convertMeasureSpecI7RO_PI(int i) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
@@ -2286,7 +2273,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return m7251packZIaKswc(0, size);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         Trace.beginSection("AndroidOwner:onLayout");
         try {
@@ -2339,7 +2326,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         getRectManager().dispatchCallbacks();
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public OwnedLayer createLayer(Function2<? super androidx.compose.ui.graphics.Canvas, ? super GraphicsLayer, Unit> function2, Function0<Unit> function0, GraphicsLayer graphicsLayer) {
         if (graphicsLayer != null) {
             return new GraphicsLayerOwnerLayer(graphicsLayer, null, this, function2, function0);
@@ -2361,19 +2348,19 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return true;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onSemanticsChange() {
         this.composeAccessibilityDelegate.onSemanticsChange$ui();
         this.contentCaptureManager.onSemanticsChange$ui();
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onLayoutChange(LayoutNode layoutNode) {
         this.composeAccessibilityDelegate.onLayoutChange$ui(layoutNode);
         this.contentCaptureManager.onLayoutChange$ui();
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onLayoutNodeDeactivated(LayoutNode layoutNode) {
         AndroidAutofillManager androidAutofillManager;
         if (!autofillSupported() || (androidAutofillManager = this._autofillManager) == null) {
@@ -2382,13 +2369,13 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         androidAutofillManager.onLayoutNodeDeactivated$ui(layoutNode);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onPreLayoutNodeReused(LayoutNode layoutNode, int i) {
         getLayoutNodes().remove(i);
         getLayoutNodes().set(layoutNode.getSemanticsId(), layoutNode);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onPostLayoutNodeReused(LayoutNode layoutNode, int i) {
         AndroidAutofillManager androidAutofillManager;
         if (!autofillSupported() || (androidAutofillManager = this._autofillManager) == null) {
@@ -2397,18 +2384,18 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         androidAutofillManager.onPostLayoutNodeReused$ui(layoutNode, i);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void onInteropViewLayoutChange(View view) {
         this.isPendingInteropViewLayoutChangeDispatch = true;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void registerOnLayoutCompletedListener(Owner.OnLayoutCompletedListener onLayoutCompletedListener) {
         this.measureAndLayoutDelegate.registerOnLayoutCompletedListener(onLayoutCompletedListener);
         scheduleMeasureAndLayout$default(this, null, 1, null);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
         if (!isAttachedToWindow()) {
             invalidateLayers(getRoot());
@@ -2540,17 +2527,17 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.platform.ViewRootForTest
+    @Override
     public void invalidateDescendants() {
         invalidateLayers(getRoot());
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void invalidateRootLayer() {
         invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         LifecycleOwner lifecycleOwner;
         Lifecycle lifecycle;
@@ -2572,14 +2559,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         this.composeViewContextIncrementedDuringInit = false;
         if (!AndroidComposeUiFlags.isSharedWindowInfoEnabled) {
             this._windowInfo.setWindowFocused(hasWindowFocus());
-            this._windowInfo.setOnInitializeContainerSize(new Function0<DerivedSize>() { // from class: androidx.compose.ui.platform.AndroidComposeView$onAttachedToWindow$1
-                /* JADX INFO: Access modifiers changed from: package-private */
+            this._windowInfo.setOnInitializeContainerSize(new Function0<DerivedSize>() {
                 {
                     super(0);
                 }
 
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // kotlin.jvm.functions.Function0
+                @Override
                 public final DerivedSize invoke() {
                     return AndroidWindowInfo_androidKt.calculateWindowSize(AndroidComposeView.this);
                 }
@@ -2673,7 +2658,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return orCreateRetainedValuesStoreEntry.getRetainedValuesStore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         Lifecycle lifecycle;
         LifecycleOwner lifecycleOwner;
@@ -2728,7 +2713,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         getFocusOwner().getListeners().remove(this);
     }
 
-    @Override // android.view.View
+    @Override
     public void onProvideAutofillVirtualStructure(ViewStructure viewStructure, int i) {
         if (!autofillSupported() || viewStructure == null) {
             return;
@@ -2743,7 +2728,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void autofill(SparseArray<AutofillValue> sparseArray) {
         if (autofillSupported()) {
             AndroidAutofillManager androidAutofillManager = this._autofillManager;
@@ -2757,18 +2742,18 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onCreateVirtualViewTranslationRequests(long[] jArr, int[] iArr, Consumer<ViewTranslationRequest> consumer) {
         this.contentCaptureManager.onCreateVirtualViewTranslationRequests$ui(jArr, iArr, consumer);
     }
 
-    @Override // android.view.View
+    @Override
     public void onVirtualViewTranslationResponses(LongSparseArray<ViewTranslationResponse> longSparseArray) {
         AndroidContentCaptureManager androidContentCaptureManager = this.contentCaptureManager;
         androidContentCaptureManager.onVirtualViewTranslationResponses$ui(androidContentCaptureManager, longSparseArray);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
         if (this.hoverExitReceived) {
             removeCallbacks(this.sendHoverExitEvent);
@@ -2811,7 +2796,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return dispatchIndirectPointerEvent;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         Object m7269boximpl;
         FocusTargetNode activeFocusTargetNode;
@@ -2852,15 +2837,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
     private final boolean handleRotaryEvent(final MotionEvent motionEvent) {
         android.view.ViewConfiguration viewConfiguration = android.view.ViewConfiguration.get(getContext());
         float f = -motionEvent.getAxisValue(26);
-        return getFocusOwner().dispatchRotaryEvent(new RotaryScrollEvent(ViewConfigurationCompat.getScaledVerticalScrollFactor(viewConfiguration, getContext()) * f, f * ViewConfigurationCompat.getScaledHorizontalScrollFactor(viewConfiguration, getContext()), motionEvent.getEventTime(), motionEvent.getDeviceId()), new Function0<Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$handleRotaryEvent$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return getFocusOwner().dispatchRotaryEvent(new RotaryScrollEvent(ViewConfigurationCompat.getScaledVerticalScrollFactor(viewConfiguration, getContext()) * f, f * ViewConfigurationCompat.getScaledHorizontalScrollFactor(viewConfiguration, getContext()), motionEvent.getEventTime(), motionEvent.getDeviceId()), new Function0<Boolean>() {
             {
                 super(0);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final Boolean invoke() {
                 boolean dispatchGenericMotionEvent;
                 dispatchGenericMotionEvent = super/*android.view.ViewGroup*/.dispatchGenericMotionEvent(motionEvent);
@@ -2869,147 +2851,16 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         });
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0060  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x008b A[Catch: all -> 0x0122, TryCatch #0 {all -> 0x0122, blocks: (B:4:0x001a, B:6:0x0023, B:16:0x003c, B:36:0x0082, B:39:0x008b, B:40:0x008e, B:42:0x0092, B:44:0x0098, B:46:0x009c, B:48:0x00a2, B:50:0x00a8, B:53:0x00b0, B:54:0x00b6, B:56:0x00bc, B:58:0x00c2, B:60:0x00c8, B:62:0x00ce, B:64:0x00d2, B:65:0x00d6, B:71:0x00e9, B:73:0x00ed, B:75:0x00f4, B:82:0x0104, B:83:0x0109, B:84:0x010e), top: B:96:0x001a }] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x009c A[Catch: all -> 0x0122, TryCatch #0 {all -> 0x0122, blocks: (B:4:0x001a, B:6:0x0023, B:16:0x003c, B:36:0x0082, B:39:0x008b, B:40:0x008e, B:42:0x0092, B:44:0x0098, B:46:0x009c, B:48:0x00a2, B:50:0x00a8, B:53:0x00b0, B:54:0x00b6, B:56:0x00bc, B:58:0x00c2, B:60:0x00c8, B:62:0x00ce, B:64:0x00d2, B:65:0x00d6, B:71:0x00e9, B:73:0x00ed, B:75:0x00f4, B:82:0x0104, B:83:0x0109, B:84:0x010e), top: B:96:0x001a }] */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00c8 A[Catch: all -> 0x0122, TryCatch #0 {all -> 0x0122, blocks: (B:4:0x001a, B:6:0x0023, B:16:0x003c, B:36:0x0082, B:39:0x008b, B:40:0x008e, B:42:0x0092, B:44:0x0098, B:46:0x009c, B:48:0x00a2, B:50:0x00a8, B:53:0x00b0, B:54:0x00b6, B:56:0x00bc, B:58:0x00c2, B:60:0x00c8, B:62:0x00ce, B:64:0x00d2, B:65:0x00d6, B:71:0x00e9, B:73:0x00ed, B:75:0x00f4, B:82:0x0104, B:83:0x0109, B:84:0x010e), top: B:96:0x001a }] */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x00cd  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x00d2 A[Catch: all -> 0x0122, TryCatch #0 {all -> 0x0122, blocks: (B:4:0x001a, B:6:0x0023, B:16:0x003c, B:36:0x0082, B:39:0x008b, B:40:0x008e, B:42:0x0092, B:44:0x0098, B:46:0x009c, B:48:0x00a2, B:50:0x00a8, B:53:0x00b0, B:54:0x00b6, B:56:0x00bc, B:58:0x00c2, B:60:0x00c8, B:62:0x00ce, B:64:0x00d2, B:65:0x00d6, B:71:0x00e9, B:73:0x00ed, B:75:0x00f4, B:82:0x0104, B:83:0x0109, B:84:0x010e), top: B:96:0x001a }] */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x00ed A[Catch: all -> 0x0122, TryCatch #0 {all -> 0x0122, blocks: (B:4:0x001a, B:6:0x0023, B:16:0x003c, B:36:0x0082, B:39:0x008b, B:40:0x008e, B:42:0x0092, B:44:0x0098, B:46:0x009c, B:48:0x00a2, B:50:0x00a8, B:53:0x00b0, B:54:0x00b6, B:56:0x00bc, B:58:0x00c2, B:60:0x00c8, B:62:0x00ce, B:64:0x00d2, B:65:0x00d6, B:71:0x00e9, B:73:0x00ed, B:75:0x00f4, B:82:0x0104, B:83:0x0109, B:84:0x010e), top: B:96:0x001a }] */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x00f2  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00fc  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x00fd  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0104 A[Catch: all -> 0x0122, TryCatch #0 {all -> 0x0122, blocks: (B:4:0x001a, B:6:0x0023, B:16:0x003c, B:36:0x0082, B:39:0x008b, B:40:0x008e, B:42:0x0092, B:44:0x0098, B:46:0x009c, B:48:0x00a2, B:50:0x00a8, B:53:0x00b0, B:54:0x00b6, B:56:0x00bc, B:58:0x00c2, B:60:0x00c8, B:62:0x00ce, B:64:0x00d2, B:65:0x00d6, B:71:0x00e9, B:73:0x00ed, B:75:0x00f4, B:82:0x0104, B:83:0x0109, B:84:0x010e), top: B:96:0x001a }] */
-    /* renamed from: handleMotionEvent-8iAsVTc  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final int m7247handleMotionEvent8iAsVTc(MotionEvent motionEvent) {
-        MotionEvent motionEvent2;
-        AndroidComposeView androidComposeView;
-        int i;
-        MotionEvent motionEvent3;
-        int pointerId;
-        boolean z;
-        MotionEvent motionEvent4;
-        removeCallbacks(this.resendMotionEventRunnable);
-        try {
-            recalculateWindowPosition(motionEvent);
-            boolean z2 = true;
-            this.forceUseMatrixCache = true;
-            measureAndLayout(false);
-            Trace.beginSection("AndroidOwner:onTouch");
-            try {
-                int actionMasked = motionEvent.getActionMasked();
-                MotionEvent motionEvent5 = this.previousMotionEvent;
-                boolean z3 = motionEvent5 != null && motionEvent5.getToolType(0) == 3;
-                if (motionEvent5 != null) {
-                    try {
-                        if (hasChangedDevices(motionEvent, motionEvent5)) {
-                            if (isDevicePressEvent(motionEvent5)) {
-                                this.pointerInputEventProcessor.processCancel();
-                            } else if (motionEvent5.getActionMasked() != 10 && z3) {
-                                sendSimulatedEvent$default(this, motionEvent5, 10, motionEvent5.getEventTime(), false, 8, null);
-                                motionEvent2 = motionEvent5;
-                                boolean z4 = motionEvent.getToolType(0) != 3;
-                                if (z3 && z4 && actionMasked != 3 && actionMasked != 9 && isInBounds(motionEvent)) {
-                                    i = 9;
-                                    androidComposeView = this;
-                                    sendSimulatedEvent$default(androidComposeView, motionEvent, 9, motionEvent.getEventTime(), false, 8, null);
-                                } else {
-                                    androidComposeView = this;
-                                    i = 9;
-                                }
-                                if (motionEvent2 != null) {
-                                    motionEvent2.recycle();
-                                }
-                                motionEvent3 = androidComposeView.previousMotionEvent;
-                                if (motionEvent3 != null && motionEvent3.getAction() == 10) {
-                                    MotionEvent motionEvent6 = androidComposeView.previousMotionEvent;
-                                    pointerId = motionEvent6 == null ? motionEvent6.getPointerId(0) : -1;
-                                    if (motionEvent.getAction() == i || motionEvent.getHistorySize() != 0) {
-                                        if (motionEvent.getAction() == 0 && motionEvent.getHistorySize() == 0) {
-                                            MotionEvent motionEvent7 = androidComposeView.previousMotionEvent;
-                                            float x = motionEvent7 == null ? motionEvent7.getX() : Float.NaN;
-                                            MotionEvent motionEvent8 = androidComposeView.previousMotionEvent;
-                                            z = x == motionEvent.getX() || (motionEvent8 != null ? motionEvent8.getY() : Float.NaN) != motionEvent.getY();
-                                            motionEvent4 = androidComposeView.previousMotionEvent;
-                                            if ((motionEvent4 == null ? motionEvent4.getEventTime() : -1L) != motionEvent.getEventTime()) {
-                                                z2 = false;
-                                            }
-                                            if (!z || z2) {
-                                                if (pointerId >= 0) {
-                                                    androidComposeView.motionEventAdapter.endStream(pointerId);
-                                                }
-                                                androidComposeView.pointerInputEventProcessor.clearPreviouslyHitModifierNodes();
-                                            }
-                                        }
-                                    } else if (pointerId >= 0) {
-                                        androidComposeView.motionEventAdapter.endStream(pointerId);
-                                    }
-                                }
-                                androidComposeView.previousMotionEvent = MotionEvent.obtainNoHistory(motionEvent);
-                                int m7252sendMotionEvent8iAsVTc = m7252sendMotionEvent8iAsVTc(motionEvent);
-                                Trace.endSection();
-                                androidComposeView.forceUseMatrixCache = false;
-                                return m7252sendMotionEvent8iAsVTc;
-                            }
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        Trace.endSection();
-                        throw th;
-                    }
-                }
-                motionEvent2 = motionEvent5;
-                if (motionEvent.getToolType(0) != 3) {
-                }
-                if (z3) {
-                }
-                androidComposeView = this;
-                i = 9;
-                if (motionEvent2 != null) {
-                }
-                motionEvent3 = androidComposeView.previousMotionEvent;
-                if (motionEvent3 != null) {
-                    MotionEvent motionEvent62 = androidComposeView.previousMotionEvent;
-                    if (motionEvent62 == null) {
-                    }
-                    if (motionEvent.getAction() == i) {
-                    }
-                    if (motionEvent.getAction() == 0) {
-                        MotionEvent motionEvent72 = androidComposeView.previousMotionEvent;
-                        if (motionEvent72 == null) {
-                        }
-                        MotionEvent motionEvent82 = androidComposeView.previousMotionEvent;
-                        if (motionEvent82 != null) {
-                        }
-                        if (x == motionEvent.getX()) {
-                        }
-                        motionEvent4 = androidComposeView.previousMotionEvent;
-                        if ((motionEvent4 == null ? motionEvent4.getEventTime() : -1L) != motionEvent.getEventTime()) {
-                        }
-                        if (!z) {
-                        }
-                        if (pointerId >= 0) {
-                        }
-                        androidComposeView.pointerInputEventProcessor.clearPreviouslyHitModifierNodes();
-                    }
-                }
-                androidComposeView.previousMotionEvent = MotionEvent.obtainNoHistory(motionEvent);
-                int m7252sendMotionEvent8iAsVTc2 = m7252sendMotionEvent8iAsVTc(motionEvent);
-                Trace.endSection();
-                androidComposeView.forceUseMatrixCache = false;
-                return m7252sendMotionEvent8iAsVTc2;
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Throwable th3) {
-            this.forceUseMatrixCache = false;
-            throw th3;
-        }
+    private final int m7247handleMotionEvent8iAsVTc(android.view.MotionEvent r17) {
+        /*
+            Method dump skipped, instructions count: 299
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeView.m7247handleMotionEvent8iAsVTc(android.view.MotionEvent):int");
     }
 
     private final boolean hasChangedDevices(MotionEvent motionEvent, MotionEvent motionEvent2) {
@@ -3021,76 +2872,104 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return motionEvent.getButtonState() != 0 || (actionMasked = motionEvent.getActionMasked()) == 0 || actionMasked == 2 || actionMasked == 6;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x006a  */
-    /* renamed from: sendMotionEvent-8iAsVTc  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final int m7252sendMotionEvent8iAsVTc(MotionEvent motionEvent) {
-        PointerInputEventData pointerInputEventData;
-        PointerInputEventData pointerInputEventData2;
-        int m6708processBIzXfog;
-        if (this.keyboardModifiersRequireUpdate) {
-            this.keyboardModifiersRequireUpdate = false;
-            if (AndroidComposeUiFlags.isSharedWindowInfoEnabled) {
-                getComposeViewContext().getWindowInfo$ui().m7327setKeyboardModifiers5xRPYO0(PointerKeyboardModifiers.m6749constructorimpl(motionEvent.getMetaState()));
-            } else {
-                this._windowInfo.m7327setKeyboardModifiers5xRPYO0(PointerKeyboardModifiers.m6749constructorimpl(motionEvent.getMetaState()));
-            }
-        }
-        AndroidComposeView androidComposeView = this;
-        PointerInputEvent convertToPointerInputEvent$ui = this.motionEventAdapter.convertToPointerInputEvent$ui(motionEvent, androidComposeView);
-        int actionMasked = motionEvent.getActionMasked();
-        if (convertToPointerInputEvent$ui != null) {
-            List<PointerInputEventData> pointers = convertToPointerInputEvent$ui.getPointers();
-            int size = pointers.size() - 1;
-            if (size >= 0) {
-                while (true) {
-                    int i = size - 1;
-                    pointerInputEventData = pointers.get(size);
-                    if (pointerInputEventData.getDown() && (actionMasked == 0 || actionMasked == 5)) {
-                        break;
-                    } else if (i < 0) {
-                        break;
-                    } else {
-                        size = i;
-                    }
-                }
-                pointerInputEventData2 = pointerInputEventData;
-                if (pointerInputEventData2 != null) {
-                    this.lastDownPointerPosition = pointerInputEventData2.m6703getPositionF1C5BW0();
-                }
-                m6708processBIzXfog = this.pointerInputEventProcessor.m6708processBIzXfog(convertToPointerInputEvent$ui, androidComposeView, isInBounds(motionEvent));
-                convertToPointerInputEvent$ui.setMotionEvent(null);
-                if ((actionMasked != 0 || actionMasked == 5) && (m6708processBIzXfog & 1) == 0) {
-                    this.motionEventAdapter.endStream(motionEvent.getPointerId(motionEvent.getActionIndex()));
-                    return m6708processBIzXfog;
-                }
-                return m6708processBIzXfog;
-            }
-            pointerInputEventData = null;
-            pointerInputEventData2 = pointerInputEventData;
-            if (pointerInputEventData2 != null) {
-            }
-            m6708processBIzXfog = this.pointerInputEventProcessor.m6708processBIzXfog(convertToPointerInputEvent$ui, androidComposeView, isInBounds(motionEvent));
-            convertToPointerInputEvent$ui.setMotionEvent(null);
-            if (actionMasked != 0) {
-            }
-            this.motionEventAdapter.endStream(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            return m6708processBIzXfog;
-        }
-        this.pointerInputEventProcessor.processCancel();
-        return PointerInputEventProcessorKt.ProcessResult(false, false, false);
+    private final int m7252sendMotionEvent8iAsVTc(android.view.MotionEvent r10) {
+        /*
+            r9 = this;
+            boolean r0 = r9.keyboardModifiersRequireUpdate
+            r1 = 0
+            if (r0 == 0) goto L2c
+            r9.keyboardModifiersRequireUpdate = r1
+            boolean r0 = androidx.compose.ui.AndroidComposeUiFlags.isSharedWindowInfoEnabled
+            if (r0 == 0) goto L1f
+            androidx.compose.ui.platform.ComposeViewContext r0 = r9.getComposeViewContext()
+            androidx.compose.ui.platform.LazyWindowInfo r0 = r0.getWindowInfo$ui()
+            int r2 = r10.getMetaState()
+            int r2 = androidx.compose.ui.input.pointer.PointerKeyboardModifiers.m6749constructorimpl(r2)
+            r0.m7327setKeyboardModifiers5xRPYO0(r2)
+            goto L2c
+        L1f:
+            androidx.compose.ui.platform.LazyWindowInfo r0 = r9._windowInfo
+            int r2 = r10.getMetaState()
+            int r2 = androidx.compose.ui.input.pointer.PointerKeyboardModifiers.m6749constructorimpl(r2)
+            r0.m7327setKeyboardModifiers5xRPYO0(r2)
+        L2c:
+            androidx.compose.ui.input.pointer.MotionEventAdapter r0 = r9.motionEventAdapter
+            r2 = r9
+            androidx.compose.ui.input.pointer.PositionCalculator r2 = (androidx.compose.ui.input.pointer.PositionCalculator) r2
+            androidx.compose.ui.input.pointer.PointerInputEvent r0 = r0.convertToPointerInputEvent$ui(r10, r2)
+            int r3 = r10.getActionMasked()
+            if (r0 == 0) goto L96
+            java.util.List r1 = r0.getPointers()
+            r4 = r1
+            java.util.Collection r4 = (java.util.Collection) r4
+            int r4 = r4.size()
+            int r4 = r4 + (-1)
+            r5 = 5
+            r6 = 0
+            if (r4 < 0) goto L65
+        L4c:
+            int r7 = r4 + (-1)
+            java.lang.Object r4 = r1.get(r4)
+            r8 = r4
+            androidx.compose.ui.input.pointer.PointerInputEventData r8 = (androidx.compose.ui.input.pointer.PointerInputEventData) r8
+            boolean r8 = r8.getDown()
+            if (r8 == 0) goto L60
+            if (r3 == 0) goto L66
+            if (r3 != r5) goto L60
+            goto L66
+        L60:
+            if (r7 >= 0) goto L63
+            goto L65
+        L63:
+            r4 = r7
+            goto L4c
+        L65:
+            r4 = r6
+        L66:
+            androidx.compose.ui.input.pointer.PointerInputEventData r4 = (androidx.compose.ui.input.pointer.PointerInputEventData) r4
+            if (r4 == 0) goto L70
+            long r7 = r4.m6703getPositionF1C5BW0()
+            r9.lastDownPointerPosition = r7
+        L70:
+            androidx.compose.ui.input.pointer.PointerInputEventProcessor r1 = r9.pointerInputEventProcessor
+            boolean r4 = r9.isInBounds(r10)
+            int r1 = r1.m6708processBIzXfog(r0, r2, r4)
+            r0.setMotionEvent(r6)
+            if (r3 == 0) goto L83
+            if (r3 != r5) goto L82
+            goto L83
+        L82:
+            return r1
+        L83:
+            r0 = r1 & 1
+            if (r0 == 0) goto L88
+            return r1
+        L88:
+            androidx.compose.ui.input.pointer.MotionEventAdapter r9 = r9.motionEventAdapter
+            int r0 = r10.getActionIndex()
+            int r10 = r10.getPointerId(r0)
+            r9.endStream(r10)
+            return r1
+        L96:
+            androidx.compose.ui.input.pointer.PointerInputEventProcessor r9 = r9.pointerInputEventProcessor
+            r9.processCancel()
+            int r9 = androidx.compose.ui.input.pointer.PointerInputEventProcessorKt.ProcessResult(r1, r1, r1)
+            return r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeView.m7252sendMotionEvent8iAsVTc(android.view.MotionEvent):int");
     }
 
-    static /* synthetic */ void sendSimulatedEvent$default(AndroidComposeView androidComposeView, MotionEvent motionEvent, int i, long j, boolean z, int i2, Object obj) {
+    static void sendSimulatedEvent$default(AndroidComposeView androidComposeView, MotionEvent motionEvent, int i, long j, boolean z, int i2, Object obj) {
         if ((i2 & 8) != 0) {
             z = true;
         }
         androidComposeView.sendSimulatedEvent(motionEvent, i, j, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendSimulatedEvent(MotionEvent motionEvent, int i, long j, boolean z) {
         int actionMasked = motionEvent.getActionMasked();
         int i2 = -1;
@@ -3133,12 +3012,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         obtain.recycle();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean canScrollHorizontally(int i) {
         return this.composeAccessibilityDelegate.m7263canScroll0AR0LA0$ui(false, i, this.lastDownPointerPosition);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean canScrollVertically(int i) {
         return this.composeAccessibilityDelegate.m7263canScroll0AR0LA0$ui(true, i, this.lastDownPointerPosition);
     }
@@ -3149,8 +3028,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return 0.0f <= x && x <= ((float) getWidth()) && 0.0f <= y && y <= ((float) getHeight());
     }
 
-    @Override // androidx.compose.ui.input.pointer.PositionCalculator
-    /* renamed from: localToScreen-MK-Hz9U */
+    @Override
     public long mo6767localToScreenMKHz9U(long j) {
         recalculateWindowPosition();
         long m5598mapMKHz9U = Matrix.m5598mapMKHz9U(this.viewToWindowMatrix, j);
@@ -3158,16 +3036,14 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return Offset.m5095constructorimpl((Float.floatToRawIntBits(intBitsToFloat) & 4294967295L) | (Float.floatToRawIntBits(Float.intBitsToFloat((int) (m5598mapMKHz9U >> 32)) + Float.intBitsToFloat((int) (this.windowPosition >> 32))) << 32));
     }
 
-    @Override // androidx.compose.ui.input.pointer.MatrixPositionCalculator
-    /* renamed from: localToScreen-58bKbWc */
+    @Override
     public void mo6591localToScreen58bKbWc(float[] fArr) {
         recalculateWindowPosition();
         Matrix.m5611timesAssign58bKbWc(fArr, this.viewToWindowMatrix);
         AndroidComposeView_androidKt.m7265access$preTranslatecG2Xzmc(fArr, Float.intBitsToFloat((int) (this.windowPosition >> 32)), Float.intBitsToFloat((int) (this.windowPosition & 4294967295L)), this.tmpMatrix);
     }
 
-    @Override // androidx.compose.ui.input.pointer.PositionCalculator
-    /* renamed from: screenToLocal-MK-Hz9U */
+    @Override
     public long mo6768screenToLocalMKHz9U(long j) {
         recalculateWindowPosition();
         float intBitsToFloat = Float.intBitsToFloat((int) (j & 4294967295L)) - Float.intBitsToFloat((int) (this.windowPosition & 4294967295L));
@@ -3218,7 +3094,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onCheckIsTextEditor() {
         AndroidPlatformTextInputSession androidPlatformTextInputSession = (AndroidPlatformTextInputSession) SessionMutex.m4789getCurrentSessionimpl(this.textInputSessionMutex);
         if (androidPlatformTextInputSession == null) {
@@ -3227,7 +3103,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return androidPlatformTextInputSession.isReadyForConnection();
     }
 
-    @Override // android.view.View
+    @Override
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         AndroidPlatformTextInputSession androidPlatformTextInputSession = (AndroidPlatformTextInputSession) SessionMutex.m4789getCurrentSessionimpl(this.textInputSessionMutex);
         if (androidPlatformTextInputSession == null) {
@@ -3236,21 +3112,19 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return androidPlatformTextInputSession.createInputConnection(editorInfo);
     }
 
-    @Override // androidx.compose.ui.node.Owner
-    /* renamed from: calculateLocalPosition-MK-Hz9U */
+    @Override
     public long mo7199calculateLocalPositionMKHz9U(long j) {
         recalculateWindowPosition();
         return Matrix.m5598mapMKHz9U(this.windowToViewMatrix, j);
     }
 
-    @Override // androidx.compose.ui.node.Owner
-    /* renamed from: calculatePositionInWindow-MK-Hz9U */
+    @Override
     public long mo7200calculatePositionInWindowMKHz9U(long j) {
         recalculateWindowPosition();
         return Matrix.m5598mapMKHz9U(this.viewToWindowMatrix, j);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         updateConfiguration(configuration);
@@ -3282,7 +3156,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         setFontFamilyResolver(FontFamilyResolver_androidKt.createFontFamilyResolver(getContext()));
     }
 
-    @Override // android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         if (this.superclassInitComplete) {
             LayoutDirection layoutDirection = FocusInteropUtils_androidKt.toLayoutDirection(i);
@@ -3297,7 +3171,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return Build.VERSION.SDK_INT >= 26;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchHoverEvent(MotionEvent motionEvent) {
         if (this.hoverExitReceived) {
             removeCallbacks(this.sendHoverExitEvent);
@@ -3372,7 +3246,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public android.view.PointerIcon onResolvePointerIcon(MotionEvent motionEvent, int i) {
         PointerIcon stylusHoverIcon;
         int toolType = motionEvent.getToolType(i);
@@ -3382,7 +3256,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return super.onResolvePointerIcon(motionEvent, i);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public PointerIconService getPointerIconService() {
         return this.pointerIconService;
     }
@@ -3404,7 +3278,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.platform.ViewRootForTest
+    @Override
     public boolean isLifecycleInResumedState() {
         LifecycleOwner lifecycleOwner;
         Lifecycle lifecycle;
@@ -3421,7 +3295,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return state == Lifecycle.State.RESUMED;
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void incrementSensitiveComponentCount() {
         if (Build.VERSION.SDK_INT >= 35) {
             if (this.sensitiveComponentCount == 0) {
@@ -3431,7 +3305,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void decrementSensitiveComponentCount() {
         if (Build.VERSION.SDK_INT >= 35) {
             if (this.sensitiveComponentCount == 1) {
@@ -3441,19 +3315,19 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void incrementKeepScreenOnCount() {
         this.keepScreenOnCount++;
         getView().setKeepScreenOn(this.keepScreenOnCount > 0);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void decrementKeepScreenOnCount() {
         this.keepScreenOnCount--;
         getView().setKeepScreenOn(this.keepScreenOnCount > 0);
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public AndroidComposeView getOutOfFrameExecutor() {
         if (isAttachedToWindow()) {
             return this;
@@ -3461,7 +3335,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return null;
     }
 
-    @Override // androidx.compose.ui.node.OutOfFrameExecutor
+    @Override
     public void schedule(Function0<Unit> function0) {
         boolean isEmpty = this.outOfFrameQueue.isEmpty();
         this.outOfFrameQueue.addLast(function0);
@@ -3474,7 +3348,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
+    @Override
     public void voteFrameRate(float f) {
         if (isArrEnabled$ui()) {
             if (f > 0.0f) {
@@ -3489,33 +3363,32 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner
-    /* renamed from: dispatchOnScrollChanged-k-4lQ0M */
+    @Override
     public void mo7201dispatchOnScrollChangedk4lQ0M(long j) {
         Companion.dispatchOnScrollChanged(getViewTreeObserver());
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    @Override
     public void onGlobalLayout() {
         this.lastMatrixRecalculationAnimationTime = 0L;
         updatePositionCacheAndDispatch();
         dispatchConfigurationChangeIfNeeded();
     }
 
-    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
+    @Override
     public void onScrollChanged() {
         updatePositionCacheAndDispatch();
     }
 
-    @Override // android.view.ViewTreeObserver.OnTouchModeChangeListener
+    @Override
     public void onTouchModeChanged(boolean z) {
         this._inputModeManager.m6163setInputModeiuPiT84(z ? InputMode.Companion.m6159getTouchaOaMEAU() : InputMode.Companion.m6158getKeyboardaOaMEAU());
     }
 
-    @Override // androidx.compose.ui.spatial.ExecuteDelayed
+    @Override
     public Object executeDelayed(long j, final Function0<Unit> function0) {
-        Runnable runnable = new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -3524,7 +3397,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         return runnable;
     }
 
-    @Override // androidx.compose.ui.spatial.ExecuteDelayed
+    @Override
     public void removeDelayedExecution(Object obj) {
         Runnable runnable = obj instanceof Runnable ? (Runnable) obj : null;
         if (runnable == null) {
@@ -3533,18 +3406,15 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         removeCallbacks(runnable);
     }
 
-    /* compiled from: AndroidComposeView.android.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u000f\u001a\u00020\u0010H\u0002J\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u000bH\u0002J\u0010\u0010\u0014\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u000bH\u0002J\u0010\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u0017H\u0007R\u0014\u0010\u0004\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeView$Companion;", "", "<init>", "()V", "systemPropertiesClass", "Ljava/lang/Class;", "getBooleanMethod", "Ljava/lang/reflect/Method;", "addChangeCallbackMethod", "composeViews", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/ui/platform/AndroidComposeView;", "systemPropertiesChangedRunnable", "Ljava/lang/Runnable;", "dispatchOnScrollChangedMethod", "getIsShowingLayoutBounds", "", "addNotificationForSysPropsChange", "", "composeView", "removeNotificationForSysPropsChange", "dispatchOnScrollChanged", "viewTreeObserver", "Landroid/view/ViewTreeObserver;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final boolean getIsShowingLayoutBounds() {
             try {
                 if (AndroidComposeView.systemPropertiesClass == null) {
@@ -3562,12 +3432,11 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void addNotificationForSysPropsChange(AndroidComposeView androidComposeView) {
             if (Build.VERSION.SDK_INT > 28) {
                 if (AndroidComposeView.systemPropertiesChangedRunnable == null) {
-                    Runnable runnable = new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$Companion$$ExternalSyntheticLambda2
-                        @Override // java.lang.Runnable
+                    Runnable runnable = new Runnable() {
+                        @Override
                         public final void run() {
                             AndroidComposeView.Companion.addNotificationForSysPropsChange$lambda$0();
                         }
@@ -3598,8 +3467,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void addNotificationForSysPropsChange$lambda$0() {
+        static final void addNotificationForSysPropsChange$lambda$0() {
             synchronized (AndroidComposeView.composeViews) {
                 int i = 0;
                 if (Build.VERSION.SDK_INT < 30) {
@@ -3611,8 +3479,8 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                         boolean showLayoutBounds = androidComposeView.getShowLayoutBounds();
                         androidComposeView.setShowLayoutBounds(AndroidComposeView.Companion.getIsShowingLayoutBounds());
                         if (showLayoutBounds != androidComposeView.getShowLayoutBounds()) {
-                            androidComposeView.post(new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$Companion$$ExternalSyntheticLambda0
-                                @Override // java.lang.Runnable
+                            androidComposeView.post(new Runnable() {
+                                @Override
                                 public final void run() {
                                     AndroidComposeView.this.invalidateDescendants();
                                 }
@@ -3626,8 +3494,8 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                     int i3 = mutableObjectList2._size;
                     while (i < i3) {
                         final AndroidComposeView androidComposeView2 = (AndroidComposeView) objArr2[i];
-                        androidComposeView2.post(new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeView$Companion$$ExternalSyntheticLambda1
-                            @Override // java.lang.Runnable
+                        androidComposeView2.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 AndroidComposeView.this.invalidateDescendants();
                             }
@@ -3639,7 +3507,6 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void removeNotificationForSysPropsChange(AndroidComposeView androidComposeView) {
             if (Build.VERSION.SDK_INT > 28) {
                 synchronized (AndroidComposeView.composeViews) {
@@ -3665,9 +3532,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    /* compiled from: AndroidComposeView.android.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\b\u0007\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b\b\u0010\tR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeView$ViewTreeOwners;", "", "lifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "savedStateRegistryOwner", "Landroidx/savedstate/SavedStateRegistryOwner;", "viewModelStoreOwner", "Landroidx/lifecycle/ViewModelStoreOwner;", "<init>", "(Landroidx/lifecycle/LifecycleOwner;Landroidx/savedstate/SavedStateRegistryOwner;Landroidx/lifecycle/ViewModelStoreOwner;)V", "getLifecycleOwner", "()Landroidx/lifecycle/LifecycleOwner;", "getSavedStateRegistryOwner", "()Landroidx/savedstate/SavedStateRegistryOwner;", "getViewModelStoreOwner", "()Landroidx/lifecycle/ViewModelStoreOwner;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class ViewTreeOwners {
         public static final int $stable = 8;
         private final LifecycleOwner lifecycleOwner;
@@ -3693,25 +3558,20 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AndroidComposeView.android.kt */
     @Metadata(d1 = {"\u0000È\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0082\u0004\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u00062\u00020\u00072\u00020\bB\u0007¢\u0006\u0004\b\t\u0010\nJ#\u00103\u001a\u000204*\u0002052\u0006\u00106\u001a\u0002072\u0006\u00108\u001a\u000209H\u0016¢\u0006\u0004\b:\u0010;J\f\u0010?\u001a\u00020-*\u00020@H\u0016J&\u0010A\u001a\u00020-2\u0006\u0010B\u001a\u00020C2\u000e\u0010D\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010F0EH\u0096@¢\u0006\u0002\u0010GJ\u0010\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020KH\u0016J\u0010\u0010L\u001a\u00020I2\u0006\u0010J\u001a\u00020KH\u0016J\u0017\u0010M\u001a\u00020I2\u0006\u0010J\u001a\u00020NH\u0016¢\u0006\u0004\bO\u0010PJ\u0017\u0010Q\u001a\u00020I2\u0006\u0010J\u001a\u00020NH\u0016¢\u0006\u0004\bR\u0010PR \u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0011\u001a\u00020\u00128F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u001a\u0010\u0015\u001a\u00020\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR \u0010\u001b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001e0\u001d0\u001c8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010 R\u001a\u0010!\u001a\b\u0012\u0004\u0012\u00020#0\"8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b$\u0010%R\u0014\u0010&\u001a\u00020'8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b(\u0010)R(\u0010*\u001a\u0013\u0012\u0004\u0012\u00020,\u0012\u0004\u0012\u00020-0+¢\u0006\u0002\b.¢\u0006\u000e\n\u0000\u0012\u0004\b/\u00100\u001a\u0004\b1\u00102R\u0014\u0010<\u001a\u00020\r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b=\u0010>¨\u0006S"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeView$RootModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/relocation/BringIntoViewModifierNode;", "Landroidx/compose/ui/node/SemanticsModifierNode;", "Landroidx/compose/ui/input/rotary/RotaryInputModifierNode;", "Landroidx/compose/ui/input/key/KeyInputModifierNode;", "Landroidx/compose/ui/node/LayoutModifierNode;", "Landroidx/compose/ui/node/TraversableNode;", "Landroidx/compose/ui/layout/WindowInsetsRulerProvider;", "<init>", "(Landroidx/compose/ui/platform/AndroidComposeView;)V", "insetsValues", "Landroidx/collection/ScatterMap;", "", "Landroidx/compose/ui/layout/WindowWindowInsetsAnimationValues;", "getInsetsValues", "()Landroidx/collection/ScatterMap;", "generation", "Landroidx/compose/runtime/MutableIntState;", "getGeneration", "()Landroidx/compose/runtime/MutableIntState;", "previousGeneration", "", "getPreviousGeneration", "()I", "setPreviousGeneration", "(I)V", "cutoutRects", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/runtime/MutableState;", "Landroid/graphics/Rect;", "getCutoutRects", "()Landroidx/collection/MutableObjectList;", "cutoutRulers", "", "Landroidx/compose/ui/layout/RectRulers;", "getCutoutRulers", "()Ljava/util/List;", "insetsListener", "Landroidx/compose/ui/layout/InsetsListener;", "getInsetsListener", "()Landroidx/compose/ui/layout/InsetsListener;", "rulerLambda", "Lkotlin/Function1;", "Landroidx/compose/ui/layout/RulerScope;", "", "Lkotlin/ExtensionFunctionType;", "getRulerLambda$annotations", "()V", "getRulerLambda", "()Lkotlin/jvm/functions/Function1;", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "traverseKey", "getTraverseKey", "()Ljava/lang/Object;", "applySemantics", "Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;", "bringIntoView", "childCoordinates", "Landroidx/compose/ui/layout/LayoutCoordinates;", "boundsProvider", "Lkotlin/Function0;", "Landroidx/compose/ui/geometry/Rect;", "(Landroidx/compose/ui/layout/LayoutCoordinates;Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onRotaryScrollEvent", "", "event", "Landroidx/compose/ui/input/rotary/RotaryScrollEvent;", "onPreRotaryScrollEvent", "onPreKeyEvent", "Landroidx/compose/ui/input/key/KeyEvent;", "onPreKeyEvent-ZmokQxo", "(Landroid/view/KeyEvent;)Z", "onKeyEvent", "onKeyEvent-ZmokQxo", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public final class RootModifierNode extends Modifier.Node implements BringIntoViewModifierNode, SemanticsModifierNode, RotaryInputModifierNode, KeyInputModifierNode, LayoutModifierNode, TraversableNode, WindowInsetsRulerProvider {
+    private final class RootModifierNode extends Modifier.Node implements BringIntoViewModifierNode, SemanticsModifierNode, RotaryInputModifierNode, KeyInputModifierNode, LayoutModifierNode, TraversableNode, WindowInsetsRulerProvider {
         private int previousGeneration = -1;
-        private final Function1<RulerScope, Unit> rulerLambda = new Function1<RulerScope, Unit>() { // from class: androidx.compose.ui.platform.AndroidComposeView$RootModifierNode$rulerLambda$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        private final Function1<RulerScope, Unit> rulerLambda = new Function1<RulerScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(RulerScope rulerScope) {
+            @Override
+            public Unit invoke(RulerScope rulerScope) {
                 invoke2(rulerScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(RulerScope rulerScope) {
                 AndroidComposeView.RootModifierNode rootModifierNode = AndroidComposeView.RootModifierNode.this;
                 rootModifierNode.setPreviousGeneration(rootModifierNode.getGeneration().getIntValue());
@@ -3722,25 +3582,24 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             }
         };
 
-        public static /* synthetic */ void getRulerLambda$annotations() {
+        public static void getRulerLambda$annotations() {
         }
 
-        @Override // androidx.compose.ui.node.SemanticsModifierNode
+        @Override
         public void applySemantics(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         }
 
-        @Override // androidx.compose.ui.input.key.KeyInputModifierNode
-        /* renamed from: onPreKeyEvent-ZmokQxo */
+        @Override
         public boolean mo258onPreKeyEventZmokQxo(KeyEvent keyEvent) {
             return false;
         }
 
-        @Override // androidx.compose.ui.input.rotary.RotaryInputModifierNode
+        @Override
         public boolean onPreRotaryScrollEvent(RotaryScrollEvent rotaryScrollEvent) {
             return false;
         }
 
-        @Override // androidx.compose.ui.input.rotary.RotaryInputModifierNode
+        @Override
         public boolean onRotaryScrollEvent(RotaryScrollEvent rotaryScrollEvent) {
             return false;
         }
@@ -3748,7 +3607,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
         public RootModifierNode() {
         }
 
-        @Override // androidx.compose.ui.layout.WindowInsetsRulerProvider
+        @Override
         public ScatterMap<Object, WindowWindowInsetsAnimationValues> getInsetsValues() {
             return getInsetsListener().getInsetsValues();
         }
@@ -3765,17 +3624,17 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             this.previousGeneration = i;
         }
 
-        @Override // androidx.compose.ui.layout.WindowInsetsRulerProvider
+        @Override
         public MutableObjectList<MutableState<android.graphics.Rect>> getCutoutRects() {
             return getInsetsListener().getDisplayCutouts();
         }
 
-        @Override // androidx.compose.ui.layout.WindowInsetsRulerProvider
+        @Override
         public List<RectRulers> getCutoutRulers() {
             return getInsetsListener().getDisplayCutoutRulers();
         }
 
-        @Override // androidx.compose.ui.layout.WindowInsetsRulerProvider
+        @Override
         public InsetsListener getInsetsListener() {
             return AndroidComposeView.this.getInsetsListener();
         }
@@ -3784,35 +3643,32 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             return this.rulerLambda;
         }
 
-        @Override // androidx.compose.ui.node.LayoutModifierNode
-        /* renamed from: measure-3p2s80s */
+        @Override
         public MeasureResult mo69measure3p2s80s(MeasureScope measureScope, Measurable measurable, long j) {
             final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(j);
-            return MeasureScope.layout$default(measureScope, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, this.rulerLambda, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.ui.platform.AndroidComposeView$RootModifierNode$measure$1
-                /* JADX INFO: Access modifiers changed from: package-private */
+            return MeasureScope.layout$default(measureScope, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, this.rulerLambda, new Function1<Placeable.PlacementScope, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                @Override
+                public Unit invoke(Placeable.PlacementScope placementScope) {
                     invoke2(placementScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(Placeable.PlacementScope placementScope) {
                     Placeable.PlacementScope.place$default(placementScope, Placeable.this, 0, 0, 0.0f, 4, null);
                 }
             }, 4, null);
         }
 
-        @Override // androidx.compose.ui.node.TraversableNode
+        @Override
         public Object getTraverseKey() {
             return WindowInsetsRulers_androidKt.RulerKey;
         }
 
-        @Override // androidx.compose.ui.relocation.BringIntoViewModifierNode
+        @Override
         public Object bringIntoView(LayoutCoordinates layoutCoordinates, Function0<Rect> function0, Continuation<? super Unit> continuation) {
             long positionInRoot = LayoutCoordinatesKt.positionInRoot(layoutCoordinates);
             Rect invoke = function0.invoke();
@@ -3823,8 +3679,7 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
             return Unit.INSTANCE;
         }
 
-        @Override // androidx.compose.ui.input.key.KeyInputModifierNode
-        /* renamed from: onKeyEvent-ZmokQxo */
+        @Override
         public boolean mo256onKeyEventZmokQxo(KeyEvent keyEvent) {
             Boolean mo4997focusSearchULY8qGw;
             final FocusDirection m4991toFocusDirectionZmokQxo = FocusInteropUtils_androidKt.m4991toFocusDirectionZmokQxo(keyEvent);
@@ -3836,13 +3691,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                 if (activeFocusTargetNode != null && activeFocusTargetNode.isInteropViewHost() && AndroidComposeView.this.mo5044moveFocusInChildren3ESFkO8(m4991toFocusDirectionZmokQxo.m4981unboximpl())) {
                     return true;
                 }
-                Boolean mo4997focusSearchULY8qGw2 = AndroidComposeView.this.getFocusOwner().mo4997focusSearchULY8qGw(m4991toFocusDirectionZmokQxo.m4981unboximpl(), AndroidComposeView.this.getEmbeddedViewFocusRect(), new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$RootModifierNode$onKeyEvent$focusWasMovedOrCancelled$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                Boolean mo4997focusSearchULY8qGw2 = AndroidComposeView.this.getFocusOwner().mo4997focusSearchULY8qGw(m4991toFocusDirectionZmokQxo.m4981unboximpl(), AndroidComposeView.this.getEmbeddedViewFocusRect(), new Function1<FocusTargetNode, Boolean>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
+                    @Override
                     public final Boolean invoke(FocusTargetNode focusTargetNode) {
                         return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(FocusDirection.this.m4981unboximpl()));
                     }
@@ -3868,13 +3722,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                 return true;
             }
             Rect embeddedViewFocusRect = AndroidComposeView.this.getEmbeddedViewFocusRect();
-            Boolean mo4997focusSearchULY8qGw3 = AndroidComposeView.this.getFocusOwner().mo4997focusSearchULY8qGw(m4991toFocusDirectionZmokQxo.m4981unboximpl(), embeddedViewFocusRect, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$RootModifierNode$onKeyEvent$focusWasMovedOrCancelled$2
-                /* JADX INFO: Access modifiers changed from: package-private */
+            Boolean mo4997focusSearchULY8qGw3 = AndroidComposeView.this.getFocusOwner().mo4997focusSearchULY8qGw(m4991toFocusDirectionZmokQxo.m4981unboximpl(), embeddedViewFocusRect, new Function1<FocusTargetNode, Boolean>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
+                @Override
                 public final Boolean invoke(FocusTargetNode focusTargetNode) {
                     return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(FocusDirection.this.m4981unboximpl()));
                 }
@@ -3905,13 +3758,12 @@ public final class AndroidComposeView extends ViewGroup implements Owner, Platfo
                         }
                     }
                 }
-                if (AndroidComposeView.this.getFocusOwner().mo4994clearFocusI7lrPNg(false, true, false, m4991toFocusDirectionZmokQxo.m4981unboximpl()) && (mo4997focusSearchULY8qGw = AndroidComposeView.this.getFocusOwner().mo4997focusSearchULY8qGw(m4991toFocusDirectionZmokQxo.m4981unboximpl(), null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeView$RootModifierNode$onKeyEvent$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                if (AndroidComposeView.this.getFocusOwner().mo4994clearFocusI7lrPNg(false, true, false, m4991toFocusDirectionZmokQxo.m4981unboximpl()) && (mo4997focusSearchULY8qGw = AndroidComposeView.this.getFocusOwner().mo4997focusSearchULY8qGw(m4991toFocusDirectionZmokQxo.m4981unboximpl(), null, new Function1<FocusTargetNode, Boolean>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
+                    @Override
                     public final Boolean invoke(FocusTargetNode focusTargetNode) {
                         return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(FocusDirection.this.m4981unboximpl()));
                     }

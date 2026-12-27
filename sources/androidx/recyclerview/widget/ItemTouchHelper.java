@@ -18,7 +18,6 @@ import androidx.recyclerview.R;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ItemTouchHelper extends RecyclerView.ItemDecoration implements RecyclerView.OnChildAttachStateChangeListener {
     static final int ACTION_MODE_DRAG_MASK = 16711680;
     private static final int ACTION_MODE_IDLE_MASK = 255;
@@ -65,8 +64,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     int mActivePointerId = -1;
     private int mActionState = 0;
     List<RecoverAnimation> mRecoverAnimations = new ArrayList();
-    final Runnable mScrollRunnable = new Runnable() { // from class: androidx.recyclerview.widget.ItemTouchHelper.1
-        @Override // java.lang.Runnable
+    final Runnable mScrollRunnable = new Runnable() {
+        @Override
         public void run() {
             if (ItemTouchHelper.this.mSelected == null || !ItemTouchHelper.this.scrollIfNecessary()) {
                 return;
@@ -82,8 +81,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     private RecyclerView.ChildDrawingOrderCallback mChildDrawingOrderCallback = null;
     View mOverdrawChild = null;
     int mOverdrawChildPosition = -1;
-    private final RecyclerView.OnItemTouchListener mOnItemTouchListener = new RecyclerView.OnItemTouchListener() { // from class: androidx.recyclerview.widget.ItemTouchHelper.2
-        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+    private final RecyclerView.OnItemTouchListener mOnItemTouchListener = new RecyclerView.OnItemTouchListener() {
+        @Override
         public boolean onInterceptTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
             int findPointerIndex;
             RecoverAnimation findAnimation;
@@ -117,7 +116,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             return ItemTouchHelper.this.mSelected != null;
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override
         public void onTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
             ItemTouchHelper.this.mGestureDetector.onTouchEvent(motionEvent);
             if (ItemTouchHelper.this.mVelocityTracker != null) {
@@ -167,7 +166,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             ItemTouchHelper.this.mActivePointerId = -1;
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override
         public void onRequestDisallowInterceptTouchEvent(boolean z) {
             if (z) {
                 ItemTouchHelper.this.select(null, 0);
@@ -175,7 +174,6 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     };
 
-    /* loaded from: classes3.dex */
     public interface ViewDropHandler {
         void prepareForDrop(View view, View view2, int i, int i2);
     }
@@ -183,7 +181,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     private void addChildDrawingOrderCallback() {
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener
+    @Override
     public void onChildViewAttachedToWindow(View view) {
     }
 
@@ -272,7 +270,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void onDrawOver(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
         float f;
         float f2;
@@ -289,7 +287,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         this.mCallback.onDrawOver(canvas, recyclerView, this.mSelected, this.mRecoverAnimations, this.mActionState, f, f2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
         float f;
         float f2;
@@ -353,8 +351,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
                 float f2 = fArr[0];
                 float f3 = fArr[1];
                 z = false;
-                RecoverAnimation recoverAnimation = new RecoverAnimation(viewHolder2, i4, i2, f2, f3, f, signum) { // from class: androidx.recyclerview.widget.ItemTouchHelper.3
-                    @Override // androidx.recyclerview.widget.ItemTouchHelper.RecoverAnimation, android.animation.Animator.AnimatorListener
+                RecoverAnimation recoverAnimation = new RecoverAnimation(viewHolder2, i4, i2, f2, f3, f, signum) {
+                    @Override
                     public void onAnimationEnd(Animator animator) {
                         super.onAnimationEnd(animator);
                         if (this.mOverridden) {
@@ -415,8 +413,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     }
 
     void postDispatchSwipe(final RecoverAnimation recoverAnimation, final int i) {
-        this.mRecyclerView.post(new Runnable() { // from class: androidx.recyclerview.widget.ItemTouchHelper.4
-            @Override // java.lang.Runnable
+        this.mRecyclerView.post(new Runnable() {
+            @Override
             public void run() {
                 if (ItemTouchHelper.this.mRecyclerView == null || !ItemTouchHelper.this.mRecyclerView.isAttachedToWindow() || recoverAnimation.mOverridden || recoverAnimation.mViewHolder.getAbsoluteAdapterPosition() == -1) {
                     return;
@@ -441,86 +439,16 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x009c, code lost:
-        if (r6 < 0) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00c0, code lost:
-        if (r6 > 0) goto L23;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00c6  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00f7  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0106  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     boolean scrollIfNecessary() {
-        int i;
-        int i2;
-        int i3;
-        if (this.mSelected == null) {
-            this.mDragScrollStartTimeInMs = Long.MIN_VALUE;
-            return false;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = this.mDragScrollStartTimeInMs;
-        long j2 = j == Long.MIN_VALUE ? 0L : currentTimeMillis - j;
-        RecyclerView.LayoutManager layoutManager = this.mRecyclerView.getLayoutManager();
-        if (this.mTmpRect == null) {
-            this.mTmpRect = new Rect();
-        }
-        layoutManager.calculateItemDecorationsForChild(this.mSelected.itemView, this.mTmpRect);
-        if (layoutManager.canScrollHorizontally()) {
-            int i4 = (int) (this.mSelectedStartX + this.mDx);
-            int paddingLeft = (i4 - this.mTmpRect.left) - this.mRecyclerView.getPaddingLeft();
-            float f = this.mDx;
-            if ((f < 0.0f && paddingLeft < 0) || (f > 0.0f && (paddingLeft = ((i4 + this.mSelected.itemView.getWidth()) + this.mTmpRect.right) - (this.mRecyclerView.getWidth() - this.mRecyclerView.getPaddingRight())) > 0)) {
-                i = paddingLeft;
-                if (layoutManager.canScrollVertically()) {
-                    int i5 = (int) (this.mSelectedStartY + this.mDy);
-                    i2 = (i5 - this.mTmpRect.top) - this.mRecyclerView.getPaddingTop();
-                    float f2 = this.mDy;
-                    if (f2 < 0.0f) {
-                    }
-                    if (f2 > 0.0f) {
-                        i2 = ((i5 + this.mSelected.itemView.getHeight()) + this.mTmpRect.bottom) - (this.mRecyclerView.getHeight() - this.mRecyclerView.getPaddingBottom());
-                    }
-                }
-                i2 = 0;
-                if (i != 0) {
-                    i = this.mCallback.interpolateOutOfBoundsScroll(this.mRecyclerView, this.mSelected.itemView.getWidth(), i, this.mRecyclerView.getWidth(), j2);
-                }
-                i3 = i;
-                if (i2 == 0) {
-                    i2 = this.mCallback.interpolateOutOfBoundsScroll(this.mRecyclerView, this.mSelected.itemView.getHeight(), i2, this.mRecyclerView.getHeight(), j2);
-                }
-                if (i3 == 0 || i2 != 0) {
-                    if (this.mDragScrollStartTimeInMs == Long.MIN_VALUE) {
-                        this.mDragScrollStartTimeInMs = currentTimeMillis;
-                    }
-                    this.mRecyclerView.scrollBy(i3, i2);
-                    return true;
-                }
-                this.mDragScrollStartTimeInMs = Long.MIN_VALUE;
-                return false;
-            }
-        }
-        i = 0;
-        if (layoutManager.canScrollVertically()) {
-        }
-        i2 = 0;
-        if (i != 0) {
-        }
-        i3 = i;
-        if (i2 == 0) {
-        }
-        if (i3 == 0) {
-        }
-        if (this.mDragScrollStartTimeInMs == Long.MIN_VALUE) {
-        }
-        this.mRecyclerView.scrollBy(i3, i2);
-        return true;
+        /*
+            Method dump skipped, instructions count: 271
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.ItemTouchHelper.scrollIfNecessary():boolean");
     }
 
     private List<RecyclerView.ViewHolder> findSwapTargets(RecyclerView.ViewHolder viewHolder) {
@@ -592,7 +520,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.OnChildAttachStateChangeListener
+    @Override
     public void onChildViewDetachedFromWindow(View view) {
         removeChildDrawingOrderCallbackIfNecessary(view);
         RecyclerView.ViewHolder childViewHolder = this.mRecyclerView.getChildViewHolder(view);
@@ -624,7 +552,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.State state) {
         rect.setEmpty();
     }
@@ -861,13 +789,11 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         return 0;
     }
 
-    /* renamed from: androidx.recyclerview.widget.ItemTouchHelper$5  reason: invalid class name */
-    /* loaded from: classes3.dex */
     class AnonymousClass5 implements RecyclerView.ChildDrawingOrderCallback {
         AnonymousClass5() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.ChildDrawingOrderCallback
+        @Override
         public int onGetChildDrawingOrder(int i, int i2) {
             if (ItemTouchHelper.this.mOverdrawChild != null) {
                 int i3 = ItemTouchHelper.this.mOverdrawChildPosition;
@@ -895,21 +821,20 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class Callback {
         private static final int ABS_HORIZONTAL_DIR_FLAGS = 789516;
         public static final int DEFAULT_DRAG_ANIMATION_DURATION = 200;
         public static final int DEFAULT_SWIPE_ANIMATION_DURATION = 250;
         private static final long DRAG_SCROLL_ACCELERATION_LIMIT_TIME_MS = 2000;
         static final int RELATIVE_DIR_FLAGS = 3158064;
-        private static final Interpolator sDragScrollInterpolator = new Interpolator() { // from class: androidx.recyclerview.widget.ItemTouchHelper.Callback.1
-            @Override // android.animation.TimeInterpolator
+        private static final Interpolator sDragScrollInterpolator = new Interpolator() {
+            @Override
             public float getInterpolation(float f) {
                 return f * f * f * f * f;
             }
         };
-        private static final Interpolator sDragViewScrollCapInterpolator = new Interpolator() { // from class: androidx.recyclerview.widget.ItemTouchHelper.Callback.2
-            @Override // android.animation.TimeInterpolator
+        private static final Interpolator sDragViewScrollCapInterpolator = new Interpolator() {
+            @Override
             public float getInterpolation(float f) {
                 float f2 = f - 1.0f;
                 return (f2 * f2 * f2 * f2 * f2) + 1.0f;
@@ -1161,7 +1086,6 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class SimpleCallback extends Callback {
         private int mDefaultDragDirs;
         private int mDefaultSwipeDirs;
@@ -1187,18 +1111,16 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             return this.mDefaultDragDirs;
         }
 
-        @Override // androidx.recyclerview.widget.ItemTouchHelper.Callback
+        @Override
         public int getMovementFlags(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder) {
             return makeMovementFlags(getDragDirs(recyclerView, viewHolder), getSwipeDirs(recyclerView, viewHolder));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class ItemTouchHelperGestureListener extends GestureDetector.SimpleOnGestureListener {
+    private class ItemTouchHelperGestureListener extends GestureDetector.SimpleOnGestureListener {
         private boolean mShouldReactToLongPress = true;
 
-        @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+        @Override
         public boolean onDown(MotionEvent motionEvent) {
             return true;
         }
@@ -1210,7 +1132,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             this.mShouldReactToLongPress = false;
         }
 
-        @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+        @Override
         public void onLongPress(MotionEvent motionEvent) {
             View findChildView;
             RecyclerView.ViewHolder childViewHolder;
@@ -1230,9 +1152,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class RecoverAnimation implements Animator.AnimatorListener {
+    static class RecoverAnimation implements Animator.AnimatorListener {
         final int mActionState;
         final int mAnimationType;
         private float mFraction;
@@ -1248,11 +1168,11 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         boolean mOverridden = false;
         boolean mEnded = false;
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationRepeat(Animator animator) {
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator) {
         }
 
@@ -1266,8 +1186,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             this.mTargetY = f4;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.mValueAnimator = ofFloat;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.recyclerview.widget.ItemTouchHelper.RecoverAnimation.1
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
                     RecoverAnimation.this.setFraction(valueAnimator.getAnimatedFraction());
                 }
@@ -1311,7 +1231,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             }
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             if (!this.mEnded) {
                 this.mViewHolder.setIsRecyclable(true);
@@ -1319,7 +1239,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             this.mEnded = true;
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationCancel(Animator animator) {
             setFraction(1.0f);
         }

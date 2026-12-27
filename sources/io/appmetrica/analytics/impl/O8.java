@@ -9,11 +9,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.MatchResult;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-/* loaded from: classes5.dex */
-public final class O8 implements InterfaceC0697x2 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final int f703a = 5;
+public final class O8 implements InterfaceC0698x2 {
+    public final int f702a = 5;
     public final int b = 100;
     public final int c = 255;
     public final int d = 2;
@@ -29,7 +26,7 @@ public final class O8 implements InterfaceC0697x2 {
     public final String n = "gmail.com";
     public final String o = "googlemail.com";
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0697x2
+    @Override
     public final String a(String str) {
         Character lastOrNull;
         String lowerCase = new Regex("^\\++").replace(StringsKt.trim((CharSequence) str).toString(), "").toLowerCase(Locale.ROOT);
@@ -124,7 +121,7 @@ public final class O8 implements InterfaceC0697x2 {
                                     i4++;
                                 }
                                 String str7 = substring + '@' + replace$default;
-                                if (str7.length() < this.f703a || str7.length() > this.b) {
+                                if (str7.length() < this.f702a || str7.length() > this.b) {
                                     return null;
                                 }
                                 return str7;

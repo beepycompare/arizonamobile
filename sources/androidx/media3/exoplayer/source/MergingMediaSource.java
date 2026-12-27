@@ -23,7 +23,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class MergingMediaSource extends CompositeMediaSource<Integer> {
     private static final int PERIOD_COUNT_UNSET = -1;
     private static final MediaItem PLACEHOLDER_MEDIA_ITEM = new MediaItem.Builder().setMediaId("MergingMediaSource").build();
@@ -41,7 +40,6 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
     private long[][] periodTimeOffsetsUs;
     private final Timeline[] timelines;
 
-    /* loaded from: classes3.dex */
     public static final class IllegalMergeException extends IOException {
         public static final int REASON_PERIOD_COUNT_MISMATCH = 0;
         public final int reason;
@@ -49,7 +47,6 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         @Target({ElementType.TYPE_USE})
         @Documented
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface Reason {
         }
 
@@ -91,33 +88,32 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         this.enableClippingInMediaPeriod = z;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaItem getMediaItem() {
         MediaSource[] mediaSourceArr = this.mediaSources;
         return mediaSourceArr.length > 0 ? mediaSourceArr[0].getMediaItem() : PLACEHOLDER_MEDIA_ITEM;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         MediaSource[] mediaSourceArr = this.mediaSources;
         return mediaSourceArr.length > 0 && mediaSourceArr[0].canUpdateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void updateMediaItem(MediaItem mediaItem) {
         this.mediaSources[0].updateMediaItem(mediaItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void prepareSourceInternal(TransferListener transferListener) {
+    @Override
+    protected void prepareSourceInternal(TransferListener transferListener) {
         super.prepareSourceInternal(transferListener);
         for (int i = 0; i < this.mediaSources.length; i++) {
             prepareChildSource(Integer.valueOf(i), this.mediaSources[i]);
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() throws IOException {
         IllegalMergeException illegalMergeException = this.mergeError;
         if (illegalMergeException != null) {
@@ -126,7 +122,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         super.maybeThrowSourceInfoRefreshError();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         int length = this.mediaSources.length;
         MediaPeriod[] mediaPeriodArr = new MediaPeriod[length];
@@ -145,7 +141,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         return mergingMediaPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         if (this.clipDurations) {
             ClippingMediaPeriod clippingMediaPeriod = (ClippingMediaPeriod) mediaPeriod;
@@ -181,9 +177,8 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void releaseSourceInternal() {
+    @Override
+    protected void releaseSourceInternal() {
         super.releaseSourceInternal();
         Arrays.fill(this.timelines, (Object) null);
         this.periodCount = -1;
@@ -192,8 +187,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         Collections.addAll(this.pendingTimelineSources, this.mediaSources);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public void onChildSourceInfoRefreshed(Integer num, MediaSource mediaSource, Timeline timeline) {
         if (this.mergeError != null) {
             return;
@@ -222,8 +216,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(Integer num, MediaSource.MediaPeriodId mediaPeriodId) {
         List<MediaPeriodAndId> list = this.mediaPeriods.get(num.intValue());
         for (int i = 0; i < list.size(); i++) {
@@ -277,9 +270,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ClippedTimeline extends ForwardingTimeline {
+    private static final class ClippedTimeline extends ForwardingTimeline {
         private final long[] periodDurationsUs;
         private final long[] windowDurationsUs;
 
@@ -306,7 +297,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
             long j2;
             super.getWindow(i, window, j);
@@ -320,7 +311,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
             return window;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
             super.getPeriod(i, period, z);
             period.durationUs = this.periodDurationsUs[i];
@@ -328,9 +319,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaPeriodAndId {
+    private static final class MediaPeriodAndId {
         private final MediaPeriod mediaPeriod;
         private final MediaSource.MediaPeriodId mediaPeriodId;
 

@@ -7,36 +7,33 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class ImmediateFuture<V> implements ListenableFuture<V> {
+class ImmediateFuture<V> implements ListenableFuture<V> {
     static final ListenableFuture<?> NULL = new ImmediateFuture(null);
     private static final LazyLogger log = new LazyLogger(ImmediateFuture.class);
     @ParametricNullness
     private final V value;
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean cancel(boolean mayInterruptIfRunning) {
         return false;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         return false;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isDone() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmediateFuture(@ParametricNullness V value) {
+    ImmediateFuture(@ParametricNullness V value) {
         this.value = value;
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
+    @Override
     public void addListener(Runnable listener, Executor executor) {
         Preconditions.checkNotNull(listener, "Runnable was null.");
         Preconditions.checkNotNull(executor, "Executor was null.");
@@ -47,13 +44,13 @@ public class ImmediateFuture<V> implements ListenableFuture<V> {
         }
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     @ParametricNullness
     public V get() {
         return this.value;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     @ParametricNullness
     public V get(long timeout, TimeUnit unit) throws ExecutionException {
         Preconditions.checkNotNull(unit);
@@ -64,18 +61,13 @@ public class ImmediateFuture<V> implements ListenableFuture<V> {
         return super.toString() + "[status=SUCCESS, result=[" + this.value + "]]";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ImmediateFailedFuture<V> extends AbstractFuture.TrustedFuture<V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ImmediateFailedFuture(Throwable thrown) {
+    static final class ImmediateFailedFuture<V> extends AbstractFuture.TrustedFuture<V> {
+        ImmediateFailedFuture(Throwable thrown) {
             setException(thrown);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ImmediateCancelledFuture<V> extends AbstractFuture.TrustedFuture<V> {
+    static final class ImmediateCancelledFuture<V> extends AbstractFuture.TrustedFuture<V> {
         @CheckForNull
         static final ImmediateCancelledFuture<Object> INSTANCE;
 
@@ -83,8 +75,7 @@ public class ImmediateFuture<V> implements ListenableFuture<V> {
             INSTANCE = AbstractFuture.GENERATE_CANCELLATION_CAUSES ? null : new ImmediateCancelledFuture<>();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ImmediateCancelledFuture() {
+        ImmediateCancelledFuture() {
             cancel(false);
         }
     }

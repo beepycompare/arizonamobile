@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Queue;
-/* loaded from: classes4.dex */
 final class ByteStreams {
     private static final int BUFFER_SIZE = 8192;
     private static final int MAX_ARRAY_LEN = 2147483639;
@@ -80,7 +79,6 @@ final class ByteStreams {
         return new LimitedInputStream(inputStream, j);
     }
 
-    /* loaded from: classes4.dex */
     private static final class LimitedInputStream extends FilterInputStream {
         private long left;
         private long mark;
@@ -91,18 +89,18 @@ final class ByteStreams {
             this.left = j;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int available() throws IOException {
             return (int) Math.min(this.in.available(), this.left);
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public synchronized void mark(int i) {
             this.in.mark(i);
             this.mark = this.left;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int read() throws IOException {
             if (this.left == 0) {
                 return -1;
@@ -114,7 +112,7 @@ final class ByteStreams {
             return read;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int read(byte[] bArr, int i, int i2) throws IOException {
             long j = this.left;
             if (j == 0) {
@@ -127,7 +125,7 @@ final class ByteStreams {
             return read;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public synchronized void reset() throws IOException {
             if (!this.in.markSupported()) {
                 throw new IOException("Mark not supported");
@@ -139,7 +137,7 @@ final class ByteStreams {
             this.left = this.mark;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public long skip(long j) throws IOException {
             long skip = this.in.skip(Math.min(j, this.left));
             this.left -= skip;

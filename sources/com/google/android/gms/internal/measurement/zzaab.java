@@ -1,9 +1,7 @@
 package com.google.android.gms.internal.measurement;
 
 import java.lang.reflect.InvocationTargetException;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzaab {
+final class zzaab {
     private static final zzaad zza;
 
     static {
@@ -12,7 +10,7 @@ public final class zzaab {
         zza = zzb(strArr);
     }
 
-    public static /* synthetic */ zzaad zza() {
+    static zzaad zza() {
         return zza;
     }
 

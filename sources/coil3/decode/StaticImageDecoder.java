@@ -2,38 +2,24 @@ package coil3.decode;
 
 import android.graphics.Bitmap;
 import android.graphics.ImageDecoder;
-import android.util.Size;
 import coil3.ImageLoader;
-import coil3.Image_androidKt;
 import coil3.decode.Decoder;
 import coil3.fetch.SourceFetchResult;
-import coil3.request.ImageRequestsKt;
 import coil3.request.ImageRequests_androidKt;
 import coil3.request.Options;
-import coil3.size.Scale;
 import coil3.util.BitmapsKt;
-import coil3.util.IntPair;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.jdk7.AutoCloseableKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.jvm.internal.Ref;
-import kotlin.math.MathKt;
 import kotlinx.coroutines.sync.Semaphore;
 import kotlinx.coroutines.sync.SemaphoreKt;
-/* compiled from: StaticImageDecoder.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001:\u0001\u0013B+\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\u0010\u0004\u001a\u00060\u0005j\u0002`\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010\r\u001a\u00020\u000eH\u0096@¢\u0006\u0002\u0010\u000fJ\f\u0010\u0010\u001a\u00020\u0011*\u00020\u0012H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u0004\u001a\u00060\u0005j\u0002`\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lcoil3/decode/StaticImageDecoder;", "Lcoil3/decode/Decoder;", "source", "Landroid/graphics/ImageDecoder$Source;", "closeable", "Ljava/lang/AutoCloseable;", "Lkotlin/AutoCloseable;", "options", "Lcoil3/request/Options;", "parallelismLock", "Lkotlinx/coroutines/sync/Semaphore;", "<init>", "(Landroid/graphics/ImageDecoder$Source;Ljava/lang/AutoCloseable;Lcoil3/request/Options;Lkotlinx/coroutines/sync/Semaphore;)V", "decode", "Lcoil3/decode/DecodeResult;", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "configureImageDecoderProperties", "", "Landroid/graphics/ImageDecoder;", "Factory", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class StaticImageDecoder implements Decoder {
     private final AutoCloseable closeable;
     private final Options options;
     private final Semaphore parallelismLock;
     private final ImageDecoder.Source source;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean configureImageDecoderProperties$lambda$3(ImageDecoder.DecodeException decodeException) {
+    static final boolean configureImageDecoderProperties$lambda$3(ImageDecoder.DecodeException decodeException) {
         return true;
     }
 
@@ -44,140 +30,94 @@ public final class StaticImageDecoder implements Decoder {
         this.parallelismLock = semaphore;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0039  */
-    @Override // coil3.decode.Decoder
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object decode(Continuation<? super DecodeResult> continuation) {
-        StaticImageDecoder$decode$1 staticImageDecoder$decode$1;
-        int i;
-        Semaphore semaphore;
-        try {
-            if (continuation instanceof StaticImageDecoder$decode$1) {
-                staticImageDecoder$decode$1 = (StaticImageDecoder$decode$1) continuation;
-                if ((staticImageDecoder$decode$1.label & Integer.MIN_VALUE) != 0) {
-                    staticImageDecoder$decode$1.label -= Integer.MIN_VALUE;
-                    Object obj = staticImageDecoder$decode$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = staticImageDecoder$decode$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        Semaphore semaphore2 = this.parallelismLock;
-                        staticImageDecoder$decode$1.L$0 = semaphore2;
-                        staticImageDecoder$decode$1.I$0 = 0;
-                        staticImageDecoder$decode$1.label = 1;
-                        if (semaphore2.acquire(staticImageDecoder$decode$1) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        semaphore = semaphore2;
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        int i2 = staticImageDecoder$decode$1.I$0;
-                        semaphore = (Semaphore) staticImageDecoder$decode$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    AutoCloseable autoCloseable = this.closeable;
-                    final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-                    DecodeResult decodeResult = new DecodeResult(Image_androidKt.asImage$default(ImageDecoder.decodeBitmap(this.source, new ImageDecoder.OnHeaderDecodedListener() { // from class: coil3.decode.StaticImageDecoder$decode$lambda$2$lambda$1$$inlined$decodeBitmap$1
-                        /* JADX WARN: Code restructure failed: missing block: B:14:0x006b, code lost:
-                            if (r2.getPrecision() == coil3.size.Precision.EXACT) goto L13;
-                         */
-                        @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
-                        /*
-                            Code decompiled incorrectly, please refer to instructions dump.
-                        */
-                        public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-                            Options options;
-                            Options options2;
-                            Options options3;
-                            Options options4;
-                            Options options5;
-                            Size size = imageInfo.getSize();
-                            int width = size.getWidth();
-                            int height = size.getHeight();
-                            options = StaticImageDecoder.this.options;
-                            coil3.size.Size size2 = options.getSize();
-                            options2 = StaticImageDecoder.this.options;
-                            Scale scale = options2.getScale();
-                            options3 = StaticImageDecoder.this.options;
-                            long m9239computeDstSizesEdh43o = DecodeUtils.m9239computeDstSizesEdh43o(width, height, size2, scale, ImageRequestsKt.getMaxBitmapSize(options3));
-                            int m9289getFirstimpl = IntPair.m9289getFirstimpl(m9239computeDstSizesEdh43o);
-                            int m9290getSecondimpl = IntPair.m9290getSecondimpl(m9239computeDstSizesEdh43o);
-                            if (width > 0 && height > 0 && (width != m9289getFirstimpl || height != m9290getSecondimpl)) {
-                                options4 = StaticImageDecoder.this.options;
-                                double computeSizeMultiplier = DecodeUtils.computeSizeMultiplier(width, height, m9289getFirstimpl, m9290getSecondimpl, options4.getScale());
-                                booleanRef.element = computeSizeMultiplier < 1.0d;
-                                if (!booleanRef.element) {
-                                    options5 = StaticImageDecoder.this.options;
-                                }
-                                imageDecoder.setTargetSize(MathKt.roundToInt(width * computeSizeMultiplier), MathKt.roundToInt(computeSizeMultiplier * height));
-                            }
-                            StaticImageDecoder.this.configureImageDecoderProperties(imageDecoder);
-                        }
-                    }), false, 1, null), booleanRef.element);
-                    AutoCloseableKt.closeFinally(autoCloseable, null);
-                    return decodeResult;
-                }
-            }
-            AutoCloseable autoCloseable2 = this.closeable;
-            final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
-            DecodeResult decodeResult2 = new DecodeResult(Image_androidKt.asImage$default(ImageDecoder.decodeBitmap(this.source, new ImageDecoder.OnHeaderDecodedListener() { // from class: coil3.decode.StaticImageDecoder$decode$lambda$2$lambda$1$$inlined$decodeBitmap$1
-                /* JADX WARN: Code restructure failed: missing block: B:14:0x006b, code lost:
-                    if (r2.getPrecision() == coil3.size.Precision.EXACT) goto L13;
-                 */
-                @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
-                /*
-                    Code decompiled incorrectly, please refer to instructions dump.
-                */
-                public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-                    Options options;
-                    Options options2;
-                    Options options3;
-                    Options options4;
-                    Options options5;
-                    Size size = imageInfo.getSize();
-                    int width = size.getWidth();
-                    int height = size.getHeight();
-                    options = StaticImageDecoder.this.options;
-                    coil3.size.Size size2 = options.getSize();
-                    options2 = StaticImageDecoder.this.options;
-                    Scale scale = options2.getScale();
-                    options3 = StaticImageDecoder.this.options;
-                    long m9239computeDstSizesEdh43o = DecodeUtils.m9239computeDstSizesEdh43o(width, height, size2, scale, ImageRequestsKt.getMaxBitmapSize(options3));
-                    int m9289getFirstimpl = IntPair.m9289getFirstimpl(m9239computeDstSizesEdh43o);
-                    int m9290getSecondimpl = IntPair.m9290getSecondimpl(m9239computeDstSizesEdh43o);
-                    if (width > 0 && height > 0 && (width != m9289getFirstimpl || height != m9290getSecondimpl)) {
-                        options4 = StaticImageDecoder.this.options;
-                        double computeSizeMultiplier = DecodeUtils.computeSizeMultiplier(width, height, m9289getFirstimpl, m9290getSecondimpl, options4.getScale());
-                        booleanRef2.element = computeSizeMultiplier < 1.0d;
-                        if (!booleanRef2.element) {
-                            options5 = StaticImageDecoder.this.options;
-                        }
-                        imageDecoder.setTargetSize(MathKt.roundToInt(width * computeSizeMultiplier), MathKt.roundToInt(computeSizeMultiplier * height));
-                    }
-                    StaticImageDecoder.this.configureImageDecoderProperties(imageDecoder);
-                }
-            }), false, 1, null), booleanRef2.element);
-            AutoCloseableKt.closeFinally(autoCloseable2, null);
-            return decodeResult2;
-        } finally {
-            semaphore.release();
-        }
-        staticImageDecoder$decode$1 = new StaticImageDecoder$decode$1(this, continuation);
-        Object obj2 = staticImageDecoder$decode$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = staticImageDecoder$decode$1.label;
-        if (i != 0) {
-        }
+    public java.lang.Object decode(kotlin.coroutines.Continuation<? super coil3.decode.DecodeResult> r7) {
+        /*
+            r6 = this;
+            boolean r0 = r7 instanceof coil3.decode.StaticImageDecoder$decode$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            coil3.decode.StaticImageDecoder$decode$1 r0 = (coil3.decode.StaticImageDecoder$decode$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            coil3.decode.StaticImageDecoder$decode$1 r0 = new coil3.decode.StaticImageDecoder$decode$1
+            r0.<init>(r6, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 0
+            r4 = 1
+            if (r2 == 0) goto L39
+            if (r2 != r4) goto L31
+            int r1 = r0.I$0
+            java.lang.Object r0 = r0.L$0
+            kotlinx.coroutines.sync.Semaphore r0 = (kotlinx.coroutines.sync.Semaphore) r0
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L4c
+        L31:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L39:
+            kotlin.ResultKt.throwOnFailure(r7)
+            kotlinx.coroutines.sync.Semaphore r7 = r6.parallelismLock
+            r0.L$0 = r7
+            r0.I$0 = r3
+            r0.label = r4
+            java.lang.Object r0 = r7.acquire(r0)
+            if (r0 != r1) goto L4b
+            return r1
+        L4b:
+            r0 = r7
+        L4c:
+            java.lang.AutoCloseable r7 = r6.closeable     // Catch: java.lang.Throwable -> L7c
+            kotlin.jvm.internal.Ref$BooleanRef r1 = new kotlin.jvm.internal.Ref$BooleanRef     // Catch: java.lang.Throwable -> L75
+            r1.<init>()     // Catch: java.lang.Throwable -> L75
+            android.graphics.ImageDecoder$Source r2 = r6.source     // Catch: java.lang.Throwable -> L75
+            coil3.decode.StaticImageDecoder$decode$lambda$2$lambda$1$$inlined$decodeBitmap$1 r5 = new coil3.decode.StaticImageDecoder$decode$lambda$2$lambda$1$$inlined$decodeBitmap$1     // Catch: java.lang.Throwable -> L75
+            r5.<init>()     // Catch: java.lang.Throwable -> L75
+            android.graphics.ImageDecoder$OnHeaderDecodedListener r5 = (android.graphics.ImageDecoder.OnHeaderDecodedListener) r5     // Catch: java.lang.Throwable -> L75
+            android.graphics.Bitmap r6 = android.graphics.ImageDecoder.decodeBitmap(r2, r5)     // Catch: java.lang.Throwable -> L75
+            coil3.decode.DecodeResult r2 = new coil3.decode.DecodeResult     // Catch: java.lang.Throwable -> L75
+            r5 = 0
+            coil3.BitmapImage r6 = coil3.Image_androidKt.asImage$default(r6, r3, r4, r5)     // Catch: java.lang.Throwable -> L75
+            coil3.Image r6 = (coil3.Image) r6     // Catch: java.lang.Throwable -> L75
+            boolean r1 = r1.element     // Catch: java.lang.Throwable -> L75
+            r2.<init>(r6, r1)     // Catch: java.lang.Throwable -> L75
+            kotlin.jdk7.AutoCloseableKt.closeFinally(r7, r5)     // Catch: java.lang.Throwable -> L7c
+            r0.release()
+            return r2
+        L75:
+            r6 = move-exception
+            throw r6     // Catch: java.lang.Throwable -> L77
+        L77:
+            r1 = move-exception
+            kotlin.jdk7.AutoCloseableKt.closeFinally(r7, r6)     // Catch: java.lang.Throwable -> L7c
+            throw r1     // Catch: java.lang.Throwable -> L7c
+        L7c:
+            r6 = move-exception
+            r0.release()
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: coil3.decode.StaticImageDecoder.decode(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void configureImageDecoderProperties(ImageDecoder imageDecoder) {
-        imageDecoder.setOnPartialImageListener(new ImageDecoder.OnPartialImageListener() { // from class: coil3.decode.StaticImageDecoder$$ExternalSyntheticLambda0
-            @Override // android.graphics.ImageDecoder.OnPartialImageListener
+        imageDecoder.setOnPartialImageListener(new ImageDecoder.OnPartialImageListener() {
+            @Override
             public final boolean onPartialImage(ImageDecoder.DecodeException decodeException) {
                 return StaticImageDecoder.configureImageDecoderProperties$lambda$3(decodeException);
             }
@@ -190,9 +130,7 @@ public final class StaticImageDecoder implements Decoder {
         imageDecoder.setUnpremultipliedRequired(!ImageRequests_androidKt.getPremultipliedAlpha(this.options));
     }
 
-    /* compiled from: StaticImageDecoder.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001B\u0011\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\"\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\n\u001a\u00020\u000bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcoil3/decode/StaticImageDecoder$Factory;", "Lcoil3/decode/Decoder$Factory;", "parallelismLock", "Lkotlinx/coroutines/sync/Semaphore;", "<init>", "(Lkotlinx/coroutines/sync/Semaphore;)V", "create", "Lcoil3/decode/Decoder;", "result", "Lcoil3/fetch/SourceFetchResult;", "options", "Lcoil3/request/Options;", "imageLoader", "Lcoil3/ImageLoader;", "isApplicable", "", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Factory implements Decoder.Factory {
         private final Semaphore parallelismLock;
 
@@ -204,11 +142,11 @@ public final class StaticImageDecoder implements Decoder {
             this.parallelismLock = semaphore;
         }
 
-        public /* synthetic */ Factory(Semaphore semaphore, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Factory(Semaphore semaphore, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? SemaphoreKt.Semaphore$default(4, 0, 2, null) : semaphore);
         }
 
-        @Override // coil3.decode.Decoder.Factory
+        @Override
         public Decoder create(SourceFetchResult sourceFetchResult, Options options, ImageLoader imageLoader) {
             ImageDecoder.Source imageDecoderSourceOrNull;
             if (isApplicable(options) && (imageDecoderSourceOrNull = StaticImageDecoderKt.toImageDecoderSourceOrNull(sourceFetchResult.getSource(), options, false)) != null) {

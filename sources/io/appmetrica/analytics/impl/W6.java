@@ -3,17 +3,14 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.control.DataSendingRestrictionController;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 import java.util.HashSet;
-/* loaded from: classes5.dex */
 public final class W6 implements DataSendingRestrictionController {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final U6 f825a;
+    public final U6 f824a;
     public Boolean b;
     public final HashSet c = new HashSet();
     public final HashSet d = new HashSet();
 
     public W6(U6 u6) {
-        this.f825a = u6;
+        this.f824a = u6;
         this.b = ((V6) u6).a();
     }
 
@@ -21,8 +18,8 @@ public final class W6 implements DataSendingRestrictionController {
         if (Oo.a(bool) || this.b == null) {
             Boolean valueOf = Boolean.valueOf(Boolean.FALSE.equals(bool));
             this.b = valueOf;
-            U6 u6 = this.f825a;
-            ((V6) u6).f809a.c(valueOf.booleanValue());
+            U6 u6 = this.f824a;
+            ((V6) u6).f808a.c(valueOf.booleanValue());
         }
     }
 
@@ -32,12 +29,12 @@ public final class W6 implements DataSendingRestrictionController {
         }
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.control.DataSendingRestrictionController
+    @Override
     public final synchronized boolean isRestrictedForMainReporter() {
         return Boolean.TRUE.equals(this.b);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.control.DataSendingRestrictionController
+    @Override
     public final synchronized boolean isRestrictedForReporter(String str) {
         boolean z;
         if (!this.c.contains(str)) {
@@ -46,7 +43,7 @@ public final class W6 implements DataSendingRestrictionController {
         return z;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.control.DataSendingRestrictionController
+    @Override
     public final synchronized boolean isRestrictedForSdk() {
         Boolean bool;
         bool = this.b;

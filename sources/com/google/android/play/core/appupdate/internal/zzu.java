@@ -1,15 +1,12 @@
 package com.google.android.play.core.appupdate.internal;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzu extends zzn {
-    final /* synthetic */ zzw zza;
+    final zzw zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzu(zzw zzwVar) {
+    zzu(zzw zzwVar) {
         this.zza = zzwVar;
     }
 
-    @Override // com.google.android.play.core.appupdate.internal.zzn
+    @Override
     public final void zza() {
         zzx.zzr(this.zza.zza);
         this.zza.zza.zzn = null;

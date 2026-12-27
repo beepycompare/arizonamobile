@@ -1,13 +1,10 @@
 package androidx.datastore.preferences.protobuf;
 
-import androidx.media3.extractor.ts.PsExtractor;
 import androidx.window.core.layout.WindowSizeClass;
 import com.google.common.base.Ascii;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class Utf8 {
+final class Utf8 {
     private static final long ASCII_MASK_LONG = -9187201950435737472L;
     static final int COMPLETE = 0;
     static final int MALFORMED = -1;
@@ -15,7 +12,6 @@ public final class Utf8 {
     private static final int UNSAFE_COUNT_ASCII_THRESHOLD = 16;
     private static final Processor processor;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int incompleteStateFor(int byte1) {
         if (byte1 > -12) {
             return -1;
@@ -23,7 +19,6 @@ public final class Utf8 {
         return byte1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int incompleteStateFor(int byte1, int byte2) {
         if (byte1 > -12 || byte2 > -65) {
             return -1;
@@ -31,7 +26,6 @@ public final class Utf8 {
         return byte1 ^ (byte2 << 8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int incompleteStateFor(int byte1, int byte2, int byte3) {
         if (byte1 > -12 || byte2 > -65 || byte3 > -65) {
             return -1;
@@ -49,22 +43,18 @@ public final class Utf8 {
         processor = safeProcessor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isValidUtf8(byte[] bytes) {
+    static boolean isValidUtf8(byte[] bytes) {
         return processor.isValidUtf8(bytes, 0, bytes.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isValidUtf8(byte[] bytes, int index, int limit) {
+    static boolean isValidUtf8(byte[] bytes, int index, int limit) {
         return processor.isValidUtf8(bytes, index, limit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int partialIsValidUtf8(int state, byte[] bytes, int index, int limit) {
+    static int partialIsValidUtf8(int state, byte[] bytes, int index, int limit) {
         return processor.partialIsValidUtf8(state, bytes, index, limit);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int incompleteStateFor(byte[] bytes, int index, int limit) {
         byte b = bytes[index - 1];
         int i = limit - index;
@@ -80,7 +70,6 @@ public final class Utf8 {
         return incompleteStateFor(b);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int incompleteStateFor(final ByteBuffer buffer, final int byte1, final int index, final int remaining) {
         if (remaining != 0) {
             if (remaining != 1) {
@@ -94,17 +83,13 @@ public final class Utf8 {
         return incompleteStateFor(byte1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class UnpairedSurrogateException extends IllegalArgumentException {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public UnpairedSurrogateException(int index, int length) {
+    static class UnpairedSurrogateException extends IllegalArgumentException {
+        UnpairedSurrogateException(int index, int length) {
             super("Unpaired surrogate at index " + index + " of " + length);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int encodedLength(String string) {
+    static int encodedLength(String string) {
         int length = string.length();
         int i = 0;
         while (i < length && string.charAt(i) < 128) {
@@ -151,37 +136,30 @@ public final class Utf8 {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int encode(String in, byte[] out, int offset, int length) {
+    static int encode(String in, byte[] out, int offset, int length) {
         return processor.encodeUtf8(in, out, offset, length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isValidUtf8(ByteBuffer buffer) {
+    static boolean isValidUtf8(ByteBuffer buffer) {
         return processor.isValidUtf8(buffer, buffer.position(), buffer.remaining());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int partialIsValidUtf8(int state, ByteBuffer buffer, int index, int limit) {
+    static int partialIsValidUtf8(int state, ByteBuffer buffer, int index, int limit) {
         return processor.partialIsValidUtf8(state, buffer, index, limit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String decodeUtf8(ByteBuffer buffer, int index, int size) throws InvalidProtocolBufferException {
+    static String decodeUtf8(ByteBuffer buffer, int index, int size) throws InvalidProtocolBufferException {
         return processor.decodeUtf8(buffer, index, size);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String decodeUtf8(byte[] bytes, int index, int size) throws InvalidProtocolBufferException {
+    static String decodeUtf8(byte[] bytes, int index, int size) throws InvalidProtocolBufferException {
         return processor.decodeUtf8(bytes, index, size);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void encodeUtf8(String in, ByteBuffer out) {
+    static void encodeUtf8(String in, ByteBuffer out) {
         processor.encodeUtf8(in, out);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int estimateConsecutiveAscii(ByteBuffer buffer, int index, int limit) {
         int i = limit - 7;
         int i2 = index;
@@ -191,9 +169,7 @@ public final class Utf8 {
         return i2 - index;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static abstract class Processor {
+    static abstract class Processor {
         abstract String decodeUtf8(byte[] bytes, int index, int size) throws InvalidProtocolBufferException;
 
         abstract String decodeUtf8Direct(ByteBuffer buffer, int index, int size) throws InvalidProtocolBufferException;
@@ -228,77 +204,112 @@ public final class Utf8 {
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x0017, code lost:
-            if (r7.get(r8) > (-65)) goto L12;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:31:0x004c, code lost:
-            if (r7.get(r8) > (-65)) goto L31;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:52:0x008f, code lost:
-            if (r7.get(r6) > (-65)) goto L51;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        final int partialIsValidUtf8Default(final int state, final ByteBuffer buffer, int index, final int limit) {
-            byte b;
-            int i;
-            int i2;
-            if (state != 0) {
-                if (index >= limit) {
-                    return state;
-                }
-                byte b2 = (byte) state;
-                if (b2 < -32) {
-                    if (b2 >= -62) {
-                        i2 = index + 1;
-                    }
-                    return -1;
-                } else if (b2 < -16) {
-                    byte b3 = (byte) (~(state >> 8));
-                    if (b3 == 0) {
-                        int i3 = index + 1;
-                        byte b4 = buffer.get(index);
-                        if (i3 >= limit) {
-                            return Utf8.incompleteStateFor(b2, b4);
-                        }
-                        index = i3;
-                        b3 = b4;
-                    }
-                    if (b3 <= -65 && ((b2 != -32 || b3 >= -96) && (b2 != -19 || b3 < -96))) {
-                        i2 = index + 1;
-                    }
-                    return -1;
-                } else {
-                    byte b5 = (byte) (~(state >> 8));
-                    if (b5 == 0) {
-                        i = index + 1;
-                        b5 = buffer.get(index);
-                        if (i >= limit) {
-                            return Utf8.incompleteStateFor(b2, b5);
-                        }
-                        b = 0;
-                    } else {
-                        b = (byte) (state >> 16);
-                        i = index;
-                    }
-                    if (b == 0) {
-                        int i4 = i + 1;
-                        byte b6 = buffer.get(i);
-                        if (i4 >= limit) {
-                            return Utf8.incompleteStateFor(b2, b5, b6);
-                        }
-                        b = b6;
-                        i = i4;
-                    }
-                    if (b5 <= -65 && (((b2 << Ascii.FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
-                        index = i + 1;
-                    }
-                    return -1;
-                }
-                index = i2;
-            }
-            return partialIsValidUtf8(buffer, index, limit);
+        final int partialIsValidUtf8Default(final int r6, final java.nio.ByteBuffer r7, int r8, final int r9) {
+            /*
+                r5 = this;
+                if (r6 == 0) goto L92
+                if (r8 < r9) goto L5
+                return r6
+            L5:
+                byte r5 = (byte) r6
+                r0 = -32
+                r1 = -1
+                r2 = -65
+                if (r5 >= r0) goto L1e
+                r6 = -62
+                if (r5 < r6) goto L1d
+                int r5 = r8 + 1
+                byte r6 = r7.get(r8)
+                if (r6 <= r2) goto L1a
+                goto L1d
+            L1a:
+                r8 = r5
+                goto L92
+            L1d:
+                return r1
+            L1e:
+                r3 = -16
+                if (r5 >= r3) goto L4f
+                int r6 = r6 >> 8
+                int r6 = ~r6
+                byte r6 = (byte) r6
+                if (r6 != 0) goto L38
+                int r6 = r8 + 1
+                byte r8 = r7.get(r8)
+                if (r6 < r9) goto L35
+                int r5 = androidx.datastore.preferences.protobuf.Utf8.access$000(r5, r8)
+                return r5
+            L35:
+                r4 = r8
+                r8 = r6
+                r6 = r4
+            L38:
+                if (r6 > r2) goto L4e
+                r3 = -96
+                if (r5 != r0) goto L40
+                if (r6 < r3) goto L4e
+            L40:
+                r0 = -19
+                if (r5 != r0) goto L46
+                if (r6 >= r3) goto L4e
+            L46:
+                int r5 = r8 + 1
+                byte r6 = r7.get(r8)
+                if (r6 <= r2) goto L1a
+            L4e:
+                return r1
+            L4f:
+                int r0 = r6 >> 8
+                int r0 = ~r0
+                byte r0 = (byte) r0
+                if (r0 != 0) goto L64
+                int r6 = r8 + 1
+                byte r0 = r7.get(r8)
+                if (r6 < r9) goto L62
+                int r5 = androidx.datastore.preferences.protobuf.Utf8.access$000(r5, r0)
+                return r5
+            L62:
+                r8 = 0
+                goto L6a
+            L64:
+                int r6 = r6 >> 16
+                byte r6 = (byte) r6
+                r4 = r8
+                r8 = r6
+                r6 = r4
+            L6a:
+                if (r8 != 0) goto L7c
+                int r8 = r6 + 1
+                byte r6 = r7.get(r6)
+                if (r8 < r9) goto L79
+                int r5 = androidx.datastore.preferences.protobuf.Utf8.access$100(r5, r0, r6)
+                return r5
+            L79:
+                r4 = r8
+                r8 = r6
+                r6 = r4
+            L7c:
+                if (r0 > r2) goto L91
+                int r5 = r5 << 28
+                int r0 = r0 + 112
+                int r5 = r5 + r0
+                int r5 = r5 >> 30
+                if (r5 != 0) goto L91
+                if (r8 > r2) goto L91
+                int r8 = r6 + 1
+                byte r5 = r7.get(r6)
+                if (r5 <= r2) goto L92
+            L91:
+                return r1
+            L92:
+                int r5 = partialIsValidUtf8(r7, r8, r9)
+                return r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.Processor.partialIsValidUtf8Default(int, java.nio.ByteBuffer, int, int):int");
         }
 
         private static int partialIsValidUtf8(final ByteBuffer buffer, int index, final int limit) {
@@ -456,7 +467,7 @@ public final class Utf8 {
                 } else if (charAt2 < 2048) {
                     int i2 = position + 1;
                     try {
-                        out.put(position, (byte) ((charAt2 >>> 6) | PsExtractor.AUDIO_STREAM));
+                        out.put(position, (byte) ((charAt2 >>> 6) | 192));
                         out.put(i2, (byte) ((charAt2 & '?') | 128));
                         position = i2;
                     } catch (IndexOutOfBoundsException unused2) {
@@ -511,91 +522,125 @@ public final class Utf8 {
         }
     }
 
-    /* loaded from: classes2.dex */
     static final class SafeProcessor extends Processor {
         SafeProcessor() {
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x0015, code lost:
-            if (r7[r8] > (-65)) goto L12;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:31:0x0046, code lost:
-            if (r7[r8] > (-65)) goto L31;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:52:0x0083, code lost:
-            if (r7[r6] > (-65)) goto L51;
-         */
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        int partialIsValidUtf8(int state, byte[] bytes, int index, int limit) {
-            byte b;
-            int i;
-            int i2;
-            if (state != 0) {
-                if (index >= limit) {
-                    return state;
-                }
-                byte b2 = (byte) state;
-                if (b2 < -32) {
-                    if (b2 >= -62) {
-                        i2 = index + 1;
-                    }
-                    return -1;
-                } else if (b2 < -16) {
-                    byte b3 = (byte) (~(state >> 8));
-                    if (b3 == 0) {
-                        int i3 = index + 1;
-                        byte b4 = bytes[index];
-                        if (i3 >= limit) {
-                            return Utf8.incompleteStateFor(b2, b4);
-                        }
-                        index = i3;
-                        b3 = b4;
-                    }
-                    if (b3 <= -65 && ((b2 != -32 || b3 >= -96) && (b2 != -19 || b3 < -96))) {
-                        i2 = index + 1;
-                    }
-                    return -1;
-                } else {
-                    byte b5 = (byte) (~(state >> 8));
-                    if (b5 == 0) {
-                        i = index + 1;
-                        b5 = bytes[index];
-                        if (i >= limit) {
-                            return Utf8.incompleteStateFor(b2, b5);
-                        }
-                        b = 0;
-                    } else {
-                        b = (byte) (state >> 16);
-                        i = index;
-                    }
-                    if (b == 0) {
-                        int i4 = i + 1;
-                        byte b6 = bytes[i];
-                        if (i4 >= limit) {
-                            return Utf8.incompleteStateFor(b2, b5, b6);
-                        }
-                        b = b6;
-                        i = i4;
-                    }
-                    if (b5 <= -65 && (((b2 << Ascii.FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
-                        index = i + 1;
-                    }
-                    return -1;
-                }
-                index = i2;
-            }
-            return partialIsValidUtf8(bytes, index, limit);
+        int partialIsValidUtf8(int r6, byte[] r7, int r8, int r9) {
+            /*
+                r5 = this;
+                if (r6 == 0) goto L86
+                if (r8 < r9) goto L5
+                return r6
+            L5:
+                byte r5 = (byte) r6
+                r0 = -32
+                r1 = -1
+                r2 = -65
+                if (r5 >= r0) goto L1c
+                r6 = -62
+                if (r5 < r6) goto L1b
+                int r5 = r8 + 1
+                r6 = r7[r8]
+                if (r6 <= r2) goto L18
+                goto L1b
+            L18:
+                r8 = r5
+                goto L86
+            L1b:
+                return r1
+            L1c:
+                r3 = -16
+                if (r5 >= r3) goto L49
+                int r6 = r6 >> 8
+                int r6 = ~r6
+                byte r6 = (byte) r6
+                if (r6 != 0) goto L34
+                int r6 = r8 + 1
+                r8 = r7[r8]
+                if (r6 < r9) goto L31
+                int r5 = androidx.datastore.preferences.protobuf.Utf8.access$000(r5, r8)
+                return r5
+            L31:
+                r4 = r8
+                r8 = r6
+                r6 = r4
+            L34:
+                if (r6 > r2) goto L48
+                r3 = -96
+                if (r5 != r0) goto L3c
+                if (r6 < r3) goto L48
+            L3c:
+                r0 = -19
+                if (r5 != r0) goto L42
+                if (r6 >= r3) goto L48
+            L42:
+                int r5 = r8 + 1
+                r6 = r7[r8]
+                if (r6 <= r2) goto L18
+            L48:
+                return r1
+            L49:
+                int r0 = r6 >> 8
+                int r0 = ~r0
+                byte r0 = (byte) r0
+                if (r0 != 0) goto L5c
+                int r6 = r8 + 1
+                r0 = r7[r8]
+                if (r6 < r9) goto L5a
+                int r5 = androidx.datastore.preferences.protobuf.Utf8.access$000(r5, r0)
+                return r5
+            L5a:
+                r8 = 0
+                goto L62
+            L5c:
+                int r6 = r6 >> 16
+                byte r6 = (byte) r6
+                r4 = r8
+                r8 = r6
+                r6 = r4
+            L62:
+                if (r8 != 0) goto L72
+                int r8 = r6 + 1
+                r6 = r7[r6]
+                if (r8 < r9) goto L6f
+                int r5 = androidx.datastore.preferences.protobuf.Utf8.access$100(r5, r0, r6)
+                return r5
+            L6f:
+                r4 = r8
+                r8 = r6
+                r6 = r4
+            L72:
+                if (r0 > r2) goto L85
+                int r5 = r5 << 28
+                int r0 = r0 + 112
+                int r5 = r5 + r0
+                int r5 = r5 >> 30
+                if (r5 != 0) goto L85
+                if (r8 > r2) goto L85
+                int r8 = r6 + 1
+                r5 = r7[r6]
+                if (r5 <= r2) goto L86
+            L85:
+                return r1
+            L86:
+                int r5 = partialIsValidUtf8(r7, r8, r9)
+                return r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.SafeProcessor.partialIsValidUtf8(int, byte[], int, int):int");
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         int partialIsValidUtf8Direct(int state, ByteBuffer buffer, int index, int limit) {
             return partialIsValidUtf8Default(state, buffer, index, limit);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         String decodeUtf8(byte[] bytes, int index, int size) throws InvalidProtocolBufferException {
             if ((index | size | ((bytes.length - index) - size)) < 0) {
                 throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bytes.length), Integer.valueOf(index), Integer.valueOf(size)));
@@ -658,77 +703,25 @@ public final class Utf8 {
             return new String(cArr, 0, i3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         String decodeUtf8Direct(ByteBuffer buffer, int index, int size) throws InvalidProtocolBufferException {
             return decodeUtf8Default(buffer, index, size);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x001d, code lost:
-            return r9 + r6;
-         */
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        int encodeUtf8(String in, byte[] out, int offset, int length) {
-            int i;
-            int i2;
-            char charAt;
-            int length2 = in.length();
-            int i3 = length + offset;
-            int i4 = 0;
-            while (i4 < length2 && (i2 = i4 + offset) < i3 && (charAt = in.charAt(i4)) < 128) {
-                out[i2] = (byte) charAt;
-                i4++;
-            }
-            int i5 = offset + i4;
-            while (i4 < length2) {
-                char charAt2 = in.charAt(i4);
-                if (charAt2 < 128 && i5 < i3) {
-                    out[i5] = (byte) charAt2;
-                    i5++;
-                } else if (charAt2 < 2048 && i5 <= i3 - 2) {
-                    int i6 = i5 + 1;
-                    out[i5] = (byte) ((charAt2 >>> 6) | 960);
-                    i5 += 2;
-                    out[i6] = (byte) ((charAt2 & '?') | 128);
-                } else if ((charAt2 >= 55296 && 57343 >= charAt2) || i5 > i3 - 3) {
-                    if (i5 <= i3 - 4) {
-                        int i7 = i4 + 1;
-                        if (i7 != in.length()) {
-                            char charAt3 = in.charAt(i7);
-                            if (Character.isSurrogatePair(charAt2, charAt3)) {
-                                int codePoint = Character.toCodePoint(charAt2, charAt3);
-                                out[i5] = (byte) ((codePoint >>> 18) | 240);
-                                out[i5 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                int i8 = i5 + 3;
-                                out[i5 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                i5 += 4;
-                                out[i8] = (byte) ((codePoint & 63) | 128);
-                                i4 = i7;
-                            } else {
-                                i4 = i7;
-                            }
-                        }
-                        throw new UnpairedSurrogateException(i4 - 1, length2);
-                    } else if (55296 <= charAt2 && charAt2 <= 57343 && ((i = i4 + 1) == in.length() || !Character.isSurrogatePair(charAt2, in.charAt(i)))) {
-                        throw new UnpairedSurrogateException(i4, length2);
-                    } else {
-                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt2 + " at index " + i5);
-                    }
-                } else {
-                    out[i5] = (byte) ((charAt2 >>> '\f') | WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND);
-                    int i9 = i5 + 2;
-                    out[i5 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                    i5 += 3;
-                    out[i9] = (byte) ((charAt2 & '?') | 128);
-                }
-                i4++;
-            }
-            return i5;
+        int encodeUtf8(java.lang.String r7, byte[] r8, int r9, int r10) {
+            /*
+                Method dump skipped, instructions count: 254
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.SafeProcessor.encodeUtf8(java.lang.String, byte[], int, int):int");
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         void encodeUtf8Direct(String in, ByteBuffer out) {
             encodeUtf8Default(in, out);
         }
@@ -792,7 +785,6 @@ public final class Utf8 {
         }
     }
 
-    /* loaded from: classes2.dex */
     static final class UnsafeProcessor extends Processor {
         UnsafeProcessor() {
         }
@@ -801,159 +793,33 @@ public final class Utf8 {
             return UnsafeUtil.hasUnsafeArrayOperations() && UnsafeUtil.hasUnsafeByteBufferOperations();
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:35:0x0058, code lost:
-            if (androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r11, r0) > (-65)) goto L36;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:58:0x009e, code lost:
-            if (androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r11, r0) > (-65)) goto L56;
-         */
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        int partialIsValidUtf8(int state, byte[] bytes, final int index, final int limit) {
-            byte b;
-            long j;
-            if ((index | limit | (bytes.length - limit)) < 0) {
-                throw new ArrayIndexOutOfBoundsException(String.format("Array length=%d, index=%d, limit=%d", Integer.valueOf(bytes.length), Integer.valueOf(index), Integer.valueOf(limit)));
-            }
-            long j2 = index;
-            long j3 = limit;
-            if (state != 0) {
-                if (j2 >= j3) {
-                    return state;
-                }
-                byte b2 = (byte) state;
-                if (b2 < -32) {
-                    if (b2 >= -62) {
-                        long j4 = 1 + j2;
-                        if (UnsafeUtil.getByte(bytes, j2) <= -65) {
-                            j2 = j4;
-                        }
-                    }
-                    return -1;
-                }
-                if (b2 < -16) {
-                    byte b3 = (byte) (~(state >> 8));
-                    if (b3 == 0) {
-                        long j5 = j2 + 1;
-                        b3 = UnsafeUtil.getByte(bytes, j2);
-                        if (j5 >= j3) {
-                            return Utf8.incompleteStateFor(b2, b3);
-                        }
-                        j2 = j5;
-                    }
-                    if (b3 <= -65 && ((b2 != -32 || b3 >= -96) && (b2 != -19 || b3 < -96))) {
-                        j = j2 + 1;
-                    }
-                    return -1;
-                }
-                byte b4 = (byte) (~(state >> 8));
-                if (b4 == 0) {
-                    long j6 = j2 + 1;
-                    b4 = UnsafeUtil.getByte(bytes, j2);
-                    if (j6 >= j3) {
-                        return Utf8.incompleteStateFor(b2, b4);
-                    }
-                    b = 0;
-                    j2 = j6;
-                } else {
-                    b = (byte) (state >> 16);
-                }
-                if (b == 0) {
-                    long j7 = j2 + 1;
-                    b = UnsafeUtil.getByte(bytes, j2);
-                    if (j7 >= j3) {
-                        return Utf8.incompleteStateFor(b2, b4, b);
-                    }
-                    j2 = j7;
-                }
-                if (b4 <= -65 && (((b2 << Ascii.FS) + (b4 + 112)) >> 30) == 0 && b <= -65) {
-                    j = j2 + 1;
-                }
-                return -1;
-                j2 = j;
-            }
-            return partialIsValidUtf8(bytes, j2, (int) (j3 - j2));
+        int partialIsValidUtf8(int r10, byte[] r11, final int r12, final int r13) {
+            /*
+                Method dump skipped, instructions count: 197
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.UnsafeProcessor.partialIsValidUtf8(int, byte[], int, int):int");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:35:0x0062, code lost:
-            if (androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r0) > (-65)) goto L36;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:58:0x00a8, code lost:
-            if (androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r0) > (-65)) goto L56;
-         */
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        int partialIsValidUtf8Direct(final int state, ByteBuffer buffer, final int index, final int limit) {
-            byte b;
-            long j;
-            if ((index | limit | (buffer.limit() - limit)) < 0) {
-                throw new ArrayIndexOutOfBoundsException(String.format("buffer limit=%d, index=%d, limit=%d", Integer.valueOf(buffer.limit()), Integer.valueOf(index), Integer.valueOf(limit)));
-            }
-            long addressOffset = UnsafeUtil.addressOffset(buffer) + index;
-            long j2 = (limit - index) + addressOffset;
-            if (state != 0) {
-                if (addressOffset >= j2) {
-                    return state;
-                }
-                byte b2 = (byte) state;
-                if (b2 < -32) {
-                    if (b2 >= -62) {
-                        long j3 = 1 + addressOffset;
-                        if (UnsafeUtil.getByte(addressOffset) <= -65) {
-                            addressOffset = j3;
-                        }
-                    }
-                    return -1;
-                }
-                if (b2 < -16) {
-                    byte b3 = (byte) (~(state >> 8));
-                    if (b3 == 0) {
-                        long j4 = addressOffset + 1;
-                        b3 = UnsafeUtil.getByte(addressOffset);
-                        if (j4 >= j2) {
-                            return Utf8.incompleteStateFor(b2, b3);
-                        }
-                        addressOffset = j4;
-                    }
-                    if (b3 <= -65 && ((b2 != -32 || b3 >= -96) && (b2 != -19 || b3 < -96))) {
-                        j = addressOffset + 1;
-                    }
-                    return -1;
-                }
-                byte b4 = (byte) (~(state >> 8));
-                if (b4 == 0) {
-                    long j5 = addressOffset + 1;
-                    b4 = UnsafeUtil.getByte(addressOffset);
-                    if (j5 >= j2) {
-                        return Utf8.incompleteStateFor(b2, b4);
-                    }
-                    b = 0;
-                    addressOffset = j5;
-                } else {
-                    b = (byte) (state >> 16);
-                }
-                if (b == 0) {
-                    long j6 = addressOffset + 1;
-                    b = UnsafeUtil.getByte(addressOffset);
-                    if (j6 >= j2) {
-                        return Utf8.incompleteStateFor(b2, b4, b);
-                    }
-                    addressOffset = j6;
-                }
-                if (b4 <= -65 && (((b2 << Ascii.FS) + (b4 + 112)) >> 30) == 0 && b <= -65) {
-                    j = addressOffset + 1;
-                }
-                return -1;
-                addressOffset = j;
-            }
-            return partialIsValidUtf8(addressOffset, (int) (j2 - addressOffset));
+        int partialIsValidUtf8Direct(final int r9, java.nio.ByteBuffer r10, final int r11, final int r12) {
+            /*
+                Method dump skipped, instructions count: 210
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.UnsafeProcessor.partialIsValidUtf8Direct(int, java.nio.ByteBuffer, int, int):int");
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         String decodeUtf8(byte[] bytes, int index, int size) throws InvalidProtocolBufferException {
             String str = new String(bytes, index, size, Internal.UTF_8);
             if (str.indexOf(okio.Utf8.REPLACEMENT_CODE_POINT) >= 0 && !Arrays.equals(str.getBytes(Internal.UTF_8), Arrays.copyOfRange(bytes, index, size + index))) {
@@ -962,7 +828,7 @@ public final class Utf8 {
             return str;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         String decodeUtf8Direct(ByteBuffer buffer, int index, int size) throws InvalidProtocolBufferException {
             if ((index | size | ((buffer.limit() - index) - size)) < 0) {
                 throw new ArrayIndexOutOfBoundsException(String.format("buffer limit=%d, index=%d, limit=%d", Integer.valueOf(buffer.limit()), Integer.valueOf(index), Integer.valueOf(size)));
@@ -1026,7 +892,7 @@ public final class Utf8 {
             return new String(cArr, 0, i2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         int encodeUtf8(final String in, final byte[] out, final int offset, final int length) {
             long j;
             long j2;
@@ -1108,7 +974,7 @@ public final class Utf8 {
             return (int) j4;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Utf8.Processor
+        @Override
         void encodeUtf8Direct(String in, ByteBuffer out) {
             long j;
             char c;
@@ -1260,164 +1126,208 @@ public final class Utf8 {
             return maxChars - i3;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:22:0x0039, code lost:
-            return -1;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private static int partialIsValidUtf8(final byte[] bytes, long offset, int remaining) {
-            int unsafeEstimateConsecutiveAscii = unsafeEstimateConsecutiveAscii(bytes, offset, remaining);
-            int i = remaining - unsafeEstimateConsecutiveAscii;
-            long j = offset + unsafeEstimateConsecutiveAscii;
-            while (true) {
-                byte b = 0;
-                while (true) {
-                    if (i <= 0) {
-                        break;
-                    }
-                    long j2 = j + 1;
-                    b = UnsafeUtil.getByte(bytes, j);
-                    if (b < 0) {
-                        j = j2;
-                        break;
-                    }
-                    i--;
-                    j = j2;
-                }
-                if (i != 0) {
-                    int i2 = i - 1;
-                    if (b >= -32) {
-                        if (b >= -16) {
-                            if (i2 < 3) {
-                                return unsafeIncompleteStateFor(bytes, b, j, i2);
-                            }
-                            i -= 4;
-                            long j3 = 1 + j;
-                            byte b2 = UnsafeUtil.getByte(bytes, j);
-                            if (b2 > -65 || (((b << Ascii.FS) + (b2 + 112)) >> 30) != 0) {
-                                break;
-                            }
-                            long j4 = 2 + j;
-                            if (UnsafeUtil.getByte(bytes, j3) > -65) {
-                                break;
-                            }
-                            j += 3;
-                            if (UnsafeUtil.getByte(bytes, j4) > -65) {
-                                break;
-                            }
-                        } else if (i2 < 2) {
-                            return unsafeIncompleteStateFor(bytes, b, j, i2);
-                        } else {
-                            i -= 3;
-                            long j5 = 1 + j;
-                            byte b3 = UnsafeUtil.getByte(bytes, j);
-                            if (b3 > -65 || ((b == -32 && b3 < -96) || (b == -19 && b3 >= -96))) {
-                                break;
-                            }
-                            j += 2;
-                            if (UnsafeUtil.getByte(bytes, j5) > -65) {
-                                break;
-                            }
-                        }
-                    } else if (i2 != 0) {
-                        i -= 2;
-                        if (b < -62) {
-                            break;
-                        }
-                        long j6 = 1 + j;
-                        if (UnsafeUtil.getByte(bytes, j) > -65) {
-                            break;
-                        }
-                        j = j6;
-                    } else {
-                        return b;
-                    }
-                } else {
-                    return 0;
-                }
-            }
-            return -1;
+        private static int partialIsValidUtf8(final byte[] r10, long r11, int r13) {
+            /*
+                int r0 = unsafeEstimateConsecutiveAscii(r10, r11, r13)
+                int r13 = r13 - r0
+                long r0 = (long) r0
+                long r11 = r11 + r0
+            L7:
+                r0 = 0
+                r1 = r0
+            L9:
+                r2 = 1
+                if (r13 <= 0) goto L1a
+                long r4 = r11 + r2
+                byte r1 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r11)
+                if (r1 < 0) goto L19
+                int r13 = r13 + (-1)
+                r11 = r4
+                goto L9
+            L19:
+                r11 = r4
+            L1a:
+                if (r13 != 0) goto L1d
+                return r0
+            L1d:
+                int r0 = r13 + (-1)
+                r4 = -32
+                r5 = -1
+                r6 = -65
+                if (r1 >= r4) goto L3a
+                if (r0 != 0) goto L29
+                return r1
+            L29:
+                int r13 = r13 + (-2)
+                r0 = -62
+                if (r1 < r0) goto L39
+                long r2 = r2 + r11
+                byte r11 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r11)
+                if (r11 <= r6) goto L37
+                goto L39
+            L37:
+                r11 = r2
+                goto L7
+            L39:
+                return r5
+            L3a:
+                r7 = -16
+                r8 = 2
+                if (r1 >= r7) goto L65
+                r7 = 2
+                if (r0 >= r7) goto L48
+                int r10 = unsafeIncompleteStateFor(r10, r1, r11, r0)
+                return r10
+            L48:
+                int r13 = r13 + (-3)
+                long r2 = r2 + r11
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r11)
+                if (r0 > r6) goto L64
+                r7 = -96
+                if (r1 != r4) goto L57
+                if (r0 < r7) goto L64
+            L57:
+                r4 = -19
+                if (r1 != r4) goto L5d
+                if (r0 >= r7) goto L64
+            L5d:
+                long r11 = r11 + r8
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r2)
+                if (r0 <= r6) goto L7
+            L64:
+                return r5
+            L65:
+                r4 = 3
+                if (r0 >= r4) goto L6d
+                int r10 = unsafeIncompleteStateFor(r10, r1, r11, r0)
+                return r10
+            L6d:
+                int r13 = r13 + (-4)
+                long r2 = r2 + r11
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r11)
+                if (r0 > r6) goto L8f
+                int r1 = r1 << 28
+                int r0 = r0 + 112
+                int r1 = r1 + r0
+                int r0 = r1 >> 30
+                if (r0 != 0) goto L8f
+                long r8 = r8 + r11
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r2)
+                if (r0 > r6) goto L8f
+                r0 = 3
+                long r11 = r11 + r0
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10, r8)
+                if (r0 <= r6) goto L7
+            L8f:
+                return r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.UnsafeProcessor.partialIsValidUtf8(byte[], long, int):int");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:22:0x0039, code lost:
-            return -1;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private static int partialIsValidUtf8(long address, int remaining) {
-            int unsafeEstimateConsecutiveAscii = unsafeEstimateConsecutiveAscii(address, remaining);
-            long j = address + unsafeEstimateConsecutiveAscii;
-            int i = remaining - unsafeEstimateConsecutiveAscii;
-            while (true) {
-                byte b = 0;
-                while (true) {
-                    if (i <= 0) {
-                        break;
-                    }
-                    long j2 = j + 1;
-                    b = UnsafeUtil.getByte(j);
-                    if (b < 0) {
-                        j = j2;
-                        break;
-                    }
-                    i--;
-                    j = j2;
-                }
-                if (i != 0) {
-                    int i2 = i - 1;
-                    if (b >= -32) {
-                        if (b >= -16) {
-                            if (i2 < 3) {
-                                return unsafeIncompleteStateFor(j, b, i2);
-                            }
-                            i -= 4;
-                            long j3 = 1 + j;
-                            byte b2 = UnsafeUtil.getByte(j);
-                            if (b2 > -65 || (((b << Ascii.FS) + (b2 + 112)) >> 30) != 0) {
-                                break;
-                            }
-                            long j4 = 2 + j;
-                            if (UnsafeUtil.getByte(j3) > -65) {
-                                break;
-                            }
-                            j += 3;
-                            if (UnsafeUtil.getByte(j4) > -65) {
-                                break;
-                            }
-                        } else if (i2 < 2) {
-                            return unsafeIncompleteStateFor(j, b, i2);
-                        } else {
-                            i -= 3;
-                            long j5 = 1 + j;
-                            byte b3 = UnsafeUtil.getByte(j);
-                            if (b3 > -65 || ((b == -32 && b3 < -96) || (b == -19 && b3 >= -96))) {
-                                break;
-                            }
-                            j += 2;
-                            if (UnsafeUtil.getByte(j5) > -65) {
-                                break;
-                            }
-                        }
-                    } else if (i2 != 0) {
-                        i -= 2;
-                        if (b < -62) {
-                            break;
-                        }
-                        long j6 = 1 + j;
-                        if (UnsafeUtil.getByte(j) > -65) {
-                            break;
-                        }
-                        j = j6;
-                    } else {
-                        return b;
-                    }
-                } else {
-                    return 0;
-                }
-            }
-            return -1;
+        private static int partialIsValidUtf8(long r10, int r12) {
+            /*
+                int r0 = unsafeEstimateConsecutiveAscii(r10, r12)
+                long r1 = (long) r0
+                long r10 = r10 + r1
+                int r12 = r12 - r0
+            L7:
+                r0 = 0
+                r1 = r0
+            L9:
+                r2 = 1
+                if (r12 <= 0) goto L1a
+                long r4 = r10 + r2
+                byte r1 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10)
+                if (r1 < 0) goto L19
+                int r12 = r12 + (-1)
+                r10 = r4
+                goto L9
+            L19:
+                r10 = r4
+            L1a:
+                if (r12 != 0) goto L1d
+                return r0
+            L1d:
+                int r0 = r12 + (-1)
+                r4 = -32
+                r5 = -1
+                r6 = -65
+                if (r1 >= r4) goto L3a
+                if (r0 != 0) goto L29
+                return r1
+            L29:
+                int r12 = r12 + (-2)
+                r0 = -62
+                if (r1 < r0) goto L39
+                long r2 = r2 + r10
+                byte r10 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10)
+                if (r10 <= r6) goto L37
+                goto L39
+            L37:
+                r10 = r2
+                goto L7
+            L39:
+                return r5
+            L3a:
+                r7 = -16
+                r8 = 2
+                if (r1 >= r7) goto L65
+                r7 = 2
+                if (r0 >= r7) goto L48
+                int r10 = unsafeIncompleteStateFor(r10, r1, r0)
+                return r10
+            L48:
+                int r12 = r12 + (-3)
+                long r2 = r2 + r10
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10)
+                if (r0 > r6) goto L64
+                r7 = -96
+                if (r1 != r4) goto L57
+                if (r0 < r7) goto L64
+            L57:
+                r4 = -19
+                if (r1 != r4) goto L5d
+                if (r0 >= r7) goto L64
+            L5d:
+                long r10 = r10 + r8
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r2)
+                if (r0 <= r6) goto L7
+            L64:
+                return r5
+            L65:
+                r4 = 3
+                if (r0 >= r4) goto L6d
+                int r10 = unsafeIncompleteStateFor(r10, r1, r0)
+                return r10
+            L6d:
+                int r12 = r12 + (-4)
+                long r2 = r2 + r10
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r10)
+                if (r0 > r6) goto L8f
+                int r1 = r1 << 28
+                int r0 = r0 + 112
+                int r1 = r1 + r0
+                int r0 = r1 >> 30
+                if (r0 != 0) goto L8f
+                long r8 = r8 + r10
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r2)
+                if (r0 > r6) goto L8f
+                r0 = 3
+                long r10 = r10 + r0
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r8)
+                if (r0 <= r6) goto L7
+            L8f:
+                return r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.Utf8.UnsafeProcessor.partialIsValidUtf8(long, int):int");
         }
 
         private static int unsafeIncompleteStateFor(byte[] bytes, int byte1, long offset, int remaining) {
@@ -1447,9 +1357,7 @@ public final class Utf8 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class DecodeUtil {
+    private static class DecodeUtil {
         private static char highSurrogate(int codePoint) {
             return (char) ((codePoint >>> 10) + okio.Utf8.HIGH_SURROGATE_HEADER);
         }
@@ -1458,17 +1366,14 @@ public final class Utf8 {
             return b > -65;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static boolean isOneByte(byte b) {
             return b >= 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static boolean isThreeBytes(byte b) {
             return b < -16;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static boolean isTwoBytes(byte b) {
             return b < -32;
         }
@@ -1484,12 +1389,10 @@ public final class Utf8 {
         private DecodeUtil() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void handleOneByte(byte byte1, char[] resultArr, int resultPos) {
             resultArr[resultPos] = (char) byte1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void handleTwoBytes(byte byte1, byte byte2, char[] resultArr, int resultPos) throws InvalidProtocolBufferException {
             if (byte1 < -62 || isNotTrailingByte(byte2)) {
                 throw InvalidProtocolBufferException.invalidUtf8();
@@ -1497,7 +1400,6 @@ public final class Utf8 {
             resultArr[resultPos] = (char) (((byte1 & Ascii.US) << 6) | trailingByteValue(byte2));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void handleThreeBytes(byte byte1, byte byte2, byte byte3, char[] resultArr, int resultPos) throws InvalidProtocolBufferException {
             if (isNotTrailingByte(byte2) || ((byte1 == -32 && byte2 < -96) || ((byte1 == -19 && byte2 >= -96) || isNotTrailingByte(byte3)))) {
                 throw InvalidProtocolBufferException.invalidUtf8();
@@ -1505,7 +1407,6 @@ public final class Utf8 {
             resultArr[resultPos] = (char) (((byte1 & Ascii.SI) << 12) | (trailingByteValue(byte2) << 6) | trailingByteValue(byte3));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void handleFourBytes(byte byte1, byte byte2, byte byte3, byte byte4, char[] resultArr, int resultPos) throws InvalidProtocolBufferException {
             if (isNotTrailingByte(byte2) || (((byte1 << Ascii.FS) + (byte2 + 112)) >> 30) != 0 || isNotTrailingByte(byte3) || isNotTrailingByte(byte4)) {
                 throw InvalidProtocolBufferException.invalidUtf8();

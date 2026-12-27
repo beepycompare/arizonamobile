@@ -8,18 +8,17 @@ import android.view.View;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.SharedValues;
-/* loaded from: classes2.dex */
 public class ReactiveGuide extends View implements SharedValues.SharedValuesListener {
     private boolean mAnimateChange;
     private boolean mApplyToAllConstraintSets;
     private int mApplyToConstraintSetId;
     private int mAttributeId;
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
     }
 
@@ -118,7 +117,7 @@ public class ReactiveGuide extends View implements SharedValues.SharedValuesList
         this.mAnimateChange = z;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         setMeasuredDimension(0, 0);
     }
@@ -141,7 +140,7 @@ public class ReactiveGuide extends View implements SharedValues.SharedValuesList
         setLayoutParams(layoutParams);
     }
 
-    @Override // androidx.constraintlayout.widget.SharedValues.SharedValuesListener
+    @Override
     public void onNewValue(int i, int i2, int i3) {
         setGuidelineBegin(i2);
         int id = getId();

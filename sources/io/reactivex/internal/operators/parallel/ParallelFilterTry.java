@@ -1,10 +1,7 @@
 package io.reactivex.internal.operators.parallel;
 
-import io.reactivex.exceptions.CompositeException;
-import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.BiFunction;
 import io.reactivex.functions.Predicate;
-import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.fuseable.ConditionalSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.parallel.ParallelFailureHandling;
@@ -12,7 +9,6 @@ import io.reactivex.parallel.ParallelFlowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
     final BiFunction<? super Long, ? super Throwable, ParallelFailureHandling> errorHandler;
     final Predicate<? super T> predicate;
@@ -24,7 +20,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
         this.errorHandler = biFunction;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super T>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;
@@ -41,14 +37,12 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
         }
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class BaseFilterSubscriber<T> implements ConditionalSubscriber<T>, Subscription {
+    static abstract class BaseFilterSubscriber<T> implements ConditionalSubscriber<T>, Subscription {
         boolean done;
         final BiFunction<? super Long, ? super Throwable, ParallelFailureHandling> errorHandler;
         final Predicate<? super T> predicate;
@@ -59,17 +53,17 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             this.errorHandler = biFunction;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             this.upstream.cancel();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onNext(T t) {
             if (tryOnNext(t) || this.done) {
                 return;
@@ -78,7 +72,6 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelFilterSubscriber<T> extends BaseFilterSubscriber<T> {
         final Subscriber<? super T> downstream;
 
@@ -87,7 +80,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -95,55 +88,72 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             }
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:17:0x003d  */
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public boolean tryOnNext(T t) {
-            int i;
-            if (!this.done) {
-                long j = 0;
-                do {
-                    try {
-                        if (this.predicate.test(t)) {
-                            this.downstream.onNext(t);
-                            return true;
-                        }
-                        return false;
-                    } catch (Throwable th) {
-                        Exceptions.throwIfFatal(th);
-                        try {
-                            j++;
-                            i = AnonymousClass1.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling[((ParallelFailureHandling) ObjectHelper.requireNonNull(this.errorHandler.apply(Long.valueOf(j), th), "The errorHandler returned a null item")).ordinal()];
-                            if (i != 1) {
-                                if (i != 2) {
-                                }
-                                return false;
-                            }
-                        } catch (Throwable th2) {
-                            Exceptions.throwIfFatal(th2);
-                            cancel();
-                            onError(new CompositeException(th, th2));
-                        }
-                    }
-                } while (i != 1);
-                if (i != 2) {
-                    if (i == 3) {
-                        cancel();
-                        onComplete();
-                    } else {
-                        cancel();
-                        onError(th);
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        public boolean tryOnNext(T r10) {
+            /*
+                r9 = this;
+                boolean r0 = r9.done
+                r1 = 0
+                if (r0 != 0) goto L63
+                r2 = 0
+            L7:
+                r0 = 1
+                io.reactivex.functions.Predicate<? super T> r4 = r9.predicate     // Catch: java.lang.Throwable -> L17
+                boolean r2 = r4.test(r10)     // Catch: java.lang.Throwable -> L17
+                if (r2 == 0) goto L16
+                org.reactivestreams.Subscriber<? super T> r9 = r9.downstream
+                r9.onNext(r10)
+                return r0
+            L16:
+                return r1
+            L17:
+                r4 = move-exception
+                io.reactivex.exceptions.Exceptions.throwIfFatal(r4)
+                r5 = 2
+                io.reactivex.functions.BiFunction<? super java.lang.Long, ? super java.lang.Throwable, io.reactivex.parallel.ParallelFailureHandling> r6 = r9.errorHandler     // Catch: java.lang.Throwable -> L4e
+                r7 = 1
+                long r2 = r2 + r7
+                java.lang.Long r7 = java.lang.Long.valueOf(r2)     // Catch: java.lang.Throwable -> L4e
+                java.lang.Object r6 = r6.apply(r7, r4)     // Catch: java.lang.Throwable -> L4e
+                java.lang.String r7 = "The errorHandler returned a null item"
+                java.lang.Object r6 = io.reactivex.internal.functions.ObjectHelper.requireNonNull(r6, r7)     // Catch: java.lang.Throwable -> L4e
+                io.reactivex.parallel.ParallelFailureHandling r6 = (io.reactivex.parallel.ParallelFailureHandling) r6     // Catch: java.lang.Throwable -> L4e
+                int[] r7 = io.reactivex.internal.operators.parallel.ParallelFilterTry.AnonymousClass1.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling
+                int r6 = r6.ordinal()
+                r6 = r7[r6]
+                if (r6 == r0) goto L7
+                if (r6 == r5) goto L4d
+                r10 = 3
+                if (r6 == r10) goto L47
+                r9.cancel()
+                r9.onError(r4)
+                return r1
+            L47:
+                r9.cancel()
+                r9.onComplete()
+            L4d:
+                return r1
+            L4e:
+                r10 = move-exception
+                io.reactivex.exceptions.Exceptions.throwIfFatal(r10)
+                r9.cancel()
+                io.reactivex.exceptions.CompositeException r2 = new io.reactivex.exceptions.CompositeException
+                java.lang.Throwable[] r3 = new java.lang.Throwable[r5]
+                r3[r1] = r4
+                r3[r0] = r10
+                r2.<init>(r3)
+                r9.onError(r2)
+            L63:
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.parallel.ParallelFilterTry.ParallelFilterSubscriber.tryOnNext(java.lang.Object):boolean");
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -153,7 +163,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -163,10 +173,8 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
         }
     }
 
-    /* renamed from: io.reactivex.internal.operators.parallel.ParallelFilterTry$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$io$reactivex$parallel$ParallelFailureHandling;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$io$reactivex$parallel$ParallelFailureHandling;
 
         static {
             int[] iArr = new int[ParallelFailureHandling.values().length];
@@ -186,7 +194,6 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelFilterConditionalSubscriber<T> extends BaseFilterSubscriber<T> {
         final ConditionalSubscriber<? super T> downstream;
 
@@ -195,7 +202,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             this.downstream = conditionalSubscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -203,51 +210,73 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             }
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:18:0x0040  */
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public boolean tryOnNext(T t) {
-            int i;
-            if (!this.done) {
-                long j = 0;
-                do {
-                    try {
-                        return this.predicate.test(t) && this.downstream.tryOnNext(t);
-                    } catch (Throwable th) {
-                        Exceptions.throwIfFatal(th);
-                        try {
-                            j++;
-                            i = AnonymousClass1.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling[((ParallelFailureHandling) ObjectHelper.requireNonNull(this.errorHandler.apply(Long.valueOf(j), th), "The errorHandler returned a null item")).ordinal()];
-                            if (i != 1) {
-                                if (i != 2) {
-                                }
-                                return false;
-                            }
-                        } catch (Throwable th2) {
-                            Exceptions.throwIfFatal(th2);
-                            cancel();
-                            onError(new CompositeException(th, th2));
-                        }
-                    }
-                } while (i != 1);
-                if (i != 2) {
-                    if (i == 3) {
-                        cancel();
-                        onComplete();
-                    } else {
-                        cancel();
-                        onError(th);
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        public boolean tryOnNext(T r10) {
+            /*
+                r9 = this;
+                boolean r0 = r9.done
+                r1 = 0
+                if (r0 != 0) goto L66
+                r2 = 0
+            L7:
+                r0 = 1
+                io.reactivex.functions.Predicate<? super T> r4 = r9.predicate     // Catch: java.lang.Throwable -> L1a
+                boolean r2 = r4.test(r10)     // Catch: java.lang.Throwable -> L1a
+                if (r2 == 0) goto L19
+                io.reactivex.internal.fuseable.ConditionalSubscriber<? super T> r9 = r9.downstream
+                boolean r9 = r9.tryOnNext(r10)
+                if (r9 == 0) goto L19
+                r1 = r0
+            L19:
+                return r1
+            L1a:
+                r4 = move-exception
+                io.reactivex.exceptions.Exceptions.throwIfFatal(r4)
+                r5 = 2
+                io.reactivex.functions.BiFunction<? super java.lang.Long, ? super java.lang.Throwable, io.reactivex.parallel.ParallelFailureHandling> r6 = r9.errorHandler     // Catch: java.lang.Throwable -> L51
+                r7 = 1
+                long r2 = r2 + r7
+                java.lang.Long r7 = java.lang.Long.valueOf(r2)     // Catch: java.lang.Throwable -> L51
+                java.lang.Object r6 = r6.apply(r7, r4)     // Catch: java.lang.Throwable -> L51
+                java.lang.String r7 = "The errorHandler returned a null item"
+                java.lang.Object r6 = io.reactivex.internal.functions.ObjectHelper.requireNonNull(r6, r7)     // Catch: java.lang.Throwable -> L51
+                io.reactivex.parallel.ParallelFailureHandling r6 = (io.reactivex.parallel.ParallelFailureHandling) r6     // Catch: java.lang.Throwable -> L51
+                int[] r7 = io.reactivex.internal.operators.parallel.ParallelFilterTry.AnonymousClass1.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling
+                int r6 = r6.ordinal()
+                r6 = r7[r6]
+                if (r6 == r0) goto L7
+                if (r6 == r5) goto L50
+                r10 = 3
+                if (r6 == r10) goto L4a
+                r9.cancel()
+                r9.onError(r4)
+                return r1
+            L4a:
+                r9.cancel()
+                r9.onComplete()
+            L50:
+                return r1
+            L51:
+                r10 = move-exception
+                io.reactivex.exceptions.Exceptions.throwIfFatal(r10)
+                r9.cancel()
+                io.reactivex.exceptions.CompositeException r2 = new io.reactivex.exceptions.CompositeException
+                java.lang.Throwable[] r3 = new java.lang.Throwable[r5]
+                r3[r1] = r4
+                r3[r0] = r10
+                r2.<init>(r3)
+                r9.onError(r2)
+            L66:
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.parallel.ParallelFilterTry.ParallelFilterConditionalSubscriber.tryOnNext(java.lang.Object):boolean");
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -257,7 +286,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

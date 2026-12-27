@@ -3,26 +3,20 @@ package com.google.common.eventbus;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Queues;
 import java.util.Iterator;
-import java.util.Objects;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class Dispatcher {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void dispatch(Object event, Iterator<Subscriber> subscribers);
+abstract class Dispatcher {
+    abstract void dispatch(Object event, Iterator<Subscriber> subscribers);
 
     Dispatcher() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Dispatcher perThreadDispatchQueue() {
+    static Dispatcher perThreadDispatchQueue() {
         return new PerThreadQueuedDispatcher();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Dispatcher legacyAsync() {
+    static Dispatcher legacyAsync() {
         return new LegacyAsyncDispatcher();
     }
 
@@ -30,67 +24,86 @@ public abstract class Dispatcher {
         return ImmediateDispatcher.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class PerThreadQueuedDispatcher extends Dispatcher {
+    private static final class PerThreadQueuedDispatcher extends Dispatcher {
         private final ThreadLocal<Boolean> dispatching;
         private final ThreadLocal<Queue<Event>> queue;
 
         private PerThreadQueuedDispatcher() {
-            this.queue = new ThreadLocal<Queue<Event>>() { // from class: com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.1
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // java.lang.ThreadLocal
+            this.queue = new ThreadLocal<Queue<Event>>() {
+                @Override
                 public Queue<Event> initialValue() {
                     return Queues.newArrayDeque();
                 }
             };
-            this.dispatching = new ThreadLocal<Boolean>() { // from class: com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.2
-                /* JADX INFO: Access modifiers changed from: protected */
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // java.lang.ThreadLocal
+            this.dispatching = new ThreadLocal<Boolean>() {
+                @Override
                 public Boolean initialValue() {
                     return false;
                 }
             };
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:19:0x0059 A[SYNTHETIC] */
-        /* JADX WARN: Removed duplicated region for block: B:7:0x003d A[Catch: all -> 0x0064, LOOP:1: B:7:0x003d->B:9:0x0047, LOOP_START, TryCatch #0 {all -> 0x0064, blocks: (B:5:0x0035, B:7:0x003d, B:9:0x0047), top: B:17:0x0035 }] */
-        @Override // com.google.common.eventbus.Dispatcher
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        void dispatch(Object event, Iterator<Subscriber> subscribers) {
-            Preconditions.checkNotNull(event);
-            Preconditions.checkNotNull(subscribers);
-            Queue queue = (Queue) Objects.requireNonNull(this.queue.get());
-            queue.offer(new Event(event, subscribers));
-            if (this.dispatching.get().booleanValue()) {
-                return;
-            }
-            this.dispatching.set(true);
-            while (true) {
-                try {
-                    Event event2 = (Event) queue.poll();
-                    if (event2 == null) {
-                        while (true) {
-                            if (event2.subscribers.hasNext()) {
-                                ((Subscriber) event2.subscribers.next()).dispatchEvent(event2.event);
-                            }
-                        }
-                        Event event22 = (Event) queue.poll();
-                        if (event22 == null) {
-                            return;
-                        }
-                    }
-                } finally {
-                    this.dispatching.remove();
-                    this.queue.remove();
-                }
-            }
+        void dispatch(java.lang.Object r4, java.util.Iterator<com.google.common.eventbus.Subscriber> r5) {
+            /*
+                r3 = this;
+                com.google.common.base.Preconditions.checkNotNull(r4)
+                com.google.common.base.Preconditions.checkNotNull(r5)
+                java.lang.ThreadLocal<java.util.Queue<com.google.common.eventbus.Dispatcher$PerThreadQueuedDispatcher$Event>> r0 = r3.queue
+                java.lang.Object r0 = r0.get()
+                java.util.Queue r0 = (java.util.Queue) r0
+                java.lang.Object r0 = java.util.Objects.requireNonNull(r0)
+                java.util.Queue r0 = (java.util.Queue) r0
+                com.google.common.eventbus.Dispatcher$PerThreadQueuedDispatcher$Event r1 = new com.google.common.eventbus.Dispatcher$PerThreadQueuedDispatcher$Event
+                r2 = 0
+                r1.<init>(r4, r5)
+                r0.offer(r1)
+                java.lang.ThreadLocal<java.lang.Boolean> r4 = r3.dispatching
+                java.lang.Object r4 = r4.get()
+                java.lang.Boolean r4 = (java.lang.Boolean) r4
+                boolean r4 = r4.booleanValue()
+                if (r4 != 0) goto L70
+                java.lang.ThreadLocal<java.lang.Boolean> r4 = r3.dispatching
+                r5 = 1
+                java.lang.Boolean r5 = java.lang.Boolean.valueOf(r5)
+                r4.set(r5)
+            L35:
+                java.lang.Object r4 = r0.poll()     // Catch: java.lang.Throwable -> L64
+                com.google.common.eventbus.Dispatcher$PerThreadQueuedDispatcher$Event r4 = (com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.Event) r4     // Catch: java.lang.Throwable -> L64
+                if (r4 == 0) goto L59
+            L3d:
+                java.util.Iterator r5 = com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.Event.access$400(r4)     // Catch: java.lang.Throwable -> L64
+                boolean r5 = r5.hasNext()     // Catch: java.lang.Throwable -> L64
+                if (r5 == 0) goto L35
+                java.util.Iterator r5 = com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.Event.access$400(r4)     // Catch: java.lang.Throwable -> L64
+                java.lang.Object r5 = r5.next()     // Catch: java.lang.Throwable -> L64
+                com.google.common.eventbus.Subscriber r5 = (com.google.common.eventbus.Subscriber) r5     // Catch: java.lang.Throwable -> L64
+                java.lang.Object r1 = com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.Event.access$500(r4)     // Catch: java.lang.Throwable -> L64
+                r5.dispatchEvent(r1)     // Catch: java.lang.Throwable -> L64
+                goto L3d
+            L59:
+                java.lang.ThreadLocal<java.lang.Boolean> r4 = r3.dispatching
+                r4.remove()
+                java.lang.ThreadLocal<java.util.Queue<com.google.common.eventbus.Dispatcher$PerThreadQueuedDispatcher$Event>> r3 = r3.queue
+                r3.remove()
+                return
+            L64:
+                r4 = move-exception
+                java.lang.ThreadLocal<java.lang.Boolean> r5 = r3.dispatching
+                r5.remove()
+                java.lang.ThreadLocal<java.util.Queue<com.google.common.eventbus.Dispatcher$PerThreadQueuedDispatcher$Event>> r3 = r3.queue
+                r3.remove()
+                throw r4
+            L70:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.common.eventbus.Dispatcher.PerThreadQueuedDispatcher.dispatch(java.lang.Object, java.util.Iterator):void");
         }
 
-        /* loaded from: classes4.dex */
         private static final class Event {
             private final Object event;
             private final Iterator<Subscriber> subscribers;
@@ -102,7 +115,6 @@ public abstract class Dispatcher {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class LegacyAsyncDispatcher extends Dispatcher {
         private final ConcurrentLinkedQueue<EventWithSubscriber> queue;
 
@@ -110,7 +122,7 @@ public abstract class Dispatcher {
             this.queue = Queues.newConcurrentLinkedQueue();
         }
 
-        @Override // com.google.common.eventbus.Dispatcher
+        @Override
         void dispatch(Object event, Iterator<Subscriber> subscribers) {
             Preconditions.checkNotNull(event);
             while (subscribers.hasNext()) {
@@ -125,7 +137,6 @@ public abstract class Dispatcher {
             }
         }
 
-        /* loaded from: classes4.dex */
         private static final class EventWithSubscriber {
             private final Object event;
             private final Subscriber subscriber;
@@ -137,14 +148,13 @@ public abstract class Dispatcher {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ImmediateDispatcher extends Dispatcher {
         private static final ImmediateDispatcher INSTANCE = new ImmediateDispatcher();
 
         private ImmediateDispatcher() {
         }
 
-        @Override // com.google.common.eventbus.Dispatcher
+        @Override
         void dispatch(Object event, Iterator<Subscriber> subscribers) {
             Preconditions.checkNotNull(event);
             while (subscribers.hasNext()) {

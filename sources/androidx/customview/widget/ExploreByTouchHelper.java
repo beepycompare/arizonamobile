@@ -19,7 +19,6 @@ import androidx.customview.widget.FocusStrategy;
 import androidx.media3.extractor.ts.TsExtractor;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
     private static final String DEFAULT_CLASS_NAME = "android.view.View";
     public static final int HOST_ID = -1;
@@ -28,19 +27,19 @@ public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
     private final AccessibilityManager mManager;
     private MyNodeProvider mNodeProvider;
     private static final Rect INVALID_BOUNDS = new Rect(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-    private static final FocusStrategy.BoundsAdapter<AccessibilityNodeInfoCompat> NODE_ADAPTER = new FocusStrategy.BoundsAdapter<AccessibilityNodeInfoCompat>() { // from class: androidx.customview.widget.ExploreByTouchHelper.1
-        @Override // androidx.customview.widget.FocusStrategy.BoundsAdapter
+    private static final FocusStrategy.BoundsAdapter<AccessibilityNodeInfoCompat> NODE_ADAPTER = new FocusStrategy.BoundsAdapter<AccessibilityNodeInfoCompat>() {
+        @Override
         public void obtainBounds(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat, Rect rect) {
             accessibilityNodeInfoCompat.getBoundsInScreen(rect);
         }
     };
-    private static final FocusStrategy.CollectionAdapter<SparseArrayCompat<AccessibilityNodeInfoCompat>, AccessibilityNodeInfoCompat> SPARSE_VALUES_ADAPTER = new FocusStrategy.CollectionAdapter<SparseArrayCompat<AccessibilityNodeInfoCompat>, AccessibilityNodeInfoCompat>() { // from class: androidx.customview.widget.ExploreByTouchHelper.2
-        @Override // androidx.customview.widget.FocusStrategy.CollectionAdapter
+    private static final FocusStrategy.CollectionAdapter<SparseArrayCompat<AccessibilityNodeInfoCompat>, AccessibilityNodeInfoCompat> SPARSE_VALUES_ADAPTER = new FocusStrategy.CollectionAdapter<SparseArrayCompat<AccessibilityNodeInfoCompat>, AccessibilityNodeInfoCompat>() {
+        @Override
         public AccessibilityNodeInfoCompat get(SparseArrayCompat<AccessibilityNodeInfoCompat> sparseArrayCompat, int i) {
             return sparseArrayCompat.valueAt(i);
         }
 
-        @Override // androidx.customview.widget.FocusStrategy.CollectionAdapter
+        @Override
         public int size(SparseArrayCompat<AccessibilityNodeInfoCompat> sparseArrayCompat) {
             return sparseArrayCompat.size();
         }
@@ -98,7 +97,7 @@ public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
         }
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
+    @Override
     public AccessibilityNodeProviderCompat getAccessibilityNodeProvider(View view) {
         if (this.mNodeProvider == null) {
             this.mNodeProvider = new MyNodeProvider();
@@ -299,7 +298,7 @@ public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
         return obtain;
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
+    @Override
     public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(view, accessibilityEvent);
         onPopulateEventForHost(accessibilityEvent);
@@ -346,7 +345,7 @@ public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
         return obtain;
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
+    @Override
     public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         onPopulateNodeForHost(accessibilityNodeInfoCompat);
@@ -524,22 +523,21 @@ public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
         accessibilityNodeInfoCompat.setBoundsInScreen(rect2);
     }
 
-    /* loaded from: classes2.dex */
     private class MyNodeProvider extends AccessibilityNodeProviderCompat {
         MyNodeProvider() {
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public AccessibilityNodeInfoCompat createAccessibilityNodeInfo(int i) {
             return AccessibilityNodeInfoCompat.obtain(ExploreByTouchHelper.this.obtainAccessibilityNodeInfo(i));
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public boolean performAction(int i, int i2, Bundle bundle) {
             return ExploreByTouchHelper.this.performAction(i, i2, bundle);
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public AccessibilityNodeInfoCompat findFocus(int i) {
             ExploreByTouchHelper exploreByTouchHelper = ExploreByTouchHelper.this;
             int i2 = i == 2 ? exploreByTouchHelper.mAccessibilityFocusedVirtualViewId : exploreByTouchHelper.mKeyboardFocusedVirtualViewId;

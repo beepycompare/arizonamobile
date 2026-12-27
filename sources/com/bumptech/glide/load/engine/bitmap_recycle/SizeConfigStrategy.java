@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public class SizeConfigStrategy implements LruPoolStrategy {
     private static final Bitmap.Config[] ALPHA_8_IN_CONFIGS;
     private static final Bitmap.Config[] ARGB_4444_IN_CONFIGS;
@@ -34,7 +33,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         ALPHA_8_IN_CONFIGS = new Bitmap.Config[]{Bitmap.Config.ALPHA_8};
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public void put(Bitmap bitmap) {
         Key key = this.keyPool.get(Util.getBitmapByteSize(bitmap), bitmap.getConfig());
         this.groupedMap.put(key, bitmap);
@@ -43,7 +42,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         sizesForConfig.put(Integer.valueOf(key.size), Integer.valueOf(num != null ? 1 + num.intValue() : 1));
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public Bitmap get(int i, int i2, Bitmap.Config config) {
         Key findBestKey = findBestKey(Util.getBitmapByteSize(i, i2, config), config);
         Bitmap bitmap = this.groupedMap.get(findBestKey);
@@ -75,7 +74,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         return key;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public Bitmap removeLast() {
         Bitmap removeLast = this.groupedMap.removeLast();
         if (removeLast != null) {
@@ -107,17 +106,17 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         return navigableMap;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public String logBitmap(Bitmap bitmap) {
         return getBitmapString(Util.getBitmapByteSize(bitmap), bitmap.getConfig());
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public String logBitmap(int i, int i2, Bitmap.Config config) {
         return getBitmapString(Util.getBitmapByteSize(i, i2, config), config);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public int getSize(Bitmap bitmap) {
         return Util.getBitmapByteSize(bitmap);
     }
@@ -133,9 +132,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         return append.append(")}").toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class KeyPool extends BaseKeyPool<Key> {
+    static class KeyPool extends BaseKeyPool<Key> {
         KeyPool() {
         }
 
@@ -145,16 +142,13 @@ public class SizeConfigStrategy implements LruPoolStrategy {
             return key;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.BaseKeyPool
+        @Override
         public Key create() {
             return new Key(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Key implements Poolable {
+    static final class Key implements Poolable {
         private Bitmap.Config config;
         private final KeyPool pool;
         int size;
@@ -173,7 +167,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
             this.config = config;
         }
 
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.Poolable
+        @Override
         public void offer() {
             this.pool.offer(this);
         }
@@ -220,11 +214,8 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         return ARGB_8888_IN_CONFIGS;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.bumptech.glide.load.engine.bitmap_recycle.SizeConfigStrategy$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$android$graphics$Bitmap$Config;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$android$graphics$Bitmap$Config;
 
         static {
             int[] iArr = new int[Bitmap.Config.values().length];

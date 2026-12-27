@@ -3,7 +3,6 @@ package com.miami.game.core.privacy;
 import com.miami.game.core.local.repository.common.LocalRepository;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class privacyInteractor_Factory implements Factory<privacyInteractor> {
     private final Provider<LocalRepository> localRepositoryProvider;
 
@@ -11,7 +10,7 @@ public final class privacyInteractor_Factory implements Factory<privacyInteracto
         this.localRepositoryProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public privacyInteractor get() {
         return newInstance(this.localRepositoryProvider.get());
     }

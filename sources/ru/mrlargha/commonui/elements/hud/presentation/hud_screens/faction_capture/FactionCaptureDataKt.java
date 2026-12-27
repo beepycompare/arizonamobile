@@ -10,9 +10,7 @@ import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.utils.MapperKt;
-/* compiled from: FactionCaptureData.kt */
 @Metadata(d1 = {"\u0000\u001e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\u001a\u000e\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\u0000\u001a\u0014\u0010\u0003\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u0002H\u0000\u001a\u0012\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u0006\u0010\u0006\u001a\u00020\u0007H\u0000\u001a\u0010\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\nH\u0000\"\u000e\u0010\u000b\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"toInitialStateOrNull", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/faction_capture/FactionCaptureState;", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/faction_capture/FactionCaptureData;", "merge", "update", "parseFactionCapturePayload", "payload", "", "formatFactionCaptureTime", "totalSeconds", "", "SECONDS_PER_MINUTE", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class FactionCaptureDataKt {
     private static final int SECONDS_PER_MINUTE = 60;
 
@@ -67,19 +65,19 @@ public final class FactionCaptureDataKt {
     }
 
     public static final FactionCaptureData parseFactionCapturePayload(String payload) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         Intrinsics.checkNotNullParameter(payload, "payload");
         if (StringsKt.isBlank(payload)) {
             return null;
         }
         try {
             Result.Companion companion = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl((FactionCaptureData) MapperKt.getGson().fromJson(payload, (Class<Object>) FactionCaptureData.class));
+            m9975constructorimpl = Result.m9975constructorimpl((FactionCaptureData) MapperKt.getGson().fromJson(payload, (Class<Object>) FactionCaptureData.class));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
+        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
     }
 
     public static final String formatFactionCaptureTime(int i) {

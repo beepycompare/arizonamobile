@@ -3,22 +3,20 @@ package com.google.android.material.shape;
 import android.graphics.Outline;
 import android.view.View;
 import android.view.ViewOutlineProvider;
-/* loaded from: classes4.dex */
 class ShapeableDelegateV22 extends ShapeableDelegate {
     private boolean canUseViewOutline = false;
     private float cornerRadius = 0.0f;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShapeableDelegateV22(View view) {
+    ShapeableDelegateV22(View view) {
         initMaskOutlineProvider(view);
     }
 
-    @Override // com.google.android.material.shape.ShapeableDelegate
+    @Override
     boolean shouldUseCompatClipping() {
         return !this.canUseViewOutline || this.forceCompatClippingEnabled;
     }
 
-    @Override // com.google.android.material.shape.ShapeableDelegate
+    @Override
     void invalidateClippingMethod(View view) {
         this.cornerRadius = getDefaultCornerRadius();
         this.canUseViewOutline = isShapeRoundRect() || offsetZeroCornerEdgeBoundsIfPossible();
@@ -81,8 +79,8 @@ class ShapeableDelegateV22 extends ShapeableDelegate {
     }
 
     private void initMaskOutlineProvider(View view) {
-        view.setOutlineProvider(new ViewOutlineProvider() { // from class: com.google.android.material.shape.ShapeableDelegateV22.1
-            @Override // android.view.ViewOutlineProvider
+        view.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
             public void getOutline(View view2, Outline outline) {
                 if (ShapeableDelegateV22.this.shapeAppearanceModel == null || ShapeableDelegateV22.this.maskBounds.isEmpty()) {
                     return;

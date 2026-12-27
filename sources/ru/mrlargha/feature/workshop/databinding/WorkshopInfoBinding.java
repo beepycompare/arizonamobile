@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class WorkshopInfoBinding implements ViewBinding {
     private final CustomCardView rootView;
     public final TextView tvInfo;
@@ -18,7 +17,7 @@ public final class WorkshopInfoBinding implements ViewBinding {
         this.tvInfo = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

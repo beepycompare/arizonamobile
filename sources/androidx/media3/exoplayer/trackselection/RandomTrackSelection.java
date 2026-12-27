@@ -12,22 +12,20 @@ import androidx.media3.exoplayer.trackselection.TrackSelectionUtil;
 import androidx.media3.exoplayer.upstream.BandwidthMeter;
 import java.util.List;
 import java.util.Random;
-/* loaded from: classes3.dex */
 public final class RandomTrackSelection extends BaseTrackSelection {
     private final Random random;
     private int selectedIndex;
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public Object getSelectionData() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public int getSelectionReason() {
         return 3;
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements ExoTrackSelection.Factory {
         private final Random random;
 
@@ -39,19 +37,17 @@ public final class RandomTrackSelection extends BaseTrackSelection {
             this.random = new Random(i);
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection.Factory
+        @Override
         public ExoTrackSelection[] createTrackSelections(ExoTrackSelection.Definition[] definitionArr, BandwidthMeter bandwidthMeter, MediaSource.MediaPeriodId mediaPeriodId, Timeline timeline) {
-            return TrackSelectionUtil.createTrackSelectionsForDefinitions(definitionArr, new TrackSelectionUtil.AdaptiveTrackSelectionFactory() { // from class: androidx.media3.exoplayer.trackselection.RandomTrackSelection$Factory$$ExternalSyntheticLambda0
-                @Override // androidx.media3.exoplayer.trackselection.TrackSelectionUtil.AdaptiveTrackSelectionFactory
+            return TrackSelectionUtil.createTrackSelectionsForDefinitions(definitionArr, new TrackSelectionUtil.AdaptiveTrackSelectionFactory() {
+                @Override
                 public final ExoTrackSelection createAdaptiveTrackSelection(ExoTrackSelection.Definition definition) {
                     return RandomTrackSelection.Factory.this.m8993xa167648d(definition);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$createTrackSelections$0$androidx-media3-exoplayer-trackselection-RandomTrackSelection$Factory  reason: not valid java name */
-        public /* synthetic */ ExoTrackSelection m8993xa167648d(ExoTrackSelection.Definition definition) {
+        ExoTrackSelection m8993xa167648d(ExoTrackSelection.Definition definition) {
             return new RandomTrackSelection(definition.group, definition.tracks, definition.type, this.random);
         }
     }
@@ -62,7 +58,7 @@ public final class RandomTrackSelection extends BaseTrackSelection {
         this.selectedIndex = random.nextInt(this.length);
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void updateSelectedTrack(long j, long j2, long j3, List<? extends MediaChunk> list, MediaChunkIterator[] mediaChunkIteratorArr) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         int i = 0;
@@ -87,7 +83,7 @@ public final class RandomTrackSelection extends BaseTrackSelection {
         }
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public int getSelectedIndex() {
         return this.selectedIndex;
     }

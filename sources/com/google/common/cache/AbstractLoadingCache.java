@@ -7,12 +7,11 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractLoadingCache<K, V> extends AbstractCache<K, V> implements LoadingCache<K, V> {
     protected AbstractLoadingCache() {
     }
 
-    @Override // com.google.common.cache.LoadingCache
+    @Override
     public V getUnchecked(K key) {
         try {
             return get(key);
@@ -21,7 +20,7 @@ public abstract class AbstractLoadingCache<K, V> extends AbstractCache<K, V> imp
         }
     }
 
-    @Override // com.google.common.cache.LoadingCache
+    @Override
     public ImmutableMap<K, V> getAll(Iterable<? extends K> keys) throws ExecutionException {
         LinkedHashMap newLinkedHashMap = Maps.newLinkedHashMap();
         for (K k : keys) {
@@ -32,12 +31,12 @@ public abstract class AbstractLoadingCache<K, V> extends AbstractCache<K, V> imp
         return ImmutableMap.copyOf((Map) newLinkedHashMap);
     }
 
-    @Override // com.google.common.cache.LoadingCache, com.google.common.base.Function
+    @Override
     public final V apply(K key) {
         return getUnchecked(key);
     }
 
-    @Override // com.google.common.cache.LoadingCache
+    @Override
     public void refresh(K key) {
         throw new UnsupportedOperationException();
     }

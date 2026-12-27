@@ -1,10 +1,8 @@
 package androidx.datastore.preferences.protobuf;
 
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public abstract class UnknownFieldSchema<T, B> {
+abstract class UnknownFieldSchema<T, B> {
     static final int DEFAULT_RECURSION_LIMIT = 100;
     private static volatile int recursionLimit = 100;
 
@@ -14,51 +12,40 @@ public abstract class UnknownFieldSchema<T, B> {
 
     abstract void addGroup(B fields, int number, T subFieldSet);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void addLengthDelimited(B fields, int number, ByteString value);
+    abstract void addLengthDelimited(B fields, int number, ByteString value);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void addVarint(B fields, int number, long value);
+    abstract void addVarint(B fields, int number, long value);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract B getBuilderFromMessage(Object message);
+    abstract B getBuilderFromMessage(Object message);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract T getFromMessage(Object message);
+    abstract T getFromMessage(Object message);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getSerializedSize(T unknowns);
+    abstract int getSerializedSize(T unknowns);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getSerializedSizeAsMessageSet(T message);
+    abstract int getSerializedSizeAsMessageSet(T message);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void makeImmutable(Object message);
+    abstract void makeImmutable(Object message);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract T merge(T destination, T source);
+    abstract T merge(T destination, T source);
 
     abstract B newBuilder();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void setBuilderToMessage(Object message, B builder);
+    abstract void setBuilderToMessage(Object message, B builder);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void setToMessage(Object message, T fields);
+    abstract void setToMessage(Object message, T fields);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean shouldDiscardUnknownFields(Reader reader);
+    abstract boolean shouldDiscardUnknownFields(Reader reader);
 
     abstract T toImmutable(B fields);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeAsMessageSetTo(T unknownFields, Writer writer) throws IOException;
+    abstract void writeAsMessageSetTo(T unknownFields, Writer writer) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeTo(T unknownFields, Writer writer) throws IOException;
+    abstract void writeTo(T unknownFields, Writer writer) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean mergeOneFieldFrom(B unknownFields, Reader reader, int currentDepth) throws IOException {
+    UnknownFieldSchema() {
+    }
+
+    final boolean mergeOneFieldFrom(B unknownFields, Reader reader, int currentDepth) throws IOException {
         int tag = reader.getTag();
         int tagFieldNumber = WireFormat.getTagFieldNumber(tag);
         int tagWireType = WireFormat.getTagWireType(tag);

@@ -1,7 +1,6 @@
 package androidx.compose.animation;
 
 import androidx.compose.animation.core.AnimationSpecKt;
-import androidx.compose.animation.core.AnimationVector1D;
 import androidx.compose.animation.core.AnimationVector2D;
 import androidx.compose.animation.core.AnimationVector4D;
 import androidx.compose.animation.core.FiniteAnimationSpec;
@@ -38,30 +37,25 @@ import kotlin.Unit;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
-import kotlin.jvm.internal.FloatCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: EnterExitTransition.kt */
 @Metadata(d1 = {"\u0000¬\u0001\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\u001a\u0015\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0080\u0004\u001a\u0015\u0010\u0000\u001a\u00020\u0004*\u00020\u00042\u0006\u0010\u0002\u001a\u00020\u0003H\u0080\u0004\u001a\"\u0010\u0005\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\b\b\u0002\u0010\t\u001a\u00020\bH\u0007\u001a\"\u0010\n\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\b\b\u0002\u0010\u000b\u001a\u00020\bH\u0007\u001a;\u0010\f\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\r0\u00072!\u0010\u000e\u001a\u001d\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\r0\u000fH\u0007\u001a;\u0010\u0014\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\r0\u00072!\u0010\u0015\u001a\u001d\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\r0\u000fH\u0007\u001a3\u0010\u0016\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\b\b\u0002\u0010\u0017\u001a\u00020\b2\b\b\u0002\u0010\u0018\u001a\u00020\u0019H\u0007¢\u0006\u0004\b\u001a\u0010\u001b\u001a3\u0010\u001c\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\b\b\u0002\u0010\u001d\u001a\u00020\b2\b\b\u0002\u0010\u0018\u001a\u00020\u0019H\u0007¢\u0006\u0004\b\u001e\u0010\u001f\u001a3\u0010 \u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020!0\u00072\b\b\u0002\u0010\"\u001a\u00020!2\b\b\u0002\u0010#\u001a\u00020$H\u0007¢\u0006\u0004\b%\u0010&\u001a3\u0010'\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020!0\u00072\b\b\u0002\u0010(\u001a\u00020!2\b\b\u0002\u0010#\u001a\u00020$H\u0007¢\u0006\u0004\b)\u0010*\u001aQ\u0010+\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00100\u00072\b\b\u0002\u0010,\u001a\u00020-2\b\b\u0002\u0010.\u001a\u00020$2#\b\u0002\u0010/\u001a\u001d\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\u00100\u000fH\u0007\u001aQ\u00100\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00100\u00072\b\b\u0002\u00101\u001a\u00020-2\b\b\u0002\u0010.\u001a\u00020$2#\b\u0002\u00102\u001a\u001d\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\u00100\u000fH\u0007\u001aQ\u00103\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00100\u00072\b\b\u0002\u0010,\u001a\u0002042\b\b\u0002\u0010.\u001a\u00020$2#\b\u0002\u00105\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(7\u0012\u0004\u0012\u0002060\u000fH\u0007\u001aQ\u00108\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00100\u00072\b\b\u0002\u0010,\u001a\u0002092\b\b\u0002\u0010.\u001a\u00020$2#\b\u0002\u0010:\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(;\u0012\u0004\u0012\u0002060\u000fH\u0007\u001aQ\u0010<\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00100\u00072\b\b\u0002\u00101\u001a\u0002042\b\b\u0002\u0010.\u001a\u00020$2#\b\u0002\u0010=\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(7\u0012\u0004\u0012\u0002060\u000fH\u0007\u001aQ\u0010>\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00100\u00072\b\b\u0002\u00101\u001a\u0002092\b\b\u0002\u0010.\u001a\u00020$2#\b\u0002\u0010?\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(;\u0012\u0004\u0012\u0002060\u000fH\u0007\u001a=\u0010@\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\r0\u00072#\b\u0002\u0010A\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(7\u0012\u0004\u0012\u0002060\u000fH\u0007\u001a=\u0010B\u001a\u00020\u00012\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\r0\u00072#\b\u0002\u0010C\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(;\u0012\u0004\u0012\u0002060\u000fH\u0007\u001a=\u0010D\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\r0\u00072#\b\u0002\u0010E\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(7\u0012\u0004\u0012\u0002060\u000fH\u0007\u001a=\u0010F\u001a\u00020\u00042\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\r0\u00072#\b\u0002\u0010G\u001a\u001d\u0012\u0013\u0012\u001106¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(;\u0012\u0004\u0012\u0002060\u000fH\u0007\u001a\f\u0010H\u001a\u00020-*\u000204H\u0002\u001a\f\u0010H\u001a\u00020-*\u000209H\u0002\u001a,\u0010I\u001a\u0004\u0018\u0001HJ\"\b\b\u0000\u0010J*\u00020\u0003*\u00020\u00012\f\u0010K\u001a\b\u0012\u0004\u0012\u0002HJ0LH\u0080\u0002¢\u0006\u0002\u0010M\u001a,\u0010I\u001a\u0004\u0018\u0001HJ\"\b\b\u0000\u0010J*\u00020\u0003*\u00020\u00042\f\u0010K\u001a\b\u0012\u0004\u0012\u0002HJ0LH\u0080\u0002¢\u0006\u0002\u0010N\u001aI\u0010O\u001a\u00020P*\b\u0012\u0004\u0012\u00020R0Q2\u0006\u0010S\u001a\u00020\u00012\u0006\u0010T\u001a\u00020\u00042\b\b\u0002\u0010U\u001a\u00020$2\u000e\b\u0002\u0010V\u001a\b\u0012\u0004\u0012\u00020$0W2\u0006\u0010X\u001a\u00020YH\u0001¢\u0006\u0002\u0010Z\u001a\u001f\u0010[\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020R0Q2\u0006\u0010S\u001a\u00020\u0001H\u0001¢\u0006\u0002\u0010\\\u001a\u001f\u0010]\u001a\u00020\u0004*\b\u0012\u0004\u0012\u00020R0Q2\u0006\u0010T\u001a\u00020\u0004H\u0001¢\u0006\u0002\u0010^\u001a/\u0010_\u001a\u00020`*\b\u0012\u0004\u0012\u00020R0Q2\u0006\u0010S\u001a\u00020\u00012\u0006\u0010T\u001a\u00020\u00042\u0006\u0010X\u001a\u00020YH\u0003¢\u0006\u0002\u0010a\"\u001a\u0010b\u001a\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020d0cX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010e\u001a\b\u0012\u0004\u0012\u00020\b0fX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010g\u001a\b\u0012\u0004\u0012\u00020!0fX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010h\u001a\b\u0012\u0004\u0012\u00020\r0fX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010i\u001a\b\u0012\u0004\u0012\u00020\u00100fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006j²\u0006\n\u0010k\u001a\u00020\u0001X\u008a\u008e\u0002²\u0006\n\u0010l\u001a\u00020\u0004X\u008a\u008e\u0002"}, d2 = {"withEffect", "Landroidx/compose/animation/EnterTransition;", "effect", "Landroidx/compose/animation/TransitionEffect;", "Landroidx/compose/animation/ExitTransition;", "fadeIn", "animationSpec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "", "initialAlpha", "fadeOut", "targetAlpha", "slideIn", "Landroidx/compose/ui/unit/IntOffset;", "initialOffset", "Lkotlin/Function1;", "Landroidx/compose/ui/unit/IntSize;", "Lkotlin/ParameterName;", "name", "fullSize", "slideOut", "targetOffset", "scaleIn", "initialScale", "transformOrigin", "Landroidx/compose/ui/graphics/TransformOrigin;", "scaleIn-L8ZKh-E", "(Landroidx/compose/animation/core/FiniteAnimationSpec;FJ)Landroidx/compose/animation/EnterTransition;", "scaleOut", "targetScale", "scaleOut-L8ZKh-E", "(Landroidx/compose/animation/core/FiniteAnimationSpec;FJ)Landroidx/compose/animation/ExitTransition;", "unveilIn", "Landroidx/compose/ui/graphics/Color;", "initialColor", "matchParentSize", "", "unveilIn-bw27NRU", "(Landroidx/compose/animation/core/FiniteAnimationSpec;JZ)Landroidx/compose/animation/EnterTransition;", "veilOut", "targetColor", "veilOut-bw27NRU", "(Landroidx/compose/animation/core/FiniteAnimationSpec;JZ)Landroidx/compose/animation/ExitTransition;", "expandIn", "expandFrom", "Landroidx/compose/ui/Alignment;", "clip", "initialSize", "shrinkOut", "shrinkTowards", "targetSize", "expandHorizontally", "Landroidx/compose/ui/Alignment$Horizontal;", "initialWidth", "", "fullWidth", "expandVertically", "Landroidx/compose/ui/Alignment$Vertical;", "initialHeight", "fullHeight", "shrinkHorizontally", "targetWidth", "shrinkVertically", "targetHeight", "slideInHorizontally", "initialOffsetX", "slideInVertically", "initialOffsetY", "slideOutHorizontally", "targetOffsetX", "slideOutVertically", "targetOffsetY", "toAlignment", "get", ExifInterface.GPS_DIRECTION_TRUE, "key", "Landroidx/compose/animation/TransitionEffectKey;", "(Landroidx/compose/animation/EnterTransition;Landroidx/compose/animation/TransitionEffectKey;)Landroidx/compose/animation/TransitionEffect;", "(Landroidx/compose/animation/ExitTransition;Landroidx/compose/animation/TransitionEffectKey;)Landroidx/compose/animation/TransitionEffect;", "createModifier", "Landroidx/compose/ui/Modifier;", "Landroidx/compose/animation/core/Transition;", "Landroidx/compose/animation/EnterExitState;", "enter", "exit", "trackActiveEnterExit", "isEnabled", "Lkotlin/Function0;", Constants.ScionAnalytics.PARAM_LABEL, "", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/EnterTransition;Landroidx/compose/animation/ExitTransition;ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;", "trackActiveEnter", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/EnterTransition;Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/EnterTransition;", "trackActiveExit", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/ExitTransition;Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/ExitTransition;", "createGraphicsLayerBlock", "Landroidx/compose/animation/GraphicsLayerBlockForEnterExit;", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/EnterTransition;Landroidx/compose/animation/ExitTransition;Ljava/lang/String;Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/GraphicsLayerBlockForEnterExit;", "TransformOriginVectorConverter", "Landroidx/compose/animation/core/TwoWayConverter;", "Landroidx/compose/animation/core/AnimationVector2D;", "DefaultAlphaAndScaleSpring", "Landroidx/compose/animation/core/SpringSpec;", "DefaultColorAnimationSpec", "DefaultOffsetAnimationSpec", "DefaultSizeAnimationSpec", "animation", "activeEnter", "activeExit"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class EnterExitTransitionKt {
-    private static final TwoWayConverter<TransformOrigin, AnimationVector2D> TransformOriginVectorConverter = VectorConvertersKt.TwoWayConverter(new Function1<TransformOrigin, AnimationVector2D>() { // from class: androidx.compose.animation.EnterExitTransitionKt$TransformOriginVectorConverter$1
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ AnimationVector2D invoke(TransformOrigin transformOrigin) {
+    private static final TwoWayConverter<TransformOrigin, AnimationVector2D> TransformOriginVectorConverter = VectorConvertersKt.TwoWayConverter(new Function1<TransformOrigin, AnimationVector2D>() {
+        @Override
+        public AnimationVector2D invoke(TransformOrigin transformOrigin) {
             return m96invoke__ExYCQ(transformOrigin.m5760unboximpl());
         }
 
-        /* renamed from: invoke-__ExYCQ  reason: not valid java name */
         public final AnimationVector2D m96invoke__ExYCQ(long j) {
             return new AnimationVector2D(TransformOrigin.m5756getPivotFractionXimpl(j), TransformOrigin.m5757getPivotFractionYimpl(j));
         }
-    }, new Function1<AnimationVector2D, TransformOrigin>() { // from class: androidx.compose.animation.EnterExitTransitionKt$TransformOriginVectorConverter$2
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ TransformOrigin invoke(AnimationVector2D animationVector2D) {
+    }, new Function1<AnimationVector2D, TransformOrigin>() {
+        @Override
+        public TransformOrigin invoke(AnimationVector2D animationVector2D) {
             return TransformOrigin.m5748boximpl(m97invokeLIALnN8(animationVector2D));
         }
 
-        /* renamed from: invoke-LIALnN8  reason: not valid java name */
         public final long m97invokeLIALnN8(AnimationVector2D animationVector2D) {
             return TransformOriginKt.TransformOrigin(animationVector2D.getV1(), animationVector2D.getV2());
         }
@@ -79,7 +73,7 @@ public final class EnterExitTransitionKt {
         return new ExitTransitionImpl(new TransitionData(null, null, null, null, null, false, MapsKt.mapOf(TuplesKt.to(transitionEffect.getKey$animation(), transitionEffect)), 63, null));
     }
 
-    public static /* synthetic */ EnterTransition fadeIn$default(FiniteAnimationSpec finiteAnimationSpec, float f, int i, Object obj) {
+    public static EnterTransition fadeIn$default(FiniteAnimationSpec finiteAnimationSpec, float f, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null);
         }
@@ -93,7 +87,7 @@ public final class EnterExitTransitionKt {
         return new EnterTransitionImpl(new TransitionData(new Fade(f, finiteAnimationSpec), null, null, null, null, false, null, WebSocketProtocol.PAYLOAD_SHORT, null));
     }
 
-    public static /* synthetic */ ExitTransition fadeOut$default(FiniteAnimationSpec finiteAnimationSpec, float f, int i, Object obj) {
+    public static ExitTransition fadeOut$default(FiniteAnimationSpec finiteAnimationSpec, float f, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null);
         }
@@ -107,7 +101,7 @@ public final class EnterExitTransitionKt {
         return new ExitTransitionImpl(new TransitionData(new Fade(f, finiteAnimationSpec), null, null, null, null, false, null, WebSocketProtocol.PAYLOAD_SHORT, null));
     }
 
-    public static /* synthetic */ EnterTransition slideIn$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
+    public static EnterTransition slideIn$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntOffset.m8279boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntOffset.Companion)), 1, null);
         }
@@ -118,7 +112,7 @@ public final class EnterExitTransitionKt {
         return new EnterTransitionImpl(new TransitionData(null, new Slide(function1, finiteAnimationSpec), null, null, null, false, null, GapComposerKt.nodeKey, null));
     }
 
-    public static /* synthetic */ ExitTransition slideOut$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
+    public static ExitTransition slideOut$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntOffset.m8279boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntOffset.Companion)), 1, null);
         }
@@ -129,8 +123,7 @@ public final class EnterExitTransitionKt {
         return new ExitTransitionImpl(new TransitionData(null, new Slide(function1, finiteAnimationSpec), null, null, null, false, null, GapComposerKt.nodeKey, null));
     }
 
-    /* renamed from: scaleIn-L8ZKh-E$default  reason: not valid java name */
-    public static /* synthetic */ EnterTransition m89scaleInL8ZKhE$default(FiniteAnimationSpec finiteAnimationSpec, float f, long j, int i, Object obj) {
+    public static EnterTransition m89scaleInL8ZKhE$default(FiniteAnimationSpec finiteAnimationSpec, float f, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null);
         }
@@ -143,13 +136,11 @@ public final class EnterExitTransitionKt {
         return m88scaleInL8ZKhE(finiteAnimationSpec, f, j);
     }
 
-    /* renamed from: scaleIn-L8ZKh-E  reason: not valid java name */
     public static final EnterTransition m88scaleInL8ZKhE(FiniteAnimationSpec<Float> finiteAnimationSpec, float f, long j) {
         return new EnterTransitionImpl(new TransitionData(null, null, null, new Scale(f, j, finiteAnimationSpec, null), null, false, null, 119, null));
     }
 
-    /* renamed from: scaleOut-L8ZKh-E$default  reason: not valid java name */
-    public static /* synthetic */ ExitTransition m91scaleOutL8ZKhE$default(FiniteAnimationSpec finiteAnimationSpec, float f, long j, int i, Object obj) {
+    public static ExitTransition m91scaleOutL8ZKhE$default(FiniteAnimationSpec finiteAnimationSpec, float f, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null);
         }
@@ -162,13 +153,11 @@ public final class EnterExitTransitionKt {
         return m90scaleOutL8ZKhE(finiteAnimationSpec, f, j);
     }
 
-    /* renamed from: scaleOut-L8ZKh-E  reason: not valid java name */
     public static final ExitTransition m90scaleOutL8ZKhE(FiniteAnimationSpec<Float> finiteAnimationSpec, float f, long j) {
         return new ExitTransitionImpl(new TransitionData(null, null, null, new Scale(f, j, finiteAnimationSpec, null), null, false, null, 119, null));
     }
 
-    /* renamed from: unveilIn-bw27NRU$default  reason: not valid java name */
-    public static /* synthetic */ EnterTransition m93unveilInbw27NRU$default(FiniteAnimationSpec finiteAnimationSpec, long j, boolean z, int i, Object obj) {
+    public static EnterTransition m93unveilInbw27NRU$default(FiniteAnimationSpec finiteAnimationSpec, long j, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null);
         }
@@ -181,13 +170,11 @@ public final class EnterExitTransitionKt {
         return m92unveilInbw27NRU(finiteAnimationSpec, j, z);
     }
 
-    /* renamed from: unveilIn-bw27NRU  reason: not valid java name */
     public static final EnterTransition m92unveilInbw27NRU(FiniteAnimationSpec<Color> finiteAnimationSpec, long j, boolean z) {
         return new EnterTransitionImpl(new TransitionData(null, null, null, null, new Veil(j, Color.m5347copywmQWz5c$default(j, 0.0f, 0.0f, 0.0f, 0.0f, 14, null), finiteAnimationSpec, z, null), false, null, 111, null));
     }
 
-    /* renamed from: veilOut-bw27NRU$default  reason: not valid java name */
-    public static /* synthetic */ ExitTransition m95veilOutbw27NRU$default(FiniteAnimationSpec finiteAnimationSpec, long j, boolean z, int i, Object obj) {
+    public static ExitTransition m95veilOutbw27NRU$default(FiniteAnimationSpec finiteAnimationSpec, long j, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null);
         }
@@ -200,12 +187,11 @@ public final class EnterExitTransitionKt {
         return m94veilOutbw27NRU(finiteAnimationSpec, j, z);
     }
 
-    /* renamed from: veilOut-bw27NRU  reason: not valid java name */
     public static final ExitTransition m94veilOutbw27NRU(FiniteAnimationSpec<Color> finiteAnimationSpec, long j, boolean z) {
         return new ExitTransitionImpl(new TransitionData(null, null, null, null, new Veil(Color.m5347copywmQWz5c$default(j, 0.0f, 0.0f, 0.0f, 0.0f, 14, null), j, finiteAnimationSpec, z, null), false, null, 111, null));
     }
 
-    public static /* synthetic */ EnterTransition expandIn$default(FiniteAnimationSpec finiteAnimationSpec, Alignment alignment, boolean z, Function1 function1, int i, Object obj) {
+    public static EnterTransition expandIn$default(FiniteAnimationSpec finiteAnimationSpec, Alignment alignment, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntSize.m8323boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntSize.Companion)), 1, null);
         }
@@ -216,13 +202,12 @@ public final class EnterExitTransitionKt {
             z = true;
         }
         if ((i & 8) != 0) {
-            function1 = new Function1<IntSize, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionKt$expandIn$1
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ IntSize invoke(IntSize intSize) {
+            function1 = new Function1<IntSize, IntSize>() {
+                @Override
+                public IntSize invoke(IntSize intSize) {
                     return IntSize.m8323boximpl(m100invokemzRDjE0(intSize.m8335unboximpl()));
                 }
 
-                /* renamed from: invoke-mzRDjE0  reason: not valid java name */
                 public final long m100invokemzRDjE0(long j) {
                     return IntSize.m8326constructorimpl(0L);
                 }
@@ -235,7 +220,7 @@ public final class EnterExitTransitionKt {
         return new EnterTransitionImpl(new TransitionData(null, null, new ChangeSize(alignment, function1, finiteAnimationSpec, z), null, null, false, null, 123, null));
     }
 
-    public static /* synthetic */ ExitTransition shrinkOut$default(FiniteAnimationSpec finiteAnimationSpec, Alignment alignment, boolean z, Function1 function1, int i, Object obj) {
+    public static ExitTransition shrinkOut$default(FiniteAnimationSpec finiteAnimationSpec, Alignment alignment, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntSize.m8323boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntSize.Companion)), 1, null);
         }
@@ -246,13 +231,12 @@ public final class EnterExitTransitionKt {
             z = true;
         }
         if ((i & 8) != 0) {
-            function1 = new Function1<IntSize, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionKt$shrinkOut$1
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ IntSize invoke(IntSize intSize) {
+            function1 = new Function1<IntSize, IntSize>() {
+                @Override
+                public IntSize invoke(IntSize intSize) {
                     return IntSize.m8323boximpl(m103invokemzRDjE0(intSize.m8335unboximpl()));
                 }
 
-                /* renamed from: invoke-mzRDjE0  reason: not valid java name */
                 public final long m103invokemzRDjE0(long j) {
                     return IntSize.m8326constructorimpl(0L);
                 }
@@ -265,7 +249,7 @@ public final class EnterExitTransitionKt {
         return new ExitTransitionImpl(new TransitionData(null, null, new ChangeSize(alignment, function1, finiteAnimationSpec, z), null, null, false, null, 123, null));
     }
 
-    public static /* synthetic */ EnterTransition expandHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Horizontal horizontal, boolean z, Function1 function1, int i, Object obj) {
+    public static EnterTransition expandHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Horizontal horizontal, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntSize.m8323boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntSize.Companion)), 1, null);
         }
@@ -276,13 +260,13 @@ public final class EnterExitTransitionKt {
             z = true;
         }
         if ((i & 8) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$expandHorizontally$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return 0;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -291,27 +275,23 @@ public final class EnterExitTransitionKt {
     }
 
     public static final EnterTransition expandHorizontally(FiniteAnimationSpec<IntSize> finiteAnimationSpec, Alignment.Horizontal horizontal, boolean z, final Function1<? super Integer, Integer> function1) {
-        return expandIn(finiteAnimationSpec, toAlignment(horizontal), z, new Function1<IntSize, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionKt$expandHorizontally$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return expandIn(finiteAnimationSpec, toAlignment(horizontal), z, new Function1<IntSize, IntSize>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntSize invoke(IntSize intSize) {
+            @Override
+            public IntSize invoke(IntSize intSize) {
                 return IntSize.m8323boximpl(m99invokemzRDjE0(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mzRDjE0  reason: not valid java name */
             public final long m99invokemzRDjE0(long j) {
                 return IntSize.m8326constructorimpl((((int) (j & 4294967295L)) & 4294967295L) | (function1.invoke(Integer.valueOf((int) (j >> 32))).intValue() << 32));
             }
         });
     }
 
-    public static /* synthetic */ EnterTransition expandVertically$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Vertical vertical, boolean z, Function1 function1, int i, Object obj) {
+    public static EnterTransition expandVertically$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Vertical vertical, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntSize.m8323boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntSize.Companion)), 1, null);
         }
@@ -322,13 +302,13 @@ public final class EnterExitTransitionKt {
             z = true;
         }
         if ((i & 8) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$expandVertically$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return 0;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -337,27 +317,23 @@ public final class EnterExitTransitionKt {
     }
 
     public static final EnterTransition expandVertically(FiniteAnimationSpec<IntSize> finiteAnimationSpec, Alignment.Vertical vertical, boolean z, final Function1<? super Integer, Integer> function1) {
-        return expandIn(finiteAnimationSpec, toAlignment(vertical), z, new Function1<IntSize, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionKt$expandVertically$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return expandIn(finiteAnimationSpec, toAlignment(vertical), z, new Function1<IntSize, IntSize>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntSize invoke(IntSize intSize) {
+            @Override
+            public IntSize invoke(IntSize intSize) {
                 return IntSize.m8323boximpl(m101invokemzRDjE0(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mzRDjE0  reason: not valid java name */
             public final long m101invokemzRDjE0(long j) {
                 return IntSize.m8326constructorimpl((((int) (j >> 32)) << 32) | (function1.invoke(Integer.valueOf((int) (j & 4294967295L))).intValue() & 4294967295L));
             }
         });
     }
 
-    public static /* synthetic */ ExitTransition shrinkHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Horizontal horizontal, boolean z, Function1 function1, int i, Object obj) {
+    public static ExitTransition shrinkHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Horizontal horizontal, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntSize.m8323boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntSize.Companion)), 1, null);
         }
@@ -368,13 +344,13 @@ public final class EnterExitTransitionKt {
             z = true;
         }
         if ((i & 8) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$shrinkHorizontally$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return 0;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -383,27 +359,23 @@ public final class EnterExitTransitionKt {
     }
 
     public static final ExitTransition shrinkHorizontally(FiniteAnimationSpec<IntSize> finiteAnimationSpec, Alignment.Horizontal horizontal, boolean z, final Function1<? super Integer, Integer> function1) {
-        return shrinkOut(finiteAnimationSpec, toAlignment(horizontal), z, new Function1<IntSize, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionKt$shrinkHorizontally$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return shrinkOut(finiteAnimationSpec, toAlignment(horizontal), z, new Function1<IntSize, IntSize>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntSize invoke(IntSize intSize) {
+            @Override
+            public IntSize invoke(IntSize intSize) {
                 return IntSize.m8323boximpl(m102invokemzRDjE0(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mzRDjE0  reason: not valid java name */
             public final long m102invokemzRDjE0(long j) {
                 return IntSize.m8326constructorimpl((((int) (j & 4294967295L)) & 4294967295L) | (function1.invoke(Integer.valueOf((int) (j >> 32))).intValue() << 32));
             }
         });
     }
 
-    public static /* synthetic */ ExitTransition shrinkVertically$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Vertical vertical, boolean z, Function1 function1, int i, Object obj) {
+    public static ExitTransition shrinkVertically$default(FiniteAnimationSpec finiteAnimationSpec, Alignment.Vertical vertical, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntSize.m8323boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntSize.Companion)), 1, null);
         }
@@ -414,13 +386,13 @@ public final class EnterExitTransitionKt {
             z = true;
         }
         if ((i & 8) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$shrinkVertically$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return 0;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -429,38 +401,34 @@ public final class EnterExitTransitionKt {
     }
 
     public static final ExitTransition shrinkVertically(FiniteAnimationSpec<IntSize> finiteAnimationSpec, Alignment.Vertical vertical, boolean z, final Function1<? super Integer, Integer> function1) {
-        return shrinkOut(finiteAnimationSpec, toAlignment(vertical), z, new Function1<IntSize, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionKt$shrinkVertically$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return shrinkOut(finiteAnimationSpec, toAlignment(vertical), z, new Function1<IntSize, IntSize>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntSize invoke(IntSize intSize) {
+            @Override
+            public IntSize invoke(IntSize intSize) {
                 return IntSize.m8323boximpl(m104invokemzRDjE0(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mzRDjE0  reason: not valid java name */
             public final long m104invokemzRDjE0(long j) {
                 return IntSize.m8326constructorimpl((((int) (j >> 32)) << 32) | (function1.invoke(Integer.valueOf((int) (j & 4294967295L))).intValue() & 4294967295L));
             }
         });
     }
 
-    public static /* synthetic */ EnterTransition slideInHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
+    public static EnterTransition slideInHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntOffset.m8279boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntOffset.Companion)), 1, null);
         }
         if ((i & 2) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideInHorizontally$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return Integer.valueOf((-i2) / 2);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -469,38 +437,34 @@ public final class EnterExitTransitionKt {
     }
 
     public static final EnterTransition slideInHorizontally(FiniteAnimationSpec<IntOffset> finiteAnimationSpec, final Function1<? super Integer, Integer> function1) {
-        return slideIn(finiteAnimationSpec, new Function1<IntSize, IntOffset>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideInHorizontally$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return slideIn(finiteAnimationSpec, new Function1<IntSize, IntOffset>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntOffset invoke(IntSize intSize) {
+            @Override
+            public IntOffset invoke(IntSize intSize) {
                 return IntOffset.m8279boximpl(m105invokemHKZG7I(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mHKZG7I  reason: not valid java name */
             public final long m105invokemHKZG7I(long j) {
                 return IntOffset.m8282constructorimpl(function1.invoke(Integer.valueOf((int) (j >> 32))).intValue() << 32);
             }
         });
     }
 
-    public static /* synthetic */ EnterTransition slideInVertically$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
+    public static EnterTransition slideInVertically$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntOffset.m8279boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntOffset.Companion)), 1, null);
         }
         if ((i & 2) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideInVertically$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return Integer.valueOf((-i2) / 2);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -509,38 +473,34 @@ public final class EnterExitTransitionKt {
     }
 
     public static final EnterTransition slideInVertically(FiniteAnimationSpec<IntOffset> finiteAnimationSpec, final Function1<? super Integer, Integer> function1) {
-        return slideIn(finiteAnimationSpec, new Function1<IntSize, IntOffset>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideInVertically$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return slideIn(finiteAnimationSpec, new Function1<IntSize, IntOffset>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntOffset invoke(IntSize intSize) {
+            @Override
+            public IntOffset invoke(IntSize intSize) {
                 return IntOffset.m8279boximpl(m106invokemHKZG7I(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mHKZG7I  reason: not valid java name */
             public final long m106invokemHKZG7I(long j) {
                 return IntOffset.m8282constructorimpl(function1.invoke(Integer.valueOf((int) (j & 4294967295L))).intValue() & 4294967295L);
             }
         });
     }
 
-    public static /* synthetic */ ExitTransition slideOutHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
+    public static ExitTransition slideOutHorizontally$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntOffset.m8279boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntOffset.Companion)), 1, null);
         }
         if ((i & 2) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideOutHorizontally$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return Integer.valueOf((-i2) / 2);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -549,38 +509,34 @@ public final class EnterExitTransitionKt {
     }
 
     public static final ExitTransition slideOutHorizontally(FiniteAnimationSpec<IntOffset> finiteAnimationSpec, final Function1<? super Integer, Integer> function1) {
-        return slideOut(finiteAnimationSpec, new Function1<IntSize, IntOffset>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideOutHorizontally$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return slideOut(finiteAnimationSpec, new Function1<IntSize, IntOffset>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntOffset invoke(IntSize intSize) {
+            @Override
+            public IntOffset invoke(IntSize intSize) {
                 return IntOffset.m8279boximpl(m107invokemHKZG7I(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mHKZG7I  reason: not valid java name */
             public final long m107invokemHKZG7I(long j) {
                 return IntOffset.m8282constructorimpl(function1.invoke(Integer.valueOf((int) (j >> 32))).intValue() << 32);
             }
         });
     }
 
-    public static /* synthetic */ ExitTransition slideOutVertically$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
+    public static ExitTransition slideOutVertically$default(FiniteAnimationSpec finiteAnimationSpec, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.spring$default(0.0f, 400.0f, IntOffset.m8279boximpl(VisibilityThresholdsKt.getVisibilityThreshold(IntOffset.Companion)), 1, null);
         }
         if ((i & 2) != 0) {
-            function1 = new Function1<Integer, Integer>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideOutVertically$1
+            function1 = new Function1<Integer, Integer>() {
                 public final Integer invoke(int i2) {
                     return Integer.valueOf((-i2) / 2);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
             };
@@ -589,20 +545,16 @@ public final class EnterExitTransitionKt {
     }
 
     public static final ExitTransition slideOutVertically(FiniteAnimationSpec<IntOffset> finiteAnimationSpec, final Function1<? super Integer, Integer> function1) {
-        return slideOut(finiteAnimationSpec, new Function1<IntSize, IntOffset>() { // from class: androidx.compose.animation.EnterExitTransitionKt$slideOutVertically$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return slideOut(finiteAnimationSpec, new Function1<IntSize, IntOffset>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ IntOffset invoke(IntSize intSize) {
+            @Override
+            public IntOffset invoke(IntSize intSize) {
                 return IntOffset.m8279boximpl(m108invokemHKZG7I(intSize.m8335unboximpl()));
             }
 
-            /* renamed from: invoke-mHKZG7I  reason: not valid java name */
             public final long m108invokemHKZG7I(long j) {
                 return IntOffset.m8282constructorimpl(function1.invoke(Integer.valueOf((int) (j & 4294967295L))).intValue() & 4294967295L);
             }
@@ -651,9 +603,8 @@ public final class EnterExitTransitionKt {
             ComposerKt.sourceInformationMarkerStart(composer, -167968766, "CC(remember):EnterExitTransition.kt#9igjgp");
             EnterExitTransitionKt$createModifier$1$1 rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0<Boolean>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createModifier$1$1
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0<Boolean>() {
+                    @Override
                     public final Boolean invoke() {
                         return true;
                     }
@@ -804,20 +755,17 @@ public final class EnterExitTransitionKt {
         boolean z8 = changed | z2;
         Object rememberedValue6 = composer.rememberedValue();
         if (z8 || rememberedValue6 == Composer.Companion.getEmpty()) {
-            rememberedValue6 = (Function1) new Function1<GraphicsLayerScope, Unit>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createModifier$2$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            rememberedValue6 = (Function1) new Function1<GraphicsLayerScope, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(GraphicsLayerScope graphicsLayerScope) {
+                @Override
+                public Unit invoke(GraphicsLayerScope graphicsLayerScope) {
                     invoke2(graphicsLayerScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(GraphicsLayerScope graphicsLayerScope) {
                     graphicsLayerScope.setClip(!z7 && function02.invoke().booleanValue());
                 }
@@ -907,181 +855,26 @@ public final class EnterExitTransitionKt {
         return mutableState.getValue();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0147, code lost:
-        if (r3.changed(r1) == false) goto L60;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0162, code lost:
-        if (r3.changed(r2) == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0181, code lost:
-        if (r3.changed(r4) == false) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0188, code lost:
-        if ((r25 & 6) == 4) goto L41;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x018a, code lost:
-        r8 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x018b, code lost:
-        r0 = (r0 | r8) | r3.changedInstance(r12);
-        r5 = r3.rememberedValue();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x0195, code lost:
-        if (r0 != false) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x019d, code lost:
-        if (r5 != androidx.compose.runtime.Composer.Companion.getEmpty()) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x019f, code lost:
-        r17 = r1;
-        r18 = r2;
-        r16 = r4;
-        r19 = r12;
-        r13 = new androidx.compose.animation.EnterExitTransitionKt$$ExternalSyntheticLambda0(r14, r15, r16, r17, r18, r19);
-        r3.updateRememberedValue(r13);
-        r5 = r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x01b0, code lost:
-        r5 = (androidx.compose.animation.GraphicsLayerBlockForEnterExit) r5;
-        androidx.compose.runtime.ComposerKt.sourceInformationMarkerEnd(r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x01b9, code lost:
-        if (androidx.compose.runtime.ComposerKt.isTraceInProgress() == false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x01bb, code lost:
-        androidx.compose.runtime.ComposerKt.traceEventEnd();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x01be, code lost:
-        androidx.compose.runtime.ComposerKt.sourceInformationMarkerEnd(r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x01c1, code lost:
-        return r5;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x015c  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x017b  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0184  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final GraphicsLayerBlockForEnterExit createGraphicsLayerBlock(Transition<EnterExitState> transition, EnterTransition enterTransition, ExitTransition exitTransition, String str, Composer composer, int i) {
-        final Transition.DeferredAnimation deferredAnimation;
-        final Transition.DeferredAnimation deferredAnimation2;
-        EnterTransition enterTransition2;
-        boolean z;
-        ExitTransition exitTransition2;
-        boolean z2;
-        Transition<EnterExitState> transition2;
-        Composer composer2 = composer;
-        ComposerKt.sourceInformationMarkerStart(composer2, 642253525, "C(createGraphicsLayerBlock)N(enter,exit,label)1084@47814L3043:EnterExitTransition.kt#xbi5r1");
-        if (ComposerKt.isTraceInProgress()) {
-            ComposerKt.traceEventStart(642253525, i, -1, "androidx.compose.animation.createGraphicsLayerBlock (EnterExitTransition.kt:1052)");
-        }
-        boolean z3 = false;
-        boolean z4 = (enterTransition.getData$animation().getFade() == null && exitTransition.getData$animation().getFade() == null) ? false : true;
-        boolean z5 = (enterTransition.getData$animation().getScale() == null && exitTransition.getData$animation().getScale() == null) ? false : true;
-        Transition.DeferredAnimation deferredAnimation3 = null;
-        if (z4) {
-            composer2.startReplaceGroup(-703879421);
-            ComposerKt.sourceInformation(composer2, "1064@47248L27,1062@47144L146");
-            TwoWayConverter<Float, AnimationVector1D> vectorConverter = VectorConvertersKt.getVectorConverter(FloatCompanionObject.INSTANCE);
-            ComposerKt.sourceInformationMarkerStart(composer2, -1269628144, "CC(remember):EnterExitTransition.kt#9igjgp");
-            Object rememberedValue = composer2.rememberedValue();
-            if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = str + " alpha";
-                composer2.updateRememberedValue(rememberedValue);
-            }
-            ComposerKt.sourceInformationMarkerEnd(composer2);
-            Transition.DeferredAnimation createDeferredAnimation = androidx.compose.animation.core.TransitionKt.createDeferredAnimation(transition, vectorConverter, (String) rememberedValue, composer2, (i & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 0);
-            composer2 = composer2;
-            composer2.endReplaceGroup();
-            deferredAnimation = createDeferredAnimation;
-        } else {
-            composer2.startReplaceGroup(-703709976);
-            composer2.endReplaceGroup();
-            deferredAnimation = null;
-        }
-        if (z5) {
-            composer2.startReplaceGroup(-703642333);
-            ComposerKt.sourceInformation(composer2, "1072@47487L27,1070@47383L146");
-            TwoWayConverter<Float, AnimationVector1D> vectorConverter2 = VectorConvertersKt.getVectorConverter(FloatCompanionObject.INSTANCE);
-            ComposerKt.sourceInformationMarkerStart(composer2, -1269620496, "CC(remember):EnterExitTransition.kt#9igjgp");
-            Object rememberedValue2 = composer2.rememberedValue();
-            if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = str + " scale";
-                composer2.updateRememberedValue(rememberedValue2);
-            }
-            ComposerKt.sourceInformationMarkerEnd(composer2);
-            Transition.DeferredAnimation createDeferredAnimation2 = androidx.compose.animation.core.TransitionKt.createDeferredAnimation(transition, vectorConverter2, (String) rememberedValue2, composer2, (i & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 0);
-            composer2.endReplaceGroup();
-            deferredAnimation2 = createDeferredAnimation2;
-        } else {
-            composer2.startReplaceGroup(-703472888);
-            composer2.endReplaceGroup();
-            deferredAnimation2 = null;
-        }
-        if (z5) {
-            composer2.startReplaceGroup(-703395232);
-            ComposerKt.sourceInformation(composer2, "1078@47632L149");
-            deferredAnimation3 = androidx.compose.animation.core.TransitionKt.createDeferredAnimation(transition, TransformOriginVectorConverter, "TransformOriginInterruptionHandling", composer2, (i & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 0);
-            composer2.endReplaceGroup();
-        } else {
-            composer2.startReplaceGroup(-703222904);
-            composer2.endReplaceGroup();
-        }
-        ComposerKt.sourceInformationMarkerStart(composer2, -1269607016, "CC(remember):EnterExitTransition.kt#9igjgp");
-        boolean changedInstance = composer2.changedInstance(deferredAnimation);
-        if (((i & 112) ^ 48) > 32) {
-            enterTransition2 = enterTransition;
-        } else {
-            enterTransition2 = enterTransition;
-        }
-        if ((i & 48) != 32) {
-            z = false;
-            boolean z6 = changedInstance | z;
-            if (((i & 896) ^ RendererCapabilities.DECODER_SUPPORT_MASK) <= 256) {
-                exitTransition2 = exitTransition;
-            } else {
-                exitTransition2 = exitTransition;
-            }
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 256) {
-                z2 = false;
-                boolean changedInstance2 = z6 | z2 | composer2.changedInstance(deferredAnimation2);
-                if (((i & 14) ^ 6) > 4) {
-                    transition2 = transition;
-                } else {
-                    transition2 = transition;
-                }
-            }
-            z2 = true;
-            boolean changedInstance22 = z6 | z2 | composer2.changedInstance(deferredAnimation2);
-            if (((i & 14) ^ 6) > 4) {
-            }
-        }
-        z = true;
-        boolean z62 = changedInstance | z;
-        if (((i & 896) ^ RendererCapabilities.DECODER_SUPPORT_MASK) <= 256) {
-        }
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 256) {
-        }
-        z2 = true;
-        boolean changedInstance222 = z62 | z2 | composer2.changedInstance(deferredAnimation2);
-        if (((i & 14) ^ 6) > 4) {
-        }
+    private static final androidx.compose.animation.GraphicsLayerBlockForEnterExit createGraphicsLayerBlock(androidx.compose.animation.core.Transition<androidx.compose.animation.EnterExitState> r20, androidx.compose.animation.EnterTransition r21, androidx.compose.animation.ExitTransition r22, java.lang.String r23, androidx.compose.runtime.Composer r24, int r25) {
+        /*
+            Method dump skipped, instructions count: 450
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.EnterExitTransitionKt.createGraphicsLayerBlock(androidx.compose.animation.core.Transition, androidx.compose.animation.EnterTransition, androidx.compose.animation.ExitTransition, java.lang.String, androidx.compose.runtime.Composer, int):androidx.compose.animation.GraphicsLayerBlockForEnterExit");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Function1 createGraphicsLayerBlock$lambda$2$0(Transition.DeferredAnimation deferredAnimation, Transition.DeferredAnimation deferredAnimation2, Transition transition, final EnterTransition enterTransition, final ExitTransition exitTransition, Transition.DeferredAnimation deferredAnimation3) {
         final TransformOrigin m5748boximpl;
-        final State animate = deferredAnimation != null ? deferredAnimation.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$alpha$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        final State animate = deferredAnimation != null ? deferredAnimation.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<Float>>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final FiniteAnimationSpec<Float> invoke(Transition.Segment<EnterExitState> segment) {
                 SpringSpec springSpec;
                 SpringSpec springSpec2;
@@ -1107,13 +900,11 @@ public final class EnterExitTransitionKt {
                     return animationSpec;
                 }
             }
-        }, new Function1<EnterExitState, Float>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$alpha$2
+        }, new Function1<EnterExitState, Float>() {
 
-            /* compiled from: EnterExitTransition.kt */
             @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes.dex */
-            public static final /* synthetic */ class WhenMappings {
-                public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+            public static final class WhenMappings {
+                public static final int[] $EnumSwitchMapping$0;
 
                 static {
                     int[] iArr = new int[EnterExitState.values().length];
@@ -1133,13 +924,11 @@ public final class EnterExitTransitionKt {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Float invoke(EnterExitState enterExitState) {
                 int i = WhenMappings.$EnumSwitchMapping$0[enterExitState.ordinal()];
                 float f = 1.0f;
@@ -1161,14 +950,12 @@ public final class EnterExitTransitionKt {
                 return Float.valueOf(f);
             }
         }) : null;
-        final State animate2 = deferredAnimation2 != null ? deferredAnimation2.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$scale$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        final State animate2 = deferredAnimation2 != null ? deferredAnimation2.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<Float>>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final FiniteAnimationSpec<Float> invoke(Transition.Segment<EnterExitState> segment) {
                 SpringSpec springSpec;
                 SpringSpec springSpec2;
@@ -1194,13 +981,11 @@ public final class EnterExitTransitionKt {
                     return animationSpec;
                 }
             }
-        }, new Function1<EnterExitState, Float>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$scale$2
+        }, new Function1<EnterExitState, Float>() {
 
-            /* compiled from: EnterExitTransition.kt */
             @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes.dex */
-            public static final /* synthetic */ class WhenMappings {
-                public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+            public static final class WhenMappings {
+                public static final int[] $EnumSwitchMapping$0;
 
                 static {
                     int[] iArr = new int[EnterExitState.values().length];
@@ -1220,13 +1005,11 @@ public final class EnterExitTransitionKt {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Float invoke(EnterExitState enterExitState) {
                 int i = WhenMappings.$EnumSwitchMapping$0[enterExitState.ordinal()];
                 float f = 1.0f;
@@ -1261,18 +1044,16 @@ public final class EnterExitTransitionKt {
             }
             m5748boximpl = null;
         }
-        final State animate3 = deferredAnimation3 != null ? deferredAnimation3.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<TransformOrigin>>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$transformOrigin$1
-            @Override // kotlin.jvm.functions.Function1
+        final State animate3 = deferredAnimation3 != null ? deferredAnimation3.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<TransformOrigin>>() {
+            @Override
             public final FiniteAnimationSpec<TransformOrigin> invoke(Transition.Segment<EnterExitState> segment) {
                 return AnimationSpecKt.spring$default(0.0f, 0.0f, null, 7, null);
             }
-        }, new Function1<EnterExitState, TransformOrigin>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$transformOrigin$2
+        }, new Function1<EnterExitState, TransformOrigin>() {
 
-            /* compiled from: EnterExitTransition.kt */
             @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes.dex */
-            public static final /* synthetic */ class WhenMappings {
-                public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+            public static final class WhenMappings {
+                public static final int[] $EnumSwitchMapping$0;
 
                 static {
                     int[] iArr = new int[EnterExitState.values().length];
@@ -1292,18 +1073,15 @@ public final class EnterExitTransitionKt {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ TransformOrigin invoke(EnterExitState enterExitState) {
+            @Override
+            public TransformOrigin invoke(EnterExitState enterExitState) {
                 return TransformOrigin.m5748boximpl(m98invokeLIALnN8(enterExitState));
             }
 
-            /* renamed from: invoke-LIALnN8  reason: not valid java name */
             public final long m98invokeLIALnN8(EnterExitState enterExitState) {
                 TransformOrigin transformOrigin;
                 long m143getTransformOriginSzJe1aQ;
@@ -1345,20 +1123,17 @@ public final class EnterExitTransitionKt {
                 return TransformOrigin.Companion.m5761getCenterSzJe1aQ();
             }
         }) : null;
-        return new Function1<GraphicsLayerScope, Unit>() { // from class: androidx.compose.animation.EnterExitTransitionKt$createGraphicsLayerBlock$1$1$block$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new Function1<GraphicsLayerScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(GraphicsLayerScope graphicsLayerScope) {
+            @Override
+            public Unit invoke(GraphicsLayerScope graphicsLayerScope) {
                 invoke2(graphicsLayerScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(GraphicsLayerScope graphicsLayerScope) {
                 State<Float> state = animate;
                 graphicsLayerScope.setAlpha(state != null ? state.getValue().floatValue() : 1.0f);

@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class FloatValue extends GeneratedMessageLite<FloatValue, Builder> implements FloatValueOrBuilder {
     private static final FloatValue DEFAULT_INSTANCE;
     private static volatile Parser<FloatValue> PARSER = null;
@@ -14,17 +13,15 @@ public final class FloatValue extends GeneratedMessageLite<FloatValue, Builder> 
     private FloatValue() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FloatValueOrBuilder
+    @Override
     public float getValue() {
         return this.value_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(float value) {
         this.value_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValue() {
         this.value_ = 0.0f;
     }
@@ -85,9 +82,8 @@ public final class FloatValue extends GeneratedMessageLite<FloatValue, Builder> 
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<FloatValue, Builder> implements FloatValueOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -95,7 +91,7 @@ public final class FloatValue extends GeneratedMessageLite<FloatValue, Builder> 
             super(FloatValue.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FloatValueOrBuilder
+        @Override
         public float getValue() {
             return ((FloatValue) this.instance).getValue();
         }
@@ -113,10 +109,8 @@ public final class FloatValue extends GeneratedMessageLite<FloatValue, Builder> 
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.FloatValue$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -152,7 +146,7 @@ public final class FloatValue extends GeneratedMessageLite<FloatValue, Builder> 
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

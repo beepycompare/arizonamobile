@@ -12,7 +12,6 @@ import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public final class LocalBroadcastManager {
     private static final boolean DEBUG = false;
     static final int MSG_EXEC_PENDING_BROADCASTS = 1;
@@ -25,9 +24,7 @@ public final class LocalBroadcastManager {
     private final HashMap<String, ArrayList<ReceiverRecord>> mActions = new HashMap<>();
     private final ArrayList<BroadcastRecord> mPendingBroadcasts = new ArrayList<>();
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class ReceiverRecord {
+    private static final class ReceiverRecord {
         boolean broadcasting;
         boolean dead;
         final IntentFilter filter;
@@ -52,9 +49,7 @@ public final class LocalBroadcastManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class BroadcastRecord {
+    private static final class BroadcastRecord {
         final Intent intent;
         final ArrayList<ReceiverRecord> receivers;
 
@@ -77,8 +72,8 @@ public final class LocalBroadcastManager {
 
     private LocalBroadcastManager(Context context) {
         this.mAppContext = context;
-        this.mHandler = new Handler(context.getMainLooper()) { // from class: androidx.localbroadcastmanager.content.LocalBroadcastManager.1
-            @Override // android.os.Handler
+        this.mHandler = new Handler(context.getMainLooper()) {
+            @Override
             public void handleMessage(Message message) {
                 if (message.what == 1) {
                     LocalBroadcastManager.this.executePendingBroadcasts();

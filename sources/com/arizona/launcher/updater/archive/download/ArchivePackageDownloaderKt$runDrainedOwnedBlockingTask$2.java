@@ -21,40 +21,34 @@ import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Deferred;
 import kotlinx.coroutines.NonCancellable;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: ArchivePackageDownloader.kt */
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 @Metadata(d1 = {"\u0000\b\n\u0002\b\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.updater.archive.download.ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2", f = "ArchivePackageDownloader.kt", i = {0, 0, 1, 1, 1}, l = {TsExtractor.TS_STREAM_TYPE_DVBSUBS, 92}, m = "invokeSuspend", n = {"$this$supervisorScope", "execution", "$this$supervisorScope", "execution", "cancelled"}, nl = {90, 95}, s = {"L$0", "L$1", "L$0", "L$1", "L$2"}, v = 2)
-/* loaded from: classes3.dex */
-public final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super T>, Object> {
-    final /* synthetic */ Function0<Unit> $cancelIfOwned;
-    final /* synthetic */ CoroutineDispatcher $dispatcher;
-    final /* synthetic */ Function1<Function0<Unit>, T> $execute;
-    private /* synthetic */ Object L$0;
+@DebugMetadata(c = "com.arizona.launcher.updater.archive.download.ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2", f = "ArchivePackageDownloader.kt", i = {0, 0, 1, 1, 1}, l = {TsExtractor.TS_STREAM_TYPE_DVBSUBS, ExpressTestRenderer.CLICK_CLOSE}, m = "invokeSuspend", n = {"$this$supervisorScope", "execution", "$this$supervisorScope", "execution", "cancelled"}, nl = {90, 95}, s = {"L$0", "L$1", "L$0", "L$1", "L$2"}, v = 2)
+final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super T>, Object> {
+    final Function0<Unit> $cancelIfOwned;
+    final CoroutineDispatcher $dispatcher;
+    final Function1<Function0<Unit>, T> $execute;
+    private Object L$0;
     Object L$1;
     Object L$2;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2(CoroutineDispatcher coroutineDispatcher, Function0<Unit> function0, Function1<? super Function0<Unit>, ? extends T> function1, Continuation<? super ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2> continuation) {
+    ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2(CoroutineDispatcher coroutineDispatcher, Function0<Unit> function0, Function1<? super Function0<Unit>, ? extends T> function1, Continuation<? super ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2> continuation) {
         super(2, continuation);
         this.$dispatcher = coroutineDispatcher;
         this.$cancelIfOwned = function0;
         this.$execute = function1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2 archivePackageDownloaderKt$runDrainedOwnedBlockingTask$2 = new ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2(this.$dispatcher, this.$cancelIfOwned, this.$execute, continuation);
         archivePackageDownloaderKt$runDrainedOwnedBlockingTask$2.L$0 = obj;
         return archivePackageDownloaderKt$runDrainedOwnedBlockingTask$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Object obj) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Object obj) {
         return invoke(coroutineScope, (Continuation) ((Continuation) obj));
     }
 
@@ -62,15 +56,9 @@ public final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> e
         return ((ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Not initialized variable reg: 2, insn: 0x0089: INVOKE  
-      (r3v1 ?? I:com.arizona.launcher.updater.archive.download.ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2$2)
-      (r2 I:kotlinx.coroutines.Deferred)
-      (r8 I:kotlin.coroutines.Continuation)
-     type: DIRECT call: com.arizona.launcher.updater.archive.download.ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2.2.<init>(kotlinx.coroutines.Deferred, kotlin.coroutines.Continuation):void, block:B:26:0x0083 */
-    /* JADX WARN: Type inference failed for: r2v0, types: [kotlinx.coroutines.Deferred, java.lang.Object] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         ?? anonymousClass2;
         Deferred async$default;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
@@ -81,14 +69,14 @@ public final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> e
             Function0<Unit> function0 = this.$cancelIfOwned;
             try {
                 Result.Companion companion = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(function0.invoke());
+                m9975constructorimpl = Result.m9975constructorimpl(function0.invoke());
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-            if (m9977exceptionOrNullimpl != null) {
-                e.addSuppressed(m9977exceptionOrNullimpl);
+            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+            if (m9978exceptionOrNullimpl != null) {
+                e.addSuppressed(m9978exceptionOrNullimpl);
             }
             this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);
             this.L$1 = SpillingKt.nullOutSpilledVariable(anonymousClass2);
@@ -120,34 +108,28 @@ public final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> e
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArchivePackageDownloader.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "com.arizona.launcher.updater.archive.download.ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2$2", f = "ArchivePackageDownloader.kt", i = {}, l = {93}, m = "invokeSuspend", n = {}, nl = {94}, s = {}, v = 2)
-    /* renamed from: com.arizona.launcher.updater.archive.download.ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ Deferred<T> $execution;
+    static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final Deferred<T> $execution;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass2(Deferred<? extends T> deferred, Continuation<? super AnonymousClass2> continuation) {
             super(2, continuation);
             this.$execution = deferred;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass2(this.$execution, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;

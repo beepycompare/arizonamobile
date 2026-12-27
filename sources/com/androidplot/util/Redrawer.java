@@ -6,7 +6,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class Redrawer implements Runnable {
     private static final int ONE_SECOND_MS = 1000;
     private static final String TAG = "com.androidplot.util.Redrawer";
@@ -52,7 +51,7 @@ public class Redrawer implements Runnable {
         notify();
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         this.keepAlive = true;
         while (this.keepAlive) {

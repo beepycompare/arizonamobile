@@ -7,7 +7,6 @@ import com.google.android.datatransport.runtime.scheduling.persistence.EventStor
 import com.google.android.datatransport.runtime.synchronization.SynchronizationGuard;
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class DefaultScheduler_Factory implements Factory<DefaultScheduler> {
     private final Provider<BackendRegistry> backendRegistryProvider;
     private final Provider<EventStore> eventStoreProvider;
@@ -23,7 +22,7 @@ public final class DefaultScheduler_Factory implements Factory<DefaultScheduler>
         this.guardProvider = provider5;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public DefaultScheduler get() {
         return newInstance(this.executorProvider.get(), this.backendRegistryProvider.get(), this.workSchedulerProvider.get(), this.eventStoreProvider.get(), this.guardProvider.get());
     }

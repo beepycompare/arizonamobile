@@ -3,10 +3,8 @@ package com.google.android.gms.measurement.internal;
 import android.content.SharedPreferences;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhg {
-    final /* synthetic */ zzhh zza;
+    final zzhh zza;
     private final String zzb;
     private boolean zzc;
     private String zzd;

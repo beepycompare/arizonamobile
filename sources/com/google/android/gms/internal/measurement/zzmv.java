@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import com.google.common.base.Preconditions;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmv implements Comparable {
     final long zza;
     final String zzb;
@@ -13,8 +11,7 @@ public final class zzmv implements Comparable {
     final Object zze;
     private final RuntimeException zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmv(long j, String str, int i, long j2, Object obj) {
+    zzmv(long j, String str, int i, long j2, Object obj) {
         Preconditions.checkArgument(((j > 0L ? 1 : (j == 0L ? 0 : -1)) == 0) == (str != null));
         this.zza = j;
         this.zzb = str;
@@ -34,8 +31,8 @@ public final class zzmv implements Comparable {
         }
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+    @Override
+    public final int compareTo(Object obj) {
         zzmv zzmvVar = (zzmv) obj;
         long j = zzmvVar.zza;
         long j2 = this.zza;

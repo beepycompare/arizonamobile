@@ -8,7 +8,6 @@ import android.view.View;
 import androidx.core.graphics.ColorUtils;
 import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.animation.AnimationUtils;
-/* loaded from: classes4.dex */
 public class DrawerLayoutUtils {
     private static final int DEFAULT_SCRIM_COLOR = -1728053248;
     private static final int DEFAULT_SCRIM_ALPHA = Color.alpha((int) DEFAULT_SCRIM_COLOR);
@@ -17,8 +16,8 @@ public class DrawerLayoutUtils {
     }
 
     public static ValueAnimator.AnimatorUpdateListener getScrimCloseAnimatorUpdateListener(final DrawerLayout drawerLayout) {
-        return new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.navigation.DrawerLayoutUtils$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        return new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 DrawerLayout.this.setScrimColor(ColorUtils.setAlphaComponent(DrawerLayoutUtils.DEFAULT_SCRIM_COLOR, AnimationUtils.lerp(DrawerLayoutUtils.DEFAULT_SCRIM_ALPHA, 0, valueAnimator.getAnimatedFraction())));
             }
@@ -26,8 +25,8 @@ public class DrawerLayoutUtils {
     }
 
     public static Animator.AnimatorListener getScrimCloseAnimatorListener(final DrawerLayout drawerLayout, final View view) {
-        return new AnimatorListenerAdapter() { // from class: com.google.android.material.navigation.DrawerLayoutUtils.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        return new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 DrawerLayout.this.closeDrawer(view, false);
                 DrawerLayout.this.setScrimColor(DrawerLayoutUtils.DEFAULT_SCRIM_COLOR);

@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.viewbinding.ViewBinding;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankMainCheckItemBinding implements ViewBinding {
     private final CustomCardView rootView;
 
@@ -14,7 +13,7 @@ public final class BankMainCheckItemBinding implements ViewBinding {
         this.rootView = customCardView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

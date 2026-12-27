@@ -14,25 +14,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
-/* loaded from: classes5.dex */
-public final class A0 implements InterfaceC0550rb {
+public final class A0 implements InterfaceC0551rb {
     public static volatile A0 e = null;
     public static volatile boolean f = false;
     public static volatile boolean g;
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f452a;
-    public final C0591t0 b;
+    public final Context f451a;
+    public final C0592t0 b;
     public final FutureTask c;
-    public final InterfaceC0189db d;
+    public final InterfaceC0190db d;
 
     public A0(Context context) {
-        this.f452a = context;
-        C0591t0 c = C0569s4.l().c();
+        this.f451a = context;
+        C0592t0 c = C0570s4.l().c();
         this.b = c;
-        this.d = c.a(context, C0569s4.l().g());
-        this.c = new FutureTask(new Callable() { // from class: io.appmetrica.analytics.impl.A0$$ExternalSyntheticLambda1
-            @Override // java.util.concurrent.Callable
+        this.d = c.a(context, C0570s4.l().g());
+        this.c = new FutureTask(new Callable() {
+            @Override
             public final Object call() {
                 return A0.this.p();
             }
@@ -48,7 +45,7 @@ public final class A0 implements InterfaceC0550rb {
                 if (a0 == null) {
                     a0 = new A0(context);
                     a0.j();
-                    C0569s4.l().c.a().execute(new RunnableC0747z0(a0));
+                    C0570s4.l().c.a().execute(new RunnableC0748z0(a0));
                     e = a0;
                 }
             }
@@ -128,16 +125,16 @@ public final class A0 implements InterfaceC0550rb {
 
     public final void d(AppMetricaConfig appMetricaConfig) {
         f().b(appMetricaConfig);
-        C0569s4.l().c.a().execute(new RunnableC0722y1(this.f452a));
+        C0570s4.l().c.a().execute(new RunnableC0723y1(this.f451a));
     }
 
     public final String e() {
         return f().e();
     }
 
-    public final InterfaceC0214eb f() {
+    public final InterfaceC0215eb f() {
         try {
-            return (InterfaceC0214eb) this.c.get();
+            return (InterfaceC0215eb) this.c.get();
         } catch (Exception e2) {
             throw new RuntimeException(e2);
         }
@@ -156,62 +153,62 @@ public final class A0 implements InterfaceC0550rb {
     }
 
     public final void j() {
-        C0311i4 c0311i4 = C0569s4.l().c;
-        Runnable runnable = new Runnable() { // from class: io.appmetrica.analytics.impl.A0$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        C0312i4 c0312i4 = C0570s4.l().c;
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 A0.this.o();
             }
         };
-        c0311i4.f1033a.getClass();
-        new InterruptionSafeThread(runnable, "IAA-INIT_CORE-" + Zd.f876a.incrementAndGet()).start();
+        c0312i4.f1032a.getClass();
+        new InterruptionSafeThread(runnable, "IAA-INIT_CORE-" + Zd.f875a.incrementAndGet()).start();
     }
 
     public final void o() {
-        C0569s4.l().s.a(this.f452a);
-        C0569s4.l().a(this.f452a).a();
+        C0570s4.l().s.a(this.f451a);
+        C0570s4.l().a(this.f451a).a();
         this.c.run();
     }
 
-    public final InterfaceC0214eb p() {
-        InterfaceC0214eb interfaceC0214eb;
-        C0591t0 c0591t0 = this.b;
-        Context context = this.f452a;
-        InterfaceC0189db interfaceC0189db = this.d;
-        synchronized (c0591t0) {
-            if (c0591t0.d == null) {
-                if (c0591t0.a(context)) {
-                    c0591t0.d = new G0();
+    public final InterfaceC0215eb p() {
+        InterfaceC0215eb interfaceC0215eb;
+        C0592t0 c0592t0 = this.b;
+        Context context = this.f451a;
+        InterfaceC0190db interfaceC0190db = this.d;
+        synchronized (c0592t0) {
+            if (c0592t0.d == null) {
+                if (c0592t0.a(context)) {
+                    c0592t0.d = new G0();
                 } else {
-                    c0591t0.d = new E0(context, interfaceC0189db);
+                    c0592t0.d = new E0(context, interfaceC0190db);
                 }
             }
-            interfaceC0214eb = c0591t0.d;
+            interfaceC0215eb = c0592t0.d;
         }
-        return interfaceC0214eb;
+        return interfaceC0215eb;
     }
 
     public final void b(AppMetricaLibraryAdapterConfig appMetricaLibraryAdapterConfig) {
         f().a(appMetricaLibraryAdapterConfig);
-        C0569s4.l().c.a().execute(new RunnableC0722y1(this.f452a));
+        C0570s4.l().c.a().execute(new RunnableC0723y1(this.f451a));
     }
 
-    public final InterfaceC0499pb c(ReporterConfig reporterConfig) {
+    public final InterfaceC0500pb c(ReporterConfig reporterConfig) {
         return f().c(reporterConfig);
     }
 
-    public static InterfaceC0320id c() {
+    public static InterfaceC0321id c() {
         if (m()) {
             return e.f();
         }
-        return C0569s4.l().b;
+        return C0570s4.l().b;
     }
 
-    public final C0575sa d() {
+    public final C0576sa d() {
         return f().d();
     }
 
-    public final C0647v4 b() {
+    public final C0648v4 b() {
         return this.d.a();
     }
 
@@ -253,8 +250,8 @@ public final class A0 implements InterfaceC0550rb {
         }
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0550rb
-    public final InterfaceC0525qb a() {
+    @Override
+    public final InterfaceC0526qb a() {
         return f().a();
     }
 }

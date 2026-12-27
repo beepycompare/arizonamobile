@@ -9,12 +9,9 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class Ko extends MessageNano {
     public static volatile Ko[] e;
-
-    /* renamed from: a  reason: collision with root package name */
-    public byte[] f639a;
+    public byte[] f638a;
     public double b;
     public double c;
     public boolean d;
@@ -35,7 +32,7 @@ public final class Ko extends MessageNano {
     }
 
     public final Ko a() {
-        this.f639a = WireFormatNano.EMPTY_BYTES;
+        this.f638a = WireFormatNano.EMPTY_BYTES;
         this.b = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         this.c = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         this.d = false;
@@ -43,11 +40,11 @@ public final class Ko extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!Arrays.equals(this.f639a, WireFormatNano.EMPTY_BYTES)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f639a);
+        if (!Arrays.equals(this.f638a, WireFormatNano.EMPTY_BYTES)) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f638a);
         }
         if (Double.doubleToLongBits(this.b) != Double.doubleToLongBits(FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE)) {
             computeSerializedSize += CodedOutputByteBufferNano.computeDoubleSize(2, this.b);
@@ -59,10 +56,10 @@ public final class Ko extends MessageNano {
         return z ? CodedOutputByteBufferNano.computeBoolSize(4, z) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!Arrays.equals(this.f639a, WireFormatNano.EMPTY_BYTES)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f639a);
+        if (!Arrays.equals(this.f638a, WireFormatNano.EMPTY_BYTES)) {
+            codedOutputByteBufferNano.writeBytes(1, this.f638a);
         }
         if (Double.doubleToLongBits(this.b) != Double.doubleToLongBits(FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE)) {
             codedOutputByteBufferNano.writeDouble(2, this.b);
@@ -77,15 +74,14 @@ public final class Ko extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Ko mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f639a = codedInputByteBufferNano.readBytes();
+                this.f638a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 17) {
                 this.b = codedInputByteBufferNano.readDouble();
             } else if (readTag == 25) {

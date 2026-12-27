@@ -7,7 +7,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.DeferredScalarDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableFromCallable<T> extends Observable<T> implements Callable<T> {
     final Callable<? extends T> callable;
 
@@ -15,8 +14,7 @@ public final class ObservableFromCallable<T> extends Observable<T> implements Ca
         this.callable = callable;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         DeferredScalarDisposable deferredScalarDisposable = new DeferredScalarDisposable(observer);
         observer.onSubscribe(deferredScalarDisposable);
@@ -35,7 +33,7 @@ public final class ObservableFromCallable<T> extends Observable<T> implements Ca
         }
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public T call() throws Exception {
         return (T) ObjectHelper.requireNonNull(this.callable.call(), "The callable returned a null value");
     }

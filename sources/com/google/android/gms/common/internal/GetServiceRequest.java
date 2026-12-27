@@ -9,8 +9,6 @@ import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.common.internal.IAccountAccessor;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GetServiceRequest extends AbstractSafeParcelable {
     public static final Parcelable.Creator<GetServiceRequest> CREATOR = new zzm();
     static final Scope[] zza = new Scope[0];
@@ -30,8 +28,7 @@ public class GetServiceRequest extends AbstractSafeParcelable {
     boolean zzo;
     private final String zzp;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GetServiceRequest(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, Feature[] featureArr, Feature[] featureArr2, boolean z, int i4, boolean z2, String str2) {
+    GetServiceRequest(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, Feature[] featureArr, Feature[] featureArr2, boolean z, int i4, boolean z2, String str2) {
         scopeArr = scopeArr == null ? zza : scopeArr;
         bundle = bundle == null ? new Bundle() : bundle;
         featureArr = featureArr == null ? zzb : featureArr;
@@ -80,7 +77,7 @@ public class GetServiceRequest extends AbstractSafeParcelable {
         return this.zzi;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         zzm.zza(this, parcel, i);
     }

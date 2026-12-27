@@ -4,10 +4,8 @@ import com.google.common.math.LongMath;
 import com.google.common.util.concurrent.RateLimiter;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class SmoothRateLimiter extends RateLimiter {
+abstract class SmoothRateLimiter extends RateLimiter {
     double maxPermits;
     private long nextFreeTicketMicros;
     double stableIntervalMicros;
@@ -19,21 +17,19 @@ public abstract class SmoothRateLimiter extends RateLimiter {
 
     abstract long storedPermitsToWaitTime(double storedPermits, double permitsToTake);
 
-    /* loaded from: classes4.dex */
     static final class SmoothWarmingUp extends SmoothRateLimiter {
         private double coldFactor;
         private double slope;
         private double thresholdPermits;
         private final long warmupPeriodMicros;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SmoothWarmingUp(RateLimiter.SleepingStopwatch stopwatch, long warmupPeriod, TimeUnit timeUnit, double coldFactor) {
+        SmoothWarmingUp(RateLimiter.SleepingStopwatch stopwatch, long warmupPeriod, TimeUnit timeUnit, double coldFactor) {
             super(stopwatch);
             this.warmupPeriodMicros = timeUnit.toMicros(warmupPeriod);
             this.coldFactor = coldFactor;
         }
 
-        @Override // com.google.common.util.concurrent.SmoothRateLimiter
+        @Override
         void doSetRate(double permitsPerSecond, double stableIntervalMicros) {
             double d;
             double d2 = this.maxPermits;
@@ -55,7 +51,7 @@ public abstract class SmoothRateLimiter extends RateLimiter {
             this.storedPermits = d;
         }
 
-        @Override // com.google.common.util.concurrent.SmoothRateLimiter
+        @Override
         long storedPermitsToWaitTime(double storedPermits, double permitsToTake) {
             long j;
             double d = storedPermits - this.thresholdPermits;
@@ -73,28 +69,26 @@ public abstract class SmoothRateLimiter extends RateLimiter {
             return this.stableIntervalMicros + (permits * this.slope);
         }
 
-        @Override // com.google.common.util.concurrent.SmoothRateLimiter
+        @Override
         double coolDownIntervalMicros() {
             return this.warmupPeriodMicros / this.maxPermits;
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class SmoothBursty extends SmoothRateLimiter {
         final double maxBurstSeconds;
 
-        @Override // com.google.common.util.concurrent.SmoothRateLimiter
+        @Override
         long storedPermitsToWaitTime(double storedPermits, double permitsToTake) {
             return 0L;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SmoothBursty(RateLimiter.SleepingStopwatch stopwatch, double maxBurstSeconds) {
+        SmoothBursty(RateLimiter.SleepingStopwatch stopwatch, double maxBurstSeconds) {
             super(stopwatch);
             this.maxBurstSeconds = maxBurstSeconds;
         }
 
-        @Override // com.google.common.util.concurrent.SmoothRateLimiter
+        @Override
         void doSetRate(double permitsPerSecond, double stableIntervalMicros) {
             double d = this.maxPermits;
             this.maxPermits = this.maxBurstSeconds * permitsPerSecond;
@@ -109,7 +103,7 @@ public abstract class SmoothRateLimiter extends RateLimiter {
             this.storedPermits = d2;
         }
 
-        @Override // com.google.common.util.concurrent.SmoothRateLimiter
+        @Override
         double coolDownIntervalMicros() {
             return this.stableIntervalMicros;
         }
@@ -120,7 +114,7 @@ public abstract class SmoothRateLimiter extends RateLimiter {
         this.nextFreeTicketMicros = 0L;
     }
 
-    @Override // com.google.common.util.concurrent.RateLimiter
+    @Override
     final void doSetRate(double permitsPerSecond, long nowMicros) {
         resync(nowMicros);
         double micros = TimeUnit.SECONDS.toMicros(1L) / permitsPerSecond;
@@ -128,17 +122,17 @@ public abstract class SmoothRateLimiter extends RateLimiter {
         doSetRate(permitsPerSecond, micros);
     }
 
-    @Override // com.google.common.util.concurrent.RateLimiter
+    @Override
     final double doGetRate() {
         return TimeUnit.SECONDS.toMicros(1L) / this.stableIntervalMicros;
     }
 
-    @Override // com.google.common.util.concurrent.RateLimiter
+    @Override
     final long queryEarliestAvailable(long nowMicros) {
         return this.nextFreeTicketMicros;
     }
 
-    @Override // com.google.common.util.concurrent.RateLimiter
+    @Override
     final long reserveEarliestAvailable(int requiredPermits, long nowMicros) {
         resync(nowMicros);
         long j = this.nextFreeTicketMicros;

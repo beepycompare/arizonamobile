@@ -10,7 +10,6 @@ import io.reactivex.parallel.ParallelFlowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelMap<T, R> extends ParallelFlowable<R> {
     final Function<? super T, ? extends R> mapper;
     final ParallelFlowable<T> source;
@@ -20,7 +19,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super R>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;
@@ -37,12 +36,11 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
         }
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelMapSubscriber<T, R> implements FlowableSubscriber<T>, Subscription {
         boolean done;
         final Subscriber<? super R> downstream;
@@ -54,17 +52,17 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             this.mapper = function;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -72,7 +70,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -86,7 +84,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -96,7 +94,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -106,7 +104,6 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelMapConditionalSubscriber<T, R> implements ConditionalSubscriber<T>, Subscription {
         boolean done;
         final ConditionalSubscriber<? super R> downstream;
@@ -118,17 +115,17 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             this.mapper = function;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -136,7 +133,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -150,7 +147,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (this.done) {
                 return false;
@@ -165,7 +162,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -175,7 +172,7 @@ public final class ParallelMap<T, R> extends ParallelFlowable<R> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

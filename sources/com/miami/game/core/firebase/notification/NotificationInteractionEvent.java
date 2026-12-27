@@ -11,9 +11,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import org.json.JSONObject;
-/* compiled from: NotificationInteractionEvent.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 .2\u00020\u0001:\u0001.BM\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b\u0012\u0014\b\u0002\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000b¢\u0006\u0004\b\f\u0010\rJ\u0006\u0010\u001e\u001a\u00020\u001fJ\t\u0010 \u001a\u00020\u0003HÆ\u0003J\t\u0010!\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\"\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010#\u001a\u00020\bHÆ\u0003J\u0010\u0010$\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0016J\u0015\u0010%\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000bHÆ\u0003JZ\u0010&\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b2\u0014\b\u0002\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000bHÆ\u0001¢\u0006\u0002\u0010'J\u0014\u0010(\u001a\u00020)2\b\u0010*\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010+\u001a\u00020,HÖ\u0081\u0004J\n\u0010-\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0015\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0015\u0010\u0016R\u001d\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0011R\u0011\u0010\u001c\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0011¨\u0006/"}, d2 = {"Lcom/miami/game/core/firebase/notification/NotificationInteractionEvent;", "", "type", "Lcom/miami/game/core/firebase/notification/NotificationInteractionType;", "notifRef", "", "sentAt", "occurredAtMillis", "", "receivedAtMillis", "metadata", "", "<init>", "(Lcom/miami/game/core/firebase/notification/NotificationInteractionType;Ljava/lang/String;Ljava/lang/String;JLjava/lang/Long;Ljava/util/Map;)V", "getType", "()Lcom/miami/game/core/firebase/notification/NotificationInteractionType;", "getNotifRef", "()Ljava/lang/String;", "getSentAt", "getOccurredAtMillis", "()J", "getReceivedAtMillis", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMetadata", "()Ljava/util/Map;", "eventId", "getEventId", "attributionKey", "getAttributionKey", "toJson", "Lorg/json/JSONObject;", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Lcom/miami/game/core/firebase/notification/NotificationInteractionType;Ljava/lang/String;Ljava/lang/String;JLjava/lang/Long;Ljava/util/Map;)Lcom/miami/game/core/firebase/notification/NotificationInteractionEvent;", "equals", "", "other", "hashCode", "", "toString", "Companion", "firebase-notification"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class NotificationInteractionEvent {
     public static final Companion Companion = new Companion(null);
     private static final String KEY_EVENT_ID = "event_id";
@@ -32,7 +30,7 @@ public final class NotificationInteractionEvent {
     private final String sentAt;
     private final NotificationInteractionType type;
 
-    public static /* synthetic */ NotificationInteractionEvent copy$default(NotificationInteractionEvent notificationInteractionEvent, NotificationInteractionType notificationInteractionType, String str, String str2, long j, Long l, Map map, int i, Object obj) {
+    public static NotificationInteractionEvent copy$default(NotificationInteractionEvent notificationInteractionEvent, NotificationInteractionType notificationInteractionType, String str, String str2, long j, Long l, Map map, int i, Object obj) {
         if ((i & 1) != 0) {
             notificationInteractionType = notificationInteractionEvent.type;
         }
@@ -142,7 +140,7 @@ public final class NotificationInteractionEvent {
         return this.sentAt;
     }
 
-    public /* synthetic */ NotificationInteractionEvent(NotificationInteractionType notificationInteractionType, String str, String str2, long j, Long l, Map map, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public NotificationInteractionEvent(NotificationInteractionType notificationInteractionType, String str, String str2, long j, Long l, Map map, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(notificationInteractionType, str, str2, (i & 8) != 0 ? System.currentTimeMillis() : j, (i & 16) != 0 ? null : l, (i & 32) != 0 ? MapsKt.emptyMap() : map);
     }
 
@@ -177,11 +175,9 @@ public final class NotificationInteractionEvent {
         return put2;
     }
 
-    /* compiled from: NotificationInteractionEvent.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\f\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000e\u001a\u00020\u000fJ\u0016\u0010\u0010\u001a\u0004\u0018\u00010\u0005*\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0005H\u0002J\u0018\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u0013*\u00020\u000fH\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lcom/miami/game/core/firebase/notification/NotificationInteractionEvent$Companion;", "", "<init>", "()V", "KEY_EVENT_ID", "", "KEY_TYPE", "KEY_NOTIF_REF", "KEY_SENT_AT", "KEY_OCCURRED_AT_MILLIS", "KEY_RECEIVED_AT_MILLIS", "KEY_METADATA", "fromJson", "Lcom/miami/game/core/firebase/notification/NotificationInteractionEvent;", "json", "Lorg/json/JSONObject;", "optNullableString", "key", "toStringMap", "", "firebase-notification"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -189,22 +185,22 @@ public final class NotificationInteractionEvent {
         }
 
         public final NotificationInteractionEvent fromJson(JSONObject json) {
-            Object m9974constructorimpl;
+            Object m9975constructorimpl;
             Intrinsics.checkNotNullParameter(json, "json");
             try {
                 Result.Companion companion = Result.Companion;
                 Companion companion2 = this;
                 String optString = json.optString("type");
                 Intrinsics.checkNotNullExpressionValue(optString, "optString(...)");
-                m9974constructorimpl = Result.m9974constructorimpl(NotificationInteractionType.valueOf(optString));
+                m9975constructorimpl = Result.m9975constructorimpl(NotificationInteractionType.valueOf(optString));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                m9974constructorimpl = null;
+            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+                m9975constructorimpl = null;
             }
-            NotificationInteractionType notificationInteractionType = (NotificationInteractionType) m9974constructorimpl;
+            NotificationInteractionType notificationInteractionType = (NotificationInteractionType) m9975constructorimpl;
             if (notificationInteractionType == null) {
                 return null;
             }

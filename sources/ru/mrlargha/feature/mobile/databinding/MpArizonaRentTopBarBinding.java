@@ -8,7 +8,6 @@ import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentTopBarBinding implements ViewBinding {
     public final ImageView btnAdd;
     public final ImageView btnBack;
@@ -20,7 +19,7 @@ public final class MpArizonaRentTopBarBinding implements ViewBinding {
         this.btnBack = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

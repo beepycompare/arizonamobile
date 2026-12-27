@@ -17,9 +17,7 @@ import androidx.lifecycle.viewmodel.MutableCreationExtras;
 import androidx.savedstate.SavedStateRegistry;
 import androidx.savedstate.SavedStateRegistryController;
 import androidx.savedstate.SavedStateRegistryOwner;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class FragmentViewLifecycleOwner implements HasDefaultViewModelProviderFactory, SavedStateRegistryOwner, ViewModelStoreOwner {
+class FragmentViewLifecycleOwner implements HasDefaultViewModelProviderFactory, SavedStateRegistryOwner, ViewModelStoreOwner {
     private ViewModelProvider.Factory mDefaultFactory;
     private final Fragment mFragment;
     private final Runnable mRestoreViewSavedStateRunnable;
@@ -27,21 +25,19 @@ public class FragmentViewLifecycleOwner implements HasDefaultViewModelProviderFa
     private LifecycleRegistry mLifecycleRegistry = null;
     private SavedStateRegistryController mSavedStateRegistryController = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentViewLifecycleOwner(Fragment fragment, ViewModelStore viewModelStore, Runnable runnable) {
+    FragmentViewLifecycleOwner(Fragment fragment, ViewModelStore viewModelStore, Runnable runnable) {
         this.mFragment = fragment;
         this.mViewModelStore = viewModelStore;
         this.mRestoreViewSavedStateRunnable = runnable;
     }
 
-    @Override // androidx.lifecycle.ViewModelStoreOwner
+    @Override
     public ViewModelStore getViewModelStore() {
         initialize();
         return this.mViewModelStore;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void initialize() {
+    void initialize() {
         if (this.mLifecycleRegistry == null) {
             this.mLifecycleRegistry = new LifecycleRegistry(this);
             SavedStateRegistryController create = SavedStateRegistryController.create(this);
@@ -51,28 +47,25 @@ public class FragmentViewLifecycleOwner implements HasDefaultViewModelProviderFa
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isInitialized() {
+    boolean isInitialized() {
         return this.mLifecycleRegistry != null;
     }
 
-    @Override // androidx.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         initialize();
         return this.mLifecycleRegistry;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCurrentState(Lifecycle.State state) {
+    void setCurrentState(Lifecycle.State state) {
         this.mLifecycleRegistry.setCurrentState(state);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void handleLifecycleEvent(Lifecycle.Event event) {
+    void handleLifecycleEvent(Lifecycle.Event event) {
         this.mLifecycleRegistry.handleLifecycleEvent(event);
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public ViewModelProvider.Factory getDefaultViewModelProviderFactory() {
         Application application;
         ViewModelProvider.Factory defaultViewModelProviderFactory = this.mFragment.getDefaultViewModelProviderFactory();
@@ -99,7 +92,7 @@ public class FragmentViewLifecycleOwner implements HasDefaultViewModelProviderFa
         return this.mDefaultFactory;
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public CreationExtras getDefaultViewModelCreationExtras() {
         Application application;
         Context applicationContext = this.mFragment.requireContext().getApplicationContext();
@@ -126,19 +119,17 @@ public class FragmentViewLifecycleOwner implements HasDefaultViewModelProviderFa
         return mutableCreationExtras;
     }
 
-    @Override // androidx.savedstate.SavedStateRegistryOwner
+    @Override
     public SavedStateRegistry getSavedStateRegistry() {
         initialize();
         return this.mSavedStateRegistryController.getSavedStateRegistry();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performRestore(Bundle bundle) {
+    void performRestore(Bundle bundle) {
         this.mSavedStateRegistryController.performRestore(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void performSave(Bundle bundle) {
+    void performSave(Bundle bundle) {
         this.mSavedStateRegistryController.performSave(bundle);
     }
 }

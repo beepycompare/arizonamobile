@@ -13,7 +13,6 @@ import com.google.android.material.animation.AnimatorSetCompat;
 import com.google.android.material.transition.VisibilityAnimatorProvider;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 abstract class MaterialVisibility<P extends VisibilityAnimatorProvider> extends Visibility {
     private final List<VisibilityAnimatorProvider> additionalAnimatorProviders = new ArrayList();
     private final P primaryAnimatorProvider;
@@ -27,13 +26,12 @@ abstract class MaterialVisibility<P extends VisibilityAnimatorProvider> extends 
         return 0;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MaterialVisibility(P p, VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    protected MaterialVisibility(P p, VisibilityAnimatorProvider visibilityAnimatorProvider) {
         this.primaryAnimatorProvider = p;
         this.secondaryAnimatorProvider = visibilityAnimatorProvider;
     }
@@ -62,12 +60,12 @@ abstract class MaterialVisibility<P extends VisibilityAnimatorProvider> extends 
         this.additionalAnimatorProviders.clear();
     }
 
-    @Override // androidx.transition.Visibility
+    @Override
     public Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return createAnimator(viewGroup, view, true);
     }
 
-    @Override // androidx.transition.Visibility
+    @Override
     public Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return createAnimator(viewGroup, view, false);
     }

@@ -15,7 +15,6 @@ import java.lang.reflect.TypeVariable;
 import java.util.Arrays;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Invokable<T, R> implements AnnotatedElement, Member {
     private static final boolean ANNOTATED_TYPE_EXISTS = initAnnotatedTypeExists();
     private final AccessibleObject accessibleObject;
@@ -52,23 +51,23 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
         return new ConstructorInvokable(constructor);
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public final boolean isAnnotationPresent(Class<? extends Annotation> annotationClass) {
         return this.accessibleObject.isAnnotationPresent(annotationClass);
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     @CheckForNull
     public final <A extends Annotation> A getAnnotation(Class<A> annotationClass) {
         return (A) this.accessibleObject.getAnnotation(annotationClass);
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public final Annotation[] getAnnotations() {
         return this.accessibleObject.getAnnotations();
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public final Annotation[] getDeclaredAnnotations() {
         return this.accessibleObject.getDeclaredAnnotations();
     }
@@ -90,17 +89,17 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
         return this.accessibleObject.isAccessible();
     }
 
-    @Override // java.lang.reflect.Member
+    @Override
     public final String getName() {
         return this.member.getName();
     }
 
-    @Override // java.lang.reflect.Member
+    @Override
     public final int getModifiers() {
         return this.member.getModifiers();
     }
 
-    @Override // java.lang.reflect.Member
+    @Override
     public final boolean isSynthetic() {
         return this.member.isSynthetic();
     }
@@ -199,7 +198,6 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
         return returning(TypeToken.of((Class) returnType));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final <R1 extends R> Invokable<T, R1> returning(TypeToken<R1> returnType) {
         if (returnType.isSupertypeOf(getReturnType())) {
             return this;
@@ -207,7 +205,7 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
         throw new IllegalArgumentException("Invokable is known to return " + getReturnType() + ", not " + returnType);
     }
 
-    @Override // java.lang.reflect.Member
+    @Override
     public final Class<? super T> getDeclaringClass() {
         return (Class<? super T>) this.member.getDeclaringClass();
     }
@@ -216,77 +214,70 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
         return TypeToken.of((Class) getDeclaringClass());
     }
 
-    /* loaded from: classes4.dex */
     static class MethodInvokable<T> extends Invokable<T, Object> {
         final Method method;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public MethodInvokable(Method method) {
+        MethodInvokable(Method method) {
             super(method);
             this.method = method;
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         @CheckForNull
         final Object invokeInternal(@CheckForNull Object receiver, Object[] args) throws InvocationTargetException, IllegalAccessException {
             return this.method.invoke(receiver, args);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.reflect.Invokable
-        public Type getGenericReturnType() {
+        @Override
+        Type getGenericReturnType() {
             return this.method.getGenericReturnType();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.reflect.Invokable
-        public Type[] getGenericParameterTypes() {
+        @Override
+        Type[] getGenericParameterTypes() {
             return this.method.getGenericParameterTypes();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.reflect.Invokable
-        public Type[] getGenericExceptionTypes() {
+        @Override
+        Type[] getGenericExceptionTypes() {
             return this.method.getGenericExceptionTypes();
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         final Annotation[][] getParameterAnnotations() {
             return this.method.getParameterAnnotations();
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         public final TypeVariable<?>[] getTypeParameters() {
             return this.method.getTypeParameters();
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         public final boolean isOverridable() {
             return (isFinal() || isPrivate() || isStatic() || Modifier.isFinal(getDeclaringClass().getModifiers())) ? false : true;
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         public final boolean isVarArgs() {
             return this.method.isVarArgs();
         }
     }
 
-    /* loaded from: classes4.dex */
     static class ConstructorInvokable<T> extends Invokable<T, T> {
         final Constructor<?> constructor;
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         public final boolean isOverridable() {
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ConstructorInvokable(Constructor<?> constructor) {
+        ConstructorInvokable(Constructor<?> constructor) {
             super(constructor);
             this.constructor = constructor;
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         final Object invokeInternal(@CheckForNull Object receiver, Object[] args) throws InvocationTargetException, IllegalAccessException {
             try {
                 return this.constructor.newInstance(args);
@@ -295,17 +286,15 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.reflect.Invokable
-        public Type getGenericReturnType() {
+        @Override
+        Type getGenericReturnType() {
             Class<? super T> declaringClass = getDeclaringClass();
             TypeVariable<Class<? super T>>[] typeParameters = declaringClass.getTypeParameters();
             return typeParameters.length > 0 ? Types.newParameterizedType(declaringClass, typeParameters) : declaringClass;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.reflect.Invokable
-        public Type[] getGenericParameterTypes() {
+        @Override
+        Type[] getGenericParameterTypes() {
             Type[] genericParameterTypes = this.constructor.getGenericParameterTypes();
             if (genericParameterTypes.length > 0 && mayNeedHiddenThis()) {
                 Class<?>[] parameterTypes = this.constructor.getParameterTypes();
@@ -316,18 +305,17 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
             return genericParameterTypes;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.reflect.Invokable
-        public Type[] getGenericExceptionTypes() {
+        @Override
+        Type[] getGenericExceptionTypes() {
             return this.constructor.getGenericExceptionTypes();
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         final Annotation[][] getParameterAnnotations() {
             return this.constructor.getParameterAnnotations();
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         public final TypeVariable<?>[] getTypeParameters() {
             TypeVariable<Class<? super T>>[] typeParameters = getDeclaringClass().getTypeParameters();
             TypeVariable<Constructor<?>>[] typeParameters2 = this.constructor.getTypeParameters();
@@ -337,7 +325,7 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
             return typeVariableArr;
         }
 
-        @Override // com.google.common.reflect.Invokable
+        @Override
         public final boolean isVarArgs() {
             return this.constructor.isVarArgs();
         }

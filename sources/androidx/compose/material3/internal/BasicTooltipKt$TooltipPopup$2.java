@@ -23,23 +23,18 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BasicTooltip.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BasicTooltipKt$TooltipPopup$2 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function2<Composer, Integer, Unit> $content;
-    final /* synthetic */ String $tooltipDescription;
+final class BasicTooltipKt$TooltipPopup$2 implements Function2<Composer, Integer, Unit> {
+    final Function2<Composer, Integer, Unit> $content;
+    final String $tooltipDescription;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public BasicTooltipKt$TooltipPopup$2(String str, Function2<? super Composer, ? super Integer, Unit> function2) {
+    BasicTooltipKt$TooltipPopup$2(String str, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$tooltipDescription = str;
         this.$content = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -59,8 +54,8 @@ public final class BasicTooltipKt$TooltipPopup$2 implements Function2<Composer, 
         final String str = this.$tooltipDescription;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.internal.BasicTooltipKt$TooltipPopup$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return BasicTooltipKt$TooltipPopup$2.invoke$lambda$1$lambda$0(str, (SemanticsPropertyReceiver) obj);
                 }
@@ -111,8 +106,7 @@ public final class BasicTooltipKt$TooltipPopup$2 implements Function2<Composer, 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.m7396setLiveRegionhR3wRGc(semanticsPropertyReceiver, LiveRegionMode.Companion.m7369getAssertive0phEisY());
         SemanticsPropertiesKt.setPaneTitle(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;

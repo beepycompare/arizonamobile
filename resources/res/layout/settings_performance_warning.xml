@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#b8050810" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center" android:layout_width="@dimen/_280sdp" android:layout_height="wrap_content" app:backgroundMainColor="#1e263b" app:borderMainColor="#2e3851" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_10sdp">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="@dimen/_14sdp" android:paddingBottom="@dimen/_12sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_16sdp" android:paddingEnd="@dimen/_16sdp">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" app:backgroundMainColor="#26ef9f27" app:corners="@dimen/_17sdp">
+                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:src="@drawable/ic_warning" android:tint="#ef9f27" android:importantForAccessibility="no"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <TextView android:textSize="@dimen/_14sdp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:text="@string/settings_performance_warning_title" android:fontFamily="@font/pfdbold"/>
+            <TextView android:textSize="@dimen/_10sdp" android:textColor="#b8ffffff" android:gravity="center" android:id="@+id/performance_warning_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:lineSpacingMultiplier="1.15" android:fontFamily="@font/pfdindisplaypro_medium"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_14sdp">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/performance_warning_reset_button" android:background="@drawable/settings_menu_inactive_button_bg" android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1">
+                    <ImageView android:layout_width="@dimen/_10sdp" android:layout_height="@dimen/_10sdp" android:src="@drawable/settings_reset_ic" android:importantForAccessibility="no"/>
+                    <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_performance_warning_reset" android:fontFamily="@font/pfdbold" android:layout_marginStart="@dimen/_5sdp"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/performance_warning_apply_button" android:background="@drawable/settings_menu_active_button_bg" android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp">
+                    <ImageView android:layout_width="@dimen/_11sdp" android:layout_height="@dimen/_11sdp" android:src="@drawable/ic_baseline_done_24" android:importantForAccessibility="no"/>
+                    <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_performance_warning_apply" android:fontFamily="@font/pfdbold" android:layout_marginStart="@dimen/_5sdp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

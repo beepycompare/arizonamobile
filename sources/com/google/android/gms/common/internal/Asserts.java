@@ -3,8 +3,6 @@ package com.google.android.gms.common.internal;
 import android.os.Looper;
 import android.util.Log;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Asserts {
     private Asserts() {
         throw new AssertionError("Uninstantiable");

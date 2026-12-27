@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.calendar.LeftFadingEdgeRecyclerView;
 import ru.mrlargha.feature.calendar.R;
-/* loaded from: classes6.dex */
 public final class OctoberStreetLayoutBinding implements ViewBinding {
     public final LinearLayout contentContainer;
     public final ImageView exitButton;
@@ -33,7 +32,7 @@ public final class OctoberStreetLayoutBinding implements ViewBinding {
         this.scrollbarTrack = customCardView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -2,13 +2,10 @@ package com.google.android.gms.measurement.internal;
 
 import android.os.Bundle;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzoa {
+final class zzoa {
     protected long zza;
     protected long zzb;
-    final /* synthetic */ zzoc zzc;
+    final zzoc zzc;
     private final zzaz zzd;
 
     public zzoa(zzoc zzocVar) {
@@ -20,21 +17,18 @@ public final class zzoa {
         this.zzb = elapsedRealtime;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza(long j) {
+    final void zza(long j) {
         this.zzc.zzg();
         this.zzd.zzd();
         this.zza = j;
         this.zzb = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzb(long j) {
+    final void zzb(long j) {
         this.zzd.zzd();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc() {
+    final void zzc() {
         this.zzd.zzd();
         long elapsedRealtime = this.zzc.zzu.zzba().elapsedRealtime();
         this.zza = elapsedRealtime;

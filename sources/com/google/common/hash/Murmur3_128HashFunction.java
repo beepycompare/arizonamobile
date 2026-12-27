@@ -6,27 +6,24 @@ import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class Murmur3_128HashFunction extends AbstractHashFunction implements Serializable {
+final class Murmur3_128HashFunction extends AbstractHashFunction implements Serializable {
     private static final long serialVersionUID = 0;
     private final int seed;
     static final HashFunction MURMUR3_128 = new Murmur3_128HashFunction(0);
     static final HashFunction GOOD_FAST_HASH_128 = new Murmur3_128HashFunction(Hashing.GOOD_FAST_HASH_SEED);
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return 128;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Murmur3_128HashFunction(int seed) {
+    Murmur3_128HashFunction(int seed) {
         this.seed = seed;
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher() {
         return new Murmur3_128Hasher(this.seed);
     }
@@ -43,7 +40,6 @@ public final class Murmur3_128HashFunction extends AbstractHashFunction implemen
         return this.seed ^ getClass().hashCode();
     }
 
-    /* loaded from: classes4.dex */
     private static final class Murmur3_128Hasher extends AbstractStreamingHasher {
         private static final long C1 = -8663945395140668459L;
         private static final long C2 = 5545529020109919103L;
@@ -66,7 +62,7 @@ public final class Murmur3_128HashFunction extends AbstractHashFunction implemen
             this.length = 0;
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected void process(ByteBuffer bb) {
             bmix64(bb.getLong(), bb.getLong());
             this.length += 16;
@@ -83,8 +79,7 @@ public final class Murmur3_128HashFunction extends AbstractHashFunction implemen
             this.h2 = ((Long.rotateLeft(mixK2, 31) + this.h1) * 5) + 944331445;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected void processRemaining(ByteBuffer bb) {
             long j;
             long j2;
@@ -203,7 +198,7 @@ public final class Murmur3_128HashFunction extends AbstractHashFunction implemen
             this.h2 ^= mixK2(j8);
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected HashCode makeHash() {
             long j = this.h1;
             int i = this.length;

@@ -8,7 +8,6 @@ import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.Region;
 import android.graphics.drawable.Drawable;
-/* loaded from: classes.dex */
 class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, WrappedDrawable, TintAwareDrawable {
     static final PorterDuff.Mode DEFAULT_TINT_MODE = PorterDuff.Mode.SRC_IN;
     private boolean mColorFilterSet;
@@ -22,8 +21,7 @@ class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, Wrappe
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WrappedDrawableApi14(WrappedDrawableState wrappedDrawableState, Resources resources) {
+    WrappedDrawableApi14(WrappedDrawableState wrappedDrawableState, Resources resources) {
         this.mState = wrappedDrawableState;
         updateLocalState(resources);
     }
@@ -41,17 +39,17 @@ class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, Wrappe
         setWrappedDrawable(this.mState.mDrawableState.newDrawable(resources));
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void jumpToCurrentState() {
         this.mDrawable.jumpToCurrentState();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         this.mDrawable.draw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         Drawable drawable = this.mDrawable;
         if (drawable != null) {
@@ -59,121 +57,121 @@ class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, Wrappe
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setChangingConfigurations(int i) {
         this.mDrawable.setChangingConfigurations(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getChangingConfigurations() {
         int changingConfigurations = super.getChangingConfigurations();
         WrappedDrawableState wrappedDrawableState = this.mState;
         return this.mDrawable.getChangingConfigurations() | changingConfigurations | (wrappedDrawableState != null ? wrappedDrawableState.getChangingConfigurations() : 0);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setDither(boolean z) {
         this.mDrawable.setDither(z);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setFilterBitmap(boolean z) {
         this.mDrawable.setFilterBitmap(z);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.mDrawable.setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.mDrawable.setColorFilter(colorFilter);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         WrappedDrawableState wrappedDrawableState;
         ColorStateList colorStateList = (!isCompatTintEnabled() || (wrappedDrawableState = this.mState) == null) ? null : wrappedDrawableState.mTint;
         return (colorStateList != null && colorStateList.isStateful()) || this.mDrawable.isStateful();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setState(int[] iArr) {
         return updateTint(iArr) || this.mDrawable.setState(iArr);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int[] getState() {
         return this.mDrawable.getState();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable getCurrent() {
         return this.mDrawable.getCurrent();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         return super.setVisible(z, z2) || this.mDrawable.setVisible(z, z2);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return this.mDrawable.getOpacity();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Region getTransparentRegion() {
         return this.mDrawable.getTransparentRegion();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.mDrawable.getIntrinsicWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.mDrawable.getIntrinsicHeight();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumWidth() {
         return this.mDrawable.getMinimumWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumHeight() {
         return this.mDrawable.getMinimumHeight();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         return this.mDrawable.getPadding(rect);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAutoMirrored(boolean z) {
         DrawableCompat.setAutoMirrored(this.mDrawable, z);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isAutoMirrored() {
         return DrawableCompat.isAutoMirrored(this.mDrawable);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean onLayoutDirectionChanged(int i) {
         return this.mDrawable.setLayoutDirection(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getLayoutDirection() {
         return this.mDrawable.getLayoutDirection();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         WrappedDrawableState wrappedDrawableState = this.mState;
         if (wrappedDrawableState == null || !wrappedDrawableState.canConstantState()) {
@@ -183,7 +181,7 @@ class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, Wrappe
         return this.mState;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (!this.mMutated && super.mutate() == this) {
             this.mState = mutateConstantState();
@@ -205,38 +203,38 @@ class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, Wrappe
         return new WrappedDrawableState(this.mState);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void invalidateDrawable(Drawable drawable) {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
         scheduleSelf(runnable, j);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void unscheduleDrawable(Drawable drawable, Runnable runnable) {
         unscheduleSelf(runnable);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onLevelChange(int i) {
         return this.mDrawable.setLevel(i);
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTint(int i) {
         setTintList(ColorStateList.valueOf(i));
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         this.mState.mTint = colorStateList;
         updateTint(getState());
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         this.mState.mTintMode = mode;
         updateTint(getState());
@@ -264,12 +262,12 @@ class WrappedDrawableApi14 extends Drawable implements Drawable.Callback, Wrappe
         return false;
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawable
+    @Override
     public final Drawable getWrappedDrawable() {
         return this.mDrawable;
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawable
+    @Override
     public final void setWrappedDrawable(Drawable drawable) {
         Drawable drawable2 = this.mDrawable;
         if (drawable2 != null) {

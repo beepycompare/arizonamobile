@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.metadata;
 
 import com.google.firebase.crashlytics.internal.persistence.FileStore;
 import java.io.File;
-/* loaded from: classes4.dex */
 public class LogFileManager {
     private static final String LOGFILE_NAME = "userlog";
     static final int MAX_LOG_SIZE = 65536;
@@ -53,28 +52,26 @@ public class LogFileManager {
         return this.fileStore.getSessionFile(str, LOGFILE_NAME);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class NoopLogStore implements FileLogStore {
-        @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+    private static final class NoopLogStore implements FileLogStore {
+        @Override
         public void closeLogFile() {
         }
 
-        @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+        @Override
         public void deleteLogFile() {
         }
 
-        @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+        @Override
         public byte[] getLogAsBytes() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+        @Override
         public String getLogAsString() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.metadata.FileLogStore
+        @Override
         public void writeToLog(long j, String str) {
         }
 

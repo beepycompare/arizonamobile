@@ -4,7 +4,6 @@ import com.google.android.material.animation.AnimationUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class KeylineState {
     private final int carouselSize;
     private final int firstFocalKeylineIndex;
@@ -27,59 +26,48 @@ public final class KeylineState {
         this.carouselSize = i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getItemSize() {
+    float getItemSize() {
         return this.itemSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Keyline> getKeylines() {
+    List<Keyline> getKeylines() {
         return this.keylines;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getTotalVisibleFocalItems() {
+    int getTotalVisibleFocalItems() {
         return this.totalVisibleFocalItems;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Keyline getFirstFocalKeyline() {
+    Keyline getFirstFocalKeyline() {
         return this.keylines.get(this.firstFocalKeylineIndex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getFirstFocalKeylineIndex() {
+    int getFirstFocalKeylineIndex() {
         return this.firstFocalKeylineIndex;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Keyline getLastFocalKeyline() {
+    Keyline getLastFocalKeyline() {
         return this.keylines.get(this.lastFocalKeylineIndex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getLastFocalKeylineIndex() {
+    int getLastFocalKeylineIndex() {
         return this.lastFocalKeylineIndex;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Keyline> getFocalKeylines() {
+    List<Keyline> getFocalKeylines() {
         return this.keylines.subList(this.firstFocalKeylineIndex, this.lastFocalKeylineIndex + 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Keyline getFirstKeyline() {
+    Keyline getFirstKeyline() {
         return this.keylines.get(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Keyline getLastKeyline() {
+    Keyline getLastKeyline() {
         List<Keyline> list = this.keylines;
         return list.get(list.size() - 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Keyline getFirstNonAnchorKeyline() {
+    Keyline getFirstNonAnchorKeyline() {
         for (int i = 0; i < this.keylines.size(); i++) {
             Keyline keyline = this.keylines.get(i);
             if (!keyline.isAnchor) {
@@ -89,8 +77,7 @@ public final class KeylineState {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Keyline getLastNonAnchorKeyline() {
+    Keyline getLastNonAnchorKeyline() {
         for (int size = this.keylines.size() - 1; size >= 0; size--) {
             Keyline keyline = this.keylines.get(size);
             if (!keyline.isAnchor) {
@@ -100,8 +87,7 @@ public final class KeylineState {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getNumberOfNonAnchorKeylines() {
+    int getNumberOfNonAnchorKeylines() {
         int i = 0;
         for (Keyline keyline : this.keylines) {
             if (keyline.isAnchor) {
@@ -111,13 +97,11 @@ public final class KeylineState {
         return this.keylines.size() - i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCarouselSize() {
+    int getCarouselSize() {
         return this.carouselSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static KeylineState lerp(KeylineState keylineState, KeylineState keylineState2, float f) {
+    static KeylineState lerp(KeylineState keylineState, KeylineState keylineState2, float f) {
         if (keylineState.getItemSize() != keylineState2.getItemSize()) {
             throw new IllegalArgumentException("Keylines being linearly interpolated must have the same item size.");
         }
@@ -133,8 +117,7 @@ public final class KeylineState {
         return new KeylineState(keylineState.getItemSize(), arrayList, AnimationUtils.lerp(keylineState.getFirstFocalKeylineIndex(), keylineState2.getFirstFocalKeylineIndex(), f), AnimationUtils.lerp(keylineState.getLastFocalKeylineIndex(), keylineState2.getLastFocalKeylineIndex(), f), keylineState.carouselSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static KeylineState reverse(KeylineState keylineState, int i) {
+    static KeylineState reverse(KeylineState keylineState, int i) {
         Builder builder = new Builder(keylineState.getItemSize(), i);
         float f = (i - keylineState.getLastKeyline().locOffset) - (keylineState.getLastKeyline().maskedItemSize / 2.0f);
         int size = keylineState.getKeylines().size() - 1;
@@ -147,7 +130,6 @@ public final class KeylineState {
         return builder.build();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private static final int NO_INDEX = -1;
         private static final float UNKNOWN_LOC = Float.MIN_VALUE;
@@ -270,9 +252,7 @@ public final class KeylineState {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Keyline {
+    static final class Keyline {
         final float cutoff;
         final boolean isAnchor;
         final float leftOrTopPaddingShift;

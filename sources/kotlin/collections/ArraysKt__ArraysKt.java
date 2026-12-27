@@ -18,11 +18,8 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Arrays.kt */
 @Metadata(d1 = {"\u0000b\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\b\u0003\u001a/\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u0012\u0012\u000e\b\u0001\u0012\n\u0012\u0006\b\u0001\u0012\u0002H\u00020\u00030\u0003H\u0086\u0080\u0004¢\u0006\u0002\u0010\u0004\u001aK\u0010\u0005\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00070\u00010\u0006\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u0007*\u0016\u0012\u0012\b\u0001\u0012\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00070\u00060\u0003H\u0086\u0080\u0004¢\u0006\u0002\u0010\b\u001a<\u0010\t\u001a\u00020\n*\b\u0012\u0002\b\u0003\u0018\u00010\u0003H\u0087\u0088\u0004b\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000eb\u0002\b\u000f\u0082\u0002\u000e\n\f\b\u0000\u0012\u0002\u0018\u0001\u001a\u0004\b\u0003\u0010\u0000¢\u0006\u0002\u0010\u000b\u001a[\u0010\u0010\u001a\u0002H\u0007\"\u0010\b\u0000\u0010\u0011*\u0006\u0012\u0002\b\u00030\u0003*\u0002H\u0007\"\u0004\b\u0001\u0010\u0007*\u0002H\u00112\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0013H\u0087\u0088\u0004b\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000eb\u0002\b\u000fø\u0001\u0000\u0082\u0002\n\n\b\b\u0001\u0012\u0002\u0010\u0001 \u0000¢\u0006\u0002\u0010\u0014\u001aW\u0010\u0015\u001a\u00020\n\"\u0004\b\u0000\u0010\u0002*\f\u0012\u0006\b\u0001\u0012\u0002H\u0002\u0018\u00010\u00032\u0010\u0010\u0016\u001a\f\u0012\u0006\b\u0001\u0012\u0002H\u0002\u0018\u00010\u0003H\u0081\u0080\u0004b\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000eb\u0002\b\u0019b\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u0017¢\u0006\u0004\b\u0017\u0010\u0018\u001aE\u0010\u001c\u001a\u00020\u001d\"\u0004\b\u0000\u0010\u0002*\f\u0012\u0006\b\u0001\u0012\u0002H\u0002\u0018\u00010\u0003H\u0081\u0080\u0004b\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000eb\u0002\b\u0019b\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001e¢\u0006\u0004\b\u001e\u0010\u001f\u001aA\u0010 \u001a\u00020!\"\u0004\b\u0000\u0010\u0002*\n\u0012\u0006\b\u0001\u0012\u0002H\u00020\u00032\n\u0010\"\u001a\u00060#j\u0002`$2\u0010\u0010%\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00030&H\u0082\u0080\u0004¢\u0006\u0004\b'\u0010(\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006)"}, d2 = {"flatten", "", ExifInterface.GPS_DIRECTION_TRUE, "", "([[Ljava/lang/Object;)Ljava/util/List;", "unzip", "Lkotlin/Pair;", "R", "([Lkotlin/Pair;)Lkotlin/Pair;", "isNullOrEmpty", "", "([Ljava/lang/Object;)Z", "Lkotlin/SinceKotlin;", "version", "1.3", "Lkotlin/internal/InlineOnly;", "ifEmpty", "C", "defaultValue", "Lkotlin/Function0;", "([Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "contentDeepEqualsImpl", "other", "contentDeepEquals", "([Ljava/lang/Object;[Ljava/lang/Object;)Z", "Lkotlin/PublishedApi;", "Lkotlin/jvm/JvmName;", "name", "contentDeepToStringImpl", "", "contentDeepToString", "([Ljava/lang/Object;)Ljava/lang/String;", "contentDeepToStringInternal", "", "result", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "processed", "", "contentDeepToStringInternal$ArraysKt__ArraysKt", "([Ljava/lang/Object;Ljava/lang/StringBuilder;Ljava/util/List;)V", "kotlin-stdlib"}, k = 5, mv = {2, 4, 0}, xi = 49, xs = "kotlin/collections/ArraysKt")
-/* loaded from: classes5.dex */
-public class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
+class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
     public static final <T> List<T> flatten(T[][] tArr) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         T[][] tArr2 = tArr;
@@ -64,7 +61,6 @@ public class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
         return objArr == null || objArr.length == 0;
     }
 
-    /* JADX WARN: Incorrect types in method signature: <C:[Ljava/lang/Object;:TR;R:Ljava/lang/Object;>(TC;Lkotlin/jvm/functions/Function0<+TR;>;)TR; */
     private static final Object ifEmpty(Object[] objArr, Function0 defaultValue) {
         Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
         return objArr.length == 0 ? defaultValue.invoke() : objArr;
@@ -122,19 +118,19 @@ public class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
                         return false;
                     }
                 } else if ((t instanceof UByteArray) && (t2 instanceof UByteArray)) {
-                    if (!UArraysKt.m10556contentEqualskV0jMPg(((UByteArray) t).m10065unboximpl(), ((UByteArray) t2).m10065unboximpl())) {
+                    if (!UArraysKt.m10557contentEqualskV0jMPg(((UByteArray) t).m10066unboximpl(), ((UByteArray) t2).m10066unboximpl())) {
                         return false;
                     }
                 } else if ((t instanceof UShortArray) && (t2 instanceof UShortArray)) {
-                    if (!UArraysKt.m10554contentEqualsFGO6Aew(((UShortArray) t).m10328unboximpl(), ((UShortArray) t2).m10328unboximpl())) {
+                    if (!UArraysKt.m10555contentEqualsFGO6Aew(((UShortArray) t).m10329unboximpl(), ((UShortArray) t2).m10329unboximpl())) {
                         return false;
                     }
                 } else if ((t instanceof UIntArray) && (t2 instanceof UIntArray)) {
-                    if (!UArraysKt.m10555contentEqualsKJPZfPQ(((UIntArray) t).m10144unboximpl(), ((UIntArray) t2).m10144unboximpl())) {
+                    if (!UArraysKt.m10556contentEqualsKJPZfPQ(((UIntArray) t).m10145unboximpl(), ((UIntArray) t2).m10145unboximpl())) {
                         return false;
                     }
                 } else if ((t instanceof ULongArray) && (t2 instanceof ULongArray)) {
-                    if (!UArraysKt.m10557contentEqualslec5QzE(((ULongArray) t).m10223unboximpl(), ((ULongArray) t2).m10223unboximpl())) {
+                    if (!UArraysKt.m10558contentEqualslec5QzE(((ULongArray) t).m10224unboximpl(), ((ULongArray) t2).m10224unboximpl())) {
                         return false;
                     }
                 } else if (!Intrinsics.areEqual(t, t2)) {
@@ -206,16 +202,16 @@ public class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
                 sb.append(arrays8);
             } else if (t instanceof UByteArray) {
                 UByteArray uByteArray = (UByteArray) t;
-                sb.append(UArraysKt.m10562contentToString2csIQuQ(uByteArray != null ? uByteArray.m10065unboximpl() : null));
+                sb.append(UArraysKt.m10563contentToString2csIQuQ(uByteArray != null ? uByteArray.m10066unboximpl() : null));
             } else if (t instanceof UShortArray) {
                 UShortArray uShortArray = (UShortArray) t;
-                sb.append(UArraysKt.m10564contentToStringd6D3K8(uShortArray != null ? uShortArray.m10328unboximpl() : null));
+                sb.append(UArraysKt.m10565contentToStringd6D3K8(uShortArray != null ? uShortArray.m10329unboximpl() : null));
             } else if (t instanceof UIntArray) {
                 UIntArray uIntArray = (UIntArray) t;
-                sb.append(UArraysKt.m10563contentToStringXUkPCBk(uIntArray != null ? uIntArray.m10144unboximpl() : null));
+                sb.append(UArraysKt.m10564contentToStringXUkPCBk(uIntArray != null ? uIntArray.m10145unboximpl() : null));
             } else if (t instanceof ULongArray) {
                 ULongArray uLongArray = (ULongArray) t;
-                sb.append(UArraysKt.m10565contentToStringuLth9ew(uLongArray != null ? uLongArray.m10223unboximpl() : null));
+                sb.append(UArraysKt.m10566contentToStringuLth9ew(uLongArray != null ? uLongArray.m10224unboximpl() : null));
             } else {
                 sb.append(t.toString());
             }

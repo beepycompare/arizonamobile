@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterMainBinding implements ViewBinding {
     public final TextView bonus;
     public final CustomCardView button1;
@@ -78,7 +77,7 @@ public final class EmploymentCenterMainBinding implements ViewBinding {
         this.title = textView13;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

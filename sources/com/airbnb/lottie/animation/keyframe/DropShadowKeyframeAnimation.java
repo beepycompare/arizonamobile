@@ -8,7 +8,6 @@ import com.airbnb.lottie.parser.DropShadowEffect;
 import com.airbnb.lottie.utils.DropShadow;
 import com.airbnb.lottie.value.LottieFrameInfo;
 import com.airbnb.lottie.value.LottieValueCallback;
-/* loaded from: classes3.dex */
 public class DropShadowKeyframeAnimation implements BaseKeyframeAnimation.AnimationListener {
     private static final float AFTER_EFFECT_SOFTNESS_SCALE_FACTOR = 0.33f;
     private static final float DEG_TO_RAD = 0.017453292f;
@@ -46,7 +45,7 @@ public class DropShadowKeyframeAnimation implements BaseKeyframeAnimation.Animat
         baseLayer.addAnimation(createAnimation5);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         this.listener.onValueChanged();
     }
@@ -78,9 +77,8 @@ public class DropShadowKeyframeAnimation implements BaseKeyframeAnimation.Animat
         if (lottieValueCallback == null) {
             floatKeyframeAnimation.setValueCallback(null);
         } else {
-            floatKeyframeAnimation.setValueCallback(new LottieValueCallback<Float>() { // from class: com.airbnb.lottie.animation.keyframe.DropShadowKeyframeAnimation.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // com.airbnb.lottie.value.LottieValueCallback
+            floatKeyframeAnimation.setValueCallback(new LottieValueCallback<Float>() {
+                @Override
                 public Float getValue(LottieFrameInfo<Float> lottieFrameInfo) {
                     Float f = (Float) lottieValueCallback.getValue(lottieFrameInfo);
                     if (f == null) {

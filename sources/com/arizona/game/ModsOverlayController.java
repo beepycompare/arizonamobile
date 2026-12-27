@@ -28,9 +28,7 @@ import kotlin.text.StringsKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: ModsOverlayController.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 62\u00020\u0001:\u00016B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\f\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\nH\u0002J\u001a\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\b\b\u0002\u0010+\u001a\u00020\nH\u0002J\u001e\u0010,\u001a\u00020\u001f2\u0006\u0010-\u001a\u00020\n2\f\u0010.\u001a\b\u0012\u0004\u0012\u00020$0/H\u0002J\b\u00100\u001a\u00020$H\u0002J\u0010\u00101\u001a\u00020$2\u0006\u00102\u001a\u00020#H\u0002J\u0006\u00103\u001a\u000204J\u0006\u00105\u001a\u00020$R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0006\u001a\n \b*\u0004\u0018\u00010\u00070\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010!\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020$0\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b8\u0012\b\b9\u0012\u0004\b\u0003\u0010\u0000¨\u00067"}, d2 = {"Lcom/arizona/game/ModsOverlayController;", "", "activity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "parent", "Landroid/widget/FrameLayout;", "kotlin.jvm.PlatformType", "full", "", "wrap", "size", TtmlNode.ATTR_ID, "gap", "padding", AdRevenueConstants.LAYER_KEY, "origin", "", "point", "menuAnchor", "Landroid/view/View;", "modal", FirebaseAnalytics.Param.CONTENT, "Landroid/widget/LinearLayout;", "rows", "revision", "", "lastRows", "", "details", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "sync", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lkotlin/Function1;", "Lorg/json/JSONObject;", "", "layoutListener", "Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;", Constants.ScionAnalytics.PARAM_LABEL, "Landroid/widget/TextView;", "value", "", "color", "button", "text", "action", "Lkotlin/Function0;", "position", "render", RemoteConfigConstants.ResponseFieldKey.STATE, "isModalOpen", "", "destroy", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ModsOverlayController {
     private final Activity activity;
     private final LinearLayout content;
@@ -54,7 +52,7 @@ public final class ModsOverlayController {
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
 
-    public /* synthetic */ ModsOverlayController(Activity activity, DefaultConstructorMarker defaultConstructorMarker) {
+    public ModsOverlayController(Activity activity, DefaultConstructorMarker defaultConstructorMarker) {
         this(activity);
     }
 
@@ -63,11 +61,9 @@ public final class ModsOverlayController {
         return Companion.create(activity, str);
     }
 
-    /* compiled from: ModsOverlayController.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001e\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0007b\u0002\b\n¨\u0006\u000b"}, d2 = {"Lcom/arizona/game/ModsOverlayController$Companion;", "", "<init>", "()V", "create", "Lcom/arizona/game/ModsOverlayController;", "activity", "Landroid/app/Activity;", "config", "", "Lkotlin/jvm/JvmStatic;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -114,15 +110,15 @@ public final class ModsOverlayController {
         linearLayout2.setOrientation(1);
         this.rows = linearLayout2;
         this.lastRows = "";
-        CustomCardView button = button(com.miami.game.core.settings.R.string.mods_reload_details, new Function0() { // from class: com.arizona.game.ModsOverlayController$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        CustomCardView button = button(com.miami.game.core.settings.R.string.mods_reload_details, new Function0() {
+            @Override
             public final Object invoke() {
                 return ModsOverlayController.details$lambda$0();
             }
         });
         this.details = button;
-        CustomCardView button2 = button(com.miami.game.core.settings.R.string.mods_reload_sync, new Function0() { // from class: com.arizona.game.ModsOverlayController$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        CustomCardView button2 = button(com.miami.game.core.settings.R.string.mods_reload_sync, new Function0() {
+            @Override
             public final Object invoke() {
                 return ModsOverlayController.sync$lambda$0();
             }
@@ -130,8 +126,8 @@ public final class ModsOverlayController {
         this.sync = button2;
         ModsOverlayController$listener$1 modsOverlayController$listener$1 = new ModsOverlayController$listener$1(this);
         this.listener = modsOverlayController$listener$1;
-        ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.arizona.game.ModsOverlayController$$ExternalSyntheticLambda2
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public final void onGlobalLayout() {
                 ModsOverlayController.this.position();
             }
@@ -163,8 +159,8 @@ public final class ModsOverlayController {
         layoutParams2.topMargin = size;
         layoutParams2.gravity = GravityCompat.END;
         Unit unit2 = Unit.INSTANCE;
-        linearLayout.addView(button(com.miami.game.core.settings.R.string.mods_reload_acknowledge, new Function0() { // from class: com.arizona.game.ModsOverlayController$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        linearLayout.addView(button(com.miami.game.core.settings.R.string.mods_reload_acknowledge, new Function0() {
+            @Override
             public final Object invoke() {
                 return ModsOverlayController._init_$lambda$5(ModsOverlayController.this);
             }
@@ -184,14 +180,12 @@ public final class ModsOverlayController {
         return this.activity.getResources().getDimensionPixelSize(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit details$lambda$0() {
+    static final Unit details$lambda$0() {
         natives.openResourceOverlayDetails();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit sync$lambda$0() {
+    static final Unit sync$lambda$0() {
         natives.requestResourceOverlaySync();
         return Unit.INSTANCE;
     }
@@ -204,7 +198,7 @@ public final class ModsOverlayController {
         return textView;
     }
 
-    static /* synthetic */ TextView label$default(ModsOverlayController modsOverlayController, CharSequence charSequence, int i, int i2, Object obj) {
+    static TextView label$default(ModsOverlayController modsOverlayController, CharSequence charSequence, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = -1;
         }
@@ -217,8 +211,8 @@ public final class ModsOverlayController {
         customCardView.setCorners(this.gap);
         customCardView.setClickable(true);
         customCardView.setFocusable(true);
-        customCardView.setOnClickListener(new View.OnClickListener() { // from class: com.arizona.game.ModsOverlayController$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        customCardView.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Function0.this.invoke();
             }
@@ -236,13 +230,11 @@ public final class ModsOverlayController {
         return customCardView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$5(ModsOverlayController modsOverlayController) {
+    static final Unit _init_$lambda$5(ModsOverlayController modsOverlayController) {
         natives.acknowledgeResourceOverlay(modsOverlayController.revision);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void position() {
         if (this.layer.getVisibility() != 0) {
             return;
@@ -271,7 +263,6 @@ public final class ModsOverlayController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void render(JSONObject jSONObject) {
         int i;
         if (this.activity.isDestroyed() || this.activity.isFinishing()) {

@@ -13,7 +13,6 @@ import io.reactivex.processors.UnicastProcessor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public class SchedulerWhen extends Scheduler implements Disposable {
     private final Scheduler actualScheduler;
     private Disposable disposable;
@@ -21,7 +20,6 @@ public class SchedulerWhen extends Scheduler implements Disposable {
     static final Disposable SUBSCRIBED = new SubscribedDisposable();
     static final Disposable DISPOSED = Disposables.disposed();
 
-    /* JADX WARN: Multi-variable type inference failed */
     public SchedulerWhen(Function<Flowable<Flowable<Completable>>, Completable> function, Scheduler scheduler) {
         this.actualScheduler = scheduler;
         FlowableProcessor serialized = UnicastProcessor.create().toSerialized();
@@ -33,17 +31,17 @@ public class SchedulerWhen extends Scheduler implements Disposable {
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         this.disposable.dispose();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.disposable.isDisposed();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         Scheduler.Worker createWorker = this.actualScheduler.createWorker();
         FlowableProcessor<T> serialized = UnicastProcessor.create().toSerialized();
@@ -53,9 +51,7 @@ public class SchedulerWhen extends Scheduler implements Disposable {
         return queueWorker;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class ScheduledAction extends AtomicReference<Disposable> implements Disposable {
+    static abstract class ScheduledAction extends AtomicReference<Disposable> implements Disposable {
         protected abstract Disposable callActual(Scheduler.Worker worker, CompletableObserver completableObserver);
 
         ScheduledAction() {
@@ -73,12 +69,12 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get().isDisposed();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             Disposable disposable;
             Disposable disposable2 = SchedulerWhen.DISPOSED;
@@ -94,7 +90,6 @@ public class SchedulerWhen extends Scheduler implements Disposable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static class ImmediateAction extends ScheduledAction {
         private final Runnable action;
 
@@ -102,13 +97,12 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             this.action = runnable;
         }
 
-        @Override // io.reactivex.internal.schedulers.SchedulerWhen.ScheduledAction
+        @Override
         protected Disposable callActual(Scheduler.Worker worker, CompletableObserver completableObserver) {
             return worker.schedule(new OnCompletedAction(this.action, completableObserver));
         }
     }
 
-    /* loaded from: classes5.dex */
     static class DelayedAction extends ScheduledAction {
         private final Runnable action;
         private final long delayTime;
@@ -120,13 +114,12 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             this.unit = timeUnit;
         }
 
-        @Override // io.reactivex.internal.schedulers.SchedulerWhen.ScheduledAction
+        @Override
         protected Disposable callActual(Scheduler.Worker worker, CompletableObserver completableObserver) {
             return worker.schedule(new OnCompletedAction(this.action, completableObserver), this.delayTime, this.unit);
         }
     }
 
-    /* loaded from: classes5.dex */
     static class OnCompletedAction implements Runnable {
         final Runnable action;
         final CompletableObserver actionCompletable;
@@ -136,7 +129,7 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             this.actionCompletable = completableObserver;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 this.action.run();
@@ -146,7 +139,6 @@ public class SchedulerWhen extends Scheduler implements Disposable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class CreateWorkerFunction implements Function<ScheduledAction, Completable> {
         final Scheduler.Worker actualWorker;
 
@@ -154,21 +146,19 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             this.actualWorker = worker;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Completable apply(ScheduledAction scheduledAction) {
             return new WorkerCompletable(scheduledAction);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class WorkerCompletable extends Completable {
+        final class WorkerCompletable extends Completable {
             final ScheduledAction action;
 
             WorkerCompletable(ScheduledAction scheduledAction) {
                 this.action = scheduledAction;
             }
 
-            @Override // io.reactivex.Completable
+            @Override
             protected void subscribeActual(CompletableObserver completableObserver) {
                 completableObserver.onSubscribe(this.action);
                 this.action.call(CreateWorkerFunction.this.actualWorker, completableObserver);
@@ -176,7 +166,6 @@ public class SchedulerWhen extends Scheduler implements Disposable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class QueueWorker extends Scheduler.Worker {
         private final FlowableProcessor<ScheduledAction> actionProcessor;
         private final Scheduler.Worker actualWorker;
@@ -187,7 +176,7 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             this.actualWorker = worker;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.unsubscribed.compareAndSet(false, true)) {
                 this.actionProcessor.onComplete();
@@ -195,19 +184,19 @@ public class SchedulerWhen extends Scheduler implements Disposable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.unsubscribed.get();
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             DelayedAction delayedAction = new DelayedAction(runnable, j, timeUnit);
             this.actionProcessor.onNext(delayedAction);
             return delayedAction;
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable) {
             ImmediateAction immediateAction = new ImmediateAction(runnable);
             this.actionProcessor.onNext(immediateAction);
@@ -215,13 +204,12 @@ public class SchedulerWhen extends Scheduler implements Disposable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscribedDisposable implements Disposable {
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return false;
         }

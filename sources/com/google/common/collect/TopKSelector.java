@@ -9,10 +9,8 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class TopKSelector<T> {
+final class TopKSelector<T> {
     private final T[] buffer;
     private int bufferSize;
     private final Comparator<? super T> comparator;
@@ -141,9 +139,7 @@ public final class TopKSelector<T> {
         tArr[j] = t;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TopKSelector<T> combine(TopKSelector<T> other) {
+    TopKSelector<T> combine(TopKSelector<T> other) {
         for (int i = 0; i < other.bufferSize; i++) {
             offer(NullnessCasts.uncheckedCastNullableTToT(other.buffer[i]));
         }

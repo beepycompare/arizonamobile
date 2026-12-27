@@ -25,24 +25,20 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: ModalBottomSheet.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function0<Unit> $animateToDismiss;
-    final /* synthetic */ String $collapseActionLabel;
-    final /* synthetic */ String $dismissActionLabel;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $dragHandle;
-    final /* synthetic */ String $expandActionLabel;
-    final /* synthetic */ CoroutineScope $scope;
-    final /* synthetic */ boolean $sheetGesturesEnabled;
-    final /* synthetic */ SheetState $sheetState;
+    final Function0<Unit> $animateToDismiss;
+    final String $collapseActionLabel;
+    final String $dismissActionLabel;
+    final Function2<Composer, Integer, Unit> $dragHandle;
+    final String $expandActionLabel;
+    final CoroutineScope $scope;
+    final boolean $sheetGesturesEnabled;
+    final SheetState $sheetState;
 
-    /* compiled from: ModalBottomSheet.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[SheetValue.values().length];
@@ -58,9 +54,7 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ModalBottomSheetKt$ModalBottomSheetContent$7$2$1(SheetState sheetState, Function0<Unit> function0, CoroutineScope coroutineScope, boolean z, String str, String str2, String str3, Function2<? super Composer, ? super Integer, Unit> function2) {
+    ModalBottomSheetKt$ModalBottomSheetContent$7$2$1(SheetState sheetState, Function0<Unit> function0, CoroutineScope coroutineScope, boolean z, String str, String str2, String str3, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$sheetState = sheetState;
         this.$animateToDismiss = function0;
         this.$scope = coroutineScope;
@@ -71,8 +65,8 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         this.$dragHandle = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -94,8 +88,8 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         final CoroutineScope coroutineScope = this.$scope;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return ModalBottomSheetKt$ModalBottomSheetContent$7$2$1.invoke$lambda$1$lambda$0(SheetState.this, function0, coroutineScope);
                 }
@@ -115,8 +109,8 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         final CoroutineScope coroutineScope2 = this.$scope;
         Object rememberedValue2 = composer.rememberedValue();
         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            Function1 function1 = new Function1() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            Function1 function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ModalBottomSheetKt$ModalBottomSheetContent$7$2$1.invoke$lambda$7$lambda$6(z, sheetState2, str, str2, str3, function02, coroutineScope2, (SemanticsPropertyReceiver) obj);
                 }
@@ -168,8 +162,7 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SheetState sheetState, Function0 function0, CoroutineScope coroutineScope) {
+    static final Unit invoke$lambda$1$lambda$0(SheetState sheetState, Function0 function0, CoroutineScope coroutineScope) {
         int i = WhenMappings.$EnumSwitchMapping$0[sheetState.getCurrentValue().ordinal()];
         if (i == 1) {
             function0.invoke();
@@ -182,25 +175,24 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$7$lambda$6(boolean z, final SheetState sheetState, String str, String str2, String str3, final Function0 function0, final CoroutineScope coroutineScope, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$7$lambda$6(boolean z, final SheetState sheetState, String str, String str2, String str3, final Function0 function0, final CoroutineScope coroutineScope, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         if (z) {
-            SemanticsPropertiesKt.dismiss(semanticsPropertyReceiver, str, new Function0() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            SemanticsPropertiesKt.dismiss(semanticsPropertyReceiver, str, new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(ModalBottomSheetKt$ModalBottomSheetContent$7$2$1.invoke$lambda$7$lambda$6$lambda$5$lambda$2(Function0.this));
                 }
             });
             if (sheetState.getCurrentValue() == SheetValue.PartiallyExpanded) {
-                SemanticsPropertiesKt.expand(semanticsPropertyReceiver, str2, new Function0() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                SemanticsPropertiesKt.expand(semanticsPropertyReceiver, str2, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(ModalBottomSheetKt$ModalBottomSheetContent$7$2$1.invoke$lambda$7$lambda$6$lambda$5$lambda$3(SheetState.this, coroutineScope, sheetState));
                     }
                 });
             } else if (sheetState.getHasPartiallyExpandedState()) {
-                SemanticsPropertiesKt.collapse(semanticsPropertyReceiver, str3, new Function0() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function0
+                SemanticsPropertiesKt.collapse(semanticsPropertyReceiver, str3, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(ModalBottomSheetKt$ModalBottomSheetContent$7$2$1.invoke$lambda$7$lambda$6$lambda$5$lambda$4(SheetState.this, coroutineScope));
                     }
@@ -210,14 +202,12 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$2(Function0 function0) {
+    static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$2(Function0 function0) {
         function0.invoke();
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$3(SheetState sheetState, CoroutineScope coroutineScope, SheetState sheetState2) {
+    static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$3(SheetState sheetState, CoroutineScope coroutineScope, SheetState sheetState2) {
         if (sheetState.getAnchoredDraggableState$material3().getConfirmValueChange$material3().invoke(SheetValue.Expanded).booleanValue()) {
             BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$2$1$1$2$1(sheetState2, null), 3, null);
             return true;
@@ -225,8 +215,7 @@ final class ModalBottomSheetKt$ModalBottomSheetContent$7$2$1 implements Function
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$4(SheetState sheetState, CoroutineScope coroutineScope) {
+    static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$4(SheetState sheetState, CoroutineScope coroutineScope) {
         if (sheetState.getAnchoredDraggableState$material3().getConfirmValueChange$material3().invoke(SheetValue.PartiallyExpanded).booleanValue()) {
             BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new ModalBottomSheetKt$ModalBottomSheetContent$7$2$1$2$1$1$3$1(sheetState, null), 3, null);
             return true;

@@ -4,9 +4,7 @@ import androidx.datastore.preferences.protobuf.Internal;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class LongArrayList extends AbstractProtobufList<Long> implements Internal.LongList, RandomAccess, PrimitiveNonBoxingCollection {
+final class LongArrayList extends AbstractProtobufList<Long> implements Internal.LongList, RandomAccess, PrimitiveNonBoxingCollection {
     private static final LongArrayList EMPTY_LIST = new LongArrayList(new long[0], 0, false);
     private long[] array;
     private int size;
@@ -15,8 +13,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return EMPTY_LIST;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LongArrayList() {
+    LongArrayList() {
         this(new long[10], 0, true);
     }
 
@@ -26,7 +23,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         this.size = size;
     }
 
-    @Override // java.util.AbstractList
+    @Override
     protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
         if (toIndex < fromIndex) {
@@ -38,7 +35,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -59,7 +56,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.size; i2++) {
@@ -68,8 +65,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return i;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-    /* renamed from: mutableCopyWithCapacity */
+    @Override
     public Internal.ProtobufList<Long> mutableCopyWithCapacity2(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
@@ -77,18 +73,18 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return new LongArrayList(Arrays.copyOf(this.array, capacity), this.size, true);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public Long get(int index) {
         return Long.valueOf(getLong(index));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.LongList
+    @Override
     public long getLong(int index) {
         ensureIndexInRange(index);
         return this.array[index];
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(Object element) {
         if (element instanceof Long) {
             long longValue = ((Long) element).longValue();
@@ -103,22 +99,22 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(Object element) {
         return indexOf(element) != -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Long set(int index, Long element) {
         return Long.valueOf(setLong(index, element.longValue()));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.LongList
+    @Override
     public long setLong(int index, long element) {
         ensureIsMutable();
         ensureIndexInRange(index);
@@ -128,18 +124,18 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return j;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(Long element) {
         addLong(element.longValue());
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int index, Long element) {
         addLong(index, element.longValue());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.LongList
+    @Override
     public void addLong(long element) {
         ensureIsMutable();
         int i = this.size;
@@ -175,7 +171,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends Long> collection) {
         ensureIsMutable();
         Internal.checkNotNull(collection);
@@ -202,7 +198,7 @@ public final class LongArrayList extends AbstractProtobufList<Long> implements I
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Long remove(int index) {
         int i;
         ensureIsMutable();

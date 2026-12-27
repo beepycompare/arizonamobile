@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzaad {
     private static String zza = "com.google.android.gms.internal.measurement.zzaaj";
     private static String zzb = "com.google.common.flogger.backend.google.GooglePlatform";

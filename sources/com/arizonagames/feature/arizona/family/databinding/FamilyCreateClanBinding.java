@@ -14,7 +14,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes3.dex */
 public final class FamilyCreateClanBinding implements ViewBinding {
     public final CardView buttonCreateFamily;
     public final TextView buttonTitle;
@@ -60,7 +59,7 @@ public final class FamilyCreateClanBinding implements ViewBinding {
         this.titleHint = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -1,10 +1,7 @@
 package com.google.android.gms.tasks;
 
 import java.util.concurrent.ExecutionException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
-public final class zzae<T> implements zzab<T> {
+final class zzae<T> implements zzab<T> {
     private final Object zza = new Object();
     private final int zzb;
     private final zzw zzc;
@@ -45,7 +42,7 @@ public final class zzae<T> implements zzab<T> {
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnCanceledListener
+    @Override
     public final void onCanceled() {
         synchronized (this.zza) {
             this.zzf++;
@@ -54,7 +51,7 @@ public final class zzae<T> implements zzab<T> {
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
+    @Override
     public final void onFailure(Exception exc) {
         synchronized (this.zza) {
             this.zze++;
@@ -63,7 +60,7 @@ public final class zzae<T> implements zzab<T> {
         }
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
+    @Override
     public final void onSuccess(T t) {
         synchronized (this.zza) {
             this.zzd++;

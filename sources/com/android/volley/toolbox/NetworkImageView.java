@@ -8,7 +8,6 @@ import android.util.AttributeSet;
 import android.widget.ImageView;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.ImageLoader;
-/* loaded from: classes3.dex */
 public class NetworkImageView extends ImageView {
     private Bitmap mDefaultImageBitmap;
     private Drawable mDefaultImageDrawable;
@@ -118,17 +117,14 @@ public class NetworkImageView extends ImageView {
         this.mImageContainer = this.mImageLoader.get(this.mUrl, new AnonymousClass1(z), width, z3 ? 0 : height, scaleType);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.android.volley.toolbox.NetworkImageView$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public class AnonymousClass1 implements ImageLoader.ImageListener {
-        final /* synthetic */ boolean val$isInLayoutPass;
+    class AnonymousClass1 implements ImageLoader.ImageListener {
+        final boolean val$isInLayoutPass;
 
         AnonymousClass1(boolean z) {
             this.val$isInLayoutPass = z;
         }
 
-        @Override // com.android.volley.Response.ErrorListener
+        @Override
         public void onErrorResponse(VolleyError volleyError) {
             int i = NetworkImageView.this.mErrorImageId;
             NetworkImageView networkImageView = NetworkImageView.this;
@@ -146,11 +142,11 @@ public class NetworkImageView extends ImageView {
             }
         }
 
-        @Override // com.android.volley.toolbox.ImageLoader.ImageListener
+        @Override
         public void onResponse(final ImageLoader.ImageContainer imageContainer, boolean z) {
             if (z && this.val$isInLayoutPass) {
-                NetworkImageView.this.post(new Runnable() { // from class: com.android.volley.toolbox.NetworkImageView.1.1
-                    @Override // java.lang.Runnable
+                NetworkImageView.this.post(new Runnable() {
+                    @Override
                     public void run() {
                         AnonymousClass1.this.onResponse(imageContainer, false);
                     }
@@ -202,13 +198,13 @@ public class NetworkImageView extends ImageView {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         loadImageIfNecessary(true);
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         ImageLoader.ImageContainer imageContainer = this.mImageContainer;
         if (imageContainer != null) {
@@ -219,7 +215,7 @@ public class NetworkImageView extends ImageView {
         super.onDetachedFromWindow();
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         invalidate();

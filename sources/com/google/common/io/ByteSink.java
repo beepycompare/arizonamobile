@@ -9,9 +9,11 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.Charset;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ByteSink {
     public abstract OutputStream openStream() throws IOException;
+
+    protected ByteSink() {
+    }
 
     public CharSink asCharSink(Charset charset) {
         return new AsCharSink(charset);
@@ -46,7 +48,6 @@ public abstract class ByteSink {
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class AsCharSink extends CharSink {
         private final Charset charset;
 
@@ -54,7 +55,7 @@ public abstract class ByteSink {
             this.charset = (Charset) Preconditions.checkNotNull(charset);
         }
 
-        @Override // com.google.common.io.CharSink
+        @Override
         public Writer openStream() throws IOException {
             return new OutputStreamWriter(ByteSink.this.openStream(), this.charset);
         }

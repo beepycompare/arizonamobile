@@ -1,7 +1,6 @@
 package com.google.android.datatransport.cct.internal;
 
 import com.google.android.datatransport.cct.internal.NetworkConnectionInfo;
-/* loaded from: classes4.dex */
 final class AutoValue_NetworkConnectionInfo extends NetworkConnectionInfo {
     private final NetworkConnectionInfo.MobileSubtype mobileSubtype;
     private final NetworkConnectionInfo.NetworkType networkType;
@@ -11,12 +10,12 @@ final class AutoValue_NetworkConnectionInfo extends NetworkConnectionInfo {
         this.mobileSubtype = mobileSubtype;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.NetworkConnectionInfo
+    @Override
     public NetworkConnectionInfo.NetworkType getNetworkType() {
         return this.networkType;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.NetworkConnectionInfo
+    @Override
     public NetworkConnectionInfo.MobileSubtype getMobileSubtype() {
         return this.mobileSubtype;
     }
@@ -49,24 +48,26 @@ final class AutoValue_NetworkConnectionInfo extends NetworkConnectionInfo {
         return hashCode ^ (mobileSubtype != null ? mobileSubtype.hashCode() : 0);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends NetworkConnectionInfo.Builder {
         private NetworkConnectionInfo.MobileSubtype mobileSubtype;
         private NetworkConnectionInfo.NetworkType networkType;
 
-        @Override // com.google.android.datatransport.cct.internal.NetworkConnectionInfo.Builder
+        Builder() {
+        }
+
+        @Override
         public NetworkConnectionInfo.Builder setNetworkType(NetworkConnectionInfo.NetworkType networkType) {
             this.networkType = networkType;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.NetworkConnectionInfo.Builder
+        @Override
         public NetworkConnectionInfo.Builder setMobileSubtype(NetworkConnectionInfo.MobileSubtype mobileSubtype) {
             this.mobileSubtype = mobileSubtype;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.NetworkConnectionInfo.Builder
+        @Override
         public NetworkConnectionInfo build() {
             return new AutoValue_NetworkConnectionInfo(this.networkType, this.mobileSubtype);
         }

@@ -16,20 +16,17 @@ import com.google.android.gms.common.internal.BaseGmsClient;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.stats.ConnectionTracker;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zznf implements ServiceConnection, BaseGmsClient.BaseConnectionCallbacks, BaseGmsClient.BaseOnConnectionFailedListener {
-    final /* synthetic */ zznl zza;
+    final zznl zza;
     private volatile boolean zzb;
     private volatile zzgo zzc;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zznf(zznl zznlVar) {
+    protected zznf(zznl zznlVar) {
         Objects.requireNonNull(zznlVar);
         this.zza = zznlVar;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient.BaseConnectionCallbacks
+    @Override
     public final void onConnected(Bundle bundle) {
         this.zza.zzu.zzaX().zzd();
         synchronized (this) {
@@ -43,7 +40,7 @@ public final class zznf implements ServiceConnection, BaseGmsClient.BaseConnecti
         }
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient.BaseOnConnectionFailedListener
+    @Override
     public final void onConnectionFailed(ConnectionResult connectionResult) {
         zznl zznlVar = this.zza;
         zznlVar.zzu.zzaX().zzd();
@@ -58,7 +55,7 @@ public final class zznf implements ServiceConnection, BaseGmsClient.BaseConnecti
         this.zza.zzu.zzaX().zzj(new zzne(this, connectionResult));
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient.BaseConnectionCallbacks
+    @Override
     public final void onConnectionSuspended(int i) {
         zzic zzicVar = this.zza.zzu;
         zzicVar.zzaX().zzd();
@@ -66,7 +63,7 @@ public final class zznf implements ServiceConnection, BaseGmsClient.BaseConnecti
         zzicVar.zzaX().zzj(new zznb(this));
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         zzgb zzfzVar;
         this.zza.zzu.zzaX().zzd();
@@ -108,7 +105,7 @@ public final class zznf implements ServiceConnection, BaseGmsClient.BaseConnecti
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
         zzic zzicVar = this.zza.zzu;
         zzicVar.zzaX().zzd();
@@ -160,8 +157,7 @@ public final class zznf implements ServiceConnection, BaseGmsClient.BaseConnecti
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzd(boolean z) {
+    final void zzd(boolean z) {
         this.zzb = false;
     }
 }

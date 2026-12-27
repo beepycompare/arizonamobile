@@ -2,7 +2,6 @@ package com.google.firebase.sessions.settings;
 
 import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class SessionsSettings_Factory implements Factory<SessionsSettings> {
     private final Provider<SettingsProvider> localOverrideSettingsProvider;
     private final Provider<SettingsProvider> remoteSettingsProvider;
@@ -12,7 +11,7 @@ public final class SessionsSettings_Factory implements Factory<SessionsSettings>
         this.remoteSettingsProvider = provider2;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SessionsSettings get() {
         return newInstance(this.localOverrideSettingsProvider.get(), this.remoteSettingsProvider.get());
     }

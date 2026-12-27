@@ -28,16 +28,12 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: VideoPlayer.kt */
 @Metadata(d1 = {"\u0000.\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\u001aA\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007b\u0010\b\u0007\u0012\f\b\b\u0012\b\b\fJ\u0004\b\t0\tb\u0002\b\nb\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r¢\u0006\u0002\u0010\u0006¨\u0006\u000e²\u0006\n\u0010\u000f\u001a\u00020\u0010X\u008a\u0084\u0002"}, d2 = {"ExoPlayerView", "", "uri", "Landroid/net/Uri;", "isSoundOn", "", "(Landroid/net/Uri;ZLandroidx/compose/runtime/Composer;I)V", "Landroidx/annotation/OptIn;", "markerClass", "Landroidx/media3/common/util/UnstableApi;", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "download-screen", "exoPlayer", "Landroidx/media3/exoplayer/ExoPlayer;"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class VideoPlayerKt {
 
-    /* compiled from: VideoPlayer.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Lifecycle.Event.values().length];
@@ -57,8 +53,7 @@ public final class VideoPlayerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ExoPlayerView$lambda$8(Uri uri, boolean z, int i, Composer composer, int i2) {
+    static final Unit ExoPlayerView$lambda$8(Uri uri, boolean z, int i, Composer composer, int i2) {
         ExoPlayerView(uri, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -147,8 +142,8 @@ public final class VideoPlayerKt {
             boolean changedInstance2 = startRestartGroup.changedInstance(lifecycleOwner);
             Object rememberedValue6 = startRestartGroup.rememberedValue();
             if (changedInstance2 || rememberedValue6 == Composer.Companion.getEmpty()) {
-                rememberedValue6 = new Function1() { // from class: com.miami.game.feature.download.screen.ui.compose.VideoPlayerKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue6 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         DisposableEffectResult ExoPlayerView$lambda$6$0;
                         ExoPlayerView$lambda$6$0 = VideoPlayerKt.ExoPlayerView$lambda$6$0(LifecycleOwner.this, mutableState2, mutableState, (DisposableEffectScope) obj2);
@@ -162,8 +157,8 @@ public final class VideoPlayerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 719526322, "CC(remember):VideoPlayer.kt#9igjgp");
             Object rememberedValue7 = startRestartGroup.rememberedValue();
             if (rememberedValue7 == Composer.Companion.getEmpty()) {
-                rememberedValue7 = new Function1() { // from class: com.miami.game.feature.download.screen.ui.compose.VideoPlayerKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue7 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         PlayerView ExoPlayerView$lambda$7$0;
                         ExoPlayerView$lambda$7$0 = VideoPlayerKt.ExoPlayerView$lambda$7$0(MutableState.this, (Context) obj2);
@@ -180,8 +175,8 @@ public final class VideoPlayerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.VideoPlayerKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return VideoPlayerKt.ExoPlayerView$lambda$8(uri, z, i, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -189,23 +184,21 @@ public final class VideoPlayerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final ExoPlayer ExoPlayerView$lambda$1(MutableState<ExoPlayer> mutableState) {
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult ExoPlayerView$lambda$6$0(final LifecycleOwner lifecycleOwner, final MutableState mutableState, final MutableState mutableState2, DisposableEffectScope DisposableEffect) {
         Intrinsics.checkNotNullParameter(DisposableEffect, "$this$DisposableEffect");
-        final LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: com.miami.game.feature.download.screen.ui.compose.VideoPlayerKt$$ExternalSyntheticLambda0
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        final LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 VideoPlayerKt.ExoPlayerView$lambda$6$0$0(MutableState.this, mutableState2, lifecycleOwner2, event);
             }
         };
         lifecycleOwner.getLifecycle().addObserver(lifecycleEventObserver);
-        return new DisposableEffectResult() { // from class: com.miami.game.feature.download.screen.ui.compose.VideoPlayerKt$ExoPlayerView$lambda$6$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 ExoPlayer ExoPlayerView$lambda$1;
                 LifecycleOwner.this.getLifecycle().removeObserver(lifecycleEventObserver);
@@ -215,7 +208,6 @@ public final class VideoPlayerKt {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void ExoPlayerView$lambda$6$0$0(MutableState mutableState, MutableState mutableState2, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
         Intrinsics.checkNotNullParameter(lifecycleOwner, "<unused var>");
         Intrinsics.checkNotNullParameter(event, "event");
@@ -232,7 +224,6 @@ public final class VideoPlayerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final PlayerView ExoPlayerView$lambda$7$0(MutableState mutableState, Context ctx) {
         Intrinsics.checkNotNullParameter(ctx, "ctx");
         PlayerView playerView = new PlayerView(ctx);

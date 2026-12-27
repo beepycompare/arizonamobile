@@ -3,15 +3,14 @@ package retrofit2;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import javax.annotation.Nullable;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes6.dex */
-public abstract class ServiceMethod<T> {
-    /* JADX INFO: Access modifiers changed from: package-private */
+abstract class ServiceMethod<T> {
     @Nullable
-    public abstract T invoke(Object obj, Object[] objArr);
+    abstract T invoke(Object obj, Object[] objArr);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> ServiceMethod<T> parseAnnotations(Retrofit retrofit, Class<?> cls, Method method) {
+    ServiceMethod() {
+    }
+
+    static <T> ServiceMethod<T> parseAnnotations(Retrofit retrofit, Class<?> cls, Method method) {
         RequestFactory parseAnnotations = RequestFactory.parseAnnotations(retrofit, cls, method);
         Type genericReturnType = method.getGenericReturnType();
         if (Utils.hasUnresolvableType(genericReturnType)) {

@@ -21,8 +21,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes4.dex */
 public class AnalyticsConnectorImpl implements AnalyticsConnector {
     private static volatile AnalyticsConnector zzc;
     final AppMeasurementSdk zza;
@@ -38,16 +36,13 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
         return getInstance(FirebaseApp.getInstance());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void zza(Event event) {
+    static void zza(Event event) {
         boolean z = ((DataCollectionDefaultChange) event.getPayload()).enabled;
         synchronized (AnalyticsConnectorImpl.class) {
             ((AnalyticsConnectorImpl) Preconditions.checkNotNull(zzc)).zza.zza(z);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzc */
     public final boolean zzb(String str) {
         if (str.isEmpty()) {
             return false;
@@ -56,14 +51,14 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
         return map.containsKey(str) && map.get(str) != null;
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public void clearConditionalUserProperty(String str, String str2, Bundle bundle) {
         if (str2 == null || zzc.zzb(str2, bundle)) {
             this.zza.clearConditionalUserProperty(str, str2, bundle);
         }
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public List<AnalyticsConnector.ConditionalUserProperty> getConditionalUserProperties(String str, String str2) {
         ArrayList arrayList = new ArrayList();
         for (Bundle bundle : this.zza.getConditionalUserProperties(str, str2)) {
@@ -90,17 +85,17 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
         return arrayList;
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public int getMaxUserProperties(String str) {
         return this.zza.getMaxUserProperties(str);
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public Map<String, Object> getUserProperties(boolean z) {
         return this.zza.getUserProperties(null, null, z);
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public void logEvent(String str, String str2, Bundle bundle) {
         if (bundle == null) {
             bundle = new Bundle();
@@ -113,7 +108,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
         }
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public AnalyticsConnector.AnalyticsConnectorHandle registerAnalyticsConnectorListener(final String str, AnalyticsConnector.AnalyticsConnectorListener analyticsConnectorListener) {
         com.google.firebase.analytics.connector.internal.zza zzgVar;
         Preconditions.checkNotNull(analyticsConnectorListener);
@@ -126,15 +121,15 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
             }
             if (zzgVar != null) {
                 this.zzb.put(str, zzgVar);
-                return new AnalyticsConnector.AnalyticsConnectorHandle(this) { // from class: com.google.firebase.analytics.connector.AnalyticsConnectorImpl.1
-                    final /* synthetic */ AnalyticsConnectorImpl zzb;
+                return new AnalyticsConnector.AnalyticsConnectorHandle(this) {
+                    final AnalyticsConnectorImpl zzb;
 
                     {
                         Objects.requireNonNull(this);
                         this.zzb = this;
                     }
 
-                    @Override // com.google.firebase.analytics.connector.AnalyticsConnector.AnalyticsConnectorHandle
+                    @Override
                     public void registerEventNames(Set<String> set) {
                         AnalyticsConnectorImpl analyticsConnectorImpl = this.zzb;
                         String str2 = str;
@@ -144,7 +139,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
                         ((com.google.firebase.analytics.connector.internal.zza) analyticsConnectorImpl.zzb.get(str2)).zzb(set);
                     }
 
-                    @Override // com.google.firebase.analytics.connector.AnalyticsConnector.AnalyticsConnectorHandle
+                    @Override
                     public final void unregister() {
                         AnalyticsConnectorImpl analyticsConnectorImpl = this.zzb;
                         String str2 = str;
@@ -158,7 +153,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
                         }
                     }
 
-                    @Override // com.google.firebase.analytics.connector.AnalyticsConnector.AnalyticsConnectorHandle
+                    @Override
                     public void unregisterEventNames() {
                         AnalyticsConnectorImpl analyticsConnectorImpl = this.zzb;
                         String str2 = str;
@@ -172,7 +167,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
         return null;
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public void setConditionalUserProperty(AnalyticsConnector.ConditionalUserProperty conditionalUserProperty) {
         String str;
         int i = zzc.zza;
@@ -227,7 +222,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
         }
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector
+    @Override
     public void setUserProperty(String str, String str2, Object obj) {
         if (zzc.zza(str) && zzc.zzd(str, str2)) {
             this.zza.setUserProperty(str, str2, obj);

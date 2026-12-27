@@ -13,31 +13,26 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class WrappingExecutorService implements ExecutorService {
     private final ExecutorService delegate;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract <T> Callable<T> wrapTask(Callable<T> callable);
+    protected abstract <T> Callable<T> wrapTask(Callable<T> callable);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public WrappingExecutorService(ExecutorService delegate) {
+    protected WrappingExecutorService(ExecutorService delegate) {
         this.delegate = (ExecutorService) Preconditions.checkNotNull(delegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Runnable wrapTask(Runnable command) {
+    protected Runnable wrapTask(Runnable command) {
         final Callable wrapTask = wrapTask(Executors.callable(command, null));
-        return new Runnable() { // from class: com.google.common.util.concurrent.WrappingExecutorService$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        return new Runnable() {
+            @Override
             public final void run() {
                 WrappingExecutorService.lambda$wrapTask$0(wrapTask);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$wrapTask$0(Callable callable) {
+    static void lambda$wrapTask$0(Callable callable) {
         try {
             callable.call();
         } catch (Exception e) {
@@ -55,67 +50,67 @@ abstract class WrappingExecutorService implements ExecutorService {
         return builder.build();
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public final void execute(Runnable command) {
         this.delegate.execute(wrapTask(command));
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final <T> Future<T> submit(Callable<T> task) {
         return this.delegate.submit(wrapTask((Callable) Preconditions.checkNotNull(task)));
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final Future<?> submit(Runnable task) {
         return this.delegate.submit(wrapTask(task));
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final <T> Future<T> submit(Runnable task, @ParametricNullness T result) {
         return this.delegate.submit(wrapTask(task), result);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks) throws InterruptedException {
         return this.delegate.invokeAll(wrapTasks(tasks));
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks, long timeout, TimeUnit unit) throws InterruptedException {
         return this.delegate.invokeAll(wrapTasks(tasks), timeout, unit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final <T> T invokeAny(Collection<? extends Callable<T>> tasks) throws InterruptedException, ExecutionException {
         return (T) this.delegate.invokeAny(wrapTasks(tasks));
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final <T> T invokeAny(Collection<? extends Callable<T>> tasks, long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
         return (T) this.delegate.invokeAny(wrapTasks(tasks), timeout, unit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final void shutdown() {
         this.delegate.shutdown();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final List<Runnable> shutdownNow() {
         return this.delegate.shutdownNow();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final boolean isShutdown() {
         return this.delegate.isShutdown();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final boolean isTerminated() {
         return this.delegate.isTerminated();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public final boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
         return this.delegate.awaitTermination(timeout, unit);
     }

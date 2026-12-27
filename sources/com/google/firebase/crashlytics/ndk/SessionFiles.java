@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.ndk;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.io.File;
-/* loaded from: classes4.dex */
 final class SessionFiles {
     public final File app;
     public final File binaryImages;
@@ -12,27 +11,22 @@ final class SessionFiles {
     public final File os;
     public final File session;
 
-    /* loaded from: classes4.dex */
     static final class NativeCore {
         public final CrashlyticsReport.ApplicationExitInfo applicationExitInfo;
         public final File minidump;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public NativeCore(File file, CrashlyticsReport.ApplicationExitInfo applicationExitInfo) {
+        NativeCore(File file, CrashlyticsReport.ApplicationExitInfo applicationExitInfo) {
             this.minidump = file;
             this.applicationExitInfo = applicationExitInfo;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasCore() {
+        boolean hasCore() {
             File file = this.minidump;
             return (file != null && file.exists()) || this.applicationExitInfo != null;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder {
+    static final class Builder {
         private File app;
         private File binaryImages;
         private File device;
@@ -41,8 +35,10 @@ final class SessionFiles {
         private File os;
         private File session;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder nativeCore(NativeCore nativeCore) {
+        Builder() {
+        }
+
+        Builder nativeCore(NativeCore nativeCore) {
             this.nativeCore = nativeCore;
             return this;
         }
@@ -52,38 +48,32 @@ final class SessionFiles {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder metadataFile(File file) {
+        Builder metadataFile(File file) {
             this.metadata = file;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder sessionFile(File file) {
+        Builder sessionFile(File file) {
             this.session = file;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder appFile(File file) {
+        Builder appFile(File file) {
             this.app = file;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder deviceFile(File file) {
+        Builder deviceFile(File file) {
             this.device = file;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder osFile(File file) {
+        Builder osFile(File file) {
             this.os = file;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SessionFiles build() {
+        SessionFiles build() {
             return new SessionFiles(this);
         }
     }

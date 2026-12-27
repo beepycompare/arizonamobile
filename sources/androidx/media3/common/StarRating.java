@@ -4,7 +4,6 @@ import android.os.Bundle;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class StarRating extends Rating {
     private static final String FIELD_MAX_STARS = Util.intToStringMaxRadix(1);
     private static final String FIELD_STAR_RATING = Util.intToStringMaxRadix(2);
@@ -27,7 +26,7 @@ public final class StarRating extends Rating {
         this.starRating = f;
     }
 
-    @Override // androidx.media3.common.Rating
+    @Override
     public boolean isRated() {
         return this.starRating != -1.0f;
     }
@@ -52,7 +51,7 @@ public final class StarRating extends Rating {
         return false;
     }
 
-    @Override // androidx.media3.common.Rating
+    @Override
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putInt(FIELD_RATING_TYPE, 2);

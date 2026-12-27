@@ -5,13 +5,12 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringJoiner;
-/* loaded from: classes6.dex */
 public enum I18nConversionCategory {
     UNUSED(null, null),
     GENERAL(null, null),
     DATE(new Class[]{Date.class, Number.class}, new String[]{"date", "time"}),
     NUMBER(new Class[]{Number.class}, new String[]{"number", "choice"});
-    
+
     private static final I18nConversionCategory[] conversionCategoriesForIntersect;
     private static final I18nConversionCategory[] namedCategories;
     public final String[] strings;
@@ -91,7 +90,7 @@ public enum I18nConversionCategory {
         return false;
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder(name());
         if (this.types == null) {

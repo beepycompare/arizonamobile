@@ -14,7 +14,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableCollectSingle<T, U> extends Single<U> implements FuseToFlowable<U> {
     final BiConsumer<? super U, ? super T> collector;
     final Callable<? extends U> initialSupplier;
@@ -26,7 +25,7 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
         this.collector = biConsumer;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super U> singleObserver) {
         try {
             this.source.subscribe((FlowableSubscriber) new CollectSubscriber(singleObserver, ObjectHelper.requireNonNull(this.initialSupplier.call(), "The initialSupplier returned a null value"), this.collector));
@@ -35,12 +34,11 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
         }
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToFlowable
+    @Override
     public Flowable<U> fuseToFlowable() {
         return RxJavaPlugins.onAssembly(new FlowableCollect(this.source, this.initialSupplier, this.collector));
     }
 
-    /* loaded from: classes5.dex */
     static final class CollectSubscriber<T, U> implements FlowableSubscriber<T>, Disposable {
         final BiConsumer<? super U, ? super T> collector;
         boolean done;
@@ -54,7 +52,7 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
             this.u = u;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -63,7 +61,7 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -77,7 +75,7 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -88,7 +86,7 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -98,13 +96,13 @@ public final class FlowableCollectSingle<T, U> extends Single<U> implements Fuse
             this.downstream.onSuccess((U) this.u);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.upstream = SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream == SubscriptionHelper.CANCELLED;
         }

@@ -26,12 +26,9 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ScrollBar.kt */
 @Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\u001aG\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\tH\u0007b\u0002\b\r¢\u0006\u0004\b\u000b\u0010\f\u001a&\u0010\u000e\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u000f\u001a\u00020\t2\b\b\u0002\u0010\u0010\u001a\u00020\t¨\u0006\u0011"}, d2 = {"verticalColumnScrollbar", "Landroidx/compose/ui/Modifier;", "scrollState", "Landroidx/compose/foundation/ScrollState;", "width", "Landroidx/compose/ui/unit/Dp;", "showScrollBarTrack", "", "scrollBarCornerRadius", "", "endPadding", "verticalColumnScrollbar-osbwsH8", "(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/ScrollState;FZFFLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;", "Landroidx/compose/runtime/Composable;", "fadingTopBottomEdgesSimplified", "topFadePercentage", "bottomFadePercentage", "design-system"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ScrollBarKt {
-    /* renamed from: verticalColumnScrollbar-osbwsH8  reason: not valid java name */
-    public static final Modifier m9837verticalColumnScrollbarosbwsH8(Modifier verticalColumnScrollbar, final ScrollState scrollState, float f, boolean z, float f2, float f3, Composer composer, int i, int i2) {
+    public static final Modifier m9838verticalColumnScrollbarosbwsH8(Modifier verticalColumnScrollbar, final ScrollState scrollState, float f, boolean z, float f2, float f3, Composer composer, int i, int i2) {
         Intrinsics.checkNotNullParameter(verticalColumnScrollbar, "$this$verticalColumnScrollbar");
         Intrinsics.checkNotNullParameter(scrollState, "scrollState");
         ComposerKt.sourceInformationMarkerStart(composer, 2015743295, "C(verticalColumnScrollbar)N(scrollState,width:c#ui.unit.Dp,showScrollBarTrack,scrollBarCornerRadius,endPadding)27@975L1364:ScrollBar.kt#8aq8qr");
@@ -51,8 +48,8 @@ public final class ScrollBarKt {
         boolean z5 = z4 | z2;
         Object rememberedValue = composer.rememberedValue();
         if (z5 || rememberedValue == Composer.Companion.getEmpty()) {
-            Function1 function1 = new Function1() { // from class: com.miami.game.core.design.system.component.other.ScrollBarKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            Function1 function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit verticalColumnScrollbar_osbwsH8$lambda$0$0;
                     verticalColumnScrollbar_osbwsH8$lambda$0$0 = ScrollBarKt.verticalColumnScrollbar_osbwsH8$lambda$0$0(ScrollState.this, z3, f4, f5, m8160constructorimpl, (ContentDrawScope) obj);
@@ -71,7 +68,6 @@ public final class ScrollBarKt {
         return drawWithContent;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit verticalColumnScrollbar_osbwsH8$lambda$0$0(ScrollState scrollState, boolean z, float f, float f2, float f3, ContentDrawScope drawWithContent) {
         char c;
         long j;
@@ -101,7 +97,7 @@ public final class ScrollBarKt {
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ Modifier fadingTopBottomEdgesSimplified$default(Modifier modifier, ScrollState scrollState, float f, float f2, int i, Object obj) {
+    public static Modifier fadingTopBottomEdgesSimplified$default(Modifier modifier, ScrollState scrollState, float f, float f2, int i, Object obj) {
         if ((i & 2) != 0) {
             f = 0.1f;
         }
@@ -114,16 +110,15 @@ public final class ScrollBarKt {
     public static final Modifier fadingTopBottomEdgesSimplified(Modifier modifier, final ScrollState scrollState, final float f, final float f2) {
         Intrinsics.checkNotNullParameter(modifier, "<this>");
         Intrinsics.checkNotNullParameter(scrollState, "scrollState");
-        return DrawModifierKt.drawWithContent(GraphicsLayerModifierKt.m5513graphicsLayer_6ThJ44$default(modifier, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0L, null, false, null, 0L, 0L, CompositingStrategy.Companion.m5439getOffscreenNrFUSI(), 0, null, 458751, null), new Function1() { // from class: com.miami.game.core.design.system.component.other.ScrollBarKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return DrawModifierKt.drawWithContent(GraphicsLayerModifierKt.m5513graphicsLayer_6ThJ44$default(modifier, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0L, null, false, null, 0L, 0L, CompositingStrategy.Companion.m5439getOffscreenNrFUSI(), 0, null, 458751, null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ScrollBarKt.fadingTopBottomEdgesSimplified$lambda$0(ScrollState.this, f, f2, (ContentDrawScope) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit fadingTopBottomEdgesSimplified$lambda$0(ScrollState scrollState, float f, float f2, ContentDrawScope drawWithContent) {
+    static final Unit fadingTopBottomEdgesSimplified$lambda$0(ScrollState scrollState, float f, float f2, ContentDrawScope drawWithContent) {
         Intrinsics.checkNotNullParameter(drawWithContent, "$this$drawWithContent");
         drawWithContent.drawContent();
         float intBitsToFloat = Float.intBitsToFloat((int) (drawWithContent.mo5922getSizeNHjbRc() & 4294967295L));

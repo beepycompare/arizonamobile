@@ -5,7 +5,6 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import com.androidplot.ui.HorizontalPosition;
 import com.androidplot.ui.HorizontalPositioning;
-/* loaded from: classes3.dex */
 public class YValueMarker extends ValueMarker<HorizontalPosition> {
     public YValueMarker(Number number, String str) {
         super(number, str, new HorizontalPosition(3.0f, HorizontalPositioning.ABSOLUTE_FROM_LEFT));
@@ -19,7 +18,7 @@ public class YValueMarker extends ValueMarker<HorizontalPosition> {
         super(number, str, horizontalPosition, i, i2);
     }
 
-    @Override // com.androidplot.xy.ValueMarker
+    @Override
     public void draw(Canvas canvas, XYPlot xYPlot, RectF rectF) {
         if (getValue() != null) {
             float transform = (float) xYPlot.getBounds().yRegion.transform(getValue().doubleValue(), rectF.top, rectF.bottom, true);

@@ -2,8 +2,6 @@ package com.google.android.gms.common.data;
 
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.ArrayList;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class EntityBuffer<T> extends AbstractDataBuffer<T> {
     private boolean zaa;
     private ArrayList zab;
@@ -48,7 +46,7 @@ public abstract class EntityBuffer<T> extends AbstractDataBuffer<T> {
         }
     }
 
-    @Override // com.google.android.gms.common.data.AbstractDataBuffer, com.google.android.gms.common.data.DataBuffer
+    @Override
     public final T get(int i) {
         int intValue;
         int intValue2;
@@ -82,7 +80,7 @@ public abstract class EntityBuffer<T> extends AbstractDataBuffer<T> {
         return null;
     }
 
-    @Override // com.google.android.gms.common.data.AbstractDataBuffer, com.google.android.gms.common.data.DataBuffer
+    @Override
     public int getCount() {
         zab();
         return this.zab.size();

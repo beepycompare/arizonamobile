@@ -5,7 +5,6 @@ import io.reactivex.CompletableObserver;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
-/* loaded from: classes5.dex */
 public final class CompletableFromObservable<T> extends Completable {
     final ObservableSource<T> observable;
 
@@ -13,16 +12,15 @@ public final class CompletableFromObservable<T> extends Completable {
         this.observable = observableSource;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.observable.subscribe(new CompletableFromObservableObserver(completableObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class CompletableFromObservableObserver<T> implements Observer<T> {
         final CompletableObserver co;
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
         }
 
@@ -30,17 +28,17 @@ public final class CompletableFromObservable<T> extends Completable {
             this.co = completableObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.co.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.co.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.co.onComplete();
         }

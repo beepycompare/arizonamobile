@@ -7,7 +7,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class LruBitmapPool implements BitmapPool {
     private static final Bitmap.Config DEFAULT_CONFIG = Bitmap.Config.ARGB_8888;
     private static final String TAG = "LruBitmapPool";
@@ -22,9 +21,7 @@ public class LruBitmapPool implements BitmapPool {
     private final LruPoolStrategy strategy;
     private final BitmapTracker tracker;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface BitmapTracker {
+    private interface BitmapTracker {
         void add(Bitmap bitmap);
 
         void remove(Bitmap bitmap);
@@ -62,18 +59,18 @@ public class LruBitmapPool implements BitmapPool {
         return this.currentSize;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public long getMaxSize() {
         return this.maxSize;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public synchronized void setSizeMultiplier(float f) {
         this.maxSize = Math.round(((float) this.initialMaxSize) * f);
         evict();
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public synchronized void put(Bitmap bitmap) {
         try {
             if (bitmap == null) {
@@ -108,7 +105,7 @@ public class LruBitmapPool implements BitmapPool {
         trimToSize(this.maxSize);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public Bitmap get(int i, int i2, Bitmap.Config config) {
         Bitmap dirtyOrNull = getDirtyOrNull(i, i2, config);
         if (dirtyOrNull != null) {
@@ -118,7 +115,7 @@ public class LruBitmapPool implements BitmapPool {
         return createBitmap(i, i2, config);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public Bitmap getDirty(int i, int i2, Bitmap.Config config) {
         Bitmap dirtyOrNull = getDirtyOrNull(i, i2, config);
         return dirtyOrNull == null ? createBitmap(i, i2, config) : dirtyOrNull;
@@ -168,7 +165,7 @@ public class LruBitmapPool implements BitmapPool {
         bitmap.setPremultiplied(true);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public void clearMemory() {
         if (Log.isLoggable(TAG, 3)) {
             Log.d(TAG, "clearMemory");
@@ -176,7 +173,7 @@ public class LruBitmapPool implements BitmapPool {
         trimToSize(0L);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public void trimMemory(int i) {
         if (Log.isLoggable(TAG, 3)) {
             Log.d(TAG, "trimMemory, level=" + i);
@@ -233,14 +230,13 @@ public class LruBitmapPool implements BitmapPool {
         return Collections.unmodifiableSet(hashSet);
     }
 
-    /* loaded from: classes4.dex */
     private static class ThrowingBitmapTracker implements BitmapTracker {
         private final Set<Bitmap> bitmaps = Collections.synchronizedSet(new HashSet());
 
         private ThrowingBitmapTracker() {
         }
 
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruBitmapPool.BitmapTracker
+        @Override
         public void add(Bitmap bitmap) {
             if (this.bitmaps.contains(bitmap)) {
                 throw new IllegalStateException("Can't add already added bitmap: " + bitmap + " [" + bitmap.getWidth() + "x" + bitmap.getHeight() + "]");
@@ -248,7 +244,7 @@ public class LruBitmapPool implements BitmapPool {
             this.bitmaps.add(bitmap);
         }
 
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruBitmapPool.BitmapTracker
+        @Override
         public void remove(Bitmap bitmap) {
             if (!this.bitmaps.contains(bitmap)) {
                 throw new IllegalStateException("Cannot remove bitmap not in tracker");
@@ -257,13 +253,12 @@ public class LruBitmapPool implements BitmapPool {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class NullBitmapTracker implements BitmapTracker {
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruBitmapPool.BitmapTracker
+        @Override
         public void add(Bitmap bitmap) {
         }
 
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruBitmapPool.BitmapTracker
+        @Override
         public void remove(Bitmap bitmap) {
         }
 

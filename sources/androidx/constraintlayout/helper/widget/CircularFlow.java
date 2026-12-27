@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
 import androidx.constraintlayout.widget.VirtualLayout;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class CircularFlow extends VirtualLayout {
     private static final String TAG = "CircularFlow";
     private static float sDefaultAngle;
@@ -46,9 +45,8 @@ public class CircularFlow extends VirtualLayout {
         return Arrays.copyOf(this.mAngles, this.mCountAngle);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.VirtualLayout, androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         if (attributeSet != null) {
             TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, R.styleable.ConstraintLayout_Layout);
@@ -79,7 +77,7 @@ public class CircularFlow extends VirtualLayout {
         }
     }
 
-    @Override // androidx.constraintlayout.widget.VirtualLayout, androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         String str = this.mReferenceAngles;
@@ -227,7 +225,7 @@ public class CircularFlow extends VirtualLayout {
         sDefaultRadius = i;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public int removeView(View view) {
         int removeView = super.removeView(view);
         if (removeView == -1) {

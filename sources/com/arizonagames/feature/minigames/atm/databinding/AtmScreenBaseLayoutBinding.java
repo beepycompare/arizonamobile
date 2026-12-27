@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.viewbinding.ViewBinding;
 import com.arizonagames.feature.minigames.atm.R;
-/* loaded from: classes.dex */
 public final class AtmScreenBaseLayoutBinding implements ViewBinding {
     public final FrameLayout atmGameBaseScreen;
     private final FrameLayout rootView;
@@ -16,7 +15,7 @@ public final class AtmScreenBaseLayoutBinding implements ViewBinding {
         this.atmGameBaseScreen = frameLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

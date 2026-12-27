@@ -8,19 +8,14 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class PicassoExecutorService extends ThreadPoolExecutor {
+class PicassoExecutorService extends ThreadPoolExecutor {
     private static final int DEFAULT_THREAD_COUNT = 3;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PicassoExecutorService() {
+    PicassoExecutorService() {
         super(3, 3, 0L, TimeUnit.MILLISECONDS, new PriorityBlockingQueue(), new Utils.PicassoThreadFactory());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public void adjustThreadCount(NetworkInfo networkInfo) {
+    void adjustThreadCount(NetworkInfo networkInfo) {
         if (networkInfo == null || !networkInfo.isConnectedOrConnecting()) {
             setThreadCount(3);
             return;
@@ -68,14 +63,13 @@ public class PicassoExecutorService extends ThreadPoolExecutor {
         setMaximumPoolSize(i);
     }
 
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    @Override
     public Future<?> submit(Runnable runnable) {
         PicassoFutureTask picassoFutureTask = new PicassoFutureTask((BitmapHunter) runnable);
         execute(picassoFutureTask);
         return picassoFutureTask;
     }
 
-    /* loaded from: classes5.dex */
     private static final class PicassoFutureTask extends FutureTask<BitmapHunter> implements Comparable<PicassoFutureTask> {
         private final BitmapHunter hunter;
 
@@ -84,7 +78,7 @@ public class PicassoExecutorService extends ThreadPoolExecutor {
             this.hunter = bitmapHunter;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(PicassoFutureTask picassoFutureTask) {
             int ordinal;
             int ordinal2;

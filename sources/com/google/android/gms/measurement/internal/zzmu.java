@@ -2,17 +2,13 @@ package com.google.android.gms.measurement.internal;
 
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzmu implements Runnable {
-    final /* synthetic */ zzr zza;
-    final /* synthetic */ boolean zzb;
-    final /* synthetic */ zzah zzc;
-    final /* synthetic */ zznl zzd;
+final class zzmu implements Runnable {
+    final zzr zza;
+    final boolean zzb;
+    final zzah zzc;
+    final zznl zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmu(zznl zznlVar, boolean z, zzr zzrVar, boolean z2, zzah zzahVar, zzah zzahVar2) {
+    zzmu(zznl zznlVar, boolean z, zzr zzrVar, boolean z2, zzah zzahVar, zzah zzahVar2) {
         this.zza = zzrVar;
         this.zzb = z2;
         this.zzc = zzahVar;
@@ -20,7 +16,7 @@ public final class zzmu implements Runnable {
         this.zzd = zznlVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zznl zznlVar = this.zzd;
         zzgb zzZ = zznlVar.zzZ();

@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.business.R;
-/* loaded from: classes6.dex */
 public final class MyBusinessMainStatItemBinding implements ViewBinding {
     public final TextView label;
     public final ConstraintLayout labelContainer;
@@ -28,7 +27,7 @@ public final class MyBusinessMainStatItemBinding implements ViewBinding {
         this.value = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

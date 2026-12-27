@@ -7,19 +7,16 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.disposables.Disposables;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class HandlerScheduler extends Scheduler {
+final class HandlerScheduler extends Scheduler {
     private final boolean async;
     private final Handler handler;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public HandlerScheduler(Handler handler, boolean z) {
+    HandlerScheduler(Handler handler, boolean z) {
         this.handler = handler;
         this.async = z;
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable scheduleDirect(Runnable runnable, long j, TimeUnit timeUnit) {
         if (runnable != null) {
             if (timeUnit == null) {
@@ -36,12 +33,11 @@ public final class HandlerScheduler extends Scheduler {
         throw new NullPointerException("run == null");
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         return new HandlerWorker(this.handler, this.async);
     }
 
-    /* loaded from: classes5.dex */
     private static final class HandlerWorker extends Scheduler.Worker {
         private final boolean async;
         private volatile boolean disposed;
@@ -52,7 +48,7 @@ public final class HandlerScheduler extends Scheduler {
             this.async = z;
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             if (runnable != null) {
                 if (timeUnit == null) {
@@ -77,19 +73,18 @@ public final class HandlerScheduler extends Scheduler {
             throw new NullPointerException("run == null");
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.handler.removeCallbacksAndMessages(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class ScheduledRunnable implements Runnable, Disposable {
         private final Runnable delegate;
         private volatile boolean disposed;
@@ -100,7 +95,7 @@ public final class HandlerScheduler extends Scheduler {
             this.delegate = runnable;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 this.delegate.run();
@@ -109,13 +104,13 @@ public final class HandlerScheduler extends Scheduler {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.handler.removeCallbacks(this);
             this.disposed = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }

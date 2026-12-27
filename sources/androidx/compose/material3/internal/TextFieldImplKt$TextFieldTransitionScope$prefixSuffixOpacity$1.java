@@ -6,18 +6,16 @@ import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function3;
-/* compiled from: TextFieldImpl.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TextFieldImplKt$TextFieldTransitionScope$prefixSuffixOpacity$1 implements Function3<Transition.Segment<InputPhase>, Composer, Integer, FiniteAnimationSpec<Float>> {
-    final /* synthetic */ FiniteAnimationSpec<Float> $fastOpacityTransitionSpec;
+    final FiniteAnimationSpec<Float> $fastOpacityTransitionSpec;
 
     public TextFieldImplKt$TextFieldTransitionScope$prefixSuffixOpacity$1(FiniteAnimationSpec<Float> finiteAnimationSpec) {
         this.$fastOpacityTransitionSpec = finiteAnimationSpec;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ FiniteAnimationSpec<Float> invoke(Transition.Segment<InputPhase> segment, Composer composer, Integer num) {
+    @Override
+    public FiniteAnimationSpec<Float> invoke(Transition.Segment<InputPhase> segment, Composer composer, Integer num) {
         return invoke(segment, composer, num.intValue());
     }
 

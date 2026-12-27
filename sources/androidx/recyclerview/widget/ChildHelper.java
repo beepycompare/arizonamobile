@@ -5,9 +5,7 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class ChildHelper {
+class ChildHelper {
     private static final boolean DEBUG = false;
     private static final int REMOVE_STATUS_IN_REMOVE = 1;
     private static final int REMOVE_STATUS_IN_REMOVE_IF_HIDDEN = 2;
@@ -19,9 +17,7 @@ public class ChildHelper {
     final Bucket mBucket = new Bucket();
     final List<View> mHiddenViews = new ArrayList();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public interface Callback {
+    interface Callback {
         void addView(View view, int i);
 
         void attachViewToParent(View view, int i, ViewGroup.LayoutParams layoutParams);
@@ -45,8 +41,7 @@ public class ChildHelper {
         void removeViewAt(int i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ChildHelper(Callback callback) {
+    ChildHelper(Callback callback) {
         this.mCallback = callback;
     }
 
@@ -63,13 +58,11 @@ public class ChildHelper {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addView(View view, boolean z) {
+    void addView(View view, boolean z) {
         addView(view, -1, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addView(View view, int i, boolean z) {
+    void addView(View view, int i, boolean z) {
         int offset;
         if (i < 0) {
             offset = this.mCallback.getChildCount();
@@ -102,8 +95,7 @@ public class ChildHelper {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeView(View view) {
+    void removeView(View view) {
         int i = this.mRemoveStatus;
         if (i == 1) {
             throw new IllegalStateException("Cannot call removeView(At) within removeView(At)");
@@ -127,8 +119,7 @@ public class ChildHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeViewAt(int i) {
+    void removeViewAt(int i) {
         int i2 = this.mRemoveStatus;
         if (i2 == 1) {
             throw new IllegalStateException("Cannot call removeView(At) within removeView(At)");
@@ -153,13 +144,11 @@ public class ChildHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View getChildAt(int i) {
+    View getChildAt(int i) {
         return this.mCallback.getChildAt(getOffset(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeAllViewsUnfiltered() {
+    void removeAllViewsUnfiltered() {
         this.mBucket.reset();
         int size = this.mHiddenViews.size();
         while (true) {
@@ -175,8 +164,7 @@ public class ChildHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View findHiddenNonRemovedView(int i) {
+    View findHiddenNonRemovedView(int i) {
         int size = this.mHiddenViews.size();
         for (int i2 = 0; i2 < size; i2++) {
             View view = this.mHiddenViews.get(i2);
@@ -188,8 +176,7 @@ public class ChildHelper {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void attachViewToParent(View view, int i, ViewGroup.LayoutParams layoutParams, boolean z) {
+    void attachViewToParent(View view, int i, ViewGroup.LayoutParams layoutParams, boolean z) {
         int offset;
         if (i < 0) {
             offset = this.mCallback.getChildCount();
@@ -203,30 +190,25 @@ public class ChildHelper {
         this.mCallback.attachViewToParent(view, offset, layoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getChildCount() {
+    int getChildCount() {
         return this.mCallback.getChildCount() - this.mHiddenViews.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getUnfilteredChildCount() {
+    int getUnfilteredChildCount() {
         return this.mCallback.getChildCount();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View getUnfilteredChildAt(int i) {
+    View getUnfilteredChildAt(int i) {
         return this.mCallback.getChildAt(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void detachViewFromParent(int i) {
+    void detachViewFromParent(int i) {
         int offset = getOffset(i);
         this.mBucket.remove(offset);
         this.mCallback.detachViewFromParent(offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int indexOfChild(View view) {
+    int indexOfChild(View view) {
         int indexOfChild = this.mCallback.indexOfChild(view);
         if (indexOfChild == -1 || this.mBucket.get(indexOfChild)) {
             return -1;
@@ -234,13 +216,11 @@ public class ChildHelper {
         return indexOfChild - this.mBucket.countOnesBefore(indexOfChild);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isHidden(View view) {
+    boolean isHidden(View view) {
         return this.mHiddenViews.contains(view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void hide(View view) {
+    void hide(View view) {
         int indexOfChild = this.mCallback.indexOfChild(view);
         if (indexOfChild < 0) {
             throw new IllegalArgumentException("view is not a child, cannot hide " + view);
@@ -249,8 +229,7 @@ public class ChildHelper {
         hideViewInternal(view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void unhide(View view) {
+    void unhide(View view) {
         int indexOfChild = this.mCallback.indexOfChild(view);
         if (indexOfChild < 0) {
             throw new IllegalArgumentException("view is not a child, cannot hide " + view);
@@ -266,8 +245,7 @@ public class ChildHelper {
         return this.mBucket.toString() + ", hidden list:" + this.mHiddenViews.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean removeViewIfHidden(View view) {
+    boolean removeViewIfHidden(View view) {
         int i = this.mRemoveStatus;
         if (i == 1) {
             if (this.mViewInRemoveView == view) {
@@ -297,9 +275,7 @@ public class ChildHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Bucket {
+    static class Bucket {
         static final int BITS_PER_WORD = 64;
         static final long LAST_BIT = Long.MIN_VALUE;
         long mData = 0;

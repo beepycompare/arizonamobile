@@ -12,9 +12,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Shadow.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0081\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B/\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\n¢\u0006\u0004\b\f\u0010\rJ\u0019\u0010\u0019\u001a\u0013\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00020\u001c0\u001a¢\u0006\u0002\b\u001dH\u0002J\b\u0010\u001e\u001a\u00020\u0002H\u0016J\u0010\u0010\u001f\u001a\u00020\u001c2\u0006\u0010 \u001a\u00020\u0002H\u0016J\f\u0010!\u001a\u00020\u001c*\u00020\"H\u0016J\u0010\u0010#\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b$\u0010\u000fJ\t\u0010%\u001a\u00020\u0006HÆ\u0003J\t\u0010&\u001a\u00020\bHÆ\u0003J\u0010\u0010'\u001a\u00020\nHÆ\u0003¢\u0006\u0004\b(\u0010\u0016J\u0010\u0010)\u001a\u00020\nHÆ\u0003¢\u0006\u0004\b*\u0010\u0016JB\u0010+\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\nHÆ\u0001¢\u0006\u0004\b,\u0010-J\u0014\u0010.\u001a\u00020\b2\b\u0010/\u001a\u0004\u0018\u000100HÖ\u0083\u0004J\n\u00101\u001a\u000202HÖ\u0081\u0004J\n\u00103\u001a\u000204HÖ\u0081\u0004R\u0013\u0010\u0003\u001a\u00020\u0004¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0013\u0010\t\u001a\u00020\n¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0015\u0010\u0016R\u0013\u0010\u000b\u001a\u00020\n¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0018\u0010\u0016¨\u00065"}, d2 = {"Landroidx/compose/ui/draw/ShadowGraphicsLayerElement;", "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/ui/graphics/BlockGraphicsLayerModifier;", "elevation", "Landroidx/compose/ui/unit/Dp;", "shape", "Landroidx/compose/ui/graphics/Shape;", "clip", "", "ambientColor", "Landroidx/compose/ui/graphics/Color;", "spotColor", "<init>", "(FLandroidx/compose/ui/graphics/Shape;ZJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getElevation-D9Ej5fM", "()F", "F", "getShape", "()Landroidx/compose/ui/graphics/Shape;", "getClip", "()Z", "getAmbientColor-0d7_KjU", "()J", "J", "getSpotColor-0d7_KjU", "createBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/GraphicsLayerScope;", "", "Lkotlin/ExtensionFunctionType;", "create", "update", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "component1", "component1-D9Ej5fM", "component2", "component3", "component4", "component4-0d7_KjU", "component5", "component5-0d7_KjU", "copy", "copy-gNMxBKI", "(FLandroidx/compose/ui/graphics/Shape;ZJJ)Landroidx/compose/ui/draw/ShadowGraphicsLayerElement;", "equals", "other", "", "hashCode", "", "toString", "", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockGraphicsLayerModifier> {
     public static final int $stable = 0;
     private final long ambientColor;
@@ -23,12 +21,11 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
     private final Shape shape;
     private final long spotColor;
 
-    public /* synthetic */ ShadowGraphicsLayerElement(float f, Shape shape, boolean z, long j, long j2, DefaultConstructorMarker defaultConstructorMarker) {
+    public ShadowGraphicsLayerElement(float f, Shape shape, boolean z, long j, long j2, DefaultConstructorMarker defaultConstructorMarker) {
         this(f, shape, z, j, j2);
     }
 
-    /* renamed from: copy-gNMxBKI$default  reason: not valid java name */
-    public static /* synthetic */ ShadowGraphicsLayerElement m4937copygNMxBKI$default(ShadowGraphicsLayerElement shadowGraphicsLayerElement, float f, Shape shape, boolean z, long j, long j2, int i, Object obj) {
+    public static ShadowGraphicsLayerElement m4937copygNMxBKI$default(ShadowGraphicsLayerElement shadowGraphicsLayerElement, float f, Shape shape, boolean z, long j, long j2, int i, Object obj) {
         if ((i & 1) != 0) {
             f = shadowGraphicsLayerElement.elevation;
         }
@@ -49,7 +46,6 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
         return shadowGraphicsLayerElement.m4941copygNMxBKI(f, shape, z2, j, j3);
     }
 
-    /* renamed from: component1-D9Ej5fM  reason: not valid java name */
     public final float m4938component1D9Ej5fM() {
         return this.elevation;
     }
@@ -62,22 +58,19 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
         return this.clip;
     }
 
-    /* renamed from: component4-0d7_KjU  reason: not valid java name */
     public final long m4939component40d7_KjU() {
         return this.ambientColor;
     }
 
-    /* renamed from: component5-0d7_KjU  reason: not valid java name */
     public final long m4940component50d7_KjU() {
         return this.spotColor;
     }
 
-    /* renamed from: copy-gNMxBKI  reason: not valid java name */
     public final ShadowGraphicsLayerElement m4941copygNMxBKI(float f, Shape shape, boolean z, long j, long j2) {
         return new ShadowGraphicsLayerElement(f, shape, z, j, j2, null);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -89,7 +82,7 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
         return false;
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public int hashCode() {
         return (((((((Dp.m8166hashCodeimpl(this.elevation) * 31) + this.shape.hashCode()) * 31) + Boolean.hashCode(this.clip)) * 31) + Color.m5355hashCodeimpl(this.ambientColor)) * 31) + Color.m5355hashCodeimpl(this.spotColor);
     }
@@ -106,7 +99,6 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
         this.spotColor = j2;
     }
 
-    /* renamed from: getElevation-D9Ej5fM  reason: not valid java name */
     public final float m4943getElevationD9Ej5fM() {
         return this.elevation;
     }
@@ -119,30 +111,26 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
         return this.clip;
     }
 
-    /* renamed from: getAmbientColor-0d7_KjU  reason: not valid java name */
     public final long m4942getAmbientColor0d7_KjU() {
         return this.ambientColor;
     }
 
-    /* renamed from: getSpotColor-0d7_KjU  reason: not valid java name */
     public final long m4944getSpotColor0d7_KjU() {
         return this.spotColor;
     }
 
     private final Function1<GraphicsLayerScope, Unit> createBlock() {
-        return new Function1<GraphicsLayerScope, Unit>() { // from class: androidx.compose.ui.draw.ShadowGraphicsLayerElement$createBlock$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        return new Function1<GraphicsLayerScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(GraphicsLayerScope graphicsLayerScope) {
+            @Override
+            public Unit invoke(GraphicsLayerScope graphicsLayerScope) {
                 invoke2(graphicsLayerScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(GraphicsLayerScope graphicsLayerScope) {
                 graphicsLayerScope.setShadowElevation(graphicsLayerScope.mo434toPx0680j_4(ShadowGraphicsLayerElement.this.m4943getElevationD9Ej5fM()));
                 graphicsLayerScope.setShape(ShadowGraphicsLayerElement.this.getShape());
@@ -153,18 +141,18 @@ public final class ShadowGraphicsLayerElement extends ModifierNodeElement<BlockG
         };
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public BlockGraphicsLayerModifier create() {
         return new BlockGraphicsLayerModifier(createBlock());
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void update(BlockGraphicsLayerModifier blockGraphicsLayerModifier) {
         blockGraphicsLayerModifier.setLayerBlock(createBlock());
         blockGraphicsLayerModifier.invalidateLayerBlock();
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void inspectableProperties(InspectorInfo inspectorInfo) {
         inspectorInfo.setName("shadow");
         inspectorInfo.getProperties().set("elevation", Dp.m8158boximpl(this.elevation));

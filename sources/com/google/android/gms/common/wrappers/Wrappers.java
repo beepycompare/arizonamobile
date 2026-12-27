@@ -1,8 +1,6 @@
 package com.google.android.gms.common.wrappers;
 
 import android.content.Context;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class Wrappers {
     private static final Wrappers zzb = new Wrappers();
     private PackageManagerWrapper zza = null;

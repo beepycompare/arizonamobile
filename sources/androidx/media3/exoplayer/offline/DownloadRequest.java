@@ -17,17 +17,14 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class DownloadRequest implements Parcelable {
-    public static final Parcelable.Creator<DownloadRequest> CREATOR = new Parcelable.Creator<DownloadRequest>() { // from class: androidx.media3.exoplayer.offline.DownloadRequest.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<DownloadRequest> CREATOR = new Parcelable.Creator<DownloadRequest>() {
+        @Override
         public DownloadRequest createFromParcel(Parcel parcel) {
             return new DownloadRequest(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public DownloadRequest[] newArray(int i) {
             return new DownloadRequest[i];
         }
@@ -42,16 +39,14 @@ public final class DownloadRequest implements Parcelable {
     public final TimeRange timeRange;
     public final Uri uri;
 
-    /* loaded from: classes3.dex */
     public static class UnsupportedRequestException extends IOException {
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    /* loaded from: classes3.dex */
     public static class Builder {
         private String customCacheKey;
         private byte[] data;
@@ -210,7 +205,7 @@ public final class DownloadRequest implements Parcelable {
         return hashCode4 + (timeRange != null ? timeRange.hashCode() : 0);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeString(this.id);
         parcel.writeString(this.uri.toString());
@@ -226,17 +221,14 @@ public final class DownloadRequest implements Parcelable {
         parcel.writeParcelable(this.timeRange, 0);
     }
 
-    /* loaded from: classes3.dex */
     public static final class ByteRange implements Parcelable {
-        public static final Parcelable.Creator<ByteRange> CREATOR = new Parcelable.Creator<ByteRange>() { // from class: androidx.media3.exoplayer.offline.DownloadRequest.ByteRange.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<ByteRange> CREATOR = new Parcelable.Creator<ByteRange>() {
+            @Override
             public ByteRange createFromParcel(Parcel parcel) {
                 return new ByteRange(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public ByteRange[] newArray(int i) {
                 return new ByteRange[i];
             }
@@ -244,7 +236,7 @@ public final class DownloadRequest implements Parcelable {
         public final long length;
         public final long offset;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -276,24 +268,21 @@ public final class DownloadRequest implements Parcelable {
             return (((int) this.offset) * 961) + ((int) this.length);
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeLong(this.offset);
             parcel.writeLong(this.length);
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class TimeRange implements Parcelable {
-        public static final Parcelable.Creator<TimeRange> CREATOR = new Parcelable.Creator<TimeRange>() { // from class: androidx.media3.exoplayer.offline.DownloadRequest.TimeRange.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<TimeRange> CREATOR = new Parcelable.Creator<TimeRange>() {
+            @Override
             public TimeRange createFromParcel(Parcel parcel) {
                 return new TimeRange(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public TimeRange[] newArray(int i) {
                 return new TimeRange[i];
             }
@@ -301,7 +290,7 @@ public final class DownloadRequest implements Parcelable {
         public final long durationUs;
         public final long startPositionUs;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -328,7 +317,7 @@ public final class DownloadRequest implements Parcelable {
             return (((int) this.startPositionUs) * 961) + ((int) this.durationUs);
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeLong(this.startPositionUs);
             parcel.writeLong(this.durationUs);

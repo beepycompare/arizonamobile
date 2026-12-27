@@ -8,7 +8,6 @@ import android.graphics.RectF;
 import androidx.core.internal.view.SupportMenu;
 import com.androidplot.ui.RenderStack;
 import com.androidplot.ui.SeriesRenderer;
-/* loaded from: classes3.dex */
 public class AdvancedLineAndPointRenderer extends XYSeriesRenderer<XYSeries, Formatter> {
     private int latestIndex;
 
@@ -16,8 +15,7 @@ public class AdvancedLineAndPointRenderer extends XYSeriesRenderer<XYSeries, For
         super(xYPlot);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void onRender(Canvas canvas, RectF rectF, XYSeries xYSeries, Formatter formatter, RenderStack renderStack) {
         Canvas canvas2;
         int i = 0;
@@ -38,8 +36,7 @@ public class AdvancedLineAndPointRenderer extends XYSeriesRenderer<XYSeries, For
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void doDrawLegendIcon(Canvas canvas, RectF rectF, Formatter formatter) {
         if (formatter.getLinePaint() != null) {
             canvas.drawLine(rectF.left, rectF.bottom, rectF.right, rectF.top, formatter.getLinePaint());
@@ -50,7 +47,6 @@ public class AdvancedLineAndPointRenderer extends XYSeriesRenderer<XYSeries, For
         this.latestIndex = i;
     }
 
-    /* loaded from: classes3.dex */
     public static class Formatter extends XYSeriesFormatter<XYRegionFormatter> {
         private static final int DEFAULT_STROKE_WIDTH = 3;
         private Paint linePaint;
@@ -67,12 +63,12 @@ public class AdvancedLineAndPointRenderer extends XYSeriesRenderer<XYSeries, For
             configure(context, i);
         }
 
-        @Override // com.androidplot.ui.Formatter
+        @Override
         public Class<? extends SeriesRenderer> getRendererClass() {
             return AdvancedLineAndPointRenderer.class;
         }
 
-        @Override // com.androidplot.ui.Formatter
+        @Override
         public AdvancedLineAndPointRenderer doGetRendererInstance(XYPlot xYPlot) {
             return new AdvancedLineAndPointRenderer(xYPlot);
         }

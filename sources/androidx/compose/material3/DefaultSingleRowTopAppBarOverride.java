@@ -51,20 +51,16 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: AppBar.kt */
 @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0011\u0010\u0004\u001a\u00020\u0005*\u00020\u0006H\u0017¢\u0006\u0002\u0010\u0007¨\u0006\b²\u0006\n\u0010\t\u001a\u00020\nX\u008a\u0084\u0002"}, d2 = {"Landroidx/compose/material3/DefaultSingleRowTopAppBarOverride;", "Landroidx/compose/material3/SingleRowTopAppBarOverride;", "<init>", "()V", "SingleRowTopAppBar", "", "Landroidx/compose/material3/SingleRowTopAppBarOverrideScope;", "(Landroidx/compose/material3/SingleRowTopAppBarOverrideScope;Landroidx/compose/runtime/Composer;I)V", "material3", "targetColor", "Landroidx/compose/ui/graphics/Color;"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppBarOverride {
     public static final int $stable = 0;
     public static final DefaultSingleRowTopAppBarOverride INSTANCE = new DefaultSingleRowTopAppBarOverride();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float SingleRowTopAppBar$lambda$15$lambda$14$lambda$13() {
+    static final float SingleRowTopAppBar$lambda$15$lambda$14$lambda$13() {
         return 1.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SingleRowTopAppBar$lambda$16(DefaultSingleRowTopAppBarOverride defaultSingleRowTopAppBarOverride, SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope, int i, Composer composer, int i2) {
+    static final Unit SingleRowTopAppBar$lambda$16(DefaultSingleRowTopAppBarOverride defaultSingleRowTopAppBarOverride, SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope, int i, Composer composer, int i2) {
         defaultSingleRowTopAppBarOverride.SingleRowTopAppBar(singleRowTopAppBarOverrideScope, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -72,10 +68,7 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
     private DefaultSingleRowTopAppBarOverride() {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v31 */
-    /* JADX WARN: Type inference failed for: r5v25 */
-    @Override // androidx.compose.material3.SingleRowTopAppBarOverride
+    @Override
     public void SingleRowTopAppBar(final SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope, Composer composer, final int i) {
         int i2;
         Modifier.Companion companion;
@@ -102,13 +95,12 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             boolean changed = startRestartGroup.changed(colors) | startRestartGroup.changed(scrollBehavior);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = SnapshotStateKt.derivedStateOf(new Function0<Color>() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$SingleRowTopAppBar$targetColor$2$1
-                    @Override // kotlin.jvm.functions.Function0
-                    public /* bridge */ /* synthetic */ Color invoke() {
+                rememberedValue = SnapshotStateKt.derivedStateOf(new Function0<Color>() {
+                    @Override
+                    public Color invoke() {
                         return Color.m5338boximpl(m2469invoke0d7_KjU());
                     }
 
-                    /* renamed from: invoke-0d7_KjU  reason: not valid java name */
                     public final long m2469invoke0d7_KjU() {
                         TopAppBarState state;
                         TopAppBarScrollBehavior scrollBehavior2 = SingleRowTopAppBarOverrideScope.this.getScrollBehavior();
@@ -119,9 +111,9 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             final State<Color> m158animateColorAsStateeuL9pac = SingleValueAnimationKt.m158animateColorAsStateeuL9pac(SingleRowTopAppBar$lambda$2((State) rememberedValue), MotionSchemeKt.value(MotionSchemeKeyTokens.DefaultEffects, startRestartGroup, 6), null, null, startRestartGroup, 0, 12);
-            ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-1658896622, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$SingleRowTopAppBar$actionsRow$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-1658896622, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -186,8 +178,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
                 boolean z = i3 == 4;
                 Object rememberedValue2 = startRestartGroup.rememberedValue();
                 if (z || rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function1() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue2 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             return DefaultSingleRowTopAppBarOverride.SingleRowTopAppBar$lambda$4$lambda$3(SingleRowTopAppBarOverrideScope.this, ((Float) obj).floatValue());
                         }
@@ -217,8 +209,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             boolean changed2 = startRestartGroup.changed(m158animateColorAsStateeuL9pac);
             Object rememberedValue4 = startRestartGroup.rememberedValue();
             if (changed2 || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function1() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue4 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DefaultSingleRowTopAppBarOverride.SingleRowTopAppBar$lambda$7$lambda$6(State.this, (DrawScope) obj);
                     }
@@ -230,8 +222,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1130664324, "CC(remember):AppBar.kt#9igjgp");
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = new Function1() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue5 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DefaultSingleRowTopAppBarOverride.SingleRowTopAppBar$lambda$9$lambda$8((SemanticsPropertyReceiver) obj);
                     }
@@ -244,8 +236,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1130666475, "CC(remember):AppBar.kt#9igjgp");
             DefaultSingleRowTopAppBarOverride$SingleRowTopAppBar$4$1 rememberedValue6 = startRestartGroup.rememberedValue();
             if (rememberedValue6 == Composer.Companion.getEmpty()) {
-                rememberedValue6 = new PointerInputEventHandler() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$SingleRowTopAppBar$4$1
-                    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+                rememberedValue6 = new PointerInputEventHandler() {
+                    @Override
                     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                         return Unit.INSTANCE;
                     }
@@ -288,8 +280,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             boolean z3 = (i2 & 14) == 4;
             Object rememberedValue7 = startRestartGroup.rememberedValue();
             if (z3 || rememberedValue7 == Composer.Companion.getEmpty()) {
-                rememberedValue7 = new FloatProducer() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda3
-                    @Override // androidx.compose.material3.internal.FloatProducer
+                rememberedValue7 = new FloatProducer() {
+                    @Override
                     public final float invoke() {
                         return DefaultSingleRowTopAppBarOverride.SingleRowTopAppBar$lambda$15$lambda$12$lambda$11(SingleRowTopAppBarOverrideScope.this);
                     }
@@ -313,8 +305,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -592863831, "CC(remember):AppBar.kt#9igjgp");
             Object rememberedValue8 = startRestartGroup.rememberedValue();
             if (rememberedValue8 == Composer.Companion.getEmpty()) {
-                rememberedValue8 = new Function0() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue8 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Float.valueOf(DefaultSingleRowTopAppBarOverride.SingleRowTopAppBar$lambda$15$lambda$14$lambda$13());
                     }
@@ -336,8 +328,8 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DefaultSingleRowTopAppBarOverride.SingleRowTopAppBar$lambda$16(DefaultSingleRowTopAppBarOverride.this, singleRowTopAppBarOverrideScope, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -345,15 +337,13 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SingleRowTopAppBar$lambda$4$lambda$3(SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope, float f) {
+    static final Unit SingleRowTopAppBar$lambda$4$lambda$3(SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope, float f) {
         TopAppBarState state = singleRowTopAppBarOverrideScope.getScrollBehavior().getState();
         state.setHeightOffset(state.getHeightOffset() + f);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SingleRowTopAppBar$lambda$7$lambda$6(State state, DrawScope drawScope) {
+    static final Unit SingleRowTopAppBar$lambda$7$lambda$6(State state, DrawScope drawScope) {
         long m5358unboximpl = ((Color) state.getValue()).m5358unboximpl();
         if (!Color.m5349equalsimpl0(m5358unboximpl, Color.Companion.m5384getUnspecified0d7_KjU())) {
             DrawScope.m5916drawRectnJ9OG0$default(drawScope, m5358unboximpl, 0L, 0L, 0.0f, null, null, 0, WebSocketProtocol.PAYLOAD_SHORT, null);
@@ -361,14 +351,12 @@ public final class DefaultSingleRowTopAppBarOverride implements SingleRowTopAppB
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SingleRowTopAppBar$lambda$9$lambda$8(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit SingleRowTopAppBar$lambda$9$lambda$8(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float SingleRowTopAppBar$lambda$15$lambda$12$lambda$11(SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope) {
+    static final float SingleRowTopAppBar$lambda$15$lambda$12$lambda$11(SingleRowTopAppBarOverrideScope singleRowTopAppBarOverrideScope) {
         TopAppBarState state;
         TopAppBarScrollBehavior scrollBehavior = singleRowTopAppBarOverrideScope.getScrollBehavior();
         if (scrollBehavior == null || (state = scrollBehavior.getState()) == null) {

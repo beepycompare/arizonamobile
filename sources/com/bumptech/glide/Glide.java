@@ -40,7 +40,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class Glide implements ComponentCallbacks2 {
     private static final String DEFAULT_DISK_CACHE_DIR = "image_manager_disk_cache";
     private static final String DESTROYED_ACTIVITY_WARNING = "You cannot start a load on a not yet attached View or a Fragment where getActivity() returns null (which usually occurs when getActivity() is called before the Fragment is attached or after the Fragment is destroyed).";
@@ -61,25 +60,22 @@ public class Glide implements ComponentCallbacks2 {
     private MemoryCategory memoryCategory = MemoryCategory.NORMAL;
     private boolean inBackground = false;
     private MemoryCategory memoryCategoryInForeground = MemoryCategory.NORMAL;
-    private final GlideSuppliers.GlideSupplier<SetMemoryCategoryOnLifecycleCallbacks> setMemoryCategoryCallbacks = GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier() { // from class: com.bumptech.glide.Glide$$ExternalSyntheticLambda0
-        @Override // com.bumptech.glide.util.GlideSuppliers.GlideSupplier
+    private final GlideSuppliers.GlideSupplier<SetMemoryCategoryOnLifecycleCallbacks> setMemoryCategoryCallbacks = GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier() {
+        @Override
         public final Object get() {
-            return Glide.this.m9539lambda$new$0$combumptechglideGlide();
+            return Glide.this.m9540lambda$new$0$combumptechglideGlide();
         }
     });
 
-    /* loaded from: classes4.dex */
     public interface RequestOptionsFactory {
         RequestOptions build();
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-bumptech-glide-Glide  reason: not valid java name */
-    public /* synthetic */ SetMemoryCategoryOnLifecycleCallbacks m9539lambda$new$0$combumptechglideGlide() {
+    SetMemoryCategoryOnLifecycleCallbacks m9540lambda$new$0$combumptechglideGlide() {
         return new SetMemoryCategoryOnLifecycleCallbacks();
     }
 
@@ -239,8 +235,7 @@ public class Glide implements ComponentCallbacks2 {
         throw new IllegalStateException("GeneratedAppGlideModuleImpl is implemented incorrectly. If you've manually implemented this class, remove your implementation. The Annotation processor will generate a correct implementation.", exc);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Glide(Context context, Engine engine, MemoryCache memoryCache, BitmapPool bitmapPool, ArrayPool arrayPool, RequestManagerRetriever requestManagerRetriever, ConnectivityMonitorFactory connectivityMonitorFactory, int i, RequestOptionsFactory requestOptionsFactory, Map<Class<?>, TransitionOptions<?, ?>> map, List<RequestListener<Object>> list, List<GlideModule> list2, AppGlideModule appGlideModule, GlideExperiments glideExperiments) {
+    Glide(Context context, Engine engine, MemoryCache memoryCache, BitmapPool bitmapPool, ArrayPool arrayPool, RequestManagerRetriever requestManagerRetriever, ConnectivityMonitorFactory connectivityMonitorFactory, int i, RequestOptionsFactory requestOptionsFactory, Map<Class<?>, TransitionOptions<?, ?>> map, List<RequestListener<Object>> list, List<GlideModule> list2, AppGlideModule appGlideModule, GlideExperiments glideExperiments) {
         this.memoryCategoryInBackground = null;
         this.engine = engine;
         this.bitmapPool = bitmapPool;
@@ -268,13 +263,11 @@ public class Glide implements ComponentCallbacks2 {
         return this.glideContext.getBaseContext();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConnectivityMonitorFactory getConnectivityMonitorFactory() {
+    ConnectivityMonitorFactory getConnectivityMonitorFactory() {
         return this.connectivityMonitorFactory;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GlideContext getGlideContext() {
+    GlideContext getGlideContext() {
         return this.glideContext;
     }
 
@@ -359,8 +352,7 @@ public class Glide implements ComponentCallbacks2 {
         return this.glideContext.getRegistry();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean removeFromManagers(Target<?> target) {
+    boolean removeFromManagers(Target<?> target) {
         synchronized (this.managers) {
             for (RequestManager requestManager : this.managers) {
                 if (requestManager.untrack(target)) {
@@ -371,8 +363,7 @@ public class Glide implements ComponentCallbacks2 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void registerRequestManager(RequestManager requestManager) {
+    void registerRequestManager(RequestManager requestManager) {
         synchronized (this.managers) {
             if (this.managers.contains(requestManager)) {
                 throw new IllegalStateException("Cannot register already registered manager");
@@ -381,8 +372,7 @@ public class Glide implements ComponentCallbacks2 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void unregisterRequestManager(RequestManager requestManager) {
+    void unregisterRequestManager(RequestManager requestManager) {
         synchronized (this.managers) {
             if (!this.managers.contains(requestManager)) {
                 throw new IllegalStateException("Cannot unregister not yet registered manager");
@@ -391,7 +381,7 @@ public class Glide implements ComponentCallbacks2 {
         }
     }
 
-    @Override // android.content.ComponentCallbacks2
+    @Override
     public void onTrimMemory(int i) {
         trimMemory(i);
         if (i > 20) {
@@ -399,7 +389,7 @@ public class Glide implements ComponentCallbacks2 {
         }
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public void onLowMemory() {
         clearMemory();
     }
@@ -433,7 +423,6 @@ public class Glide implements ComponentCallbacks2 {
         this.memoryCategoryInForeground = setMemoryCategory(memoryCategory);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setMemoryCategoryWhenInForeground() {
         if (this.memoryCategoryInBackground == null || !this.inBackground) {
             return;
@@ -442,37 +431,35 @@ public class Glide implements ComponentCallbacks2 {
         setMemoryCategory(this.memoryCategoryInForeground);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class SetMemoryCategoryOnLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+    private final class SetMemoryCategoryOnLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
+        @Override
         public void onActivityCreated(Activity activity, Bundle bundle) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityDestroyed(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityPaused(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityStarted(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityStopped(Activity activity) {
         }
 
         private SetMemoryCategoryOnLifecycleCallbacks() {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityResumed(Activity activity) {
             Glide.this.setMemoryCategoryWhenInForeground();
         }

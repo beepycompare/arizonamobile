@@ -10,44 +10,42 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.PropertyReference0Impl;
 import kotlinx.coroutines.DebugKt;
 import kotlinx.coroutines.DebugStringsKt;
-/* compiled from: LockFreeLinkedList.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\n\n\u0002\u0010\u000e\n\u0000\b\u0017\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\t\u001a\u00020\bH\u0002J\u0019\u0010\u0016\u001a\u00060\u0000j\u0002`\u00112\n\u0010\u0017\u001a\u00060\u0000j\u0002`\u0011H\u0082\u0010J\u0012\u0010\u0018\u001a\u00020\u000b2\n\u0010\u0019\u001a\u00060\u0000j\u0002`\u0011J\u001a\u0010\u001a\u001a\u00020\u000b2\n\u0010\u0019\u001a\u00060\u0000j\u0002`\u00112\u0006\u0010\u001b\u001a\u00020\u001cJ\u000e\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u001cJ \u0010 \u001a\u00020\u000b2\n\u0010\u0019\u001a\u00060\u0000j\u0002`\u00112\n\u0010\r\u001a\u00060\u0000j\u0002`\u0011H\u0001J\b\u0010!\u001a\u00020\u000bH\u0016J\u0010\u0010\"\u001a\n\u0018\u00010\u0000j\u0004\u0018\u0001`\u0011H\u0001J\u0014\u0010#\u001a\u00020\u001e2\n\u0010\r\u001a\u00060\u0000j\u0002`\u0011H\u0002J\u0011\u0010$\u001a\n\u0018\u00010\u0000j\u0004\u0018\u0001`\u0011H\u0082\u0010J%\u0010%\u001a\u00020\u001e2\n\u0010&\u001a\u00060\u0000j\u0002`\u00112\n\u0010\r\u001a\u00060\u0000j\u0002`\u0011H\u0000¢\u0006\u0002\b'J\b\u0010(\u001a\u00020)H\u0016R\u000f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005X\u0082\u0004R\u000f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00000\u0005X\u0082\u0004R\u0011\u0010\u0007\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005X\u0082\u0004R\u0014\u0010\n\u001a\u00020\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\fR\u0011\u0010\r\u001a\u00020\u00018F¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0015\u0010\u0010\u001a\u00060\u0000j\u0002`\u00118F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R\u0015\u0010\u0014\u001a\u00060\u0000j\u0002`\u00118F¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0013¨\u0006*"}, d2 = {"Lkotlinx/coroutines/internal/LockFreeLinkedListNode;", "", "<init>", "()V", "_next", "Lkotlinx/atomicfu/AtomicRef;", "_prev", "_removedRef", "Lkotlinx/coroutines/internal/Removed;", "removed", "isRemoved", "", "()Z", "next", "getNext", "()Ljava/lang/Object;", "nextNode", "Lkotlinx/coroutines/internal/Node;", "getNextNode", "()Lkotlinx/coroutines/internal/LockFreeLinkedListNode;", "prevNode", "getPrevNode", "findPrevNonRemoved", UpdateServiceContract.BundleKey.CURRENT, "addOneIfEmpty", "node", "addLast", "permissionsBitmask", "", "close", "", "forbiddenElementsBit", "addNext", "remove", "removeOrNext", "finishAdd", "correctPrev", "validateNode", "prev", "validateNode$kotlinx_coroutines_core", "toString", "", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public class LockFreeLinkedListNode {
-    private static final /* synthetic */ AtomicReferenceFieldUpdater _next$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(LockFreeLinkedListNode.class, Object.class, "_next$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater _prev$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(LockFreeLinkedListNode.class, Object.class, "_prev$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater _removedRef$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(LockFreeLinkedListNode.class, Object.class, "_removedRef$volatile");
-    private volatile /* synthetic */ Object _next$volatile = this;
-    private volatile /* synthetic */ Object _prev$volatile = this;
-    private volatile /* synthetic */ Object _removedRef$volatile;
+    private static final AtomicReferenceFieldUpdater _next$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(LockFreeLinkedListNode.class, Object.class, "_next$volatile");
+    private static final AtomicReferenceFieldUpdater _prev$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(LockFreeLinkedListNode.class, Object.class, "_prev$volatile");
+    private static final AtomicReferenceFieldUpdater _removedRef$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(LockFreeLinkedListNode.class, Object.class, "_removedRef$volatile");
+    private volatile Object _next$volatile = this;
+    private volatile Object _prev$volatile = this;
+    private volatile Object _removedRef$volatile;
 
-    private final /* synthetic */ Object get_next$volatile() {
+    private final Object get_next$volatile() {
         return this._next$volatile;
     }
 
-    private final /* synthetic */ Object get_prev$volatile() {
+    private final Object get_prev$volatile() {
         return this._prev$volatile;
     }
 
-    private final /* synthetic */ Object get_removedRef$volatile() {
+    private final Object get_removedRef$volatile() {
         return this._removedRef$volatile;
     }
 
-    private final /* synthetic */ void loop$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, Unit> function1) {
+    private final void loop$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, Unit> function1) {
         while (true) {
             function1.invoke(atomicReferenceFieldUpdater.get(obj));
         }
     }
 
-    private final /* synthetic */ void set_next$volatile(Object obj) {
+    private final void set_next$volatile(Object obj) {
         this._next$volatile = obj;
     }
 
-    private final /* synthetic */ void set_prev$volatile(Object obj) {
+    private final void set_prev$volatile(Object obj) {
         this._prev$volatile = obj;
     }
 
-    private final /* synthetic */ void set_removedRef$volatile(Object obj) {
+    private final void set_removedRef$volatile(Object obj) {
         this._removedRef$volatile = obj;
     }
 
@@ -129,8 +127,7 @@ public class LockFreeLinkedListNode {
         return false;
     }
 
-    /* renamed from: remove */
-    public boolean mo11569remove() {
+    public boolean mo11570remove() {
         return removeOrNext() == null;
     }
 
@@ -166,43 +163,67 @@ public class LockFreeLinkedListNode {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
-        return r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x003f, code lost:
-        if (androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(kotlinx.coroutines.internal.LockFreeLinkedListNode._next$volatile$FU, r3, r2, ((kotlinx.coroutines.internal.Removed) r4).ref) != false) goto L20;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final LockFreeLinkedListNode correctPrev() {
-        while (true) {
-            LockFreeLinkedListNode lockFreeLinkedListNode = (LockFreeLinkedListNode) _prev$volatile$FU.get(this);
-            LockFreeLinkedListNode lockFreeLinkedListNode2 = lockFreeLinkedListNode;
-            while (true) {
-                LockFreeLinkedListNode lockFreeLinkedListNode3 = null;
-                while (true) {
-                    Object obj = _next$volatile$FU.get(lockFreeLinkedListNode2);
-                    if (obj == this) {
-                        if (lockFreeLinkedListNode != lockFreeLinkedListNode2 && !AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(_prev$volatile$FU, this, lockFreeLinkedListNode, lockFreeLinkedListNode2)) {
-                        }
-                    } else if (isRemoved()) {
-                        return null;
-                    } else {
-                        if (!(obj instanceof Removed)) {
-                            Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlinx.coroutines.internal.LockFreeLinkedListNode");
-                            lockFreeLinkedListNode3 = lockFreeLinkedListNode2;
-                            lockFreeLinkedListNode2 = (LockFreeLinkedListNode) obj;
-                        } else if (lockFreeLinkedListNode3 != null) {
-                            break;
-                        } else {
-                            lockFreeLinkedListNode2 = (LockFreeLinkedListNode) _prev$volatile$FU.get(lockFreeLinkedListNode2);
-                        }
-                    }
-                }
-                lockFreeLinkedListNode2 = lockFreeLinkedListNode3;
-            }
-        }
+    private final kotlinx.coroutines.internal.LockFreeLinkedListNode correctPrev() {
+        /*
+            r7 = this;
+        L0:
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r0 = get_prev$volatile$FU()
+            java.lang.Object r0 = r0.get(r7)
+            kotlinx.coroutines.internal.LockFreeLinkedListNode r0 = (kotlinx.coroutines.internal.LockFreeLinkedListNode) r0
+            r1 = 0
+            r2 = r0
+        Lc:
+            r3 = r1
+        Ld:
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r4 = get_next$volatile$FU()
+            java.lang.Object r4 = r4.get(r2)
+            if (r4 != r7) goto L26
+            if (r0 != r2) goto L1a
+            goto L25
+        L1a:
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r1 = get_prev$volatile$FU()
+            boolean r0 = androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(r1, r7, r0, r2)
+            if (r0 != 0) goto L25
+            goto L0
+        L25:
+            return r2
+        L26:
+            boolean r5 = r7.isRemoved()
+            if (r5 == 0) goto L2d
+            return r1
+        L2d:
+            boolean r5 = r4 instanceof kotlinx.coroutines.internal.Removed
+            if (r5 == 0) goto L4f
+            if (r3 == 0) goto L44
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r5 = get_next$volatile$FU()
+            kotlinx.coroutines.internal.Removed r4 = (kotlinx.coroutines.internal.Removed) r4
+            kotlinx.coroutines.internal.LockFreeLinkedListNode r4 = r4.ref
+            boolean r2 = androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(r5, r3, r2, r4)
+            if (r2 != 0) goto L42
+            goto L0
+        L42:
+            r2 = r3
+            goto Lc
+        L44:
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r4 = get_prev$volatile$FU()
+            java.lang.Object r2 = r4.get(r2)
+            kotlinx.coroutines.internal.LockFreeLinkedListNode r2 = (kotlinx.coroutines.internal.LockFreeLinkedListNode) r2
+            goto Ld
+        L4f:
+            java.lang.String r3 = "null cannot be cast to non-null type kotlinx.coroutines.internal.LockFreeLinkedListNode"
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r4, r3)
+            r3 = r4
+            kotlinx.coroutines.internal.LockFreeLinkedListNode r3 = (kotlinx.coroutines.internal.LockFreeLinkedListNode) r3
+            r6 = r3
+            r3 = r2
+            r2 = r6
+            goto Ld
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.internal.LockFreeLinkedListNode.correctPrev():kotlinx.coroutines.internal.LockFreeLinkedListNode");
     }
 
     public final void validateNode$kotlinx_coroutines_core(LockFreeLinkedListNode lockFreeLinkedListNode, LockFreeLinkedListNode lockFreeLinkedListNode2) {
@@ -215,8 +236,8 @@ public class LockFreeLinkedListNode {
     }
 
     public String toString() {
-        return new PropertyReference0Impl(this) { // from class: kotlinx.coroutines.internal.LockFreeLinkedListNode$toString$1
-            @Override // kotlin.jvm.internal.PropertyReference0Impl, kotlin.reflect.KProperty0
+        return new PropertyReference0Impl(this) {
+            @Override
             public Object get() {
                 return DebugStringsKt.getClassSimpleName(this.receiver);
             }

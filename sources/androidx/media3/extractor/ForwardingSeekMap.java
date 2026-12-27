@@ -1,7 +1,6 @@
 package androidx.media3.extractor;
 
 import androidx.media3.extractor.SeekMap;
-/* loaded from: classes3.dex */
 public class ForwardingSeekMap implements SeekMap {
     private final SeekMap seekMap;
 
@@ -9,22 +8,22 @@ public class ForwardingSeekMap implements SeekMap {
         this.seekMap = seekMap;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return this.seekMap.isSeekable();
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.seekMap.getDurationUs();
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         return this.seekMap.getSeekPoints(j);
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isEstimated() {
         return this.seekMap.isEstimated();
     }

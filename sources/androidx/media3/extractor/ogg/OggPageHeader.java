@@ -6,7 +6,6 @@ import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.ExtractorUtil;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 final class OggPageHeader {
     private static final int CAPTURE_PATTERN = 1332176723;
     private static final int CAPTURE_PATTERN_SIZE = 4;
@@ -25,6 +24,9 @@ final class OggPageHeader {
     public int type;
     public final int[] laces = new int[255];
     private final ParsableByteArray scratch = new ParsableByteArray(255);
+
+    OggPageHeader() {
+    }
 
     public void reset() {
         this.revision = 0;

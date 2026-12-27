@@ -7,18 +7,16 @@ import androidx.compose.runtime.ComposerKt;
 import androidx.compose.ui.graphics.Color;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function3;
-/* compiled from: TextFieldImpl.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TextFieldImplKt$TextFieldTransitionScope$labelContentColor$1 implements Function3<Transition.Segment<InputPhase>, Composer, Integer, FiniteAnimationSpec<Color>> {
-    final /* synthetic */ FiniteAnimationSpec<Color> $colorTransitionSpec;
+    final FiniteAnimationSpec<Color> $colorTransitionSpec;
 
     public TextFieldImplKt$TextFieldTransitionScope$labelContentColor$1(FiniteAnimationSpec<Color> finiteAnimationSpec) {
         this.$colorTransitionSpec = finiteAnimationSpec;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ FiniteAnimationSpec<Color> invoke(Transition.Segment<InputPhase> segment, Composer composer, Integer num) {
+    @Override
+    public FiniteAnimationSpec<Color> invoke(Transition.Segment<InputPhase> segment, Composer composer, Integer num) {
         return invoke(segment, composer, num.intValue());
     }
 

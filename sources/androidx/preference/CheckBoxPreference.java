@@ -8,7 +8,6 @@ import android.view.accessibility.AccessibilityManager;
 import android.widget.Checkable;
 import android.widget.CompoundButton;
 import androidx.core.content.res.TypedArrayUtils;
-/* loaded from: classes3.dex */
 public class CheckBoxPreference extends TwoStatePreference {
     private final Listener mListener;
 
@@ -34,16 +33,15 @@ public class CheckBoxPreference extends TwoStatePreference {
         this(context, null);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
         super.onBindViewHolder(preferenceViewHolder);
         syncCheckboxView(preferenceViewHolder.findViewById(16908289));
         syncSummaryView(preferenceViewHolder);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void performClick(View view) {
+    @Override
+    protected void performClick(View view) {
         super.performClick(view);
         syncViewIfAccessibilityEnabled(view);
     }
@@ -68,13 +66,11 @@ public class CheckBoxPreference extends TwoStatePreference {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class Listener implements CompoundButton.OnCheckedChangeListener {
+    private class Listener implements CompoundButton.OnCheckedChangeListener {
         Listener() {
         }
 
-        @Override // android.widget.CompoundButton.OnCheckedChangeListener
+        @Override
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (!CheckBoxPreference.this.callChangeListener(Boolean.valueOf(z))) {
                 compoundButton.setChecked(!z);

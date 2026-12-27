@@ -1,13 +1,10 @@
 package androidx.constraintlayout.core.motion.key;
 
-import androidx.constraintlayout.core.motion.CustomVariable;
-import androidx.constraintlayout.core.motion.utils.SplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class MotionKeyAttributes extends MotionKey {
     private static final boolean DEBUG = false;
     public static final int KEY_TYPE = 1;
@@ -31,8 +28,7 @@ public class MotionKeyAttributes extends MotionKey {
     private float mTranslationZ = Float.NaN;
     private float mProgress = Float.NaN;
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
-    /* renamed from: clone */
+    @Override
     public MotionKey mo8640clone() {
         return null;
     }
@@ -42,7 +38,7 @@ public class MotionKeyAttributes extends MotionKey {
         this.mCustom = new HashMap<>();
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
         if (!Float.isNaN(this.mAlpha)) {
             hashSet.add("alpha");
@@ -94,235 +90,20 @@ public class MotionKeyAttributes extends MotionKey {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00e6, code lost:
-        if (r1.equals("rotationY") == false) goto L12;
-     */
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void addValues(HashMap<String, SplineSet> hashMap) {
-        Iterator<String> it = hashMap.keySet().iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            SplineSet splineSet = hashMap.get(next);
-            if (splineSet != null) {
-                char c = 1;
-                if (next.startsWith("CUSTOM")) {
-                    CustomVariable customVariable = this.mCustom.get(next.substring("CUSTOM".length() + 1));
-                    if (customVariable != null) {
-                        ((SplineSet.CustomSpline) splineSet).setPoint(this.mFramePosition, customVariable);
-                    }
-                } else {
-                    next.hashCode();
-                    switch (next.hashCode()) {
-                        case -1249320806:
-                            if (next.equals("rotationX")) {
-                                c = 0;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1249320805:
-                            break;
-                        case -1249320804:
-                            if (next.equals("rotationZ")) {
-                                c = 2;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1225497657:
-                            if (next.equals("translationX")) {
-                                c = 3;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1225497656:
-                            if (next.equals("translationY")) {
-                                c = 4;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1225497655:
-                            if (next.equals("translationZ")) {
-                                c = 5;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1001078227:
-                            if (next.equals("progress")) {
-                                c = 6;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -987906986:
-                            if (next.equals("pivotX")) {
-                                c = 7;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -987906985:
-                            if (next.equals("pivotY")) {
-                                c = '\b';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -908189618:
-                            if (next.equals("scaleX")) {
-                                c = '\t';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -908189617:
-                            if (next.equals("scaleY")) {
-                                c = '\n';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -4379043:
-                            if (next.equals("elevation")) {
-                                c = 11;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 92909918:
-                            if (next.equals("alpha")) {
-                                c = '\f';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 803192288:
-                            if (next.equals("pathRotate")) {
-                                c = '\r';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        default:
-                            c = 65535;
-                            break;
-                    }
-                    switch (c) {
-                        case 0:
-                            if (!Float.isNaN(this.mRotationX)) {
-                                splineSet.setPoint(this.mFramePosition, this.mRotationX);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 1:
-                            if (!Float.isNaN(this.mRotationY)) {
-                                splineSet.setPoint(this.mFramePosition, this.mRotationY);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 2:
-                            if (!Float.isNaN(this.mRotation)) {
-                                splineSet.setPoint(this.mFramePosition, this.mRotation);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 3:
-                            if (!Float.isNaN(this.mTranslationX)) {
-                                splineSet.setPoint(this.mFramePosition, this.mTranslationX);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 4:
-                            if (!Float.isNaN(this.mTranslationY)) {
-                                splineSet.setPoint(this.mFramePosition, this.mTranslationY);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 5:
-                            if (!Float.isNaN(this.mTranslationZ)) {
-                                splineSet.setPoint(this.mFramePosition, this.mTranslationZ);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 6:
-                            if (!Float.isNaN(this.mProgress)) {
-                                splineSet.setPoint(this.mFramePosition, this.mProgress);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 7:
-                            if (!Float.isNaN(this.mRotationX)) {
-                                splineSet.setPoint(this.mFramePosition, this.mPivotX);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\b':
-                            if (!Float.isNaN(this.mRotationY)) {
-                                splineSet.setPoint(this.mFramePosition, this.mPivotY);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\t':
-                            if (!Float.isNaN(this.mScaleX)) {
-                                splineSet.setPoint(this.mFramePosition, this.mScaleX);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\n':
-                            if (!Float.isNaN(this.mScaleY)) {
-                                splineSet.setPoint(this.mFramePosition, this.mScaleY);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 11:
-                            if (!Float.isNaN(this.mElevation)) {
-                                splineSet.setPoint(this.mFramePosition, this.mElevation);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\f':
-                            if (!Float.isNaN(this.mAlpha)) {
-                                splineSet.setPoint(this.mFramePosition, this.mAlpha);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\r':
-                            if (!Float.isNaN(this.mTransitionPathRotate)) {
-                                splineSet.setPoint(this.mFramePosition, this.mTransitionPathRotate);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        default:
-                            System.err.println("not supported by KeyAttributes " + next);
-                            continue;
-                    }
-                }
-            }
-        }
+    public void addValues(java.util.HashMap<java.lang.String, androidx.constraintlayout.core.motion.utils.SplineSet> r7) {
+        /*
+            Method dump skipped, instructions count: 600
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.motion.key.MotionKeyAttributes.addValues(java.util.HashMap):void");
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (i == 100) {
             this.mFramePosition = i2;
@@ -340,7 +121,7 @@ public class MotionKeyAttributes extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         if (i != 100) {
             switch (i) {
@@ -383,7 +164,7 @@ public class MotionKeyAttributes extends MotionKey {
                 case 315:
                     this.mProgress = f;
                     return true;
-                case TypedValues.AttributesType.TYPE_PATH_ROTATE /* 316 */:
+                case TypedValues.AttributesType.TYPE_PATH_ROTATE:
                     this.mTransitionPathRotate = f;
                     return true;
                 default:
@@ -394,7 +175,7 @@ public class MotionKeyAttributes extends MotionKey {
         return true;
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void setInterpolation(HashMap<String, Integer> hashMap) {
         if (!Float.isNaN(this.mAlpha)) {
             hashMap.put("alpha", Integer.valueOf(this.mCurveFit));
@@ -446,7 +227,7 @@ public class MotionKeyAttributes extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i == 101) {
             this.mTargetString = str;
@@ -459,7 +240,7 @@ public class MotionKeyAttributes extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         return TypedValues.AttributesType.getId(str);
     }
@@ -507,7 +288,7 @@ public class MotionKeyAttributes extends MotionKey {
                     return this.mPivotY;
                 case 315:
                     return this.mProgress;
-                case TypedValues.AttributesType.TYPE_PATH_ROTATE /* 316 */:
+                case TypedValues.AttributesType.TYPE_PATH_ROTATE:
                     return this.mTransitionPathRotate;
                 default:
                     return Float.NaN;

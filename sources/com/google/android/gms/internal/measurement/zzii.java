@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzii extends zzadu implements zzafd {
     private static final zzii zzh;
     private static volatile zzafj zzi;
@@ -60,7 +58,7 @@ public final class zzii extends zzadu implements zzafd {
         return this.zzg.size();
     }
 
-    public final /* synthetic */ void zzl(Iterable iterable) {
+    final void zzl(Iterable iterable) {
         zzaee zzaeeVar = this.zzb;
         if (!zzaeeVar.zza()) {
             this.zzb = zzadu.zzcx(zzaeeVar);
@@ -68,11 +66,11 @@ public final class zzii extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zzb);
     }
 
-    public final /* synthetic */ void zzm() {
+    final void zzm() {
         this.zzb = zzcw();
     }
 
-    public final /* synthetic */ void zzn(Iterable iterable) {
+    final void zzn(Iterable iterable) {
         zzaee zzaeeVar = this.zze;
         if (!zzaeeVar.zza()) {
             this.zze = zzadu.zzcx(zzaeeVar);
@@ -80,11 +78,11 @@ public final class zzii extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zze);
     }
 
-    public final /* synthetic */ void zzo() {
+    final void zzo() {
         this.zze = zzcw();
     }
 
-    public final /* synthetic */ void zzp(Iterable iterable) {
+    final void zzp(Iterable iterable) {
         zzaef zzaefVar = this.zzf;
         if (!zzaefVar.zza()) {
             this.zzf = zzadu.zzcz(zzaefVar);
@@ -92,11 +90,11 @@ public final class zzii extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zzf);
     }
 
-    public final /* synthetic */ void zzq() {
+    final void zzq() {
         this.zzf = zzcy();
     }
 
-    public final /* synthetic */ void zzr(Iterable iterable) {
+    final void zzr(Iterable iterable) {
         zzaef zzaefVar = this.zzg;
         if (!zzaefVar.zza()) {
             this.zzg = zzadu.zzcz(zzaefVar);
@@ -104,12 +102,12 @@ public final class zzii extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zzg);
     }
 
-    public final /* synthetic */ void zzs() {
+    final void zzs() {
         this.zzg = zzcy();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

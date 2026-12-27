@@ -9,9 +9,7 @@ import androidx.emoji2.text.EmojiCompat;
 import androidx.media3.extractor.ts.TsExtractor;
 import java.util.concurrent.Executor;
 import kotlin.Metadata;
-/* compiled from: TextInputServiceAndroid.android.kt */
 @Metadata(d1 = {"\u00008\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u001a\f\u0010\u0002\u001a\u00020\u0003*\u00020\u0004H\u0002\u001a\u001c\u0010\u0005\u001a\u00020\u0003*\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0000\u001a\f\u0010\n\u001a\u00020\u000b*\u00020\fH\u0000\u001a\u0018\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0010H\u0002\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"DEBUG_CLASS", "", "updateWithEmojiCompat", "", "Landroid/view/inputmethod/EditorInfo;", "update", "imeOptions", "Landroidx/compose/ui/text/input/ImeOptions;", "textFieldValue", "Landroidx/compose/ui/text/input/TextFieldValue;", "asExecutor", "Ljava/util/concurrent/Executor;", "Landroid/view/Choreographer;", "hasFlag", "", "bits", "", "flag", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class TextInputServiceAndroid_androidKt {
     private static final String DEBUG_CLASS = "TextInputServiceAndroid";
 
@@ -19,7 +17,6 @@ public final class TextInputServiceAndroid_androidKt {
         return (i & i2) == i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void updateWithEmojiCompat(EditorInfo editorInfo) {
         if (EmojiCompat.isConfigured()) {
             EmojiCompat.get().updateEditorInfo(editorInfo);
@@ -103,11 +100,11 @@ public final class TextInputServiceAndroid_androidKt {
     }
 
     public static final Executor asExecutor(final Choreographer choreographer) {
-        return new Executor() { // from class: androidx.compose.ui.text.input.TextInputServiceAndroid_androidKt$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Executor
+        return new Executor() {
+            @Override
             public final void execute(Runnable runnable) {
-                choreographer.postFrameCallback(new Choreographer.FrameCallback() { // from class: androidx.compose.ui.text.input.TextInputServiceAndroid_androidKt$$ExternalSyntheticLambda1
-                    @Override // android.view.Choreographer.FrameCallback
+                choreographer.postFrameCallback(new Choreographer.FrameCallback() {
+                    @Override
                     public final void doFrame(long j) {
                         runnable.run();
                     }

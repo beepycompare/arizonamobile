@@ -15,35 +15,30 @@ import kotlinx.coroutines.DelayKt;
 import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
 import ru.mrlargha.feature.mobile.presentation.HistoryManager;
 import ru.mrlargha.feature.mobile.presentation.MobileController;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: MobilePhone.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$setVisibility$1", f = "MobilePhone.kt", i = {}, l = {103}, m = "invokeSuspend", n = {}, nl = {104}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class MobilePhone$setVisibility$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ boolean $visible;
+@DebugMetadata(c = "ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$setVisibility$1", f = "MobilePhone.kt", i = {}, l = {119}, m = "invokeSuspend", n = {}, nl = {120}, s = {}, v = 2)
+final class MobilePhone$setVisibility$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final boolean $visible;
     int label;
-    final /* synthetic */ MobilePhone this$0;
+    final MobilePhone this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public MobilePhone$setVisibility$1(MobilePhone mobilePhone, boolean z, Continuation<? super MobilePhone$setVisibility$1> continuation) {
+    MobilePhone$setVisibility$1(MobilePhone mobilePhone, boolean z, Continuation<? super MobilePhone$setVisibility$1> continuation) {
         super(2, continuation);
         this.this$0 = mobilePhone;
         this.$visible = z;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new MobilePhone$setVisibility$1(this.this$0, this.$visible, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((MobilePhone$setVisibility$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         ConstraintLayout constraintLayout;
         Animation animation;

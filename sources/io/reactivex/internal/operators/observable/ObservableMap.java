@@ -5,7 +5,6 @@ import io.reactivex.Observer;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.BasicFuseableObserver;
-/* loaded from: classes5.dex */
 public final class ObservableMap<T, U> extends AbstractObservableWithUpstream<T, U> {
     final Function<? super T, ? extends U> function;
 
@@ -14,12 +13,11 @@ public final class ObservableMap<T, U> extends AbstractObservableWithUpstream<T,
         this.function = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super U> observer) {
         this.source.subscribe(new MapObserver(observer, this.function));
     }
 
-    /* loaded from: classes5.dex */
     static final class MapObserver<T, U> extends BasicFuseableObserver<T, U> {
         final Function<? super T, ? extends U> mapper;
 
@@ -28,7 +26,7 @@ public final class ObservableMap<T, U> extends AbstractObservableWithUpstream<T,
             this.mapper = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -44,12 +42,12 @@ public final class ObservableMap<T, U> extends AbstractObservableWithUpstream<T,
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public U poll() throws Exception {
             T poll = this.qd.poll();
             if (poll != null) {

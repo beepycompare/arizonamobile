@@ -14,7 +14,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 public abstract class ViewTimeCycle extends TimeCycleSplineSet {
     private static final String TAG = "ViewTimeCycle";
 
@@ -169,74 +168,63 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
         return rotationXset;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ElevationSet extends ViewTimeCycle {
+    static class ElevationSet extends ViewTimeCycle {
         ElevationSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setElevation(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class AlphaSet extends ViewTimeCycle {
+    static class AlphaSet extends ViewTimeCycle {
         AlphaSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setAlpha(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class RotationSet extends ViewTimeCycle {
+    static class RotationSet extends ViewTimeCycle {
         RotationSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setRotation(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class RotationXset extends ViewTimeCycle {
+    static class RotationXset extends ViewTimeCycle {
         RotationXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setRotationX(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class RotationYset extends ViewTimeCycle {
+    static class RotationYset extends ViewTimeCycle {
         RotationYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setRotationY(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class PathRotate extends ViewTimeCycle {
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             return this.mContinue;
         }
@@ -247,72 +235,61 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ScaleXset extends ViewTimeCycle {
+    static class ScaleXset extends ViewTimeCycle {
         ScaleXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setScaleX(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ScaleYset extends ViewTimeCycle {
+    static class ScaleYset extends ViewTimeCycle {
         ScaleYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setScaleY(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class TranslationXset extends ViewTimeCycle {
+    static class TranslationXset extends ViewTimeCycle {
         TranslationXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setTranslationX(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class TranslationYset extends ViewTimeCycle {
+    static class TranslationYset extends ViewTimeCycle {
         TranslationYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setTranslationY(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class TranslationZset extends ViewTimeCycle {
+    static class TranslationZset extends ViewTimeCycle {
         TranslationZset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             view.setTranslationZ(get(f, j, view, keyCache));
             return this.mContinue;
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomSet extends ViewTimeCycle {
         String mAttributeName;
         SparseArray<ConstraintAttribute> mConstraintAttributeList;
@@ -324,7 +301,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
             this.mConstraintAttributeList = sparseArray;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet
+        @Override
         public void setup(int i) {
             float[] fArr;
             int size = this.mConstraintAttributeList.size();
@@ -353,7 +330,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet
+        @Override
         public void setPoint(int i, float f, float f2, int i2, float f3) {
             throw new RuntimeException("Wrong call for custom attribute");
         }
@@ -364,7 +341,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
             this.mWaveShape = Math.max(this.mWaveShape, i2);
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             this.mCurveFit.getPos(f, this.mTempValues);
             float[] fArr = this.mTempValues;
@@ -393,15 +370,13 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ProgressSet extends ViewTimeCycle {
+    static class ProgressSet extends ViewTimeCycle {
         boolean mNoMethod = false;
 
         ProgressSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewTimeCycle
+        @Override
         public boolean setProperty(View view, float f, long j, KeyCache keyCache) {
             Method method;
             if (view instanceof MotionLayout) {

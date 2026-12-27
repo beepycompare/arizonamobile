@@ -22,9 +22,7 @@ import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.sequences.Sequence;
 import kotlin.sequences.SequencesKt;
-/* compiled from: ObjectList.kt */
 @Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\u001e\n\u0002\u0010\u001c\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0000\n\u0002\b\u000b\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002:\u0003;<=B\u000f\u0012\b\b\u0002\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\u0013\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0000¢\u0006\u0002\u0010\u000eJ\u001d\u0010\u000b\u001a\u00020\u000f2\b\b\u0001\u0010\u0010\u001a\u00020\u00042\u0006\u0010\r\u001a\u00028\u0000¢\u0006\u0002\u0010\u0011J\u0014\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002J\u0014\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014J\u0019\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0015¢\u0006\u0002\u0010\u0016J\u001e\u0010\u0012\u001a\u00020\f2\b\b\u0001\u0010\u0010\u001a\u00020\u00042\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002J#\u0010\u0012\u001a\u00020\f2\b\b\u0001\u0010\u0010\u001a\u00020\u00042\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0015¢\u0006\u0002\u0010\u0017J\u001e\u0010\u0012\u001a\u00020\f2\b\b\u0001\u0010\u0010\u001a\u00020\u00042\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0018J\u0014\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0019J\u0014\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001aJ\u0014\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001bJ\u000e\u0010\u001c\u001a\b\u0012\u0004\u0012\u00028\u00000\u001aH\u0016J\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00028\u00000\u001eJ\u0006\u0010\u001f\u001a\u00020\u000fJ\u0011\u0010 \u001a\u00020\u000f2\u0006\u0010\u0006\u001a\u00020\u0004H\u0086\bJ\u0016\u0010!\u001a\u00020\u000f2\u0006\u0010\r\u001a\u00028\u0000H\u0086\n¢\u0006\u0002\u0010\"J\u0017\u0010!\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002H\u0086\u0002J\u0017\u0010!\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014H\u0086\u0002J\u001c\u0010!\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0015H\u0086\u0002¢\u0006\u0002\u0010#J\u0017\u0010!\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0019H\u0086\u0002J\u0017\u0010!\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001aH\u0086\u0002J\u0017\u0010!\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001bH\u0086\u0002J\u0016\u0010$\u001a\u00020\u000f2\u0006\u0010\r\u001a\u00028\u0000H\u0086\n¢\u0006\u0002\u0010\"J\u0017\u0010$\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002H\u0086\u0002J\u0017\u0010$\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014H\u0086\u0002J\u001c\u0010$\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0015H\u0086\u0002¢\u0006\u0002\u0010#J\u0017\u0010$\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0019H\u0086\u0002J\u0017\u0010$\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001aH\u0086\u0002J\u0017\u0010$\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001bH\u0086\u0002J\u0013\u0010%\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0000¢\u0006\u0002\u0010\u000eJ\u0014\u0010&\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002J\u0014\u0010&\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014J\u0019\u0010&\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0015¢\u0006\u0002\u0010\u0016J\u0014\u0010&\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0019J\u0014\u0010&\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001aJ\u0014\u0010&\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001bJ\u0015\u0010'\u001a\u00028\u00002\b\b\u0001\u0010\u0010\u001a\u00020\u0004¢\u0006\u0002\u0010(J/\u0010)\u001a\u00020\u000f2!\u0010*\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b,\u0012\b\b-\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\f0+H\u0086\bø\u0001\u0000J\u001a\u0010.\u001a\u00020\u000f2\b\b\u0001\u0010/\u001a\u00020\u00042\b\b\u0001\u00100\u001a\u00020\u0004J%\u00101\u001a\u00020\u000f2\u0006\u0010\u0006\u001a\u00020\u00042\u000e\u00102\u001a\n\u0012\u0006\u0012\u0004\u0018\u0001030\u0015H\u0001¢\u0006\u0002\u00104J\u0014\u00105\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002J\u0019\u00105\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0015¢\u0006\u0002\u0010\u0016J\u0014\u00105\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0018J\u0014\u00105\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0019J\u0014\u00105\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u001bJ \u00106\u001a\u00028\u00002\b\b\u0001\u0010\u0010\u001a\u00020\u00042\u0006\u0010\r\u001a\u00028\u0000H\u0086\u0002¢\u0006\u0002\u00107J\u0010\u00108\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0004H\u0002J\u0010\u00109\u001a\u00020\u000f2\b\b\u0002\u0010:\u001a\u00020\u0004R\u0012\u0010\u0006\u001a\u00020\u00048Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0016\u0010\t\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006>"}, d2 = {"Landroidx/collection/MutableObjectList;", ExifInterface.LONGITUDE_EAST, "Landroidx/collection/ObjectList;", "initialCapacity", "", "(I)V", "capacity", "getCapacity", "()I", "list", "Landroidx/collection/MutableObjectList$ObjectListMutableList;", "add", "", "element", "(Ljava/lang/Object;)Z", "", FirebaseAnalytics.Param.INDEX, "(ILjava/lang/Object;)V", "addAll", "elements", "Landroidx/collection/ScatterSet;", "", "([Ljava/lang/Object;)Z", "(I[Ljava/lang/Object;)Z", "", "", "", "Lkotlin/sequences/Sequence;", "asList", "asMutableList", "", "clear", "ensureCapacity", "minusAssign", "(Ljava/lang/Object;)V", "([Ljava/lang/Object;)V", "plusAssign", "remove", "removeAll", "removeAt", "(I)Ljava/lang/Object;", "removeIf", "predicate", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "removeRange", TtmlNode.START, TtmlNode.END, "resizeStorage", "oldContent", "", "(I[Ljava/lang/Object;)V", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "throwIndexOutOfBoundsInclusiveException", "trim", "minCapacity", "MutableObjectListIterator", "ObjectListMutableList", "SubList", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MutableObjectList<E> extends ObjectList<E> {
     private ObjectListMutableList<E> list;
 
@@ -36,7 +34,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         super(i, null);
     }
 
-    public /* synthetic */ MutableObjectList(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public MutableObjectList(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 16 : i);
     }
 
@@ -206,7 +204,6 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         this._size += elements._size;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final void plusAssign(ScatterSet<E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         if (elements.isEmpty()) {
@@ -283,7 +280,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         this._size = 0;
     }
 
-    public static /* synthetic */ void trim$default(MutableObjectList mutableObjectList, int i, int i2, Object obj) {
+    public static void trim$default(MutableObjectList mutableObjectList, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = mutableObjectList._size;
         }
@@ -448,7 +445,6 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         return i != this._size;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final boolean retainAll(ObjectList<E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         int i = this._size;
@@ -507,7 +503,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         return e2;
     }
 
-    @Override // androidx.collection.ObjectList
+    @Override
     public List<E> asList() {
         return asMutableList();
     }
@@ -522,9 +518,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         return objectListMutableList2;
     }
 
-    /* compiled from: ObjectList.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010+\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\t\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u001b\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\u0015\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\fJ\t\u0010\r\u001a\u00020\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u000eH\u0016J\u000e\u0010\u0010\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\u0011J\b\u0010\u0012\u001a\u00020\u0006H\u0016J\r\u0010\u0013\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0011J\b\u0010\u0014\u001a\u00020\u0006H\u0016J\b\u0010\u0015\u001a\u00020\nH\u0016J\u0015\u0010\u0016\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\fR\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Landroidx/collection/MutableObjectList$MutableObjectListIterator;", ExifInterface.GPS_DIRECTION_TRUE, "", "list", "", FirebaseAnalytics.Param.INDEX, "", "(Ljava/util/List;I)V", "prevIndex", "add", "", "element", "(Ljava/lang/Object;)V", "hasNext", "", "hasPrevious", "next", "()Ljava/lang/Object;", "nextIndex", "previous", "previousIndex", "remove", "set", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class MutableObjectListIterator<T> implements ListIterator<T>, KMutableListIterator {
         private final List<T> list;
         private int prevIndex;
@@ -535,12 +529,12 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             this.prevIndex = i - 1;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.prevIndex < this.list.size() - 1;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public T next() {
             List<T> list = this.list;
             int i = this.prevIndex + 1;
@@ -548,23 +542,23 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return list.get(i);
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public void remove() {
             this.list.remove(this.prevIndex);
             this.prevIndex--;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public boolean hasPrevious() {
             return this.prevIndex >= 0;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int nextIndex() {
             return this.prevIndex + 1;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public T previous() {
             List<T> list = this.list;
             int i = this.prevIndex;
@@ -572,12 +566,12 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return list.get(i);
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int previousIndex() {
             return this.prevIndex;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void add(T t) {
             List<T> list = this.list;
             int i = this.prevIndex + 1;
@@ -585,25 +579,22 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             list.add(i, t);
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void set(T t) {
             this.list.set(this.prevIndex, t);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ObjectList.kt */
     @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\t\n\u0002\u0010)\n\u0002\b\u0002\n\u0002\u0010+\n\u0002\b\n\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0013\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004¢\u0006\u0002\u0010\u0005J\u0015\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\rJ\u001d\u0010\n\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00072\u0006\u0010\f\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0010J\u001e\u0010\u0011\u001a\u00020\u000b2\u0006\u0010\u000f\u001a\u00020\u00072\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00028\u00010\u0013H\u0016J\u0016\u0010\u0011\u001a\u00020\u000b2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00028\u00010\u0013H\u0016J\b\u0010\u0014\u001a\u00020\u000eH\u0016J\u0016\u0010\u0015\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\rJ\u0016\u0010\u0016\u001a\u00020\u000b2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00028\u00010\u0013H\u0016J\u0016\u0010\u0017\u001a\u00028\u00012\u0006\u0010\u000f\u001a\u00020\u0007H\u0096\u0002¢\u0006\u0002\u0010\u0018J\u0015\u0010\u0019\u001a\u00020\u00072\u0006\u0010\f\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001aJ\b\u0010\u001b\u001a\u00020\u000bH\u0016J\u000f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00028\u00010\u001dH\u0096\u0002J\u0015\u0010\u001e\u001a\u00020\u00072\u0006\u0010\f\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001aJ\u000e\u0010\u001f\u001a\b\u0012\u0004\u0012\u00028\u00010 H\u0016J\u0016\u0010\u001f\u001a\b\u0012\u0004\u0012\u00028\u00010 2\u0006\u0010\u000f\u001a\u00020\u0007H\u0016J\u0015\u0010!\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\rJ\u0016\u0010\"\u001a\u00020\u000b2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00028\u00010\u0013H\u0016J\u0015\u0010#\u001a\u00028\u00012\u0006\u0010\u000f\u001a\u00020\u0007H\u0016¢\u0006\u0002\u0010\u0018J\u0016\u0010$\u001a\u00020\u000b2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00028\u00010\u0013H\u0016J\u001e\u0010%\u001a\u00028\u00012\u0006\u0010\u000f\u001a\u00020\u00072\u0006\u0010\f\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010&J\u001e\u0010'\u001a\b\u0012\u0004\u0012\u00028\u00010\u00022\u0006\u0010(\u001a\u00020\u00072\u0006\u0010)\u001a\u00020\u0007H\u0016R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\u00020\u00078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006*"}, d2 = {"Landroidx/collection/MutableObjectList$ObjectListMutableList;", ExifInterface.GPS_DIRECTION_TRUE, "", "objectList", "Landroidx/collection/MutableObjectList;", "(Landroidx/collection/MutableObjectList;)V", "size", "", "getSize", "()I", "add", "", "element", "(Ljava/lang/Object;)Z", "", FirebaseAnalytics.Param.INDEX, "(ILjava/lang/Object;)V", "addAll", "elements", "", "clear", "contains", "containsAll", "get", "(I)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "isEmpty", "iterator", "", "lastIndexOf", "listIterator", "", "remove", "removeAll", "removeAt", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "subList", "fromIndex", "toIndex", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class ObjectListMutableList<T> implements List<T>, KMutableList {
+    private static final class ObjectListMutableList<T> implements List<T>, KMutableList {
         private final MutableObjectList<T> objectList;
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public Object[] toArray() {
             return CollectionToArray.toArray(this);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public <T> T[] toArray(T[] array) {
             Intrinsics.checkNotNullParameter(array, "array");
             return (T[]) CollectionToArray.toArray(this, array);
@@ -614,13 +605,13 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             this.objectList = objectList;
         }
 
-        @Override // java.util.List
-        public final /* bridge */ T remove(int i) {
+        @Override
+        public final T remove(int i) {
             return removeAt(i);
         }
 
-        @Override // java.util.List, java.util.Collection
-        public final /* bridge */ int size() {
+        @Override
+        public final int size() {
             return getSize();
         }
 
@@ -628,86 +619,86 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return this.objectList.getSize();
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean contains(Object obj) {
             return this.objectList.contains(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean containsAll(Collection<? extends Object> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             return this.objectList.containsAll(elements);
         }
 
-        @Override // java.util.List
+        @Override
         public T get(int i) {
             ObjectListKt.checkIndex(this, i);
             return this.objectList.get(i);
         }
 
-        @Override // java.util.List
+        @Override
         public int indexOf(Object obj) {
             return this.objectList.indexOf(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.objectList.isEmpty();
         }
 
-        @Override // java.util.List, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<T> iterator() {
             return new MutableObjectListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public int lastIndexOf(Object obj) {
             return this.objectList.lastIndexOf(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean add(T t) {
             return this.objectList.add(t);
         }
 
-        @Override // java.util.List
+        @Override
         public void add(int i, T t) {
             this.objectList.add(i, t);
         }
 
-        @Override // java.util.List
+        @Override
         public boolean addAll(int i, Collection<? extends T> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             return this.objectList.addAll(i, elements);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends T> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             return this.objectList.addAll(elements);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public void clear() {
             this.objectList.clear();
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator() {
             return new MutableObjectListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator(int i) {
             return new MutableObjectListIterator(this, i);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean remove(Object obj) {
             return this.objectList.remove(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean removeAll(Collection<? extends Object> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             return this.objectList.removeAll(elements);
@@ -718,19 +709,19 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return this.objectList.removeAt(i);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean retainAll(Collection<? extends Object> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             return this.objectList.retainAll((Collection<? extends T>) elements);
         }
 
-        @Override // java.util.List
+        @Override
         public T set(int i, T t) {
             ObjectListKt.checkIndex(this, i);
             return this.objectList.set(i, t);
         }
 
-        @Override // java.util.List
+        @Override
         public List<T> subList(int i, int i2) {
             ObjectListMutableList<T> objectListMutableList = this;
             ObjectListKt.checkSubIndex(objectListMutableList, i, i2);
@@ -738,20 +729,18 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         }
     }
 
-    /* compiled from: ObjectList.kt */
     @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\t\n\u0002\u0010)\n\u0002\b\u0002\n\u0002\u0010+\n\u0002\b\n\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B#\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007J\u0015\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000eJ\u001d\u0010\u000b\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00052\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0011J\u001e\u0010\u0012\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\u00052\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00010\u0014H\u0016J\u0016\u0010\u0012\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00010\u0014H\u0016J\b\u0010\u0015\u001a\u00020\u000fH\u0016J\u0016\u0010\u0016\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\u000eJ\u0016\u0010\u0017\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00010\u0014H\u0016J\u0016\u0010\u0018\u001a\u00028\u00012\u0006\u0010\u0010\u001a\u00020\u0005H\u0096\u0002¢\u0006\u0002\u0010\u0019J\u0015\u0010\u001a\u001a\u00020\u00052\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001bJ\b\u0010\u001c\u001a\u00020\fH\u0016J\u000f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00028\u00010\u001eH\u0096\u0002J\u0015\u0010\u001f\u001a\u00020\u00052\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001bJ\u000e\u0010 \u001a\b\u0012\u0004\u0012\u00028\u00010!H\u0016J\u0016\u0010 \u001a\b\u0012\u0004\u0012\u00028\u00010!2\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\u0015\u0010\"\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000eJ\u0016\u0010#\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00010\u0014H\u0016J\u0015\u0010$\u001a\u00028\u00012\u0006\u0010\u0010\u001a\u00020\u0005H\u0016¢\u0006\u0002\u0010\u0019J\u0016\u0010%\u001a\u00020\f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00010\u0014H\u0016J\u001e\u0010&\u001a\u00028\u00012\u0006\u0010\u0010\u001a\u00020\u00052\u0006\u0010\r\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010'J\u001e\u0010(\u001a\b\u0012\u0004\u0012\u00028\u00010\u00022\u0006\u0010)\u001a\u00020\u00052\u0006\u0010*\u001a\u00020\u0005H\u0016R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\u00020\u00058VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\nR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006+"}, d2 = {"Landroidx/collection/MutableObjectList$SubList;", ExifInterface.GPS_DIRECTION_TRUE, "", "list", TtmlNode.START, "", TtmlNode.END, "(Ljava/util/List;II)V", "size", "getSize", "()I", "add", "", "element", "(Ljava/lang/Object;)Z", "", FirebaseAnalytics.Param.INDEX, "(ILjava/lang/Object;)V", "addAll", "elements", "", "clear", "contains", "containsAll", "get", "(I)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "isEmpty", "iterator", "", "lastIndexOf", "listIterator", "", "remove", "removeAll", "removeAt", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "subList", "fromIndex", "toIndex", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class SubList<T> implements List<T>, KMutableList {
         private int end;
         private final List<T> list;
         private final int start;
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public Object[] toArray() {
             return CollectionToArray.toArray(this);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public <T> T[] toArray(T[] array) {
             Intrinsics.checkNotNullParameter(array, "array");
             return (T[]) CollectionToArray.toArray(this, array);
@@ -764,13 +753,13 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             this.end = i2;
         }
 
-        @Override // java.util.List
-        public final /* bridge */ T remove(int i) {
+        @Override
+        public final T remove(int i) {
             return removeAt(i);
         }
 
-        @Override // java.util.List, java.util.Collection
-        public final /* bridge */ int size() {
+        @Override
+        public final int size() {
             return getSize();
         }
 
@@ -778,7 +767,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return this.end - this.start;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean contains(Object obj) {
             int i = this.end;
             for (int i2 = this.start; i2 < i; i2++) {
@@ -789,7 +778,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return false;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean containsAll(Collection<? extends Object> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             Iterator<T> it = elements.iterator();
@@ -801,13 +790,13 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return true;
         }
 
-        @Override // java.util.List
+        @Override
         public T get(int i) {
             ObjectListKt.checkIndex(this, i);
             return this.list.get(i + this.start);
         }
 
-        @Override // java.util.List
+        @Override
         public int indexOf(Object obj) {
             int i = this.end;
             for (int i2 = this.start; i2 < i; i2++) {
@@ -818,17 +807,17 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return -1;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.end == this.start;
         }
 
-        @Override // java.util.List, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<T> iterator() {
             return new MutableObjectListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public int lastIndexOf(Object obj) {
             int i = this.end - 1;
             int i2 = this.start;
@@ -844,7 +833,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return -1;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean add(T t) {
             List<T> list = this.list;
             int i = this.end;
@@ -853,13 +842,13 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return true;
         }
 
-        @Override // java.util.List
+        @Override
         public void add(int i, T t) {
             this.list.add(i + this.start, t);
             this.end++;
         }
 
-        @Override // java.util.List
+        @Override
         public boolean addAll(int i, Collection<? extends T> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             this.list.addAll(i + this.start, elements);
@@ -867,7 +856,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return elements.size() > 0;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends T> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             this.list.addAll(this.end, elements);
@@ -875,7 +864,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return elements.size() > 0;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public void clear() {
             int i = this.end - 1;
             int i2 = this.start;
@@ -891,17 +880,17 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             this.end = this.start;
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator() {
             return new MutableObjectListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator(int i) {
             return new MutableObjectListIterator(this, i);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean remove(Object obj) {
             int i = this.end;
             for (int i2 = this.start; i2 < i; i2++) {
@@ -914,7 +903,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return false;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean removeAll(Collection<? extends Object> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             int i = this.end;
@@ -931,7 +920,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return this.list.remove(i + this.start);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean retainAll(Collection<? extends Object> elements) {
             Intrinsics.checkNotNullParameter(elements, "elements");
             int i = this.end;
@@ -952,13 +941,13 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return i != this.end;
         }
 
-        @Override // java.util.List
+        @Override
         public T set(int i, T t) {
             ObjectListKt.checkIndex(this, i);
             return this.list.set(i + this.start, t);
         }
 
-        @Override // java.util.List
+        @Override
         public List<T> subList(int i, int i2) {
             SubList<T> subList = this;
             ObjectListKt.checkSubIndex(subList, i, i2);
@@ -987,7 +976,6 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final void minusAssign(ObjectList<E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         Object[] objArr = elements.content;
@@ -997,7 +985,6 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final void minusAssign(ScatterSet<E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         Object[] objArr = elements.elements;

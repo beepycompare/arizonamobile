@@ -4,20 +4,17 @@ import android.os.IBinder;
 import android.os.IInterface;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class p extends Lambda implements Function1 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final p f413a = new p();
+    public static final p f412a = new p();
 
     public p() {
         super(1);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Object invoke(Object obj) {
         IBinder iBinder = (IBinder) obj;
-        int i = t.f417a;
+        int i = t.f416a;
         if (iBinder == null) {
             return null;
         }

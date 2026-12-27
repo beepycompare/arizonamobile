@@ -5,8 +5,6 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.internal.ApiExceptionUtil;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class TaskUtil {
     public static void setResultOrApiException(Status status, TaskCompletionSource<Void> taskCompletionSource) {
         setResultOrApiException(status, (Object) null, taskCompletionSource);

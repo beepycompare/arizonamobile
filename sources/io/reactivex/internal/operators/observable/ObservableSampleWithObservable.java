@@ -7,7 +7,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.observers.SerializedObserver;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableSampleWithObservable<T> extends AbstractObservableWithUpstream<T, T> {
     final boolean emitLast;
     final ObservableSource<?> other;
@@ -18,7 +17,7 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
         this.emitLast = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SerializedObserver serializedObserver = new SerializedObserver(observer);
         if (this.emitLast) {
@@ -28,7 +27,6 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class SampleMainObserver<T> extends AtomicReference<T> implements Observer<T>, Disposable {
         private static final long serialVersionUID = -3517602651313910099L;
         final Observer<? super T> downstream;
@@ -45,7 +43,7 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             this.sampler = observableSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -56,18 +54,18 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             lazySet(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             DisposableHelper.dispose(this.other);
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             DisposableHelper.dispose(this.other);
             completion();
@@ -77,13 +75,13 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             return DisposableHelper.setOnce(this.other, disposable);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.other);
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.other.get() == DisposableHelper.DISPOSED;
         }
@@ -106,7 +104,6 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SamplerObserver<T> implements Observer<Object> {
         final SampleMainObserver<T> parent;
 
@@ -114,28 +111,27 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             this.parent = sampleMainObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.parent.setOther(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             this.parent.run();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.error(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.parent.complete();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleMainNoLast<T> extends SampleMainObserver<T> {
         private static final long serialVersionUID = -3029755663834015785L;
 
@@ -143,18 +139,17 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             super(observer, observableSource);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableSampleWithObservable.SampleMainObserver
+        @Override
         void completion() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableSampleWithObservable.SampleMainObserver
+        @Override
         void run() {
             emit();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleMainEmitLast<T> extends SampleMainObserver<T> {
         private static final long serialVersionUID = -3029755663834015785L;
         volatile boolean done;
@@ -165,7 +160,7 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             this.wip = new AtomicInteger();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableSampleWithObservable.SampleMainObserver
+        @Override
         void completion() {
             this.done = true;
             if (this.wip.getAndIncrement() == 0) {
@@ -174,7 +169,7 @@ public final class ObservableSampleWithObservable<T> extends AbstractObservableW
             }
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableSampleWithObservable.SampleMainObserver
+        @Override
         void run() {
             if (this.wip.getAndIncrement() == 0) {
                 do {

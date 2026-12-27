@@ -9,7 +9,6 @@ import android.widget.ProgressBar;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.imageviewer.R;
-/* loaded from: classes3.dex */
 public final class ArizonaImageViewerPageBinding implements ViewBinding {
     public final ImageView image;
     public final ProgressBar loader;
@@ -21,7 +20,7 @@ public final class ArizonaImageViewerPageBinding implements ViewBinding {
         this.loader = progressBar;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

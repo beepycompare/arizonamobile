@@ -7,7 +7,6 @@ import java.util.Set;
 import javax.annotation.CheckForNull;
 @DoNotMock("Use Optional.of(value) or Optional.absent()")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Optional<T> implements Serializable {
     private static final long serialVersionUID = 0;
 
@@ -46,19 +45,22 @@ public abstract class Optional<T> implements Serializable {
         return nullableReference == null ? absent() : new Present(nullableReference);
     }
 
+    Optional() {
+    }
+
     public static <T> Iterable<T> presentInstances(final Iterable<? extends Optional<? extends T>> optionals) {
         Preconditions.checkNotNull(optionals);
-        return new Iterable<T>() { // from class: com.google.common.base.Optional.1
-            @Override // java.lang.Iterable
+        return new Iterable<T>() {
+            @Override
             public Iterator<T> iterator() {
-                return new AbstractIterator<T>() { // from class: com.google.common.base.Optional.1.1
+                return new AbstractIterator<T>() {
                     private final Iterator<? extends Optional<? extends T>> iterator;
 
                     {
                         this.iterator = (Iterator) Preconditions.checkNotNull(optionals.iterator());
                     }
 
-                    @Override // com.google.common.base.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected T computeNext() {
                         while (this.iterator.hasNext()) {

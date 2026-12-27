@@ -11,11 +11,9 @@ import kotlin.ULong;
 import kotlin.UShort;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Annotations.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0013\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H&\u0082\u0001\u0006\u0018\u0019\u001a\u001b\u001c\u001d¨\u0006\u001e"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument;", "", "()V", "toString", "", "AnnotationValue", "ArrayKClassValue", "ArrayValue", "BooleanValue", "ByteValue", "CharValue", "DoubleValue", "EnumValue", "FloatValue", "IntValue", "KClassValue", "LiteralValue", "LongValue", "ShortValue", "StringValue", "UByteValue", "UIntValue", "ULongValue", "UShortValue", "Lkotlinx/metadata/KmAnnotationArgument$AnnotationValue;", "Lkotlinx/metadata/KmAnnotationArgument$ArrayKClassValue;", "Lkotlinx/metadata/KmAnnotationArgument$ArrayValue;", "Lkotlinx/metadata/KmAnnotationArgument$EnumValue;", "Lkotlinx/metadata/KmAnnotationArgument$KClassValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public abstract class KmAnnotationArgument {
-    public /* synthetic */ KmAnnotationArgument(DefaultConstructorMarker defaultConstructorMarker) {
+    public KmAnnotationArgument(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
@@ -24,11 +22,9 @@ public abstract class KmAnnotationArgument {
     private KmAnnotationArgument() {
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\n\b\u0000\u0010\u0001 \u0001*\u00020\u00022\u00020\u0003B\u0007\b\u0004¢\u0006\u0002\u0010\u0004J\u0006\u0010\b\u001a\u00020\tR\u0012\u0010\u0005\u001a\u00028\u0000X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007\u0082\u0001\r\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016¨\u0006\u0017"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", ExifInterface.GPS_DIRECTION_TRUE, "", "Lkotlinx/metadata/KmAnnotationArgument;", "()V", "value", "getValue", "()Ljava/lang/Object;", "toString", "", "Lkotlinx/metadata/KmAnnotationArgument$BooleanValue;", "Lkotlinx/metadata/KmAnnotationArgument$ByteValue;", "Lkotlinx/metadata/KmAnnotationArgument$CharValue;", "Lkotlinx/metadata/KmAnnotationArgument$DoubleValue;", "Lkotlinx/metadata/KmAnnotationArgument$FloatValue;", "Lkotlinx/metadata/KmAnnotationArgument$IntValue;", "Lkotlinx/metadata/KmAnnotationArgument$LongValue;", "Lkotlinx/metadata/KmAnnotationArgument$ShortValue;", "Lkotlinx/metadata/KmAnnotationArgument$StringValue;", "Lkotlinx/metadata/KmAnnotationArgument$UByteValue;", "Lkotlinx/metadata/KmAnnotationArgument$UIntValue;", "Lkotlinx/metadata/KmAnnotationArgument$ULongValue;", "Lkotlinx/metadata/KmAnnotationArgument$UShortValue;", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static abstract class LiteralValue<T> extends KmAnnotationArgument {
-        public /* synthetic */ LiteralValue(DefaultConstructorMarker defaultConstructorMarker) {
+        public LiteralValue(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -38,19 +34,17 @@ public abstract class KmAnnotationArgument {
             super(null);
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument
+        @Override
         public final String toString() {
             return getClass().getSimpleName() + '(' + (this instanceof StringValue ? "\"" + ((StringValue) this).getValue() + '\"' : getValue().toString()) + ')';
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0005\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$ByteValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(B)V", "getValue", "()Ljava/lang/Byte;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ByteValue extends LiteralValue<Byte> {
         private final byte value;
 
-        public static /* synthetic */ ByteValue copy$default(ByteValue byteValue, byte b, int i, Object obj) {
+        public static ByteValue copy$default(ByteValue byteValue, byte b, int i, Object obj) {
             if ((i & 1) != 0) {
                 b = byteValue.value;
             }
@@ -81,20 +75,17 @@ public abstract class KmAnnotationArgument {
             this.value = b;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Byte getValue() {
             return Byte.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\f\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$CharValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(C)V", "getValue", "()Ljava/lang/Character;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class CharValue extends LiteralValue<Character> {
         private final char value;
 
-        public static /* synthetic */ CharValue copy$default(CharValue charValue, char c, int i, Object obj) {
+        public static CharValue copy$default(CharValue charValue, char c, int i, Object obj) {
             if ((i & 1) != 0) {
                 c = charValue.value;
             }
@@ -125,20 +116,17 @@ public abstract class KmAnnotationArgument {
             this.value = c;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Character getValue() {
             return Character.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\n\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$ShortValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(S)V", "getValue", "()Ljava/lang/Short;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ShortValue extends LiteralValue<Short> {
         private final short value;
 
-        public static /* synthetic */ ShortValue copy$default(ShortValue shortValue, short s, int i, Object obj) {
+        public static ShortValue copy$default(ShortValue shortValue, short s, int i, Object obj) {
             if ((i & 1) != 0) {
                 s = shortValue.value;
             }
@@ -169,19 +157,17 @@ public abstract class KmAnnotationArgument {
             this.value = s;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Short getValue() {
             return Short.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u0002HÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000e"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$IntValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(I)V", "getValue", "()Ljava/lang/Integer;", "component1", "copy", "equals", "", "other", "", "hashCode", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class IntValue extends LiteralValue<Integer> {
         private final int value;
 
-        public static /* synthetic */ IntValue copy$default(IntValue intValue, int i, int i2, Object obj) {
+        public static IntValue copy$default(IntValue intValue, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 i = intValue.value;
             }
@@ -212,20 +198,17 @@ public abstract class KmAnnotationArgument {
             this.value = i;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Integer getValue() {
             return Integer.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$LongValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(J)V", "getValue", "()Ljava/lang/Long;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class LongValue extends LiteralValue<Long> {
         private final long value;
 
-        public static /* synthetic */ LongValue copy$default(LongValue longValue, long j, int i, Object obj) {
+        public static LongValue copy$default(LongValue longValue, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = longValue.value;
             }
@@ -256,20 +239,17 @@ public abstract class KmAnnotationArgument {
             this.value = j;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Long getValue() {
             return Long.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$FloatValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(F)V", "getValue", "()Ljava/lang/Float;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class FloatValue extends LiteralValue<Float> {
         private final float value;
 
-        public static /* synthetic */ FloatValue copy$default(FloatValue floatValue, float f, int i, Object obj) {
+        public static FloatValue copy$default(FloatValue floatValue, float f, int i, Object obj) {
             if ((i & 1) != 0) {
                 f = floatValue.value;
             }
@@ -300,20 +280,17 @@ public abstract class KmAnnotationArgument {
             this.value = f;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Float getValue() {
             return Float.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$DoubleValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(D)V", "getValue", "()Ljava/lang/Double;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class DoubleValue extends LiteralValue<Double> {
         private final double value;
 
-        public static /* synthetic */ DoubleValue copy$default(DoubleValue doubleValue, double d, int i, Object obj) {
+        public static DoubleValue copy$default(DoubleValue doubleValue, double d, int i, Object obj) {
             if ((i & 1) != 0) {
                 d = doubleValue.value;
             }
@@ -344,20 +321,17 @@ public abstract class KmAnnotationArgument {
             this.value = d;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Double getValue() {
             return Double.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\u00022\b\u0010\n\u001a\u0004\u0018\u00010\u000bHÖ\u0003J\t\u0010\f\u001a\u00020\rHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000e"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$BooleanValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(Z)V", "getValue", "()Ljava/lang/Boolean;", "component1", "copy", "equals", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class BooleanValue extends LiteralValue<Boolean> {
         private final boolean value;
 
-        public static /* synthetic */ BooleanValue copy$default(BooleanValue booleanValue, boolean z, int i, Object obj) {
+        public static BooleanValue copy$default(BooleanValue booleanValue, boolean z, int i, Object obj) {
             if ((i & 1) != 0) {
                 z = booleanValue.value;
             }
@@ -388,38 +362,32 @@ public abstract class KmAnnotationArgument {
             this.value = z;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public Boolean getValue() {
             return Boolean.valueOf(this.value);
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\u0016\u0010\b\u001a\u00020\u0002HÆ\u0003ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\t\u0010\u0006J\u001d\u0010\n\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001ø\u0001\u0000¢\u0006\u0004\b\u000b\u0010\fJ\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u001c\u0010\u0003\u001a\u00020\u0002X\u0096\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0013"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$UByteValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "Lkotlin/UByte;", "value", "(BLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getValue-w2LRezQ", "()B", "B", "component1", "component1-w2LRezQ", "copy", "copy-7apg3OU", "(B)Lkotlinx/metadata/KmAnnotationArgument$UByteValue;", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class UByteValue extends LiteralValue<UByte> {
         private final byte value;
 
-        public /* synthetic */ UByteValue(byte b, DefaultConstructorMarker defaultConstructorMarker) {
+        public UByteValue(byte b, DefaultConstructorMarker defaultConstructorMarker) {
             this(b);
         }
 
-        /* renamed from: copy-7apg3OU$default  reason: not valid java name */
-        public static /* synthetic */ UByteValue m11633copy7apg3OU$default(UByteValue uByteValue, byte b, int i, Object obj) {
+        public static UByteValue m11634copy7apg3OU$default(UByteValue uByteValue, byte b, int i, Object obj) {
             if ((i & 1) != 0) {
                 b = uByteValue.value;
             }
-            return uByteValue.m11635copy7apg3OU(b);
+            return uByteValue.m11636copy7apg3OU(b);
         }
 
-        /* renamed from: component1-w2LRezQ  reason: not valid java name */
-        public final byte m11634component1w2LRezQ() {
+        public final byte m11635component1w2LRezQ() {
             return this.value;
         }
 
-        /* renamed from: copy-7apg3OU  reason: not valid java name */
-        public final UByteValue m11635copy7apg3OU(byte b) {
+        public final UByteValue m11636copy7apg3OU(byte b) {
             return new UByteValue(b, null);
         }
 
@@ -431,7 +399,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return UByte.m10004hashCodeimpl(this.value);
+            return UByte.m10005hashCodeimpl(this.value);
         }
 
         private UByteValue(byte b) {
@@ -439,42 +407,36 @@ public abstract class KmAnnotationArgument {
             this.value = b;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
-        public /* bridge */ /* synthetic */ UByte getValue() {
-            return UByte.m9986boximpl(m11636getValuew2LRezQ());
+        @Override
+        public UByte getValue() {
+            return UByte.m9987boximpl(m11637getValuew2LRezQ());
         }
 
-        /* renamed from: getValue-w2LRezQ  reason: not valid java name */
-        public byte m11636getValuew2LRezQ() {
+        public byte m11637getValuew2LRezQ() {
             return this.value;
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\u0016\u0010\b\u001a\u00020\u0002HÆ\u0003ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\t\u0010\u0006J\u001d\u0010\n\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001ø\u0001\u0000¢\u0006\u0004\b\u000b\u0010\fJ\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u001c\u0010\u0003\u001a\u00020\u0002X\u0096\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0013"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$UShortValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "Lkotlin/UShort;", "value", "(SLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getValue-Mh2AYeg", "()S", ExifInterface.LATITUDE_SOUTH, "component1", "component1-Mh2AYeg", "copy", "copy-xj2QHRw", "(S)Lkotlinx/metadata/KmAnnotationArgument$UShortValue;", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class UShortValue extends LiteralValue<UShort> {
         private final short value;
 
-        public /* synthetic */ UShortValue(short s, DefaultConstructorMarker defaultConstructorMarker) {
+        public UShortValue(short s, DefaultConstructorMarker defaultConstructorMarker) {
             this(s);
         }
 
-        /* renamed from: copy-xj2QHRw$default  reason: not valid java name */
-        public static /* synthetic */ UShortValue m11645copyxj2QHRw$default(UShortValue uShortValue, short s, int i, Object obj) {
+        public static UShortValue m11646copyxj2QHRw$default(UShortValue uShortValue, short s, int i, Object obj) {
             if ((i & 1) != 0) {
                 s = uShortValue.value;
             }
-            return uShortValue.m11647copyxj2QHRw(s);
+            return uShortValue.m11648copyxj2QHRw(s);
         }
 
-        /* renamed from: component1-Mh2AYeg  reason: not valid java name */
-        public final short m11646component1Mh2AYeg() {
+        public final short m11647component1Mh2AYeg() {
             return this.value;
         }
 
-        /* renamed from: copy-xj2QHRw  reason: not valid java name */
-        public final UShortValue m11647copyxj2QHRw(short s) {
+        public final UShortValue m11648copyxj2QHRw(short s) {
             return new UShortValue(s, null);
         }
 
@@ -486,7 +448,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return UShort.m10273hashCodeimpl(this.value);
+            return UShort.m10274hashCodeimpl(this.value);
         }
 
         private UShortValue(short s) {
@@ -494,42 +456,36 @@ public abstract class KmAnnotationArgument {
             this.value = s;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
-        public /* bridge */ /* synthetic */ UShort getValue() {
-            return UShort.m10255boximpl(m11648getValueMh2AYeg());
+        @Override
+        public UShort getValue() {
+            return UShort.m10256boximpl(m11649getValueMh2AYeg());
         }
 
-        /* renamed from: getValue-Mh2AYeg  reason: not valid java name */
-        public short m11648getValueMh2AYeg() {
+        public short m11649getValueMh2AYeg() {
             return this.value;
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\u0016\u0010\b\u001a\u00020\u0002HÆ\u0003ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\t\u0010\u0006J\u001d\u0010\n\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001ø\u0001\u0000¢\u0006\u0004\b\u000b\u0010\fJ\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u001c\u0010\u0003\u001a\u00020\u0002X\u0096\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0013"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$UIntValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "Lkotlin/UInt;", "value", "(ILkotlin/jvm/internal/DefaultConstructorMarker;)V", "getValue-pVg5ArA", "()I", "I", "component1", "component1-pVg5ArA", "copy", "copy-WZ4Q5Ns", "(I)Lkotlinx/metadata/KmAnnotationArgument$UIntValue;", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class UIntValue extends LiteralValue<UInt> {
         private final int value;
 
-        public /* synthetic */ UIntValue(int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public UIntValue(int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(i);
         }
 
-        /* renamed from: copy-WZ4Q5Ns$default  reason: not valid java name */
-        public static /* synthetic */ UIntValue m11637copyWZ4Q5Ns$default(UIntValue uIntValue, int i, int i2, Object obj) {
+        public static UIntValue m11638copyWZ4Q5Ns$default(UIntValue uIntValue, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 i = uIntValue.value;
             }
-            return uIntValue.m11639copyWZ4Q5Ns(i);
+            return uIntValue.m11640copyWZ4Q5Ns(i);
         }
 
-        /* renamed from: component1-pVg5ArA  reason: not valid java name */
-        public final int m11638component1pVg5ArA() {
+        public final int m11639component1pVg5ArA() {
             return this.value;
         }
 
-        /* renamed from: copy-WZ4Q5Ns  reason: not valid java name */
-        public final UIntValue m11639copyWZ4Q5Ns(int i) {
+        public final UIntValue m11640copyWZ4Q5Ns(int i) {
             return new UIntValue(i, null);
         }
 
@@ -541,7 +497,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return UInt.m10087hashCodeimpl(this.value);
+            return UInt.m10088hashCodeimpl(this.value);
         }
 
         private UIntValue(int i) {
@@ -549,42 +505,36 @@ public abstract class KmAnnotationArgument {
             this.value = i;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
-        public /* bridge */ /* synthetic */ UInt getValue() {
-            return UInt.m10069boximpl(m11640getValuepVg5ArA());
+        @Override
+        public UInt getValue() {
+            return UInt.m10070boximpl(m11641getValuepVg5ArA());
         }
 
-        /* renamed from: getValue-pVg5ArA  reason: not valid java name */
-        public int m11640getValuepVg5ArA() {
+        public int m11641getValuepVg5ArA() {
             return this.value;
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\u0016\u0010\b\u001a\u00020\u0002HÆ\u0003ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\t\u0010\u0006J\u001d\u0010\n\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001ø\u0001\u0000¢\u0006\u0004\b\u000b\u0010\fJ\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u001c\u0010\u0003\u001a\u00020\u0002X\u0096\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0013"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$ULongValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "Lkotlin/ULong;", "value", "(JLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getValue-s-VKNKU", "()J", "J", "component1", "component1-s-VKNKU", "copy", "copy-VKZWuLQ", "(J)Lkotlinx/metadata/KmAnnotationArgument$ULongValue;", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ULongValue extends LiteralValue<ULong> {
         private final long value;
 
-        public /* synthetic */ ULongValue(long j, DefaultConstructorMarker defaultConstructorMarker) {
+        public ULongValue(long j, DefaultConstructorMarker defaultConstructorMarker) {
             this(j);
         }
 
-        /* renamed from: copy-VKZWuLQ$default  reason: not valid java name */
-        public static /* synthetic */ ULongValue m11641copyVKZWuLQ$default(ULongValue uLongValue, long j, int i, Object obj) {
+        public static ULongValue m11642copyVKZWuLQ$default(ULongValue uLongValue, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = uLongValue.value;
             }
-            return uLongValue.m11643copyVKZWuLQ(j);
+            return uLongValue.m11644copyVKZWuLQ(j);
         }
 
-        /* renamed from: component1-s-VKNKU  reason: not valid java name */
-        public final long m11642component1sVKNKU() {
+        public final long m11643component1sVKNKU() {
             return this.value;
         }
 
-        /* renamed from: copy-VKZWuLQ  reason: not valid java name */
-        public final ULongValue m11643copyVKZWuLQ(long j) {
+        public final ULongValue m11644copyVKZWuLQ(long j) {
             return new ULongValue(j, null);
         }
 
@@ -596,7 +546,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return ULong.m10166hashCodeimpl(this.value);
+            return ULong.m10167hashCodeimpl(this.value);
         }
 
         private ULongValue(long j) {
@@ -604,24 +554,21 @@ public abstract class KmAnnotationArgument {
             this.value = j;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
-        public /* bridge */ /* synthetic */ ULong getValue() {
-            return ULong.m10148boximpl(m11644getValuesVKNKU());
+        @Override
+        public ULong getValue() {
+            return ULong.m10149boximpl(m11645getValuesVKNKU());
         }
 
-        /* renamed from: getValue-s-VKNKU  reason: not valid java name */
-        public long m11644getValuesVKNKU() {
+        public long m11645getValuesVKNKU() {
             return this.value;
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0002HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u0002HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001R\u0014\u0010\u0003\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000f"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$StringValue;", "Lkotlinx/metadata/KmAnnotationArgument$LiteralValue;", "", "value", "(Ljava/lang/String;)V", "getValue", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class StringValue extends LiteralValue<String> {
         private final String value;
 
-        public static /* synthetic */ StringValue copy$default(StringValue stringValue, String str, int i, Object obj) {
+        public static StringValue copy$default(StringValue stringValue, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = stringValue.value;
             }
@@ -648,27 +595,24 @@ public abstract class KmAnnotationArgument {
             return this.value.hashCode();
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public StringValue(String value) {
             super(null);
             Intrinsics.checkNotNullParameter(value, "value");
             this.value = value;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument.LiteralValue
+        @Override
         public String getValue() {
             return this.value;
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0019\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0002\u0010\u0006J\r\u0010\n\u001a\u00060\u0003j\u0002`\u0004HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J!\u0010\f\u001a\u00020\u00002\f\b\u0002\u0010\u0002\u001a\u00060\u0003j\u0002`\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001J\b\u0010\u0013\u001a\u00020\u0003H\u0016R\u0015\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0014"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$EnumValue;", "Lkotlinx/metadata/KmAnnotationArgument;", "enumClassName", "", "Lkotlinx/metadata/ClassName;", "enumEntryName", "(Ljava/lang/String;Ljava/lang/String;)V", "getEnumClassName", "()Ljava/lang/String;", "getEnumEntryName", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class EnumValue extends KmAnnotationArgument {
         private final String enumClassName;
         private final String enumEntryName;
 
-        public static /* synthetic */ EnumValue copy$default(EnumValue enumValue, String str, String str2, int i, Object obj) {
+        public static EnumValue copy$default(EnumValue enumValue, String str, String str2, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = enumValue.enumClassName;
             }
@@ -707,7 +651,6 @@ public abstract class KmAnnotationArgument {
             return (this.enumClassName.hashCode() * 31) + this.enumEntryName.hashCode();
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public EnumValue(String enumClassName, String enumEntryName) {
             super(null);
             Intrinsics.checkNotNullParameter(enumClassName, "enumClassName");
@@ -724,19 +667,17 @@ public abstract class KmAnnotationArgument {
             return this.enumEntryName;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument
+        @Override
         public String toString() {
             return "EnumValue(" + this.enumClassName + '.' + this.enumEntryName + ')';
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$AnnotationValue;", "Lkotlinx/metadata/KmAnnotationArgument;", "annotation", "Lkotlinx/metadata/KmAnnotation;", "(Lkotlinx/metadata/KmAnnotation;)V", "getAnnotation", "()Lkotlinx/metadata/KmAnnotation;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class AnnotationValue extends KmAnnotationArgument {
         private final KmAnnotation annotation;
 
-        public static /* synthetic */ AnnotationValue copy$default(AnnotationValue annotationValue, KmAnnotation kmAnnotation, int i, Object obj) {
+        public static AnnotationValue copy$default(AnnotationValue annotationValue, KmAnnotation kmAnnotation, int i, Object obj) {
             if ((i & 1) != 0) {
                 kmAnnotation = annotationValue.annotation;
             }
@@ -763,7 +704,6 @@ public abstract class KmAnnotationArgument {
             return this.annotation.hashCode();
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AnnotationValue(KmAnnotation annotation) {
             super(null);
             Intrinsics.checkNotNullParameter(annotation, "annotation");
@@ -774,20 +714,17 @@ public abstract class KmAnnotationArgument {
             return this.annotation;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument
+        @Override
         public String toString() {
             return "AnnotationValue(" + this.annotation + ')';
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0013\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003HÆ\u0003J\u0019\u0010\b\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$ArrayValue;", "Lkotlinx/metadata/KmAnnotationArgument;", "elements", "", "(Ljava/util/List;)V", "getElements", "()Ljava/util/List;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ArrayValue extends KmAnnotationArgument {
         private final List<KmAnnotationArgument> elements;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ ArrayValue copy$default(ArrayValue arrayValue, List list, int i, Object obj) {
+        public static ArrayValue copy$default(ArrayValue arrayValue, List list, int i, Object obj) {
             if ((i & 1) != 0) {
                 list = arrayValue.elements;
             }
@@ -814,8 +751,6 @@ public abstract class KmAnnotationArgument {
             return this.elements.hashCode();
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         public ArrayValue(List<? extends KmAnnotationArgument> elements) {
             super(null);
             Intrinsics.checkNotNullParameter(elements, "elements");
@@ -826,20 +761,18 @@ public abstract class KmAnnotationArgument {
             return this.elements;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument
+        @Override
         public String toString() {
             return "ArrayValue(" + this.elements + ')';
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B\u0013\b\u0016\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\u0002\u0010\u0005B\u001b\b\u0007\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\r\u0010\u000f\u001a\u00060\u0003j\u0002`\u0004HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0007HÆ\u0003J!\u0010\u0011\u001a\u00020\u00002\f\b\u0002\u0010\u0002\u001a\u00060\u0003j\u0002`\u00042\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0007HÖ\u0001J\b\u0010\u0017\u001a\u00020\u0003H\u0016R\u001c\u0010\u0006\u001a\u00020\u00078\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\t\u0010\n\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0018"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$KClassValue;", "Lkotlinx/metadata/KmAnnotationArgument;", "className", "", "Lkotlinx/metadata/ClassName;", "(Ljava/lang/String;)V", "arrayDimensionCount", "", "(Ljava/lang/String;I)V", "getArrayDimensionCount$annotations", "()V", "getArrayDimensionCount", "()I", "getClassName", "()Ljava/lang/String;", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "toString", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class KClassValue extends KmAnnotationArgument {
         private final int arrayDimensionCount;
         private final String className;
 
-        public static /* synthetic */ KClassValue copy$default(KClassValue kClassValue, String str, int i, int i2, Object obj) {
+        public static KClassValue copy$default(KClassValue kClassValue, String str, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 str = kClassValue.className;
             }
@@ -850,7 +783,7 @@ public abstract class KmAnnotationArgument {
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "Use ArrayKClassValue instead")
-        public static /* synthetic */ void getArrayDimensionCount$annotations() {
+        public static void getArrayDimensionCount$annotations() {
         }
 
         public final String component1() {
@@ -889,7 +822,6 @@ public abstract class KmAnnotationArgument {
             return this.arrayDimensionCount;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         @Deprecated(level = DeprecationLevel.ERROR, message = "Use single-argument constructor instead or ArrayKClassValue")
         public KClassValue(String className, int i) {
             super(null);
@@ -901,27 +833,24 @@ public abstract class KmAnnotationArgument {
             }
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public KClassValue(String className) {
             this(className, 0);
             Intrinsics.checkNotNullParameter(className, "className");
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument
+        @Override
         public String toString() {
             return "KClassValue(" + this.className + ')';
         }
     }
 
-    /* compiled from: Annotations.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B\u0019\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\r\u0010\r\u001a\u00060\u0003j\u0002`\u0004HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0006HÆ\u0003J!\u0010\u000f\u001a\u00020\u00002\f\b\u0002\u0010\u0002\u001a\u00060\u0003j\u0002`\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013HÖ\u0003J\t\u0010\u0014\u001a\u00020\u0006HÖ\u0001J\b\u0010\u0015\u001a\u00020\u0003H\u0016R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0015\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lkotlinx/metadata/KmAnnotationArgument$ArrayKClassValue;", "Lkotlinx/metadata/KmAnnotationArgument;", "className", "", "Lkotlinx/metadata/ClassName;", "arrayDimensionCount", "", "(Ljava/lang/String;I)V", "getArrayDimensionCount", "()I", "getClassName", "()Ljava/lang/String;", "stringRepresentation", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "toString", "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ArrayKClassValue extends KmAnnotationArgument {
         private final int arrayDimensionCount;
         private final String className;
         private final String stringRepresentation;
 
-        public static /* synthetic */ ArrayKClassValue copy$default(ArrayKClassValue arrayKClassValue, String str, int i, int i2, Object obj) {
+        public static ArrayKClassValue copy$default(ArrayKClassValue arrayKClassValue, String str, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 str = arrayKClassValue.className;
             }
@@ -959,7 +888,6 @@ public abstract class KmAnnotationArgument {
             return (this.className.hashCode() * 31) + Integer.hashCode(this.arrayDimensionCount);
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public ArrayKClassValue(String className, int i) {
             super(null);
             Intrinsics.checkNotNullParameter(className, "className");
@@ -991,7 +919,7 @@ public abstract class KmAnnotationArgument {
             return this.className;
         }
 
-        @Override // kotlinx.metadata.KmAnnotationArgument
+        @Override
         public String toString() {
             return this.stringRepresentation;
         }

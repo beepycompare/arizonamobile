@@ -20,11 +20,9 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.KSerializer;
 import kotlinx.serialization.builtins.BuiltinSerializersKt;
-/* compiled from: ChildStackFactory.kt */
 @Metadata(d1 = {"\u0000V\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001aº\u0001\u0010\u0000\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u0002H\u00040\u00020\u0001\"\u000e\b\u0000\u0010\u0005*\b\u0012\u0004\u0012\u0002H\u00050\u0006\"\b\b\u0001\u0010\u0003*\u00020\u0007\"\b\b\u0002\u0010\u0004*\u00020\u0007*\u0002H\u00052\u0012\u0010\b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\n0\t2\u000e\u0010\u000b\u001a\n\u0012\u0004\u0012\u0002H\u0003\u0018\u00010\f2\u0012\u0010\r\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\u000f0\u000e2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u00132'\u0010\u0014\u001a#\u0012\u0013\u0012\u0011H\u0003¢\u0006\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u0002H\u0005\u0012\u0004\u0012\u0002H\u00040\u0015¢\u0006\u0002\u0010\u0019\u001a®\u0001\u0010\u0000\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u0002H\u00040\u00020\u0001\"\u000e\b\u0000\u0010\u0005*\b\u0012\u0004\u0012\u0002H\u00050\u0006\"\b\b\u0001\u0010\u0003*\u00020\u0007\"\b\b\u0002\u0010\u0004*\u00020\u0007*\u0002H\u00052\u0012\u0010\b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\n0\t2\u000e\u0010\u000b\u001a\n\u0012\u0004\u0012\u0002H\u0003\u0018\u00010\f2\u0006\u0010\u001a\u001a\u0002H\u00032\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u00132'\u0010\u0014\u001a#\u0012\u0013\u0012\u0011H\u0003¢\u0006\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u0002H\u0005\u0012\u0004\u0012\u0002H\u00040\u0015¢\u0006\u0002\u0010\u001b\u001aâ\u0001\u0010\u0000\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u0002H\u00040\u00020\u0001\"\u000e\b\u0000\u0010\u0005*\b\u0012\u0004\u0012\u0002H\u00050\u0006\"\b\b\u0001\u0010\u0003*\u00020\u0007\"\b\b\u0002\u0010\u0004*\u00020\u0007*\u0002H\u00052\u0012\u0010\b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\n0\t2\u0012\u0010\r\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\u000f0\u000e2\u001a\u0010\u001c\u001a\u0016\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\u000f\u0012\u0006\u0012\u0004\u0018\u00010\u001e0\u001d2\u001a\u0010\u001f\u001a\u0016\u0012\u0004\u0012\u00020\u001e\u0012\f\u0012\n\u0012\u0004\u0012\u0002H\u0003\u0018\u00010\u000f0\u001d2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u00132'\u0010\u0014\u001a#\u0012\u0013\u0012\u0011H\u0003¢\u0006\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u0002H\u0005\u0012\u0004\u0012\u0002H\u00040\u0015¢\u0006\u0002\u0010 ¨\u0006!"}, d2 = {"childStack", "Lcom/arkivanov/decompose/value/Value;", "Lcom/arkivanov/decompose/router/stack/ChildStack;", "C", ExifInterface.GPS_DIRECTION_TRUE, "Ctx", "Lcom/arkivanov/decompose/GenericComponentContext;", "", "source", "Lcom/arkivanov/decompose/router/children/NavigationSource;", "Lcom/arkivanov/decompose/router/stack/StackNavigation$Event;", "serializer", "Lkotlinx/serialization/KSerializer;", "initialStack", "Lkotlin/Function0;", "", "key", "", "handleBackButton", "", "childFactory", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "configuration", "(Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lkotlinx/serialization/KSerializer;Lkotlin/jvm/functions/Function0;Ljava/lang/String;ZLkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/value/Value;", "initialConfiguration", "(Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Ljava/lang/String;ZLkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/value/Value;", "saveStack", "Lkotlin/Function1;", "Lcom/arkivanov/essenty/statekeeper/SerializableContainer;", "restoreStack", "(Lcom/arkivanov/decompose/GenericComponentContext;Lcom/arkivanov/decompose/router/children/NavigationSource;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ljava/lang/String;ZLkotlin/jvm/functions/Function2;)Lcom/arkivanov/decompose/value/Value;", "decompose_release"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes4.dex */
 public final class ChildStackFactoryKt {
-    public static /* synthetic */ Value childStack$default(GenericComponentContext genericComponentContext, NavigationSource navigationSource, KSerializer kSerializer, Function0 function0, String str, boolean z, Function2 function2, int i, Object obj) {
+    public static Value childStack$default(GenericComponentContext genericComponentContext, NavigationSource navigationSource, KSerializer kSerializer, Function0 function0, String str, boolean z, Function2 function2, int i, Object obj) {
         if ((i & 8) != 0) {
             str = "DefaultChildStack";
         }
@@ -41,21 +39,20 @@ public final class ChildStackFactoryKt {
         Intrinsics.checkNotNullParameter(initialStack, "initialStack");
         Intrinsics.checkNotNullParameter(key, "key");
         Intrinsics.checkNotNullParameter(childFactory, "childFactory");
-        return childStack(ctx, source, initialStack, new Function1() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function1
+        return childStack(ctx, source, initialStack, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ChildStackFactoryKt.childStack$lambda$0(KSerializer.this, (List) obj);
             }
-        }, new Function1() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ChildStackFactoryKt.childStack$lambda$1(KSerializer.this, (SerializableContainer) obj);
             }
         }, key, z, childFactory);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SerializableContainer childStack$lambda$0(KSerializer kSerializer, List stack) {
+    static final SerializableContainer childStack$lambda$0(KSerializer kSerializer, List stack) {
         Intrinsics.checkNotNullParameter(stack, "stack");
         if (kSerializer != null) {
             return SerializableContainerKt.SerializableContainer(stack, BuiltinSerializersKt.ListSerializer(kSerializer));
@@ -63,8 +60,7 @@ public final class ChildStackFactoryKt {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List childStack$lambda$1(KSerializer kSerializer, SerializableContainer container) {
+    static final List childStack$lambda$1(KSerializer kSerializer, SerializableContainer container) {
         Intrinsics.checkNotNullParameter(container, "container");
         if (kSerializer != null) {
             return (List) SerializableContainerKt.consumeRequired(container, BuiltinSerializersKt.ListSerializer(kSerializer));
@@ -72,7 +68,7 @@ public final class ChildStackFactoryKt {
         return null;
     }
 
-    public static /* synthetic */ Value childStack$default(GenericComponentContext genericComponentContext, NavigationSource navigationSource, KSerializer kSerializer, Object obj, String str, boolean z, Function2 function2, int i, Object obj2) {
+    public static Value childStack$default(GenericComponentContext genericComponentContext, NavigationSource navigationSource, KSerializer kSerializer, Object obj, String str, boolean z, Function2 function2, int i, Object obj2) {
         if ((i & 8) != 0) {
             str = "DefaultChildStack";
         }
@@ -89,8 +85,8 @@ public final class ChildStackFactoryKt {
         Intrinsics.checkNotNullParameter(initialConfiguration, "initialConfiguration");
         Intrinsics.checkNotNullParameter(key, "key");
         Intrinsics.checkNotNullParameter(childFactory, "childFactory");
-        return childStack((GenericComponentContext) ctx, (NavigationSource) source, (KSerializer) kSerializer, new Function0() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return childStack((GenericComponentContext) ctx, (NavigationSource) source, (KSerializer) kSerializer, new Function0() {
+            @Override
             public final Object invoke() {
                 List listOf;
                 listOf = CollectionsKt.listOf(initialConfiguration);
@@ -99,7 +95,7 @@ public final class ChildStackFactoryKt {
         }, key, z, (Function2) childFactory);
     }
 
-    public static /* synthetic */ Value childStack$default(GenericComponentContext genericComponentContext, NavigationSource navigationSource, Function0 function0, Function1 function1, Function1 function12, String str, boolean z, Function2 function2, int i, Object obj) {
+    public static Value childStack$default(GenericComponentContext genericComponentContext, NavigationSource navigationSource, Function0 function0, Function1 function1, Function1 function12, String str, boolean z, Function2 function2, int i, Object obj) {
         if ((i & 16) != 0) {
             str = "DefaultChildStack";
         }
@@ -119,55 +115,54 @@ public final class ChildStackFactoryKt {
         Intrinsics.checkNotNullParameter(restoreStack, "restoreStack");
         Intrinsics.checkNotNullParameter(key, "key");
         Intrinsics.checkNotNullParameter(childFactory, "childFactory");
-        children = ChildrenFactoryKt.children(ctx, source, key, new Function0() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        children = ChildrenFactoryKt.children(ctx, source, key, new Function0() {
+            @Override
             public final Object invoke() {
                 return ChildStackFactoryKt.childStack$lambda$3(Function0.this);
             }
-        }, new Function1() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ChildStackFactoryKt.childStack$lambda$4(Function1.this, (StackNavState) obj);
             }
-        }, new Function1() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ChildStackFactoryKt.childStack$lambda$5(Function1.this, (SerializableContainer) obj);
             }
-        }, new Function2() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function2
+        }, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return ChildStackFactoryKt.childStack$lambda$6((StackNavState) obj, (StackNavigation.Event) obj2);
             }
-        }, new Function2() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function2
+        }, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return ChildStackFactoryKt.childStack$lambda$7((StackNavState) obj, (List) obj2);
             }
-        }, (r26 & 128) != 0 ? new Function2() { // from class: com.arkivanov.decompose.router.children.ChildrenFactoryKt$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function2
+        }, (r26 & 128) != 0 ? new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return ChildrenFactoryKt.children$lambda$4((NavState) obj, (NavState) obj2);
             }
-        } : null, (r26 & 256) != 0 ? new Function3() { // from class: com.arkivanov.decompose.router.children.ChildrenFactoryKt$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function3
+        } : null, (r26 & 256) != 0 ? new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return ChildrenFactoryKt.children$lambda$5(obj, (NavState) obj2, (NavState) obj3);
             }
-        } : new Function3() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function3
+        } : new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return ChildStackFactoryKt.childStack$lambda$8((StackNavigation.Event) obj, (StackNavState) obj2, (StackNavState) obj3);
             }
-        }, (r26 & 512) != 0 ? new Function1() { // from class: com.arkivanov.decompose.router.children.ChildrenFactoryKt$children$8
-            /* JADX WARN: Incorrect types in method signature: (TN;)Ljava/lang/Void; */
-            @Override // kotlin.jvm.functions.Function1
+        }, (r26 & 512) != 0 ? new Function1() {
+            @Override
             public final Void invoke(NavState it) {
                 Intrinsics.checkNotNullParameter(it, "it");
                 return null;
             }
-        } : new Function1() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        } : new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ChildStackFactoryKt.childStack$lambda$10(z, (StackNavState) obj);
             }
@@ -175,19 +170,16 @@ public final class ChildStackFactoryKt {
         return children;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final StackNavState childStack$lambda$3(Function0 function0) {
+    static final StackNavState childStack$lambda$3(Function0 function0) {
         return new StackNavState((List) function0.invoke());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SerializableContainer childStack$lambda$4(Function1 function1, StackNavState it) {
+    static final SerializableContainer childStack$lambda$4(Function1 function1, StackNavState it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return (SerializableContainer) function1.invoke(it.getConfigurations());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final StackNavState childStack$lambda$5(Function1 function1, SerializableContainer container) {
+    static final StackNavState childStack$lambda$5(Function1 function1, SerializableContainer container) {
         Intrinsics.checkNotNullParameter(container, "container");
         List list = (List) function1.invoke(container);
         if (list != null) {
@@ -196,22 +188,19 @@ public final class ChildStackFactoryKt {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final StackNavState childStack$lambda$6(StackNavState state, StackNavigation.Event event) {
+    static final StackNavState childStack$lambda$6(StackNavState state, StackNavigation.Event event) {
         Intrinsics.checkNotNullParameter(state, "state");
         Intrinsics.checkNotNullParameter(event, "event");
         return new StackNavState((List) event.getTransformer().invoke(state.getConfigurations()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final ChildStack childStack$lambda$7(StackNavState stackNavState, List children) {
+    static final ChildStack childStack$lambda$7(StackNavState stackNavState, List children) {
         Intrinsics.checkNotNullParameter(stackNavState, "<unused var>");
         Intrinsics.checkNotNullParameter(children, "children");
         return new ChildStack((Child.Created) CollectionsKt.last((List<? extends Object>) children), CollectionsKt.dropLast(children, 1));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit childStack$lambda$8(StackNavigation.Event event, StackNavState newState, StackNavState oldState) {
+    static final Unit childStack$lambda$8(StackNavigation.Event event, StackNavState newState, StackNavState oldState) {
         Intrinsics.checkNotNullParameter(event, "event");
         Intrinsics.checkNotNullParameter(newState, "newState");
         Intrinsics.checkNotNullParameter(oldState, "oldState");
@@ -219,22 +208,20 @@ public final class ChildStackFactoryKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Function0 childStack$lambda$10(boolean z, final StackNavState state) {
+    static final Function0 childStack$lambda$10(boolean z, final StackNavState state) {
         Intrinsics.checkNotNullParameter(state, "state");
         if (!z || state.getConfigurations().size() <= 1) {
             return null;
         }
-        return new Function0() { // from class: com.arkivanov.decompose.router.stack.ChildStackFactoryKt$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        return new Function0() {
+            @Override
             public final Object invoke() {
                 return ChildStackFactoryKt.childStack$lambda$10$lambda$9(StackNavState.this);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final StackNavState childStack$lambda$10$lambda$9(StackNavState stackNavState) {
+    static final StackNavState childStack$lambda$10$lambda$9(StackNavState stackNavState) {
         return new StackNavState(CollectionsKt.dropLast(stackNavState.getConfigurations(), 1));
     }
 }

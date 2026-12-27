@@ -7,7 +7,6 @@ import io.reactivex.internal.util.BackpressureHelper;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
     static final long COMPLETE_MASK = Long.MIN_VALUE;
     static final long REQUEST_MASK = Long.MAX_VALUE;
@@ -24,7 +23,7 @@ public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong impl
         this.downstream = subscriber;
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
@@ -32,8 +31,7 @@ public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void complete(R r) {
+    protected final void complete(R r) {
         long j = this.produced;
         if (j != 0) {
             BackpressureHelper.produced(this, j);
@@ -58,7 +56,7 @@ public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong impl
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public final void request(long j) {
         long j2;
         if (SubscriptionHelper.validate(j)) {

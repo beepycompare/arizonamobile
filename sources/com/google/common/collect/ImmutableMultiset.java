@@ -17,7 +17,6 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializationDependencies<E> implements Multiset<E> {
     private static final long serialVersionUID = 912559;
     @CheckForNull
@@ -27,23 +26,21 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
     @LazyInit
     private transient ImmutableSet<Multiset.Entry<E>> entrySet;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$toImmutableMultiset$0(Object obj) {
+    static int lambda$toImmutableMultiset$0(Object obj) {
         return 1;
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public abstract ImmutableSet<E> elementSet();
 
     abstract Multiset.Entry<E> getEntry(int index);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public abstract Object writeReplace();
+    @Override
+    abstract Object writeReplace();
 
     public static <E> Collector<E, ?, ImmutableMultiset<E>> toImmutableMultiset() {
-        return CollectCollectors.toImmutableMultiset(Function.identity(), new ToIntFunction() { // from class: com.google.common.collect.ImmutableMultiset$$ExternalSyntheticLambda0
-            @Override // java.util.function.ToIntFunction
+        return CollectCollectors.toImmutableMultiset(Function.identity(), new ToIntFunction() {
+            @Override
             public final int applyAsInt(Object obj) {
                 return ImmutableMultiset.lambda$toImmutableMultiset$0(obj);
             }
@@ -106,7 +103,6 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         return new Builder().add((Object[]) elements).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     public static <E> ImmutableMultiset<E> copyFromEntries(Collection<? extends Multiset.Entry<? extends E>> entries) {
         Builder builder = new Builder(entries.size());
         for (Multiset.Entry<? extends E> entry : entries) {
@@ -115,25 +111,28 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         return builder.build();
     }
 
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    ImmutableMultiset() {
+    }
+
+    @Override
     public UnmodifiableIterator<E> iterator() {
         final UnmodifiableIterator<Multiset.Entry<E>> it = entrySet().iterator();
-        return new UnmodifiableIterator<E>(this) { // from class: com.google.common.collect.ImmutableMultiset.1
+        return new UnmodifiableIterator<E>(this) {
             @CheckForNull
             E element;
             int remaining;
-            final /* synthetic */ ImmutableMultiset this$0;
+            final ImmutableMultiset this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.remaining > 0 || it.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public E next() {
                 if (this.remaining <= 0) {
                     Multiset.Entry entry = (Multiset.Entry) it.next();
@@ -146,7 +145,7 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         };
     }
 
-    @Override // com.google.common.collect.ImmutableCollection
+    @Override
     public ImmutableList<E> asList() {
         ImmutableList<E> immutableList = this.asList;
         if (immutableList == null) {
@@ -157,38 +156,37 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         return immutableList;
     }
 
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object object) {
         return count(object) > 0;
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     @Deprecated
     public final int add(E element, int occurrences) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     @Deprecated
     public final int remove(@CheckForNull Object element, int occurrences) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     @Deprecated
     public final int setCount(E element, int count) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     @Deprecated
     public final boolean setCount(E element, int oldCount, int newCount) {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int copyIntoArray(Object[] dst, int offset) {
+    @Override
+    int copyIntoArray(Object[] dst, int offset) {
         UnmodifiableIterator<Multiset.Entry<E>> it = entrySet().iterator();
         while (it.hasNext()) {
             Multiset.Entry<E> next = it.next();
@@ -198,22 +196,22 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         return offset;
     }
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return Multisets.equalsImpl(this, object);
     }
 
-    @Override // java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public int hashCode() {
         return Sets.hashCodeImpl(entrySet());
     }
 
-    @Override // java.util.AbstractCollection, com.google.common.collect.Multiset
+    @Override
     public String toString() {
         return entrySet().toString();
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public ImmutableSet<Multiset.Entry<E>> entrySet() {
         ImmutableSet<Multiset.Entry<E>> immutableSet = this.entrySet;
         if (immutableSet == null) {
@@ -228,32 +226,28 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         return isEmpty() ? ImmutableSet.of() : new EntrySet();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class EntrySet extends IndexedImmutableSet<Multiset.Entry<E>> {
+    private final class EntrySet extends IndexedImmutableSet<Multiset.Entry<E>> {
         private static final long serialVersionUID = 0;
 
         private EntrySet() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return ImmutableMultiset.this.isPartialView();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.IndexedImmutableSet
+        @Override
         public Multiset.Entry<E> get(int index) {
             return ImmutableMultiset.this.getEntry(index);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return ImmutableMultiset.this.elementSet().size();
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Multiset.Entry) {
                 Multiset.Entry entry = (Multiset.Entry) o;
@@ -264,12 +258,12 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
             return false;
         }
 
-        @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             return ImmutableMultiset.this.hashCode();
         }
 
-        @Override // com.google.common.collect.IndexedImmutableSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
+        @Override
         Object writeReplace() {
             return new EntrySetSerializedForm(ImmutableMultiset.this);
         }
@@ -279,7 +273,6 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         }
     }
 
-    /* loaded from: classes4.dex */
     static class EntrySetSerializedForm<E> implements Serializable {
         final ImmutableMultiset<E> multiset;
 
@@ -300,16 +293,14 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         return new Builder<>();
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<E> extends ImmutableCollection.Builder<E> {
         boolean buildInvoked;
         @CheckForNull
         ObjectCountHashMap<E> contents;
         boolean isLinkedHash;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
+        @Override
+        public ImmutableCollection.Builder add(Object element) {
             return add((Builder<E>) element);
         }
 
@@ -317,26 +308,24 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
             this(4);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(int estimatedDistinct) {
+        Builder(int estimatedDistinct) {
             this.buildInvoked = false;
             this.isLinkedHash = false;
             this.contents = ObjectCountHashMap.createWithExpectedSize(estimatedDistinct);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(boolean forSubtype) {
+        Builder(boolean forSubtype) {
             this.buildInvoked = false;
             this.isLinkedHash = false;
             this.contents = null;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E element) {
             return addCopies(element, 1);
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E... elements) {
             super.add((Object[]) elements);
             return this;
@@ -358,7 +347,6 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public Builder<E> setCount(E element, int count) {
             Objects.requireNonNull(this.contents);
             if (count == 0 && !this.isLinkedHash) {
@@ -379,8 +367,7 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterable<? extends E> elements) {
             Objects.requireNonNull(this.contents);
             if (elements instanceof Multiset) {
@@ -406,7 +393,7 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterator<? extends E> elements) {
             super.addAll((Iterator) elements);
             return this;
@@ -423,7 +410,7 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
             return null;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public ImmutableMultiset<E> build() {
             Objects.requireNonNull(this.contents);
             if (this.contents.size() == 0) {

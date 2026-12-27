@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.textview.MaterialTextView;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemEmploymentHistoryBinding implements ViewBinding {
     public final Guideline guideline1;
     public final Guideline guideline2;
@@ -41,7 +40,7 @@ public final class ItemEmploymentHistoryBinding implements ViewBinding {
         this.tvOrganization = tvOrganization;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

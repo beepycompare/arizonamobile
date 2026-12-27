@@ -3,7 +3,6 @@ package androidx.constraintlayout.core.motion.utils;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.lang.reflect.Array;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class MonotonicCurveFit extends CurveFit {
     private static final String TAG = "MonotonicCurveFit";
     private boolean mExtrapolate = true;
@@ -78,7 +77,7 @@ public class MonotonicCurveFit extends CurveFit {
         this.mTangent = dArr4;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public void getPos(double d, double[] dArr) {
         double[] dArr2 = this.mT;
         int length = dArr2.length;
@@ -146,7 +145,7 @@ public class MonotonicCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public void getPos(double d, float[] fArr) {
         double[] dArr = this.mT;
         int length = dArr.length;
@@ -214,7 +213,7 @@ public class MonotonicCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public double getPos(double d, int i) {
         double d2;
         double d3;
@@ -268,7 +267,7 @@ public class MonotonicCurveFit extends CurveFit {
         return FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public void getSlope(double d, double[] dArr) {
         double[] dArr2 = this.mT;
         int length = dArr2.length;
@@ -302,7 +301,7 @@ public class MonotonicCurveFit extends CurveFit {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public double getSlope(double d, int i) {
         double[] dArr = this.mT;
         int length = dArr.length;
@@ -332,7 +331,7 @@ public class MonotonicCurveFit extends CurveFit {
         return FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+    @Override
     public double[] getTimePoints() {
         return this.mT;
     }

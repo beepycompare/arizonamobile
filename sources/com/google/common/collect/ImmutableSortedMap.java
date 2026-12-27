@@ -17,7 +17,6 @@ import java.util.function.Function;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implements NavigableMap<K, V> {
     private static final long serialVersionUID = 0;
     @CheckForNull
@@ -27,33 +26,28 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
     private static final Comparator<?> NATURAL_ORDER = Ordering.natural();
     private static final ImmutableSortedMap<Comparable<?>, Object> NATURAL_EMPTY_MAP = new ImmutableSortedMap<>(ImmutableSortedSet.emptySet(Ordering.natural()), ImmutableList.of());
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap
-    public /* bridge */ /* synthetic */ NavigableMap headMap(Object toKey, boolean inclusive) {
+    @Override
+    public NavigableMap headMap(Object toKey, boolean inclusive) {
         return headMap((ImmutableSortedMap<K, V>) toKey, inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public /* bridge */ /* synthetic */ SortedMap headMap(Object toKey) {
+    @Override
+    public SortedMap headMap(Object toKey) {
         return headMap((ImmutableSortedMap<K, V>) toKey);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap
-    public /* bridge */ /* synthetic */ NavigableMap subMap(Object fromKey, boolean fromInclusive, Object toKey, boolean toInclusive) {
+    @Override
+    public NavigableMap subMap(Object fromKey, boolean fromInclusive, Object toKey, boolean toInclusive) {
         return subMap((boolean) fromKey, fromInclusive, (boolean) toKey, toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap
-    public /* bridge */ /* synthetic */ NavigableMap tailMap(Object fromKey, boolean inclusive) {
+    @Override
+    public NavigableMap tailMap(Object fromKey, boolean inclusive) {
         return tailMap((ImmutableSortedMap<K, V>) fromKey, inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public /* bridge */ /* synthetic */ SortedMap tailMap(Object fromKey) {
+    @Override
+    public SortedMap tailMap(Object fromKey) {
         return tailMap((ImmutableSortedMap<K, V>) fromKey);
     }
 
@@ -76,57 +70,46 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return (ImmutableSortedMap<K, V>) NATURAL_EMPTY_MAP;
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1) {
         return of(Ordering.natural(), k1, v1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> ImmutableSortedMap<K, V> of(Comparator<? super K> comparator, K k1, V v1) {
         return new ImmutableSortedMap<>(new RegularImmutableSortedSet(ImmutableList.of(k1), (Comparator) Preconditions.checkNotNull(comparator)), ImmutableList.of(v1));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4, Comparable k5, Object v5) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4), entryOf(k5, v5));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4, Comparable k5, Object v5, Comparable k6, Object v6) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4), entryOf(k5, v5), entryOf(k6, v6));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4, Comparable k5, Object v5, Comparable k6, Object v6, Comparable k7, Object v7) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4), entryOf(k5, v5), entryOf(k6, v6), entryOf(k7, v7));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4, Comparable k5, Object v5, Comparable k6, Object v6, Comparable k7, Object v7, Comparable k8, Object v8) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4), entryOf(k5, v5), entryOf(k6, v6), entryOf(k7, v7), entryOf(k8, v8));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4, Comparable k5, Object v5, Comparable k6, Object v6, Comparable k7, Object v7, Comparable k8, Object v8, Comparable k9, Object v9) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4), entryOf(k5, v5), entryOf(k6, v6), entryOf(k7, v7), entryOf(k8, v8), entryOf(k9, v9));
     }
 
-    /* JADX WARN: Incorrect types in method signature: <K::Ljava/lang/Comparable<-TK;>;V:Ljava/lang/Object;>(TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;TK;TV;)Lcom/google/common/collect/ImmutableSortedMap<TK;TV;>; */
     public static ImmutableSortedMap of(Comparable k1, Object v1, Comparable k2, Object v2, Comparable k3, Object v3, Comparable k4, Object v4, Comparable k5, Object v5, Comparable k6, Object v6, Comparable k7, Object v7, Comparable k8, Object v8, Comparable k9, Object v9, Comparable k10, Object v10) {
         return fromEntries(entryOf(k1, v1), entryOf(k2, v2), entryOf(k3, v3), entryOf(k4, v4), entryOf(k5, v5), entryOf(k6, v6), entryOf(k7, v7), entryOf(k8, v8), entryOf(k9, v9), entryOf(k10, v10));
     }
@@ -209,8 +192,8 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
                     objArr2[i] = value;
                 }
             } else {
-                Arrays.sort(entryArray, 0, size, new Comparator() { // from class: com.google.common.collect.ImmutableSortedMap$$ExternalSyntheticLambda0
-                    @Override // java.util.Comparator
+                Arrays.sort(entryArray, 0, size, new Comparator() {
+                    @Override
                     public final int compare(Object obj, Object obj2) {
                         return ImmutableSortedMap.lambda$fromEntries$0(comparator, (Map.Entry) obj, (Map.Entry) obj2);
                     }
@@ -240,8 +223,7 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return emptyMap(comparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$fromEntries$0(Comparator comparator, Map.Entry entry, Map.Entry entry2) {
+    static int lambda$fromEntries$0(Comparator comparator, Map.Entry entry, Map.Entry entry2) {
         Objects.requireNonNull(entry);
         Objects.requireNonNull(entry2);
         return comparator.compare(entry.getKey(), entry2.getKey());
@@ -259,15 +241,13 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return new Builder<>(Ordering.natural().reverse());
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<K, V> extends ImmutableMap.Builder<K, V> {
         private final Comparator<? super K> comparator;
         private transient Object[] keys;
         private transient Object[] values;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMap.Builder put(Object key, Object value) {
+        @Override
+        public ImmutableMap.Builder put(Object key, Object value) {
             return put((Builder<K, V>) key, value);
         }
 
@@ -290,7 +270,7 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
             }
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> put(K key, V value) {
             ensureCapacity(this.size + 1);
             CollectPreconditions.checkEntryNotNull(key, value);
@@ -300,32 +280,31 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> put(Map.Entry<? extends K, ? extends V> entry) {
             super.put((Map.Entry) entry);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> putAll(Map<? extends K, ? extends V> map) {
             super.putAll((Map) map);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> putAll(Iterable<? extends Map.Entry<? extends K, ? extends V>> entries) {
             super.putAll((Iterable) entries);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         @Deprecated
         public final Builder<K, V> orderEntriesByValue(Comparator<? super V> valueComparator) {
             throw new UnsupportedOperationException("Not available on ImmutableSortedMap.Builder");
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder<K, V> combine(Builder<K, V> other) {
+        Builder<K, V> combine(Builder<K, V> other) {
             ensureCapacity(this.size + other.size);
             System.arraycopy(other.keys, 0, this.keys, this.size, other.size);
             System.arraycopy(other.values, 0, this.values, this.size, other.size);
@@ -333,12 +312,12 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public ImmutableSortedMap<K, V> build() {
             return buildOrThrow();
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public ImmutableSortedMap<K, V> buildOrThrow() {
             int i;
             int i2 = this.size;
@@ -362,15 +341,14 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
             return ImmutableSortedMap.emptyMap(this.comparator);
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         @Deprecated
         public final ImmutableSortedMap<K, V> buildKeepingLast() {
             throw new UnsupportedOperationException("ImmutableSortedMap.Builder does not yet implement buildKeepingLast()");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmutableSortedMap(RegularImmutableSortedSet<K> keySet, ImmutableList<V> valueList) {
+    ImmutableSortedMap(RegularImmutableSortedSet<K> keySet, ImmutableList<V> valueList) {
         this(keySet, valueList, null);
     }
 
@@ -380,12 +358,12 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         this.descendingMap = descendingMap;
     }
 
-    @Override // java.util.Map
+    @Override
     public int size() {
         return this.valueList.size();
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         int indexOf = this.keySet.indexOf(key);
@@ -395,97 +373,92 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return this.valueList.get(indexOf);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return this.keySet.isPartialView() || this.valueList.isPartialView();
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     public ImmutableSet<Map.Entry<K, V>> entrySet() {
         return super.entrySet();
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableSet<Map.Entry<K, V>> createEntrySet() {
-        return isEmpty() ? ImmutableSet.of() : new ImmutableMapEntrySet<K, V>() { // from class: com.google.common.collect.ImmutableSortedMap.1EntrySet
-            @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        return isEmpty() ? ImmutableSet.of() : new ImmutableMapEntrySet<K, V>() {
+            @Override
             public UnmodifiableIterator<Map.Entry<K, V>> iterator() {
                 return asList().iterator();
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableSet
-            public ImmutableList<Map.Entry<K, V>> createAsList() {
-                return new ImmutableList<Map.Entry<K, V>>() { // from class: com.google.common.collect.ImmutableSortedMap.1EntrySet.1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    @Override // com.google.common.collect.ImmutableCollection
-                    public boolean isPartialView() {
+            @Override
+            ImmutableList<Map.Entry<K, V>> createAsList() {
+                return new ImmutableList<Map.Entry<K, V>>() {
+                    @Override
+                    boolean isPartialView() {
                         return true;
                     }
 
-                    @Override // java.util.List
+                    @Override
                     public Map.Entry<K, V> get(int index) {
                         return new AbstractMap.SimpleImmutableEntry(ImmutableSortedMap.this.keySet.asList().get(index), ImmutableSortedMap.this.valueList.get(index));
                     }
 
-                    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+                    @Override
                     public int size() {
                         return ImmutableSortedMap.this.size();
                     }
 
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-                    public Object writeReplace() {
+                    @Override
+                    Object writeReplace() {
                         return super.writeReplace();
                     }
                 };
             }
 
-            @Override // com.google.common.collect.ImmutableMapEntrySet
+            @Override
             ImmutableMap<K, V> map() {
                 return ImmutableSortedMap.this;
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableMapEntrySet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-            public Object writeReplace() {
+            @Override
+            Object writeReplace() {
                 return super.writeReplace();
             }
         };
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     public ImmutableSortedSet<K> keySet() {
         return this.keySet;
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableSet<K> createKeySet() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     public ImmutableCollection<V> values() {
         return this.valueList;
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableCollection<V> createValues() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // java.util.SortedMap
+    @Override
     public Comparator<? super K> comparator() {
         return keySet().comparator();
     }
 
-    @Override // java.util.SortedMap
+    @Override
     public K firstKey() {
         return keySet().first();
     }
 
-    @Override // java.util.SortedMap
+    @Override
     public K lastKey() {
         return keySet().last();
     }
@@ -500,24 +473,22 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return new ImmutableSortedMap<>(this.keySet.getSubSet(fromIndex, toIndex), this.valueList.subList(fromIndex, toIndex));
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
+    @Override
     public ImmutableSortedMap<K, V> headMap(K toKey) {
         return headMap((ImmutableSortedMap<K, V>) toKey, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap
+    @Override
     public ImmutableSortedMap<K, V> headMap(K toKey, boolean inclusive) {
         return getSubMap(0, this.keySet.headIndex(Preconditions.checkNotNull(toKey), inclusive));
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
+    @Override
     public ImmutableSortedMap<K, V> subMap(K fromKey, K toKey) {
         return subMap((boolean) fromKey, true, (boolean) toKey, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap
+    @Override
     public ImmutableSortedMap<K, V> subMap(K fromKey, boolean fromInclusive, K toKey, boolean toInclusive) {
         Preconditions.checkNotNull(fromKey);
         Preconditions.checkNotNull(toKey);
@@ -525,66 +496,65 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return headMap((ImmutableSortedMap<K, V>) toKey, toInclusive).tailMap((ImmutableSortedMap<K, V>) fromKey, fromInclusive);
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
+    @Override
     public ImmutableSortedMap<K, V> tailMap(K fromKey) {
         return tailMap((ImmutableSortedMap<K, V>) fromKey, true);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.NavigableMap
+    @Override
     public ImmutableSortedMap<K, V> tailMap(K fromKey, boolean inclusive) {
         return getSubMap(this.keySet.tailIndex(Preconditions.checkNotNull(fromKey), inclusive), size());
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> lowerEntry(K key) {
         return headMap((ImmutableSortedMap<K, V>) key, false).lastEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K lowerKey(K key) {
         return (K) Maps.keyOrNull(lowerEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> floorEntry(K key) {
         return headMap((ImmutableSortedMap<K, V>) key, true).lastEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K floorKey(K key) {
         return (K) Maps.keyOrNull(floorEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> ceilingEntry(K key) {
         return tailMap((ImmutableSortedMap<K, V>) key, true).firstEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K ceilingKey(K key) {
         return (K) Maps.keyOrNull(ceilingEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> higherEntry(K key) {
         return tailMap((ImmutableSortedMap<K, V>) key, false).firstEntry();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public K higherKey(K key) {
         return (K) Maps.keyOrNull(higherEntry(key));
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> firstEntry() {
         if (isEmpty()) {
@@ -593,7 +563,7 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return entrySet().asList().get(0);
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     public Map.Entry<K, V> lastEntry() {
         if (isEmpty()) {
@@ -602,21 +572,21 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return entrySet().asList().get(size() - 1);
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     @Deprecated
     public final Map.Entry<K, V> pollFirstEntry() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     @CheckForNull
     @Deprecated
     public final Map.Entry<K, V> pollLastEntry() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public ImmutableSortedMap<K, V> descendingMap() {
         ImmutableSortedMap<K, V> immutableSortedMap = this.descendingMap;
         if (immutableSortedMap == null) {
@@ -628,17 +598,16 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
         return immutableSortedMap;
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public ImmutableSortedSet<K> navigableKeySet() {
         return this.keySet;
     }
 
-    @Override // java.util.NavigableMap
+    @Override
     public ImmutableSortedSet<K> descendingKeySet() {
         return this.keySet.descendingSet();
     }
 
-    /* loaded from: classes4.dex */
     private static class SerializedForm<K, V> extends ImmutableMap.SerializedForm<K, V> {
         private static final long serialVersionUID = 0;
         private final Comparator<? super K> comparator;
@@ -648,16 +617,14 @@ public final class ImmutableSortedMap<K, V> extends ImmutableMap<K, V> implement
             this.comparator = sortedMap.comparator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.SerializedForm
+        @Override
         public Builder<K, V> makeBuilder(int size) {
             return new Builder<>(this.comparator);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(this);
     }
 

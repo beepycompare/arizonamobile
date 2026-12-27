@@ -8,8 +8,6 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.server.response.FastJsonResponse;
 import java.util.ArrayList;
 import java.util.HashMap;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class StringToIntConverter extends AbstractSafeParcelable implements FastJsonResponse.FieldConverter<String, Integer> {
     public static final Parcelable.Creator<StringToIntConverter> CREATOR = new zad();
     final int zaa;
@@ -28,7 +26,7 @@ public final class StringToIntConverter extends AbstractSafeParcelable implement
         return this;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -42,31 +40,30 @@ public final class StringToIntConverter extends AbstractSafeParcelable implement
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse.FieldConverter
+    @Override
     public final int zaa() {
         return 7;
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse.FieldConverter
+    @Override
     public final int zab() {
         return 0;
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse.FieldConverter
-    public final /* bridge */ /* synthetic */ Object zac(Object obj) {
+    @Override
+    public final Object zac(Object obj) {
         String str = (String) this.zac.get(((Integer) obj).intValue());
         return (str == null && this.zab.containsKey("gms_unknown")) ? "gms_unknown" : str;
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse.FieldConverter
-    public final /* bridge */ /* synthetic */ Object zad(Object obj) {
+    @Override
+    public final Object zad(Object obj) {
         HashMap hashMap = this.zab;
         Integer num = (Integer) hashMap.get((String) obj);
         return num == null ? (Integer) hashMap.get("gms_unknown") : num;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StringToIntConverter(int i, ArrayList arrayList) {
+    StringToIntConverter(int i, ArrayList arrayList) {
         this.zaa = i;
         this.zab = new HashMap();
         this.zac = new SparseArray();

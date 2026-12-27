@@ -13,16 +13,13 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstream<T, T> {
     final ObservableSource<? extends T> other;
     final Scheduler scheduler;
     final long timeout;
     final TimeUnit unit;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface TimeoutSupport {
+    interface TimeoutSupport {
         void onTimeout(long j);
     }
 
@@ -34,7 +31,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
         this.other = observableSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         if (this.other == null) {
             TimeoutObserver timeoutObserver = new TimeoutObserver(observer, this.timeout, this.unit, this.scheduler.createWorker());
@@ -49,7 +46,6 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
         this.source.subscribe(timeoutFallbackObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeoutObserver<T> extends AtomicLong implements Observer<T>, Disposable, TimeoutSupport {
         private static final long serialVersionUID = 3764492702657003550L;
         final Observer<? super T> downstream;
@@ -66,12 +62,12 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             this.worker = worker;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             long j = get();
             if (j != Long.MAX_VALUE) {
@@ -88,7 +84,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             this.task.replace(this.worker.schedule(new TimeoutTask(j, this), this.timeout, this.unit));
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -99,7 +95,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -108,7 +104,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableTimeoutTimed.TimeoutSupport
+        @Override
         public void onTimeout(long j) {
             if (compareAndSet(j, Long.MAX_VALUE)) {
                 DisposableHelper.dispose(this.upstream);
@@ -117,21 +113,19 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.upstream);
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.upstream.get());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimeoutTask implements Runnable {
+    static final class TimeoutTask implements Runnable {
         final long idx;
         final TimeoutSupport parent;
 
@@ -140,13 +134,12 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             this.parent = timeoutSupport;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.parent.onTimeout(this.idx);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeoutFallbackObserver<T> extends AtomicReference<Disposable> implements Observer<T>, Disposable, TimeoutSupport {
         private static final long serialVersionUID = 3764492702657003550L;
         final Observer<? super T> downstream;
@@ -166,12 +159,12 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             this.fallback = observableSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             long j = this.index.get();
             if (j != Long.MAX_VALUE) {
@@ -188,7 +181,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             this.task.replace(this.worker.schedule(new TimeoutTask(j, this), this.timeout, this.unit));
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.index.getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -199,7 +192,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.index.getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -208,7 +201,7 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableTimeoutTimed.TimeoutSupport
+        @Override
         public void onTimeout(long j) {
             if (this.index.compareAndSet(j, Long.MAX_VALUE)) {
                 DisposableHelper.dispose(this.upstream);
@@ -219,46 +212,44 @@ public final class ObservableTimeoutTimed<T> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.upstream);
             DisposableHelper.dispose(this);
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class FallbackObserver<T> implements Observer<T> {
         final AtomicReference<Disposable> arbiter;
         final Observer<? super T> downstream;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FallbackObserver(Observer<? super T> observer, AtomicReference<Disposable> atomicReference) {
+        FallbackObserver(Observer<? super T> observer, AtomicReference<Disposable> atomicReference) {
             this.downstream = observer;
             this.arbiter = atomicReference;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.replace(this.arbiter, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

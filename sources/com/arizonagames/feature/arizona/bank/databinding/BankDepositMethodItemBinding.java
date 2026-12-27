@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankDepositMethodItemBinding implements ViewBinding {
     public final TextView depositMethodBadge;
     public final ImageView depositMethodIcon;
@@ -25,7 +24,7 @@ public final class BankDepositMethodItemBinding implements ViewBinding {
         this.depositMethodTitle = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

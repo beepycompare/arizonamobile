@@ -8,7 +8,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes3.dex */
 public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Response.ErrorListener {
     private VolleyError mException;
     private Request<?> mRequest;
@@ -26,7 +25,7 @@ public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Respon
         this.mRequest = request;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public synchronized boolean cancel(boolean z) {
         if (this.mRequest == null) {
             return false;
@@ -38,7 +37,7 @@ public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Respon
         return true;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public T get() throws InterruptedException, ExecutionException {
         try {
             return doGet(null);
@@ -47,7 +46,7 @@ public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Respon
         }
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public T get(long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
         return doGet(Long.valueOf(TimeUnit.MILLISECONDS.convert(j, timeUnit)));
     }
@@ -80,7 +79,7 @@ public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Respon
         return this.mResult;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         Request<?> request = this.mRequest;
         if (request == null) {
@@ -89,7 +88,7 @@ public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Respon
         return request.isCanceled();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public synchronized boolean isDone() {
         boolean z;
         if (!this.mResultReceived && this.mException == null) {
@@ -98,14 +97,14 @@ public class RequestFuture<T> implements Future<T>, Response.Listener<T>, Respon
         return z;
     }
 
-    @Override // com.android.volley.Response.Listener
+    @Override
     public synchronized void onResponse(T t) {
         this.mResultReceived = true;
         this.mResult = t;
         notifyAll();
     }
 
-    @Override // com.android.volley.Response.ErrorListener
+    @Override
     public synchronized void onErrorResponse(VolleyError volleyError) {
         this.mException = volleyError;
         notifyAll();

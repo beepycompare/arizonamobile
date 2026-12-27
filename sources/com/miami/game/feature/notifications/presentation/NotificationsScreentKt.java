@@ -67,24 +67,18 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NotificationsScreent.kt */
 @Metadata(d1 = {"\u0000$\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\u001a5\u0010\u0000\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0006\u001a-\u0010\u000b\u001a\u00020\u00012\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\r¨\u0006\u000e²\u0006\n\u0010\u000f\u001a\u00020\u0010X\u008a\u0084\u0002"}, d2 = {"NotificationsScreent", "", "navigateHome", "Lkotlin/Function0;", "component", "Lcom/miami/game/feature/notifications/presentation/NotificationsComponent;", "(Lkotlin/jvm/functions/Function0;Lcom/miami/game/feature/notifications/presentation/NotificationsComponent;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "ServerTopBar", "onBack", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "notifications", "uiState", "Lcom/miami/game/feature/notifications/presentation/NotificationsUiState;"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class NotificationsScreentKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NotificationsScreent$lambda$2(Function0 function0, NotificationsComponent notificationsComponent, int i, Composer composer, int i2) {
+    static final Unit NotificationsScreent$lambda$2(Function0 function0, NotificationsComponent notificationsComponent, int i, Composer composer, int i2) {
         NotificationsScreent(function0, notificationsComponent, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ServerTopBar$lambda$1(Function0 function0, int i, Composer composer, int i2) {
+    static final Unit ServerTopBar$lambda$1(Function0 function0, int i, Composer composer, int i2) {
         ServerTopBar(function0, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v13 */
     public static final void NotificationsScreent(final Function0<Unit> navigateHome, final NotificationsComponent component, Composer composer, final int i) {
         int i2;
         Intrinsics.checkNotNullParameter(navigateHome, "navigateHome");
@@ -202,11 +196,11 @@ public final class NotificationsScreentKt {
                     ComposerKt.sourceInformationMarkerStart(startRestartGroup, -2088201931, "C70@3076L10,71@3142L13,72@3203L13,73@3267L12,67@2901L408:NotificationsScreent.kt#21zkme");
                     long m5347copywmQWz5c$default = Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null);
                     TextStyle bodyMedium = MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodyMedium();
-                    long m9923dpToSp8Feqmps = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
-                    long m9923dpToSp8Feqmps2 = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
-                    long m9923dpToSp8Feqmps3 = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(1.0f), startRestartGroup, 6);
-                    TextUnitKt.m8367checkArithmeticR2X_6o(m9923dpToSp8Feqmps3);
-                    TextKt.m3157TextNvy7gAk("НЕТ УВЕДОМЛЕНИЙ", null, m5347copywmQWz5c$default, null, m9923dpToSp8Feqmps, null, null, null, TextUnitKt.pack(TextUnit.m8352getRawTypeimpl(m9923dpToSp8Feqmps3), -TextUnit.m8354getValueimpl(m9923dpToSp8Feqmps3)), null, null, m9923dpToSp8Feqmps2, 0, false, 0, 0, null, bodyMedium, startRestartGroup, 390, 0, 128746);
+                    long m9924dpToSp8Feqmps = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
+                    long m9924dpToSp8Feqmps2 = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
+                    long m9924dpToSp8Feqmps3 = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(1.0f), startRestartGroup, 6);
+                    TextUnitKt.m8367checkArithmeticR2X_6o(m9924dpToSp8Feqmps3);
+                    TextKt.m3157TextNvy7gAk("НЕТ УВЕДОМЛЕНИЙ", null, m5347copywmQWz5c$default, null, m9924dpToSp8Feqmps, null, null, null, TextUnitKt.pack(TextUnit.m8352getRawTypeimpl(m9924dpToSp8Feqmps3), -TextUnit.m8354getValueimpl(m9924dpToSp8Feqmps3)), null, null, m9924dpToSp8Feqmps2, 0, false, 0, 0, null, bodyMedium, startRestartGroup, 390, 0, 128746);
                     startRestartGroup = startRestartGroup;
                     ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -246,7 +240,7 @@ public final class NotificationsScreentKt {
                     ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1833054614, "C72@3469L9:Box.kt#2w3rfo");
                     BoxScopeInstance boxScopeInstance3 = BoxScopeInstance.INSTANCE;
                     ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1167154385, "C80@3546L21:NotificationsScreent.kt#21zkme");
-                    AnimatedLoadingKt.m9836AnimatedLoadinguFdPcIQ(true, 0.0f, null, startRestartGroup, 6, 6);
+                    AnimatedLoadingKt.m9837AnimatedLoadinguFdPcIQ(true, 0.0f, null, startRestartGroup, 6, 6);
                     ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
                     ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
                     startRestartGroup.endNode();
@@ -271,8 +265,8 @@ public final class NotificationsScreentKt {
                 boolean changed = startRestartGroup.changed(observeAsState);
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             Unit NotificationsScreent$lambda$1$0$2$0;
                             NotificationsScreent$lambda$1$0$2$0 = NotificationsScreentKt.NotificationsScreent$lambda$1$0$2$0(State.this, (LazyGridScope) obj);
@@ -303,8 +297,8 @@ public final class NotificationsScreentKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NotificationsScreentKt.NotificationsScreent$lambda$2(Function0.this, component, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -312,33 +306,32 @@ public final class NotificationsScreentKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit NotificationsScreent$lambda$1$0$2$0(State state, LazyGridScope LazyVerticalGrid) {
         Intrinsics.checkNotNullParameter(LazyVerticalGrid, "$this$LazyVerticalGrid");
         final List list = (List) state.getValue();
-        final NotificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$1 notificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$1 = new Function1() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$1
-            @Override // kotlin.jvm.functions.Function1
+        final NotificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$1 notificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$1 = new Function1() {
+            @Override
             public final Void invoke(NotificationModel notificationModel) {
                 return null;
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+            @Override
+            public Object invoke(Object obj) {
                 return invoke((NotificationModel) obj);
             }
         };
-        LazyVerticalGrid.items(list.size(), null, null, new Function1<Integer, Object>() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$4
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Integer num) {
+        LazyVerticalGrid.items(list.size(), null, null, new Function1<Integer, Object>() {
+            @Override
+            public Object invoke(Integer num) {
                 return invoke(num.intValue());
             }
 
             public final Object invoke(int i) {
                 return Function1.this.invoke(list.get(i));
             }
-        }, ComposableLambdaKt.composableLambdaInstance(-1117249557, true, new Function4<LazyGridItemScope, Integer, Composer, Integer, Unit>() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$NotificationsScreent$lambda$1$0$2$0$$inlined$items$default$5
-            @Override // kotlin.jvm.functions.Function4
-            public /* bridge */ /* synthetic */ Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
+        }, ComposableLambdaKt.composableLambdaInstance(-1117249557, true, new Function4<LazyGridItemScope, Integer, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
                 invoke(lazyGridItemScope, num.intValue(), composer, num2.intValue());
                 return Unit.INSTANCE;
             }
@@ -475,8 +468,8 @@ public final class NotificationsScreentKt {
             boolean z = (i2 & 14) == 4;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ServerTopBar$lambda$0$0$0$0$0;
                         ServerTopBar$lambda$0$0$0$0$0 = NotificationsScreentKt.ServerTopBar$lambda$0$0$0$0$0(Function0.this);
@@ -486,7 +479,7 @@ public final class NotificationsScreentKt {
                 startRestartGroup.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableSingletons$NotificationsScreentKt.INSTANCE.m9876getLambda$556808038$notifications(), startRestartGroup, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableSingletons$NotificationsScreentKt.INSTANCE.m9877getLambda$556808038$notifications(), startRestartGroup, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
             ImageKt.Image(PainterResources_androidKt.painterResource(R.drawable.notification_topbar_label, startRestartGroup, 0), (String) null, OffsetKt.m1010offsetVpY3zN4$default(SizeKt.m1103height3ABfNKs(Modifier.Companion, Dp.m8160constructorimpl(30.0f)), Dp.m8160constructorimpl(-Dp.m8160constructorimpl(12.0f)), 0.0f, 2, null), (Alignment) null, ContentScale.Companion.getFillHeight(), 0.0f, (ColorFilter) null, startRestartGroup, Painter.$stable | 25008, 104);
             startRestartGroup = startRestartGroup;
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -514,8 +507,8 @@ public final class NotificationsScreentKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.notifications.presentation.NotificationsScreentKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NotificationsScreentKt.ServerTopBar$lambda$1(Function0.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -523,7 +516,6 @@ public final class NotificationsScreentKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ServerTopBar$lambda$0$0$0$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;

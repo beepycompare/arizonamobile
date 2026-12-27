@@ -3,13 +3,10 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.networktasks.internal.RetryPolicyConfig;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class Km {
     public Map A;
     public W9 B;
-
-    /* renamed from: a  reason: collision with root package name */
-    public String f638a;
+    public String f637a;
     public List b;
     public String c;
     public String d;
@@ -27,14 +24,14 @@ public final class Km {
     public boolean p;
     public boolean q;
     public String r;
-    public C0329in s;
+    public C0330in s;
     public long t;
     public long u;
     public boolean v;
     public RetryPolicyConfig w;
-    public C0594t3 x;
-    public C0749z2 y;
-    public C0226en z;
+    public C0595t3 x;
+    public C0750z2 y;
+    public C0227en z;
 
     public Km(C4 c4) {
         this.m = c4;

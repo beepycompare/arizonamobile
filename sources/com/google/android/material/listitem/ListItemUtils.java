@@ -1,30 +1,38 @@
 package com.google.android.material.listitem;
-
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.core.view.GravityCompat;
-/* loaded from: classes4.dex */
 class ListItemUtils {
     private ListItemUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0028 A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean isRightAligned(View view) {
-        int i;
-        if (view.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
-            if (layoutParams.gravity != -1) {
-                i = layoutParams.gravity;
-                return (GravityCompat.getAbsoluteGravity(i, view.getLayoutDirection()) & 7) != 5;
-            }
-        }
-        i = GravityCompat.END;
-        if ((GravityCompat.getAbsoluteGravity(i, view.getLayoutDirection()) & 7) != 5) {
-        }
+    static boolean isRightAligned(android.view.View r3) {
+        /*
+            android.view.ViewGroup$LayoutParams r0 = r3.getLayoutParams()
+            boolean r0 = r0 instanceof android.widget.FrameLayout.LayoutParams
+            if (r0 == 0) goto L16
+            android.view.ViewGroup$LayoutParams r0 = r3.getLayoutParams()
+            android.widget.FrameLayout$LayoutParams r0 = (android.widget.FrameLayout.LayoutParams) r0
+            int r1 = r0.gravity
+            r2 = -1
+            if (r1 == r2) goto L16
+            int r0 = r0.gravity
+            goto L19
+        L16:
+            r0 = 8388613(0x800005, float:1.175495E-38)
+        L19:
+            int r3 = r3.getLayoutDirection()
+            int r3 = androidx.core.view.GravityCompat.getAbsoluteGravity(r0, r3)
+            r3 = r3 & 7
+            r0 = 5
+            if (r3 != r0) goto L28
+            r3 = 1
+            return r3
+        L28:
+            r3 = 0
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.listitem.ListItemUtils.isRightAligned(android.view.View):boolean");
     }
 }

@@ -19,7 +19,6 @@ import androidx.core.view.ViewCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import java.lang.reflect.Method;
 @Deprecated
-/* loaded from: classes2.dex */
 public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     private static final int ID_HOME = 16908332;
     private static final String TAG = "ActionBarDrawerToggle";
@@ -39,7 +38,6 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     private SlideDrawable mSlider;
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public interface Delegate {
         Drawable getThemeUpIndicator();
 
@@ -49,12 +47,11 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     }
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public interface DelegateProvider {
         Delegate getDrawerToggleDelegate();
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerStateChanged(int i) {
     }
 
@@ -153,7 +150,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         return false;
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerSlide(View view, float f) {
         float min;
         float position = this.mSlider.getPosition();
@@ -165,7 +162,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         this.mSlider.setPosition(min);
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerOpened(View view) {
         this.mSlider.setPosition(1.0f);
         if (this.mDrawerIndicatorEnabled) {
@@ -173,7 +170,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         }
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerClosed(View view) {
         this.mSlider.setPosition(0.0f);
         if (this.mDrawerIndicatorEnabled) {
@@ -224,7 +221,6 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class SetIndicatorInfo {
         Method mSetHomeActionContentDescription;
         Method mSetHomeAsUpIndicator;
@@ -252,9 +248,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class SlideDrawable extends InsetDrawable implements Drawable.Callback {
+    private class SlideDrawable extends InsetDrawable implements Drawable.Callback {
         private final boolean mHasMirroring;
         private float mOffset;
         private float mPosition;
@@ -280,7 +274,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             invalidateSelf();
         }
 
-        @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+        @Override
         public void draw(Canvas canvas) {
             copyBounds(this.mTmpRect);
             canvas.save();

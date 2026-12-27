@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.dsl;
 
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class Keys {
     protected String unpack(String[] strArr) {
         StringBuilder sb = new StringBuilder("[");
@@ -24,16 +23,14 @@ public class Keys {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void append(StringBuilder sb, String str, String str2) {
+    protected void append(StringBuilder sb, String str, String str2) {
         if (str2 != null) {
             sb.append(str);
             sb.append(":'").append(str2).append("',\n");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void append(StringBuilder sb, String str, float f) {
+    protected void append(StringBuilder sb, String str, float f) {
         if (Float.isNaN(f)) {
             return;
         }
@@ -41,16 +38,14 @@ public class Keys {
         sb.append(StringUtils.PROCESS_POSTFIX_DELIMITER).append(f).append(",\n");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void append(StringBuilder sb, String str, String[] strArr) {
+    protected void append(StringBuilder sb, String str, String[] strArr) {
         if (strArr != null) {
             sb.append(str);
             sb.append(StringUtils.PROCESS_POSTFIX_DELIMITER).append(unpack(strArr)).append(",\n");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void append(StringBuilder sb, String str, float[] fArr) {
+    protected void append(StringBuilder sb, String str, float[] fArr) {
         if (fArr != null) {
             sb.append(str);
             sb.append("percentWidth:").append(Arrays.toString(fArr)).append(",\n");

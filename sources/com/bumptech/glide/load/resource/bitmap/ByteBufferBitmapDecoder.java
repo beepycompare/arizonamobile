@@ -6,7 +6,6 @@ import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-/* loaded from: classes4.dex */
 public class ByteBufferBitmapDecoder implements ResourceDecoder<ByteBuffer, Bitmap> {
     private final Downsampler downsampler;
 
@@ -14,12 +13,12 @@ public class ByteBufferBitmapDecoder implements ResourceDecoder<ByteBuffer, Bitm
         this.downsampler = downsampler;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(ByteBuffer byteBuffer, Options options) {
         return this.downsampler.handles(byteBuffer);
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<Bitmap> decode(ByteBuffer byteBuffer, int i, int i2, Options options) throws IOException {
         return this.downsampler.decode(byteBuffer, i, i2, options);
     }

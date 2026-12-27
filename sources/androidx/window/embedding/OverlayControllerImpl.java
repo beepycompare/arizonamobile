@@ -31,9 +31,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: OverlayControllerImpl.kt */
 @Metadata(d1 = {"\u0000\u008e\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\"\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0011\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u001f\u001a\u00020 2\f\u0010!\u001a\b\u0012\u0004\u0012\u00020\u00150\"H\u0003J7\u0010#\u001a\u00020\r2\u0006\u0010$\u001a\u00020\u00152\b\u0010%\u001a\u0004\u0018\u00010\r2\u0006\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020+H\u0001¢\u0006\u0002\b,J\u0017\u0010-\u001a\u0004\u0018\u00010\r2\u0006\u0010.\u001a\u00020\u0015H\u0011¢\u0006\u0002\b/J\u001d\u00100\u001a\u00020 2\u0006\u0010.\u001a\u00020\u00152\u0006\u00101\u001a\u00020\rH\u0010¢\u0006\u0002\b2J\u0014\u00103\u001a\u000204*\u00020\r2\u0006\u00105\u001a\u000206H\u0002J\u0018\u00107\u001a\b\u0012\u0004\u0012\u00020\u00190\u001e*\b\u0012\u0004\u0012\u00020\u00190\u001eH\u0002J&\u00108\u001a\u00020 2\u0006\u0010.\u001a\u00020\u00152\u0006\u00109\u001a\u00020:2\f\u0010;\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bH\u0016J\f\u0010<\u001a\u00020\u001c*\u00020\u0019H\u0002J\u0016\u0010=\u001a\u00020 2\f\u0010;\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000RB\u0010\u000e\u001a\u0010\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\r\u0018\u00010\u000b2\u0014\u0010\n\u001a\u0010\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\r\u0018\u00010\u000b8@@@X\u0081\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001c\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\r0\u00148\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\r0\u00178\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u00190\u00178\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R.\u0010\u001a\u001a \u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001c0\u001b\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00190\u001e0\u001d0\u00178\u0002X\u0083\u0004¢\u0006\u0002\n\u0000¨\u0006>"}, d2 = {"Landroidx/window/embedding/OverlayControllerImpl;", "", "embeddingExtension", "Landroidx/window/extensions/embedding/ActivityEmbeddingComponent;", "adapter", "Landroidx/window/embedding/EmbeddingAdapter;", "<init>", "(Landroidx/window/extensions/embedding/ActivityEmbeddingComponent;Landroidx/window/embedding/EmbeddingAdapter;)V", "globalLock", "Ljava/util/concurrent/locks/ReentrantLock;", "value", "Lkotlin/Function1;", "Landroidx/window/embedding/OverlayAttributesCalculatorParams;", "Landroidx/window/embedding/OverlayAttributes;", "overlayAttributesCalculator", "getOverlayAttributesCalculator$window_release", "()Lkotlin/jvm/functions/Function1;", "setOverlayAttributesCalculator$window_release", "(Lkotlin/jvm/functions/Function1;)V", "overlayTagToDefaultAttributesMap", "", "", "overlayTagToCurrentAttributesMap", "Landroid/util/ArrayMap;", "overlayTagToContainerMap", "Landroidx/window/extensions/embedding/ActivityStack;", "overlayInfoToActivityStackCallbackMap", "Landroidx/core/util/Consumer;", "Landroidx/window/embedding/OverlayInfo;", "Landroidx/window/extensions/core/util/function/Consumer;", "", "cleanUpDismissedOverlayContainerRecords", "", "lastOverlayTags", "", "calculateOverlayAttributes", "tag", "initialOverlayAttrs", "windowMetrics", "Landroidx/window/layout/WindowMetrics;", "configuration", "Landroid/content/res/Configuration;", "windowLayoutInfo", "Landroidx/window/layout/WindowLayoutInfo;", "calculateOverlayAttributes$window_release", "getUpdatedOverlayAttributes", "overlayTag", "getUpdatedOverlayAttributes$window_release", "updateOverlayAttributes", "overlayAttributes", "updateOverlayAttributes$window_release", "toActivityStackAttributes", "Landroidx/window/extensions/embedding/ActivityStackAttributes;", "parentContainerInfo", "Landroidx/window/extensions/embedding/ParentContainerInfo;", "getOverlayContainers", "addOverlayInfoCallback", "executor", "Ljava/util/concurrent/Executor;", "overlayInfoCallback", "toOverlayInfo", "removeOverlayInfoCallback", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class OverlayControllerImpl {
     private final EmbeddingAdapter adapter;
     private final ActivityEmbeddingComponent embeddingExtension;
@@ -55,13 +53,13 @@ public class OverlayControllerImpl {
         this.overlayTagToContainerMap = new ArrayMap<>();
         this.overlayInfoToActivityStackCallbackMap = new ArrayMap<>();
         WindowSdkExtensions.Companion.getInstance().requireExtensionVersion$window_release(8);
-        embeddingExtension.setActivityStackAttributesCalculator(new Function() { // from class: androidx.window.embedding.OverlayControllerImpl$$ExternalSyntheticLambda0
+        embeddingExtension.setActivityStackAttributesCalculator(new Function() {
             public final Object apply(Object obj) {
                 return OverlayControllerImpl._init_$lambda$3(OverlayControllerImpl.this, (ActivityStackAttributesCalculatorParams) obj);
             }
         });
-        embeddingExtension.registerActivityStackCallback(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OverlayControllerActivityStackConsumer(new Function1() { // from class: androidx.window.embedding.OverlayControllerImpl$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        embeddingExtension.registerActivityStackCallback(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OverlayControllerActivityStackConsumer(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return OverlayControllerImpl._init_$lambda$6(OverlayControllerImpl.this, (List) obj);
             }
@@ -89,8 +87,7 @@ public class OverlayControllerImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final ActivityStackAttributes _init_$lambda$3(OverlayControllerImpl overlayControllerImpl, ActivityStackAttributesCalculatorParams activityStackAttributesCalculatorParams) {
+    static final ActivityStackAttributes _init_$lambda$3(OverlayControllerImpl overlayControllerImpl, ActivityStackAttributesCalculatorParams activityStackAttributesCalculatorParams) {
         ReentrantLock reentrantLock = overlayControllerImpl.globalLock;
         reentrantLock.lock();
         try {
@@ -132,8 +129,7 @@ public class OverlayControllerImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$6(OverlayControllerImpl overlayControllerImpl, List activityStacks) {
+    static final Unit _init_$lambda$6(OverlayControllerImpl overlayControllerImpl, List activityStacks) {
         Intrinsics.checkNotNullParameter(activityStacks, "activityStacks");
         ReentrantLock reentrantLock = overlayControllerImpl.globalLock;
         reentrantLock.lock();
@@ -263,8 +259,8 @@ public class OverlayControllerImpl {
         ReentrantLock reentrantLock = this.globalLock;
         reentrantLock.lock();
         try {
-            Consumer2 consumer2 = new Consumer2() { // from class: androidx.window.embedding.OverlayControllerImpl$$ExternalSyntheticLambda2
-                @Override // androidx.window.reflection.Consumer2
+            Consumer2 consumer2 = new Consumer2() {
+                @Override
                 public final void accept(Object obj) {
                     OverlayControllerImpl.addOverlayInfoCallback$lambda$11$lambda$10(overlayTag, this, overlayInfoCallback, (List) obj);
                 }
@@ -277,8 +273,7 @@ public class OverlayControllerImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void addOverlayInfoCallback$lambda$11$lambda$10(String str, OverlayControllerImpl overlayControllerImpl, Consumer consumer, List activityStacks) {
+    static final void addOverlayInfoCallback$lambda$11$lambda$10(String str, OverlayControllerImpl overlayControllerImpl, Consumer consumer, List activityStacks) {
         OverlayInfo overlayInfo;
         Intrinsics.checkNotNullParameter(activityStacks, "activityStacks");
         ArrayList arrayList = new ArrayList();

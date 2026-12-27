@@ -43,12 +43,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SettingsTopBar.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001ag\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00010\u00072\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00010\u00072\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00010\u00072\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00010\u0007H\u0007b\u0002\b\fb\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u000f¢\u0006\u0002\u0010\u000b¨\u0006\u0010"}, d2 = {"SettingsTopBar", "", "uiState", "Lcom/miami/game/feature/settings/ui/model/SettingsUiState;", "modifier", "Landroidx/compose/ui/Modifier;", "onRepairGame", "Lkotlin/Function0;", "onBack", "onSupport", "onTech", "(Lcom/miami/game/feature/settings/ui/model/SettingsUiState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "settings"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SettingsTopBarKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SettingsTopBar$lambda$1(SettingsUiState settingsUiState, Modifier modifier, Function0 function0, Function0 function02, Function0 function03, Function0 function04, int i, Composer composer, int i2) {
+    static final Unit SettingsTopBar$lambda$1(SettingsUiState settingsUiState, Modifier modifier, Function0 function0, Function0 function02, Function0 function03, Function0 function04, int i, Composer composer, int i2) {
         SettingsTopBar(settingsUiState, modifier, function0, function02, function03, function04, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -170,10 +167,10 @@ public final class SettingsTopBarKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance2 = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -782216228, "C45@1657L377,55@2078L42,54@2051L277,61@2345L28,64@2521L13,62@2390L162:SettingsTopBar.kt#1gr92h");
-            ScalingButtonKt.ScalingButton(onBack, null, ComposableSingletons$SettingsTopBarKt.INSTANCE.m9896getLambda$1729539213$settings(), startRestartGroup, ((i3 >> 9) & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+            ScalingButtonKt.ScalingButton(onBack, null, ComposableSingletons$SettingsTopBarKt.INSTANCE.m9897getLambda$1729539213$settings(), startRestartGroup, ((i3 >> 9) & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 2);
             ImageKt.Image(PainterResources_androidKt.painterResource(R.drawable.settings_label, startRestartGroup, 0), (String) null, OffsetKt.m1010offsetVpY3zN4$default(SizeKt.m1103height3ABfNKs(Modifier.Companion, Dp.m8160constructorimpl(36.0f)), Dp.m8160constructorimpl(-Dp.m8160constructorimpl(12.0f)), 0.0f, 2, null), (Alignment) null, ContentScale.Companion.getFillHeight(), 0.0f, (ColorFilter) null, startRestartGroup, Painter.$stable | 25008, 104);
             SpacerKt.Spacer(SizeKt.m1122width3ABfNKs(Modifier.Companion, Dp.m8160constructorimpl(6.0f)), startRestartGroup, 6);
-            TextKt.m3157TextNvy7gAk("ВЕРСИЯ " + uiState.getAppVersion(), Modifier.Companion, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(11.0f), startRestartGroup, 6), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, startRestartGroup, 432, 0, 262120);
+            TextKt.m3157TextNvy7gAk("ВЕРСИЯ " + uiState.getAppVersion(), Modifier.Companion, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(11.0f), startRestartGroup, 6), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, startRestartGroup, 432, 0, 262120);
             startRestartGroup = startRestartGroup;
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -215,8 +212,8 @@ public final class SettingsTopBarKt {
                 boolean z = (458752 & i3) == 131072;
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit SettingsTopBar$lambda$0$0$1$0$0;
                             SettingsTopBar$lambda$0$0$1$0$0 = SettingsTopBarKt.SettingsTopBar$lambda$0$0$1$0$0(Function0.this);
@@ -226,8 +223,8 @@ public final class SettingsTopBarKt {
                     startRestartGroup.updateRememberedValue(rememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                ScalingButtonKt.ScalingButton((Function0) rememberedValue, Modifier.Companion, ComposableLambdaKt.rememberComposableLambda(-708380511, true, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function3
+                ScalingButtonKt.ScalingButton((Function0) rememberedValue, Modifier.Companion, ComposableLambdaKt.rememberComposableLambda(-708380511, true, new Function3() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         Unit SettingsTopBar$lambda$0$0$1$1;
                         SettingsTopBar$lambda$0$0$1$1 = SettingsTopBarKt.SettingsTopBar$lambda$0$0$1$1(Modifier.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -243,8 +240,8 @@ public final class SettingsTopBarKt {
             boolean z2 = (57344 & i3) == 16384;
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SettingsTopBar$lambda$0$0$1$2$0;
                         SettingsTopBar$lambda$0$0$1$2$0 = SettingsTopBarKt.SettingsTopBar$lambda$0$0$1$2$0(Function0.this);
@@ -254,8 +251,8 @@ public final class SettingsTopBarKt {
                 startRestartGroup.updateRememberedValue(rememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue2, Modifier.Companion, ComposableLambdaKt.rememberComposableLambda(1097723868, true, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function3
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue2, Modifier.Companion, ComposableLambdaKt.rememberComposableLambda(1097723868, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Unit SettingsTopBar$lambda$0$0$1$3;
                     SettingsTopBar$lambda$0$0$1$3 = SettingsTopBarKt.SettingsTopBar$lambda$0$0$1$3(Modifier.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -266,8 +263,8 @@ public final class SettingsTopBarKt {
             boolean z3 = (i3 & 896) == 256;
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (z3 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SettingsTopBar$lambda$0$0$1$4$0;
                         SettingsTopBar$lambda$0$0$1$4$0 = SettingsTopBarKt.SettingsTopBar$lambda$0$0$1$4$0(Function0.this);
@@ -277,8 +274,8 @@ public final class SettingsTopBarKt {
                 startRestartGroup.updateRememberedValue(rememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue3, Modifier.Companion, ComposableLambdaKt.rememberComposableLambda(-1292796603, true, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function3
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue3, Modifier.Companion, ComposableLambdaKt.rememberComposableLambda(-1292796603, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Unit SettingsTopBar$lambda$0$0$1$5;
                     SettingsTopBar$lambda$0$0$1$5 = SettingsTopBarKt.SettingsTopBar$lambda$0$0$1$5(Modifier.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -310,8 +307,8 @@ public final class SettingsTopBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.settings.ui.compose.SettingsTopBarKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SettingsTopBarKt.SettingsTopBar$lambda$1(SettingsUiState.this, modifier, onRepairGame, onBack, onSupport, onTech, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -319,13 +316,11 @@ public final class SettingsTopBarKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsTopBar$lambda$0$0$1$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsTopBar$lambda$0$0$1$1(Modifier modifier, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C77@2955L39,77@2939L87:SettingsTopBar.kt#1gr92h");
@@ -343,13 +338,11 @@ public final class SettingsTopBarKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsTopBar$lambda$0$0$1$2$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsTopBar$lambda$0$0$1$3(Modifier modifier, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C84@3241L42,84@3225L90:SettingsTopBar.kt#1gr92h");
@@ -367,13 +360,11 @@ public final class SettingsTopBarKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsTopBar$lambda$0$0$1$4$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SettingsTopBar$lambda$0$0$1$5(Modifier modifier, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C90@3511L46,90@3495L94:SettingsTopBar.kt#1gr92h");

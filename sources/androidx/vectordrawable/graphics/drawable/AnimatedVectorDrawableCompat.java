@@ -26,7 +26,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes3.dex */
 public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implements Animatable2Compat {
     private static final String ANIMATED_VECTOR = "animated-vector";
     private static final boolean DBG_ANIMATION_VECTOR_DRAWABLE = false;
@@ -40,73 +39,73 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
     final Drawable.Callback mCallback;
     private Context mContext;
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void clearColorFilter() {
+    @Override
+    public void clearColorFilter() {
         super.clearColorFilter();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ Drawable getCurrent() {
+    @Override
+    public Drawable getCurrent() {
         return super.getCurrent();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ int getMinimumHeight() {
+    @Override
+    public int getMinimumHeight() {
         return super.getMinimumHeight();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ int getMinimumWidth() {
+    @Override
+    public int getMinimumWidth() {
         return super.getMinimumWidth();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ boolean getPadding(Rect rect) {
+    @Override
+    public boolean getPadding(Rect rect) {
         return super.getPadding(rect);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ int[] getState() {
+    @Override
+    public int[] getState() {
         return super.getState();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ Region getTransparentRegion() {
+    @Override
+    public Region getTransparentRegion() {
         return super.getTransparentRegion();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void jumpToCurrentState() {
+    @Override
+    public void jumpToCurrentState() {
         super.jumpToCurrentState();
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setChangingConfigurations(int i) {
+    @Override
+    public void setChangingConfigurations(int i) {
         super.setChangingConfigurations(i);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setColorFilter(int i, PorterDuff.Mode mode) {
+    @Override
+    public void setColorFilter(int i, PorterDuff.Mode mode) {
         super.setColorFilter(i, mode);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setFilterBitmap(boolean z) {
+    @Override
+    public void setFilterBitmap(boolean z) {
         super.setFilterBitmap(z);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setHotspot(float f, float f2) {
+    @Override
+    public void setHotspot(float f, float f2) {
         super.setHotspot(f, f2);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setHotspotBounds(int i, int i2, int i3, int i4) {
+    @Override
+    public void setHotspotBounds(int i, int i2, int i3, int i4) {
         super.setHotspotBounds(i, i2, i3, i4);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ boolean setState(int[] iArr) {
+    @Override
+    public boolean setState(int[] iArr) {
         return super.setState(iArr);
     }
 
@@ -122,18 +121,18 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         this.mArgbEvaluator = null;
         this.mAnimatorListener = null;
         this.mAnimationCallbacks = null;
-        Drawable.Callback callback = new Drawable.Callback() { // from class: androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat.1
-            @Override // android.graphics.drawable.Drawable.Callback
+        Drawable.Callback callback = new Drawable.Callback() {
+            @Override
             public void invalidateDrawable(Drawable drawable) {
                 AnimatedVectorDrawableCompat.this.invalidateSelf();
             }
 
-            @Override // android.graphics.drawable.Drawable.Callback
+            @Override
             public void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
                 AnimatedVectorDrawableCompat.this.scheduleSelf(runnable, j);
             }
 
-            @Override // android.graphics.drawable.Drawable.Callback
+            @Override
             public void unscheduleDrawable(Drawable drawable, Runnable runnable) {
                 AnimatedVectorDrawableCompat.this.unscheduleSelf(runnable);
             }
@@ -147,7 +146,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (this.mDelegateDrawable != null) {
             this.mDelegateDrawable.mutate();
@@ -169,7 +168,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return animatedVectorDrawableCompat;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         if (this.mDelegateDrawable != null) {
             return new AnimatedVectorDrawableDelegateState(this.mDelegateDrawable.getConstantState());
@@ -177,7 +176,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getChangingConfigurations() {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.getChangingConfigurations();
@@ -185,7 +184,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mChangingConfigurations | super.getChangingConfigurations();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (this.mDelegateDrawable != null) {
             this.mDelegateDrawable.draw(canvas);
@@ -197,7 +196,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         if (this.mDelegateDrawable != null) {
             this.mDelegateDrawable.setBounds(rect);
@@ -206,7 +205,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.setState(iArr);
@@ -214,7 +213,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.setState(iArr);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
+    @Override
     protected boolean onLevelChange(int i) {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.setLevel(i);
@@ -222,7 +221,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.setLevel(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         if (this.mDelegateDrawable != null) {
             return DrawableCompat.getAlpha(this.mDelegateDrawable);
@@ -230,7 +229,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.getAlpha();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         if (this.mDelegateDrawable != null) {
             this.mDelegateDrawable.setAlpha(i);
@@ -239,7 +238,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         if (this.mDelegateDrawable != null) {
             this.mDelegateDrawable.setColorFilter(colorFilter);
@@ -248,7 +247,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public ColorFilter getColorFilter() {
         if (this.mDelegateDrawable != null) {
             return DrawableCompat.getColorFilter(this.mDelegateDrawable);
@@ -256,7 +255,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.getColorFilter();
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTint(int i) {
         if (this.mDelegateDrawable != null) {
             DrawableCompat.setTint(this.mDelegateDrawable, i);
@@ -265,7 +264,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         if (this.mDelegateDrawable != null) {
             DrawableCompat.setTintList(this.mDelegateDrawable, colorStateList);
@@ -274,7 +273,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         if (this.mDelegateDrawable != null) {
             DrawableCompat.setTintMode(this.mDelegateDrawable, mode);
@@ -283,7 +282,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.setVisible(z, z2);
@@ -292,7 +291,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return super.setVisible(z, z2);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.isStateful();
@@ -300,7 +299,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.isStateful();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.getOpacity();
@@ -308,7 +307,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.getOpacity();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.getIntrinsicWidth();
@@ -316,7 +315,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.getIntrinsicWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         if (this.mDelegateDrawable != null) {
             return this.mDelegateDrawable.getIntrinsicHeight();
@@ -324,7 +323,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.getIntrinsicHeight();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isAutoMirrored() {
         if (this.mDelegateDrawable != null) {
             return DrawableCompat.isAutoMirrored(this.mDelegateDrawable);
@@ -332,7 +331,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.isAutoMirrored();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAutoMirrored(boolean z) {
         if (this.mDelegateDrawable != null) {
             DrawableCompat.setAutoMirrored(this.mDelegateDrawable, z);
@@ -341,7 +340,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
         if (this.mDelegateDrawable != null) {
             DrawableCompat.inflate(this.mDelegateDrawable, resources, xmlPullParser, attributeSet, theme);
@@ -388,19 +387,19 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         this.mAnimatedVectorState.setupAnimatorSet();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) throws XmlPullParserException, IOException {
         inflate(resources, xmlPullParser, attributeSet, null);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.VectorDrawableCommon, android.graphics.drawable.Drawable
+    @Override
     public void applyTheme(Resources.Theme theme) {
         if (this.mDelegateDrawable != null) {
             DrawableCompat.applyTheme(this.mDelegateDrawable, theme);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean canApplyTheme() {
         if (this.mDelegateDrawable != null) {
             return DrawableCompat.canApplyTheme(this.mDelegateDrawable);
@@ -408,7 +407,6 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return false;
     }
 
-    /* loaded from: classes3.dex */
     private static class AnimatedVectorDrawableDelegateState extends Drawable.ConstantState {
         private final Drawable.ConstantState mDelegateState;
 
@@ -416,7 +414,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
             this.mDelegateState = constantState;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             AnimatedVectorDrawableCompat animatedVectorDrawableCompat = new AnimatedVectorDrawableCompat();
             animatedVectorDrawableCompat.mDelegateDrawable = this.mDelegateState.newDrawable();
@@ -424,7 +422,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
             return animatedVectorDrawableCompat;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             AnimatedVectorDrawableCompat animatedVectorDrawableCompat = new AnimatedVectorDrawableCompat();
             animatedVectorDrawableCompat.mDelegateDrawable = this.mDelegateState.newDrawable(resources);
@@ -432,7 +430,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
             return animatedVectorDrawableCompat;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources, Resources.Theme theme) {
             AnimatedVectorDrawableCompat animatedVectorDrawableCompat = new AnimatedVectorDrawableCompat();
             animatedVectorDrawableCompat.mDelegateDrawable = this.mDelegateState.newDrawable(resources, theme);
@@ -440,20 +438,18 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
             return animatedVectorDrawableCompat;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public boolean canApplyTheme() {
             return this.mDelegateState.canApplyTheme();
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return this.mDelegateState.getChangingConfigurations();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class AnimatedVectorDrawableCompatState extends Drawable.ConstantState {
+    private static class AnimatedVectorDrawableCompatState extends Drawable.ConstantState {
         AnimatorSet mAnimatorSet;
         ArrayList<Animator> mAnimators;
         int mChangingConfigurations;
@@ -495,17 +491,17 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
             }
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             throw new IllegalStateException("No constant state support for SDK < 24.");
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             throw new IllegalStateException("No constant state support for SDK < 24.");
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return this.mChangingConfigurations;
         }
@@ -547,7 +543,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         this.mAnimatedVectorState.mTargetNameMap.put(animator, str);
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public boolean isRunning() {
         if (this.mDelegateDrawable != null) {
             return ((AnimatedVectorDrawable) this.mDelegateDrawable).isRunning();
@@ -555,7 +551,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mAnimatorSet.isRunning();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void start() {
         if (this.mDelegateDrawable != null) {
             ((AnimatedVectorDrawable) this.mDelegateDrawable).start();
@@ -566,7 +562,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void stop() {
         if (this.mDelegateDrawable != null) {
             ((AnimatedVectorDrawable) this.mDelegateDrawable).stop();
@@ -579,7 +575,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return animatedVectorDrawable.unregisterAnimationCallback(animationCallback.getPlatformCallback());
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override
     public void registerAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
         if (this.mDelegateDrawable != null) {
             registerPlatformCallback((AnimatedVectorDrawable) this.mDelegateDrawable, animationCallback);
@@ -593,8 +589,8 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
             }
             this.mAnimationCallbacks.add(animationCallback);
             if (this.mAnimatorListener == null) {
-                this.mAnimatorListener = new AnimatorListenerAdapter() { // from class: androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat.2
-                    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                this.mAnimatorListener = new AnimatorListenerAdapter() {
+                    @Override
                     public void onAnimationStart(Animator animator) {
                         ArrayList arrayList = new ArrayList(AnimatedVectorDrawableCompat.this.mAnimationCallbacks);
                         int size = arrayList.size();
@@ -603,7 +599,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
                         }
                     }
 
-                    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                    @Override
                     public void onAnimationEnd(Animator animator) {
                         ArrayList arrayList = new ArrayList(AnimatedVectorDrawableCompat.this.mAnimationCallbacks);
                         int size = arrayList.size();
@@ -628,7 +624,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override
     public boolean unregisterAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
         if (this.mDelegateDrawable != null) {
             unregisterPlatformCallback((AnimatedVectorDrawable) this.mDelegateDrawable, animationCallback);
@@ -644,7 +640,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return remove;
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override
     public void clearAnimationCallbacks() {
         if (this.mDelegateDrawable != null) {
             ((AnimatedVectorDrawable) this.mDelegateDrawable).clearAnimationCallbacks();

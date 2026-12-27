@@ -1,15 +1,12 @@
 package com.google.firebase.crashlytics.internal.common;
 
 import com.google.firebase.crashlytics.internal.common.InstallIdProvider;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class AutoValue_InstallIdProvider_InstallIds extends InstallIdProvider.InstallIds {
+final class AutoValue_InstallIdProvider_InstallIds extends InstallIdProvider.InstallIds {
     private final String crashlyticsInstallId;
     private final String firebaseAuthenticationToken;
     private final String firebaseInstallationId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_InstallIdProvider_InstallIds(String str, String str2, String str3) {
+    AutoValue_InstallIdProvider_InstallIds(String str, String str2, String str3) {
         if (str == null) {
             throw new NullPointerException("Null crashlyticsInstallId");
         }
@@ -18,17 +15,17 @@ public final class AutoValue_InstallIdProvider_InstallIds extends InstallIdProvi
         this.firebaseAuthenticationToken = str3;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.InstallIdProvider.InstallIds
+    @Override
     public String getCrashlyticsInstallId() {
         return this.crashlyticsInstallId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.InstallIdProvider.InstallIds
+    @Override
     public String getFirebaseInstallationId() {
         return this.firebaseInstallationId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.InstallIdProvider.InstallIds
+    @Override
     public String getFirebaseAuthenticationToken() {
         return this.firebaseAuthenticationToken;
     }

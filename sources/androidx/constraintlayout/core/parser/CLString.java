@@ -1,5 +1,4 @@
 package androidx.constraintlayout.core.parser;
-/* loaded from: classes2.dex */
 public class CLString extends CLElement {
     public CLString(char[] cArr) {
         super(cArr);
@@ -16,15 +15,13 @@ public class CLString extends CLElement {
         return cLString;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toJSON() {
+    @Override
+    protected String toJSON() {
         return "'" + content() + "'";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toFormattedJSON(int i, int i2) {
+    @Override
+    protected String toFormattedJSON(int i, int i2) {
         StringBuilder sb = new StringBuilder();
         addIndent(sb, i);
         sb.append("'");
@@ -33,7 +30,7 @@ public class CLString extends CLElement {
         return sb.toString();
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -44,7 +41,7 @@ public class CLString extends CLElement {
         return super.equals(obj);
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public int hashCode() {
         return super.hashCode();
     }

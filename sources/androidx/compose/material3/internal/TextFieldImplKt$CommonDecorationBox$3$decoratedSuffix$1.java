@@ -23,33 +23,27 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldImpl.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ TextStyle $bodyLarge;
-    final /* synthetic */ State<Float> $prefixSuffixAlpha;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $suffix;
-    final /* synthetic */ long $suffixColor;
+final class TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1 implements Function2<Composer, Integer, Unit> {
+    final TextStyle $bodyLarge;
+    final State<Float> $prefixSuffixAlpha;
+    final Function2<Composer, Integer, Unit> $suffix;
+    final long $suffixColor;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1(State<Float> state, long j, TextStyle textStyle, Function2<? super Composer, ? super Integer, Unit> function2) {
+    TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1(State<Float> state, long j, TextStyle textStyle, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$prefixSuffixAlpha = state;
         this.$suffixColor = j;
         this.$bodyLarge = textStyle;
         this.$suffix = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(State state, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(State state, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(((Number) state.getValue()).floatValue());
         return Unit.INSTANCE;
     }
@@ -69,8 +63,8 @@ public final class TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1 imple
         final State<Float> state = this.$prefixSuffixAlpha;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.internal.TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TextFieldImplKt$CommonDecorationBox$3$decoratedSuffix$1.invoke$lambda$1$lambda$0(State.this, (GraphicsLayerScope) obj);
                 }

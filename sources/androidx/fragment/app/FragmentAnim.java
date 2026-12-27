@@ -13,13 +13,11 @@ import android.view.animation.AnimationUtils;
 import android.view.animation.Transformation;
 import androidx.core.view.OneShotPreDrawListener;
 import androidx.fragment.R;
-/* loaded from: classes2.dex */
 class FragmentAnim {
     private FragmentAnim() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AnimationOrAnimator loadAnimation(Context context, Fragment fragment, boolean z, boolean z2) {
+    static AnimationOrAnimator loadAnimation(Context context, Fragment fragment, boolean z, boolean z2) {
         int nextTransition = fragment.getNextTransition();
         int nextAnim = getNextAnim(fragment, z, z2);
         fragment.setAnimations(0, 0, 0, 0);
@@ -113,7 +111,6 @@ class FragmentAnim {
         return resourceId;
     }
 
-    /* loaded from: classes2.dex */
     static class AnimationOrAnimator {
         public final Animation animation;
         public final Animator animator;
@@ -135,7 +132,6 @@ class FragmentAnim {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class EndViewTransitionAnimation extends AnimationSet implements Runnable {
         private boolean mAnimating;
         private final View mChild;
@@ -143,8 +139,7 @@ class FragmentAnim {
         private final ViewGroup mParent;
         private boolean mTransitionEnded;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public EndViewTransitionAnimation(Animation animation, ViewGroup viewGroup, View view) {
+        EndViewTransitionAnimation(Animation animation, ViewGroup viewGroup, View view) {
             super(false);
             this.mAnimating = true;
             this.mParent = viewGroup;
@@ -153,7 +148,7 @@ class FragmentAnim {
             viewGroup.post(this);
         }
 
-        @Override // android.view.animation.AnimationSet, android.view.animation.Animation
+        @Override
         public boolean getTransformation(long j, Transformation transformation) {
             this.mAnimating = true;
             if (this.mEnded) {
@@ -166,7 +161,7 @@ class FragmentAnim {
             return true;
         }
 
-        @Override // android.view.animation.Animation
+        @Override
         public boolean getTransformation(long j, Transformation transformation, float f) {
             this.mAnimating = true;
             if (this.mEnded) {
@@ -179,7 +174,7 @@ class FragmentAnim {
             return true;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (!this.mEnded && this.mAnimating) {
                 this.mAnimating = false;

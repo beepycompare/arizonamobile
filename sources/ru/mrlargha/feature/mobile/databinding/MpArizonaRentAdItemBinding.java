@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentAdItemBinding implements ViewBinding {
     public final CustomCardView basementContainer;
     public final CustomCardView btnDeleteAd;
@@ -54,7 +53,7 @@ public final class MpArizonaRentAdItemBinding implements ViewBinding {
         this.xContainer = customCardView9;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

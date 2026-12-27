@@ -14,7 +14,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableReduceMaybe<T> extends Maybe<T> implements HasUpstreamPublisher<T>, FuseToFlowable<T> {
     final BiFunction<T, T, T> reducer;
     final Flowable<T> source;
@@ -24,22 +23,21 @@ public final class FlowableReduceMaybe<T> extends Maybe<T> implements HasUpstrea
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamPublisher
+    @Override
     public Publisher<T> source() {
         return this.source;
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToFlowable
+    @Override
     public Flowable<T> fuseToFlowable() {
         return RxJavaPlugins.onAssembly(new FlowableReduce(this.source, this.reducer));
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe((FlowableSubscriber) new ReduceSubscriber(maybeObserver, this.reducer));
     }
 
-    /* loaded from: classes5.dex */
     static final class ReduceSubscriber<T> implements FlowableSubscriber<T>, Disposable {
         boolean done;
         final MaybeObserver<? super T> downstream;
@@ -52,18 +50,18 @@ public final class FlowableReduceMaybe<T> extends Maybe<T> implements HasUpstrea
             this.reducer = biFunction;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.done = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.done;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -72,7 +70,7 @@ public final class FlowableReduceMaybe<T> extends Maybe<T> implements HasUpstrea
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -91,7 +89,7 @@ public final class FlowableReduceMaybe<T> extends Maybe<T> implements HasUpstrea
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -101,7 +99,7 @@ public final class FlowableReduceMaybe<T> extends Maybe<T> implements HasUpstrea
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

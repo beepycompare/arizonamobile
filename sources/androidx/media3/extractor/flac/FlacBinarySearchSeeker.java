@@ -6,12 +6,10 @@ import androidx.media3.extractor.FlacFrameReader;
 import androidx.media3.extractor.FlacStreamMetadata;
 import java.io.IOException;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 final class FlacBinarySearchSeeker extends BinarySearchSeeker {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public FlacBinarySearchSeeker(final FlacStreamMetadata flacStreamMetadata, int i, long j, long j2) {
-        super(new BinarySearchSeeker.SeekTimestampConverter() { // from class: androidx.media3.extractor.flac.FlacBinarySearchSeeker$$ExternalSyntheticLambda0
-            @Override // androidx.media3.extractor.BinarySearchSeeker.SeekTimestampConverter
+        super(new BinarySearchSeeker.SeekTimestampConverter() {
+            @Override
             public final long timeUsToTargetTime(long j3) {
                 return FlacStreamMetadata.this.getSampleNumber(j3);
             }
@@ -19,7 +17,6 @@ final class FlacBinarySearchSeeker extends BinarySearchSeeker {
         Objects.requireNonNull(flacStreamMetadata);
     }
 
-    /* loaded from: classes3.dex */
     private static final class FlacTimestampSeeker implements BinarySearchSeeker.TimestampSeeker {
         private final FlacStreamMetadata flacStreamMetadata;
         private final int frameStartMarker;
@@ -31,7 +28,7 @@ final class FlacBinarySearchSeeker extends BinarySearchSeeker {
             this.sampleNumberHolder = new FlacFrameReader.SampleNumberHolder();
         }
 
-        @Override // androidx.media3.extractor.BinarySearchSeeker.TimestampSeeker
+        @Override
         public BinarySearchSeeker.TimestampSearchResult searchForTimestamp(ExtractorInput extractorInput, long j) throws IOException {
             long position = extractorInput.getPosition();
             long findNextFrame = findNextFrame(extractorInput);

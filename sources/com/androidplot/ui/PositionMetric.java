@@ -1,46 +1,41 @@
 package com.androidplot.ui;
 
 import java.lang.Enum;
-/* loaded from: classes3.dex */
 public abstract class PositionMetric<LayoutType extends Enum> extends LayoutMetric<LayoutType> {
 
-    /* loaded from: classes3.dex */
     protected enum LayoutMode {
         ABSOLUTE,
         RELATIVE
     }
 
-    /* loaded from: classes3.dex */
     protected enum Origin {
         FROM_BEGINING,
         FROM_CENTER,
         FROM_END
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ Enum getLayoutType() {
+    @Override
+    public Enum getLayoutType() {
         return super.getLayoutType();
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ float getValue() {
+    @Override
+    public float getValue() {
         return super.getValue();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ void set(float f, Enum r2) {
+    @Override
+    public void set(float f, Enum r2) {
         super.set(f, r2);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ void setLayoutType(Enum r1) {
+    @Override
+    public void setLayoutType(Enum r1) {
         super.setLayoutType(r1);
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ void setValue(float f) {
+    @Override
+    public void setValue(float f) {
         super.setValue(f);
     }
 
@@ -48,8 +43,7 @@ public abstract class PositionMetric<LayoutType extends Enum> extends LayoutMetr
         super(f, layouttype);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static void validateValue(float f, LayoutMode layoutMode) throws IllegalArgumentException {
+    protected static void validateValue(float f, LayoutMode layoutMode) throws IllegalArgumentException {
         int i = AnonymousClass1.$SwitchMap$com$androidplot$ui$PositionMetric$LayoutMode[layoutMode.ordinal()];
         if (i != 1) {
             if (i != 2) {
@@ -61,11 +55,9 @@ public abstract class PositionMetric<LayoutType extends Enum> extends LayoutMetr
         }
     }
 
-    /* renamed from: com.androidplot.ui.PositionMetric$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$PositionMetric$LayoutMode;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$PositionMetric$Origin;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$PositionMetric$LayoutMode;
+        static final int[] $SwitchMap$com$androidplot$ui$PositionMetric$Origin;
 
         static {
             int[] iArr = new int[Origin.values().length];
@@ -95,8 +87,7 @@ public abstract class PositionMetric<LayoutType extends Enum> extends LayoutMetr
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getAbsolutePosition(float f, Origin origin) {
+    protected float getAbsolutePosition(float f, Origin origin) {
         int i = AnonymousClass1.$SwitchMap$com$androidplot$ui$PositionMetric$Origin[origin.ordinal()];
         if (i != 1) {
             if (i != 2) {
@@ -110,8 +101,7 @@ public abstract class PositionMetric<LayoutType extends Enum> extends LayoutMetr
         return getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getRelativePosition(float f, Origin origin) {
+    protected float getRelativePosition(float f, Origin origin) {
         int i = AnonymousClass1.$SwitchMap$com$androidplot$ui$PositionMetric$Origin[origin.ordinal()];
         if (i != 1) {
             if (i == 2) {

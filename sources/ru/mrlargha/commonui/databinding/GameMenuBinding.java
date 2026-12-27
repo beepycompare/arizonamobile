@@ -12,7 +12,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class GameMenuBinding implements ViewBinding {
     public final RelativeLayout elementAnimations;
     public final RelativeLayout elementAwards;
@@ -54,7 +53,7 @@ public final class GameMenuBinding implements ViewBinding {
         this.scrollContainer = scrollContainer;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

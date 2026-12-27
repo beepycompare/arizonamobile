@@ -16,7 +16,6 @@ import androidx.preference.Preference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class PreferenceGroup extends Preference {
     private static final String TAG = "PreferenceGroup";
     private boolean mAttachedToHierarchy;
@@ -29,20 +28,17 @@ public abstract class PreferenceGroup extends Preference {
     private boolean mOrderingAsAdded;
     private final List<Preference> mPreferences;
 
-    /* loaded from: classes3.dex */
     public interface OnExpandButtonClickListener {
         void onExpandButtonClick();
     }
 
-    /* loaded from: classes3.dex */
     public interface PreferencePositionCallback {
         int getPreferenceAdapterPosition(Preference preference);
 
         int getPreferenceAdapterPosition(String str);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean isOnSameScreenAsChildren() {
+    protected boolean isOnSameScreenAsChildren() {
         return true;
     }
 
@@ -55,8 +51,8 @@ public abstract class PreferenceGroup extends Preference {
         this.mAttachedToHierarchy = false;
         this.mInitialExpandedChildrenCount = Integer.MAX_VALUE;
         this.mOnExpandButtonClickListener = null;
-        this.mClearRecycleCacheRunnable = new Runnable() { // from class: androidx.preference.PreferenceGroup.1
-            @Override // java.lang.Runnable
+        this.mClearRecycleCacheRunnable = new Runnable() {
+            @Override
             public void run() {
                 synchronized (this) {
                     PreferenceGroup.this.mIdRecycleCache.clear();
@@ -248,7 +244,7 @@ public abstract class PreferenceGroup extends Preference {
         return this.mOnExpandButtonClickListener;
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onAttached() {
         super.onAttached();
         this.mAttachedToHierarchy = true;
@@ -258,7 +254,7 @@ public abstract class PreferenceGroup extends Preference {
         }
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onDetached() {
         super.onDetached();
         this.mAttachedToHierarchy = false;
@@ -268,7 +264,7 @@ public abstract class PreferenceGroup extends Preference {
         }
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void notifyDependencyChange(boolean z) {
         super.notifyDependencyChange(z);
         int preferenceCount = getPreferenceCount();
@@ -277,16 +273,14 @@ public abstract class PreferenceGroup extends Preference {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void sortPreferences() {
+    void sortPreferences() {
         synchronized (this) {
             Collections.sort(this.mPreferences);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void dispatchSaveInstanceState(Bundle bundle) {
+    @Override
+    protected void dispatchSaveInstanceState(Bundle bundle) {
         super.dispatchSaveInstanceState(bundle);
         int preferenceCount = getPreferenceCount();
         for (int i = 0; i < preferenceCount; i++) {
@@ -294,9 +288,8 @@ public abstract class PreferenceGroup extends Preference {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void dispatchRestoreInstanceState(Bundle bundle) {
+    @Override
+    protected void dispatchRestoreInstanceState(Bundle bundle) {
         super.dispatchRestoreInstanceState(bundle);
         int preferenceCount = getPreferenceCount();
         for (int i = 0; i < preferenceCount; i++) {
@@ -304,15 +297,13 @@ public abstract class PreferenceGroup extends Preference {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         return new SavedState(super.onSaveInstanceState(), this.mInitialExpandedChildrenCount);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable == null || !parcelable.getClass().equals(SavedState.class)) {
             super.onRestoreInstanceState(parcelable);
             return;
@@ -322,18 +313,14 @@ public abstract class PreferenceGroup extends Preference {
         super.onRestoreInstanceState(savedState.getSuperState());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends Preference.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.preference.PreferenceGroup.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState extends Preference.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -350,7 +337,7 @@ public abstract class PreferenceGroup extends Preference {
             this.mInitialExpandedChildrenCount = i;
         }
 
-        @Override // android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.mInitialExpandedChildrenCount);

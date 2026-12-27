@@ -3,7 +3,6 @@ package androidx.constraintlayout.core.state.helpers;
 import androidx.constraintlayout.core.state.HelperReference;
 import androidx.constraintlayout.core.state.State;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class ChainReference extends HelperReference {
     protected float mBias;
     private HashMap<String, Float> mMapPostGoneMargin;
@@ -65,32 +64,28 @@ public class ChainReference extends HelperReference {
         this.mMapPostGoneMargin.put(obj2, Float.valueOf(f5));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getWeight(String str) {
+    protected float getWeight(String str) {
         if (this.mMapWeights.containsKey(str)) {
             return this.mMapWeights.get(str).floatValue();
         }
         return -1.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getPostMargin(String str) {
+    protected float getPostMargin(String str) {
         if (this.mMapPostMargin.containsKey(str)) {
             return this.mMapPostMargin.get(str).floatValue();
         }
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getPreMargin(String str) {
+    protected float getPreMargin(String str) {
         if (this.mMapPreMargin.containsKey(str)) {
             return this.mMapPreMargin.get(str).floatValue();
         }
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPostGoneMargin(String str) {
+    float getPostGoneMargin(String str) {
         HashMap<String, Float> hashMap = this.mMapPostGoneMargin;
         if (hashMap == null || !hashMap.containsKey(str)) {
             return 0.0f;
@@ -98,8 +93,7 @@ public class ChainReference extends HelperReference {
         return this.mMapPostGoneMargin.get(str).floatValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPreGoneMargin(String str) {
+    float getPreGoneMargin(String str) {
         HashMap<String, Float> hashMap = this.mMapPreGoneMargin;
         if (hashMap == null || !hashMap.containsKey(str)) {
             return 0.0f;
@@ -111,7 +105,7 @@ public class ChainReference extends HelperReference {
         return this.mBias;
     }
 
-    @Override // androidx.constraintlayout.core.state.ConstraintReference
+    @Override
     public ChainReference bias(float f) {
         this.mBias = f;
         return this;

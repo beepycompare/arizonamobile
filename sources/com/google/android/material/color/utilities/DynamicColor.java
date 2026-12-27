@@ -4,7 +4,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.function.Function;
-/* loaded from: classes4.dex */
 public final class DynamicColor {
     public final Function<DynamicScheme, DynamicColor> background;
     public final ContrastCurve contrastCurve;
@@ -17,8 +16,7 @@ public final class DynamicColor {
     public final Function<DynamicScheme, Double> tone;
     public final Function<DynamicScheme, ToneDeltaPair> toneDeltaPair;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TonalPalette lambda$fromArgb$0(TonalPalette tonalPalette, DynamicScheme dynamicScheme) {
+    static TonalPalette lambda$fromArgb$0(TonalPalette tonalPalette, DynamicScheme dynamicScheme) {
         return tonalPalette;
     }
 
@@ -59,13 +57,13 @@ public final class DynamicColor {
     public static DynamicColor fromArgb(String str, int i) {
         final Hct fromInt = Hct.fromInt(i);
         final TonalPalette fromInt2 = TonalPalette.fromInt(i);
-        return fromPalette(str, new Function() { // from class: com.google.android.material.color.utilities.DynamicColor$$ExternalSyntheticLambda0
-            @Override // java.util.function.Function
+        return fromPalette(str, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return DynamicColor.lambda$fromArgb$0(TonalPalette.this, (DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.DynamicColor$$ExternalSyntheticLambda1
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -214,20 +212,50 @@ public final class DynamicColor {
         return d;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0044 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0045 A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static double foregroundTone(double d, double d2) {
-        double lighterUnsafe = Contrast.lighterUnsafe(d, d2);
-        double darkerUnsafe = Contrast.darkerUnsafe(d, d2);
-        double ratioOfTones = Contrast.ratioOfTones(lighterUnsafe, d);
-        double ratioOfTones2 = Contrast.ratioOfTones(darkerUnsafe, d);
-        if (tonePrefersLightForeground(d)) {
-            return (ratioOfTones >= d2 || ratioOfTones >= ratioOfTones2 || ((Math.abs(ratioOfTones - ratioOfTones2) > 0.1d ? 1 : (Math.abs(ratioOfTones - ratioOfTones2) == 0.1d ? 0 : -1)) < 0 && (ratioOfTones > d2 ? 1 : (ratioOfTones == d2 ? 0 : -1)) < 0 && (ratioOfTones2 > d2 ? 1 : (ratioOfTones2 == d2 ? 0 : -1)) < 0)) ? lighterUnsafe : darkerUnsafe;
-        } else if (ratioOfTones2 >= d2 || ratioOfTones2 >= ratioOfTones) {
-        }
+    public static double foregroundTone(double r10, double r12) {
+        /*
+            double r0 = com.google.android.material.color.utilities.Contrast.lighterUnsafe(r10, r12)
+            double r2 = com.google.android.material.color.utilities.Contrast.darkerUnsafe(r10, r12)
+            double r4 = com.google.android.material.color.utilities.Contrast.ratioOfTones(r0, r10)
+            double r6 = com.google.android.material.color.utilities.Contrast.ratioOfTones(r2, r10)
+            boolean r10 = tonePrefersLightForeground(r10)
+            if (r10 == 0) goto L3b
+            double r10 = r4 - r6
+            double r10 = java.lang.Math.abs(r10)
+            r8 = 4591870180066957722(0x3fb999999999999a, double:0.1)
+            int r10 = (r10 > r8 ? 1 : (r10 == r8 ? 0 : -1))
+            if (r10 >= 0) goto L2f
+            int r10 = (r4 > r12 ? 1 : (r4 == r12 ? 0 : -1))
+            if (r10 >= 0) goto L2f
+            int r10 = (r6 > r12 ? 1 : (r6 == r12 ? 0 : -1))
+            if (r10 >= 0) goto L2f
+            r10 = 1
+            goto L30
+        L2f:
+            r10 = 0
+        L30:
+            int r11 = (r4 > r12 ? 1 : (r4 == r12 ? 0 : -1))
+            if (r11 >= 0) goto L44
+            int r11 = (r4 > r6 ? 1 : (r4 == r6 ? 0 : -1))
+            if (r11 >= 0) goto L44
+            if (r10 == 0) goto L45
+            goto L44
+        L3b:
+            int r10 = (r6 > r12 ? 1 : (r6 == r12 ? 0 : -1))
+            if (r10 >= 0) goto L45
+            int r10 = (r6 > r4 ? 1 : (r6 == r4 ? 0 : -1))
+            if (r10 < 0) goto L44
+            goto L45
+        L44:
+            return r0
+        L45:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.color.utilities.DynamicColor.foregroundTone(double, double):double");
     }
 
     public static double enableLightForeground(double d) {

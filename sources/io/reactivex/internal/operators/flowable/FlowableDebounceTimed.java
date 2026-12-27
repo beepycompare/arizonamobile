@@ -16,7 +16,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream<T, T> {
     final Scheduler scheduler;
     final long timeout;
@@ -29,14 +28,12 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new DebounceTimedSubscriber(new SerializedSubscriber(subscriber), this.timeout, this.unit, this.scheduler.createWorker()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DebounceTimedSubscriber<T> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
+    static final class DebounceTimedSubscriber<T> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -9102637559663639004L;
         boolean done;
         final Subscriber<? super T> downstream;
@@ -54,7 +51,7 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             this.worker = worker;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -63,7 +60,7 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -79,7 +76,7 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             debounceEmitter.setResource(this.worker.schedule(debounceEmitter, this.timeout, this.unit));
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -94,7 +91,7 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             this.worker.dispose();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -112,14 +109,14 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             this.worker.dispose();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
             this.worker.dispose();
@@ -139,9 +136,7 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DebounceEmitter<T> extends AtomicReference<Disposable> implements Runnable, Disposable {
+    static final class DebounceEmitter<T> extends AtomicReference<Disposable> implements Runnable, Disposable {
         private static final long serialVersionUID = 6812032969491025141L;
         final long idx;
         final AtomicBoolean once = new AtomicBoolean();
@@ -154,7 +149,7 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             this.parent = debounceTimedSubscriber;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             emit();
         }
@@ -165,12 +160,12 @@ public final class FlowableDebounceTimed<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == DisposableHelper.DISPOSED;
         }

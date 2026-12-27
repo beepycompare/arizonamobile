@@ -2,7 +2,6 @@ package com.google.android.datatransport;
 
 import com.google.android.datatransport.EventContext;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 final class AutoValue_EventContext extends EventContext {
     private final byte[] experimentIdsClear;
     private final byte[] experimentIdsEncrypted;
@@ -14,17 +13,17 @@ final class AutoValue_EventContext extends EventContext {
         this.experimentIdsEncrypted = bArr2;
     }
 
-    @Override // com.google.android.datatransport.EventContext
+    @Override
     public String getPseudonymousId() {
         return this.pseudonymousId;
     }
 
-    @Override // com.google.android.datatransport.EventContext
+    @Override
     public byte[] getExperimentIdsClear() {
         return this.experimentIdsClear;
     }
 
-    @Override // com.google.android.datatransport.EventContext
+    @Override
     public byte[] getExperimentIdsEncrypted() {
         return this.experimentIdsEncrypted;
     }
@@ -57,31 +56,33 @@ final class AutoValue_EventContext extends EventContext {
         return Arrays.hashCode(this.experimentIdsEncrypted) ^ (((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.experimentIdsClear)) * 1000003);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends EventContext.Builder {
         private byte[] experimentIdsClear;
         private byte[] experimentIdsEncrypted;
         private String pseudonymousId;
 
-        @Override // com.google.android.datatransport.EventContext.Builder
+        Builder() {
+        }
+
+        @Override
         public EventContext.Builder setPseudonymousId(String str) {
             this.pseudonymousId = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.EventContext.Builder
+        @Override
         public EventContext.Builder setExperimentIdsClear(byte[] bArr) {
             this.experimentIdsClear = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.EventContext.Builder
+        @Override
         public EventContext.Builder setExperimentIdsEncrypted(byte[] bArr) {
             this.experimentIdsEncrypted = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.EventContext.Builder
+        @Override
         public EventContext build() {
             return new AutoValue_EventContext(this.pseudonymousId, this.experimentIdsClear, this.experimentIdsEncrypted);
         }

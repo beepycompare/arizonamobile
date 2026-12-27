@@ -6,7 +6,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class ObservableSkipWhile<T> extends AbstractObservableWithUpstream<T, T> {
     final Predicate<? super T> predicate;
 
@@ -15,12 +14,11 @@ public final class ObservableSkipWhile<T> extends AbstractObservableWithUpstream
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new SkipWhileObserver(observer, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class SkipWhileObserver<T> implements Observer<T>, Disposable {
         final Observer<? super T> downstream;
         boolean notSkipping;
@@ -32,7 +30,7 @@ public final class ObservableSkipWhile<T> extends AbstractObservableWithUpstream
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -40,17 +38,17 @@ public final class ObservableSkipWhile<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.notSkipping) {
                 this.downstream.onNext(t);
@@ -69,12 +67,12 @@ public final class ObservableSkipWhile<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

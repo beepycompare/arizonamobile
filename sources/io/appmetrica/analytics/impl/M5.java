@@ -1,11 +1,8 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.AppMetrica;
-/* loaded from: classes5.dex */
 public abstract class M5 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final Boolean f663a = Boolean.FALSE;
+    public static final Boolean f662a = Boolean.FALSE;
     public static final int b = AppMetrica.getLibraryApiLevel();
-    public static final C0185d7 c = new C0185d7(new C0443n7(), new M7(), new In());
+    public static final C0186d7 c = new C0186d7(new C0444n7(), new M7(), new In());
 }

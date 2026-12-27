@@ -11,7 +11,6 @@ import io.reactivex.functions.Consumer;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class CompletablePeek extends Completable {
     final Action onAfterTerminate;
     final Action onComplete;
@@ -31,12 +30,11 @@ public final class CompletablePeek extends Completable {
         this.onDispose = action4;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.source.subscribe(new CompletableObserverImplementation(completableObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class CompletableObserverImplementation implements CompletableObserver, Disposable {
         final CompletableObserver downstream;
         Disposable upstream;
@@ -45,7 +43,7 @@ public final class CompletablePeek extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             try {
                 CompletablePeek.this.onSubscribe.accept(disposable);
@@ -61,7 +59,7 @@ public final class CompletablePeek extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 RxJavaPlugins.onError(th);
@@ -78,7 +76,7 @@ public final class CompletablePeek extends Completable {
             doAfter();
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 return;
@@ -103,7 +101,7 @@ public final class CompletablePeek extends Completable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             try {
                 CompletablePeek.this.onDispose.run();
@@ -114,7 +112,7 @@ public final class CompletablePeek extends Completable {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

@@ -2,21 +2,17 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Arrays;
 import java.util.Comparator;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzaz implements Comparator {
-    final /* synthetic */ zzai zza;
-    final /* synthetic */ zzg zzb;
+final class zzaz implements Comparator {
+    final zzai zza;
+    final zzg zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaz(zzai zzaiVar, zzg zzgVar) {
+    zzaz(zzai zzaiVar, zzg zzgVar) {
         this.zza = zzaiVar;
         this.zzb = zzgVar;
     }
 
-    @Override // java.util.Comparator
-    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
+    @Override
+    public final int compare(Object obj, Object obj2) {
         zzao zzaoVar = (zzao) obj;
         zzao zzaoVar2 = (zzao) obj2;
         if (zzaoVar instanceof zzat) {

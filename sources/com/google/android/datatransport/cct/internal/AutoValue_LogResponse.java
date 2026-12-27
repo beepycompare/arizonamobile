@@ -1,14 +1,12 @@
 package com.google.android.datatransport.cct.internal;
-/* loaded from: classes4.dex */
 final class AutoValue_LogResponse extends LogResponse {
     private final long nextRequestWaitMillis;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_LogResponse(long j) {
+    AutoValue_LogResponse(long j) {
         this.nextRequestWaitMillis = j;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogResponse
+    @Override
     public long getNextRequestWaitMillis() {
         return this.nextRequestWaitMillis;
     }

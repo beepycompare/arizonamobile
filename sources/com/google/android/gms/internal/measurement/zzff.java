@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzff extends zzadu implements zzafd {
     private static final zzff zzm;
     private static volatile zzafj zzn;
@@ -78,12 +76,12 @@ public final class zzff extends zzadu implements zzafd {
         return this.zzl;
     }
 
-    public final /* synthetic */ void zzo(String str) {
+    final void zzo(String str) {
         this.zzb |= 2;
         this.zzf = str;
     }
 
-    public final /* synthetic */ void zzp(int i, zzfh zzfhVar) {
+    final void zzp(int i, zzfh zzfhVar) {
         zzfhVar.getClass();
         zzaef zzaefVar = this.zzg;
         if (!zzaefVar.zza()) {
@@ -92,8 +90,8 @@ public final class zzff extends zzadu implements zzafd {
         this.zzg.set(i, zzfhVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

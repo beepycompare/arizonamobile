@@ -4,7 +4,6 @@ import android.media.MediaParser;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.util.Util;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public final class InputReaderAdapterV30 implements MediaParser.SeekableInputReader {
     private long currentPosition;
     private DataReader dataReader;
@@ -27,24 +26,24 @@ public final class InputReaderAdapterV30 implements MediaParser.SeekableInputRea
         return j;
     }
 
-    @Override // android.media.MediaParser.SeekableInputReader
+    @Override
     public void seekToPosition(long j) {
         this.lastSeekPosition = j;
     }
 
-    @Override // android.media.MediaParser.InputReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         int read = ((DataReader) Util.castNonNull(this.dataReader)).read(bArr, i, i2);
         this.currentPosition += read;
         return read;
     }
 
-    @Override // android.media.MediaParser.InputReader
+    @Override
     public long getPosition() {
         return this.currentPosition;
     }
 
-    @Override // android.media.MediaParser.InputReader
+    @Override
     public long getLength() {
         return this.resourceLength;
     }

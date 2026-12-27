@@ -2,11 +2,10 @@ package com.google.android.material.color.utilities;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public final class QuantizerMap implements Quantizer {
     Map<Integer, Integer> colorToCount;
 
-    @Override // com.google.android.material.color.utilities.Quantizer
+    @Override
     public QuantizerResult quantize(int[] iArr, int i) {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (int i2 : iArr) {

@@ -29,9 +29,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.RangesKt;
-/* compiled from: BorderLogic.kt */
 @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u00002\u00020\u0001B\t\b\u0007¢\u0006\u0004\b\u0002\u0010\u0003JM\u0010\r\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\u0006\u0010\u0014\u001a\u00020\n2\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\u00072\u0006\u0010\u0017\u001a\u00020\f2\b\b\u0002\u0010\u0018\u001a\u00020\u0019H\u0000¢\u0006\u0004\b\u001a\u0010\u001bJ\t\u0010\u001c\u001a\u00020\bH\u0082\bJ7\u0010\u001d\u001a\u0013\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000e¢\u0006\u0002\b\u00112\u0006\u0010\u0014\u001a\u00020\n2\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\u00072\u0006\u0010\u0017\u001a\u00020\u001eH\u0002J\b\u0010\u001f\u001a\u00020\u0005H\u0002J)\u0010 \u001a\u0013\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000e¢\u0006\u0002\b\u00112\u0006\u0010\u0014\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00020!H\u0002J)\u0010\"\u001a\u0013\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000e¢\u0006\u0002\b\u00112\u0006\u0010\u0014\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00020#H\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R!\u0010\r\u001a\u0015\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000e¢\u0006\u0002\b\u0011X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006$"}, d2 = {"Landroidx/compose/foundation/border/BorderLogic;", "", "<init>", "()V", "borderPath", "Landroidx/compose/ui/graphics/Path;", "borderWidth", "Lkotlin/Function0;", "", "lastBrush", "Landroidx/compose/ui/graphics/Brush;", "lastOutline", "Landroidx/compose/ui/graphics/Outline;", "drawBorder", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "", "Lkotlin/ExtensionFunctionType;", "drawScope", "width", "brush", "graphicsLayerProvider", "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "outline", TypedValues.CycleType.S_WAVE_OFFSET, "Landroidx/compose/ui/geometry/Offset;", "drawBorder-2gY9BTk$foundation", "(Landroidx/compose/ui/graphics/drawscope/DrawScope;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/Brush;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/Outline;J)V", "strokeWidthPx", "createDrawGenericBorder", "Landroidx/compose/ui/graphics/Outline$Generic;", "obtainPath", "createDrawRoundRectBorder", "Landroidx/compose/ui/graphics/Outline$Rounded;", "createDrawRectBorder", "Landroidx/compose/ui/graphics/Outline$Rectangle;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class BorderLogic {
     public static final int $stable = 8;
     private Path borderPath;
@@ -40,7 +38,6 @@ public final class BorderLogic {
     private Brush lastBrush;
     private Outline lastOutline;
 
-    /* renamed from: drawBorder-2gY9BTk$foundation */
     public final void m380drawBorder2gY9BTk$foundation(DrawScope drawScope, Function0<Float> function0, Brush brush, Function0<GraphicsLayer> function02, Outline outline, long j) {
         Function1<DrawScope, Unit> createDrawRectBorder;
         this.borderWidth = function0;
@@ -90,8 +87,8 @@ public final class BorderLogic {
         Path.addRect$default(obtainPath, bounds, null, 2, null);
         obtainPath.mo5237opN5in7k0(obtainPath, generic.getPath(), PathOperation.Companion.m5654getDifferenceb3I0S0c());
         final long m8326constructorimpl = IntSize.m8326constructorimpl((((int) Math.ceil(bounds.getBottom() - bounds.getTop())) & 4294967295L) | (((int) Math.ceil(bounds.getRight() - bounds.getLeft())) << 32));
-        return new Function1() { // from class: androidx.compose.foundation.border.BorderLogic$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BorderLogic.createDrawGenericBorder$lambda$1(BorderLogic.this, minDimension, generic, brush, function0, bounds, m8326constructorimpl, obtainPath, (DrawScope) obj);
             }
@@ -135,8 +132,8 @@ public final class BorderLogic {
     private final Function1<DrawScope, Unit> createDrawRoundRectBorder(final Brush brush, Outline.Rounded rounded) {
         final RoundRect roundRect = rounded.getRoundRect();
         if (RoundRectKt.isSimple(roundRect)) {
-            return new Function1() { // from class: androidx.compose.foundation.border.BorderLogic$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            return new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return BorderLogic.createDrawRoundRectBorder$lambda$0(BorderLogic.this, roundRect, brush, (DrawScope) obj);
                 }
@@ -146,8 +143,8 @@ public final class BorderLogic {
         final Ref.FloatRef floatRef = new Ref.FloatRef();
         floatRef.element = Float.NaN;
         final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-        return new Function1() { // from class: androidx.compose.foundation.border.BorderLogic$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BorderLogic.createDrawRoundRectBorder$lambda$1(BorderLogic.this, roundRect, floatRef, objectRef, obtainPath, brush, (DrawScope) obj);
             }
@@ -156,15 +153,15 @@ public final class BorderLogic {
 
     private final Function1<DrawScope, Unit> createDrawRectBorder(final Brush brush, Outline.Rectangle rectangle) {
         final Rect rect = rectangle.getRect();
-        return new Function1() { // from class: androidx.compose.foundation.border.BorderLogic$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BorderLogic.createDrawRectBorder$lambda$0(BorderLogic.this, rect, brush, (DrawScope) obj);
             }
         };
     }
 
-    public static final Unit createDrawGenericBorder$lambda$1(BorderLogic borderLogic, float f, final Outline.Generic generic, final Brush brush, Function0 function0, final Rect rect, long j, final Path path, DrawScope drawScope) {
+    static final Unit createDrawGenericBorder$lambda$1(BorderLogic borderLogic, float f, final Outline.Generic generic, final Brush brush, Function0 function0, final Rect rect, long j, final Path path, DrawScope drawScope) {
         Function0<Float> function02 = borderLogic.borderWidth;
         Intrinsics.checkNotNull(function02);
         final float coerceAtLeast = RangesKt.coerceAtLeast(function02.invoke().floatValue(), 0.0f);
@@ -177,8 +174,8 @@ public final class BorderLogic {
             float top = rect.getTop();
             drawScope.getDrawContext().getTransform().translate(left, top);
             try {
-                drawScope.mo5923recordJVtK1S4(graphicsLayer, j, new Function1() { // from class: androidx.compose.foundation.border.BorderLogic$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                drawScope.mo5923recordJVtK1S4(graphicsLayer, j, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit createDrawGenericBorder$lambda$1$0$0;
                         createDrawGenericBorder$lambda$1$0$0 = BorderLogic.createDrawGenericBorder$lambda$1$0$0(Rect.this, generic, brush, coerceAtLeast, path, (DrawScope) obj);
@@ -193,7 +190,7 @@ public final class BorderLogic {
         return Unit.INSTANCE;
     }
 
-    public static final Unit createDrawRoundRectBorder$lambda$0(BorderLogic borderLogic, RoundRect roundRect, Brush brush, DrawScope drawScope) {
+    static final Unit createDrawRoundRectBorder$lambda$0(BorderLogic borderLogic, RoundRect roundRect, Brush brush, DrawScope drawScope) {
         long m382shrinkKibmq7A;
         Function0<Float> function0 = borderLogic.borderWidth;
         Intrinsics.checkNotNull(function0);
@@ -234,8 +231,7 @@ public final class BorderLogic {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference failed for: r10v1, types: [T, androidx.compose.ui.graphics.Path] */
-    public static final Unit createDrawRoundRectBorder$lambda$1(BorderLogic borderLogic, RoundRect roundRect, Ref.FloatRef floatRef, Ref.ObjectRef objectRef, Path path, Brush brush, DrawScope drawScope) {
+    static final Unit createDrawRoundRectBorder$lambda$1(BorderLogic borderLogic, RoundRect roundRect, Ref.FloatRef floatRef, Ref.ObjectRef objectRef, Path path, Brush brush, DrawScope drawScope) {
         ?? createRoundRectPath;
         Function0<Float> function0 = borderLogic.borderWidth;
         Intrinsics.checkNotNull(function0);
@@ -252,7 +248,7 @@ public final class BorderLogic {
         return Unit.INSTANCE;
     }
 
-    public static final Unit createDrawRectBorder$lambda$0(BorderLogic borderLogic, Rect rect, Brush brush, DrawScope drawScope) {
+    static final Unit createDrawRectBorder$lambda$0(BorderLogic borderLogic, Rect rect, Brush brush, DrawScope drawScope) {
         long m5095constructorimpl;
         long m5163constructorimpl;
         Function0<Float> function0 = borderLogic.borderWidth;

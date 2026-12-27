@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import javax.annotation.Nullable;
-/* loaded from: classes6.dex */
 public final class Invocation {
     private final List<?> arguments;
     @Nullable
@@ -29,8 +28,7 @@ public final class Invocation {
         return new Invocation(method.getDeclaringClass(), null, method, new ArrayList(list));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Invocation(Class<?> cls, @Nullable Object obj, Method method, List<?> list) {
+    Invocation(Class<?> cls, @Nullable Object obj, Method method, List<?> list) {
         this.service = cls;
         this.instance = obj;
         this.method = method;

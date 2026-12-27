@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.blueprint.R;
-/* loaded from: classes.dex */
 public final class BlueprintLayoutRifleBinding implements ViewBinding {
     public final Guideline guidelineSnipeStage1HorizontalBottom;
     public final Guideline guidelineSnipeStage1HorizontalTop;
@@ -50,7 +49,7 @@ public final class BlueprintLayoutRifleBinding implements ViewBinding {
         this.rifleImage = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

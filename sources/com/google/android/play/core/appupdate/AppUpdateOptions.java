@@ -1,10 +1,6 @@
 package com.google.android.play.core.appupdate;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class AppUpdateOptions {
 
-    /* compiled from: com.google.android.play:app-update@@2.1.0 */
-    /* loaded from: classes4.dex */
     public static abstract class Builder {
         public abstract AppUpdateOptions build();
 

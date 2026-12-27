@@ -2,11 +2,10 @@ package com.google.firebase.installations;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.firebase.installations.local.PersistedInstallationEntry;
-/* loaded from: classes4.dex */
 class GetIdListener implements StateListener {
     final TaskCompletionSource<String> taskCompletionSource;
 
-    @Override // com.google.firebase.installations.StateListener
+    @Override
     public boolean onException(Exception exc) {
         return false;
     }
@@ -15,7 +14,7 @@ class GetIdListener implements StateListener {
         this.taskCompletionSource = taskCompletionSource;
     }
 
-    @Override // com.google.firebase.installations.StateListener
+    @Override
     public boolean onStateReached(PersistedInstallationEntry persistedInstallationEntry) {
         if (persistedInstallationEntry.isUnregistered() || persistedInstallationEntry.isRegistered() || persistedInstallationEntry.isErrored()) {
             this.taskCompletionSource.trySetResult(persistedInstallationEntry.getFirebaseInstallationId());

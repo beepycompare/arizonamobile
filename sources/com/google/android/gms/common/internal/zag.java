@@ -2,21 +2,18 @@ package com.google.android.gms.common.internal;
 
 import android.app.Activity;
 import android.content.Intent;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zag extends zaj {
-    final /* synthetic */ Intent zaa;
-    final /* synthetic */ Activity zab;
-    final /* synthetic */ int zac;
+    final Intent zaa;
+    final Activity zab;
+    final int zac;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zag(Intent intent, Activity activity, int i) {
+    zag(Intent intent, Activity activity, int i) {
         this.zaa = intent;
         this.zab = activity;
         this.zac = i;
     }
 
-    @Override // com.google.android.gms.common.internal.zaj
+    @Override
     public final void zaa() {
         Intent intent = this.zaa;
         if (intent != null) {

@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.certificate.R;
-/* loaded from: classes3.dex */
 public final class CertificateInfoItemBinding implements ViewBinding {
     public final ImageView ic;
     private final ConstraintLayout rootView;
@@ -25,7 +24,7 @@ public final class CertificateInfoItemBinding implements ViewBinding {
         this.value = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

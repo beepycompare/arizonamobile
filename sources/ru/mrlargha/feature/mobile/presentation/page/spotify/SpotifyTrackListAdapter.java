@@ -1,43 +1,44 @@
 package ru.mrlargha.feature.mobile.presentation.page.spotify;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.feature.mobile.R;
 import ru.mrlargha.feature.mobile.databinding.SpotifyTracklistItemBinding;
-import ru.mrlargha.feature.mobile.domain.obj.ChangeArtistNameRadioRequest;
 import ru.mrlargha.feature.mobile.presentation.page.spotify.api.obj.ArizonaSpotifyTrackResponse;
-/* compiled from: SpotifyTrackListAdapter.kt */
-@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0002,-B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\u0005\u001a\u00020\u0006J\u000e\u0010\u000b\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u0018\u0010\u0016\u001a\u00020\u00022\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u0011H\u0016J\u0018\u0010\u001a\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\u00022\u0006\u0010\u001c\u001a\u00020\u0011H\u0016J\u0014\u0010\u001d\u001a\u00020\b*\u00020\u001e2\u0006\u0010\u001c\u001a\u00020\u0011H\u0002J\b\u0010\u001f\u001a\u00020\u0011H\u0016J\u001c\u0010 \u001a\u00020\b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0!2\u0006\u0010\"\u001a\u00020\u0013J\u0014\u0010#\u001a\u00020\b2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110!J\u000e\u0010$\u001a\u00020\b2\u0006\u0010%\u001a\u00020\u0011J\u0014\u0010&\u001a\u00020\b2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020(0!J\u0006\u0010)\u001a\u00020\bJ\f\u0010*\u001a\b\u0012\u0004\u0012\u00020\u000e0!J\u0016\u0010+\u001a\u0012\u0012\u0004\u0012\u00020\u00110\rj\b\u0012\u0004\u0012\u00020\u0011`\u000fR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082.¢\u0006\u0002\n\u0000R\u001e\u0010\f\u001a\u0012\u0012\u0004\u0012\u00020\u000e0\rj\b\u0012\u0004\u0012\u00020\u000e`\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0010\u001a\u0012\u0012\u0004\u0012\u00020\u00110\rj\b\u0012\u0004\u0012\u00020\u0011`\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0014\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0015¨\u0006."}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListViewHolder;", "<init>", "()V", "onPlayTrackClickListener", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnPlayTrackClickListener;", "setOnPlayTrackClickListener", "", "onFavouriteClickListener", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnFavouriteClickListener;", "setOnFavouriteClickListener", "trackList", "Ljava/util/ArrayList;", "Lru/mrlargha/feature/mobile/presentation/page/spotify/api/obj/ArizonaSpotifyTrackResponse;", "Lkotlin/collections/ArrayList;", "favouriteList", "", "currentGenre", "", "currentTrackId", "Ljava/lang/Integer;", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "changePlayingState", "Lru/mrlargha/feature/mobile/databinding/SpotifyTracklistItemBinding;", "getItemCount", "addTrackList", "", "genre", "addFavourites", "removeFromFavourite", "favouriteId", "changeArtistNameRadio", "changeArtistNameRadioRequest", "Lru/mrlargha/feature/mobile/domain/obj/ChangeArtistNameRadioRequest;", "clearTrackList", "getCurrentTrackList", "getFavourites", "OnPlayTrackClickListener", "OnFavouriteClickListener", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0010\"\n\u0002\b\u0007\u0018\u0000 52\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0003345B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\u0005\u001a\u00020\u0006J\u000e\u0010\u000b\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u0018\u0010\u0017\u001a\u00020\u00022\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0016J\u0018\u0010\u001b\u001a\u00020\b2\u0006\u0010\u001c\u001a\u00020\u00022\u0006\u0010\u001d\u001a\u00020\u0011H\u0016J\u0012\u0010\u001e\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u001c\u001a\u00020\u0002H\u0002J\u0010\u0010\u001f\u001a\u00020\b2\u0006\u0010\u001c\u001a\u00020\u0002H\u0002J%\u0010 \u001a\u00020\b2\b\u0010!\u001a\u0004\u0018\u00010\u00112\u0006\u0010\"\u001a\u00020\u00152\u0006\u0010#\u001a\u00020\u0015¢\u0006\u0002\u0010$J\u0017\u0010%\u001a\u00020\b2\b\u0010!\u001a\u0004\u0018\u00010\u0011H\u0002¢\u0006\u0002\u0010&J\b\u0010'\u001a\u00020\u0011H\u0016J\u0014\u0010(\u001a\u00020\b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0)J\u0014\u0010*\u001a\u00020\b2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110)J\u0014\u0010+\u001a\u00020\b2\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u000e0)J\u0014\u0010-\u001a\u00020\b2\f\u0010.\u001a\b\u0012\u0004\u0012\u00020\u00110/J\u0006\u00100\u001a\u00020\bJ\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u000e0)J\u0016\u00102\u001a\u0012\u0012\u0004\u0012\u00020\u00110\rj\b\u0012\u0004\u0012\u00020\u0011`\u000fR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082.¢\u0006\u0002\n\u0000R\u001e\u0010\f\u001a\u0012\u0012\u0004\u0012\u00020\u000e0\rj\b\u0012\u0004\u0012\u00020\u000e`\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0010\u001a\u0012\u0012\u0004\u0012\u00020\u00110\rj\b\u0012\u0004\u0012\u00020\u0011`\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u0012\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0013R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListViewHolder;", "<init>", "()V", "onPlayTrackClickListener", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnPlayTrackClickListener;", "setOnPlayTrackClickListener", "", "onFavoriteClickListener", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnFavoriteClickListener;", "setOnFavoriteClickListener", "trackList", "Ljava/util/ArrayList;", "Lru/mrlargha/feature/mobile/presentation/page/spotify/api/obj/ArizonaSpotifyTrackResponse;", "Lkotlin/collections/ArrayList;", "favoriteList", "", "currentTrackId", "Ljava/lang/Integer;", "isCurrentTrackPlaying", "", "isVenueView", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "trackAt", "changePlayingState", "setPlaybackTrack", "trackId", "isPlaying", "isVenue", "(Ljava/lang/Integer;ZZ)V", "notifyTrackChanged", "(Ljava/lang/Integer;)V", "getItemCount", "addTrackList", "", "setFavorites", "replaceRadioRows", "rows", "retainTracks", "ids", "", "clearTrackList", "getCurrentTrackList", "getFavorites", "OnPlayTrackClickListener", "OnFavoriteClickListener", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class SpotifyTrackListAdapter extends RecyclerView.Adapter<SpotifyTrackListViewHolder> {
+    @Deprecated
+    public static final String PAYLOAD_PLAYBACK = "playback";
     private Integer currentTrackId;
-    private OnFavouriteClickListener onFavouriteClickListener;
+    private boolean isCurrentTrackPlaying;
+    private boolean isVenueView;
+    private OnFavoriteClickListener onFavoriteClickListener;
     private OnPlayTrackClickListener onPlayTrackClickListener;
+    private static final Companion Companion = new Companion(null);
+    private static final int COLOR_ROW = Color.parseColor("#70FFFFFF");
+    private static final int COLOR_ROW_ACTIVE = -1;
     private final ArrayList<ArizonaSpotifyTrackResponse> trackList = new ArrayList<>();
-    private final ArrayList<Integer> favouriteList = new ArrayList<>();
-    private String currentGenre = "";
+    private final ArrayList<Integer> favoriteList = new ArrayList<>();
 
-    /* compiled from: SpotifyTrackListAdapter.kt */
-    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnFavouriteClickListener;", "", "callback", "", "trackId", "", "isFavouriteExist", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public interface OnFavouriteClickListener {
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnFavoriteClickListener;", "", "callback", "", "trackId", "", "isFavoriteExist", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    public interface OnFavoriteClickListener {
         void callback(int i, boolean z);
     }
 
-    /* compiled from: SpotifyTrackListAdapter.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$OnPlayTrackClickListener;", "", "callback", "", "trackId", "", "isTrackChanged", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnPlayTrackClickListener {
         void callback(int i, boolean z);
     }
@@ -47,12 +48,12 @@ public final class SpotifyTrackListAdapter extends RecyclerView.Adapter<SpotifyT
         this.onPlayTrackClickListener = onPlayTrackClickListener;
     }
 
-    public final void setOnFavouriteClickListener(OnFavouriteClickListener onFavouriteClickListener) {
-        Intrinsics.checkNotNullParameter(onFavouriteClickListener, "onFavouriteClickListener");
-        this.onFavouriteClickListener = onFavouriteClickListener;
+    public final void setOnFavoriteClickListener(OnFavoriteClickListener onFavoriteClickListener) {
+        Intrinsics.checkNotNullParameter(onFavoriteClickListener, "onFavoriteClickListener");
+        this.onFavoriteClickListener = onFavoriteClickListener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public SpotifyTrackListViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.spotify_tracklist_item, parent, false);
@@ -60,28 +61,24 @@ public final class SpotifyTrackListAdapter extends RecyclerView.Adapter<SpotifyT
         return new SpotifyTrackListViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
-    public void onBindViewHolder(SpotifyTrackListViewHolder holder, final int i) {
+    @Override
+    public void onBindViewHolder(final SpotifyTrackListViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse = this.trackList.get(i);
         Intrinsics.checkNotNullExpressionValue(arizonaSpotifyTrackResponse, "get(...)");
-        final ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse2 = arizonaSpotifyTrackResponse;
-        final SpotifyTracklistItemBinding binding = holder.getBinding();
-        binding.spotifyFavourite.setImageResource(ru.mrlargha.commonui.R.drawable.ic_favorites_disabled);
+        ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse2 = arizonaSpotifyTrackResponse;
+        SpotifyTracklistItemBinding binding = holder.getBinding();
+        binding.spotifyFavorite.setImageResource(ru.mrlargha.commonui.R.drawable.ic_favorites_disabled);
         binding.spotifySingerName.setText(this.trackList.get(i).getArtistName());
         binding.spotifySongName.setText(this.trackList.get(i).getSongName());
         binding.spotifySongTime.setText(this.trackList.get(i).getTime());
-        if (Intrinsics.areEqual(this.currentGenre, "radio")) {
-            binding.spotifySongTime.setVisibility(8);
-            binding.spotifyFavourite.setVisibility(8);
-        } else {
-            binding.spotifySongTime.setVisibility(0);
-            binding.spotifyFavourite.setVisibility(0);
-        }
+        int i2 = 0;
+        binding.spotifySongTime.setVisibility(arizonaSpotifyTrackResponse2.getDuration() > 0 ? 0 : 8);
+        binding.spotifyFavorite.setVisibility((arizonaSpotifyTrackResponse2.getId() <= 0 || this.isVenueView) ? 8 : 8);
         Integer num = this.currentTrackId;
         int id = this.trackList.get(i).getId();
         if (num != null && num.intValue() == id) {
-            if (SpotifyPage.Companion.isTrackPlaying()) {
+            if (this.isCurrentTrackPlaying) {
                 binding.spotifyPlay.setImageResource(R.drawable.spotify_play_off);
             } else {
                 binding.spotifyPlay.setImageResource(R.drawable.spotify_play_on);
@@ -89,230 +86,153 @@ public final class SpotifyTrackListAdapter extends RecyclerView.Adapter<SpotifyT
         } else {
             binding.spotifyPlay.setImageResource(R.drawable.spotify_play_on);
         }
-        binding.spotifyTracklistItem.getBackground().setTint(Color.parseColor("#70FFFFFF"));
-        for (Number number : this.favouriteList) {
-            int intValue = number.intValue();
-            if (arizonaSpotifyTrackResponse2.getId() == intValue) {
-                System.out.println((Object) ("init true " + arizonaSpotifyTrackResponse2.getId() + " == " + intValue));
-                binding.spotifyFavourite.setImageResource(R.drawable.ic_favorites_enabled_white);
+        ConstraintLayout constraintLayout = binding.spotifyTracklistItem;
+        Integer num2 = this.currentTrackId;
+        constraintLayout.setBackgroundTintList(ColorStateList.valueOf((num2 != null && num2.intValue() == arizonaSpotifyTrackResponse2.getId()) ? COLOR_ROW_ACTIVE : COLOR_ROW));
+        for (Number number : this.favoriteList) {
+            if (arizonaSpotifyTrackResponse2.getId() == number.intValue()) {
+                binding.spotifyFavorite.setImageResource(R.drawable.ic_favorites_enabled_white);
             }
         }
-        binding.spotifyTracklistItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyTrackListAdapter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        binding.spotifyTracklistItem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                SpotifyTrackListAdapter.onBindViewHolder$lambda$0$1(SpotifyTrackListAdapter.this, arizonaSpotifyTrackResponse2, binding, i, view);
+                SpotifyTrackListAdapter.this.changePlayingState(holder);
             }
         });
-        binding.spotifyPlay.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyTrackListAdapter$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        binding.spotifyPlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                SpotifyTrackListAdapter.onBindViewHolder$lambda$0$2(ArizonaSpotifyTrackResponse.this, this, binding, i, view);
+                SpotifyTrackListAdapter.this.changePlayingState(holder);
             }
         });
-        binding.spotifyFavourite.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyTrackListAdapter$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        binding.spotifyFavorite.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                SpotifyTrackListAdapter.onBindViewHolder$lambda$0$3(SpotifyTrackListAdapter.this, arizonaSpotifyTrackResponse2, view);
+                SpotifyTrackListAdapter.onBindViewHolder$lambda$0$3(SpotifyTrackListAdapter.this, holder, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void onBindViewHolder$lambda$0$1(SpotifyTrackListAdapter spotifyTrackListAdapter, ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse, SpotifyTracklistItemBinding spotifyTracklistItemBinding, int i, View view) {
-        view.getBackground().setTint(Color.parseColor("#FFFFFF"));
-        ArrayList<ArizonaSpotifyTrackResponse> arrayList = new ArrayList();
-        for (Object obj : spotifyTrackListAdapter.trackList) {
-            if (((ArizonaSpotifyTrackResponse) obj).isTrackActive()) {
-                arrayList.add(obj);
-            }
+    public static final void onBindViewHolder$lambda$0$3(SpotifyTrackListAdapter spotifyTrackListAdapter, SpotifyTrackListViewHolder spotifyTrackListViewHolder, View view) {
+        ArizonaSpotifyTrackResponse trackAt = spotifyTrackListAdapter.trackAt(spotifyTrackListViewHolder);
+        if (trackAt == null) {
+            return;
         }
-        for (ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse2 : arrayList) {
-            spotifyTrackListAdapter.notifyItemChanged(spotifyTrackListAdapter.trackList.indexOf(arizonaSpotifyTrackResponse2));
+        OnFavoriteClickListener onFavoriteClickListener = spotifyTrackListAdapter.onFavoriteClickListener;
+        if (onFavoriteClickListener == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("onFavoriteClickListener");
+            onFavoriteClickListener = null;
         }
-        arizonaSpotifyTrackResponse.setTrackActive(!arizonaSpotifyTrackResponse.isTrackActive());
-        spotifyTrackListAdapter.changePlayingState(spotifyTracklistItemBinding, i);
+        onFavoriteClickListener.callback(trackAt.getId(), spotifyTrackListAdapter.favoriteList.contains(Integer.valueOf(trackAt.getId())));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void onBindViewHolder$lambda$0$2(ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse, SpotifyTrackListAdapter spotifyTrackListAdapter, SpotifyTracklistItemBinding spotifyTracklistItemBinding, int i, View view) {
-        arizonaSpotifyTrackResponse.setTrackActive(!arizonaSpotifyTrackResponse.isTrackActive());
-        spotifyTrackListAdapter.changePlayingState(spotifyTracklistItemBinding, i);
+    private final ArizonaSpotifyTrackResponse trackAt(SpotifyTrackListViewHolder spotifyTrackListViewHolder) {
+        return (ArizonaSpotifyTrackResponse) CollectionsKt.getOrNull(this.trackList, spotifyTrackListViewHolder.getBindingAdapterPosition());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void onBindViewHolder$lambda$0$3(SpotifyTrackListAdapter spotifyTrackListAdapter, ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse, View view) {
-        try {
-            ArrayList<Integer> arrayList = spotifyTrackListAdapter.favouriteList;
-            boolean z = false;
-            if (!(arrayList instanceof Collection) || !arrayList.isEmpty()) {
-                Iterator<T> it = arrayList.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        break;
-                    } else if (((Number) it.next()).intValue() == arizonaSpotifyTrackResponse.getId()) {
-                        z = true;
-                        break;
-                    }
-                }
-            }
-            if (z) {
-                spotifyTrackListAdapter.removeFromFavourite(arizonaSpotifyTrackResponse.getId());
-            } else {
-                spotifyTrackListAdapter.addFavourites(CollectionsKt.listOf(Integer.valueOf(arizonaSpotifyTrackResponse.getId())));
-            }
-            OnFavouriteClickListener onFavouriteClickListener = spotifyTrackListAdapter.onFavouriteClickListener;
-            if (onFavouriteClickListener == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("onFavouriteClickListener");
-                onFavouriteClickListener = null;
-            }
-            onFavouriteClickListener.callback(arizonaSpotifyTrackResponse.getId(), z);
-        } catch (Exception e) {
-            e.printStackTrace();
-            Log.e("Spotify", "Track ID incorrect | spotifyFavourite");
+    public final void changePlayingState(SpotifyTrackListViewHolder spotifyTrackListViewHolder) {
+        ArizonaSpotifyTrackResponse trackAt = trackAt(spotifyTrackListViewHolder);
+        if (trackAt == null) {
+            return;
         }
+        OnPlayTrackClickListener onPlayTrackClickListener = this.onPlayTrackClickListener;
+        if (onPlayTrackClickListener == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("onPlayTrackClickListener");
+            onPlayTrackClickListener = null;
+        }
+        int id = trackAt.getId();
+        Integer num = this.currentTrackId;
+        onPlayTrackClickListener.callback(id, num == null || num.intValue() != trackAt.getId());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x006b A[Catch: Exception -> 0x00ae, TryCatch #0 {Exception -> 0x00ae, blocks: (B:2:0x0000, B:11:0x0030, B:12:0x0042, B:14:0x0048, B:17:0x0058, B:21:0x0060, B:22:0x0067, B:24:0x006b, B:26:0x0072, B:33:0x0098, B:29:0x008f, B:5:0x0012, B:7:0x0018, B:9:0x0020, B:10:0x0028), top: B:38:0x0000 }] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0071  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final void changePlayingState(SpotifyTracklistItemBinding spotifyTracklistItemBinding, int i) {
-        OnPlayTrackClickListener onPlayTrackClickListener;
-        Integer num;
-        boolean z;
-        Object obj;
-        try {
+    public final void setPlaybackTrack(Integer num, boolean z, boolean z2) {
+        if (z2 != this.isVenueView) {
+            this.isVenueView = z2;
+            this.currentTrackId = num;
+            this.isCurrentTrackPlaying = z;
+            notifyDataSetChanged();
+        } else if (Intrinsics.areEqual(num, this.currentTrackId) && z == this.isCurrentTrackPlaying) {
+        } else {
             Integer num2 = this.currentTrackId;
-            int id = this.trackList.get(i).getId();
-            OnPlayTrackClickListener onPlayTrackClickListener2 = null;
-            if (num2 != null && num2.intValue() == id) {
-                if (SpotifyPage.Companion.isTrackPlaying()) {
-                    spotifyTracklistItemBinding.spotifyPlay.setImageResource(R.drawable.spotify_play_on);
-                } else {
-                    spotifyTracklistItemBinding.spotifyPlay.setImageResource(R.drawable.spotify_play_off);
-                }
-                onPlayTrackClickListener = this.onPlayTrackClickListener;
-                if (onPlayTrackClickListener != null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("onPlayTrackClickListener");
-                } else {
-                    onPlayTrackClickListener2 = onPlayTrackClickListener;
-                }
-                int id2 = this.trackList.get(i).getId();
-                num = this.currentTrackId;
-                int id3 = this.trackList.get(i).getId();
-                if (num != null && num.intValue() == id3) {
-                    z = false;
-                    onPlayTrackClickListener2.callback(id2, z);
-                    this.currentTrackId = Integer.valueOf(this.trackList.get(i).getId());
-                }
-                z = true;
-                onPlayTrackClickListener2.callback(id2, z);
-                this.currentTrackId = Integer.valueOf(this.trackList.get(i).getId());
+            this.currentTrackId = num;
+            this.isCurrentTrackPlaying = z;
+            notifyTrackChanged(num2);
+            if (Intrinsics.areEqual(num, num2)) {
+                return;
             }
-            spotifyTracklistItemBinding.spotifyPlay.setImageResource(R.drawable.spotify_play_off);
-            ArrayList<ArizonaSpotifyTrackResponse> arrayList = this.trackList;
-            ArrayList<ArizonaSpotifyTrackResponse> arrayList2 = arrayList;
-            Iterator<T> it = arrayList.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    obj = null;
-                    break;
-                }
-                obj = it.next();
-                int id4 = ((ArizonaSpotifyTrackResponse) obj).getId();
-                Integer num3 = this.currentTrackId;
-                if (num3 != null && id4 == num3.intValue()) {
-                    break;
-                }
-            }
-            notifyItemChanged(CollectionsKt.indexOf((List<? extends Object>) arrayList2, obj));
-            onPlayTrackClickListener = this.onPlayTrackClickListener;
-            if (onPlayTrackClickListener != null) {
-            }
-            int id22 = this.trackList.get(i).getId();
-            num = this.currentTrackId;
-            int id32 = this.trackList.get(i).getId();
-            if (num != null) {
-                z = false;
-                onPlayTrackClickListener2.callback(id22, z);
-                this.currentTrackId = Integer.valueOf(this.trackList.get(i).getId());
-            }
-            z = true;
-            onPlayTrackClickListener2.callback(id22, z);
-            this.currentTrackId = Integer.valueOf(this.trackList.get(i).getId());
-        } catch (Exception e) {
-            e.printStackTrace();
-            Log.e("Spotify", "Track ID incorrect");
+            notifyTrackChanged(num);
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    private final void notifyTrackChanged(Integer num) {
+        if (num == null) {
+            return;
+        }
+        int i = 0;
+        for (Object obj : this.trackList) {
+            int i2 = i + 1;
+            if (i < 0) {
+                CollectionsKt.throwIndexOverflow();
+            }
+            int id = ((ArizonaSpotifyTrackResponse) obj).getId();
+            if (num != null && id == num.intValue()) {
+                notifyItemChanged(i, PAYLOAD_PLAYBACK);
+            }
+            i = i2;
+        }
+    }
+
+    @Override
     public int getItemCount() {
         return this.trackList.size();
     }
 
-    public final void addTrackList(List<ArizonaSpotifyTrackResponse> trackList, String genre) {
+    public final void addTrackList(List<ArizonaSpotifyTrackResponse> trackList) {
         Intrinsics.checkNotNullParameter(trackList, "trackList");
-        Intrinsics.checkNotNullParameter(genre, "genre");
-        this.currentGenre = genre;
         int size = this.trackList.size();
         this.trackList.addAll(trackList);
         notifyItemRangeInserted(size, trackList.size());
     }
 
-    public final void addFavourites(List<Integer> favouriteList) {
-        Intrinsics.checkNotNullParameter(favouriteList, "favouriteList");
-        this.favouriteList.addAll(favouriteList);
-        int i = 0;
-        for (Object obj : this.trackList) {
-            int i2 = i + 1;
-            if (i < 0) {
-                CollectionsKt.throwIndexOverflow();
-            }
-            ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse = (ArizonaSpotifyTrackResponse) obj;
-            for (Number number : favouriteList) {
-                if (arizonaSpotifyTrackResponse.getId() == number.intValue()) {
-                    notifyItemChanged(i);
-                }
-            }
-            i = i2;
-        }
+    public final void setFavorites(List<Integer> favoriteList) {
+        Intrinsics.checkNotNullParameter(favoriteList, "favoriteList");
+        this.favoriteList.clear();
+        this.favoriteList.addAll(CollectionsKt.distinct(favoriteList));
+        notifyDataSetChanged();
     }
 
-    public final void removeFromFavourite(int i) {
-        this.favouriteList.remove(Integer.valueOf(i));
-        int i2 = 0;
-        for (Object obj : this.trackList) {
-            int i3 = i2 + 1;
-            if (i2 < 0) {
-                CollectionsKt.throwIndexOverflow();
-            }
-            if (i == ((ArizonaSpotifyTrackResponse) obj).getId()) {
-                notifyItemChanged(i2);
-            }
-            i2 = i3;
-        }
+    static final boolean replaceRadioRows$lambda$0(ArizonaSpotifyTrackResponse it) {
+        Intrinsics.checkNotNullParameter(it, "it");
+        return it.getId() < 0;
     }
 
-    public final void changeArtistNameRadio(List<ChangeArtistNameRadioRequest> changeArtistNameRadioRequest) {
-        Intrinsics.checkNotNullParameter(changeArtistNameRadioRequest, "changeArtistNameRadioRequest");
-        int i = 0;
-        for (Object obj : this.trackList) {
-            int i2 = i + 1;
-            if (i < 0) {
-                CollectionsKt.throwIndexOverflow();
+    public final void replaceRadioRows(List<ArizonaSpotifyTrackResponse> rows) {
+        Intrinsics.checkNotNullParameter(rows, "rows");
+        CollectionsKt.removeAll((List) this.trackList, new Function1() {
+            @Override
+            public final Object invoke(Object obj) {
+                return Boolean.valueOf(SpotifyTrackListAdapter.replaceRadioRows$lambda$0((ArizonaSpotifyTrackResponse) obj));
             }
-            ArizonaSpotifyTrackResponse arizonaSpotifyTrackResponse = (ArizonaSpotifyTrackResponse) obj;
-            for (ChangeArtistNameRadioRequest changeArtistNameRadioRequest2 : changeArtistNameRadioRequest) {
-                if (arizonaSpotifyTrackResponse.getId() == changeArtistNameRadioRequest2.getId()) {
-                    int id = arizonaSpotifyTrackResponse.getId();
-                    System.out.println((Object) ("track.id = " + id + " :  req.id = " + changeArtistNameRadioRequest2.getId()));
-                    arizonaSpotifyTrackResponse.setArtistName(changeArtistNameRadioRequest2.getArtistName());
-                    notifyItemChanged(i);
-                }
+        });
+        this.trackList.addAll(0, rows);
+        notifyDataSetChanged();
+    }
+
+    static final boolean retainTracks$lambda$0(Set set, ArizonaSpotifyTrackResponse it) {
+        Intrinsics.checkNotNullParameter(it, "it");
+        return !set.contains(Integer.valueOf(it.getId()));
+    }
+
+    public final void retainTracks(final Set<Integer> ids) {
+        Intrinsics.checkNotNullParameter(ids, "ids");
+        if (CollectionsKt.removeAll((List) this.trackList, new Function1() {
+            @Override
+            public final Object invoke(Object obj) {
+                return Boolean.valueOf(SpotifyTrackListAdapter.retainTracks$lambda$0(ids, (ArizonaSpotifyTrackResponse) obj));
             }
-            i = i2;
+        })) {
+            notifyDataSetChanged();
         }
     }
 
@@ -325,7 +245,25 @@ public final class SpotifyTrackListAdapter extends RecyclerView.Adapter<SpotifyT
         return this.trackList;
     }
 
-    public final ArrayList<Integer> getFavourites() {
-        return this.favouriteList;
+    public final ArrayList<Integer> getFavorites() {
+        return this.favoriteList;
+    }
+
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\n\u001a\u00020\u0007X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyTrackListAdapter$Companion;", "", "<init>", "()V", "PAYLOAD_PLAYBACK", "", "COLOR_ROW", "", "getCOLOR_ROW", "()I", "COLOR_ROW_ACTIVE", "getCOLOR_ROW_ACTIVE", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final int getCOLOR_ROW() {
+            return SpotifyTrackListAdapter.COLOR_ROW;
+        }
+
+        public final int getCOLOR_ROW_ACTIVE() {
+            return SpotifyTrackListAdapter.COLOR_ROW_ACTIVE;
+        }
     }
 }

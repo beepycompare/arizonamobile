@@ -2,39 +2,38 @@ package io.reactivex.internal.subscriptions;
 
 import io.reactivex.internal.fuseable.QueueSubscription;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public enum EmptySubscription implements QueueSubscription<Object> {
     INSTANCE;
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public void clear() {
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return true;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public Object poll() {
         return null;
     }
 
-    @Override // io.reactivex.internal.fuseable.QueueFuseable
+    @Override
     public int requestFusion(int i) {
         return i & 2;
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         SubscriptionHelper.validate(j);
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         return "EmptySubscription";
     }
@@ -49,12 +48,12 @@ public enum EmptySubscription implements QueueSubscription<Object> {
         subscriber.onComplete();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(Object obj) {
         throw new UnsupportedOperationException("Should not be called!");
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(Object obj, Object obj2) {
         throw new UnsupportedOperationException("Should not be called!");
     }

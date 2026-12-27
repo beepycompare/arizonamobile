@@ -17,23 +17,19 @@ import java.util.Map;
 import java.util.Objects;
 import javax.inject.Provider;
 import kotlin.jvm.functions.Function1;
-/* loaded from: classes5.dex */
 public final class HiltViewModelFactory implements ViewModelProvider.Factory {
-    public static final CreationExtras.Key<Function1<Object, ViewModel>> CREATION_CALLBACK_KEY = new CreationExtras.Key<Function1<Object, ViewModel>>() { // from class: dagger.hilt.android.internal.lifecycle.HiltViewModelFactory.1
+    public static final CreationExtras.Key<Function1<Object, ViewModel>> CREATION_CALLBACK_KEY = new CreationExtras.Key<Function1<Object, ViewModel>>() {
     };
     private final ViewModelProvider.Factory delegateFactory;
     private final ViewModelProvider.Factory hiltViewModelFactory;
     private final Map<Class<?>, Boolean> hiltViewModelKeys;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface ActivityCreatorEntryPoint {
+    interface ActivityCreatorEntryPoint {
         ViewModelComponentBuilder getViewModelComponentBuilder();
 
         Map<Class<?>, Boolean> getViewModelKeys();
     }
 
-    /* loaded from: classes5.dex */
     public interface ViewModelFactoriesEntryPoint {
         Map<Class<?>, Object> getHiltViewModelAssistedMap();
 
@@ -41,7 +37,6 @@ public final class HiltViewModelFactory implements ViewModelProvider.Factory {
     }
 
     @Module
-    /* loaded from: classes5.dex */
     interface ViewModelModule {
         @Multibinds
         Map<Class<?>, Object> hiltViewModelAssistedMap();
@@ -53,14 +48,14 @@ public final class HiltViewModelFactory implements ViewModelProvider.Factory {
     public HiltViewModelFactory(Map<Class<?>, Boolean> hiltViewModelKeys, ViewModelProvider.Factory delegateFactory, final ViewModelComponentBuilder viewModelComponentBuilder) {
         this.hiltViewModelKeys = hiltViewModelKeys;
         this.delegateFactory = delegateFactory;
-        this.hiltViewModelFactory = new ViewModelProvider.Factory() { // from class: dagger.hilt.android.internal.lifecycle.HiltViewModelFactory.2
-            @Override // androidx.lifecycle.ViewModelProvider.Factory
+        this.hiltViewModelFactory = new ViewModelProvider.Factory() {
+            @Override
             public <T extends ViewModel> T create(Class<T> modelClass, CreationExtras extras) {
                 final RetainedLifecycleImpl retainedLifecycleImpl = new RetainedLifecycleImpl();
                 T t = (T) createViewModel(viewModelComponentBuilder.savedStateHandle(SavedStateHandleSupport.createSavedStateHandle(extras)).viewModelLifecycle(retainedLifecycleImpl).build(), modelClass, extras);
                 Objects.requireNonNull(retainedLifecycleImpl);
-                t.addCloseable(new Closeable() { // from class: dagger.hilt.android.internal.lifecycle.HiltViewModelFactory$2$$ExternalSyntheticLambda0
-                    @Override // java.io.Closeable, java.lang.AutoCloseable
+                t.addCloseable(new Closeable() {
+                    @Override
                     public final void close() {
                         RetainedLifecycleImpl.this.dispatchOnCleared();
                     }
@@ -92,7 +87,7 @@ public final class HiltViewModelFactory implements ViewModelProvider.Factory {
         };
     }
 
-    @Override // androidx.lifecycle.ViewModelProvider.Factory
+    @Override
     public <T extends ViewModel> T create(Class<T> modelClass, CreationExtras extras) {
         if (this.hiltViewModelKeys.containsKey(modelClass)) {
             return (T) this.hiltViewModelFactory.create(modelClass, extras);
@@ -100,7 +95,7 @@ public final class HiltViewModelFactory implements ViewModelProvider.Factory {
         return (T) this.delegateFactory.create(modelClass, extras);
     }
 
-    @Override // androidx.lifecycle.ViewModelProvider.Factory
+    @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
         if (this.hiltViewModelKeys.containsKey(modelClass)) {
             return (T) this.hiltViewModelFactory.create(modelClass);

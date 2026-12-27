@@ -31,7 +31,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableReplay<T> extends ConnectableFlowable<T> implements HasUpstreamPublisher<T>, ResettableConnectable {
     static final Callable DEFAULT_UNBOUNDED_FACTORY = new DefaultUnboundedFactory();
     final Callable<? extends ReplayBuffer<T>> bufferFactory;
@@ -39,7 +38,6 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
     final Publisher<T> onSubscribe;
     final Flowable<T> source;
 
-    /* loaded from: classes5.dex */
     interface ReplayBuffer<T> {
         void complete();
 
@@ -89,22 +87,22 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         this.bufferFactory = callable;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamPublisher
+    @Override
     public Publisher<T> source() {
         return this.source;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.onSubscribe.subscribe(subscriber);
     }
 
-    @Override // io.reactivex.internal.disposables.ResettableConnectable
+    @Override
     public void resetIf(Disposable disposable) {
         MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.current, (ReplaySubscriber) disposable, null);
     }
 
-    @Override // io.reactivex.flowables.ConnectableFlowable
+    @Override
     public void connect(Consumer<? super Disposable> consumer) {
         ReplaySubscriber<T> replaySubscriber;
         while (true) {
@@ -137,9 +135,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplaySubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Disposable {
+    static final class ReplaySubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Disposable {
         static final InnerSubscription[] EMPTY = new InnerSubscription[0];
         static final InnerSubscription[] TERMINATED = new InnerSubscription[0];
         private static final long serialVersionUID = 7224554242710036740L;
@@ -155,12 +151,12 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.buffer = replayBuffer;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.subscribers.get() == TERMINATED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.subscribers.set(TERMINATED);
             SubscriptionHelper.cancel(this);
@@ -217,7 +213,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.subscribers, innerSubscriptionArr, innerSubscriptionArr2));
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this, subscription)) {
                 manageRequests();
@@ -227,7 +223,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -238,7 +234,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (!this.done) {
                 this.done = true;
@@ -251,7 +247,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -304,9 +300,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerSubscription<T> extends AtomicLong implements Subscription, Disposable {
+    static final class InnerSubscription<T> extends AtomicLong implements Subscription, Disposable {
         static final long CANCELLED = Long.MIN_VALUE;
         private static final long serialVersionUID = -4453897557930727610L;
         final Subscriber<? super T> child;
@@ -321,7 +315,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.child = subscriber;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (!SubscriptionHelper.validate(j) || BackpressureHelper.addCancel(this, j) == Long.MIN_VALUE) {
                 return;
@@ -335,17 +329,17 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             return BackpressureHelper.producedCancel(this, j);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == Long.MIN_VALUE;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (getAndSet(Long.MIN_VALUE) != Long.MIN_VALUE) {
                 this.parent.remove(this);
@@ -359,7 +353,6 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UnboundedReplayBuffer<T> extends ArrayList<Object> implements ReplayBuffer<T> {
         private static final long serialVersionUID = 7063189396499112664L;
         volatile int size;
@@ -368,25 +361,25 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             super(i);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public void next(T t) {
             add(NotificationLite.next(t));
             this.size++;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public void error(Throwable th) {
             add(NotificationLite.error(th));
             this.size++;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public void complete() {
             add(NotificationLite.complete());
             this.size++;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public void replay(InnerSubscription<T> innerSubscription) {
             synchronized (innerSubscription) {
                 if (innerSubscription.emitting) {
@@ -439,9 +432,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node extends AtomicReference<Node> {
+    static final class Node extends AtomicReference<Node> {
         private static final long serialVersionUID = 245354315435971818L;
         final long index;
         final Object value;
@@ -452,7 +443,6 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* loaded from: classes5.dex */
     static class BoundedReplayBuffer<T> extends AtomicReference<Node> implements ReplayBuffer<T> {
         private static final long serialVersionUID = 2346567790059478686L;
         long index;
@@ -509,7 +499,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             set(node);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public final void next(T t) {
             Object enterTransform = enterTransform(NotificationLite.next(t));
             long j = this.index + 1;
@@ -518,7 +508,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             truncate();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public final void error(Throwable th) {
             Object enterTransform = enterTransform(NotificationLite.error(th));
             long j = this.index + 1;
@@ -527,7 +517,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             truncateFinal();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public final void complete() {
             Object enterTransform = enterTransform(NotificationLite.complete());
             long j = this.index + 1;
@@ -545,7 +535,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.ReplayBuffer
+        @Override
         public final void replay(InnerSubscription<T> innerSubscription) {
             Node node;
             synchronized (innerSubscription) {
@@ -639,9 +629,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SizeBoundReplayBuffer<T> extends BoundedReplayBuffer<T> {
+    static final class SizeBoundReplayBuffer<T> extends BoundedReplayBuffer<T> {
         private static final long serialVersionUID = -5898283885385201806L;
         final int limit;
 
@@ -649,7 +637,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.limit = i;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.BoundedReplayBuffer
+        @Override
         void truncate() {
             if (this.size > this.limit) {
                 removeFirst();
@@ -657,9 +645,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SizeAndTimeBoundReplayBuffer<T> extends BoundedReplayBuffer<T> {
+    static final class SizeAndTimeBoundReplayBuffer<T> extends BoundedReplayBuffer<T> {
         private static final long serialVersionUID = 3457957419649567404L;
         final int limit;
         final long maxAge;
@@ -673,17 +659,17 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.unit = timeUnit;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.BoundedReplayBuffer
+        @Override
         Object enterTransform(Object obj) {
             return new Timed(obj, this.scheduler.now(this.unit), this.unit);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.BoundedReplayBuffer
+        @Override
         Object leaveTransform(Object obj) {
             return ((Timed) obj).value();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.BoundedReplayBuffer
+        @Override
         void truncate() {
             Node node;
             long now = this.scheduler.now(this.unit) - this.maxAge;
@@ -713,35 +699,54 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x003e, code lost:
-            setFirst(r3);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x0041, code lost:
-            return;
-         */
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.BoundedReplayBuffer
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void truncateFinal() {
-            long now = this.scheduler.now(this.unit) - this.maxAge;
-            Node node = (Node) get();
-            Node node2 = node.get();
-            int i = 0;
-            while (true) {
-                Node node3 = node2;
-                Node node4 = node;
-                node = node3;
-                if (node == null || this.size <= 1 || ((Timed) node.value).time() > now) {
-                    break;
-                }
-                i++;
-                this.size--;
-                node2 = node.get();
-            }
+            /*
+                r10 = this;
+                io.reactivex.Scheduler r0 = r10.scheduler
+                java.util.concurrent.TimeUnit r1 = r10.unit
+                long r0 = r0.now(r1)
+                long r2 = r10.maxAge
+                long r0 = r0 - r2
+                java.lang.Object r2 = r10.get()
+                io.reactivex.internal.operators.flowable.FlowableReplay$Node r2 = (io.reactivex.internal.operators.flowable.FlowableReplay.Node) r2
+                java.lang.Object r3 = r2.get()
+                io.reactivex.internal.operators.flowable.FlowableReplay$Node r3 = (io.reactivex.internal.operators.flowable.FlowableReplay.Node) r3
+                r4 = 0
+            L18:
+                r9 = r3
+                r3 = r2
+                r2 = r9
+                if (r2 == 0) goto L3c
+                int r5 = r10.size
+                r6 = 1
+                if (r5 <= r6) goto L3c
+                java.lang.Object r5 = r2.value
+                io.reactivex.schedulers.Timed r5 = (io.reactivex.schedulers.Timed) r5
+                long r7 = r5.time()
+                int r5 = (r7 > r0 ? 1 : (r7 == r0 ? 0 : -1))
+                if (r5 > 0) goto L3c
+                int r4 = r4 + 1
+                int r3 = r10.size
+                int r3 = r3 - r6
+                r10.size = r3
+                java.lang.Object r3 = r2.get()
+                io.reactivex.internal.operators.flowable.FlowableReplay$Node r3 = (io.reactivex.internal.operators.flowable.FlowableReplay.Node) r3
+                goto L18
+            L3c:
+                if (r4 == 0) goto L41
+                r10.setFirst(r3)
+            L41:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableReplay.SizeAndTimeBoundReplayBuffer.truncateFinal():void");
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableReplay.BoundedReplayBuffer
+        @Override
         Node getHead() {
             Node node;
             long now = this.scheduler.now(this.unit) - this.maxAge;
@@ -765,9 +770,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class MulticastFlowable<R, U> extends Flowable<R> {
+    static final class MulticastFlowable<R, U> extends Flowable<R> {
         private final Callable<? extends ConnectableFlowable<U>> connectableFactory;
         private final Function<? super Flowable<U>, ? extends Publisher<R>> selector;
 
@@ -776,7 +779,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.selector = function;
         }
 
-        @Override // io.reactivex.Flowable
+        @Override
         protected void subscribeActual(Subscriber<? super R> subscriber) {
             try {
                 ConnectableFlowable connectableFlowable = (ConnectableFlowable) ObjectHelper.requireNonNull(this.connectableFactory.call(), "The connectableFactory returned null");
@@ -795,7 +798,6 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             }
         }
 
-        /* loaded from: classes5.dex */
         final class DisposableConsumer implements Consumer<Disposable> {
             private final SubscriberResourceWrapper<R> srw;
 
@@ -803,16 +805,14 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
                 this.srw = subscriberResourceWrapper;
             }
 
-            @Override // io.reactivex.functions.Consumer
+            @Override
             public void accept(Disposable disposable) {
                 this.srw.setResource(disposable);
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ConnectableFlowableReplay<T> extends ConnectableFlowable<T> {
+    static final class ConnectableFlowableReplay<T> extends ConnectableFlowable<T> {
         private final ConnectableFlowable<T> cf;
         private final Flowable<T> flowable;
 
@@ -821,35 +821,31 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.flowable = flowable;
         }
 
-        @Override // io.reactivex.flowables.ConnectableFlowable
+        @Override
         public void connect(Consumer<? super Disposable> consumer) {
             this.cf.connect(consumer);
         }
 
-        @Override // io.reactivex.Flowable
+        @Override
         protected void subscribeActual(Subscriber<? super T> subscriber) {
             this.flowable.subscribe(subscriber);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayBufferTask<T> implements Callable<ReplayBuffer<T>> {
+    static final class ReplayBufferTask<T> implements Callable<ReplayBuffer<T>> {
         private final int bufferSize;
 
         ReplayBufferTask(int i) {
             this.bufferSize = i;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ReplayBuffer<T> call() {
             return new SizeBoundReplayBuffer(this.bufferSize);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ScheduledReplayBufferTask<T> implements Callable<ReplayBuffer<T>> {
+    static final class ScheduledReplayBufferTask<T> implements Callable<ReplayBuffer<T>> {
         private final int bufferSize;
         private final long maxAge;
         private final Scheduler scheduler;
@@ -862,15 +858,13 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.scheduler = scheduler;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ReplayBuffer<T> call() {
             return new SizeAndTimeBoundReplayBuffer(this.bufferSize, this.maxAge, this.unit, this.scheduler);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayPublisher<T> implements Publisher<T> {
+    static final class ReplayPublisher<T> implements Publisher<T> {
         private final Callable<? extends ReplayBuffer<T>> bufferFactory;
         private final AtomicReference<ReplaySubscriber<T>> curr;
 
@@ -879,7 +873,7 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
             this.bufferFactory = callable;
         }
 
-        @Override // org.reactivestreams.Publisher
+        @Override
         public void subscribe(Subscriber<? super T> subscriber) {
             ReplaySubscriber<T> replaySubscriber;
             while (true) {
@@ -911,12 +905,11 @@ public final class FlowableReplay<T> extends ConnectableFlowable<T> implements H
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DefaultUnboundedFactory implements Callable<Object> {
         DefaultUnboundedFactory() {
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public Object call() {
             return new UnboundedReplayBuffer(16);
         }

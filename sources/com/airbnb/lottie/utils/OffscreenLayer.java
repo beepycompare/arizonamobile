@@ -19,7 +19,6 @@ import android.os.Build;
 import androidx.core.graphics.BlendModeCompat;
 import androidx.core.graphics.PaintCompat;
 import com.airbnb.lottie.animation.LPaint;
-/* loaded from: classes3.dex */
 public class OffscreenLayer {
     private static final Matrix IDENTITY_MATRIX = new Matrix();
     private Bitmap bitmap;
@@ -50,16 +49,13 @@ public class OffscreenLayer {
     private RectF targetRect;
     private RectF tmpRect;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public enum RenderStrategy {
+    protected enum RenderStrategy {
         DIRECT,
         SAVE_LAYER,
         BITMAP,
         RENDER_NODE
     }
 
-    /* loaded from: classes3.dex */
     public static class ComposeOp {
         public int alpha;
         public BlendModeCompat blendMode;
@@ -244,10 +240,8 @@ public class OffscreenLayer {
         }
     }
 
-    /* renamed from: com.airbnb.lottie.utils.OffscreenLayer$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$utils$OffscreenLayer$RenderStrategy;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$utils$OffscreenLayer$RenderStrategy;
 
         static {
             int[] iArr = new int[RenderStrategy.values().length];

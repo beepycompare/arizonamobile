@@ -5,8 +5,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zas implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener {
     public final Api zaa;
     private final boolean zab;
@@ -22,17 +20,17 @@ public final class zas implements GoogleApiClient.ConnectionCallbacks, GoogleApi
         return this.zac;
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnected(Bundle bundle) {
         zab().onConnected(bundle);
     }
 
-    @Override // com.google.android.gms.common.api.internal.OnConnectionFailedListener
+    @Override
     public final void onConnectionFailed(ConnectionResult connectionResult) {
         zab().zaa(connectionResult, this.zaa, this.zab);
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnectionSuspended(int i) {
         zab().onConnectionSuspended(i);
     }

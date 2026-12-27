@@ -4,8 +4,6 @@ import android.os.RemoteException;
 import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.internal.ListenerHolder;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaf extends zad {
     public final zacd zab;
 
@@ -14,26 +12,26 @@ public final class zaf extends zad {
         this.zab = zacdVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final Feature[] zaa(zabk zabkVar) {
         return this.zab.zaa.getRequiredFeatures();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final boolean zab(zabk zabkVar) {
         return this.zab.zaa.zaa();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final int zac(zabk zabkVar) {
         return this.zab.zaa.zab();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zad, com.google.android.gms.common.api.internal.zai
-    public final /* bridge */ /* synthetic */ void zaf(zaaa zaaaVar, boolean z) {
+    @Override
+    public final void zaf(zaaa zaaaVar, boolean z) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zad
+    @Override
     public final void zah(zabk zabkVar) throws RemoteException {
         zacd zacdVar = this.zab;
         RegisterListenerMethod registerListenerMethod = zacdVar.zaa;

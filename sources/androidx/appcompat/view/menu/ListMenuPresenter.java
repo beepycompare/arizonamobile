@@ -15,7 +15,6 @@ import androidx.appcompat.R;
 import androidx.appcompat.view.menu.MenuPresenter;
 import androidx.appcompat.view.menu.MenuView;
 import java.util.ArrayList;
-/* loaded from: classes.dex */
 public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClickListener {
     private static final String TAG = "ListMenuPresenter";
     public static final String VIEWS_TAG = "android:menu:list";
@@ -30,17 +29,17 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
     ExpandedMenuView mMenuView;
     int mThemeRes;
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean flagActionItems() {
         return false;
     }
@@ -56,7 +55,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         this.mThemeRes = i2;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void initForMenu(Context context, MenuBuilder menuBuilder) {
         if (this.mThemeRes != 0) {
             ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, this.mThemeRes);
@@ -75,7 +74,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public MenuView getMenuView(ViewGroup viewGroup) {
         if (this.mMenuView == null) {
             this.mMenuView = (ExpandedMenuView) this.mInflater.inflate(R.layout.abc_expanded_menu_layout, viewGroup, false);
@@ -95,7 +94,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         return this.mAdapter;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void updateMenuView(boolean z) {
         MenuAdapter menuAdapter = this.mAdapter;
         if (menuAdapter != null) {
@@ -103,12 +102,12 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void setCallback(MenuPresenter.Callback callback) {
         this.mCallback = callback;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
         if (subMenuBuilder.hasVisibleItems()) {
             new MenuDialogHelper(subMenuBuilder).show(null);
@@ -122,7 +121,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         MenuPresenter.Callback callback = this.mCallback;
         if (callback != null) {
@@ -141,7 +140,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         }
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
+    @Override
     public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
         this.mMenu.performItemAction(this.mAdapter.getItem(i), this, 0);
     }
@@ -166,12 +165,12 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         this.mId = i;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public int getId() {
         return this.mId;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public Parcelable onSaveInstanceState() {
         if (this.mMenuView == null) {
             return null;
@@ -181,17 +180,15 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
         return bundle;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         restoreHierarchyState((Bundle) parcelable);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class MenuAdapter extends BaseAdapter {
+    private class MenuAdapter extends BaseAdapter {
         private int mExpandedIndex = -1;
 
-        @Override // android.widget.Adapter
+        @Override
         public long getItemId(int i) {
             return i;
         }
@@ -200,13 +197,13 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
             findExpandedIndex();
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public int getCount() {
             int size = ListMenuPresenter.this.mMenu.getNonActionItems().size() - ListMenuPresenter.this.mItemIndexOffset;
             return this.mExpandedIndex < 0 ? size : size - 1;
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public MenuItemImpl getItem(int i) {
             ArrayList<MenuItemImpl> nonActionItems = ListMenuPresenter.this.mMenu.getNonActionItems();
             int i2 = i + ListMenuPresenter.this.mItemIndexOffset;
@@ -217,7 +214,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
             return nonActionItems.get(i2);
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 view = ListMenuPresenter.this.mInflater.inflate(ListMenuPresenter.this.mItemLayoutRes, viewGroup, false);
@@ -241,7 +238,7 @@ public class ListMenuPresenter implements MenuPresenter, AdapterView.OnItemClick
             this.mExpandedIndex = -1;
         }
 
-        @Override // android.widget.BaseAdapter
+        @Override
         public void notifyDataSetChanged() {
             findExpandedIndex();
             super.notifyDataSetChanged();

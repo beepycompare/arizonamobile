@@ -37,19 +37,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes3.dex */
 public final class DefaultExtractorsFactory implements ExtractorsFactory {
     private static final int[] DEFAULT_EXTRACTOR_ORDER = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    private static final ExtensionLoader FLAC_EXTENSION_LOADER = new ExtensionLoader(new ExtensionLoader.ConstructorSupplier() { // from class: androidx.media3.extractor.DefaultExtractorsFactory$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.DefaultExtractorsFactory.ExtensionLoader.ConstructorSupplier
+    private static final ExtensionLoader FLAC_EXTENSION_LOADER = new ExtensionLoader(new ExtensionLoader.ConstructorSupplier() {
+        @Override
         public final Constructor getConstructor() {
             Constructor flacExtractorConstructor;
             flacExtractorConstructor = DefaultExtractorsFactory.getFlacExtractorConstructor();
             return flacExtractorConstructor;
         }
     });
-    private static final ExtensionLoader MIDI_EXTENSION_LOADER = new ExtensionLoader(new ExtensionLoader.ConstructorSupplier() { // from class: androidx.media3.extractor.DefaultExtractorsFactory$$ExternalSyntheticLambda1
-        @Override // androidx.media3.extractor.DefaultExtractorsFactory.ExtensionLoader.ConstructorSupplier
+    private static final ExtensionLoader MIDI_EXTENSION_LOADER = new ExtensionLoader(new ExtensionLoader.ConstructorSupplier() {
+        @Override
         public final Constructor getConstructor() {
             Constructor midiExtractorConstructor;
             midiExtractorConstructor = DefaultExtractorsFactory.getMidiExtractorConstructor();
@@ -145,20 +144,20 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
         return experimentalSetTextTrackTranscodingEnabled(z);
     }
 
-    @Override // androidx.media3.extractor.ExtractorsFactory
+    @Override
     @Deprecated
     public synchronized DefaultExtractorsFactory experimentalSetTextTrackTranscodingEnabled(boolean z) {
         this.textTrackTranscodingEnabled = z;
         return this;
     }
 
-    @Override // androidx.media3.extractor.ExtractorsFactory
+    @Override
     public synchronized DefaultExtractorsFactory setSubtitleParserFactory(SubtitleParser.Factory factory) {
         this.subtitleParserFactory = factory;
         return this;
     }
 
-    @Override // androidx.media3.extractor.ExtractorsFactory
+    @Override
     public synchronized DefaultExtractorsFactory experimentalSetCodecsToParseWithinGopSampleDependencies(int i) {
         this.codecsToParseWithinGopSampleDependencies = i;
         return this;
@@ -174,12 +173,12 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
         return this;
     }
 
-    @Override // androidx.media3.extractor.ExtractorsFactory
+    @Override
     public synchronized Extractor[] createExtractors() {
         return createExtractors(Uri.EMPTY, new HashMap());
     }
 
-    @Override // androidx.media3.extractor.ExtractorsFactory
+    @Override
     public synchronized Extractor[] createExtractors(Uri uri, Map<String, List<String>> map) {
         ArrayList arrayList;
         int[] iArr = DEFAULT_EXTRACTOR_ORDER;
@@ -285,12 +284,10 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Constructor<? extends Extractor> getMidiExtractorConstructor() throws ClassNotFoundException, NoSuchMethodException {
         return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(Extractor.class).getConstructor(new Class[0]);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Constructor<? extends Extractor> getFlacExtractorConstructor() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, IllegalAccessException {
         if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", new Class[0]).invoke(null, new Object[0]))) {
             return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(Extractor.class).getConstructor(Integer.TYPE);
@@ -298,14 +295,11 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ExtensionLoader {
+    private static final class ExtensionLoader {
         private final ConstructorSupplier constructorSupplier;
         private final AtomicBoolean extensionLoaded = new AtomicBoolean(false);
         private Constructor<? extends Extractor> extractorConstructor;
 
-        /* loaded from: classes3.dex */
         public interface ConstructorSupplier {
             Constructor<? extends Extractor> getConstructor() throws InvocationTargetException, IllegalAccessException, NoSuchMethodException, ClassNotFoundException;
         }

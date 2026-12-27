@@ -1,14 +1,11 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzafn implements zzaez {
     private final zzafc zza;
     private final String zzb;
     private final Object[] zzc;
     private final int zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzafn(zzafc zzafcVar, String str, Object[] objArr) {
+    zzafn(zzafc zzafcVar, String str, Object[] objArr) {
         this.zza = zzafcVar;
         this.zzb = str;
         this.zzc = objArr;
@@ -33,17 +30,17 @@ final class zzafn implements zzaez {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaez
+    @Override
     public final boolean zza() {
         return (this.zzd & 2) == 2;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaez
+    @Override
     public final zzafc zzb() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaez
+    @Override
     public final int zzc() {
         int i = this.zzd;
         if ((i & 1) != 0) {
@@ -52,13 +49,11 @@ final class zzafn implements zzaez {
         return (i & 4) == 4 ? 3 : 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzd() {
+    final String zzd() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Object[] zze() {
+    final Object[] zze() {
         return this.zzc;
     }
 }

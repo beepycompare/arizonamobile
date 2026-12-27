@@ -11,9 +11,7 @@ import android.view.animation.Animation;
 import android.widget.ImageView;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class CircleImageView extends ImageView {
+class CircleImageView extends ImageView {
     private static final int FILL_SHADOW_COLOR = 1023410176;
     private static final int KEY_SHADOW_COLOR = 503316480;
     private static final int SHADOW_ELEVATION = 4;
@@ -27,8 +25,7 @@ public class CircleImageView extends ImageView {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CircleImageView(Context context, int i) {
+    CircleImageView(Context context, int i) {
         super(context);
         ShapeDrawable shapeDrawable;
         float f = getContext().getResources().getDisplayMetrics().density;
@@ -50,7 +47,7 @@ public class CircleImageView extends ImageView {
         ViewCompat.setBackground(this, shapeDrawable);
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (elevationSupported()) {
@@ -63,7 +60,7 @@ public class CircleImageView extends ImageView {
         this.mListener = animationListener;
     }
 
-    @Override // android.view.View
+    @Override
     public void onAnimationStart() {
         super.onAnimationStart();
         Animation.AnimationListener animationListener = this.mListener;
@@ -72,7 +69,7 @@ public class CircleImageView extends ImageView {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onAnimationEnd() {
         super.onAnimationEnd();
         Animation.AnimationListener animationListener = this.mListener;
@@ -85,14 +82,13 @@ public class CircleImageView extends ImageView {
         setBackgroundColor(ContextCompat.getColor(getContext(), i));
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundColor(int i) {
         if (getBackground() instanceof ShapeDrawable) {
             ((ShapeDrawable) getBackground()).getPaint().setColor(i);
         }
     }
 
-    /* loaded from: classes3.dex */
     private class OvalShadow extends OvalShape {
         private RadialGradient mRadialGradient;
         private Paint mShadowPaint = new Paint();
@@ -102,13 +98,13 @@ public class CircleImageView extends ImageView {
             updateRadialGradient((int) rect().width());
         }
 
-        @Override // android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
+        @Override
         protected void onResize(float f, float f2) {
             super.onResize(f, f2);
             updateRadialGradient((int) f);
         }
 
-        @Override // android.graphics.drawable.shapes.OvalShape, android.graphics.drawable.shapes.RectShape, android.graphics.drawable.shapes.Shape
+        @Override
         public void draw(Canvas canvas, Paint paint) {
             int width;
             float width2 = CircleImageView.this.getWidth() / 2;

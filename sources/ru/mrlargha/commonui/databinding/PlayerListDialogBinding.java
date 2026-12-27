@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class PlayerListDialogBinding implements ViewBinding {
     public final DialogBackgroundBinding bg;
     public final Guideline guideline3;
@@ -47,7 +46,7 @@ public final class PlayerListDialogBinding implements ViewBinding {
         this.userInput = userInput;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

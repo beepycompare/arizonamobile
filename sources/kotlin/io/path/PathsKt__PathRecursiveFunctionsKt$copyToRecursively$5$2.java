@@ -9,22 +9,16 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PathRecursiveFunctions.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final /* synthetic */ class PathsKt__PathRecursiveFunctionsKt$copyToRecursively$5$2 extends FunctionReferenceImpl implements Function2<Path, BasicFileAttributes, FileVisitResult> {
-    final /* synthetic */ Function3<CopyActionContext, Path, Path, CopyActionResult> $copyAction;
-    final /* synthetic */ Path $normalizedTarget;
-    final /* synthetic */ Function3<Path, Path, Exception, OnErrorResult> $onError;
-    final /* synthetic */ ArrayList<Path> $stack;
-    final /* synthetic */ Path $target;
-    final /* synthetic */ Path $this_copyToRecursively;
+final class PathsKt__PathRecursiveFunctionsKt$copyToRecursively$5$2 extends FunctionReferenceImpl implements Function2<Path, BasicFileAttributes, FileVisitResult> {
+    final Function3<CopyActionContext, Path, Path, CopyActionResult> $copyAction;
+    final Path $normalizedTarget;
+    final Function3<Path, Path, Exception, OnErrorResult> $onError;
+    final ArrayList<Path> $stack;
+    final Path $target;
+    final Path $this_copyToRecursively;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public PathsKt__PathRecursiveFunctionsKt$copyToRecursively$5$2(ArrayList<Path> arrayList, Function3<? super CopyActionContext, ? super Path, ? super Path, ? extends CopyActionResult> function3, Path path, Path path2, Path path3, Function3<? super Path, ? super Path, ? super Exception, ? extends OnErrorResult> function32) {
+    PathsKt__PathRecursiveFunctionsKt$copyToRecursively$5$2(ArrayList<Path> arrayList, Function3<? super CopyActionContext, ? super Path, ? super Path, ? extends CopyActionResult> function3, Path path, Path path2, Path path3, Function3<? super Path, ? super Path, ? super Exception, ? extends OnErrorResult> function32) {
         super(2, Intrinsics.Kotlin.class, "copy", "copyToRecursively$copy$PathsKt__PathRecursiveFunctionsKt(Ljava/util/ArrayList;Lkotlin/jvm/functions/Function3;Ljava/nio/file/Path;Ljava/nio/file/Path;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function3;Ljava/nio/file/Path;Ljava/nio/file/attribute/BasicFileAttributes;)Ljava/nio/file/FileVisitResult;", 0);
         this.$stack = arrayList;
         this.$copyAction = function3;
@@ -34,7 +28,7 @@ public final /* synthetic */ class PathsKt__PathRecursiveFunctionsKt$copyToRecur
         this.$onError = function32;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final FileVisitResult invoke(Path p0, BasicFileAttributes p1) {
         FileVisitResult copyToRecursively$copy$PathsKt__PathRecursiveFunctionsKt;
         Intrinsics.checkNotNullParameter(p0, "p0");

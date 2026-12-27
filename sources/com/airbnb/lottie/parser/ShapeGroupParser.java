@@ -6,16 +6,13 @@ import com.airbnb.lottie.model.content.ShapeGroup;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 import java.util.ArrayList;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class ShapeGroupParser {
+class ShapeGroupParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "hd", "it");
 
     private ShapeGroupParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ShapeGroup parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static ShapeGroup parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         ArrayList arrayList = new ArrayList();
         String str = null;
         boolean z = false;

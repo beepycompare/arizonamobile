@@ -8,7 +8,6 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableAndThenObservable<R> extends Observable<R> {
     final ObservableSource<? extends R> other;
     final CompletableSource source;
@@ -18,14 +17,13 @@ public final class CompletableAndThenObservable<R> extends Observable<R> {
         this.other = observableSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         AndThenObservableObserver andThenObservableObserver = new AndThenObservableObserver(observer, this.other);
         observer.onSubscribe(andThenObservableObserver);
         this.source.subscribe(andThenObservableObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class AndThenObservableObserver<R> extends AtomicReference<Disposable> implements Observer<R>, CompletableObserver, Disposable {
         private static final long serialVersionUID = -8948264376121066672L;
         final Observer<? super R> downstream;
@@ -36,17 +34,17 @@ public final class CompletableAndThenObservable<R> extends Observable<R> {
             this.downstream = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(R r) {
             this.downstream.onNext(r);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             ObservableSource<? extends R> observableSource = this.other;
             if (observableSource == null) {
@@ -57,17 +55,17 @@ public final class CompletableAndThenObservable<R> extends Observable<R> {
             observableSource.subscribe(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.replace(this, disposable);
         }

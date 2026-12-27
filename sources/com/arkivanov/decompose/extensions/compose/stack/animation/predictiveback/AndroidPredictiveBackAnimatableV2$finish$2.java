@@ -15,39 +15,35 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
-/* compiled from: AndroidPredictiveBackAnimatableV2.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV2$finish$2", f = "AndroidPredictiveBackAnimatableV2.kt", i = {}, l = {150}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes2.dex */
 final class AndroidPredictiveBackAnimatableV2$finish$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ float $progress;
-    final /* synthetic */ float $velocityFactor;
-    private /* synthetic */ Object L$0;
+    final float $progress;
+    final float $velocityFactor;
+    private Object L$0;
     int label;
-    final /* synthetic */ AndroidPredictiveBackAnimatableV2 this$0;
+    final AndroidPredictiveBackAnimatableV2 this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public AndroidPredictiveBackAnimatableV2$finish$2(AndroidPredictiveBackAnimatableV2 androidPredictiveBackAnimatableV2, float f, float f2, Continuation<? super AndroidPredictiveBackAnimatableV2$finish$2> continuation) {
+    AndroidPredictiveBackAnimatableV2$finish$2(AndroidPredictiveBackAnimatableV2 androidPredictiveBackAnimatableV2, float f, float f2, Continuation<? super AndroidPredictiveBackAnimatableV2$finish$2> continuation) {
         super(2, continuation);
         this.this$0 = androidPredictiveBackAnimatableV2;
         this.$progress = f;
         this.$velocityFactor = f2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         AndroidPredictiveBackAnimatableV2$finish$2 androidPredictiveBackAnimatableV2$finish$2 = new AndroidPredictiveBackAnimatableV2$finish$2(this.this$0, this.$progress, this.$velocityFactor, continuation);
         androidPredictiveBackAnimatableV2$finish$2.L$0 = obj;
         return androidPredictiveBackAnimatableV2$finish$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((AndroidPredictiveBackAnimatableV2$finish$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Job launch$default;
         Job launch$default2;
@@ -71,19 +67,14 @@ final class AndroidPredictiveBackAnimatableV2$finish$2 extends SuspendLambda imp
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: AndroidPredictiveBackAnimatableV2.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV2$finish$2$1", f = "AndroidPredictiveBackAnimatableV2.kt", i = {}, l = {151}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV2$finish$2$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ float $progress;
-        final /* synthetic */ float $velocityFactor;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final float $progress;
+        final float $velocityFactor;
         int label;
-        final /* synthetic */ AndroidPredictiveBackAnimatableV2 this$0;
+        final AndroidPredictiveBackAnimatableV2 this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(AndroidPredictiveBackAnimatableV2 androidPredictiveBackAnimatableV2, float f, float f2, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = androidPredictiveBackAnimatableV2;
@@ -91,17 +82,17 @@ final class AndroidPredictiveBackAnimatableV2$finish$2 extends SuspendLambda imp
             this.$velocityFactor = f2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, this.$progress, this.$velocityFactor, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Animatable animatable;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -123,33 +114,28 @@ final class AndroidPredictiveBackAnimatableV2$finish$2 extends SuspendLambda imp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: AndroidPredictiveBackAnimatableV2.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV2$finish$2$2", f = "AndroidPredictiveBackAnimatableV2.kt", i = {}, l = {BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV2$finish$2$2  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
-        final /* synthetic */ AndroidPredictiveBackAnimatableV2 this$0;
+        final AndroidPredictiveBackAnimatableV2 this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass2(AndroidPredictiveBackAnimatableV2 androidPredictiveBackAnimatableV2, Continuation<? super AnonymousClass2> continuation) {
             super(2, continuation);
             this.this$0 = androidPredictiveBackAnimatableV2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass2(this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Animatable animatable;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
-/* loaded from: classes5.dex */
 public final class SingleOnErrorReturn<T> extends Single<T> {
     final SingleSource<? extends T> source;
     final T value;
@@ -19,12 +18,11 @@ public final class SingleOnErrorReturn<T> extends Single<T> {
         this.value = t;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new OnErrorReturn(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class OnErrorReturn implements SingleObserver<T> {
         private final SingleObserver<? super T> observer;
 
@@ -32,7 +30,7 @@ public final class SingleOnErrorReturn<T> extends Single<T> {
             this.observer = singleObserver;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             T apply;
             Function<? super Throwable, ? extends T> function = SingleOnErrorReturn.this.valueSupplier;
@@ -57,12 +55,12 @@ public final class SingleOnErrorReturn<T> extends Single<T> {
             this.observer.onSuccess(apply);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.observer.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.observer.onSuccess(t);
         }

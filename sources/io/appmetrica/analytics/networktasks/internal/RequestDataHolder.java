@@ -8,11 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public class RequestDataHolder {
-
-    /* renamed from: a  reason: collision with root package name */
-    private NetworkTask.Method f1407a = NetworkTask.Method.GET;
+    private NetworkTask.Method f1406a = NetworkTask.Method.GET;
     private final HashMap b = new HashMap();
     private byte[] c = null;
     private Long d;
@@ -28,7 +25,7 @@ public class RequestDataHolder {
     }
 
     public NetworkTask.Method getMethod() {
-        return this.f1407a;
+        return this.f1406a;
     }
 
     public byte[] getPostData() {
@@ -48,7 +45,7 @@ public class RequestDataHolder {
     }
 
     public void setPostData(byte[] bArr) {
-        this.f1407a = NetworkTask.Method.POST;
+        this.f1406a = NetworkTask.Method.POST;
         this.c = bArr;
     }
 }

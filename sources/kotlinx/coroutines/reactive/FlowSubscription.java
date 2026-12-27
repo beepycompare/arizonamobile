@@ -6,80 +6,73 @@ import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
-import kotlin.ExceptionsKt;
 import kotlin.Metadata;
 import kotlin.Result;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugProbesKt;
-import kotlin.jvm.functions.Function1;
 import kotlinx.coroutines.AbstractCoroutine;
 import kotlinx.coroutines.CancellableContinuationImpl;
-import kotlinx.coroutines.CoroutineExceptionHandlerKt;
-import kotlinx.coroutines.DebugKt;
 import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-import kotlinx.coroutines.internal.StackTraceRecoveryKt;
 import kotlinx.coroutines.intrinsics.CancellableKt;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* compiled from: ReactiveFlow.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\t\n\u0000\b\u0007\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00040\u0003B-\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006\u0012\u000e\u0010\u0007\u001a\n\u0012\u0006\b\u0000\u0012\u00028\u00000\b\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00040\u0011H\u0002J\u000e\u0010\u0015\u001a\u00020\u0004H\u0082@¢\u0006\u0002\u0010\u0016J\u000e\u0010\u0017\u001a\u00020\u0004H\u0082@¢\u0006\u0002\u0010\u0016J\b\u0010\u0018\u001a\u00020\u0004H\u0017J\u0010\u0010\u0019\u001a\u00020\u00042\u0006\u0010\u001a\u001a\u00020\u001bH\u0016R\u0016\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u00068\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0018\u0010\u0007\u001a\n\u0012\u0006\b\u0000\u0012\u00028\u00000\b8\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\t\u0010\r\u001a\u00020\u000eX\u0082\u0004R\u0017\u0010\u000f\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00110\u0010X\u0082\u0004R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lkotlinx/coroutines/reactive/FlowSubscription;", ExifInterface.GPS_DIRECTION_TRUE, "Lorg/reactivestreams/Subscription;", "Lkotlinx/coroutines/AbstractCoroutine;", "", "flow", "Lkotlinx/coroutines/flow/Flow;", "subscriber", "Lorg/reactivestreams/Subscriber;", "context", "Lkotlin/coroutines/CoroutineContext;", "<init>", "(Lkotlinx/coroutines/flow/Flow;Lorg/reactivestreams/Subscriber;Lkotlin/coroutines/CoroutineContext;)V", "requested", "Lkotlinx/atomicfu/AtomicLong;", "producer", "Lkotlinx/atomicfu/AtomicRef;", "Lkotlin/coroutines/Continuation;", "cancellationRequested", "", "createInitialContinuation", "flowProcessing", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "consumeFlow", "cancel", "request", "n", "", "kotlinx-coroutines-reactive"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class FlowSubscription<T> extends AbstractCoroutine<Unit> implements Subscription {
     private volatile boolean cancellationRequested;
     public final Flow<T> flow;
-    private volatile /* synthetic */ Object producer$volatile;
-    private volatile /* synthetic */ long requested$volatile;
+    private volatile Object producer$volatile;
+    private volatile long requested$volatile;
     public final Subscriber<? super T> subscriber;
-    private static final /* synthetic */ AtomicLongFieldUpdater requested$volatile$FU = AtomicLongFieldUpdater.newUpdater(FlowSubscription.class, "requested$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater producer$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(FlowSubscription.class, Object.class, "producer$volatile");
+    private static final AtomicLongFieldUpdater requested$volatile$FU = AtomicLongFieldUpdater.newUpdater(FlowSubscription.class, "requested$volatile");
+    private static final AtomicReferenceFieldUpdater producer$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(FlowSubscription.class, Object.class, "producer$volatile");
 
-    /* JADX WARN: Code restructure failed: missing block: B:0:?, code lost:
-        r7 = r7;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v1, types: [java.util.concurrent.atomic.AtomicLongFieldUpdater] */
-    /* JADX WARN: Type inference failed for: r8v1, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r8v2 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final /* synthetic */ long getAndUpdate$atomicfu$ATOMIC_FIELD_UPDATER$Long(AtomicLongFieldUpdater atomicLongFieldUpdater, Object obj, Function1<? super Long, Long> function1) {
-        AtomicLongFieldUpdater atomicLongFieldUpdater2;
-        while (true) {
-            long j = atomicLongFieldUpdater2.get(obj);
-            AtomicLongFieldUpdater atomicLongFieldUpdater3 = atomicLongFieldUpdater2;
-            T t = obj;
-            if (atomicLongFieldUpdater3.compareAndSet(t, j, function1.invoke(Long.valueOf(j)).longValue())) {
-                return j;
-            }
-            atomicLongFieldUpdater2 = atomicLongFieldUpdater3;
-            obj = t;
-        }
+    private final long getAndUpdate$atomicfu$ATOMIC_FIELD_UPDATER$Long(java.util.concurrent.atomic.AtomicLongFieldUpdater r7, java.lang.Object r8, kotlin.jvm.functions.Function1<? super java.lang.Long, java.lang.Long> r9) {
+        /*
+            r6 = this;
+        L0:
+            long r2 = r7.get(r8)
+            java.lang.Long r6 = java.lang.Long.valueOf(r2)
+            java.lang.Object r6 = r9.invoke(r6)
+            java.lang.Number r6 = (java.lang.Number) r6
+            long r4 = r6.longValue()
+            r0 = r7
+            r1 = r8
+            boolean r6 = r0.compareAndSet(r1, r2, r4)
+            if (r6 == 0) goto L1b
+            return r2
+        L1b:
+            r7 = r0
+            r8 = r1
+            goto L0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.reactive.FlowSubscription.getAndUpdate$atomicfu$ATOMIC_FIELD_UPDATER$Long(java.util.concurrent.atomic.AtomicLongFieldUpdater, java.lang.Object, kotlin.jvm.functions.Function1):long");
     }
 
-    private final /* synthetic */ Object getProducer$volatile() {
+    private final Object getProducer$volatile() {
         return this.producer$volatile;
     }
 
-    private final /* synthetic */ long getRequested$volatile() {
+    private final long getRequested$volatile() {
         return this.requested$volatile;
     }
 
-    private final /* synthetic */ void setProducer$volatile(Object obj) {
+    private final void setProducer$volatile(Object obj) {
         this.producer$volatile = obj;
     }
 
-    private final /* synthetic */ void setRequested$volatile(long j) {
+    private final void setRequested$volatile(long j) {
         this.requested$volatile = j;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public FlowSubscription(Flow<? extends T> flow, Subscriber<? super T> subscriber, CoroutineContext coroutineContext) {
         super(coroutineContext, false, true);
         this.flow = flow;
@@ -89,91 +82,114 @@ public final class FlowSubscription<T> extends AbstractCoroutine<Unit> implement
 
     private final Continuation<Unit> createInitialContinuation() {
         final CoroutineContext coroutineContext = getCoroutineContext();
-        return new Continuation<Unit>() { // from class: kotlinx.coroutines.reactive.FlowSubscription$createInitialContinuation$$inlined$Continuation$1
-            @Override // kotlin.coroutines.Continuation
+        return new Continuation<Unit>() {
+            @Override
             public CoroutineContext getContext() {
                 return CoroutineContext.this;
             }
 
-            @Override // kotlin.coroutines.Continuation
+            @Override
             public void resumeWith(Object obj) {
                 CancellableKt.startCoroutineCancellable(new FlowSubscription$createInitialContinuation$1$1(this), this);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Can't wrap try/catch for region: R(7:(2:3|(8:5|6|7|(1:(1:10)(2:19|20))(3:21|22|(1:24))|11|12|13|14))|7|(0)(0)|11|12|13|14) */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0046, code lost:
-        r5 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0047, code lost:
-        kotlinx.coroutines.CoroutineExceptionHandlerKt.handleCoroutineException(getCoroutineContext(), r5);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0034  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object flowProcessing(Continuation<? super Unit> continuation) {
-        FlowSubscription$flowProcessing$1 flowSubscription$flowProcessing$1;
-        int i;
-        try {
-            if (continuation instanceof FlowSubscription$flowProcessing$1) {
-                flowSubscription$flowProcessing$1 = (FlowSubscription$flowProcessing$1) continuation;
-                if ((flowSubscription$flowProcessing$1.label & Integer.MIN_VALUE) != 0) {
-                    flowSubscription$flowProcessing$1.label -= Integer.MIN_VALUE;
-                    Object obj = flowSubscription$flowProcessing$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = flowSubscription$flowProcessing$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        flowSubscription$flowProcessing$1.label = 1;
-                        if (consumeFlow(flowSubscription$flowProcessing$1) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    this.subscriber.onComplete();
-                    return Unit.INSTANCE;
-                }
-            }
-            if (i != 0) {
-            }
-            this.subscriber.onComplete();
-            return Unit.INSTANCE;
-        } catch (Throwable th) {
-            Throwable unwrapImpl = !DebugKt.getRECOVER_STACK_TRACES() ? th : StackTraceRecoveryKt.unwrapImpl(th);
-            if (!this.cancellationRequested || isActive() || unwrapImpl != getCancellationException()) {
-                try {
-                    this.subscriber.onError(th);
-                } catch (Throwable th2) {
-                    ExceptionsKt.addSuppressed(th, th2);
-                    CoroutineExceptionHandlerKt.handleCoroutineException(getCoroutineContext(), th);
-                }
-            }
-            return Unit.INSTANCE;
-        }
-        flowSubscription$flowProcessing$1 = new FlowSubscription$flowProcessing$1(this, continuation);
-        Object obj2 = flowSubscription$flowProcessing$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowSubscription$flowProcessing$1.label;
+    public final java.lang.Object flowProcessing(kotlin.coroutines.Continuation<? super kotlin.Unit> r5) {
+        /*
+            r4 = this;
+            boolean r0 = r5 instanceof kotlinx.coroutines.reactive.FlowSubscription$flowProcessing$1
+            if (r0 == 0) goto L14
+            r0 = r5
+            kotlinx.coroutines.reactive.FlowSubscription$flowProcessing$1 r0 = (kotlinx.coroutines.reactive.FlowSubscription$flowProcessing$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r5 = r0.label
+            int r5 = r5 - r2
+            r0.label = r5
+            goto L19
+        L14:
+            kotlinx.coroutines.reactive.FlowSubscription$flowProcessing$1 r0 = new kotlinx.coroutines.reactive.FlowSubscription$flowProcessing$1
+            r0.<init>(r4, r5)
+        L19:
+            java.lang.Object r5 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L34
+            if (r2 != r3) goto L2c
+            kotlin.ResultKt.throwOnFailure(r5)     // Catch: java.lang.Throwable -> L2a
+            goto L40
+        L2a:
+            r5 = move-exception
+            goto L51
+        L2c:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L34:
+            kotlin.ResultKt.throwOnFailure(r5)
+            r0.label = r3     // Catch: java.lang.Throwable -> L2a
+            java.lang.Object r5 = r4.consumeFlow(r0)     // Catch: java.lang.Throwable -> L2a
+            if (r5 != r1) goto L40
+            return r1
+        L40:
+            org.reactivestreams.Subscriber<? super T> r5 = r4.subscriber     // Catch: java.lang.Throwable -> L46
+            r5.onComplete()     // Catch: java.lang.Throwable -> L46
+            goto L4e
+        L46:
+            r5 = move-exception
+            kotlin.coroutines.CoroutineContext r4 = r4.getCoroutineContext()
+            kotlinx.coroutines.CoroutineExceptionHandlerKt.handleCoroutineException(r4, r5)
+        L4e:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        L51:
+            boolean r0 = kotlinx.coroutines.DebugKt.getRECOVER_STACK_TRACES()
+            if (r0 != 0) goto L59
+            r0 = r5
+            goto L5d
+        L59:
+            java.lang.Throwable r0 = kotlinx.coroutines.internal.StackTraceRecoveryKt.unwrapImpl(r5)
+        L5d:
+            boolean r1 = r4.cancellationRequested
+            if (r1 == 0) goto L6d
+            boolean r1 = r4.isActive()
+            if (r1 != 0) goto L6d
+            java.util.concurrent.CancellationException r1 = r4.getCancellationException()
+            if (r0 == r1) goto L7e
+        L6d:
+            org.reactivestreams.Subscriber<? super T> r0 = r4.subscriber     // Catch: java.lang.Throwable -> L73
+            r0.onError(r5)     // Catch: java.lang.Throwable -> L73
+            goto L7e
+        L73:
+            r0 = move-exception
+            kotlin.ExceptionsKt.addSuppressed(r5, r0)
+            kotlin.coroutines.CoroutineContext r4 = r4.getCoroutineContext()
+            kotlinx.coroutines.CoroutineExceptionHandlerKt.handleCoroutineException(r4, r5)
+        L7e:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.reactive.FlowSubscription.flowProcessing(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object consumeFlow(Continuation<? super Unit> continuation) {
-        Object collect = this.flow.collect(new FlowCollector(this) { // from class: kotlinx.coroutines.reactive.FlowSubscription$consumeFlow$2
-            final /* synthetic */ FlowSubscription<T> this$0;
+        Object collect = this.flow.collect(new FlowCollector(this) {
+            final FlowSubscription<T> this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
             {
                 this.this$0 = this;
             }
 
-            @Override // kotlinx.coroutines.flow.FlowCollector
+            @Override
             public final Object emit(T t, Continuation<? super Unit> continuation2) {
                 AtomicLongFieldUpdater atomicLongFieldUpdater;
                 AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
@@ -199,14 +215,14 @@ public final class FlowSubscription<T> extends AbstractCoroutine<Unit> implement
         return collect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collect : Unit.INSTANCE;
     }
 
-    @Override // kotlinx.coroutines.JobSupport, kotlinx.coroutines.Job
+    @Override
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Since 1.2.0, binary compatibility with versions <= 1.1.x")
-    public /* synthetic */ void cancel() {
+    public void cancel() {
         this.cancellationRequested = true;
         cancel((CancellationException) null);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         long j2;
         FlowSubscription<T> flowSubscription;
@@ -232,7 +248,7 @@ public final class FlowSubscription<T> extends AbstractCoroutine<Unit> implement
                 continuation = (Continuation) producer$volatile$FU.getAndSet(flowSubscription, null);
             } while (continuation == null);
             Result.Companion companion = Result.Companion;
-            continuation.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            continuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
         }
     }
 }

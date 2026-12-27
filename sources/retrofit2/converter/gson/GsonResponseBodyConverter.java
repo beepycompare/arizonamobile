@@ -8,18 +8,16 @@ import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import okhttp3.ResponseBody;
 import retrofit2.Converter;
-/* loaded from: classes6.dex */
 final class GsonResponseBodyConverter<T> implements Converter<ResponseBody, T> {
     private final TypeAdapter<T> adapter;
     private final Gson gson;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GsonResponseBodyConverter(Gson gson, TypeAdapter<T> typeAdapter) {
+    GsonResponseBodyConverter(Gson gson, TypeAdapter<T> typeAdapter) {
         this.gson = gson;
         this.adapter = typeAdapter;
     }
 
-    @Override // retrofit2.Converter
+    @Override
     public T convert(ResponseBody responseBody) throws IOException {
         JsonReader newJsonReader = this.gson.newJsonReader(responseBody.charStream());
         try {

@@ -10,19 +10,17 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NewVersionAvailableDialog.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$NewVersionAvailableDialogKt {
     public static final ComposableSingletons$NewVersionAvailableDialogKt INSTANCE = new ComposableSingletons$NewVersionAvailableDialogKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$786617730 = ComposableLambdaKt.composableLambdaInstance(786617730, false, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.download.ComposableSingletons$NewVersionAvailableDialogKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$786617730 = ComposableLambdaKt.composableLambdaInstance(786617730, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$NewVersionAvailableDialogKt.lambda_786617730$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$303041131 = ComposableLambdaKt.composableLambdaInstance(303041131, false, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.download.ComposableSingletons$NewVersionAvailableDialogKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$303041131 = ComposableLambdaKt.composableLambdaInstance(303041131, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$NewVersionAvailableDialogKt.lambda_303041131$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
@@ -36,8 +34,7 @@ public final class ComposableSingletons$NewVersionAvailableDialogKt {
         return lambda$786617730;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_786617730$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
+    static final Unit lambda_786617730$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonNo, "$this$DialogButtonNo");
         ComposerKt.sourceInformation(composer, "C83@2959L10,83@2932L85:NewVersionAvailableDialog.kt#as3uag");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -54,8 +51,7 @@ public final class ComposableSingletons$NewVersionAvailableDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_303041131$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
+    static final Unit lambda_303041131$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C89@3160L10,89@3133L88:NewVersionAvailableDialog.kt#as3uag");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

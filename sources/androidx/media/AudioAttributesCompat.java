@@ -8,7 +8,6 @@ import android.util.SparseIntArray;
 import androidx.versionedparcelable.VersionedParcelable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes2.dex */
 public class AudioAttributesCompat implements VersionedParcelable {
     static final String AUDIO_ATTRIBUTES_CONTENT_TYPE = "androidx.media.audio_attrs.CONTENT_TYPE";
     static final String AUDIO_ATTRIBUTES_FLAGS = "androidx.media.audio_attrs.FLAGS";
@@ -59,12 +58,10 @@ public class AudioAttributesCompat implements VersionedParcelable {
     AudioAttributesImpl mImpl;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface AttributeContentType {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface AttributeUsage {
     }
 
@@ -107,8 +104,7 @@ public class AudioAttributesCompat implements VersionedParcelable {
         SDK_USAGES = new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16};
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioAttributesCompat() {
+    AudioAttributesCompat() {
     }
 
     AudioAttributesCompat(AudioAttributesImpl audioAttributesImpl) {
@@ -161,7 +157,6 @@ public class AudioAttributesCompat implements VersionedParcelable {
         return new AudioAttributesCompat(fromBundle);
     }
 
-    /* loaded from: classes2.dex */
     public static class Builder {
         private int mContentType;
         private int mFlags;
@@ -256,7 +251,6 @@ public class AudioAttributesCompat implements VersionedParcelable {
             return setInternalLegacyStreamType(i);
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         Builder setInternalLegacyStreamType(int i) {
             switch (i) {
                 case 0:
@@ -311,8 +305,7 @@ public class AudioAttributesCompat implements VersionedParcelable {
         return this.mImpl.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String usageToString(int i) {
+    static String usageToString(int i) {
         switch (i) {
             case 0:
                 return "USAGE_UNKNOWN";
@@ -352,7 +345,6 @@ public class AudioAttributesCompat implements VersionedParcelable {
         }
     }
 
-    /* loaded from: classes2.dex */
     static abstract class AudioManagerHidden {
         public static final int STREAM_ACCESSIBILITY = 10;
         public static final int STREAM_BLUETOOTH_SCO = 6;
@@ -375,8 +367,7 @@ public class AudioAttributesCompat implements VersionedParcelable {
         return this.mImpl.getRawLegacyStreamType();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int toVolumeStreamType(boolean z, int i, int i2) {
+    static int toVolumeStreamType(boolean z, int i, int i2) {
         if ((i & 1) == 1) {
             return z ? 1 : 7;
         } else if ((i & 4) == 4) {

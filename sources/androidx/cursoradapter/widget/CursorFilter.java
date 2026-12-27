@@ -2,11 +2,9 @@ package androidx.cursoradapter.widget;
 
 import android.database.Cursor;
 import android.widget.Filter;
-/* loaded from: classes2.dex */
 class CursorFilter extends Filter {
     CursorFilterClient mClient;
 
-    /* loaded from: classes2.dex */
     interface CursorFilterClient {
         void changeCursor(Cursor cursor);
 
@@ -17,17 +15,16 @@ class CursorFilter extends Filter {
         Cursor runQueryOnBackgroundThread(CharSequence charSequence);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CursorFilter(CursorFilterClient cursorFilterClient) {
+    CursorFilter(CursorFilterClient cursorFilterClient) {
         this.mClient = cursorFilterClient;
     }
 
-    @Override // android.widget.Filter
+    @Override
     public CharSequence convertResultToString(Object obj) {
         return this.mClient.convertToString((Cursor) obj);
     }
 
-    @Override // android.widget.Filter
+    @Override
     protected Filter.FilterResults performFiltering(CharSequence charSequence) {
         Cursor runQueryOnBackgroundThread = this.mClient.runQueryOnBackgroundThread(charSequence);
         Filter.FilterResults filterResults = new Filter.FilterResults();
@@ -41,7 +38,7 @@ class CursorFilter extends Filter {
         return filterResults;
     }
 
-    @Override // android.widget.Filter
+    @Override
     protected void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
         Cursor cursor = this.mClient.getCursor();
         if (filterResults.values == null || filterResults.values == cursor) {

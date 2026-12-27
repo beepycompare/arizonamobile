@@ -25,9 +25,7 @@ import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
 import androidx.media3.exoplayer.drm.DrmSession;
 import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.video.VideoRendererEventListener;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public abstract class DecoderVideoRenderer extends BaseRenderer {
     private static final int REINITIALIZATION_STATE_NONE = 0;
     private static final int REINITIALIZATION_STATE_SIGNAL_END_OF_STREAM = 1;
@@ -97,7 +95,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         this.decoderCounters = new DecoderCounters();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) throws ExoPlaybackException {
         if (this.outputStreamEnded) {
             return;
@@ -135,12 +133,12 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return this.outputStreamEnded;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         if (this.inputFormat != null && ((isSourceReady() || this.outputBuffer != null) && (this.firstFrameState == 3 || !hasOutput()))) {
             this.joiningDeadlineMs = C.TIME_UNSET;
@@ -156,7 +154,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
         if (i == 1) {
             setOutput(obj);
@@ -167,7 +165,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
         DecoderCounters decoderCounters = new DecoderCounters();
         this.decoderCounters = decoderCounters;
@@ -175,14 +173,14 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         this.firstFrameState = z2 ? 1 : 0;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void enableMayRenderStartOfStream() {
         if (this.firstFrameState == 0) {
             this.firstFrameState = 1;
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
         this.inputStreamEnded = false;
         this.outputStreamEnded = false;
@@ -203,20 +201,20 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         this.formatQueue.clear();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onStarted() {
         this.droppedFrames = 0;
         this.droppedFrameAccumulationStartTimeMs = SystemClock.elapsedRealtime();
         this.lastRenderTimeUs = Util.msToUs(SystemClock.elapsedRealtime());
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onStopped() {
         this.joiningDeadlineMs = C.TIME_UNSET;
         maybeNotifyDroppedFrames();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         this.inputFormat = null;
         this.reportedVideoSize = null;
@@ -229,9 +227,8 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
+    @Override
+    protected void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         super.onStreamChanged(formatArr, j, j2, mediaPeriodId);
     }
 
@@ -567,7 +564,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
                 dropOutputBuffer(videoDecoderOutputBuffer);
                 return true;
             }
-            if (j4 < ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS) {
+            if (j4 < 30000) {
                 renderOutputBuffer(videoDecoderOutputBuffer, streamOffsetUs, (Format) Preconditions.checkNotNull(this.outputFormat));
                 return true;
             }

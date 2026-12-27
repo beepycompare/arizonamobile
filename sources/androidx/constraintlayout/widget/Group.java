@@ -3,7 +3,6 @@ package androidx.constraintlayout.widget;
 import android.content.Context;
 import android.util.AttributeSet;
 import androidx.constraintlayout.widget.ConstraintLayout;
-/* loaded from: classes2.dex */
 public class Group extends ConstraintHelper {
     public Group(Context context) {
         super(context);
@@ -17,38 +16,36 @@ public class Group extends ConstraintHelper {
         super(context, attributeSet, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         this.mUseViewMeasure = false;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         applyLayoutFeatures();
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         applyLayoutFeatures();
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         applyLayoutFeatures();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
+    @Override
+    protected void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
         applyLayoutFeatures(constraintLayout);
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void updatePostLayout(ConstraintLayout constraintLayout) {
         ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) getLayoutParams();
         layoutParams.mWidget.setWidth(0);

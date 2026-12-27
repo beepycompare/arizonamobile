@@ -4,11 +4,8 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzkt extends zzbl implements IInterface {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkt(IBinder iBinder) {
+    zzkt(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.phenotype.internal.IPhenotypeService");
     }
 

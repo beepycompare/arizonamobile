@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonateCategoryItemBinding implements ViewBinding {
     public final ImageView animationThumb;
     public final CardView categoryContainer;
@@ -34,7 +33,7 @@ public final class DonateCategoryItemBinding implements ViewBinding {
         this.tvCategoryTitle = tvCategoryTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

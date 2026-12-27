@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzbf implements zzbe {
     private final zzg zza;
     private final String zzb;
@@ -10,7 +8,7 @@ final class zzbf implements zzbe {
         this.zzb = str;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzbe
+    @Override
     public final zzg zza(zzao zzaoVar) {
         zzg zzgVar = this.zza;
         zzgVar.zzf(this.zzb, zzaoVar);

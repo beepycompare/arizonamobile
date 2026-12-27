@@ -5,11 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class ModuleEvent {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final int f218a;
+    private final int f217a;
     private final String b;
     private final String c;
     private final int d;
@@ -18,11 +15,8 @@ public final class ModuleEvent {
     private final List g;
     private final List h;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-
-        /* renamed from: a  reason: collision with root package name */
-        private final int f219a;
+        private final int f218a;
         private String b;
         private String c;
         private int d;
@@ -31,7 +25,7 @@ public final class ModuleEvent {
         private HashMap g;
         private HashMap h;
 
-        /* synthetic */ Builder(int i, int i2) {
+        Builder(int i, int i2) {
             this(i);
         }
 
@@ -83,17 +77,16 @@ public final class ModuleEvent {
         private Builder(int i) {
             this.d = 1;
             this.e = Category.GENERAL;
-            this.f219a = i;
+            this.f218a = i;
         }
     }
 
-    /* loaded from: classes5.dex */
     public enum Category {
         GENERAL,
         SYSTEM
     }
 
-    /* synthetic */ ModuleEvent(Builder builder, int i) {
+    ModuleEvent(Builder builder, int i) {
         this(builder);
     }
 
@@ -126,7 +119,7 @@ public final class ModuleEvent {
     }
 
     public int getType() {
-        return this.f218a;
+        return this.f217a;
     }
 
     public String getValue() {
@@ -134,11 +127,11 @@ public final class ModuleEvent {
     }
 
     public String toString() {
-        return "ModuleEvent{type=" + this.f218a + ", name='" + this.b + "', value='" + this.c + "', serviceDataReporterType=" + this.d + ", category=" + this.e + ", environment=" + this.f + ", extras=" + this.g + ", attributes=" + this.h + AbstractJsonLexerKt.END_OBJ;
+        return "ModuleEvent{type=" + this.f217a + ", name='" + this.b + "', value='" + this.c + "', serviceDataReporterType=" + this.d + ", category=" + this.e + ", environment=" + this.f + ", extras=" + this.g + ", attributes=" + this.h + AbstractJsonLexerKt.END_OBJ;
     }
 
     private ModuleEvent(Builder builder) {
-        this.f218a = builder.f219a;
+        this.f217a = builder.f218a;
         this.b = builder.b;
         this.c = builder.c;
         this.d = builder.d;

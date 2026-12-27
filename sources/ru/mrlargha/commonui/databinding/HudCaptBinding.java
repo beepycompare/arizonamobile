@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudCaptBinding implements ViewBinding {
     public final LinearLayout btnOpenList;
     public final ImageView ivArrow;
@@ -35,7 +34,7 @@ public final class HudCaptBinding implements ViewBinding {
         this.tvTimer = tvTimer;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

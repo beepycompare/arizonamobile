@@ -26,7 +26,6 @@ import androidx.constraintlayout.motion.widget.FloatLayout;
 import androidx.constraintlayout.widget.R;
 import androidx.core.view.GravityCompat;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class MotionLabel extends View implements FloatLayout {
     private static final int MONOSPACE = 3;
     private static final int SANS = 1;
@@ -401,7 +400,7 @@ public class MotionLabel extends View implements FloatLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void layout(int i, int i2, int i3, int i4) {
         super.layout(i, i2, i3, i4);
         boolean isNaN = Float.isNaN(this.mBaseTextSize);
@@ -444,7 +443,7 @@ public class MotionLabel extends View implements FloatLayout {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.FloatLayout
+    @Override
     public void layout(float f, float f2, float f3, float f4) {
         int i = (int) (f + 0.5f);
         this.mDeltaLeft = f - i;
@@ -493,7 +492,7 @@ public class MotionLabel extends View implements FloatLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         float f = Float.isNaN(this.mBaseTextSize) ? 1.0f : this.mTextSize / this.mBaseTextSize;
         super.onDraw(canvas);
@@ -626,7 +625,7 @@ public class MotionLabel extends View implements FloatLayout {
         return this.mPaint.getTypeface();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         int mode2 = View.MeasureSpec.getMode(i2);
@@ -669,8 +668,8 @@ public class MotionLabel extends View implements FloatLayout {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.MotionLabel.1
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         int width = MotionLabel.this.getWidth();
                         int height = MotionLabel.this.getHeight();
@@ -713,8 +712,8 @@ public class MotionLabel extends View implements FloatLayout {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.MotionLabel.2
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         outline.setRoundRect(0, 0, MotionLabel.this.getWidth(), MotionLabel.this.getHeight(), MotionLabel.this.mRound);
                     }

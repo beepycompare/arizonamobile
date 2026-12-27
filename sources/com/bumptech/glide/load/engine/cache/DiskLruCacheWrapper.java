@@ -6,7 +6,6 @@ import com.bumptech.glide.load.Key;
 import com.bumptech.glide.load.engine.cache.DiskCache;
 import java.io.File;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public class DiskLruCacheWrapper implements DiskCache {
     private static final int APP_VERSION = 1;
     private static final String TAG = "DiskLruCacheWrapper";
@@ -47,7 +46,7 @@ public class DiskLruCacheWrapper implements DiskCache {
         return this.diskLruCache;
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public File get(Key key) {
         String safeKey = this.safeKeyGenerator.getSafeKey(key);
         if (Log.isLoggable(TAG, 2)) {
@@ -68,7 +67,7 @@ public class DiskLruCacheWrapper implements DiskCache {
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public void put(Key key, DiskCache.Writer writer) {
         String safeKey = this.safeKeyGenerator.getSafeKey(key);
         this.writeLocker.acquire(safeKey);
@@ -103,7 +102,7 @@ public class DiskLruCacheWrapper implements DiskCache {
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public void delete(Key key) {
         try {
             getDiskCache().remove(this.safeKeyGenerator.getSafeKey(key));
@@ -114,7 +113,7 @@ public class DiskLruCacheWrapper implements DiskCache {
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.DiskCache
+    @Override
     public synchronized void clear() {
         try {
             getDiskCache().delete();

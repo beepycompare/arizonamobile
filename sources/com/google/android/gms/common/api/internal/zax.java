@@ -24,10 +24,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zax implements zabv {
+final class zax implements zabv {
     private final Context zaa;
     private final zaaz zab;
     private final Looper zac;
@@ -137,7 +134,7 @@ public final class zax implements zabv {
         return new zax(context, zaazVar, lock, looper, googleApiAvailabilityLight, arrayMap, arrayMap2, clientSettings, abstractClientBuilder, client, arrayList2, arrayList3, arrayMap3, arrayMap4);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final BaseImplementation.ApiMethodImpl zab(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         if (zaC(apiMethodImpl)) {
             if (zaB()) {
@@ -151,7 +148,7 @@ public final class zax implements zabv {
         return apiMethodImpl;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final BaseImplementation.ApiMethodImpl zac(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         if (zaC(apiMethodImpl)) {
             if (zaB()) {
@@ -163,7 +160,7 @@ public final class zax implements zabv {
         return this.zad.zac(apiMethodImpl);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final ConnectionResult zad(Api api) {
         Object obj = this.zaf.get(api.zac());
         zabd zabdVar = this.zae;
@@ -176,7 +173,7 @@ public final class zax implements zabv {
         return this.zad.zad(api);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zae() {
         this.zan = 2;
         this.zal = false;
@@ -186,17 +183,17 @@ public final class zax implements zabv {
         this.zae.zae();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final ConnectionResult zaf() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final ConnectionResult zag(long j, TimeUnit timeUnit) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zah() {
         this.zak = null;
         this.zaj = null;
@@ -206,29 +203,44 @@ public final class zax implements zabv {
         zaA();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001f, code lost:
-        if (r3.zan == 1) goto L12;
-     */
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final boolean zai() {
-        this.zam.lock();
-        try {
-            boolean z = false;
-            if (this.zad.zai()) {
-                if (!this.zae.zai() && !zaB()) {
-                }
-                z = true;
-            }
-            return z;
-        } finally {
-            this.zam.unlock();
-        }
+        /*
+            r3 = this;
+            java.util.concurrent.locks.Lock r0 = r3.zam
+            r0.lock()
+            com.google.android.gms.common.api.internal.zabd r0 = r3.zad     // Catch: java.lang.Throwable -> L28
+            boolean r0 = r0.zai()     // Catch: java.lang.Throwable -> L28
+            r1 = 0
+            if (r0 == 0) goto L22
+            com.google.android.gms.common.api.internal.zabd r0 = r3.zae     // Catch: java.lang.Throwable -> L28
+            boolean r0 = r0.zai()     // Catch: java.lang.Throwable -> L28
+            r2 = 1
+            if (r0 != 0) goto L21
+            boolean r0 = r3.zaB()     // Catch: java.lang.Throwable -> L28
+            if (r0 != 0) goto L21
+            int r0 = r3.zan     // Catch: java.lang.Throwable -> L28
+            if (r0 != r2) goto L22
+        L21:
+            r1 = r2
+        L22:
+            java.util.concurrent.locks.Lock r3 = r3.zam
+            r3.unlock()
+            return r1
+        L28:
+            r0 = move-exception
+            java.util.concurrent.locks.Lock r3 = r3.zam
+            r3.unlock()
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.api.internal.zax.zai():boolean");
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final boolean zaj() {
         this.zam.lock();
         try {
@@ -238,7 +250,7 @@ public final class zax implements zabv {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final boolean zak(SignInConnectionListener signInConnectionListener) {
         this.zam.lock();
         try {
@@ -261,13 +273,13 @@ public final class zax implements zabv {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zal() {
         this.zad.zal();
         this.zae.zal();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zam() {
         this.zam.lock();
         try {
@@ -284,7 +296,7 @@ public final class zax implements zabv {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zan(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         printWriter.append((CharSequence) str).append("authClient").println(StringUtils.PROCESS_POSTFIX_DELIMITER);
         String.valueOf(str);
@@ -294,8 +306,7 @@ public final class zax implements zabv {
         this.zad.zan(String.valueOf(str).concat("  "), fileDescriptor, printWriter, strArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zao() {
+    final void zao() {
         ConnectionResult connectionResult;
         if (zaE(this.zaj)) {
             if (zaE(this.zak) || zaB()) {
@@ -337,15 +348,13 @@ public final class zax implements zabv {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zap(int i, boolean z) {
+    final void zap(int i, boolean z) {
         this.zab.zac(i, z);
         this.zak = null;
         this.zaj = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zaq(Bundle bundle) {
+    final void zaq(Bundle bundle) {
         Bundle bundle2 = this.zai;
         if (bundle2 == null) {
             this.zai = bundle;
@@ -354,43 +363,35 @@ public final class zax implements zabv {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zabd zar() {
+    final zabd zar() {
         return this.zad;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zabd zas() {
+    final zabd zas() {
         return this.zae;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zat(ConnectionResult connectionResult) {
+    final void zat(ConnectionResult connectionResult) {
         this.zaj = connectionResult;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ConnectionResult zau() {
+    final ConnectionResult zau() {
         return this.zak;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zav(ConnectionResult connectionResult) {
+    final void zav(ConnectionResult connectionResult) {
         this.zak = connectionResult;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaw() {
+    final boolean zaw() {
         return this.zal;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zax(boolean z) {
+    final void zax(boolean z) {
         this.zal = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Lock zay() {
+    final Lock zay() {
         return this.zam;
     }
 

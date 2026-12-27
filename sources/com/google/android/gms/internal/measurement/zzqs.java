@@ -4,10 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import java.util.Collection;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzqs {
+final class zzqs {
     private final boolean zza = true;
     private final String zzb;
     private final zzacr zzc;
@@ -34,33 +31,27 @@ public final class zzqs {
         this.zze = zzqrVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzqs zza(zzqv zzqvVar, zzqr zzqrVar) {
+    static zzqs zza(zzqv zzqvVar, zzqr zzqrVar) {
         return new zzqs(zzqvVar, zzqrVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzqs zzb(zzqv zzqvVar, zzqs zzqsVar) {
+    static zzqs zzb(zzqv zzqvVar, zzqs zzqsVar) {
         return new zzqs(zzqvVar, zzqsVar.zze);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzqs zzc(zznd zzndVar, zzqr zzqrVar) {
+    static zzqs zzc(zznd zzndVar, zzqr zzqrVar) {
         return new zzqs(zzndVar, zzqrVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzd() {
+    final String zzd() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzacr zze() {
+    final zzacr zze() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final ImmutableMap zzf() {
+    final ImmutableMap zzf() {
         return this.zzd;
     }
 
@@ -72,8 +63,7 @@ public final class zzqs {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzmd zzi() {
+    final zzmd zzi() {
         return this.zze.zza();
     }
 

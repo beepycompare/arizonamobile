@@ -23,21 +23,20 @@ import java.util.Arrays;
 import java.util.Queue;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ByteStreams {
     private static final int BUFFER_SIZE = 8192;
     private static final int MAX_ARRAY_LEN = 2147483639;
-    private static final OutputStream NULL_OUTPUT_STREAM = new OutputStream() { // from class: com.google.common.io.ByteStreams.1
-        @Override // java.io.OutputStream
+    private static final OutputStream NULL_OUTPUT_STREAM = new OutputStream() {
+        @Override
         public void write(int b) {
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] b) {
             Preconditions.checkNotNull(b);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] b, int off, int len) {
             Preconditions.checkNotNull(b);
             Preconditions.checkPositionIndexes(off, len + off, b.length);
@@ -50,8 +49,7 @@ public final class ByteStreams {
     private static final int TO_BYTE_ARRAY_DEQUE_SIZE = 20;
     private static final int ZERO_COPY_CHUNK_SIZE = 524288;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] createBuffer() {
+    static byte[] createBuffer() {
         return new byte[8192];
     }
 
@@ -151,8 +149,7 @@ public final class ByteStreams {
         return toByteArrayInternal(in, new ArrayDeque(20), 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] toByteArray(InputStream in, long expectedSize) throws IOException {
+    static byte[] toByteArray(InputStream in, long expectedSize) throws IOException {
         Preconditions.checkArgument(expectedSize >= 0, "expectedSize (%s) must be non-negative", expectedSize);
         if (expectedSize > 2147483639) {
             throw new OutOfMemoryError(expectedSize + " bytes is too large to fit in a byte array");
@@ -203,16 +200,14 @@ public final class ByteStreams {
         return new ByteArrayDataInputStream((ByteArrayInputStream) Preconditions.checkNotNull(byteArrayInputStream));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ByteArrayDataInputStream implements ByteArrayDataInput {
+    private static class ByteArrayDataInputStream implements ByteArrayDataInput {
         final DataInput input;
 
         ByteArrayDataInputStream(ByteArrayInputStream byteArrayInputStream) {
             this.input = new DataInputStream(byteArrayInputStream);
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public void readFully(byte[] b) {
             try {
                 this.input.readFully(b);
@@ -221,7 +216,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public void readFully(byte[] b, int off, int len) {
             try {
                 this.input.readFully(b, off, len);
@@ -230,7 +225,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public int skipBytes(int n) {
             try {
                 return this.input.skipBytes(n);
@@ -239,7 +234,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public boolean readBoolean() {
             try {
                 return this.input.readBoolean();
@@ -248,7 +243,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public byte readByte() {
             try {
                 return this.input.readByte();
@@ -259,7 +254,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public int readUnsignedByte() {
             try {
                 return this.input.readUnsignedByte();
@@ -268,7 +263,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public short readShort() {
             try {
                 return this.input.readShort();
@@ -277,7 +272,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public int readUnsignedShort() {
             try {
                 return this.input.readUnsignedShort();
@@ -286,7 +281,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public char readChar() {
             try {
                 return this.input.readChar();
@@ -295,7 +290,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public int readInt() {
             try {
                 return this.input.readInt();
@@ -304,7 +299,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public long readLong() {
             try {
                 return this.input.readLong();
@@ -313,7 +308,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public float readFloat() {
             try {
                 return this.input.readFloat();
@@ -322,7 +317,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public double readDouble() {
             try {
                 return this.input.readDouble();
@@ -331,7 +326,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         @CheckForNull
         public String readLine() {
             try {
@@ -341,7 +336,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataInput, java.io.DataInput
+        @Override
         public String readUTF() {
             try {
                 return this.input.readUTF();
@@ -366,9 +361,7 @@ public final class ByteStreams {
         return new ByteArrayDataOutputStream((ByteArrayOutputStream) Preconditions.checkNotNull(byteArrayOutputStream));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ByteArrayDataOutputStream implements ByteArrayDataOutput {
+    private static class ByteArrayDataOutputStream implements ByteArrayDataOutput {
         final ByteArrayOutputStream byteArrayOutputStream;
         final DataOutput output;
 
@@ -377,7 +370,7 @@ public final class ByteStreams {
             this.output = new DataOutputStream(byteArrayOutputStream);
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void write(int b) {
             try {
                 this.output.write(b);
@@ -386,7 +379,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void write(byte[] b) {
             try {
                 this.output.write(b);
@@ -395,7 +388,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void write(byte[] b, int off, int len) {
             try {
                 this.output.write(b, off, len);
@@ -404,7 +397,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeBoolean(boolean v) {
             try {
                 this.output.writeBoolean(v);
@@ -413,7 +406,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeByte(int v) {
             try {
                 this.output.writeByte(v);
@@ -422,7 +415,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeBytes(String s) {
             try {
                 this.output.writeBytes(s);
@@ -431,7 +424,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeChar(int v) {
             try {
                 this.output.writeChar(v);
@@ -440,7 +433,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeChars(String s) {
             try {
                 this.output.writeChars(s);
@@ -449,7 +442,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeDouble(double v) {
             try {
                 this.output.writeDouble(v);
@@ -458,7 +451,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeFloat(float v) {
             try {
                 this.output.writeFloat(v);
@@ -467,7 +460,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeInt(int v) {
             try {
                 this.output.writeInt(v);
@@ -476,7 +469,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeLong(long v) {
             try {
                 this.output.writeLong(v);
@@ -485,7 +478,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeShort(int v) {
             try {
                 this.output.writeShort(v);
@@ -494,7 +487,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput, java.io.DataOutput
+        @Override
         public void writeUTF(String s) {
             try {
                 this.output.writeUTF(s);
@@ -503,7 +496,7 @@ public final class ByteStreams {
             }
         }
 
-        @Override // com.google.common.io.ByteArrayDataOutput
+        @Override
         public byte[] toByteArray() {
             return this.byteArrayOutputStream.toByteArray();
         }
@@ -517,7 +510,6 @@ public final class ByteStreams {
         return new LimitedInputStream(in, limit);
     }
 
-    /* loaded from: classes4.dex */
     private static final class LimitedInputStream extends FilterInputStream {
         private long left;
         private long mark;
@@ -530,18 +522,18 @@ public final class ByteStreams {
             this.left = limit;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int available() throws IOException {
             return (int) Math.min(this.in.available(), this.left);
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public synchronized void mark(int readLimit) {
             this.in.mark(readLimit);
             this.mark = this.left;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int read() throws IOException {
             if (this.left == 0) {
                 return -1;
@@ -553,7 +545,7 @@ public final class ByteStreams {
             return read;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int read(byte[] b, int off, int len) throws IOException {
             long j = this.left;
             if (j == 0) {
@@ -566,7 +558,7 @@ public final class ByteStreams {
             return read;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public synchronized void reset() throws IOException {
             if (!this.in.markSupported()) {
                 throw new IOException("Mark not supported");
@@ -578,7 +570,7 @@ public final class ByteStreams {
             this.left = this.mark;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public long skip(long n) throws IOException {
             long skip = this.in.skip(Math.min(n, this.left));
             this.left -= skip;
@@ -604,8 +596,7 @@ public final class ByteStreams {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long skipUpTo(InputStream in, long n) throws IOException {
+    static long skipUpTo(InputStream in, long n) throws IOException {
         byte[] bArr = null;
         long j = 0;
         while (j < n) {

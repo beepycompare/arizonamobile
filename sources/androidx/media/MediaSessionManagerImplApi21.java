@@ -2,15 +2,13 @@ package androidx.media;
 
 import android.content.Context;
 import androidx.media.MediaSessionManager;
-/* loaded from: classes2.dex */
 class MediaSessionManagerImplApi21 extends MediaSessionManagerImplBase {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MediaSessionManagerImplApi21(Context context) {
+    MediaSessionManagerImplApi21(Context context) {
         super(context);
         this.mContext = context;
     }
 
-    @Override // androidx.media.MediaSessionManagerImplBase, androidx.media.MediaSessionManager.MediaSessionManagerImpl
+    @Override
     public boolean isTrustedForMediaControl(MediaSessionManager.RemoteUserInfoImpl remoteUserInfoImpl) {
         return hasMediaControlPermission(remoteUserInfoImpl) || super.isTrustedForMediaControl(remoteUserInfoImpl);
     }

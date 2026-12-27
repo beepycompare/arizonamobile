@@ -1,7 +1,5 @@
 package androidx.datastore.preferences.protobuf;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class ExtensionRegistryFactory {
+final class ExtensionRegistryFactory {
     static final Class<?> EXTENSION_REGISTRY_CLASS = reflectExtensionRegistry();
     static final String FULL_REGISTRY_CLASS_NAME = "androidx.datastore.preferences.protobuf.ExtensionRegistry";
 
@@ -26,8 +24,7 @@ public final class ExtensionRegistryFactory {
         return invokeSubclassFactory != null ? invokeSubclassFactory : ExtensionRegistryLite.EMPTY_REGISTRY_LITE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isFullRegistry(ExtensionRegistryLite registry) {
+    static boolean isFullRegistry(ExtensionRegistryLite registry) {
         Class<?> cls;
         return (Protobuf.assumeLiteRuntime || (cls = EXTENSION_REGISTRY_CLASS) == null || !cls.isAssignableFrom(registry.getClass())) ? false : true;
     }

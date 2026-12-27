@@ -21,9 +21,7 @@ import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.concurrent.ExecutionException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class GmsRpc {
+class GmsRpc {
     static final String CMD_RST = "RST";
     static final String CMD_RST_FULL = "RST_FULL";
     static final String CMD_SYNC = "SYNC";
@@ -63,8 +61,7 @@ public class GmsRpc {
     private final Rpc rpc;
     private final Provider<UserAgentPublisher> userAgentPublisher;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GmsRpc(FirebaseApp firebaseApp, Metadata metadata, Provider<UserAgentPublisher> provider, Provider<HeartBeatInfo> provider2, FirebaseInstallationsApi firebaseInstallationsApi) {
+    GmsRpc(FirebaseApp firebaseApp, Metadata metadata, Provider<UserAgentPublisher> provider, Provider<HeartBeatInfo> provider2, FirebaseInstallationsApi firebaseInstallationsApi) {
         this(firebaseApp, metadata, new Rpc(firebaseApp.getApplicationContext()), provider, provider2, firebaseInstallationsApi);
     }
 
@@ -77,40 +74,34 @@ public class GmsRpc {
         this.firebaseInstallations = firebaseInstallationsApi;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<String> getToken() {
+    Task<String> getToken() {
         return extractResponseWhenComplete(startRpc(Metadata.getDefaultSenderId(this.app), SCOPE_ALL, new Bundle()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<?> deleteToken() {
+    Task<?> deleteToken() {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_DELETE, "1");
         return extractResponseWhenComplete(startRpc(Metadata.getDefaultSenderId(this.app), SCOPE_ALL, bundle));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<?> subscribeToTopic(String str, String str2) {
+    Task<?> subscribeToTopic(String str, String str2) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TOPIC, TOPIC_PREFIX + str2);
         return extractResponseWhenComplete(startRpc(str, TOPIC_PREFIX + str2, bundle));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<?> unsubscribeFromTopic(String str, String str2) {
+    Task<?> unsubscribeFromTopic(String str, String str2) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TOPIC, TOPIC_PREFIX + str2);
         bundle.putString(EXTRA_DELETE, "1");
         return extractResponseWhenComplete(startRpc(str, TOPIC_PREFIX + str2, bundle));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<Void> setRetainProxiedNotifications(boolean z) {
+    Task<Void> setRetainProxiedNotifications(boolean z) {
         return this.rpc.setRetainProxiedNotifications(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<CloudMessage> getProxyNotificationData() {
+    Task<CloudMessage> getProxyNotificationData() {
         return this.rpc.getProxiedNotificationData();
     }
 
@@ -191,22 +182,19 @@ public class GmsRpc {
     }
 
     private Task<String> extractResponseWhenComplete(Task<Bundle> task) {
-        return task.continueWith(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new Continuation() { // from class: com.google.firebase.messaging.GmsRpc$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.Continuation
+        return task.continueWith(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new Continuation() {
+            @Override
             public final Object then(Task task2) {
-                return GmsRpc.this.m9800xb80eb67f(task2);
+                return GmsRpc.this.m9801xb80eb67f(task2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$extractResponseWhenComplete$0$com-google-firebase-messaging-GmsRpc  reason: not valid java name */
-    public /* synthetic */ String m9800xb80eb67f(Task task) throws Exception {
+    String m9801xb80eb67f(Task task) throws Exception {
         return handleResponse((Bundle) task.getResult(IOException.class));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isErrorMessageForRetryableError(String str) {
+    static boolean isErrorMessageForRetryableError(String str) {
         return ERROR_SERVICE_NOT_AVAILABLE.equals(str) || ERROR_INTERNAL_SERVER_ERROR.equals(str) || ERROR_INTERNAL_SERVER_ERROR_ALT.equals(str);
     }
 }

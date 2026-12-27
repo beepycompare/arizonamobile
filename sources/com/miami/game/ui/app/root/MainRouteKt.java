@@ -2,7 +2,6 @@ package com.miami.game.ui.app.root;
 
 import androidx.compose.foundation.layout.PaddingValues;
 import androidx.compose.foundation.layout.SizeKt;
-import androidx.compose.foundation.layout.WindowInsetsPadding_androidKt;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
@@ -10,11 +9,9 @@ import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Modifier;
 import androidx.media3.exoplayer.RendererCapabilities;
-import androidx.profileinstaller.ProfileVerifier;
 import com.arkivanov.decompose.Child;
 import com.arkivanov.decompose.extensions.compose.stack.ChildrenKt;
 import com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimation;
-import com.miami.game.core.app.root.MainScaffoldKt;
 import com.miami.game.core.app.root.nav.main.MainComponent;
 import com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent;
 import com.miami.game.feature.download.dialog.ui.error.ErrorDialogComponent;
@@ -38,18 +35,14 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KFunction;
-/* compiled from: MainRoute.kt */
 @Metadata(d1 = {"\u0000:\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\u001aå\u0001\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032-\u0010\u0004\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\u00010\u00052/\u0010\n\u001a+\u0012!\u0012\u001f\u0012\u0006\u0012\u0004\u0018\u00010\u000b\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\f\u0012\u0004\u0012\u00020\u00010\u00052-\u0010\r\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\u00010\u00052-\u0010\u000e\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\u00010\u0005H\u0007b\u0002\b\u0010b\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013¢\u0006\u0002\u0010\u000f\u001aï\u0001\u0010\u0014\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032-\u0010\u0004\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\u00010\u00052/\u0010\n\u001a+\u0012!\u0012\u001f\u0012\u0006\u0012\u0004\u0018\u00010\u000b\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\f\u0012\u0004\u0012\u00020\u00010\u00052-\u0010\r\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\u00010\u00052-\u0010\u000e\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\u00010\u00052\b\b\u0002\u0010\u0015\u001a\u00020\u0016H\u0003b\u0002\b\u0010b\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013¢\u0006\u0002\u0010\u0017¨\u0006\u0018"}, d2 = {"MainRoute", "", "component", "Lcom/miami/game/core/app/root/nav/main/MainComponent;", "onViceCityEnable", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", "onComplete", "onViceCityInspectBeforeDisable", "", "onResult", "onViceCityKeep", "onViceCityDelete", "(Lcom/miami/game/core/app/root/nav/main/MainComponent;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "Children", "modifier", "Landroidx/compose/ui/Modifier;", "(Lcom/miami/game/core/app/root/nav/main/MainComponent;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V", "app-root"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class MainRouteKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Children$lambda$1(MainComponent mainComponent, Function1 function1, Function1 function12, Function1 function13, Function1 function14, Modifier modifier, int i, int i2, Composer composer, int i3) {
+    static final Unit Children$lambda$1(MainComponent mainComponent, Function1 function1, Function1 function12, Function1 function13, Function1 function14, Modifier modifier, int i, int i2, Composer composer, int i3) {
         Children(mainComponent, function1, function12, function13, function14, modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MainRoute$lambda$0(MainComponent mainComponent, Function1 function1, Function1 function12, Function1 function13, Function1 function14, int i, Composer composer, int i2) {
+    static final Unit MainRoute$lambda$0(MainComponent mainComponent, Function1 function1, Function1 function12, Function1 function13, Function1 function14, int i, Composer composer, int i2) {
         MainRoute(mainComponent, function1, function12, function13, function14, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -93,8 +86,8 @@ public final class MainRouteKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return MainRouteKt.MainRoute$lambda$0(MainComponent.this, onViceCityEnable, onViceCityInspectBeforeDisable, onViceCityKeep, onViceCityDelete, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -102,106 +95,19 @@ public final class MainRouteKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00f6  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0100  */
-    /* JADX WARN: Removed duplicated region for block: B:77:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final void Children(final MainComponent mainComponent, final Function1<? super Function1<? super Boolean, Unit>, Unit> function1, final Function1<? super Function1<? super Long, Unit>, Unit> function12, final Function1<? super Function1<? super Boolean, Unit>, Unit> function13, final Function1<? super Function1<? super Boolean, Unit>, Unit> function14, Modifier modifier, Composer composer, final int i, final int i2) {
-        int i3;
-        Object obj;
-        Object obj2;
-        Object obj3;
-        Object obj4;
-        Object obj5;
-        final Modifier modifier2;
-        ScopeUpdateScope endRestartGroup;
-        Composer startRestartGroup = composer.startRestartGroup(-438220615);
-        ComposerKt.sourceInformation(startRestartGroup, "C(Children)N(component,onViceCityEnable,onViceCityInspectBeforeDisable,onViceCityKeep,onViceCityDelete,modifier)50@2194L4922,47@2119L4997:MainRoute.kt#bpdw87");
-        if ((i & 6) == 0) {
-            i3 = ((i & 8) == 0 ? startRestartGroup.changed(mainComponent) : startRestartGroup.changedInstance(mainComponent) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        if ((i & 48) == 0) {
-            obj = function1;
-            i3 |= startRestartGroup.changedInstance(obj) ? 32 : 16;
-        } else {
-            obj = function1;
-        }
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            obj2 = function12;
-            i3 |= startRestartGroup.changedInstance(obj2) ? 256 : 128;
-        } else {
-            obj2 = function12;
-        }
-        if ((i & 3072) == 0) {
-            obj3 = function13;
-            i3 |= startRestartGroup.changedInstance(obj3) ? 2048 : 1024;
-        } else {
-            obj3 = function13;
-        }
-        if ((i & 24576) == 0) {
-            obj4 = function14;
-            i3 |= startRestartGroup.changedInstance(obj4) ? 16384 : 8192;
-        } else {
-            obj4 = function14;
-        }
-        int i4 = i2 & 32;
-        if (i4 != 0) {
-            i3 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-        } else if ((196608 & i) == 0) {
-            obj5 = modifier;
-            i3 |= startRestartGroup.changed(obj5) ? 131072 : 65536;
-            if (startRestartGroup.shouldExecute((74899 & i3) == 74898, i3 & 1)) {
-                startRestartGroup.skipToGroupEnd();
-                modifier2 = obj5;
-            } else {
-                Modifier.Companion companion = i4 != 0 ? Modifier.Companion : obj5;
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(-438220615, i3, -1, "com.miami.game.ui.app.root.Children (MainRoute.kt:46)");
-                }
-                final Function1<? super Function1<? super Boolean, Unit>, Unit> function15 = obj;
-                final Function1<? super Function1<? super Long, Unit>, Unit> function16 = obj2;
-                final Function1<? super Function1<? super Boolean, Unit>, Unit> function17 = obj3;
-                final Function1<? super Function1<? super Boolean, Unit>, Unit> function18 = obj4;
-                MainScaffoldKt.MainScaffold(WindowInsetsPadding_androidKt.imePadding(companion), null, null, null, ComposableLambdaKt.rememberComposableLambda(-2092676260, true, new Function3() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function3
-                    public final Object invoke(Object obj6, Object obj7, Object obj8) {
-                        return MainRouteKt.Children$lambda$0(MainComponent.this, function15, function16, function17, function18, (PaddingValues) obj6, (Composer) obj7, ((Integer) obj8).intValue());
-                    }
-                }, startRestartGroup, 54), startRestartGroup, 24576, 14);
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-                modifier2 = companion;
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-                endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj6, Object obj7) {
-                        return MainRouteKt.Children$lambda$1(MainComponent.this, function1, function12, function13, function14, modifier2, i, i2, (Composer) obj6, ((Integer) obj7).intValue());
-                    }
-                });
-                return;
-            }
-            return;
-        }
-        obj5 = modifier;
-        if (startRestartGroup.shouldExecute((74899 & i3) == 74898, i3 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    private static final void Children(final com.miami.game.core.app.root.nav.main.MainComponent r17, final kotlin.jvm.functions.Function1<? super kotlin.jvm.functions.Function1<? super java.lang.Boolean, kotlin.Unit>, kotlin.Unit> r18, final kotlin.jvm.functions.Function1<? super kotlin.jvm.functions.Function1<? super java.lang.Long, kotlin.Unit>, kotlin.Unit> r19, final kotlin.jvm.functions.Function1<? super kotlin.jvm.functions.Function1<? super java.lang.Boolean, kotlin.Unit>, kotlin.Unit> r20, final kotlin.jvm.functions.Function1<? super kotlin.jvm.functions.Function1<? super java.lang.Boolean, kotlin.Unit>, kotlin.Unit> r21, androidx.compose.ui.Modifier r22, androidx.compose.runtime.Composer r23, final int r24, final int r25) {
+        /*
+            Method dump skipped, instructions count: 277
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.ui.app.root.MainRouteKt.Children(com.miami.game.core.app.root.nav.main.MainComponent, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Children$lambda$0(final MainComponent mainComponent, final Function1 function1, final Function1 function12, final Function1 function13, final Function1 function14, PaddingValues it, Composer composer, int i) {
+    static final Unit Children$lambda$0(final MainComponent mainComponent, final Function1 function1, final Function1 function12, final Function1 function13, final Function1 function14, PaddingValues it, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(it, "it");
         ComposerKt.sourceInformation(composer, "CN(it)55@2325L2452,51@2204L2573,111@4914L2196,107@4787L2323:MainRoute.kt#bpdw87");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -210,16 +116,16 @@ public final class MainRouteKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-2092676260, i, -1, "com.miami.game.ui.app.root.Children.<anonymous> (MainRoute.kt:51)");
             }
-            ChildrenKt.Children(mainComponent.getStack(), SizeKt.fillMaxSize$default(Modifier.Companion, 0.0f, 1, null), (StackAnimation) null, ComposableLambdaKt.rememberComposableLambda(22656287, true, new Function3() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function3
+            ChildrenKt.Children(mainComponent.getStack(), SizeKt.fillMaxSize$default(Modifier.Companion, 0.0f, 1, null), (StackAnimation) null, ComposableLambdaKt.rememberComposableLambda(22656287, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Unit Children$lambda$0$0;
                     Children$lambda$0$0 = MainRouteKt.Children$lambda$0$0(MainComponent.this, function1, function12, function13, function14, (Child.Created) obj, (Composer) obj2, ((Integer) obj3).intValue());
                     return Children$lambda$0$0;
                 }
             }, composer, 54), composer, 3120, 4);
-            ChildrenKt.Children(mainComponent.getStackDialog(), SizeKt.fillMaxSize$default(Modifier.Companion, 0.0f, 1, null), (StackAnimation) null, ComposableLambdaKt.rememberComposableLambda(-2114632632, true, new Function3() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function3
+            ChildrenKt.Children(mainComponent.getStackDialog(), SizeKt.fillMaxSize$default(Modifier.Companion, 0.0f, 1, null), (StackAnimation) null, ComposableLambdaKt.rememberComposableLambda(-2114632632, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Unit Children$lambda$0$1;
                     Children$lambda$0$1 = MainRouteKt.Children$lambda$0$1(MainComponent.this, (Child.Created) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -233,7 +139,6 @@ public final class MainRouteKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit Children$lambda$0$0(MainComponent mainComponent, Function1 function1, Function1 function12, Function1 function13, Function1 function14, Child.Created it, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(it, "it");
         ComposerKt.sourceInformation(composer, "CN(it):MainRoute.kt#bpdw87");
@@ -403,7 +308,6 @@ public final class MainRouteKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit Children$lambda$0$1(MainComponent mainComponent, Child.Created it, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(it, "it");
         ComposerKt.sourceInformation(composer, "CN(it):MainRoute.kt#bpdw87");
@@ -490,8 +394,8 @@ public final class MainRouteKt {
             ComposerKt.sourceInformationMarkerStart(composer, -642383798, "CC(remember):MainRoute.kt#9igjgp");
             Object rememberedValue7 = composer.rememberedValue();
             if (rememberedValue7 == Composer.Companion.getEmpty()) {
-                rememberedValue7 = new Function0() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue7 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit unit;
                         unit = Unit.INSTANCE;
@@ -537,8 +441,8 @@ public final class MainRouteKt {
             ComposerKt.sourceInformationMarkerStart(composer, -642369654, "CC(remember):MainRoute.kt#9igjgp");
             Object rememberedValue11 = composer.rememberedValue();
             if (rememberedValue11 == Composer.Companion.getEmpty()) {
-                rememberedValue11 = new Function0() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue11 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit unit;
                         unit = Unit.INSTANCE;
@@ -561,8 +465,8 @@ public final class MainRouteKt {
             ComposerKt.sourceInformationMarkerStart(composer, -642361461, "CC(remember):MainRoute.kt#9igjgp");
             Object rememberedValue12 = composer.rememberedValue();
             if (rememberedValue12 == Composer.Companion.getEmpty()) {
-                rememberedValue12 = new Function0() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue12 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit unit;
                         unit = Unit.INSTANCE;
@@ -576,8 +480,8 @@ public final class MainRouteKt {
             ComposerKt.sourceInformationMarkerStart(composer, -642360213, "CC(remember):MainRoute.kt#9igjgp");
             Object rememberedValue13 = composer.rememberedValue();
             if (rememberedValue13 == Composer.Companion.getEmpty()) {
-                rememberedValue13 = new Function0() { // from class: com.miami.game.ui.app.root.MainRouteKt$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue13 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit unit;
                         unit = Unit.INSTANCE;

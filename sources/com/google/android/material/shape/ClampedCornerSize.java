@@ -3,7 +3,6 @@ package com.google.android.material.shape;
 import android.graphics.RectF;
 import androidx.core.math.MathUtils;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public final class ClampedCornerSize implements CornerSize {
     private final float target;
 
@@ -19,7 +18,7 @@ public final class ClampedCornerSize implements CornerSize {
         this.target = f;
     }
 
-    @Override // com.google.android.material.shape.CornerSize
+    @Override
     public float getCornerSize(RectF rectF) {
         return MathUtils.clamp(this.target, 0.0f, getMaxCornerSize(rectF));
     }

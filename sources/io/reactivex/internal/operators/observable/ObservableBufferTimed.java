@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableBufferTimed<T, U extends Collection<? super T>> extends AbstractObservableWithUpstream<T, U> {
     final Callable<U> bufferSupplier;
     final int maxSize;
@@ -41,7 +40,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         this.restartTimerOnMaxSize = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super U> observer) {
         if (this.timespan == this.timeskip && this.maxSize == Integer.MAX_VALUE) {
             this.source.subscribe(new BufferExactUnboundedObserver(new SerializedObserver(observer), this.bufferSupplier, this.timespan, this.unit, this.scheduler));
@@ -55,7 +54,6 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactUnboundedObserver<T, U extends Collection<? super T>> extends QueueDrainObserver<T, U, U> implements Runnable, Disposable {
         U buffer;
         final Callable<U> bufferSupplier;
@@ -65,9 +63,8 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         final TimeUnit unit;
         Disposable upstream;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.observers.QueueDrainObserver, io.reactivex.internal.util.ObservableQueueDrain
-        public /* bridge */ /* synthetic */ void accept(Observer observer, Object obj) {
+        @Override
+        public void accept(Observer observer, Object obj) {
             accept((Observer<? super Observer>) observer, (Observer) ((Collection) obj));
         }
 
@@ -80,7 +77,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -105,7 +102,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 U u = this.buffer;
@@ -116,7 +113,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             synchronized (this) {
                 this.buffer = null;
@@ -125,7 +122,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             DisposableHelper.dispose(this.timer);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             U u;
             synchronized (this) {
@@ -142,18 +139,18 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             DisposableHelper.dispose(this.timer);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.timer);
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.timer.get() == DisposableHelper.DISPOSED;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             U u;
             try {
@@ -181,7 +178,6 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferSkipBoundedObserver<T, U extends Collection<? super T>> extends QueueDrainObserver<T, U, U> implements Runnable, Disposable {
         final Callable<U> bufferSupplier;
         final List<U> buffers;
@@ -191,9 +187,8 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         Disposable upstream;
         final Scheduler.Worker w;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.observers.QueueDrainObserver, io.reactivex.internal.util.ObservableQueueDrain
-        public /* bridge */ /* synthetic */ void accept(Observer observer, Object obj) {
+        @Override
+        public void accept(Observer observer, Object obj) {
             accept((Observer<? super Observer>) observer, (Observer) ((Collection) obj));
         }
 
@@ -207,8 +202,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.buffers = new LinkedList();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -229,7 +223,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 for (U u : this.buffers) {
@@ -238,7 +232,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.done = true;
             clear();
@@ -246,7 +240,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.w.dispose();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             ArrayList<Collection> arrayList;
             synchronized (this) {
@@ -262,7 +256,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -273,7 +267,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.w.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -284,8 +278,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.cancelled) {
                 return;
@@ -310,7 +303,6 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             observer.onNext(u);
         }
 
-        /* loaded from: classes5.dex */
         final class RemoveFromBuffer implements Runnable {
             private final U b;
 
@@ -318,7 +310,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                 this.b = u;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 synchronized (BufferSkipBoundedObserver.this) {
                     BufferSkipBoundedObserver.this.buffers.remove(this.b);
@@ -328,7 +320,6 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        /* loaded from: classes5.dex */
         final class RemoveFromBufferEmit implements Runnable {
             private final U buffer;
 
@@ -336,7 +327,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                 this.buffer = u;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 synchronized (BufferSkipBoundedObserver.this) {
                     BufferSkipBoundedObserver.this.buffers.remove(this.buffer);
@@ -347,7 +338,6 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactBoundedObserver<T, U extends Collection<? super T>> extends QueueDrainObserver<T, U, U> implements Runnable, Disposable {
         U buffer;
         final Callable<U> bufferSupplier;
@@ -361,9 +351,8 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         Disposable upstream;
         final Scheduler.Worker w;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.observers.QueueDrainObserver, io.reactivex.internal.util.ObservableQueueDrain
-        public /* bridge */ /* synthetic */ void accept(Observer observer, Object obj) {
+        @Override
+        public void accept(Observer observer, Object obj) {
             accept((Observer<? super Observer>) observer, (Observer) ((Collection) obj));
         }
 
@@ -377,7 +366,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.w = worker;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -396,8 +385,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:43:0x0076 -> B:40:0x0073). Please submit an issue!!! */
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             BufferExactBoundedObserver<T, U> bufferExactBoundedObserver;
             Throwable th;
@@ -465,7 +453,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             synchronized (this) {
                 this.buffer = null;
@@ -474,7 +462,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.w.dispose();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             U u;
             this.w.dispose();
@@ -495,7 +483,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             observer.onNext(u);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -508,12 +496,12 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 U u = (U) ObjectHelper.requireNonNull(this.bufferSupplier.call(), "The bufferSupplier returned a null buffer");

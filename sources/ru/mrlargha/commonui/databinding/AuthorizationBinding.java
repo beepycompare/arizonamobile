@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class AuthorizationBinding implements ViewBinding {
     public final ConstraintLayout auth;
     public final ConstraintLayout authAccountExistContainer;
@@ -90,7 +89,7 @@ public final class AuthorizationBinding implements ViewBinding {
         this.loaderTitle = loaderTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

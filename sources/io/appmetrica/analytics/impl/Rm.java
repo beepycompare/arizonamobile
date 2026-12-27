@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Rm extends MessageNano {
     public static volatile Rm[] c;
-
-    /* renamed from: a  reason: collision with root package name */
-    public String f757a;
+    public String f756a;
     public String[] b;
 
     public Rm() {
@@ -31,17 +28,17 @@ public final class Rm extends MessageNano {
     }
 
     public final Rm a() {
-        this.f757a = "";
+        this.f756a = "";
         this.b = WireFormatNano.EMPTY_STRING_ARRAY;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f757a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f757a);
+        if (!this.f756a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f756a);
         }
         String[] strArr = this.b;
         if (strArr == null || strArr.length <= 0) {
@@ -64,10 +61,10 @@ public final class Rm extends MessageNano {
         }
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f757a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f757a);
+        if (!this.f756a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f756a);
         }
         String[] strArr = this.b;
         if (strArr != null && strArr.length > 0) {
@@ -87,15 +84,14 @@ public final class Rm extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Rm mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f757a = codedInputByteBufferNano.readString();
+                this.f756a = codedInputByteBufferNano.readString();
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

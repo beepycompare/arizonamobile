@@ -18,65 +18,64 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, V> {
-    private static final RangeMap<Comparable<?>, Object> EMPTY_SUB_RANGE_MAP = new RangeMap<Comparable<?>, Object>() { // from class: com.google.common.collect.TreeRangeMap.1
-        @Override // com.google.common.collect.RangeMap
+    private static final RangeMap<Comparable<?>, Object> EMPTY_SUB_RANGE_MAP = new RangeMap<Comparable<?>, Object>() {
+        @Override
         public void clear() {
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         @CheckForNull
         public Object get(Comparable<?> key) {
             return null;
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         @CheckForNull
         public Map.Entry<Range<Comparable<?>>, Object> getEntry(Comparable<?> key) {
             return null;
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public Range<Comparable<?>> span() {
             throw new NoSuchElementException();
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void put(Range<Comparable<?>> range, Object value) {
             Preconditions.checkNotNull(range);
             throw new IllegalArgumentException("Cannot insert range " + range + " into an empty subRangeMap");
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void putCoalescing(Range<Comparable<?>> range, Object value) {
             Preconditions.checkNotNull(range);
             throw new IllegalArgumentException("Cannot insert range " + range + " into an empty subRangeMap");
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void putAll(RangeMap<Comparable<?>, ? extends Object> rangeMap) {
             if (!rangeMap.asMapOfRanges().isEmpty()) {
                 throw new IllegalArgumentException("Cannot putAll(nonEmptyRangeMap) into an empty subRangeMap");
             }
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void remove(Range<Comparable<?>> range) {
             Preconditions.checkNotNull(range);
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public Map<Range<Comparable<?>>, Object> asMapOfRanges() {
             return Collections.emptyMap();
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public Map<Range<Comparable<?>>, Object> asDescendingMapOfRanges() {
             return Collections.emptyMap();
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public RangeMap<Comparable<?>, Object> subRangeMap(Range<Comparable<?>> range) {
             Preconditions.checkNotNull(range);
             return this;
@@ -91,9 +90,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
     private TreeRangeMap() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class RangeMapEntry<K extends Comparable, V> extends AbstractMapEntry<Range<K>, V> {
+    private static final class RangeMapEntry<K extends Comparable, V> extends AbstractMapEntry<Range<K>, V> {
         private final Range<K> range;
         private final V value;
 
@@ -106,12 +103,12 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             this.value = value;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public Range<K> getKey() {
             return this.range;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.value;
         }
@@ -129,7 +126,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         }
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @CheckForNull
     public V get(K key) {
         Map.Entry<Range<K>, V> entry = getEntry(key);
@@ -139,7 +136,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         return entry.getValue();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     @CheckForNull
     public Map.Entry<Range<K>, V> getEntry(K key) {
         Map.Entry<Cut<K>, RangeMapEntry<K, V>> floorEntry = this.entriesByLowerBound.floorEntry(Cut.belowValue(key));
@@ -149,7 +146,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         return floorEntry.getValue();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public void put(Range<K> range, V value) {
         if (range.isEmpty()) {
             return;
@@ -159,8 +156,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         this.entriesByLowerBound.put(range.lowerBound, new RangeMapEntry(range, value));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public void putCoalescing(Range<K> range, V value) {
         if (this.entriesByLowerBound.isEmpty()) {
             put(range, value);
@@ -169,7 +165,6 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Range<K> coalescedRange(Range<K> range, V value) {
         return coalesce(coalesce(range, value, this.entriesByLowerBound.lowerEntry(range.lowerBound)), value, this.entriesByLowerBound.floorEntry(range.upperBound));
     }
@@ -178,19 +173,19 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         return (entry != null && entry.getValue().getKey().isConnected(range) && entry.getValue().getValue().equals(value)) ? range.span(entry.getValue().getKey()) : range;
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public void putAll(RangeMap<K, ? extends V> rangeMap) {
         for (Map.Entry<Range<K>, ? extends V> entry : rangeMap.asMapOfRanges().entrySet()) {
             put(entry.getKey(), entry.getValue());
         }
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public void clear() {
         this.entriesByLowerBound.clear();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public Range<K> span() {
         Map.Entry<Cut<K>, RangeMapEntry<K, V>> firstEntry = this.entriesByLowerBound.firstEntry();
         Map.Entry<Cut<K>, RangeMapEntry<K, V>> lastEntry = this.entriesByLowerBound.lastEntry();
@@ -204,7 +199,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         this.entriesByLowerBound.put(lowerBound, new RangeMapEntry(lowerBound, upperBound, value));
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public void remove(Range<K> rangeToRemove) {
         if (rangeToRemove.isEmpty()) {
             return;
@@ -229,31 +224,29 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         this.entriesByLowerBound.subMap(rangeToRemove.lowerBound, rangeToRemove.upperBound).clear();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public Map<Range<K>, V> asMapOfRanges() {
         return new AsMapOfRanges(this.entriesByLowerBound.values());
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public Map<Range<K>, V> asDescendingMapOfRanges() {
         return new AsMapOfRanges(this.entriesByLowerBound.descendingMap().values());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class AsMapOfRanges extends Maps.IteratorBasedAbstractMap<Range<K>, V> {
+    private final class AsMapOfRanges extends Maps.IteratorBasedAbstractMap<Range<K>, V> {
         final Iterable<Map.Entry<Range<K>, V>> entryIterable;
 
         AsMapOfRanges(Iterable<RangeMapEntry<K, V>> entryIterable) {
             this.entryIterable = entryIterable;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return get(key) != null;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             if (key instanceof Range) {
@@ -267,38 +260,34 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             return null;
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return TreeRangeMap.this.entriesByLowerBound.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap
-        public Iterator<Map.Entry<Range<K>, V>> entryIterator() {
+        @Override
+        Iterator<Map.Entry<Range<K>, V>> entryIterator() {
             return this.entryIterable.iterator();
         }
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public RangeMap<K, V> subRangeMap(Range<K> subRange) {
         return subRange.equals(Range.all()) ? this : new SubRangeMap(subRange);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public RangeMap<K, V> emptySubRangeMap() {
         return EMPTY_SUB_RANGE_MAP;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class SubRangeMap implements RangeMap<K, V> {
+    private class SubRangeMap implements RangeMap<K, V> {
         private final Range<K> subRange;
 
         SubRangeMap(Range<K> subRange) {
             this.subRange = subRange;
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         @CheckForNull
         public V get(K key) {
             if (this.subRange.contains(key)) {
@@ -307,7 +296,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             return null;
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         @CheckForNull
         public Map.Entry<Range<K>, V> getEntry(K key) {
             Map.Entry<Range<K>, V> entry;
@@ -317,7 +306,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             return Maps.immutableEntry(entry.getKey().intersection(this.subRange), entry.getValue());
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public Range<K> span() {
             Cut<K> cut;
             Cut<K> upperBound;
@@ -342,13 +331,13 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             return Range.create(cut, upperBound);
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void put(Range<K> range, V value) {
             Preconditions.checkArgument(this.subRange.encloses(range), "Cannot put range %s into a subRangeMap(%s)", range, this.subRange);
             TreeRangeMap.this.put(range, value);
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void putCoalescing(Range<K> range, V value) {
             if (TreeRangeMap.this.entriesByLowerBound.isEmpty() || !this.subRange.encloses(range)) {
                 put(range, value);
@@ -357,7 +346,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             }
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void putAll(RangeMap<K, ? extends V> rangeMap) {
             if (rangeMap.asMapOfRanges().isEmpty()) {
                 return;
@@ -367,19 +356,19 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             TreeRangeMap.this.putAll(rangeMap);
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void clear() {
             TreeRangeMap.this.remove(this.subRange);
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public void remove(Range<K> range) {
             if (range.isConnected(this.subRange)) {
                 TreeRangeMap.this.remove(range.intersection(this.subRange));
             }
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public RangeMap<K, V> subRangeMap(Range<K> range) {
             boolean isConnected = range.isConnected(this.subRange);
             TreeRangeMap treeRangeMap = TreeRangeMap.this;
@@ -389,29 +378,28 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             return treeRangeMap.subRangeMap(range.intersection(this.subRange));
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public Map<Range<K>, V> asMapOfRanges() {
             return new SubRangeMapAsMap();
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public Map<Range<K>, V> asDescendingMapOfRanges() {
-            return new TreeRangeMap<K, V>.SubRangeMap.SubRangeMapAsMap() { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.1
-                @Override // com.google.common.collect.TreeRangeMap.SubRangeMap.SubRangeMapAsMap
+            return new TreeRangeMap<K, V>.SubRangeMap.SubRangeMapAsMap() {
+                @Override
                 Iterator<Map.Entry<Range<K>, V>> entryIterator() {
                     if (SubRangeMap.this.subRange.isEmpty()) {
                         return Iterators.emptyIterator();
                     }
                     final Iterator<V> it = TreeRangeMap.this.entriesByLowerBound.headMap(SubRangeMap.this.subRange.upperBound, false).descendingMap().values().iterator();
-                    return new AbstractIterator<Map.Entry<Range<K>, V>>(this) { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.1.1
-                        final /* synthetic */ AnonymousClass1 this$2;
+                    return new AbstractIterator<Map.Entry<Range<K>, V>>(this) {
+                        final AnonymousClass1 this$2;
 
                         {
                             this.this$2 = this;
                         }
 
-                        /* JADX INFO: Access modifiers changed from: protected */
-                        @Override // com.google.common.collect.AbstractIterator
+                        @Override
                         @CheckForNull
                         public Map.Entry<Range<K>, V> computeNext() {
                             if (it.hasNext()) {
@@ -428,7 +416,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             };
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public boolean equals(@CheckForNull Object o) {
             if (o instanceof RangeMap) {
                 return asMapOfRanges().equals(((RangeMap) o).asMapOfRanges());
@@ -436,28 +424,26 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             return false;
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public int hashCode() {
             return asMapOfRanges().hashCode();
         }
 
-        @Override // com.google.common.collect.RangeMap
+        @Override
         public String toString() {
             return asMapOfRanges().toString();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public class SubRangeMapAsMap extends AbstractMap<Range<K>, V> {
+        class SubRangeMapAsMap extends AbstractMap<Range<K>, V> {
             SubRangeMapAsMap() {
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             public boolean containsKey(@CheckForNull Object key) {
                 return get(key) != null;
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             @CheckForNull
             public V get(@CheckForNull Object key) {
                 RangeMapEntry rangeMapEntry;
@@ -483,7 +469,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
                 return null;
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             @CheckForNull
             public V remove(@CheckForNull Object key) {
                 V v = (V) get(key);
@@ -494,12 +480,11 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
                 return null;
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             public void clear() {
                 SubRangeMap.this.clear();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public boolean removeEntryIf(Predicate<? super Map.Entry<Range<K>, V>> predicate) {
                 ArrayList<Range<K>> newArrayList = Lists.newArrayList();
                 for (Map.Entry<Range<K>, V> entry : entrySet()) {
@@ -513,45 +498,45 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
                 return !newArrayList.isEmpty();
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             public Set<Range<K>> keySet() {
-                return new Maps.KeySet<Range<K>, V>(this) { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.SubRangeMapAsMap.1
-                    @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                return new Maps.KeySet<Range<K>, V>(this) {
+                    @Override
                     public boolean remove(@CheckForNull Object o) {
                         return SubRangeMapAsMap.this.remove(o) != null;
                     }
 
-                    @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                    @Override
                     public boolean retainAll(Collection<?> c) {
                         return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.not(Predicates.in(c)), Maps.keyFunction()));
                     }
                 };
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             public Set<Map.Entry<Range<K>, V>> entrySet() {
-                return new Maps.EntrySet<Range<K>, V>() { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.SubRangeMapAsMap.2
-                    @Override // com.google.common.collect.Maps.EntrySet
+                return new Maps.EntrySet<Range<K>, V>() {
+                    @Override
                     Map<Range<K>, V> map() {
                         return SubRangeMapAsMap.this;
                     }
 
-                    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                    @Override
                     public Iterator<Map.Entry<Range<K>, V>> iterator() {
                         return SubRangeMapAsMap.this.entryIterator();
                     }
 
-                    @Override // com.google.common.collect.Maps.EntrySet, com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                    @Override
                     public boolean retainAll(Collection<?> c) {
                         return SubRangeMapAsMap.this.removeEntryIf(Predicates.not(Predicates.in(c)));
                     }
 
-                    @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                    @Override
                     public int size() {
                         return Iterators.size(iterator());
                     }
 
-                    @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                    @Override
                     public boolean isEmpty() {
                         return !iterator().hasNext();
                     }
@@ -561,15 +546,14 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
             Iterator<Map.Entry<Range<K>, V>> entryIterator() {
                 if (!SubRangeMap.this.subRange.isEmpty()) {
                     final Iterator<V> it = TreeRangeMap.this.entriesByLowerBound.tailMap((Cut) MoreObjects.firstNonNull((Cut) TreeRangeMap.this.entriesByLowerBound.floorKey(SubRangeMap.this.subRange.lowerBound), SubRangeMap.this.subRange.lowerBound), true).values().iterator();
-                    return new AbstractIterator<Map.Entry<Range<K>, V>>(this) { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.SubRangeMapAsMap.3
-                        final /* synthetic */ SubRangeMapAsMap this$2;
+                    return new AbstractIterator<Map.Entry<Range<K>, V>>(this) {
+                        final SubRangeMapAsMap this$2;
 
                         {
                             this.this$2 = this;
                         }
 
-                        /* JADX INFO: Access modifiers changed from: protected */
-                        @Override // com.google.common.collect.AbstractIterator
+                        @Override
                         @CheckForNull
                         public Map.Entry<Range<K>, V> computeNext() {
                             while (it.hasNext()) {
@@ -589,15 +573,15 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
                 return Iterators.emptyIterator();
             }
 
-            @Override // java.util.AbstractMap, java.util.Map
+            @Override
             public Collection<V> values() {
-                return new Maps.Values<Range<K>, V>(this) { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.SubRangeMapAsMap.4
-                    @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+                return new Maps.Values<Range<K>, V>(this) {
+                    @Override
                     public boolean removeAll(Collection<?> c) {
                         return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.in(c), Maps.valueFunction()));
                     }
 
-                    @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+                    @Override
                     public boolean retainAll(Collection<?> c) {
                         return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.not(Predicates.in(c)), Maps.valueFunction()));
                     }
@@ -606,7 +590,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         }
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public boolean equals(@CheckForNull Object o) {
         if (o instanceof RangeMap) {
             return asMapOfRanges().equals(((RangeMap) o).asMapOfRanges());
@@ -614,12 +598,12 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
         return false;
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public int hashCode() {
         return asMapOfRanges().hashCode();
     }
 
-    @Override // com.google.common.collect.RangeMap
+    @Override
     public String toString() {
         return this.entriesByLowerBound.values().toString();
     }

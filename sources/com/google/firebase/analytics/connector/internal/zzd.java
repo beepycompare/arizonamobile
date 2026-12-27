@@ -5,17 +5,15 @@ import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import com.google.android.gms.measurement.internal.zzjm;
 import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes3.dex */
 final class zzd implements AppMeasurementSdk.OnEventListener {
-    final /* synthetic */ zze zza;
+    final zze zza;
 
     public zzd(zze zzeVar) {
         Objects.requireNonNull(zzeVar);
         this.zza = zzeVar;
     }
 
-    @Override // com.google.android.gms.measurement.api.AppMeasurementSdk.OnEventListener, com.google.android.gms.measurement.internal.zzjq
+    @Override
     public final void onEvent(String str, String str2, Bundle bundle, long j) {
         zze zzeVar = this.zza;
         if (zzeVar.zza.contains(str2)) {

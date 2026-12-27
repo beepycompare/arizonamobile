@@ -8,7 +8,6 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class FlexboxItemDecoration extends RecyclerView.ItemDecoration {
     public static final int BOTH = 3;
     public static final int HORIZONTAL = 1;
@@ -35,13 +34,13 @@ public class FlexboxItemDecoration extends RecyclerView.ItemDecoration {
         this.mOrientation = orientation;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void onDraw(Canvas canvas, RecyclerView parent, RecyclerView.State state) {
         drawHorizontalDecorations(canvas, parent);
         drawVerticalDecorations(canvas, parent);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void getItemOffsets(Rect outRect, View view, RecyclerView parent, RecyclerView.State state) {
         int childAdapterPosition = parent.getChildAdapterPosition(view);
         if (childAdapterPosition == 0) {

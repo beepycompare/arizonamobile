@@ -8,26 +8,24 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import retrofit2.Call;
 import retrofit2.Response;
-/* loaded from: classes6.dex */
 final class CallExecuteObservable<T> extends Observable<Response<T>> {
     private final Call<T> originalCall;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CallExecuteObservable(Call<T> call) {
+    CallExecuteObservable(Call<T> call) {
         this.originalCall = call;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super Response<T>> observer) {
         boolean z;
-        Call<T> mo9840clone = this.originalCall.mo9840clone();
-        CallDisposable callDisposable = new CallDisposable(mo9840clone);
+        Call<T> mo9841clone = this.originalCall.mo9841clone();
+        CallDisposable callDisposable = new CallDisposable(mo9841clone);
         observer.onSubscribe(callDisposable);
         if (callDisposable.isDisposed()) {
             return;
         }
         try {
-            Response<T> execute = mo9840clone.execute();
+            Response<T> execute = mo9841clone.execute();
             if (!callDisposable.isDisposed()) {
                 observer.onNext(execute);
             }
@@ -58,7 +56,6 @@ final class CallExecuteObservable<T> extends Observable<Response<T>> {
         }
     }
 
-    /* loaded from: classes6.dex */
     private static final class CallDisposable implements Disposable {
         private final Call<?> call;
         private volatile boolean disposed;
@@ -67,13 +64,13 @@ final class CallExecuteObservable<T> extends Observable<Response<T>> {
             this.call = call;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.call.cancel();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }

@@ -8,21 +8,17 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Add missing generic type declarations: [Value] */
-/* compiled from: PageFetcher.kt */
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0005H\n"}, d2 = {"<anonymous>", "", "Value", "", "it", "Landroidx/paging/PageEvent;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.PageFetcher$flow$1$3$downstreamFlow$1", f = "PageFetcher.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
 final class PageFetcher$flow$1$3$downstreamFlow$1<Value> extends SuspendLambda implements Function2<PageEvent<Value>, Continuation<? super Unit>, Object> {
-    /* synthetic */ Object L$0;
+    Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PageFetcher$flow$1$3$downstreamFlow$1(Continuation<? super PageFetcher$flow$1$3$downstreamFlow$1> continuation) {
+    PageFetcher$flow$1$3$downstreamFlow$1(Continuation<? super PageFetcher$flow$1$3$downstreamFlow$1> continuation) {
         super(2, continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         PageFetcher$flow$1$3$downstreamFlow$1 pageFetcher$flow$1$3$downstreamFlow$1 = new PageFetcher$flow$1$3$downstreamFlow$1(continuation);
         pageFetcher$flow$1$3$downstreamFlow$1.L$0 = obj;
@@ -33,12 +29,12 @@ final class PageFetcher$flow$1$3$downstreamFlow$1<Value> extends SuspendLambda i
         return ((PageFetcher$flow$1$3$downstreamFlow$1) create(pageEvent, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((PageEvent) ((PageEvent) obj), continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label == 0) {

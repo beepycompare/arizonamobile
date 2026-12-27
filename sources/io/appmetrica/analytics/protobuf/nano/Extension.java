@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes5.dex */
 public class Extension<M extends ExtendableMessageNano<M>, T> {
     public static final int TYPE_BOOL = 8;
     public static final int TYPE_BYTES = 12;
@@ -30,7 +29,6 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
     public final int tag;
     protected final int type;
 
-    /* loaded from: classes5.dex */
     public static class PrimitiveExtension<M extends ExtendableMessageNano<M>, T> extends Extension<M, T> {
         private final int nonPackedTag;
         private final int packedTag;
@@ -113,7 +111,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
             }
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.Extension
+        @Override
         protected int computeRepeatedSerializedSize(Object obj) {
             int i = this.tag;
             if (i == this.nonPackedTag) {
@@ -126,7 +124,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
             throw new IllegalArgumentException("Unexpected repeated extension tag " + this.tag + ", unequal to both non-packed variant " + this.nonPackedTag + " and packed variant " + this.packedTag);
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.Extension
+        @Override
         protected final int computeSingularSerializedSize(Object obj) {
             int tagFieldNumber = WireFormatNano.getTagFieldNumber(this.tag);
             switch (this.type) {
@@ -169,7 +167,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
             }
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.Extension
+        @Override
         protected Object readData(CodedInputByteBufferNano codedInputByteBufferNano) {
             try {
                 return codedInputByteBufferNano.readPrimitiveField(this.type);
@@ -178,7 +176,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
             }
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.Extension
+        @Override
         protected void readDataInto(UnknownFieldData unknownFieldData, List<Object> list) {
             if (unknownFieldData.tag == this.nonPackedTag) {
                 list.add(readData(CodedInputByteBufferNano.newInstance(unknownFieldData.bytes)));
@@ -195,7 +193,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
             }
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.Extension
+        @Override
         protected void writeRepeatedData(Object obj, CodedOutputByteBufferNano codedOutputByteBufferNano) {
             int i = this.tag;
             if (i == this.nonPackedTag) {
@@ -307,7 +305,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
             }
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.Extension
+        @Override
         protected final void writeSingularData(Object obj, CodedOutputByteBufferNano codedOutputByteBufferNano) {
             try {
                 codedOutputByteBufferNano.writeRawVarint32(this.tag);
@@ -426,8 +424,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int computeSerializedSize(Object obj) {
+    int computeSerializedSize(Object obj) {
         if (this.repeated) {
             return computeRepeatedSerializedSize(obj);
         }
@@ -446,8 +443,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
         return CodedOutputByteBufferNano.computeGroupSize(tagFieldNumber, (MessageNano) obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final T getValueFrom(List<UnknownFieldData> list) {
+    final T getValueFrom(List<UnknownFieldData> list) {
         if (list == null) {
             return null;
         }
@@ -515,8 +511,7 @@ public class Extension<M extends ExtendableMessageNano<M>, T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeTo(Object obj, CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
+    void writeTo(Object obj, CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
         if (this.repeated) {
             writeRepeatedData(obj, codedOutputByteBufferNano);
         } else {

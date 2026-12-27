@@ -12,11 +12,8 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.HexExtensionsKt;
 import okio.Utf8;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Uuid.kt */
 @Metadata(d1 = {"\u0000D\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0001\n\u0002\b\n\u001a\n\u0010\u0003\u001a\u00020\u0004H\u0080\u0080\u0004\u001a\u0012\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0007H\u0080\u0080\u0004\u001a\u0016\u0010\b\u001a\u00020\t*\u00020\u00072\u0006\u0010\n\u001a\u00020\u0001H\u0080\u0080\u0004\u001a.\u0010\u000b\u001a\u00020\f*\u00020\t2\u0006\u0010\r\u001a\u00020\u00072\u0006\u0010\u000e\u001a\u00020\u00012\u0006\u0010\u000f\u001a\u00020\u00012\u0006\u0010\u0010\u001a\u00020\u0001H\u0080\u0080\u0004\u001a\u001e\u0010\u0011\u001a\u00020\f*\u00020\u00072\u0006\u0010\n\u001a\u00020\u00012\u0006\u0010\u0012\u001a\u00020\tH\u0080\u0080\u0004\u001a\u0012\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\u0015H\u0080\u0080\u0004\u001a\u0014\u0010\u0016\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u0014\u001a\u00020\u0015H\u0080\u0080\u0004\u001af\u0010\u0017\u001a\u00020\f*\u00020\u00152\u0006\u0010\n\u001a\u00020\u00012K\u0010\u0018\u001aG\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001d\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001e\u0012\u0004\u0012\u00020\f0\u0019H\u0080\u0088\u0004ø\u0001\u0000\u001ab\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\u00152K\u0010\u0018\u001aG\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001d\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001e\u0012\u0004\u0012\u00020\u001f0\u0019H\u0080\u0088\u0004ø\u0001\u0000\u001a\u0012\u0010 \u001a\u00020\u00042\u0006\u0010!\u001a\u00020\u0015H\u0080\u0080\u0004\u001a\u0014\u0010\"\u001a\u0004\u0018\u00010\u00042\u0006\u0010!\u001a\u00020\u0015H\u0080\u0080\u0004\u001ab\u0010 \u001a\u00020\u00042\u0006\u0010!\u001a\u00020\u00152K\u0010\u0018\u001aG\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001d\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(#\u0012\u0004\u0012\u00020\u001f0\u0019H\u0080\u0088\u0004ø\u0001\u0000\u001a\u001b\u0010$\u001a\u00020\u0015*\u00020\u00152\u0006\u0010%\u001a\u00020\u0001H\u0082\u0080\u0004¢\u0006\u0002\b&\u001a\u001b\u0010$\u001a\u00020\u0015*\u00020\u00072\u0006\u0010'\u001a\u00020\u0001H\u0082\u0080\u0004¢\u0006\u0002\b&\u001a\"\u0010(\u001a\u00020\u001f2\u0006\u0010\u001c\u001a\u00020\u00152\u0006\u0010\u001d\u001a\u00020\u00152\u0006\u0010#\u001a\u00020\u0001H\u0080\u0080\u0004\"\u000f\u0010\u0000\u001a\u00020\u0001X\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010\u0002\u001a\u00020\u0001X\u0082Ô\b¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006)"}, d2 = {"UUID_HEX_LENGTH", "", "UUID_HEX_DASH_LENGTH", "secureRandomUuid", "Lkotlin/uuid/Uuid;", "uuidFromRandomBytes", "randomBytes", "", "getLongAtCommonImpl", "", FirebaseAnalytics.Param.INDEX, "formatBytesIntoCommonImpl", "", "dst", "dstOffset", "startIndex", "endIndex", "setLongAtCommonImpl", "value", "uuidParseHexDashCommonImpl", "hexDashString", "", "uuidParseHexDashOrNullCommonImpl", "uuidCheckHyphenAt", "onError", "Lkotlin/Function3;", "Lkotlin/ParameterName;", "name", "inputString", "errorDescription", "errorPosition", "", "uuidParseHexCommonImpl", "hexString", "uuidParseHexOrNullCommonImpl", "errorIndex", "truncateForErrorMessage", "maxLength", "truncateForErrorMessage$UuidKt__UuidKt", "maxSize", "uuidThrowUnexpectedCharacterException", "kotlin-stdlib"}, k = 5, mv = {2, 4, 0}, xi = 49, xs = "kotlin/uuid/UuidKt")
-/* loaded from: classes5.dex */
-public class UuidKt__UuidKt extends UuidKt__UuidJVMKt {
+class UuidKt__UuidKt extends UuidKt__UuidJVMKt {
     private static final int UUID_HEX_DASH_LENGTH = 36;
     private static final int UUID_HEX_LENGTH = 32;
 
@@ -80,7 +77,6 @@ public class UuidKt__UuidKt extends UuidKt__UuidJVMKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String truncateForErrorMessage$UuidKt__UuidKt(String str, int i) {
         if (str.length() <= i) {
             return str;
@@ -92,7 +88,6 @@ public class UuidKt__UuidKt extends UuidKt__UuidJVMKt {
         return sb.append(substring).append("...").toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String truncateForErrorMessage$UuidKt__UuidKt(byte[] bArr, int i) {
         return ArraysKt.joinToString$default(bArr, (CharSequence) null, (CharSequence) "[", (CharSequence) "]", i, (CharSequence) null, (Function1) null, 49, (Object) null);
     }
@@ -309,77 +304,128 @@ public class UuidKt__UuidKt extends UuidKt__UuidJVMKt {
         return Uuid.Companion.fromLongs((j << 32) | (j3 << 16) | j5, (j7 << 48) | j9);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002d, code lost:
-        kotlin.uuid.UuidKt.uuidThrowUnexpectedCharacterException(r13, "a hexadecimal digit", r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Uuid uuidParseHexCommonImpl(String hexString) {
-        Intrinsics.checkNotNullParameter(hexString, "hexString");
-        int i = 0;
-        long j = 0;
-        while (true) {
-            if (i < 16) {
-                long j2 = j << 4;
-                char charAt = hexString.charAt(i);
-                if ((charAt >>> '\b') != 0 || HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt] < 0) {
-                    break;
-                }
-                j = j2 | HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt];
-                i++;
-            } else {
-                long j3 = 0;
-                for (int i2 = 16; i2 < 32; i2++) {
-                    long j4 = j3 << 4;
-                    char charAt2 = hexString.charAt(i2);
-                    if ((charAt2 >>> '\b') == 0 && HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt2] >= 0) {
-                        j3 = j4 | HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt2];
-                    } else {
-                        UuidKt.uuidThrowUnexpectedCharacterException(hexString, "a hexadecimal digit", i2);
-                        throw new KotlinNothingValueException();
-                    }
-                }
-                return Uuid.Companion.fromLongs(j, j3);
-            }
-        }
+    public static final kotlin.uuid.Uuid uuidParseHexCommonImpl(java.lang.String r13) {
+        /*
+            java.lang.String r0 = "hexString"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r13, r0)
+            r0 = 0
+            r1 = 0
+            r3 = r1
+        L9:
+            java.lang.String r5 = "a hexadecimal digit"
+            r6 = 4
+            r7 = 16
+            if (r0 >= r7) goto L36
+            long r3 = r3 << r6
+            char r6 = r13.charAt(r0)
+            int r7 = r6 >>> 8
+            if (r7 != 0) goto L2d
+            long[] r7 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r8 = r7[r6]
+            int r7 = (r8 > r1 ? 1 : (r8 == r1 ? 0 : -1))
+            if (r7 < 0) goto L2d
+            long[] r5 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r6 = r5[r6]
+            long r3 = r3 | r6
+            int r0 = r0 + 1
+            goto L9
+        L2d:
+            kotlin.uuid.UuidKt.uuidThrowUnexpectedCharacterException(r13, r5, r0)
+            kotlin.KotlinNothingValueException r13 = new kotlin.KotlinNothingValueException
+            r13.<init>()
+            throw r13
+        L36:
+            r8 = r1
+        L37:
+            r0 = 32
+            if (r7 >= r0) goto L61
+            long r8 = r8 << r6
+            char r0 = r13.charAt(r7)
+            int r10 = r0 >>> 8
+            if (r10 != 0) goto L58
+            long[] r10 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r11 = r10[r0]
+            int r10 = (r11 > r1 ? 1 : (r11 == r1 ? 0 : -1))
+            if (r10 < 0) goto L58
+            long[] r10 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r11 = r10[r0]
+            long r8 = r8 | r11
+            int r7 = r7 + 1
+            goto L37
+        L58:
+            kotlin.uuid.UuidKt.uuidThrowUnexpectedCharacterException(r13, r5, r7)
+            kotlin.KotlinNothingValueException r13 = new kotlin.KotlinNothingValueException
+            r13.<init>()
+            throw r13
+        L61:
+            kotlin.uuid.Uuid$Companion r13 = kotlin.uuid.Uuid.Companion
+            kotlin.uuid.Uuid r13 = r13.fromLongs(r3, r8)
+            return r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.uuid.UuidKt__UuidKt.uuidParseHexCommonImpl(java.lang.String):kotlin.uuid.Uuid");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002c, code lost:
-        return null;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Uuid uuidParseHexOrNullCommonImpl(String hexString) {
-        Intrinsics.checkNotNullParameter(hexString, "hexString");
-        int i = 0;
-        long j = 0;
-        while (true) {
-            if (i < 16) {
-                long j2 = j << 4;
-                char charAt = hexString.charAt(i);
-                if ((charAt >>> '\b') != 0 || HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt] < 0) {
-                    break;
-                }
-                j = j2 | HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt];
-                i++;
-            } else {
-                long j3 = 0;
-                for (int i2 = 16; i2 < 32; i2++) {
-                    long j4 = j3 << 4;
-                    char charAt2 = hexString.charAt(i2);
-                    if ((charAt2 >>> '\b') != 0 || HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt2] < 0) {
-                        return null;
-                    }
-                    j3 = j4 | HexExtensionsKt.HEX_DIGITS_TO_LONG_DECIMAL[charAt2];
-                }
-                return Uuid.Companion.fromLongs(j, j3);
-            }
-        }
+    public static final kotlin.uuid.Uuid uuidParseHexOrNullCommonImpl(java.lang.String r13) {
+        /*
+            java.lang.String r0 = "hexString"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r13, r0)
+            r0 = 0
+            r1 = 0
+            r3 = r1
+        L9:
+            r5 = 0
+            r6 = 4
+            r7 = 16
+            if (r0 >= r7) goto L2d
+            long r3 = r3 << r6
+            char r6 = r13.charAt(r0)
+            int r7 = r6 >>> 8
+            if (r7 != 0) goto L2c
+            long[] r7 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r8 = r7[r6]
+            int r7 = (r8 > r1 ? 1 : (r8 == r1 ? 0 : -1))
+            if (r7 < 0) goto L2c
+            long[] r5 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r6 = r5[r6]
+            long r3 = r3 | r6
+            int r0 = r0 + 1
+            goto L9
+        L2c:
+            return r5
+        L2d:
+            r8 = r1
+        L2e:
+            r0 = 32
+            if (r7 >= r0) goto L50
+            long r8 = r8 << r6
+            char r0 = r13.charAt(r7)
+            int r10 = r0 >>> 8
+            if (r10 != 0) goto L4f
+            long[] r10 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r11 = r10[r0]
+            int r10 = (r11 > r1 ? 1 : (r11 == r1 ? 0 : -1))
+            if (r10 < 0) goto L4f
+            long[] r10 = kotlin.text.HexExtensionsKt.access$getHEX_DIGITS_TO_LONG_DECIMAL$p()
+            r11 = r10[r0]
+            long r8 = r8 | r11
+            int r7 = r7 + 1
+            goto L2e
+        L4f:
+            return r5
+        L50:
+            kotlin.uuid.Uuid$Companion r13 = kotlin.uuid.Uuid.Companion
+            kotlin.uuid.Uuid r13 = r13.fromLongs(r3, r8)
+            return r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.uuid.UuidKt__UuidKt.uuidParseHexOrNullCommonImpl(java.lang.String):kotlin.uuid.Uuid");
     }
 
     public static final Uuid uuidParseHexCommonImpl(String hexString, Function3 onError) {

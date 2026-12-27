@@ -1,24 +1,22 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufConverter;
-/* loaded from: classes5.dex */
 public final class Ze implements ProtobufConverter {
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final Vm fromModel(Ye ye) {
         Vm vm = new Vm();
-        vm.f818a = ye.f861a;
+        vm.f817a = ye.f860a;
         vm.b = ye.b;
         return vm;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object toModel(Object obj) {
         Vm vm = (Vm) obj;
-        return new Ye(vm.f818a, vm.b);
+        return new Ye(vm.f817a, vm.b);
     }
 
     public final Ye a(Vm vm) {
-        return new Ye(vm.f818a, vm.b);
+        return new Ye(vm.f817a, vm.b);
     }
 }

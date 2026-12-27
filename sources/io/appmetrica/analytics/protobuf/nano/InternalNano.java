@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class InternalNano {
     public static final int TYPE_BOOL = 8;
     public static final int TYPE_BYTES = 12;
@@ -40,7 +39,7 @@ public final class InternalNano {
     public static void cloneUnknownFieldData(ExtendableMessageNano extendableMessageNano, ExtendableMessageNano extendableMessageNano2) {
         FieldArray fieldArray = extendableMessageNano.unknownFieldData;
         if (fieldArray != null) {
-            extendableMessageNano2.unknownFieldData = fieldArray.m9966clone();
+            extendableMessageNano2.unknownFieldData = fieldArray.m9967clone();
         }
     }
 
@@ -95,9 +94,6 @@ public final class InternalNano {
         return obj.hashCode();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v2, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r7v7, types: [java.lang.Object] */
     public static final <K, V> Map<K, V> mergeMapEntry(CodedInputByteBufferNano codedInputByteBufferNano, Map<K, V> map, MapFactories.MapFactory mapFactory, int i, int i2, V v, int i3, int i4) throws IOException {
         Map<K, V> forMap = mapFactory.forMap(map);
         int pushLimit = codedInputByteBufferNano.pushLimit(codedInputByteBufferNano.readRawVarint32());
@@ -352,29 +348,57 @@ public final class InternalNano {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static <K, V> boolean equals(Map<K, V> map, Map<K, V> map2) {
-        if (map == map2) {
-            return true;
-        }
-        if (map == null) {
-            return map2.size() == 0;
-        } else if (map2 == null) {
-            return map.size() == 0;
-        } else if (map.size() != map2.size()) {
-            return false;
-        } else {
-            for (Map.Entry<K, V> entry : map.entrySet()) {
-                if (!map2.containsKey(entry.getKey()) || !equalsMapValue(entry.getValue(), map2.get(entry.getKey()))) {
-                    return false;
-                }
-                while (r4.hasNext()) {
-                }
-            }
-            return true;
-        }
+    public static <K, V> boolean equals(java.util.Map<K, V> r4, java.util.Map<K, V> r5) {
+        /*
+            r0 = 1
+            if (r4 != r5) goto L4
+            return r0
+        L4:
+            r1 = 0
+            if (r4 != 0) goto Lf
+            int r4 = r5.size()
+            if (r4 != 0) goto Le
+            return r0
+        Le:
+            return r1
+        Lf:
+            if (r5 != 0) goto L19
+            int r4 = r4.size()
+            if (r4 != 0) goto L18
+            return r0
+        L18:
+            return r1
+        L19:
+            int r2 = r4.size()
+            int r3 = r5.size()
+            if (r2 == r3) goto L24
+            return r1
+        L24:
+            java.util.Set r4 = r4.entrySet()
+            java.util.Iterator r4 = r4.iterator()
+        L2c:
+            boolean r2 = r4.hasNext()
+            if (r2 == 0) goto L56
+            java.lang.Object r2 = r4.next()
+            java.util.Map$Entry r2 = (java.util.Map.Entry) r2
+            java.lang.Object r3 = r2.getKey()
+            boolean r3 = r5.containsKey(r3)
+            if (r3 != 0) goto L43
+            return r1
+        L43:
+            java.lang.Object r3 = r2.getValue()
+            java.lang.Object r2 = r2.getKey()
+            java.lang.Object r2 = r5.get(r2)
+            boolean r2 = equalsMapValue(r3, r2)
+            if (r2 != 0) goto L2c
+            return r1
+        L56:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.protobuf.nano.InternalNano.equals(java.util.Map, java.util.Map):boolean");
     }
 }

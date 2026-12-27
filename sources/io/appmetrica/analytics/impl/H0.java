@@ -12,21 +12,18 @@ import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class H0 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0190dc f574a = new C0190dc(C0569s4.l().d());
-    public final C0215ec b = new C0215ec();
-    public final C0267gc c = new C0267gc();
+    public final C0191dc f573a = new C0191dc(C0570s4.l().d());
+    public final C0216ec b = new C0216ec();
+    public final C0268gc c = new C0268gc();
 
     public final void a(final String str, final String str2, final String str3) {
-        C0190dc c0190dc = this.f574a;
-        if (c0190dc.c.a((Void) null).f787a && c0190dc.d.a(str).f787a && c0190dc.e.a(str2).f787a && c0190dc.f.a(str3).f787a) {
+        C0191dc c0191dc = this.f573a;
+        if (c0191dc.c.a((Void) null).f786a && c0191dc.d.a(str).f786a && c0191dc.e.a(str2).f786a && c0191dc.f.a(str3).f786a) {
             this.b.getClass();
-            IHandlerExecutor a2 = C0569s4.l().c.a();
-            ((U9) a2).b.post(new Runnable() { // from class: io.appmetrica.analytics.impl.H0$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            IHandlerExecutor a2 = C0570s4.l().c.a();
+            ((U9) a2).b.post(new Runnable() {
+                @Override
                 public final void run() {
                     H0.a(H0.this, str, str2, str3);
                 }
@@ -37,10 +34,10 @@ public final class H0 {
     }
 
     public static final void a(H0 h0, String str, String str2, String str3) {
-        List<InterfaceC0616u> list;
+        List<InterfaceC0617u> list;
         Context a2;
-        C0267gc c0267gc = h0.c;
-        c0267gc.getClass();
+        C0268gc c0268gc = h0.c;
+        c0268gc.getClass();
         Pair[] pairArr = new Pair[3];
         if (str == null) {
             str = AbstractJsonLexerKt.NULL;
@@ -56,15 +53,15 @@ public final class H0 {
         pairArr[2] = TuplesKt.to("payload", str3);
         Map<String, Object> mutableMapOf = MapsKt.mutableMapOf(pairArr);
         ModuleEvent.Builder withName = ModuleEvent.newBuilder(4).withName("appmetrica_system_event_42");
-        synchronized (c0267gc) {
-            if (c0267gc.f1000a == null && (a2 = C0569s4.l().g.a()) != null) {
-                c0267gc.f1000a = CollectionsKt.listOf((Object[]) new InterfaceC0616u[]{new C0528qe(), new Gn(a2), new np()});
+        synchronized (c0268gc) {
+            if (c0268gc.f999a == null && (a2 = C0570s4.l().g.a()) != null) {
+                c0268gc.f999a = CollectionsKt.listOf((Object[]) new InterfaceC0617u[]{new C0529qe(), new Gn(a2), new np()});
             }
-            list = c0267gc.f1000a;
+            list = c0268gc.f999a;
         }
         if (list != null) {
-            for (InterfaceC0616u interfaceC0616u : list) {
-                interfaceC0616u.a(mutableMapOf);
+            for (InterfaceC0617u interfaceC0617u : list) {
+                interfaceC0617u.a(mutableMapOf);
             }
         }
         ModulesFacade.reportEvent(withName.withAttributes(mutableMapOf).build());

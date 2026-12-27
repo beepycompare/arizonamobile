@@ -8,8 +8,6 @@ import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import java.util.ArrayList;
 import java.util.Collections;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzlj {
     private Context zza;
     private Supplier zzb;
@@ -22,8 +20,7 @@ public final class zzlj {
         throw null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzlj(byte[] bArr) {
+    zzlj(byte[] bArr) {
     }
 
     public final zzlj zza(Context context) {
@@ -41,18 +38,18 @@ public final class zzlj {
         if (this.zzc == null) {
             final Context context = this.zza;
             int i = zzlk.zza;
-            this.zzc = Suppliers.memoize(new Supplier() { // from class: com.google.android.gms.internal.measurement.zzln
-                @Override // com.google.common.base.Supplier
-                public final /* synthetic */ Object get() {
+            this.zzc = Suppliers.memoize(new Supplier() {
+                @Override
+                public final Object get() {
                     int i2 = zzlk.zza;
                     return new zzmn(zzjx.zza(context));
                 }
             });
         }
         if (this.zzd == null) {
-            this.zzd = new Supplier() { // from class: com.google.android.gms.internal.measurement.zzli
-                @Override // com.google.common.base.Supplier
-                public final /* synthetic */ Object get() {
+            this.zzd = new Supplier() {
+                @Override
+                public final Object get() {
                     return zzlj.this.zzc();
                 }
             };
@@ -62,18 +59,18 @@ public final class zzlj {
             int i2 = zzlk.zza;
             final ArrayList arrayList = new ArrayList();
             Collections.addAll(arrayList, zzrx.zza(context2).zza(), new zzsd());
-            this.zze = Suppliers.memoize(new Supplier() { // from class: com.google.android.gms.internal.measurement.zzlm
-                @Override // com.google.common.base.Supplier
-                public final /* synthetic */ Object get() {
+            this.zze = Suppliers.memoize(new Supplier() {
+                @Override
+                public final Object get() {
                     int i3 = zzlk.zza;
                     return new zzru(arrayList);
                 }
             });
         }
         if (this.zzf == null) {
-            this.zzf = new Supplier() { // from class: com.google.android.gms.internal.measurement.zzlh
-                @Override // com.google.common.base.Supplier
-                public final /* synthetic */ Object get() {
+            this.zzf = new Supplier() {
+                @Override
+                public final Object get() {
                     return zzlj.this.zzd();
                 }
             };
@@ -81,13 +78,11 @@ public final class zzlj {
         return new zzlk(this.zza, this.zzb, this.zzc, this.zzd, this.zze, this.zzf, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Optional zzc() {
+    final Optional zzc() {
         return Optional.of(new zzqi(this.zzb, 10));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Optional zzd() {
+    final Optional zzd() {
         Context context = this.zza;
         int i = zzlk.zza;
         try {

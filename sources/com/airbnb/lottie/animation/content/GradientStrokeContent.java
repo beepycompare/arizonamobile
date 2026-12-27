@@ -18,7 +18,6 @@ import com.airbnb.lottie.model.content.GradientType;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.DropShadow;
 import com.airbnb.lottie.value.LottieValueCallback;
-/* loaded from: classes3.dex */
 public class GradientStrokeContent extends BaseStrokeContent {
     private static final int CACHE_STEPS_MS = 32;
     private final RectF boundsRect;
@@ -56,7 +55,7 @@ public class GradientStrokeContent extends BaseStrokeContent {
         baseLayer.addAnimation(createAnimation3);
     }
 
-    @Override // com.airbnb.lottie.animation.content.BaseStrokeContent, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         Shader radialGradient;
         if (this.hidden) {
@@ -72,7 +71,7 @@ public class GradientStrokeContent extends BaseStrokeContent {
         super.draw(canvas, matrix, i, dropShadow);
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
@@ -141,8 +140,7 @@ public class GradientStrokeContent extends BaseStrokeContent {
         return iArr;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.airbnb.lottie.animation.content.BaseStrokeContent, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         super.addValueCallback(t, lottieValueCallback);
         if (t == LottieProperty.GRADIENT_COLOR) {

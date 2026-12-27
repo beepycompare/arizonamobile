@@ -21,7 +21,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final boolean delayErrors;
     final Function<? super T, ? extends MaybeSource<? extends R>> mapper;
@@ -34,12 +33,11 @@ public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstre
         this.maxConcurrency = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe((FlowableSubscriber) new FlatMapMaybeSubscriber(subscriber, this.mapper, this.delayErrors, this.maxConcurrency));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapMaybeSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 8600231336733376951L;
         volatile boolean cancelled;
@@ -61,7 +59,7 @@ public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstre
             this.maxConcurrency = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -75,7 +73,7 @@ public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstre
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             try {
                 MaybeSource maybeSource = (MaybeSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null MaybeSource");
@@ -92,7 +90,7 @@ public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstre
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.active.decrementAndGet();
             if (this.errors.addThrowable(th)) {
@@ -105,20 +103,20 @@ public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstre
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.active.decrementAndGet();
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
             this.set.dispose();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -247,174 +245,50 @@ public final class FlowableFlatMapMaybe<T, R> extends AbstractFlowableWithUpstre
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:38:0x0077, code lost:
-            if (r12 != 0) goto L66;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:40:0x007b, code lost:
-            if (r17.cancelled == false) goto L38;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:41:0x007d, code lost:
-            clear();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:42:0x0080, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:44:0x0083, code lost:
-            if (r17.delayErrors != false) goto L45;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:46:0x008d, code lost:
-            if (r17.errors.get() == null) goto L45;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:47:0x008f, code lost:
-            r2 = r17.errors.terminate();
-            clear();
-            r1.onError(r2);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:48:0x009b, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:50:0x00a0, code lost:
-            if (r2.get() != 0) goto L62;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:51:0x00a2, code lost:
-            r6 = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:52:0x00a4, code lost:
-            r6 = false;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:53:0x00a5, code lost:
-            r7 = r3.get();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:54:0x00ab, code lost:
-            if (r7 == null) goto L61;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:56:0x00b1, code lost:
-            if (r7.isEmpty() == false) goto L52;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:57:0x00b3, code lost:
-            r13 = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:58:0x00b4, code lost:
-            if (r6 == false) goto L66;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:59:0x00b6, code lost:
-            if (r13 == false) goto L66;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:60:0x00b8, code lost:
-            r0 = r17.errors.terminate();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:61:0x00be, code lost:
-            if (r0 == null) goto L59;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:62:0x00c0, code lost:
-            r1.onError(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:63:0x00c3, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:64:0x00c4, code lost:
-            r1.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:65:0x00c7, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:67:0x00ca, code lost:
-            if (r10 == 0) goto L71;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:68:0x00cc, code lost:
-            io.reactivex.internal.util.BackpressureHelper.produced(r17.requested, r10);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:69:0x00d6, code lost:
-            if (r17.maxConcurrency == Integer.MAX_VALUE) goto L71;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:70:0x00d8, code lost:
-            r17.upstream.request(r10);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:71:0x00dd, code lost:
-            r5 = addAndGet(-r5);
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drainLoop() {
-            Subscriber<? super R> subscriber = this.downstream;
-            AtomicInteger atomicInteger = this.active;
-            AtomicReference<SpscLinkedArrayQueue<R>> atomicReference = this.queue;
-            int i = 1;
-            do {
-                long j = this.requested.get();
-                long j2 = 0;
-                while (true) {
-                    int i2 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
-                    boolean z = false;
-                    if (i2 == 0) {
-                        break;
-                    } else if (this.cancelled) {
-                        clear();
-                        return;
-                    } else if (!this.delayErrors && this.errors.get() != null) {
-                        Throwable terminate = this.errors.terminate();
-                        clear();
-                        subscriber.onError(terminate);
-                        return;
-                    } else {
-                        boolean z2 = atomicInteger.get() == 0;
-                        SpscLinkedArrayQueue<R> spscLinkedArrayQueue = atomicReference.get();
-                        R poll = spscLinkedArrayQueue != null ? spscLinkedArrayQueue.poll() : (Object) null;
-                        boolean z3 = poll == null;
-                        if (z2 && z3) {
-                            Throwable terminate2 = this.errors.terminate();
-                            if (terminate2 != null) {
-                                subscriber.onError(terminate2);
-                                return;
-                            } else {
-                                subscriber.onComplete();
-                                return;
-                            }
-                        } else if (z3) {
-                            break;
-                        } else {
-                            subscriber.onNext(poll);
-                            j2++;
-                        }
-                    }
-                }
-            } while (i != 0);
+            /*
+                Method dump skipped, instructions count: 229
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableFlatMapMaybe.FlatMapMaybeSubscriber.drainLoop():void");
         }
 
-        /* loaded from: classes5.dex */
         final class InnerObserver extends AtomicReference<Disposable> implements MaybeObserver<R>, Disposable {
             private static final long serialVersionUID = -502562646270949838L;
 
             InnerObserver() {
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(R r) {
                 FlatMapMaybeSubscriber.this.innerSuccess(this, r);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 FlatMapMaybeSubscriber.this.innerError(this, th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 FlatMapMaybeSubscriber.this.innerComplete(this);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public boolean isDisposed() {
                 return DisposableHelper.isDisposed(get());
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public void dispose() {
                 DisposableHelper.dispose(this);
             }

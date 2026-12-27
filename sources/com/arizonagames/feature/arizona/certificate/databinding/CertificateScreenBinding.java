@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.certificate.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class CertificateScreenBinding implements ViewBinding {
     public final View blackOverlay;
     public final TextView bonusTitle;
@@ -61,7 +60,7 @@ public final class CertificateScreenBinding implements ViewBinding {
         this.transportScreen = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

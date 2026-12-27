@@ -9,52 +9,49 @@ import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Predicates {
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum ObjectPredicate implements Predicate<Object> {
-        ALWAYS_TRUE { // from class: com.google.common.base.Predicates.ObjectPredicate.1
-            @Override // com.google.common.base.Predicate
+    enum ObjectPredicate implements Predicate<Object> {
+        ALWAYS_TRUE {
+            @Override
             public boolean apply(@CheckForNull Object o) {
                 return true;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.alwaysTrue()";
             }
         },
-        ALWAYS_FALSE { // from class: com.google.common.base.Predicates.ObjectPredicate.2
-            @Override // com.google.common.base.Predicate
+        ALWAYS_FALSE {
+            @Override
             public boolean apply(@CheckForNull Object o) {
                 return false;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.alwaysFalse()";
             }
         },
-        IS_NULL { // from class: com.google.common.base.Predicates.ObjectPredicate.3
-            @Override // com.google.common.base.Predicate
+        IS_NULL {
+            @Override
             public boolean apply(@CheckForNull Object o) {
                 return o == null;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.isNull()";
             }
         },
-        NOT_NULL { // from class: com.google.common.base.Predicates.ObjectPredicate.4
-            @Override // com.google.common.base.Predicate
+        NOT_NULL {
+            @Override
             public boolean apply(@CheckForNull Object o) {
                 return o != null;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Predicates.notNull()";
             }
@@ -145,7 +142,6 @@ public final class Predicates {
         return new ContainsPatternPredicate(new JdkPattern(pattern));
     }
 
-    /* loaded from: classes4.dex */
     private static class NotPredicate<T> implements Predicate<T>, Serializable {
         private static final long serialVersionUID = 0;
         final Predicate<T> predicate;
@@ -154,7 +150,7 @@ public final class Predicates {
             this.predicate = (Predicate) Preconditions.checkNotNull(predicate);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness T t) {
             return !this.predicate.apply(t);
         }
@@ -163,7 +159,7 @@ public final class Predicates {
             return ~this.predicate.hashCode();
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof NotPredicate) {
                 return this.predicate.equals(((NotPredicate) obj).predicate);
@@ -176,9 +172,7 @@ public final class Predicates {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class AndPredicate<T> implements Predicate<T>, Serializable {
+    private static class AndPredicate<T> implements Predicate<T>, Serializable {
         private static final long serialVersionUID = 0;
         private final List<? extends Predicate<? super T>> components;
 
@@ -186,7 +180,7 @@ public final class Predicates {
             this.components = components;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness T t) {
             for (int i = 0; i < this.components.size(); i++) {
                 if (!this.components.get(i).apply(t)) {
@@ -200,7 +194,7 @@ public final class Predicates {
             return this.components.hashCode() + 306654252;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof AndPredicate) {
                 return this.components.equals(((AndPredicate) obj).components);
@@ -213,7 +207,6 @@ public final class Predicates {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class OrPredicate<T> implements Predicate<T>, Serializable {
         private static final long serialVersionUID = 0;
         private final List<? extends Predicate<? super T>> components;
@@ -222,7 +215,7 @@ public final class Predicates {
             this.components = components;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness T t) {
             for (int i = 0; i < this.components.size(); i++) {
                 if (this.components.get(i).apply(t)) {
@@ -236,7 +229,7 @@ public final class Predicates {
             return this.components.hashCode() + 87855567;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof OrPredicate) {
                 return this.components.equals(((OrPredicate) obj).components);
@@ -249,7 +242,6 @@ public final class Predicates {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String toStringHelper(String methodName, Iterable<?> components) {
         StringBuilder append = new StringBuilder("Predicates.").append(methodName).append('(');
         boolean z = true;
@@ -263,7 +255,6 @@ public final class Predicates {
         return append.append(')').toString();
     }
 
-    /* loaded from: classes4.dex */
     private static class IsEqualToPredicate implements Predicate<Object>, Serializable {
         private static final long serialVersionUID = 0;
         private final Object target;
@@ -276,7 +267,7 @@ public final class Predicates {
             this.target = target;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@CheckForNull Object o) {
             return this.target.equals(o);
         }
@@ -285,7 +276,7 @@ public final class Predicates {
             return this.target.hashCode();
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof IsEqualToPredicate) {
                 return this.target.equals(((IsEqualToPredicate) obj).target);
@@ -298,9 +289,7 @@ public final class Predicates {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class InstanceOfPredicate<T> implements Predicate<T>, Serializable {
+    private static class InstanceOfPredicate<T> implements Predicate<T>, Serializable {
         private static final long serialVersionUID = 0;
         private final Class<?> clazz;
 
@@ -308,7 +297,7 @@ public final class Predicates {
             this.clazz = (Class) Preconditions.checkNotNull(clazz);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness T o) {
             return this.clazz.isInstance(o);
         }
@@ -317,7 +306,7 @@ public final class Predicates {
             return this.clazz.hashCode();
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             return (obj instanceof InstanceOfPredicate) && this.clazz == ((InstanceOfPredicate) obj).clazz;
         }
@@ -327,7 +316,6 @@ public final class Predicates {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class SubtypeOfPredicate implements Predicate<Class<?>>, Serializable {
         private static final long serialVersionUID = 0;
         private final Class<?> clazz;
@@ -336,7 +324,7 @@ public final class Predicates {
             this.clazz = (Class) Preconditions.checkNotNull(clazz);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(Class<?> input) {
             return this.clazz.isAssignableFrom(input);
         }
@@ -345,7 +333,7 @@ public final class Predicates {
             return this.clazz.hashCode();
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             return (obj instanceof SubtypeOfPredicate) && this.clazz == ((SubtypeOfPredicate) obj).clazz;
         }
@@ -355,7 +343,6 @@ public final class Predicates {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class InPredicate<T> implements Predicate<T>, Serializable {
         private static final long serialVersionUID = 0;
         private final Collection<?> target;
@@ -364,7 +351,7 @@ public final class Predicates {
             this.target = (Collection) Preconditions.checkNotNull(target);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness T t) {
             try {
                 return this.target.contains(t);
@@ -373,7 +360,7 @@ public final class Predicates {
             }
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof InPredicate) {
                 return this.target.equals(((InPredicate) obj).target);
@@ -390,9 +377,7 @@ public final class Predicates {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class CompositionPredicate<A, B> implements Predicate<A>, Serializable {
+    private static class CompositionPredicate<A, B> implements Predicate<A>, Serializable {
         private static final long serialVersionUID = 0;
         final Function<A, ? extends B> f;
         final Predicate<B> p;
@@ -402,12 +387,12 @@ public final class Predicates {
             this.f = (Function) Preconditions.checkNotNull(f);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness A a2) {
             return this.p.apply(this.f.apply(a2));
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof CompositionPredicate) {
                 CompositionPredicate compositionPredicate = (CompositionPredicate) obj;
@@ -427,7 +412,6 @@ public final class Predicates {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class ContainsPatternPredicate implements Predicate<CharSequence>, Serializable {
         private static final long serialVersionUID = 0;
         final CommonPattern pattern;
@@ -436,7 +420,7 @@ public final class Predicates {
             this.pattern = (CommonPattern) Preconditions.checkNotNull(pattern);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(CharSequence t) {
             return this.pattern.matcher(t).find();
         }
@@ -445,7 +429,7 @@ public final class Predicates {
             return Objects.hashCode(this.pattern.pattern(), Integer.valueOf(this.pattern.flags()));
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj instanceof ContainsPatternPredicate) {
                 ContainsPatternPredicate containsPatternPredicate = (ContainsPatternPredicate) obj;
@@ -461,7 +445,6 @@ public final class Predicates {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class ContainsPatternFromStringPredicate extends ContainsPatternPredicate {
         private static final long serialVersionUID = 0;
 
@@ -469,7 +452,7 @@ public final class Predicates {
             super(Platform.compilePattern(string));
         }
 
-        @Override // com.google.common.base.Predicates.ContainsPatternPredicate
+        @Override
         public String toString() {
             return "Predicates.containsPattern(" + this.pattern.pattern() + ")";
         }

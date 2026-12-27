@@ -7,44 +7,43 @@ import androidx.media3.exoplayer.drm.DrmSessionEventListener;
 import com.google.common.base.Preconditions;
 import java.util.Map;
 import java.util.UUID;
-/* loaded from: classes3.dex */
 public final class ErrorStateDrmSession implements DrmSession {
     private final DrmSession.DrmSessionException error;
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public void acquire(DrmSessionEventListener.EventDispatcher eventDispatcher) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public CryptoConfig getCryptoConfig() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public byte[] getOfflineLicenseKeySetId() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public int getState() {
         return 1;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public boolean playClearSamplesWithoutKeys() {
         return false;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public Map<String, String> queryKeyStatus() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public void release(DrmSessionEventListener.EventDispatcher eventDispatcher) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public boolean requiresSecureDecoder(String str) {
         return false;
     }
@@ -53,12 +52,12 @@ public final class ErrorStateDrmSession implements DrmSession {
         this.error = (DrmSession.DrmSessionException) Preconditions.checkNotNull(drmSessionException);
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public DrmSession.DrmSessionException getError() {
         return this.error;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public final UUID getSchemeUuid() {
         return C.UUID_NIL;
     }

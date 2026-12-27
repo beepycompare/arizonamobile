@@ -11,7 +11,6 @@ import android.os.Handler;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.scheduler.RequirementsWatcher;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class RequirementsWatcher {
     private final Context context;
     private final Handler handler = Util.createHandlerForCurrentOrMainLooper();
@@ -21,7 +20,6 @@ public final class RequirementsWatcher {
     private DeviceStatusChangeReceiver receiver;
     private final Requirements requirements;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onRequirementsStateChanged(RequirementsWatcher requirementsWatcher, int i);
     }
@@ -78,7 +76,6 @@ public final class RequirementsWatcher {
         this.networkCallback = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void checkRequirements() {
         int notMetRequirements = this.requirements.getNotMetRequirements(this.context);
         if (this.notMetRequirements != notMetRequirements) {
@@ -87,7 +84,6 @@ public final class RequirementsWatcher {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void recheckNotMetNetworkRequirements() {
         if ((this.notMetRequirements & 3) == 0) {
             return;
@@ -95,13 +91,11 @@ public final class RequirementsWatcher {
         checkRequirements();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class DeviceStatusChangeReceiver extends BroadcastReceiver {
+    private class DeviceStatusChangeReceiver extends BroadcastReceiver {
         private DeviceStatusChangeReceiver() {
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             if (isInitialStickyBroadcast()) {
                 return;
@@ -110,26 +104,24 @@ public final class RequirementsWatcher {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class NetworkCallback extends ConnectivityManager.NetworkCallback {
+    private final class NetworkCallback extends ConnectivityManager.NetworkCallback {
         private boolean networkValidated;
         private boolean receivedCapabilitiesChange;
 
         private NetworkCallback() {
         }
 
-        @Override // android.net.ConnectivityManager.NetworkCallback
+        @Override
         public void onAvailable(Network network) {
             postCheckRequirements();
         }
 
-        @Override // android.net.ConnectivityManager.NetworkCallback
+        @Override
         public void onLost(Network network) {
             postCheckRequirements();
         }
 
-        @Override // android.net.ConnectivityManager.NetworkCallback
+        @Override
         public void onBlockedStatusChanged(Network network, boolean z) {
             if (z) {
                 return;
@@ -137,7 +129,7 @@ public final class RequirementsWatcher {
             postRecheckNotMetNetworkRequirements();
         }
 
-        @Override // android.net.ConnectivityManager.NetworkCallback
+        @Override
         public void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
             boolean hasCapability = networkCapabilities.hasCapability(16);
             if (this.receivedCapabilitiesChange && this.networkValidated == hasCapability) {
@@ -153,34 +145,30 @@ public final class RequirementsWatcher {
         }
 
         private void postCheckRequirements() {
-            RequirementsWatcher.this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.scheduler.RequirementsWatcher$NetworkCallback$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            RequirementsWatcher.this.handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     RequirementsWatcher.NetworkCallback.this.m8939xcc18be42();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$postCheckRequirements$0$androidx-media3-exoplayer-scheduler-RequirementsWatcher$NetworkCallback  reason: not valid java name */
-        public /* synthetic */ void m8939xcc18be42() {
+        void m8939xcc18be42() {
             if (RequirementsWatcher.this.networkCallback != null) {
                 RequirementsWatcher.this.checkRequirements();
             }
         }
 
         private void postRecheckNotMetNetworkRequirements() {
-            RequirementsWatcher.this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.scheduler.RequirementsWatcher$NetworkCallback$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            RequirementsWatcher.this.handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     RequirementsWatcher.NetworkCallback.this.m8940xfb2bca45();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$postRecheckNotMetNetworkRequirements$1$androidx-media3-exoplayer-scheduler-RequirementsWatcher$NetworkCallback  reason: not valid java name */
-        public /* synthetic */ void m8940xfb2bca45() {
+        void m8940xfb2bca45() {
             if (RequirementsWatcher.this.networkCallback != null) {
                 RequirementsWatcher.this.recheckNotMetNetworkRequirements();
             }

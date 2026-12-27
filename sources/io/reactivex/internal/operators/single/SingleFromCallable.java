@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class SingleFromCallable<T> extends Single<T> {
     final Callable<? extends T> callable;
 
@@ -16,7 +15,7 @@ public final class SingleFromCallable<T> extends Single<T> {
         this.callable = callable;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         Disposable empty = Disposables.empty();
         singleObserver.onSubscribe(empty);

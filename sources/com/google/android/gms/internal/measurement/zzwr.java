@@ -1,12 +1,8 @@
 package com.google.android.gms.internal.measurement;
 
 import android.os.Trace;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzwr {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zza(zzws zzwsVar, zzws zzwsVar2) {
+final class zzwr {
+    static void zza(zzws zzwsVar, zzws zzwsVar2) {
         if (zzwsVar != null) {
             if (zzwsVar2 != null) {
                 if (zzwsVar.zzb() == zzwsVar2 && !zzd(zzwsVar)) {

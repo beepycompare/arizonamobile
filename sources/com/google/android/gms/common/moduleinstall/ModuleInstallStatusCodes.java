@@ -1,8 +1,6 @@
 package com.google.android.gms.common.moduleinstall;
 
 import com.google.android.gms.common.api.CommonStatusCodes;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class ModuleInstallStatusCodes extends CommonStatusCodes {
     public static final int INSUFFICIENT_STORAGE = 46003;
     public static final int MODULE_NOT_FOUND = 46002;
@@ -15,13 +13,13 @@ public final class ModuleInstallStatusCodes extends CommonStatusCodes {
 
     public static String getStatusCodeString(int i) {
         switch (i) {
-            case UNKNOWN_MODULE /* 46000 */:
+            case UNKNOWN_MODULE:
                 return "UNKNOWN_MODULE";
-            case NOT_ALLOWED_MODULE /* 46001 */:
+            case NOT_ALLOWED_MODULE:
                 return "NOT_ALLOWED_MODULE";
-            case MODULE_NOT_FOUND /* 46002 */:
+            case MODULE_NOT_FOUND:
                 return "MODULE_NOT_FOUND";
-            case INSUFFICIENT_STORAGE /* 46003 */:
+            case INSUFFICIENT_STORAGE:
                 return "INSUFFICIENT_STORAGE";
             default:
                 return CommonStatusCodes.getStatusCodeString(i);

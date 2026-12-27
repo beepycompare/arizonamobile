@@ -16,35 +16,30 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SettingsInteractor.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.settings.SettingsInteractor$selectImportedGameTestScript$1", f = "SettingsInteractor.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class SettingsInteractor$selectImportedGameTestScript$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ String $fileName;
+final class SettingsInteractor$selectImportedGameTestScript$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final String $fileName;
     int label;
-    final /* synthetic */ SettingsInteractor this$0;
+    final SettingsInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SettingsInteractor$selectImportedGameTestScript$1(SettingsInteractor settingsInteractor, String str, Continuation<? super SettingsInteractor$selectImportedGameTestScript$1> continuation) {
+    SettingsInteractor$selectImportedGameTestScript$1(SettingsInteractor settingsInteractor, String str, Continuation<? super SettingsInteractor$selectImportedGameTestScript$1> continuation) {
         super(2, continuation);
         this.this$0 = settingsInteractor;
         this.$fileName = str;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SettingsInteractor$selectImportedGameTestScript$1(this.this$0, this.$fileName, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SettingsInteractor$selectImportedGameTestScript$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         LocalRepository localRepository;
         Object obj2;

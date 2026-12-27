@@ -8,7 +8,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-/* loaded from: classes2.dex */
 public abstract class CodedOutputStream extends ByteOutput {
     public static final int DEFAULT_BUFFER_SIZE = 4096;
     @Deprecated
@@ -38,8 +37,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         return 4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computePreferredBufferSize(int dataLength) {
+    static int computePreferredBufferSize(int dataLength) {
         if (dataLength > 4096) {
             return 4096;
         }
@@ -68,13 +66,13 @@ public abstract class CodedOutputStream extends ByteOutput {
 
     public abstract int spaceLeft();
 
-    @Override // androidx.datastore.preferences.protobuf.ByteOutput
+    @Override
     public abstract void write(byte value) throws IOException;
 
-    @Override // androidx.datastore.preferences.protobuf.ByteOutput
+    @Override
     public abstract void write(ByteBuffer value) throws IOException;
 
-    @Override // androidx.datastore.preferences.protobuf.ByteOutput
+    @Override
     public abstract void write(byte[] value, int offset, int length) throws IOException;
 
     public abstract void writeBool(int fieldNumber, boolean value) throws IOException;
@@ -103,16 +101,15 @@ public abstract class CodedOutputStream extends ByteOutput {
 
     public abstract void writeInt32NoTag(final int value) throws IOException;
 
-    @Override // androidx.datastore.preferences.protobuf.ByteOutput
+    @Override
     public abstract void writeLazy(ByteBuffer value) throws IOException;
 
-    @Override // androidx.datastore.preferences.protobuf.ByteOutput
+    @Override
     public abstract void writeLazy(byte[] value, int offset, int length) throws IOException;
 
     public abstract void writeMessage(final int fieldNumber, final MessageLite value) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException;
+    abstract void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException;
 
     public abstract void writeMessageNoTag(final MessageLite value) throws IOException;
 
@@ -179,8 +176,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         this.serializationDeterministic = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isSerializationDeterministic() {
+    boolean isSerializationDeterministic() {
         return this.serializationDeterministic;
     }
 
@@ -371,8 +367,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         return computeTagSize(fieldNumber) + computeMessageSizeNoTag(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeMessageSize(final int fieldNumber, final MessageLite value, final Schema schema) {
+    static int computeMessageSize(final int fieldNumber, final MessageLite value, final Schema schema) {
         return computeTagSize(fieldNumber) + computeMessageSizeNoTag(value, schema);
     }
 
@@ -450,13 +445,11 @@ public abstract class CodedOutputStream extends ByteOutput {
         return computeLengthDelimitedFieldSize(value.getSerializedSize());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeMessageSizeNoTag(final MessageLite value, final Schema schema) {
+    static int computeMessageSizeNoTag(final MessageLite value, final Schema schema) {
         return computeLengthDelimitedFieldSize(((AbstractMessageLite) value).getSerializedSize(schema));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeLengthDelimitedFieldSize(int fieldLength) {
+    static int computeLengthDelimitedFieldSize(int fieldLength) {
         return computeUInt32SizeNoTag(fieldLength) + fieldLength;
     }
 
@@ -466,7 +459,6 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class OutOfSpaceException extends IOException {
         private static final String MESSAGE = "CodedOutputStream was writing to a flat byte array and ran out of space.";
         private static final long serialVersionUID = -6947486886997889499L;
@@ -506,9 +498,8 @@ public abstract class CodedOutputStream extends ByteOutput {
         writeTag(fieldNumber, 4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public final void writeGroup(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
+    final void writeGroup(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
         writeTag(fieldNumber, 3);
         writeGroupNoTag(value, schema);
         writeTag(fieldNumber, 4);
@@ -529,9 +520,8 @@ public abstract class CodedOutputStream extends ByteOutput {
         return (computeTagSize(fieldNumber) * 2) + value.getSerializedSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public static int computeGroupSize(final int fieldNumber, final MessageLite value, Schema schema) {
+    static int computeGroupSize(final int fieldNumber, final MessageLite value, Schema schema) {
         return (computeTagSize(fieldNumber) * 2) + computeGroupSizeNoTag(value, schema);
     }
 
@@ -575,15 +565,13 @@ public abstract class CodedOutputStream extends ByteOutput {
         writeFixed64NoTag(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ArrayEncoder extends CodedOutputStream {
+    private static class ArrayEncoder extends CodedOutputStream {
         private final byte[] buffer;
         private final int limit;
         private final int offset;
         private int position;
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void flush() {
         }
 
@@ -602,90 +590,90 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.limit = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeTag(final int fieldNumber, final int wireType) throws IOException {
             writeUInt32NoTag(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeInt32(final int fieldNumber, final int value) throws IOException {
             writeTag(fieldNumber, 0);
             writeInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeUInt32(final int fieldNumber, final int value) throws IOException {
             writeTag(fieldNumber, 0);
             writeUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeFixed32(final int fieldNumber, final int value) throws IOException {
             writeTag(fieldNumber, 5);
             writeFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeUInt64(final int fieldNumber, final long value) throws IOException {
             writeTag(fieldNumber, 0);
             writeUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeFixed64(final int fieldNumber, final long value) throws IOException {
             writeTag(fieldNumber, 1);
             writeFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeBool(final int fieldNumber, final boolean value) throws IOException {
             writeTag(fieldNumber, 0);
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeString(final int fieldNumber, final String value) throws IOException {
             writeTag(fieldNumber, 2);
             writeStringNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeBytes(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(fieldNumber, 2);
             writeBytesNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeByteArray(final int fieldNumber, final byte[] value) throws IOException {
             writeByteArray(fieldNumber, value, 0, value.length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeByteArray(final int fieldNumber, final byte[] value, final int offset, final int length) throws IOException {
             writeTag(fieldNumber, 2);
             writeByteArrayNoTag(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeByteBuffer(final int fieldNumber, final ByteBuffer value) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(value.capacity());
             writeRawBytes(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeBytesNoTag(final ByteString value) throws IOException {
             writeUInt32NoTag(value.size());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeByteArrayNoTag(final byte[] value, int offset, int length) throws IOException {
             writeUInt32NoTag(length);
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeRawBytes(final ByteBuffer value) throws IOException {
             if (value.hasArray()) {
                 write(value.array(), value.arrayOffset(), value.capacity());
@@ -696,20 +684,20 @@ public abstract class CodedOutputStream extends ByteOutput {
             write(duplicate);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeMessage(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         final void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeMessageSetExtension(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -717,7 +705,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeRawMessageSetExtension(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -725,19 +713,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeMessageNoTag(final MessageLite value) throws IOException {
             writeUInt32NoTag(value.getSerializedSize());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         final void writeMessageNoTag(final MessageLite value, Schema schema) throws IOException {
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public final void write(byte value) throws IOException {
             try {
                 byte[] bArr = this.buffer;
@@ -749,7 +737,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeInt32NoTag(int value) throws IOException {
             if (value >= 0) {
                 writeUInt32NoTag(value);
@@ -758,7 +746,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeUInt32NoTag(int value) throws IOException {
             while (true) {
                 int i = value & (-128);
@@ -781,7 +769,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeFixed32NoTag(int value) throws IOException {
             try {
                 byte[] bArr = this.buffer;
@@ -802,7 +790,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeUInt64NoTag(long value) throws IOException {
             if (!CodedOutputStream.HAS_UNSAFE_ARRAY_OPERATIONS || spaceLeft() < 10) {
                 while (true) {
@@ -841,7 +829,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeFixed64NoTag(long value) throws IOException {
             try {
                 byte[] bArr = this.buffer;
@@ -874,7 +862,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public final void write(byte[] value, int offset, int length) throws IOException {
             try {
                 System.arraycopy(value, offset, this.buffer, this.position, length);
@@ -884,12 +872,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public final void writeLazy(byte[] value, int offset, int length) throws IOException {
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public final void write(ByteBuffer value) throws IOException {
             int remaining = value.remaining();
             try {
@@ -900,12 +888,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public final void writeLazy(ByteBuffer value) throws IOException {
             write(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final void writeStringNoTag(String value) throws IOException {
             int i = this.position;
             try {
@@ -930,20 +918,18 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final int spaceLeft() {
             return this.limit - this.position;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final int getTotalBytesWritten() {
             return this.position - this.offset;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class HeapNioEncoder extends ArrayEncoder {
+    private static final class HeapNioEncoder extends ArrayEncoder {
         private final ByteBuffer byteBuffer;
         private int initialPosition;
 
@@ -953,15 +939,13 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.initialPosition = byteBuffer.position();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream.ArrayEncoder, androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void flush() {
             Java8Compatibility.position(this.byteBuffer, this.initialPosition + getTotalBytesWritten());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class SafeDirectNioEncoder extends CodedOutputStream {
+    private static final class SafeDirectNioEncoder extends CodedOutputStream {
         private final ByteBuffer buffer;
         private final int initialPosition;
         private final ByteBuffer originalBuffer;
@@ -973,90 +957,90 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.initialPosition = buffer.position();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeTag(final int fieldNumber, final int wireType) throws IOException {
             writeUInt32NoTag(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32(final int fieldNumber, final int value) throws IOException {
             writeTag(fieldNumber, 0);
             writeInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32(final int fieldNumber, final int value) throws IOException {
             writeTag(fieldNumber, 0);
             writeUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32(final int fieldNumber, final int value) throws IOException {
             writeTag(fieldNumber, 5);
             writeFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64(final int fieldNumber, final long value) throws IOException {
             writeTag(fieldNumber, 0);
             writeUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64(final int fieldNumber, final long value) throws IOException {
             writeTag(fieldNumber, 1);
             writeFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBool(final int fieldNumber, final boolean value) throws IOException {
             writeTag(fieldNumber, 0);
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeString(final int fieldNumber, final String value) throws IOException {
             writeTag(fieldNumber, 2);
             writeStringNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytes(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(fieldNumber, 2);
             writeBytesNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(final int fieldNumber, final byte[] value) throws IOException {
             writeByteArray(fieldNumber, value, 0, value.length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(final int fieldNumber, final byte[] value, final int offset, final int length) throws IOException {
             writeTag(fieldNumber, 2);
             writeByteArrayNoTag(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteBuffer(final int fieldNumber, final ByteBuffer value) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(value.capacity());
             writeRawBytes(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessage(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageSetExtension(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -1064,7 +1048,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawMessageSetExtension(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -1072,19 +1056,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageNoTag(final MessageLite value) throws IOException {
             writeUInt32NoTag(value.getSerializedSize());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessageNoTag(final MessageLite value, Schema schema) throws IOException {
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) throws IOException {
             try {
                 this.buffer.put(value);
@@ -1093,19 +1077,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytesNoTag(final ByteString value) throws IOException {
             writeUInt32NoTag(value.size());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArrayNoTag(final byte[] value, int offset, int length) throws IOException {
             writeUInt32NoTag(length);
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawBytes(final ByteBuffer value) throws IOException {
             if (value.hasArray()) {
                 write(value.array(), value.arrayOffset(), value.capacity());
@@ -1116,7 +1100,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             write(duplicate);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32NoTag(int value) throws IOException {
             if (value >= 0) {
                 writeUInt32NoTag(value);
@@ -1125,7 +1109,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32NoTag(int value) throws IOException {
             while (true) {
                 int i = value & (-128);
@@ -1144,7 +1128,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32NoTag(int value) throws IOException {
             try {
                 this.buffer.putInt(value);
@@ -1153,7 +1137,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64NoTag(long value) throws IOException {
             while (true) {
                 int i = (((-128) & value) > 0L ? 1 : (((-128) & value) == 0L ? 0 : -1));
@@ -1172,7 +1156,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64NoTag(long value) throws IOException {
             try {
                 this.buffer.putLong(value);
@@ -1181,7 +1165,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) throws IOException {
             try {
                 this.buffer.put(value, offset, length);
@@ -1192,12 +1176,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) throws IOException {
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) throws IOException {
             try {
                 this.buffer.put(value);
@@ -1206,12 +1190,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) throws IOException {
             write(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeStringNoTag(String value) throws IOException {
             int position = this.buffer.position();
             try {
@@ -1237,17 +1221,17 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void flush() {
             Java8Compatibility.position(this.originalBuffer, this.buffer.position());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public int spaceLeft() {
             return this.buffer.remaining();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public int getTotalBytesWritten() {
             return this.buffer.position() - this.initialPosition;
         }
@@ -1261,9 +1245,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class UnsafeDirectNioEncoder extends CodedOutputStream {
+    private static final class UnsafeDirectNioEncoder extends CodedOutputStream {
         private final long address;
         private final ByteBuffer buffer;
         private final long initialPosition;
@@ -1290,90 +1272,90 @@ public abstract class CodedOutputStream extends ByteOutput {
             return UnsafeUtil.hasUnsafeByteBufferOperations();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeTag(int fieldNumber, int wireType) throws IOException {
             writeUInt32NoTag(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32(int fieldNumber, int value) throws IOException {
             writeTag(fieldNumber, 0);
             writeInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32(int fieldNumber, int value) throws IOException {
             writeTag(fieldNumber, 0);
             writeUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32(int fieldNumber, int value) throws IOException {
             writeTag(fieldNumber, 5);
             writeFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64(int fieldNumber, long value) throws IOException {
             writeTag(fieldNumber, 0);
             writeUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64(int fieldNumber, long value) throws IOException {
             writeTag(fieldNumber, 1);
             writeFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBool(int fieldNumber, boolean value) throws IOException {
             writeTag(fieldNumber, 0);
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeString(int fieldNumber, String value) throws IOException {
             writeTag(fieldNumber, 2);
             writeStringNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytes(int fieldNumber, ByteString value) throws IOException {
             writeTag(fieldNumber, 2);
             writeBytesNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(int fieldNumber, byte[] value) throws IOException {
             writeByteArray(fieldNumber, value, 0, value.length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(int fieldNumber, byte[] value, int offset, int length) throws IOException {
             writeTag(fieldNumber, 2);
             writeByteArrayNoTag(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteBuffer(int fieldNumber, ByteBuffer value) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(value.capacity());
             writeRawBytes(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessage(int fieldNumber, MessageLite value) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessage(int fieldNumber, MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageSetExtension(int fieldNumber, MessageLite value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -1381,7 +1363,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawMessageSetExtension(int fieldNumber, ByteString value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -1389,19 +1371,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageNoTag(MessageLite value) throws IOException {
             writeUInt32NoTag(value.getSerializedSize());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessageNoTag(MessageLite value, Schema schema) throws IOException {
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) throws IOException {
             long j = this.position;
             if (j >= this.limit) {
@@ -1411,19 +1393,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             UnsafeUtil.putByte(j, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytesNoTag(ByteString value) throws IOException {
             writeUInt32NoTag(value.size());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArrayNoTag(byte[] value, int offset, int length) throws IOException {
             writeUInt32NoTag(length);
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawBytes(ByteBuffer value) throws IOException {
             if (value.hasArray()) {
                 write(value.array(), value.arrayOffset(), value.capacity());
@@ -1434,7 +1416,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             write(duplicate);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32NoTag(int value) throws IOException {
             if (value >= 0) {
                 writeUInt32NoTag(value);
@@ -1443,7 +1425,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32NoTag(int value) throws IOException {
             if (this.position <= this.oneVarintLimit) {
                 while (true) {
@@ -1476,13 +1458,13 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32NoTag(int value) throws IOException {
             this.buffer.putInt(bufferPos(this.position), value);
             this.position += 4;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64NoTag(long value) throws IOException {
             if (this.position <= this.oneVarintLimit) {
                 while (true) {
@@ -1515,13 +1497,13 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64NoTag(long value) throws IOException {
             this.buffer.putLong(bufferPos(this.position), value);
             this.position += 8;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) throws IOException {
             if (value != null && offset >= 0 && length >= 0 && value.length - length >= offset) {
                 long j = length;
@@ -1538,12 +1520,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             throw new OutOfSpaceException(String.format("Pos: %d, limit: %d, len: %d", Long.valueOf(this.position), Long.valueOf(this.limit), Integer.valueOf(length)));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) throws IOException {
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) throws IOException {
             try {
                 int remaining = value.remaining();
@@ -1555,12 +1537,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) throws IOException {
             write(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeStringNoTag(String value) throws IOException {
             long j = this.position;
             try {
@@ -1591,17 +1573,17 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void flush() {
             Java8Compatibility.position(this.originalBuffer, bufferPos(this.position));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public int spaceLeft() {
             return (int) (this.limit - this.position);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public int getTotalBytesWritten() {
             return (int) (this.position - this.initialPosition);
         }
@@ -1615,9 +1597,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class AbstractBufferedEncoder extends CodedOutputStream {
+    private static abstract class AbstractBufferedEncoder extends CodedOutputStream {
         final byte[] buffer;
         final int limit;
         int position;
@@ -1633,12 +1613,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.limit = bArr.length;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final int spaceLeft() {
             throw new UnsupportedOperationException("spaceLeft() can only be called on CodedOutputStreams that are writing to a flat array or ByteBuffer.");
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public final int getTotalBytesWritten() {
             return this.totalBytesWritten;
         }
@@ -1786,7 +1766,6 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class ByteOutputEncoder extends AbstractBufferedEncoder {
         private final ByteOutput out;
 
@@ -1798,96 +1777,96 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.out = out;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeTag(final int fieldNumber, final int wireType) throws IOException {
             writeUInt32NoTag(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32(final int fieldNumber, final int value) throws IOException {
             flushIfNotAvailable(20);
             bufferTag(fieldNumber, 0);
             bufferInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32(final int fieldNumber, final int value) throws IOException {
             flushIfNotAvailable(20);
             bufferTag(fieldNumber, 0);
             bufferUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32(final int fieldNumber, final int value) throws IOException {
             flushIfNotAvailable(14);
             bufferTag(fieldNumber, 5);
             bufferFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64(final int fieldNumber, final long value) throws IOException {
             flushIfNotAvailable(20);
             bufferTag(fieldNumber, 0);
             bufferUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64(final int fieldNumber, final long value) throws IOException {
             flushIfNotAvailable(18);
             bufferTag(fieldNumber, 1);
             bufferFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBool(final int fieldNumber, final boolean value) throws IOException {
             flushIfNotAvailable(11);
             bufferTag(fieldNumber, 0);
             buffer(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeString(final int fieldNumber, final String value) throws IOException {
             writeTag(fieldNumber, 2);
             writeStringNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytes(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(fieldNumber, 2);
             writeBytesNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(final int fieldNumber, final byte[] value) throws IOException {
             writeByteArray(fieldNumber, value, 0, value.length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(final int fieldNumber, final byte[] value, final int offset, final int length) throws IOException {
             writeTag(fieldNumber, 2);
             writeByteArrayNoTag(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteBuffer(final int fieldNumber, final ByteBuffer value) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(value.capacity());
             writeRawBytes(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytesNoTag(final ByteString value) throws IOException {
             writeUInt32NoTag(value.size());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArrayNoTag(final byte[] value, int offset, int length) throws IOException {
             writeUInt32NoTag(length);
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawBytes(final ByteBuffer value) throws IOException {
             if (value.hasArray()) {
                 write(value.array(), value.arrayOffset(), value.capacity());
@@ -1898,19 +1877,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             write(duplicate);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessage(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageSetExtension(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -1918,7 +1897,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawMessageSetExtension(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -1926,19 +1905,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageNoTag(final MessageLite value) throws IOException {
             writeUInt32NoTag(value.getSerializedSize());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessageNoTag(final MessageLite value, Schema schema) throws IOException {
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) throws IOException {
             if (this.position == this.limit) {
                 doFlush();
@@ -1946,7 +1925,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             buffer(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32NoTag(int value) throws IOException {
             if (value >= 0) {
                 writeUInt32NoTag(value);
@@ -1955,31 +1934,31 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32NoTag(int value) throws IOException {
             flushIfNotAvailable(5);
             bufferUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32NoTag(final int value) throws IOException {
             flushIfNotAvailable(4);
             bufferFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64NoTag(long value) throws IOException {
             flushIfNotAvailable(10);
             bufferUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64NoTag(final long value) throws IOException {
             flushIfNotAvailable(8);
             bufferFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeStringNoTag(String value) throws IOException {
             int length = value.length() * 3;
             int computeUInt32SizeNoTag = computeUInt32SizeNoTag(length);
@@ -2020,28 +1999,28 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void flush() throws IOException {
             if (this.position > 0) {
                 doFlush();
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) throws IOException {
             flush();
             this.out.write(value, offset, length);
             this.totalBytesWritten += length;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) throws IOException {
             flush();
             this.out.writeLazy(value, offset, length);
             this.totalBytesWritten += length;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) throws IOException {
             flush();
             int remaining = value.remaining();
@@ -2049,7 +2028,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.totalBytesWritten += remaining;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) throws IOException {
             flush();
             int remaining = value.remaining();
@@ -2069,9 +2048,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class OutputStreamEncoder extends AbstractBufferedEncoder {
+    private static final class OutputStreamEncoder extends AbstractBufferedEncoder {
         private final OutputStream out;
 
         OutputStreamEncoder(OutputStream out, int bufferSize) {
@@ -2082,96 +2059,96 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.out = out;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeTag(final int fieldNumber, final int wireType) throws IOException {
             writeUInt32NoTag(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32(final int fieldNumber, final int value) throws IOException {
             flushIfNotAvailable(20);
             bufferTag(fieldNumber, 0);
             bufferInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32(final int fieldNumber, final int value) throws IOException {
             flushIfNotAvailable(20);
             bufferTag(fieldNumber, 0);
             bufferUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32(final int fieldNumber, final int value) throws IOException {
             flushIfNotAvailable(14);
             bufferTag(fieldNumber, 5);
             bufferFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64(final int fieldNumber, final long value) throws IOException {
             flushIfNotAvailable(20);
             bufferTag(fieldNumber, 0);
             bufferUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64(final int fieldNumber, final long value) throws IOException {
             flushIfNotAvailable(18);
             bufferTag(fieldNumber, 1);
             bufferFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBool(final int fieldNumber, final boolean value) throws IOException {
             flushIfNotAvailable(11);
             bufferTag(fieldNumber, 0);
             buffer(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeString(final int fieldNumber, final String value) throws IOException {
             writeTag(fieldNumber, 2);
             writeStringNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytes(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(fieldNumber, 2);
             writeBytesNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(final int fieldNumber, final byte[] value) throws IOException {
             writeByteArray(fieldNumber, value, 0, value.length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArray(final int fieldNumber, final byte[] value, final int offset, final int length) throws IOException {
             writeTag(fieldNumber, 2);
             writeByteArrayNoTag(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteBuffer(final int fieldNumber, final ByteBuffer value) throws IOException {
             writeTag(fieldNumber, 2);
             writeUInt32NoTag(value.capacity());
             writeRawBytes(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeBytesNoTag(final ByteString value) throws IOException {
             writeUInt32NoTag(value.size());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeByteArrayNoTag(final byte[] value, int offset, int length) throws IOException {
             writeUInt32NoTag(length);
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawBytes(final ByteBuffer value) throws IOException {
             if (value.hasArray()) {
                 write(value.array(), value.arrayOffset(), value.capacity());
@@ -2182,19 +2159,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             write(duplicate);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessage(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessage(final int fieldNumber, final MessageLite value, Schema schema) throws IOException {
             writeTag(fieldNumber, 2);
             writeMessageNoTag(value, schema);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageSetExtension(final int fieldNumber, final MessageLite value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -2202,7 +2179,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeRawMessageSetExtension(final int fieldNumber, final ByteString value) throws IOException {
             writeTag(1, 3);
             writeUInt32(2, fieldNumber);
@@ -2210,19 +2187,19 @@ public abstract class CodedOutputStream extends ByteOutput {
             writeTag(1, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeMessageNoTag(final MessageLite value) throws IOException {
             writeUInt32NoTag(value.getSerializedSize());
             value.writeTo(this);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         void writeMessageNoTag(final MessageLite value, Schema schema) throws IOException {
             writeUInt32NoTag(((AbstractMessageLite) value).getSerializedSize(schema));
             schema.writeTo(value, this.wrapper);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) throws IOException {
             if (this.position == this.limit) {
                 doFlush();
@@ -2230,7 +2207,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             buffer(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeInt32NoTag(int value) throws IOException {
             if (value >= 0) {
                 writeUInt32NoTag(value);
@@ -2239,31 +2216,31 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt32NoTag(int value) throws IOException {
             flushIfNotAvailable(5);
             bufferUInt32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed32NoTag(final int value) throws IOException {
             flushIfNotAvailable(4);
             bufferFixed32NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeUInt64NoTag(long value) throws IOException {
             flushIfNotAvailable(10);
             bufferUInt64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeFixed64NoTag(final long value) throws IOException {
             flushIfNotAvailable(8);
             bufferFixed64NoTag(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void writeStringNoTag(String value) throws IOException {
             int encodedLength;
             try {
@@ -2310,14 +2287,14 @@ public abstract class CodedOutputStream extends ByteOutput {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream
+        @Override
         public void flush() throws IOException {
             if (this.position > 0) {
                 doFlush();
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) throws IOException {
             if (this.limit - this.position >= length) {
                 System.arraycopy(value, offset, this.buffer, this.position, length);
@@ -2341,12 +2318,12 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.totalBytesWritten += i3;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) throws IOException {
             write(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) throws IOException {
             int remaining = value.remaining();
             if (this.limit - this.position >= remaining) {
@@ -2372,7 +2349,7 @@ public abstract class CodedOutputStream extends ByteOutput {
             this.totalBytesWritten += i2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedOutputStream, androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) throws IOException {
             write(value);
         }

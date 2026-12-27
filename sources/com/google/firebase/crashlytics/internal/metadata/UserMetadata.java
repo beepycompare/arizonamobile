@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes4.dex */
 public class UserMetadata {
     public static final String INTERNAL_KEYDATA_FILENAME = "internal-keys";
     public static final String KEYDATA_FILENAME = "keys";
@@ -56,18 +55,16 @@ public class UserMetadata {
             this.sessionIdentifier = str;
             final Map<String, String> keys = this.customKeys.getKeys();
             final List<RolloutAssignment> rolloutAssignmentList = this.rolloutsState.getRolloutAssignmentList();
-            this.crashlyticsWorkers.diskWrite.submit(new Runnable() { // from class: com.google.firebase.crashlytics.internal.metadata.UserMetadata$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
+                @Override
                 public final void run() {
-                    UserMetadata.this.m9765xeeb41fb7(str, keys, rolloutAssignmentList);
+                    UserMetadata.this.m9766xeeb41fb7(str, keys, rolloutAssignmentList);
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setNewSession$0$com-google-firebase-crashlytics-internal-metadata-UserMetadata  reason: not valid java name */
-    public /* synthetic */ void m9765xeeb41fb7(String str, Map map, List list) {
+    void m9766xeeb41fb7(String str, Map map, List list) {
         if (getUserId() != null) {
             this.metaDataStore.writeUserData(str, getUserId());
         }
@@ -91,8 +88,8 @@ public class UserMetadata {
                 return;
             }
             this.userId.set(sanitizeString, true);
-            this.crashlyticsWorkers.diskWrite.submit(new Runnable() { // from class: com.google.firebase.crashlytics.internal.metadata.UserMetadata$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
+                @Override
                 public final void run() {
                     UserMetadata.this.serializeUserDataIfNeeded();
                 }
@@ -150,10 +147,10 @@ public class UserMetadata {
         synchronized (this.rolloutsState) {
             if (this.rolloutsState.updateRolloutAssignmentList(list)) {
                 final List<RolloutAssignment> rolloutAssignmentList = this.rolloutsState.getRolloutAssignmentList();
-                this.crashlyticsWorkers.diskWrite.submit(new Runnable() { // from class: com.google.firebase.crashlytics.internal.metadata.UserMetadata$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
+                    @Override
                     public final void run() {
-                        UserMetadata.this.m9766x8982b7e8(rolloutAssignmentList);
+                        UserMetadata.this.m9767x8982b7e8(rolloutAssignmentList);
                     }
                 });
                 return true;
@@ -162,13 +159,10 @@ public class UserMetadata {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$updateRolloutsState$1$com-google-firebase-crashlytics-internal-metadata-UserMetadata  reason: not valid java name */
-    public /* synthetic */ void m9766x8982b7e8(List list) {
+    void m9767x8982b7e8(List list) {
         this.metaDataStore.writeRolloutState(this.sessionIdentifier, list);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void serializeUserDataIfNeeded() {
         boolean z;
         String str;
@@ -187,9 +181,7 @@ public class UserMetadata {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class SerializeableKeysMap {
+    private class SerializeableKeysMap {
         private final boolean isInternal;
         final AtomicMarkableReference<KeysMap> map;
         private final AtomicReference<Runnable> queuedSerializer = new AtomicReference<>(null);
@@ -225,10 +217,10 @@ public class UserMetadata {
         }
 
         private void scheduleSerializationTaskIfNeeded() {
-            Runnable runnable = new Runnable() { // from class: com.google.firebase.crashlytics.internal.metadata.UserMetadata$SerializeableKeysMap$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public final void run() {
-                    UserMetadata.SerializeableKeysMap.this.m9767xb9b680d3();
+                    UserMetadata.SerializeableKeysMap.this.m9768xb9b680d3();
                 }
             };
             if (MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.queuedSerializer, null, runnable)) {
@@ -236,9 +228,7 @@ public class UserMetadata {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$scheduleSerializationTaskIfNeeded$0$com-google-firebase-crashlytics-internal-metadata-UserMetadata$SerializeableKeysMap  reason: not valid java name */
-        public /* synthetic */ void m9767xb9b680d3() {
+        void m9768xb9b680d3() {
             this.queuedSerializer.set(null);
             serializeIfMarked();
         }

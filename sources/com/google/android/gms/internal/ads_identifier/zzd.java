@@ -3,15 +3,12 @@ package com.google.android.gms.internal.ads_identifier;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-ads-identifier@@18.3.0 */
-/* loaded from: classes4.dex */
 public final class zzd extends zza implements zzf {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzd(IBinder iBinder) {
+    zzd(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService");
     }
 
-    @Override // com.google.android.gms.internal.ads_identifier.zzf
+    @Override
     public final String zzc() throws RemoteException {
         Parcel zzb = zzb(1, zza());
         String readString = zzb.readString();
@@ -19,7 +16,7 @@ public final class zzd extends zza implements zzf {
         return readString;
     }
 
-    @Override // com.google.android.gms.internal.ads_identifier.zzf
+    @Override
     public final boolean zzd(boolean z) throws RemoteException {
         Parcel zza = zza();
         int i = zzc.zza;
@@ -30,7 +27,7 @@ public final class zzd extends zza implements zzf {
         return zza2;
     }
 
-    @Override // com.google.android.gms.internal.ads_identifier.zzf
+    @Override
     public final boolean zze() throws RemoteException {
         Parcel zzb = zzb(6, zza());
         boolean zza = zzc.zza(zzb);

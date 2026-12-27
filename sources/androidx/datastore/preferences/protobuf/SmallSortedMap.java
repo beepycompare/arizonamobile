@@ -12,9 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V> {
+class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V> {
     static final int DEFAULT_FIELD_MAP_ARRAY_SIZE = 16;
     private List<SmallSortedMap<K, V>.Entry> entryList;
     private boolean isImmutable;
@@ -23,21 +21,19 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
     private Map<K, V> overflowEntries;
     private Map<K, V> overflowEntriesDescending;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
-    public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
+    @Override
+    public Object put(Object key, Object value) {
         return put((SmallSortedMap<K, V>) ((Comparable) key), (Comparable) value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <FieldDescriptorType extends FieldSet.FieldDescriptorLite<FieldDescriptorType>> SmallSortedMap<FieldDescriptorType, Object> newFieldMap() {
-        return (SmallSortedMap<FieldDescriptorType, Object>) new SmallSortedMap<FieldDescriptorType, Object>() { // from class: androidx.datastore.preferences.protobuf.SmallSortedMap.1
-            @Override // androidx.datastore.preferences.protobuf.SmallSortedMap, java.util.AbstractMap, java.util.Map
-            public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
+    static <FieldDescriptorType extends FieldSet.FieldDescriptorLite<FieldDescriptorType>> SmallSortedMap<FieldDescriptorType, Object> newFieldMap() {
+        return (SmallSortedMap<FieldDescriptorType, Object>) new SmallSortedMap<FieldDescriptorType, Object>() {
+            @Override
+            public Object put(Object key, Object value) {
                 return super.put((AnonymousClass1<FieldDescriptorType>) ((Comparable) key), (Comparable) value);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.SmallSortedMap
+            @Override
             public void makeImmutable() {
                 if (!isImmutable()) {
                     for (int i = 0; i < getNumArrayEntries(); i++) {
@@ -111,20 +107,18 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         return this.overflowEntries.entrySet();
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         return this.entryList.size() + this.overflowEntries.size();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(Object o) {
         Comparable comparable = (Comparable) o;
         return binarySearchInArray(comparable) >= 0 || this.overflowEntries.containsKey(comparable);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V get(Object o) {
         Comparable comparable = (Comparable) o;
         int binarySearchInArray = binarySearchInArray(comparable);
@@ -153,7 +147,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         return null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         checkMutable();
         if (!this.entryList.isEmpty()) {
@@ -165,8 +159,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         this.overflowEntries.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V remove(Object o) {
         checkMutable();
         Comparable comparable = (Comparable) o;
@@ -180,7 +173,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         return this.overflowEntries.remove(comparable);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public V removeArrayEntryAt(int index) {
         checkMutable();
         V value = this.entryList.remove(index).getValue();
@@ -221,7 +213,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         return -i;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         if (this.lazyEntrySet == null) {
             this.lazyEntrySet = new EntrySet();
@@ -229,15 +221,13 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         return this.lazyEntrySet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Set<Map.Entry<K, V>> descendingEntrySet() {
+    Set<Map.Entry<K, V>> descendingEntrySet() {
         if (this.lazyDescendingEntrySet == null) {
             this.lazyDescendingEntrySet = new DescendingEntrySet();
         }
         return this.lazyDescendingEntrySet;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void checkMutable() {
         if (this.isImmutable) {
             throw new UnsupportedOperationException();
@@ -262,14 +252,12 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         this.entryList = new ArrayList(16);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class Entry implements Map.Entry<K, V>, Comparable<SmallSortedMap<K, V>.Entry> {
+    private class Entry implements Map.Entry<K, V>, Comparable<SmallSortedMap<K, V>.Entry> {
         private final K key;
         private V value;
 
-        @Override // java.lang.Comparable
-        public /* bridge */ /* synthetic */ int compareTo(Object other) {
+        @Override
+        public int compareTo(Object other) {
             return compareTo((Entry) ((Entry) other));
         }
 
@@ -282,12 +270,12 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             this.value = value;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public K getKey() {
             return this.key;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.value;
         }
@@ -296,7 +284,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return getKey().compareTo(other.getKey());
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V setValue(V newValue) {
             SmallSortedMap.this.checkMutable();
             V v = this.value;
@@ -304,7 +292,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return v;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public boolean equals(Object o) {
             if (o == this) {
                 return true;
@@ -316,7 +304,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return false;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public int hashCode() {
             K k = this.key;
             int hashCode = k == null ? 0 : k.hashCode();
@@ -336,28 +324,26 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class EntrySet extends AbstractSet<Map.Entry<K, V>> {
+    private class EntrySet extends AbstractSet<Map.Entry<K, V>> {
         private EntrySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-        public /* bridge */ /* synthetic */ boolean add(Object entry) {
+        @Override
+        public boolean add(Object entry) {
             return add((Map.Entry) ((Map.Entry) entry));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return new EntryIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return SmallSortedMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object o) {
             Map.Entry entry = (Map.Entry) o;
             Object obj = SmallSortedMap.this.get(entry.getKey());
@@ -376,7 +362,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return true;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object o) {
             Map.Entry entry = (Map.Entry) o;
             if (contains(entry)) {
@@ -386,26 +372,23 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             SmallSortedMap.this.clear();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class DescendingEntrySet extends SmallSortedMap<K, V>.EntrySet {
+    private class DescendingEntrySet extends SmallSortedMap<K, V>.EntrySet {
         private DescendingEntrySet() {
             super();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.SmallSortedMap.EntrySet, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return new DescendingEntryIterator();
         }
     }
 
-    /* loaded from: classes2.dex */
     private class EntryIterator implements Iterator<Map.Entry<K, V>> {
         private Iterator<Map.Entry<K, V>> lazyOverflowIterator;
         private boolean nextCalledBeforeRemove;
@@ -415,12 +398,12 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             this.pos = -1;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.pos + 1 < SmallSortedMap.this.entryList.size() || (!SmallSortedMap.this.overflowEntries.isEmpty() && getOverflowIterator().hasNext());
         }
 
-        @Override // java.util.Iterator
+        @Override
         public Map.Entry<K, V> next() {
             this.nextCalledBeforeRemove = true;
             int i = this.pos + 1;
@@ -431,7 +414,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return getOverflowIterator().next();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             if (!this.nextCalledBeforeRemove) {
                 throw new IllegalStateException("remove() was called before next()");
@@ -456,7 +439,6 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         }
     }
 
-    /* loaded from: classes2.dex */
     private class DescendingEntryIterator implements Iterator<Map.Entry<K, V>> {
         private Iterator<Map.Entry<K, V>> lazyOverflowIterator;
         private int pos;
@@ -465,13 +447,13 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             this.pos = SmallSortedMap.this.entryList.size();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             int i = this.pos;
             return (i > 0 && i <= SmallSortedMap.this.entryList.size()) || getOverflowIterator().hasNext();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public Map.Entry<K, V> next() {
             if (!getOverflowIterator().hasNext()) {
                 List list = SmallSortedMap.this.entryList;
@@ -482,7 +464,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
             return getOverflowIterator().next();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
@@ -495,7 +477,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -523,7 +505,7 @@ public class SmallSortedMap<K extends Comparable<K>, V> extends AbstractMap<K, V
         return true;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int hashCode() {
         int numArrayEntries = getNumArrayEntries();
         int i = 0;

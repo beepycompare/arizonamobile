@@ -7,7 +7,6 @@ import androidx.appcompat.widget.AppCompatSeekBar;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class SliderSettingViewBinding implements ViewBinding {
     private final View rootView;
     public final AppCompatSeekBar slider;
@@ -17,7 +16,7 @@ public final class SliderSettingViewBinding implements ViewBinding {
         this.slider = slider;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public View getRoot() {
         return this.rootView;
     }

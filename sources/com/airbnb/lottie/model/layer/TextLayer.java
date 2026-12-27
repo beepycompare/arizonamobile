@@ -11,7 +11,6 @@ import androidx.collection.LongSparseArray;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.LottieProperty;
-import com.airbnb.lottie.TextDelegate;
 import com.airbnb.lottie.animation.content.ContentGroup;
 import com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation;
 import com.airbnb.lottie.animation.keyframe.FloatKeyframeAnimation;
@@ -32,7 +31,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class TextLayer extends BaseLayer {
     private final StringBuilder charStringBuilder;
     private final List<String> charStrings;
@@ -65,8 +63,7 @@ public class TextLayer extends BaseLayer {
     private BaseKeyframeAnimation<Float, Float> trackingCallbackAnimation;
     private BaseKeyframeAnimation<Typeface, Typeface> typefaceCallbackAnimation;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TextLayer(LottieDrawable lottieDrawable, Layer layer) {
+    TextLayer(LottieDrawable lottieDrawable, Layer layer) {
         super(lottieDrawable, layer);
         this.stringBuilder = new StringBuilder(2);
         this.charStringBuilder = new StringBuilder(0);
@@ -74,12 +71,12 @@ public class TextLayer extends BaseLayer {
         this.reversingStringBuilder = new StringBuilder(0);
         this.rectF = new RectF();
         this.matrix = new Matrix();
-        this.fillPaint = new Paint(1) { // from class: com.airbnb.lottie.model.layer.TextLayer.1
+        this.fillPaint = new Paint(1) {
             {
                 setStyle(Paint.Style.FILL);
             }
         };
-        this.strokePaint = new Paint(1) { // from class: com.airbnb.lottie.model.layer.TextLayer.2
+        this.strokePaint = new Paint(1) {
             {
                 setStyle(Paint.Style.STROKE);
             }
@@ -150,13 +147,13 @@ public class TextLayer extends BaseLayer {
         this.textRangeUnits = textProperties.rangeSelector.units;
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         super.getBounds(rectF, matrix, z);
         rectF.set(0.0f, 0.0f, this.composition.getBounds().width(), this.composition.getBounds().height());
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     void drawLayer(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         Canvas canvas2;
         DocumentData value = this.textAnimation.getValue();
@@ -233,77 +230,116 @@ public class TextLayer extends BaseLayer {
         return f >= ((float) min) && f < ((float) max);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0053  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void drawTextWithGlyphs(DocumentData documentData, Matrix matrix, Font font, Canvas canvas, int i) {
-        float f;
-        float floatValue;
-        int i2;
-        float f2;
-        float f3;
-        TextLayer textLayer = this;
-        DocumentData documentData2 = documentData;
-        BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation = textLayer.textSizeCallbackAnimation;
-        if (baseKeyframeAnimation != null) {
-            f = baseKeyframeAnimation.getValue().floatValue();
-        } else {
-            f = documentData2.size;
-        }
-        float f4 = f / 100.0f;
-        float scale = Utils.getScale(matrix);
-        List<String> textLines = textLayer.getTextLines(documentData2.text);
-        int size = textLines.size();
-        float f5 = documentData2.tracking / 10.0f;
-        BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation2 = textLayer.trackingCallbackAnimation;
-        if (baseKeyframeAnimation2 != null) {
-            floatValue = baseKeyframeAnimation2.getValue().floatValue();
-        } else {
-            BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation3 = textLayer.trackingAnimation;
-            if (baseKeyframeAnimation3 != null) {
-                floatValue = baseKeyframeAnimation3.getValue().floatValue();
-            }
-            float f6 = f5;
-            int i3 = -1;
-            i2 = 0;
-            while (i2 < size) {
-                List<TextSubLine> splitGlyphTextIntoLines = textLayer.splitGlyphTextIntoLines(textLines.get(i2), documentData2.boxSize == null ? 0.0f : documentData2.boxSize.x, font, f4, f6, true);
-                int i4 = 0;
-                while (i4 < splitGlyphTextIntoLines.size()) {
-                    TextSubLine textSubLine = splitGlyphTextIntoLines.get(i4);
-                    i3++;
-                    canvas.save();
-                    if (textLayer.offsetCanvas(canvas, documentData2, i3, textSubLine.width)) {
-                        float f7 = f4;
-                        DocumentData documentData3 = documentData2;
-                        f2 = f6;
-                        f3 = scale;
-                        textLayer.drawGlyphTextLine(textSubLine.text, documentData3, font, canvas, f3, f7, f2, i);
-                        f4 = f7;
-                    } else {
-                        f2 = f6;
-                        f3 = scale;
-                    }
-                    canvas.restore();
-                    i4++;
-                    textLayer = this;
-                    scale = f3;
-                    f6 = f2;
-                    documentData2 = documentData;
-                }
-                i2++;
-                textLayer = this;
-                f6 = f6;
-                documentData2 = documentData;
-            }
-        }
-        f5 += floatValue;
-        float f62 = f5;
-        int i32 = -1;
-        i2 = 0;
-        while (i2 < size) {
-        }
+    private void drawTextWithGlyphs(com.airbnb.lottie.model.DocumentData r17, android.graphics.Matrix r18, com.airbnb.lottie.model.Font r19, android.graphics.Canvas r20, int r21) {
+        /*
+            r16 = this;
+            r0 = r16
+            r7 = r17
+            com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation<java.lang.Float, java.lang.Float> r1 = r0.textSizeCallbackAnimation
+            if (r1 == 0) goto L13
+            java.lang.Object r1 = r1.getValue()
+            java.lang.Float r1 = (java.lang.Float) r1
+            float r1 = r1.floatValue()
+            goto L15
+        L13:
+            float r1 = r7.size
+        L15:
+            r2 = 1120403456(0x42c80000, float:100.0)
+            float r4 = r1 / r2
+            float r8 = com.airbnb.lottie.utils.Utils.getScale(r18)
+            java.lang.String r1 = r7.text
+            java.util.List r9 = r0.getTextLines(r1)
+            int r10 = r9.size()
+            int r1 = r7.tracking
+            float r1 = (float) r1
+            r2 = 1092616192(0x41200000, float:10.0)
+            float r1 = r1 / r2
+            com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation<java.lang.Float, java.lang.Float> r2 = r0.trackingCallbackAnimation
+            if (r2 == 0) goto L3d
+            java.lang.Object r2 = r2.getValue()
+            java.lang.Float r2 = (java.lang.Float) r2
+            float r2 = r2.floatValue()
+        L3b:
+            float r1 = r1 + r2
+            goto L4c
+        L3d:
+            com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation<java.lang.Float, java.lang.Float> r2 = r0.trackingAnimation
+            if (r2 == 0) goto L4c
+            java.lang.Object r2 = r2.getValue()
+            java.lang.Float r2 = (java.lang.Float) r2
+            float r2 = r2.floatValue()
+            goto L3b
+        L4c:
+            r5 = r1
+            r11 = 0
+            r1 = -1
+            r12 = r1
+            r13 = r11
+        L51:
+            if (r13 >= r10) goto Lb2
+            java.lang.Object r1 = r9.get(r13)
+            java.lang.String r1 = (java.lang.String) r1
+            android.graphics.PointF r2 = r7.boxSize
+            if (r2 != 0) goto L5f
+            r2 = 0
+            goto L63
+        L5f:
+            android.graphics.PointF r2 = r7.boxSize
+            float r2 = r2.x
+        L63:
+            r6 = 1
+            r3 = r19
+            java.util.List r14 = r0.splitGlyphTextIntoLines(r1, r2, r3, r4, r5, r6)
+            r15 = r11
+        L6b:
+            int r1 = r14.size()
+            if (r15 >= r1) goto La8
+            java.lang.Object r1 = r14.get(r15)
+            com.airbnb.lottie.model.layer.TextLayer$TextSubLine r1 = (com.airbnb.lottie.model.layer.TextLayer.TextSubLine) r1
+            int r12 = r12 + 1
+            r20.save()
+            float r2 = com.airbnb.lottie.model.layer.TextLayer.TextSubLine.access$000(r1)
+            r3 = r20
+            boolean r2 = r0.offsetCanvas(r3, r7, r12, r2)
+            if (r2 == 0) goto L9a
+            java.lang.String r1 = com.airbnb.lottie.model.layer.TextLayer.TextSubLine.access$100(r1)
+            r6 = r4
+            r2 = r7
+            r4 = r3
+            r7 = r5
+            r5 = r8
+            r3 = r19
+            r8 = r21
+            r0.drawGlyphTextLine(r1, r2, r3, r4, r5, r6, r7, r8)
+            r4 = r6
+            goto L9c
+        L9a:
+            r7 = r5
+            r5 = r8
+        L9c:
+            r20.restore()
+            int r15 = r15 + 1
+            r0 = r16
+            r8 = r5
+            r5 = r7
+            r7 = r17
+            goto L6b
+        La8:
+            r7 = r5
+            r5 = r8
+            int r13 = r13 + 1
+            r0 = r16
+            r5 = r7
+            r7 = r17
+            goto L51
+        Lb2:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.model.layer.TextLayer.drawTextWithGlyphs(com.airbnb.lottie.model.DocumentData, android.graphics.Matrix, com.airbnb.lottie.model.Font, android.graphics.Canvas, int):void");
     }
 
     private void drawGlyphTextLine(String str, DocumentData documentData, Font font, Canvas canvas, float f, float f2, float f3, int i) {
@@ -339,97 +375,16 @@ public class TextLayer extends BaseLayer {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0093  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void drawTextWithFont(DocumentData documentData, Font font, Canvas canvas, int i) {
-        float f;
-        float floatValue;
-        int size;
-        int i2;
-        float f2;
-        int i3;
-        TextLayer textLayer = this;
-        DocumentData documentData2 = documentData;
-        Font font2 = font;
-        Typeface typeface = textLayer.getTypeface(font2);
-        if (typeface == null) {
-            return;
-        }
-        String str = documentData2.text;
-        TextDelegate textDelegate = textLayer.lottieDrawable.getTextDelegate();
-        if (textDelegate != null) {
-            str = textDelegate.getTextInternal(textLayer.getName(), str);
-        }
-        textLayer.fillPaint.setTypeface(typeface);
-        BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation = textLayer.textSizeCallbackAnimation;
-        if (baseKeyframeAnimation != null) {
-            f = baseKeyframeAnimation.getValue().floatValue();
-        } else {
-            f = documentData2.size;
-        }
-        textLayer.fillPaint.setTextSize(Utils.dpScale() * f);
-        textLayer.strokePaint.setTypeface(textLayer.fillPaint.getTypeface());
-        textLayer.strokePaint.setTextSize(textLayer.fillPaint.getTextSize());
-        float f3 = documentData2.tracking / 10.0f;
-        BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation2 = textLayer.trackingCallbackAnimation;
-        if (baseKeyframeAnimation2 != null) {
-            floatValue = baseKeyframeAnimation2.getValue().floatValue();
-        } else {
-            BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation3 = textLayer.trackingAnimation;
-            if (baseKeyframeAnimation3 != null) {
-                floatValue = baseKeyframeAnimation3.getValue().floatValue();
-            }
-            float dpScale = ((f3 * Utils.dpScale()) * f) / 100.0f;
-            List<String> textLines = textLayer.getTextLines(str);
-            size = textLines.size();
-            int i4 = -1;
-            i2 = 0;
-            int i5 = 0;
-            while (i2 < size) {
-                float f4 = dpScale;
-                List<TextSubLine> splitGlyphTextIntoLines = textLayer.splitGlyphTextIntoLines(textLines.get(i2), documentData2.boxSize == null ? 0.0f : documentData2.boxSize.x, font2, 0.0f, f4, false);
-                int i6 = 0;
-                while (i6 < splitGlyphTextIntoLines.size()) {
-                    TextSubLine textSubLine = splitGlyphTextIntoLines.get(i6);
-                    i4++;
-                    canvas.save();
-                    if (textLayer.offsetCanvas(canvas, documentData2, i4, (textLayer.textAnimation == null && textLayer.textSizeCallbackAnimation == null && textLayer.trackingCallbackAnimation == null) ? textSubLine.width : textLayer.fillPaint.measureText(textSubLine.text))) {
-                        String str2 = textSubLine.text;
-                        if (Bidi.requiresBidi(str2.toCharArray(), 0, str2.length())) {
-                            str2 = textLayer.reorderLineVisually(str2);
-                        }
-                        f2 = f4;
-                        i3 = i5;
-                        textLayer.drawFontTextLine(str2, documentData2, canvas, f2, i3, i);
-                    } else {
-                        f2 = f4;
-                        i3 = i5;
-                    }
-                    i5 = i3 + textSubLine.text.length();
-                    canvas.restore();
-                    i6++;
-                    textLayer = this;
-                    documentData2 = documentData;
-                    f4 = f2;
-                }
-                dpScale = f4;
-                i2++;
-                textLayer = this;
-                documentData2 = documentData;
-                font2 = font;
-            }
-        }
-        f3 += floatValue;
-        float dpScale2 = ((f3 * Utils.dpScale()) * f) / 100.0f;
-        List<String> textLines2 = textLayer.getTextLines(str);
-        size = textLines2.size();
-        int i42 = -1;
-        i2 = 0;
-        int i52 = 0;
-        while (i2 < size) {
-        }
+    private void drawTextWithFont(com.airbnb.lottie.model.DocumentData r18, com.airbnb.lottie.model.Font r19, android.graphics.Canvas r20, int r21) {
+        /*
+            Method dump skipped, instructions count: 292
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.model.layer.TextLayer.drawTextWithFont(com.airbnb.lottie.model.DocumentData, com.airbnb.lottie.model.Font, android.graphics.Canvas, int):void");
     }
 
     private boolean offsetCanvas(Canvas canvas, DocumentData documentData, int i, float f) {
@@ -453,11 +408,8 @@ public class TextLayer extends BaseLayer {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.airbnb.lottie.model.layer.TextLayer$3  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass3 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$DocumentData$Justification;
+    static class AnonymousClass3 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$DocumentData$Justification;
 
         static {
             int[] iArr = new int[DocumentData.Justification.values().length];
@@ -728,7 +680,7 @@ public class TextLayer extends BaseLayer {
         return false;
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         super.addValueCallback(t, lottieValueCallback);
         if (t == LottieProperty.COLOR) {
@@ -814,9 +766,7 @@ public class TextLayer extends BaseLayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class TextSubLine {
+    private static class TextSubLine {
         private String text;
         private float width;
 

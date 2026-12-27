@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.motion.utils;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes2.dex */
 public abstract class CurveFit {
     public static final int CONSTANT = 2;
     public static final int LINEAR = 1;
@@ -36,12 +35,11 @@ public abstract class CurveFit {
         return new ArcCurveFit(iArr, dArr, dArr2);
     }
 
-    /* loaded from: classes2.dex */
     static class Constant extends CurveFit {
         double mTime;
         double[] mValue;
 
-        @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+        @Override
         public double getSlope(double d, int i) {
             return FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         }
@@ -51,13 +49,13 @@ public abstract class CurveFit {
             this.mValue = dArr;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+        @Override
         public void getPos(double d, double[] dArr) {
             double[] dArr2 = this.mValue;
             System.arraycopy(dArr2, 0, dArr, 0, dArr2.length);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+        @Override
         public void getPos(double d, float[] fArr) {
             int i = 0;
             while (true) {
@@ -70,19 +68,19 @@ public abstract class CurveFit {
             }
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+        @Override
         public double getPos(double d, int i) {
             return this.mValue[i];
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+        @Override
         public void getSlope(double d, double[] dArr) {
             for (int i = 0; i < this.mValue.length; i++) {
                 dArr[i] = 0.0d;
             }
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.CurveFit
+        @Override
         public double[] getTimePoints() {
             return new double[]{this.mTime};
         }

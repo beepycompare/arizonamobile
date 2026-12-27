@@ -20,7 +20,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final int bufferSize;
     final boolean delayErrors;
@@ -33,7 +32,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         if (FlowableScalarXMap.tryScalarXMapSubscribe(this.source, subscriber, this.mapper)) {
             return;
@@ -41,9 +40,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
         this.source.subscribe((FlowableSubscriber) new SwitchMapSubscriber(subscriber, this.mapper, this.bufferSize, this.delayErrors));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SwitchMapSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
+    static final class SwitchMapSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         static final SwitchMapInnerSubscriber<Object, Object> CANCELLED;
         private static final long serialVersionUID = -3491074160481096299L;
         final int bufferSize;
@@ -71,7 +68,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -79,7 +76,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             SwitchMapInnerSubscriber<T, R> switchMapInnerSubscriber;
             if (this.done) {
@@ -108,7 +105,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (!this.done && this.error.addThrowable(th)) {
                 if (!this.delayErrors) {
@@ -121,7 +118,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -130,7 +127,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -142,7 +139,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -152,7 +149,6 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             disposeInner();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void disposeInner() {
             SwitchMapInnerSubscriber<Object, Object> switchMapInnerSubscriber;
             SwitchMapInnerSubscriber<T, R> switchMapInnerSubscriber2 = this.active.get();
@@ -163,137 +159,20 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             switchMapInnerSubscriber.cancel();
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:111:0x000d, code lost:
-            continue;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:62:0x00e4, code lost:
-            r14 = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:78:0x011c, code lost:
-            if (r12 == 0) goto L75;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:80:0x0120, code lost:
-            if (r17.cancelled != false) goto L75;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:82:0x0129, code lost:
-            if (r8 == Long.MAX_VALUE) goto L74;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:83:0x012b, code lost:
-            r17.requested.addAndGet(-r12);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:84:0x0131, code lost:
-            r5.request(r12);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:85:0x0134, code lost:
-            if (r14 == false) goto L76;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drain() {
-            R r;
-            if (getAndIncrement() != 0) {
-                return;
-            }
-            Subscriber<? super R> subscriber = this.downstream;
-            int i = 1;
-            while (!this.cancelled) {
-                if (this.done) {
-                    if (this.delayErrors) {
-                        if (this.active.get() == null) {
-                            if (this.error.get() != null) {
-                                subscriber.onError(this.error.terminate());
-                                return;
-                            } else {
-                                subscriber.onComplete();
-                                return;
-                            }
-                        }
-                    } else if (this.error.get() != null) {
-                        disposeInner();
-                        subscriber.onError(this.error.terminate());
-                        return;
-                    } else if (this.active.get() == null) {
-                        subscriber.onComplete();
-                        return;
-                    }
-                }
-                SwitchMapInnerSubscriber<T, R> switchMapInnerSubscriber = this.active.get();
-                SimpleQueue<R> simpleQueue = switchMapInnerSubscriber != null ? switchMapInnerSubscriber.queue : null;
-                if (simpleQueue != null) {
-                    if (switchMapInnerSubscriber.done) {
-                        if (!this.delayErrors) {
-                            if (this.error.get() != null) {
-                                disposeInner();
-                                subscriber.onError(this.error.terminate());
-                                return;
-                            } else if (simpleQueue.isEmpty()) {
-                                MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.active, switchMapInnerSubscriber, null);
-                            }
-                        } else if (simpleQueue.isEmpty()) {
-                            MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.active, switchMapInnerSubscriber, null);
-                        }
-                    }
-                    long j = this.requested.get();
-                    long j2 = 0;
-                    while (true) {
-                        boolean z = false;
-                        if (j2 != j) {
-                            if (!this.cancelled) {
-                                boolean z2 = switchMapInnerSubscriber.done;
-                                try {
-                                    r = simpleQueue.poll();
-                                } catch (Throwable th) {
-                                    Exceptions.throwIfFatal(th);
-                                    switchMapInnerSubscriber.cancel();
-                                    this.error.addThrowable(th);
-                                    r = (Object) null;
-                                    z2 = true;
-                                }
-                                boolean z3 = r == null;
-                                if (switchMapInnerSubscriber != this.active.get()) {
-                                    break;
-                                }
-                                if (z2) {
-                                    if (!this.delayErrors) {
-                                        if (this.error.get() == null) {
-                                            if (z3) {
-                                                MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.active, switchMapInnerSubscriber, null);
-                                                break;
-                                            }
-                                        } else {
-                                            subscriber.onError(this.error.terminate());
-                                            return;
-                                        }
-                                    } else if (z3) {
-                                        MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.active, switchMapInnerSubscriber, null);
-                                        break;
-                                    }
-                                }
-                                if (z3) {
-                                    break;
-                                }
-                                subscriber.onNext(r);
-                                j2++;
-                            } else {
-                                return;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
-                }
-                i = addAndGet(-i);
-                if (i == 0) {
-                    return;
-                }
-            }
+            /*
+                Method dump skipped, instructions count: 320
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableSwitchMap.SwitchMapSubscriber.drain():void");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SwitchMapInnerSubscriber<T, R> extends AtomicReference<Subscription> implements FlowableSubscriber<R> {
+    static final class SwitchMapInnerSubscriber<T, R> extends AtomicReference<Subscription> implements FlowableSubscriber<R> {
         private static final long serialVersionUID = 3837284832786408377L;
         final int bufferSize;
         volatile boolean done;
@@ -308,7 +187,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this, subscription)) {
                 if (subscription instanceof QueueSubscription) {
@@ -332,7 +211,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(R r) {
             SwitchMapSubscriber<T, R> switchMapSubscriber = this.parent;
             if (this.index == switchMapSubscriber.unique) {
@@ -344,7 +223,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             SwitchMapSubscriber<T, R> switchMapSubscriber = this.parent;
             if (this.index == switchMapSubscriber.unique && switchMapSubscriber.error.addThrowable(th)) {
@@ -359,7 +238,7 @@ public final class FlowableSwitchMap<T, R> extends AbstractFlowableWithUpstream<
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             SwitchMapSubscriber<T, R> switchMapSubscriber = this.parent;
             if (this.index == switchMapSubscriber.unique) {

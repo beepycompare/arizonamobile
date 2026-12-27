@@ -20,27 +20,22 @@ import androidx.appcompat.widget.PopupMenu;
 import androidx.core.view.GravityCompat;
 import com.google.android.material.R;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.resources.MaterialAttributes;
-import com.google.android.material.shape.AbsoluteCornerSize;
 import com.google.android.material.shape.CornerSize;
 import com.google.android.material.shape.ShapeAppearance;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.StateListCornerSize;
 import com.google.android.material.shape.StateListShapeAppearanceModel;
 import com.google.android.material.shape.StateListSizeChange;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-/* loaded from: classes4.dex */
 public class MaterialButtonGroup extends LinearLayout {
     private static final String LOG_TAG = "MButtonGroup";
     public static final int OVERFLOW_MODE_MENU = 1;
@@ -69,7 +64,6 @@ public class MaterialButtonGroup extends LinearLayout {
     public static final Object OVERFLOW_BUTTON_TAG = new Object();
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface OverflowMode {
     }
 
@@ -77,9 +71,7 @@ public class MaterialButtonGroup extends LinearLayout {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-button-MaterialButtonGroup  reason: not valid java name */
-    public /* synthetic */ int m9582xa7af0300(MaterialButton materialButton, MaterialButton materialButton2) {
+    int m9583xa7af0300(MaterialButton materialButton, MaterialButton materialButton2) {
         int compareTo = Boolean.valueOf(materialButton.isChecked()).compareTo(Boolean.valueOf(materialButton2.isChecked()));
         if (compareTo != 0) {
             return compareTo;
@@ -96,52 +88,108 @@ public class MaterialButtonGroup extends LinearLayout {
         this(context, attributeSet, R.attr.materialButtonGroupStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialButtonGroup(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.overflowMode = 0;
-        this.originalChildShapeAppearanceModels = new ArrayList();
-        this.pressedStateTracker = new PressedStateTracker();
-        this.childOrderComparator = new Comparator() { // from class: com.google.android.material.button.MaterialButtonGroup$$ExternalSyntheticLambda1
-            @Override // java.util.Comparator
-            public final int compare(Object obj, Object obj2) {
-                return MaterialButtonGroup.this.m9582xa7af0300((MaterialButton) obj, (MaterialButton) obj2);
-            }
-        };
-        this.childShapesDirty = true;
-        this.popupMenuItemToButtonMapping = new HashMap();
-        this.buttonToMenuItemMapping = new HashMap();
-        this.tempOverflowButtonsList = new ArrayList();
-        this.overflowButtonsList = new ArrayList();
-        this.rowButtonFirstIndices = new ArrayList();
-        Context context2 = getContext();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.MaterialButtonGroup, i, i2, new int[0]);
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialButtonGroup_buttonSizeChange)) {
-            this.buttonSizeChange = StateListSizeChange.create(context2, obtainStyledAttributes, R.styleable.MaterialButtonGroup_buttonSizeChange);
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialButtonGroup_shapeAppearance)) {
-            StateListShapeAppearanceModel create = StateListShapeAppearanceModel.create(context2, obtainStyledAttributes, R.styleable.MaterialButtonGroup_shapeAppearance);
-            this.groupStateListShapeAppearance = create;
-            if (create == null) {
-                this.groupStateListShapeAppearance = new StateListShapeAppearanceModel.Builder(ShapeAppearanceModel.builder(context2, obtainStyledAttributes.getResourceId(R.styleable.MaterialButtonGroup_shapeAppearance, 0), obtainStyledAttributes.getResourceId(R.styleable.MaterialButtonGroup_shapeAppearanceOverlay, 0)).build()).build();
-            }
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialButtonGroup_innerCornerSize)) {
-            this.innerCornerSize = StateListCornerSize.create(context2, obtainStyledAttributes, R.styleable.MaterialButtonGroup_innerCornerSize, new AbsoluteCornerSize(0.0f));
-        }
-        this.spacing = obtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialButtonGroup_android_spacing, 0);
-        setChildrenDrawingOrderEnabled(true);
-        setEnabled(obtainStyledAttributes.getBoolean(R.styleable.MaterialButtonGroup_android_enabled, true));
-        setOverflowMode(obtainStyledAttributes.getInt(R.styleable.MaterialButtonGroup_overflowMode, 0));
-        this.overflowMenuItemIconPadding = getResources().getDimensionPixelOffset(R.dimen.m3_btn_group_overflow_item_icon_horizontal_padding);
-        if (isOverflowMenuSupported()) {
-            initializeButtonOverflow(context2, obtainStyledAttributes);
-        }
-        obtainStyledAttributes.recycle();
+    public MaterialButtonGroup(android.content.Context r8, android.util.AttributeSet r9, int r10) {
+        /*
+            r7 = this;
+            int r4 = com.google.android.material.button.MaterialButtonGroup.DEF_STYLE_RES
+            android.content.Context r8 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r8, r9, r10, r4)
+            r7.<init>(r8, r9, r10)
+            r8 = 0
+            r7.overflowMode = r8
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            r7.originalChildShapeAppearanceModels = r0
+            com.google.android.material.button.MaterialButtonGroup$PressedStateTracker r0 = new com.google.android.material.button.MaterialButtonGroup$PressedStateTracker
+            r1 = 0
+            r0.<init>()
+            r7.pressedStateTracker = r0
+            com.google.android.material.button.MaterialButtonGroup$$ExternalSyntheticLambda1 r0 = new com.google.android.material.button.MaterialButtonGroup$$ExternalSyntheticLambda1
+            r0.<init>()
+            r7.childOrderComparator = r0
+            r6 = 1
+            r7.childShapesDirty = r6
+            java.util.HashMap r0 = new java.util.HashMap
+            r0.<init>()
+            r7.popupMenuItemToButtonMapping = r0
+            java.util.HashMap r0 = new java.util.HashMap
+            r0.<init>()
+            r7.buttonToMenuItemMapping = r0
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            r7.tempOverflowButtonsList = r0
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            r7.overflowButtonsList = r0
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            r7.rowButtonFirstIndices = r0
+            android.content.Context r0 = r7.getContext()
+            int[] r2 = com.google.android.material.R.styleable.MaterialButtonGroup
+            int[] r5 = new int[r8]
+            r1 = r9
+            r3 = r10
+            android.content.res.TypedArray r9 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_buttonSizeChange
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto L66
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_buttonSizeChange
+            com.google.android.material.shape.StateListSizeChange r10 = com.google.android.material.shape.StateListSizeChange.create(r0, r9, r10)
+            r7.buttonSizeChange = r10
+        L66:
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_shapeAppearance
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto L97
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_shapeAppearance
+            com.google.android.material.shape.StateListShapeAppearanceModel r10 = com.google.android.material.shape.StateListShapeAppearanceModel.create(r0, r9, r10)
+            r7.groupStateListShapeAppearance = r10
+            if (r10 != 0) goto L97
+            com.google.android.material.shape.StateListShapeAppearanceModel$Builder r10 = new com.google.android.material.shape.StateListShapeAppearanceModel$Builder
+            int r1 = com.google.android.material.R.styleable.MaterialButtonGroup_shapeAppearance
+            int r1 = r9.getResourceId(r1, r8)
+            int r2 = com.google.android.material.R.styleable.MaterialButtonGroup_shapeAppearanceOverlay
+            int r2 = r9.getResourceId(r2, r8)
+            com.google.android.material.shape.ShapeAppearanceModel$Builder r1 = com.google.android.material.shape.ShapeAppearanceModel.builder(r0, r1, r2)
+            com.google.android.material.shape.ShapeAppearanceModel r1 = r1.build()
+            r10.<init>(r1)
+            com.google.android.material.shape.StateListShapeAppearanceModel r10 = r10.build()
+            r7.groupStateListShapeAppearance = r10
+        L97:
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_innerCornerSize
+            boolean r10 = r9.hasValue(r10)
+            if (r10 == 0) goto Lad
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_innerCornerSize
+            com.google.android.material.shape.AbsoluteCornerSize r1 = new com.google.android.material.shape.AbsoluteCornerSize
+            r2 = 0
+            r1.<init>(r2)
+            com.google.android.material.shape.StateListCornerSize r10 = com.google.android.material.shape.StateListCornerSize.create(r0, r9, r10, r1)
+            r7.innerCornerSize = r10
+        Lad:
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_android_spacing
+            int r10 = r9.getDimensionPixelSize(r10, r8)
+            r7.spacing = r10
+            r7.setChildrenDrawingOrderEnabled(r6)
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_android_enabled
+            boolean r10 = r9.getBoolean(r10, r6)
+            r7.setEnabled(r10)
+            int r10 = com.google.android.material.R.styleable.MaterialButtonGroup_overflowMode
+            int r8 = r9.getInt(r10, r8)
+            r7.setOverflowMode(r8)
+            android.content.res.Resources r8 = r7.getResources()
+            int r10 = com.google.android.material.R.dimen.m3_btn_group_overflow_item_icon_horizontal_padding
+            int r8 = r8.getDimensionPixelOffset(r10)
+            r7.overflowMenuItemIconPadding = r8
+            boolean r8 = r7.isOverflowMenuSupported()
+            if (r8 == 0) goto Ldf
+            r7.initializeButtonOverflow(r0, r9)
+        Ldf:
+            r9.recycle()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.button.MaterialButtonGroup.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
     void initializeButtonOverflow(Context context, TypedArray typedArray) {
@@ -157,30 +205,28 @@ public class MaterialButtonGroup extends LinearLayout {
         PopupMenu popupMenu = new PopupMenu(getContext(), this.overflowButton, 17, 0, MaterialAttributes.resolveOrThrow(this, R.attr.materialButtonGroupPopupMenuStyle));
         this.popupMenu = popupMenu;
         popupMenu.setForceShowIcon(true);
-        this.overflowButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.button.MaterialButtonGroup$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.overflowButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                MaterialButtonGroup.this.m9581x38fdbfa1(view);
+                MaterialButtonGroup.this.m9582x38fdbfa1(view);
             }
         });
         addView(this.overflowButton);
         this.buttonOverflowInitialized = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$initializeButtonOverflow$1$com-google-android-material-button-MaterialButtonGroup  reason: not valid java name */
-    public /* synthetic */ void m9581x38fdbfa1(View view) {
+    void m9582x38fdbfa1(View view) {
         updateOverflowMenuItemsState();
         this.popupMenu.show();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
         updateChildOrder();
         super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (!(view instanceof MaterialButton)) {
             Log.e(LOG_TAG, "Child views must be of type MaterialButton.");
@@ -201,7 +247,7 @@ public class MaterialButtonGroup extends LinearLayout {
         materialButton.setEnabled(isEnabled());
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         if (view instanceof MaterialButton) {
@@ -227,7 +273,7 @@ public class MaterialButtonGroup extends LinearLayout {
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int i3;
         adjustChildMarginsAndUpdateLayout();
@@ -250,7 +296,7 @@ public class MaterialButtonGroup extends LinearLayout {
         setMeasuredDimension(getMeasuredWidth(), i3);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (z) {
@@ -416,8 +462,8 @@ public class MaterialButtonGroup extends LinearLayout {
                 int i = this.overflowMenuItemIconPadding;
                 add.setIcon(new InsetDrawable(drawable, i, 0, i, 0));
             }
-            add.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() { // from class: com.google.android.material.button.MaterialButtonGroup$$ExternalSyntheticLambda2
-                @Override // android.view.MenuItem.OnMenuItemClickListener
+            add.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                @Override
                 public final boolean onMenuItemClick(MenuItem menuItem) {
                     return MaterialButtonGroup.lambda$addMenuItemForButton$2(button, menuItem);
                 }
@@ -427,8 +473,7 @@ public class MaterialButtonGroup extends LinearLayout {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$addMenuItemForButton$2(Button button, MenuItem menuItem) {
+    static boolean lambda$addMenuItemForButton$2(Button button, MenuItem menuItem) {
         button.performClick();
         return true;
     }
@@ -500,7 +545,7 @@ public class MaterialButtonGroup extends LinearLayout {
         return ((StateListShapeAppearanceModel) obj).toBuilder();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected int getChildDrawingOrder(int i, int i2) {
         Integer[] numArr = this.childOrder;
         if (numArr == null || i2 >= numArr.length) {
@@ -510,50 +555,72 @@ public class MaterialButtonGroup extends LinearLayout {
         return numArr[i2].intValue();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0051  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x005d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private void adjustChildMarginsAndUpdateLayout() {
-        int i;
-        int firstVisibleChildIndex = getFirstVisibleChildIndex();
-        if (firstVisibleChildIndex == -1) {
-            return;
-        }
-        for (int i2 = firstVisibleChildIndex + 1; i2 < getChildCount(); i2++) {
-            View childAt = getChildAt(i2);
-            View childAt2 = getChildAt(i2 - 1);
-            if ((childAt instanceof MaterialButton) && (childAt2 instanceof MaterialButton)) {
-                MaterialButton materialButton = (MaterialButton) childAt;
-                MaterialButton materialButton2 = (MaterialButton) childAt2;
-                if (this.spacing <= 0) {
-                    i = Math.min(materialButton.getStrokeWidth(), materialButton2.getStrokeWidth());
-                    materialButton.setShouldDrawSurfaceColorStroke(true);
-                    materialButton2.setShouldDrawSurfaceColorStroke(true);
-                    LinearLayout.LayoutParams buildLayoutParams = buildLayoutParams(childAt);
-                    if (getOrientation() != 0) {
-                        buildLayoutParams.setMarginEnd(0);
-                        buildLayoutParams.setMarginStart(this.spacing - i);
-                        buildLayoutParams.topMargin = 0;
-                    } else {
-                        buildLayoutParams.bottomMargin = 0;
-                        buildLayoutParams.topMargin = this.spacing - i;
-                        buildLayoutParams.setMarginStart(0);
-                    }
-                    childAt.setLayoutParams(buildLayoutParams);
-                } else {
-                    materialButton.setShouldDrawSurfaceColorStroke(false);
-                    materialButton2.setShouldDrawSurfaceColorStroke(false);
-                }
-            }
-            i = 0;
-            LinearLayout.LayoutParams buildLayoutParams2 = buildLayoutParams(childAt);
-            if (getOrientation() != 0) {
-            }
-            childAt.setLayoutParams(buildLayoutParams2);
-        }
-        resetChildMargins(firstVisibleChildIndex);
+        /*
+            r8 = this;
+            int r0 = r8.getFirstVisibleChildIndex()
+            r1 = -1
+            if (r0 != r1) goto L8
+            return
+        L8:
+            int r1 = r0 + 1
+        La:
+            int r2 = r8.getChildCount()
+            if (r1 >= r2) goto L6d
+            android.view.View r2 = r8.getChildAt(r1)
+            int r3 = r1 + (-1)
+            android.view.View r3 = r8.getChildAt(r3)
+            boolean r4 = r2 instanceof com.google.android.material.button.MaterialButton
+            r5 = 0
+            if (r4 == 0) goto L46
+            boolean r4 = r3 instanceof com.google.android.material.button.MaterialButton
+            if (r4 == 0) goto L46
+            r4 = r2
+            com.google.android.material.button.MaterialButton r4 = (com.google.android.material.button.MaterialButton) r4
+            com.google.android.material.button.MaterialButton r3 = (com.google.android.material.button.MaterialButton) r3
+            int r6 = r8.spacing
+            if (r6 > 0) goto L40
+            int r6 = r4.getStrokeWidth()
+            int r7 = r3.getStrokeWidth()
+            int r6 = java.lang.Math.min(r6, r7)
+            r7 = 1
+            r4.setShouldDrawSurfaceColorStroke(r7)
+            r3.setShouldDrawSurfaceColorStroke(r7)
+            goto L47
+        L40:
+            r4.setShouldDrawSurfaceColorStroke(r5)
+            r3.setShouldDrawSurfaceColorStroke(r5)
+        L46:
+            r6 = r5
+        L47:
+            android.widget.LinearLayout$LayoutParams r3 = r8.buildLayoutParams(r2)
+            int r4 = r8.getOrientation()
+            if (r4 != 0) goto L5d
+            r3.setMarginEnd(r5)
+            int r4 = r8.spacing
+            int r4 = r4 - r6
+            r3.setMarginStart(r4)
+            r3.topMargin = r5
+            goto L67
+        L5d:
+            r3.bottomMargin = r5
+            int r4 = r8.spacing
+            int r4 = r4 - r6
+            r3.topMargin = r4
+            r3.setMarginStart(r5)
+        L67:
+            r2.setLayoutParams(r3)
+            int r1 = r1 + 1
+            goto La
+        L6d:
+            r8.resetChildMargins(r0)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.button.MaterialButtonGroup.adjustChildMarginsAndUpdateLayout():void");
     }
 
     private void resetChildMargins(int i) {
@@ -572,8 +639,7 @@ public class MaterialButtonGroup extends LinearLayout {
         buildLayoutParams.rightMargin = 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onButtonWidthChanged(MaterialButton materialButton, int i) {
+    void onButtonWidthChanged(MaterialButton materialButton, int i) {
         int indexOfChild = indexOfChild(materialButton);
         if (indexOfChild < 0) {
             return;
@@ -664,7 +730,7 @@ public class MaterialButtonGroup extends LinearLayout {
         return Math.min(max, allowedWidthDecrease + (nextVisibleChildButton != null ? nextVisibleChildButton.getAllowedWidthDecrease() : 0));
     }
 
-    @Override // android.widget.LinearLayout
+    @Override
     public void setOrientation(int i) {
         if (getOrientation() != i) {
             this.childShapesDirty = true;
@@ -744,7 +810,7 @@ public class MaterialButtonGroup extends LinearLayout {
     }
 
     public void setOverflowButtonIcon(Drawable drawable) {
-        this.overflowButton.m9580x11712a47(drawable);
+        this.overflowButton.m9581x11712a47(drawable);
     }
 
     public void setOverflowButtonIconResource(int i) {
@@ -767,8 +833,7 @@ public class MaterialButtonGroup extends LinearLayout {
         return this.overflowMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MaterialButton getChildButton(int i) {
+    MaterialButton getChildButton(int i) {
         return (MaterialButton) getChildAt(i);
     }
 
@@ -886,7 +951,7 @@ public class MaterialButtonGroup extends LinearLayout {
         this.childOrder = (Integer[]) treeMap.values().toArray(new Integer[0]);
     }
 
-    @Override // android.view.View
+    @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         for (int i = 0; i < getChildCount(); i++) {
@@ -894,30 +959,27 @@ public class MaterialButtonGroup extends LinearLayout {
         }
     }
 
-    /* loaded from: classes4.dex */
     private class PressedStateTracker implements MaterialButton.OnPressedChangeListener {
         private PressedStateTracker() {
         }
 
-        @Override // com.google.android.material.button.MaterialButton.OnPressedChangeListener
+        @Override
         public void onPressedChanged(MaterialButton materialButton, boolean z) {
             MaterialButtonGroup.this.invalidate();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-2, -2);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof LinearLayout.LayoutParams) {
             return new LayoutParams((LinearLayout.LayoutParams) layoutParams);
@@ -928,12 +990,11 @@ public class MaterialButtonGroup extends LinearLayout {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
 
-    /* loaded from: classes4.dex */
     public static class LayoutParams extends LinearLayout.LayoutParams {
         public Drawable overflowIcon;
         public CharSequence overflowText;
@@ -993,7 +1054,6 @@ public class MaterialButtonGroup extends LinearLayout {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class OverflowUtils {
         private OverflowUtils() {
         }

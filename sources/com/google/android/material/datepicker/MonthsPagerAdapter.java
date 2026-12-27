@@ -12,9 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.R;
 import com.google.android.material.datepicker.MaterialCalendar;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
+class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
     private static final int POSITION_UNSPECIFIED = 0;
     private final CalendarConstraints calendarConstraints;
     private final DateSelector<?> dateSelector;
@@ -25,8 +23,7 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
     private final MaterialCalendar.OnMonthNavigationListener onMonthNavigationListener;
     private Month visibleMonth;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MonthsPagerAdapter(Context context, DateSelector<?> dateSelector, CalendarConstraints calendarConstraints, DayViewDecorator dayViewDecorator, MaterialCalendar.OnDayClickListener onDayClickListener, MaterialCalendar.OnMonthNavigationListener onMonthNavigationListener) {
+    MonthsPagerAdapter(Context context, DateSelector<?> dateSelector, CalendarConstraints calendarConstraints, DayViewDecorator dayViewDecorator, MaterialCalendar.OnDayClickListener onDayClickListener, MaterialCalendar.OnMonthNavigationListener onMonthNavigationListener) {
         Month start = calendarConstraints.getStart();
         Month end = calendarConstraints.getEnd();
         Month openAt = calendarConstraints.getOpenAt();
@@ -46,7 +43,6 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         setHasStableIds(true);
     }
 
-    /* loaded from: classes4.dex */
     public static class ViewHolder extends RecyclerView.ViewHolder {
         final MaterialCalendarGridView monthGrid;
         final TextView monthTitle;
@@ -64,7 +60,7 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         LinearLayout linearLayout = (LinearLayout) LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.mtrl_calendar_month_labeled, viewGroup, false);
         if (MaterialDatePicker.isFullscreen(viewGroup.getContext())) {
@@ -74,7 +70,7 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         return new ViewHolder(linearLayout, false);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         Month monthsLater = this.calendarConstraints.getStart().monthsLater(i);
         viewHolder.monthTitle.setText(monthsLater.getLongName());
@@ -87,8 +83,8 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
             materialCalendarGridView.setNumColumns(monthsLater.daysInWeek);
             materialCalendarGridView.setAdapter((ListAdapter) monthAdapter);
         }
-        materialCalendarGridView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: com.google.android.material.datepicker.MonthsPagerAdapter.1
-            @Override // android.widget.AdapterView.OnItemClickListener
+        materialCalendarGridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i2, long j) {
                 if (materialCalendarGridView.getAdapter2().withinMonth(i2)) {
                     MonthsPagerAdapter.this.onDayClickListener.onDayClick(materialCalendarGridView.getAdapter2().getItem(i2).longValue());
@@ -113,18 +109,15 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
     private void setInitialKeyboardFocus(final MaterialCalendarGridView materialCalendarGridView) {
         final int i = this.keyboardFocusDirection;
         this.keyboardFocusDirection = 0;
-        materialCalendarGridView.post(new Runnable() { // from class: com.google.android.material.datepicker.MonthsPagerAdapter$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        materialCalendarGridView.post(new Runnable() {
+            @Override
             public final void run() {
-                MonthsPagerAdapter.this.m9637x7f109e0a(materialCalendarGridView, i);
+                MonthsPagerAdapter.this.m9638x7f109e0a(materialCalendarGridView, i);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* renamed from: lambda$setInitialKeyboardFocus$0$com-google-android-material-datepicker-MonthsPagerAdapter  reason: not valid java name */
-    public /* synthetic */ void m9637x7f109e0a(MaterialCalendarGridView materialCalendarGridView, int i) {
+    void m9638x7f109e0a(MaterialCalendarGridView materialCalendarGridView, int i) {
         if (!materialCalendarGridView.hasFocus() || i == 0) {
             return;
         }
@@ -140,38 +133,33 @@ public class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         return findFirstValidDayPosition == -1 ? monthAdapter.firstPositionInMonth() : findFirstValidDayPosition;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public long getItemId(int i) {
         return this.calendarConstraints.getStart().monthsLater(i).getStableId();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.calendarConstraints.getMonthSpan();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getPageTitle(int i) {
+    CharSequence getPageTitle(int i) {
         return getPageMonth(i).getLongName();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Month getPageMonth(int i) {
+    Month getPageMonth(int i) {
         return this.calendarConstraints.getStart().monthsLater(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPosition(Month month) {
+    int getPosition(Month month) {
         return this.calendarConstraints.getStart().monthsUntil(month);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setKeyboardFocusDirection(int i) {
+    void setKeyboardFocusDirection(int i) {
         this.keyboardFocusDirection = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setVisibleMonth(Month month) {
+    void setVisibleMonth(Month month) {
         if (month == null || month.equals(this.visibleMonth)) {
             return;
         }

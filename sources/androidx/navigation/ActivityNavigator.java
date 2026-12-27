@@ -29,10 +29,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.sequences.SequencesKt;
 import kotlin.text.StringsKt;
-/* compiled from: ActivityNavigator.android.kt */
 @Navigator.Name("activity")
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0017\u0018\u0000 \u001a2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0003\u0018\u0019\u001aB\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u000b\u001a\u00020\u0002H\u0016J\b\u0010\f\u001a\u00020\rH\u0016J6\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\u00022\u000e\u0010\u0011\u001a\n\u0018\u00010\u0012j\u0004\u0018\u0001`\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0016R\u0013\u0010\u0003\u001a\u00020\u00048G¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Landroidx/navigation/ActivityNavigator;", "Landroidx/navigation/Navigator;", "Landroidx/navigation/ActivityNavigator$Destination;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "getContext", "()Landroid/content/Context;", "hostActivity", "Landroid/app/Activity;", "createDestination", "popBackStack", "", "navigate", "Landroidx/navigation/NavDestination;", FirebaseAnalytics.Param.DESTINATION, "args", "Landroid/os/Bundle;", "Landroidx/savedstate/SavedState;", "navOptions", "Landroidx/navigation/NavOptions;", "navigatorExtras", "Landroidx/navigation/Navigator$Extras;", "Destination", "Extras", "Companion", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class ActivityNavigator extends Navigator<Destination> {
     public static final Companion Companion = new Companion(null);
     private static final String EXTRA_NAV_CURRENT = "android-support-navigation:ActivityNavigator:current";
@@ -56,8 +54,8 @@ public class ActivityNavigator extends Navigator<Destination> {
         Object obj;
         Intrinsics.checkNotNullParameter(context, "context");
         this.context = context;
-        Iterator it = SequencesKt.generateSequence(context, new Function1() { // from class: androidx.navigation.ActivityNavigator$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Iterator it = SequencesKt.generateSequence(context, new Function1() {
+            @Override
             public final Object invoke(Object obj2) {
                 return ActivityNavigator.hostActivity$lambda$0((Context) obj2);
             }
@@ -75,8 +73,7 @@ public class ActivityNavigator extends Navigator<Destination> {
         this.hostActivity = (Activity) obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Context hostActivity$lambda$0(Context it) {
+    static final Context hostActivity$lambda$0(Context it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it instanceof ContextWrapper) {
             return ((ContextWrapper) it).getBaseContext();
@@ -84,13 +81,12 @@ public class ActivityNavigator extends Navigator<Destination> {
         return null;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.navigation.Navigator
+    @Override
     public Destination createDestination() {
         return new Destination(this);
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public boolean popBackStack() {
         Activity activity = this.hostActivity;
         if (activity != null) {
@@ -100,7 +96,7 @@ public class ActivityNavigator extends Navigator<Destination> {
         return false;
     }
 
-    @Override // androidx.navigation.Navigator
+    @Override
     public NavDestination navigate(Destination destination, Bundle bundle, NavOptions navOptions, Navigator.Extras extras) {
         Intent intent;
         int intExtra;
@@ -185,9 +181,7 @@ public class ActivityNavigator extends Navigator<Destination> {
         throw new IllegalStateException(("Destination " + destination.getId() + " does not have an Intent set.").toString());
     }
 
-    /* compiled from: ActivityNavigator.android.kt */
     @Metadata(d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0017\u0018\u00002\u00020\u0001B\u0017\u0012\u000e\u0010\u0002\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00000\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\u0011\b\u0016\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\u0004\u0010\bJ\u0010\u0010\u0012\u001a\u00020\u00002\b\u0010\u000b\u001a\u0004\u0018\u00010\nJ\u0010\u0010\u0013\u001a\u00020\u00002\b\u0010\u000f\u001a\u0004\u0018\u00010\u000eJ\u0018\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u0019H\u0017J\u001c\u0010\u001a\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u0016\u001a\u00020\u00172\b\u0010\u001b\u001a\u0004\u0018\u00010\u000eH\u0002J\u0010\u0010\u001e\u001a\u00020\u00002\b\u0010\u001f\u001a\u0004\u0018\u00010\u000eJ\u0010\u0010$\u001a\u00020\u00002\b\u0010%\u001a\u0004\u0018\u00010 J\u0010\u0010(\u001a\u00020\u00002\b\u0010&\u001a\u0004\u0018\u00010\u000eJ\u0010\u0010-\u001a\u00020\u00002\b\u0010*\u001a\u0004\u0018\u00010)J\b\u0010.\u001a\u00020/H\u0017J\b\u00100\u001a\u00020\u000eH\u0016J\u0013\u00101\u001a\u00020/2\b\u00102\u001a\u0004\u0018\u000103H\u0096\u0002J\b\u00104\u001a\u000205H\u0016R\"\u0010\u000b\u001a\u0004\u0018\u00010\n2\b\u0010\t\u001a\u0004\u0018\u00010\n@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\"\u0010\u000f\u001a\u0004\u0018\u00010\u000e2\b\u0010\t\u001a\u0004\u0018\u00010\u000e@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R$\u0010\u001c\u001a\u0004\u0018\u00010\u000e2\b\u0010\t\u001a\u0004\u0018\u00010\u000e8F@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0011R$\u0010!\u001a\u0004\u0018\u00010 2\b\u0010\t\u001a\u0004\u0018\u00010 8F@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010#R$\u0010&\u001a\u0004\u0018\u00010\u000e2\b\u0010\t\u001a\u0004\u0018\u00010\u000e8F@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u0011R$\u0010*\u001a\u0004\u0018\u00010)2\b\u0010\t\u001a\u0004\u0018\u00010)8F@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b+\u0010,¨\u00066"}, d2 = {"Landroidx/navigation/ActivityNavigator$Destination;", "Landroidx/navigation/NavDestination;", "activityNavigator", "Landroidx/navigation/Navigator;", "<init>", "(Landroidx/navigation/Navigator;)V", "navigatorProvider", "Landroidx/navigation/NavigatorProvider;", "(Landroidx/navigation/NavigatorProvider;)V", "value", "Landroid/content/Intent;", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "getIntent", "()Landroid/content/Intent;", "", "dataPattern", "getDataPattern", "()Ljava/lang/String;", "setIntent", "setDataPattern", "onInflate", "", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "parseApplicationId", "pattern", "targetPackage", "getTargetPackage", "setTargetPackage", RemoteConfigConstants.RequestFieldKey.PACKAGE_NAME, "Landroid/content/ComponentName;", "component", "getComponent", "()Landroid/content/ComponentName;", "setComponentName", "name", "action", "getAction", "setAction", "Landroid/net/Uri;", "data", "getData", "()Landroid/net/Uri;", "setData", "supportsActions", "", "toString", "equals", "other", "", "hashCode", "", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static class Destination extends NavDestination {
         private String action;
         private ComponentName component;
@@ -196,12 +190,11 @@ public class ActivityNavigator extends Navigator<Destination> {
         private Intent intent;
         private String targetPackage;
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public boolean supportsActions() {
             return false;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Destination(Navigator<? extends Destination> activityNavigator) {
             super(activityNavigator);
             Intrinsics.checkNotNullParameter(activityNavigator, "activityNavigator");
@@ -225,13 +218,12 @@ public class ActivityNavigator extends Navigator<Destination> {
             return this;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public Destination(NavigatorProvider navigatorProvider) {
             this(navigatorProvider.getNavigator(ActivityNavigator.class));
             Intrinsics.checkNotNullParameter(navigatorProvider, "navigatorProvider");
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public void onInflate(Context context, AttributeSet attrs) {
             Intrinsics.checkNotNullParameter(context, "context");
             Intrinsics.checkNotNullParameter(attrs, "attrs");
@@ -336,7 +328,7 @@ public class ActivityNavigator extends Navigator<Destination> {
             return this;
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public String toString() {
             ComponentName component = getComponent();
             StringBuilder sb = new StringBuilder();
@@ -356,7 +348,7 @@ public class ActivityNavigator extends Navigator<Destination> {
             return sb2;
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
@@ -370,7 +362,7 @@ public class ActivityNavigator extends Navigator<Destination> {
             return false;
         }
 
-        @Override // androidx.navigation.NavDestination
+        @Override
         public int hashCode() {
             int hashCode = super.hashCode() * 31;
             Intent intent = this.intent;
@@ -380,9 +372,7 @@ public class ActivityNavigator extends Navigator<Destination> {
         }
     }
 
-    /* compiled from: ActivityNavigator.android.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u00002\u00020\u0001:\u0001\fB\u001b\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\r"}, d2 = {"Landroidx/navigation/ActivityNavigator$Extras;", "Landroidx/navigation/Navigator$Extras;", "flags", "", "activityOptions", "Landroidx/core/app/ActivityOptionsCompat;", "<init>", "(ILandroidx/core/app/ActivityOptionsCompat;)V", "getFlags", "()I", "getActivityOptions", "()Landroidx/core/app/ActivityOptionsCompat;", "Builder", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Extras implements Navigator.Extras {
         private final ActivityOptionsCompat activityOptions;
         private final int flags;
@@ -400,9 +390,7 @@ public class ActivityNavigator extends Navigator<Destination> {
             return this.activityOptions;
         }
 
-        /* compiled from: ActivityNavigator.android.kt */
         @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\b\u001a\u00020\u00002\u0006\u0010\u0004\u001a\u00020\u0005J\u000e\u0010\t\u001a\u00020\u00002\u0006\u0010\u0006\u001a\u00020\u0007J\u0006\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Landroidx/navigation/ActivityNavigator$Extras$Builder;", "", "<init>", "()V", "flags", "", "activityOptions", "Landroidx/core/app/ActivityOptionsCompat;", "addFlags", "setActivityOptions", "build", "Landroidx/navigation/ActivityNavigator$Extras;", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Builder {
             private ActivityOptionsCompat activityOptions;
             private int flags;
@@ -424,11 +412,9 @@ public class ActivityNavigator extends Navigator<Destination> {
         }
     }
 
-    /* compiled from: ActivityNavigator.android.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Landroidx/navigation/ActivityNavigator$Companion;", "", "<init>", "()V", "EXTRA_NAV_SOURCE", "", "EXTRA_NAV_CURRENT", "EXTRA_POP_ENTER_ANIM", "EXTRA_POP_EXIT_ANIM", "LOG_TAG", "applyPopAnimationsToPendingTransition", "", "activity", "Landroid/app/Activity;", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

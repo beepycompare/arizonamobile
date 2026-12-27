@@ -7,10 +7,8 @@ import com.google.common.collect.ImmutableSet;
 import com.google.firebase.abt.FirebaseABTesting;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.messaging.Constants;
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzc {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final ImmutableSet zzb = ImmutableSet.of("_in", "_xa", "_xu", "_aq", "_aa", "_ai", "_ac", FirebaseAnalytics.Event.CAMPAIGN_DETAILS, "_ug", "_iapx", "_exp_set", "_exp_clear", "_exp_activate", "_exp_timeout", "_exp_expire");
     private static final ImmutableList zzc = ImmutableList.of("_e", "_f", "_iap", "_s", "_au", "_ui", "_cd");
     private static final ImmutableList zzd = ImmutableList.of("auto", "app", "am");

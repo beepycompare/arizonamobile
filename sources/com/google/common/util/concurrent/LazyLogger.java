@@ -1,21 +1,17 @@
 package com.google.common.util.concurrent;
 
 import java.util.logging.Logger;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class LazyLogger {
+final class LazyLogger {
     private final Object lock = new Object();
     private volatile Logger logger;
     private final String loggerName;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LazyLogger(Class<?> ownerOfLogger) {
+    LazyLogger(Class<?> ownerOfLogger) {
         this.loggerName = ownerOfLogger.getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Logger get() {
+    Logger get() {
         Logger logger = this.logger;
         if (logger != null) {
             return logger;

@@ -15,9 +15,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.sequences.Sequence;
-/* compiled from: FileTreeWalk.kt */
 @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010(\n\u0002\b\u0006\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0003\u001b\u001c\u001dB\u008b\u0001\bB\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\u0014\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007\u0012\u0014\u0010\t\u001a\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\n\u0018\u00010\u0007\u00128\u0010\u000b\u001a4\u0012\u0013\u0012\u00110\u0002¢\u0006\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u000f\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u0011\u0012\u0004\u0012\u00020\n\u0018\u00010\f\u0012\b\b\u0002\u0010\u0012\u001a\u00020\u0013¢\u0006\u0004\b\u0014\u0010\u0015B\u001b\bP\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0014\u0010\u0016J\u0010\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00020\u0018H\u0096\u0082\u0004J\u001e\u0010\u0006\u001a\u00020\u00002\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b0\u0007H\u0086\u0080\u0004J\u001e\u0010\t\u001a\u00020\u00002\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\n0\u0007H\u0086\u0080\u0004J$\u0010\u000b\u001a\u00020\u00002\u0018\u0010\u0019\u001a\u0014\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\n0\fH\u0086\u0080\u0004J\u0012\u0010\u0012\u001a\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u0013H\u0086\u0080\u0004R\u000f\u0010\u0003\u001a\u00020\u0002X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0004\u001a\u00020\u0005X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u001d\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u001d\u0010\t\u001a\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\n\u0018\u00010\u0007X\u0082\u0084\b¢\u0006\u0002\n\u0000RA\u0010\u000b\u001a4\u0012\u0013\u0012\u00110\u0002¢\u0006\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u000f\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u0011\u0012\u0004\u0012\u00020\n\u0018\u00010\fX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0012\u001a\u00020\u0013X\u0082\u0084\b¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Lkotlin/io/FileTreeWalk;", "Lkotlin/sequences/Sequence;", "Ljava/io/File;", TtmlNode.START, "direction", "Lkotlin/io/FileWalkDirection;", "onEnter", "Lkotlin/Function1;", "", "onLeave", "", "onFail", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "f", "Ljava/io/IOException;", "e", "maxDepth", "", "<init>", "(Ljava/io/File;Lkotlin/io/FileWalkDirection;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;I)V", "(Ljava/io/File;Lkotlin/io/FileWalkDirection;)V", "iterator", "", "function", "depth", "WalkState", "DirectoryState", "FileTreeWalkIterator", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class FileTreeWalk implements Sequence<File> {
     private final FileWalkDirection direction;
     private final int maxDepth;
@@ -26,7 +24,6 @@ public final class FileTreeWalk implements Sequence<File> {
     private final Function1<File, Unit> onLeave;
     private final File start;
 
-    /* JADX WARN: Multi-variable type inference failed */
     private FileTreeWalk(File file, FileWalkDirection fileWalkDirection, Function1<? super File, Boolean> function1, Function1<? super File, Unit> function12, Function2<? super File, ? super IOException, Unit> function2, int i) {
         this.start = file;
         this.direction = fileWalkDirection;
@@ -36,31 +33,27 @@ public final class FileTreeWalk implements Sequence<File> {
         this.maxDepth = i;
     }
 
-    /* synthetic */ FileTreeWalk(File file, FileWalkDirection fileWalkDirection, Function1 function1, Function1 function12, Function2 function2, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    FileTreeWalk(File file, FileWalkDirection fileWalkDirection, Function1 function1, Function1 function12, Function2 function2, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(file, (i2 & 2) != 0 ? FileWalkDirection.TOP_DOWN : fileWalkDirection, function1, function12, function2, (i2 & 32) != 0 ? Integer.MAX_VALUE : i);
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public FileTreeWalk(File start, FileWalkDirection direction) {
         this(start, direction, null, null, null, 0, 32, null);
         Intrinsics.checkNotNullParameter(start, "start");
         Intrinsics.checkNotNullParameter(direction, "direction");
     }
 
-    public /* synthetic */ FileTreeWalk(File file, FileWalkDirection fileWalkDirection, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public FileTreeWalk(File file, FileWalkDirection fileWalkDirection, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(file, (i & 2) != 0 ? FileWalkDirection.TOP_DOWN : fileWalkDirection);
     }
 
-    @Override // kotlin.sequences.Sequence
+    @Override
     public Iterator<File> iterator() {
         return new FileTreeWalkIterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: FileTreeWalk.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\"\u0018\u00002\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\b\u001a\u0004\u0018\u00010\u0003H¦\u0080\u0004R\u0015\u0010\u0002\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\t"}, d2 = {"Lkotlin/io/FileTreeWalk$WalkState;", "", "root", "Ljava/io/File;", "<init>", "(Ljava/io/File;)V", "getRoot", "()Ljava/io/File;", "step", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static abstract class WalkState {
+    private static abstract class WalkState {
         private final File root;
 
         public abstract File step();
@@ -75,30 +68,21 @@ public final class FileTreeWalk implements Sequence<File> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: FileTreeWalk.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\"\u0018\u00002\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005¨\u0006\u0006"}, d2 = {"Lkotlin/io/FileTreeWalk$DirectoryState;", "Lkotlin/io/FileTreeWalk$WalkState;", "rootDir", "Ljava/io/File;", "<init>", "(Ljava/io/File;)V", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static abstract class DirectoryState extends WalkState {
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    private static abstract class DirectoryState extends WalkState {
         public DirectoryState(File rootDir) {
             super(rootDir);
             Intrinsics.checkNotNullParameter(rootDir, "rootDir");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: FileTreeWalk.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0082\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0003\u000e\u000f\u0010B\t\bF¢\u0006\u0004\b\u0003\u0010\u0004J\n\u0010\b\u001a\u00020\tH\u0094\u0080\u0004J\u0012\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0002H\u0082\u0080\u0004J\f\u0010\r\u001a\u0004\u0018\u00010\u0002H\u0082\u0090\u0004R\u0015\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0084\b¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lkotlin/io/FileTreeWalk$FileTreeWalkIterator;", "Lkotlin/collections/AbstractIterator;", "Ljava/io/File;", "<init>", "(Lkotlin/io/FileTreeWalk;)V", RemoteConfigConstants.ResponseFieldKey.STATE, "Ljava/util/ArrayDeque;", "Lkotlin/io/FileTreeWalk$WalkState;", "computeNext", "", "directoryState", "Lkotlin/io/FileTreeWalk$DirectoryState;", "root", "gotoNext", "BottomUpDirectoryState", "TopDownDirectoryState", "SingleFileState", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public final class FileTreeWalkIterator extends AbstractIterator<File> {
+    private final class FileTreeWalkIterator extends AbstractIterator<File> {
         private final ArrayDeque<WalkState> state;
 
-        /* compiled from: FileTreeWalk.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[FileWalkDirection.values().length];
@@ -126,7 +110,7 @@ public final class FileTreeWalk implements Sequence<File> {
             }
         }
 
-        @Override // kotlin.collections.AbstractIterator
+        @Override
         protected void computeNext() {
             File gotoNext = gotoNext();
             if (gotoNext != null) {
@@ -166,25 +150,21 @@ public final class FileTreeWalk implements Sequence<File> {
             return step;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: FileTreeWalk.kt */
         @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\u000e\u001a\u0004\u0018\u00010\u0003H\u0096\u0080\u0004R\u000f\u0010\u0006\u001a\u00020\u0007X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u0019\u0010\b\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\tX\u0082\u008e\b¢\u0006\u0004\n\u0002\u0010\nR\u000f\u0010\u000b\u001a\u00020\fX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\r\u001a\u00020\u0007X\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lkotlin/io/FileTreeWalk$FileTreeWalkIterator$BottomUpDirectoryState;", "Lkotlin/io/FileTreeWalk$DirectoryState;", "rootDir", "Ljava/io/File;", "<init>", "(Lkotlin/io/FileTreeWalk$FileTreeWalkIterator;Ljava/io/File;)V", "rootVisited", "", "fileList", "", "[Ljava/io/File;", "fileIndex", "", "failed", "step", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public final class BottomUpDirectoryState extends DirectoryState {
+        private final class BottomUpDirectoryState extends DirectoryState {
             private boolean failed;
             private int fileIndex;
             private File[] fileList;
             private boolean rootVisited;
-            final /* synthetic */ FileTreeWalkIterator this$0;
+            final FileTreeWalkIterator this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             public BottomUpDirectoryState(FileTreeWalkIterator fileTreeWalkIterator, File rootDir) {
                 super(rootDir);
                 Intrinsics.checkNotNullParameter(rootDir, "rootDir");
                 this.this$0 = fileTreeWalkIterator;
             }
 
-            @Override // kotlin.io.FileTreeWalk.WalkState
+            @Override
             public File step() {
                 if (!this.failed && this.fileList == null) {
                     Function1 function1 = FileTreeWalk.this.onEnter;
@@ -225,91 +205,122 @@ public final class FileTreeWalk implements Sequence<File> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: FileTreeWalk.kt */
         @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\r\u001a\u0004\u0018\u00010\u0003H\u0096\u0080\u0004R\u000f\u0010\u0006\u001a\u00020\u0007X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u0019\u0010\b\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\tX\u0082\u008e\b¢\u0006\u0004\n\u0002\u0010\nR\u000f\u0010\u000b\u001a\u00020\fX\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lkotlin/io/FileTreeWalk$FileTreeWalkIterator$TopDownDirectoryState;", "Lkotlin/io/FileTreeWalk$DirectoryState;", "rootDir", "Ljava/io/File;", "<init>", "(Lkotlin/io/FileTreeWalk$FileTreeWalkIterator;Ljava/io/File;)V", "rootVisited", "", "fileList", "", "[Ljava/io/File;", "fileIndex", "", "step", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public final class TopDownDirectoryState extends DirectoryState {
+        private final class TopDownDirectoryState extends DirectoryState {
             private int fileIndex;
             private File[] fileList;
             private boolean rootVisited;
-            final /* synthetic */ FileTreeWalkIterator this$0;
+            final FileTreeWalkIterator this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             public TopDownDirectoryState(FileTreeWalkIterator fileTreeWalkIterator, File rootDir) {
                 super(rootDir);
                 Intrinsics.checkNotNullParameter(rootDir, "rootDir");
                 this.this$0 = fileTreeWalkIterator;
             }
 
-            /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-                if (r0.length == 0) goto L30;
-             */
-            @Override // kotlin.io.FileTreeWalk.WalkState
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public File step() {
-                Function2 function2;
-                if (!this.rootVisited) {
-                    Function1 function1 = FileTreeWalk.this.onEnter;
-                    if (function1 == null || ((Boolean) function1.invoke(getRoot())).booleanValue()) {
-                        this.rootVisited = true;
-                        return getRoot();
-                    }
-                    return null;
-                }
-                File[] fileArr = this.fileList;
-                if (fileArr != null) {
-                    int i = this.fileIndex;
-                    Intrinsics.checkNotNull(fileArr);
-                    if (i >= fileArr.length) {
-                        Function1 function12 = FileTreeWalk.this.onLeave;
-                        if (function12 != null) {
-                            function12.invoke(getRoot());
-                        }
-                        return null;
-                    }
-                }
-                if (this.fileList == null) {
-                    File[] listFiles = getRoot().listFiles();
-                    this.fileList = listFiles;
-                    if (listFiles == null && (function2 = FileTreeWalk.this.onFail) != null) {
-                        function2.invoke(getRoot(), new AccessDeniedException(getRoot(), null, "Cannot list files in a directory", 2, null));
-                    }
-                    File[] fileArr2 = this.fileList;
-                    if (fileArr2 != null) {
-                        Intrinsics.checkNotNull(fileArr2);
-                    }
-                    Function1 function13 = FileTreeWalk.this.onLeave;
-                    if (function13 != null) {
-                        function13.invoke(getRoot());
-                    }
-                    return null;
-                }
-                File[] fileArr3 = this.fileList;
-                Intrinsics.checkNotNull(fileArr3);
-                int i2 = this.fileIndex;
-                this.fileIndex = i2 + 1;
-                return fileArr3[i2];
+            public java.io.File step() {
+                /*
+                    r9 = this;
+                    boolean r0 = r9.rootVisited
+                    r1 = 0
+                    if (r0 != 0) goto L28
+                    kotlin.io.FileTreeWalk$FileTreeWalkIterator r0 = r9.this$0
+                    kotlin.io.FileTreeWalk r0 = kotlin.io.FileTreeWalk.this
+                    kotlin.jvm.functions.Function1 r0 = kotlin.io.FileTreeWalk.access$getOnEnter$p(r0)
+                    if (r0 == 0) goto L20
+                    java.io.File r2 = r9.getRoot()
+                    java.lang.Object r0 = r0.invoke(r2)
+                    java.lang.Boolean r0 = (java.lang.Boolean) r0
+                    boolean r0 = r0.booleanValue()
+                    if (r0 != 0) goto L20
+                    return r1
+                L20:
+                    r0 = 1
+                    r9.rootVisited = r0
+                    java.io.File r9 = r9.getRoot()
+                    return r9
+                L28:
+                    java.io.File[] r0 = r9.fileList
+                    if (r0 == 0) goto L47
+                    int r2 = r9.fileIndex
+                    kotlin.jvm.internal.Intrinsics.checkNotNull(r0)
+                    int r0 = r0.length
+                    if (r2 >= r0) goto L35
+                    goto L47
+                L35:
+                    kotlin.io.FileTreeWalk$FileTreeWalkIterator r0 = r9.this$0
+                    kotlin.io.FileTreeWalk r0 = kotlin.io.FileTreeWalk.this
+                    kotlin.jvm.functions.Function1 r0 = kotlin.io.FileTreeWalk.access$getOnLeave$p(r0)
+                    if (r0 == 0) goto L46
+                    java.io.File r9 = r9.getRoot()
+                    r0.invoke(r9)
+                L46:
+                    return r1
+                L47:
+                    java.io.File[] r0 = r9.fileList
+                    if (r0 != 0) goto L92
+                    java.io.File r0 = r9.getRoot()
+                    java.io.File[] r0 = r0.listFiles()
+                    r9.fileList = r0
+                    if (r0 != 0) goto L76
+                    kotlin.io.FileTreeWalk$FileTreeWalkIterator r0 = r9.this$0
+                    kotlin.io.FileTreeWalk r0 = kotlin.io.FileTreeWalk.this
+                    kotlin.jvm.functions.Function2 r0 = kotlin.io.FileTreeWalk.access$getOnFail$p(r0)
+                    if (r0 == 0) goto L76
+                    java.io.File r2 = r9.getRoot()
+                    kotlin.io.AccessDeniedException r3 = new kotlin.io.AccessDeniedException
+                    java.io.File r4 = r9.getRoot()
+                    r7 = 2
+                    r8 = 0
+                    r5 = 0
+                    java.lang.String r6 = "Cannot list files in a directory"
+                    r3.<init>(r4, r5, r6, r7, r8)
+                    r0.invoke(r2, r3)
+                L76:
+                    java.io.File[] r0 = r9.fileList
+                    if (r0 == 0) goto L80
+                    kotlin.jvm.internal.Intrinsics.checkNotNull(r0)
+                    int r0 = r0.length
+                    if (r0 != 0) goto L92
+                L80:
+                    kotlin.io.FileTreeWalk$FileTreeWalkIterator r0 = r9.this$0
+                    kotlin.io.FileTreeWalk r0 = kotlin.io.FileTreeWalk.this
+                    kotlin.jvm.functions.Function1 r0 = kotlin.io.FileTreeWalk.access$getOnLeave$p(r0)
+                    if (r0 == 0) goto L91
+                    java.io.File r9 = r9.getRoot()
+                    r0.invoke(r9)
+                L91:
+                    return r1
+                L92:
+                    java.io.File[] r0 = r9.fileList
+                    kotlin.jvm.internal.Intrinsics.checkNotNull(r0)
+                    int r1 = r9.fileIndex
+                    int r2 = r1 + 1
+                    r9.fileIndex = r2
+                    r9 = r0[r1]
+                    return r9
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlin.io.FileTreeWalk.FileTreeWalkIterator.TopDownDirectoryState.step():java.io.File");
             }
         }
 
-        /* compiled from: FileTreeWalk.kt */
         @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\b\u001a\u0004\u0018\u00010\u0003H\u0096\u0080\u0004R\u000f\u0010\u0006\u001a\u00020\u0007X\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lkotlin/io/FileTreeWalk$FileTreeWalkIterator$SingleFileState;", "Lkotlin/io/FileTreeWalk$WalkState;", "rootFile", "Ljava/io/File;", "<init>", "(Lkotlin/io/FileTreeWalk$FileTreeWalkIterator;Ljava/io/File;)V", "visited", "", "step", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         private final class SingleFileState extends WalkState {
-            final /* synthetic */ FileTreeWalkIterator this$0;
+            final FileTreeWalkIterator this$0;
             private boolean visited;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             public SingleFileState(FileTreeWalkIterator fileTreeWalkIterator, File rootFile) {
                 super(rootFile);
                 Intrinsics.checkNotNullParameter(rootFile, "rootFile");
                 this.this$0 = fileTreeWalkIterator;
             }
 
-            @Override // kotlin.io.FileTreeWalk.WalkState
+            @Override
             public File step() {
                 if (this.visited) {
                     return null;

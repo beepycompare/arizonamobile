@@ -14,19 +14,15 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzn {
     private static final Pattern zza = Pattern.compile("lib/([^/]+)/(.*\\.so)$");
     private final zze zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzn(zze zzeVar) throws IOException {
+    zzn(zze zzeVar) throws IOException {
         this.zzb = zzeVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ Set zza(zzn zznVar, Set set, zzt zztVar, ZipFile zipFile) {
+    static Set zza(zzn zznVar, Set set, zzt zztVar, ZipFile zipFile) {
         HashSet hashSet = new HashSet();
         zznVar.zzf(zztVar, set, new zzj(zznVar, hashSet, zztVar, zipFile));
         return hashSet;
@@ -91,7 +87,6 @@ public final class zzn {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void zzf(zzt zztVar, Set set, zzl zzlVar) throws IOException {
         Iterator it = set.iterator();
         while (it.hasNext()) {
@@ -105,8 +100,7 @@ public final class zzn {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set zzb(zzt zztVar) throws IOException {
+    final Set zzb(zzt zztVar) throws IOException {
         AtomicBoolean atomicBoolean = new AtomicBoolean(true);
         HashSet hashSet = new HashSet();
         zze(zztVar, new zzh(this, zztVar, hashSet, atomicBoolean));
@@ -116,8 +110,7 @@ public final class zzn {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set zzc() throws IOException {
+    final Set zzc() throws IOException {
         Log.d("SplitCompat", "NativeLibraryExtractor: synchronizing native libraries");
         Set<zzt> zzj = this.zzb.zzj();
         for (String str : this.zzb.zzh()) {

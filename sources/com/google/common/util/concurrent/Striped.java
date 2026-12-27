@@ -25,16 +25,14 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Striped<L> {
     private static final int ALL_SET = -1;
     private static final int LARGE_LAZY_CUTOFF = 1024;
 
-    public static /* synthetic */ ReentrantReadWriteLock $r8$lambda$f7AdVx1gLibS3hZPmjW1JxvV_us() {
+    public static ReentrantReadWriteLock $r8$lambda$f7AdVx1gLibS3hZPmjW1JxvV_us() {
         return new ReentrantReadWriteLock();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int smear(int hashCode) {
         int i = hashCode ^ ((hashCode >>> 20) ^ (hashCode >>> 12));
         return (i >>> 4) ^ ((i >>> 7) ^ i);
@@ -80,22 +78,21 @@ public abstract class Striped<L> {
     }
 
     public static Striped<Lock> lock(int stripes) {
-        return custom(stripes, new Supplier() { // from class: com.google.common.util.concurrent.Striped$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Supplier
+        return custom(stripes, new Supplier() {
+            @Override
             public final Object get() {
                 return new Striped.PaddedLock();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Lock lambda$lazyWeakLock$0() {
+    static Lock lambda$lazyWeakLock$0() {
         return new ReentrantLock(false);
     }
 
     public static Striped<Lock> lazyWeakLock(int stripes) {
-        return lazyWeakCustom(stripes, new Supplier() { // from class: com.google.common.util.concurrent.Striped$$ExternalSyntheticLambda4
-            @Override // com.google.common.base.Supplier
+        return lazyWeakCustom(stripes, new Supplier() {
+            @Override
             public final Object get() {
                 return Striped.lambda$lazyWeakLock$0();
             }
@@ -109,28 +106,26 @@ public abstract class Striped<L> {
         return new LargeLazyStriped(stripes, supplier);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Semaphore lambda$semaphore$1(int i) {
+    static Semaphore lambda$semaphore$1(int i) {
         return new PaddedSemaphore(i);
     }
 
     public static Striped<Semaphore> semaphore(int stripes, final int permits) {
-        return custom(stripes, new Supplier() { // from class: com.google.common.util.concurrent.Striped$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Supplier
+        return custom(stripes, new Supplier() {
+            @Override
             public final Object get() {
                 return Striped.lambda$semaphore$1(permits);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Semaphore lambda$lazyWeakSemaphore$2(int i) {
+    static Semaphore lambda$lazyWeakSemaphore$2(int i) {
         return new Semaphore(i, false);
     }
 
     public static Striped<Semaphore> lazyWeakSemaphore(int stripes, final int permits) {
-        return lazyWeakCustom(stripes, new Supplier() { // from class: com.google.common.util.concurrent.Striped$$ExternalSyntheticLambda3
-            @Override // com.google.common.base.Supplier
+        return lazyWeakCustom(stripes, new Supplier() {
+            @Override
             public final Object get() {
                 return Striped.lambda$lazyWeakSemaphore$2(permits);
             }
@@ -138,8 +133,8 @@ public abstract class Striped<L> {
     }
 
     public static Striped<ReadWriteLock> readWriteLock(int stripes) {
-        return custom(stripes, new Supplier() { // from class: com.google.common.util.concurrent.Striped$$ExternalSyntheticLambda5
-            @Override // com.google.common.base.Supplier
+        return custom(stripes, new Supplier() {
+            @Override
             public final Object get() {
                 return Striped.$r8$lambda$f7AdVx1gLibS3hZPmjW1JxvV_us();
             }
@@ -147,31 +142,31 @@ public abstract class Striped<L> {
     }
 
     public static Striped<ReadWriteLock> lazyWeakReadWriteLock(int stripes) {
-        return lazyWeakCustom(stripes, new Supplier() { // from class: com.google.common.util.concurrent.Striped$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Supplier
+        return lazyWeakCustom(stripes, new Supplier() {
+            @Override
             public final Object get() {
                 return new Striped.WeakSafeReadWriteLock();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class WeakSafeReadWriteLock implements ReadWriteLock {
+    private static final class WeakSafeReadWriteLock implements ReadWriteLock {
         private final ReadWriteLock delegate = new ReentrantReadWriteLock();
 
-        @Override // java.util.concurrent.locks.ReadWriteLock
+        WeakSafeReadWriteLock() {
+        }
+
+        @Override
         public Lock readLock() {
             return new WeakSafeLock(this.delegate.readLock(), this);
         }
 
-        @Override // java.util.concurrent.locks.ReadWriteLock
+        @Override
         public Lock writeLock() {
             return new WeakSafeLock(this.delegate.writeLock(), this);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class WeakSafeLock extends ForwardingLock {
         private final Lock delegate;
         private final WeakSafeReadWriteLock strongReference;
@@ -181,18 +176,17 @@ public abstract class Striped<L> {
             this.strongReference = strongReference;
         }
 
-        @Override // com.google.common.util.concurrent.ForwardingLock
+        @Override
         Lock delegate() {
             return this.delegate;
         }
 
-        @Override // com.google.common.util.concurrent.ForwardingLock, java.util.concurrent.locks.Lock
+        @Override
         public Condition newCondition() {
             return new WeakSafeCondition(this.delegate.newCondition(), this.strongReference);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class WeakSafeCondition extends ForwardingCondition {
         private final Condition delegate;
         private final WeakSafeReadWriteLock strongReference;
@@ -202,13 +196,12 @@ public abstract class Striped<L> {
             this.strongReference = strongReference;
         }
 
-        @Override // com.google.common.util.concurrent.ForwardingCondition
+        @Override
         Condition delegate() {
             return this.delegate;
         }
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class PowerOfTwoStriped<L> extends Striped<L> {
         final int mask;
 
@@ -218,20 +211,18 @@ public abstract class Striped<L> {
             this.mask = stripes > 1073741824 ? -1 : Striped.ceilToPowerOfTwo(stripes) - 1;
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         final int indexFor(Object key) {
             return this.mask & Striped.smear(key.hashCode());
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public final L get(Object key) {
             return getAt(indexFor(key));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class CompactStriped<L> extends PowerOfTwoStriped<L> {
+    private static class CompactStriped<L> extends PowerOfTwoStriped<L> {
         private final Object[] array;
 
         private CompactStriped(int stripes, Supplier<L> supplier) {
@@ -249,20 +240,18 @@ public abstract class Striped<L> {
             }
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public L getAt(int index) {
             return (L) this.array[index];
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public int size() {
             return this.array.length;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SmallLazyStriped<L> extends PowerOfTwoStriped<L> {
+    static class SmallLazyStriped<L> extends PowerOfTwoStriped<L> {
         final AtomicReferenceArray<ArrayReference<? extends L>> locks;
         final ReferenceQueue<L> queue;
         final int size;
@@ -277,7 +266,7 @@ public abstract class Striped<L> {
             this.supplier = supplier;
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public L getAt(int index) {
             L l;
             if (this.size != Integer.MAX_VALUE) {
@@ -318,14 +307,12 @@ public abstract class Striped<L> {
             }
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public int size() {
             return this.size;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class ArrayReference<L> extends WeakReference<L> {
+        private static final class ArrayReference<L> extends WeakReference<L> {
             final int index;
 
             ArrayReference(L referent, int index, ReferenceQueue<L> queue) {
@@ -335,9 +322,7 @@ public abstract class Striped<L> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class LargeLazyStriped<L> extends PowerOfTwoStriped<L> {
+    static class LargeLazyStriped<L> extends PowerOfTwoStriped<L> {
         final ConcurrentMap<Integer, L> locks;
         final int size;
         final Supplier<L> supplier;
@@ -349,7 +334,7 @@ public abstract class Striped<L> {
             this.locks = new MapMaker().weakValues().makeMap();
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public L getAt(int index) {
             if (this.size != Integer.MAX_VALUE) {
                 Preconditions.checkElementIndex(index, size());
@@ -362,33 +347,27 @@ public abstract class Striped<L> {
             return (L) MoreObjects.firstNonNull(this.locks.putIfAbsent(Integer.valueOf(index), l2), l2);
         }
 
-        @Override // com.google.common.util.concurrent.Striped
+        @Override
         public int size() {
             return this.size;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int ceilToPowerOfTwo(int x) {
         return 1 << IntMath.log2(x, RoundingMode.CEILING);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class PaddedLock extends ReentrantLock {
+    private static class PaddedLock extends ReentrantLock {
         long unused1;
         long unused2;
         long unused3;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public PaddedLock() {
+        PaddedLock() {
             super(false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class PaddedSemaphore extends Semaphore {
+    private static class PaddedSemaphore extends Semaphore {
         long unused1;
         long unused2;
         long unused3;

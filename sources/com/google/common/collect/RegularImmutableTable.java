@@ -8,47 +8,43 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class RegularImmutableTable<R, C, V> extends ImmutableTable<R, C, V> {
+abstract class RegularImmutableTable<R, C, V> extends ImmutableTable<R, C, V> {
     abstract Table.Cell<R, C, V> getCell(int iterationIndex);
 
     abstract V getValue(int iterationIndex);
 
-    @Override // com.google.common.collect.ImmutableTable
+    @Override
     abstract Object writeReplace();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.AbstractTable
+    RegularImmutableTable() {
+    }
+
+    @Override
     public final ImmutableSet<Table.Cell<R, C, V>> createCellSet() {
         return isEmpty() ? ImmutableSet.of() : new CellSet();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class CellSet extends IndexedImmutableSet<Table.Cell<R, C, V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+    private final class CellSet extends IndexedImmutableSet<Table.Cell<R, C, V>> {
+        @Override
+        boolean isPartialView() {
             return false;
         }
 
         private CellSet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return RegularImmutableTable.this.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.IndexedImmutableSet
+        @Override
         public Table.Cell<R, C, V> get(int index) {
             return RegularImmutableTable.this.getCell(index);
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             if (object instanceof Table.Cell) {
                 Table.Cell cell = (Table.Cell) object;
@@ -60,54 +56,47 @@ public abstract class RegularImmutableTable<R, C, V> extends ImmutableTable<R, C
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.IndexedImmutableSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.AbstractTable
+    @Override
     public final ImmutableCollection<V> createValues() {
         return isEmpty() ? ImmutableList.of() : new Values();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class Values extends ImmutableList<V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+    private final class Values extends ImmutableList<V> {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
         private Values() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return RegularImmutableTable.this.size();
         }
 
-        @Override // java.util.List
+        @Override
         public V get(int index) {
             return (V) RegularImmutableTable.this.getValue(index);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <R, C, V> RegularImmutableTable<R, C, V> forCells(List<Table.Cell<R, C, V>> cells, @CheckForNull final Comparator<? super R> rowComparator, @CheckForNull final Comparator<? super C> columnComparator) {
+    static <R, C, V> RegularImmutableTable<R, C, V> forCells(List<Table.Cell<R, C, V>> cells, @CheckForNull final Comparator<? super R> rowComparator, @CheckForNull final Comparator<? super C> columnComparator) {
         Preconditions.checkNotNull(cells);
         if (rowComparator != null || columnComparator != null) {
-            Collections.sort(cells, new Comparator() { // from class: com.google.common.collect.RegularImmutableTable$$ExternalSyntheticLambda0
-                @Override // java.util.Comparator
+            Collections.sort(cells, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     return RegularImmutableTable.lambda$forCells$0(rowComparator, columnComparator, (Table.Cell) obj, (Table.Cell) obj2);
                 }
@@ -116,8 +105,7 @@ public abstract class RegularImmutableTable<R, C, V> extends ImmutableTable<R, C
         return forCellsInternal(cells, rowComparator, columnComparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$forCells$0(Comparator comparator, Comparator comparator2, Table.Cell cell, Table.Cell cell2) {
+    static int lambda$forCells$0(Comparator comparator, Comparator comparator2, Table.Cell cell, Table.Cell cell2) {
         int compare = comparator == null ? 0 : comparator.compare(cell.getRowKey(), cell2.getRowKey());
         if (compare != 0) {
             return compare;
@@ -155,16 +143,14 @@ public abstract class RegularImmutableTable<R, C, V> extends ImmutableTable<R, C
         return forOrderedComponents(copyOf3, copyOf, copyOf2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <R, C, V> RegularImmutableTable<R, C, V> forOrderedComponents(ImmutableList<Table.Cell<R, C, V>> cellList, ImmutableSet<R> rowSpace, ImmutableSet<C> columnSpace) {
+    static <R, C, V> RegularImmutableTable<R, C, V> forOrderedComponents(ImmutableList<Table.Cell<R, C, V>> cellList, ImmutableSet<R> rowSpace, ImmutableSet<C> columnSpace) {
         if (cellList.size() > (rowSpace.size() * columnSpace.size()) / 2) {
             return new DenseImmutableTable(cellList, rowSpace, columnSpace);
         }
         return new SparseImmutableTable(cellList, rowSpace, columnSpace);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void checkNoDuplicate(R rowKey, C columnKey, @CheckForNull V existingValue, V newValue) {
+    final void checkNoDuplicate(R rowKey, C columnKey, @CheckForNull V existingValue, V newValue) {
         Preconditions.checkArgument(existingValue == null, "Duplicate key: (row=%s, column=%s), values: [%s, %s].", rowKey, columnKey, newValue, existingValue);
     }
 }

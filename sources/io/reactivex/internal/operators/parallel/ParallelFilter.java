@@ -8,7 +8,6 @@ import io.reactivex.parallel.ParallelFlowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelFilter<T> extends ParallelFlowable<T> {
     final Predicate<? super T> predicate;
     final ParallelFlowable<T> source;
@@ -18,7 +17,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super T>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;
@@ -35,14 +34,12 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
         }
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class BaseFilterSubscriber<T> implements ConditionalSubscriber<T>, Subscription {
+    static abstract class BaseFilterSubscriber<T> implements ConditionalSubscriber<T>, Subscription {
         boolean done;
         final Predicate<? super T> predicate;
         Subscription upstream;
@@ -51,17 +48,17 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             this.predicate = predicate;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             this.upstream.cancel();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onNext(T t) {
             if (tryOnNext(t) || this.done) {
                 return;
@@ -70,7 +67,6 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelFilterSubscriber<T> extends BaseFilterSubscriber<T> {
         final Subscriber<? super T> downstream;
 
@@ -79,7 +75,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -87,7 +83,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (!this.done) {
                 try {
@@ -104,7 +100,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             return false;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -114,7 +110,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -124,7 +120,6 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelFilterConditionalSubscriber<T> extends BaseFilterSubscriber<T> {
         final ConditionalSubscriber<? super T> downstream;
 
@@ -133,7 +128,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             this.downstream = conditionalSubscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -141,7 +136,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (!this.done) {
                 try {
@@ -157,7 +152,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             return false;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -167,7 +162,7 @@ public final class ParallelFilter<T> extends ParallelFlowable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

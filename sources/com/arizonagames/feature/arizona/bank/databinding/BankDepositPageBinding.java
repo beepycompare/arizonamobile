@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import com.arizonagames.feature.arizona.bank.views.BankIncomeChartView;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankDepositPageBinding implements ViewBinding {
     public final TextView bankDepositBalance;
     public final FrameLayout bankDepositChartContainer;
@@ -80,7 +79,7 @@ public final class BankDepositPageBinding implements ViewBinding {
         this.bankDepositWithdrawText = textView16;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public NestedScrollView getRoot() {
         return this.rootView;
     }

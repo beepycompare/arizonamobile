@@ -18,7 +18,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes5.dex */
 public class ConfigCacheClient {
     static final long DISK_READ_TIMEOUT_IN_SECONDS = 5;
     private Task<ConfigContainer> cachedContainerTask = null;
@@ -55,29 +54,25 @@ public class ConfigCacheClient {
         return put(configContainer, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$put$0$com-google-firebase-remoteconfig-internal-ConfigCacheClient  reason: not valid java name */
-    public /* synthetic */ Void m9810xddaae01c(ConfigContainer configContainer) throws Exception {
+    Void m9811xddaae01c(ConfigContainer configContainer) throws Exception {
         return this.storageClient.write(configContainer);
     }
 
     public Task<ConfigContainer> put(final ConfigContainer configContainer, final boolean z) {
-        return Tasks.call(this.executor, new Callable() { // from class: com.google.firebase.remoteconfig.internal.ConfigCacheClient$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.executor, new Callable() {
+            @Override
             public final Object call() {
-                return ConfigCacheClient.this.m9810xddaae01c(configContainer);
+                return ConfigCacheClient.this.m9811xddaae01c(configContainer);
             }
-        }).onSuccessTask(this.executor, new SuccessContinuation() { // from class: com.google.firebase.remoteconfig.internal.ConfigCacheClient$$ExternalSyntheticLambda1
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        }).onSuccessTask(this.executor, new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
-                return ConfigCacheClient.this.m9811x9820809d(z, configContainer, (Void) obj);
+                return ConfigCacheClient.this.m9812x9820809d(z, configContainer, (Void) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$put$1$com-google-firebase-remoteconfig-internal-ConfigCacheClient  reason: not valid java name */
-    public /* synthetic */ Task m9811x9820809d(boolean z, ConfigContainer configContainer, Void r3) throws Exception {
+    Task m9812x9820809d(boolean z, ConfigContainer configContainer, Void r3) throws Exception {
         if (z) {
             updateInMemoryConfigContainer(configContainer);
         }
@@ -90,8 +85,8 @@ public class ConfigCacheClient {
             Executor executor = this.executor;
             final ConfigStorageClient configStorageClient = this.storageClient;
             Objects.requireNonNull(configStorageClient);
-            this.cachedContainerTask = Tasks.call(executor, new Callable() { // from class: com.google.firebase.remoteconfig.internal.ConfigCacheClient$$ExternalSyntheticLambda2
-                @Override // java.util.concurrent.Callable
+            this.cachedContainerTask = Tasks.call(executor, new Callable() {
+                @Override
                 public final Object call() {
                     return ConfigStorageClient.this.read();
                 }
@@ -149,26 +144,24 @@ public class ConfigCacheClient {
         throw new ExecutionException(task.getException());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static class AwaitListener<TResult> implements OnSuccessListener<TResult>, OnFailureListener, OnCanceledListener {
+    private static class AwaitListener<TResult> implements OnSuccessListener<TResult>, OnFailureListener, OnCanceledListener {
         private final CountDownLatch latch;
 
         private AwaitListener() {
             this.latch = new CountDownLatch(1);
         }
 
-        @Override // com.google.android.gms.tasks.OnSuccessListener
+        @Override
         public void onSuccess(TResult tresult) {
             this.latch.countDown();
         }
 
-        @Override // com.google.android.gms.tasks.OnFailureListener
+        @Override
         public void onFailure(Exception exc) {
             this.latch.countDown();
         }
 
-        @Override // com.google.android.gms.tasks.OnCanceledListener
+        @Override
         public void onCanceled() {
             this.latch.countDown();
         }

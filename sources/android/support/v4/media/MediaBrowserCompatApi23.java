@@ -2,10 +2,8 @@ package android.support.v4.media;
 
 import android.media.browse.MediaBrowser;
 import android.os.Parcel;
-/* loaded from: classes.dex */
 class MediaBrowserCompatApi23 {
 
-    /* loaded from: classes.dex */
     interface ItemCallback {
         void onError(String str);
 
@@ -20,7 +18,6 @@ class MediaBrowserCompatApi23 {
         ((MediaBrowser) obj).getItem(str, (MediaBrowser.ItemCallback) obj2);
     }
 
-    /* loaded from: classes.dex */
     static class ItemCallbackProxy<T extends ItemCallback> extends MediaBrowser.ItemCallback {
         protected final T mItemCallback;
 
@@ -28,7 +25,7 @@ class MediaBrowserCompatApi23 {
             this.mItemCallback = t;
         }
 
-        @Override // android.media.browse.MediaBrowser.ItemCallback
+        @Override
         public void onItemLoaded(MediaBrowser.MediaItem mediaItem) {
             if (mediaItem == null) {
                 this.mItemCallback.onItemLoaded(null);
@@ -39,7 +36,7 @@ class MediaBrowserCompatApi23 {
             this.mItemCallback.onItemLoaded(obtain);
         }
 
-        @Override // android.media.browse.MediaBrowser.ItemCallback
+        @Override
         public void onError(String str) {
             this.mItemCallback.onError(str);
         }

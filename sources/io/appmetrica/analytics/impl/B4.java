@@ -1,9 +1,6 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public abstract class B4 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final boolean f472a;
+    public static final boolean f471a;
     public static final boolean b;
     public static final boolean c;
     public static final boolean d;
@@ -11,7 +8,7 @@ public abstract class B4 {
 
     static {
         Tm tm = new Tm();
-        f472a = tm.f786a;
+        f471a = tm.f785a;
         b = tm.b;
         c = tm.c;
         d = tm.d;

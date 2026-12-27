@@ -9,7 +9,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class MapMaker {
     private static final int DEFAULT_CONCURRENCY_LEVEL = 4;
     private static final int DEFAULT_INITIAL_CAPACITY = 16;
@@ -24,13 +23,11 @@ public final class MapMaker {
     int initialCapacity = -1;
     int concurrencyLevel = -1;
 
-    /* loaded from: classes4.dex */
     enum Dummy {
         VALUE
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapMaker keyEquivalence(Equivalence<Object> equivalence) {
+    MapMaker keyEquivalence(Equivalence<Object> equivalence) {
         Equivalence<Object> equivalence2 = this.keyEquivalence;
         Preconditions.checkState(equivalence2 == null, "key equivalence was already set to %s", equivalence2);
         this.keyEquivalence = (Equivalence) Preconditions.checkNotNull(equivalence);
@@ -38,8 +35,7 @@ public final class MapMaker {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Equivalence<Object> getKeyEquivalence() {
+    Equivalence<Object> getKeyEquivalence() {
         return (Equivalence) MoreObjects.firstNonNull(this.keyEquivalence, getKeyStrength().defaultEquivalence());
     }
 
@@ -51,8 +47,7 @@ public final class MapMaker {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getInitialCapacity() {
+    int getInitialCapacity() {
         int i = this.initialCapacity;
         if (i == -1) {
             return 16;
@@ -68,8 +63,7 @@ public final class MapMaker {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getConcurrencyLevel() {
+    int getConcurrencyLevel() {
         int i = this.concurrencyLevel;
         if (i == -1) {
             return 4;
@@ -81,8 +75,7 @@ public final class MapMaker {
         return setKeyStrength(MapMakerInternalMap.Strength.WEAK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapMaker setKeyStrength(MapMakerInternalMap.Strength strength) {
+    MapMaker setKeyStrength(MapMakerInternalMap.Strength strength) {
         MapMakerInternalMap.Strength strength2 = this.keyStrength;
         Preconditions.checkState(strength2 == null, "Key strength was already set to %s", strength2);
         this.keyStrength = (MapMakerInternalMap.Strength) Preconditions.checkNotNull(strength);
@@ -92,8 +85,7 @@ public final class MapMaker {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapMakerInternalMap.Strength getKeyStrength() {
+    MapMakerInternalMap.Strength getKeyStrength() {
         return (MapMakerInternalMap.Strength) MoreObjects.firstNonNull(this.keyStrength, MapMakerInternalMap.Strength.STRONG);
     }
 
@@ -101,8 +93,7 @@ public final class MapMaker {
         return setValueStrength(MapMakerInternalMap.Strength.WEAK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapMaker setValueStrength(MapMakerInternalMap.Strength strength) {
+    MapMaker setValueStrength(MapMakerInternalMap.Strength strength) {
         MapMakerInternalMap.Strength strength2 = this.valueStrength;
         Preconditions.checkState(strength2 == null, "Value strength was already set to %s", strength2);
         this.valueStrength = (MapMakerInternalMap.Strength) Preconditions.checkNotNull(strength);
@@ -112,8 +103,7 @@ public final class MapMaker {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapMakerInternalMap.Strength getValueStrength() {
+    MapMakerInternalMap.Strength getValueStrength() {
         return (MapMakerInternalMap.Strength) MoreObjects.firstNonNull(this.valueStrength, MapMakerInternalMap.Strength.STRONG);
     }
 

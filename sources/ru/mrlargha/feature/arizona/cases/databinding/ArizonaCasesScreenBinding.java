@@ -14,7 +14,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesScreenBinding implements ViewBinding {
     public final LinearLayout backContainer;
     public final LinearLayout btnClose;
@@ -62,7 +61,7 @@ public final class ArizonaCasesScreenBinding implements ViewBinding {
         this.videoAdviceBg = playerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class CompletableFromPublisher<T> extends Completable {
     final Publisher<T> flowable;
 
@@ -15,17 +14,16 @@ public final class CompletableFromPublisher<T> extends Completable {
         this.flowable = publisher;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.flowable.subscribe(new FromPublisherSubscriber(completableObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class FromPublisherSubscriber<T> implements FlowableSubscriber<T>, Disposable {
         final CompletableObserver downstream;
         Subscription upstream;
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
         }
 
@@ -33,7 +31,7 @@ public final class CompletableFromPublisher<T> extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -42,23 +40,23 @@ public final class CompletableFromPublisher<T> extends Completable {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.upstream = SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream == SubscriptionHelper.CANCELLED;
         }

@@ -5,7 +5,6 @@ import com.bumptech.glide.load.Key;
 import com.bumptech.glide.util.Util;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
-/* loaded from: classes4.dex */
 public final class AndroidResourceSignature implements Key {
     private final Key applicationVersion;
     private final int nightMode;
@@ -19,7 +18,7 @@ public final class AndroidResourceSignature implements Key {
         this.applicationVersion = key;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof AndroidResourceSignature) {
             AndroidResourceSignature androidResourceSignature = (AndroidResourceSignature) obj;
@@ -30,12 +29,12 @@ public final class AndroidResourceSignature implements Key {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return Util.hashCode(this.applicationVersion, this.nightMode);
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         this.applicationVersion.updateDiskCacheKey(messageDigest);
         messageDigest.update(ByteBuffer.allocate(4).putInt(this.nightMode).array());

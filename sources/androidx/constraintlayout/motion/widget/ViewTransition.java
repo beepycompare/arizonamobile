@@ -3,7 +3,6 @@ package androidx.constraintlayout.motion.widget;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Rect;
-import android.util.Log;
 import android.util.TypedValue;
 import android.util.Xml;
 import android.view.View;
@@ -18,16 +17,12 @@ import android.view.animation.OvershootInterpolator;
 import androidx.constraintlayout.core.motion.utils.Easing;
 import androidx.constraintlayout.core.motion.utils.KeyCache;
 import androidx.constraintlayout.motion.widget.MotionScene;
-import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public class ViewTransition {
     static final int ANTICIPATE = 6;
     static final int BOUNCE = 4;
@@ -118,8 +113,8 @@ public class ViewTransition {
         if (i != -2) {
             if (i == -1) {
                 final Easing interpolator = Easing.getInterpolator(this.mDefaultInterpolatorString);
-                return new Interpolator() { // from class: androidx.constraintlayout.motion.widget.ViewTransition.1
-                    @Override // android.animation.TimeInterpolator
+                return new Interpolator() {
+                    @Override
                     public float getInterpolation(float f) {
                         return (float) interpolator.get(f);
                     }
@@ -148,70 +143,128 @@ public class ViewTransition {
         return AnimationUtils.loadInterpolator(context, this.mDefaultInterpolatorID);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0060, code lost:
-        if (r2.equals(androidx.constraintlayout.motion.widget.ViewTransition.CUSTOM_METHOD) != false) goto L29;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public ViewTransition(Context context, XmlPullParser xmlPullParser) {
-        this.mContext = context;
-        try {
-            int eventType = xmlPullParser.getEventType();
-            while (eventType != 1) {
-                if (eventType == 2) {
-                    String name = xmlPullParser.getName();
-                    switch (name.hashCode()) {
-                        case -1962203927:
-                            if (name.equals(CONSTRAINT_OVERRIDE)) {
-                                this.mConstraintDelta = ConstraintSet.buildDelta(context, xmlPullParser);
-                                continue;
-                            }
-                            Log.e("ViewTransition", Debug.getLoc() + " unknown tag " + name);
-                            Log.e("ViewTransition", ".xml:" + xmlPullParser.getLineNumber());
-                            continue;
-                        case -1239391468:
-                            if (name.equals(KEY_FRAME_SET_TAG)) {
-                                this.mKeyFrames = new KeyFrames(context, xmlPullParser);
-                                continue;
-                            }
-                            Log.e("ViewTransition", Debug.getLoc() + " unknown tag " + name);
-                            Log.e("ViewTransition", ".xml:" + xmlPullParser.getLineNumber());
-                            continue;
-                        case 61998586:
-                            if (name.equals("ViewTransition")) {
-                                parseViewTransitionTags(context, xmlPullParser);
-                                continue;
-                            }
-                            Log.e("ViewTransition", Debug.getLoc() + " unknown tag " + name);
-                            Log.e("ViewTransition", ".xml:" + xmlPullParser.getLineNumber());
-                            continue;
-                        case 366511058:
-                            break;
-                        case 1791837707:
-                            if (name.equals(CUSTOM_ATTRIBUTE)) {
-                                ConstraintAttribute.parse(context, xmlPullParser, this.mConstraintDelta.mCustomConstraints);
-                                continue;
-                            }
-                            Log.e("ViewTransition", Debug.getLoc() + " unknown tag " + name);
-                            Log.e("ViewTransition", ".xml:" + xmlPullParser.getLineNumber());
-                            continue;
-                        default:
-                            Log.e("ViewTransition", Debug.getLoc() + " unknown tag " + name);
-                            Log.e("ViewTransition", ".xml:" + xmlPullParser.getLineNumber());
-                            continue;
-                    }
-                } else if (eventType == 3 && "ViewTransition".equals(xmlPullParser.getName())) {
-                    return;
-                }
-                eventType = xmlPullParser.next();
-            }
-        } catch (IOException e) {
-            Log.e("ViewTransition", "Error parsing XML resource", e);
-        } catch (XmlPullParserException e2) {
-            Log.e("ViewTransition", "Error parsing XML resource", e2);
-        }
+    ViewTransition(android.content.Context r6, org.xmlpull.v1.XmlPullParser r7) {
+        /*
+            r5 = this;
+            java.lang.String r0 = "Error parsing XML resource"
+            java.lang.String r1 = "ViewTransition"
+            r5.<init>()
+            r2 = -1
+            r5.mOnStateTransition = r2
+            r3 = 0
+            r5.mDisabled = r3
+            r5.mPathMotionArc = r3
+            r5.mDuration = r2
+            r5.mUpDuration = r2
+            r5.mDefaultInterpolator = r3
+            r3 = 0
+            r5.mDefaultInterpolatorString = r3
+            r5.mDefaultInterpolatorID = r2
+            r5.mSetsTag = r2
+            r5.mClearsTag = r2
+            r5.mIfTagSet = r2
+            r5.mIfTagNotSet = r2
+            r5.mSharedValueTarget = r2
+            r5.mSharedValueID = r2
+            r5.mSharedValueCurrent = r2
+            r5.mContext = r6
+            int r2 = r7.getEventType()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+        L2e:
+            r3 = 1
+            if (r2 == r3) goto Lda
+            r3 = 2
+            if (r2 == r3) goto L45
+            r3 = 3
+            if (r2 == r3) goto L39
+            goto Lcb
+        L39:
+            java.lang.String r2 = r7.getName()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            boolean r2 = r1.equals(r2)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            if (r2 == 0) goto Lcb
+            goto Lda
+        L45:
+            java.lang.String r2 = r7.getName()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            int r3 = r2.hashCode()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            switch(r3) {
+                case -1962203927: goto L84;
+                case -1239391468: goto L74;
+                case 61998586: goto L6a;
+                case 366511058: goto L5a;
+                case 1791837707: goto L51;
+                default: goto L50;
+            }     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+        L50:
+            goto L93
+        L51:
+            java.lang.String r3 = "CustomAttribute"
+            boolean r3 = r2.equals(r3)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            if (r3 == 0) goto L93
+            goto L62
+        L5a:
+            java.lang.String r3 = "CustomMethod"
+            boolean r3 = r2.equals(r3)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            if (r3 == 0) goto L93
+        L62:
+            androidx.constraintlayout.widget.ConstraintSet$Constraint r2 = r5.mConstraintDelta     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.util.HashMap<java.lang.String, androidx.constraintlayout.widget.ConstraintAttribute> r2 = r2.mCustomConstraints     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            androidx.constraintlayout.widget.ConstraintAttribute.parse(r6, r7, r2)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            goto Lcb
+        L6a:
+            boolean r3 = r2.equals(r1)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            if (r3 == 0) goto L93
+            r5.parseViewTransitionTags(r6, r7)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            goto Lcb
+        L74:
+            java.lang.String r3 = "KeyFrameSet"
+            boolean r3 = r2.equals(r3)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            if (r3 == 0) goto L93
+            androidx.constraintlayout.motion.widget.KeyFrames r2 = new androidx.constraintlayout.motion.widget.KeyFrames     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            r2.<init>(r6, r7)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            r5.mKeyFrames = r2     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            goto Lcb
+        L84:
+            java.lang.String r3 = "ConstraintOverride"
+            boolean r3 = r2.equals(r3)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            if (r3 == 0) goto L93
+            androidx.constraintlayout.widget.ConstraintSet$Constraint r2 = androidx.constraintlayout.widget.ConstraintSet.buildDelta(r6, r7)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            r5.mConstraintDelta = r2     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            goto Lcb
+        L93:
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            r3.<init>()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.String r4 = androidx.constraintlayout.motion.widget.Debug.getLoc()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.StringBuilder r3 = r3.append(r4)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.String r4 = " unknown tag "
+            java.lang.StringBuilder r3 = r3.append(r4)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.StringBuilder r2 = r3.append(r2)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.String r2 = r2.toString()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            android.util.Log.e(r1, r2)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            r2.<init>()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.String r3 = ".xml:"
+            java.lang.StringBuilder r2 = r2.append(r3)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            int r3 = r7.getLineNumber()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.StringBuilder r2 = r2.append(r3)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            java.lang.String r2 = r2.toString()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            android.util.Log.e(r1, r2)     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+        Lcb:
+            int r2 = r7.next()     // Catch: java.io.IOException -> Ld1 org.xmlpull.v1.XmlPullParserException -> Ld6
+            goto L2e
+        Ld1:
+            r5 = move-exception
+            android.util.Log.e(r1, r0, r5)
+            goto Lda
+        Ld6:
+            r5 = move-exception
+            android.util.Log.e(r1, r0, r5)
+        Lda:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.ViewTransition.<init>(android.content.Context, org.xmlpull.v1.XmlPullParser):void");
     }
 
     private void parseViewTransitionTags(Context context, XmlPullParser xmlPullParser) {
@@ -290,9 +343,7 @@ public class ViewTransition {
         new Animate(viewTransitionController, motionController, this.mDuration, this.mUpDuration, this.mOnStateTransition, getInterpolator(motionLayout.getContext()), this.mSetsTag, this.mClearsTag);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Animate {
+    static class Animate {
         private final int mClearsTag;
         float mDpositionDt;
         int mDuration;
@@ -339,8 +390,7 @@ public class ViewTransition {
             this.mLastRender = System.nanoTime();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void mutate() {
+        void mutate() {
             if (this.mReverse) {
                 mutateReverse();
             } else {
@@ -425,8 +475,7 @@ public class ViewTransition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void applyTransition(ViewTransitionController viewTransitionController, MotionLayout motionLayout, int i, ConstraintSet constraintSet, final View... viewArr) {
+    void applyTransition(ViewTransitionController viewTransitionController, MotionLayout motionLayout, int i, ConstraintSet constraintSet, final View... viewArr) {
         int[] constraintSetIds;
         if (this.mDisabled) {
             return;
@@ -469,17 +518,15 @@ public class ViewTransition {
             updateTransition(transition, view3);
         }
         motionLayout.setTransition(transition);
-        motionLayout.transitionToEnd(new Runnable() { // from class: androidx.constraintlayout.motion.widget.ViewTransition$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        motionLayout.transitionToEnd(new Runnable() {
+            @Override
             public final void run() {
                 ViewTransition.this.m8644x14d7500(viewArr);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$applyTransition$0$androidx-constraintlayout-motion-widget-ViewTransition  reason: not valid java name */
-    public /* synthetic */ void m8644x14d7500(View[] viewArr) {
+    void m8644x14d7500(View[] viewArr) {
         if (this.mSetsTag != -1) {
             for (View view : viewArr) {
                 view.setTag(this.mSetsTag, Long.valueOf(System.nanoTime()));
@@ -512,8 +559,7 @@ public class ViewTransition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getId() {
+    int getId() {
         return this.mId;
     }
 
@@ -521,8 +567,7 @@ public class ViewTransition {
         this.mId = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean matchesView(View view) {
+    boolean matchesView(View view) {
         String str;
         if (view == null) {
             return false;
@@ -536,24 +581,20 @@ public class ViewTransition {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean supports(int i) {
+    boolean supports(int i) {
         int i2 = this.mOnStateTransition;
         return i2 == 1 ? i == 0 : i2 == 2 ? i == 1 : i2 == 3 && i == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEnabled() {
+    boolean isEnabled() {
         return !this.mDisabled;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEnabled(boolean z) {
+    void setEnabled(boolean z) {
         this.mDisabled = !z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean checkTags(View view) {
+    boolean checkTags(View view) {
         int i = this.mIfTagSet;
         boolean z = i == -1 || view.getTag(i) != null;
         int i2 = this.mIfTagNotSet;

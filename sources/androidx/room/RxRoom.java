@@ -40,9 +40,7 @@ import kotlinx.coroutines.rx2.RxCompletableKt;
 import kotlinx.coroutines.rx2.RxConvertKt;
 import kotlinx.coroutines.rx2.RxMaybeKt;
 import kotlinx.coroutines.rx2.RxSingleKt;
-/* compiled from: RxRoom.kt */
 @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\b\u0016\u0018\u0000 \u00042\u00020\u0001:\u0001\u0004B\t\b\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0005"}, d2 = {"Landroidx/room/RxRoom;", "", "<init>", "()V", "Companion", "room-rxjava2_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class RxRoom {
     public static final Companion Companion = new Companion(null);
     public static final Object NOTHING = new Object();
@@ -111,11 +109,9 @@ public class RxRoom {
         return Companion.createSingle(callable);
     }
 
-    /* compiled from: RxRoom.kt */
     @Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003JQ\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0006\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u0014\u0010\u000f\u001a\u0010\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u0001H\u00070\u0010H\u0007¢\u0006\u0002\u0010\u0012JQ\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0014\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u0014\u0010\u000f\u001a\u0010\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u0001H\u00070\u0010H\u0007¢\u0006\u0002\u0010\u0015JF\u0010\u0016\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0017\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b2\u0014\u0010\u000f\u001a\u0010\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u0001H\u00070\u0010H\u0007J4\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b2\u0012\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u001b0\u0010H\u0007JF\u0010\u001c\u001a\b\u0012\u0004\u0012\u0002H\u00070\u001d\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b2\u0014\u0010\u000f\u001a\u0010\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u0001H\u00070\u0010H\u0007J/\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00010\u00062\u0006\u0010\u001e\u001a\u00020\t2\u0012\u0010\f\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u000e0\r\"\u00020\u000eH\u0007¢\u0006\u0002\u0010\u001fJC\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0006\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\u001e\u001a\u00020\t2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u000e\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u0002H\u00070!H\u0007¢\u0006\u0002\u0010\"JK\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0006\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\u001e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u000e\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u0002H\u00070!H\u0007¢\u0006\u0002\u0010#J/\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00010\u00142\u0006\u0010\u001e\u001a\u00020\t2\u0012\u0010\f\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u000e0\r\"\u00020\u000eH\u0007¢\u0006\u0002\u0010$JC\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0014\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\u001e\u001a\u00020\t2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u000e\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u0002H\u00070!H\u0007¢\u0006\u0002\u0010%JK\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00070\u0014\"\b\b\u0000\u0010\u0007*\u00020\u00012\u0006\u0010\u001e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u000e\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u0002H\u00070!H\u0007¢\u0006\u0002\u0010&J(\u0010\u001c\u001a\b\u0012\u0004\u0012\u0002H\u00070\u001d\"\b\b\u0000\u0010\u0007*\u00020\u00012\u000e\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u0002H\u00070!H\u0007J\u0018\u0010'\u001a\u00020(2\u0006\u0010\u001e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0002R\u0010\u0010\u0004\u001a\u00020\u00018\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006)"}, d2 = {"Landroidx/room/RxRoom$Companion;", "", "<init>", "()V", "NOTHING", "createFlowable", "Lio/reactivex/Flowable;", ExifInterface.GPS_DIRECTION_TRUE, "db", "Landroidx/room/RoomDatabase;", "inTransaction", "", "tableNames", "", "", "block", "Lkotlin/Function1;", "Landroidx/sqlite/SQLiteConnection;", "(Landroidx/room/RoomDatabase;Z[Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/reactivex/Flowable;", "createObservable", "Lio/reactivex/Observable;", "(Landroidx/room/RoomDatabase;Z[Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/reactivex/Observable;", "createMaybe", "Lio/reactivex/Maybe;", "isReadOnly", "createCompletable", "Lio/reactivex/Completable;", "", "createSingle", "Lio/reactivex/Single;", "database", "(Landroidx/room/RoomDatabase;[Ljava/lang/String;)Lio/reactivex/Flowable;", "callable", "Ljava/util/concurrent/Callable;", "(Landroidx/room/RoomDatabase;[Ljava/lang/String;Ljava/util/concurrent/Callable;)Lio/reactivex/Flowable;", "(Landroidx/room/RoomDatabase;Z[Ljava/lang/String;Ljava/util/concurrent/Callable;)Lio/reactivex/Flowable;", "(Landroidx/room/RoomDatabase;[Ljava/lang/String;)Lio/reactivex/Observable;", "(Landroidx/room/RoomDatabase;[Ljava/lang/String;Ljava/util/concurrent/Callable;)Lio/reactivex/Observable;", "(Landroidx/room/RoomDatabase;Z[Ljava/lang/String;Ljava/util/concurrent/Callable;)Lio/reactivex/Observable;", "getExecutor", "Ljava/util/concurrent/Executor;", "room-rxjava2_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -165,8 +161,8 @@ public class RxRoom {
         public final Flowable<Object> createFlowable(final RoomDatabase database, final String... tableNames) {
             Intrinsics.checkNotNullParameter(database, "database");
             Intrinsics.checkNotNullParameter(tableNames, "tableNames");
-            Flowable<Object> create = Flowable.create(new FlowableOnSubscribe() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda6
-                @Override // io.reactivex.FlowableOnSubscribe
+            Flowable<Object> create = Flowable.create(new FlowableOnSubscribe() {
+                @Override
                 public final void subscribe(FlowableEmitter flowableEmitter) {
                     RxRoom.Companion.createFlowable$lambda$1(RoomDatabase.this, tableNames, flowableEmitter);
                 }
@@ -175,12 +171,10 @@ public class RxRoom {
             return create;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Type inference failed for: r0v1, types: [androidx.room.RxRoom$Companion$createFlowable$1$observer$1] */
-        public static final void createFlowable$lambda$1(final RoomDatabase roomDatabase, final String[] strArr, final FlowableEmitter emitter) {
+        static final void createFlowable$lambda$1(final RoomDatabase roomDatabase, final String[] strArr, final FlowableEmitter emitter) {
             Intrinsics.checkNotNullParameter(emitter, "emitter");
-            final ?? r0 = new InvalidationTracker.Observer(strArr) { // from class: androidx.room.RxRoom$Companion$createFlowable$1$observer$1
-                @Override // androidx.room.InvalidationTracker.Observer
+            final ?? r0 = new InvalidationTracker.Observer(strArr) {
+                @Override
                 public void onInvalidated(Set<String> tables) {
                     Intrinsics.checkNotNullParameter(tables, "tables");
                     if (emitter.isCancelled()) {
@@ -191,8 +185,8 @@ public class RxRoom {
             };
             if (!emitter.isCancelled()) {
                 roomDatabase.getInvalidationTracker().addObserver((InvalidationTracker.Observer) r0);
-                emitter.setDisposable(Disposables.fromAction(new Action() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda5
-                    @Override // io.reactivex.functions.Action
+                emitter.setDisposable(Disposables.fromAction(new Action() {
+                    @Override
                     public final void run() {
                         RoomDatabase.this.getInvalidationTracker().removeObserver(r0);
                     }
@@ -223,8 +217,8 @@ public class RxRoom {
             Intrinsics.checkNotNullExpressionValue(from, "from(...)");
             final Maybe fromCallable = Maybe.fromCallable(callable);
             Intrinsics.checkNotNullExpressionValue(fromCallable, "fromCallable(...)");
-            Flowable<T> flowable = (Flowable<T>) createFlowable(database, (String[]) Arrays.copyOf(tableNames, tableNames.length)).subscribeOn(from).unsubscribeOn(from).observeOn(from).flatMapMaybe(new Function() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda4
-                @Override // io.reactivex.functions.Function
+            Flowable<T> flowable = (Flowable<T>) createFlowable(database, (String[]) Arrays.copyOf(tableNames, tableNames.length)).subscribeOn(from).unsubscribeOn(from).observeOn(from).flatMapMaybe(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return RxRoom.Companion.createFlowable$lambda$2(Maybe.this, obj);
                 }
@@ -233,8 +227,7 @@ public class RxRoom {
             return flowable;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final MaybeSource createFlowable$lambda$2(Maybe maybe, Object it) {
+        static final MaybeSource createFlowable$lambda$2(Maybe maybe, Object it) {
             Intrinsics.checkNotNullParameter(it, "it");
             return maybe;
         }
@@ -243,8 +236,8 @@ public class RxRoom {
         public final Observable<Object> createObservable(final RoomDatabase database, final String... tableNames) {
             Intrinsics.checkNotNullParameter(database, "database");
             Intrinsics.checkNotNullParameter(tableNames, "tableNames");
-            Observable<Object> create = Observable.create(new ObservableOnSubscribe() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda0
-                @Override // io.reactivex.ObservableOnSubscribe
+            Observable<Object> create = Observable.create(new ObservableOnSubscribe() {
+                @Override
                 public final void subscribe(ObservableEmitter observableEmitter) {
                     RxRoom.Companion.createObservable$lambda$4(RoomDatabase.this, tableNames, observableEmitter);
                 }
@@ -253,20 +246,18 @@ public class RxRoom {
             return create;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Type inference failed for: r0v1, types: [androidx.room.RxRoom$Companion$createObservable$1$observer$1] */
-        public static final void createObservable$lambda$4(final RoomDatabase roomDatabase, final String[] strArr, final ObservableEmitter emitter) {
+        static final void createObservable$lambda$4(final RoomDatabase roomDatabase, final String[] strArr, final ObservableEmitter emitter) {
             Intrinsics.checkNotNullParameter(emitter, "emitter");
-            final ?? r0 = new InvalidationTracker.Observer(strArr) { // from class: androidx.room.RxRoom$Companion$createObservable$1$observer$1
-                @Override // androidx.room.InvalidationTracker.Observer
+            final ?? r0 = new InvalidationTracker.Observer(strArr) {
+                @Override
                 public void onInvalidated(Set<String> tables) {
                     Intrinsics.checkNotNullParameter(tables, "tables");
                     emitter.onNext(RxRoom.NOTHING);
                 }
             };
             roomDatabase.getInvalidationTracker().addObserver((InvalidationTracker.Observer) r0);
-            emitter.setDisposable(Disposables.fromAction(new Action() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda1
-                @Override // io.reactivex.functions.Action
+            emitter.setDisposable(Disposables.fromAction(new Action() {
+                @Override
                 public final void run() {
                     RoomDatabase.this.getInvalidationTracker().removeObserver(r0);
                 }
@@ -293,8 +284,8 @@ public class RxRoom {
             Intrinsics.checkNotNullExpressionValue(from, "from(...)");
             final Maybe fromCallable = Maybe.fromCallable(callable);
             Intrinsics.checkNotNullExpressionValue(fromCallable, "fromCallable(...)");
-            Observable<T> observable = (Observable<T>) createObservable(database, (String[]) Arrays.copyOf(tableNames, tableNames.length)).subscribeOn(from).unsubscribeOn(from).observeOn(from).flatMapMaybe(new Function() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda3
-                @Override // io.reactivex.functions.Function
+            Observable<T> observable = (Observable<T>) createObservable(database, (String[]) Arrays.copyOf(tableNames, tableNames.length)).subscribeOn(from).unsubscribeOn(from).observeOn(from).flatMapMaybe(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return RxRoom.Companion.createObservable$lambda$5(Maybe.this, obj);
                 }
@@ -303,8 +294,7 @@ public class RxRoom {
             return observable;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final MaybeSource createObservable$lambda$5(Maybe maybe, Object it) {
+        static final MaybeSource createObservable$lambda$5(Maybe maybe, Object it) {
             Intrinsics.checkNotNullParameter(it, "it");
             return maybe;
         }
@@ -312,8 +302,8 @@ public class RxRoom {
         @JvmStatic
         public final <T> Single<T> createSingle(final Callable<? extends T> callable) {
             Intrinsics.checkNotNullParameter(callable, "callable");
-            Single<T> create = Single.create(new SingleOnSubscribe() { // from class: androidx.room.RxRoom$Companion$$ExternalSyntheticLambda2
-                @Override // io.reactivex.SingleOnSubscribe
+            Single<T> create = Single.create(new SingleOnSubscribe() {
+                @Override
                 public final void subscribe(SingleEmitter singleEmitter) {
                     RxRoom.Companion.createSingle$lambda$6(callable, singleEmitter);
                 }
@@ -322,8 +312,7 @@ public class RxRoom {
             return create;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void createSingle$lambda$6(Callable callable, SingleEmitter emitter) {
+        static final void createSingle$lambda$6(Callable callable, SingleEmitter emitter) {
             Intrinsics.checkNotNullParameter(emitter, "emitter");
             try {
                 Object call = callable.call();

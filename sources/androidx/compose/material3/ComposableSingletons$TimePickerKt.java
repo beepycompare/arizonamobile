@@ -9,14 +9,12 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
-/* compiled from: TimePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$TimePickerKt {
     public static final ComposableSingletons$TimePickerKt INSTANCE = new ComposableSingletons$TimePickerKt();
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$1425358052 = ComposableLambdaKt.composableLambdaInstance(1425358052, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$TimePickerKt$lambda$1425358052$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$1425358052 = ComposableLambdaKt.composableLambdaInstance(1425358052, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -37,11 +35,9 @@ public final class ComposableSingletons$TimePickerKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1179219109  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f40lambda$1179219109 = ComposableLambdaKt.composableLambdaInstance(-1179219109, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$TimePickerKt$lambda$-1179219109$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f40lambda$1179219109 = ComposableLambdaKt.composableLambdaInstance(-1179219109, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -63,7 +59,6 @@ public final class ComposableSingletons$TimePickerKt {
         }
     });
 
-    /* renamed from: getLambda$-1179219109$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2397getLambda$1179219109$material3() {
         return f40lambda$1179219109;
     }

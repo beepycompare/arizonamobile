@@ -19,7 +19,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 @Deprecated
-/* loaded from: classes4.dex */
 public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
     private static final int DEFAULT_ENTER_ANIMATION_DURATION_MS = 225;
     private static final int DEFAULT_EXIT_ANIMATION_DURATION_MS = 175;
@@ -43,17 +42,15 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
     private static final int EXIT_ANIM_DURATION_ATTR = R.attr.motionDurationMedium4;
     private static final int ENTER_EXIT_ANIM_EASING_ATTR = R.attr.motionEasingEmphasizedInterpolator;
 
-    /* loaded from: classes4.dex */
     public interface OnScrollStateChangedListener {
         void onStateChanged(View view, int i);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ScrollState {
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onStartNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, View view2, int i, int i2) {
         return i == 2;
     }
@@ -79,7 +76,7 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         this.savedVisibility = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         this.height = v.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).bottomMargin;
         this.enterAnimDuration = MotionUtils.resolveThemeDuration(v.getContext(), ENTER_ANIM_DURATION_ATTR, DEFAULT_ENTER_ANIMATION_DURATION_MS);
@@ -99,20 +96,20 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         if (this.accessibilityManager == null || this.touchExplorationListener != null) {
             return;
         }
-        AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() { // from class: com.google.android.material.behavior.HideBottomViewOnScrollBehavior$$ExternalSyntheticLambda0
-            @Override // android.view.accessibility.AccessibilityManager.TouchExplorationStateChangeListener
+        AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() {
+            @Override
             public final void onTouchExplorationStateChanged(boolean z) {
-                HideBottomViewOnScrollBehavior.this.m9572x79d795e8(v, z);
+                HideBottomViewOnScrollBehavior.this.m9573x79d795e8(v, z);
             }
         };
         this.touchExplorationListener = touchExplorationStateChangeListener;
         this.accessibilityManager.addTouchExplorationStateChangeListener(touchExplorationStateChangeListener);
-        v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.google.android.material.behavior.HideBottomViewOnScrollBehavior.1
-            @Override // android.view.View.OnAttachStateChangeListener
+        v.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View view) {
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View view) {
                 if (HideBottomViewOnScrollBehavior.this.touchExplorationListener == null || HideBottomViewOnScrollBehavior.this.accessibilityManager == null) {
                     return;
@@ -123,10 +120,7 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* renamed from: lambda$disableIfTouchExplorationEnabled$0$com-google-android-material-behavior-HideBottomViewOnScrollBehavior  reason: not valid java name */
-    public /* synthetic */ void m9572x79d795e8(View view, boolean z) {
+    void m9573x79d795e8(View view, boolean z) {
         if (z && isScrolledDown()) {
             slideUp(view);
         }
@@ -139,7 +133,7 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onNestedScroll(CoordinatorLayout coordinatorLayout, V v, View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         if (i2 > 0) {
             slideDown(v);
@@ -238,8 +232,8 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
     }
 
     private void animateChildTo(final V v, int i, long j, TimeInterpolator timeInterpolator) {
-        this.currentAnimator = v.animate().translationY(i).setInterpolator(timeInterpolator).setDuration(j).setListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.behavior.HideBottomViewOnScrollBehavior.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        this.currentAnimator = v.animate().translationY(i).setInterpolator(timeInterpolator).setDuration(j).setListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 HideBottomViewOnScrollBehavior.this.currentAnimator = null;
                 if (HideBottomViewOnScrollBehavior.this.currentState == 1 && v.getVisibility() == 0) {

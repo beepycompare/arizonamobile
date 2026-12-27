@@ -30,7 +30,6 @@ import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class GradientFillContent implements DrawingContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
     private static final int CACHE_STEPS_MS = 32;
     private BaseKeyframeAnimation<Float, Float> blurAnimation;
@@ -92,12 +91,12 @@ public class GradientFillContent implements DrawingContent, BaseKeyframeAnimatio
         }
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         for (int i = 0; i < list2.size(); i++) {
             Content content = list2.get(i);
@@ -107,7 +106,7 @@ public class GradientFillContent implements DrawingContent, BaseKeyframeAnimatio
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         Path path;
         Shader radialGradient;
@@ -161,7 +160,7 @@ public class GradientFillContent implements DrawingContent, BaseKeyframeAnimatio
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         this.path.reset();
         int i = 0;
@@ -179,7 +178,7 @@ public class GradientFillContent implements DrawingContent, BaseKeyframeAnimatio
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
@@ -272,13 +271,12 @@ public class GradientFillContent implements DrawingContent, BaseKeyframeAnimatio
         return iArr;
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         if (t == LottieProperty.OPACITY) {
             this.opacityAnimation.setValueCallback(lottieValueCallback);

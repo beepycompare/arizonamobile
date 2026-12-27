@@ -1,73 +1,82 @@
 package kotlinx.coroutines.flow;
 
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.Unit;
 import kotlin.collections.IndexedValue;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Transform.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class FlowKt__TransformKt$withIndex$1$1<T> implements FlowCollector {
-    final /* synthetic */ Ref.IntRef $index;
-    final /* synthetic */ FlowCollector<IndexedValue<? extends T>> $this_flow;
+final class FlowKt__TransformKt$withIndex$1$1<T> implements FlowCollector {
+    final Ref.IntRef $index;
+    final FlowCollector<IndexedValue<? extends T>> $this_flow;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FlowKt__TransformKt$withIndex$1$1(FlowCollector<? super IndexedValue<? extends T>> flowCollector, Ref.IntRef intRef) {
+    FlowKt__TransformKt$withIndex$1$1(FlowCollector<? super IndexedValue<? extends T>> flowCollector, Ref.IntRef intRef) {
         this.$this_flow = flowCollector;
         this.$index = intRef;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0034  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(T t, Continuation<? super Unit> continuation) {
-        FlowKt__TransformKt$withIndex$1$1$emit$1 flowKt__TransformKt$withIndex$1$1$emit$1;
-        int i;
-        if (continuation instanceof FlowKt__TransformKt$withIndex$1$1$emit$1) {
-            flowKt__TransformKt$withIndex$1$1$emit$1 = (FlowKt__TransformKt$withIndex$1$1$emit$1) continuation;
-            if ((flowKt__TransformKt$withIndex$1$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                flowKt__TransformKt$withIndex$1$1$emit$1.label -= Integer.MIN_VALUE;
-                Object obj = flowKt__TransformKt$withIndex$1$1$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = flowKt__TransformKt$withIndex$1$1$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    FlowCollector<IndexedValue<? extends T>> flowCollector = this.$this_flow;
-                    int i2 = this.$index.element;
-                    this.$index.element = i2 + 1;
-                    if (i2 < 0) {
-                        throw new ArithmeticException("Index overflow has happened");
-                    }
-                    IndexedValue<? extends T> indexedValue = new IndexedValue<>(i2, t);
-                    flowKt__TransformKt$withIndex$1$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                    flowKt__TransformKt$withIndex$1$1$emit$1.label = 1;
-                    if (flowCollector.emit(indexedValue, flowKt__TransformKt$withIndex$1$1$emit$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    Object obj2 = flowKt__TransformKt$withIndex$1$1$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        flowKt__TransformKt$withIndex$1$1$emit$1 = new FlowKt__TransformKt$withIndex$1$1$emit$1(this, continuation);
-        Object obj3 = flowKt__TransformKt$withIndex$1$1$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowKt__TransformKt$withIndex$1$1$emit$1.label;
-        if (i != 0) {
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object emit(T r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$1$1$emit$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$1$1$emit$1 r0 = (kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$1$1$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$1$1$emit$1 r0 = new kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$1$1$emit$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L34
+            if (r2 != r3) goto L2c
+            java.lang.Object r6 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L59
+        L2c:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L34:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.flow.FlowCollector<kotlin.collections.IndexedValue<? extends T>> r8 = r6.$this_flow
+            kotlin.collections.IndexedValue r2 = new kotlin.collections.IndexedValue
+            kotlin.jvm.internal.Ref$IntRef r4 = r6.$index
+            int r4 = r4.element
+            kotlin.jvm.internal.Ref$IntRef r6 = r6.$index
+            int r5 = r4 + 1
+            r6.element = r5
+            if (r4 < 0) goto L5c
+            r2.<init>(r4, r7)
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$0 = r6
+            r0.label = r3
+            java.lang.Object r6 = r8.emit(r2, r0)
+            if (r6 != r1) goto L59
+            return r1
+        L59:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        L5c:
+            java.lang.ArithmeticException r6 = new java.lang.ArithmeticException
+            java.lang.String r7 = "Index overflow has happened"
+            r6.<init>(r7)
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__TransformKt$withIndex$1$1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

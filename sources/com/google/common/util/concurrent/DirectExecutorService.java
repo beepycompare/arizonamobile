@@ -5,13 +5,15 @@ import java.util.List;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class DirectExecutorService extends AbstractListeningExecutorService {
     private final Object lock = new Object();
     private int runningTasks = 0;
     private boolean shutdown = false;
 
-    @Override // java.util.concurrent.Executor
+    DirectExecutorService() {
+    }
+
+    @Override
     public void execute(Runnable command) {
         startTask();
         try {
@@ -21,7 +23,7 @@ final class DirectExecutorService extends AbstractListeningExecutorService {
         }
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isShutdown() {
         boolean z;
         synchronized (this.lock) {
@@ -30,7 +32,7 @@ final class DirectExecutorService extends AbstractListeningExecutorService {
         return z;
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public void shutdown() {
         synchronized (this.lock) {
             this.shutdown = true;
@@ -40,13 +42,13 @@ final class DirectExecutorService extends AbstractListeningExecutorService {
         }
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public List<Runnable> shutdownNow() {
         shutdown();
         return Collections.emptyList();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isTerminated() {
         boolean z;
         synchronized (this.lock) {
@@ -55,7 +57,7 @@ final class DirectExecutorService extends AbstractListeningExecutorService {
         return z;
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
         long nanos = unit.toNanos(timeout);
         synchronized (this.lock) {

@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class RegistrationAccountBinding implements ViewBinding {
     public final Guideline centerLine;
     public final RelativeLayout clickerContainer;
@@ -80,7 +79,7 @@ public final class RegistrationAccountBinding implements ViewBinding {
         this.registrationAccountUsernamePlaceholder = registrationAccountUsernamePlaceholder;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

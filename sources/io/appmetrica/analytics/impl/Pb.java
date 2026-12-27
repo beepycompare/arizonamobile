@@ -4,12 +4,10 @@ import io.appmetrica.analytics.coreapi.internal.backport.Consumer;
 import io.appmetrica.analytics.coreapi.internal.backport.Function;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.File;
-/* loaded from: classes5.dex */
 public final class Pb implements Function, Consumer {
-    @Override // io.appmetrica.analytics.coreapi.internal.backport.Function
-    /* renamed from: a */
+    @Override
     public final Lb apply(File file) {
-        String a2 = AbstractC0395lb.a(file);
+        String a2 = AbstractC0396lb.a(file);
         long lastModified = file.lastModified();
         if (!StringUtils.isNullOrEmpty(a2)) {
             try {
@@ -21,8 +19,7 @@ public final class Pb implements Function, Consumer {
         return null;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.backport.Consumer
-    /* renamed from: b */
+    @Override
     public final void consume(File file) {
         try {
             file.delete();

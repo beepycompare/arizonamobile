@@ -4,7 +4,6 @@ import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.common.audio.BaseAudioProcessor;
 import androidx.media3.common.util.Util;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public final class TrimmingAudioProcessor extends BaseAudioProcessor {
     private byte[] endBuffer = Util.EMPTY_BYTE_ARRAY;
     private int endBufferSize;
@@ -27,12 +26,12 @@ public final class TrimmingAudioProcessor extends BaseAudioProcessor {
         return this.trimmedFrameCount;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public long getDurationAfterProcessorApplied(long j) {
         return Math.max(0L, j - Util.sampleCountToDurationUs(this.trimEndFrames + this.trimStartFrames, this.inputAudioFormat.sampleRate));
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         if (!Util.isEncodingLinearPcm(audioFormat.encoding)) {
             throw new AudioProcessor.UnhandledAudioFormatException(audioFormat);
@@ -41,7 +40,7 @@ public final class TrimmingAudioProcessor extends BaseAudioProcessor {
         return (this.trimStartFrames == 0 && this.trimEndFrames == 0) ? AudioProcessor.AudioFormat.NOT_SET : audioFormat;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         int position = byteBuffer.position();
         int limit = byteBuffer.limit();
@@ -75,7 +74,7 @@ public final class TrimmingAudioProcessor extends BaseAudioProcessor {
         replaceOutputBuffer.flip();
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor, androidx.media3.common.audio.AudioProcessor
+    @Override
     public ByteBuffer getOutput() {
         int i;
         if (super.isEnded() && (i = this.endBufferSize) > 0) {
@@ -85,12 +84,12 @@ public final class TrimmingAudioProcessor extends BaseAudioProcessor {
         return super.getOutput();
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor, androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isEnded() {
         return super.isEnded() && this.endBufferSize == 0;
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onQueueEndOfStream() {
         int i;
         if (this.reconfigurationPending) {
@@ -101,7 +100,7 @@ public final class TrimmingAudioProcessor extends BaseAudioProcessor {
         }
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onFlush(AudioProcessor.StreamMetadata streamMetadata) {
         if (this.reconfigurationPending) {
             this.reconfigurationPending = false;
@@ -111,7 +110,7 @@ public final class TrimmingAudioProcessor extends BaseAudioProcessor {
         this.endBufferSize = 0;
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onReset() {
         this.endBuffer = Util.EMPTY_BYTE_ARRAY;
     }

@@ -7,11 +7,8 @@ import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzadn {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzadf zzb(Class cls) {
+    static zzadf zzb(Class cls) {
         ClassLoader classLoader = zzadn.class.getClassLoader();
         if (cls.equals(zzadf.class)) {
             try {

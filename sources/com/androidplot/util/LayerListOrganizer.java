@@ -1,7 +1,6 @@
 package com.androidplot.util;
 
 import java.util.List;
-/* loaded from: classes3.dex */
 public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
     private static final int ONE = 1;
     private static final int ZERO = 0;
@@ -11,7 +10,7 @@ public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
         this.list = list;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public boolean moveToTop(ElementType elementtype) {
         if (this.list.remove(elementtype)) {
             List<ElementType> list = this.list;
@@ -21,7 +20,7 @@ public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public boolean moveAbove(ElementType elementtype, ElementType elementtype2) {
         if (elementtype == elementtype2) {
             throw new IllegalArgumentException("Illegal argument to moveAbove(A, B); A cannot be equal to B.");
@@ -31,7 +30,7 @@ public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
         return true;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public boolean moveBeneath(ElementType elementtype, ElementType elementtype2) {
         if (elementtype == elementtype2) {
             throw new IllegalArgumentException("Illegal argument to moveBeaneath(A, B); A cannot be equal to B.");
@@ -41,14 +40,14 @@ public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
         return true;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public boolean moveToBottom(ElementType elementtype) {
         this.list.remove(elementtype);
         this.list.add(0, elementtype);
         return true;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public boolean moveUp(ElementType elementtype) {
         int indexOf = this.list.indexOf(elementtype);
         if (indexOf == -1) {
@@ -60,7 +59,7 @@ public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
         return moveAbove(elementtype, this.list.get(indexOf + 1));
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public boolean moveDown(ElementType elementtype) {
         int indexOf = this.list.indexOf(elementtype);
         if (indexOf == -1) {
@@ -72,7 +71,7 @@ public class LayerListOrganizer<ElementType> implements Layerable<ElementType> {
         return moveBeneath(elementtype, this.list.get(indexOf - 1));
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public List<ElementType> elements() {
         return this.list;
     }

@@ -3,15 +3,16 @@ package com.google.common.escape;
 import com.google.common.base.Preconditions;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class UnicodeEscaper extends Escaper {
     private static final int DEST_PAD = 32;
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @CheckForNull
-    public abstract char[] escape(int cp);
+    protected abstract char[] escape(int cp);
 
-    @Override // com.google.common.escape.Escaper
+    protected UnicodeEscaper() {
+    }
+
+    @Override
     public String escape(String string) {
         Preconditions.checkNotNull(string);
         int length = string.length();
@@ -30,8 +31,7 @@ public abstract class UnicodeEscaper extends Escaper {
         return start;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String escapeSlow(String s, int index) {
+    protected final String escapeSlow(String s, int index) {
         int length = s.length();
         char[] charBufferFromThreadLocal = Platform.charBufferFromThreadLocal();
         int i = 0;

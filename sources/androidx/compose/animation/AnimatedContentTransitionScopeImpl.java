@@ -34,9 +34,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AnimatedContent.kt */
 @Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\b\b\u0001\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002:\u0003VWXB'\b\u0000\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0017\u0010\u001a\u001a\u00020\u001b*\u00020\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dH\u0096\u0004JH\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020$0#2!\u0010%\u001a\u001d\u0012\u0013\u0012\u00110'¢\u0006\f\b(\u0012\b\b)\u0012\u0004\b\b(*\u0012\u0004\u0012\u00020'0&H\u0016¢\u0006\u0004\b+\u0010,J\u001f\u00103\u001a\u00020$2\u0006\u00104\u001a\u0002052\u0006\u00106\u001a\u000205H\u0002¢\u0006\u0004\b7\u00108JH\u00109\u001a\u00020:2\u0006\u0010 \u001a\u00020!2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020$0#2!\u0010;\u001a\u001d\u0012\u0013\u0012\u00110'¢\u0006\f\b(\u0012\b\b)\u0012\u0004\b\b(*\u0012\u0004\u0012\u00020'0&H\u0016¢\u0006\u0004\b<\u0010=J\u0017\u0010Q\u001a\u00020R2\u0006\u0010S\u001a\u00020\u001bH\u0001¢\u0006\u0004\bT\u0010UR\u001a\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u001a\u0010\u0005\u001a\u00020\u0006X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0007\u001a\u00020\bX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0015\u001a\u00028\u00008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0017R\u0014\u0010\u0018\u001a\u00028\u00008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u0017R\u0018\u0010-\u001a\u00020.*\u00020!8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b/\u00100R\u0018\u00101\u001a\u00020.*\u00020!8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b2\u00100R+\u0010?\u001a\u0002052\u0006\u0010>\u001a\u0002058@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\bD\u0010E\u001a\u0004\b@\u0010A\"\u0004\bB\u0010CR&\u0010F\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\n\u0012\b\u0012\u0004\u0012\u0002050H0GX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bI\u0010JR\"\u0010K\u001a\n\u0012\u0004\u0012\u000205\u0018\u00010HX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bL\u0010M\"\u0004\bN\u0010OR\u0014\u00106\u001a\u0002058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bP\u0010A¨\u0006Y²\u0006\n\u0010Z\u001a\u00020.X\u008a\u008e\u0002"}, d2 = {"Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;", ExifInterface.LATITUDE_SOUTH, "Landroidx/compose/animation/AnimatedContentTransitionScope;", "transition", "Landroidx/compose/animation/core/Transition;", "contentAlignment", "Landroidx/compose/ui/Alignment;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "<init>", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/ui/Alignment;Landroidx/compose/ui/unit/LayoutDirection;)V", "getTransition$animation", "()Landroidx/compose/animation/core/Transition;", "getContentAlignment", "()Landroidx/compose/ui/Alignment;", "setContentAlignment", "(Landroidx/compose/ui/Alignment;)V", "getLayoutDirection$animation", "()Landroidx/compose/ui/unit/LayoutDirection;", "setLayoutDirection$animation", "(Landroidx/compose/ui/unit/LayoutDirection;)V", "initialState", "getInitialState", "()Ljava/lang/Object;", "targetState", "getTargetState", "using", "Landroidx/compose/animation/ContentTransform;", "sizeTransform", "Landroidx/compose/animation/SizeTransform;", "slideIntoContainer", "Landroidx/compose/animation/EnterTransition;", "towards", "Landroidx/compose/animation/AnimatedContentTransitionScope$SlideDirection;", "animationSpec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "Landroidx/compose/ui/unit/IntOffset;", "initialOffset", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", "offsetForFullSlide", "slideIntoContainer-mOhB8PU", "(ILandroidx/compose/animation/core/FiniteAnimationSpec;Lkotlin/jvm/functions/Function1;)Landroidx/compose/animation/EnterTransition;", "isLeft", "", "isLeft-gWo6LJ4", "(I)Z", "isRight", "isRight-gWo6LJ4", "calculateOffset", "fullSize", "Landroidx/compose/ui/unit/IntSize;", "currentSize", "calculateOffset-emnUabE", "(JJ)J", "slideOutOfContainer", "Landroidx/compose/animation/ExitTransition;", "targetOffset", "slideOutOfContainer-mOhB8PU", "(ILandroidx/compose/animation/core/FiniteAnimationSpec;Lkotlin/jvm/functions/Function1;)Landroidx/compose/animation/ExitTransition;", "<set-?>", "measuredSize", "getMeasuredSize-YbymL2g$animation", "()J", "setMeasuredSize-ozmzZPI$animation", "(J)V", "measuredSize$delegate", "Landroidx/compose/runtime/MutableState;", "targetSizeMap", "Landroidx/collection/MutableScatterMap;", "Landroidx/compose/runtime/State;", "getTargetSizeMap$animation", "()Landroidx/collection/MutableScatterMap;", "animatedSize", "getAnimatedSize$animation", "()Landroidx/compose/runtime/State;", "setAnimatedSize$animation", "(Landroidx/compose/runtime/State;)V", "getCurrentSize-YbymL2g", "createSizeAnimationModifier", "Landroidx/compose/ui/Modifier;", "contentTransform", "createSizeAnimationModifier$animation", "(Landroidx/compose/animation/ContentTransform;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;", "ChildData", "SizeModifierElement", "SizeModifierNode", "animation", "shouldAnimateSize"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedContentTransitionScope<S> {
     public static final int $stable = 8;
     private State<IntSize> animatedSize;
@@ -60,7 +58,7 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         return this.transition;
     }
 
-    @Override // androidx.compose.animation.AnimatedContentTransitionScope
+    @Override
     public Alignment getContentAlignment() {
         return this.contentAlignment;
     }
@@ -77,36 +75,32 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         this.layoutDirection = layoutDirection;
     }
 
-    @Override // androidx.compose.animation.core.Transition.Segment
+    @Override
     public S getInitialState() {
         return this.transition.getSegment().getInitialState();
     }
 
-    @Override // androidx.compose.animation.core.Transition.Segment
+    @Override
     public S getTargetState() {
         return this.transition.getSegment().getTargetState();
     }
 
-    @Override // androidx.compose.animation.AnimatedContentTransitionScope
+    @Override
     public ContentTransform using(ContentTransform contentTransform, SizeTransform sizeTransform) {
         contentTransform.setSizeTransform$animation(sizeTransform);
         return contentTransform;
     }
 
-    @Override // androidx.compose.animation.AnimatedContentTransitionScope
-    /* renamed from: slideIntoContainer-mOhB8PU */
+    @Override
     public EnterTransition mo44slideIntoContainermOhB8PU(int i, FiniteAnimationSpec<IntOffset> finiteAnimationSpec, final Function1<? super Integer, Integer> function1) {
         if (m63isLeftgWo6LJ4(i)) {
-            return EnterExitTransitionKt.slideInHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>() { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideIntoContainer$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            return EnterExitTransitionKt.slideInHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -126,16 +120,13 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             });
         }
         if (m64isRightgWo6LJ4(i)) {
-            return EnterExitTransitionKt.slideInHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>() { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideIntoContainer$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            return EnterExitTransitionKt.slideInHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -153,16 +144,13 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             });
         }
         if (AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m58getUpDKzdypw())) {
-            return EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1<Integer, Integer>() { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideIntoContainer$3
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            return EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1<Integer, Integer>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -182,16 +170,13 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             });
         }
         if (AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m53getDownDKzdypw())) {
-            return EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1<Integer, Integer>() { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideIntoContainer$4
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            return EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1<Integer, Integer>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -211,7 +196,6 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         return EnterTransition.Companion.getNone();
     }
 
-    /* renamed from: isLeft-gWo6LJ4  reason: not valid java name */
     private final boolean m63isLeftgWo6LJ4(int i) {
         if (AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m55getLeftDKzdypw())) {
             return true;
@@ -222,7 +206,6 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         return AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m54getEndDKzdypw()) && this.layoutDirection == LayoutDirection.Rtl;
     }
 
-    /* renamed from: isRight-gWo6LJ4  reason: not valid java name */
     private final boolean m64isRightgWo6LJ4(int i) {
         if (AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m56getRightDKzdypw())) {
             return true;
@@ -233,29 +216,23 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         return AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m54getEndDKzdypw()) && this.layoutDirection == LayoutDirection.Ltr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: calculateOffset-emnUabE  reason: not valid java name */
     public final long m61calculateOffsetemnUabE(long j, long j2) {
         return getContentAlignment().mo4771alignKFBX0sM(j, j2, LayoutDirection.Ltr);
     }
 
-    @Override // androidx.compose.animation.AnimatedContentTransitionScope
-    /* renamed from: slideOutOfContainer-mOhB8PU */
+    @Override
     public ExitTransition mo45slideOutOfContainermOhB8PU(int i, FiniteAnimationSpec<IntOffset> finiteAnimationSpec, final Function1<? super Integer, Integer> function1) {
         if (m63isLeftgWo6LJ4(i)) {
-            return EnterExitTransitionKt.slideOutHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideOutOfContainer$1
-                final /* synthetic */ AnimatedContentTransitionScopeImpl<S> this$0;
+            return EnterExitTransitionKt.slideOutHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>(this) {
+                final AnimatedContentTransitionScopeImpl<S> this$0;
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
                 {
                     super(1);
                     this.this$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -271,19 +248,16 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             });
         }
         if (m64isRightgWo6LJ4(i)) {
-            return EnterExitTransitionKt.slideOutHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideOutOfContainer$2
-                final /* synthetic */ AnimatedContentTransitionScopeImpl<S> this$0;
+            return EnterExitTransitionKt.slideOutHorizontally(finiteAnimationSpec, new Function1<Integer, Integer>(this) {
+                final AnimatedContentTransitionScopeImpl<S> this$0;
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
                 {
                     super(1);
                     this.this$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -299,19 +273,16 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             });
         }
         if (AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m58getUpDKzdypw())) {
-            return EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1<Integer, Integer>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideOutOfContainer$3
-                final /* synthetic */ AnimatedContentTransitionScopeImpl<S> this$0;
+            return EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1<Integer, Integer>(this) {
+                final AnimatedContentTransitionScopeImpl<S> this$0;
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
                 {
                     super(1);
                     this.this$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -327,19 +298,16 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             });
         }
         if (AnimatedContentTransitionScope.SlideDirection.m49equalsimpl0(i, AnimatedContentTransitionScope.SlideDirection.Companion.m53getDownDKzdypw())) {
-            return EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1<Integer, Integer>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$slideOutOfContainer$4
-                final /* synthetic */ AnimatedContentTransitionScopeImpl<S> this$0;
+            return EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1<Integer, Integer>(this) {
+                final AnimatedContentTransitionScopeImpl<S> this$0;
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
                 {
                     super(1);
                     this.this$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Integer invoke(Integer num) {
+                @Override
+                public Integer invoke(Integer num) {
                     return invoke(num.intValue());
                 }
 
@@ -357,12 +325,10 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         return ExitTransition.Companion.getNone();
     }
 
-    /* renamed from: getMeasuredSize-YbymL2g$animation  reason: not valid java name */
     public final long m65getMeasuredSizeYbymL2g$animation() {
         return ((IntSize) this.measuredSize$delegate.getValue()).m8335unboximpl();
     }
 
-    /* renamed from: setMeasuredSize-ozmzZPI$animation  reason: not valid java name */
     public final void m66setMeasuredSizeozmzZPI$animation(long j) {
         this.measuredSize$delegate.setValue(IntSize.m8323boximpl(j));
     }
@@ -379,8 +345,6 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         this.animatedSize = state;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: getCurrentSize-YbymL2g  reason: not valid java name */
     public final long m62getCurrentSizeYbymL2g() {
         State<IntSize> state = this.animatedSize;
         return state != null ? state.getValue().m8335unboximpl() : m65getMeasuredSizeYbymL2g$animation();
@@ -448,14 +412,12 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         mutableState.setValue(Boolean.valueOf(z));
     }
 
-    /* compiled from: AnimatedContent.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u000b\u001a\u00020\f*\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\fH\u0016R+\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u00038F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\t\u0010\n\u001a\u0004\b\u0002\u0010\u0007\"\u0004\b\b\u0010\u0005¨\u0006\u000f"}, d2 = {"Landroidx/compose/animation/AnimatedContentTransitionScopeImpl$ChildData;", "Landroidx/compose/ui/layout/ParentDataModifier;", "isTarget", "", "<init>", "(Z)V", "<set-?>", "()Z", "setTarget", "isTarget$delegate", "Landroidx/compose/runtime/MutableState;", "modifyParentData", "", "Landroidx/compose/ui/unit/Density;", "parentData", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class ChildData implements ParentDataModifier {
         public static final int $stable = 0;
         private final MutableState isTarget$delegate;
 
-        @Override // androidx.compose.ui.layout.ParentDataModifier
+        @Override
         public Object modifyParentData(Density density, Object obj) {
             return this;
         }
@@ -475,24 +437,20 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AnimatedContent.kt */
     @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u00030\u0002BE\u0012\u001e\u0010\u0004\u001a\u001a\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0005R\b\u0012\u0004\u0012\u00028\u00010\b\u0012\u000e\u0010\t\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000b0\n\u0012\f\u0010\f\u001a\b\u0012\u0004\u0012\u00028\u00010\r¢\u0006\u0004\b\u000e\u0010\u000fJ\u000e\u0010\u0016\u001a\b\u0012\u0004\u0012\u00028\u00010\u0003H\u0016J\b\u0010\u0017\u001a\u00020\u0018H\u0016J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cH\u0096\u0002J\u0016\u0010\u001d\u001a\u00020\u001e2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00028\u00010\u0003H\u0016J\f\u0010 \u001a\u00020\u001e*\u00020!H\u0016R)\u0010\u0004\u001a\u001a\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0005R\b\u0012\u0004\u0012\u00028\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0019\u0010\t\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000b0\n¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0017\u0010\f\u001a\b\u0012\u0004\u0012\u00028\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006\""}, d2 = {"Landroidx/compose/animation/AnimatedContentTransitionScopeImpl$SizeModifierElement;", ExifInterface.LATITUDE_SOUTH, "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/animation/AnimatedContentTransitionScopeImpl$SizeModifierNode;", "sizeAnimation", "Landroidx/compose/animation/core/Transition$DeferredAnimation;", "Landroidx/compose/ui/unit/IntSize;", "Landroidx/compose/animation/core/AnimationVector2D;", "Landroidx/compose/animation/core/Transition;", "sizeTransform", "Landroidx/compose/runtime/State;", "Landroidx/compose/animation/SizeTransform;", "scope", "Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;", "<init>", "(Landroidx/compose/animation/core/Transition$DeferredAnimation;Landroidx/compose/runtime/State;Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;)V", "getSizeAnimation", "()Landroidx/compose/animation/core/Transition$DeferredAnimation;", "getSizeTransform", "()Landroidx/compose/runtime/State;", "getScope", "()Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;", "create", "hashCode", "", "equals", "", "other", "", "update", "", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class SizeModifierElement<S> extends ModifierNodeElement<SizeModifierNode<S>> {
+    private static final class SizeModifierElement<S> extends ModifierNodeElement<SizeModifierNode<S>> {
         private final AnimatedContentTransitionScopeImpl<S> scope;
         private final Transition<S>.DeferredAnimation<IntSize, AnimationVector2D> sizeAnimation;
         private final State<SizeTransform> sizeTransform;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public SizeModifierElement(Transition<S>.DeferredAnimation<IntSize, AnimationVector2D> deferredAnimation, State<? extends SizeTransform> state, AnimatedContentTransitionScopeImpl<S> animatedContentTransitionScopeImpl) {
             this.sizeAnimation = deferredAnimation;
             this.sizeTransform = state;
             this.scope = animatedContentTransitionScopeImpl;
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
-        public /* bridge */ /* synthetic */ void update(Modifier.Node node) {
+        @Override
+        public void update(Modifier.Node node) {
             update((SizeModifierNode) ((SizeModifierNode) node));
         }
 
@@ -508,19 +466,19 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             return this.scope;
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public SizeModifierNode<S> create() {
             return new SizeModifierNode<>(this.sizeAnimation, this.sizeTransform, this.scope);
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public int hashCode() {
             int hashCode = this.scope.hashCode() * 31;
             Transition<S>.DeferredAnimation<IntSize, AnimationVector2D> deferredAnimation = this.sizeAnimation;
             return ((hashCode + (deferredAnimation != null ? deferredAnimation.hashCode() : 0)) * 31) + this.sizeTransform.hashCode();
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public boolean equals(Object obj) {
             if (obj instanceof SizeModifierElement) {
                 SizeModifierElement sizeModifierElement = (SizeModifierElement) obj;
@@ -535,7 +493,7 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             sizeModifierNode.setScope(this.scope);
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public void inspectableProperties(InspectorInfo inspectorInfo) {
             inspectorInfo.setName("sizeTransform");
             inspectorInfo.getProperties().set("sizeAnimation", this.sizeAnimation);
@@ -544,11 +502,8 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AnimatedContent.kt */
     @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\u00020\u0002BE\u0012\u001e\u0010\u0003\u001a\u001a\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0004R\b\u0012\u0004\u0012\u00028\u00010\u0007\u0012\u000e\u0010\b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\n0\t\u0012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00028\u00010\f¢\u0006\u0004\b\r\u0010\u000eJ\u0017\u0010\u001d\u001a\u00020\u00052\u0006\u0010\u001e\u001a\u00020\u0005H\u0002¢\u0006\u0004\b\u001f\u0010 J\b\u0010!\u001a\u00020\"H\u0016J#\u0010#\u001a\u00020$*\u00020%2\u0006\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020)H\u0016¢\u0006\u0004\b*\u0010+R2\u0010\u0003\u001a\u001a\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0004R\b\u0012\u0004\u0012\u00028\u00010\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\"\u0010\b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\n0\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R \u0010\u000b\u001a\b\u0012\u0004\u0012\u00028\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR\u0010\u0010\u001b\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001c¨\u0006,"}, d2 = {"Landroidx/compose/animation/AnimatedContentTransitionScopeImpl$SizeModifierNode;", ExifInterface.LATITUDE_SOUTH, "Landroidx/compose/animation/LayoutModifierNodeWithPassThroughIntrinsics;", "sizeAnimation", "Landroidx/compose/animation/core/Transition$DeferredAnimation;", "Landroidx/compose/ui/unit/IntSize;", "Landroidx/compose/animation/core/AnimationVector2D;", "Landroidx/compose/animation/core/Transition;", "sizeTransform", "Landroidx/compose/runtime/State;", "Landroidx/compose/animation/SizeTransform;", "scope", "Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;", "<init>", "(Landroidx/compose/animation/core/Transition$DeferredAnimation;Landroidx/compose/runtime/State;Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;)V", "getSizeAnimation", "()Landroidx/compose/animation/core/Transition$DeferredAnimation;", "setSizeAnimation", "(Landroidx/compose/animation/core/Transition$DeferredAnimation;)V", "getSizeTransform", "()Landroidx/compose/runtime/State;", "setSizeTransform", "(Landroidx/compose/runtime/State;)V", "getScope", "()Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;", "setScope", "(Landroidx/compose/animation/AnimatedContentTransitionScopeImpl;)V", "lastSize", "J", "lastContinuousSizeOrDefault", "default", "lastContinuousSizeOrDefault-mzRDjE0", "(J)J", "onReset", "", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class SizeModifierNode<S> extends LayoutModifierNodeWithPassThroughIntrinsics {
+    private static final class SizeModifierNode<S> extends LayoutModifierNodeWithPassThroughIntrinsics {
         private long lastSize;
         private AnimatedContentTransitionScopeImpl<S> scope;
         private Transition<S>.DeferredAnimation<IntSize, AnimationVector2D> sizeAnimation;
@@ -587,8 +542,6 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             this.scope = animatedContentTransitionScopeImpl;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* renamed from: lastContinuousSizeOrDefault-mzRDjE0  reason: not valid java name */
         public final long m68lastContinuousSizeOrDefaultmzRDjE0(long j) {
             long j2;
             long j3 = this.lastSize;
@@ -596,7 +549,7 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             return IntSize.m8329equalsimpl0(j3, j2) ? j : this.lastSize;
         }
 
-        @Override // androidx.compose.ui.Modifier.Node
+        @Override
         public void onReset() {
             long j;
             super.onReset();
@@ -604,8 +557,7 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
             this.lastSize = j;
         }
 
-        @Override // androidx.compose.ui.node.LayoutModifierNode
-        /* renamed from: measure-3p2s80s  reason: not valid java name */
+        @Override
         public MeasureResult mo69measure3p2s80s(MeasureScope measureScope, Measurable measurable, long j) {
             final long m8335unboximpl;
             final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(j);
@@ -618,18 +570,16 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
                 final long m8326constructorimpl = IntSize.m8326constructorimpl((mo6818measureBRTryo0.getWidth() << 32) | (mo6818measureBRTryo0.getHeight() & 4294967295L));
                 Transition<S>.DeferredAnimation<IntSize, AnimationVector2D> deferredAnimation = this.sizeAnimation;
                 Intrinsics.checkNotNull(deferredAnimation);
-                State<IntSize> animate = deferredAnimation.animate(new Function1<Transition.Segment<S>, FiniteAnimationSpec<IntSize>>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$SizeModifierNode$measure$size$1
-                    final /* synthetic */ AnimatedContentTransitionScopeImpl.SizeModifierNode<S> this$0;
+                State<IntSize> animate = deferredAnimation.animate(new Function1<Transition.Segment<S>, FiniteAnimationSpec<IntSize>>(this) {
+                    final AnimatedContentTransitionScopeImpl.SizeModifierNode<S> this$0;
 
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(1);
                         this.this$0 = this;
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ FiniteAnimationSpec<IntSize> invoke(Object obj) {
+                    @Override
+                    public FiniteAnimationSpec<IntSize> invoke(Object obj) {
                         return invoke((Transition.Segment) ((Transition.Segment) obj));
                     }
 
@@ -649,23 +599,19 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
                         SizeTransform value = this.this$0.getSizeTransform().getValue();
                         return (value == null || (mo167createAnimationSpecTemP2vQ = value.mo167createAnimationSpecTemP2vQ(m8335unboximpl2, m8335unboximpl3)) == null) ? AnimationSpecKt.spring$default(0.0f, 400.0f, null, 5, null) : mo167createAnimationSpecTemP2vQ;
                     }
-                }, (Function1) ((Function1<S, IntSize>) new Function1<S, IntSize>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$SizeModifierNode$measure$size$2
-                    final /* synthetic */ AnimatedContentTransitionScopeImpl.SizeModifierNode<S> this$0;
+                }, (Function1) ((Function1<S, IntSize>) new Function1<S, IntSize>(this) {
+                    final AnimatedContentTransitionScopeImpl.SizeModifierNode<S> this$0;
 
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(1);
                         this.this$0 = this;
                     }
 
-                    /* JADX WARN: Multi-variable type inference failed */
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ IntSize invoke(Object obj) {
+                    @Override
+                    public IntSize invoke(Object obj) {
                         return IntSize.m8323boximpl(m70invokeYEO4UFw(obj));
                     }
 
-                    /* renamed from: invoke-YEO4UFw  reason: not valid java name */
                     public final long m70invokeYEO4UFw(S s) {
                         long m68lastContinuousSizeOrDefaultmzRDjE0;
                         boolean areEqual = Intrinsics.areEqual(s, this.this$0.getScope().getInitialState());
@@ -682,23 +628,20 @@ public final class AnimatedContentTransitionScopeImpl<S> implements AnimatedCont
                 m8335unboximpl = animate.getValue().m8335unboximpl();
                 this.lastSize = animate.getValue().m8335unboximpl();
             }
-            return MeasureScope.layout$default(measureScope, (int) (m8335unboximpl >> 32), (int) (m8335unboximpl & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>(this) { // from class: androidx.compose.animation.AnimatedContentTransitionScopeImpl$SizeModifierNode$measure$1
-                final /* synthetic */ AnimatedContentTransitionScopeImpl.SizeModifierNode<S> this$0;
+            return MeasureScope.layout$default(measureScope, (int) (m8335unboximpl >> 32), (int) (m8335unboximpl & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>(this) {
+                final AnimatedContentTransitionScopeImpl.SizeModifierNode<S> this$0;
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(1);
                     this.this$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                @Override
+                public Unit invoke(Placeable.PlacementScope placementScope) {
                     invoke2(placementScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(Placeable.PlacementScope placementScope) {
                     Placeable.PlacementScope.m6884place70tqf50$default(placementScope, mo6818measureBRTryo0, this.this$0.getScope().getContentAlignment().mo4771alignKFBX0sM(IntSize.m8326constructorimpl((mo6818measureBRTryo0.getWidth() << 32) | (mo6818measureBRTryo0.getHeight() & 4294967295L)), m8335unboximpl, LayoutDirection.Ltr), 0.0f, 2, null);
                 }

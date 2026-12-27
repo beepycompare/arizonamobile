@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Qm extends MessageNano {
     public static volatile Qm[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public long f742a;
+    public long f741a;
 
     public Qm() {
         a();
@@ -30,29 +27,28 @@ public final class Qm extends MessageNano {
     }
 
     public final Qm a() {
-        this.f742a = 10000L;
+        this.f741a = 10000L;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        long j = this.f742a;
+        long j = this.f741a;
         return j != 10000 ? CodedOutputByteBufferNano.computeInt64Size(1, j) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        long j = this.f742a;
+        long j = this.f741a;
         if (j != 10000) {
             codedOutputByteBufferNano.writeInt64(1, j);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Qm mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -63,7 +59,7 @@ public final class Qm extends MessageNano {
                     break;
                 }
             } else {
-                this.f742a = codedInputByteBufferNano.readInt64();
+                this.f741a = codedInputByteBufferNano.readInt64();
             }
         }
         return this;

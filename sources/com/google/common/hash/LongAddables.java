@@ -3,7 +3,6 @@ package com.google.common.hash;
 import com.google.common.base.Supplier;
 import java.util.concurrent.atomic.AtomicLong;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class LongAddables {
     private static final Supplier<LongAddable> SUPPLIER;
 
@@ -14,17 +13,15 @@ final class LongAddables {
         Supplier<LongAddable> supplier;
         try {
             new LongAdder();
-            supplier = new Supplier<LongAddable>() { // from class: com.google.common.hash.LongAddables.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // com.google.common.base.Supplier
+            supplier = new Supplier<LongAddable>() {
+                @Override
                 public LongAddable get() {
                     return new LongAdder();
                 }
             };
         } catch (Throwable unused) {
-            supplier = new Supplier<LongAddable>() { // from class: com.google.common.hash.LongAddables.2
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // com.google.common.base.Supplier
+            supplier = new Supplier<LongAddable>() {
+                @Override
                 public LongAddable get() {
                     return new PureJavaLongAddable();
                 }
@@ -37,23 +34,21 @@ final class LongAddables {
         return SUPPLIER.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class PureJavaLongAddable extends AtomicLong implements LongAddable {
+    private static final class PureJavaLongAddable extends AtomicLong implements LongAddable {
         private PureJavaLongAddable() {
         }
 
-        @Override // com.google.common.hash.LongAddable
+        @Override
         public void increment() {
             getAndIncrement();
         }
 
-        @Override // com.google.common.hash.LongAddable
+        @Override
         public void add(long x) {
             getAndAdd(x);
         }
 
-        @Override // com.google.common.hash.LongAddable
+        @Override
         public long sum() {
             return get();
         }

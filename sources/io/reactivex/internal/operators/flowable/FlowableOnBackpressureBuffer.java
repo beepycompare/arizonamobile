@@ -14,7 +14,6 @@ import io.reactivex.internal.util.BackpressureHelper;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithUpstream<T, T> {
     final int bufferSize;
     final boolean delayError;
@@ -29,12 +28,11 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
         this.onOverflow = action;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new BackpressureBufferSubscriber(subscriber, this.bufferSize, this.unbounded, this.delayError, this.onOverflow));
     }
 
-    /* loaded from: classes5.dex */
     static final class BackpressureBufferSubscriber<T> extends BasicIntQueueSubscription<T> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -2514538129242366402L;
         volatile boolean cancelled;
@@ -61,7 +59,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             this.queue = spscArrayQueue;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -70,7 +68,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (!this.queue.offer(t)) {
                 this.upstream.cancel();
@@ -89,7 +87,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -100,7 +98,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             if (this.outputFused) {
@@ -110,7 +108,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (this.outputFused || !SubscriptionHelper.validate(j)) {
                 return;
@@ -119,7 +117,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -205,7 +203,7 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -214,17 +212,17 @@ public final class FlowableOnBackpressureBuffer<T> extends AbstractFlowableWithU
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             return this.queue.poll();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.queue.isEmpty();
         }

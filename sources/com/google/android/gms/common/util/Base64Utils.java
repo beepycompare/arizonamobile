@@ -1,8 +1,6 @@
 package com.google.android.gms.common.util;
 
 import android.util.Base64;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Base64Utils {
     public static byte[] decode(String str) {
         if (str == null) {

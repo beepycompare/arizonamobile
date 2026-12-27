@@ -10,13 +10,12 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 @Metadata(d1 = {"kotlinx/coroutines/JobKt__FutureKt", "kotlinx/coroutines/JobKt__JobKt"}, k = 4, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class JobKt {
     public static final CompletableJob Job(Job job) {
         return JobKt__JobKt.Job(job);
     }
 
-    public static /* synthetic */ CompletableJob Job$default(Job job, int i, Object obj) {
+    public static CompletableJob Job$default(Job job, int i, Object obj) {
         return JobKt__JobKt.Job$default(job, i, obj);
     }
 
@@ -65,7 +64,7 @@ public final class JobKt {
         return JobKt__JobKt.invokeOnCompletion(job, z, jobNode);
     }
 
-    public static /* synthetic */ DisposableHandle invokeOnCompletion$default(Job job, boolean z, JobNode jobNode, int i, Object obj) {
+    public static DisposableHandle invokeOnCompletion$default(Job job, boolean z, JobNode jobNode, int i, Object obj) {
         return JobKt__JobKt.invokeOnCompletion$default(job, z, jobNode, i, obj);
     }
 

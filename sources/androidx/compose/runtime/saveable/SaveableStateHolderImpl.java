@@ -22,22 +22,19 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SaveableStateHolder.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\u0000\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0002\u0018\u0000  2\u00020\u0001:\u0001 B1\u0012(\b\u0002\u0010\u0002\u001a\"\u0012\u0004\u0012\u00020\u0004\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020\u0006\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u00070\u00050\u0003¢\u0006\u0004\b\b\u0010\tJ(\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00042\u0011\u0010\u0018\u001a\r\u0012\u0004\u0012\u00020\u00160\u0019¢\u0006\u0002\b\u001aH\u0017¢\u0006\u0002\u0010\u001bJ*\u0010\u001c\u001a$\u0012\u0004\u0012\u00020\u0004\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020\u0006\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u00070\u0005\u0018\u00010\u0003H\u0002J\u0010\u0010\u001d\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0004H\u0016J<\u0010\u001e\u001a\u00020\u0016*\u00020\f2&\u0010\u001f\u001a\"\u0012\u0004\u0012\u00020\u0004\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020\u0006\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u00070\u00050\u00032\u0006\u0010\u0017\u001a\u00020\u0004H\u0002R.\u0010\u0002\u001a\"\u0012\u0004\u0012\u00020\u0004\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020\u0006\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u00070\u00050\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\r\u001a\u0004\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001a\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Landroidx/compose/runtime/saveable/SaveableStateHolderImpl;", "Landroidx/compose/runtime/saveable/SaveableStateHolder;", "savedStates", "", "", "", "", "", "<init>", "(Ljava/util/Map;)V", "registries", "Landroidx/collection/MutableScatterMap;", "Landroidx/compose/runtime/saveable/SaveableStateRegistry;", "parentSaveableStateRegistry", "getParentSaveableStateRegistry", "()Landroidx/compose/runtime/saveable/SaveableStateRegistry;", "setParentSaveableStateRegistry", "(Landroidx/compose/runtime/saveable/SaveableStateRegistry;)V", "canBeSaved", "Lkotlin/Function1;", "", "SaveableStateProvider", "", "key", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "saveAll", "removeState", "saveTo", "map", "Companion", "runtime-saveable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SaveableStateHolderImpl implements SaveableStateHolder {
+final class SaveableStateHolderImpl implements SaveableStateHolder {
     public static final Companion Companion = new Companion(null);
-    private static final Saver<SaveableStateHolderImpl, ?> Saver = SaverKt.Saver(new Function2() { // from class: androidx.compose.runtime.saveable.SaveableStateHolderImpl$$ExternalSyntheticLambda3
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<SaveableStateHolderImpl, ?> Saver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Map saveAll;
             SaverScope saverScope = (SaverScope) obj;
             saveAll = ((SaveableStateHolderImpl) obj2).saveAll();
             return saveAll;
         }
-    }, new Function1() { // from class: androidx.compose.runtime.saveable.SaveableStateHolderImpl$$ExternalSyntheticLambda4
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return SaveableStateHolderImpl.Saver$lambda$1((Map) obj);
         }
@@ -51,8 +48,7 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         this(null, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SaveableStateProvider$lambda$1(SaveableStateHolderImpl saveableStateHolderImpl, Object obj, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit SaveableStateProvider$lambda$1(SaveableStateHolderImpl saveableStateHolderImpl, Object obj, Function2 function2, int i, Composer composer, int i2) {
         saveableStateHolderImpl.SaveableStateProvider(obj, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -60,15 +56,15 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
     public SaveableStateHolderImpl(Map<Object, Map<String, List<Object>>> map) {
         this.savedStates = map;
         this.registries = ScatterMapKt.mutableScatterMapOf();
-        this.canBeSaved = new Function1() { // from class: androidx.compose.runtime.saveable.SaveableStateHolderImpl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.canBeSaved = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(SaveableStateHolderImpl.canBeSaved$lambda$0(SaveableStateHolderImpl.this, obj));
             }
         };
     }
 
-    public /* synthetic */ SaveableStateHolderImpl(LinkedHashMap linkedHashMap, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public SaveableStateHolderImpl(LinkedHashMap linkedHashMap, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new LinkedHashMap() : linkedHashMap);
     }
 
@@ -80,8 +76,7 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         this.parentSaveableStateRegistry = saveableStateRegistry;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean canBeSaved$lambda$0(SaveableStateHolderImpl saveableStateHolderImpl, Object obj) {
+    static final boolean canBeSaved$lambda$0(SaveableStateHolderImpl saveableStateHolderImpl, Object obj) {
         SaveableStateRegistry saveableStateRegistry = saveableStateHolderImpl.parentSaveableStateRegistry;
         if (saveableStateRegistry != null) {
             return saveableStateRegistry.canBeSaved(obj);
@@ -89,7 +84,7 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         return true;
     }
 
-    @Override // androidx.compose.runtime.saveable.SaveableStateHolder
+    @Override
     public void SaveableStateProvider(final Object obj, final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(533563200);
@@ -131,8 +126,8 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
             boolean changedInstance = startRestartGroup.changedInstance(this) | startRestartGroup.changedInstance(obj) | startRestartGroup.changedInstance(saveableStateRegistryWrapper);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: androidx.compose.runtime.saveable.SaveableStateHolderImpl$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue2 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         DisposableEffectResult SaveableStateProvider$lambda$0$1$0;
                         SaveableStateProvider$lambda$0$1$0 = SaveableStateHolderImpl.SaveableStateProvider$lambda$0$1$0(SaveableStateHolderImpl.this, obj, saveableStateRegistryWrapper, (DisposableEffectScope) obj2);
@@ -152,8 +147,8 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.runtime.saveable.SaveableStateHolderImpl$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return SaveableStateHolderImpl.SaveableStateProvider$lambda$1(SaveableStateHolderImpl.this, obj, function2, i, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -161,15 +156,14 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult SaveableStateProvider$lambda$0$1$0(final SaveableStateHolderImpl saveableStateHolderImpl, final Object obj, final SaveableStateRegistryWrapper saveableStateRegistryWrapper, DisposableEffectScope disposableEffectScope) {
         if (saveableStateHolderImpl.registries.contains(obj)) {
             throw new IllegalArgumentException(("Key " + obj + " was used multiple times ").toString());
         }
         saveableStateHolderImpl.savedStates.remove(obj);
         saveableStateHolderImpl.registries.set(obj, saveableStateRegistryWrapper);
-        return new DisposableEffectResult() { // from class: androidx.compose.runtime.saveable.SaveableStateHolderImpl$SaveableStateProvider$lambda$0$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 MutableScatterMap mutableScatterMap;
                 Map map;
@@ -185,7 +179,6 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Map<Object, Map<String, List<Object>>> saveAll() {
         Map<Object, Map<String, List<Object>>> map = this.savedStates;
         MutableScatterMap<Object, SaveableStateRegistry> mutableScatterMap = this.registries;
@@ -222,14 +215,13 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         return map;
     }
 
-    @Override // androidx.compose.runtime.saveable.SaveableStateHolder
+    @Override
     public void removeState(Object obj) {
         if (this.registries.remove(obj) == null) {
             this.savedStates.remove(obj);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void saveTo(SaveableStateRegistry saveableStateRegistry, Map<Object, Map<String, List<Object>>> map, Object obj) {
         Map<String, List<Object>> performSave = saveableStateRegistry.performSave();
         if (performSave.isEmpty()) {
@@ -239,11 +231,9 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         }
     }
 
-    /* compiled from: SaveableStateHolder.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001b\u0010\u0004\u001a\f\u0012\u0004\u0012\u00020\u0006\u0012\u0002\b\u00030\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Landroidx/compose/runtime/saveable/SaveableStateHolderImpl$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/runtime/saveable/SaveableStateHolderImpl;", "getSaver", "()Landroidx/compose/runtime/saveable/Saver;", "runtime-saveable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -255,8 +245,7 @@ public final class SaveableStateHolderImpl implements SaveableStateHolder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SaveableStateHolderImpl Saver$lambda$1(Map map) {
+    static final SaveableStateHolderImpl Saver$lambda$1(Map map) {
         return new SaveableStateHolderImpl(map);
     }
 }

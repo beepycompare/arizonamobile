@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonateItemListBinding implements ViewBinding {
     public final ProgressBar progressBar;
     private final FrameLayout rootView;
@@ -21,7 +20,7 @@ public final class DonateItemListBinding implements ViewBinding {
         this.rvItemList = rvItemList;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -20,11 +20,8 @@ import kotlinx.datetime.DateTimeUnit;
 import kotlinx.datetime.internal.DivRemResult;
 import kotlinx.datetime.internal.MathJvmKt;
 import kotlinx.datetime.internal.MathKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Instant.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a\u0019\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0002¢\u0006\u0002\b\u0005\u001a\u001a\u0010\u0006\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004\u001a\u001c\u0010\u0006\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\t\u001a\u00020\u0004H\u0007\u001a\"\u0010\u0006\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\t\u001a\u00020\u0004\u001a\"\u0010\u000e\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\t\u001a\u00020\u0004\u001a\"\u0010\u0006\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\f\u001a\u00020\u000f2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\t\u001a\u00020\u0004\u001a\u001a\u0010\u0006\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\f\u001a\u00020\u000f2\u0006\u0010\n\u001a\u00020\u0010\u001a\u001a\u0010\u0011\u001a\u00020\b*\u00020\u00022\u0006\u0010\u0012\u001a\u00020\u00022\u0006\u0010\t\u001a\u00020\u0004\u001a\"\u0010\u0013\u001a\u00020\u000f*\u00020\u00022\u0006\u0010\u0012\u001a\u00020\u00022\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\t\u001a\u00020\u0004¨\u0006\u0014"}, d2 = {"atZone", "Ljava/time/ZonedDateTime;", "Lkotlin/time/Instant;", "zone", "Lkotlinx/datetime/TimeZone;", "atZone$InstantJvmKt__InstantKt", "plus", TypedValues.CycleType.S_WAVE_PERIOD, "Lkotlinx/datetime/DateTimePeriod;", RemoteConfigConstants.RequestFieldKey.TIME_ZONE, "unit", "Lkotlinx/datetime/DateTimeUnit;", "value", "", "minus", "", "Lkotlinx/datetime/DateTimeUnit$TimeBased;", "periodUntil", "other", "until", "kotlinx-datetime"}, k = 5, mv = {2, 1, 0}, xi = 48, xs = "kotlinx/datetime/InstantJvmKt")
-/* loaded from: classes5.dex */
-public final /* synthetic */ class InstantJvmKt__InstantKt {
+final class InstantJvmKt__InstantKt {
     private static final ZonedDateTime atZone$InstantJvmKt__InstantKt(Instant instant, TimeZone timeZone) {
         try {
             ZonedDateTime atZone = InstantConversionsJDK8Kt.toJavaInstant(instant).atZone(timeZone.getZoneId$kotlinx_datetime());
@@ -122,9 +119,9 @@ public final /* synthetic */ class InstantJvmKt__InstantKt {
             long component1 = multiplyAndDivide.component1();
             long component2 = multiplyAndDivide.component2();
             Duration.Companion companion = Duration.Companion;
-            Instant m11456plusLRDsOJo = instant.m11456plusLRDsOJo(DurationKt.toDuration(component1, DurationUnit.SECONDS));
+            Instant m11457plusLRDsOJo = instant.m11457plusLRDsOJo(DurationKt.toDuration(component1, DurationUnit.SECONDS));
             Duration.Companion companion2 = Duration.Companion;
-            return m11456plusLRDsOJo.m11456plusLRDsOJo(DurationKt.toDuration(component2, DurationUnit.NANOSECONDS));
+            return m11457plusLRDsOJo.m11457plusLRDsOJo(DurationKt.toDuration(component2, DurationUnit.NANOSECONDS));
         } catch (Exception e2) {
             e = e2;
             Exception exc = e;

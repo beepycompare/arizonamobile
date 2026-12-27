@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzha extends zzadu implements zzafd {
     private static final zzha zzp;
     private static volatile zzafj zzq;
@@ -36,71 +34,71 @@ public final class zzha extends zzadu implements zzafd {
         return zzp;
     }
 
-    public final /* synthetic */ void zzA() {
+    final void zzA() {
         this.zzb &= -5;
         this.zzg = zzp.zzg;
     }
 
-    public final /* synthetic */ void zzB(long j) {
+    final void zzB(long j) {
         this.zzb |= 8;
         this.zzh = j;
     }
 
-    public final /* synthetic */ void zzC(String str) {
+    final void zzC(String str) {
         this.zzb |= 16;
         this.zzi = str;
     }
 
-    public final /* synthetic */ void zzD() {
+    final void zzD() {
         this.zzb &= -17;
         this.zzi = zzp.zzi;
     }
 
-    public final /* synthetic */ void zzE(String str) {
+    final void zzE(String str) {
         this.zzb |= 32;
         this.zzj = str;
     }
 
-    public final /* synthetic */ void zzF() {
+    final void zzF() {
         this.zzb &= -33;
         this.zzj = zzp.zzj;
     }
 
-    public final /* synthetic */ void zzG(String str) {
+    final void zzG(String str) {
         this.zzb |= 64;
         this.zzk = str;
     }
 
-    public final /* synthetic */ void zzH() {
+    final void zzH() {
         this.zzb &= -65;
         this.zzk = zzp.zzk;
     }
 
-    public final /* synthetic */ void zzI(long j) {
+    final void zzI(long j) {
         this.zzb |= 128;
         this.zzl = j;
     }
 
-    public final /* synthetic */ Map zzJ() {
+    final Map zzJ() {
         if (!this.zzm.zze()) {
             this.zzm = this.zzm.zzc();
         }
         return this.zzm;
     }
 
-    public final /* synthetic */ Map zzK() {
+    final Map zzK() {
         if (!this.zzn.zze()) {
             this.zzn = this.zzn.zzc();
         }
         return this.zzn;
     }
 
-    public final /* synthetic */ void zzL(String str) {
+    final void zzL(String str) {
         this.zzb |= 256;
         this.zzo = str;
     }
 
-    public final /* synthetic */ void zzM() {
+    final void zzM() {
         this.zzb &= -257;
         this.zzo = zzp.zzo;
     }
@@ -177,33 +175,33 @@ public final class zzha extends zzadu implements zzafd {
         return this.zzo;
     }
 
-    public final /* synthetic */ void zzv(String str) {
+    final void zzv(String str) {
         this.zzb |= 1;
         this.zze = str;
     }
 
-    public final /* synthetic */ void zzw() {
+    final void zzw() {
         this.zzb &= -2;
         this.zze = zzp.zze;
     }
 
-    public final /* synthetic */ void zzx(String str) {
+    final void zzx(String str) {
         this.zzb |= 2;
         this.zzf = str;
     }
 
-    public final /* synthetic */ void zzy() {
+    final void zzy() {
         this.zzb &= -3;
         this.zzf = zzp.zzf;
     }
 
-    public final /* synthetic */ void zzz(String str) {
+    final void zzz(String str) {
         this.zzb |= 4;
         this.zzg = str;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

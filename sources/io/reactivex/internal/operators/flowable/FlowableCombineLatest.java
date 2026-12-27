@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableCombineLatest<T, R> extends Flowable<R> {
     final Publisher<? extends T>[] array;
     final int bufferSize;
@@ -43,7 +42,7 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super R> subscriber) {
         int length;
         Publisher<? extends T>[] publisherArr = this.array;
@@ -94,7 +93,6 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class CombineLatestCoordinator<T, R> extends BasicIntQueueSubscription<R> {
         private static final long serialVersionUID = -5082275438355852221L;
         volatile boolean cancelled;
@@ -126,7 +124,7 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
             this.delayErrors = z;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -134,7 +132,7 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             cancelAll();
@@ -329,7 +327,7 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 4) != 0) {
                 return 0;
@@ -339,7 +337,7 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
             return i2;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public R poll() throws Exception {
             Object poll = this.queue.poll();
             if (poll == null) {
@@ -350,20 +348,18 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
             return r;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.queue.isEmpty();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CombineLatestInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T> {
+    static final class CombineLatestInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -8730235182291002949L;
         final int index;
         final int limit;
@@ -378,22 +374,22 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
             this.limit = i2 - (i2 >> 2);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, this.prefetch);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.parent.innerValue(this.index, t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(this.index, th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.innerComplete(this.index);
         }
@@ -413,12 +409,11 @@ public final class FlowableCombineLatest<T, R> extends Flowable<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return FlowableCombineLatest.this.combiner.apply(new Object[]{t});
         }

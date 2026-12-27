@@ -4,19 +4,17 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: Composition.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$CompositionKt {
     public static final ComposableSingletons$CompositionKt INSTANCE = new ComposableSingletons$CompositionKt();
-    private static Function2<Composer, Integer, Unit> lambda$954879418 = ComposableLambdaKt.composableLambdaInstance(954879418, false, new Function2() { // from class: androidx.compose.runtime.ComposableSingletons$CompositionKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> lambda$954879418 = ComposableLambdaKt.composableLambdaInstance(954879418, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$CompositionKt.lambda_954879418$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1918065384 = ComposableLambdaKt.composableLambdaInstance(1918065384, false, new Function2() { // from class: androidx.compose.runtime.ComposableSingletons$CompositionKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> lambda$1918065384 = ComposableLambdaKt.composableLambdaInstance(1918065384, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$CompositionKt.lambda_1918065384$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
@@ -30,8 +28,7 @@ public final class ComposableSingletons$CompositionKt {
         return lambda$954879418;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_954879418$lambda$0(Composer composer, int i) {
+    static final Unit lambda_954879418$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C:Composition.kt#9igjgp");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -46,8 +43,7 @@ public final class ComposableSingletons$CompositionKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1918065384$lambda$0(Composer composer, int i) {
+    static final Unit lambda_1918065384$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C:Composition.kt#9igjgp");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {

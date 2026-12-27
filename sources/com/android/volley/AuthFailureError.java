@@ -1,7 +1,6 @@
 package com.android.volley;
 
 import android.content.Intent;
-/* loaded from: classes3.dex */
 public class AuthFailureError extends VolleyError {
     private Intent mResolutionIntent;
 
@@ -28,7 +27,7 @@ public class AuthFailureError extends VolleyError {
         return this.mResolutionIntent;
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String getMessage() {
         if (this.mResolutionIntent != null) {
             return "User needs to (re)enter credentials.";

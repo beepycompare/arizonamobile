@@ -1,13 +1,11 @@
 package com.google.android.material.resources;
 
 import android.graphics.Typeface;
-/* loaded from: classes4.dex */
 public final class CancelableFontCallback extends TextAppearanceFontCallback {
     private final ApplyFont applyFont;
     private boolean cancelled;
     private final Typeface fallbackFont;
 
-    /* loaded from: classes4.dex */
     public interface ApplyFont {
         void apply(Typeface typeface);
     }
@@ -17,12 +15,12 @@ public final class CancelableFontCallback extends TextAppearanceFontCallback {
         this.applyFont = applyFont;
     }
 
-    @Override // com.google.android.material.resources.TextAppearanceFontCallback
+    @Override
     public void onFontRetrieved(Typeface typeface, boolean z) {
         updateIfNotCancelled(typeface);
     }
 
-    @Override // com.google.android.material.resources.TextAppearanceFontCallback
+    @Override
     public void onFontRetrievalFailed(int i) {
         updateIfNotCancelled(this.fallbackFont);
     }

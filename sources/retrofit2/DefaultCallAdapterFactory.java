@@ -11,17 +11,15 @@ import okhttp3.Request;
 import okio.Timeout;
 import retrofit2.CallAdapter;
 import retrofit2.DefaultCallAdapterFactory;
-/* loaded from: classes6.dex */
 final class DefaultCallAdapterFactory extends CallAdapter.Factory {
     @Nullable
     private final Executor callbackExecutor;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DefaultCallAdapterFactory(@Nullable Executor executor) {
+    DefaultCallAdapterFactory(@Nullable Executor executor) {
         this.callbackExecutor = executor;
     }
 
-    @Override // retrofit2.CallAdapter.Factory
+    @Override
     @Nullable
     public CallAdapter<?, ?> get(Type type, Annotation[] annotationArr, Retrofit retrofit) {
         if (getRawType(type) != Call.class) {
@@ -32,22 +30,20 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
         }
         final Type parameterUpperBound = Utils.getParameterUpperBound(0, (ParameterizedType) type);
         final Executor executor = Utils.isAnnotationPresent(annotationArr, SkipCallbackExecutor.class) ? null : this.callbackExecutor;
-        return new CallAdapter<Object, Call<?>>() { // from class: retrofit2.DefaultCallAdapterFactory.1
-            @Override // retrofit2.CallAdapter
+        return new CallAdapter<Object, Call<?>>() {
+            @Override
             public Type responseType() {
                 return parameterUpperBound;
             }
 
-            @Override // retrofit2.CallAdapter
+            @Override
             public Call<?> adapt(Call<Object> call) {
                 return executor == null ? call : new ExecutorCallbackCall(executor, call);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class ExecutorCallbackCall<T> implements Call<T> {
+    static final class ExecutorCallbackCall<T> implements Call<T> {
         final Executor callbackExecutor;
         final Call<T> delegate;
 
@@ -56,37 +52,32 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
             this.delegate = call;
         }
 
-        @Override // retrofit2.Call
+        @Override
         public void enqueue(Callback<T> callback) {
             Objects.requireNonNull(callback, "callback == null");
             this.delegate.enqueue(new AnonymousClass1(callback));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1  reason: invalid class name */
-        /* loaded from: classes6.dex */
-        public class AnonymousClass1 implements Callback<T> {
-            final /* synthetic */ Callback val$callback;
+        class AnonymousClass1 implements Callback<T> {
+            final Callback val$callback;
 
             AnonymousClass1(Callback callback) {
                 this.val$callback = callback;
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onResponse(Call<T> call, final Response<T> response) {
                 Executor executor = ExecutorCallbackCall.this.callbackExecutor;
                 final Callback callback = this.val$callback;
-                executor.execute(new Runnable() { // from class: retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
-                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11876xddacc936(callback, response);
+                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11877xddacc936(callback, response);
                     }
                 });
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* renamed from: lambda$onResponse$0$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1  reason: not valid java name */
-            public /* synthetic */ void m11876xddacc936(Callback callback, Response response) {
+            void m11877xddacc936(Callback callback, Response response) {
                 boolean isCanceled = ExecutorCallbackCall.this.delegate.isCanceled();
                 ExecutorCallbackCall executorCallbackCall = ExecutorCallbackCall.this;
                 if (isCanceled) {
@@ -96,56 +87,54 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* renamed from: lambda$onFailure$1$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1  reason: not valid java name */
-            public /* synthetic */ void m11875x714e864(Callback callback, Throwable th) {
+            void m11876x714e864(Callback callback, Throwable th) {
                 callback.onFailure(ExecutorCallbackCall.this, th);
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<T> call, final Throwable th) {
                 Executor executor = ExecutorCallbackCall.this.callbackExecutor;
                 final Callback callback = this.val$callback;
-                executor.execute(new Runnable() { // from class: retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
-                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11875x714e864(callback, th);
+                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11876x714e864(callback, th);
                     }
                 });
             }
         }
 
-        @Override // retrofit2.Call
+        @Override
         public boolean isExecuted() {
             return this.delegate.isExecuted();
         }
 
-        @Override // retrofit2.Call
+        @Override
         public Response<T> execute() throws IOException {
             return this.delegate.execute();
         }
 
-        @Override // retrofit2.Call
+        @Override
         public void cancel() {
             this.delegate.cancel();
         }
 
-        @Override // retrofit2.Call
+        @Override
         public boolean isCanceled() {
             return this.delegate.isCanceled();
         }
 
-        @Override // retrofit2.Call
+        @Override
         public Call<T> clone() {
-            return new ExecutorCallbackCall(this.callbackExecutor, this.delegate.mo9840clone());
+            return new ExecutorCallbackCall(this.callbackExecutor, this.delegate.mo9841clone());
         }
 
-        @Override // retrofit2.Call
+        @Override
         public Request request() {
             return this.delegate.request();
         }
 
-        @Override // retrofit2.Call
+        @Override
         public Timeout timeout() {
             return this.delegate.timeout();
         }

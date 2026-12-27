@@ -18,9 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class RadialViewGroup extends ConstraintLayout {
+class RadialViewGroup extends ConstraintLayout {
     static final int LEVEL_1 = 1;
     static final int LEVEL_2 = 2;
     static final float LEVEL_RADIUS_RATIO = 0.66f;
@@ -43,8 +41,8 @@ public class RadialViewGroup extends ConstraintLayout {
         setBackground(createBackground());
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RadialViewGroup, i, 0);
         this.radius = obtainStyledAttributes.getDimensionPixelSize(R.styleable.RadialViewGroup_materialCircleRadius, 0);
-        this.updateLayoutParametersRunnable = new Runnable() { // from class: com.google.android.material.timepicker.RadialViewGroup$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.updateLayoutParametersRunnable = new Runnable() {
+            @Override
             public final void run() {
                 RadialViewGroup.this.updateLayoutParams();
             }
@@ -60,12 +58,12 @@ public class RadialViewGroup extends ConstraintLayout {
         return this.background;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundColor(int i) {
         this.background.setFillColor(ColorStateList.valueOf(i));
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
         if (view.getId() == -1) {
@@ -74,7 +72,7 @@ public class RadialViewGroup extends ConstraintLayout {
         updateLayoutParamsAsync();
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup
+    @Override
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         updateLayoutParamsAsync();
@@ -88,14 +86,13 @@ public class RadialViewGroup extends ConstraintLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
         updateLayoutParams();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void updateLayoutParams() {
+    protected void updateLayoutParams() {
         ConstraintSet constraintSet = new ConstraintSet();
         constraintSet.clone(this);
         HashMap hashMap = new HashMap();

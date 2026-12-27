@@ -3,34 +3,33 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.ReporterConfig;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
-/* loaded from: classes5.dex */
-public final class Ei implements InterfaceC0525qb {
-    @Override // io.appmetrica.analytics.impl.InterfaceC0525qb, io.appmetrica.analytics.impl.InterfaceC0550rb
-    public final InterfaceC0525qb a() {
+public final class Ei implements InterfaceC0526qb {
+    @Override
+    public final InterfaceC0526qb a() {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0525qb
+    @Override
     public final void a(ReporterConfig reporterConfig) {
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0525qb
-    public final InterfaceC0369kb b(AppMetricaConfig appMetricaConfig, PublicLogger publicLogger, C0436n0 c0436n0) {
+    @Override
+    public final InterfaceC0370kb b(AppMetricaConfig appMetricaConfig, PublicLogger publicLogger, C0437n0 c0437n0) {
         return new Yc();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0525qb
-    public final InterfaceC0499pb b(ReporterConfig reporterConfig) {
+    @Override
+    public final InterfaceC0500pb b(ReporterConfig reporterConfig) {
         return new Bi();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0525qb
-    public final InterfaceC0369kb a(AppMetricaConfig appMetricaConfig, PublicLogger publicLogger, C0436n0 c0436n0) {
+    @Override
+    public final InterfaceC0370kb a(AppMetricaConfig appMetricaConfig, PublicLogger publicLogger, C0437n0 c0437n0) {
         return new Yc();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0525qb
-    public final InterfaceC0602tb a(AppMetricaConfig appMetricaConfig) {
+    @Override
+    public final InterfaceC0603tb a(AppMetricaConfig appMetricaConfig) {
         return new Bi();
     }
 }

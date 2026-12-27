@@ -6,22 +6,16 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public class PluginErrorDetails {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final String f1410a;
+    private final String f1409a;
     private final String b;
     private final ArrayList c;
     private final String d;
     private final String e;
     private final Map f;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-
-        /* renamed from: a  reason: collision with root package name */
-        private String f1411a;
+        private String f1410a;
         private String b;
         private List c;
         private String d;
@@ -29,11 +23,11 @@ public class PluginErrorDetails {
         private Map f;
 
         public PluginErrorDetails build() {
-            return new PluginErrorDetails(this.f1411a, this.b, (List) WrapUtils.getOrDefault(this.c, new ArrayList()), this.d, this.e, (Map) WrapUtils.getOrDefault(this.f, new HashMap()), 0);
+            return new PluginErrorDetails(this.f1410a, this.b, (List) WrapUtils.getOrDefault(this.c, new ArrayList()), this.d, this.e, (Map) WrapUtils.getOrDefault(this.f, new HashMap()), 0);
         }
 
         public Builder withExceptionClass(String str) {
-            this.f1411a = str;
+            this.f1410a = str;
             return this;
         }
 
@@ -63,7 +57,6 @@ public class PluginErrorDetails {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class Platform {
         public static final String CORDOVA = "cordova";
         public static final String FLUTTER = "flutter";
@@ -73,12 +66,12 @@ public class PluginErrorDetails {
         public static final String XAMARIN = "xamarin";
     }
 
-    /* synthetic */ PluginErrorDetails(String str, String str2, List list, String str3, String str4, Map map, int i) {
+    PluginErrorDetails(String str, String str2, List list, String str3, String str4, Map map, int i) {
         this(str, str2, list, str3, str4, map);
     }
 
     public String getExceptionClass() {
-        return this.f1410a;
+        return this.f1409a;
     }
 
     public String getMessage() {
@@ -102,7 +95,7 @@ public class PluginErrorDetails {
     }
 
     private PluginErrorDetails(String str, String str2, List list, String str3, String str4, Map map) {
-        this.f1410a = str;
+        this.f1409a = str;
         this.b = str2;
         this.c = new ArrayList(list);
         this.d = str3;

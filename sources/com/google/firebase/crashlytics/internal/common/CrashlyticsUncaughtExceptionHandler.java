@@ -5,7 +5,6 @@ import com.google.firebase.crashlytics.internal.Logger;
 import com.google.firebase.crashlytics.internal.settings.SettingsProvider;
 import java.lang.Thread;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes4.dex */
 class CrashlyticsUncaughtExceptionHandler implements Thread.UncaughtExceptionHandler {
     private final CrashListener crashListener;
     private final Thread.UncaughtExceptionHandler defaultHandler;
@@ -13,7 +12,6 @@ class CrashlyticsUncaughtExceptionHandler implements Thread.UncaughtExceptionHan
     private final CrashlyticsNativeComponent nativeComponent;
     private final SettingsProvider settingsProvider;
 
-    /* loaded from: classes4.dex */
     interface CrashListener {
         void onUncaughtException(SettingsProvider settingsProvider, Thread thread, Throwable th);
     }
@@ -25,58 +23,79 @@ class CrashlyticsUncaughtExceptionHandler implements Thread.UncaughtExceptionHan
         this.nativeComponent = crashlyticsNativeComponent;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0033, code lost:
-        com.google.firebase.crashlytics.internal.Logger.getLogger().d("Completed exception processing, but no default exception handler.");
-        java.lang.System.exit(1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x003d, code lost:
-        r7.isHandlingException.set(false);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0042, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0051, code lost:
-        if (r7.defaultHandler == null) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0024, code lost:
-        if (r7.defaultHandler != null) goto L8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0026, code lost:
-        com.google.firebase.crashlytics.internal.Logger.getLogger().d("Completed exception processing. Invoking default exception handler.");
-        r7.defaultHandler.uncaughtException(r8, r9);
-     */
-    /* JADX WARN: Finally extract failed */
-    @Override // java.lang.Thread.UncaughtExceptionHandler
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void uncaughtException(Thread thread, Throwable th) {
-        this.isHandlingException.set(true);
-        try {
-            try {
-                if (shouldRecordUncaughtException(thread, th)) {
-                    this.crashListener.onUncaughtException(this.settingsProvider, thread, th);
-                } else {
-                    Logger.getLogger().d("Uncaught exception will not be recorded by Crashlytics.");
-                }
-            } catch (Exception e) {
-                Logger.getLogger().e("An error occurred in the uncaught exception handler", e);
-            }
-        } catch (Throwable th2) {
-            if (this.defaultHandler != null) {
-                Logger.getLogger().d("Completed exception processing. Invoking default exception handler.");
-                this.defaultHandler.uncaughtException(thread, th);
-            } else {
-                Logger.getLogger().d("Completed exception processing, but no default exception handler.");
-                System.exit(1);
-            }
-            this.isHandlingException.set(false);
-            throw th2;
-        }
+    public void uncaughtException(java.lang.Thread r8, java.lang.Throwable r9) {
+        /*
+            r7 = this;
+            java.lang.String r0 = "Completed exception processing. Invoking default exception handler."
+            java.lang.String r1 = "Completed exception processing, but no default exception handler."
+            java.util.concurrent.atomic.AtomicBoolean r2 = r7.isHandlingException
+            r3 = 1
+            r2.set(r3)
+            r2 = 0
+            boolean r4 = r7.shouldRecordUncaughtException(r8, r9)     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L45
+            if (r4 == 0) goto L19
+            com.google.firebase.crashlytics.internal.common.CrashlyticsUncaughtExceptionHandler$CrashListener r4 = r7.crashListener     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L45
+            com.google.firebase.crashlytics.internal.settings.SettingsProvider r5 = r7.settingsProvider     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L45
+            r4.onUncaughtException(r5, r8, r9)     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L45
+            goto L22
+        L19:
+            com.google.firebase.crashlytics.internal.Logger r4 = com.google.firebase.crashlytics.internal.Logger.getLogger()     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L45
+            java.lang.String r5 = "Uncaught exception will not be recorded by Crashlytics."
+            r4.d(r5)     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L45
+        L22:
+            java.lang.Thread$UncaughtExceptionHandler r4 = r7.defaultHandler
+            if (r4 == 0) goto L33
+        L26:
+            com.google.firebase.crashlytics.internal.Logger r1 = com.google.firebase.crashlytics.internal.Logger.getLogger()
+            r1.d(r0)
+            java.lang.Thread$UncaughtExceptionHandler r0 = r7.defaultHandler
+            r0.uncaughtException(r8, r9)
+            goto L3d
+        L33:
+            com.google.firebase.crashlytics.internal.Logger r8 = com.google.firebase.crashlytics.internal.Logger.getLogger()
+            r8.d(r1)
+            java.lang.System.exit(r3)
+        L3d:
+            java.util.concurrent.atomic.AtomicBoolean r7 = r7.isHandlingException
+            r7.set(r2)
+            return
+        L43:
+            r4 = move-exception
+            goto L54
+        L45:
+            r4 = move-exception
+            com.google.firebase.crashlytics.internal.Logger r5 = com.google.firebase.crashlytics.internal.Logger.getLogger()     // Catch: java.lang.Throwable -> L43
+            java.lang.String r6 = "An error occurred in the uncaught exception handler"
+            r5.e(r6, r4)     // Catch: java.lang.Throwable -> L43
+            java.lang.Thread$UncaughtExceptionHandler r4 = r7.defaultHandler
+            if (r4 == 0) goto L33
+            goto L26
+        L54:
+            java.lang.Thread$UncaughtExceptionHandler r5 = r7.defaultHandler
+            if (r5 == 0) goto L65
+            com.google.firebase.crashlytics.internal.Logger r1 = com.google.firebase.crashlytics.internal.Logger.getLogger()
+            r1.d(r0)
+            java.lang.Thread$UncaughtExceptionHandler r0 = r7.defaultHandler
+            r0.uncaughtException(r8, r9)
+            goto L6f
+        L65:
+            com.google.firebase.crashlytics.internal.Logger r8 = com.google.firebase.crashlytics.internal.Logger.getLogger()
+            r8.d(r1)
+            java.lang.System.exit(r3)
+        L6f:
+            java.util.concurrent.atomic.AtomicBoolean r7 = r7.isHandlingException
+            r7.set(r2)
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.crashlytics.internal.common.CrashlyticsUncaughtExceptionHandler.uncaughtException(java.lang.Thread, java.lang.Throwable):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isHandlingException() {
+    boolean isHandlingException() {
         return this.isHandlingException.get();
     }
 

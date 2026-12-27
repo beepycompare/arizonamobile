@@ -3,13 +3,12 @@ package androidx.constraintlayout.core.state.helpers;
 import androidx.constraintlayout.core.state.ConstraintReference;
 import androidx.constraintlayout.core.state.State;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class HorizontalChainReference extends ChainReference {
     public HorizontalChainReference(State state) {
         super(state, State.Helper.HORIZONTAL_CHAIN);
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         Iterator<Object> it = this.mReferences.iterator();
         while (it.hasNext()) {
@@ -79,10 +78,8 @@ public class HorizontalChainReference extends ChainReference {
         }
     }
 
-    /* renamed from: androidx.constraintlayout.core.state.helpers.HorizontalChainReference$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Chain;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$state$State$Chain;
 
         static {
             int[] iArr = new int[State.Chain.values().length];

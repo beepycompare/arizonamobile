@@ -12,18 +12,13 @@ import android.os.Looper;
 import android.util.Log;
 import android.util.SparseArray;
 import android.util.TypedValue;
-import androidx.core.content.res.FontResourcesParserCompat;
 import androidx.core.content.res.ResourcesCompat;
-import androidx.core.graphics.TypefaceCompat;
 import androidx.core.util.ObjectsCompat;
 import androidx.core.util.Preconditions;
-import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Iterator;
 import java.util.WeakHashMap;
-import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public final class ResourcesCompat {
     public static final int ID_NULL = 0;
     private static final String TAG = "ResourcesCompat";
@@ -124,9 +119,7 @@ public final class ResourcesCompat {
         return typedValue;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class ColorStateListCacheKey {
+    private static final class ColorStateListCacheKey {
         final Resources mResources;
         final Resources.Theme mTheme;
 
@@ -153,9 +146,7 @@ public final class ResourcesCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ColorStateListCacheEntry {
+    private static class ColorStateListCacheEntry {
         final Configuration mConfiguration;
         final int mThemeHash;
         final ColorStateList mValue;
@@ -193,17 +184,14 @@ public final class ResourcesCompat {
         return loadFont(context, i, new TypedValue(), 0, null, null, false, true);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class FontCallback {
-        /* renamed from: onFontRetrievalFailed */
         public abstract void m8678xb24343b7(int i);
 
-        /* renamed from: onFontRetrieved */
         public abstract void m8679x46c88379(Typeface typeface);
 
         public final void callbackSuccessAsync(final Typeface typeface, Handler handler) {
-            getHandler(handler).post(new Runnable() { // from class: androidx.core.content.res.ResourcesCompat$FontCallback$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            getHandler(handler).post(new Runnable() {
+                @Override
                 public final void run() {
                     ResourcesCompat.FontCallback.this.m8679x46c88379(typeface);
                 }
@@ -211,8 +199,8 @@ public final class ResourcesCompat {
         }
 
         public final void callbackFailAsync(final int i, Handler handler) {
-            getHandler(handler).post(new Runnable() { // from class: androidx.core.content.res.ResourcesCompat$FontCallback$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            getHandler(handler).post(new Runnable() {
+                @Override
                 public final void run() {
                     ResourcesCompat.FontCallback.this.m8678xb24343b7(i);
                 }
@@ -250,77 +238,135 @@ public final class ResourcesCompat {
         return loadFont;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00ae  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static Typeface loadFont(Context context, Resources resources, TypedValue typedValue, int i, int i2, FontCallback fontCallback, Handler handler, boolean z, boolean z2) {
-        if (typedValue.string == null) {
-            throw new Resources.NotFoundException("Resource \"" + resources.getResourceName(i) + "\" (" + Integer.toHexString(i) + ") is not a Font: " + typedValue);
-        }
-        String obj = typedValue.string.toString();
-        if (!obj.startsWith("res/")) {
-            if (fontCallback != null) {
-                fontCallback.callbackFailAsync(-3, handler);
-            }
-            return null;
-        }
-        Typeface findFromCache = TypefaceCompat.findFromCache(resources, i, obj, typedValue.assetCookie, i2);
-        if (findFromCache != null) {
-            if (fontCallback != null) {
-                fontCallback.callbackSuccessAsync(findFromCache, handler);
-            }
-            return findFromCache;
-        } else if (z2) {
-            return null;
-        } else {
-            try {
-                if (obj.toLowerCase().endsWith(".xml")) {
-                    FontResourcesParserCompat.FamilyResourceEntry parse = FontResourcesParserCompat.parse(resources.getXml(i), resources);
-                    if (parse == null) {
-                        Log.e(TAG, "Failed to find font-family tag");
-                        if (fontCallback != null) {
-                            fontCallback.callbackFailAsync(-3, handler);
-                        }
-                        return null;
-                    }
-                    try {
-                        return TypefaceCompat.createFromResourcesFamilyXml(context, parse, resources, i, obj, typedValue.assetCookie, i2, fontCallback, handler, z);
-                    } catch (IOException e) {
-                        e = e;
-                        obj = obj;
-                        Log.e(TAG, "Failed to read xml resource " + obj, e);
-                        if (fontCallback != null) {
-                            fontCallback.callbackFailAsync(-3, handler);
-                        }
-                        return null;
-                    } catch (XmlPullParserException e2) {
-                        e = e2;
-                        obj = obj;
-                        Log.e(TAG, "Failed to parse xml resource " + obj, e);
-                        if (fontCallback != null) {
-                        }
-                        return null;
-                    }
-                }
-                Typeface createFromResourcesFontFile = TypefaceCompat.createFromResourcesFontFile(context, resources, i, obj, typedValue.assetCookie, i2);
-                if (fontCallback != null) {
-                    if (createFromResourcesFontFile != null) {
-                        fontCallback.callbackSuccessAsync(createFromResourcesFontFile, handler);
-                        return createFromResourcesFontFile;
-                    }
-                    fontCallback.callbackFailAsync(-3, handler);
-                }
-                return createFromResourcesFontFile;
-            } catch (IOException e3) {
-                e = e3;
-            } catch (XmlPullParserException e4) {
-                e = e4;
-            }
-        }
+    private static android.graphics.Typeface loadFont(android.content.Context r13, android.content.res.Resources r14, android.util.TypedValue r15, int r16, int r17, androidx.core.content.res.ResourcesCompat.FontCallback r18, android.os.Handler r19, boolean r20, boolean r21) {
+        /*
+            r2 = r16
+            r7 = r18
+            r8 = r19
+            java.lang.String r10 = "ResourcesCompat"
+            java.lang.CharSequence r0 = r15.string
+            if (r0 == 0) goto Lb2
+            java.lang.CharSequence r0 = r15.string
+            java.lang.String r3 = r0.toString()
+            java.lang.String r0 = "res/"
+            boolean r0 = r3.startsWith(r0)
+            r11 = -3
+            r12 = 0
+            if (r0 != 0) goto L22
+            if (r7 == 0) goto L21
+            r7.callbackFailAsync(r11, r8)
+        L21:
+            return r12
+        L22:
+            int r0 = r15.assetCookie
+            r5 = r17
+            android.graphics.Typeface r0 = androidx.core.graphics.TypefaceCompat.findFromCache(r14, r2, r3, r0, r5)
+            if (r0 == 0) goto L32
+            if (r7 == 0) goto L31
+            r7.callbackSuccessAsync(r0, r8)
+        L31:
+            return r0
+        L32:
+            if (r21 == 0) goto L35
+            return r12
+        L35:
+            java.lang.String r0 = r3.toLowerCase()     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            java.lang.String r1 = ".xml"
+            boolean r0 = r0.endsWith(r1)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            if (r0 == 0) goto L6b
+            android.content.res.XmlResourceParser r0 = r14.getXml(r2)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            androidx.core.content.res.FontResourcesParserCompat$FamilyResourceEntry r1 = androidx.core.content.res.FontResourcesParserCompat.parse(r0, r14)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            if (r1 != 0) goto L56
+            java.lang.String r13 = "Failed to find font-family tag"
+            android.util.Log.e(r10, r13)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            if (r7 == 0) goto L55
+            r7.callbackFailAsync(r11, r8)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+        L55:
+            return r12
+        L56:
+            int r5 = r15.assetCookie     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            r0 = r13
+            r6 = r17
+            r9 = r20
+            r4 = r3
+            r3 = r2
+            r2 = r14
+            android.graphics.Typeface r13 = androidx.core.graphics.TypefaceCompat.createFromResourcesFamilyXml(r0, r1, r2, r3, r4, r5, r6, r7, r8, r9)     // Catch: java.io.IOException -> L65 org.xmlpull.v1.XmlPullParserException -> L68
+            return r13
+        L65:
+            r0 = move-exception
+            r3 = r4
+            goto L84
+        L68:
+            r0 = move-exception
+            r3 = r4
+            goto L99
+        L6b:
+            int r4 = r15.assetCookie     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            r0 = r13
+            r1 = r14
+            r2 = r16
+            r5 = r17
+            android.graphics.Typeface r13 = androidx.core.graphics.TypefaceCompat.createFromResourcesFontFile(r0, r1, r2, r3, r4, r5)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            if (r7 == 0) goto L82
+            if (r13 == 0) goto L7f
+            r7.callbackSuccessAsync(r13, r8)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+            return r13
+        L7f:
+            r7.callbackFailAsync(r11, r8)     // Catch: java.io.IOException -> L83 org.xmlpull.v1.XmlPullParserException -> L98
+        L82:
+            return r13
+        L83:
+            r0 = move-exception
+        L84:
+            r13 = r0
+            java.lang.StringBuilder r14 = new java.lang.StringBuilder
+            java.lang.String r15 = "Failed to read xml resource "
+            r14.<init>(r15)
+            java.lang.StringBuilder r14 = r14.append(r3)
+            java.lang.String r14 = r14.toString()
+            android.util.Log.e(r10, r14, r13)
+            goto Lac
+        L98:
+            r0 = move-exception
+        L99:
+            r13 = r0
+            java.lang.StringBuilder r14 = new java.lang.StringBuilder
+            java.lang.String r15 = "Failed to parse xml resource "
+            r14.<init>(r15)
+            java.lang.StringBuilder r14 = r14.append(r3)
+            java.lang.String r14 = r14.toString()
+            android.util.Log.e(r10, r14, r13)
+        Lac:
+            if (r7 == 0) goto Lb1
+            r7.callbackFailAsync(r11, r8)
+        Lb1:
+            return r12
+        Lb2:
+            android.content.res.Resources$NotFoundException r13 = new android.content.res.Resources$NotFoundException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r3 = "Resource \""
+            r0.<init>(r3)
+            java.lang.String r14 = r14.getResourceName(r2)
+            java.lang.StringBuilder r14 = r0.append(r14)
+            java.lang.String r0 = "\" ("
+            java.lang.StringBuilder r14 = r14.append(r0)
+            java.lang.String r0 = java.lang.Integer.toHexString(r2)
+            java.lang.StringBuilder r14 = r14.append(r0)
+            java.lang.String r0 = ") is not a Font: "
+            java.lang.StringBuilder r14 = r14.append(r0)
+            java.lang.StringBuilder r14 = r14.append(r15)
+            java.lang.String r14 = r14.toString()
+            r13.<init>(r14)
+            throw r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.content.res.ResourcesCompat.loadFont(android.content.Context, android.content.res.Resources, android.util.TypedValue, int, int, androidx.core.content.res.ResourcesCompat$FontCallback, android.os.Handler, boolean, boolean):android.graphics.Typeface");
     }
 
-    /* loaded from: classes2.dex */
     static class Api29Impl {
         private Api29Impl() {
         }
@@ -333,7 +379,6 @@ public final class ResourcesCompat {
     private ResourcesCompat() {
     }
 
-    /* loaded from: classes2.dex */
     public static final class ThemeCompat {
         private ThemeCompat() {
         }
@@ -346,7 +391,6 @@ public final class ResourcesCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         static class Api29Impl {
             private Api29Impl() {
             }
@@ -356,7 +400,6 @@ public final class ResourcesCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         static class Api23Impl {
             private static Method sRebaseMethod;
             private static boolean sRebaseMethodFetched;

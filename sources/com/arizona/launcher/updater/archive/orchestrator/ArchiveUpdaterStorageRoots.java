@@ -6,9 +6,7 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveUpdaterStorageRoots.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0081\b\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J1\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\nÊ\u0001\f\b\u001c\u0012\b\b\u001d\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u001b"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageRoots;", "", "gameRoot", "Ljava/io/File;", "stateRoot", "downloadRoot", "workRoot", "<init>", "(Ljava/io/File;Ljava/io/File;Ljava/io/File;Ljava/io/File;)V", "getGameRoot", "()Ljava/io/File;", "getStateRoot", "getDownloadRoot", "getWorkRoot", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveUpdaterStorageRoots {
     public static final String FALLBACK_CACHE_ANCHOR_RELATIVE = ".archive-installing/.download-cache";
     private final File downloadRoot;
@@ -18,7 +16,7 @@ public final class ArchiveUpdaterStorageRoots {
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
 
-    public static /* synthetic */ ArchiveUpdaterStorageRoots copy$default(ArchiveUpdaterStorageRoots archiveUpdaterStorageRoots, File file, File file2, File file3, File file4, int i, Object obj) {
+    public static ArchiveUpdaterStorageRoots copy$default(ArchiveUpdaterStorageRoots archiveUpdaterStorageRoots, File file, File file2, File file3, File file4, int i, Object obj) {
         if ((i & 1) != 0) {
             file = archiveUpdaterStorageRoots.gameRoot;
         }
@@ -107,16 +105,12 @@ public final class ArchiveUpdaterStorageRoots {
         return this.workRoot;
     }
 
-    /* compiled from: ArchiveUpdaterStorageRoots.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007J\u000e\u0010\t\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u000bJ(\u0010\f\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\u000e\u001a\u00020\u00072\u0006\u0010\u000f\u001a\u00020\u00072\b\b\u0002\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageRoots$Companion;", "", "<init>", "()V", "FALLBACK_CACHE_ANCHOR_RELATIVE", "", "fallbackCacheAnchor", "Ljava/io/File;", "gameRoot", "downloadRelative", "scope", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageScope;", "resolve", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageRoots;", "cacheRoot", "noBackupRoot", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
 
-        /* compiled from: ArchiveUpdaterStorageRoots.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[ArchiveUpdaterStorageScope.values().length];
@@ -132,7 +126,7 @@ public final class ArchiveUpdaterStorageRoots {
             }
         }
 
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -156,7 +150,7 @@ public final class ArchiveUpdaterStorageRoots {
             return "archive-updater/downloads";
         }
 
-        public static /* synthetic */ ArchiveUpdaterStorageRoots resolve$default(Companion companion, File file, File file2, File file3, ArchiveUpdaterStorageScope archiveUpdaterStorageScope, int i, Object obj) {
+        public static ArchiveUpdaterStorageRoots resolve$default(Companion companion, File file, File file2, File file3, ArchiveUpdaterStorageScope archiveUpdaterStorageScope, int i, Object obj) {
             if ((i & 8) != 0) {
                 archiveUpdaterStorageScope = ArchiveUpdaterStorageScope.BASE;
             }

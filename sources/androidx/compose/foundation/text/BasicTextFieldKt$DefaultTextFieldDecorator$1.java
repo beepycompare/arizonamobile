@@ -8,23 +8,19 @@ import androidx.compose.runtime.ScopeUpdateScope;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BasicTextField.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u00012\u0011\u0010\u0002\u001a\r\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\u0004H\n"}, d2 = {"<anonymous>", "", "it", "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;"}, k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BasicTextFieldKt$DefaultTextFieldDecorator$1 implements TextFieldDecorator {
+final class BasicTextFieldKt$DefaultTextFieldDecorator$1 implements TextFieldDecorator {
     public static final BasicTextFieldKt$DefaultTextFieldDecorator$1 INSTANCE = new BasicTextFieldKt$DefaultTextFieldDecorator$1();
 
     BasicTextFieldKt$DefaultTextFieldDecorator$1() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Decoration$lambda$0(BasicTextFieldKt$DefaultTextFieldDecorator$1 basicTextFieldKt$DefaultTextFieldDecorator$1, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit Decoration$lambda$0(BasicTextFieldKt$DefaultTextFieldDecorator$1 basicTextFieldKt$DefaultTextFieldDecorator$1, Function2 function2, int i, Composer composer, int i2) {
         basicTextFieldKt$DefaultTextFieldDecorator$1.Decoration(function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.foundation.text.input.TextFieldDecorator
+    @Override
     public final void Decoration(final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-2101003086);
@@ -50,8 +46,8 @@ public final class BasicTextFieldKt$DefaultTextFieldDecorator$1 implements TextF
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.BasicTextFieldKt$DefaultTextFieldDecorator$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return BasicTextFieldKt$DefaultTextFieldDecorator$1.Decoration$lambda$0(BasicTextFieldKt$DefaultTextFieldDecorator$1.this, function2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

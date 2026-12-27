@@ -18,9 +18,7 @@ import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: RoomSQLiteQuery.android.kt */
 @Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0016\n\u0002\b\u0003\n\u0002\u0010\u0013\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0006\n\u0002\b\n\b\u0007\u0018\u0000 :2\u00020\u00012\u00020\u0002:\u00029:B\u0011\b\u0002\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0016\u0010 \u001a\u00020!2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\"\u001a\u00020\u0004J\u0006\u0010#\u001a\u00020!J\u0006\u0010$\u001a\u00020%J\u0010\u0010)\u001a\u00020!2\u0006\u0010*\u001a\u00020\u0002H\u0016J\u000e\u0010)\u001a\u00020!2\u0006\u0010*\u001a\u00020+J\u0010\u0010,\u001a\u00020!2\u0006\u0010-\u001a\u00020\u0004H\u0016J\u0018\u0010.\u001a\u00020!2\u0006\u0010-\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020/H\u0016J\u0018\u00100\u001a\u00020!2\u0006\u0010-\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u000201H\u0016J\u0018\u00102\u001a\u00020!2\u0006\u0010-\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\nH\u0016J\u0016\u00103\u001a\u00020!2\u0006\u0010-\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\nJ\u0018\u00104\u001a\u00020!2\u0006\u0010-\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u0017H\u0016J\b\u00105\u001a\u00020!H\u0016J\u000e\u00106\u001a\u00020!2\u0006\u00107\u001a\u00020\u0000J\b\u00108\u001a\u00020!H\u0016R\u0016\u0010\u0003\u001a\u00020\u00048\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\u00020\f8\u0006X\u0087\u0004¢\u0006\b\n\u0000\u0012\u0004\b\r\u0010\u000eR\u0016\u0010\u000f\u001a\u00020\u00108\u0006X\u0087\u0004¢\u0006\b\n\u0000\u0012\u0004\b\u0011\u0010\u000eR \u0010\u0012\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\n0\u00138\u0006X\u0087\u0004¢\u0006\n\n\u0002\u0010\u0015\u0012\u0004\b\u0014\u0010\u000eR \u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170\u00138\u0006X\u0087\u0004¢\u0006\n\n\u0002\u0010\u0019\u0012\u0004\b\u0018\u0010\u000eR\u0014\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\b\n\u0000\u0012\u0004\b\u001c\u0010\u000eR\u001e\u0010\u001e\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u0004@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\bR\u0014\u0010&\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b'\u0010(¨\u0006;"}, d2 = {"Landroidx/room/RoomSQLiteQuery;", "Landroidx/sqlite/db/SupportSQLiteQuery;", "Landroidx/sqlite/db/SupportSQLiteProgram;", "capacity", "", "<init>", "(I)V", "getCapacity", "()I", SearchIntents.EXTRA_QUERY, "", "longBindings", "", "getLongBindings$annotations", "()V", "doubleBindings", "", "getDoubleBindings$annotations", "stringBindings", "", "getStringBindings$annotations", "[Ljava/lang/String;", "blobBindings", "", "getBlobBindings$annotations", "[[B", "bindingTypes", "", "getBindingTypes$annotations", "value", "argCount", "getArgCount", "init", "", "initArgCount", "release", "toRoomRawQuery", "Landroidx/room/RoomRawQuery;", "sql", "getSql", "()Ljava/lang/String;", "bindTo", "statement", "Landroidx/sqlite/SQLiteStatement;", "bindNull", FirebaseAnalytics.Param.INDEX, "bindLong", "", "bindDouble", "", "bindString", "bindText", "bindBlob", "close", "copyArgumentsFrom", "other", "clearBindings", "Binding", "Companion", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteProgram {
     private static final int BLOB = 5;
     public static final int DESIRED_POOL_SIZE = 10;
@@ -40,15 +38,13 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
     public static final Companion Companion = new Companion(null);
     public static final TreeMap<Integer, RoomSQLiteQuery> queryPool = new TreeMap<>();
 
-    /* compiled from: RoomSQLiteQuery.android.kt */
     @Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0010\u001b\n\u0000\b\u0081\u0002\u0018\u00002\u00020\u0001B\u0000¨\u0006\u0002"}, d2 = {"Landroidx/room/RoomSQLiteQuery$Binding;", "", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
     @Retention(RetentionPolicy.SOURCE)
     @kotlin.annotation.Retention(AnnotationRetention.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Binding {
     }
 
-    public /* synthetic */ RoomSQLiteQuery(int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public RoomSQLiteQuery(int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(i);
     }
 
@@ -62,22 +58,22 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         return Companion.copyFrom(supportSQLiteQuery);
     }
 
-    private static /* synthetic */ void getBindingTypes$annotations() {
+    private static void getBindingTypes$annotations() {
     }
 
-    public static /* synthetic */ void getBlobBindings$annotations() {
+    public static void getBlobBindings$annotations() {
     }
 
-    public static /* synthetic */ void getDoubleBindings$annotations() {
+    public static void getDoubleBindings$annotations() {
     }
 
-    public static /* synthetic */ void getLongBindings$annotations() {
+    public static void getLongBindings$annotations() {
     }
 
-    public static /* synthetic */ void getStringBindings$annotations() {
+    public static void getStringBindings$annotations() {
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
     }
 
@@ -95,7 +91,7 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         return this.capacity;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteQuery
+    @Override
     public int getArgCount() {
         return this.argCount;
     }
@@ -115,23 +111,22 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit toRoomRawQuery$lambda$1(RoomSQLiteQuery roomSQLiteQuery, SQLiteStatement it) {
+    static final Unit toRoomRawQuery$lambda$1(RoomSQLiteQuery roomSQLiteQuery, SQLiteStatement it) {
         Intrinsics.checkNotNullParameter(it, "it");
         roomSQLiteQuery.bindTo(it);
         return Unit.INSTANCE;
     }
 
     public final RoomRawQuery toRoomRawQuery() {
-        return new RoomRawQuery(getSql(), new Function1() { // from class: androidx.room.RoomSQLiteQuery$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return new RoomRawQuery(getSql(), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return RoomSQLiteQuery.toRoomRawQuery$lambda$1(RoomSQLiteQuery.this, (SQLiteStatement) obj);
             }
         });
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteQuery
+    @Override
     public String getSql() {
         String str = this.query;
         if (str != null) {
@@ -140,7 +135,7 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         throw new IllegalStateException("Required value was null.".toString());
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteQuery
+    @Override
     public void bindTo(SupportSQLiteProgram statement) {
         Intrinsics.checkNotNullParameter(statement, "statement");
         int argCount = getArgCount();
@@ -211,24 +206,24 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         }
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteProgram
+    @Override
     public void bindNull(int i) {
         this.bindingTypes[i] = 1;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteProgram
+    @Override
     public void bindLong(int i, long j) {
         this.bindingTypes[i] = 2;
         this.longBindings[i] = j;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteProgram
+    @Override
     public void bindDouble(int i, double d) {
         this.bindingTypes[i] = 3;
         this.doubleBindings[i] = d;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteProgram
+    @Override
     public void bindString(int i, String value) {
         Intrinsics.checkNotNullParameter(value, "value");
         this.bindingTypes[i] = 4;
@@ -240,7 +235,7 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         bindString(i, value);
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteProgram
+    @Override
     public void bindBlob(int i, byte[] value) {
         Intrinsics.checkNotNullParameter(value, "value");
         this.bindingTypes[i] = 5;
@@ -257,7 +252,7 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         System.arraycopy(other.doubleBindings, 0, this.doubleBindings, 0, argCount);
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteProgram
+    @Override
     public void clearBindings() {
         ArraysKt.fill$default(this.bindingTypes, 1, 0, 0, 6, (Object) null);
         ArraysKt.fill$default(this.stringBindings, (Object) null, 0, 0, 6, (Object) null);
@@ -265,21 +260,19 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         this.query = null;
     }
 
-    /* compiled from: RoomSQLiteQuery.android.kt */
     @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\r\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000fH\u0007J\u0018\u0010\u0010\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0005H\u0007J\r\u0010\u0014\u001a\u00020\u0015H\u0000¢\u0006\u0002\b\u0016R\u0016\u0010\u0004\u001a\u00020\u00058\u0006X\u0087T¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003R\u0016\u0010\u0007\u001a\u00020\u00058\u0006X\u0087T¢\u0006\b\n\u0000\u0012\u0004\b\b\u0010\u0003R\"\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u000b0\n8\u0006X\u0087\u0004¢\u0006\b\n\u0000\u0012\u0004\b\f\u0010\u0003R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Landroidx/room/RoomSQLiteQuery$Companion;", "", "<init>", "()V", "POOL_LIMIT", "", "getPOOL_LIMIT$annotations", "DESIRED_POOL_SIZE", "getDESIRED_POOL_SIZE$annotations", "queryPool", "Ljava/util/TreeMap;", "Landroidx/room/RoomSQLiteQuery;", "getQueryPool$annotations", "copyFrom", "supportSQLiteQuery", "Landroidx/sqlite/db/SupportSQLiteQuery;", "acquire", SearchIntents.EXTRA_QUERY, "", "argumentCount", "prunePoolLocked", "", "prunePoolLocked$room_runtime", "NULL", "LONG", "DOUBLE", "STRING", "BLOB", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        public static /* synthetic */ void getDESIRED_POOL_SIZE$annotations() {
+        public static void getDESIRED_POOL_SIZE$annotations() {
         }
 
-        public static /* synthetic */ void getPOOL_LIMIT$annotations() {
+        public static void getPOOL_LIMIT$annotations() {
         }
 
-        public static /* synthetic */ void getQueryPool$annotations() {
+        public static void getQueryPool$annotations() {
         }
 
         private Companion() {
@@ -289,40 +282,40 @@ public final class RoomSQLiteQuery implements SupportSQLiteQuery, SupportSQLiteP
         public final RoomSQLiteQuery copyFrom(SupportSQLiteQuery supportSQLiteQuery) {
             Intrinsics.checkNotNullParameter(supportSQLiteQuery, "supportSQLiteQuery");
             final RoomSQLiteQuery acquire = acquire(supportSQLiteQuery.getSql(), supportSQLiteQuery.getArgCount());
-            supportSQLiteQuery.bindTo(new SupportSQLiteProgram() { // from class: androidx.room.RoomSQLiteQuery$Companion$copyFrom$1
-                @Override // androidx.sqlite.db.SupportSQLiteProgram
+            supportSQLiteQuery.bindTo(new SupportSQLiteProgram() {
+                @Override
                 public void bindBlob(int i, byte[] value) {
                     Intrinsics.checkNotNullParameter(value, "value");
                     RoomSQLiteQuery.this.bindBlob(i, value);
                 }
 
-                @Override // androidx.sqlite.db.SupportSQLiteProgram
+                @Override
                 public void bindDouble(int i, double d) {
                     RoomSQLiteQuery.this.bindDouble(i, d);
                 }
 
-                @Override // androidx.sqlite.db.SupportSQLiteProgram
+                @Override
                 public void bindLong(int i, long j) {
                     RoomSQLiteQuery.this.bindLong(i, j);
                 }
 
-                @Override // androidx.sqlite.db.SupportSQLiteProgram
+                @Override
                 public void bindNull(int i) {
                     RoomSQLiteQuery.this.bindNull(i);
                 }
 
-                @Override // androidx.sqlite.db.SupportSQLiteProgram
+                @Override
                 public void bindString(int i, String value) {
                     Intrinsics.checkNotNullParameter(value, "value");
                     RoomSQLiteQuery.this.bindString(i, value);
                 }
 
-                @Override // androidx.sqlite.db.SupportSQLiteProgram
+                @Override
                 public void clearBindings() {
                     RoomSQLiteQuery.this.clearBindings();
                 }
 
-                @Override // java.io.Closeable, java.lang.AutoCloseable
+                @Override
                 public void close() {
                     RoomSQLiteQuery.this.close();
                 }

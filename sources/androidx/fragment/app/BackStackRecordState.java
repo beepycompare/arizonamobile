@@ -8,18 +8,14 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.Lifecycle;
 import java.util.ArrayList;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class BackStackRecordState implements Parcelable {
-    public static final Parcelable.Creator<BackStackRecordState> CREATOR = new Parcelable.Creator<BackStackRecordState>() { // from class: androidx.fragment.app.BackStackRecordState.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+final class BackStackRecordState implements Parcelable {
+    public static final Parcelable.Creator<BackStackRecordState> CREATOR = new Parcelable.Creator<BackStackRecordState>() {
+        @Override
         public BackStackRecordState createFromParcel(Parcel parcel) {
             return new BackStackRecordState(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public BackStackRecordState[] newArray(int i) {
             return new BackStackRecordState[i];
         }
@@ -40,13 +36,12 @@ public final class BackStackRecordState implements Parcelable {
     final ArrayList<String> mSharedElementTargetNames;
     final int mTransition;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BackStackRecordState(BackStackRecord backStackRecord) {
+    BackStackRecordState(BackStackRecord backStackRecord) {
         int size = backStackRecord.mOps.size();
         this.mOps = new int[size * 6];
         if (!backStackRecord.mAddToBackStack) {
@@ -178,7 +173,7 @@ public final class BackStackRecordState implements Parcelable {
         }
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeIntArray(this.mOps);
         parcel.writeStringList(this.mFragmentWhos);

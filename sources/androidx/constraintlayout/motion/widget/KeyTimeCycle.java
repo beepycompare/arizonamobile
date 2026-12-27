@@ -6,13 +6,10 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.util.SparseIntArray;
 import androidx.constraintlayout.motion.utils.ViewSpline;
-import androidx.constraintlayout.motion.utils.ViewTimeCycle;
-import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.R;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class KeyTimeCycle extends Key {
     public static final int KEY_TYPE = 3;
     static final String NAME = "KeyTimeCycle";
@@ -51,12 +48,12 @@ public class KeyTimeCycle extends Key {
         this.mCustomConstraints = new HashMap<>();
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void load(Context context, AttributeSet attributeSet) {
         Loader.read(this, context.obtainStyledAttributes(attributeSet, R.styleable.KeyTimeCycle));
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
         if (!Float.isNaN(this.mAlpha)) {
             hashSet.add("alpha");
@@ -102,7 +99,7 @@ public class KeyTimeCycle extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void setInterpolation(HashMap<String, Integer> hashMap) {
         if (this.mCurveFit == -1) {
             return;
@@ -151,211 +148,24 @@ public class KeyTimeCycle extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void addValues(HashMap<String, ViewSpline> hashMap) {
         throw new IllegalArgumentException(" KeyTimeCycles do not support SplineSet");
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00d3, code lost:
-        if (r1.equals("rotationY") == false) goto L12;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void addTimeValues(HashMap<String, ViewTimeCycle> hashMap) {
-        Iterator<String> it = hashMap.keySet().iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            ViewTimeCycle viewTimeCycle = hashMap.get(next);
-            if (viewTimeCycle != null) {
-                char c = 1;
-                if (next.startsWith("CUSTOM")) {
-                    ConstraintAttribute constraintAttribute = this.mCustomConstraints.get(next.substring("CUSTOM".length() + 1));
-                    if (constraintAttribute != null) {
-                        ((ViewTimeCycle.CustomSet) viewTimeCycle).setPoint(this.mFramePosition, constraintAttribute, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                    }
-                } else {
-                    next.hashCode();
-                    switch (next.hashCode()) {
-                        case -1249320806:
-                            if (next.equals("rotationX")) {
-                                c = 0;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1249320805:
-                            break;
-                        case -1225497657:
-                            if (next.equals("translationX")) {
-                                c = 2;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1225497656:
-                            if (next.equals("translationY")) {
-                                c = 3;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1225497655:
-                            if (next.equals("translationZ")) {
-                                c = 4;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -1001078227:
-                            if (next.equals("progress")) {
-                                c = 5;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -908189618:
-                            if (next.equals("scaleX")) {
-                                c = 6;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -908189617:
-                            if (next.equals("scaleY")) {
-                                c = 7;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -40300674:
-                            if (next.equals(Key.ROTATION)) {
-                                c = '\b';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case -4379043:
-                            if (next.equals("elevation")) {
-                                c = '\t';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 37232917:
-                            if (next.equals("transitionPathRotate")) {
-                                c = '\n';
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 92909918:
-                            if (next.equals("alpha")) {
-                                c = 11;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        default:
-                            c = 65535;
-                            break;
-                    }
-                    switch (c) {
-                        case 0:
-                            if (!Float.isNaN(this.mRotationX)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mRotationX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 1:
-                            if (!Float.isNaN(this.mRotationY)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mRotationY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 2:
-                            if (!Float.isNaN(this.mTranslationX)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mTranslationX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 3:
-                            if (!Float.isNaN(this.mTranslationY)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mTranslationY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 4:
-                            if (!Float.isNaN(this.mTranslationZ)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mTranslationZ, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 5:
-                            if (!Float.isNaN(this.mProgress)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mProgress, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 6:
-                            if (!Float.isNaN(this.mScaleX)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mScaleX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 7:
-                            if (!Float.isNaN(this.mScaleY)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mScaleY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\b':
-                            if (!Float.isNaN(this.mRotation)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mRotation, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\t':
-                            if (!Float.isNaN(this.mElevation)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mElevation, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case '\n':
-                            if (!Float.isNaN(this.mTransitionPathRotate)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mTransitionPathRotate, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        case 11:
-                            if (!Float.isNaN(this.mAlpha)) {
-                                viewTimeCycle.setPoint(this.mFramePosition, this.mAlpha, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
-                                break;
-                            } else {
-                                continue;
-                            }
-                        default:
-                            Log.e("KeyTimeCycles", "UNKNOWN addValues \"" + next + "\"");
-                            continue;
-                    }
-                }
-            }
-        }
+    public void addTimeValues(java.util.HashMap<java.lang.String, androidx.constraintlayout.motion.utils.ViewTimeCycle> r11) {
+        /*
+            Method dump skipped, instructions count: 612
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.KeyTimeCycle.addTimeValues(java.util.HashMap):void");
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void setValue(String str, Object obj) {
         str.hashCode();
         char c = 65535;
@@ -525,7 +335,7 @@ public class KeyTimeCycle extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public Key copy(Key key) {
         super.copy(key);
         KeyTimeCycle keyTimeCycle = (KeyTimeCycle) key;
@@ -550,13 +360,11 @@ public class KeyTimeCycle extends Key {
         return this;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
-    /* renamed from: clone */
+    @Override
     public Key mo8643clone() {
         return new KeyTimeCycle().copy(this);
     }
 
-    /* loaded from: classes2.dex */
     private static class Loader {
         private static final int ANDROID_ALPHA = 1;
         private static final int ANDROID_ELEVATION = 2;

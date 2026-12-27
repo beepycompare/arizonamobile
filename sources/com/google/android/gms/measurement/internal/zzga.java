@@ -6,14 +6,12 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzga extends com.google.android.gms.internal.measurement.zzbm implements zzgb {
     public zzga() {
         super("com.google.android.gms.measurement.internal.IMeasurementService");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzbm
+    @Override
     protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         zzgh zzghVar = null;
         zzge zzgeVar = null;

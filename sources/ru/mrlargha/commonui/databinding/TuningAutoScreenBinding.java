@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class TuningAutoScreenBinding implements ViewBinding {
     public final View bgUserCart;
     public final Button btnAddCart;
@@ -84,7 +83,7 @@ public final class TuningAutoScreenBinding implements ViewBinding {
         this.wheelSettingsLayout = wheelSettingsLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

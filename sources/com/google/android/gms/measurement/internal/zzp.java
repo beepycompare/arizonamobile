@@ -3,21 +3,17 @@ package com.google.android.gms.measurement.internal;
 import android.os.Bundle;
 import android.os.RemoteException;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-sdk@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzp implements zzjp {
+final class zzp implements zzjp {
     public final com.google.android.gms.internal.measurement.zzcy zza;
-    final /* synthetic */ AppMeasurementDynamiteService zzb;
+    final AppMeasurementDynamiteService zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzp(AppMeasurementDynamiteService appMeasurementDynamiteService, com.google.android.gms.internal.measurement.zzcy zzcyVar) {
+    zzp(AppMeasurementDynamiteService appMeasurementDynamiteService, com.google.android.gms.internal.measurement.zzcy zzcyVar) {
         Objects.requireNonNull(appMeasurementDynamiteService);
         this.zzb = appMeasurementDynamiteService;
         this.zza = zzcyVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjp
+    @Override
     public final void interceptEvent(String str, String str2, Bundle bundle, long j) {
         try {
             this.zza.zze(str, str2, bundle, j);

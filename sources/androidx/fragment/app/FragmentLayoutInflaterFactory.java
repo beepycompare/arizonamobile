@@ -9,23 +9,20 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.fragment.R;
 import androidx.fragment.app.strictmode.FragmentStrictMode;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class FragmentLayoutInflaterFactory implements LayoutInflater.Factory2 {
+class FragmentLayoutInflaterFactory implements LayoutInflater.Factory2 {
     private static final String TAG = "FragmentManager";
     final FragmentManager mFragmentManager;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentLayoutInflaterFactory(FragmentManager fragmentManager) {
+    FragmentLayoutInflaterFactory(FragmentManager fragmentManager) {
         this.mFragmentManager = fragmentManager;
     }
 
-    @Override // android.view.LayoutInflater.Factory
+    @Override
     public View onCreateView(String str, Context context, AttributeSet attributeSet) {
         return onCreateView(null, str, context, attributeSet);
     }
 
-    @Override // android.view.LayoutInflater.Factory2
+    @Override
     public View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
         final FragmentStateManager createOrGetFragmentStateManager;
         if (FragmentContainerView.class.getName().equals(str)) {
@@ -94,12 +91,12 @@ public class FragmentLayoutInflaterFactory implements LayoutInflater.Factory2 {
             if (findFragmentById.mView.getTag() == null) {
                 findFragmentById.mView.setTag(string);
             }
-            findFragmentById.mView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: androidx.fragment.app.FragmentLayoutInflaterFactory.1
-                @Override // android.view.View.OnAttachStateChangeListener
+            findFragmentById.mView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewDetachedFromWindow(View view2) {
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewAttachedToWindow(View view2) {
                     Fragment fragment = createOrGetFragmentStateManager.getFragment();
                     createOrGetFragmentStateManager.moveToExpectedState();

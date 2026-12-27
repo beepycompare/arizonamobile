@@ -23,7 +23,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public final class DownloadManager {
     public static final int DEFAULT_MAX_PARALLEL_DOWNLOADS = 3;
     public static final int DEFAULT_MIN_RETRY_COUNT = 5;
@@ -62,7 +61,6 @@ public final class DownloadManager {
     private RequirementsWatcher requirementsWatcher;
     private boolean waitingForRequirements;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         default void onDownloadChanged(DownloadManager downloadManager, Download download, Exception exc) {
         }
@@ -98,8 +96,8 @@ public final class DownloadManager {
         this.downloadsPaused = true;
         this.downloads = Collections.emptyList();
         this.listeners = new CopyOnWriteArraySet<>();
-        Handler createHandlerForCurrentOrMainLooper = Util.createHandlerForCurrentOrMainLooper(new Handler.Callback() { // from class: androidx.media3.exoplayer.offline.DownloadManager$$ExternalSyntheticLambda0
-            @Override // android.os.Handler.Callback
+        Handler createHandlerForCurrentOrMainLooper = Util.createHandlerForCurrentOrMainLooper(new Handler.Callback() {
+            @Override
             public final boolean handleMessage(Message message) {
                 boolean handleMainMessage;
                 handleMainMessage = DownloadManager.this.handleMainMessage(message);
@@ -111,8 +109,8 @@ public final class DownloadManager {
         handlerThread.start();
         InternalHandler internalHandler = new InternalHandler(handlerThread, writableDownloadIndex, downloaderFactory, createHandlerForCurrentOrMainLooper, this.maxParallelDownloads, this.minRetryCount, this.downloadsPaused);
         this.internalHandler = internalHandler;
-        RequirementsWatcher.Listener listener = new RequirementsWatcher.Listener() { // from class: androidx.media3.exoplayer.offline.DownloadManager$$ExternalSyntheticLambda1
-            @Override // androidx.media3.exoplayer.scheduler.RequirementsWatcher.Listener
+        RequirementsWatcher.Listener listener = new RequirementsWatcher.Listener() {
+            @Override
             public final void onRequirementsStateChanged(RequirementsWatcher requirementsWatcher, int i) {
                 DownloadManager.this.onRequirementsStateChanged(requirementsWatcher, i);
             }
@@ -396,8 +394,7 @@ public final class DownloadManager {
         return new Download(download.request.copyWithMergedRequest(downloadRequest), i3, j2, j, -1L, i, 0);
     }
 
-    /* loaded from: classes3.dex */
-    public static final class InternalHandler extends Handler {
+    private static final class InternalHandler extends Handler {
         private static final int UPDATE_PROGRESS_INTERVAL_MS = 5000;
         private int activeDownloadTaskCount;
         private final HashMap<String, Task> activeTasks;
@@ -426,7 +423,7 @@ public final class DownloadManager {
             this.activeTasks = new HashMap<>();
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             int i = 0;
             switch (message.what) {
@@ -867,8 +864,7 @@ public final class DownloadManager {
         }
     }
 
-    /* loaded from: classes3.dex */
-    public static class Task extends Thread implements Downloader.ProgressListener {
+    private static class Task extends Thread implements Downloader.ProgressListener {
         private long contentLength;
         private final DownloadProgress downloadProgress;
         private final Downloader downloader;
@@ -901,7 +897,7 @@ public final class DownloadManager {
             interrupt();
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             try {
                 if (this.isRemove) {
@@ -940,7 +936,7 @@ public final class DownloadManager {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.Downloader.ProgressListener
+        @Override
         public void onProgress(long j, long j2, float f) {
             this.downloadProgress.bytesDownloaded = j2;
             this.downloadProgress.percentDownloaded = f;
@@ -958,8 +954,7 @@ public final class DownloadManager {
         }
     }
 
-    /* loaded from: classes3.dex */
-    public static final class DownloadUpdate {
+    private static final class DownloadUpdate {
         public final Download download;
         public final List<Download> downloads;
         public final Exception finalException;

@@ -6,24 +6,22 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import kotlin.text.Typography;
-/* loaded from: classes2.dex */
 public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
     public static final String DESCRIPTOR = "androidx$core$app$unusedapprestrictions$IUnusedAppRestrictionsBackportCallback".replace((char) Typography.dollar, '.');
     public static final int VERSION = 1;
 
-    /* loaded from: classes2.dex */
     public static class Default implements IUnusedAppRestrictionsBackportCallback {
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return null;
         }
 
-        @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback
+        @Override
         public int getInterfaceVersion() {
             return 0;
         }
 
-        @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback
+        @Override
         public void onIsPermissionRevocationEnabledForAppResult(boolean z, boolean z2) throws RemoteException {
         }
     }
@@ -32,12 +30,11 @@ public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
 
     void onIsPermissionRevocationEnabledForAppResult(boolean z, boolean z2) throws RemoteException;
 
-    /* loaded from: classes2.dex */
     public static abstract class Stub extends Binder implements IUnusedAppRestrictionsBackportCallback {
         static final int TRANSACTION_getInterfaceVersion = 16777215;
         static final int TRANSACTION_onIsPermissionRevocationEnabledForAppResult = 1;
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this;
         }
@@ -57,7 +54,7 @@ public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
             return new Proxy(iBinder);
         }
 
-        @Override // android.os.Binder
+        @Override
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             String str = DESCRIPTOR;
             if (i >= 1 && i <= 16777215) {
@@ -78,7 +75,6 @@ public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
             }
         }
 
-        /* loaded from: classes2.dex */
         private static class Proxy implements IUnusedAppRestrictionsBackportCallback {
             private int mCachedVersion = -1;
             private IBinder mRemote;
@@ -87,7 +83,7 @@ public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
                 this.mRemote = iBinder;
             }
 
-            @Override // android.os.IInterface
+            @Override
             public IBinder asBinder() {
                 return this.mRemote;
             }
@@ -96,7 +92,7 @@ public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
                 return DESCRIPTOR;
             }
 
-            @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback
+            @Override
             public void onIsPermissionRevocationEnabledForAppResult(boolean z, boolean z2) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 try {
@@ -112,7 +108,7 @@ public interface IUnusedAppRestrictionsBackportCallback extends IInterface {
                 }
             }
 
-            @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportCallback
+            @Override
             public int getInterfaceVersion() throws RemoteException {
                 if (this.mCachedVersion == -1) {
                     Parcel obtain = Parcel.obtain();

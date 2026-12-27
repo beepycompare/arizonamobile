@@ -21,10 +21,12 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.appcompat.widget.AppCompatImageView;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
@@ -47,9 +49,12 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CancellationException;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.Metadata;
@@ -71,6 +76,7 @@ import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.Job;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.IBackendNotifier;
@@ -103,7 +109,6 @@ import ru.mrlargha.commonui.databinding.HudRadarScreenBinding;
 import ru.mrlargha.commonui.databinding.HudTargetPlatePageBinding;
 import ru.mrlargha.commonui.databinding.HudTaximeterBinding;
 import ru.mrlargha.commonui.databinding.HudTimerBinding;
-import ru.mrlargha.commonui.databinding.HudTrainInstructionBinding;
 import ru.mrlargha.commonui.databinding.HudTrainJobBinding;
 import ru.mrlargha.commonui.databinding.RodinaKaptScreenBinding;
 import ru.mrlargha.commonui.elements.hud.interaction_button.InteractionData;
@@ -112,6 +117,10 @@ import ru.mrlargha.commonui.elements.hud.mission_progress.MissionGroupData;
 import ru.mrlargha.commonui.elements.hud.mission_progress.MissionProgressAdapter;
 import ru.mrlargha.commonui.elements.hud.presentation.RodinaHudSubwindowEvents;
 import ru.mrlargha.commonui.elements.hud.presentation.api.HudApi;
+import ru.mrlargha.commonui.elements.hud.presentation.extension.HudExtension;
+import ru.mrlargha.commonui.elements.hud.presentation.extension.HudExtensionHost;
+import ru.mrlargha.commonui.elements.hud.presentation.extension.HudExtensionRegistry;
+import ru.mrlargha.commonui.elements.hud.presentation.extension.HudExtensionSpawner;
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.ArizonaTrainHud;
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.HudImprovingSkills;
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.HudListener;
@@ -154,7 +163,6 @@ import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 import ru.mrlargha.commonui.utils.CustomTextView;
 import ru.mrlargha.commonui.utils.GsonStore;
 import ru.mrlargha.commonui.utils.MapperKt;
-import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.TokenManagerKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
@@ -164,9 +172,7 @@ import ru.mrlargha.commonui.utils.ui.LockerKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
 import ru.mrlargha.commonui.utils.ui.textWithIcons.IconAndSize;
 import ru.mrlargha.commonui.utils.ui.textWithIcons.TextWithIconsKt;
-/* compiled from: Hud.kt */
-@Metadata(d1 = {"\u0000ó\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u001b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\r\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000e*\u0001B\u0018\u0000 Ù\u00012\u00020\u0001:\bÖ\u0001×\u0001Ø\u0001Ù\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010j\u001a\u00020kH\u0002J\u001e\u0010l\u001a\u00020k2\u0006\u0010m\u001a\u00020+2\u0006\u0010n\u001a\u00020+2\u0006\u0010o\u001a\u00020+J\b\u0010p\u001a\u00020kH\u0002J\b\u0010q\u001a\u00020kH\u0002J\b\u0010r\u001a\u00020sH\u0002J\b\u0010t\u001a\u00020sH\u0002J\u0010\u0010u\u001a\u00020k2\u0006\u0010v\u001a\u00020/H\u0002J\u000e\u0010w\u001a\u00020k2\u0006\u0010x\u001a\u00020/J\u0010\u0010y\u001a\u00020k2\u0006\u0010z\u001a\u00020)H\u0016J\u000e\u0010{\u001a\u00020k2\u0006\u0010|\u001a\u00020)J\u001f\u0010}\u001a\u00020k2\u0006\u0010~\u001a\u00020\u00052\u0006\u0010\u007f\u001a\u00020\u00052\u0007\u0010\u0080\u0001\u001a\u00020\u0005J\u0010\u0010\u0081\u0001\u001a\u00020k2\u0007\u0010\u0082\u0001\u001a\u00020\u0005J\u0010\u0010\u0083\u0001\u001a\u00020k2\u0007\u0010\u0084\u0001\u001a\u00020\u001eJ\u0010\u0010\u0085\u0001\u001a\u00020k2\u0007\u0010\u0086\u0001\u001a\u00020\u0005J\u0010\u0010\u0087\u0001\u001a\u00020k2\u0007\u0010\u0088\u0001\u001a\u00020/J\u0010\u0010\u0089\u0001\u001a\u00020k2\u0007\u0010\u0088\u0001\u001a\u00020/J\u0011\u0010\u008a\u0001\u001a\u00020k2\u0006\u0010z\u001a\u00020\u0005H\u0002J\u0012\u0010\u008b\u0001\u001a\u00020k2\u0007\u0010\u008c\u0001\u001a\u00020\u0005H\u0002J\u0013\u0010\u008d\u0001\u001a\u00020k2\b\u0010\u008e\u0001\u001a\u00030\u008f\u0001H\u0002J\u0012\u0010\u0090\u0001\u001a\u00020k2\u0007\u0010\u0091\u0001\u001a\u00020+H\u0002J\u0015\u0010\u0092\u0001\u001a\u00020k2\n\u0010\u0093\u0001\u001a\u0005\u0018\u00010\u0094\u0001H\u0002J\t\u0010\u0095\u0001\u001a\u00020kH\u0016J\t\u0010\u0096\u0001\u001a\u00020\tH\u0002J\t\u0010\u0097\u0001\u001a\u00020kH\u0002J\t\u0010\u0098\u0001\u001a\u00020kH\u0002J\t\u0010\u0099\u0001\u001a\u00020kH\u0002J\u001b\u0010\u009a\u0001\u001a\u00020)2\u0007\u0010\u009b\u0001\u001a\u00020\u00052\u0007\u0010\u009c\u0001\u001a\u00020\u0005H\u0002J\u0012\u0010\u009d\u0001\u001a\u00020k2\u0007\u0010\u009e\u0001\u001a\u00020)H\u0002J\u0010\u0010\u009f\u0001\u001a\u00020k2\u0007\u0010 \u0001\u001a\u00020\u0005J\u0015\u0010¡\u0001\u001a\u00020\u0005*\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0003\u0010¢\u0001J'\u0010£\u0001\u001a\u00030¤\u00012\u0007\u0010\u009b\u0001\u001a\u00020\u00052\u0007\u0010\u009c\u0001\u001a\u00020\u00052\t\b\u0002\u0010\u009e\u0001\u001a\u00020)H\u0002J\u0012\u0010¥\u0001\u001a\u00020k2\u0007\u0010¦\u0001\u001a\u00020/H\u0002J\t\u0010§\u0001\u001a\u00020kH\u0002J#\u0010¨\u0001\u001a\u00020k2\u0007\u0010©\u0001\u001a\u00020/2\u000f\u0010ª\u0001\u001a\n\u0012\u0005\u0012\u00030¬\u00010«\u0001H\u0002J\t\u0010\u00ad\u0001\u001a\u00020kH\u0002J\u0012\u0010®\u0001\u001a\u00020k2\u0007\u0010¯\u0001\u001a\u00020\u0005H\u0002J\u0013\u0010°\u0001\u001a\u00020k2\b\u0010±\u0001\u001a\u00030²\u0001H\u0002J\u001b\u0010³\u0001\u001a\u00020k2\u0007\u0010\u0088\u0001\u001a\u00020/2\u0007\u0010´\u0001\u001a\u00020\u0005H\u0016J\u0012\u0010µ\u0001\u001a\u00020/2\u0007\u0010\u0088\u0001\u001a\u00020/H\u0002J\u0012\u0010¶\u0001\u001a\u00020k2\u0007\u0010\u0088\u0001\u001a\u00020/H\u0002J\u0012\u0010·\u0001\u001a\u00020)2\u0007\u0010\u0088\u0001\u001a\u00020/H\u0002J\u0013\u0010¸\u0001\u001a\u00020k2\b\u0010\u008e\u0001\u001a\u00030¹\u0001H\u0002J\u0011\u0010º\u0001\u001a\u00020k2\u0006\u0010z\u001a\u00020\u0005H\u0002J\t\u0010»\u0001\u001a\u00020kH\u0002J\u001a\u0010¼\u0001\u001a\u00020k2\u000f\u0010\u0088\u0001\u001a\n\u0012\u0005\u0012\u00030½\u00010«\u0001H\u0002J\u001a\u0010¾\u0001\u001a\u00020k2\u000f\u0010¿\u0001\u001a\n\u0012\u0005\u0012\u00030½\u00010«\u0001H\u0002J\u0012\u0010À\u0001\u001a\u00020k2\u0007\u0010\u0086\u0001\u001a\u00020\u0005H\u0002J\u0013\u0010Á\u0001\u001a\u00020k2\b\u0010¿\u0001\u001a\u00030½\u0001H\u0002J\t\u0010Â\u0001\u001a\u00020kH\u0002J\t\u0010Ã\u0001\u001a\u00020kH\u0002J\t\u0010Ä\u0001\u001a\u00020kH\u0002J\u0013\u0010Å\u0001\u001a\u00020k2\b\u0010Æ\u0001\u001a\u00030Ç\u0001H\u0016J\u0012\u0010È\u0001\u001a\u00020k2\u0007\u0010É\u0001\u001a\u00020/H\u0002J\t\u0010Ê\u0001\u001a\u00020kH\u0002J\u0013\u0010Ë\u0001\u001a\u00020k2\b\u0010\u0088\u0001\u001a\u00030Ì\u0001H\u0002J\u0012\u0010Í\u0001\u001a\u00020k2\u0007\u0010Î\u0001\u001a\u00020\u0005H\u0002J\u0012\u0010Ï\u0001\u001a\u00020k2\u0007\u0010Î\u0001\u001a\u00020\u0005H\u0002J\t\u0010Ð\u0001\u001a\u00020kH\u0002J\t\u0010Ñ\u0001\u001a\u00020kH\u0002J\u0012\u0010Ò\u0001\u001a\u00020k2\u0007\u0010Ó\u0001\u001a\u00020\u0005H\u0002J\t\u0010Ô\u0001\u001a\u00020kH\u0002J\t\u0010Õ\u0001\u001a\u00020kH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u0010\u001a\u00020\u00118BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0014\u0010\u0015\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0016\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u001f\u001a\n !*\u0004\u0018\u00010 0 X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020#X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020)X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010.\u001a\u0004\u0018\u00010/X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u00100\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u00101R\u0012\u00102\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u00101R\u000e\u00103\u001a\u00020)X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u000208X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u00020)X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020<X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020>X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010A\u001a\u00020BX\u0082\u0004¢\u0006\u0004\n\u0002\u0010CR\u0010\u0010D\u001a\u0004\u0018\u00010EX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020GX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020IX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020KX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020MX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020OX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020QX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020SX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010T\u001a\u00020UX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020WX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010X\u001a\u00020YX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010Z\u001a\u00020[X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020]X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010^\u001a\u00020_X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010`\u001a\u00020aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010d\u001a\u00020eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010f\u001a\u00020gX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010h\u001a\u00020iX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006Ú\u0001"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "hud", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/HudPageBinding;", "backendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "arizonaTrainHud", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/ArizonaTrainHud;", "trainHudBinding", "Lru/mrlargha/commonui/databinding/HudTrainJobBinding;", "getTrainHudBinding", "()Lru/mrlargha/commonui/databinding/HudTrainJobBinding;", "trainHudBinding$delegate", "Lkotlin/Lazy;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/commonui/elements/hud/presentation/api/HudApi;", "xPayDay", "previousMoneyValue", "", "sharedPref", "Landroid/content/SharedPreferences;", "kotlin.jvm.PlatformType", "trainTimer", "Landroid/os/CountDownTimer;", "moneyTimer", "missionsProgressAdapter", "Lru/mrlargha/commonui/elements/hud/mission_progress/MissionProgressAdapter;", "interactionButtonId", "streamerState", "", "nativeHudLeft", "", "nativeHudBottom", "nativeHudWidth", "trainInstructionType", "", "trainSignalLastCurrent", "Ljava/lang/Integer;", "trainSignalLastRequired", "trainSignalHighlight", "handler", "Landroid/os/Handler;", "pendingTrainSpeedKmh", "trainSpeedUpdateRunnable", "Ljava/lang/Runnable;", "remainedTime", "isGroupButtonPressed", "groupAdapter", "Lru/mrlargha/commonui/elements/hud/presentation/GroupAdapter;", "bannerElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement;", "promoElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/promo/PromoElement;", "rodinaSubwindowEventListener", "ru/mrlargha/commonui/elements/hud/presentation/Hud$rodinaSubwindowEventListener$1", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$rodinaSubwindowEventListener$1;", "rodinaSubwindowManager", "Lru/mrlargha/commonui/elements/hud/presentation/RodinaHudSubwindowManager;", "counter", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounter;", "radar", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/radar/RadarScreen;", "caseTimer", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/case_timer/CaseTimerElement;", "imposterGameElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/imposter_game/ImposterGameElement;", "chargeElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeElement;", "chickenGame", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_game/HudChickenGame;", "bodycam", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/bodycam/HudBodycam;", "driftCounter", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftCounter;", "countdown", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/countdown/HudCountdown;", "gatherCount", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/gathers_count/HudGathersCount;", "targetPlate", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/target_plate/HudTargetPlate;", "nativeProvider", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/NativeProvider;", "timeElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/time/TimeElement;", "moneyElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/money/MoneyElement;", "damageInformerElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/damage_informer/DamageFeedElement;", "paydayElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayElement;", "football", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/football/HudFootball;", "factionCapture", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/faction_capture/FactionCaptureElement;", "installHudLayoutListener", "", "updateNativeHudLayout", TtmlNode.LEFT, "bottom", "width", "applyNativeHudLayout", "installBottomInsetListener", "setupBattlePassButton", "Lru/mrlargha/commonui/databinding/HudLeftMenuBinding;", "setupPrisonButton", "installServerLogotype", "uri", "setPlayerLocation", FirebaseAnalytics.Param.LOCATION, "setVisibility", "visible", "switchStreamerState", "isStreamerMode", "installHud", "playerId", "serverId", "serverType", "updateOnline", "currentOnline", "updateMoney", "money", "updateRouletteInfo", TtmlNode.ATTR_ID, "updateRouletteInfoText", "data", "updateMainRouletteText", "setTrainsVisibility", "startTrainTimer", "seconds", "setTrainInfo", "info", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInfo;", "setTrainRouteProgress", "progress", "setTrainInstruction", "instruction", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;", "onDisplayConfigurationChanged", "inflateHudPage", "inflateRodinaTrainJob", "hideTrainInstruction", "resetTrainSignalHighlightState", "resolveTrainSignalHighlight", UpdateServiceContract.BundleKey.CURRENT, "required", "applyTrainInstructionAppearance", "highlight", "updateTrainSpeed", "speedKmh", "orZero", "(Ljava/lang/Integer;)I", "signalProgressDescription", "", "showInteractionButton", "text", "hideInteractionButton", "showMissionsProgress", "title", "missions", "", "Lru/mrlargha/commonui/elements/hud/mission_progress/MissionData;", "hideMissionsProgress", "setVip", "days", "setNoticeState", "noticeInfo", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$NoticeInfo;", "onBackendMessageHandled", "subId", "decodeHudJsonString", "setLocationVisibility", "isWorkCounterVisible", "setServerID", "Lru/mrlargha/commonui/elements/hud/presentation/models/ServerInfoItem;", "setGroupButtonVisibility", "changeGroupTableVisibility", "setGroupData", "Lru/mrlargha/commonui/elements/hud/presentation/models/GroupItem;", "updateGroupData", "item", "deleteGroupMember", "addGroupMember", "showTimer", "updateTimer", "scheduleUpdateTimer", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "showProgressBar", "next", "hideProgressBar", "setDataProgressBar", "Lru/mrlargha/commonui/elements/hud/presentation/models/ProgressBarModel;", "showOverlay", TypedValues.TransitionType.S_DURATION, "hideOverlay", "hideRouletteUi", "showRouletteUi", "setXPayDay", "value", "updatePayDay", "resetHud", "Spawner", "KaptGang", "KaptData", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000\u008e\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\r\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000e*\u0002Df\u0018\u0000 é\u00012\u00020\u0001:\bæ\u0001ç\u0001è\u0001é\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010h\u001a\u00020iH\u0002J\b\u0010x\u001a\u00020iH\u0002J\u001e\u0010y\u001a\u00020i2\u0006\u0010z\u001a\u00020-2\u0006\u0010{\u001a\u00020-2\u0006\u0010|\u001a\u00020-J\b\u0010}\u001a\u00020iH\u0002J\b\u0010~\u001a\u00020iH\u0002J\t\u0010\u007f\u001a\u00030\u0080\u0001H\u0002J\u0013\u0010\u0081\u0001\u001a\u00030\u0080\u00012\u0007\u0010\u0082\u0001\u001a\u00020+H\u0002J\n\u0010\u0083\u0001\u001a\u00030\u0080\u0001H\u0002J\u0010\u0010\u0084\u0001\u001a\u00020i2\u0007\u0010\u0085\u0001\u001a\u000201J\u0012\u0010\u0086\u0001\u001a\u00020i2\u0007\u0010\u0087\u0001\u001a\u00020+H\u0016J\u0010\u0010\u0088\u0001\u001a\u00020i2\u0007\u0010\u0089\u0001\u001a\u00020+J+\u0010\u008a\u0001\u001a\u00020i2\u0007\u0010\u008b\u0001\u001a\u00020\u00052\u0007\u0010\u008c\u0001\u001a\u00020\u00052\u0007\u0010\u008d\u0001\u001a\u00020\u00052\u0007\u0010\u008e\u0001\u001a\u000201J\u0010\u0010\u008f\u0001\u001a\u00020i2\u0007\u0010\u0090\u0001\u001a\u00020\u0005J\u0010\u0010\u0091\u0001\u001a\u00020i2\u0007\u0010\u0092\u0001\u001a\u00020 J\u0010\u0010\u0093\u0001\u001a\u00020i2\u0007\u0010\u0094\u0001\u001a\u00020\u0005J\u0010\u0010\u0095\u0001\u001a\u00020i2\u0007\u0010\u0096\u0001\u001a\u000201J\u0010\u0010\u0097\u0001\u001a\u00020i2\u0007\u0010\u0096\u0001\u001a\u000201J\u0012\u0010\u0098\u0001\u001a\u00020i2\u0007\u0010\u0087\u0001\u001a\u00020\u0005H\u0002J\u0012\u0010\u0099\u0001\u001a\u00020i2\u0007\u0010\u009a\u0001\u001a\u00020\u0005H\u0002J\u0013\u0010\u009b\u0001\u001a\u00020i2\b\u0010\u009c\u0001\u001a\u00030\u009d\u0001H\u0002J\u0012\u0010\u009e\u0001\u001a\u00020i2\u0007\u0010\u009f\u0001\u001a\u00020-H\u0002J\u0015\u0010 \u0001\u001a\u00020i2\n\u0010¡\u0001\u001a\u0005\u0018\u00010¢\u0001H\u0002J\t\u0010£\u0001\u001a\u00020iH\u0016J\t\u0010¤\u0001\u001a\u00020\tH\u0002J\t\u0010¥\u0001\u001a\u00020iH\u0002J\t\u0010¦\u0001\u001a\u00020iH\u0002J\t\u0010§\u0001\u001a\u00020iH\u0002J\u001b\u0010¨\u0001\u001a\u00020+2\u0007\u0010©\u0001\u001a\u00020\u00052\u0007\u0010ª\u0001\u001a\u00020\u0005H\u0002J\u0012\u0010«\u0001\u001a\u00020i2\u0007\u0010¬\u0001\u001a\u00020+H\u0002J\u0010\u0010\u00ad\u0001\u001a\u00020i2\u0007\u0010®\u0001\u001a\u00020\u0005J\u0015\u0010¯\u0001\u001a\u00020\u0005*\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0003\u0010°\u0001J'\u0010±\u0001\u001a\u00030²\u00012\u0007\u0010©\u0001\u001a\u00020\u00052\u0007\u0010ª\u0001\u001a\u00020\u00052\t\b\u0002\u0010¬\u0001\u001a\u00020+H\u0002J\u0012\u0010³\u0001\u001a\u00020i2\u0007\u0010´\u0001\u001a\u000201H\u0002J\t\u0010µ\u0001\u001a\u00020iH\u0002J#\u0010¶\u0001\u001a\u00020i2\u0007\u0010·\u0001\u001a\u0002012\u000f\u0010¸\u0001\u001a\n\u0012\u0005\u0012\u00030º\u00010¹\u0001H\u0002J\t\u0010»\u0001\u001a\u00020iH\u0002J\u0012\u0010¼\u0001\u001a\u00020i2\u0007\u0010½\u0001\u001a\u00020\u0005H\u0002J\u0013\u0010¾\u0001\u001a\u00020i2\b\u0010¿\u0001\u001a\u00030À\u0001H\u0002J\u001b\u0010Á\u0001\u001a\u00020i2\u0007\u0010\u0096\u0001\u001a\u0002012\u0007\u0010Â\u0001\u001a\u00020\u0005H\u0016J\t\u0010Ã\u0001\u001a\u00020iH\u0002J\u001b\u0010Ä\u0001\u001a\u00020i2\u0007\u0010Â\u0001\u001a\u00020\u00052\u0007\u0010\u0096\u0001\u001a\u000201H\u0002J\u0012\u0010Å\u0001\u001a\u0002012\u0007\u0010\u0096\u0001\u001a\u000201H\u0002J\u0012\u0010Æ\u0001\u001a\u00020i2\u0007\u0010\u0096\u0001\u001a\u000201H\u0002J\u0012\u0010Ç\u0001\u001a\u00020+2\u0007\u0010\u0096\u0001\u001a\u000201H\u0002J\u0013\u0010È\u0001\u001a\u00020i2\b\u0010\u009c\u0001\u001a\u00030É\u0001H\u0002J\u0012\u0010Ê\u0001\u001a\u00020i2\u0007\u0010\u0087\u0001\u001a\u00020\u0005H\u0002J\t\u0010Ë\u0001\u001a\u00020iH\u0002J\u001a\u0010Ì\u0001\u001a\u00020i2\u000f\u0010\u0096\u0001\u001a\n\u0012\u0005\u0012\u00030Í\u00010¹\u0001H\u0002J\u001a\u0010Î\u0001\u001a\u00020i2\u000f\u0010Ï\u0001\u001a\n\u0012\u0005\u0012\u00030Í\u00010¹\u0001H\u0002J\u0012\u0010Ð\u0001\u001a\u00020i2\u0007\u0010\u0094\u0001\u001a\u00020\u0005H\u0002J\u0013\u0010Ñ\u0001\u001a\u00020i2\b\u0010Ï\u0001\u001a\u00030Í\u0001H\u0002J\t\u0010Ò\u0001\u001a\u00020iH\u0002J\t\u0010Ó\u0001\u001a\u00020iH\u0002J\t\u0010Ô\u0001\u001a\u00020iH\u0002J\u0013\u0010Õ\u0001\u001a\u00020i2\b\u0010Ö\u0001\u001a\u00030×\u0001H\u0016J\u0012\u0010Ø\u0001\u001a\u00020i2\u0007\u0010Ù\u0001\u001a\u000201H\u0002J\t\u0010Ú\u0001\u001a\u00020iH\u0002J\u0013\u0010Û\u0001\u001a\u00020i2\b\u0010\u0096\u0001\u001a\u00030Ü\u0001H\u0002J\u0012\u0010Ý\u0001\u001a\u00020i2\u0007\u0010Þ\u0001\u001a\u00020\u0005H\u0002J\u0012\u0010ß\u0001\u001a\u00020i2\u0007\u0010Þ\u0001\u001a\u00020\u0005H\u0002J\t\u0010à\u0001\u001a\u00020iH\u0002J\t\u0010á\u0001\u001a\u00020iH\u0002J\u0012\u0010â\u0001\u001a\u00020i2\u0007\u0010ã\u0001\u001a\u00020\u0005H\u0002J\t\u0010ä\u0001\u001a\u00020iH\u0002J\t\u0010å\u0001\u001a\u00020iH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u0010\u001a\u00020\u00118BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0014\u0010\u0015\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0016\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010!\u001a\n #*\u0004\u0018\u00010\"0\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020%X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00100\u001a\u0004\u0018\u000101X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u00102\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u00103R\u0012\u00104\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u00103R\u000e\u00105\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010<\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020>X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020BX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010C\u001a\u00020DX\u0082\u0004¢\u0006\u0004\n\u0002\u0010ER\u0010\u0010F\u001a\u0004\u0018\u00010GX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020IX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020KX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020MX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020OX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020QX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020SX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010T\u001a\u00020UX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020WX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010X\u001a\u00020YX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010Z\u001a\u00020[X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020]X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010^\u001a\u000e\u0012\u0004\u0012\u00020`\u0012\u0004\u0012\u00020a0_X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010c\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010d\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010e\u001a\u00020fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010gR\u000e\u0010j\u001a\u00020kX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010l\u001a\u00020mX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010n\u001a\u00020oX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010p\u001a\u00020qX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010r\u001a\u00020sX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010t\u001a\u00020uX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010v\u001a\u00020wX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006ê\u0001"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "hud", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/HudPageBinding;", "backendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "arizonaTrainHud", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/ArizonaTrainHud;", "trainHudBinding", "Lru/mrlargha/commonui/databinding/HudTrainJobBinding;", "getTrainHudBinding", "()Lru/mrlargha/commonui/databinding/HudTrainJobBinding;", "trainHudBinding$delegate", "Lkotlin/Lazy;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/commonui/elements/hud/presentation/api/HudApi;", "serverInfoJob", "Lkotlinx/coroutines/Job;", "xPayDay", "previousMoneyValue", "", "sharedPref", "Landroid/content/SharedPreferences;", "kotlin.jvm.PlatformType", "trainTimer", "Landroid/os/CountDownTimer;", "moneyTimer", "missionsProgressAdapter", "Lru/mrlargha/commonui/elements/hud/mission_progress/MissionProgressAdapter;", "interactionButtonId", "streamerState", "", "nativeHudLeft", "", "nativeHudBottom", "nativeHudWidth", "trainInstructionType", "", "trainSignalLastCurrent", "Ljava/lang/Integer;", "trainSignalLastRequired", "trainSignalHighlight", "handler", "Landroid/os/Handler;", "pendingTrainSpeedKmh", "trainSpeedUpdateRunnable", "Ljava/lang/Runnable;", "remainedTime", "isGroupButtonPressed", "groupAdapter", "Lru/mrlargha/commonui/elements/hud/presentation/GroupAdapter;", "bannerElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement;", "promoElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/promo/PromoElement;", "rodinaSubwindowEventListener", "ru/mrlargha/commonui/elements/hud/presentation/Hud$rodinaSubwindowEventListener$1", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$rodinaSubwindowEventListener$1;", "rodinaSubwindowManager", "Lru/mrlargha/commonui/elements/hud/presentation/RodinaHudSubwindowManager;", "counter", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounter;", "radar", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/radar/RadarScreen;", "caseTimer", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/case_timer/CaseTimerElement;", "imposterGameElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/imposter_game/ImposterGameElement;", "chargeElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeElement;", "chickenGame", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_game/HudChickenGame;", "bodycam", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/bodycam/HudBodycam;", "driftCounter", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftCounter;", "countdown", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/countdown/HudCountdown;", "gatherCount", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/gathers_count/HudGathersCount;", "targetPlate", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/target_plate/HudTargetPlate;", "extensions", "", "Lru/mrlargha/commonui/elements/hud/presentation/extension/HudExtensionSpawner;", "Lru/mrlargha/commonui/elements/hud/presentation/extension/HudExtension;", "rouletteSuppressed", "rouletteSavedVisibility", "rouletteTimeSavedVisibility", "extensionHost", "ru/mrlargha/commonui/elements/hud/presentation/Hud$extensionHost$1", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$extensionHost$1;", "applyRouletteSuppression", "", "nativeProvider", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/NativeProvider;", "timeElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/time/TimeElement;", "moneyElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/money/MoneyElement;", "damageInformerElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/damage_informer/DamageFeedElement;", "paydayElement", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayElement;", "football", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/football/HudFootball;", "factionCapture", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/faction_capture/FactionCaptureElement;", "installHudLayoutListener", "updateNativeHudLayout", TtmlNode.LEFT, "bottom", "width", "applyNativeHudLayout", "installBottomInsetListener", "setupBattlePassButton", "Lru/mrlargha/commonui/databinding/HudLeftMenuBinding;", "showBattlePassRender", "show", "setupPrisonButton", "setPlayerLocation", FirebaseAnalytics.Param.LOCATION, "setVisibility", "visible", "switchStreamerState", "isStreamerMode", "installHud", "playerId", "serverId", "serverType", "serverName", "updateOnline", "currentOnline", "updateMoney", "money", "updateRouletteInfo", TtmlNode.ATTR_ID, "updateRouletteInfoText", "data", "updateMainRouletteText", "setTrainsVisibility", "startTrainTimer", "seconds", "setTrainInfo", "info", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInfo;", "setTrainRouteProgress", "progress", "setTrainInstruction", "instruction", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;", "onDisplayConfigurationChanged", "inflateHudPage", "inflateRodinaTrainJob", "hideTrainInstruction", "resetTrainSignalHighlightState", "resolveTrainSignalHighlight", UpdateServiceContract.BundleKey.CURRENT, "required", "applyTrainInstructionAppearance", "highlight", "updateTrainSpeed", "speedKmh", "orZero", "(Ljava/lang/Integer;)I", "signalProgressDescription", "", "showInteractionButton", "text", "hideInteractionButton", "showMissionsProgress", "title", "missions", "", "Lru/mrlargha/commonui/elements/hud/mission_progress/MissionData;", "hideMissionsProgress", "setVip", "days", "setNoticeState", "noticeInfo", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$NoticeInfo;", "onBackendMessageHandled", "subId", "attachExtensions", "dispatchToExtensions", "decodeHudJsonString", "setLocationVisibility", "isWorkCounterVisible", "setServerID", "Lru/mrlargha/commonui/elements/hud/presentation/models/ServerInfoItem;", "setGroupButtonVisibility", "changeGroupTableVisibility", "setGroupData", "Lru/mrlargha/commonui/elements/hud/presentation/models/GroupItem;", "updateGroupData", "item", "deleteGroupMember", "addGroupMember", "showTimer", "updateTimer", "scheduleUpdateTimer", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "showProgressBar", "next", "hideProgressBar", "setDataProgressBar", "Lru/mrlargha/commonui/elements/hud/presentation/models/ProgressBarModel;", "showOverlay", TypedValues.TransitionType.S_DURATION, "hideOverlay", "hideRouletteUi", "showRouletteUi", "setXPayDay", "value", "updatePayDay", "resetHud", "Spawner", "KaptGang", "KaptData", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class Hud extends SAMPUIElement {
     private static final int TRAIN_CLOSE_DOORS_CLICK_SUB_ID = 3;
     private static final int TRAIN_DOORS_CLICK_SUB_ID = 1;
@@ -187,6 +193,8 @@ public final class Hud extends SAMPUIElement {
     private final HudCounter counter;
     private final DamageFeedElement damageInformerElement;
     private final HudDriftCounter driftCounter;
+    private final Hud$extensionHost$1 extensionHost;
+    private final Map<HudExtensionSpawner, HudExtension> extensions;
     private final FactionCaptureElement factionCapture;
     private final HudFootball football;
     private final HudGathersCount gatherCount;
@@ -211,6 +219,10 @@ public final class Hud extends SAMPUIElement {
     private int remainedTime;
     private final Hud$rodinaSubwindowEventListener$1 rodinaSubwindowEventListener;
     private final RodinaHudSubwindowManager rodinaSubwindowManager;
+    private int rouletteSavedVisibility;
+    private boolean rouletteSuppressed;
+    private int rouletteTimeSavedVisibility;
+    private Job serverInfoJob;
     private final SharedPreferences sharedPref;
     private boolean streamerState;
     private final HudTargetPlate targetPlate;
@@ -227,17 +239,13 @@ public final class Hud extends SAMPUIElement {
     private static final int TRAIN_SIGNAL_HIGHLIGHT_COLOR = Color.parseColor("#9EF15D");
     private static final int TRAIN_INSTRUCTION_DEFAULT_BORDER_COLOR = Color.parseColor("#B3FFFFFF");
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$15(View view) {
+    static final void lambda$2$15(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean lambda$2$17(View view, MotionEvent motionEvent) {
+    static final boolean lambda$2$17(View view, MotionEvent motionEvent) {
         return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Type inference failed for: r6v6, types: [ru.mrlargha.commonui.elements.hud.presentation.Hud$rodinaSubwindowEventListener$1] */
     public Hud(final Activity targetActivity, int i) {
         super(targetActivity, i);
         final int i2;
@@ -263,8 +271,8 @@ public final class Hud extends SAMPUIElement {
             arizonaTrainHud = null;
         }
         this.arizonaTrainHud = arizonaTrainHud;
-        this.trainHudBinding$delegate = LazyKt.lazy(new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.trainHudBinding$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return Hud.trainHudBinding_delegate$lambda$0(Hud.this);
             }
@@ -277,14 +285,14 @@ public final class Hud extends SAMPUIElement {
         this.missionsProgressAdapter = missionProgressAdapter;
         this.interactionButtonId = -1;
         this.handler = new Handler(Looper.getMainLooper());
-        this.trainSpeedUpdateRunnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.trainSpeedUpdateRunnable = new Runnable() {
+            @Override
             public final void run() {
                 Hud.trainSpeedUpdateRunnable$lambda$0(Hud.this, targetActivity);
             }
         };
-        this.groupAdapter = new GroupAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        this.groupAdapter = new GroupAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Hud.groupAdapter$lambda$0(Hud.this, (GroupItem) obj);
             }
@@ -296,8 +304,8 @@ public final class Hud extends SAMPUIElement {
         HudElementPromoBinding promo = bind.promo;
         Intrinsics.checkNotNullExpressionValue(promo, "promo");
         this.promoElement = new PromoElement(promo, hud);
-        this.rodinaSubwindowEventListener = new RodinaHudSubwindowEvents.Listener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$rodinaSubwindowEventListener$1
-            @Override // ru.mrlargha.commonui.elements.hud.presentation.RodinaHudSubwindowEvents.Listener
+        this.rodinaSubwindowEventListener = new RodinaHudSubwindowEvents.Listener() {
+            @Override
             public void onBattlePassRewardsBannerVisibilityChanged(boolean z) {
                 RodinaHudSubwindowManager rodinaHudSubwindowManager;
                 rodinaHudSubwindowManager = Hud.this.rodinaSubwindowManager;
@@ -306,23 +314,23 @@ public final class Hud extends SAMPUIElement {
                 }
             }
         };
-        this.rodinaSubwindowManager = ru.mrlargha.commonui.utils.UtilsKt.isArizonaType() ? null : new RodinaHudSubwindowManager(new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function1
+        this.rodinaSubwindowManager = ru.mrlargha.commonui.utils.UtilsKt.isArizonaType() ? null : new RodinaHudSubwindowManager(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Hud.rodinaSubwindowManager$lambda$0(Hud.this, ((Boolean) obj).booleanValue());
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Hud.rodinaSubwindowManager$lambda$1(Hud.this, ((Boolean) obj).booleanValue());
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Hud.rodinaSubwindowManager$lambda$2(Hud.this, ((Boolean) obj).booleanValue());
             }
-        }, new Hud$rodinaSubwindowManager$4(this), new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function1
+        }, new Hud$rodinaSubwindowManager$4(this), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Hud.rodinaSubwindowManager$lambda$3(Hud.this, ((Boolean) obj).booleanValue());
             }
@@ -357,6 +365,45 @@ public final class Hud extends SAMPUIElement {
         HudTargetPlatePageBinding targetPlate = bind.targetPlate;
         Intrinsics.checkNotNullExpressionValue(targetPlate, "targetPlate");
         this.targetPlate = new HudTargetPlate(targetPlate);
+        this.extensions = new LinkedHashMap();
+        this.rouletteSavedVisibility = 8;
+        this.rouletteTimeSavedVisibility = 8;
+        this.extensionHost = new HudExtensionHost() {
+            @Override
+            public void setRouletteSuppressed(boolean z) {
+                boolean z2;
+                HudPageBinding hudPageBinding;
+                int i3;
+                HudPageBinding hudPageBinding2;
+                int i4;
+                HudPageBinding hudPageBinding3;
+                HudPageBinding hudPageBinding4;
+                z2 = Hud.this.rouletteSuppressed;
+                if (z2 == z) {
+                    return;
+                }
+                Hud hud2 = Hud.this;
+                if (z) {
+                    hudPageBinding3 = hud2.binding;
+                    hud2.rouletteSavedVisibility = hudPageBinding3.rouletteContainer.getVisibility();
+                    Hud hud3 = Hud.this;
+                    hudPageBinding4 = hud3.binding;
+                    hud3.rouletteTimeSavedVisibility = hudPageBinding4.rouletteTimeContainer.getVisibility();
+                    Hud.this.rouletteSuppressed = true;
+                    Hud.this.applyRouletteSuppression();
+                    return;
+                }
+                hud2.rouletteSuppressed = false;
+                hudPageBinding = Hud.this.binding;
+                ConstraintLayout constraintLayout = hudPageBinding.rouletteContainer;
+                i3 = Hud.this.rouletteSavedVisibility;
+                constraintLayout.setVisibility(i3);
+                hudPageBinding2 = Hud.this.binding;
+                ConstraintLayout constraintLayout2 = hudPageBinding2.rouletteTimeContainer;
+                i4 = Hud.this.rouletteTimeSavedVisibility;
+                constraintLayout2.setVisibility(i4);
+            }
+        };
         this.nativeProvider = new NativeProvider(hudListener);
         HudElementTimeBinding timeElement = bind.timeElement;
         Intrinsics.checkNotNullExpressionValue(timeElement, "timeElement");
@@ -405,78 +452,78 @@ public final class Hud extends SAMPUIElement {
         bind.rouletteContainer.setVisibility(8);
         bind.rouletteTimeContainer.setVisibility(8);
         bind.missionProgressList.setAdapter(missionProgressAdapter);
-        bind.rouletteContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda14
-            @Override // android.view.View.OnClickListener
+        bind.rouletteContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.this.backendNotifier.clickedWrapper(i2, 6, -1);
             }
         });
         bind.rouletteContainer.setVisibility(8);
         bind.rouletteTimeContainer.setVisibility(8);
-        bind.rouletteContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda15
-            @Override // android.view.View.OnClickListener
+        bind.rouletteContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.this.backendNotifier.clickedWrapper(i2, 6, -1);
             }
         });
-        bind.leftMenu.btnOpenRadialMenu.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda16
-            @Override // android.view.View.OnClickListener
+        bind.leftMenu.btnOpenRadialMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$2(targetActivity, this, i2, view);
             }
         });
-        bind.leftMenu.btnOpenQuest.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        bind.leftMenu.btnOpenQuest.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$3(targetActivity, this, i2, view);
             }
         });
-        bind.leftMenu.btnOpenBattlePass.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda22
-            @Override // android.view.View.OnClickListener
+        bind.leftMenu.btnOpenBattlePass.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$4(targetActivity, this, i2, view);
             }
         });
-        bind.leftMenu.btnOpenMission.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda26
-            @Override // android.view.View.OnClickListener
+        bind.leftMenu.btnOpenMission.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$5(targetActivity, this, i2, view);
             }
         });
-        bind.leftMenu.btnOpenChallenges.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda27
-            @Override // android.view.View.OnClickListener
+        bind.leftMenu.btnOpenChallenges.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$6(targetActivity, this, i2, view);
             }
         });
-        bind.hudStreamerButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda28
-            @Override // android.view.View.OnClickListener
+        bind.hudStreamerButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$7(targetActivity, this, i2, view);
             }
         });
-        bind.hudMenuButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda29
-            @Override // android.view.View.OnClickListener
+        bind.hudMenuButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$8(targetActivity, this, i2, view);
             }
         });
         ConstraintLayout hudPhoneButton = bind.hudPhoneButton;
         Intrinsics.checkNotNullExpressionValue(hudPhoneButton, "hudPhoneButton");
-        LockerKt.setLockingClickListener(hudPhoneButton, 600L, new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda30
-            @Override // kotlin.jvm.functions.Function1
+        LockerKt.setLockingClickListener(hudPhoneButton, 600L, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Hud.lambda$2$9(targetActivity, this, i2, (View) obj);
             }
         });
-        bind.hudInventoryButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda31
-            @Override // android.view.View.OnClickListener
+        bind.hudInventoryButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$10(targetActivity, this, view);
             }
         });
-        bind.hudDonateButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda32
-            @Override // android.view.View.OnClickListener
+        bind.hudDonateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$11(targetActivity, this, i2, view);
             }
@@ -485,41 +532,41 @@ public final class Hud extends SAMPUIElement {
         if (!ru.mrlargha.commonui.utils.UtilsKt.isArizonaType()) {
             setTrainRouteProgress(0.0f);
             updateTrainSpeed(0);
-            getTrainHudBinding().trainInstruction.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            getTrainHudBinding().trainInstruction.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     Hud.lambda$2$12(Hud.this, i2, view);
                 }
             });
             for (CustomCardView customCardView : CollectionsKt.listOf((Object[]) new CustomCardView[]{getTrainHudBinding().trainDoorOpenAction, getTrainHudBinding().trainDoorCloseAction})) {
-                customCardView.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda3
-                    @Override // android.view.View.OnClickListener
+                customCardView.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         Hud.this.backendNotifier.clickedWrapper(i2, -1, 1);
                     }
                 });
             }
         }
-        bind.imageButtonInteraction.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.imageButtonInteraction.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 r0.backendNotifier.clickedWrapper(i2, 7, Hud.this.interactionButtonId);
             }
         });
-        bind.newMessageContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        bind.newMessageContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.lambda$2$15(view);
             }
         });
-        bind.groupButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        bind.groupButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.this.changeGroupTableVisibility();
             }
         });
-        bind.groupRv.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnTouchListener
+        bind.groupRv.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return Hud.lambda$2$17(view, motionEvent);
             }
@@ -532,13 +579,11 @@ public final class Hud extends SAMPUIElement {
         RodinaHudSubwindowEvents.INSTANCE.register(this.rodinaSubwindowEventListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final HudTrainJobBinding getTrainHudBinding() {
         return (HudTrainJobBinding) this.trainHudBinding$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final HudTrainJobBinding trainHudBinding_delegate$lambda$0(Hud hud) {
+    static final HudTrainJobBinding trainHudBinding_delegate$lambda$0(Hud hud) {
         FrameLayout hudTrainJob = hud.binding.hudTrainJob;
         Intrinsics.checkNotNullExpressionValue(hudTrainJob, "hudTrainJob");
         return HudTrainJobBinding.bind(hudTrainJob.getChildCount() > 0 ? hudTrainJob.getChildAt(0) : hudTrainJob);
@@ -548,8 +593,7 @@ public final class Hud extends SAMPUIElement {
         return this.client;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void trainSpeedUpdateRunnable$lambda$0(Hud hud, Activity activity) {
+    static final void trainSpeedUpdateRunnable$lambda$0(Hud hud, Activity activity) {
         TrainSpeedGaugeView trainSpeedGauge = hud.getTrainHudBinding().trainSpeedIndicator.trainSpeedGauge;
         Intrinsics.checkNotNullExpressionValue(trainSpeedGauge, "trainSpeedGauge");
         trainSpeedGauge.setSpeedKmh(hud.pendingTrainSpeedKmh);
@@ -558,39 +602,34 @@ public final class Hud extends SAMPUIElement {
         textView.setText(speedKmh + " " + activity.getString(R.string.train_hud_kmh));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit groupAdapter$lambda$0(Hud hud, GroupItem it) {
+    static final Unit groupAdapter$lambda$0(Hud hud, GroupItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         SAMPUIElement.notifyClick$default(hud, it.getId() + 60, 60, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rodinaSubwindowManager$lambda$0(Hud hud, boolean z) {
+    static final Unit rodinaSubwindowManager$lambda$0(Hud hud, boolean z) {
         LinearLayout root = hud.binding.timer.getRoot();
         Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
         root.setVisibility(!z ? 8 : 0);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rodinaSubwindowManager$lambda$1(Hud hud, boolean z) {
+    static final Unit rodinaSubwindowManager$lambda$1(Hud hud, boolean z) {
         FrameLayout root = hud.binding.hudTaximeterLayout.getRoot();
         Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
         root.setVisibility(!z ? 8 : 0);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rodinaSubwindowManager$lambda$2(Hud hud, boolean z) {
+    static final Unit rodinaSubwindowManager$lambda$2(Hud hud, boolean z) {
         FrameLayout root = hud.binding.casesTimer.getRoot();
         Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
         root.setVisibility(!z ? 8 : 0);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rodinaSubwindowManager$lambda$3(Hud hud, boolean z) {
+    static final Unit rodinaSubwindowManager$lambda$3(Hud hud, boolean z) {
         if (z) {
             hud.showRouletteUi();
         } else {
@@ -599,59 +638,59 @@ public final class Hud extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$2(Activity activity, Hud hud, int i, View view) {
+    public final void applyRouletteSuppression() {
+        if (this.rouletteSuppressed) {
+            this.rouletteSavedVisibility = this.binding.rouletteContainer.getVisibility();
+            this.rouletteTimeSavedVisibility = this.binding.rouletteTimeContainer.getVisibility();
+            this.binding.rouletteContainer.setVisibility(8);
+            this.binding.rouletteTimeContainer.setVisibility(8);
+        }
+    }
+
+    static final void lambda$2$2(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 9, -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$3(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$3(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 4, -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$4(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$4(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 5, -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$5(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$5(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, -1, 12);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$6(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$6(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, -1, 13);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$7(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$7(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 8, -1);
         hud.streamerState = !hud.streamerState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$8(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$8(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 0, -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$2$9(Activity activity, Hud hud, int i, View it) {
+    static final Unit lambda$2$9(Activity activity, Hud hud, int i, View it) {
         Intrinsics.checkNotNullParameter(it, "it");
         it.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 1, -1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$10(Activity activity, Hud hud, View view) {
+    static final void lambda$2$10(Activity activity, Hud hud, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         IBackendNotifier iBackendNotifier = hud.backendNotifier;
         int id = UIElementID.INVENTORY.getId();
@@ -660,14 +699,12 @@ public final class Hud extends SAMPUIElement {
         iBackendNotifier.clickedWrapper(id, -1, 0, bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$11(Activity activity, Hud hud, int i, View view) {
+    static final void lambda$2$11(Activity activity, Hud hud, int i, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
         hud.backendNotifier.clickedWrapper(i, 3, -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$2$12(Hud hud, int i, View view) {
+    static final void lambda$2$12(Hud hud, int i, View view) {
         int i2;
         Intrinsics.checkNotNull(view);
         if (view.getVisibility() != 8 && view.isClickable()) {
@@ -684,8 +721,8 @@ public final class Hud extends SAMPUIElement {
     }
 
     private final void installHudLayoutListener() {
-        this.binding.getRoot().addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda23
-            @Override // android.view.View.OnLayoutChangeListener
+        this.binding.getRoot().addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                 Hud.installHudLayoutListener$lambda$0(Hud.this, view, i, i2, i3, i4, i5, i6, i7, i8);
             }
@@ -693,16 +730,15 @@ public final class Hud extends SAMPUIElement {
         LinearLayout root = this.binding.leftMenu.getRoot();
         root.setPivotX(0.0f);
         root.setPivotY(0.0f);
-        root.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda24
-            @Override // android.view.View.OnLayoutChangeListener
+        root.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                 Hud.installHudLayoutListener$lambda$1$0(Hud.this, view, i, i2, i3, i4, i5, i6, i7, i8);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void installHudLayoutListener$lambda$0(Hud hud, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    static final void installHudLayoutListener$lambda$0(Hud hud, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i3 - i == i7 - i5 && i4 - i2 == i8 - i6) {
             return;
         }
@@ -711,7 +747,6 @@ public final class Hud extends SAMPUIElement {
         ((HudListener) targetActivity).requestHudLayout();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void installHudLayoutListener$lambda$1$0(Hud hud, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i3 - i != i7 - i5) {
             hud.applyNativeHudLayout();
@@ -740,8 +775,8 @@ public final class Hud extends SAMPUIElement {
     }
 
     private final void installBottomInsetListener() {
-        ViewCompat.setOnApplyWindowInsetsListener(this.hud, new OnApplyWindowInsetsListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda21
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(this.hud, new OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 return Hud.installBottomInsetListener$lambda$0(Hud.this, view, windowInsetsCompat);
             }
@@ -749,8 +784,7 @@ public final class Hud extends SAMPUIElement {
         ViewCompat.requestApplyInsets(this.hud);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final WindowInsetsCompat installBottomInsetListener$lambda$0(Hud hud, View view, WindowInsetsCompat insets) {
+    static final WindowInsetsCompat installBottomInsetListener$lambda$0(Hud hud, View view, WindowInsetsCompat insets) {
         Intrinsics.checkNotNullParameter(view, "<unused var>");
         Intrinsics.checkNotNullParameter(insets, "insets");
         Insets insets2 = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
@@ -776,21 +810,27 @@ public final class Hud extends SAMPUIElement {
     private final HudLeftMenuBinding setupBattlePassButton() {
         HudLeftMenuBinding hudLeftMenuBinding = this.binding.leftMenu;
         Context context = hudLeftMenuBinding.getRoot().getContext();
-        if (ru.mrlargha.commonui.utils.UtilsKt.isArizonaType()) {
+        if (ru.mrlargha.commonui.utils.UtilsKt.isArizonaType() && !ru.mrlargha.commonui.utils.UtilsKt.isBrazilType()) {
+            showBattlePassRender(false);
             CustomCardView btnOpenBattlePass = hudLeftMenuBinding.btnOpenBattlePass;
             Intrinsics.checkNotNullExpressionValue(btnOpenBattlePass, "btnOpenBattlePass");
-            CustomCardView.setBackground$default(btnOpenBattlePass, ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_gradient_start), ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_gradient_end), 90, null, 8, null);
+            CustomCardView.setBackground$default(btnOpenBattlePass, ContextCompat.getColor(context, R.color.hud_battle_pass_wild_night_gradient_start), ContextCompat.getColor(context, R.color.hud_battle_pass_wild_night_gradient_end), 0, null, 8, null);
+            hudLeftMenuBinding.btnOpenBattlePass.setBorder(ContextCompat.getColor(context, R.color.hud_battle_pass_wild_night_border_start), ContextCompat.getColor(context, R.color.hud_battle_pass_wild_night_border_end), 0);
+            hudLeftMenuBinding.btnOpenBattlePassIcon.setImageResource(R.drawable.hud_left_menu_battle_pass_icon_wild_night);
+            hudLeftMenuBinding.btnOpenBattlePassText.setTypeface(ResourcesCompat.getFont(context, R.font.heading_now_66_bold));
+            hudLeftMenuBinding.btnOpenBattlePassText.setTextColorList(ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_text), ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_text_accent));
+        } else if (ru.mrlargha.commonui.utils.UtilsKt.isArizonaType()) {
+            showBattlePassRender(false);
+            CustomCardView btnOpenBattlePass2 = hudLeftMenuBinding.btnOpenBattlePass;
+            Intrinsics.checkNotNullExpressionValue(btnOpenBattlePass2, "btnOpenBattlePass");
+            CustomCardView.setBackground$default(btnOpenBattlePass2, ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_gradient_start), ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_gradient_end), 90, null, 8, null);
             hudLeftMenuBinding.btnOpenBattlePass.setBorder(ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_border));
             hudLeftMenuBinding.btnOpenBattlePassIcon.setImageResource(R.drawable.hud_left_menu_battle_pass_icon_arizona);
             hudLeftMenuBinding.btnOpenBattlePassText.setTextColorList(ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_text), ContextCompat.getColor(context, R.color.hud_battle_pass_arizona_text_accent));
         } else {
-            CustomCardView btnOpenBattlePass2 = hudLeftMenuBinding.btnOpenBattlePass;
-            Intrinsics.checkNotNullExpressionValue(btnOpenBattlePass2, "btnOpenBattlePass");
-            CustomCardView.setBackground$default(btnOpenBattlePass2, new int[]{ContextCompat.getColor(context, R.color.hud_battle_pass_rodina_gradient_edge), ContextCompat.getColor(context, R.color.hud_battle_pass_rodina_gradient_highlight), ContextCompat.getColor(context, R.color.hud_battle_pass_rodina_gradient_edge)}, 0, null, 4, null);
-            hudLeftMenuBinding.btnOpenBattlePass.setBorder(ContextCompat.getColor(context, R.color.hud_battle_pass_rodina_border));
-            hudLeftMenuBinding.btnOpenBattlePassIcon.setImageResource(R.drawable.hud_left_menu_battle_pass_icon_rodina);
-            int color = ContextCompat.getColor(context, R.color.hud_battle_pass_rodina_text);
-            hudLeftMenuBinding.btnOpenBattlePassText.setTextColorList(color, color);
+            showBattlePassRender(true);
+            hudLeftMenuBinding.btnOpenBattlePass.setBackground(0);
+            hudLeftMenuBinding.btnOpenBattlePass.setBorder(0);
         }
         CustomTextView customTextView = hudLeftMenuBinding.btnOpenBattlePassText;
         String string = context.getString(R.string.hud_battle_pass_label);
@@ -800,9 +840,25 @@ public final class Hud extends SAMPUIElement {
         return hudLeftMenuBinding;
     }
 
+    private final HudLeftMenuBinding showBattlePassRender(boolean z) {
+        HudLeftMenuBinding hudLeftMenuBinding = this.binding.leftMenu;
+        ImageView btnOpenBattlePassRender = hudLeftMenuBinding.btnOpenBattlePassRender;
+        Intrinsics.checkNotNullExpressionValue(btnOpenBattlePassRender, "btnOpenBattlePassRender");
+        btnOpenBattlePassRender.setVisibility(z ? 0 : 8);
+        CustomTextView btnOpenBattlePassText = hudLeftMenuBinding.btnOpenBattlePassText;
+        Intrinsics.checkNotNullExpressionValue(btnOpenBattlePassText, "btnOpenBattlePassText");
+        btnOpenBattlePassText.setVisibility(!z ? 0 : 8);
+        ImageView btnOpenBattlePassIcon = hudLeftMenuBinding.btnOpenBattlePassIcon;
+        Intrinsics.checkNotNullExpressionValue(btnOpenBattlePassIcon, "btnOpenBattlePassIcon");
+        btnOpenBattlePassIcon.setVisibility(z ? 8 : 0);
+        Intrinsics.checkNotNullExpressionValue(hudLeftMenuBinding, "apply(...)");
+        return hudLeftMenuBinding;
+    }
+
     private final HudLeftMenuBinding setupPrisonButton() {
         HudLeftMenuBinding hudLeftMenuBinding = this.binding.leftMenu;
         Context context = hudLeftMenuBinding.getRoot().getContext();
+        showBattlePassRender(false);
         CustomCardView btnOpenBattlePass = hudLeftMenuBinding.btnOpenBattlePass;
         Intrinsics.checkNotNullExpressionValue(btnOpenBattlePass, "btnOpenBattlePass");
         CustomCardView.setBackground$default(btnOpenBattlePass, ContextCompat.getColor(context, R.color.hud_prison_gradient_start), ContextCompat.getColor(context, R.color.hud_prison_gradient_end), 0, null, 8, null);
@@ -819,26 +875,17 @@ public final class Hud extends SAMPUIElement {
         return hudLeftMenuBinding;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public final void installServerLogotype(String str) {
-        Picasso picasso = Picasso.get();
-        Intrinsics.checkNotNullExpressionValue(picasso, "get(...)");
-        PicassoLoadSafeKt.loadSafe(picasso, str).placeholder(R.drawable.logo_phoenix).into(this.binding.hudServerShieldLogo);
-    }
-
-    /* compiled from: Hud.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.HUD);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new Hud(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
@@ -897,7 +944,7 @@ public final class Hud extends SAMPUIElement {
         hudPageBinding.locationText.setText(str2);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         this.driftCounter.setTemporarilyHidden(!z);
@@ -916,16 +963,52 @@ public final class Hud extends SAMPUIElement {
         }
     }
 
-    public final void installHud(int i, int i2, int i3) {
+    public final void installHud(int i, int i2, int i3, String serverName) {
         String str;
-        BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), null, null, new Hud$installHud$1(i3, this, i2, null), 3, null);
-        TextView textView = this.binding.hudServerShieldSite;
+        String str2;
+        Job launch$default;
+        Intrinsics.checkNotNullParameter(serverName, "serverName");
+        Job job = this.serverInfoJob;
+        if (job != null) {
+            Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
+        }
+        String obj = StringsKt.trim((CharSequence) serverName).toString();
+        String obj2 = StringsKt.trim((CharSequence) StringsKt.substringAfterLast$default(obj, '|', (String) null, 2, (Object) null)).toString();
+        if (obj2.length() != 0) {
+            obj = obj2;
+        }
+        String str3 = obj;
+        HudPageBinding hudPageBinding = this.binding;
+        TextView textView = hudPageBinding.hudServerShieldName;
+        if (ru.mrlargha.commonui.utils.UtilsKt.isArizonaType()) {
+            String upperCase = str3.toUpperCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
+            str = upperCase;
+        } else {
+            str = str3;
+        }
+        textView.setText(str);
+        ConstraintLayout hudServerInfoContainer = hudPageBinding.hudServerInfoContainer;
+        Intrinsics.checkNotNullExpressionValue(hudServerInfoContainer, "hudServerInfoContainer");
+        String str4 = str3;
+        hudServerInfoContainer.setVisibility(str4.length() > 0 ? 0 : 8);
+        Picasso.get().cancelRequest(hudPageBinding.hudServerShieldLogo);
+        hudPageBinding.hudServerShieldLogo.setImageDrawable(null);
+        AppCompatImageView hudServerShieldLogo = hudPageBinding.hudServerShieldLogo;
+        Intrinsics.checkNotNullExpressionValue(hudServerShieldLogo, "hudServerShieldLogo");
+        hudServerShieldLogo.setVisibility(8);
+        TextView textView2 = hudPageBinding.hudServerShieldSite;
         if (i3 != 0 && i3 != 1) {
             if (i3 == 2 || i3 == 3) {
             }
         }
-        textView.setText(str);
-        this.binding.hudInfoIdValue.setText(String.valueOf(i));
+        textView2.setText(str2);
+        hudPageBinding.hudInfoIdValue.setText(String.valueOf(i));
+        if (i2 == 0 && str4.length() == 0) {
+            return;
+        }
+        launch$default = BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), null, null, new Hud$installHud$2(i3, this, i2, str3, null), 3, null);
+        this.serverInfoJob = launch$default;
     }
 
     public final void updateOnline(int i) {
@@ -958,18 +1041,16 @@ public final class Hud extends SAMPUIElement {
             hudPageBinding.hudInfoMoneyValue.setText("- " + ((Object) StringsKt.replace$default(replace$default2, "-", "", false, 4, (Object) null)));
             hudPageBinding.hudInfoMoneyValue.setTextColor(Color.parseColor("#FF1D38"));
         }
-        CountDownTimer countDownTimer2 = new CountDownTimer() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$updateMoney$1$1
-            @Override // android.os.CountDownTimer
+        CountDownTimer countDownTimer2 = new CountDownTimer() {
+            @Override
             public void onTick(long j3) {
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, 1000L);
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 HudPageBinding.this.hudInfoMoneyValue.setText(replace$default);
                 HudPageBinding.this.hudInfoMoneyValue.setTextColor(Color.parseColor("#FFFFFF"));
@@ -989,13 +1070,13 @@ public final class Hud extends SAMPUIElement {
             hudPageBinding.rouletteTimeContainer.setVisibility(0);
             hudPageBinding.rouletteIc.setImageResource(R.drawable.hud_roulette_info_ic);
             hudPageBinding.rouletteTimeContainer.setBackgroundResource(R.drawable.hud_roulette_temer_info_container);
-        } else if (i != 2) {
-        } else {
+        } else if (i == 2) {
             hudPageBinding.rouletteContainer.setVisibility(0);
             hudPageBinding.rouletteTimeContainer.setVisibility(0);
             hudPageBinding.rouletteIc.setImageResource(R.drawable.hud_roulette_ic);
             hudPageBinding.rouletteTimeContainer.setBackgroundResource(R.drawable.hud_roulette_time_container_bg);
         }
+        applyRouletteSuppression();
     }
 
     public final void updateRouletteInfoText(String data) {
@@ -1050,18 +1131,16 @@ public final class Hud extends SAMPUIElement {
         }
         final Ref.IntRef intRef = new Ref.IntRef();
         intRef.element = i;
-        CountDownTimer countDownTimer2 = new CountDownTimer() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$startTrainTimer$1
-            @Override // android.os.CountDownTimer
+        CountDownTimer countDownTimer2 = new CountDownTimer() {
+            @Override
             public void onFinish() {
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(SilenceSkippingAudioProcessor.DEFAULT_MINIMUM_SILENCE_DURATION_US, 1000L);
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onTick(long j) {
                 HudTrainJobBinding trainHudBinding;
                 trainHudBinding = Hud.this.getTrainHudBinding();
@@ -1180,103 +1259,19 @@ public final class Hud extends SAMPUIElement {
         getTrainHudBinding().trainRoute.routeProgress.setProgress(f);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00f4  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x011e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void setTrainInstruction(Companion.TrainInstruction trainInstruction) {
-        Companion.TrainInstructionContent trainInstructionContent;
-        ImageView imageView;
-        HudTrainInstructionBinding trainInstruction2 = getTrainHudBinding().trainInstruction;
-        Intrinsics.checkNotNullExpressionValue(trainInstruction2, "trainInstruction");
-        if (trainInstruction == null) {
-            hideTrainInstruction();
-            return;
-        }
-        String type = trainInstruction.getType();
-        boolean z = false;
-        if (Intrinsics.areEqual((Object) trainInstruction.getVisible(), (Object) false)) {
-            hideTrainInstruction();
-            return;
-        }
-        if (!Intrinsics.areEqual(type, TRAIN_INSTRUCTION_SIGNAL)) {
-            resetTrainSignalHighlightState();
-        }
-        if (type != null) {
-            int hashCode = type.hashCode();
-            if (hashCode != -902467928) {
-                if (hashCode != 501692798) {
-                    if (hashCode == 677280848 && type.equals(TRAIN_INSTRUCTION_OPEN_DOORS)) {
-                        int i = R.string.train_hud_instruction_open_doors;
-                        String string = getTargetActivity().getString(R.string.train_hud_instruction_open_doors_description);
-                        Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
-                        trainInstructionContent = new Companion.TrainInstructionContent(i, string, R.drawable.hud_train_door, false, 8, null);
-                        this.trainInstructionType = type;
-                        FrameLayout root = trainInstruction2.getRoot();
-                        Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
-                        root.setVisibility(0);
-                        trainInstruction2.getRoot().setClickable((!Intrinsics.areEqual(type, TRAIN_INSTRUCTION_CLOSE_DOORS) || Intrinsics.areEqual(type, TRAIN_INSTRUCTION_OPEN_DOORS)) ? true : true);
-                        trainInstruction2.trainInstructionTitle.setText(trainInstructionContent.getTitleRes());
-                        trainInstruction2.trainInstructionDescription.setText(trainInstructionContent.getDescription());
-                        imageView = (ImageView) trainInstruction2.getRoot().findViewById(R.id.train_instruction_icon);
-                        if (imageView != null) {
-                            imageView.setImageResource(trainInstructionContent.getIconRes());
-                        }
-                        applyTrainInstructionAppearance(trainInstructionContent.getHighlight());
-                        return;
-                    }
-                } else if (type.equals(TRAIN_INSTRUCTION_CLOSE_DOORS)) {
-                    int i2 = R.string.train_hud_instruction_close_doors;
-                    String string2 = getTargetActivity().getString(R.string.train_hud_rodina_instruction_close_doors_description);
-                    Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
-                    trainInstructionContent = new Companion.TrainInstructionContent(i2, string2, R.drawable.hud_train_door, false, 8, null);
-                    this.trainInstructionType = type;
-                    FrameLayout root2 = trainInstruction2.getRoot();
-                    Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
-                    root2.setVisibility(0);
-                    trainInstruction2.getRoot().setClickable((!Intrinsics.areEqual(type, TRAIN_INSTRUCTION_CLOSE_DOORS) || Intrinsics.areEqual(type, TRAIN_INSTRUCTION_OPEN_DOORS)) ? true : true);
-                    trainInstruction2.trainInstructionTitle.setText(trainInstructionContent.getTitleRes());
-                    trainInstruction2.trainInstructionDescription.setText(trainInstructionContent.getDescription());
-                    imageView = (ImageView) trainInstruction2.getRoot().findViewById(R.id.train_instruction_icon);
-                    if (imageView != null) {
-                    }
-                    applyTrainInstructionAppearance(trainInstructionContent.getHighlight());
-                    return;
-                }
-            } else if (type.equals(TRAIN_INSTRUCTION_SIGNAL)) {
-                Integer signalRequired = trainInstruction.getSignalRequired();
-                if (signalRequired != null) {
-                    if (signalRequired.intValue() <= 0) {
-                        signalRequired = null;
-                    }
-                    if (signalRequired != null) {
-                        int intValue = signalRequired.intValue();
-                        int coerceIn = RangesKt.coerceIn(orZero(trainInstruction.getSignalCurrent()), 0, intValue);
-                        boolean resolveTrainSignalHighlight = resolveTrainSignalHighlight(coerceIn, intValue);
-                        trainInstructionContent = new Companion.TrainInstructionContent(R.string.train_hud_instruction_signal, signalProgressDescription(coerceIn, intValue, resolveTrainSignalHighlight), R.drawable.ic_train_hud_horn, resolveTrainSignalHighlight);
-                        this.trainInstructionType = type;
-                        FrameLayout root22 = trainInstruction2.getRoot();
-                        Intrinsics.checkNotNullExpressionValue(root22, "getRoot(...)");
-                        root22.setVisibility(0);
-                        trainInstruction2.getRoot().setClickable((!Intrinsics.areEqual(type, TRAIN_INSTRUCTION_CLOSE_DOORS) || Intrinsics.areEqual(type, TRAIN_INSTRUCTION_OPEN_DOORS)) ? true : true);
-                        trainInstruction2.trainInstructionTitle.setText(trainInstructionContent.getTitleRes());
-                        trainInstruction2.trainInstructionDescription.setText(trainInstructionContent.getDescription());
-                        imageView = (ImageView) trainInstruction2.getRoot().findViewById(R.id.train_instruction_icon);
-                        if (imageView != null) {
-                        }
-                        applyTrainInstructionAppearance(trainInstructionContent.getHighlight());
-                        return;
-                    }
-                }
-                hideTrainInstruction();
-                return;
-            }
-        }
-        hideTrainInstruction();
+    private final void setTrainInstruction(ru.mrlargha.commonui.elements.hud.presentation.Hud.Companion.TrainInstruction r17) {
+        /*
+            Method dump skipped, instructions count: 309
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.hud.presentation.Hud.setTrainInstruction(ru.mrlargha.commonui.elements.hud.presentation.Hud$Companion$TrainInstruction):void");
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onDisplayConfigurationChanged() {
         super.onDisplayConfigurationChanged();
         ViewCompat.requestApplyInsets(this.hud);
@@ -1368,7 +1363,7 @@ public final class Hud extends SAMPUIElement {
         return 0;
     }
 
-    static /* synthetic */ CharSequence signalProgressDescription$default(Hud hud, int i, int i2, boolean z, int i3, Object obj) {
+    static CharSequence signalProgressDescription$default(Hud hud, int i, int i2, boolean z, int i3, Object obj) {
         if ((i3 & 4) != 0) {
             z = false;
         }
@@ -1444,8 +1439,8 @@ public final class Hud extends SAMPUIElement {
             EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
             ConstraintLayout actionButton = hudPageBinding.actionButton;
             Intrinsics.checkNotNullExpressionValue(actionButton, "actionButton");
-            EasyAnimation.animateClick$default(easyAnimation, actionButton, 0L, null, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda18
-                @Override // kotlin.jvm.functions.Function0
+            EasyAnimation.animateClick$default(easyAnimation, actionButton, 0L, null, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit noticeState$lambda$0$0;
                     noticeState$lambda$0$0 = Hud.setNoticeState$lambda$0$0(Hud.this);
@@ -1470,8 +1465,8 @@ public final class Hud extends SAMPUIElement {
             EasyAnimation easyAnimation2 = EasyAnimation.INSTANCE;
             ConstraintLayout actionNoticeWithoutDescriptionButtonClick = hudPageBinding.actionNoticeWithoutDescriptionButtonClick;
             Intrinsics.checkNotNullExpressionValue(actionNoticeWithoutDescriptionButtonClick, "actionNoticeWithoutDescriptionButtonClick");
-            EasyAnimation.animateClick$default(easyAnimation2, actionNoticeWithoutDescriptionButtonClick, 0L, null, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda19
-                @Override // kotlin.jvm.functions.Function0
+            EasyAnimation.animateClick$default(easyAnimation2, actionNoticeWithoutDescriptionButtonClick, 0L, null, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit noticeState$lambda$0$1;
                     noticeState$lambda$0$1 = Hud.setNoticeState$lambda$0$1(Hud.this);
@@ -1490,8 +1485,8 @@ public final class Hud extends SAMPUIElement {
             EasyAnimation easyAnimation3 = EasyAnimation.INSTANCE;
             ConstraintLayout actionNoticeWithDescriptionButtonClick = hudPageBinding.actionNoticeWithDescriptionButtonClick;
             Intrinsics.checkNotNullExpressionValue(actionNoticeWithDescriptionButtonClick, "actionNoticeWithDescriptionButtonClick");
-            EasyAnimation.animateClick$default(easyAnimation3, actionNoticeWithDescriptionButtonClick, 0L, null, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda20
-                @Override // kotlin.jvm.functions.Function0
+            EasyAnimation.animateClick$default(easyAnimation3, actionNoticeWithDescriptionButtonClick, 0L, null, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit noticeState$lambda$0$2;
                     noticeState$lambda$0$2 = Hud.setNoticeState$lambda$0$2(Hud.this);
@@ -1509,31 +1504,29 @@ public final class Hud extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setNoticeState$lambda$0$0(Hud hud) {
         hud.backendNotifier.clickedWrapper(hud.getBackendID(), 7, -1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setNoticeState$lambda$0$1(Hud hud) {
         hud.backendNotifier.clickedWrapper(hud.getBackendID(), 7, -1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setNoticeState$lambda$0$2(Hud hud) {
         hud.backendNotifier.clickedWrapper(hud.getBackendID(), 7, -1);
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         ArrayList arrayList;
         ArrayList arrayList2;
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
             setXPayDay(Integer.parseInt(data));
+            Unit unit = Unit.INSTANCE;
             return;
         }
         if (i == 1) {
@@ -1542,49 +1535,54 @@ public final class Hud extends SAMPUIElement {
             RodinaHudSubwindowManager rodinaHudSubwindowManager = this.rodinaSubwindowManager;
             if (rodinaHudSubwindowManager != null) {
                 rodinaHudSubwindowManager.setRouletteInfoType(intValue);
-                return;
-            }
-            CardView root = this.binding.banner.getRoot();
-            Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
-            if (root.getVisibility() != 0) {
-                FrameLayout root2 = this.binding.casesTimer.getRoot();
-                Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
-                if (root2.getVisibility() != 0) {
-                    updateRouletteInfo(intValue);
-                    return;
+            } else {
+                CardView root = this.binding.banner.getRoot();
+                Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+                if (root.getVisibility() != 0) {
+                    FrameLayout root2 = this.binding.casesTimer.getRoot();
+                    Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
+                    if (root2.getVisibility() != 0) {
+                        updateRouletteInfo(intValue);
+                    }
                 }
+                updateRouletteInfo(0);
             }
-            updateRouletteInfo(0);
+            Unit unit2 = Unit.INSTANCE;
         } else if (i == 2) {
             updateRouletteInfoText(data);
+            Unit unit3 = Unit.INSTANCE;
         } else if (i == 3) {
             updateMainRouletteText(data);
+            Unit unit4 = Unit.INSTANCE;
         } else if (i == 4) {
             StringKt.openLink(data, getTargetActivity());
+            Unit unit5 = Unit.INSTANCE;
         } else if (i == 5) {
             ArizonaTrainHud arizonaTrainHud = this.arizonaTrainHud;
             if (arizonaTrainHud != null) {
                 arizonaTrainHud.setSettingsVisibility(Integer.parseInt(data));
-                return;
+            } else {
+                FrameLayout trainSettings = getTrainHudBinding().trainSettings;
+                Intrinsics.checkNotNullExpressionValue(trainSettings, "trainSettings");
+                trainSettings.setVisibility(Integer.parseInt(data) == 1 ? 0 : 8);
             }
-            FrameLayout trainSettings = getTrainHudBinding().trainSettings;
-            Intrinsics.checkNotNullExpressionValue(trainSettings, "trainSettings");
-            trainSettings.setVisibility(Integer.parseInt(data) == 1 ? 0 : 8);
+            Unit unit6 = Unit.INSTANCE;
         } else if (i == 6) {
             ArizonaTrainHud arizonaTrainHud2 = this.arizonaTrainHud;
             if (arizonaTrainHud2 != null) {
                 arizonaTrainHud2.setDoorState(Integer.parseInt(data));
-                return;
+            } else {
+                r1 = Integer.parseInt(data) == 1;
+                getTrainHudBinding().trainDoorUnlockedIcon.setAlpha(r1 ? 1.0f : 0.35f);
+                getTrainHudBinding().trainDoorLockedIcon.setAlpha(r1 ? 0.35f : 1.0f);
             }
-            r1 = Integer.parseInt(data) == 1;
-            getTrainHudBinding().trainDoorUnlockedIcon.setAlpha(r1 ? 1.0f : 0.35f);
-            getTrainHudBinding().trainDoorLockedIcon.setAlpha(r1 ? 0.35f : 1.0f);
+            Unit unit7 = Unit.INSTANCE;
         } else if (i == 7) {
             this.counter.setTaximeterVisibility(data);
             RodinaHudSubwindowManager rodinaHudSubwindowManager2 = this.rodinaSubwindowManager;
             if (rodinaHudSubwindowManager2 != null) {
                 rodinaHudSubwindowManager2.setWorkCounterRequestedVisible(isWorkCounterVisible(data));
-                Unit unit = Unit.INSTANCE;
+                Unit unit8 = Unit.INSTANCE;
             }
         } else if (i == 8) {
             this.counter.setTaxiPrice(data);
@@ -1594,29 +1592,37 @@ public final class Hud extends SAMPUIElement {
             this.counter.setTaximeterType(Integer.parseInt(data));
         } else if (i == 11) {
             setTrainsVisibility(Integer.parseInt(data));
+            Unit unit9 = Unit.INSTANCE;
         } else if (i == 12) {
             setTrainInfo((Companion.TrainInfo) MapperKt.toModel(data, Companion.TrainInfo.class));
+            Unit unit10 = Unit.INSTANCE;
         } else if (i == 13) {
             startTrainTimer(Integer.parseInt(data));
+            Unit unit11 = Unit.INSTANCE;
         } else if (i == 14) {
             setVip(Integer.parseInt(data));
+            Unit unit12 = Unit.INSTANCE;
         } else if (i == 15) {
             setNoticeState((Companion.NoticeInfo) MapperKt.toModel(data, Companion.NoticeInfo.class));
+            Unit unit13 = Unit.INSTANCE;
         } else if (i == BackendHudIds.SHOW_MISSIONS_PROGRESS.getSubId()) {
             List listModel = MapperKt.toListModel(data, MissionGroupData.class);
-            if (listModel.isEmpty()) {
-                return;
+            if (!listModel.isEmpty()) {
+                MissionGroupData missionGroupData = (MissionGroupData) listModel.get(0);
+                showMissionsProgress(missionGroupData.getTitle(), missionGroupData.getQuests());
             }
-            MissionGroupData missionGroupData = (MissionGroupData) listModel.get(0);
-            showMissionsProgress(missionGroupData.getTitle(), missionGroupData.getQuests());
+            Unit unit14 = Unit.INSTANCE;
         } else if (i == BackendHudIds.HIDE_MISSIONS_PROGRESS.getSubId()) {
             hideMissionsProgress();
+            Unit unit15 = Unit.INSTANCE;
         } else if (i == BackendHudIds.SHOW_INTERACTION_BUTTON.getSubId()) {
             InteractionData interactionData = (InteractionData) MapperKt.toModel(data, InteractionData.class);
             this.interactionButtonId = interactionData.getId();
             showInteractionButton(interactionData.getText());
+            Unit unit16 = Unit.INSTANCE;
         } else if (i == BackendHudIds.HIDE_INTERACTION_BUTTON.getSubId()) {
             hideInteractionButton();
+            Unit unit17 = Unit.INSTANCE;
         } else if (i == BackendHudIds.SHOW_ROULETTE.getSubId()) {
             RodinaHudSubwindowManager rodinaHudSubwindowManager3 = this.rodinaSubwindowManager;
             if (rodinaHudSubwindowManager3 != null) {
@@ -1624,6 +1630,7 @@ public final class Hud extends SAMPUIElement {
             } else {
                 showRouletteUi();
             }
+            Unit unit18 = Unit.INSTANCE;
         } else if (i == BackendHudIds.HIDE_ROULETTE.getSubId()) {
             RodinaHudSubwindowManager rodinaHudSubwindowManager4 = this.rodinaSubwindowManager;
             if (rodinaHudSubwindowManager4 != null) {
@@ -1631,20 +1638,27 @@ public final class Hud extends SAMPUIElement {
             } else {
                 hideRouletteUi();
             }
+            Unit unit19 = Unit.INSTANCE;
         } else if (i == BackendHudIds.OVERLAY_SHOW.getSubId()) {
             showOverlay(Integer.parseInt(data));
+            Unit unit20 = Unit.INSTANCE;
         } else if (i == BackendHudIds.OVERLAY_HIDE.getSubId()) {
             hideOverlay(Integer.parseInt(data));
+            Unit unit21 = Unit.INSTANCE;
         } else if (i == BackendHudIds.TAXITIMER_COUNTDOUWN.getSubId()) {
             this.counter.setTaximeterCounterType(data, true);
         } else if (i == BackendHudIds.TAXITIMER_STOP.getSubId()) {
             this.counter.stopTaxiTimer(Integer.parseInt(data));
+            Unit unit22 = Unit.INSTANCE;
         } else if (i == BackendHudIds.PROGRESS_BAR_SHOW.getSubId()) {
             showProgressBar(data);
+            Unit unit23 = Unit.INSTANCE;
         } else if (i == BackendHudIds.PROGRESS_BAR_HIDE.getSubId()) {
             hideProgressBar();
+            Unit unit24 = Unit.INSTANCE;
         } else if (i == BackendHudIds.PROGRESS_BAR_SET_DATA.getSubId()) {
             setDataProgressBar((ProgressBarModel) MapperKt.toModel(data, ProgressBarModel.class));
+            Unit unit25 = Unit.INSTANCE;
         } else {
             Object obj = null;
             if (i != BackendHudIds.KAPT_ZERO.getSubId()) {
@@ -1667,7 +1681,7 @@ public final class Hud extends SAMPUIElement {
                         ConstraintLayout root4 = hudPageBinding.hudKaptScreen.getRoot();
                         Intrinsics.checkNotNullExpressionValue(root4, "getRoot(...)");
                         root4.setVisibility(8);
-                        Unit unit2 = Unit.INSTANCE;
+                        Unit unit26 = Unit.INSTANCE;
                         return;
                     }
                     RodinaKaptScreenBinding rodinaKaptScreenBinding2 = hudPageBinding.hudKaptScreen;
@@ -1688,18 +1702,19 @@ public final class Hud extends SAMPUIElement {
                         root5.setVisibility(0);
                         HudProposalScreenBinding hudProposalScreen2 = this.binding.hudProposalScreen;
                         Intrinsics.checkNotNullExpressionValue(hudProposalScreen2, "hudProposalScreen");
-                        hudProposalScreen.showProposalScreen(hudProposalScreen2, proposalResponse, new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda17
-                            @Override // kotlin.jvm.functions.Function1
+                        hudProposalScreen.showProposalScreen(hudProposalScreen2, proposalResponse, new Function1() {
+                            @Override
                             public final Object invoke(Object obj2) {
                                 return Hud.onBackendMessageHandled$lambda$3(Hud.this, ((Integer) obj2).intValue());
                             }
                         });
-                        return;
+                    } else {
+                        ConstraintLayout root6 = hudPageBinding2.hudProposalScreen.getRoot();
+                        Intrinsics.checkNotNullExpressionValue(root6, "getRoot(...)");
+                        root6.setVisibility(8);
+                        hudProposalScreen.stopTimer();
                     }
-                    ConstraintLayout root6 = hudPageBinding2.hudProposalScreen.getRoot();
-                    Intrinsics.checkNotNullExpressionValue(root6, "getRoot(...)");
-                    root6.setVisibility(8);
-                    hudProposalScreen.stopTimer();
+                    Unit unit27 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.UNREAD_MESSAGE_COUNT.getSubId()) {
                     UnreadMessageModel unreadMessageModel = (UnreadMessageModel) MapperKt.toModel(data, UnreadMessageModel.class);
@@ -1716,7 +1731,7 @@ public final class Hud extends SAMPUIElement {
                         unreadMeassageContainer2.setVisibility(8);
                     }
                     getSharedPreferences().edit().putInt("UNREAD_MESSAGE", unreadMessageModel.getUnreadMessengerMessages()).apply();
-                    Log.d(getCLASS_TAG(), "onBackendMessage: unreade message in shared pref: " + getSharedPreferences().getInt("UNREAD_MESSAGE", 0));
+                    Integer.valueOf(Log.d(getCLASS_TAG(), "onBackendMessage: unreade message in shared pref: " + getSharedPreferences().getInt("UNREAD_MESSAGE", 0)));
                     return;
                 } else if (i == BackendHudIds.UPDATE_MONEY.getSubId()) {
                     if (ru.mrlargha.commonui.utils.UtilsKt.isArizonaType()) {
@@ -1730,11 +1745,11 @@ public final class Hud extends SAMPUIElement {
                         HudListener hudListener = (HudListener) targetActivity;
                         Long longOrNull = StringsKt.toLongOrNull(data);
                         hudListener.hudUpdateMoney(longOrNull != null ? longOrNull.longValue() : 0L);
-                        return;
                     } catch (Exception e) {
                         e.printStackTrace();
-                        return;
                     }
+                    Unit unit28 = Unit.INSTANCE;
+                    return;
                 } else if (i == BackendHudIds.SHOW_IMPROVING_SKILLS.getSubId()) {
                     HudImprovingSkills hudImprovingSkills = HudImprovingSkills.INSTANCE;
                     HudImprovingSkillsBinding improvingSkills = this.binding.improvingSkills;
@@ -1743,11 +1758,13 @@ public final class Hud extends SAMPUIElement {
                     Intrinsics.checkNotNullExpressionValue(root7, "getRoot(...)");
                     root7.setVisibility(0);
                     hudImprovingSkills.showImprovingSkills(improvingSkills, data);
+                    Unit unit29 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.HIDE_IMPROVING_SKILLS.getSubId()) {
                     LinearLayout root8 = this.binding.improvingSkills.getRoot();
                     Intrinsics.checkNotNullExpressionValue(root8, "getRoot(...)");
                     root8.setVisibility(8);
+                    Unit unit30 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.SHOW_TIMER.getSubId()) {
                     HudTimer hudTimer = HudTimer.INSTANCE;
@@ -1760,7 +1777,7 @@ public final class Hud extends SAMPUIElement {
                     RodinaHudSubwindowManager rodinaHudSubwindowManager5 = this.rodinaSubwindowManager;
                     if (rodinaHudSubwindowManager5 != null) {
                         rodinaHudSubwindowManager5.setWorkTimerRequestedVisible(true);
-                        Unit unit3 = Unit.INSTANCE;
+                        Unit unit31 = Unit.INSTANCE;
                         return;
                     }
                     return;
@@ -1768,106 +1785,125 @@ public final class Hud extends SAMPUIElement {
                     RodinaHudSubwindowManager rodinaHudSubwindowManager6 = this.rodinaSubwindowManager;
                     if (rodinaHudSubwindowManager6 != null) {
                         rodinaHudSubwindowManager6.setWorkTimerRequestedVisible(false);
-                        return;
+                    } else {
+                        LinearLayout root10 = this.binding.timer.getRoot();
+                        Intrinsics.checkNotNullExpressionValue(root10, "getRoot(...)");
+                        root10.setVisibility(8);
+                        Unit unit32 = Unit.INSTANCE;
                     }
-                    LinearLayout root10 = this.binding.timer.getRoot();
-                    Intrinsics.checkNotNullExpressionValue(root10, "getRoot(...)");
-                    root10.setVisibility(8);
-                    Unit unit4 = Unit.INSTANCE;
+                    Unit unit33 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.SHOW_WALKIE_TALKIE.getSubId()) {
                     ImageView root11 = this.binding.walkieTalkie.getRoot();
                     Intrinsics.checkNotNullExpressionValue(root11, "getRoot(...)");
                     root11.setVisibility(0);
+                    Unit unit34 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.HIDE_WALKIE_TALKIE.getSubId()) {
                     ImageView root12 = this.binding.walkieTalkie.getRoot();
                     Intrinsics.checkNotNullExpressionValue(root12, "getRoot(...)");
                     root12.setVisibility(8);
+                    Unit unit35 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.GROUP_BUTTON_VISIBILITY.getSubId()) {
                     Integer intOrNull2 = StringsKt.toIntOrNull(data);
                     setGroupButtonVisibility(intOrNull2 != null ? intOrNull2.intValue() : 0);
+                    Unit unit36 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.GROUP_INIT_DATA.getSubId()) {
                     setGroupData(MapperKt.toListModel(data, GroupItem.class));
+                    Unit unit37 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.GROUP_UPDATE_DATA.getSubId()) {
                     updateGroupData(MapperKt.toListModel(data, GroupItem.class));
+                    Unit unit38 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.GROUP_DELETE_ITEM.getSubId()) {
                     Integer intOrNull3 = StringsKt.toIntOrNull(data);
                     deleteGroupMember(intOrNull3 != null ? intOrNull3.intValue() : -1);
+                    Unit unit39 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.GROUP_ADD_ITEM.getSubId()) {
                     addGroupMember((GroupItem) MapperKt.toModel(data, GroupItem.class));
+                    Unit unit40 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.SET_SERVER_ID.getSubId()) {
                     setServerID((ServerInfoItem) MapperKt.toModel(data, ServerInfoItem.class));
                     resetHud();
+                    Unit unit41 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.BANNER_INIT.getSubId()) {
                     this.bannerElement.initializeBanner(data);
+                    Unit unit42 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.BANNER_SET_TYPE.getSubId()) {
                     this.bannerElement.setTypeBanner(data);
+                    Unit unit43 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.BANNER_VISIBILITY.getSubId()) {
                     this.bannerElement.setVisible(data);
                     RodinaHudSubwindowManager rodinaHudSubwindowManager7 = this.rodinaSubwindowManager;
-                    if (rodinaHudSubwindowManager7 == null) {
+                    if (rodinaHudSubwindowManager7 != null) {
+                        Integer intOrNull4 = StringsKt.toIntOrNull(data);
+                        rodinaHudSubwindowManager7.setHudBannerVisible((intOrNull4 != null ? intOrNull4.intValue() : 0) == 1);
+                    } else {
                         hideRouletteUi();
-                        return;
                     }
-                    Integer intOrNull4 = StringsKt.toIntOrNull(data);
-                    rodinaHudSubwindowManager7.setHudBannerVisible((intOrNull4 != null ? intOrNull4.intValue() : 0) == 1);
+                    Unit unit44 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.LOCATION_VISIBILITY.getSubId()) {
                     setLocationVisibility(data);
+                    Unit unit45 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.CAPT.getSubId()) {
                     HudCapt hudCapt = HudCapt.INSTANCE;
                     HudCaptBinding capt = this.binding.capt;
                     Intrinsics.checkNotNullExpressionValue(capt, "capt");
                     hudCapt.showCapt(capt, data);
+                    Unit unit46 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.PromoSetInfo.getSubId()) {
                     this.promoElement.setInfo(data);
+                    Unit unit47 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.PromoInvisible.getSubId()) {
                     this.promoElement.close();
+                    Unit unit48 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.RODINA_SQUID_HEALTH_SHOW.getSubId()) {
                     PiratesElement piratesElement = PiratesElement.INSTANCE;
                     HudElementPiratesBinding pirates = this.binding.pirates;
                     Intrinsics.checkNotNullExpressionValue(pirates, "pirates");
                     piratesElement.showInfo(pirates, (SquidHpModel) MapperKt.toModel(data, SquidHpModel.class));
+                    Unit unit49 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.RODINA_SQUID_HEALTH_HIDE.getSubId()) {
                     PiratesElement piratesElement2 = PiratesElement.INSTANCE;
                     HudElementPiratesBinding pirates2 = this.binding.pirates;
                     Intrinsics.checkNotNullExpressionValue(pirates2, "pirates");
                     piratesElement2.hide(pirates2);
+                    Unit unit50 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.RADAR.getSubId()) {
                     this.radar.getEvent(data);
+                    Unit unit51 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.CASE_TIMER_INIT.getSubId()) {
                     this.caseTimer.setInfo(data);
                     RodinaHudSubwindowManager rodinaHudSubwindowManager8 = this.rodinaSubwindowManager;
                     if (rodinaHudSubwindowManager8 != null) {
                         rodinaHudSubwindowManager8.setCaseTimerRequestedVisible(true);
-                        return;
                     } else {
                         hideRouletteUi();
-                        return;
                     }
+                    Unit unit52 = Unit.INSTANCE;
+                    return;
                 } else if (i == BackendHudIds.CASE_TIMER_HIDE.getSubId()) {
                     this.caseTimer.close();
                     RodinaHudSubwindowManager rodinaHudSubwindowManager9 = this.rodinaSubwindowManager;
                     if (rodinaHudSubwindowManager9 != null) {
                         rodinaHudSubwindowManager9.setCaseTimerRequestedVisible(false);
-                        Unit unit5 = Unit.INSTANCE;
+                        Unit unit53 = Unit.INSTANCE;
                         return;
                     }
                     return;
@@ -1880,20 +1916,25 @@ public final class Hud extends SAMPUIElement {
                         hudPageBinding4.hideAll.setVisibility(8);
                     }
                     this.imposterGameElement.setVisible(data);
+                    Unit unit54 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.IMPOSTER_GAME_ITEMS_LIST.getSubId()) {
                     this.binding.hideAll.setVisibility(8);
                     this.imposterGameElement.setItemsList(data);
+                    Unit unit55 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.IMPOSTER_GAME_INFO.getSubId()) {
                     this.binding.hideAll.setVisibility(8);
                     this.imposterGameElement.setPlayerInfo(data);
+                    Unit unit56 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.CHICKEN_GAME_SHOW.getSubId()) {
                     this.chickenGame.isVisible(true);
+                    Unit unit57 = Unit.INSTANCE;
                     return;
                 } else if (i == BackendHudIds.CHICKEN_GAME_HIDE.getSubId()) {
                     this.chickenGame.isVisible(false);
+                    Unit unit58 = Unit.INSTANCE;
                     return;
                 } else if (i != BackendHudIds.CHICKEN_GAME_RATING.getSubId()) {
                     if (i != BackendHudIds.CHICKEN_GAME_TOOLS_INFO.getSubId()) {
@@ -1901,39 +1942,49 @@ public final class Hud extends SAMPUIElement {
                             HudChickenGame hudChickenGame = this.chickenGame;
                             Integer intOrNull5 = StringsKt.toIntOrNull(data);
                             hudChickenGame.setKilledChicken(intOrNull5 != null ? intOrNull5.intValue() : 0);
+                            Unit unit59 = Unit.INSTANCE;
                             return;
                         } else if (i == BackendHudIds.CHICKEN_GAME_EVENT_ONLINE.getSubId()) {
                             HudChickenGame hudChickenGame2 = this.chickenGame;
                             Integer intOrNull6 = StringsKt.toIntOrNull(data);
                             hudChickenGame2.setOnline(intOrNull6 != null ? intOrNull6.intValue() : 0);
+                            Unit unit60 = Unit.INSTANCE;
                             return;
                         } else if (i != BackendHudIds.CHICKEN_GAME_PLAYER_RATING.getSubId()) {
                             if (i == BackendHudIds.CHICKEN_GAME_COINS.getSubId()) {
                                 this.chickenGame.setMoney(data);
+                                Unit unit61 = Unit.INSTANCE;
                                 return;
                             } else if (i == BackendHudIds.CHICKEN_GAME_TIME_LEFT.getSubId()) {
                                 this.chickenGame.startTimer(data);
+                                Unit unit62 = Unit.INSTANCE;
                                 return;
                             } else if (i == BackendHudIds.CHICKEN_GAME_CHICKEN_SIZE.getSubId()) {
                                 this.chickenGame.setSize(data);
+                                Unit unit63 = Unit.INSTANCE;
                                 return;
                             } else if (i == BackendHudIds.CHICKEN_GAME_SAFE_ZONE.getSubId()) {
                                 this.chickenGame.setZone(data);
+                                Unit unit64 = Unit.INSTANCE;
                                 return;
                             } else if (i == BackendHudIds.CHICKEN_CHARGE_VISIBILITY.getSubId()) {
                                 this.chargeElement.setVisibility(data);
+                                Unit unit65 = Unit.INSTANCE;
                                 return;
                             } else if (i == BackendHudIds.CHICKEN_CHARGE_INFO.getSubId()) {
                                 this.chargeElement.setInfo(data);
+                                Unit unit66 = Unit.INSTANCE;
                                 return;
                             } else if (i != BackendHudIds.CHICKEN_CHARGE_RESULT.getSubId()) {
                                 if (i == BackendHudIds.BODYCAM.getSubId()) {
                                     this.bodycam.event(data);
+                                    Unit unit67 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.CHICKEN_CHARGE_TYPE.getSubId()) {
                                     ChickenChargeElement chickenChargeElement = this.chargeElement;
                                     Integer intOrNull7 = StringsKt.toIntOrNull(data);
                                     chickenChargeElement.setType(intOrNull7 != null ? intOrNull7.intValue() : 0);
+                                    Unit unit68 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.SET_NATIVE_HUD_TIMER.getSubId()) {
                                     NativeProvider nativeProvider = this.nativeProvider;
@@ -1941,33 +1992,43 @@ public final class Hud extends SAMPUIElement {
                                         obj = MapperKt.getGson().fromJson(data, (Class<Object>) NativeHudTimer.class);
                                     }
                                     nativeProvider.setNativeHudTimer2((NativeHudTimer) obj);
+                                    Unit unit69 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.GATHER_COUNT.getSubId()) {
                                     this.gatherCount.event(data);
+                                    Unit unit70 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.TARGET_PLATE.getSubId()) {
                                     this.targetPlate.initialize(data);
+                                    Unit unit71 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.TIME_INFO.getSubId()) {
                                     this.timeElement.setInfo(data);
+                                    Unit unit72 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.UPDATE_MONEY_DELTA.getSubId()) {
                                     this.moneyElement.setDelta(data);
+                                    Unit unit73 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.DAMAGE_INFORMER.getSubId()) {
                                     this.damageInformerElement.setInfo(data);
+                                    Unit unit74 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.PAYDAY_ELEMENT.getSubId()) {
                                     this.paydayElement.setInfo(data);
+                                    Unit unit75 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.COUNTER_TITLE.getSubId()) {
                                     this.counter.setTitle(data);
+                                    Unit unit76 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.SET_TARGET_TYPE.getSubId()) {
                                     this.targetPlate.setType(data);
+                                    Unit unit77 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.FOOTBALL.getSubId()) {
                                     this.football.event(data);
+                                    Unit unit78 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.NOTICE_WARNING.getSubId()) {
                                     String str = data;
@@ -1977,24 +2038,23 @@ public final class Hud extends SAMPUIElement {
                                         FrameLayout root13 = hudPageBinding5.noticeWarning.getRoot();
                                         Intrinsics.checkNotNullExpressionValue(root13, "getRoot(...)");
                                         root13.setVisibility(8);
-                                        return;
+                                    } else {
+                                        FrameLayout root14 = hudPageBinding5.noticeWarning.getRoot();
+                                        Intrinsics.checkNotNullExpressionValue(root14, "getRoot(...)");
+                                        root14.setVisibility(0);
+                                        this.binding.noticeWarning.noticeWarningValue.setText(TextWithIconsKt.toTextWithIcons(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), getTargetActivity(), new IconAndSize(R.drawable.ic_rub_gray, 16, 16)));
                                     }
-                                    FrameLayout root14 = hudPageBinding5.noticeWarning.getRoot();
-                                    Intrinsics.checkNotNullExpressionValue(root14, "getRoot(...)");
-                                    root14.setVisibility(0);
-                                    this.binding.noticeWarning.noticeWarningValue.setText(TextWithIconsKt.toTextWithIcons(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), getTargetActivity(), new IconAndSize(R.drawable.ic_rub_gray, 16, 16)));
+                                    Unit unit79 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.LEFT_MENU_BUTTON_TYPE.getSubId()) {
                                     Integer intOrNull8 = StringsKt.toIntOrNull(StringsKt.trim((CharSequence) data).toString());
                                     if (intOrNull8 != null && intOrNull8.intValue() == 0) {
                                         setupBattlePassButton();
-                                        return;
                                     } else if (intOrNull8 != null && intOrNull8.intValue() == 1) {
                                         setupPrisonButton();
-                                        return;
-                                    } else {
-                                        return;
                                     }
+                                    Unit unit80 = Unit.INSTANCE;
+                                    return;
                                 } else if (i == BackendHudIds.MISSIONS_SHOW.getSubId()) {
                                     Integer intOrNull9 = StringsKt.toIntOrNull(StringsKt.trim((CharSequence) data).toString());
                                     r1 = (intOrNull9 == null || intOrNull9.intValue() != 1) ? false : false;
@@ -2005,6 +2065,7 @@ public final class Hud extends SAMPUIElement {
                                     ImageView btnOpenMission = this.binding.leftMenu.btnOpenMission;
                                     Intrinsics.checkNotNullExpressionValue(btnOpenMission, "btnOpenMission");
                                     btnOpenMission.setVisibility(r1 ? 0 : 8);
+                                    Unit unit81 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.CHALLENGE_SHOW.getSubId()) {
                                     Integer intOrNull10 = StringsKt.toIntOrNull(StringsKt.trim((CharSequence) data).toString());
@@ -2021,23 +2082,31 @@ public final class Hud extends SAMPUIElement {
                                     FrameLayout btnOpenChallenges = this.binding.leftMenu.btnOpenChallenges;
                                     Intrinsics.checkNotNullExpressionValue(btnOpenChallenges, "btnOpenChallenges");
                                     btnOpenChallenges.setVisibility(r1 ? 0 : 8);
+                                    Unit unit82 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.FACTION_CAPTURE.getSubId()) {
                                     this.factionCapture.event(data);
+                                    Unit unit83 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.COUNTDOWN.getSubId()) {
                                     this.countdown.event(data);
+                                    Unit unit84 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.DRIFT_POINTS.getSubId()) {
                                     this.driftCounter.eventPoints(data);
+                                    Unit unit85 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.DRIFT_MONEY.getSubId()) {
                                     this.driftCounter.eventMoney(data);
+                                    Unit unit86 = Unit.INSTANCE;
                                     return;
                                 } else if (i == BackendHudIds.COUNTER_ADDITIONAL_INFO.getSubId()) {
                                     this.counter.setAdditionalInfo(data);
+                                    Unit unit87 = Unit.INSTANCE;
                                     return;
                                 } else {
+                                    dispatchToExtensions(i, data);
+                                    Unit unit88 = Unit.INSTANCE;
                                     return;
                                 }
                             } else {
@@ -2055,12 +2124,14 @@ public final class Hud extends SAMPUIElement {
                                     arrayList = CollectionsKt.emptyList();
                                 }
                                 chickenChargeElement2.setResult(arrayList);
+                                Unit unit89 = Unit.INSTANCE;
                                 return;
                             }
                         } else {
                             HudChickenGame hudChickenGame3 = this.chickenGame;
                             if (MapperKt.isJsonValid(data)) {
                                 hudChickenGame3.setPlayerRating((HudChickenGameRatingModel) MapperKt.getGson().fromJson(data, (Class<Object>) HudChickenGameRatingModel.class));
+                                Unit unit90 = Unit.INSTANCE;
                                 return;
                             }
                             throw new JsonParseException("Json is not valid");
@@ -2069,6 +2140,7 @@ public final class Hud extends SAMPUIElement {
                     HudChickenGame hudChickenGame4 = this.chickenGame;
                     if (MapperKt.isJsonValid(data)) {
                         hudChickenGame4.setToolsInfo((HudChickenGameModel) MapperKt.getGson().fromJson(data, (Class<Object>) HudChickenGameModel.class));
+                        Unit unit91 = Unit.INSTANCE;
                         return;
                     }
                     throw new JsonParseException("Json is not valid");
@@ -2087,6 +2159,7 @@ public final class Hud extends SAMPUIElement {
                         arrayList2 = CollectionsKt.emptyList();
                     }
                     hudChickenGame5.setRatingList(arrayList2);
+                    Unit unit92 = Unit.INSTANCE;
                     return;
                 }
             }
@@ -2112,13 +2185,35 @@ public final class Hud extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onBackendMessageHandled$lambda$3(Hud hud, int i) {
+    static final Unit onBackendMessageHandled$lambda$3(Hud hud, int i) {
         hud.backendNotifier.clickedWrapper(hud.getBackendID(), i, BackendHudIds.PROPOSAL_SCREEN_SEND_STATUS.getSubId());
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
+    private final void attachExtensions() {
+        for (HudExtensionSpawner hudExtensionSpawner : HudExtensionRegistry.INSTANCE.spawners$CommonUI()) {
+            if (!this.extensions.containsKey(hudExtensionSpawner)) {
+                Map<HudExtensionSpawner, HudExtension> map = this.extensions;
+                FrameLayout hudExtensions = this.binding.hudExtensions;
+                Intrinsics.checkNotNullExpressionValue(hudExtensions, "hudExtensions");
+                map.put(hudExtensionSpawner, hudExtensionSpawner.create(hudExtensions, getBackendID(), this.backendNotifier, this.extensionHost));
+            }
+        }
+    }
+
+    private final void dispatchToExtensions(int i, String str) {
+        attachExtensions();
+        ArrayList<HudExtension> arrayList = new ArrayList();
+        for (Object obj : this.extensions.values()) {
+            if (((HudExtension) obj).getSubIds().contains(Integer.valueOf(i))) {
+                arrayList.add(obj);
+            }
+        }
+        for (HudExtension hudExtension : arrayList) {
+            hudExtension.onBackendMessage(i, str);
+        }
+    }
+
     private final String decodeHudJsonString(String str) {
         String str2;
         String obj = StringsKt.trim((CharSequence) str).toString();
@@ -2128,12 +2223,12 @@ public final class Hud extends SAMPUIElement {
                 Hud hud = this;
                 Object fromJson = GsonStore.INSTANCE.getGson().fromJson(obj, (Class<Object>) String.class);
                 Intrinsics.checkNotNullExpressionValue(fromJson, "fromJson(...)");
-                str2 = Result.m9974constructorimpl((String) fromJson);
+                str2 = Result.m9975constructorimpl((String) fromJson);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                str2 = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                str2 = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            if (!Result.m9980isFailureimpl(str2)) {
+            if (!Result.m9981isFailureimpl(str2)) {
                 str = str2;
             }
             return str;
@@ -2155,20 +2250,20 @@ public final class Hud extends SAMPUIElement {
     }
 
     private final boolean isWorkCounterVisible(String str) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             Hud hud = this;
-            m9974constructorimpl = Result.m9974constructorimpl(Boolean.valueOf(((TaximeterModel) MapperKt.toModel(str, TaximeterModel.class)).getShow() != 0));
+            m9975constructorimpl = Result.m9975constructorimpl(Boolean.valueOf(((TaximeterModel) MapperKt.toModel(str, TaximeterModel.class)).getShow() != 0));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9977exceptionOrNullimpl(m9974constructorimpl) != null) {
+        if (Result.m9978exceptionOrNullimpl(m9975constructorimpl) != null) {
             Integer intOrNull = StringsKt.toIntOrNull(str);
-            m9974constructorimpl = Boolean.valueOf((intOrNull != null ? intOrNull.intValue() : 0) != 0);
+            m9975constructorimpl = Boolean.valueOf((intOrNull != null ? intOrNull.intValue() : 0) != 0);
         }
-        return ((Boolean) m9974constructorimpl).booleanValue();
+        return ((Boolean) m9975constructorimpl).booleanValue();
     }
 
     private final void setServerID(ServerInfoItem serverInfoItem) {
@@ -2176,6 +2271,7 @@ public final class Hud extends SAMPUIElement {
         TokenManagerKt.setServerId(serverInfoItem.getServer());
         TokenManagerKt.set_token(serverInfoItem.getToken());
         this.sharedPref.edit().putInt(SharedPreferenceKeys.SERVER_ID.getKeyName(), serverInfoItem.getServer()).putString(SharedPreferenceKeys.API_TOKEN.getKeyName(), serverInfoItem.getToken()).putInt(SharedPreferenceKeys.ACCOUNT_ID.getKeyName(), serverInfoItem.getAccountId()).apply();
+        TokenManagerKt.publishLiveSession(serverInfoItem.getToken(), serverInfoItem.getServer(), serverInfoItem.getAccountId());
     }
 
     private final void setGroupButtonVisibility(int i) {
@@ -2183,7 +2279,6 @@ public final class Hud extends SAMPUIElement {
         this.groupAdapter.clearList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void changeGroupTableVisibility() {
         boolean z = this.isGroupButtonPressed;
         this.isGroupButtonPressed = !z;
@@ -2216,7 +2311,6 @@ public final class Hud extends SAMPUIElement {
         textView2.setText((i2 / 60) + StringUtils.PROCESS_POSTFIX_DELIMITER + (i2 % 60));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateTimer() {
         showTimer();
         int i = this.remainedTime - 1;
@@ -2226,9 +2320,10 @@ public final class Hud extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
+        TokenManagerKt.resetLiveSession();
         this.handler.removeCallbacksAndMessages(null);
         CountDownTimer countDownTimer = this.moneyTimer;
         if (countDownTimer != null) {
@@ -2246,21 +2341,22 @@ public final class Hud extends SAMPUIElement {
             }
             countDownTimer2.cancel();
         }
+        for (HudExtension hudExtension : this.extensions.values()) {
+            hudExtension.dispose();
+        }
+        this.extensions.clear();
         this.timeElement.dispose();
         CoroutineScopeKt.cancel$default(this.client.getScope(), null, 1, null);
         super.onRemovedFromStore(reason);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: Hud.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0082\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0017\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\nR\u0011\u0010\u000e\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u000f\u0010\f¨\u0006\u0019"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$KaptGang;", "", "name", "", "kills", "", "color", "<init>", "(Ljava/lang/String;ILjava/lang/String;)V", "getName", "()Ljava/lang/String;", "getKills", "()I", "getColor", "colorInt", "getColorInt", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class KaptGang {
+    private static final class KaptGang {
         private final String color;
         private final int kills;
         private final String name;
 
-        public static /* synthetic */ KaptGang copy$default(KaptGang kaptGang, String str, int i, String str2, int i2, Object obj) {
+        public static KaptGang copy$default(KaptGang kaptGang, String str, int i, String str2, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 str = kaptGang.name;
             }
@@ -2337,9 +2433,7 @@ public final class Hud extends SAMPUIElement {
         }
     }
 
-    /* compiled from: Hud.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0005HÆ\u0003J'\u0010\u0015\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0019\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001a\u001a\u00020\u001bHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR%\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004\u0092\u0002\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR%\u0010\u0006\u001a\u00020\u00058\u0006X\u0087\u0004\u0092\u0002\f\b\r\u0012\b\b\u000e\u0012\u0004\b\b(\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\f¨\u0006\u001c"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$KaptData;", "", "time", "", "leftGang", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$KaptGang;", "rightGang", "<init>", "(ILru/mrlargha/commonui/elements/hud/presentation/Hud$KaptGang;Lru/mrlargha/commonui/elements/hud/presentation/Hud$KaptGang;)V", "getTime", "()I", "getLeftGang", "()Lru/mrlargha/commonui/elements/hud/presentation/Hud$KaptGang;", "Lcom/google/gson/annotations/SerializedName;", "value", "left_gang", "getRightGang", "right_gang", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class KaptData {
         @SerializedName("left_gang")
         private final KaptGang leftGang;
@@ -2347,7 +2441,7 @@ public final class Hud extends SAMPUIElement {
         private final KaptGang rightGang;
         private final int time;
 
-        public static /* synthetic */ KaptData copy$default(KaptData kaptData, int i, KaptGang kaptGang, KaptGang kaptGang2, int i2, Object obj) {
+        public static KaptData copy$default(KaptData kaptData, int i, KaptGang kaptGang, KaptGang kaptGang2, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 i = kaptData.time;
             }
@@ -2422,8 +2516,8 @@ public final class Hud extends SAMPUIElement {
 
     private final void showProgressBar(String str) {
         HudProgressBarContainerBinding hudProgressBarContainerBinding = this.binding.hudProgressBarLayout;
-        hudProgressBarContainerBinding.tvNext.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$$ExternalSyntheticLambda25
-            @Override // android.view.View.OnClickListener
+        hudProgressBarContainerBinding.tvNext.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Hud.showProgressBar$lambda$0$0(Hud.this, view);
             }
@@ -2441,7 +2535,6 @@ public final class Hud extends SAMPUIElement {
         hudProgressBarContainerBinding.tvNext.setText(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void showProgressBar$lambda$0$0(Hud hud, View view) {
         hud.backendNotifier.clickedWrapper(hud.getBackendID(), 10, 9);
     }
@@ -2479,28 +2572,26 @@ public final class Hud extends SAMPUIElement {
         HudPageBinding hudPageBinding = this.binding;
         hudPageBinding.rouletteContainer.setVisibility(8);
         hudPageBinding.rouletteTimeContainer.setVisibility(8);
+        applyRouletteSuppression();
     }
 
     private final void showRouletteUi() {
         HudPageBinding hudPageBinding = this.binding;
         hudPageBinding.rouletteContainer.setVisibility(0);
         hudPageBinding.rouletteTimeContainer.setVisibility(0);
+        applyRouletteSuppression();
     }
 
-    /* compiled from: Hud.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0005\r\u000e\u000f\u0010\u0011B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion;", "", "<init>", "()V", "TRAIN_INSTRUCTION_CLOSE_DOORS", "", "TRAIN_INSTRUCTION_OPEN_DOORS", "TRAIN_INSTRUCTION_SIGNAL", "TRAIN_DOORS_CLICK_SUB_ID", "", "TRAIN_CLOSE_DOORS_CLICK_SUB_ID", "TRAIN_SIGNAL_HIGHLIGHT_COLOR", "TRAIN_INSTRUCTION_DEFAULT_BORDER_COLOR", "TrainInfo", "TrainInstruction", "TrainInstructionContent", "NoticeInfo", "NoticeType", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* compiled from: Hud.kt */
         @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b(\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B\u008f\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\u000b\u0012\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0012\u0012\n\b\u0002\u0010\u0013\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0014\u0010\u0015J\t\u0010*\u001a\u00020\u0003HÆ\u0003J\t\u0010+\u001a\u00020\u0003HÆ\u0003J\t\u0010,\u001a\u00020\u0003HÆ\u0003J\t\u0010-\u001a\u00020\u0007HÆ\u0003J\t\u0010.\u001a\u00020\u0003HÆ\u0003J\t\u0010/\u001a\u00020\u0003HÆ\u0003J\t\u00100\u001a\u00020\u000bHÆ\u0003J\t\u00101\u001a\u00020\u000bHÆ\u0003J\u000b\u00102\u001a\u0004\u0018\u00010\u0007HÆ\u0003J\u000b\u00103\u001a\u0004\u0018\u00010\u0007HÆ\u0003J\u0010\u00104\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010$J\u0010\u00105\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010$J\u000b\u00106\u001a\u0004\u0018\u00010\u0012HÆ\u0003J\u0010\u00107\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010$J¦\u0001\u00108\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\u00032\b\b\u0002\u0010\t\u001a\u00020\u00032\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\u000b2\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u00122\n\b\u0002\u0010\u0013\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u00109J\u0014\u0010:\u001a\u00020;2\b\u0010<\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010=\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010>\u001a\u00020\u0007HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0017R\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0017R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0017R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0017R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001fR\u0011\u0010\f\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001fR\u0013\u0010\r\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u001bR\u0013\u0010\u000e\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u001bR\u0015\u0010\u000f\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010%\u001a\u0004\b#\u0010$R\u0015\u0010\u0010\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010%\u001a\u0004\b&\u0010$R\u0013\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u0015\u0010\u0013\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010%\u001a\u0004\b)\u0010$¨\u0006?"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInfo;", "", "salary", "", "maxTime", "speedLimit", "speedLimitType", "", "warningsMax", "warnings", "distance", "", "totalDistance", "startStation", "endStation", "passengerCount", "distanceToSpeedLimitMeters", "instruction", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;", UpdateServiceContract.BundleKey.SPEED, "<init>", "(IIILjava/lang/String;IIFFLjava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;Ljava/lang/Integer;)V", "getSalary", "()I", "getMaxTime", "getSpeedLimit", "getSpeedLimitType", "()Ljava/lang/String;", "getWarningsMax", "getWarnings", "getDistance", "()F", "getTotalDistance", "getStartStation", "getEndStation", "getPassengerCount", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getDistanceToSpeedLimitMeters", "getInstruction", "()Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;", "getSpeed", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "component13", "component14", "copy", "(IIILjava/lang/String;IIFFLjava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;Ljava/lang/Integer;)Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInfo;", "equals", "", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class TrainInfo {
             private final float distance;
             private final Integer distanceToSpeedLimitMeters;
@@ -2640,7 +2731,7 @@ public final class Hud extends SAMPUIElement {
                 this.speed = num3;
             }
 
-            public /* synthetic */ TrainInfo(int i, int i2, int i3, String str, int i4, int i5, float f, float f2, String str2, String str3, Integer num, Integer num2, TrainInstruction trainInstruction, Integer num3, int i6, DefaultConstructorMarker defaultConstructorMarker) {
+            public TrainInfo(int i, int i2, int i3, String str, int i4, int i5, float f, float f2, String str2, String str3, Integer num, Integer num2, TrainInstruction trainInstruction, Integer num3, int i6, DefaultConstructorMarker defaultConstructorMarker) {
                 this(i, i2, i3, str, i4, i5, f, f2, (i6 & 256) != 0 ? null : str2, (i6 & 512) != 0 ? null : str3, (i6 & 1024) != 0 ? null : num, (i6 & 2048) != 0 ? null : num2, (i6 & 4096) != 0 ? null : trainInstruction, (i6 & 8192) != 0 ? null : num3);
             }
 
@@ -2701,9 +2792,7 @@ public final class Hud extends SAMPUIElement {
             }
         }
 
-        /* compiled from: Hud.kt */
         @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0016\b\u0086\b\u0018\u00002\u00020\u0001B7\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\u0004\b\t\u0010\nJ\u000b\u0010\u0014\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0010\u0010\u0016\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0010\u0010\u0017\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0012J>\u0010\u0018\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\bHÆ\u0001¢\u0006\u0002\u0010\u0019J\u0014\u0010\u001a\u001a\u00020\b2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001c\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010\u001d\u001a\u00020\u0003HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0010\u0010\u000eR\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0013\u001a\u0004\b\u0011\u0010\u0012¨\u0006\u001e"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "signalCurrent", "", "signalRequired", "visible", "", "<init>", "(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Boolean;)V", "getType", "()Ljava/lang/String;", "getSignalCurrent", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getSignalRequired", "getVisible", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Boolean;)Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstruction;", "equals", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class TrainInstruction {
             private final Integer signalCurrent;
             private final Integer signalRequired;
@@ -2714,7 +2803,7 @@ public final class Hud extends SAMPUIElement {
                 this(null, null, null, null, 15, null);
             }
 
-            public static /* synthetic */ TrainInstruction copy$default(TrainInstruction trainInstruction, String str, Integer num, Integer num2, Boolean bool, int i, Object obj) {
+            public static TrainInstruction copy$default(TrainInstruction trainInstruction, String str, Integer num, Integer num2, Boolean bool, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = trainInstruction.type;
                 }
@@ -2786,7 +2875,7 @@ public final class Hud extends SAMPUIElement {
                 this.visible = bool;
             }
 
-            public /* synthetic */ TrainInstruction(String str, Integer num, Integer num2, Boolean bool, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            public TrainInstruction(String str, Integer num, Integer num2, Boolean bool, int i, DefaultConstructorMarker defaultConstructorMarker) {
                 this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : num, (i & 4) != 0 ? null : num2, (i & 8) != 0 ? null : bool);
             }
 
@@ -2807,17 +2896,14 @@ public final class Hud extends SAMPUIElement {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: Hud.kt */
         @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\r\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0012\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\bHÆ\u0003J1\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u0017\u001a\u00020\b2\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0019\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001a\u001a\u00020\u001bHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\fR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u001c"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInstructionContent;", "", "titleRes", "", "description", "", "iconRes", "highlight", "", "<init>", "(ILjava/lang/CharSequence;IZ)V", "getTitleRes", "()I", "getDescription", "()Ljava/lang/CharSequence;", "getIconRes", "getHighlight", "()Z", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
-        public static final class TrainInstructionContent {
+        private static final class TrainInstructionContent {
             private final CharSequence description;
             private final boolean highlight;
             private final int iconRes;
             private final int titleRes;
 
-            public static /* synthetic */ TrainInstructionContent copy$default(TrainInstructionContent trainInstructionContent, int i, CharSequence charSequence, int i2, boolean z, int i3, Object obj) {
+            public static TrainInstructionContent copy$default(TrainInstructionContent trainInstructionContent, int i, CharSequence charSequence, int i2, boolean z, int i3, Object obj) {
                 if ((i3 & 1) != 0) {
                     i = trainInstructionContent.titleRes;
                 }
@@ -2884,7 +2970,7 @@ public final class Hud extends SAMPUIElement {
                 this.highlight = z;
             }
 
-            public /* synthetic */ TrainInstructionContent(int i, CharSequence charSequence, int i2, boolean z, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+            public TrainInstructionContent(int i, CharSequence charSequence, int i2, boolean z, int i3, DefaultConstructorMarker defaultConstructorMarker) {
                 this(i, charSequence, i2, (i3 & 8) != 0 ? false : z);
             }
 
@@ -2905,16 +2991,14 @@ public final class Hud extends SAMPUIElement {
             }
         }
 
-        /* compiled from: Hud.kt */
         @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J1\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0018\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0019\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\r¨\u0006\u001a"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$NoticeInfo;", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "title", "", "text", "keyText", "<init>", "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getType", "()I", "getTitle", "()Ljava/lang/String;", "getText", "getKeyText", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class NoticeInfo {
             private final String keyText;
             private final String text;
             private final String title;
             private final int type;
 
-            public static /* synthetic */ NoticeInfo copy$default(NoticeInfo noticeInfo, int i, String str, String str2, String str3, int i2, Object obj) {
+            public static NoticeInfo copy$default(NoticeInfo noticeInfo, int i, String str, String str2, String str3, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     i = noticeInfo.type;
                 }
@@ -3002,14 +3086,10 @@ public final class Hud extends SAMPUIElement {
             }
         }
 
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: Hud.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u000b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\r¨\u0006\u000e"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$NoticeType;", "", TtmlNode.ATTR_ID, "", "<init>", "(Ljava/lang/String;II)V", "getId", "()I", "NONE", "ACTION_BUTTON", "NOTICE_WITHOUT_DESCRIPTION", "ACTION_NOTICE_WITHOUT_DESCRIPTION", "ACTION_NOTICE_WITH_DESCRIPTION", "NOTICE_WITH_DESCRIPTION", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class NoticeType {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ NoticeType[] $VALUES;
+            private static final EnumEntries $ENTRIES;
+            private static final NoticeType[] $VALUES;
             private final int id;
             public static final NoticeType NONE = new NoticeType("NONE", 0, 0);
             public static final NoticeType ACTION_BUTTON = new NoticeType("ACTION_BUTTON", 1, 1);
@@ -3018,7 +3098,7 @@ public final class Hud extends SAMPUIElement {
             public static final NoticeType ACTION_NOTICE_WITH_DESCRIPTION = new NoticeType("ACTION_NOTICE_WITH_DESCRIPTION", 4, 4);
             public static final NoticeType NOTICE_WITH_DESCRIPTION = new NoticeType("NOTICE_WITH_DESCRIPTION", 5, 5);
 
-            private static final /* synthetic */ NoticeType[] $values() {
+            private static final NoticeType[] $values() {
                 return new NoticeType[]{NONE, ACTION_BUTTON, NOTICE_WITHOUT_DESCRIPTION, ACTION_NOTICE_WITHOUT_DESCRIPTION, ACTION_NOTICE_WITH_DESCRIPTION, NOTICE_WITH_DESCRIPTION};
             }
 
@@ -3091,8 +3171,8 @@ public final class Hud extends SAMPUIElement {
     }
 
     private final void scheduleUpdateTimer() {
-        this.handler.postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.Hud$scheduleUpdateTimer$$inlined$postDelayed$default$1
-            @Override // java.lang.Runnable
+        this.handler.postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 Hud.this.updateTimer();
             }

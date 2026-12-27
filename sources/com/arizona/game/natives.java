@@ -13,7 +13,6 @@ import androidx.core.app.NotificationCompat;
 import com.arizona.game.core.AdaptiveTriggers;
 import com.arizona.game.core.JNIActivity;
 import java.util.function.Consumer;
-/* loaded from: classes3.dex */
 public class natives {
     private static final int MAX_RESTARTS_IN_WINDOW = 2;
     private static final String RECOVERY_PREFS = "egl_context_recovery";
@@ -65,6 +64,8 @@ public class natives {
     public static native String prepareResourceOverlay(String str, String str2);
 
     public static native void requestResourceOverlaySync();
+
+    public static native void setModErrorHandler(Consumer<String> consumer);
 
     public static native void setResourceOverlaySyncHandler(Runnable runnable);
 

@@ -7,7 +7,6 @@ import android.util.Log;
 import androidx.core.content.PermissionChecker;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.Calendar;
-/* loaded from: classes.dex */
 class TwilightManager {
     private static final int SUNRISE = 6;
     private static final int SUNSET = 22;
@@ -17,8 +16,7 @@ class TwilightManager {
     private final LocationManager mLocationManager;
     private final TwilightState mTwilightState = new TwilightState();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static TwilightManager getInstance(Context context) {
+    static TwilightManager getInstance(Context context) {
         if (sInstance == null) {
             Context applicationContext = context.getApplicationContext();
             sInstance = new TwilightManager(applicationContext, (LocationManager) applicationContext.getSystemService(FirebaseAnalytics.Param.LOCATION));
@@ -35,8 +33,7 @@ class TwilightManager {
         this.mLocationManager = locationManager;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isNight() {
+    boolean isNight() {
         TwilightState twilightState = this.mTwilightState;
         if (isStateValid()) {
             return twilightState.isNight;
@@ -99,9 +96,7 @@ class TwilightManager {
         twilightState.nextUpdate = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class TwilightState {
+    private static class TwilightState {
         boolean isNight;
         long nextUpdate;
 

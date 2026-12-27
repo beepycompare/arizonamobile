@@ -40,9 +40,7 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonateCategoryMo
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonateItemModelUi;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonatePayPassLevel;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
-/* compiled from: DonateStates.kt */
-@Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0012\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u00106\u001a\u0002072\u0006\u00108\u001a\u000205J\b\u00109\u001a\u000207H\u0002J\u001c\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00160\u00152\f\u0010;\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015H\u0002J\u0016\u0010<\u001a\u0002072\u0006\u00108\u001a\u00020!2\u0006\u0010=\u001a\u00020'J\u0016\u0010>\u001a\u0002072\u0006\u0010?\u001a\u00020\u00052\u0006\u0010@\u001a\u00020'J\u001e\u0010A\u001a\u0002072\u0006\u0010?\u001a\u00020\u00052\u0006\u0010B\u001a\u00020'2\u0006\u0010@\u001a\u00020'J$\u0010C\u001a\b\u0012\u0004\u0012\u00020!0\u00152\u0006\u0010?\u001a\u00020\u00052\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0\u0015H\u0002J\u001c\u0010D\u001a\b\u0012\u0004\u0012\u00020!0\u00152\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0\u0015H\u0002J\u001c\u0010E\u001a\b\u0012\u0004\u0012\u00020!0\u00152\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0\u0015H\u0002J\b\u0010F\u001a\u000207H\u0002J\b\u0010G\u001a\u000207H\u0002J\u0006\u0010H\u001a\u000207R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0012\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00160\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u0017\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00160\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR \u0010\u001b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001c0\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u001d\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001c0\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001aR#\u0010\u001f\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020!0\u00150 0\u0018¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u001aR\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R \u0010(\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020)0\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010*\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020)0\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\u001aR \u0010,\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020-0\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010.\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020-0\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b/\u0010\u001aR\u000e\u00100\u001a\u000201X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00103\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020504X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006I"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/DonateStates;", "", "targetActivity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "repository", "Lru/mrlargha/commonui/elements/donate/data/repositories/DonateRepositoryImpl;", "getCategoriesUseCase", "Lru/mrlargha/commonui/elements/donate/domain/usecases/DonateGetCategoriesUseCase;", "handler", "Lkotlinx/coroutines/CoroutineExceptionHandler;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getItemsUseCase", "Lru/mrlargha/commonui/elements/donate/domain/usecases/DonateGetItemUseCase;", "_categoriesState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/commonui/elements/donate/presentation/UiState;", "", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateCategoryModelUi;", "categoriesState", "Lkotlinx/coroutines/flow/StateFlow;", "getCategoriesState", "()Lkotlinx/coroutines/flow/StateFlow;", "_itemsState", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateItemModelUi;", "itemState", "getItemState", "itemList", "Lru/mrlargha/commonui/elements/donate/domain/ResultState;", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateItemModel;", "getItemList", "itemJob", "Lkotlinx/coroutines/Job;", "updateItemJob", "isWorkingMainItemSet", "", "_boostState", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBoostModelUi;", "boostState", "getBoostState", "_payPassLevelsState", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassLevel;", "payPassLevelsState", "getPayPassLevelsState", "badgesTime", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateBadgesModel;", "currentCategory", "categoryUpdates", "", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateCategoryModel;", "updateCategories", "", CommonUrlParts.MODEL, "setCategories", "applyCategoryUpdates", "categories", "updateItems", "isHasUpdate", "setItemsArizona", "categoriesId", "isActionCategory", "setItemsRodina", "isLimitCategory", "filterItemOrdinary", "filterItemByAction", "filterItemByLimit", "setBoosts", "setPayPassLevels", "clearJobs", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0017\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u00106\u001a\u0002072\u0006\u00108\u001a\u000205J\b\u00109\u001a\u000207H\u0002J\u001c\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00160\u00152\f\u0010;\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015H\u0002J\u0016\u0010<\u001a\u0002072\u0006\u00108\u001a\u00020!2\u0006\u0010=\u001a\u00020'J\u0016\u0010>\u001a\u0002072\u0006\u0010?\u001a\u00020\u00052\u0006\u0010@\u001a\u00020'J\u001e\u0010A\u001a\u0002072\u0006\u0010?\u001a\u00020\u00052\u0006\u0010B\u001a\u00020'2\u0006\u0010@\u001a\u00020'J$\u0010C\u001a\b\u0012\u0004\u0012\u00020!0\u00152\f\u0010D\u001a\b\u0012\u0004\u0012\u00020!0\u00152\u0006\u0010E\u001a\u00020\u0005H\u0002J$\u0010F\u001a\b\u0012\u0004\u0012\u00020!0\u00152\f\u0010D\u001a\b\u0012\u0004\u0012\u00020!0\u00152\u0006\u0010G\u001a\u00020\u0005H\u0002J$\u0010H\u001a\b\u0012\u0004\u0012\u00020!0\u00152\u0006\u0010?\u001a\u00020\u00052\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0\u0015H\u0002J\u001c\u0010I\u001a\b\u0012\u0004\u0012\u00020!0\u00152\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0\u0015H\u0002J\u001c\u0010J\u001a\b\u0012\u0004\u0012\u00020!0\u00152\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0\u0015H\u0002J\b\u0010K\u001a\u000207H\u0002J\b\u0010L\u001a\u000207H\u0002J\u0006\u0010M\u001a\u000207R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0012\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00160\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u0017\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00160\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR \u0010\u001b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001c0\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u001d\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001c0\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001aR#\u0010\u001f\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020!0\u00150 0\u0018¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u001aR\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R \u0010(\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020)0\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010*\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020)0\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\u001aR \u0010,\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020-0\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010.\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020-0\u00150\u00140\u0018¢\u0006\b\n\u0000\u001a\u0004\b/\u0010\u001aR\u000e\u00100\u001a\u000201X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00103\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020504X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006N"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/DonateStates;", "", "targetActivity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "repository", "Lru/mrlargha/commonui/elements/donate/data/repositories/DonateRepositoryImpl;", "getCategoriesUseCase", "Lru/mrlargha/commonui/elements/donate/domain/usecases/DonateGetCategoriesUseCase;", "handler", "Lkotlinx/coroutines/CoroutineExceptionHandler;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getItemsUseCase", "Lru/mrlargha/commonui/elements/donate/domain/usecases/DonateGetItemUseCase;", "_categoriesState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/commonui/elements/donate/presentation/UiState;", "", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateCategoryModelUi;", "categoriesState", "Lkotlinx/coroutines/flow/StateFlow;", "getCategoriesState", "()Lkotlinx/coroutines/flow/StateFlow;", "_itemsState", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateItemModelUi;", "itemState", "getItemState", "itemList", "Lru/mrlargha/commonui/elements/donate/domain/ResultState;", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateItemModel;", "getItemList", "itemJob", "Lkotlinx/coroutines/Job;", "updateItemJob", "isWorkingMainItemSet", "", "_boostState", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBoostModelUi;", "boostState", "getBoostState", "_payPassLevelsState", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassLevel;", "payPassLevelsState", "getPayPassLevelsState", "badgesTime", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateBadgesModel;", "currentCategory", "categoryUpdates", "", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateCategoryModel;", "updateCategories", "", CommonUrlParts.MODEL, "setCategories", "applyCategoryUpdates", "categories", "updateItems", "isHasUpdate", "setItemsArizona", "categoriesId", "isActionCategory", "setItemsRodina", "isLimitCategory", "ownItemsFirst", "items", "categoryId", "capRodinaActionItems", "actionCategoryId", "filterItemOrdinary", "filterItemByAction", "filterItemByLimit", "setBoosts", "setPayPassLevels", "clearJobs", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class DonateStates {
     private final MutableStateFlow<UiState<List<DonateBoostModelUi>>> _boostState;
     private final MutableStateFlow<UiState<List<DonateCategoryModelUi>>> _categoriesState;
@@ -130,7 +128,6 @@ public final class DonateStates {
         BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new DonateStates$setCategories$1(this, null), 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<DonateCategoryModelUi> applyCategoryUpdates(List<DonateCategoryModelUi> list) {
         List<DonateCategoryModelUi> list2 = list;
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list2, 10)), 16));
@@ -146,8 +143,8 @@ public final class DonateStates {
                 mutableMap.remove(Integer.valueOf(ui.getId()));
             }
         }
-        return CollectionsKt.sortedWith(mutableMap.values(), new Comparator() { // from class: ru.mrlargha.commonui.elements.donate.presentation.DonateStates$applyCategoryUpdates$$inlined$sortedBy$1
-            @Override // java.util.Comparator
+        return CollectionsKt.sortedWith(mutableMap.values(), new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((DonateCategoryModelUi) t).getPosition()), Integer.valueOf(((DonateCategoryModelUi) t2).getPosition()));
             }
@@ -186,7 +183,49 @@ public final class DonateStates {
         this.itemJob = launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
+    public final List<DonateItemModel> ownItemsFirst(List<DonateItemModel> list, final int i) {
+        return CollectionsKt.sortedWith(list, new Comparator() {
+            @Override
+            public final int compare(T t, T t2) {
+                return ComparisonsKt.compareValues(Boolean.valueOf(((DonateItemModel) t).getCategory() != i), Boolean.valueOf(((DonateItemModel) t2).getCategory() != i));
+            }
+        });
+    }
+
+    public final List<DonateItemModel> capRodinaActionItems(List<DonateItemModel> list, int i) {
+        int i2;
+        if (list.size() <= 100) {
+            return list;
+        }
+        List<DonateItemModel> list2 = list;
+        if ((list2 instanceof Collection) && list2.isEmpty()) {
+            i2 = 0;
+        } else {
+            i2 = 0;
+            for (DonateItemModel donateItemModel : list2) {
+                if (donateItemModel.getCategory() == i && (i2 = i2 + 1) < 0) {
+                    CollectionsKt.throwCountOverflow();
+                }
+            }
+        }
+        int coerceAtLeast = RangesKt.coerceAtLeast(100 - i2, 0);
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list2) {
+            boolean z = true;
+            if (((DonateItemModel) obj).getCategory() != i) {
+                if (coerceAtLeast > 0) {
+                    coerceAtLeast--;
+                } else {
+                    z = false;
+                }
+            }
+            if (z) {
+                arrayList.add(obj);
+            }
+        }
+        return arrayList;
+    }
+
     public final List<DonateItemModel> filterItemOrdinary(int i, List<DonateItemModel> list) {
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
@@ -200,8 +239,8 @@ public final class DonateStates {
                 arrayList2.add(obj2);
             }
         }
-        List<DonateItemModel> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() { // from class: ru.mrlargha.commonui.elements.donate.presentation.DonateStates$filterItemOrdinary$$inlined$sortedBy$1
-            @Override // java.util.Comparator
+        List<DonateItemModel> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((DonateItemModel) t).getPosition()), Integer.valueOf(((DonateItemModel) t2).getPosition()));
             }
@@ -220,7 +259,6 @@ public final class DonateStates {
         return arrayList3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<DonateItemModel> filterItemByAction(List<DonateItemModel> list) {
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
@@ -235,8 +273,8 @@ public final class DonateStates {
                 arrayList2.add(obj2);
             }
         }
-        List<DonateItemModel> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() { // from class: ru.mrlargha.commonui.elements.donate.presentation.DonateStates$filterItemByAction$$inlined$sortedBy$1
-            @Override // java.util.Comparator
+        List<DonateItemModel> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((DonateItemModel) t).getPosition()), Integer.valueOf(((DonateItemModel) t2).getPosition()));
             }
@@ -255,7 +293,6 @@ public final class DonateStates {
         return arrayList3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<DonateItemModel> filterItemByLimit(List<DonateItemModel> list) {
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
@@ -270,8 +307,8 @@ public final class DonateStates {
                 arrayList2.add(obj2);
             }
         }
-        List<DonateItemModel> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() { // from class: ru.mrlargha.commonui.elements.donate.presentation.DonateStates$filterItemByLimit$$inlined$sortedBy$1
-            @Override // java.util.Comparator
+        List<DonateItemModel> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((DonateItemModel) t).getPosition()), Integer.valueOf(((DonateItemModel) t2).getPosition()));
             }

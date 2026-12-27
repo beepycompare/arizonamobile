@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.databinding.ItemInfoCostBinding;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class WorkshopChanceCostInfoBinding implements ViewBinding {
     public final ItemInfoCostBinding costField;
     public final LinearLayout layoutFields;
@@ -30,7 +29,7 @@ public final class WorkshopChanceCostInfoBinding implements ViewBinding {
         this.tvStartCount = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

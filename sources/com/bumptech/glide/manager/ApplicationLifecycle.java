@@ -1,11 +1,13 @@
 package com.bumptech.glide.manager;
-/* loaded from: classes4.dex */
 class ApplicationLifecycle implements Lifecycle {
-    @Override // com.bumptech.glide.manager.Lifecycle
+    @Override
     public void removeListener(LifecycleListener lifecycleListener) {
     }
 
-    @Override // com.bumptech.glide.manager.Lifecycle
+    ApplicationLifecycle() {
+    }
+
+    @Override
     public void addListener(LifecycleListener lifecycleListener) {
         lifecycleListener.onStart();
     }

@@ -2,72 +2,97 @@ package androidx.compose.ui.node;
 
 import androidx.collection.MutableObjectIntMap;
 import androidx.compose.ui.Modifier;
-import androidx.compose.ui.layout.AlignmentLine;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import java.util.Map;
 import kotlin.Metadata;
-/* compiled from: NodeCoordinator.kt */
 @Metadata(d1 = {"\u0000.\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a,\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00032\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00070\u0006H\u0002\u001a-\u0010\b\u001a\u0004\u0018\u00010\t*\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\f2\n\u0010\r\u001a\u0006\u0012\u0002\b\u00030\fH\u0002¢\u0006\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, d2 = {"compareEquals", "", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "Landroidx/collection/MutableObjectIntMap;", "Landroidx/compose/ui/layout/AlignmentLine;", "b", "", "", "nextUntil", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/node/DelegatableNode;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Landroidx/compose/ui/node/NodeKind;", "stopType", "nextUntil-hw7D004", "(Landroidx/compose/ui/node/DelegatableNode;II)Landroidx/compose/ui/Modifier$Node;", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class NodeCoordinatorKt {
-    public static final /* synthetic */ boolean access$compareEquals(MutableObjectIntMap mutableObjectIntMap, Map map) {
+    public static final boolean access$compareEquals(MutableObjectIntMap mutableObjectIntMap, Map map) {
         return compareEquals(mutableObjectIntMap, map);
     }
 
-    /* renamed from: access$nextUntil-hw7D004  reason: not valid java name */
-    public static final /* synthetic */ Modifier.Node m7132access$nextUntilhw7D004(DelegatableNode delegatableNode, int i, int i2) {
+    public static final Modifier.Node m7132access$nextUntilhw7D004(DelegatableNode delegatableNode, int i, int i2) {
         return m7133nextUntilhw7D004(delegatableNode, i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005a, code lost:
-        return false;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final boolean compareEquals(MutableObjectIntMap<AlignmentLine> mutableObjectIntMap, Map<AlignmentLine, Integer> map) {
-        if (mutableObjectIntMap == null || mutableObjectIntMap.getSize() != map.size()) {
-            return false;
-        }
-        MutableObjectIntMap<AlignmentLine> mutableObjectIntMap2 = mutableObjectIntMap;
-        Object[] objArr = mutableObjectIntMap2.keys;
-        int[] iArr = mutableObjectIntMap2.values;
-        long[] jArr = mutableObjectIntMap2.metadata;
-        int length = jArr.length - 2;
-        if (length < 0) {
-            return true;
-        }
-        int i = 0;
-        loop0: while (true) {
-            long j = jArr[i];
-            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
-                int i2 = 8 - ((~(i - length)) >>> 31);
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if ((255 & j) < 128) {
-                        int i4 = (i << 3) + i3;
-                        Object obj = objArr[i4];
-                        int i5 = iArr[i4];
-                        Integer num = map.get((AlignmentLine) obj);
-                        if (num != null && num.intValue() == i5) {
-                        }
-                    }
-                    j >>= 8;
-                }
-                if (i2 != 8) {
-                    return true;
-                }
-            }
-            if (i == length) {
-                return true;
-            }
-            i++;
-        }
+    public static final boolean compareEquals(androidx.collection.MutableObjectIntMap<androidx.compose.ui.layout.AlignmentLine> r14, java.util.Map<androidx.compose.ui.layout.AlignmentLine, java.lang.Integer> r15) {
+        /*
+            r0 = 0
+            if (r14 != 0) goto L4
+            return r0
+        L4:
+            int r1 = r14.getSize()
+            int r2 = r15.size()
+            if (r1 == r2) goto Lf
+            return r0
+        Lf:
+            androidx.collection.ObjectIntMap r14 = (androidx.collection.ObjectIntMap) r14
+            java.lang.Object[] r1 = r14.keys
+            int[] r2 = r14.values
+            long[] r14 = r14.metadata
+            int r3 = r14.length
+            int r3 = r3 + (-2)
+            if (r3 < 0) goto L66
+            r4 = r0
+        L1d:
+            r5 = r14[r4]
+            long r7 = ~r5
+            r9 = 7
+            long r7 = r7 << r9
+            long r7 = r7 & r5
+            r9 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r7 = r7 & r9
+            int r7 = (r7 > r9 ? 1 : (r7 == r9 ? 0 : -1))
+            if (r7 == 0) goto L61
+            int r7 = r4 - r3
+            int r7 = ~r7
+            int r7 = r7 >>> 31
+            r8 = 8
+            int r7 = 8 - r7
+            r9 = r0
+        L37:
+            if (r9 >= r7) goto L5f
+            r10 = 255(0xff, double:1.26E-321)
+            long r10 = r10 & r5
+            r12 = 128(0x80, double:6.3E-322)
+            int r10 = (r10 > r12 ? 1 : (r10 == r12 ? 0 : -1))
+            if (r10 >= 0) goto L5b
+            int r10 = r4 << 3
+            int r10 = r10 + r9
+            r11 = r1[r10]
+            r10 = r2[r10]
+            androidx.compose.ui.layout.AlignmentLine r11 = (androidx.compose.ui.layout.AlignmentLine) r11
+            java.lang.Object r11 = r15.get(r11)
+            java.lang.Integer r11 = (java.lang.Integer) r11
+            if (r11 != 0) goto L54
+            goto L5a
+        L54:
+            int r11 = r11.intValue()
+            if (r11 == r10) goto L5b
+        L5a:
+            return r0
+        L5b:
+            long r5 = r5 >> r8
+            int r9 = r9 + 1
+            goto L37
+        L5f:
+            if (r7 != r8) goto L66
+        L61:
+            if (r4 == r3) goto L66
+            int r4 = r4 + 1
+            goto L1d
+        L66:
+            r14 = 1
+            return r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.node.NodeCoordinatorKt.compareEquals(androidx.collection.MutableObjectIntMap, java.util.Map):boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: nextUntil-hw7D004  reason: not valid java name */
     public static final Modifier.Node m7133nextUntilhw7D004(DelegatableNode delegatableNode, int i, int i2) {
         Modifier.Node child$ui = delegatableNode.getNode().getChild$ui();
         if (child$ui == null || (child$ui.getAggregateChildKindSet$ui() & i) == 0) {

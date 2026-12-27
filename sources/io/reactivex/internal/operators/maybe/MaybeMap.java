@@ -7,7 +7,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
-/* loaded from: classes5.dex */
 public final class MaybeMap<T, R> extends AbstractMaybeWithUpstream<T, R> {
     final Function<? super T, ? extends R> mapper;
 
@@ -16,36 +15,34 @@ public final class MaybeMap<T, R> extends AbstractMaybeWithUpstream<T, R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         this.source.subscribe(new MapMaybeObserver(maybeObserver, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class MapMaybeObserver<T, R> implements MaybeObserver<T>, Disposable {
         final MaybeObserver<? super R> downstream;
         final Function<? super T, ? extends R> mapper;
         Disposable upstream;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public MapMaybeObserver(MaybeObserver<? super R> maybeObserver, Function<? super T, ? extends R> function) {
+        MapMaybeObserver(MaybeObserver<? super R> maybeObserver, Function<? super T, ? extends R> function) {
             this.downstream = maybeObserver;
             this.mapper = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             Disposable disposable = this.upstream;
             this.upstream = DisposableHelper.DISPOSED;
             disposable.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,7 +50,7 @@ public final class MaybeMap<T, R> extends AbstractMaybeWithUpstream<T, R> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 this.downstream.onSuccess(ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null item"));
@@ -63,12 +60,12 @@ public final class MaybeMap<T, R> extends AbstractMaybeWithUpstream<T, R> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

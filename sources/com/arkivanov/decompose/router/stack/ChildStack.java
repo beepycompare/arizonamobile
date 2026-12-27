@@ -10,16 +10,13 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ChildStack.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u0000*\n\b\u0000\u0010\u0001 \u0001*\u00020\u0002*\n\b\u0001\u0010\u0003 \u0001*\u00020\u00022\u00020\u0002B7\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0005\u0012\u001a\b\u0002\u0010\u0006\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00050\u0007¢\u0006\u0004\b\b\u0010\tB!\b\u0016\u0012\u0006\u0010\n\u001a\u00028\u0000\u0012\u0006\u0010\u000b\u001a\u00028\u0001\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0004\b\b\u0010\u000eB\u0019\b\u0016\u0012\u0006\u0010\n\u001a\u00028\u0000\u0012\u0006\u0010\u000b\u001a\u00028\u0001¢\u0006\u0004\b\b\u0010\u000fJ\u0015\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0005HÆ\u0003J\u001b\u0010\u0017\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00050\u0007HÆ\u0003JG\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00002\u0014\b\u0002\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00052\u001a\b\u0002\u0010\u0006\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00050\u0007HÆ\u0001J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\rHÖ\u0001R\u001d\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R#\u0010\u0006\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00050\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R#\u0010\u0014\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00050\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0013¨\u0006\u001f"}, d2 = {"Lcom/arkivanov/decompose/router/stack/ChildStack;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, AppMeasurementSdk.ConditionalUserProperty.ACTIVE, "Lcom/arkivanov/decompose/Child$Created;", "backStack", "", "<init>", "(Lcom/arkivanov/decompose/Child$Created;Ljava/util/List;)V", "configuration", "instance", "key", "", "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V", "(Ljava/lang/Object;Ljava/lang/Object;)V", "getActive", "()Lcom/arkivanov/decompose/Child$Created;", "getBackStack", "()Ljava/util/List;", "items", "getItems", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "decompose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ChildStack<C, T> {
     private final Child.Created<C, T> active;
     private final List<Child.Created<C, T>> backStack;
     private final List<Child.Created<C, T>> items;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ ChildStack copy$default(ChildStack childStack, Child.Created created, List list, int i, Object obj) {
+    public static ChildStack copy$default(ChildStack childStack, Child.Created created, List list, int i, Object obj) {
         if ((i & 1) != 0) {
             created = childStack.active;
         }
@@ -62,14 +59,13 @@ public final class ChildStack<C, T> {
         return "ChildStack(active=" + this.active + ", backStack=" + this.backStack + ')';
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ChildStack(Child.Created<? extends C, ? extends T> active, List<? extends Child.Created<? extends C, ? extends T>> backStack) {
         Intrinsics.checkNotNullParameter(active, "active");
         Intrinsics.checkNotNullParameter(backStack, "backStack");
         this.active = active;
         this.backStack = backStack;
-        this.items = new GettingList(backStack.size() + 1, new Function1() { // from class: com.arkivanov.decompose.router.stack.ChildStack$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.items = new GettingList(backStack.size() + 1, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ChildStack.items$lambda$0(ChildStack.this, ((Integer) obj).intValue());
             }
@@ -80,7 +76,7 @@ public final class ChildStack<C, T> {
         return this.active;
     }
 
-    public /* synthetic */ ChildStack(Child.Created created, List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ChildStack(Child.Created created, List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(created, (i & 2) != 0 ? CollectionsKt.emptyList() : list);
     }
 
@@ -88,7 +84,6 @@ public final class ChildStack<C, T> {
         return this.backStack;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public ChildStack(C configuration, T instance, String key) {
         this(new Child.Created(configuration, instance, key), null, 2, null);
         Intrinsics.checkNotNullParameter(configuration, "configuration");
@@ -96,7 +91,6 @@ public final class ChildStack<C, T> {
         Intrinsics.checkNotNullParameter(key, "key");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public ChildStack(C configuration, T instance) {
         this(new Child.Created(configuration, instance), null, 2, null);
         Intrinsics.checkNotNullParameter(configuration, "configuration");
@@ -107,8 +101,7 @@ public final class ChildStack<C, T> {
         return this.items;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Child.Created items$lambda$0(ChildStack childStack, int i) {
+    static final Child.Created items$lambda$0(ChildStack childStack, int i) {
         Child.Created created = (Child.Created) CollectionsKt.getOrNull(childStack.backStack, i);
         return created == null ? childStack.active : created;
     }

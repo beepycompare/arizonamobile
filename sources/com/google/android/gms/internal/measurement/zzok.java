@@ -3,31 +3,26 @@ package com.google.android.gms.internal.measurement;
 import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzok implements Comparable {
     private static final AtomicReferenceFieldUpdater zzc = AtomicReferenceFieldUpdater.newUpdater(zzok.class, Object.class, "zzb");
     private final String zza;
     private volatile Object zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzok(String str, byte[] bArr, byte[] bArr2) {
+    zzok(String str, byte[] bArr, byte[] bArr2) {
         this.zza = str;
         this.zzb = bArr;
     }
 
-    @Override // java.lang.Comparable
-    public final /* synthetic */ int compareTo(Object obj) {
+    @Override
+    public final int compareTo(Object obj) {
         return this.zza.compareTo((String) obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ String zza() {
+    final String zza() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzb(byte[] bArr, boolean z) {
+    final void zzb(byte[] bArr, boolean z) {
         Object obj;
         byte[][] bArr2;
         int i = 0;

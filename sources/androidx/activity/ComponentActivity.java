@@ -82,9 +82,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ComponentActivity.kt */
 @Metadata(d1 = {"\u0000\u008e\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0011\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000b\b\u0016\u0018\u0000 Ò\u00012\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u00062\u00020\u00072\u00020\b2\u00020\t2\u00020\n2\u00020\u000b2\u00020\f2\u00020\r2\u00020\u000e2\u00020\u000f2\u00020\u00102\u00020\u0011:\bÏ\u0001Ð\u0001Ñ\u0001Ò\u0001B\u0007¢\u0006\u0004\b\u0012\u0010\u0013B\u0013\b\u0017\u0012\b\b\u0001\u0010\u0014\u001a\u00020\u0015¢\u0006\u0004\b\u0012\u0010\u0016J\u0012\u0010F\u001a\u00020G2\b\u0010H\u001a\u0004\u0018\u00010IH\u0014J\u0010\u0010J\u001a\u00020G2\u0006\u0010K\u001a\u00020IH\u0015J\b\u0010L\u001a\u0004\u0018\u00010MJ\n\u0010N\u001a\u0004\u0018\u00010MH\u0017J\u0012\u0010R\u001a\u00020G2\b\b\u0001\u0010S\u001a\u00020\u0015H\u0016J\u0012\u0010R\u001a\u00020G2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\u001c\u0010R\u001a\u00020G2\b\u0010T\u001a\u0004\u0018\u00010U2\b\u0010V\u001a\u0004\u0018\u00010WH\u0016J\u001c\u0010X\u001a\u00020G2\b\u0010T\u001a\u0004\u0018\u00010U2\b\u0010V\u001a\u0004\u0018\u00010WH\u0016J\b\u0010Y\u001a\u00020GH\u0017J\n\u0010Z\u001a\u0004\u0018\u00010[H\u0016J\u000e\u0010\\\u001a\u00020G2\u0006\u0010]\u001a\u00020^J\u000e\u0010_\u001a\u00020G2\u0006\u0010]\u001a\u00020^J\"\u0010`\u001a\u00020>2\u0006\u0010a\u001a\u00020\u00152\b\u0010T\u001a\u0004\u0018\u00010U2\u0006\u0010b\u001a\u00020cH\u0016J\u0018\u0010d\u001a\u00020>2\u0006\u0010a\u001a\u00020\u00152\u0006\u0010b\u001a\u00020cH\u0016J\u0018\u0010e\u001a\u00020>2\u0006\u0010a\u001a\u00020\u00152\u0006\u0010f\u001a\u00020gH\u0016J\u0018\u0010h\u001a\u00020G2\u0006\u0010a\u001a\u00020\u00152\u0006\u0010b\u001a\u00020cH\u0016J\u0010\u0010i\u001a\u00020G2\u0006\u0010j\u001a\u00020kH\u0016J\u0018\u0010i\u001a\u00020G2\u0006\u0010j\u001a\u00020k2\u0006\u0010l\u001a\u00020\u0003H\u0016J \u0010i\u001a\u00020G2\u0006\u0010j\u001a\u00020k2\u0006\u0010l\u001a\u00020\u00032\u0006\u0010m\u001a\u00020nH\u0017J\u0010\u0010o\u001a\u00020G2\u0006\u0010j\u001a\u00020kH\u0016J\b\u0010p\u001a\u00020GH\u0016J\b\u0010x\u001a\u00020GH\u0002J\t\u0010\u0082\u0001\u001a\u00020GH\u0017J\u0013\u0010\u008c\u0001\u001a\u00020G2\b\u0010\u008d\u0001\u001a\u00030\u0084\u0001H\u0003J\u001b\u0010\u0092\u0001\u001a\u00020G2\u0007\u0010\u0093\u0001\u001a\u0002042\u0007\u0010\u0094\u0001\u001a\u00020\u0015H\u0017J&\u0010\u0092\u0001\u001a\u00020G2\u0007\u0010\u0093\u0001\u001a\u0002042\u0007\u0010\u0094\u0001\u001a\u00020\u00152\t\u0010\u0095\u0001\u001a\u0004\u0018\u00010IH\u0017JB\u0010\u0096\u0001\u001a\u00020G2\b\u0010\u0093\u0001\u001a\u00030\u0097\u00012\u0007\u0010\u0094\u0001\u001a\u00020\u00152\t\u0010\u0098\u0001\u001a\u0004\u0018\u0001042\u0007\u0010\u0099\u0001\u001a\u00020\u00152\u0007\u0010\u009a\u0001\u001a\u00020\u00152\u0007\u0010\u009b\u0001\u001a\u00020\u0015H\u0017JM\u0010\u0096\u0001\u001a\u00020G2\b\u0010\u0093\u0001\u001a\u00030\u0097\u00012\u0007\u0010\u0094\u0001\u001a\u00020\u00152\t\u0010\u0098\u0001\u001a\u0004\u0018\u0001042\u0007\u0010\u0099\u0001\u001a\u00020\u00152\u0007\u0010\u009a\u0001\u001a\u00020\u00152\u0007\u0010\u009b\u0001\u001a\u00020\u00152\t\u0010\u0095\u0001\u001a\u0004\u0018\u00010IH\u0017J&\u0010\u009c\u0001\u001a\u00020G2\u0007\u0010\u0094\u0001\u001a\u00020\u00152\u0007\u0010\u009d\u0001\u001a\u00020\u00152\t\u0010\u009e\u0001\u001a\u0004\u0018\u000104H\u0015J3\u0010\u009f\u0001\u001a\u00020G2\u0007\u0010\u0094\u0001\u001a\u00020\u00152\u000f\u0010 \u0001\u001a\n\u0012\u0005\u0012\u00030¢\u00010¡\u00012\b\u0010£\u0001\u001a\u00030¤\u0001H\u0017¢\u0006\u0003\u0010¥\u0001JO\u0010¦\u0001\u001a\n\u0012\u0005\u0012\u0003H¨\u00010§\u0001\"\u0005\b\u0000\u0010¨\u0001\"\u0005\b\u0001\u0010©\u00012\u0016\u0010ª\u0001\u001a\u0011\u0012\u0005\u0012\u0003H¨\u0001\u0012\u0005\u0012\u0003H©\u00010«\u00012\u0007\u0010¬\u0001\u001a\u00020+2\u000f\u0010\u00ad\u0001\u001a\n\u0012\u0005\u0012\u0003H©\u00010®\u0001JF\u0010¦\u0001\u001a\n\u0012\u0005\u0012\u0003H¨\u00010§\u0001\"\u0005\b\u0000\u0010¨\u0001\"\u0005\b\u0001\u0010©\u00012\u0016\u0010ª\u0001\u001a\u0011\u0012\u0005\u0012\u0003H¨\u0001\u0012\u0005\u0012\u0003H©\u00010«\u00012\u000f\u0010\u00ad\u0001\u001a\n\u0012\u0005\u0012\u0003H©\u00010®\u0001J\u0012\u0010¯\u0001\u001a\u00020G2\u0007\u0010°\u0001\u001a\u000201H\u0017J\u0015\u0010±\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020100J\u0015\u0010²\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020100J\u0012\u0010³\u0001\u001a\u00020G2\u0007\u0010´\u0001\u001a\u00020\u0015H\u0017J\u0015\u0010µ\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020\u001500J\u0015\u0010¶\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020\u001500J\u0012\u0010·\u0001\u001a\u00020G2\u0007\u0010\u0093\u0001\u001a\u000204H\u0015J\u0015\u0010¸\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020400J\u0015\u0010¹\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020400J\u0012\u0010º\u0001\u001a\u00020G2\u0007\u0010»\u0001\u001a\u00020>H\u0017J\u001b\u0010º\u0001\u001a\u00020G2\u0007\u0010»\u0001\u001a\u00020>2\u0007\u0010°\u0001\u001a\u000201H\u0017J\u0015\u0010¼\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020600J\u0015\u0010½\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020600J\u0012\u0010¾\u0001\u001a\u00020G2\u0007\u0010¿\u0001\u001a\u00020>H\u0017J\u001b\u0010¾\u0001\u001a\u00020G2\u0007\u0010¿\u0001\u001a\u00020>2\u0007\u0010°\u0001\u001a\u000201H\u0017J\u0013\u0010À\u0001\u001a\u00020G2\b\u0010Á\u0001\u001a\u00030Â\u0001H\u0017J\u0015\u0010Ã\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020800J\u0015\u0010Ä\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020800J\u0015\u0010Å\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020:00J\u0015\u0010Æ\u0001\u001a\u00020G2\f\u0010]\u001a\b\u0012\u0004\u0012\u00020:00J\u0010\u0010Ç\u0001\u001a\u00020G2\u0007\u0010V\u001a\u00030È\u0001J\u0010\u0010É\u0001\u001a\u00020G2\u0007\u0010V\u001a\u00030È\u0001J\t\u0010Ê\u0001\u001a\u00020GH\u0015J\u000f\u0010Ë\u0001\u001a\u00020G2\u0006\u0010]\u001a\u00020<J\u000f\u0010Ì\u0001\u001a\u00020G2\u0006\u0010]\u001a\u00020<J\t\u0010Í\u0001\u001a\u00020GH\u0016J\t\u0010Î\u0001\u001a\u00020!H\u0002R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\b\n\u0000\u0012\u0004\b\u001d\u0010\u0013R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\"\u001a\u00020#8VX\u0096\u0084\u0002¢\u0006\f\n\u0004\b&\u0010'\u001a\u0004\b$\u0010%R\u0012\u0010\u0014\u001a\u00020\u00158\u0002@\u0002X\u0083\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020)X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010*\u001a\u00020+¢\u0006\b\n\u0000\u001a\u0004\b,\u0010-R\u001a\u0010.\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u000201000/X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00102\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u0015000/X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00103\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u000204000/X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00105\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u000206000/X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00107\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u000208000/X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00109\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020:000/X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010;\u001a\b\u0012\u0004\u0012\u00020<0/X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020>X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020>X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010@\u001a\u00020A8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bD\u0010'\u001a\u0004\bB\u0010CR\u000e\u0010E\u001a\u00020>X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010O\u001a\u0004\u0018\u00010M8WX\u0096\u0004¢\u0006\u0006\u001a\u0004\bP\u0010QR\u0014\u0010q\u001a\u00020r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bs\u0010tR\u0014\u0010u\u001a\u00020\u001f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bv\u0010wR\u001b\u0010y\u001a\u00020z8VX\u0096\u0084\u0002¢\u0006\f\n\u0004\b}\u0010'\u001a\u0004\b{\u0010|R\u0016\u0010~\u001a\u00020\u007f8WX\u0096\u0004¢\u0006\b\u001a\u0006\b\u0080\u0001\u0010\u0081\u0001R \u0010\u0083\u0001\u001a\u00030\u0084\u00018FX\u0086\u0084\u0002¢\u0006\u000f\n\u0005\b\u0087\u0001\u0010'\u001a\u0006\b\u0085\u0001\u0010\u0086\u0001R\u0018\u0010\u0088\u0001\u001a\u00030\u0089\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u008a\u0001\u0010\u008b\u0001R\u0015\u0010\u008e\u0001\u001a\u00030\u008f\u00018F¢\u0006\b\u001a\u0006\b\u0090\u0001\u0010\u0091\u0001¨\u0006Ó\u0001"}, d2 = {"Landroidx/activity/ComponentActivity;", "Landroidx/core/app/ComponentActivity;", "Landroidx/activity/contextaware/ContextAware;", "Landroidx/lifecycle/LifecycleOwner;", "Landroidx/lifecycle/ViewModelStoreOwner;", "Landroidx/lifecycle/HasDefaultViewModelProviderFactory;", "Landroidx/savedstate/SavedStateRegistryOwner;", "Landroidx/activity/OnBackPressedDispatcherOwner;", "Landroidx/navigationevent/NavigationEventDispatcherOwner;", "Landroidx/activity/result/ActivityResultRegistryOwner;", "Landroidx/activity/result/ActivityResultCaller;", "Landroidx/core/content/OnConfigurationChangedProvider;", "Landroidx/core/content/OnTrimMemoryProvider;", "Landroidx/core/app/OnNewIntentProvider;", "Landroidx/core/app/OnMultiWindowModeChangedProvider;", "Landroidx/core/app/PictureInPictureProvider;", "Landroidx/core/view/MenuHost;", "Landroidx/activity/FullyDrawnReporterOwner;", "<init>", "()V", "contentLayoutId", "", "(I)V", "contextAwareHelper", "Landroidx/activity/contextaware/ContextAwareHelper;", "menuHostHelper", "Landroidx/core/view/MenuHostHelper;", "savedStateRegistryController", "Landroidx/savedstate/SavedStateRegistryController;", "getSavedStateRegistryController$annotations", "_viewModelStore", "Landroidx/lifecycle/ViewModelStore;", "reportFullyDrawnExecutor", "Landroidx/activity/ComponentActivity$ReportFullyDrawnExecutor;", "fullyDrawnReporter", "Landroidx/activity/FullyDrawnReporter;", "getFullyDrawnReporter", "()Landroidx/activity/FullyDrawnReporter;", "fullyDrawnReporter$delegate", "Lkotlin/Lazy;", "nextLocalRequestCode", "Ljava/util/concurrent/atomic/AtomicInteger;", "activityResultRegistry", "Landroidx/activity/result/ActivityResultRegistry;", "getActivityResultRegistry", "()Landroidx/activity/result/ActivityResultRegistry;", "onConfigurationChangedListeners", "Ljava/util/concurrent/CopyOnWriteArrayList;", "Landroidx/core/util/Consumer;", "Landroid/content/res/Configuration;", "onTrimMemoryListeners", "onNewIntentListeners", "Landroid/content/Intent;", "onMultiWindowModeChangedListeners", "Landroidx/core/app/MultiWindowModeChangedInfo;", "onPictureInPictureModeChangedListeners", "Landroidx/core/app/PictureInPictureModeChangedInfo;", "onPictureInPictureUiStateChangedListeners", "Landroidx/core/app/PictureInPictureUiStateCompat;", "onUserLeaveHintListeners", "Ljava/lang/Runnable;", "dispatchingOnMultiWindowModeChanged", "", "dispatchingOnPictureInPictureModeChanged", "onBackPressedInput", "Landroidx/navigationevent/DirectNavigationEventInput;", "getOnBackPressedInput", "()Landroidx/navigationevent/DirectNavigationEventInput;", "onBackPressedInput$delegate", "hasPictureInPictureSystemFeature", "onCreate", "", "savedInstanceState", "Landroid/os/Bundle;", "onSaveInstanceState", "outState", "onRetainNonConfigurationInstance", "", "onRetainCustomNonConfigurationInstance", "lastCustomNonConfigurationInstance", "getLastCustomNonConfigurationInstance", "()Ljava/lang/Object;", "setContentView", "layoutResID", "view", "Landroid/view/View;", "params", "Landroid/view/ViewGroup$LayoutParams;", "addContentView", "initializeViewTreeOwners", "peekAvailableContext", "Landroid/content/Context;", "addOnContextAvailableListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Landroidx/activity/contextaware/OnContextAvailableListener;", "removeOnContextAvailableListener", "onPreparePanel", "featureId", "menu", "Landroid/view/Menu;", "onCreatePanelMenu", "onMenuItemSelected", "item", "Landroid/view/MenuItem;", "onPanelClosed", "addMenuProvider", "provider", "Landroidx/core/view/MenuProvider;", "owner", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/lifecycle/Lifecycle$State;", "removeMenuProvider", "invalidateMenu", "lifecycle", "Landroidx/lifecycle/Lifecycle;", "getLifecycle", "()Landroidx/lifecycle/Lifecycle;", "viewModelStore", "getViewModelStore", "()Landroidx/lifecycle/ViewModelStore;", "ensureViewModelStore", "defaultViewModelProviderFactory", "Landroidx/lifecycle/ViewModelProvider$Factory;", "getDefaultViewModelProviderFactory", "()Landroidx/lifecycle/ViewModelProvider$Factory;", "defaultViewModelProviderFactory$delegate", "defaultViewModelCreationExtras", "Landroidx/lifecycle/viewmodel/CreationExtras;", "getDefaultViewModelCreationExtras", "()Landroidx/lifecycle/viewmodel/CreationExtras;", "onBackPressed", "onBackPressedDispatcher", "Landroidx/activity/OnBackPressedDispatcher;", "getOnBackPressedDispatcher", "()Landroidx/activity/OnBackPressedDispatcher;", "onBackPressedDispatcher$delegate", "navigationEventDispatcher", "Landroidx/navigationevent/NavigationEventDispatcher;", "getNavigationEventDispatcher", "()Landroidx/navigationevent/NavigationEventDispatcher;", "addObserverForBackInvoker", "dispatcher", "savedStateRegistry", "Landroidx/savedstate/SavedStateRegistry;", "getSavedStateRegistry", "()Landroidx/savedstate/SavedStateRegistry;", "startActivityForResult", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "requestCode", "options", "startIntentSenderForResult", "Landroid/content/IntentSender;", "fillInIntent", "flagsMask", "flagsValues", "extraFlags", "onActivityResult", "resultCode", "data", "onRequestPermissionsResult", "permissions", "", "", "grantResults", "", "(I[Ljava/lang/String;[I)V", "registerForActivityResult", "Landroidx/activity/result/ActivityResultLauncher;", "I", "O", "contract", "Landroidx/activity/result/contract/ActivityResultContract;", "registry", "callback", "Landroidx/activity/result/ActivityResultCallback;", "onConfigurationChanged", "newConfig", "addOnConfigurationChangedListener", "removeOnConfigurationChangedListener", "onTrimMemory", FirebaseAnalytics.Param.LEVEL, "addOnTrimMemoryListener", "removeOnTrimMemoryListener", "onNewIntent", "addOnNewIntentListener", "removeOnNewIntentListener", "onMultiWindowModeChanged", "isInMultiWindowMode", "addOnMultiWindowModeChangedListener", "removeOnMultiWindowModeChangedListener", "onPictureInPictureModeChanged", "isInPictureInPictureMode", "onPictureInPictureUiStateChanged", "pipState", "Landroid/app/PictureInPictureUiState;", "addOnPictureInPictureModeChangedListener", "removeOnPictureInPictureModeChangedListener", "addOnPictureInPictureUiStateChangedListener", "removeOnPictureInPictureUiStateChangedListener", "enterPictureInPictureMode", "Landroidx/core/app/PictureInPictureParamsCompat;", "setPictureInPictureParams", "onUserLeaveHint", "addOnUserLeaveHintListener", "removeOnUserLeaveHintListener", "reportFullyDrawn", "createFullyDrawnExecutor", "NonConfigurationInstances", "ReportFullyDrawnExecutor", "ReportFullyDrawnExecutorImpl", "Companion", "activity"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public class ComponentActivity extends androidx.core.app.ComponentActivity implements ContextAware, LifecycleOwner, ViewModelStoreOwner, HasDefaultViewModelProviderFactory, SavedStateRegistryOwner, OnBackPressedDispatcherOwner, NavigationEventDispatcherOwner, ActivityResultRegistryOwner, ActivityResultCaller, OnConfigurationChangedProvider, OnTrimMemoryProvider, OnNewIntentProvider, OnMultiWindowModeChangedProvider, PictureInPictureProvider, MenuHost, FullyDrawnReporterOwner {
     private static final String ACTIVITY_RESULT_TAG = "android:support:activity-result";
     private static final Companion Companion = new Companion(null);
@@ -111,17 +109,14 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
     private final ReportFullyDrawnExecutor reportFullyDrawnExecutor;
     private final SavedStateRegistryController savedStateRegistryController;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ComponentActivity.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bb\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\b\u0010\u0006\u001a\u00020\u0003H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0007À\u0006\u0001"}, d2 = {"Landroidx/activity/ComponentActivity$ReportFullyDrawnExecutor;", "Ljava/util/concurrent/Executor;", "viewCreated", "", "view", "Landroid/view/View;", "activityDestroyed", "activity"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public interface ReportFullyDrawnExecutor extends Executor {
+    private interface ReportFullyDrawnExecutor extends Executor {
         void activityDestroyed();
 
         void viewCreated(View view);
     }
 
-    private static /* synthetic */ void getSavedStateRegistryController$annotations() {
+    private static void getSavedStateRegistryController$annotations() {
     }
 
     @Deprecated(message = "Use a {@link androidx.lifecycle.ViewModel} to store non config state.")
@@ -131,8 +126,8 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
 
     public ComponentActivity() {
         this.contextAwareHelper = new ContextAwareHelper();
-        this.menuHostHelper = new MenuHostHelper(new Runnable() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.menuHostHelper = new MenuHostHelper(new Runnable() {
+            @Override
             public final void run() {
                 ComponentActivity.this.invalidateMenu();
             }
@@ -141,8 +136,8 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         SavedStateRegistryController create = SavedStateRegistryController.Companion.create(componentActivity);
         this.savedStateRegistryController = create;
         this.reportFullyDrawnExecutor = createFullyDrawnExecutor();
-        this.fullyDrawnReporter$delegate = LazyKt.lazy(new Function0() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        this.fullyDrawnReporter$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return ComponentActivity.fullyDrawnReporter_delegate$lambda$0(ComponentActivity.this);
             }
@@ -156,8 +151,8 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         this.onPictureInPictureModeChangedListeners = new CopyOnWriteArrayList<>();
         this.onPictureInPictureUiStateChangedListeners = new CopyOnWriteArrayList<>();
         this.onUserLeaveHintListeners = new CopyOnWriteArrayList<>();
-        this.onBackPressedInput$delegate = LazyKt.lazy(new Function0() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        this.onBackPressedInput$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return ComponentActivity.onBackPressedInput_delegate$lambda$0(ComponentActivity.this);
             }
@@ -165,20 +160,20 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         if (getLifecycle() == null) {
             throw new IllegalStateException("getLifecycle() returned null in ComponentActivity's constructor. Please make sure you are lazily constructing your Lifecycle in the first call to getLifecycle() rather than relying on field initialization.".toString());
         }
-        getLifecycle().addObserver(new LifecycleEventObserver() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda6
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        getLifecycle().addObserver(new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 ComponentActivity._init_$lambda$1(ComponentActivity.this, lifecycleOwner, event);
             }
         });
-        getLifecycle().addObserver(new LifecycleEventObserver() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda7
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        getLifecycle().addObserver(new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 ComponentActivity._init_$lambda$2(ComponentActivity.this, lifecycleOwner, event);
             }
         });
-        getLifecycle().addObserver(new LifecycleEventObserver() { // from class: androidx.activity.ComponentActivity.4
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        getLifecycle().addObserver(new LifecycleEventObserver() {
+            @Override
             public void onStateChanged(LifecycleOwner source, Lifecycle.Event event) {
                 Intrinsics.checkNotNullParameter(source, "source");
                 Intrinsics.checkNotNullParameter(event, "event");
@@ -188,35 +183,33 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         });
         create.performAttach();
         SavedStateHandleSupport.enableSavedStateHandles(componentActivity);
-        getSavedStateRegistry().registerSavedStateProvider(ACTIVITY_RESULT_TAG, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda8
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+        getSavedStateRegistry().registerSavedStateProvider(ACTIVITY_RESULT_TAG, new SavedStateRegistry.SavedStateProvider() {
+            @Override
             public final Bundle saveState() {
                 return ComponentActivity._init_$lambda$3(ComponentActivity.this);
             }
         });
-        addOnContextAvailableListener(new OnContextAvailableListener() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda9
-            @Override // androidx.activity.contextaware.OnContextAvailableListener
+        addOnContextAvailableListener(new OnContextAvailableListener() {
+            @Override
             public final void onContextAvailable(Context context) {
                 ComponentActivity._init_$lambda$4(ComponentActivity.this, context);
             }
         });
-        this.defaultViewModelProviderFactory$delegate = LazyKt.lazy(new Function0() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function0
+        this.defaultViewModelProviderFactory$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return ComponentActivity.defaultViewModelProviderFactory_delegate$lambda$0(ComponentActivity.this);
             }
         });
-        this.onBackPressedDispatcher$delegate = LazyKt.lazy(new Function0() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        this.onBackPressedDispatcher$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return ComponentActivity.onBackPressedDispatcher_delegate$lambda$0(ComponentActivity.this);
             }
         });
     }
 
-    /* compiled from: ComponentActivity.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003R\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u0001X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0005\u0010\u0006\"\u0004\b\u0007\u0010\bR\u001c\u0010\t\u001a\u0004\u0018\u00010\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Landroidx/activity/ComponentActivity$NonConfigurationInstances;", "", "<init>", "()V", SchedulerSupport.CUSTOM, "getCustom", "()Ljava/lang/Object;", "setCustom", "(Ljava/lang/Object;)V", "viewModelStore", "Landroidx/lifecycle/ViewModelStore;", "getViewModelStore", "()Landroidx/lifecycle/ViewModelStore;", "setViewModelStore", "(Landroidx/lifecycle/ViewModelStore;)V", "activity"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class NonConfigurationInstances {
         private Object custom;
         private ViewModelStore viewModelStore;
@@ -238,15 +231,14 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.activity.FullyDrawnReporterOwner
+    @Override
     public FullyDrawnReporter getFullyDrawnReporter() {
         return (FullyDrawnReporter) this.fullyDrawnReporter$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final FullyDrawnReporter fullyDrawnReporter_delegate$lambda$0(final ComponentActivity componentActivity) {
-        return new FullyDrawnReporter(componentActivity.reportFullyDrawnExecutor, new Function0() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+    static final FullyDrawnReporter fullyDrawnReporter_delegate$lambda$0(final ComponentActivity componentActivity) {
+        return new FullyDrawnReporter(componentActivity.reportFullyDrawnExecutor, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit fullyDrawnReporter_delegate$lambda$0$0;
                 fullyDrawnReporter_delegate$lambda$0$0 = ComponentActivity.fullyDrawnReporter_delegate$lambda$0$0(ComponentActivity.this);
@@ -255,13 +247,12 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit fullyDrawnReporter_delegate$lambda$0$0(ComponentActivity componentActivity) {
         componentActivity.reportFullyDrawn();
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.activity.result.ActivityResultRegistryOwner
+    @Override
     public final ActivityResultRegistry getActivityResultRegistry() {
         return this.activityResultRegistry;
     }
@@ -270,15 +261,13 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return (DirectNavigationEventInput) this.onBackPressedInput$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DirectNavigationEventInput onBackPressedInput_delegate$lambda$0(ComponentActivity componentActivity) {
+    static final DirectNavigationEventInput onBackPressedInput_delegate$lambda$0(ComponentActivity componentActivity) {
         DirectNavigationEventInput directNavigationEventInput = new DirectNavigationEventInput();
         componentActivity.getNavigationEventDispatcher().addInput(directNavigationEventInput);
         return directNavigationEventInput;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(ComponentActivity componentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
+    static final void _init_$lambda$1(ComponentActivity componentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
         Window window;
         View peekDecorView;
         Intrinsics.checkNotNullParameter(lifecycleOwner, "<unused var>");
@@ -289,8 +278,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         peekDecorView.cancelPendingInputEvents();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(ComponentActivity componentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
+    static final void _init_$lambda$2(ComponentActivity componentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
         Intrinsics.checkNotNullParameter(lifecycleOwner, "<unused var>");
         Intrinsics.checkNotNullParameter(event, "event");
         if (event == Lifecycle.Event.ON_DESTROY) {
@@ -302,15 +290,13 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Bundle _init_$lambda$3(ComponentActivity componentActivity) {
+    static final Bundle _init_$lambda$3(ComponentActivity componentActivity) {
         Bundle bundle = new Bundle();
         componentActivity.activityResultRegistry.onSaveInstanceState(bundle);
         return bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$4(ComponentActivity componentActivity, Context it) {
+    static final void _init_$lambda$4(ComponentActivity componentActivity, Context it) {
         Intrinsics.checkNotNullParameter(it, "it");
         Bundle consumeRestoredStateForKey = componentActivity.getSavedStateRegistry().consumeRestoredStateForKey(ACTIVITY_RESULT_TAG);
         if (consumeRestoredStateForKey != null) {
@@ -323,9 +309,8 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         this.contentLayoutId = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.core.app.ComponentActivity, android.app.Activity
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         this.savedStateRegistryController.performRestore(bundle);
         this.contextAwareHelper.dispatchOnContextAvailable(this);
         super.onCreate(bundle);
@@ -337,9 +322,8 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         this.hasPictureInPictureSystemFeature = getPackageManager().hasSystemFeature("android.software.picture_in_picture");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.core.app.ComponentActivity, android.app.Activity
-    public void onSaveInstanceState(Bundle outState) {
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
         Intrinsics.checkNotNullParameter(outState, "outState");
         if (getLifecycle() instanceof LifecycleRegistry) {
             Lifecycle lifecycle = getLifecycle();
@@ -350,7 +334,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         this.savedStateRegistryController.performSave(outState);
     }
 
-    @Override // android.app.Activity
+    @Override
     public final Object onRetainNonConfigurationInstance() {
         NonConfigurationInstances nonConfigurationInstances;
         Object onRetainCustomNonConfigurationInstance = onRetainCustomNonConfigurationInstance();
@@ -376,7 +360,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return null;
     }
 
-    @Override // android.app.Activity
+    @Override
     public void setContentView(int i) {
         initializeViewTreeOwners();
         ReportFullyDrawnExecutor reportFullyDrawnExecutor = this.reportFullyDrawnExecutor;
@@ -386,7 +370,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         super.setContentView(i);
     }
 
-    @Override // android.app.Activity
+    @Override
     public void setContentView(View view) {
         initializeViewTreeOwners();
         ReportFullyDrawnExecutor reportFullyDrawnExecutor = this.reportFullyDrawnExecutor;
@@ -396,7 +380,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         super.setContentView(view);
     }
 
-    @Override // android.app.Activity
+    @Override
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         initializeViewTreeOwners();
         ReportFullyDrawnExecutor reportFullyDrawnExecutor = this.reportFullyDrawnExecutor;
@@ -406,7 +390,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         super.setContentView(view, layoutParams);
     }
 
-    @Override // android.app.Activity
+    @Override
     public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         initializeViewTreeOwners();
         ReportFullyDrawnExecutor reportFullyDrawnExecutor = this.reportFullyDrawnExecutor;
@@ -437,24 +421,24 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         ViewTreeNavigationEventDispatcherOwner.set(decorView6, this);
     }
 
-    @Override // androidx.activity.contextaware.ContextAware
+    @Override
     public Context peekAvailableContext() {
         return this.contextAwareHelper.peekAvailableContext();
     }
 
-    @Override // androidx.activity.contextaware.ContextAware
+    @Override
     public final void addOnContextAvailableListener(OnContextAvailableListener listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.contextAwareHelper.addOnContextAvailableListener(listener);
     }
 
-    @Override // androidx.activity.contextaware.ContextAware
+    @Override
     public final void removeOnContextAvailableListener(OnContextAvailableListener listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.contextAwareHelper.removeOnContextAvailableListener(listener);
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean onPreparePanel(int i, View view, Menu menu) {
         Intrinsics.checkNotNullParameter(menu, "menu");
         if (i == 0) {
@@ -465,7 +449,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return true;
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean onCreatePanelMenu(int i, Menu menu) {
         Intrinsics.checkNotNullParameter(menu, "menu");
         if (i == 0) {
@@ -476,7 +460,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return true;
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean onMenuItemSelected(int i, MenuItem item) {
         Intrinsics.checkNotNullParameter(item, "item");
         if (super.onMenuItemSelected(i, item)) {
@@ -488,27 +472,27 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return false;
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public void onPanelClosed(int i, Menu menu) {
         Intrinsics.checkNotNullParameter(menu, "menu");
         this.menuHostHelper.onMenuClosed(menu);
         super.onPanelClosed(i, menu);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void addMenuProvider(MenuProvider provider) {
         Intrinsics.checkNotNullParameter(provider, "provider");
         this.menuHostHelper.addMenuProvider(provider);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void addMenuProvider(MenuProvider provider, LifecycleOwner owner) {
         Intrinsics.checkNotNullParameter(provider, "provider");
         Intrinsics.checkNotNullParameter(owner, "owner");
         this.menuHostHelper.addMenuProvider(provider, owner);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void addMenuProvider(MenuProvider provider, LifecycleOwner owner, Lifecycle.State state) {
         Intrinsics.checkNotNullParameter(provider, "provider");
         Intrinsics.checkNotNullParameter(owner, "owner");
@@ -516,23 +500,23 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         this.menuHostHelper.addMenuProvider(provider, owner, state);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void removeMenuProvider(MenuProvider provider) {
         Intrinsics.checkNotNullParameter(provider, "provider");
         this.menuHostHelper.removeMenuProvider(provider);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void invalidateMenu() {
         invalidateOptionsMenu();
     }
 
-    @Override // androidx.core.app.ComponentActivity, androidx.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         return super.getLifecycle();
     }
 
-    @Override // androidx.lifecycle.ViewModelStoreOwner
+    @Override
     public ViewModelStore getViewModelStore() {
         if (getApplication() == null) {
             throw new IllegalStateException("Your activity is not yet attached to the Application instance. You can't request ViewModel before onCreate call.".toString());
@@ -543,7 +527,6 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return viewModelStore;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void ensureViewModelStore() {
         if (this._viewModelStore == null) {
             NonConfigurationInstances nonConfigurationInstances = (NonConfigurationInstances) getLastNonConfigurationInstance();
@@ -556,17 +539,16 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public ViewModelProvider.Factory getDefaultViewModelProviderFactory() {
         return (ViewModelProvider.Factory) this.defaultViewModelProviderFactory$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SavedStateViewModelFactory defaultViewModelProviderFactory_delegate$lambda$0(ComponentActivity componentActivity) {
+    static final SavedStateViewModelFactory defaultViewModelProviderFactory_delegate$lambda$0(ComponentActivity componentActivity) {
         return new SavedStateViewModelFactory(componentActivity.getApplication(), componentActivity, componentActivity.getIntent() != null ? componentActivity.getIntent().getExtras() : null);
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public CreationExtras getDefaultViewModelCreationExtras() {
         MutableCreationExtras mutableCreationExtras = new MutableCreationExtras(null, 1, null);
         if (getApplication() != null) {
@@ -582,29 +564,28 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return mutableCreationExtras;
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the\n      {@link OnBackPressedDispatcher} via {@link #getOnBackPressedDispatcher()}.\n      The OnBackPressedDispatcher controls how back button events are dispatched\n      to one or more {@link OnBackPressedCallback} objects.")
     public void onBackPressed() {
         getOnBackPressedInput().backCompleted();
     }
 
-    @Override // androidx.activity.OnBackPressedDispatcherOwner
+    @Override
     public final OnBackPressedDispatcher getOnBackPressedDispatcher() {
         return (OnBackPressedDispatcher) this.onBackPressedDispatcher$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final OnBackPressedDispatcher onBackPressedDispatcher_delegate$lambda$0(final ComponentActivity componentActivity) {
-        final OnBackPressedDispatcher onBackPressedDispatcher = new OnBackPressedDispatcher(new Runnable() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda12
-            @Override // java.lang.Runnable
+    static final OnBackPressedDispatcher onBackPressedDispatcher_delegate$lambda$0(final ComponentActivity componentActivity) {
+        final OnBackPressedDispatcher onBackPressedDispatcher = new OnBackPressedDispatcher(new Runnable() {
+            @Override
             public final void run() {
                 ComponentActivity.onBackPressedDispatcher_delegate$lambda$0$0(ComponentActivity.this);
             }
         });
         if (Build.VERSION.SDK_INT >= 33) {
             if (!Intrinsics.areEqual(Looper.myLooper(), Looper.getMainLooper())) {
-                new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override
                     public final void run() {
                         ComponentActivity.this.addObserverForBackInvoker(onBackPressedDispatcher);
                     }
@@ -616,7 +597,6 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return onBackPressedDispatcher;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBackPressedDispatcher_delegate$lambda$0$0(ComponentActivity componentActivity) {
         try {
             super.onBackPressed();
@@ -631,23 +611,21 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.navigationevent.NavigationEventDispatcherOwner
+    @Override
     public NavigationEventDispatcher getNavigationEventDispatcher() {
         return getOnBackPressedDispatcher().getEventDispatcher$activity();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addObserverForBackInvoker(final OnBackPressedDispatcher onBackPressedDispatcher) {
-        getLifecycle().addObserver(new LifecycleEventObserver() { // from class: androidx.activity.ComponentActivity$$ExternalSyntheticLambda2
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        getLifecycle().addObserver(new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 ComponentActivity.addObserverForBackInvoker$lambda$0(OnBackPressedDispatcher.this, this, lifecycleOwner, event);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void addObserverForBackInvoker$lambda$0(OnBackPressedDispatcher onBackPressedDispatcher, ComponentActivity componentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
+    static final void addObserverForBackInvoker$lambda$0(OnBackPressedDispatcher onBackPressedDispatcher, ComponentActivity componentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
         Intrinsics.checkNotNullParameter(lifecycleOwner, "<unused var>");
         Intrinsics.checkNotNullParameter(event, "event");
         if (event == Lifecycle.Event.ON_CREATE) {
@@ -657,50 +635,49 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.savedstate.SavedStateRegistryOwner
+    @Override
     public final SavedStateRegistry getSavedStateRegistry() {
         return this.savedStateRegistryController.getSavedStateRegistry();
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.")
     public void startActivityForResult(Intent intent, int i) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.startActivityForResult(intent, i);
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.")
     public void startActivityForResult(Intent intent, int i, Bundle bundle) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.startActivityForResult(intent, i, bundle);
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      passing in a {@link StartIntentSenderForResult} object for the\n      {@link ActivityResultContract}.")
     public void startIntentSenderForResult(IntentSender intent, int i, Intent intent2, int i2, int i3, int i4) throws IntentSender.SendIntentException {
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.startIntentSenderForResult(intent, i, intent2, i2, i3, i4);
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      passing in a {@link StartIntentSenderForResult} object for the\n      {@link ActivityResultContract}.")
     public void startIntentSenderForResult(IntentSender intent, int i, Intent intent2, int i2, int i3, int i4, Bundle bundle) throws IntentSender.SendIntentException {
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.startIntentSenderForResult(intent, i, intent2, i2, i3, i4, bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      with the appropriate {@link ActivityResultContract} and handling the result in the\n      {@link ActivityResultCallback#onActivityResult(Object) callback}.")
-    public void onActivityResult(int i, int i2, Intent intent) {
+    protected void onActivityResult(int i, int i2, Intent intent) {
         if (this.activityResultRegistry.dispatchResult(i, i2, intent)) {
             return;
         }
         super.onActivityResult(i, i2, intent);
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)} passing\n      in a {@link RequestMultiplePermissions} object for the {@link ActivityResultContract} and\n      handling the result in the {@link ActivityResultCallback#onActivityResult(Object) callback}.")
     public void onRequestPermissionsResult(int i, String[] permissions, int[] grantResults) {
         Intrinsics.checkNotNullParameter(permissions, "permissions");
@@ -711,7 +688,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         super.onRequestPermissionsResult(i, permissions, grantResults);
     }
 
-    @Override // androidx.activity.result.ActivityResultCaller
+    @Override
     public final <I, O> ActivityResultLauncher<I> registerForActivityResult(ActivityResultContract<I, O> contract, ActivityResultRegistry registry, ActivityResultCallback<O> callback) {
         Intrinsics.checkNotNullParameter(contract, "contract");
         Intrinsics.checkNotNullParameter(registry, "registry");
@@ -719,14 +696,14 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return registry.register("activity_rq#" + this.nextLocalRequestCode.getAndIncrement(), this, contract, callback);
     }
 
-    @Override // androidx.activity.result.ActivityResultCaller
+    @Override
     public final <I, O> ActivityResultLauncher<I> registerForActivityResult(ActivityResultContract<I, O> contract, ActivityResultCallback<O> callback) {
         Intrinsics.checkNotNullParameter(contract, "contract");
         Intrinsics.checkNotNullParameter(callback, "callback");
         return registerForActivityResult(contract, this.activityResultRegistry, callback);
     }
 
-    @Override // android.app.Activity, android.content.ComponentCallbacks
+    @Override
     public void onConfigurationChanged(Configuration newConfig) {
         Intrinsics.checkNotNullParameter(newConfig, "newConfig");
         super.onConfigurationChanged(newConfig);
@@ -737,19 +714,19 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.content.OnConfigurationChangedProvider
+    @Override
     public final void addOnConfigurationChangedListener(Consumer<Configuration> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onConfigurationChangedListeners.add(listener);
     }
 
-    @Override // androidx.core.content.OnConfigurationChangedProvider
+    @Override
     public final void removeOnConfigurationChangedListener(Consumer<Configuration> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onConfigurationChangedListeners.remove(listener);
     }
 
-    @Override // android.app.Activity, android.content.ComponentCallbacks2
+    @Override
     public void onTrimMemory(int i) {
         super.onTrimMemory(i);
         Iterator<Consumer<Integer>> it = this.onTrimMemoryListeners.iterator();
@@ -759,21 +736,20 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.content.OnTrimMemoryProvider
+    @Override
     public final void addOnTrimMemoryListener(Consumer<Integer> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onTrimMemoryListeners.add(listener);
     }
 
-    @Override // androidx.core.content.OnTrimMemoryProvider
+    @Override
     public final void removeOnTrimMemoryListener(Consumer<Integer> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onTrimMemoryListeners.remove(listener);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onNewIntent(Intent intent) {
+    @Override
+    protected void onNewIntent(Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.onNewIntent(intent);
         Iterator<Consumer<Intent>> it = this.onNewIntentListeners.iterator();
@@ -783,19 +759,19 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.app.OnNewIntentProvider
+    @Override
     public final void addOnNewIntentListener(Consumer<Intent> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onNewIntentListeners.add(listener);
     }
 
-    @Override // androidx.core.app.OnNewIntentProvider
+    @Override
     public final void removeOnNewIntentListener(Consumer<Intent> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onNewIntentListeners.remove(listener);
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "Deprecated in android.app.Activity")
     public void onMultiWindowModeChanged(boolean z) {
         if (this.dispatchingOnMultiWindowModeChanged) {
@@ -808,7 +784,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     public void onMultiWindowModeChanged(boolean z, Configuration newConfig) {
         Intrinsics.checkNotNullParameter(newConfig, "newConfig");
         this.dispatchingOnMultiWindowModeChanged = true;
@@ -826,19 +802,19 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.app.OnMultiWindowModeChangedProvider
+    @Override
     public final void addOnMultiWindowModeChangedListener(Consumer<MultiWindowModeChangedInfo> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onMultiWindowModeChangedListeners.add(listener);
     }
 
-    @Override // androidx.core.app.OnMultiWindowModeChangedProvider
+    @Override
     public final void removeOnMultiWindowModeChangedListener(Consumer<MultiWindowModeChangedInfo> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onMultiWindowModeChangedListeners.remove(listener);
     }
 
-    @Override // android.app.Activity
+    @Override
     @Deprecated(message = "Deprecated in android.app.Activity")
     public void onPictureInPictureModeChanged(boolean z) {
         if (this.dispatchingOnPictureInPictureModeChanged) {
@@ -851,7 +827,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     public void onPictureInPictureModeChanged(boolean z, Configuration newConfig) {
         Intrinsics.checkNotNullParameter(newConfig, "newConfig");
         this.dispatchingOnPictureInPictureModeChanged = true;
@@ -869,7 +845,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     public void onPictureInPictureUiStateChanged(PictureInPictureUiState pipState) {
         Intrinsics.checkNotNullParameter(pipState, "pipState");
         super.onPictureInPictureUiStateChanged(pipState);
@@ -881,31 +857,31 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.app.OnPictureInPictureModeChangedProvider
+    @Override
     public final void addOnPictureInPictureModeChangedListener(Consumer<PictureInPictureModeChangedInfo> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onPictureInPictureModeChangedListeners.add(listener);
     }
 
-    @Override // androidx.core.app.OnPictureInPictureModeChangedProvider
+    @Override
     public final void removeOnPictureInPictureModeChangedListener(Consumer<PictureInPictureModeChangedInfo> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onPictureInPictureModeChangedListeners.remove(listener);
     }
 
-    @Override // androidx.core.app.OnPictureInPictureUiStateChangedProvider
+    @Override
     public final void addOnPictureInPictureUiStateChangedListener(Consumer<PictureInPictureUiStateCompat> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onPictureInPictureUiStateChangedListeners.add(listener);
     }
 
-    @Override // androidx.core.app.OnPictureInPictureUiStateChangedProvider
+    @Override
     public final void removeOnPictureInPictureUiStateChangedListener(Consumer<PictureInPictureUiStateCompat> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onPictureInPictureUiStateChangedListeners.remove(listener);
     }
 
-    @Override // androidx.core.app.PictureInPictureProvider
+    @Override
     public final void enterPictureInPictureMode(PictureInPictureParamsCompat params) {
         Intrinsics.checkNotNullParameter(params, "params");
         if (this.hasPictureInPictureSystemFeature && params.isEnabled()) {
@@ -917,7 +893,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.app.PictureInPictureProvider
+    @Override
     public final void setPictureInPictureParams(PictureInPictureParamsCompat params) {
         Intrinsics.checkNotNullParameter(params, "params");
         if (!this.hasPictureInPictureSystemFeature || Build.VERSION.SDK_INT < 26) {
@@ -926,7 +902,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         setPictureInPictureParams(params.toPictureInPictureParams());
     }
 
-    @Override // android.app.Activity
+    @Override
     protected void onUserLeaveHint() {
         super.onUserLeaveHint();
         Iterator<Runnable> it = this.onUserLeaveHintListeners.iterator();
@@ -936,19 +912,19 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         }
     }
 
-    @Override // androidx.core.app.OnUserLeaveHintProvider
+    @Override
     public final void addOnUserLeaveHintListener(Runnable listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onUserLeaveHintListeners.add(listener);
     }
 
-    @Override // androidx.core.app.OnUserLeaveHintProvider
+    @Override
     public final void removeOnUserLeaveHintListener(Runnable listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
         this.onUserLeaveHintListeners.remove(listener);
     }
 
-    @Override // android.app.Activity
+    @Override
     public void reportFullyDrawn() {
         try {
             if (Trace.isEnabled()) {
@@ -965,11 +941,8 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         return new ReportFullyDrawnExecutorImpl();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ComponentActivity.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0082\u0004\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B\u0007¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0016J\b\u0010\u0019\u001a\u00020\u0016H\u0016J\u0010\u0010\u001a\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00020\u0003H\u0016J\b\u0010\u001c\u001a\u00020\u0016H\u0016J\b\u0010\u001d\u001a\u00020\u0016H\u0016R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001c\u0010\n\u001a\u0004\u0018\u00010\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR\u001a\u0010\u000f\u001a\u00020\u0010X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014¨\u0006\u001e"}, d2 = {"Landroidx/activity/ComponentActivity$ReportFullyDrawnExecutorImpl;", "Landroidx/activity/ComponentActivity$ReportFullyDrawnExecutor;", "Landroid/view/ViewTreeObserver$OnDrawListener;", "Ljava/lang/Runnable;", "<init>", "(Landroidx/activity/ComponentActivity;)V", "endWatchTimeMillis", "", "getEndWatchTimeMillis", "()J", "currentRunnable", "getCurrentRunnable", "()Ljava/lang/Runnable;", "setCurrentRunnable", "(Ljava/lang/Runnable;)V", "onDrawScheduled", "", "getOnDrawScheduled", "()Z", "setOnDrawScheduled", "(Z)V", "viewCreated", "", "view", "Landroid/view/View;", "activityDestroyed", "execute", "runnable", "onDraw", "run", "activity"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public final class ReportFullyDrawnExecutorImpl implements ReportFullyDrawnExecutor, ViewTreeObserver.OnDrawListener, Runnable {
+    private final class ReportFullyDrawnExecutorImpl implements ReportFullyDrawnExecutor, ViewTreeObserver.OnDrawListener, Runnable {
         private Runnable currentRunnable;
         private final long endWatchTimeMillis = SystemClock.uptimeMillis() + 10000;
         private boolean onDrawScheduled;
@@ -997,7 +970,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
             this.onDrawScheduled = z;
         }
 
-        @Override // androidx.activity.ComponentActivity.ReportFullyDrawnExecutor
+        @Override
         public void viewCreated(View view) {
             Intrinsics.checkNotNullParameter(view, "view");
             if (this.onDrawScheduled) {
@@ -1007,13 +980,13 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
             view.getViewTreeObserver().addOnDrawListener(this);
         }
 
-        @Override // androidx.activity.ComponentActivity.ReportFullyDrawnExecutor
+        @Override
         public void activityDestroyed() {
             ComponentActivity.this.getWindow().getDecorView().removeCallbacks(this);
             ComponentActivity.this.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable runnable) {
             Intrinsics.checkNotNullParameter(runnable, "runnable");
             this.currentRunnable = runnable;
@@ -1028,16 +1001,15 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
                     return;
                 }
             }
-            decorView.postOnAnimation(new Runnable() { // from class: androidx.activity.ComponentActivity$ReportFullyDrawnExecutorImpl$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            decorView.postOnAnimation(new Runnable() {
+                @Override
                 public final void run() {
                     ComponentActivity.ReportFullyDrawnExecutorImpl.execute$lambda$0(ComponentActivity.ReportFullyDrawnExecutorImpl.this);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void execute$lambda$0(ReportFullyDrawnExecutorImpl reportFullyDrawnExecutorImpl) {
+        static final void execute$lambda$0(ReportFullyDrawnExecutorImpl reportFullyDrawnExecutorImpl) {
             Runnable runnable = reportFullyDrawnExecutorImpl.currentRunnable;
             if (runnable != null) {
                 Intrinsics.checkNotNull(runnable);
@@ -1046,7 +1018,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
             }
         }
 
-        @Override // android.view.ViewTreeObserver.OnDrawListener
+        @Override
         public void onDraw() {
             Runnable runnable = this.currentRunnable;
             if (runnable != null) {
@@ -1062,17 +1034,15 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             ComponentActivity.this.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
         }
     }
 
-    /* compiled from: ComponentActivity.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/activity/ComponentActivity$Companion;", "", "<init>", "()V", "ACTIVITY_RESULT_TAG", "", "activity"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

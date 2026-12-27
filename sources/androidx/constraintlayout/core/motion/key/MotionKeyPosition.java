@@ -6,7 +6,6 @@ import androidx.constraintlayout.core.motion.utils.SplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.HashMap;
 import java.util.HashSet;
-/* loaded from: classes2.dex */
 public class MotionKeyPosition extends MotionKey {
     static final int KEY_TYPE = 2;
     static final String NAME = "KeyPosition";
@@ -28,11 +27,11 @@ public class MotionKeyPosition extends MotionKey {
     private float mCalculatedPositionX = Float.NaN;
     private float mCalculatedPositionY = Float.NaN;
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void addValues(HashMap<String, SplineSet> hashMap) {
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
     }
 
@@ -169,7 +168,7 @@ public class MotionKeyPosition extends MotionKey {
         return Math.abs(f - this.mCalculatedPositionX) < 20.0f && Math.abs(f2 - this.mCalculatedPositionY) < 20.0f;
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public MotionKey copy(MotionKey motionKey) {
         super.copy(motionKey);
         MotionKeyPosition motionKeyPosition = (MotionKeyPosition) motionKey;
@@ -187,8 +186,7 @@ public class MotionKeyPosition extends MotionKey {
         return this;
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
-    /* renamed from: clone */
+    @Override
     public MotionKey mo8640clone() {
         return new MotionKeyPosition().copy(this);
     }
@@ -204,7 +202,7 @@ public class MotionKeyPosition extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (i == 100) {
             this.mFramePosition = i2;
@@ -220,23 +218,23 @@ public class MotionKeyPosition extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         switch (i) {
-            case TypedValues.PositionType.TYPE_PERCENT_WIDTH /* 503 */:
+            case TypedValues.PositionType.TYPE_PERCENT_WIDTH:
                 this.mPercentWidth = f;
                 return true;
-            case TypedValues.PositionType.TYPE_PERCENT_HEIGHT /* 504 */:
+            case TypedValues.PositionType.TYPE_PERCENT_HEIGHT:
                 this.mPercentHeight = f;
                 return true;
-            case TypedValues.PositionType.TYPE_SIZE_PERCENT /* 505 */:
+            case TypedValues.PositionType.TYPE_SIZE_PERCENT:
                 this.mPercentWidth = f;
                 this.mPercentHeight = f;
                 return true;
-            case TypedValues.PositionType.TYPE_PERCENT_X /* 506 */:
+            case TypedValues.PositionType.TYPE_PERCENT_X:
                 this.mPercentX = f;
                 return true;
-            case TypedValues.PositionType.TYPE_PERCENT_Y /* 507 */:
+            case TypedValues.PositionType.TYPE_PERCENT_Y:
                 this.mPercentY = f;
                 return true;
             default:
@@ -244,7 +242,7 @@ public class MotionKeyPosition extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i == 501) {
             this.mTransitionEasing = str.toString();
@@ -253,7 +251,7 @@ public class MotionKeyPosition extends MotionKey {
         return super.setValue(i, str);
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         return TypedValues.PositionType.getId(str);
     }

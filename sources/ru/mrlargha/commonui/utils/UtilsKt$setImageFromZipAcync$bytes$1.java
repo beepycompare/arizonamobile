@@ -12,35 +12,30 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Utils.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Landroid/graphics/Bitmap;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$bytes$1", f = "Utils.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class UtilsKt$setImageFromZipAcync$bytes$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Bitmap>, Object> {
-    final /* synthetic */ String $folderName;
-    final /* synthetic */ String $item;
+final class UtilsKt$setImageFromZipAcync$bytes$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Bitmap>, Object> {
+    final String $folderName;
+    final String $item;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public UtilsKt$setImageFromZipAcync$bytes$1(String str, String str2, Continuation<? super UtilsKt$setImageFromZipAcync$bytes$1> continuation) {
+    UtilsKt$setImageFromZipAcync$bytes$1(String str, String str2, Continuation<? super UtilsKt$setImageFromZipAcync$bytes$1> continuation) {
         super(2, continuation);
         this.$folderName = str;
         this.$item = str2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new UtilsKt$setImageFromZipAcync$bytes$1(this.$folderName, this.$item, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Bitmap> continuation) {
         return ((UtilsKt$setImageFromZipAcync$bytes$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Bitmap bitmapFromEntry;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();

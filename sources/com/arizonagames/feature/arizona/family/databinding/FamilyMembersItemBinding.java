@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyMembersItemBinding implements ViewBinding {
     public final ImageView actions;
     public final TextView memberName;
@@ -35,7 +34,7 @@ public final class FamilyMembersItemBinding implements ViewBinding {
         this.warns = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

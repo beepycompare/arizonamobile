@@ -11,7 +11,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.BasicIntQueueDisposable;
 import java.util.Iterator;
-/* loaded from: classes5.dex */
 public final class SingleFlatMapIterableObservable<T, R> extends Observable<R> {
     final Function<? super T, ? extends Iterable<? extends R>> mapper;
     final SingleSource<T> source;
@@ -21,12 +20,11 @@ public final class SingleFlatMapIterableObservable<T, R> extends Observable<R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         this.source.subscribe(new FlatMapIterableObserver(observer, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapIterableObserver<T, R> extends BasicIntQueueDisposable<R> implements SingleObserver<T> {
         private static final long serialVersionUID = -8938804753851907758L;
         volatile boolean cancelled;
@@ -41,7 +39,7 @@ public final class SingleFlatMapIterableObservable<T, R> extends Observable<R> {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -49,7 +47,7 @@ public final class SingleFlatMapIterableObservable<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             Observer<? super R> observer = this.downstream;
             try {
@@ -90,25 +88,25 @@ public final class SingleFlatMapIterableObservable<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -117,17 +115,17 @@ public final class SingleFlatMapIterableObservable<T, R> extends Observable<R> {
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.it = null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.it == null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public R poll() throws Exception {
             Iterator<? extends R> it = this.it;
             if (it != null) {

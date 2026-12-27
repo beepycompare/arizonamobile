@@ -2,100 +2,127 @@ package io.appmetrica.analytics.impl;
 
 import com.android.installreferrer.api.InstallReferrerClient;
 import com.android.installreferrer.api.InstallReferrerStateListener;
-import com.android.installreferrer.api.ReferrerDetails;
-import kotlin.Result;
-import kotlin.ResultKt;
-import kotlin.text.StringsKt;
-/* loaded from: classes5.dex */
 public final class Oa implements InstallReferrerStateListener {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final InstallReferrerClient f705a;
+    public final InstallReferrerClient f704a;
     public final Dg b;
-    public final /* synthetic */ Pa c;
+    public final Pa c;
 
     public Oa(Pa pa, InstallReferrerClient installReferrerClient, Dg dg) {
         this.c = pa;
-        this.f705a = installReferrerClient;
+        this.f704a = installReferrerClient;
         this.b = dg;
     }
 
     public static void a(int i) {
         if (i == 3) {
-            C0534qk c0534qk = Oj.f711a;
+            C0535qk c0535qk = Oj.f710a;
             IllegalStateException illegalStateException = new IllegalStateException("Developer error");
-            c0534qk.getClass();
-            c0534qk.a(new Pj("Failed to get referrer via Google Play referrer library", illegalStateException));
+            c0535qk.getClass();
+            c0535qk.a(new Pj("Failed to get referrer via Google Play referrer library", illegalStateException));
         } else if (i != 4) {
         } else {
-            C0534qk c0534qk2 = Oj.f711a;
+            C0535qk c0535qk2 = Oj.f710a;
             IllegalStateException illegalStateException2 = new IllegalStateException("Permission error");
-            c0534qk2.getClass();
-            c0534qk2.a(new Pj("Failed to get referrer via Google Play referrer library", illegalStateException2));
+            c0535qk2.getClass();
+            c0535qk2.a(new Pj("Failed to get referrer via Google Play referrer library", illegalStateException2));
         }
     }
 
-    @Override // com.android.installreferrer.api.InstallReferrerStateListener
+    @Override
     public final void onInstallReferrerServiceDisconnected() {
     }
 
-    @Override // com.android.installreferrer.api.InstallReferrerStateListener
+    @Override
     public final void onInstallReferrerSetupFinished(final int i) {
-        this.c.f720a.execute(new Runnable() { // from class: io.appmetrica.analytics.impl.Oa$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.c.f719a.execute(new Runnable() {
+            @Override
             public final void run() {
                 Oa.a(Oa.this, i);
             }
         });
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x004d A[Catch: all -> 0x005f, TryCatch #1 {all -> 0x005f, blocks: (B:3:0x0002, B:5:0x0008, B:19:0x005a, B:6:0x0021, B:17:0x004d, B:18:0x0055, B:9:0x002a, B:11:0x0030, B:14:0x0037), top: B:34:0x0002 }] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0055 A[Catch: all -> 0x005f, TryCatch #1 {all -> 0x005f, blocks: (B:3:0x0002, B:5:0x0008, B:19:0x005a, B:6:0x0021, B:17:0x004d, B:18:0x0055, B:9:0x002a, B:11:0x0030, B:14:0x0037), top: B:34:0x0002 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void a(Oa oa, int i) {
-        Object m9974constructorimpl;
-        String installReferrer;
-        Bg bg;
-        Object kg;
-        try {
-            Result.Companion companion = Result.Companion;
-            if (i != 0) {
-                oa.getClass();
-                a(i);
-                kg = new Jg("The connection returned an error code " + i, null, 2, null);
-            } else {
-                ReferrerDetails installReferrer2 = oa.f705a.getInstallReferrer();
-                if (installReferrer2 != null && (installReferrer = installReferrer2.getInstallReferrer()) != null && !StringsKt.isBlank(installReferrer)) {
-                    bg = new Bg(installReferrer2.getInstallReferrer(), installReferrer2.getReferrerClickTimestampSeconds(), installReferrer2.getInstallBeginTimestampSeconds(), 2);
-                    if (bg != null) {
-                        kg = new Jg("Referrer is null", null, 2, null);
-                    } else {
-                        kg = new Kg(bg);
-                    }
-                }
-                bg = null;
-                if (bg != null) {
-                }
-            }
-            m9974constructorimpl = Result.m9974constructorimpl(kg);
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
-        }
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            C0534qk c0534qk = Oj.f711a;
-            c0534qk.getClass();
-            c0534qk.a(new Pj("Failed to get referrer via Google Play referrer library", m9977exceptionOrNullimpl));
-            m9974constructorimpl = new Jg("Failed to get referrer via Google Play referrer library", m9977exceptionOrNullimpl);
-        }
-        Lg lg = (Lg) m9974constructorimpl;
-        try {
-            oa.f705a.endConnection();
-        } catch (Throwable unused) {
-        }
-        oa.b.a(lg);
+    public static final void a(io.appmetrica.analytics.impl.Oa r10, int r11) {
+        /*
+            java.lang.String r0 = "The connection returned an error code "
+            kotlin.Result$Companion r1 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L5f
+            r1 = 2
+            r2 = 0
+            if (r11 == 0) goto L21
+            r10.getClass()     // Catch: java.lang.Throwable -> L5f
+            a(r11)     // Catch: java.lang.Throwable -> L5f
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L5f
+            r3.<init>(r0)     // Catch: java.lang.Throwable -> L5f
+            java.lang.StringBuilder r11 = r3.append(r11)     // Catch: java.lang.Throwable -> L5f
+            java.lang.String r11 = r11.toString()     // Catch: java.lang.Throwable -> L5f
+            io.appmetrica.analytics.impl.Jg r0 = new io.appmetrica.analytics.impl.Jg     // Catch: java.lang.Throwable -> L5f
+            r0.<init>(r11, r2, r1, r2)     // Catch: java.lang.Throwable -> L5f
+            goto L5a
+        L21:
+            com.android.installreferrer.api.InstallReferrerClient r11 = r10.f704a     // Catch: java.lang.Throwable -> L5f
+            com.android.installreferrer.api.ReferrerDetails r11 = r11.getInstallReferrer()     // Catch: java.lang.Throwable -> L5f
+            if (r11 != 0) goto L2a
+            goto L4a
+        L2a:
+            java.lang.String r0 = r11.getInstallReferrer()     // Catch: java.lang.Throwable -> L5f
+            if (r0 == 0) goto L4a
+            boolean r0 = kotlin.text.StringsKt.isBlank(r0)     // Catch: java.lang.Throwable -> L5f
+            if (r0 == 0) goto L37
+            goto L4a
+        L37:
+            io.appmetrica.analytics.impl.Bg r3 = new io.appmetrica.analytics.impl.Bg     // Catch: java.lang.Throwable -> L5f
+            java.lang.String r4 = r11.getInstallReferrer()     // Catch: java.lang.Throwable -> L5f
+            long r5 = r11.getReferrerClickTimestampSeconds()     // Catch: java.lang.Throwable -> L5f
+            long r7 = r11.getInstallBeginTimestampSeconds()     // Catch: java.lang.Throwable -> L5f
+            r9 = 2
+            r3.<init>(r4, r5, r7, r9)     // Catch: java.lang.Throwable -> L5f
+            goto L4b
+        L4a:
+            r3 = r2
+        L4b:
+            if (r3 != 0) goto L55
+            java.lang.String r11 = "Referrer is null"
+            io.appmetrica.analytics.impl.Jg r0 = new io.appmetrica.analytics.impl.Jg     // Catch: java.lang.Throwable -> L5f
+            r0.<init>(r11, r2, r1, r2)     // Catch: java.lang.Throwable -> L5f
+            goto L5a
+        L55:
+            io.appmetrica.analytics.impl.Kg r0 = new io.appmetrica.analytics.impl.Kg     // Catch: java.lang.Throwable -> L5f
+            r0.<init>(r3)     // Catch: java.lang.Throwable -> L5f
+        L5a:
+            java.lang.Object r11 = kotlin.Result.m9975constructorimpl(r0)     // Catch: java.lang.Throwable -> L5f
+            goto L6b
+        L5f:
+            r0 = move-exception
+            r11 = r0
+            kotlin.Result$Companion r0 = kotlin.Result.Companion
+            java.lang.Object r11 = kotlin.ResultKt.createFailure(r11)
+            java.lang.Object r11 = kotlin.Result.m9975constructorimpl(r11)
+        L6b:
+            java.lang.Throwable r0 = kotlin.Result.m9978exceptionOrNullimpl(r11)
+            if (r0 != 0) goto L72
+            goto L86
+        L72:
+            io.appmetrica.analytics.impl.qk r11 = io.appmetrica.analytics.impl.Oj.f710a
+            r11.getClass()
+            io.appmetrica.analytics.impl.Pj r1 = new io.appmetrica.analytics.impl.Pj
+            java.lang.String r2 = "Failed to get referrer via Google Play referrer library"
+            r1.<init>(r2, r0)
+            r11.a(r1)
+            io.appmetrica.analytics.impl.Jg r11 = new io.appmetrica.analytics.impl.Jg
+            r11.<init>(r2, r0)
+        L86:
+            io.appmetrica.analytics.impl.Lg r11 = (io.appmetrica.analytics.impl.Lg) r11
+            com.android.installreferrer.api.InstallReferrerClient r0 = r10.f704a
+            r0.endConnection()     // Catch: java.lang.Throwable -> L8d
+        L8d:
+            io.appmetrica.analytics.impl.Dg r10 = r10.b
+            r10.a(r11)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.impl.Oa.a(io.appmetrica.analytics.impl.Oa, int):void");
     }
 }

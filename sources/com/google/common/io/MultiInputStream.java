@@ -6,13 +6,12 @@ import java.io.InputStream;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class MultiInputStream extends InputStream {
     @CheckForNull
     private InputStream in;
     private Iterator<? extends ByteSource> it;
 
-    @Override // java.io.InputStream
+    @Override
     public boolean markSupported() {
         return false;
     }
@@ -22,7 +21,7 @@ final class MultiInputStream extends InputStream {
         advance();
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         InputStream inputStream = this.in;
         if (inputStream != null) {
@@ -41,7 +40,7 @@ final class MultiInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int available() throws IOException {
         InputStream inputStream = this.in;
         if (inputStream == null) {
@@ -50,7 +49,7 @@ final class MultiInputStream extends InputStream {
         return inputStream.available();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read() throws IOException {
         while (true) {
             InputStream inputStream = this.in;
@@ -65,7 +64,7 @@ final class MultiInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] b, int off, int len) throws IOException {
         Preconditions.checkNotNull(b);
         while (true) {
@@ -81,7 +80,7 @@ final class MultiInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public long skip(long n) throws IOException {
         InputStream inputStream = this.in;
         if (inputStream == null || n <= 0) {

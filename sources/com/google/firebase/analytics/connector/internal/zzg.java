@@ -3,8 +3,6 @@ package com.google.firebase.analytics.connector.internal;
 import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import com.google.firebase.analytics.connector.AnalyticsConnector;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes3.dex */
 public final class zzg implements zza {
     private final AnalyticsConnector.AnalyticsConnectorListener zza;
     private final AppMeasurementSdk zzb;
@@ -18,21 +16,20 @@ public final class zzg implements zza {
         appMeasurementSdk.registerOnMeasurementEventListener(zzfVar);
     }
 
-    @Override // com.google.firebase.analytics.connector.internal.zza
+    @Override
     public final AnalyticsConnector.AnalyticsConnectorListener zza() {
         return this.zza;
     }
 
-    @Override // com.google.firebase.analytics.connector.internal.zza
+    @Override
     public final void zzb(Set set) {
     }
 
-    @Override // com.google.firebase.analytics.connector.internal.zza
+    @Override
     public final void zzc() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ AnalyticsConnector.AnalyticsConnectorListener zzd() {
+    final AnalyticsConnector.AnalyticsConnectorListener zzd() {
         return this.zza;
     }
 }

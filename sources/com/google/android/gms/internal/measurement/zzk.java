@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzk extends zzai {
     private final zzab zza;
 
@@ -13,7 +11,7 @@ public final class zzk extends zzai {
         this.zza = zzabVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzai
+    @Override
     public final zzao zza(zzg zzgVar, List list) {
         Map hashMap;
         zzh.zza(this.zzd, 3, list);

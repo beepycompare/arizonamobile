@@ -4,25 +4,21 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SelectionGestures.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.selection.SelectionGesturesKt", f = "SelectionGestures.kt", i = {0, 0, 0, 0, 1, 1}, l = {193, 232}, m = "touchSelectionSubsequentPress", n = {"$this$touchSelectionSubsequentPress", "observer", "overSlop", "pointerId", "$this$touchSelectionSubsequentPress", "observer"}, s = {"L$0", "L$1", "L$2", "J$0", "L$0", "L$1"}, v = 1)
-/* loaded from: classes.dex */
-public final class SelectionGesturesKt$touchSelectionSubsequentPress$1 extends ContinuationImpl {
+final class SelectionGesturesKt$touchSelectionSubsequentPress$1 extends ContinuationImpl {
     long J$0;
     Object L$0;
     Object L$1;
     Object L$2;
     int label;
-    /* synthetic */ Object result;
+    Object result;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SelectionGesturesKt$touchSelectionSubsequentPress$1(Continuation<? super SelectionGesturesKt$touchSelectionSubsequentPress$1> continuation) {
+    SelectionGesturesKt$touchSelectionSubsequentPress$1(Continuation<? super SelectionGesturesKt$touchSelectionSubsequentPress$1> continuation) {
         super(continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object obj2;
         this.result = obj;

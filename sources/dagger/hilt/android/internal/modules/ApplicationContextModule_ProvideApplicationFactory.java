@@ -3,7 +3,6 @@ package dagger.hilt.android.internal.modules;
 import android.app.Application;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
-/* loaded from: classes5.dex */
 public final class ApplicationContextModule_ProvideApplicationFactory implements Factory<Application> {
     private final ApplicationContextModule module;
 
@@ -11,7 +10,7 @@ public final class ApplicationContextModule_ProvideApplicationFactory implements
         this.module = module;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Application get() {
         return provideApplication(this.module);
     }

@@ -1,22 +1,21 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Pc extends C0260g5 {
+public final class Pc extends C0261g5 {
     public Pc(String str, String str2) {
         super(str, str2);
     }
 
-    @Override // io.appmetrica.analytics.impl.C0260g5
+    @Override
     public final boolean d() {
         return true;
     }
 
-    @Override // io.appmetrica.analytics.impl.C0260g5
+    @Override
     public final String e() {
-        return this.f998a;
+        return this.f997a;
     }
 
-    @Override // io.appmetrica.analytics.impl.C0260g5
+    @Override
     public final String toString() {
-        return this.f998a;
+        return this.f997a;
     }
 }

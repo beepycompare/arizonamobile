@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class ActivitySavedStateHandleModule_ProvideSavedStateHandleFactory implements Factory<SavedStateHandle> {
     private final Provider<SavedStateHandleHolder> savedStateHandleHolderProvider;
 
@@ -12,7 +11,7 @@ public final class ActivitySavedStateHandleModule_ProvideSavedStateHandleFactory
         this.savedStateHandleHolderProvider = savedStateHandleHolderProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SavedStateHandle get() {
         return provideSavedStateHandle(this.savedStateHandleHolderProvider.get());
     }

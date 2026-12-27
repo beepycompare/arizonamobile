@@ -16,30 +16,29 @@ import android.widget.ImageView;
 import androidx.transition.Transition;
 import androidx.transition.TransitionUtils;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class ChangeImageTransform extends Transition {
     private static final String PROPNAME_MATRIX = "android:changeImageTransform:matrix";
     private static final String PROPNAME_BOUNDS = "android:changeImageTransform:bounds";
     private static final String[] sTransitionProperties = {PROPNAME_MATRIX, PROPNAME_BOUNDS};
-    private static final TypeEvaluator<Matrix> NULL_MATRIX_EVALUATOR = new TypeEvaluator<Matrix>() { // from class: androidx.transition.ChangeImageTransform.1
-        @Override // android.animation.TypeEvaluator
+    private static final TypeEvaluator<Matrix> NULL_MATRIX_EVALUATOR = new TypeEvaluator<Matrix>() {
+        @Override
         public Matrix evaluate(float f, Matrix matrix, Matrix matrix2) {
             return null;
         }
     };
-    private static final Property<ImageView, Matrix> ANIMATED_TRANSFORM_PROPERTY = new Property<ImageView, Matrix>(Matrix.class, "animatedTransform") { // from class: androidx.transition.ChangeImageTransform.2
-        @Override // android.util.Property
+    private static final Property<ImageView, Matrix> ANIMATED_TRANSFORM_PROPERTY = new Property<ImageView, Matrix>(Matrix.class, "animatedTransform") {
+        @Override
         public Matrix get(ImageView imageView) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(ImageView imageView, Matrix matrix) {
             ImageViewUtils.animateTransform(imageView, matrix);
         }
     };
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
@@ -68,22 +67,22 @@ public class ChangeImageTransform extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         captureValues(transitionValues, true);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues, false);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public String[] getTransitionProperties() {
         return sTransitionProperties;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues != null && transitionValues2 != null) {
             Rect rect = (Rect) transitionValues.values.get(PROPNAME_BOUNDS);
@@ -143,11 +142,8 @@ public class ChangeImageTransform extends Transition {
         return new Matrix(imageView.getImageMatrix());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.transition.ChangeImageTransform$3  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass3 {
-        static final /* synthetic */ int[] $SwitchMap$android$widget$ImageView$ScaleType;
+    static class AnonymousClass3 {
+        static final int[] $SwitchMap$android$widget$ImageView$ScaleType;
 
         static {
             int[] iArr = new int[ImageView.ScaleType.values().length];
@@ -187,22 +183,21 @@ public class ChangeImageTransform extends Transition {
         return matrix;
     }
 
-    /* loaded from: classes3.dex */
     private static class Listener extends AnimatorListenerAdapter implements Transition.TransitionListener {
         private final Matrix mEndMatrix;
         private final ImageView mImageView;
         private boolean mIsBeforeAnimator = true;
         private final Matrix mStartMatrix;
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition) {
         }
 
@@ -212,44 +207,44 @@ public class ChangeImageTransform extends Transition {
             this.mEndMatrix = matrix2;
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             if (this.mIsBeforeAnimator) {
                 saveMatrix(this.mStartMatrix);
             }
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             restoreMatrix();
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator, boolean z) {
             this.mIsBeforeAnimator = false;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator) {
             this.mIsBeforeAnimator = false;
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator, boolean z) {
             this.mIsBeforeAnimator = z;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             this.mIsBeforeAnimator = false;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorPauseListener
+        @Override
         public void onAnimationPause(Animator animator) {
             saveMatrix((Matrix) ((ObjectAnimator) animator).getAnimatedValue());
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorPauseListener
+        @Override
         public void onAnimationResume(Animator animator) {
             restoreMatrix();
         }

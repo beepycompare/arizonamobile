@@ -20,7 +20,6 @@ import com.bumptech.glide.util.Preconditions;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallback, Animatable, Animatable2Compat {
     private static final int GRAVITY = 119;
     public static final int LOOP_FOREVER = -1;
@@ -37,7 +36,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
     private Paint paint;
     private final GifState state;
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -2;
     }
@@ -100,7 +99,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         start();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void start() {
         this.isStarted = true;
         resetLoopCount();
@@ -109,7 +108,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         }
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void stop() {
         this.isStarted = false;
         stopRunning();
@@ -132,7 +131,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         this.state.frameLoader.unsubscribe(this);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         Preconditions.checkArgument(!this.isRecycled, "Cannot change the visibility of a recycled resource. Ensure that you unset the Drawable from your View before changing the View's visibility.");
         this.isVisible = z;
@@ -144,17 +143,17 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         return super.setVisible(z, z2);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.state.frameLoader.getWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.state.frameLoader.getHeight();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public boolean isRunning() {
         return this.isRunning;
     }
@@ -163,13 +162,13 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         this.isRunning = z;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         this.applyGravity = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (this.isRecycled) {
             return;
@@ -181,12 +180,12 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         canvas.drawBitmap(this.state.frameLoader.getCurrentFrame(), (Rect) null, getDestRect(), getPaint());
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         getPaint().setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         getPaint().setColorFilter(colorFilter);
     }
@@ -213,7 +212,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         return callback;
     }
 
-    @Override // com.bumptech.glide.load.resource.gif.GifFrameLoader.FrameCallback
+    @Override
     public void onFrameReady() {
         if (findCallback() == null) {
             stop();
@@ -242,7 +241,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         return this.state;
     }
@@ -268,7 +267,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         this.maxLoopCount = i;
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override
     public void registerAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
         if (animationCallback == null) {
             return;
@@ -279,7 +278,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         this.animationCallbacks.add(animationCallback);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override
     public boolean unregisterAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
         List<Animatable2Compat.AnimationCallback> list = this.animationCallbacks;
         if (list == null || animationCallback == null) {
@@ -288,7 +287,7 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         return list.remove(animationCallback);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override
     public void clearAnimationCallbacks() {
         List<Animatable2Compat.AnimationCallback> list = this.animationCallbacks;
         if (list != null) {
@@ -296,12 +295,10 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class GifState extends Drawable.ConstantState {
+    static final class GifState extends Drawable.ConstantState {
         final GifFrameLoader frameLoader;
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return 0;
         }
@@ -310,12 +307,12 @@ public class GifDrawable extends Drawable implements GifFrameLoader.FrameCallbac
             this.frameLoader = gifFrameLoader;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             return newDrawable();
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return new GifDrawable(this);
         }

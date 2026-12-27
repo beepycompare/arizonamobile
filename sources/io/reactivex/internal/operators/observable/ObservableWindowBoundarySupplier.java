@@ -17,7 +17,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObservableWithUpstream<T, Observable<T>> {
     final int capacityHint;
     final Callable<? extends ObservableSource<B>> other;
@@ -28,12 +27,11 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
         this.capacityHint = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Observable<T>> observer) {
         this.source.subscribe(new WindowBoundaryMainObserver(observer, this.capacityHint, this.other));
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowBoundaryMainObserver<T, B> extends AtomicInteger implements Observer<T>, Disposable, Runnable {
         static final WindowBoundaryInnerObserver<Object, Object> BOUNDARY_DISPOSED = new WindowBoundaryInnerObserver<>(null);
         static final Object NEXT_WINDOW = new Object();
@@ -56,7 +54,7 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             this.other = callable;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -66,13 +64,13 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.queue.offer(t);
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             disposeBoundary();
             if (this.errors.addThrowable(th)) {
@@ -83,14 +81,14 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             disposeBoundary();
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.stopWindows.compareAndSet(false, true)) {
                 disposeBoundary();
@@ -100,7 +98,6 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void disposeBoundary() {
             WindowBoundaryInnerObserver<Object, Object> windowBoundaryInnerObserver = BOUNDARY_DISPOSED;
             Disposable disposable = (Disposable) this.boundaryObserver.getAndSet(windowBoundaryInnerObserver);
@@ -110,12 +107,12 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             disposable.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.stopWindows.get();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.windows.decrementAndGet() == 0) {
                 this.upstream.dispose();
@@ -144,7 +141,6 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             drain();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -222,9 +218,7 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WindowBoundaryInnerObserver<T, B> extends DisposableObserver<B> {
+    static final class WindowBoundaryInnerObserver<T, B> extends DisposableObserver<B> {
         boolean done;
         final WindowBoundaryMainObserver<T, B> parent;
 
@@ -232,7 +226,7 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             this.parent = windowBoundaryMainObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(B b) {
             if (this.done) {
                 return;
@@ -242,7 +236,7 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             this.parent.innerNext(this);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -252,7 +246,7 @@ public final class ObservableWindowBoundarySupplier<T, B> extends AbstractObserv
             this.parent.innerError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

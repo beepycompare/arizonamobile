@@ -9,7 +9,6 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class Id3Reader implements ElementaryStreamReader {
     private static final String TAG = "Id3Reader";
     private final String containerMimeType;
@@ -24,13 +23,13 @@ public final class Id3Reader implements ElementaryStreamReader {
         this.containerMimeType = str;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.writingSample = false;
         this.sampleTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         TrackOutput track = extractorOutput.track(trackIdGenerator.getTrackId(), 5);
@@ -38,7 +37,7 @@ public final class Id3Reader implements ElementaryStreamReader {
         track.format(new Format.Builder().setId(trackIdGenerator.getFormatId()).setContainerMimeType(this.containerMimeType).setSampleMimeType(MimeTypes.APPLICATION_ID3).build());
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         if ((i & 4) == 0) {
             return;
@@ -49,7 +48,7 @@ public final class Id3Reader implements ElementaryStreamReader {
         this.sampleBytesRead = 0;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         Preconditions.checkNotNull(this.output);
         if (this.writingSample) {
@@ -75,7 +74,7 @@ public final class Id3Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
         int i;
         Preconditions.checkNotNull(this.output);

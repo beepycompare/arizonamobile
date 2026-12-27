@@ -6,7 +6,6 @@ import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Consumer;
-import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.exoplayer.FormatHolder;
@@ -20,7 +19,6 @@ import androidx.media3.extractor.TrackOutput;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public class SampleQueue implements TrackOutput {
     static final int SAMPLE_CAPACITY_INCREMENT = 1000;
     private static final String TAG = "SampleQueue";
@@ -50,8 +48,8 @@ public class SampleQueue implements TrackOutput {
     private int[] flags = new int[1000];
     private int[] sizes = new int[1000];
     private TrackOutput.CryptoData[] cryptoDatas = new TrackOutput.CryptoData[1000];
-    private final SpannedData<SharedSampleMetadata> sharedSampleMetadata = new SpannedData<>(new Consumer() { // from class: androidx.media3.exoplayer.source.SampleQueue$$ExternalSyntheticLambda0
-        @Override // androidx.media3.common.util.Consumer
+    private final SpannedData<SharedSampleMetadata> sharedSampleMetadata = new SpannedData<>(new Consumer() {
+        @Override
         public final void accept(Object obj) {
             ((SampleQueue.SharedSampleMetadata) obj).drmSessionReference.release();
         }
@@ -65,7 +63,6 @@ public class SampleQueue implements TrackOutput {
     private long readEndTimeUs = Long.MIN_VALUE;
     private int readEndTimeAbsoluteIndex = -1;
 
-    /* loaded from: classes3.dex */
     public interface UpstreamFormatChangedListener {
         void onUpstreamFormatChanged(Format format);
     }
@@ -84,8 +81,7 @@ public class SampleQueue implements TrackOutput {
         return new SampleQueue(allocator, (DrmSessionManager) Preconditions.checkNotNull(drmSessionManager), (DrmSessionEventListener.EventDispatcher) Preconditions.checkNotNull(eventDispatcher));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public SampleQueue(Allocator allocator, DrmSessionManager drmSessionManager, DrmSessionEventListener.EventDispatcher eventDispatcher) {
+    protected SampleQueue(Allocator allocator, DrmSessionManager drmSessionManager, DrmSessionEventListener.EventDispatcher eventDispatcher) {
         this.drmSessionManager = drmSessionManager;
         this.drmEventDispatcher = eventDispatcher;
         this.sampleDataQueue = new SampleDataQueue(allocator);
@@ -446,7 +442,7 @@ public class SampleQueue implements TrackOutput {
         this.upstreamFormatChangeListener = upstreamFormatChangedListener;
     }
 
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     public final void format(Format format) {
         Format adjustedUpstreamFormat = getAdjustedUpstreamFormat(format);
         this.upstreamFormatAdjustmentRequired = false;
@@ -459,66 +455,111 @@ public class SampleQueue implements TrackOutput {
         upstreamFormatChangedListener.onUpstreamFormatChanged(adjustedUpstreamFormat);
     }
 
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     public final int sampleData(DataReader dataReader, int i, boolean z, int i2) throws IOException {
         return this.sampleDataQueue.sampleData(dataReader, i, z);
     }
 
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     public final void sampleData(ParsableByteArray parsableByteArray, int i, int i2) {
         this.sampleDataQueue.sampleData(parsableByteArray, i);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0056  */
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void sampleMetadata(long j, int i, int i2, int i3, TrackOutput.CryptoData cryptoData) {
-        int i4;
-        if (this.upstreamFormatAdjustmentRequired) {
-            format((Format) Preconditions.checkNotNull(this.unadjustedUpstreamFormat));
-        }
-        int i5 = i & 1;
-        boolean z = i5 != 0;
-        if (this.upstreamKeyframeRequired) {
-            if (!z) {
-                return;
-            }
-            this.upstreamKeyframeRequired = false;
-        }
-        long j2 = this.sampleOffsetUs + j;
-        if (this.discardAllSamplesToStartTime) {
-            if (j2 < this.startTimeUs) {
-                return;
-            }
-            if (i5 == 0) {
-                if (!this.loggedUnexpectedNonSyncSample) {
-                    Log.w(TAG, "Overriding unexpected non-sync sample for format: " + this.upstreamFormat);
-                    this.loggedUnexpectedNonSyncSample = true;
-                }
-                i4 = i | 1;
-                if (this.pendingSplice) {
-                    if (!z || !attemptSplice(j2)) {
-                        return;
-                    }
-                    this.pendingSplice = false;
-                }
-                commitSample(j2, i4, (this.sampleDataQueue.getTotalBytesWritten() - i2) - i3, i2, cryptoData);
-            }
-        }
-        i4 = i;
-        if (this.pendingSplice) {
-        }
-        commitSample(j2, i4, (this.sampleDataQueue.getTotalBytesWritten() - i2) - i3, i2, cryptoData);
+    public void sampleMetadata(long r12, int r14, int r15, int r16, androidx.media3.extractor.TrackOutput.CryptoData r17) {
+        /*
+            r11 = this;
+            boolean r1 = r11.upstreamFormatAdjustmentRequired
+            if (r1 == 0) goto Lf
+            androidx.media3.common.Format r1 = r11.unadjustedUpstreamFormat
+            java.lang.Object r1 = com.google.common.base.Preconditions.checkNotNull(r1)
+            androidx.media3.common.Format r1 = (androidx.media3.common.Format) r1
+            r11.format(r1)
+        Lf:
+            r1 = r14 & 1
+            r2 = 0
+            r3 = 1
+            if (r1 == 0) goto L17
+            r4 = r3
+            goto L18
+        L17:
+            r4 = r2
+        L18:
+            boolean r5 = r11.upstreamKeyframeRequired
+            if (r5 == 0) goto L21
+            if (r4 != 0) goto L1f
+            goto L62
+        L1f:
+            r11.upstreamKeyframeRequired = r2
+        L21:
+            long r5 = r11.sampleOffsetUs
+            long r5 = r5 + r12
+            boolean r7 = r11.discardAllSamplesToStartTime
+            if (r7 == 0) goto L51
+            long r7 = r11.startTimeUs
+            int r7 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
+            if (r7 >= 0) goto L2f
+            goto L62
+        L2f:
+            if (r1 != 0) goto L51
+            boolean r1 = r11.loggedUnexpectedNonSyncSample
+            if (r1 != 0) goto L4d
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            java.lang.String r7 = "Overriding unexpected non-sync sample for format: "
+            r1.<init>(r7)
+            androidx.media3.common.Format r7 = r11.upstreamFormat
+            java.lang.StringBuilder r1 = r1.append(r7)
+            java.lang.String r1 = r1.toString()
+            java.lang.String r7 = "SampleQueue"
+            androidx.media3.common.util.Log.w(r7, r1)
+            r11.loggedUnexpectedNonSyncSample = r3
+        L4d:
+            r1 = r14 | 1
+            r3 = r1
+            goto L52
+        L51:
+            r3 = r14
+        L52:
+            boolean r1 = r11.pendingSplice
+            if (r1 == 0) goto L63
+            if (r4 == 0) goto L62
+            boolean r1 = r11.attemptSplice(r5)
+            if (r1 != 0) goto L5f
+            goto L62
+        L5f:
+            r11.pendingSplice = r2
+            goto L63
+        L62:
+            return
+        L63:
+            androidx.media3.exoplayer.source.SampleDataQueue r1 = r11.sampleDataQueue
+            long r1 = r1.getTotalBytesWritten()
+            long r7 = (long) r15
+            long r1 = r1 - r7
+            r7 = r16
+            long r7 = (long) r7
+            long r1 = r1 - r7
+            r9 = r5
+            r4 = r1
+            r1 = r9
+            r0 = r11
+            r6 = r15
+            r7 = r17
+            r0.commitSample(r1, r3, r4, r6, r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.SampleQueue.sampleMetadata(long, int, int, int, androidx.media3.extractor.TrackOutput$CryptoData):void");
     }
 
     protected final void invalidateUpstreamFormatAdjustment() {
         this.upstreamFormatAdjustmentRequired = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Format getAdjustedUpstreamFormat(Format format) {
+    protected Format getAdjustedUpstreamFormat(Format format) {
         return (this.sampleOffsetUs == 0 || format.subsampleOffsetUs == Long.MAX_VALUE) ? format : format.buildUpon().setSubsampleOffsetUs(format.subsampleOffsetUs + this.sampleOffsetUs).build();
     }
 
@@ -527,68 +568,115 @@ public class SampleQueue implements TrackOutput {
         this.sampleDataQueue.rewind();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x007a, code lost:
-        if (r7.isLastSampleQueued != false) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x007c, code lost:
-        if (r0 == false) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x007f, code lost:
-        r9 = r7.upstreamFormat;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0081, code lost:
-        if (r9 == null) goto L48;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0083, code lost:
-        if (r10 != false) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0087, code lost:
-        if (r9 == r7.downstreamFormat) goto L48;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0089, code lost:
-        onFormatResult((androidx.media3.common.Format) com.google.common.base.Preconditions.checkNotNull(r9), r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x0093, code lost:
-        return -5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0095, code lost:
-        return -3;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private synchronized int peekSampleMetadata(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, boolean z, boolean z2, SampleExtrasHolder sampleExtrasHolder) {
-        boolean z3 = false;
-        decoderInputBuffer.waitingForKeys = false;
-        int readIndex = getReadIndex();
-        int i = this.readEndTimeAbsoluteIndex;
-        if (i != -1 && readIndex >= i) {
-            z3 = true;
-        }
-        if (hasNextSample() && !z3) {
-            Format format = this.sharedSampleMetadata.get(readIndex).format;
-            if (!z && format == this.downstreamFormat) {
-                int relativeIndex = getRelativeIndex(this.readPosition);
-                if (!mayReadSample(relativeIndex)) {
-                    decoderInputBuffer.waitingForKeys = true;
-                    return -3;
-                }
-                decoderInputBuffer.setFlags(this.flags[relativeIndex]);
-                if (this.readPosition == this.length - 1 && (z2 || this.isLastSampleQueued)) {
-                    decoderInputBuffer.addFlag(536870912);
-                }
-                decoderInputBuffer.timeUs = this.timesUs[relativeIndex];
-                sampleExtrasHolder.size = this.sizes[relativeIndex];
-                sampleExtrasHolder.offset = this.offsets[relativeIndex];
-                sampleExtrasHolder.cryptoData = this.cryptoDatas[relativeIndex];
-                return -4;
-            }
-            onFormatResult(format, formatHolder);
-            return -5;
-        }
-        decoderInputBuffer.setFlags(4);
-        decoderInputBuffer.timeUs = Long.MIN_VALUE;
-        return -4;
+    private synchronized int peekSampleMetadata(androidx.media3.exoplayer.FormatHolder r8, androidx.media3.decoder.DecoderInputBuffer r9, boolean r10, boolean r11, androidx.media3.exoplayer.source.SampleQueue.SampleExtrasHolder r12) {
+        /*
+            r7 = this;
+            monitor-enter(r7)
+            r0 = 0
+            r9.waitingForKeys = r0     // Catch: java.lang.Throwable -> La0
+            int r1 = r7.getReadIndex()     // Catch: java.lang.Throwable -> La0
+            int r2 = r7.readEndTimeAbsoluteIndex     // Catch: java.lang.Throwable -> La0
+            r3 = -1
+            r4 = 1
+            if (r2 == r3) goto L11
+            if (r1 < r2) goto L11
+            r0 = r4
+        L11:
+            boolean r2 = r7.hasNextSample()     // Catch: java.lang.Throwable -> La0
+            r3 = -5
+            r5 = -3
+            r6 = -4
+            if (r2 == 0) goto L76
+            if (r0 == 0) goto L1d
+            goto L76
+        L1d:
+            androidx.media3.exoplayer.source.SpannedData<androidx.media3.exoplayer.source.SampleQueue$SharedSampleMetadata> r0 = r7.sharedSampleMetadata     // Catch: java.lang.Throwable -> La0
+            java.lang.Object r0 = r0.get(r1)     // Catch: java.lang.Throwable -> La0
+            androidx.media3.exoplayer.source.SampleQueue$SharedSampleMetadata r0 = (androidx.media3.exoplayer.source.SampleQueue.SharedSampleMetadata) r0     // Catch: java.lang.Throwable -> La0
+            androidx.media3.common.Format r0 = r0.format     // Catch: java.lang.Throwable -> La0
+            if (r10 != 0) goto L71
+            androidx.media3.common.Format r10 = r7.downstreamFormat     // Catch: java.lang.Throwable -> La0
+            if (r0 == r10) goto L2e
+            goto L71
+        L2e:
+            int r8 = r7.readPosition     // Catch: java.lang.Throwable -> La0
+            int r8 = r7.getRelativeIndex(r8)     // Catch: java.lang.Throwable -> La0
+            boolean r10 = r7.mayReadSample(r8)     // Catch: java.lang.Throwable -> La0
+            if (r10 != 0) goto L3e
+            r9.waitingForKeys = r4     // Catch: java.lang.Throwable -> La0
+            monitor-exit(r7)
+            return r5
+        L3e:
+            int[] r10 = r7.flags     // Catch: java.lang.Throwable -> La0
+            r10 = r10[r8]     // Catch: java.lang.Throwable -> La0
+            r9.setFlags(r10)     // Catch: java.lang.Throwable -> La0
+            int r10 = r7.readPosition     // Catch: java.lang.Throwable -> La0
+            int r0 = r7.length     // Catch: java.lang.Throwable -> La0
+            int r0 = r0 - r4
+            if (r10 != r0) goto L57
+            if (r11 != 0) goto L52
+            boolean r10 = r7.isLastSampleQueued     // Catch: java.lang.Throwable -> La0
+            if (r10 == 0) goto L57
+        L52:
+            r10 = 536870912(0x20000000, float:1.0842022E-19)
+            r9.addFlag(r10)     // Catch: java.lang.Throwable -> La0
+        L57:
+            long[] r10 = r7.timesUs     // Catch: java.lang.Throwable -> La0
+            r0 = r10[r8]     // Catch: java.lang.Throwable -> La0
+            r9.timeUs = r0     // Catch: java.lang.Throwable -> La0
+            int[] r9 = r7.sizes     // Catch: java.lang.Throwable -> La0
+            r9 = r9[r8]     // Catch: java.lang.Throwable -> La0
+            r12.size = r9     // Catch: java.lang.Throwable -> La0
+            long[] r9 = r7.offsets     // Catch: java.lang.Throwable -> La0
+            r10 = r9[r8]     // Catch: java.lang.Throwable -> La0
+            r12.offset = r10     // Catch: java.lang.Throwable -> La0
+            androidx.media3.extractor.TrackOutput$CryptoData[] r9 = r7.cryptoDatas     // Catch: java.lang.Throwable -> La0
+            r8 = r9[r8]     // Catch: java.lang.Throwable -> La0
+            r12.cryptoData = r8     // Catch: java.lang.Throwable -> La0
+            monitor-exit(r7)
+            return r6
+        L71:
+            r7.onFormatResult(r0, r8)     // Catch: java.lang.Throwable -> La0
+            monitor-exit(r7)
+            return r3
+        L76:
+            if (r11 != 0) goto L96
+            boolean r11 = r7.isLastSampleQueued     // Catch: java.lang.Throwable -> La0
+            if (r11 != 0) goto L96
+            if (r0 == 0) goto L7f
+            goto L96
+        L7f:
+            androidx.media3.common.Format r9 = r7.upstreamFormat     // Catch: java.lang.Throwable -> La0
+            if (r9 == 0) goto L94
+            if (r10 != 0) goto L89
+            androidx.media3.common.Format r10 = r7.downstreamFormat     // Catch: java.lang.Throwable -> La0
+            if (r9 == r10) goto L94
+        L89:
+            java.lang.Object r9 = com.google.common.base.Preconditions.checkNotNull(r9)     // Catch: java.lang.Throwable -> La0
+            androidx.media3.common.Format r9 = (androidx.media3.common.Format) r9     // Catch: java.lang.Throwable -> La0
+            r7.onFormatResult(r9, r8)     // Catch: java.lang.Throwable -> La0
+            monitor-exit(r7)
+            return r3
+        L94:
+            monitor-exit(r7)
+            return r5
+        L96:
+            r8 = 4
+            r9.setFlags(r8)     // Catch: java.lang.Throwable -> La0
+            r10 = -9223372036854775808
+            r9.timeUs = r10     // Catch: java.lang.Throwable -> La0
+            monitor-exit(r7)
+            return r6
+        La0:
+            r8 = move-exception
+            monitor-exit(r7)     // Catch: java.lang.Throwable -> La0
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.SampleQueue.peekSampleMetadata(androidx.media3.exoplayer.FormatHolder, androidx.media3.decoder.DecoderInputBuffer, boolean, boolean, androidx.media3.exoplayer.source.SampleQueue$SampleExtrasHolder):int");
     }
 
     private synchronized boolean setUpstreamFormat(Format format) {
@@ -916,9 +1004,7 @@ public class SampleQueue implements TrackOutput {
         return MimeTypes.getTrackType(str) == 1 && MimeTypes.allSamplesAreSyncSamples(str, str2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class SampleExtrasHolder {
+    static final class SampleExtrasHolder {
         public TrackOutput.CryptoData cryptoData;
         public long offset;
         public int size;
@@ -927,9 +1013,7 @@ public class SampleQueue implements TrackOutput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SharedSampleMetadata {
+    private static final class SharedSampleMetadata {
         public final DrmSessionManager.DrmSessionReference drmSessionReference;
         public final Format format;
 

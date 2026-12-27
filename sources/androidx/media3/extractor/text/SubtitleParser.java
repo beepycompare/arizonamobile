@@ -5,23 +5,21 @@ import androidx.media3.common.Format;
 import androidx.media3.common.util.Consumer;
 import com.google.common.collect.ImmutableList;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public interface SubtitleParser {
 
-    /* loaded from: classes3.dex */
     public interface Factory {
-        public static final Factory UNSUPPORTED = new Factory() { // from class: androidx.media3.extractor.text.SubtitleParser.Factory.1
-            @Override // androidx.media3.extractor.text.SubtitleParser.Factory
+        public static final Factory UNSUPPORTED = new Factory() {
+            @Override
             public int getCueReplacementBehavior(Format format) {
                 return 1;
             }
 
-            @Override // androidx.media3.extractor.text.SubtitleParser.Factory
+            @Override
             public boolean supportsFormat(Format format) {
                 return false;
             }
 
-            @Override // androidx.media3.extractor.text.SubtitleParser.Factory
+            @Override
             public SubtitleParser create(Format format) {
                 throw new IllegalStateException("This SubtitleParser.Factory doesn't support any formats.");
             }
@@ -41,7 +39,6 @@ public interface SubtitleParser {
     default void reset() {
     }
 
-    /* loaded from: classes3.dex */
     public static class OutputOptions {
         private static final OutputOptions ALL = new OutputOptions(C.TIME_UNSET, false);
         public final boolean outputAllCues;
@@ -73,8 +70,8 @@ public interface SubtitleParser {
         final ImmutableList.Builder builder = ImmutableList.builder();
         OutputOptions outputOptions = OutputOptions.ALL;
         Objects.requireNonNull(builder);
-        parse(bArr, i, i2, outputOptions, new Consumer() { // from class: androidx.media3.extractor.text.SubtitleParser$$ExternalSyntheticLambda0
-            @Override // androidx.media3.common.util.Consumer
+        parse(bArr, i, i2, outputOptions, new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 ImmutableList.Builder.this.add((ImmutableList.Builder) ((CuesWithTiming) obj));
             }

@@ -35,7 +35,6 @@ import com.google.android.material.shape.Shapeable;
 import com.tbuonomo.viewpagerdotsindicator.BaseDotsIndicator;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public final class MaterialContainerTransform extends Transition {
     private static final float ELEVATION_NOT_SET = -1.0f;
     public static final int FADE_MODE_CROSS = 2;
@@ -83,17 +82,14 @@ public final class MaterialContainerTransform extends Transition {
     private static final ProgressThresholdsGroup DEFAULT_RETURN_THRESHOLDS_ARC = new ProgressThresholdsGroup(new ProgressThresholds(0.6f, 0.9f), new ProgressThresholds(0.0f, 0.9f), new ProgressThresholds(0.0f, 0.9f), new ProgressThresholds(0.2f, 0.9f));
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface FadeMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface FitMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface TransitionDirection {
     }
 
@@ -329,23 +325,23 @@ public final class MaterialContainerTransform extends Transition {
         this.drawDebugEnabled = z;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void setPathMotion(PathMotion pathMotion) {
         super.setPathMotion(pathMotion);
         this.pathMotionCustom = true;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public String[] getTransitionProperties() {
         return TRANSITION_PROPS;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         captureValues(transitionValues, this.startView, this.startViewId, this.startShapeAppearanceModel);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues, this.endView, this.endViewId, this.endShapeAppearanceModel);
     }
@@ -397,7 +393,7 @@ public final class MaterialContainerTransform extends Transition {
         return resourceId;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         final View findAncestorById;
         View view = null;
@@ -435,21 +431,21 @@ public final class MaterialContainerTransform extends Transition {
                 final TransitionDrawable transitionDrawable = new TransitionDrawable(getPathMotion(), view2, rectF, shapeAppearanceModel, getElevationOrDefault(this.startElevation, view2), view3, rectF2, shapeAppearanceModel2, getElevationOrDefault(this.endElevation, view3), this.containerColor, this.startContainerColor, this.endContainerColor, this.scrimColor, isEntering, this.elevationShadowEnabled, FadeModeEvaluators.get(this.fadeMode, isEntering), FitModeEvaluators.get(this.fitMode, isEntering, rectF, rectF2), buildThresholdsGroup(isEntering), this.drawDebugEnabled);
                 transitionDrawable.setBounds(Math.round(calculateDrawableBounds.left), Math.round(calculateDrawableBounds.top), Math.round(calculateDrawableBounds.right), Math.round(calculateDrawableBounds.bottom));
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.transition.MaterialContainerTransform.1
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    @Override
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
                         transitionDrawable.setProgress(valueAnimator.getAnimatedFraction());
                     }
                 });
-                addListener(new TransitionListenerAdapter() { // from class: com.google.android.material.transition.MaterialContainerTransform.2
-                    @Override // com.google.android.material.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+                addListener(new TransitionListenerAdapter() {
+                    @Override
                     public void onTransitionStart(Transition transition) {
                         findAncestorById.getOverlay().add(transitionDrawable);
                         view2.setAlpha(0.0f);
                         view3.setAlpha(0.0f);
                     }
 
-                    @Override // com.google.android.material.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+                    @Override
                     public void onTransitionEnd(Transition transition) {
                         MaterialContainerTransform.this.removeListener(this);
                         if (MaterialContainerTransform.this.holdAtEndEnabled) {
@@ -517,7 +513,6 @@ public final class MaterialContainerTransform extends Transition {
         return new ProgressThresholdsGroup((ProgressThresholds) TransitionUtils.defaultIfNull(this.fadeProgressThresholds, progressThresholdsGroup.fade), (ProgressThresholds) TransitionUtils.defaultIfNull(this.scaleProgressThresholds, progressThresholdsGroup.scale), (ProgressThresholds) TransitionUtils.defaultIfNull(this.scaleMaskProgressThresholds, progressThresholdsGroup.scaleMask), (ProgressThresholds) TransitionUtils.defaultIfNull(this.shapeMaskProgressThresholds, progressThresholdsGroup.shapeMask));
     }
 
-    /* loaded from: classes4.dex */
     private static final class TransitionDrawable extends Drawable {
         private static final int COMPAT_SHADOW_COLOR = -7829368;
         private static final int SHADOW_COLOR = 754974720;
@@ -562,7 +557,7 @@ public final class MaterialContainerTransform extends Transition {
         private final ShapeAppearanceModel startShapeAppearanceModel;
         private final View startView;
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public int getOpacity() {
             return -3;
         }
@@ -628,7 +623,7 @@ public final class MaterialContainerTransform extends Transition {
             updateProgress(0.0f);
         }
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public void draw(Canvas canvas) {
             if (this.scrimPaint.getAlpha() > 0) {
                 canvas.drawRect(getBounds(), this.scrimPaint);
@@ -687,8 +682,8 @@ public final class MaterialContainerTransform extends Transition {
 
         private void drawStartView(Canvas canvas) {
             maybeDrawContainerColor(canvas, this.startContainerPaint);
-            TransitionUtils.transform(canvas, getBounds(), this.currentStartBounds.left, this.currentStartBounds.top, this.fitModeResult.startScale, this.fadeModeResult.startAlpha, new CanvasCompat.CanvasOperation() { // from class: com.google.android.material.transition.MaterialContainerTransform.TransitionDrawable.1
-                @Override // com.google.android.material.canvas.CanvasCompat.CanvasOperation
+            TransitionUtils.transform(canvas, getBounds(), this.currentStartBounds.left, this.currentStartBounds.top, this.fitModeResult.startScale, this.fadeModeResult.startAlpha, new CanvasCompat.CanvasOperation() {
+                @Override
                 public void run(Canvas canvas2) {
                     TransitionDrawable.this.startView.draw(canvas2);
                 }
@@ -697,8 +692,8 @@ public final class MaterialContainerTransform extends Transition {
 
         private void drawEndView(Canvas canvas) {
             maybeDrawContainerColor(canvas, this.endContainerPaint);
-            TransitionUtils.transform(canvas, getBounds(), this.currentEndBounds.left, this.currentEndBounds.top, this.fitModeResult.endScale, this.fadeModeResult.endAlpha, new CanvasCompat.CanvasOperation() { // from class: com.google.android.material.transition.MaterialContainerTransform.TransitionDrawable.2
-                @Override // com.google.android.material.canvas.CanvasCompat.CanvasOperation
+            TransitionUtils.transform(canvas, getBounds(), this.currentEndBounds.left, this.currentEndBounds.top, this.fitModeResult.endScale, this.fadeModeResult.endAlpha, new CanvasCompat.CanvasOperation() {
+                @Override
                 public void run(Canvas canvas2) {
                     TransitionDrawable.this.endView.draw(canvas2);
                 }
@@ -712,17 +707,16 @@ public final class MaterialContainerTransform extends Transition {
             canvas.drawRect(getBounds(), paint);
         }
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public void setAlpha(int i) {
             throw new UnsupportedOperationException("Setting alpha on is not supported");
         }
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public void setColorFilter(ColorFilter colorFilter) {
             throw new UnsupportedOperationException("Setting a color filter is not supported");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setProgress(float f) {
             if (this.progress != f) {
                 updateProgress(f);
@@ -797,7 +791,7 @@ public final class MaterialContainerTransform extends Transition {
         }
 
         private static float calculateElevationDyMultiplier(RectF rectF, float f) {
-            return (rectF.centerY() / f) * SHADOW_DY_MULTIPLIER_ADJUSTMENT;
+            return (rectF.centerY() / f) * 1.5f;
         }
 
         private void drawDebugCumulativePath(Canvas canvas, RectF rectF, Path path, int i) {
@@ -818,7 +812,6 @@ public final class MaterialContainerTransform extends Transition {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class ProgressThresholds {
         private final float end;
         private final float start;
@@ -837,9 +830,7 @@ public final class MaterialContainerTransform extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ProgressThresholdsGroup {
+    private static class ProgressThresholdsGroup {
         private final ProgressThresholds fade;
         private final ProgressThresholds scale;
         private final ProgressThresholds scaleMask;

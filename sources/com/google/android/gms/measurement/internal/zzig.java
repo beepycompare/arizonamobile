@@ -1,17 +1,14 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzig implements Runnable {
-    final /* synthetic */ String zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ String zzc;
-    final /* synthetic */ long zzd;
-    final /* synthetic */ zzjd zze;
+    final String zza;
+    final String zzb;
+    final String zzc;
+    final long zzd;
+    final zzjd zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzig(zzjd zzjdVar, String str, String str2, String str3, long j) {
+    zzig(zzjd zzjdVar, String str, String str2, String str3, long j) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = str3;
@@ -20,7 +17,7 @@ final class zzig implements Runnable {
         this.zze = zzjdVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         String str = this.zza;
         if (str == null) {

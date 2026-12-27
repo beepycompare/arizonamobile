@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class AzRusPlateScreenBinding implements ViewBinding {
     public final ConstraintLayout adviceContainer;
     public final TextView adviceDescription;
@@ -48,7 +47,7 @@ public final class AzRusPlateScreenBinding implements ViewBinding {
         this.regionLeftLine = guideline;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBindings;
 import androidx.viewpager2.widget.ViewPager2;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonateMainPageBinding implements ViewBinding {
     public final DotsIndicator dotsIndicator;
     private final LinearLayout rootView;
@@ -24,7 +23,7 @@ public final class DonateMainPageBinding implements ViewBinding {
         this.viewPager = viewPager;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

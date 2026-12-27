@@ -3,13 +3,10 @@ package com.google.android.gms.internal.measurement;
 import android.net.Uri;
 import android.os.Process;
 import java.util.concurrent.atomic.AtomicLong;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzsu {
     private static final AtomicLong zza = new AtomicLong();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Uri zza(Uri uri) {
+    static Uri zza(Uri uri) {
         int myPid = Process.myPid();
         long id = Thread.currentThread().getId();
         long currentTimeMillis = System.currentTimeMillis();

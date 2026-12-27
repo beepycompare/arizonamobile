@@ -37,7 +37,6 @@ import androidx.savedstate.SavedStateRegistry;
 import androidx.savedstate.SavedStateRegistryOwner;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
-/* loaded from: classes2.dex */
 public class FragmentActivity extends ComponentActivity implements ActivityCompat.OnRequestPermissionsResultCallback, ActivityCompat.RequestPermissionsRequestCodeValidator {
     static final String LIFECYCLE_TAG = "android:support:lifecycle";
     boolean mCreated;
@@ -50,7 +49,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
     public void onAttachFragment(Fragment fragment) {
     }
 
-    @Override // androidx.core.app.ActivityCompat.RequestPermissionsRequestCodeValidator
+    @Override
     @Deprecated
     public final void validateRequestPermissionsRequestCode(int i) {
     }
@@ -71,59 +70,51 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
     }
 
     private void init() {
-        getSavedStateRegistry().registerSavedStateProvider(LIFECYCLE_TAG, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.fragment.app.FragmentActivity$$ExternalSyntheticLambda0
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+        getSavedStateRegistry().registerSavedStateProvider(LIFECYCLE_TAG, new SavedStateRegistry.SavedStateProvider() {
+            @Override
             public final Bundle saveState() {
                 return FragmentActivity.this.m8739lambda$init$0$androidxfragmentappFragmentActivity();
             }
         });
-        addOnConfigurationChangedListener(new Consumer() { // from class: androidx.fragment.app.FragmentActivity$$ExternalSyntheticLambda1
-            @Override // androidx.core.util.Consumer
+        addOnConfigurationChangedListener(new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 FragmentActivity.this.m8740lambda$init$1$androidxfragmentappFragmentActivity((Configuration) obj);
             }
         });
-        addOnNewIntentListener(new Consumer() { // from class: androidx.fragment.app.FragmentActivity$$ExternalSyntheticLambda2
-            @Override // androidx.core.util.Consumer
+        addOnNewIntentListener(new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 FragmentActivity.this.m8741lambda$init$2$androidxfragmentappFragmentActivity((Intent) obj);
             }
         });
-        addOnContextAvailableListener(new OnContextAvailableListener() { // from class: androidx.fragment.app.FragmentActivity$$ExternalSyntheticLambda3
-            @Override // androidx.activity.contextaware.OnContextAvailableListener
+        addOnContextAvailableListener(new OnContextAvailableListener() {
+            @Override
             public final void onContextAvailable(Context context) {
                 FragmentActivity.this.m8742lambda$init$3$androidxfragmentappFragmentActivity(context);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$init$0$androidx-fragment-app-FragmentActivity  reason: not valid java name */
-    public /* synthetic */ Bundle m8739lambda$init$0$androidxfragmentappFragmentActivity() {
+    Bundle m8739lambda$init$0$androidxfragmentappFragmentActivity() {
         markFragmentsCreated();
         this.mFragmentLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_STOP);
         return new Bundle();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$init$1$androidx-fragment-app-FragmentActivity  reason: not valid java name */
-    public /* synthetic */ void m8740lambda$init$1$androidxfragmentappFragmentActivity(Configuration configuration) {
+    void m8740lambda$init$1$androidxfragmentappFragmentActivity(Configuration configuration) {
         this.mFragments.noteStateNotSaved();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$init$2$androidx-fragment-app-FragmentActivity  reason: not valid java name */
-    public /* synthetic */ void m8741lambda$init$2$androidxfragmentappFragmentActivity(Intent intent) {
+    void m8741lambda$init$2$androidxfragmentappFragmentActivity(Intent intent) {
         this.mFragments.noteStateNotSaved();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$init$3$androidx-fragment-app-FragmentActivity  reason: not valid java name */
-    public /* synthetic */ void m8742lambda$init$3$androidxfragmentappFragmentActivity(Context context) {
+    void m8742lambda$init$3$androidxfragmentappFragmentActivity(Context context) {
         this.mFragments.attachHost(null);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    @Override
     protected void onActivityResult(int i, int i2, Intent intent) {
         this.mFragments.noteStateNotSaved();
         super.onActivityResult(i, i2, intent);
@@ -149,21 +140,20 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         ActivityCompat.startPostponedEnterTransition(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         this.mFragmentLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE);
         this.mFragments.dispatchCreate();
     }
 
-    @Override // android.app.Activity, android.view.LayoutInflater.Factory2
+    @Override
     public View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
         View dispatchFragmentsOnCreateView = dispatchFragmentsOnCreateView(view, str, context, attributeSet);
         return dispatchFragmentsOnCreateView == null ? super.onCreateView(view, str, context, attributeSet) : dispatchFragmentsOnCreateView;
     }
 
-    @Override // android.app.Activity, android.view.LayoutInflater.Factory
+    @Override
     public View onCreateView(String str, Context context, AttributeSet attributeSet) {
         View dispatchFragmentsOnCreateView = dispatchFragmentsOnCreateView(null, str, context, attributeSet);
         return dispatchFragmentsOnCreateView == null ? super.onCreateView(str, context, attributeSet) : dispatchFragmentsOnCreateView;
@@ -173,15 +163,14 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         return this.mFragments.onCreateView(view, str, context, attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onDestroy() {
+    @Override
+    protected void onDestroy() {
         super.onDestroy();
         this.mFragments.dispatchDestroy();
         this.mFragmentLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean onMenuItemSelected(int i, MenuItem menuItem) {
         if (super.onMenuItemSelected(i, menuItem)) {
             return true;
@@ -192,32 +181,29 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onPause() {
+    @Override
+    protected void onPause() {
         super.onPause();
         this.mResumed = false;
         this.mFragments.dispatchPause();
         this.mFragmentLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE);
     }
 
-    @Override // android.app.Activity
+    @Override
     public void onStateNotSaved() {
         this.mFragments.noteStateNotSaved();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onResume() {
+    @Override
+    protected void onResume() {
         this.mFragments.noteStateNotSaved();
         super.onResume();
         this.mResumed = true;
         this.mFragments.execPendingActions();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onPostResume() {
+    @Override
+    protected void onPostResume() {
         super.onPostResume();
         onResumeFragments();
     }
@@ -227,9 +213,8 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         this.mFragments.dispatchResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onStart() {
+    @Override
+    protected void onStart() {
         this.mFragments.noteStateNotSaved();
         super.onStart();
         this.mStopped = false;
@@ -242,9 +227,8 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         this.mFragments.dispatchStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onStop() {
+    @Override
+    protected void onStop() {
         super.onStop();
         this.mStopped = true;
         markFragmentsCreated();
@@ -257,7 +241,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         invalidateMenu();
     }
 
-    @Override // android.app.Activity
+    @Override
     public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         super.dump(str, fileDescriptor, printWriter, strArr);
         if (shouldDumpInternalState(strArr)) {
@@ -289,7 +273,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         return LoaderManager.getInstance(this);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    @Override
     public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
         this.mFragments.noteStateNotSaved();
         super.onRequestPermissionsResult(i, strArr, iArr);
@@ -316,64 +300,62 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         }
     }
 
-    /* loaded from: classes2.dex */
     class HostCallbacks extends FragmentHostCallback<FragmentActivity> implements OnConfigurationChangedProvider, OnTrimMemoryProvider, OnMultiWindowModeChangedProvider, OnPictureInPictureModeChangedProvider, ViewModelStoreOwner, OnBackPressedDispatcherOwner, ActivityResultRegistryOwner, SavedStateRegistryOwner, FragmentOnAttachListener, MenuHost {
         public HostCallbacks() {
             super(FragmentActivity.this);
         }
 
-        @Override // androidx.lifecycle.LifecycleOwner
+        @Override
         public Lifecycle getLifecycle() {
             return FragmentActivity.this.mFragmentLifecycleRegistry;
         }
 
-        @Override // androidx.lifecycle.ViewModelStoreOwner
+        @Override
         public ViewModelStore getViewModelStore() {
             return FragmentActivity.this.getViewModelStore();
         }
 
-        @Override // androidx.activity.OnBackPressedDispatcherOwner
+        @Override
         public OnBackPressedDispatcher getOnBackPressedDispatcher() {
             return FragmentActivity.this.getOnBackPressedDispatcher();
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public void onDump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
             FragmentActivity.this.dump(str, fileDescriptor, printWriter, strArr);
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public boolean onShouldSaveFragmentState(Fragment fragment) {
             return !FragmentActivity.this.isFinishing();
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public LayoutInflater onGetLayoutInflater() {
             return FragmentActivity.this.getLayoutInflater().cloneInContext(FragmentActivity.this);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public FragmentActivity onGetHost() {
             return FragmentActivity.this;
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public void onSupportInvalidateOptionsMenu() {
             invalidateMenu();
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public boolean onShouldShowRequestPermissionRationale(String str) {
             return ActivityCompat.shouldShowRequestPermissionRationale(FragmentActivity.this, str);
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public boolean onHasWindowAnimations() {
             return FragmentActivity.this.getWindow() != null;
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback
+        @Override
         public int onGetWindowAnimations() {
             Window window = FragmentActivity.this.getWindow();
             if (window == null) {
@@ -382,93 +364,93 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
             return window.getAttributes().windowAnimations;
         }
 
-        @Override // androidx.fragment.app.FragmentOnAttachListener
+        @Override
         public void onAttachFragment(FragmentManager fragmentManager, Fragment fragment) {
             FragmentActivity.this.onAttachFragment(fragment);
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback, androidx.fragment.app.FragmentContainer
+        @Override
         public View onFindViewById(int i) {
             return FragmentActivity.this.findViewById(i);
         }
 
-        @Override // androidx.fragment.app.FragmentHostCallback, androidx.fragment.app.FragmentContainer
+        @Override
         public boolean onHasView() {
             Window window = FragmentActivity.this.getWindow();
             return (window == null || window.peekDecorView() == null) ? false : true;
         }
 
-        @Override // androidx.activity.result.ActivityResultRegistryOwner
+        @Override
         public ActivityResultRegistry getActivityResultRegistry() {
             return FragmentActivity.this.getActivityResultRegistry();
         }
 
-        @Override // androidx.savedstate.SavedStateRegistryOwner
+        @Override
         public SavedStateRegistry getSavedStateRegistry() {
             return FragmentActivity.this.getSavedStateRegistry();
         }
 
-        @Override // androidx.core.content.OnConfigurationChangedProvider
+        @Override
         public void addOnConfigurationChangedListener(Consumer<Configuration> consumer) {
             FragmentActivity.this.addOnConfigurationChangedListener(consumer);
         }
 
-        @Override // androidx.core.content.OnConfigurationChangedProvider
+        @Override
         public void removeOnConfigurationChangedListener(Consumer<Configuration> consumer) {
             FragmentActivity.this.removeOnConfigurationChangedListener(consumer);
         }
 
-        @Override // androidx.core.content.OnTrimMemoryProvider
+        @Override
         public void addOnTrimMemoryListener(Consumer<Integer> consumer) {
             FragmentActivity.this.addOnTrimMemoryListener(consumer);
         }
 
-        @Override // androidx.core.content.OnTrimMemoryProvider
+        @Override
         public void removeOnTrimMemoryListener(Consumer<Integer> consumer) {
             FragmentActivity.this.removeOnTrimMemoryListener(consumer);
         }
 
-        @Override // androidx.core.app.OnMultiWindowModeChangedProvider
+        @Override
         public void addOnMultiWindowModeChangedListener(Consumer<MultiWindowModeChangedInfo> consumer) {
             FragmentActivity.this.addOnMultiWindowModeChangedListener(consumer);
         }
 
-        @Override // androidx.core.app.OnMultiWindowModeChangedProvider
+        @Override
         public void removeOnMultiWindowModeChangedListener(Consumer<MultiWindowModeChangedInfo> consumer) {
             FragmentActivity.this.removeOnMultiWindowModeChangedListener(consumer);
         }
 
-        @Override // androidx.core.app.OnPictureInPictureModeChangedProvider
+        @Override
         public void addOnPictureInPictureModeChangedListener(Consumer<PictureInPictureModeChangedInfo> consumer) {
             FragmentActivity.this.addOnPictureInPictureModeChangedListener(consumer);
         }
 
-        @Override // androidx.core.app.OnPictureInPictureModeChangedProvider
+        @Override
         public void removeOnPictureInPictureModeChangedListener(Consumer<PictureInPictureModeChangedInfo> consumer) {
             FragmentActivity.this.removeOnPictureInPictureModeChangedListener(consumer);
         }
 
-        @Override // androidx.core.view.MenuHost
+        @Override
         public void addMenuProvider(MenuProvider menuProvider) {
             FragmentActivity.this.addMenuProvider(menuProvider);
         }
 
-        @Override // androidx.core.view.MenuHost
+        @Override
         public void addMenuProvider(MenuProvider menuProvider, LifecycleOwner lifecycleOwner) {
             FragmentActivity.this.addMenuProvider(menuProvider, lifecycleOwner);
         }
 
-        @Override // androidx.core.view.MenuHost
+        @Override
         public void addMenuProvider(MenuProvider menuProvider, LifecycleOwner lifecycleOwner, Lifecycle.State state) {
             FragmentActivity.this.addMenuProvider(menuProvider, lifecycleOwner, state);
         }
 
-        @Override // androidx.core.view.MenuHost
+        @Override
         public void removeMenuProvider(MenuProvider menuProvider) {
             FragmentActivity.this.removeMenuProvider(menuProvider);
         }
 
-        @Override // androidx.core.view.MenuHost
+        @Override
         public void invalidateMenu() {
             FragmentActivity.this.invalidateMenu();
         }

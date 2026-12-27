@@ -1,7 +1,6 @@
 package com.google.common.collect;
 
 import com.google.common.base.Function;
-import com.google.common.base.Objects;
 import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
@@ -17,19 +16,18 @@ import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import javax.annotation.CheckForNull;
 import kotlin.text.Typography;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Iterators {
     private Iterators() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> UnmodifiableIterator<T> emptyIterator() {
+    static <T> UnmodifiableIterator<T> emptyIterator() {
         return emptyListIterator();
     }
 
@@ -37,29 +35,26 @@ public final class Iterators {
         return (UnmodifiableListIterator<T>) ArrayItr.EMPTY;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum EmptyModifiableIterator implements Iterator<Object> {
+    private enum EmptyModifiableIterator implements Iterator<Object> {
         INSTANCE;
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return false;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public Object next() {
             throw new NoSuchElementException();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             CollectPreconditions.checkRemove(false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> Iterator<T> emptyModifiableIterator() {
+    static <T> Iterator<T> emptyModifiableIterator() {
         return EmptyModifiableIterator.INSTANCE;
     }
 
@@ -68,13 +63,13 @@ public final class Iterators {
         if (iterator instanceof UnmodifiableIterator) {
             return (UnmodifiableIterator) iterator;
         }
-        return new UnmodifiableIterator<T>() { // from class: com.google.common.collect.Iterators.1
-            @Override // java.util.Iterator
+        return new UnmodifiableIterator<T>() {
+            @Override
             public boolean hasNext() {
                 return iterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public T next() {
                 return (T) iterator.next();
@@ -149,19 +144,31 @@ public final class Iterators {
         return z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:4:0x0006  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean elementsEqual(Iterator<?> iterator1, Iterator<?> iterator2) {
-        while (iterator1.hasNext()) {
-            if (!iterator2.hasNext() || !Objects.equal(iterator1.next(), iterator2.next())) {
-                return false;
-            }
-            while (iterator1.hasNext()) {
-            }
-        }
-        return !iterator2.hasNext();
+    public static boolean elementsEqual(java.util.Iterator<?> r3, java.util.Iterator<?> r4) {
+        /*
+        L0:
+            boolean r0 = r3.hasNext()
+            if (r0 == 0) goto L1d
+            boolean r0 = r4.hasNext()
+            r1 = 0
+            if (r0 != 0) goto Le
+            return r1
+        Le:
+            java.lang.Object r0 = r3.next()
+            java.lang.Object r2 = r4.next()
+            boolean r0 = com.google.common.base.Objects.equal(r0, r2)
+            if (r0 != 0) goto L0
+            return r1
+        L1d:
+            boolean r3 = r4.hasNext()
+            r3 = r3 ^ 1
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.Iterators.elementsEqual(java.util.Iterator, java.util.Iterator):boolean");
     }
 
     public static String toString(Iterator<?> iterator) {
@@ -223,15 +230,15 @@ public final class Iterators {
 
     public static <T> Iterator<T> cycle(final Iterable<T> iterable) {
         Preconditions.checkNotNull(iterable);
-        return new Iterator<T>() { // from class: com.google.common.collect.Iterators.2
+        return new Iterator<T>() {
             Iterator<T> iterator = Iterators.emptyModifiableIterator();
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.iterator.hasNext() || iterable.iterator().hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public T next() {
                 if (!this.iterator.hasNext()) {
@@ -244,7 +251,7 @@ public final class Iterators {
                 return this.iterator.next();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 this.iterator.remove();
             }
@@ -257,21 +264,20 @@ public final class Iterators {
     }
 
     private static <I extends Iterator<?>> Iterator<I> consumingForArray(final I... elements) {
-        return new UnmodifiableIterator<I>() { // from class: com.google.common.collect.Iterators.3
+        return new UnmodifiableIterator<I>() {
             int index = 0;
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.index < elements.length;
             }
 
-            /* JADX WARN: Incorrect return type in method signature: ()TI; */
-            @Override // java.util.Iterator
+            @Override
             public Iterator next() {
                 if (!hasNext()) {
                     throw new NoSuchElementException();
                 }
-                Iterator it = (Iterator) java.util.Objects.requireNonNull(elements[this.index]);
+                Iterator it = (Iterator) Objects.requireNonNull(elements[this.index]);
                 Iterator[] itArr = elements;
                 int i = this.index;
                 itArr[i] = null;
@@ -329,13 +335,13 @@ public final class Iterators {
     private static <T> UnmodifiableIterator<List<T>> partitionImpl(final Iterator<T> iterator, final int size, final boolean pad) {
         Preconditions.checkNotNull(iterator);
         Preconditions.checkArgument(size > 0);
-        return new UnmodifiableIterator<List<T>>() { // from class: com.google.common.collect.Iterators.4
-            @Override // java.util.Iterator
+        return new UnmodifiableIterator<List<T>>() {
+            @Override
             public boolean hasNext() {
                 return iterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public List<T> next() {
                 if (!hasNext()) {
                     throw new NoSuchElementException();
@@ -358,8 +364,8 @@ public final class Iterators {
     public static <T> UnmodifiableIterator<T> filter(final Iterator<T> unfiltered, final Predicate<? super T> retainIfTrue) {
         Preconditions.checkNotNull(unfiltered);
         Preconditions.checkNotNull(retainIfTrue);
-        return new AbstractIterator<T>() { // from class: com.google.common.collect.Iterators.5
-            @Override // com.google.common.collect.AbstractIterator
+        return new AbstractIterator<T>() {
+            @Override
             @CheckForNull
             protected T computeNext() {
                 while (unfiltered.hasNext()) {
@@ -404,7 +410,6 @@ public final class Iterators {
         throw new NoSuchElementException();
     }
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [T, java.lang.Object] */
     @CheckForNull
     public static <T> T find(Iterator<? extends T> iterator, Predicate<? super T> predicate, @CheckForNull T defaultValue) {
         Preconditions.checkNotNull(iterator);
@@ -444,11 +449,10 @@ public final class Iterators {
 
     public static <F, T> Iterator<T> transform(Iterator<F> fromIterator, final Function<? super F, ? extends T> function) {
         Preconditions.checkNotNull(function);
-        return new TransformedIterator<F, T>(fromIterator) { // from class: com.google.common.collect.Iterators.6
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.TransformedIterator
+        return new TransformedIterator<F, T>(fromIterator) {
+            @Override
             @ParametricNullness
-            public T transform(@ParametricNullness F from) {
+            T transform(@ParametricNullness F from) {
                 return (T) function.apply(from);
             }
         };
@@ -471,8 +475,7 @@ public final class Iterators {
         return (T) getNext(iterator, defaultValue);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkNonnegative(int position) {
+    static void checkNonnegative(int position) {
         if (position < 0) {
             throw new IndexOutOfBoundsException("position (" + position + ") must not be negative");
         }
@@ -511,15 +514,15 @@ public final class Iterators {
     public static <T> Iterator<T> limit(final Iterator<T> iterator, final int limitSize) {
         Preconditions.checkNotNull(iterator);
         Preconditions.checkArgument(limitSize >= 0, "limit is negative");
-        return new Iterator<T>() { // from class: com.google.common.collect.Iterators.7
+        return new Iterator<T>() {
             private int count;
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.count < limitSize && iterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public T next() {
                 if (!hasNext()) {
@@ -529,7 +532,7 @@ public final class Iterators {
                 return (T) iterator.next();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 iterator.remove();
             }
@@ -538,13 +541,13 @@ public final class Iterators {
 
     public static <T> Iterator<T> consumingIterator(final Iterator<T> iterator) {
         Preconditions.checkNotNull(iterator);
-        return new UnmodifiableIterator<T>() { // from class: com.google.common.collect.Iterators.8
-            @Override // java.util.Iterator
+        return new UnmodifiableIterator<T>() {
+            @Override
             public boolean hasNext() {
                 return iterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public T next() {
                 T t = (T) iterator.next();
@@ -558,9 +561,8 @@ public final class Iterators {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static <T> T pollNext(Iterator<T> iterator) {
+    static <T> T pollNext(Iterator<T> iterator) {
         if (iterator.hasNext()) {
             T next = iterator.next();
             iterator.remove();
@@ -569,8 +571,7 @@ public final class Iterators {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void clear(Iterator<?> iterator) {
+    static void clear(Iterator<?> iterator) {
         Preconditions.checkNotNull(iterator);
         while (iterator.hasNext()) {
             iterator.next();
@@ -591,9 +592,7 @@ public final class Iterators {
         return new ArrayItr(array, position);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ArrayItr<T> extends AbstractIndexedListIterator<T> {
+    private static final class ArrayItr<T> extends AbstractIndexedListIterator<T> {
         static final UnmodifiableListIterator<Object> EMPTY = new ArrayItr(new Object[0], 0);
         private final T[] array;
 
@@ -602,7 +601,7 @@ public final class Iterators {
             this.array = array;
         }
 
-        @Override // com.google.common.collect.AbstractIndexedListIterator
+        @Override
         @ParametricNullness
         protected T get(int index) {
             return this.array[index];
@@ -613,7 +612,6 @@ public final class Iterators {
         return new SingletonIterator(value);
     }
 
-    /* loaded from: classes4.dex */
     private static final class SingletonIterator<T> extends UnmodifiableIterator<T> {
         private boolean done;
         private final T value;
@@ -622,12 +620,12 @@ public final class Iterators {
             this.value = value;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return !this.done;
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public T next() {
             if (this.done) {
@@ -640,13 +638,13 @@ public final class Iterators {
 
     public static <T> UnmodifiableIterator<T> forEnumeration(final Enumeration<T> enumeration) {
         Preconditions.checkNotNull(enumeration);
-        return new UnmodifiableIterator<T>() { // from class: com.google.common.collect.Iterators.9
-            @Override // java.util.Iterator
+        return new UnmodifiableIterator<T>() {
+            @Override
             public boolean hasNext() {
                 return enumeration.hasMoreElements();
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public T next() {
                 return (T) enumeration.nextElement();
@@ -656,13 +654,13 @@ public final class Iterators {
 
     public static <T> Enumeration<T> asEnumeration(final Iterator<T> iterator) {
         Preconditions.checkNotNull(iterator);
-        return new Enumeration<T>() { // from class: com.google.common.collect.Iterators.10
-            @Override // java.util.Enumeration
+        return new Enumeration<T>() {
+            @Override
             public boolean hasMoreElements() {
                 return iterator.hasNext();
             }
 
-            @Override // java.util.Enumeration
+            @Override
             @ParametricNullness
             public T nextElement() {
                 return (T) iterator.next();
@@ -670,9 +668,7 @@ public final class Iterators {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class PeekingImpl<E> implements PeekingIterator<E> {
+    private static class PeekingImpl<E> implements PeekingIterator<E> {
         private boolean hasPeeked;
         private final Iterator<? extends E> iterator;
         @CheckForNull
@@ -682,12 +678,12 @@ public final class Iterators {
             this.iterator = (Iterator) Preconditions.checkNotNull(iterator);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.hasPeeked || this.iterator.hasNext();
         }
 
-        @Override // com.google.common.collect.PeekingIterator, java.util.Iterator
+        @Override
         @ParametricNullness
         public E next() {
             if (!this.hasPeeked) {
@@ -699,13 +695,13 @@ public final class Iterators {
             return e;
         }
 
-        @Override // com.google.common.collect.PeekingIterator, java.util.Iterator
+        @Override
         public void remove() {
             Preconditions.checkState(!this.hasPeeked, "Can't remove after you've peeked at next");
             this.iterator.remove();
         }
 
-        @Override // com.google.common.collect.PeekingIterator
+        @Override
         @ParametricNullness
         public E peek() {
             if (!this.hasPeeked) {
@@ -734,14 +730,12 @@ public final class Iterators {
         return new MergingIterator(iterators, comparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class MergingIterator<T> extends UnmodifiableIterator<T> {
+    private static class MergingIterator<T> extends UnmodifiableIterator<T> {
         final Queue<PeekingIterator<T>> queue;
 
         public MergingIterator(Iterable<? extends Iterator<? extends T>> iterators, final Comparator<? super T> itemComparator) {
-            this.queue = new PriorityQueue(2, new Comparator() { // from class: com.google.common.collect.Iterators$MergingIterator$$ExternalSyntheticLambda0
-                @Override // java.util.Comparator
+            this.queue = new PriorityQueue(2, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compare;
                     compare = itemComparator.compare(((PeekingIterator) obj).peek(), ((PeekingIterator) obj2).peek());
@@ -755,12 +749,12 @@ public final class Iterators {
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return !this.queue.isEmpty();
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public T next() {
             PeekingIterator<T> remove = this.queue.remove();
@@ -772,9 +766,7 @@ public final class Iterators {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ConcatenatedIterator<T> implements Iterator<T> {
+    private static class ConcatenatedIterator<T> implements Iterator<T> {
         private Iterator<? extends T> iterator = Iterators.emptyIterator();
         @CheckForNull
         private Deque<Iterator<? extends Iterator<? extends T>>> metaIterators;
@@ -803,7 +795,7 @@ public final class Iterators {
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             while (!((Iterator) Preconditions.checkNotNull(this.iterator)).hasNext()) {
                 Iterator<? extends Iterator<? extends T>> topMetaIterator = getTopMetaIterator();
@@ -831,7 +823,7 @@ public final class Iterators {
             return true;
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public T next() {
             if (hasNext()) {
@@ -842,7 +834,7 @@ public final class Iterators {
             throw new NoSuchElementException();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             Iterator<? extends T> it = this.toRemove;
             if (it == null) {

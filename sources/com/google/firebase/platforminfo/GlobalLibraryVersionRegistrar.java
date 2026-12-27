@@ -3,7 +3,6 @@ package com.google.firebase.platforminfo;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class GlobalLibraryVersionRegistrar {
     private static volatile GlobalLibraryVersionRegistrar INSTANCE;
     private final Set<LibraryVersion> infos = new HashSet();
@@ -17,8 +16,7 @@ public class GlobalLibraryVersionRegistrar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Set<LibraryVersion> getRegisteredVersions() {
+    Set<LibraryVersion> getRegisteredVersions() {
         Set<LibraryVersion> unmodifiableSet;
         synchronized (this.infos) {
             unmodifiableSet = Collections.unmodifiableSet(this.infos);

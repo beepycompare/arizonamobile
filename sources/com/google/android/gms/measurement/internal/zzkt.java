@@ -2,21 +2,17 @@ package com.google.android.gms.measurement.internal;
 
 import android.content.SharedPreferences;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzkt implements Runnable {
-    final /* synthetic */ zzba zza;
-    final /* synthetic */ zzlj zzb;
+final class zzkt implements Runnable {
+    final zzba zza;
+    final zzlj zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkt(zzlj zzljVar, zzba zzbaVar) {
+    zzkt(zzlj zzljVar, zzba zzbaVar) {
         this.zza = zzbaVar;
         Objects.requireNonNull(zzljVar);
         this.zzb = zzljVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzlj zzljVar = this.zzb;
         zzic zzicVar = zzljVar.zzu;

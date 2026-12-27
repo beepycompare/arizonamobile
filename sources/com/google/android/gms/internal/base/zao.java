@@ -2,8 +2,6 @@ package com.google.android.gms.internal.base;
 
 import android.os.Handler;
 import android.os.Looper;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class zao extends Handler {
     private final Looper zaa;
 

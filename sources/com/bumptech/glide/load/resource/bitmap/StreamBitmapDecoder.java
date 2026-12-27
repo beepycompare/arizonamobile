@@ -11,7 +11,6 @@ import com.bumptech.glide.util.ExceptionPassthroughInputStream;
 import com.bumptech.glide.util.MarkEnforcingInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class StreamBitmapDecoder implements ResourceDecoder<InputStream, Bitmap> {
     private final ArrayPool byteArrayPool;
     private final Downsampler downsampler;
@@ -21,12 +20,12 @@ public class StreamBitmapDecoder implements ResourceDecoder<InputStream, Bitmap>
         this.byteArrayPool = arrayPool;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(InputStream inputStream, Options options) {
         return this.downsampler.handles(inputStream);
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<Bitmap> decode(InputStream inputStream, int i, int i2, Options options) throws IOException {
         boolean z;
         RecyclableBufferedInputStream recyclableBufferedInputStream;
@@ -48,9 +47,7 @@ public class StreamBitmapDecoder implements ResourceDecoder<InputStream, Bitmap>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class UntrustedCallbacks implements Downsampler.DecodeCallbacks {
+    static class UntrustedCallbacks implements Downsampler.DecodeCallbacks {
         private final RecyclableBufferedInputStream bufferedStream;
         private final ExceptionPassthroughInputStream exceptionStream;
 
@@ -59,12 +56,12 @@ public class StreamBitmapDecoder implements ResourceDecoder<InputStream, Bitmap>
             this.exceptionStream = exceptionPassthroughInputStream;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.Downsampler.DecodeCallbacks
+        @Override
         public void onObtainBounds() {
             this.bufferedStream.fixMarkLimit();
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.Downsampler.DecodeCallbacks
+        @Override
         public void onDecodeComplete(BitmapPool bitmapPool, Bitmap bitmap) throws IOException {
             IOException exception = this.exceptionStream.getException();
             if (exception != null) {

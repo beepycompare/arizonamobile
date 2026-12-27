@@ -1,7 +1,6 @@
 package androidx.viewpager.widget;
 
 import android.content.Context;
-import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.database.DataSetObserver;
 import android.graphics.Canvas;
@@ -13,10 +12,8 @@ import android.os.Parcelable;
 import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.view.FocusFinder;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
-import android.view.SoundEffectConstants;
 import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -42,7 +39,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ViewPager extends ViewGroup {
     private static final int CLOSE_ENOUGH = 2;
     private static final boolean DEBUG = false;
@@ -118,14 +114,14 @@ public class ViewPager extends ViewGroup {
     private int mTouchSlop;
     private VelocityTracker mVelocityTracker;
     static final int[] LAYOUT_ATTRS = {16842931};
-    private static final Comparator<ItemInfo> COMPARATOR = new Comparator<ItemInfo>() { // from class: androidx.viewpager.widget.ViewPager.1
-        @Override // java.util.Comparator
+    private static final Comparator<ItemInfo> COMPARATOR = new Comparator<ItemInfo>() {
+        @Override
         public int compare(ItemInfo itemInfo, ItemInfo itemInfo2) {
             return itemInfo.position - itemInfo2.position;
         }
     };
-    private static final Interpolator sInterpolator = new Interpolator() { // from class: androidx.viewpager.widget.ViewPager.2
-        @Override // android.animation.TimeInterpolator
+    private static final Interpolator sInterpolator = new Interpolator() {
+        @Override
         public float getInterpolation(float f) {
             float f2 = f - 1.0f;
             return (f2 * f2 * f2 * f2 * f2) + 1.0f;
@@ -136,16 +132,13 @@ public class ViewPager extends ViewGroup {
     @Target({ElementType.TYPE})
     @Inherited
     @Retention(RetentionPolicy.RUNTIME)
-    /* loaded from: classes3.dex */
     public @interface DecorView {
     }
 
-    /* loaded from: classes3.dex */
     public interface OnAdapterChangeListener {
         void onAdapterChanged(ViewPager viewPager, PagerAdapter pagerAdapter, PagerAdapter pagerAdapter2);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnPageChangeListener {
         void onPageScrollStateChanged(int i);
 
@@ -154,29 +147,25 @@ public class ViewPager extends ViewGroup {
         void onPageSelected(int i);
     }
 
-    /* loaded from: classes3.dex */
     public interface PageTransformer {
         void transformPage(View view, float f);
     }
 
-    /* loaded from: classes3.dex */
     public static class SimpleOnPageChangeListener implements OnPageChangeListener {
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageScrollStateChanged(int i) {
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageScrolled(int i, float f, int i2) {
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageSelected(int i) {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class ItemInfo {
+    static class ItemInfo {
         Object object;
         float offset;
         int position;
@@ -201,8 +190,8 @@ public class ViewPager extends ViewGroup {
         this.mActivePointerId = -1;
         this.mFirstLayout = true;
         this.mNeedCalculatePageOffsets = false;
-        this.mEndScrollRunnable = new Runnable() { // from class: androidx.viewpager.widget.ViewPager.3
-            @Override // java.lang.Runnable
+        this.mEndScrollRunnable = new Runnable() {
+            @Override
             public void run() {
                 ViewPager.this.setScrollState(0);
                 ViewPager.this.populate();
@@ -226,8 +215,8 @@ public class ViewPager extends ViewGroup {
         this.mActivePointerId = -1;
         this.mFirstLayout = true;
         this.mNeedCalculatePageOffsets = false;
-        this.mEndScrollRunnable = new Runnable() { // from class: androidx.viewpager.widget.ViewPager.3
-            @Override // java.lang.Runnable
+        this.mEndScrollRunnable = new Runnable() {
+            @Override
             public void run() {
                 ViewPager.this.setScrollState(0);
                 ViewPager.this.populate();
@@ -257,10 +246,10 @@ public class ViewPager extends ViewGroup {
         if (ViewCompat.getImportantForAccessibility(this) == 0) {
             ViewCompat.setImportantForAccessibility(this, 1);
         }
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
+        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() {
             private final Rect mTempRect = new Rect();
 
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 WindowInsetsCompat onApplyWindowInsets = ViewCompat.onApplyWindowInsets(view, windowInsetsCompat);
                 if (onApplyWindowInsets.isConsumed()) {
@@ -284,7 +273,7 @@ public class ViewPager extends ViewGroup {
         });
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         removeCallbacks(this.mEndScrollRunnable);
         Scroller scroller = this.mScroller;
@@ -503,7 +492,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected int getChildDrawingOrder(int i, int i2) {
         if (this.mDrawingOrder == 2) {
             i2 = (i - 1) - i2;
@@ -511,8 +500,7 @@ public class ViewPager extends ViewGroup {
         return ((LayoutParams) this.mDrawingOrderedChildren.get(i2).getLayoutParams()).childIndex;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public OnPageChangeListener setInternalPageChangeListener(OnPageChangeListener onPageChangeListener) {
+    OnPageChangeListener setInternalPageChangeListener(OnPageChangeListener onPageChangeListener) {
         OnPageChangeListener onPageChangeListener2 = this.mInternalPageChangeListener;
         this.mInternalPageChangeListener = onPageChangeListener;
         return onPageChangeListener2;
@@ -558,12 +546,12 @@ public class ViewPager extends ViewGroup {
         setPageMarginDrawable(ContextCompat.getDrawable(getContext(), i));
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean verifyDrawable(Drawable drawable) {
         return super.verifyDrawable(drawable) || drawable == this.mMarginDrawable;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         Drawable drawable = this.mMarginDrawable;
@@ -693,166 +681,16 @@ public class ViewPager extends ViewGroup {
         populate(this.mCurItem);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0065, code lost:
-        if (r8.position == r17.mCurItem) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x006b, code lost:
-        r8 = null;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    void populate(int i) {
-        ItemInfo itemInfo;
-        String hexString;
-        ItemInfo itemInfo2;
-        ItemInfo infoForChild;
-        ItemInfo itemInfo3;
-        int i2 = this.mCurItem;
-        if (i2 != i) {
-            itemInfo = infoForPosition(i2);
-            this.mCurItem = i;
-        } else {
-            itemInfo = null;
-        }
-        if (this.mAdapter == null) {
-            sortChildDrawingOrder();
-        } else if (this.mPopulatePending) {
-            sortChildDrawingOrder();
-        } else if (getWindowToken() != null) {
-            this.mAdapter.startUpdate((ViewGroup) this);
-            int i3 = this.mOffscreenPageLimit;
-            int max = Math.max(0, this.mCurItem - i3);
-            int count = this.mAdapter.getCount();
-            int min = Math.min(count - 1, this.mCurItem + i3);
-            if (count != this.mExpectedAdapterCount) {
-                try {
-                    hexString = getResources().getResourceName(getId());
-                } catch (Resources.NotFoundException unused) {
-                    hexString = Integer.toHexString(getId());
-                }
-                throw new IllegalStateException("The application's PagerAdapter changed the adapter's contents without calling PagerAdapter#notifyDataSetChanged! Expected adapter item count: " + this.mExpectedAdapterCount + ", found: " + count + " Pager id: " + hexString + " Pager class: " + getClass() + " Problematic adapter: " + this.mAdapter.getClass());
-            }
-            int i4 = 0;
-            while (true) {
-                if (i4 >= this.mItems.size()) {
-                    break;
-                }
-                itemInfo2 = this.mItems.get(i4);
-                if (itemInfo2.position < this.mCurItem) {
-                    i4++;
-                }
-            }
-            if (itemInfo2 == null && count > 0) {
-                itemInfo2 = addNewItem(this.mCurItem, i4);
-            }
-            if (itemInfo2 != null) {
-                int i5 = i4 - 1;
-                ItemInfo itemInfo4 = i5 >= 0 ? this.mItems.get(i5) : null;
-                int clientWidth = getClientWidth();
-                float paddingLeft = clientWidth <= 0 ? 0.0f : (2.0f - itemInfo2.widthFactor) + (getPaddingLeft() / clientWidth);
-                float f = 0.0f;
-                for (int i6 = this.mCurItem - 1; i6 >= 0; i6--) {
-                    if (f < paddingLeft || i6 >= max) {
-                        if (itemInfo4 != null && i6 == itemInfo4.position) {
-                            f += itemInfo4.widthFactor;
-                            i5--;
-                            if (i5 >= 0) {
-                                itemInfo3 = this.mItems.get(i5);
-                                itemInfo4 = itemInfo3;
-                            }
-                            itemInfo3 = null;
-                            itemInfo4 = itemInfo3;
-                        } else {
-                            f += addNewItem(i6, i5 + 1).widthFactor;
-                            i4++;
-                            if (i5 >= 0) {
-                                itemInfo3 = this.mItems.get(i5);
-                                itemInfo4 = itemInfo3;
-                            }
-                            itemInfo3 = null;
-                            itemInfo4 = itemInfo3;
-                        }
-                    } else if (itemInfo4 == null) {
-                        break;
-                    } else {
-                        if (i6 == itemInfo4.position && !itemInfo4.scrolling) {
-                            this.mItems.remove(i5);
-                            this.mAdapter.destroyItem((ViewGroup) this, i6, itemInfo4.object);
-                            i5--;
-                            i4--;
-                            if (i5 >= 0) {
-                                itemInfo3 = this.mItems.get(i5);
-                                itemInfo4 = itemInfo3;
-                            }
-                            itemInfo3 = null;
-                            itemInfo4 = itemInfo3;
-                        }
-                    }
-                }
-                float f2 = itemInfo2.widthFactor;
-                int i7 = i4 + 1;
-                if (f2 < 2.0f) {
-                    ItemInfo itemInfo5 = i7 < this.mItems.size() ? this.mItems.get(i7) : null;
-                    float paddingRight = clientWidth <= 0 ? 0.0f : (getPaddingRight() / clientWidth) + 2.0f;
-                    int i8 = this.mCurItem;
-                    while (true) {
-                        i8++;
-                        if (i8 >= count) {
-                            break;
-                        } else if (f2 < paddingRight || i8 <= min) {
-                            if (itemInfo5 != null && i8 == itemInfo5.position) {
-                                f2 += itemInfo5.widthFactor;
-                                i7++;
-                                if (i7 < this.mItems.size()) {
-                                    itemInfo5 = this.mItems.get(i7);
-                                }
-                            } else {
-                                ItemInfo addNewItem = addNewItem(i8, i7);
-                                i7++;
-                                f2 += addNewItem.widthFactor;
-                                itemInfo5 = i7 < this.mItems.size() ? this.mItems.get(i7) : null;
-                            }
-                        } else if (itemInfo5 == null) {
-                            break;
-                        } else if (i8 == itemInfo5.position && !itemInfo5.scrolling) {
-                            this.mItems.remove(i7);
-                            this.mAdapter.destroyItem((ViewGroup) this, i8, itemInfo5.object);
-                            if (i7 < this.mItems.size()) {
-                                itemInfo5 = this.mItems.get(i7);
-                            }
-                        }
-                    }
-                }
-                calculatePageOffsets(itemInfo2, i4, itemInfo);
-                this.mAdapter.setPrimaryItem((ViewGroup) this, this.mCurItem, itemInfo2.object);
-            }
-            this.mAdapter.finishUpdate((ViewGroup) this);
-            int childCount = getChildCount();
-            for (int i9 = 0; i9 < childCount; i9++) {
-                View childAt = getChildAt(i9);
-                LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                layoutParams.childIndex = i9;
-                if (!layoutParams.isDecor && layoutParams.widthFactor == 0.0f && (infoForChild = infoForChild(childAt)) != null) {
-                    layoutParams.widthFactor = infoForChild.widthFactor;
-                    layoutParams.position = infoForChild.position;
-                }
-            }
-            sortChildDrawingOrder();
-            if (hasFocus()) {
-                View findFocus = findFocus();
-                ItemInfo infoForAnyChild = findFocus != null ? infoForAnyChild(findFocus) : null;
-                if (infoForAnyChild == null || infoForAnyChild.position != this.mCurItem) {
-                    for (int i10 = 0; i10 < getChildCount(); i10++) {
-                        View childAt2 = getChildAt(i10);
-                        ItemInfo infoForChild2 = infoForChild(childAt2);
-                        if (infoForChild2 != null && infoForChild2.position == this.mCurItem && childAt2.requestFocus(2)) {
-                            return;
-                        }
-                    }
-                }
-            }
-        }
+    void populate(int r18) {
+        /*
+            Method dump skipped, instructions count: 625
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.viewpager.widget.ViewPager.populate(int):void");
     }
 
     private void sortChildDrawingOrder() {
@@ -968,21 +806,19 @@ public class ViewPager extends ViewGroup {
         this.mNeedCalculatePageOffsets = false;
     }
 
-    /* loaded from: classes3.dex */
     public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.viewpager.widget.ViewPager.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -995,7 +831,7 @@ public class ViewPager extends ViewGroup {
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.position);
@@ -1015,7 +851,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.position = this.mCurItem;
@@ -1026,7 +862,7 @@ public class ViewPager extends ViewGroup {
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -1045,7 +881,7 @@ public class ViewPager extends ViewGroup {
         this.mRestoredClassLoader = savedState.loader;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (!checkLayoutParams(layoutParams)) {
             layoutParams = generateLayoutParams(layoutParams);
@@ -1067,7 +903,7 @@ public class ViewPager extends ViewGroup {
         return view.getClass().getAnnotation(DecorView.class) != null;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
+    @Override
     public void removeView(View view) {
         if (this.mInLayout) {
             removeViewInLayout(view);
@@ -1110,13 +946,13 @@ public class ViewPager extends ViewGroup {
         return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.mFirstLayout = true;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         LayoutParams layoutParams;
         LayoutParams layoutParams2;
@@ -1190,7 +1026,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i != i3) {
@@ -1217,117 +1053,20 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0090  */
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        boolean z2;
-        ItemInfo infoForChild;
-        int max;
-        int i5;
-        int max2;
-        int i6;
-        int childCount = getChildCount();
-        int i7 = i3 - i;
-        int i8 = i4 - i2;
-        int paddingLeft = getPaddingLeft();
-        int paddingTop = getPaddingTop();
-        int paddingRight = getPaddingRight();
-        int paddingBottom = getPaddingBottom();
-        int scrollX = getScrollX();
-        int i9 = 0;
-        for (int i10 = 0; i10 < childCount; i10++) {
-            View childAt = getChildAt(i10);
-            if (childAt.getVisibility() != 8) {
-                LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                if (layoutParams.isDecor) {
-                    int i11 = layoutParams.gravity & 7;
-                    int i12 = layoutParams.gravity & 112;
-                    if (i11 == 1) {
-                        max = Math.max((i7 - childAt.getMeasuredWidth()) / 2, paddingLeft);
-                    } else {
-                        if (i11 == 3) {
-                            i5 = childAt.getMeasuredWidth() + paddingLeft;
-                        } else if (i11 != 5) {
-                            i5 = paddingLeft;
-                        } else {
-                            max = (i7 - paddingRight) - childAt.getMeasuredWidth();
-                            paddingRight += childAt.getMeasuredWidth();
-                        }
-                        if (i12 != 16) {
-                            max2 = Math.max((i8 - childAt.getMeasuredHeight()) / 2, paddingTop);
-                        } else {
-                            if (i12 == 48) {
-                                i6 = childAt.getMeasuredHeight() + paddingTop;
-                            } else if (i12 != 80) {
-                                i6 = paddingTop;
-                            } else {
-                                max2 = (i8 - paddingBottom) - childAt.getMeasuredHeight();
-                                paddingBottom += childAt.getMeasuredHeight();
-                            }
-                            int i13 = paddingLeft + scrollX;
-                            childAt.layout(i13, paddingTop, childAt.getMeasuredWidth() + i13, paddingTop + childAt.getMeasuredHeight());
-                            i9++;
-                            paddingTop = i6;
-                            paddingLeft = i5;
-                        }
-                        int i14 = max2;
-                        i6 = paddingTop;
-                        paddingTop = i14;
-                        int i132 = paddingLeft + scrollX;
-                        childAt.layout(i132, paddingTop, childAt.getMeasuredWidth() + i132, paddingTop + childAt.getMeasuredHeight());
-                        i9++;
-                        paddingTop = i6;
-                        paddingLeft = i5;
-                    }
-                    int i15 = max;
-                    i5 = paddingLeft;
-                    paddingLeft = i15;
-                    if (i12 != 16) {
-                    }
-                    int i142 = max2;
-                    i6 = paddingTop;
-                    paddingTop = i142;
-                    int i1322 = paddingLeft + scrollX;
-                    childAt.layout(i1322, paddingTop, childAt.getMeasuredWidth() + i1322, paddingTop + childAt.getMeasuredHeight());
-                    i9++;
-                    paddingTop = i6;
-                    paddingLeft = i5;
-                }
-            }
-        }
-        int i16 = (i7 - paddingLeft) - paddingRight;
-        for (int i17 = 0; i17 < childCount; i17++) {
-            View childAt2 = getChildAt(i17);
-            if (childAt2.getVisibility() != 8) {
-                LayoutParams layoutParams2 = (LayoutParams) childAt2.getLayoutParams();
-                if (!layoutParams2.isDecor && (infoForChild = infoForChild(childAt2)) != null) {
-                    float f = i16;
-                    int i18 = ((int) (infoForChild.offset * f)) + paddingLeft;
-                    if (layoutParams2.needsMeasure) {
-                        layoutParams2.needsMeasure = false;
-                        childAt2.measure(View.MeasureSpec.makeMeasureSpec((int) (f * layoutParams2.widthFactor), 1073741824), View.MeasureSpec.makeMeasureSpec((i8 - paddingTop) - paddingBottom, 1073741824));
-                    }
-                    childAt2.layout(i18, paddingTop, childAt2.getMeasuredWidth() + i18, childAt2.getMeasuredHeight() + paddingTop);
-                }
-            }
-        }
-        this.mTopPageBounds = paddingTop;
-        this.mBottomPageBounds = i8 - paddingBottom;
-        this.mDecorChildCount = i9;
-        if (this.mFirstLayout) {
-            z2 = false;
-            scrollToItem(this.mCurItem, false, 0, false);
-        } else {
-            z2 = false;
-        }
-        this.mFirstLayout = z2;
+    protected void onLayout(boolean r19, int r20, int r21, int r22, int r23) {
+        /*
+            Method dump skipped, instructions count: 286
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.viewpager.widget.ViewPager.onLayout(boolean, int, int, int, int):void");
     }
 
-    @Override // android.view.View
+    @Override
     public void computeScroll() {
         this.mIsScrollStarted = true;
         if (!this.mScroller.isFinished() && this.mScroller.computeScrollOffset()) {
@@ -1375,64 +1114,103 @@ public class ViewPager extends ViewGroup {
         throw new IllegalStateException("onPageScrolled did not call superclass implementation");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0064  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onPageScrolled(int i, float f, int i2) {
-        int max;
-        int i3;
-        int left;
-        if (this.mDecorChildCount > 0) {
-            int scrollX = getScrollX();
-            int paddingLeft = getPaddingLeft();
-            int paddingRight = getPaddingRight();
-            int width = getWidth();
-            int childCount = getChildCount();
-            for (int i4 = 0; i4 < childCount; i4++) {
-                View childAt = getChildAt(i4);
-                LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                if (layoutParams.isDecor) {
-                    int i5 = layoutParams.gravity & 7;
-                    if (i5 == 1) {
-                        max = Math.max((width - childAt.getMeasuredWidth()) / 2, paddingLeft);
-                    } else {
-                        if (i5 == 3) {
-                            i3 = childAt.getWidth() + paddingLeft;
-                        } else if (i5 != 5) {
-                            i3 = paddingLeft;
-                        } else {
-                            max = (width - paddingRight) - childAt.getMeasuredWidth();
-                            paddingRight += childAt.getMeasuredWidth();
-                        }
-                        left = (paddingLeft + scrollX) - childAt.getLeft();
-                        if (left != 0) {
-                            childAt.offsetLeftAndRight(left);
-                        }
-                        paddingLeft = i3;
-                    }
-                    int i6 = max;
-                    i3 = paddingLeft;
-                    paddingLeft = i6;
-                    left = (paddingLeft + scrollX) - childAt.getLeft();
-                    if (left != 0) {
-                    }
-                    paddingLeft = i3;
-                }
-            }
-        }
-        dispatchOnPageScrolled(i, f, i2);
-        if (this.mPageTransformer != null) {
-            int scrollX2 = getScrollX();
-            int childCount2 = getChildCount();
-            for (int i7 = 0; i7 < childCount2; i7++) {
-                View childAt2 = getChildAt(i7);
-                if (!((LayoutParams) childAt2.getLayoutParams()).isDecor) {
-                    this.mPageTransformer.transformPage(childAt2, (childAt2.getLeft() - scrollX2) / getClientWidth());
-                }
-            }
-        }
-        this.mCalledSuper = true;
+    protected void onPageScrolled(int r13, float r14, int r15) {
+        /*
+            r12 = this;
+            int r0 = r12.mDecorChildCount
+            r1 = 0
+            r2 = 1
+            if (r0 <= 0) goto L6b
+            int r0 = r12.getScrollX()
+            int r3 = r12.getPaddingLeft()
+            int r4 = r12.getPaddingRight()
+            int r5 = r12.getWidth()
+            int r6 = r12.getChildCount()
+            r7 = r1
+        L1b:
+            if (r7 >= r6) goto L6b
+            android.view.View r8 = r12.getChildAt(r7)
+            android.view.ViewGroup$LayoutParams r9 = r8.getLayoutParams()
+            androidx.viewpager.widget.ViewPager$LayoutParams r9 = (androidx.viewpager.widget.ViewPager.LayoutParams) r9
+            boolean r10 = r9.isDecor
+            if (r10 != 0) goto L2c
+            goto L68
+        L2c:
+            int r9 = r9.gravity
+            r9 = r9 & 7
+            if (r9 == r2) goto L4d
+            r10 = 3
+            if (r9 == r10) goto L47
+            r10 = 5
+            if (r9 == r10) goto L3a
+            r9 = r3
+            goto L5c
+        L3a:
+            int r9 = r5 - r4
+            int r10 = r8.getMeasuredWidth()
+            int r9 = r9 - r10
+            int r10 = r8.getMeasuredWidth()
+            int r4 = r4 + r10
+            goto L59
+        L47:
+            int r9 = r8.getWidth()
+            int r9 = r9 + r3
+            goto L5c
+        L4d:
+            int r9 = r8.getMeasuredWidth()
+            int r9 = r5 - r9
+            int r9 = r9 / 2
+            int r9 = java.lang.Math.max(r9, r3)
+        L59:
+            r11 = r9
+            r9 = r3
+            r3 = r11
+        L5c:
+            int r3 = r3 + r0
+            int r10 = r8.getLeft()
+            int r3 = r3 - r10
+            if (r3 == 0) goto L67
+            r8.offsetLeftAndRight(r3)
+        L67:
+            r3 = r9
+        L68:
+            int r7 = r7 + 1
+            goto L1b
+        L6b:
+            r12.dispatchOnPageScrolled(r13, r14, r15)
+            androidx.viewpager.widget.ViewPager$PageTransformer r13 = r12.mPageTransformer
+            if (r13 == 0) goto L9f
+            int r13 = r12.getScrollX()
+            int r14 = r12.getChildCount()
+        L7a:
+            if (r1 >= r14) goto L9f
+            android.view.View r15 = r12.getChildAt(r1)
+            android.view.ViewGroup$LayoutParams r0 = r15.getLayoutParams()
+            androidx.viewpager.widget.ViewPager$LayoutParams r0 = (androidx.viewpager.widget.ViewPager.LayoutParams) r0
+            boolean r0 = r0.isDecor
+            if (r0 == 0) goto L8b
+            goto L9c
+        L8b:
+            int r0 = r15.getLeft()
+            int r0 = r0 - r13
+            float r0 = (float) r0
+            int r3 = r12.getClientWidth()
+            float r3 = (float) r3
+            float r0 = r0 / r3
+            androidx.viewpager.widget.ViewPager$PageTransformer r3 = r12.mPageTransformer
+            r3.transformPage(r15, r0)
+        L9c:
+            int r1 = r1 + 1
+            goto L7a
+        L9f:
+            r12.mCalledSuper = r2
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.viewpager.widget.ViewPager.onPageScrolled(int, float, int):void");
     }
 
     private void dispatchOnPageScrolled(int i, float f, int i2) {
@@ -1548,7 +1326,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction() & 255;
         if (action == 3 || action == 1) {
@@ -1628,7 +1406,7 @@ public class ViewPager extends ViewGroup {
         return this.mIsBeingDragged;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         PagerAdapter pagerAdapter;
         if (this.mFakeDragging) {
@@ -1829,7 +1607,7 @@ public class ViewPager extends ViewGroup {
         return i;
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         PagerAdapter pagerAdapter;
         super.draw(canvas);
@@ -1865,7 +1643,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         int width;
         float f;
@@ -2021,7 +1799,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean canScrollHorizontally(int i) {
         if (this.mAdapter == null) {
             return false;
@@ -2048,7 +1826,7 @@ public class ViewPager extends ViewGroup {
         return z && view.canScrollHorizontally(-i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return super.dispatchKeyEvent(keyEvent) || executeKeyEvent(keyEvent);
     }
@@ -2081,73 +1859,119 @@ public class ViewPager extends ViewGroup {
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00cb  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean arrowScroll(int i) {
-        View findNextFocus;
-        boolean pageLeft;
-        View findFocus = findFocus();
-        if (findFocus != this) {
-            if (findFocus != null) {
-                for (ViewParent parent = findFocus.getParent(); parent instanceof ViewGroup; parent = parent.getParent()) {
-                    if (parent == this) {
-                        break;
-                    }
-                }
-                StringBuilder sb = new StringBuilder();
-                sb.append(findFocus.getClass().getSimpleName());
-                for (ViewParent parent2 = findFocus.getParent(); parent2 instanceof ViewGroup; parent2 = parent2.getParent()) {
-                    sb.append(" => ").append(parent2.getClass().getSimpleName());
-                }
-                Log.e(TAG, "arrowScroll tried to find focus based on non-child current focused view " + sb.toString());
-            }
-            findNextFocus = FocusFinder.getInstance().findNextFocus(this, findFocus, i);
-            if (findNextFocus != null || findNextFocus == findFocus) {
-                if (i != 17 || i == 1) {
-                    pageLeft = pageLeft();
-                } else {
-                    if (i == 66 || i == 2) {
-                        pageLeft = pageRight();
-                    }
-                    pageLeft = false;
-                }
-            } else if (i == 17) {
-                int i2 = getChildRectInPagerCoordinates(this.mTempRect, findNextFocus).left;
-                int i3 = getChildRectInPagerCoordinates(this.mTempRect, findFocus).left;
-                if (findFocus != null && i2 >= i3) {
-                    pageLeft = pageLeft();
-                } else {
-                    pageLeft = findNextFocus.requestFocus();
-                }
-            } else {
-                if (i == 66) {
-                    int i4 = getChildRectInPagerCoordinates(this.mTempRect, findNextFocus).left;
-                    int i5 = getChildRectInPagerCoordinates(this.mTempRect, findFocus).left;
-                    if (findFocus != null && i4 <= i5) {
-                        pageLeft = pageRight();
-                    } else {
-                        pageLeft = findNextFocus.requestFocus();
-                    }
-                }
-                pageLeft = false;
-            }
-            if (pageLeft) {
-                playSoundEffect(SoundEffectConstants.getContantForFocusDirection(i));
-            }
-            return pageLeft;
-        }
-        findFocus = null;
-        findNextFocus = FocusFinder.getInstance().findNextFocus(this, findFocus, i);
-        if (findNextFocus != null) {
-        }
-        if (i != 17) {
-        }
-        pageLeft = pageLeft();
-        if (pageLeft) {
-        }
-        return pageLeft;
+    public boolean arrowScroll(int r6) {
+        /*
+            r5 = this;
+            android.view.View r0 = r5.findFocus()
+            r1 = 0
+            if (r0 != r5) goto L9
+        L7:
+            r0 = r1
+            goto L62
+        L9:
+            if (r0 == 0) goto L62
+            android.view.ViewParent r2 = r0.getParent()
+        Lf:
+            boolean r3 = r2 instanceof android.view.ViewGroup
+            if (r3 == 0) goto L1b
+            if (r2 != r5) goto L16
+            goto L62
+        L16:
+            android.view.ViewParent r2 = r2.getParent()
+            goto Lf
+        L1b:
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder
+            r2.<init>()
+            java.lang.Class r3 = r0.getClass()
+            java.lang.String r3 = r3.getSimpleName()
+            r2.append(r3)
+            android.view.ViewParent r0 = r0.getParent()
+        L2f:
+            boolean r3 = r0 instanceof android.view.ViewGroup
+            if (r3 == 0) goto L49
+            java.lang.String r3 = " => "
+            java.lang.StringBuilder r3 = r2.append(r3)
+            java.lang.Class r4 = r0.getClass()
+            java.lang.String r4 = r4.getSimpleName()
+            r3.append(r4)
+            android.view.ViewParent r0 = r0.getParent()
+            goto L2f
+        L49:
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r3 = "arrowScroll tried to find focus based on non-child current focused view "
+            r0.<init>(r3)
+            java.lang.String r2 = r2.toString()
+            java.lang.StringBuilder r0 = r0.append(r2)
+            java.lang.String r0 = r0.toString()
+            java.lang.String r2 = "ViewPager"
+            android.util.Log.e(r2, r0)
+            goto L7
+        L62:
+            android.view.FocusFinder r1 = android.view.FocusFinder.getInstance()
+            android.view.View r1 = r1.findNextFocus(r5, r0, r6)
+            r2 = 66
+            r3 = 17
+            if (r1 == 0) goto Lb2
+            if (r1 == r0) goto Lb2
+            if (r6 != r3) goto L92
+            android.graphics.Rect r2 = r5.mTempRect
+            android.graphics.Rect r2 = r5.getChildRectInPagerCoordinates(r2, r1)
+            int r2 = r2.left
+            android.graphics.Rect r3 = r5.mTempRect
+            android.graphics.Rect r3 = r5.getChildRectInPagerCoordinates(r3, r0)
+            int r3 = r3.left
+            if (r0 == 0) goto L8d
+            if (r2 < r3) goto L8d
+            boolean r0 = r5.pageLeft()
+            goto Lc9
+        L8d:
+            boolean r0 = r1.requestFocus()
+            goto Lc9
+        L92:
+            if (r6 != r2) goto Lbe
+            android.graphics.Rect r2 = r5.mTempRect
+            android.graphics.Rect r2 = r5.getChildRectInPagerCoordinates(r2, r1)
+            int r2 = r2.left
+            android.graphics.Rect r3 = r5.mTempRect
+            android.graphics.Rect r3 = r5.getChildRectInPagerCoordinates(r3, r0)
+            int r3 = r3.left
+            if (r0 == 0) goto Lad
+            if (r2 > r3) goto Lad
+            boolean r0 = r5.pageRight()
+            goto Lc9
+        Lad:
+            boolean r0 = r1.requestFocus()
+            goto Lc9
+        Lb2:
+            if (r6 == r3) goto Lc5
+            r0 = 1
+            if (r6 != r0) goto Lb8
+            goto Lc5
+        Lb8:
+            if (r6 == r2) goto Lc0
+            r0 = 2
+            if (r6 != r0) goto Lbe
+            goto Lc0
+        Lbe:
+            r0 = 0
+            goto Lc9
+        Lc0:
+            boolean r0 = r5.pageRight()
+            goto Lc9
+        Lc5:
+            boolean r0 = r5.pageLeft()
+        Lc9:
+            if (r0 == 0) goto Ld2
+            int r6 = android.view.SoundEffectConstants.getContantForFocusDirection(r6)
+            r5.playSoundEffect(r6)
+        Ld2:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.viewpager.widget.ViewPager.arrowScroll(int):boolean");
     }
 
     private Rect getChildRectInPagerCoordinates(Rect rect, View view) {
@@ -2192,7 +2016,7 @@ public class ViewPager extends ViewGroup {
         return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void addFocusables(ArrayList<View> arrayList, int i, int i2) {
         ItemInfo infoForChild;
         int size = arrayList.size();
@@ -2213,7 +2037,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void addTouchables(ArrayList<View> arrayList) {
         ItemInfo infoForChild;
         for (int i = 0; i < getChildCount(); i++) {
@@ -2224,7 +2048,7 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean onRequestFocusInDescendants(int i, Rect rect) {
         int i2;
         int i3;
@@ -2250,7 +2074,7 @@ public class ViewPager extends ViewGroup {
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         ItemInfo infoForChild;
         if (accessibilityEvent.getEventType() == 4096) {
@@ -2266,33 +2090,31 @@ public class ViewPager extends ViewGroup {
         return false;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return generateDefaultLayoutParams();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return (layoutParams instanceof LayoutParams) && super.checkLayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class MyAccessibilityDelegate extends AccessibilityDelegateCompat {
+    class MyAccessibilityDelegate extends AccessibilityDelegateCompat {
         MyAccessibilityDelegate() {
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             super.onInitializeAccessibilityEvent(view, accessibilityEvent);
             accessibilityEvent.setClassName(ViewPager.class.getName());
@@ -2305,7 +2127,7 @@ public class ViewPager extends ViewGroup {
             accessibilityEvent.setToIndex(ViewPager.this.mCurItem);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
             accessibilityNodeInfoCompat.setClassName(ViewPager.class.getName());
@@ -2318,7 +2140,7 @@ public class ViewPager extends ViewGroup {
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
             if (super.performAccessibilityAction(view, i, bundle)) {
                 return true;
@@ -2344,23 +2166,21 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class PagerObserver extends DataSetObserver {
         PagerObserver() {
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onChanged() {
             ViewPager.this.dataSetChanged();
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onInvalidated() {
             ViewPager.this.dataSetChanged();
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class LayoutParams extends ViewGroup.LayoutParams {
         int childIndex;
         public int gravity;
@@ -2383,13 +2203,11 @@ public class ViewPager extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class ViewPositionComparator implements Comparator<View> {
+    static class ViewPositionComparator implements Comparator<View> {
         ViewPositionComparator() {
         }
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(View view, View view2) {
             LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
             LayoutParams layoutParams2 = (LayoutParams) view2.getLayoutParams();

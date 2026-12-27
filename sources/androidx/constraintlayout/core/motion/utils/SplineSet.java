@@ -10,7 +10,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.lang.reflect.Array;
 import java.text.DecimalFormat;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public abstract class SplineSet {
     private static final String TAG = "SplineSet";
     private int mCount;
@@ -103,7 +102,6 @@ public abstract class SplineSet {
         return new CoreSpline(str, j);
     }
 
-    /* loaded from: classes2.dex */
     private static class Sort {
         private Sort() {
         }
@@ -155,7 +153,6 @@ public abstract class SplineSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomSet extends SplineSet {
         String mAttributeName;
         KeyFrameArray.CustomArray mConstraintAttributeList;
@@ -166,7 +163,7 @@ public abstract class SplineSet {
             this.mConstraintAttributeList = customArray;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setup(int i) {
             float[] fArr;
             int size = this.mConstraintAttributeList.size();
@@ -190,7 +187,7 @@ public abstract class SplineSet {
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setPoint(int i, float f) {
             throw new RuntimeException("don't call for custom attribute call setPoint(pos, ConstraintAttribute)");
         }
@@ -205,7 +202,6 @@ public abstract class SplineSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class CoreSpline extends SplineSet {
         long mStart;
         String mType;
@@ -215,13 +211,12 @@ public abstract class SplineSet {
             this.mStart = j;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setProperty(TypedValues typedValues, float f) {
             typedValues.setValue(typedValues.getId(this.mType), get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomSpline extends SplineSet {
         String mAttributeName;
         KeyFrameArray.CustomVar mConstraintAttributeList;
@@ -232,7 +227,7 @@ public abstract class SplineSet {
             this.mConstraintAttributeList = customVar;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setup(int i) {
             float[] fArr;
             int size = this.mConstraintAttributeList.size();
@@ -256,12 +251,12 @@ public abstract class SplineSet {
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setPoint(int i, float f) {
             throw new RuntimeException("don't call for custom attribute call setPoint(pos, ConstraintAttribute)");
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setProperty(TypedValues typedValues, float f) {
             setProperty((MotionWidget) typedValues, f);
         }

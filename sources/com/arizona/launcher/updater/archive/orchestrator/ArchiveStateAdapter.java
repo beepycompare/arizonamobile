@@ -34,9 +34,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
-/* compiled from: ArchiveStateAdapter.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tJ\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0005J\u0016\u0010\r\u001a\n\u0012\u0004\u0012\u00020\u000f\u0018\u00010\u000e2\u0006\u0010\f\u001a\u00020\u0005J\u001e\u0010\u0010\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\b\u001a\u00020\tJ\u0016\u0010\u0013\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\tJ\u0016\u0010\u0014\u001a\u00020\u00152\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007J\u000e\u0010\u0016\u001a\u00020\u000f2\u0006\u0010\u0006\u001a\u00020\u0007J\u000e\u0010\u0017\u001a\u00020\u000f2\u0006\u0010\u0016\u001a\u00020\u000fÊ\u0001\f\b\u0019\u0012\b\b\u001a\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0018"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStateAdapter;", "", "<init>", "()V", "createInitialState", "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "manifest", "Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;", "nowEpochMs", "", "toPlannerState", "Lcom/arizona/launcher/updater/archive/model/ArchiveLocalState;", RemoteConfigConstants.ResponseFieldKey.STATE, "sameIdentityRepairPackageIds", "", "", "replacePackage", "replacement", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "markPayloadMetadataReconciled", "identitiesMatch", "", "manifestId", "transactionId", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveStateAdapter {
     public static final int $stable = 0;
     public static final ArchiveStateAdapter INSTANCE = new ArchiveStateAdapter();
@@ -89,38 +87,87 @@ public final class ArchiveStateAdapter {
         return new ArchiveLocalState(manifestSchemaVersion, manifestVersion, fromWireName, isPayloadCommitted, arrayList);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0059  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final List<String> sameIdentityRepairPackageIds(ArchiveUpdaterState state) {
-        Intrinsics.checkNotNullParameter(state, "state");
-        ArchiveStateValidation.INSTANCE.requireValidState(state);
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : state.getPackages()) {
-            if (((ArchivePackageJournalEntry) obj).getPhase() != ArchivePackagePhase.COMMITTED) {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList arrayList2 = arrayList;
-        if (arrayList2.isEmpty()) {
-            return null;
-        }
-        ArrayList<ArchivePackageJournalEntry> arrayList3 = arrayList2;
-        if (!(arrayList3 instanceof Collection) || !arrayList3.isEmpty()) {
-            for (ArchivePackageJournalEntry archivePackageJournalEntry : arrayList3) {
-                if (!Intrinsics.areEqual(archivePackageJournalEntry.getPreviousCommitted(), archivePackageJournalEntry.getIdentity()) || archivePackageJournalEntry.getPreviousFiles().isEmpty()) {
-                    return null;
-                }
-                while (r4.hasNext()) {
-                }
-            }
-        }
-        ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList3, 10));
-        for (ArchivePackageJournalEntry archivePackageJournalEntry2 : arrayList3) {
-            arrayList4.add(archivePackageJournalEntry2.getPackageId());
-        }
-        return arrayList4;
+    public final java.util.List<java.lang.String> sameIdentityRepairPackageIds(com.arizona.launcher.updater.archive.state.ArchiveUpdaterState r5) {
+        /*
+            r4 = this;
+            java.lang.String r4 = "state"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r4)
+            com.arizona.launcher.updater.archive.state.ArchiveStateValidation r4 = com.arizona.launcher.updater.archive.state.ArchiveStateValidation.INSTANCE
+            r4.requireValidState(r5)
+            java.util.List r4 = r5.getPackages()
+            java.lang.Iterable r4 = (java.lang.Iterable) r4
+            java.util.ArrayList r5 = new java.util.ArrayList
+            r5.<init>()
+            java.util.Collection r5 = (java.util.Collection) r5
+            java.util.Iterator r4 = r4.iterator()
+        L1c:
+            boolean r0 = r4.hasNext()
+            if (r0 == 0) goto L35
+            java.lang.Object r0 = r4.next()
+            r1 = r0
+            com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry r1 = (com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry) r1
+            com.arizona.launcher.updater.archive.state.ArchivePackagePhase r1 = r1.getPhase()
+            com.arizona.launcher.updater.archive.state.ArchivePackagePhase r2 = com.arizona.launcher.updater.archive.state.ArchivePackagePhase.COMMITTED
+            if (r1 == r2) goto L1c
+            r5.add(r0)
+            goto L1c
+        L35:
+            java.util.List r5 = (java.util.List) r5
+            boolean r4 = r5.isEmpty()
+            r0 = 0
+            if (r4 == 0) goto L3f
+            return r0
+        L3f:
+            java.lang.Iterable r5 = (java.lang.Iterable) r5
+            boolean r4 = r5 instanceof java.util.Collection
+            if (r4 == 0) goto L4f
+            r4 = r5
+            java.util.Collection r4 = (java.util.Collection) r4
+            boolean r4 = r4.isEmpty()
+            if (r4 == 0) goto L4f
+            goto L7b
+        L4f:
+            java.util.Iterator r4 = r5.iterator()
+        L53:
+            boolean r1 = r4.hasNext()
+            if (r1 == 0) goto L7b
+            java.lang.Object r1 = r4.next()
+            com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry r1 = (com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry) r1
+            com.arizona.launcher.updater.archive.state.ArchivePackageIdentity r2 = r1.getPreviousCommitted()
+            com.arizona.launcher.updater.archive.state.ArchivePackageIdentity r3 = r1.getIdentity()
+            boolean r2 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r3)
+            if (r2 == 0) goto L7a
+            java.util.List r1 = r1.getPreviousFiles()
+            java.util.Collection r1 = (java.util.Collection) r1
+            boolean r1 = r1.isEmpty()
+            if (r1 != 0) goto L7a
+            goto L53
+        L7a:
+            return r0
+        L7b:
+            java.util.ArrayList r4 = new java.util.ArrayList
+            r0 = 10
+            int r0 = kotlin.collections.CollectionsKt.collectionSizeOrDefault(r5, r0)
+            r4.<init>(r0)
+            java.util.Collection r4 = (java.util.Collection) r4
+            java.util.Iterator r5 = r5.iterator()
+        L8c:
+            boolean r0 = r5.hasNext()
+            if (r0 == 0) goto La0
+            java.lang.Object r0 = r5.next()
+            com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry r0 = (com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry) r0
+            java.lang.String r0 = r0.getPackageId()
+            r4.add(r0)
+            goto L8c
+        La0:
+            java.util.List r4 = (java.util.List) r4
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveStateAdapter.sameIdentityRepairPackageIds(com.arizona.launcher.updater.archive.state.ArchiveUpdaterState):java.util.List");
     }
 
     public final ArchiveUpdaterState replacePackage(ArchiveUpdaterState state, ArchivePackageJournalEntry replacement, long j) {
@@ -193,16 +240,15 @@ public final class ArchiveStateAdapter {
         Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
         byte[] digest = messageDigest.digest(bytes);
         Intrinsics.checkNotNullExpressionValue(digest, "digest(...)");
-        return StringsKt.take(ArraysKt.joinToString$default(digest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchiveStateAdapter$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return StringsKt.take(ArraysKt.joinToString$default(digest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ArchiveStateAdapter.transactionId$lambda$0(((Byte) obj).byteValue());
             }
         }, 30, (Object) null), 32);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence transactionId$lambda$0(byte b) {
+    static final CharSequence transactionId$lambda$0(byte b) {
         String format = String.format("%02x", Arrays.copyOf(new Object[]{Integer.valueOf(b & 255)}, 1));
         Intrinsics.checkNotNullExpressionValue(format, "format(...)");
         return format;

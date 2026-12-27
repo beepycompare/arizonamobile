@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import com.google.android.material.R;
 import com.google.android.material.internal.ThemeEnforcement;
-/* loaded from: classes4.dex */
 public final class LinearProgressIndicatorSpec extends BaseProgressIndicatorSpec {
     boolean drawHorizontallyInverse;
     public boolean hasInnerCornerRadius;
@@ -62,19 +61,17 @@ public final class LinearProgressIndicatorSpec extends BaseProgressIndicatorSpec
         return this.trackInnerCornerRadius;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getActualTrackStopIndicatorSize() {
+    int getActualTrackStopIndicatorSize() {
         return Math.min(this.trackStopIndicatorSize, this.trackThickness);
     }
 
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicatorSpec
+    @Override
     public boolean useStrokeCap() {
         return super.useStrokeCap() && getTrackInnerCornerRadiusInPx() == getTrackCornerRadiusInPx();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicatorSpec
-    public void validateSpec() {
+    @Override
+    void validateSpec() {
         super.validateSpec();
         if (this.trackStopIndicatorSize < 0) {
             throw new IllegalArgumentException("Stop indicator size must be >= 0.");

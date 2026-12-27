@@ -18,10 +18,8 @@ import com.google.android.gms.common.internal.GmsClient;
 import com.google.android.gms.common.internal.IAccountAccessor;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.zaw;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class SignInClientImpl extends GmsClient<zaf> implements com.google.android.gms.signin.zae {
-    public static final /* synthetic */ int zaa = 0;
+    public static final int zaa = 0;
     private final boolean zab;
     private final ClientSettings zac;
     private final Bundle zad;
@@ -54,9 +52,8 @@ public class SignInClientImpl extends GmsClient<zaf> implements com.google.andro
         return bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
-    public final /* synthetic */ IInterface createServiceInterface(IBinder iBinder) {
+    @Override
+    protected final IInterface createServiceInterface(IBinder iBinder) {
         if (iBinder == null) {
             return null;
         }
@@ -64,7 +61,7 @@ public class SignInClientImpl extends GmsClient<zaf> implements com.google.andro
         return queryLocalInterface instanceof zaf ? (zaf) queryLocalInterface : new zaf(iBinder);
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final Bundle getGetServiceRequestExtraArgs() {
         ClientSettings clientSettings = this.zac;
         if (!getContext().getPackageName().equals(clientSettings.getRealClientPackageName())) {
@@ -73,28 +70,27 @@ public class SignInClientImpl extends GmsClient<zaf> implements com.google.andro
         return this.zad;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient, com.google.android.gms.common.api.Api.Client
+    @Override
     public final int getMinApkVersion() {
         return GooglePlayServicesUtilLight.GOOGLE_PLAY_SERVICES_VERSION_CODE;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
-    public final String getServiceDescriptor() {
+    @Override
+    protected final String getServiceDescriptor() {
         return "com.google.android.gms.signin.internal.ISignInService";
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final String getStartServiceAction() {
         return "com.google.android.gms.signin.service.START";
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient, com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean requiresSignIn() {
         return this.zab;
     }
 
-    @Override // com.google.android.gms.signin.zae
+    @Override
     public final void zaa(zae zaeVar) {
         Preconditions.checkNotNull(zaeVar, "Expecting a valid ISignInCallbacks");
         try {
@@ -110,7 +106,7 @@ public class SignInClientImpl extends GmsClient<zaf> implements com.google.andro
         }
     }
 
-    @Override // com.google.android.gms.signin.zae
+    @Override
     public final void zab(IAccountAccessor iAccountAccessor, boolean z) {
         try {
             ((zaf) getService()).zaf(iAccountAccessor, ((Integer) Preconditions.checkNotNull(this.zae)).intValue(), z);
@@ -119,7 +115,7 @@ public class SignInClientImpl extends GmsClient<zaf> implements com.google.andro
         }
     }
 
-    @Override // com.google.android.gms.signin.zae
+    @Override
     public final void zac() {
         try {
             ((zaf) getService()).zae(((Integer) Preconditions.checkNotNull(this.zae)).intValue());
@@ -128,7 +124,7 @@ public class SignInClientImpl extends GmsClient<zaf> implements com.google.andro
         }
     }
 
-    @Override // com.google.android.gms.signin.zae
+    @Override
     public final void zad() {
         connect(new BaseGmsClient.LegacyClientCallbackAdapter(this));
     }

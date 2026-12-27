@@ -13,18 +13,16 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SnapshotState.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0011\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003:\u0001%B\u001d\u0012\u0006\u0010\u0004\u001a\u00028\u0000\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0004\u001a\u00020\u0014H\u0016J\"\u0010\u0019\u001a\u0004\u0018\u00010\u00142\u0006\u0010\u001a\u001a\u00020\u00142\u0006\u0010\u001b\u001a\u00020\u00142\u0006\u0010\u001c\u001a\u00020\u0014H\u0016J\b\u0010\u001d\u001a\u00020\u001eH\u0016J\u000e\u0010\u001f\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u000eJ\u0015\u0010 \u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00180!H\u0096\u0002R\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR*\u0010\u0004\u001a\u00028\u00002\u0006\u0010\u0004\u001a\u00028\u00008V@VX\u0096\u000e¢\u0006\u0012\u0012\u0004\b\u000b\u0010\f\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016R\u0017\u0010\"\u001a\u00028\u00008G¢\u0006\f\u0012\u0004\b#\u0010\f\u001a\u0004\b$\u0010\u000e¨\u0006&"}, d2 = {"Landroidx/compose/runtime/SnapshotMutableStateImpl;", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/runtime/snapshots/StateObjectImpl;", "Landroidx/compose/runtime/snapshots/SnapshotMutableState;", "value", "policy", "Landroidx/compose/runtime/SnapshotMutationPolicy;", "<init>", "(Ljava/lang/Object;Landroidx/compose/runtime/SnapshotMutationPolicy;)V", "getPolicy", "()Landroidx/compose/runtime/SnapshotMutationPolicy;", "getValue$annotations", "()V", "getValue", "()Ljava/lang/Object;", "setValue", "(Ljava/lang/Object;)V", "next", "Landroidx/compose/runtime/SnapshotMutableStateImpl$StateStateRecord;", "firstStateRecord", "Landroidx/compose/runtime/snapshots/StateRecord;", "getFirstStateRecord", "()Landroidx/compose/runtime/snapshots/StateRecord;", "prependStateRecord", "", "mergeRecords", "previous", UpdateServiceContract.BundleKey.CURRENT, "applied", "toString", "", "component1", "component2", "Lkotlin/Function1;", "debuggerDisplayValue", "getDebuggerDisplayValue$annotations", "getDebuggerDisplayValue", "StateStateRecord", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public class SnapshotMutableStateImpl<T> extends StateObjectImpl implements SnapshotMutableState<T> {
     public static final int $stable = 0;
     private StateStateRecord<T> next;
     private final SnapshotMutationPolicy<T> policy;
 
-    public static /* synthetic */ void getDebuggerDisplayValue$annotations() {
+    public static void getDebuggerDisplayValue$annotations() {
     }
 
-    public static /* synthetic */ void getValue$annotations() {
+    public static void getValue$annotations() {
     }
 
     public SnapshotMutableStateImpl(T t, SnapshotMutationPolicy<T> snapshotMutationPolicy) {
@@ -37,17 +35,17 @@ public class SnapshotMutableStateImpl<T> extends StateObjectImpl implements Snap
         this.next = stateStateRecord;
     }
 
-    @Override // androidx.compose.runtime.snapshots.SnapshotMutableState
+    @Override
     public SnapshotMutationPolicy<T> getPolicy() {
         return this.policy;
     }
 
-    @Override // androidx.compose.runtime.MutableState, androidx.compose.runtime.State
+    @Override
     public T getValue() {
         return (T) ((StateStateRecord) SnapshotKt.readable(this.next, this)).getValue();
     }
 
-    @Override // androidx.compose.runtime.MutableState
+    @Override
     public void setValue(T t) {
         Snapshot current;
         StateStateRecord stateStateRecord = (StateStateRecord) SnapshotKt.current(this.next);
@@ -65,18 +63,18 @@ public class SnapshotMutableStateImpl<T> extends StateObjectImpl implements Snap
         SnapshotKt.notifyWrite(current, snapshotMutableStateImpl);
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public StateRecord getFirstStateRecord() {
         return this.next;
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public void prependStateRecord(StateRecord stateRecord) {
         Intrinsics.checkNotNull(stateRecord, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableStateImpl.StateStateRecord<T of androidx.compose.runtime.SnapshotMutableStateImpl>");
         this.next = (StateStateRecord) stateRecord;
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public StateRecord mergeRecords(StateRecord stateRecord, StateRecord stateRecord2, StateRecord stateRecord3) {
         StateStateRecord<T> stateStateRecord;
         Intrinsics.checkNotNull(stateRecord, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableStateImpl.StateStateRecord<T of androidx.compose.runtime.SnapshotMutableStateImpl>");
@@ -102,11 +100,8 @@ public class SnapshotMutableStateImpl<T> extends StateObjectImpl implements Snap
         return "MutableState(value=" + ((StateStateRecord) SnapshotKt.current(this.next)).getValue() + ")@" + hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SnapshotState.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\t\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\u00020\u0002B\u001b\u0012\n\u0010\u0003\u001a\u00060\u0004j\u0002`\u0005\u0012\u0006\u0010\u0006\u001a\u00028\u0001¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\u0002H\u0016J\u000e\u0010\f\u001a\b\u0012\u0004\u0012\u00028\u00010\u0000H\u0016J\u001f\u0010\f\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\n\u0010\u0003\u001a\u00060\u0004j\u0002`\u0005H\u0016¢\u0006\u0002\u0010\rR\u001c\u0010\u000b\u001a\u00028\u0001X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011¨\u0006\u0013"}, d2 = {"Landroidx/compose/runtime/SnapshotMutableStateImpl$StateStateRecord;", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/runtime/snapshots/StateRecord;", "snapshotId", "", "Landroidx/compose/runtime/snapshots/SnapshotId;", "myValue", "<init>", "(JLjava/lang/Object;)V", "assign", "", "value", "create", "(J)Landroidx/compose/runtime/SnapshotMutableStateImpl$StateStateRecord;", "getValue", "()Ljava/lang/Object;", "setValue", "(Ljava/lang/Object;)V", "Ljava/lang/Object;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class StateStateRecord<T> extends StateRecord {
+    private static final class StateStateRecord<T> extends StateRecord {
         private T value;
 
         public StateStateRecord(long j, T t) {
@@ -114,18 +109,18 @@ public class SnapshotMutableStateImpl<T> extends StateObjectImpl implements Snap
             this.value = t;
         }
 
-        @Override // androidx.compose.runtime.snapshots.StateRecord
+        @Override
         public void assign(StateRecord stateRecord) {
             Intrinsics.checkNotNull(stateRecord, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableStateImpl.StateStateRecord<T of androidx.compose.runtime.SnapshotMutableStateImpl.StateStateRecord>");
             this.value = ((StateStateRecord) stateRecord).value;
         }
 
-        @Override // androidx.compose.runtime.snapshots.StateRecord
+        @Override
         public StateStateRecord<T> create() {
             return new StateStateRecord<>(SnapshotKt.currentSnapshot().getSnapshotId(), this.value);
         }
 
-        @Override // androidx.compose.runtime.snapshots.StateRecord
+        @Override
         public StateStateRecord<T> create(long j) {
             return new StateStateRecord<>(SnapshotKt.currentSnapshot().getSnapshotId(), this.value);
         }
@@ -139,21 +134,20 @@ public class SnapshotMutableStateImpl<T> extends StateObjectImpl implements Snap
         }
     }
 
-    @Override // androidx.compose.runtime.MutableState
+    @Override
     public T component1() {
         return getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit component2$lambda$0(SnapshotMutableStateImpl snapshotMutableStateImpl, Object obj) {
+    static final Unit component2$lambda$0(SnapshotMutableStateImpl snapshotMutableStateImpl, Object obj) {
         snapshotMutableStateImpl.setValue(obj);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.runtime.MutableState
+    @Override
     public Function1<T, Unit> component2() {
-        return new Function1() { // from class: androidx.compose.runtime.SnapshotMutableStateImpl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SnapshotMutableStateImpl.component2$lambda$0(SnapshotMutableStateImpl.this, obj);
             }

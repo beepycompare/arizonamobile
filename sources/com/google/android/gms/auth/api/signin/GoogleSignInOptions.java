@@ -27,9 +27,7 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
 @Deprecated
-/* loaded from: classes4.dex */
 public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.ApiOptions.Optional, ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
     public static final GoogleSignInOptions DEFAULT_GAMES_SIGN_IN;
@@ -52,9 +50,7 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
     private String zao;
     private Map zap;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Deprecated
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private Set zaa;
         private boolean zab;
@@ -195,12 +191,11 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
         zaq = new zac();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, ArrayList arrayList2, String str3) {
+    GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, ArrayList arrayList2, String str3) {
         this(i, arrayList, account, z, z2, z3, str, str2, zam(arrayList2), str3);
     }
 
-    /* synthetic */ GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, Map map, String str3, byte[] bArr) {
+    GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, Map map, String str3, byte[] bArr) {
         this(3, arrayList, account, z, z2, z3, str, str2, map, str3);
     }
 
@@ -219,7 +214,6 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
         return new GoogleSignInOptions(3, new ArrayList(hashSet), !TextUtils.isEmpty(optString) ? new Account(optString, AccountType.GOOGLE) : null, jSONObject.getBoolean("idTokenRequested"), jSONObject.getBoolean("serverAuthRequested"), jSONObject.getBoolean("forceCodeForRefreshToken"), jSONObject.has("serverClientId") ? jSONObject.optString("serverClientId") : null, jSONObject.has("hostedDomain") ? jSONObject.optString("hostedDomain") : null, new HashMap(), (String) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Map zam(List list) {
         HashMap hashMap = new HashMap();
         if (list != null) {
@@ -232,41 +226,79 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
         return hashMap;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0046, code lost:
-        if (r1.equals(r5.getAccount()) != false) goto L21;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        try {
-            GoogleSignInOptions googleSignInOptions = (GoogleSignInOptions) obj;
-            if (this.zan.isEmpty() && googleSignInOptions.zan.isEmpty()) {
-                ArrayList arrayList = this.zag;
-                if (arrayList.size() == googleSignInOptions.getScopes().size() && arrayList.containsAll(googleSignInOptions.getScopes())) {
-                    Account account = this.zah;
-                    if (account == null) {
-                        if (googleSignInOptions.getAccount() == null) {
-                        }
-                    }
-                    if (TextUtils.isEmpty(this.zal)) {
-                        if (TextUtils.isEmpty(googleSignInOptions.getServerClientId())) {
-                        }
-                    } else if (!this.zal.equals(googleSignInOptions.getServerClientId())) {
-                    }
-                    if (this.zak == googleSignInOptions.isForceCodeForRefreshToken() && this.zai == googleSignInOptions.isIdTokenRequested() && this.zaj == googleSignInOptions.isServerAuthCodeRequested()) {
-                        if (TextUtils.equals(this.zao, googleSignInOptions.getLogSessionId())) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        } catch (ClassCastException unused) {
-        }
-        return false;
+    public boolean equals(java.lang.Object r5) {
+        /*
+            r4 = this;
+            r0 = 0
+            if (r5 != 0) goto L4
+            return r0
+        L4:
+            com.google.android.gms.auth.api.signin.GoogleSignInOptions r5 = (com.google.android.gms.auth.api.signin.GoogleSignInOptions) r5     // Catch: java.lang.ClassCastException -> L8e
+            java.util.ArrayList r1 = r4.zan     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = r1.isEmpty()     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 == 0) goto L8e
+            java.util.ArrayList r1 = r5.zan     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = r1.isEmpty()     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != 0) goto L18
+            goto L8e
+        L18:
+            java.util.ArrayList r1 = r4.zag     // Catch: java.lang.ClassCastException -> L8e
+            int r2 = r1.size()     // Catch: java.lang.ClassCastException -> L8e
+            java.util.ArrayList r3 = r5.getScopes()     // Catch: java.lang.ClassCastException -> L8e
+            int r3 = r3.size()     // Catch: java.lang.ClassCastException -> L8e
+            if (r2 != r3) goto L8e
+            java.util.ArrayList r2 = r5.getScopes()     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = r1.containsAll(r2)     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != 0) goto L33
+            goto L8e
+        L33:
+            android.accounts.Account r1 = r4.zah     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != 0) goto L3e
+            android.accounts.Account r1 = r5.getAccount()     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != 0) goto L8e
+            goto L48
+        L3e:
+            android.accounts.Account r2 = r5.getAccount()     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = r1.equals(r2)     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 == 0) goto L8e
+        L48:
+            java.lang.String r1 = r4.zal     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = android.text.TextUtils.isEmpty(r1)     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 == 0) goto L5b
+            java.lang.String r1 = r5.getServerClientId()     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = android.text.TextUtils.isEmpty(r1)     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 == 0) goto L8e
+            goto L68
+        L5b:
+            java.lang.String r1 = r4.zal     // Catch: java.lang.ClassCastException -> L8e
+            java.lang.String r2 = r5.getServerClientId()     // Catch: java.lang.ClassCastException -> L8e
+            boolean r1 = r1.equals(r2)     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != 0) goto L68
+            goto L8e
+        L68:
+            boolean r1 = r4.zak     // Catch: java.lang.ClassCastException -> L8e
+            boolean r2 = r5.isForceCodeForRefreshToken()     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != r2) goto L8e
+            boolean r1 = r4.zai     // Catch: java.lang.ClassCastException -> L8e
+            boolean r2 = r5.isIdTokenRequested()     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != r2) goto L8e
+            boolean r1 = r4.zaj     // Catch: java.lang.ClassCastException -> L8e
+            boolean r2 = r5.isServerAuthCodeRequested()     // Catch: java.lang.ClassCastException -> L8e
+            if (r1 != r2) goto L8e
+            java.lang.String r4 = r4.zao     // Catch: java.lang.ClassCastException -> L8e
+            java.lang.String r5 = r5.getLogSessionId()     // Catch: java.lang.ClassCastException -> L8e
+            boolean r4 = android.text.TextUtils.equals(r4, r5)     // Catch: java.lang.ClassCastException -> L8e
+            if (r4 == 0) goto L8e
+            r4 = 1
+            return r4
+        L8e:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.auth.api.signin.GoogleSignInOptions.equals(java.lang.Object):boolean");
     }
 
     public Account getAccount() {
@@ -325,7 +357,7 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
         return this.zaj;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaf;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -372,39 +404,39 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
         }
     }
 
-    final /* synthetic */ ArrayList zad() {
+    final ArrayList zad() {
         return this.zag;
     }
 
-    final /* synthetic */ Account zae() {
+    final Account zae() {
         return this.zah;
     }
 
-    final /* synthetic */ boolean zaf() {
+    final boolean zaf() {
         return this.zai;
     }
 
-    final /* synthetic */ boolean zag() {
+    final boolean zag() {
         return this.zaj;
     }
 
-    final /* synthetic */ boolean zah() {
+    final boolean zah() {
         return this.zak;
     }
 
-    final /* synthetic */ String zai() {
+    final String zai() {
         return this.zal;
     }
 
-    final /* synthetic */ String zaj() {
+    final String zaj() {
         return this.zam;
     }
 
-    final /* synthetic */ ArrayList zak() {
+    final ArrayList zak() {
         return this.zan;
     }
 
-    final /* synthetic */ String zal() {
+    final String zal() {
         return this.zao;
     }
 

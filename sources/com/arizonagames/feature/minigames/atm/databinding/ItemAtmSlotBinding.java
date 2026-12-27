@@ -8,7 +8,6 @@ import android.widget.ImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.atm.R;
-/* loaded from: classes.dex */
 public final class ItemAtmSlotBinding implements ViewBinding {
     public final FrameLayout billsContainer;
     private final FrameLayout rootView;
@@ -24,7 +23,7 @@ public final class ItemAtmSlotBinding implements ViewBinding {
         this.tray = frameLayout3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

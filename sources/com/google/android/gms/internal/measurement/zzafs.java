@@ -2,15 +2,12 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzafs implements Map.Entry, Comparable {
-    final /* synthetic */ zzafv zza;
+    final zzafv zza;
     private final Comparable zzb;
     private Object zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzafs(zzafv zzafvVar, Comparable comparable, Object obj) {
+    zzafs(zzafv zzafvVar, Comparable comparable, Object obj) {
         Objects.requireNonNull(zzafvVar);
         this.zza = zzafvVar;
         this.zzb = comparable;
@@ -24,12 +21,12 @@ final class zzafs implements Map.Entry, Comparable {
         return obj.equals(obj2);
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+    @Override
+    public final int compareTo(Object obj) {
         return this.zzb.compareTo(((zzafs) obj).zzb);
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
@@ -41,17 +38,17 @@ final class zzafs implements Map.Entry, Comparable {
         return false;
     }
 
-    @Override // java.util.Map.Entry
-    public final /* synthetic */ Object getKey() {
+    @Override
+    public final Object getKey() {
         return this.zzb;
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public final Object getValue() {
         return this.zzc;
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public final int hashCode() {
         Comparable comparable = this.zzb;
         int hashCode = comparable == null ? 0 : comparable.hashCode();
@@ -59,7 +56,7 @@ final class zzafs implements Map.Entry, Comparable {
         return hashCode ^ (obj != null ? obj.hashCode() : 0);
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public final Object setValue(Object obj) {
         this.zza.zzh();
         Object obj2 = this.zzc;

@@ -11,42 +11,38 @@ import com.bumptech.glide.util.ByteBufferUtil;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-/* loaded from: classes4.dex */
 public class ByteBufferFileLoader implements ModelLoader<File, ByteBuffer> {
     private static final String TAG = "ByteBufferFileLoader";
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(File file) {
         return true;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<ByteBuffer> buildLoadData(File file, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(file), new ByteBufferFetcher(file));
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory implements ModelLoaderFactory<File, ByteBuffer> {
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<File, ByteBuffer> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new ByteBufferFileLoader();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ByteBufferFetcher implements DataFetcher<ByteBuffer> {
+    private static final class ByteBufferFetcher implements DataFetcher<ByteBuffer> {
         private final File file;
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
         }
 
@@ -54,7 +50,7 @@ public class ByteBufferFileLoader implements ModelLoader<File, ByteBuffer> {
             this.file = file;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super ByteBuffer> dataCallback) {
             try {
                 dataCallback.onDataReady(ByteBufferUtil.fromFile(this.file));
@@ -66,12 +62,12 @@ public class ByteBufferFileLoader implements ModelLoader<File, ByteBuffer> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<ByteBuffer> getDataClass() {
             return ByteBuffer.class;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }

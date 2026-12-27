@@ -36,7 +36,6 @@ import com.google.android.material.shape.ShapePath;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.BitSet;
-/* loaded from: classes4.dex */
 public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable, Shapeable {
     private static final SpringAnimatedCornerSizeProperty[] CORNER_SIZES_IN_PX;
     static final ShapeAppearanceModel DEFAULT_INTERPOLATION_START_SHAPE_APPEARANCE_MODEL = ShapeAppearanceModel.builder().setAllCorners(0, 0.0f).build();
@@ -80,11 +79,9 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
     private final Region transparentRegion;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface CompatibilityShadowMode {
     }
 
-    /* loaded from: classes4.dex */
     public interface OnCornerSizeChangeListener {
         void onCornerSizeChange(float f);
     }
@@ -93,7 +90,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return (i * (i2 + (i2 >>> 7))) >>> 8;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -155,10 +152,9 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         this(new MaterialShapeDrawableState(shapeAppearance, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MaterialShapeDrawable(MaterialShapeDrawableState materialShapeDrawableState) {
-        this.strokeInsetCornerSizeUnaryOperator = new ShapeAppearanceModel.CornerSizeUnaryOperator() { // from class: com.google.android.material.shape.MaterialShapeDrawable.1
-            @Override // com.google.android.material.shape.ShapeAppearanceModel.CornerSizeUnaryOperator
+    protected MaterialShapeDrawable(MaterialShapeDrawableState materialShapeDrawableState) {
+        this.strokeInsetCornerSizeUnaryOperator = new ShapeAppearanceModel.CornerSizeUnaryOperator() {
+            @Override
             public CornerSize apply(CornerSize cornerSize) {
                 return cornerSize instanceof RelativeCornerSize ? cornerSize : new AdjustedCornerSize(-MaterialShapeDrawable.this.getStrokeInsetLength(), cornerSize);
             }
@@ -188,14 +184,14 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         paint.setStyle(Paint.Style.FILL);
         updateTintFilter();
         updateColorsForState(getState());
-        this.pathShadowListener = new ShapeAppearancePathProvider.PathListener() { // from class: com.google.android.material.shape.MaterialShapeDrawable.2
-            @Override // com.google.android.material.shape.ShapeAppearancePathProvider.PathListener
+        this.pathShadowListener = new ShapeAppearancePathProvider.PathListener() {
+            @Override
             public void onCornerPathCreated(ShapePath shapePath, Matrix matrix, int i) {
                 MaterialShapeDrawable.this.containsIncompatibleShadowOp.set(i, shapePath.containsIncompatibleShadowOp());
                 MaterialShapeDrawable.this.cornerShadowOperation[i] = shapePath.createShadowCompatOperation(matrix);
             }
 
-            @Override // com.google.android.material.shape.ShapeAppearancePathProvider.PathListener
+            @Override
             public void onEdgePathCreated(ShapePath shapePath, Matrix matrix, int i) {
                 MaterialShapeDrawable.this.containsIncompatibleShadowOp.set(i + 4, shapePath.containsIncompatibleShadowOp());
                 MaterialShapeDrawable.this.edgeShadowOperation[i] = shapePath.createShadowCompatOperation(matrix);
@@ -203,12 +199,12 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         };
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         return this.drawableState;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         this.drawableState = new MaterialShapeDrawableState(this.drawableState);
         return this;
@@ -222,7 +218,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public void setShapeAppearanceModel(ShapeAppearanceModel shapeAppearanceModel) {
         this.drawableState.shapeAppearance = shapeAppearanceModel;
         this.springAnimatedCornerSizes = null;
@@ -230,7 +226,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         invalidateSelf();
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public ShapeAppearanceModel getShapeAppearanceModel() {
         return this.drawableState.shapeAppearance.getDefaultShape();
     }
@@ -312,7 +308,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.drawableState.strokeColor;
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         if (this.drawableState.tintMode != mode) {
             this.drawableState.tintMode = mode;
@@ -321,7 +317,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         this.drawableState.tintList = colorStateList;
         updateTintFilter();
@@ -336,7 +332,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.drawableState.strokeTintList;
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTint(int i) {
         setTintList(ColorStateList.valueOf(i));
     }
@@ -374,12 +370,12 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.resolvedTintColor;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.drawableState.alpha;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         if (this.drawableState.alpha != i) {
             this.drawableState.alpha = i;
@@ -387,13 +383,13 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.drawableState.colorFilter = colorFilter;
         invalidateSelfIgnoreShape();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Region getTransparentRegion() {
         this.transparentRegion.set(getBounds());
         calculatePath(getBoundsAsRectF(), this.path);
@@ -402,8 +398,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.transparentRegion;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public RectF getBoundsAsRectF() {
+    protected RectF getBoundsAsRectF() {
         this.rectF.set(getBounds());
         return this.rectF;
     }
@@ -424,7 +419,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.drawableState.shadowCompatMode;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         if (this.drawableState.padding != null) {
             rect.set(this.drawableState.padding);
@@ -471,8 +466,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         updateZ();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int compositeElevationOverlayIfNeeded(int i) {
+    protected int compositeElevationOverlayIfNeeded(int i) {
         return this.drawableState.elevationOverlayProvider != null ? this.drawableState.elevationOverlayProvider.compositeOverlayIfNeeded(i, getZ() + getParentAbsoluteElevation()) : i;
     }
 
@@ -533,7 +527,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
     private void updateZ() {
         float z = getZ();
         this.drawableState.shadowCompatRadius = (int) Math.ceil(0.75f * z);
-        this.drawableState.shadowCompatOffset = (int) Math.ceil(z * SHADOW_OFFSET_MULTIPLIER);
+        this.drawableState.shadowCompatOffset = (int) Math.ceil(z * 0.25f);
         updateTintFilter();
         if (shouldCalculatePath()) {
             invalidateSelf();
@@ -606,7 +600,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void invalidateSelf() {
         this.pathDirty = true;
         this.strokePathDirty = true;
@@ -654,9 +648,8 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return (this.drawableState.paintStyle == Paint.Style.FILL_AND_STROKE || this.drawableState.paintStyle == Paint.Style.STROKE) && this.strokePaint.getStrokeWidth() > 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.graphics.drawable.Drawable
-    public void onBoundsChange(Rect rect) {
+    @Override
+    protected void onBoundsChange(Rect rect) {
         this.pathDirty = true;
         this.strokePathDirty = true;
         super.onBoundsChange(rect);
@@ -676,7 +669,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         this.fillPaint.setColorFilter(this.tintFilter);
         int alpha = this.fillPaint.getAlpha();
@@ -741,8 +734,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void drawShape(Canvas canvas, Paint paint, Path path, RectF rectF) {
+    protected void drawShape(Canvas canvas, Paint paint, Path path, RectF rectF) {
         drawShape(canvas, paint, path, this.drawableState.shapeAppearance.getDefaultShape(), this.springAnimatedCornerSizes, rectF);
     }
 
@@ -760,8 +752,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         drawShape(canvas, this.fillPaint, this.path, this.drawableState.shapeAppearance.getDefaultShape(), this.springAnimatedCornerSizes, getBoundsAsRectF());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void drawStrokeShape(Canvas canvas) {
+    protected void drawStrokeShape(Canvas canvas) {
         drawShape(canvas, this.strokePaint, this.pathInsetByStroke, this.strokeShapeAppearanceModel, this.springAnimatedStrokeCornerSizes, getBoundsInsetByStroke());
     }
 
@@ -824,8 +815,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         calculatePathForSize(new RectF(0.0f, 0.0f, i, i2), path);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void calculatePathForSize(RectF rectF, Path path) {
+    protected final void calculatePathForSize(RectF rectF, Path path) {
         this.pathProvider.calculatePath(this.drawableState.shapeAppearance.getDefaultShape(), this.springAnimatedCornerSizes, this.drawableState.interpolation, rectF, this.pathShadowListener, path);
     }
 
@@ -855,7 +845,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void getOutline(Outline outline) {
         if (this.drawableState.shadowCompatMode == 2) {
             return;
@@ -926,7 +916,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return new PorterDuffColorFilter(colorForState, mode);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         if (super.isStateful()) {
             return true;
@@ -943,9 +933,8 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.graphics.drawable.Drawable, com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
-    public boolean onStateChange(int[] iArr) {
+    @Override
+    protected boolean onStateChange(int[] iArr) {
         if (this.drawableState.shapeAppearance.isStateful()) {
             updateShape(iArr);
         }
@@ -1013,7 +1002,6 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getStrokeInsetLength() {
         if (hasStroke()) {
             return this.strokePaint.getStrokeWidth() / 2.0f;
@@ -1080,9 +1068,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return (((this.pathProvider.getCornerSizeForIndex(3, getShapeAppearanceModel()).getCornerSize(boundsAsRectF) + this.pathProvider.getCornerSizeForIndex(2, getShapeAppearanceModel()).getCornerSize(boundsAsRectF)) - this.pathProvider.getCornerSizeForIndex(1, getShapeAppearanceModel()).getCornerSize(boundsAsRectF)) - this.pathProvider.getCornerSizeForIndex(0, getShapeAppearanceModel()).getCornerSize(boundsAsRectF)) / 2.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SpringAnimatedCornerSizeProperty extends FloatPropertyCompat<MaterialShapeDrawable> {
+    private static class SpringAnimatedCornerSizeProperty extends FloatPropertyCompat<MaterialShapeDrawable> {
         private final int index;
 
         SpringAnimatedCornerSizeProperty(int i) {
@@ -1090,7 +1076,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
             this.index = i;
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(MaterialShapeDrawable materialShapeDrawable) {
             if (materialShapeDrawable.springAnimatedCornerSizes != null) {
                 return materialShapeDrawable.springAnimatedCornerSizes[this.index];
@@ -1098,7 +1084,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
             return 0.0f;
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public void setValue(MaterialShapeDrawable materialShapeDrawable, float f) {
             if (materialShapeDrawable.springAnimatedCornerSizes == null || materialShapeDrawable.springAnimatedCornerSizes[this.index] == f) {
                 return;
@@ -1111,9 +1097,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class MaterialShapeDrawableState extends Drawable.ConstantState {
+    protected static class MaterialShapeDrawableState extends Drawable.ConstantState {
         int alpha;
         ColorFilter colorFilter;
         float elevation;
@@ -1137,7 +1121,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         float translationZ;
         boolean useTintColorForShadow;
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return 0;
         }
@@ -1210,7 +1194,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
             }
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(this);
             materialShapeDrawable.pathDirty = true;

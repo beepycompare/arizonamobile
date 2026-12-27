@@ -5,8 +5,6 @@ import android.os.Bundle;
 import com.arizona.launcher.UpdateAnalyticsContract;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class SplitInstallSessionState {
     public static SplitInstallSessionState create(int i, int i2, int i3, long j, long j2, List<String> list, List<String> list2) {
         if (i2 != 8) {
@@ -45,12 +43,9 @@ public abstract class SplitInstallSessionState {
 
     public abstract long totalBytesToDownload();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract List zza();
+    abstract List zza();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract List zzb();
+    abstract List zzb();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract List zzc();
+    abstract List zzc();
 }

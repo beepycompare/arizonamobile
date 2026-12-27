@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzsr implements zzrt {
     private boolean zza = false;
 
@@ -19,8 +17,8 @@ public final class zzsr implements zzrt {
         return new zzsr();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzrt
-    public final /* bridge */ /* synthetic */ Object zza(zzrs zzrsVar) throws IOException {
+    @Override
+    public final Object zza(zzrs zzrsVar) throws IOException {
         if (this.zza) {
             if (zzrsVar.zze()) {
                 throw new zzsk("Short circuit would skip transforms.");

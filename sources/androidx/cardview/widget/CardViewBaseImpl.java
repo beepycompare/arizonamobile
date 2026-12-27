@@ -7,18 +7,20 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import androidx.cardview.widget.RoundRectDrawableWithShadow;
-/* loaded from: classes.dex */
 class CardViewBaseImpl implements CardViewImpl {
     final RectF mCornerRect = new RectF();
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void onCompatPaddingChanged(CardViewDelegate cardViewDelegate) {
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    CardViewBaseImpl() {
+    }
+
+    @Override
     public void initStatic() {
-        RoundRectDrawableWithShadow.sRoundRectHelper = new RoundRectDrawableWithShadow.RoundRectHelper() { // from class: androidx.cardview.widget.CardViewBaseImpl.1
-            @Override // androidx.cardview.widget.RoundRectDrawableWithShadow.RoundRectHelper
+        RoundRectDrawableWithShadow.sRoundRectHelper = new RoundRectDrawableWithShadow.RoundRectHelper() {
+            @Override
             public void drawRoundRect(Canvas canvas, RectF rectF, float f, Paint paint) {
                 float f2 = 2.0f * f;
                 float width = (rectF.width() - f2) - 1.0f;
@@ -48,7 +50,7 @@ class CardViewBaseImpl implements CardViewImpl {
         };
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void initialize(CardViewDelegate cardViewDelegate, Context context, ColorStateList colorStateList, float f, float f2, float f3) {
         RoundRectDrawableWithShadow createBackground = createBackground(context, colorStateList, f, f2, f3);
         createBackground.setAddPaddingForCorners(cardViewDelegate.getPreventCornerOverlap());
@@ -60,7 +62,7 @@ class CardViewBaseImpl implements CardViewImpl {
         return new RoundRectDrawableWithShadow(context.getResources(), colorStateList, f, f2, f3);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void updatePadding(CardViewDelegate cardViewDelegate) {
         Rect rect = new Rect();
         getShadowBackground(cardViewDelegate).getMaxShadowAndCornerPadding(rect);
@@ -68,60 +70,60 @@ class CardViewBaseImpl implements CardViewImpl {
         cardViewDelegate.setShadowPadding(rect.left, rect.top, rect.right, rect.bottom);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void onPreventCornerOverlapChanged(CardViewDelegate cardViewDelegate) {
         getShadowBackground(cardViewDelegate).setAddPaddingForCorners(cardViewDelegate.getPreventCornerOverlap());
         updatePadding(cardViewDelegate);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setBackgroundColor(CardViewDelegate cardViewDelegate, ColorStateList colorStateList) {
         getShadowBackground(cardViewDelegate).setColor(colorStateList);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public ColorStateList getBackgroundColor(CardViewDelegate cardViewDelegate) {
         return getShadowBackground(cardViewDelegate).getColor();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setRadius(CardViewDelegate cardViewDelegate, float f) {
         getShadowBackground(cardViewDelegate).setCornerRadius(f);
         updatePadding(cardViewDelegate);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getRadius(CardViewDelegate cardViewDelegate) {
         return getShadowBackground(cardViewDelegate).getCornerRadius();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setElevation(CardViewDelegate cardViewDelegate, float f) {
         getShadowBackground(cardViewDelegate).setShadowSize(f);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getElevation(CardViewDelegate cardViewDelegate) {
         return getShadowBackground(cardViewDelegate).getShadowSize();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setMaxElevation(CardViewDelegate cardViewDelegate, float f) {
         getShadowBackground(cardViewDelegate).setMaxShadowSize(f);
         updatePadding(cardViewDelegate);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getMaxElevation(CardViewDelegate cardViewDelegate) {
         return getShadowBackground(cardViewDelegate).getMaxShadowSize();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getMinWidth(CardViewDelegate cardViewDelegate) {
         return getShadowBackground(cardViewDelegate).getMinWidth();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getMinHeight(CardViewDelegate cardViewDelegate) {
         return getShadowBackground(cardViewDelegate).getMinHeight();
     }

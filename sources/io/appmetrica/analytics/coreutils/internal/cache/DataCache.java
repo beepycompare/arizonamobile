@@ -3,11 +3,8 @@ package io.appmetrica.analytics.coreutils.internal.cache;
 import io.appmetrica.analytics.coreapi.internal.cache.CacheUpdateScheduler;
 import io.appmetrica.analytics.coreapi.internal.cache.UpdateConditionsChecker;
 import io.appmetrica.analytics.coreutils.internal.cache.CachedDataProvider;
-/* loaded from: classes5.dex */
 public abstract class DataCache<T> implements UpdateConditionsChecker {
-
-    /* renamed from: a  reason: collision with root package name */
-    private CacheUpdateScheduler f359a;
+    private CacheUpdateScheduler f358a;
     protected final CachedDataProvider.CachedData<T> mCachedData;
 
     public DataCache(long j, long j2, String str) {
@@ -21,7 +18,7 @@ public abstract class DataCache<T> implements UpdateConditionsChecker {
 
     public T getData() {
         CacheUpdateScheduler cacheUpdateScheduler;
-        if (shouldUpdate() && (cacheUpdateScheduler = this.f359a) != null) {
+        if (shouldUpdate() && (cacheUpdateScheduler = this.f358a) != null) {
             cacheUpdateScheduler.scheduleUpdateIfNeededNow();
         }
         if (this.mCachedData.shouldClearData()) {
@@ -31,10 +28,10 @@ public abstract class DataCache<T> implements UpdateConditionsChecker {
     }
 
     public void setUpdateScheduler(CacheUpdateScheduler cacheUpdateScheduler) {
-        this.f359a = cacheUpdateScheduler;
+        this.f358a = cacheUpdateScheduler;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.cache.UpdateConditionsChecker
+    @Override
     public boolean shouldUpdate() {
         return this.mCachedData.isEmpty() || this.mCachedData.shouldUpdateData();
     }
@@ -48,7 +45,7 @@ public abstract class DataCache<T> implements UpdateConditionsChecker {
     public void updateData(T t) {
         if (shouldUpdate(t)) {
             this.mCachedData.setData(t);
-            CacheUpdateScheduler cacheUpdateScheduler = this.f359a;
+            CacheUpdateScheduler cacheUpdateScheduler = this.f358a;
             if (cacheUpdateScheduler != null) {
                 cacheUpdateScheduler.onStateUpdated();
             }

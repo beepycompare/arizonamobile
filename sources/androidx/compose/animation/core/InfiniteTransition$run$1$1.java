@@ -16,88 +16,115 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: InfiniteTransition.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.animation.core.InfiniteTransition$run$1$1", f = "InfiniteTransition.kt", i = {0, 0, 1, 1}, l = {TsExtractor.TS_STREAM_TYPE_AC4, 193}, m = "invokeSuspend", n = {"$this$LaunchedEffect", "durationScale", "$this$LaunchedEffect", "durationScale"}, s = {"L$0", "L$1", "L$0", "L$1"}, v = 1)
-/* loaded from: classes.dex */
-public final class InfiniteTransition$run$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ MutableState<State<Long>> $toolingOverride;
-    private /* synthetic */ Object L$0;
+final class InfiniteTransition$run$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final MutableState<State<Long>> $toolingOverride;
+    private Object L$0;
     Object L$1;
     int label;
-    final /* synthetic */ InfiniteTransition this$0;
+    final InfiniteTransition this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public InfiniteTransition$run$1$1(MutableState<State<Long>> mutableState, InfiniteTransition infiniteTransition, Continuation<? super InfiniteTransition$run$1$1> continuation) {
+    InfiniteTransition$run$1$1(MutableState<State<Long>> mutableState, InfiniteTransition infiniteTransition, Continuation<? super InfiniteTransition$run$1$1> continuation) {
         super(2, continuation);
         this.$toolingOverride = mutableState;
         this.this$0 = infiniteTransition;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         InfiniteTransition$run$1$1 infiniteTransition$run$1$1 = new InfiniteTransition$run$1$1(this.$toolingOverride, this.this$0, continuation);
         infiniteTransition$run$1$1.L$0 = obj;
         return infiniteTransition$run$1$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((InfiniteTransition$run$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0056, code lost:
-        if (androidx.compose.animation.core.InfiniteAnimationPolicyKt.withInfiniteAnimationFrameNanos(new androidx.compose.animation.core.InfiniteTransition$run$1$1$$ExternalSyntheticLambda0(r4, r5, r1, r8), r7) == r0) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x007e, code lost:
-        if (kotlinx.coroutines.flow.FlowKt.first(androidx.compose.runtime.SnapshotStateKt.snapshotFlow(new androidx.compose.animation.core.InfiniteTransition$run$1$1$$ExternalSyntheticLambda1(r8)), new androidx.compose.animation.core.InfiniteTransition$run$1$1.AnonymousClass3(null), r7) == r0) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0080, code lost:
-        return r0;
-     */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:15:0x005e -> B:11:0x0040). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:17:0x007e -> B:11:0x0040). Please submit an issue!!! */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        final CoroutineScope coroutineScope;
-        final Ref.FloatRef floatRef;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            coroutineScope = (CoroutineScope) this.L$0;
-            floatRef = new Ref.FloatRef();
-            floatRef.element = 1.0f;
-        } else if (i == 1) {
-            floatRef = (Ref.FloatRef) this.L$1;
-            ResultKt.throwOnFailure(obj);
-            coroutineScope = (CoroutineScope) this.L$0;
-            if (floatRef.element == 0.0f) {
-                this.L$0 = coroutineScope;
-                this.L$1 = floatRef;
-                this.label = 2;
-            }
-        } else if (i != 2) {
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            floatRef = (Ref.FloatRef) this.L$1;
-            ResultKt.throwOnFailure(obj);
-            coroutineScope = (CoroutineScope) this.L$0;
-        }
-        final MutableState<State<Long>> mutableState = this.$toolingOverride;
-        final InfiniteTransition infiniteTransition = this.this$0;
-        this.L$0 = coroutineScope;
-        this.L$1 = floatRef;
-        this.label = 1;
+    public final java.lang.Object invokeSuspend(java.lang.Object r8) {
+        /*
+            r7 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r7.label
+            r2 = 2
+            r3 = 1
+            if (r1 == 0) goto L30
+            if (r1 == r3) goto L23
+            if (r1 != r2) goto L1b
+            java.lang.Object r1 = r7.L$1
+            kotlin.jvm.internal.Ref$FloatRef r1 = (kotlin.jvm.internal.Ref.FloatRef) r1
+            java.lang.Object r4 = r7.L$0
+            kotlinx.coroutines.CoroutineScope r4 = (kotlinx.coroutines.CoroutineScope) r4
+            kotlin.ResultKt.throwOnFailure(r8)
+            r8 = r4
+            goto L40
+        L1b:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L23:
+            java.lang.Object r1 = r7.L$1
+            kotlin.jvm.internal.Ref$FloatRef r1 = (kotlin.jvm.internal.Ref.FloatRef) r1
+            java.lang.Object r4 = r7.L$0
+            kotlinx.coroutines.CoroutineScope r4 = (kotlinx.coroutines.CoroutineScope) r4
+            kotlin.ResultKt.throwOnFailure(r8)
+            r8 = r4
+            goto L59
+        L30:
+            kotlin.ResultKt.throwOnFailure(r8)
+            java.lang.Object r8 = r7.L$0
+            kotlinx.coroutines.CoroutineScope r8 = (kotlinx.coroutines.CoroutineScope) r8
+            kotlin.jvm.internal.Ref$FloatRef r1 = new kotlin.jvm.internal.Ref$FloatRef
+            r1.<init>()
+            r4 = 1065353216(0x3f800000, float:1.0)
+            r1.element = r4
+        L40:
+            androidx.compose.runtime.MutableState<androidx.compose.runtime.State<java.lang.Long>> r4 = r7.$toolingOverride
+            androidx.compose.animation.core.InfiniteTransition r5 = r7.this$0
+            androidx.compose.animation.core.InfiniteTransition$run$1$1$$ExternalSyntheticLambda0 r6 = new androidx.compose.animation.core.InfiniteTransition$run$1$1$$ExternalSyntheticLambda0
+            r6.<init>()
+            r4 = r7
+            kotlin.coroutines.Continuation r4 = (kotlin.coroutines.Continuation) r4
+            r7.L$0 = r8
+            r7.L$1 = r1
+            r7.label = r3
+            java.lang.Object r4 = androidx.compose.animation.core.InfiniteAnimationPolicyKt.withInfiniteAnimationFrameNanos(r6, r4)
+            if (r4 != r0) goto L59
+            goto L80
+        L59:
+            float r4 = r1.element
+            r5 = 0
+            int r4 = (r4 > r5 ? 1 : (r4 == r5 ? 0 : -1))
+            if (r4 != 0) goto L40
+            androidx.compose.animation.core.InfiniteTransition$run$1$1$$ExternalSyntheticLambda1 r4 = new androidx.compose.animation.core.InfiniteTransition$run$1$1$$ExternalSyntheticLambda1
+            r4.<init>()
+            kotlinx.coroutines.flow.Flow r4 = androidx.compose.runtime.SnapshotStateKt.snapshotFlow(r4)
+            androidx.compose.animation.core.InfiniteTransition$run$1$1$3 r5 = new androidx.compose.animation.core.InfiniteTransition$run$1$1$3
+            r6 = 0
+            r5.<init>(r6)
+            kotlin.jvm.functions.Function2 r5 = (kotlin.jvm.functions.Function2) r5
+            r6 = r7
+            kotlin.coroutines.Continuation r6 = (kotlin.coroutines.Continuation) r6
+            r7.L$0 = r8
+            r7.L$1 = r1
+            r7.label = r2
+            java.lang.Object r4 = kotlinx.coroutines.flow.FlowKt.first(r4, r5, r6)
+            if (r4 != r0) goto L40
+        L80:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.core.InfiniteTransition$run$1$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(MutableState mutableState, InfiniteTransition infiniteTransition, Ref.FloatRef floatRef, CoroutineScope coroutineScope, long j) {
+    static final Unit invokeSuspend$lambda$0(MutableState mutableState, InfiniteTransition infiniteTransition, Ref.FloatRef floatRef, CoroutineScope coroutineScope, long j) {
         long j2;
         MutableVector mutableVector;
         long j3;
@@ -130,21 +157,17 @@ public final class InfiniteTransition$run$1$1 extends SuspendLambda implements F
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: InfiniteTransition.kt */
     @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "it", ""}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.animation.core.InfiniteTransition$run$1$1$3", f = "InfiniteTransition.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.animation.core.InfiniteTransition$run$1$1$3  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass3 extends SuspendLambda implements Function2<Float, Continuation<? super Boolean>, Object> {
-        /* synthetic */ float F$0;
+    static final class AnonymousClass3 extends SuspendLambda implements Function2<Float, Continuation<? super Boolean>, Object> {
+        float F$0;
         int label;
 
         AnonymousClass3(Continuation<? super AnonymousClass3> continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass3 anonymousClass3 = new AnonymousClass3(continuation);
             anonymousClass3.F$0 = ((Number) obj).floatValue();
@@ -155,12 +178,12 @@ public final class InfiniteTransition$run$1$1 extends SuspendLambda implements F
             return ((AnonymousClass3) create(Float.valueOf(f), continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Object invoke(Float f, Continuation<? super Boolean> continuation) {
+        @Override
+        public Object invoke(Float f, Continuation<? super Boolean> continuation) {
             return invoke(f.floatValue(), continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label == 0) {

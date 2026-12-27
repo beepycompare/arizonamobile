@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneArizonamobilMainPageBinding implements ViewBinding {
     public final ConstraintLayout mpArizonaMobileMyRent;
     public final ConstraintLayout mpArizonamobilAddBalance;
@@ -39,7 +38,7 @@ public final class MobilePhoneArizonamobilMainPageBinding implements ViewBinding
         this.mpArizonamobileHeaderTitle = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

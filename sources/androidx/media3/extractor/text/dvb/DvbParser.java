@@ -21,7 +21,6 @@ import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class DvbParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
     private static final int DATA_TYPE_24_TABLE_DATA = 32;
@@ -57,7 +56,7 @@ public final class DvbParser implements SubtitleParser {
         return (i << 24) | (i2 << 16) | (i3 << 8) | i4;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 2;
     }
@@ -82,12 +81,12 @@ public final class DvbParser implements SubtitleParser {
         this.subtitleService = new SubtitleService(readUnsignedShort, readUnsignedShort2);
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void reset() {
         this.subtitleService.reset();
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         ParsableBitArray parsableBitArray = new ParsableBitArray(bArr, i2 + i);
         parsableBitArray.setPosition(i);
@@ -734,9 +733,7 @@ public final class DvbParser implements SubtitleParser {
         return bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SubtitleService {
+    private static final class SubtitleService {
         public final int ancillaryPageId;
         public DisplayDefinition displayDefinition;
         public PageComposition pageComposition;
@@ -763,9 +760,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class DisplayDefinition {
+    private static final class DisplayDefinition {
         public final int height;
         public final int horizontalPositionMaximum;
         public final int horizontalPositionMinimum;
@@ -783,9 +778,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PageComposition {
+    private static final class PageComposition {
         public final SparseArray<PageRegion> regions;
         public final int state;
         public final int timeOutSecs;
@@ -799,9 +792,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PageRegion {
+    private static final class PageRegion {
         public final int horizontalAddress;
         public final int verticalAddress;
 
@@ -811,9 +802,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class RegionComposition {
+    private static final class RegionComposition {
         public final int clutId;
         public final int depth;
         public final boolean fillFlag;
@@ -848,9 +837,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class RegionObject {
+    private static final class RegionObject {
         public final int backgroundPixelCode;
         public final int foregroundPixelCode;
         public final int horizontalPosition;
@@ -868,9 +855,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ClutDefinition {
+    private static final class ClutDefinition {
         public final int[] clutEntries2Bit;
         public final int[] clutEntries4Bit;
         public final int[] clutEntries8Bit;
@@ -884,9 +869,7 @@ public final class DvbParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ObjectData {
+    private static final class ObjectData {
         public final byte[] bottomFieldData;
         public final int id;
         public final boolean nonModifyingColorFlag;

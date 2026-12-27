@@ -40,9 +40,7 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: AbstractStackAnimation.kt */
 @Metadata(d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u001c\n\u0002\u0018\u0002\n\u0002\b\u0006\b!\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0004:\u0001)B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJc\u0010\t\u001a\u00020\n2\u0012\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\f2\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\n0\u000e22\u0010\u000f\u001a.\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0011¢\u0006\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\b(\u0014\u0012\u0004\u0012\u00020\n0\u0010¢\u0006\u0002\b\u0015H%¢\u0006\u0002\u0010\u0016J^\u0010\u0017\u001a\u00020\n2\u0012\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00192\u0006\u0010\u001a\u001a\u00020\u001b22\u0010\u000f\u001a.\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0011¢\u0006\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\b(\u0014\u0012\u0004\u0012\u00020\n0\u0010¢\u0006\u0002\b\u0015H\u0097\u0002¢\u0006\u0002\u0010\u001cJJ\u0010\u001d\u001a\u001a\u0012\u0004\u0012\u00020\u0002\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\f0\u001e2\u0012\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00192\u0014\u0010 \u001a\u0010\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u0019H\u0002J/\u0010%\u001a\u00020\u0006\"\b\b\u0002\u0010\u0001*\u00020\u0002*\u0012\u0012\u000e\u0012\f\u0012\u0004\u0012\u0002H\u0001\u0012\u0002\b\u00030'0&2\u0006\u0010(\u001a\u00020\u0002H\u0082\u0002R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010!\u001a\u00020\"*\n\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u00198BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b#\u0010$¨\u0006*²\u0006*\u0010+\u001a\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0019\"\b\b\u0000\u0010\u0001*\u00020\u0002\"\b\b\u0001\u0010\u0003*\u00020\u0002X\u008a\u008e\u0002²\u00066\u0010,\u001a\u001a\u0012\u0004\u0012\u00020\u0002\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\f0\u001e\"\b\b\u0000\u0010\u0001*\u00020\u0002\"\b\b\u0001\u0010\u0003*\u00020\u0002X\u008a\u008e\u0002²\u00068\u0010-\u001a\u001c\u0012\u0004\u0012\u00020\u0002\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\f\u0018\u00010\u001e\"\b\b\u0000\u0010\u0001*\u00020\u0002\"\b\b\u0001\u0010\u0003*\u00020\u0002X\u008a\u008e\u0002"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;", "disableInputDuringAnimation", "", "<init>", "(Z)V", "Child", "", "item", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation$AnimationItem;", "onFinished", "Lkotlin/Function0;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Lcom/arkivanov/decompose/Child$Created;", "Lkotlin/ParameterName;", "name", "child", "Landroidx/compose/runtime/Composable;", "(Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation$AnimationItem;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "invoke", "stack", "Lcom/arkivanov/decompose/router/stack/ChildStack;", "modifier", "Landroidx/compose/ui/Modifier;", "(Lcom/arkivanov/decompose/router/stack/ChildStack;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "getAnimationItems", "", "newStack", "oldStack", "size", "", "getSize", "(Lcom/arkivanov/decompose/router/stack/ChildStack;)I", "contains", "", "Lcom/arkivanov/decompose/Child;", "key", "AnimationItem", "extensions-compose_release", "currentStack", "items", "nextItems"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, T> {
     public static final int $stable = 0;
     private final boolean disableInputDuringAnimation;
@@ -53,7 +51,7 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
         this.disableInputDuringAnimation = z;
     }
 
-    @Override // com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimation
+    @Override
     public void invoke(ChildStack<? extends C, ? extends T> stack, Modifier modifier, Function3<? super Child.Created<? extends C, ? extends T>, ? super Composer, ? super Integer, Unit> function3, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(stack, "stack");
         Intrinsics.checkNotNullParameter(modifier, "modifier");
@@ -142,8 +140,8 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
             boolean changedInstance = composer.changedInstance(animationItem2) | composer.changedInstance(key2);
             Object rememberedValue4 = composer.rememberedValue();
             if (changedInstance || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.AbstractStackAnimation$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue4 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return AbstractStackAnimation.invoke$lambda$16$lambda$15$lambda$10$lambda$9(AbstractStackAnimation.AnimationItem.this, key2, mutableState2);
                     }
@@ -157,8 +155,8 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
                 composer.startReplaceGroup(800497774);
                 Object rememberedValue5 = composer.rememberedValue();
                 if (rememberedValue5 == Composer.Companion.getEmpty()) {
-                    rememberedValue5 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.AbstractStackAnimation$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue5 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             return AbstractStackAnimation.invoke$lambda$16$lambda$15$lambda$14$lambda$13(MutableState.this, mutableState2, (DisposableEffectScope) obj);
                         }
@@ -196,13 +194,11 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final <C, T> Map<Object, AnimationItem<C, T>> invoke$lambda$7(MutableState<Map<Object, AnimationItem<C, T>>> mutableState) {
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$16$lambda$15$lambda$10$lambda$9(AnimationItem animationItem, Object obj, MutableState mutableState) {
+    static final Unit invoke$lambda$16$lambda$15$lambda$10$lambda$9(AnimationItem animationItem, Object obj, MutableState mutableState) {
         if (DirectionKt.isExit(animationItem.getDirection())) {
             mutableState.setValue(MapsKt.minus(invoke$lambda$4(mutableState), obj));
         } else {
@@ -232,18 +228,14 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
         return childStack.getItems().size();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* compiled from: AbstractStackAnimation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0011\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0084\b\u0018\u0000*\n\b\u0002\u0010\u0001 \u0001*\u00020\u0002*\n\b\u0003\u0010\u0003 \u0001*\u00020\u00022\u00020\u0002BE\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\u0016\b\u0002\u0010\n\u001a\u0010\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u0003\u0018\u00010\u0005¢\u0006\u0004\b\u000b\u0010\fJ\u0015\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0007HÆ\u0003J\t\u0010\u0015\u001a\u00020\tHÆ\u0003J\u0017\u0010\u0016\u001a\u0010\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u0003\u0018\u00010\u0005HÆ\u0003JW\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u00002\u0014\b\u0002\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\u0016\b\u0002\u0010\n\u001a\u0010\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u0003\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u0018\u001a\u00020\t2\b\u0010\u0019\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\t\u0010\u001a\u001a\u00020\u001bHÖ\u0001J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001R\u001d\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0011R\u001f\u0010\n\u001a\u0010\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u0003\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000e¨\u0006\u001e"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation$AnimationItem;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "child", "Lcom/arkivanov/decompose/Child$Created;", "direction", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/Direction;", "isInitial", "", "otherChild", "<init>", "(Lcom/arkivanov/decompose/Child$Created;Lcom/arkivanov/decompose/extensions/compose/stack/animation/Direction;ZLcom/arkivanov/decompose/Child$Created;)V", "getChild", "()Lcom/arkivanov/decompose/Child$Created;", "getDirection", "()Lcom/arkivanov/decompose/extensions/compose/stack/animation/Direction;", "()Z", "getOtherChild", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "", "extensions-compose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class AnimationItem<C, T> {
+    protected static final class AnimationItem<C, T> {
         private final Child.Created<C, T> child;
         private final Direction direction;
         private final boolean isInitial;
         private final Child.Created<C, T> otherChild;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ AnimationItem copy$default(AnimationItem animationItem, Child.Created created, Direction direction, boolean z, Child.Created created2, int i, Object obj) {
+        public static AnimationItem copy$default(AnimationItem animationItem, Child.Created created, Direction direction, boolean z, Child.Created created2, int i, Object obj) {
             if ((i & 1) != 0) {
                 created = animationItem.child;
             }
@@ -302,7 +294,6 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
             return "AnimationItem(child=" + this.child + ", direction=" + this.direction + ", isInitial=" + this.isInitial + ", otherChild=" + this.otherChild + ')';
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public AnimationItem(Child.Created<? extends C, ? extends T> child, Direction direction, boolean z, Child.Created<? extends C, ? extends T> created) {
             Intrinsics.checkNotNullParameter(child, "child");
             Intrinsics.checkNotNullParameter(direction, "direction");
@@ -312,7 +303,7 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
             this.otherChild = created;
         }
 
-        public /* synthetic */ AnimationItem(Child.Created created, Direction direction, boolean z, Child.Created created2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public AnimationItem(Child.Created created, Direction direction, boolean z, Child.Created created2, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(created, direction, (i & 4) != 0 ? false : z, (i & 8) != 0 ? null : created2);
         }
 
@@ -346,11 +337,10 @@ public abstract class AbstractStackAnimation<C, T> implements StackAnimation<C, 
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult invoke$lambda$16$lambda$15$lambda$14$lambda$13(final MutableState mutableState, final MutableState mutableState2, DisposableEffectScope DisposableEffect) {
+    static final DisposableEffectResult invoke$lambda$16$lambda$15$lambda$14$lambda$13(final MutableState mutableState, final MutableState mutableState2, DisposableEffectScope DisposableEffect) {
         Intrinsics.checkNotNullParameter(DisposableEffect, "$this$DisposableEffect");
-        return new DisposableEffectResult() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.AbstractStackAnimation$invoke$lambda$16$lambda$15$lambda$14$lambda$13$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Map invoke$lambda$7;
                 invoke$lambda$7 = AbstractStackAnimation.invoke$lambda$7(MutableState.this);

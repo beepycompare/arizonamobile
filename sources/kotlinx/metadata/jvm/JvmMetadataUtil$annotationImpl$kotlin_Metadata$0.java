@@ -5,18 +5,16 @@ import java.util.Arrays;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: JvmMetadataUtil.kt */
 @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public /* synthetic */ class JvmMetadataUtil$annotationImpl$kotlin_Metadata$0 implements Metadata {
-    private final /* synthetic */ int[] bytecodeVersion;
-    private final /* synthetic */ String[] data1;
-    private final /* synthetic */ String[] data2;
-    private final /* synthetic */ int extraInt;
-    private final /* synthetic */ String extraString;
-    private final /* synthetic */ int kind;
-    private final /* synthetic */ int[] metadataVersion;
-    private final /* synthetic */ String packageName;
+public class JvmMetadataUtil$annotationImpl$kotlin_Metadata$0 implements Metadata {
+    private final int[] bytecodeVersion;
+    private final String[] data1;
+    private final String[] data2;
+    private final int extraInt;
+    private final String extraString;
+    private final int kind;
+    private final int[] metadataVersion;
+    private final String packageName;
 
     public JvmMetadataUtil$annotationImpl$kotlin_Metadata$0(int[] bytecodeVersion, String[] data1, String[] data2, int i, String extraString, int i2, int[] metadataVersion, String packageName) {
         Intrinsics.checkNotNullParameter(bytecodeVersion, "bytecodeVersion");
@@ -35,34 +33,31 @@ public /* synthetic */ class JvmMetadataUtil$annotationImpl$kotlin_Metadata$0 im
         this.packageName = packageName;
     }
 
-    public /* synthetic */ JvmMetadataUtil$annotationImpl$kotlin_Metadata$0(int[] iArr, String[] strArr, String[] strArr2, int i, String str, int i2, int[] iArr2, String str2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public JvmMetadataUtil$annotationImpl$kotlin_Metadata$0(int[] iArr, String[] strArr, String[] strArr2, int i, String str, int i2, int[] iArr2, String str2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this((i3 & 1) != 0 ? new int[]{1, 0, 3} : iArr, (i3 & 2) != 0 ? new String[0] : strArr, (i3 & 4) != 0 ? new String[0] : strArr2, (i3 & 8) != 0 ? 0 : i, (i3 & 16) != 0 ? "" : str, (i3 & 32) == 0 ? i2 : 1, (i3 & 64) != 0 ? new int[0] : iArr2, (i3 & 128) != 0 ? "" : str2);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final /* synthetic */ Class annotationType() {
+    @Override
+    public final Class annotationType() {
         return Metadata.class;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: bytecodeVersion */
-    public final /* synthetic */ int[] bv() {
+    @Override
+    public final int[] bv() {
         return this.bytecodeVersion;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: data1 */
-    public final /* synthetic */ String[] d1() {
+    @Override
+    public final String[] d1() {
         return this.data1;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: data2 */
-    public final /* synthetic */ String[] d2() {
+    @Override
+    public final String[] d2() {
         return this.data2;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public final boolean equals(Object obj) {
         if (obj instanceof Metadata) {
             Metadata metadata = (Metadata) obj;
@@ -71,42 +66,37 @@ public /* synthetic */ class JvmMetadataUtil$annotationImpl$kotlin_Metadata$0 im
         return false;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: extraInt */
-    public final /* synthetic */ int xi() {
+    @Override
+    public final int xi() {
         return this.extraInt;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: extraString */
-    public final /* synthetic */ String xs() {
+    @Override
+    public final String xs() {
         return this.extraString;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public final int hashCode() {
         return (("bytecodeVersion".hashCode() * 127) ^ Arrays.hashCode(this.bytecodeVersion)) + (("data1".hashCode() * 127) ^ Arrays.hashCode(this.data1)) + (("data2".hashCode() * 127) ^ Arrays.hashCode(this.data2)) + (("extraInt".hashCode() * 127) ^ Integer.hashCode(this.extraInt)) + (("extraString".hashCode() * 127) ^ this.extraString.hashCode()) + (("kind".hashCode() * 127) ^ Integer.hashCode(this.kind)) + (("metadataVersion".hashCode() * 127) ^ Arrays.hashCode(this.metadataVersion)) + (this.packageName.hashCode() ^ (RemoteConfigConstants.RequestFieldKey.PACKAGE_NAME.hashCode() * 127));
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: kind */
-    public final /* synthetic */ int k() {
+    @Override
+    public final int k() {
         return this.kind;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: metadataVersion */
-    public final /* synthetic */ int[] mv() {
+    @Override
+    public final int[] mv() {
         return this.metadataVersion;
     }
 
-    @Override // kotlin.Metadata
-    /* renamed from: packageName */
-    public final /* synthetic */ String pn() {
+    @Override
+    public final String pn() {
         return this.packageName;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public final String toString() {
         return "@kotlin.Metadata(bytecodeVersion=" + Arrays.toString(this.bytecodeVersion) + ", data1=" + Arrays.toString(this.data1) + ", data2=" + Arrays.toString(this.data2) + ", extraInt=" + this.extraInt + ", extraString=" + this.extraString + ", kind=" + this.kind + ", metadataVersion=" + Arrays.toString(this.metadataVersion) + ", packageName=" + this.packageName + ')';
     }

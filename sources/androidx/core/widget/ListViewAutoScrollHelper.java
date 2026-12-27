@@ -1,11 +1,10 @@
 package androidx.core.widget;
 
 import android.widget.ListView;
-/* loaded from: classes.dex */
 public class ListViewAutoScrollHelper extends AutoScrollHelper {
     private final ListView mTarget;
 
-    @Override // androidx.core.widget.AutoScrollHelper
+    @Override
     public boolean canTargetScrollHorizontally(int i) {
         return false;
     }
@@ -15,12 +14,12 @@ public class ListViewAutoScrollHelper extends AutoScrollHelper {
         this.mTarget = listView;
     }
 
-    @Override // androidx.core.widget.AutoScrollHelper
+    @Override
     public void scrollTargetBy(int i, int i2) {
         this.mTarget.scrollListBy(i2);
     }
 
-    @Override // androidx.core.widget.AutoScrollHelper
+    @Override
     public boolean canTargetScrollVertically(int i) {
         ListView listView = this.mTarget;
         int count = listView.getCount();

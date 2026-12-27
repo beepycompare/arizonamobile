@@ -14,7 +14,6 @@ import com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation;
 import com.airbnb.lottie.animation.keyframe.ValueCallbackKeyframeAnimation;
 import com.airbnb.lottie.utils.DropShadow;
 import com.airbnb.lottie.value.LottieValueCallback;
-/* loaded from: classes3.dex */
 public class SolidLayer extends BaseLayer {
     private BaseKeyframeAnimation<Integer, Integer> colorAnimation;
     private BaseKeyframeAnimation<ColorFilter, ColorFilter> colorFilterAnimation;
@@ -24,8 +23,7 @@ public class SolidLayer extends BaseLayer {
     private final float[] points;
     private final RectF rect;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SolidLayer(LottieDrawable lottieDrawable, Layer layer) {
+    SolidLayer(LottieDrawable lottieDrawable, Layer layer) {
         super(lottieDrawable, layer);
         this.rect = new RectF();
         LPaint lPaint = new LPaint();
@@ -38,7 +36,7 @@ public class SolidLayer extends BaseLayer {
         lPaint.setColor(layer.getSolidColor());
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     public void drawLayer(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         int alpha = Color.alpha(this.layerModel.getSolidColor());
         if (alpha == 0) {
@@ -98,7 +96,7 @@ public class SolidLayer extends BaseLayer {
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         super.getBounds(rectF, matrix, z);
         this.rect.set(0.0f, 0.0f, this.layerModel.getSolidWidth(), this.layerModel.getSolidHeight());
@@ -106,7 +104,7 @@ public class SolidLayer extends BaseLayer {
         rectF.set(this.rect);
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         super.addValueCallback(t, lottieValueCallback);
         if (t == LottieProperty.COLOR_FILTER) {

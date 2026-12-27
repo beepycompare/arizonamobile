@@ -5,7 +5,6 @@ import androidx.media3.common.Timeline;
 import androidx.media3.datasource.TransferListener;
 import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.upstream.Allocator;
-/* loaded from: classes3.dex */
 public abstract class WrappingMediaSource extends CompositeMediaSource<Void> {
     private static final Void CHILD_SOURCE_ID = null;
     protected final MediaSource mediaSource;
@@ -22,14 +21,12 @@ public abstract class WrappingMediaSource extends CompositeMediaSource<Void> {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public WrappingMediaSource(MediaSource mediaSource) {
+    protected WrappingMediaSource(MediaSource mediaSource) {
         this.mediaSource = mediaSource;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public final void prepareSourceInternal(TransferListener transferListener) {
+    @Override
+    protected final void prepareSourceInternal(TransferListener transferListener) {
         super.prepareSourceInternal(transferListener);
         prepareSourceInternal();
     }
@@ -38,43 +35,42 @@ public abstract class WrappingMediaSource extends CompositeMediaSource<Void> {
         prepareChildSource();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public Timeline getInitialTimeline() {
         return this.mediaSource.getInitialTimeline();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean isSingleWindow() {
         return this.mediaSource.isSingleWindow();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaItem getMediaItem() {
         return this.mediaSource.getMediaItem();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return this.mediaSource.canUpdateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void updateMediaItem(MediaItem mediaItem) {
         this.mediaSource.updateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         return this.mediaSource.createPeriod(mediaPeriodId, allocator, j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         this.mediaSource.releasePeriod(mediaPeriod);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public final void onChildSourceInfoRefreshed(Void r1, MediaSource mediaSource, Timeline timeline) {
         onChildSourceInfoRefreshed(timeline);
     }
@@ -83,26 +79,22 @@ public abstract class WrappingMediaSource extends CompositeMediaSource<Void> {
         refreshSourceInfo(timeline);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public final int getWindowIndexForChildWindowIndex(Void r1, int i) {
         return getWindowIndexForChildWindowIndex(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public final MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(Void r1, MediaSource.MediaPeriodId mediaPeriodId) {
         return getMediaPeriodIdForChildMediaPeriodId(mediaPeriodId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public final long getMediaTimeForChildMediaTime(Void r1, long j, MediaSource.MediaPeriodId mediaPeriodId) {
         return getMediaTimeForChildMediaTime(j, mediaPeriodId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void prepareChildSource() {
+    protected final void prepareChildSource() {
         prepareChildSource(CHILD_SOURCE_ID, this.mediaSource);
     }
 

@@ -27,9 +27,7 @@ import com.arizonagames.feature.arizona.bank.databinding.BankOtherVehicleItemBin
 import com.arizonagames.feature.arizona.bank.ui.BankClickAnimationKt;
 import com.arizonagames.feature.arizona.bank.ui.BankSlidingTabIndicator;
 import com.arizonagames.feature.arizona.bank.ui.BankUiFormatterKt;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -53,9 +51,7 @@ import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import ru.mrlargha.commonui.core.IBackendNotifier;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: BankOtherPageController.kt */
 @Metadata(d1 = {"\u0000¾\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 ~2\u00020\u0001:\u0002}~B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005¢\u0006\u0004\b\t\u0010\nJ\u0010\u0010/\u001a\u00020\b2\u0006\u00100\u001a\u00020*H\u0016J\b\u00101\u001a\u00020\bH\u0016J\b\u00102\u001a\u00020\bH\u0002J\u0012\u00103\u001a\u00020\b2\b\b\u0002\u00104\u001a\u000205H\u0002J\"\u00106\u001a\u00020\b2\u0006\u00107\u001a\u00020\u00192\b\u00108\u001a\u0004\u0018\u00010,2\u0006\u00104\u001a\u000205H\u0002J\b\u00109\u001a\u00020\bH\u0002J\u0010\u0010:\u001a\u00020\b2\u0006\u0010;\u001a\u00020\u0006H\u0002J\u0014\u0010<\u001a\u000205*\u00020,2\u0006\u00104\u001a\u000205H\u0002J\u0014\u0010=\u001a\u00020>*\u00020,2\u0006\u00104\u001a\u000205H\u0002J\u0014\u0010?\u001a\u00020>*\u00020,2\u0006\u00104\u001a\u000205H\u0002J\b\u0010@\u001a\u000205H\u0002J\u0010\u0010A\u001a\u00020\b2\u0006\u00100\u001a\u00020*H\u0002J\u0010\u0010B\u001a\u00020\b2\u0006\u00100\u001a\u00020*H\u0002J\b\u0010C\u001a\u00020\bH\u0002J\b\u0010D\u001a\u00020\bH\u0002J\u0010\u0010E\u001a\u00020\b2\u0006\u0010F\u001a\u00020\u0006H\u0002J\u0010\u0010G\u001a\u00020\b2\u0006\u0010F\u001a\u00020\u0006H\u0002J\b\u0010H\u001a\u00020\bH\u0002J\u0016\u0010I\u001a\u00020\b2\f\u0010J\u001a\b\u0012\u0004\u0012\u00020K0\u001eH\u0002Jm\u0010L\u001a\u00020\b2\u0006\u0010M\u001a\u00020N2\u0006\u0010O\u001a\u00020P2\f\u0010Q\u001a\b\u0012\u0004\u0012\u00020\u00060\u001e2\u0006\u0010R\u001a\u00020S2\n\b\u0002\u0010T\u001a\u0004\u0018\u00010\u00062\b\b\u0002\u0010U\u001a\u00020\u00062\n\b\u0002\u0010V\u001a\u0004\u0018\u00010\u00142\u0016\b\u0002\u0010W\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\b\u0018\u00010XH\u0002¢\u0006\u0002\u0010YJa\u0010Z\u001a\u00020\b2\u0006\u0010M\u001a\u00020N2\u0006\u0010O\u001a\u00020P2\f\u0010Q\u001a\b\u0012\u0004\u0012\u00020\u00060\u001e2\u0006\u0010R\u001a\u00020S2\n\b\u0002\u0010T\u001a\u0004\u0018\u00010\u00062\b\b\u0002\u0010U\u001a\u00020\u00062\u0016\b\u0002\u0010W\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\b\u0018\u00010XH\u0002¢\u0006\u0002\u0010[J×\u0001\u0010\\\u001a\u00020\b2\u0006\u0010M\u001a\u00020N2\u0006\u0010O\u001a\u00020P2\f\u0010Q\u001a\b\u0012\u0004\u0012\u00020\u00060\u001e2\u0006\u0010R\u001a\u00020S2\b\u0010T\u001a\u0004\u0018\u00010\u00062\b\u0010]\u001a\u0004\u0018\u00010'2\u0006\u0010^\u001a\u00020P2\u0006\u0010_\u001a\u00020`2\u0006\u0010a\u001a\u00020P2\u0006\u0010b\u001a\u00020P2\u0006\u0010c\u001a\u00020P2\u0006\u0010d\u001a\u00020S2\u0006\u0010e\u001a\u00020S2\b\b\u0002\u0010f\u001a\u00020>2\b\b\u0002\u0010g\u001a\u00020>2\b\b\u0002\u0010h\u001a\u00020>2\n\b\u0002\u0010i\u001a\u0004\u0018\u00010P2\b\b\u0002\u0010U\u001a\u00020\u00062\n\b\u0002\u0010V\u001a\u0004\u0018\u00010\u00142\u0016\b\u0002\u0010W\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\b\u0018\u00010XH\u0002¢\u0006\u0002\u0010jJ \u0010k\u001a\u00020\b2\b\u0010l\u001a\u0004\u0018\u00010P2\f\u0010m\u001a\b\u0012\u0004\u0012\u00020\u00060\u001eH\u0002J\u0010\u0010n\u001a\u00020\b2\u0006\u0010o\u001a\u000205H\u0002J\b\u0010p\u001a\u00020\bH\u0002J\u0010\u0010q\u001a\u00020\b2\u0006\u0010o\u001a\u000205H\u0002J\b\u0010r\u001a\u00020\bH\u0002J\u001e\u0010s\u001a\u00020\b2\u0006\u0010l\u001a\u00020P2\f\u0010m\u001a\b\u0012\u0004\u0012\u00020\u00060\u001eH\u0002J\b\u0010t\u001a\u00020>H\u0002J\u0010\u0010u\u001a\u00020\b2\u0006\u0010v\u001a\u00020\u0006H\u0002J\u001a\u0010w\u001a\u00020S*\b\u0012\u0004\u0012\u00020\u00060\u001e2\u0006\u0010x\u001a\u00020yH\u0002J\u0014\u0010z\u001a\u00020\b*\u00020N2\u0006\u0010{\u001a\u00020\u0006H\u0002J\u0012\u0010|\u001a\u00020S*\b\u0012\u0004\u0012\u00020\u00060\u001eH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\u00020\fX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u0010X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00060\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00060\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010 \u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u0010!R\u0012\u0010\"\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u0010!R\u0012\u0010#\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u0010!R\u0012\u0010$\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u0010!R\u001a\u0010%\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020'0&X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010(\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020'0&X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\b\u0012\u0004\u0012\u00020,0\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010-\u001a\u0004\u0018\u00010.X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u007f"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankOtherPageController;", "Lcom/arizonagames/feature/arizona/bank/pages/BankPageController;", "binding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankOtherPageBinding;", "onAction", "Lkotlin/Function2;", "", "Lcom/arizonagames/feature/arizona/bank/BankSendSubId;", "", "<init>", "(Lcom/arizonagames/feature/arizona/bank/databinding/BankOtherPageBinding;Lkotlin/jvm/functions/Function2;)V", "page", "Lcom/arizonagames/feature/arizona/bank/BankPage;", "getPage", "()Lcom/arizonagames/feature/arizona/bank/BankPage;", "root", "Landroid/view/View;", "getRoot", "()Landroid/view/View;", "businessTabsIndicator", "Lcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator;", "electricTabsIndicator", "rewardsBinding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankOtherRewardsSectionBinding;", "oligarchChestViews", "Lcom/arizonagames/feature/arizona/bank/pages/BankOtherPageController$BankChestViews;", "organizationChestViews", "scope", "Lkotlinx/coroutines/CoroutineScope;", "businessIds", "", "electricIds", "selectedBusinessId", "Ljava/lang/Integer;", "selectedElectricId", "autoRequestedBusinessId", "autoRequestedElectricId", "businessBalancesById", "", "Lcom/arizonagames/feature/arizona/bank/BankPropertyBalanceInfo;", "electricBalancesById", "currentPayload", "Lcom/arizonagames/feature/arizona/bank/BankScreenPayload;", "currentChests", "Lcom/arizonagames/feature/arizona/bank/BankChestInfo;", "chestTimerJob", "Lkotlinx/coroutines/Job;", "bind", "payload", "resetState", "setupChestSection", "renderChestSection", "nowEpochSeconds", "", "renderChest", "chestViews", "chest", "restartChestTimer", "claimChest", "chestId", "remainingSeconds", "hasActiveTimer", "", "isAvailable", "currentEpochSeconds", "bindVip", "bindMobile", "bindBusinesses", "bindElectric", "selectBusiness", TtmlNode.ATTR_ID, "selectElectric", "bindClicks", "bindVehicles", "vehicles", "Lcom/arizonagames/feature/arizona/bank/BankVehicleInfo;", "bindBusinessIdList", TtmlNode.RUBY_CONTAINER, "Landroid/widget/LinearLayout;", "emptyView", "Landroid/widget/TextView;", "values", "prefix", "", "selectedId", "idLabelResId", "indicator", "onIdSelected", "Lkotlin/Function1;", "(Landroid/widget/LinearLayout;Landroid/widget/TextView;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;ILcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator;Lkotlin/jvm/functions/Function1;)V", "bindIdList", "(Landroid/widget/LinearLayout;Landroid/widget/TextView;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/functions/Function1;)V", "bindSelectedPropertyState", "selectedProperty", "hintView", "card", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "titleView", "balanceView", "percentsView", "cardMainColor", "cardSecondColor", "useBusinessChips", "decorateSelectedCard", "showPercentsView", "percentsBadgeView", "(Landroid/widget/LinearLayout;Landroid/widget/TextView;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lcom/arizonagames/feature/arizona/bank/BankPropertyBalanceInfo;Landroid/widget/TextView;Lru/mrlargha/commonui/utils/ui/CustomCardView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Ljava/lang/String;Ljava/lang/String;ZZZLandroid/widget/TextView;ILcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator;Lkotlin/jvm/functions/Function1;)V", "bindPercentsBadge", "badgeView", "percents", "bindBusinessMoneyParts", "value", "hideBusinessMoneyParts", "bindElectricMoneyParts", "hideElectricMoneyParts", "bindBusinessCommissionBadge", "setupScrollProgress", "updateScrollProgress", "scrollY", "toPercentsText", "context", "Landroid/content/Context;", "setChipContainerVisibility", "visibility", "toPercentsBadgeText", "BankChestViews", "Companion", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class BankOtherPageController implements BankPageController {
     @Deprecated
     public static final float CHEST_DISABLED_ALPHA = 0.45f;
@@ -88,7 +84,6 @@ public final class BankOtherPageController implements BankPageController {
     private Integer selectedBusinessId;
     private Integer selectedElectricId;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public BankOtherPageController(BankOtherPageBinding binding, Function2<? super Integer, ? super BankSendSubId, Unit> onAction) {
         Intrinsics.checkNotNullParameter(binding, "binding");
         Intrinsics.checkNotNullParameter(onAction, "onAction");
@@ -133,13 +128,13 @@ public final class BankOtherPageController implements BankPageController {
             setupChestSection();
             bindClicks();
             setupScrollProgress();
-            binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController.1
-                @Override // android.view.View.OnAttachStateChangeListener
+            binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewAttachedToWindow(View v) {
                     Intrinsics.checkNotNullParameter(v, "v");
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewDetachedFromWindow(View v) {
                     Intrinsics.checkNotNullParameter(v, "v");
                     Job job = BankOtherPageController.this.chestTimerJob;
@@ -154,300 +149,44 @@ public final class BankOtherPageController implements BankPageController {
         throw new IllegalStateException("Required value was null.".toString());
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
-    public /* bridge */ IBackendNotifier getNotifier() {
+    @Override
+    public IBackendNotifier getNotifier() {
         return super.getNotifier();
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
-    public /* bridge */ void setVisible(boolean z, boolean z2, int i) {
+    @Override
+    public void setVisible(boolean z, boolean z2, int i) {
         super.setVisible(z, z2, i);
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public BankPage getPage() {
         return this.page;
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public View getRoot() {
         return this.root;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00f4, code lost:
-        if (r7 != null) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0127, code lost:
-        if (r7.intValue() != r8) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0175, code lost:
-        if (r3 != null) goto L70;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00c3  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x011a  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0145  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0155  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x018b  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x018f  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0195  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x01ab  */
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void bind(BankScreenPayload payload) {
-        boolean z;
-        boolean z2;
-        BankPropertyBalanceInfo selectedBusiness;
-        Integer num;
-        Integer num2;
-        BankPropertyBalanceInfo selectedElectric;
-        Integer num3;
-        Intrinsics.checkNotNullParameter(payload, "payload");
-        final BankOtherPageBinding bankOtherPageBinding = this.binding;
-        this.currentPayload = payload;
-        ArrayList arrayList = new ArrayList();
-        Iterator<T> it = payload.getChests().iterator();
-        while (true) {
-            z = true;
-            if (!it.hasNext()) {
-                break;
-            }
-            Object next = it.next();
-            BankChestInfo bankChestInfo = (BankChestInfo) next;
-            if (bankChestInfo.getId() == 1 || bankChestInfo.getId() == 2) {
-                arrayList.add(next);
-            }
-        }
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        for (Object obj : arrayList) {
-            if (hashSet.add(Integer.valueOf(((BankChestInfo) obj).getId()))) {
-                arrayList2.add(obj);
-            }
-        }
-        this.currentChests = arrayList2;
-        renderChestSection$default(this, 0L, 1, null);
-        restartChestTimer();
-        bindVip(payload);
-        bindMobile(payload);
-        bindVehicles(payload.getVehicles());
-        List<Integer> businesses = payload.getBusinesses();
-        this.businessIds = businesses;
-        Integer num4 = (Integer) CollectionsKt.firstOrNull((List<? extends Object>) businesses);
-        if (num4 == null) {
-            this.autoRequestedBusinessId = null;
-        }
-        if (num4 != null) {
-            Integer num5 = this.autoRequestedBusinessId;
-            int intValue = num4.intValue();
-            if (num5 == null || num5.intValue() != intValue) {
-                z2 = true;
-                selectedBusiness = payload.getSelectedBusiness();
-                selectedBusiness = (selectedBusiness == null && this.businessIds.contains(Integer.valueOf(selectedBusiness.getId()))) ? null : null;
-                if (selectedBusiness != null) {
-                    this.businessBalancesById.put(Integer.valueOf(selectedBusiness.getId()), selectedBusiness);
-                }
-                if (!z2) {
-                    num = this.selectedBusinessId;
-                    if (num != null) {
-                        if (!Boolean.valueOf(this.businessIds.contains(Integer.valueOf(num.intValue()))).booleanValue()) {
-                            num = null;
-                        }
-                    }
-                    if (selectedBusiness != null) {
-                        num = Integer.valueOf(selectedBusiness.getId());
-                        this.selectedBusinessId = num;
-                        bindBusinesses();
-                        List<Integer> electric = payload.getElectric();
-                        this.electricIds = electric;
-                        num2 = (Integer) CollectionsKt.firstOrNull((List<? extends Object>) electric);
-                        if (num2 == null) {
-                            this.autoRequestedElectricId = null;
-                        }
-                        if (num2 != null) {
-                            Integer num6 = this.autoRequestedElectricId;
-                            int intValue2 = num2.intValue();
-                            if (num6 != null) {
-                            }
-                            selectedElectric = payload.getSelectedElectric();
-                            selectedElectric = (selectedElectric == null && this.electricIds.contains(Integer.valueOf(selectedElectric.getId()))) ? null : null;
-                            if (selectedElectric != null) {
-                                this.electricBalancesById.put(Integer.valueOf(selectedElectric.getId()), selectedElectric);
-                            }
-                            if (!z) {
-                                Integer num7 = this.selectedElectricId;
-                                if (num7 != null) {
-                                    num3 = Boolean.valueOf(this.electricIds.contains(Integer.valueOf(num7.intValue()))).booleanValue() ? num7 : null;
-                                }
-                                if (selectedElectric != null) {
-                                    num3 = Integer.valueOf(selectedElectric.getId());
-                                    this.selectedElectricId = num3;
-                                    bindElectric();
-                                    if (z2) {
-                                        this.autoRequestedBusinessId = num4;
-                                    }
-                                    if (z) {
-                                        this.autoRequestedElectricId = num2;
-                                    }
-                                    if (z2) {
-                                        Function2<Integer, BankSendSubId, Unit> function2 = this.onAction;
-                                        if (num4 == null) {
-                                            throw new IllegalStateException("Required value was null.".toString());
-                                        }
-                                        function2.invoke(num4, BankSendSubId.BUSINESS_SELECT);
-                                    }
-                                    if (z) {
-                                        Function2<Integer, BankSendSubId, Unit> function22 = this.onAction;
-                                        if (num2 == null) {
-                                            throw new IllegalStateException("Required value was null.".toString());
-                                        }
-                                        function22.invoke(num2, BankSendSubId.ELECTRIC_SELECT);
-                                    }
-                                    bankOtherPageBinding.bankOtherScroll.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda5
-                                        @Override // java.lang.Runnable
-                                        public final void run() {
-                                            BankOtherPageController.bind$lambda$0$8(BankOtherPageController.this, bankOtherPageBinding);
-                                        }
-                                    });
-                                }
-                            }
-                            num3 = num2;
-                            this.selectedElectricId = num3;
-                            bindElectric();
-                            if (z2) {
-                            }
-                            if (z) {
-                            }
-                            if (z2) {
-                            }
-                            if (z) {
-                            }
-                            bankOtherPageBinding.bankOtherScroll.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda5
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    BankOtherPageController.bind$lambda$0$8(BankOtherPageController.this, bankOtherPageBinding);
-                                }
-                            });
-                        }
-                        z = false;
-                        selectedElectric = payload.getSelectedElectric();
-                        if (selectedElectric == null) {
-                        }
-                        if (selectedElectric != null) {
-                        }
-                        if (!z) {
-                        }
-                        num3 = num2;
-                        this.selectedElectricId = num3;
-                        bindElectric();
-                        if (z2) {
-                        }
-                        if (z) {
-                        }
-                        if (z2) {
-                        }
-                        if (z) {
-                        }
-                        bankOtherPageBinding.bankOtherScroll.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda5
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                BankOtherPageController.bind$lambda$0$8(BankOtherPageController.this, bankOtherPageBinding);
-                            }
-                        });
-                    }
-                }
-                num = num4;
-                this.selectedBusinessId = num;
-                bindBusinesses();
-                List<Integer> electric2 = payload.getElectric();
-                this.electricIds = electric2;
-                num2 = (Integer) CollectionsKt.firstOrNull((List<? extends Object>) electric2);
-                if (num2 == null) {
-                }
-                if (num2 != null) {
-                }
-                z = false;
-                selectedElectric = payload.getSelectedElectric();
-                if (selectedElectric == null) {
-                }
-                if (selectedElectric != null) {
-                }
-                if (!z) {
-                }
-                num3 = num2;
-                this.selectedElectricId = num3;
-                bindElectric();
-                if (z2) {
-                }
-                if (z) {
-                }
-                if (z2) {
-                }
-                if (z) {
-                }
-                bankOtherPageBinding.bankOtherScroll.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda5
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        BankOtherPageController.bind$lambda$0$8(BankOtherPageController.this, bankOtherPageBinding);
-                    }
-                });
-            }
-        }
-        z2 = false;
-        selectedBusiness = payload.getSelectedBusiness();
-        if (selectedBusiness == null) {
-        }
-        if (selectedBusiness != null) {
-        }
-        if (!z2) {
-        }
-        num = num4;
-        this.selectedBusinessId = num;
-        bindBusinesses();
-        List<Integer> electric22 = payload.getElectric();
-        this.electricIds = electric22;
-        num2 = (Integer) CollectionsKt.firstOrNull((List<? extends Object>) electric22);
-        if (num2 == null) {
-        }
-        if (num2 != null) {
-        }
-        z = false;
-        selectedElectric = payload.getSelectedElectric();
-        if (selectedElectric == null) {
-        }
-        if (selectedElectric != null) {
-        }
-        if (!z) {
-        }
-        num3 = num2;
-        this.selectedElectricId = num3;
-        bindElectric();
-        if (z2) {
-        }
-        if (z) {
-        }
-        if (z2) {
-        }
-        if (z) {
-        }
-        bankOtherPageBinding.bankOtherScroll.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
-            public final void run() {
-                BankOtherPageController.bind$lambda$0$8(BankOtherPageController.this, bankOtherPageBinding);
-            }
-        });
+    public void bind(com.arizonagames.feature.arizona.bank.BankScreenPayload r11) {
+        /*
+            Method dump skipped, instructions count: 458
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController.bind(com.arizonagames.feature.arizona.bank.BankScreenPayload):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$8(BankOtherPageController bankOtherPageController, BankOtherPageBinding bankOtherPageBinding) {
         bankOtherPageController.updateScrollProgress(bankOtherPageBinding.bankOtherScroll.getScrollY());
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public void resetState() {
         Job job = this.chestTimerJob;
         if (job != null) {
@@ -473,16 +212,13 @@ public final class BankOtherPageController implements BankPageController {
         bankOtherRewardsSectionBinding.bankOtherOrganizationChestTitle.setText(R.string.bank_chest_organization_title);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BankOtherPageController.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0014\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0017\u001a\u00020\u0018HÖ\u0081\u0004J\n\u0010\u0019\u001a\u00020\u001aHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001b"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankOtherPageController$BankChestViews;", "", "root", "Landroid/view/View;", "actionButton", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "actionText", "Landroid/widget/TextView;", "<init>", "(Landroid/view/View;Lru/mrlargha/commonui/utils/ui/CustomCardView;Landroid/widget/TextView;)V", "getRoot", "()Landroid/view/View;", "getActionButton", "()Lru/mrlargha/commonui/utils/ui/CustomCardView;", "getActionText", "()Landroid/widget/TextView;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class BankChestViews {
+    private static final class BankChestViews {
         private final CustomCardView actionButton;
         private final TextView actionText;
         private final View root;
 
-        public static /* synthetic */ BankChestViews copy$default(BankChestViews bankChestViews, View view, CustomCardView customCardView, TextView textView, int i, Object obj) {
+        public static BankChestViews copy$default(BankChestViews bankChestViews, View view, CustomCardView customCardView, TextView textView, int i, Object obj) {
             if ((i & 1) != 0) {
                 view = bankChestViews.root;
             }
@@ -557,14 +293,13 @@ public final class BankOtherPageController implements BankPageController {
         }
     }
 
-    static /* synthetic */ void renderChestSection$default(BankOtherPageController bankOtherPageController, long j, int i, Object obj) {
+    static void renderChestSection$default(BankOtherPageController bankOtherPageController, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             j = bankOtherPageController.currentEpochSeconds();
         }
         bankOtherPageController.renderChestSection(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void renderChestSection(long j) {
         Object obj;
         Object obj2;
@@ -677,7 +412,6 @@ public final class BankOtherPageController implements BankPageController {
         return RangesKt.coerceAtLeast(bankChestInfo.getDisabledTime() - j, 0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean hasActiveTimer(BankChestInfo bankChestInfo, long j) {
         return bankChestInfo.getError().length() == 0 && remainingSeconds(bankChestInfo, j) > 0;
     }
@@ -686,7 +420,6 @@ public final class BankOtherPageController implements BankPageController {
         return bankChestInfo.getError().length() == 0 && remainingSeconds(bankChestInfo, j) == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final long currentEpochSeconds() {
         return System.currentTimeMillis() / 1000;
     }
@@ -716,47 +449,75 @@ public final class BankOtherPageController implements BankPageController {
         textView.setText(BankUiFormatterKt.toBankMoneyText(buyCost, context));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0015, code lost:
-        if (r7.getAvailable() == true) goto L5;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void bindMobile(BankScreenPayload bankScreenPayload) {
-        boolean z;
-        BankOtherPageBinding bankOtherPageBinding = this.binding;
-        BankMobileInfo mobile = bankScreenPayload.getMobile();
-        CustomCardView bankOtherMobileButton = bankOtherPageBinding.bankOtherMobileButton;
-        Intrinsics.checkNotNullExpressionValue(bankOtherMobileButton, "bankOtherMobileButton");
-        if (mobile != null) {
-            z = true;
-        }
-        z = false;
-        CustomCardView.changeValidate$default(bankOtherMobileButton, z, 0.0f, 2, null);
-        if (mobile == null) {
-            return;
-        }
-        if (mobile.getAvailable()) {
-            bankOtherPageBinding.bankOtherMobileState.setVisibility(8);
-            bankOtherPageBinding.bankOtherMobileAmounts.setVisibility(0);
-            bankOtherPageBinding.bankOtherMobileButton.setVisibility(0);
-            TextView textView = bankOtherPageBinding.bankOtherMobileBalance;
-            long balance = mobile.getBalance();
-            Context context = bankOtherPageBinding.getRoot().getContext();
-            Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
-            textView.setText(BankUiFormatterKt.toBankMoneyText(balance, context));
-            TextView textView2 = bankOtherPageBinding.bankOtherMobileMax;
-            long max = mobile.getMax();
-            Context context2 = bankOtherPageBinding.getRoot().getContext();
-            Intrinsics.checkNotNullExpressionValue(context2, "getContext(...)");
-            textView2.setText(BankUiFormatterKt.toBankMoneyText(max, context2));
-            bankOtherPageBinding.bankOtherMobileButtonText.setText(R.string.bank_other_mobile_replenish);
-            return;
-        }
-        bankOtherPageBinding.bankOtherMobileState.setVisibility(0);
-        bankOtherPageBinding.bankOtherMobileAmounts.setVisibility(8);
-        bankOtherPageBinding.bankOtherMobileButton.setVisibility(8);
-        bankOtherPageBinding.bankOtherMobileState.setText(R.string.bank_other_mobile_no_phone);
+    private final void bindMobile(com.arizonagames.feature.arizona.bank.BankScreenPayload r7) {
+        /*
+            r6 = this;
+            com.arizonagames.feature.arizona.bank.databinding.BankOtherPageBinding r6 = r6.binding
+            com.arizonagames.feature.arizona.bank.BankMobileInfo r7 = r7.getMobile()
+            ru.mrlargha.commonui.utils.ui.CustomCardView r0 = r6.bankOtherMobileButton
+            java.lang.String r1 = "bankOtherMobileButton"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r1)
+            r1 = 0
+            if (r7 == 0) goto L18
+            boolean r2 = r7.getAvailable()
+            r3 = 1
+            if (r2 != r3) goto L18
+            goto L19
+        L18:
+            r3 = r1
+        L19:
+            r2 = 2
+            r4 = 0
+            r5 = 0
+            ru.mrlargha.commonui.utils.ui.CustomCardView.changeValidate$default(r0, r3, r5, r2, r4)
+            if (r7 != 0) goto L22
+            return
+        L22:
+            boolean r0 = r7.getAvailable()
+            r2 = 8
+            if (r0 == 0) goto L73
+            android.widget.TextView r0 = r6.bankOtherMobileState
+            r0.setVisibility(r2)
+            android.widget.LinearLayout r0 = r6.bankOtherMobileAmounts
+            r0.setVisibility(r1)
+            ru.mrlargha.commonui.utils.ui.CustomCardView r0 = r6.bankOtherMobileButton
+            r0.setVisibility(r1)
+            android.widget.TextView r0 = r6.bankOtherMobileBalance
+            long r1 = r7.getBalance()
+            android.widget.FrameLayout r3 = r6.getRoot()
+            android.content.Context r3 = r3.getContext()
+            java.lang.String r4 = "getContext(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r4)
+            java.lang.CharSequence r1 = com.arizonagames.feature.arizona.bank.ui.BankUiFormatterKt.toBankMoneyText(r1, r3)
+            r0.setText(r1)
+            android.widget.TextView r0 = r6.bankOtherMobileMax
+            long r1 = r7.getMax()
+            android.widget.FrameLayout r7 = r6.getRoot()
+            android.content.Context r7 = r7.getContext()
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r7, r4)
+            java.lang.CharSequence r7 = com.arizonagames.feature.arizona.bank.ui.BankUiFormatterKt.toBankMoneyText(r1, r7)
+            r0.setText(r7)
+            android.widget.TextView r6 = r6.bankOtherMobileButtonText
+            int r7 = com.arizonagames.feature.arizona.bank.R.string.bank_other_mobile_replenish
+            r6.setText(r7)
+            return
+        L73:
+            android.widget.TextView r7 = r6.bankOtherMobileState
+            r7.setVisibility(r1)
+            android.widget.LinearLayout r7 = r6.bankOtherMobileAmounts
+            r7.setVisibility(r2)
+            ru.mrlargha.commonui.utils.ui.CustomCardView r7 = r6.bankOtherMobileButton
+            r7.setVisibility(r2)
+            android.widget.TextView r6 = r6.bankOtherMobileState
+            int r7 = com.arizonagames.feature.arizona.bank.R.string.bank_other_mobile_no_phone
+            r6.setText(r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController.bindMobile(com.arizonagames.feature.arizona.bank.BankScreenPayload):void");
     }
 
     private final void bindBusinesses() {
@@ -851,7 +612,6 @@ public final class BankOtherPageController implements BankPageController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void selectBusiness(int i) {
         Integer num = this.selectedBusinessId;
         if (num == null || num.intValue() != i) {
@@ -861,7 +621,6 @@ public final class BankOtherPageController implements BankPageController {
         this.onAction.invoke(Integer.valueOf(i), BankSendSubId.BUSINESS_SELECT);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void selectElectric(int i) {
         Integer num = this.selectedElectricId;
         if (num == null || num.intValue() != i) {
@@ -875,24 +634,24 @@ public final class BankOtherPageController implements BankPageController {
         BankOtherPageBinding bankOtherPageBinding = this.binding;
         CustomCardView bankOtherStatisticsButton = this.rewardsBinding.bankOtherStatisticsButton;
         Intrinsics.checkNotNullExpressionValue(bankOtherStatisticsButton, "bankOtherStatisticsButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankOtherStatisticsButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankOtherStatisticsButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$0;
                 bindClicks$lambda$0$0 = BankOtherPageController.bindClicks$lambda$0$0(BankOtherPageController.this);
                 return bindClicks$lambda$0$0;
             }
         });
-        BankClickAnimationKt.setAnimatedClickListener(this.oligarchChestViews.getActionButton(), new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(this.oligarchChestViews.getActionButton(), new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$1;
                 bindClicks$lambda$0$1 = BankOtherPageController.bindClicks$lambda$0$1(BankOtherPageController.this);
                 return bindClicks$lambda$0$1;
             }
         });
-        BankClickAnimationKt.setAnimatedClickListener(this.organizationChestViews.getActionButton(), new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(this.organizationChestViews.getActionButton(), new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$2;
                 bindClicks$lambda$0$2 = BankOtherPageController.bindClicks$lambda$0$2(BankOtherPageController.this);
@@ -901,8 +660,8 @@ public final class BankOtherPageController implements BankPageController {
         });
         CustomCardView bankOtherVipButton = bankOtherPageBinding.bankOtherVipButton;
         Intrinsics.checkNotNullExpressionValue(bankOtherVipButton, "bankOtherVipButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankOtherVipButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankOtherVipButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$3;
                 bindClicks$lambda$0$3 = BankOtherPageController.bindClicks$lambda$0$3(BankOtherPageController.this);
@@ -911,8 +670,8 @@ public final class BankOtherPageController implements BankPageController {
         });
         CustomCardView bankOtherMobileButton = bankOtherPageBinding.bankOtherMobileButton;
         Intrinsics.checkNotNullExpressionValue(bankOtherMobileButton, "bankOtherMobileButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankOtherMobileButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankOtherMobileButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$4;
                 bindClicks$lambda$0$4 = BankOtherPageController.bindClicks$lambda$0$4(BankOtherPageController.this);
@@ -921,8 +680,8 @@ public final class BankOtherPageController implements BankPageController {
         });
         CustomCardView bankOtherBusinessWithdrawButton = bankOtherPageBinding.bankOtherBusinessWithdrawButton;
         Intrinsics.checkNotNullExpressionValue(bankOtherBusinessWithdrawButton, "bankOtherBusinessWithdrawButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankOtherBusinessWithdrawButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankOtherBusinessWithdrawButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$5;
                 bindClicks$lambda$0$5 = BankOtherPageController.bindClicks$lambda$0$5(BankOtherPageController.this);
@@ -931,8 +690,8 @@ public final class BankOtherPageController implements BankPageController {
         });
         CustomCardView bankOtherBusinessTopUpButton = bankOtherPageBinding.bankOtherBusinessTopUpButton;
         Intrinsics.checkNotNullExpressionValue(bankOtherBusinessTopUpButton, "bankOtherBusinessTopUpButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankOtherBusinessTopUpButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankOtherBusinessTopUpButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$6;
                 bindClicks$lambda$0$6 = BankOtherPageController.bindClicks$lambda$0$6(BankOtherPageController.this);
@@ -941,8 +700,8 @@ public final class BankOtherPageController implements BankPageController {
         });
         CustomCardView bankOtherElectricTopUpButton = bankOtherPageBinding.bankOtherElectricTopUpButton;
         Intrinsics.checkNotNullExpressionValue(bankOtherElectricTopUpButton, "bankOtherElectricTopUpButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankOtherElectricTopUpButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankOtherElectricTopUpButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit bindClicks$lambda$0$7;
                 bindClicks$lambda$0$7 = BankOtherPageController.bindClicks$lambda$0$7(BankOtherPageController.this);
@@ -951,25 +710,21 @@ public final class BankOtherPageController implements BankPageController {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$0(BankOtherPageController bankOtherPageController) {
         bankOtherPageController.onAction.invoke(0, BankSendSubId.MAIN_STATISTICS);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$1(BankOtherPageController bankOtherPageController) {
         bankOtherPageController.claimChest(1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$2(BankOtherPageController bankOtherPageController) {
         bankOtherPageController.claimChest(2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$3(BankOtherPageController bankOtherPageController) {
         BankVipCardInfo vipCard = bankOtherPageController.currentPayload.getVipCard();
         if (vipCard != null) {
@@ -978,7 +733,6 @@ public final class BankOtherPageController implements BankPageController {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$4(BankOtherPageController bankOtherPageController) {
         BankMobileInfo mobile = bankOtherPageController.currentPayload.getMobile();
         if (mobile != null && mobile.getAvailable()) {
@@ -987,7 +741,6 @@ public final class BankOtherPageController implements BankPageController {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$5(BankOtherPageController bankOtherPageController) {
         Integer num = bankOtherPageController.selectedBusinessId;
         if (num != null) {
@@ -996,7 +749,6 @@ public final class BankOtherPageController implements BankPageController {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$6(BankOtherPageController bankOtherPageController) {
         Integer num = bankOtherPageController.selectedBusinessId;
         if (num != null) {
@@ -1005,7 +757,6 @@ public final class BankOtherPageController implements BankPageController {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindClicks$lambda$0$7(BankOtherPageController bankOtherPageController) {
         Integer num = bankOtherPageController.selectedElectricId;
         if (num != null) {
@@ -1081,8 +832,8 @@ public final class BankOtherPageController implements BankPageController {
             }
             CustomCardView bankOtherVehicleBuyButton2 = inflate.bankOtherVehicleBuyButton;
             Intrinsics.checkNotNullExpressionValue(bankOtherVehicleBuyButton2, "bankOtherVehicleBuyButton");
-            BankClickAnimationKt.setAnimatedClickListener(bankOtherVehicleBuyButton2, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function0
+            BankClickAnimationKt.setAnimatedClickListener(bankOtherVehicleBuyButton2, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit bindVehicles$lambda$0$0$0;
                     bindVehicles$lambda$0$0$0 = BankOtherPageController.bindVehicles$lambda$0$0$0(BankOtherPageController.this, bankVehicleInfo);
@@ -1094,14 +845,12 @@ public final class BankOtherPageController implements BankPageController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindVehicles$lambda$0$0$0(BankOtherPageController bankOtherPageController, BankVehicleInfo bankVehicleInfo) {
         bankOtherPageController.onAction.invoke(Integer.valueOf(bankVehicleInfo.getId()), BankSendSubId.VEHICLE_PICK_UP);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ void bindBusinessIdList$default(BankOtherPageController bankOtherPageController, LinearLayout linearLayout, TextView textView, List list, String str, Integer num, int i, BankSlidingTabIndicator bankSlidingTabIndicator, Function1 function1, int i2, Object obj) {
+    static void bindBusinessIdList$default(BankOtherPageController bankOtherPageController, LinearLayout linearLayout, TextView textView, List list, String str, Integer num, int i, BankSlidingTabIndicator bankSlidingTabIndicator, Function1 function1, int i2, Object obj) {
         if ((i2 & 16) != 0) {
             num = null;
         }
@@ -1143,8 +892,8 @@ public final class BankOtherPageController implements BankPageController {
                 inflate.getRoot().setOnClickListener(null);
             } else {
                 inflate.getRoot().setClickable(true);
-                inflate.getRoot().setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda6
-                    @Override // android.view.View.OnClickListener
+                inflate.getRoot().setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         BankOtherPageController.bindBusinessIdList$lambda$0$0(Function1.this, intValue, view);
                     }
@@ -1157,13 +906,11 @@ public final class BankOtherPageController implements BankPageController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bindBusinessIdList$lambda$0$0(Function1 function1, int i, View view) {
         function1.invoke(Integer.valueOf(i));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ void bindIdList$default(BankOtherPageController bankOtherPageController, LinearLayout linearLayout, TextView textView, List list, String str, Integer num, int i, Function1 function1, int i2, Object obj) {
+    static void bindIdList$default(BankOtherPageController bankOtherPageController, LinearLayout linearLayout, TextView textView, List list, String str, Integer num, int i, Function1 function1, int i2, Object obj) {
         if ((i2 & 16) != 0) {
             num = null;
         }
@@ -1202,8 +949,8 @@ public final class BankOtherPageController implements BankPageController {
                 inflate.getRoot().setOnClickListener(null);
             } else {
                 inflate.getRoot().setClickable(true);
-                inflate.getRoot().setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda7
-                    @Override // android.view.View.OnClickListener
+                inflate.getRoot().setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         BankOtherPageController.bindIdList$lambda$0$0(Function1.this, intValue, view);
                     }
@@ -1213,12 +960,11 @@ public final class BankOtherPageController implements BankPageController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bindIdList$lambda$0$0(Function1 function1, int i, View view) {
         function1.invoke(Integer.valueOf(i));
     }
 
-    static /* synthetic */ void bindSelectedPropertyState$default(BankOtherPageController bankOtherPageController, LinearLayout linearLayout, TextView textView, List list, String str, Integer num, BankPropertyBalanceInfo bankPropertyBalanceInfo, TextView textView2, CustomCardView customCardView, TextView textView3, TextView textView4, TextView textView5, String str2, String str3, boolean z, boolean z2, boolean z3, TextView textView6, int i, BankSlidingTabIndicator bankSlidingTabIndicator, Function1 function1, int i2, Object obj) {
+    static void bindSelectedPropertyState$default(BankOtherPageController bankOtherPageController, LinearLayout linearLayout, TextView textView, List list, String str, Integer num, BankPropertyBalanceInfo bankPropertyBalanceInfo, TextView textView2, CustomCardView customCardView, TextView textView3, TextView textView4, TextView textView5, String str2, String str3, boolean z, boolean z2, boolean z3, TextView textView6, int i, BankSlidingTabIndicator bankSlidingTabIndicator, Function1 function1, int i2, Object obj) {
         Function1 function12;
         BankOtherPageController bankOtherPageController2;
         LinearLayout linearLayout2;
@@ -1383,26 +1129,24 @@ public final class BankOtherPageController implements BankPageController {
 
     private final boolean setupScrollProgress() {
         final BankOtherPageBinding bankOtherPageBinding = this.binding;
-        bankOtherPageBinding.bankOtherScroll.setOnScrollChangeListener(new View.OnScrollChangeListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnScrollChangeListener
+        bankOtherPageBinding.bankOtherScroll.setOnScrollChangeListener(new View.OnScrollChangeListener() {
+            @Override
             public final void onScrollChange(View view, int i, int i2, int i3, int i4) {
                 BankOtherPageController.this.updateScrollProgress(i2);
             }
         });
-        return bankOtherPageBinding.bankOtherScroll.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        return bankOtherPageBinding.bankOtherScroll.post(new Runnable() {
+            @Override
             public final void run() {
                 BankOtherPageController.setupScrollProgress$lambda$0$1(BankOtherPageController.this, bankOtherPageBinding);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupScrollProgress$lambda$0$1(BankOtherPageController bankOtherPageController, BankOtherPageBinding bankOtherPageBinding) {
         bankOtherPageController.updateScrollProgress(bankOtherPageBinding.bankOtherScroll.getScrollY());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateScrollProgress(int i) {
         final BankOtherPageBinding bankOtherPageBinding = this.binding;
         View childAt = bankOtherPageBinding.bankOtherScroll.getChildAt(0);
@@ -1416,8 +1160,8 @@ public final class BankOtherPageController implements BankPageController {
         }
         int height2 = bankOtherPageBinding.bankOtherScrollProgressTrack.getHeight();
         if (height2 <= 0) {
-            bankOtherPageBinding.bankOtherScrollProgressTrack.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda16
-                @Override // java.lang.Runnable
+            bankOtherPageBinding.bankOtherScrollProgressTrack.post(new Runnable() {
+                @Override
                 public final void run() {
                     BankOtherPageController.updateScrollProgress$lambda$0$0(BankOtherPageController.this, bankOtherPageBinding);
                 }
@@ -1433,7 +1177,6 @@ public final class BankOtherPageController implements BankPageController {
         bankOtherPageBinding.bankOtherScrollProgressThumb.setTranslationY((height2 - max) * (RangesKt.coerceIn(i, 0, height) / height));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void updateScrollProgress$lambda$0$0(BankOtherPageController bankOtherPageController, BankOtherPageBinding bankOtherPageBinding) {
         bankOtherPageController.updateScrollProgress(bankOtherPageBinding.bankOtherScroll.getScrollY());
     }
@@ -1444,8 +1187,8 @@ public final class BankOtherPageController implements BankPageController {
             Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
             return string;
         }
-        String string2 = context.getString(R.string.bank_other_commission_format, CollectionsKt.joinToString$default(list, " / ", null, null, 0, null, new Function1() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        String string2 = context.getString(R.string.bank_other_commission_format, CollectionsKt.joinToString$default(list, " / ", null, null, 0, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BankOtherPageController.toPercentsText$lambda$0(((Integer) obj).intValue());
             }
@@ -1454,8 +1197,7 @@ public final class BankOtherPageController implements BankPageController {
         return string2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence toPercentsText$lambda$0(int i) {
+    static final CharSequence toPercentsText$lambda$0(int i) {
         return i + "%";
     }
 
@@ -1475,24 +1217,21 @@ public final class BankOtherPageController implements BankPageController {
     }
 
     private final String toPercentsBadgeText(List<Integer> list) {
-        return CollectionsKt.joinToString$default(list, " / ", null, null, 0, null, new Function1() { // from class: com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function1
+        return CollectionsKt.joinToString$default(list, " / ", null, null, 0, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BankOtherPageController.toPercentsBadgeText$lambda$0(((Integer) obj).intValue());
             }
         }, 30, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence toPercentsBadgeText$lambda$0(int i) {
+    static final CharSequence toPercentsBadgeText$lambda$0(int i) {
         return i + "%";
     }
 
-    /* compiled from: BankOtherPageController.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0007\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankOtherPageController$Companion;", "", "<init>", "()V", "OLIGARCH_CHEST_ID", "", "ORGANIZATION_CHEST_ID", "CHEST_TIMER_TICK_MS", "", "CHEST_DISABLED_ALPHA", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

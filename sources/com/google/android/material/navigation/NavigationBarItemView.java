@@ -33,7 +33,6 @@ import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.ripple.RippleUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
-/* loaded from: classes4.dex */
 public abstract class NavigationBarItemView extends FrameLayout implements NavigationBarMenuItemView {
     private static final int INVALID_ITEM_POSITION = -1;
     private ValueAnimator activeIndicatorAnimator;
@@ -100,16 +99,16 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
 
     protected abstract int getItemLayoutResId();
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean prefersCondensedTitle() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean showsIcon() {
         return true;
     }
@@ -167,17 +166,15 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         setFocusable(true);
         calculateTextScaleFactors();
         this.activeIndicatorExpandedDesiredHeight = getResources().getDimensionPixelSize(R.dimen.m3_navigation_item_expanded_active_indicator_height_default);
-        linearLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.google.android.material.navigation.NavigationBarItemView$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnLayoutChangeListener
+        linearLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                NavigationBarItemView.this.m9642xe6e25373(view, i, i2, i3, i4, i5, i6, i7, i8);
+                NavigationBarItemView.this.m9643xe6e25373(view, i, i2, i3, i4, i5, i6, i7, i8);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-navigation-NavigationBarItemView  reason: not valid java name */
-    public /* synthetic */ void m9642xe6e25373(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    void m9643xe6e25373(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         boolean z;
         if (this.icon.getVisibility() == 0) {
             tryUpdateBadgeBounds(this.icon);
@@ -205,7 +202,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected int getSuggestedMinimumWidth() {
         if (this.itemIconGravity == 1) {
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.innerContentContainer.getLayoutParams();
@@ -215,13 +212,13 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         return Math.max(getSuggestedIconWidth(), layoutParams2.leftMargin + this.labelGroup.getMeasuredWidth() + layoutParams2.rightMargin);
     }
 
-    @Override // android.view.View
+    @Override
     protected int getSuggestedMinimumHeight() {
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.contentContainer.getLayoutParams();
         return this.contentContainer.getMeasuredHeight() + layoutParams.topMargin + layoutParams.bottomMargin;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void initialize(MenuItemImpl menuItemImpl, int i) {
         CharSequence title;
         this.itemData = menuItemImpl;
@@ -251,8 +248,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clear() {
+    void clear() {
         removeBadge();
         this.itemData = null;
         this.activeIndicatorProgress = 0.0f;
@@ -382,34 +378,34 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         }
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public void setExpanded(boolean z) {
         this.expanded = z;
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public boolean isExpanded() {
         return this.expanded;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public void setOnlyShowWhenExpanded(boolean z) {
         this.onlyShowWhenExpanded = z;
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public boolean isOnlyVisibleWhenExpanded() {
         return this.onlyShowWhenExpanded;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public MenuItemImpl getItemData() {
         return this.itemData;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.smallLabel.setText(charSequence);
         this.largeLabel.setText(charSequence);
@@ -426,16 +422,16 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         TooltipCompat.setTooltipText(this, charSequence);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setCheckable(boolean z) {
         refreshDrawableState();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(final int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        post(new Runnable() { // from class: com.google.android.material.navigation.NavigationBarItemView.1
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public void run() {
                 NavigationBarItemView.this.updateActiveIndicatorLayoutParams(i);
             }
@@ -450,7 +446,6 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setActiveIndicatorProgress(float f, float f2) {
         this.activeIndicatorTransform.updateForProgress(f, f2, this.activeIndicatorView);
         this.activeIndicatorProgress = f;
@@ -468,8 +463,8 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.activeIndicatorProgress, f);
         this.activeIndicatorAnimator = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.navigation.NavigationBarItemView.2
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 NavigationBarItemView.this.setActiveIndicatorProgress(((Float) valueAnimator2.getAnimatedValue()).floatValue(), f);
             }
@@ -509,7 +504,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         textView.setPivotY(textView.getBaseline());
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setChecked(boolean z) {
         setLabelPivots(this.largeLabel);
         setLabelPivots(this.smallLabel);
@@ -560,7 +555,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         setSelected(z);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         BadgeDrawable badgeDrawable = this.badgeDrawable;
@@ -611,7 +606,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), i);
     }
 
-    @Override // android.view.View, androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         this.smallLabel.setEnabled(z);
@@ -621,7 +616,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         this.icon.setEnabled(z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 1);
         MenuItemImpl menuItemImpl = this.itemData;
@@ -631,7 +626,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         return onCreateDrawableState;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setIcon(Drawable drawable) {
         if (drawable == this.originalIconDrawable) {
             return;
@@ -846,8 +841,6 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         refreshItemBackground();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v2, types: [android.graphics.drawable.LayerDrawable, android.graphics.drawable.RippleDrawable] */
     private void refreshItemBackground() {
         Drawable drawable = this.itemBackground;
         boolean z = true;
@@ -1001,7 +994,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         refreshItemBackground();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (this.activeIndicatorEnabled) {
             this.iconContainer.dispatchTouchEvent(motionEvent);
@@ -1013,8 +1006,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         this.activeIndicatorResizeable = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBadge(BadgeDrawable badgeDrawable) {
+    void setBadge(BadgeDrawable badgeDrawable) {
         if (this.badgeDrawable == badgeDrawable) {
             return;
         }
@@ -1034,8 +1026,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         return this.badgeDrawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeBadge() {
+    void removeBadge() {
         tryRemoveBadgeFromAnchor(this.icon);
     }
 
@@ -1083,9 +1074,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         return R.dimen.mtrl_navigation_bar_item_default_margin;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ActiveIndicatorTransform {
+    private static class ActiveIndicatorTransform {
         private static final float ALPHA_FRACTION = 0.2f;
         private static final float SCALE_X_HIDDEN = 0.4f;
         private static final float SCALE_X_SHOWN = 1.0f;
@@ -1113,13 +1102,12 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class ActiveIndicatorUnlabeledTransform extends ActiveIndicatorTransform {
         private ActiveIndicatorUnlabeledTransform() {
             super();
         }
 
-        @Override // com.google.android.material.navigation.NavigationBarItemView.ActiveIndicatorTransform
+        @Override
         protected float calculateScaleY(float f) {
             return calculateScaleX(f);
         }

@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_User extends CrashlyticsReport.Session.User {
     private final String identifier;
 
@@ -9,7 +8,7 @@ final class AutoValue_CrashlyticsReport_Session_User extends CrashlyticsReport.S
         this.identifier = str;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.User
+    @Override
     public String getIdentifier() {
         return this.identifier;
     }
@@ -32,12 +31,13 @@ final class AutoValue_CrashlyticsReport_Session_User extends CrashlyticsReport.S
         return this.identifier.hashCode() ^ 1000003;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.User.Builder {
+    static final class Builder extends CrashlyticsReport.Session.User.Builder {
         private String identifier;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.User.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.User.Builder setIdentifier(String str) {
             if (str == null) {
                 throw new NullPointerException("Null identifier");
@@ -46,7 +46,7 @@ final class AutoValue_CrashlyticsReport_Session_User extends CrashlyticsReport.S
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.User.Builder
+        @Override
         public CrashlyticsReport.Session.User build() {
             if (this.identifier == null) {
                 throw new IllegalStateException("Missing required properties: identifier");

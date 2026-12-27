@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterTopbarBinding implements ViewBinding {
     public final CustomCardView close;
     private final LinearLayout rootView;
@@ -23,7 +22,7 @@ public final class EmploymentCenterTopbarBinding implements ViewBinding {
         this.topbar = linearLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

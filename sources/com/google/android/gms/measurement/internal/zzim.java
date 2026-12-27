@@ -2,16 +2,13 @@ package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
 import java.util.concurrent.Callable;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzim implements Callable {
-    final /* synthetic */ String zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ String zzc;
-    final /* synthetic */ zzjd zzd;
+    final String zza;
+    final String zzb;
+    final String zzc;
+    final zzjd zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzim(zzjd zzjdVar, String str, String str2, String str3) {
+    zzim(zzjd zzjdVar, String str, String str2, String str3) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = str3;
@@ -19,8 +16,8 @@ final class zzim implements Callable {
         this.zzd = zzjdVar;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final /* bridge */ /* synthetic */ Object call() throws Exception {
+    @Override
+    public final Object call() throws Exception {
         zzjd zzjdVar = this.zzd;
         zzjdVar.zzL().zzaa();
         return zzjdVar.zzL().zzj().zzs(this.zza, this.zzb, this.zzc);

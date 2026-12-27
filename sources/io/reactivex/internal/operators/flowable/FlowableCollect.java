@@ -12,7 +12,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T, U> {
     final BiConsumer<? super U, ? super T> collector;
     final Callable<? extends U> initialSupplier;
@@ -23,7 +22,7 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
         this.collector = biConsumer;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super U> subscriber) {
         try {
             this.source.subscribe((FlowableSubscriber) new CollectSubscriber(subscriber, ObjectHelper.requireNonNull(this.initialSupplier.call(), "The initial value supplied is null"), this.collector));
@@ -32,7 +31,6 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class CollectSubscriber<T, U> extends DeferredScalarSubscription<U> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -3589550218733891694L;
         final BiConsumer<? super U, ? super T> collector;
@@ -46,7 +44,7 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
             this.u = u;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -55,7 +53,7 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -69,7 +67,7 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -79,7 +77,7 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -88,7 +86,7 @@ public final class FlowableCollect<T, U> extends AbstractFlowableWithUpstream<T,
             complete(this.u);
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

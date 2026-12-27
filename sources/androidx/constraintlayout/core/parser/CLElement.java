@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.parser;
 
 import java.util.Arrays;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class CLElement implements Cloneable {
     protected static int sBaseIndent = 2;
     protected static int sMaxLine = 80;
@@ -54,8 +53,7 @@ public class CLElement implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void addIndent(StringBuilder sb, int i) {
+    protected void addIndent(StringBuilder sb, int i) {
         for (int i2 = 0; i2 < i; i2++) {
             sb.append(' ');
         }
@@ -70,14 +68,12 @@ public class CLElement implements Cloneable {
         return getStrClass() + " (" + this.mStart + " : " + this.mEnd + ") <<" + new String(this.mContent).substring((int) this.mStart, ((int) this.mEnd) + 1) + ">>";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String getStrClass() {
+    protected String getStrClass() {
         String cls = getClass().toString();
         return cls.substring(cls.lastIndexOf(46) + 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String getDebugName() {
+    protected String getDebugName() {
         if (CLParser.sDebug) {
             return getStrClass() + " -> ";
         }
@@ -121,13 +117,11 @@ public class CLElement implements Cloneable {
         return this.mStart > -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String toJSON() {
+    protected String toJSON() {
         return "";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String toFormattedJSON(int i, int i2) {
+    protected String toFormattedJSON(int i, int i2) {
         return "";
     }
 
@@ -167,8 +161,7 @@ public class CLElement implements Cloneable {
         return ((hashCode + (cLContainer != null ? cLContainer.hashCode() : 0)) * 31) + this.mLine;
     }
 
-    @Override // 
-    /* renamed from: clone */
+    @Override
     public CLElement mo8641clone() {
         try {
             return (CLElement) super.clone();

@@ -7,7 +7,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class SeriesRegistry<BundleType extends SeriesBundle<SeriesType, FormatterType>, SeriesType extends Series, FormatterType extends Formatter> implements Serializable {
     private ArrayList<BundleType> registry = new ArrayList<>();
 
@@ -41,8 +40,7 @@ public abstract class SeriesRegistry<BundleType extends SeriesBundle<SeriesType,
         return this.registry.add(newSeriesBundle(seriestype, formattertype));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public List<SeriesBundle<SeriesType, FormatterType>> get(SeriesType seriestype) {
+    protected List<SeriesBundle<SeriesType, FormatterType>> get(SeriesType seriestype) {
         ArrayList arrayList = new ArrayList();
         Iterator<BundleType> it = this.registry.iterator();
         while (it.hasNext()) {

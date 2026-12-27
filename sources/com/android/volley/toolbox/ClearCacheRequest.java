@@ -6,19 +6,16 @@ import com.android.volley.Cache;
 import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
 import com.android.volley.Response;
-/* loaded from: classes3.dex */
 public class ClearCacheRequest extends Request<Object> {
     private final Cache mCache;
     private final Runnable mCallback;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
-    public void deliverResponse(Object obj) {
+    @Override
+    protected void deliverResponse(Object obj) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
-    public Response<Object> parseNetworkResponse(NetworkResponse networkResponse) {
+    @Override
+    protected Response<Object> parseNetworkResponse(NetworkResponse networkResponse) {
         return null;
     }
 
@@ -28,7 +25,7 @@ public class ClearCacheRequest extends Request<Object> {
         this.mCallback = runnable;
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public boolean isCanceled() {
         this.mCache.clear();
         if (this.mCallback != null) {
@@ -38,7 +35,7 @@ public class ClearCacheRequest extends Request<Object> {
         return true;
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public Request.Priority getPriority() {
         return Request.Priority.IMMEDIATE;
     }

@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudDriftCounterBinding implements ViewBinding {
     public final TextView driftMoneyTimer;
     public final TextView money;
@@ -34,7 +33,7 @@ public final class HudDriftCounterBinding implements ViewBinding {
         this.speedStatus = speedStatus;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

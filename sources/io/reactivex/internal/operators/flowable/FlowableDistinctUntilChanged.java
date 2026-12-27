@@ -8,7 +8,6 @@ import io.reactivex.internal.fuseable.ConditionalSubscriber;
 import io.reactivex.internal.subscribers.BasicFuseableConditionalSubscriber;
 import io.reactivex.internal.subscribers.BasicFuseableSubscriber;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWithUpstream<T, T> {
     final BiPredicate<? super K, ? super K> comparer;
     final Function<? super T, K> keySelector;
@@ -19,7 +18,7 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
         this.comparer = biPredicate;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         if (subscriber instanceof ConditionalSubscriber) {
             this.source.subscribe((FlowableSubscriber) new DistinctUntilChangedConditionalSubscriber((ConditionalSubscriber) subscriber, this.keySelector, this.comparer));
@@ -28,7 +27,6 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DistinctUntilChangedSubscriber<T, K> extends BasicFuseableSubscriber<T, T> implements ConditionalSubscriber<T> {
         final BiPredicate<? super K, ? super K> comparer;
         boolean hasValue;
@@ -41,7 +39,7 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
             this.comparer = biPredicate;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (tryOnNext(t)) {
                 return;
@@ -49,7 +47,7 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
             this.upstream.request(1L);
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (this.done) {
                 return false;
@@ -78,12 +76,12 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             while (true) {
                 T poll = this.qs.poll();
@@ -108,7 +106,6 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DistinctUntilChangedConditionalSubscriber<T, K> extends BasicFuseableConditionalSubscriber<T, T> {
         final BiPredicate<? super K, ? super K> comparer;
         boolean hasValue;
@@ -121,7 +118,7 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
             this.comparer = biPredicate;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (tryOnNext(t)) {
                 return;
@@ -129,7 +126,7 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
             this.upstream.request(1L);
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (this.done) {
                 return false;
@@ -157,12 +154,12 @@ public final class FlowableDistinctUntilChanged<T, K> extends AbstractFlowableWi
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             while (true) {
                 T poll = this.qs.poll();

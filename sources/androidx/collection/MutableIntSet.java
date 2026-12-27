@@ -7,9 +7,7 @@ import kotlin.ULong;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: IntSet.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0016\u0018\u00002\u00020\u0001B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0003J\u000e\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u0001J\u000e\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u000bJ\r\u0010\f\u001a\u00020\rH\u0000¢\u0006\u0002\b\u000eJ\u0006\u0010\u000f\u001a\u00020\rJ\r\u0010\u0010\u001a\u00020\rH\u0000¢\u0006\u0002\b\u0011J\u0010\u0010\u0012\u001a\u00020\u00032\u0006\u0010\b\u001a\u00020\u0003H\u0002J\u0010\u0010\u0013\u001a\u00020\u00032\u0006\u0010\u0014\u001a\u00020\u0003H\u0002J\b\u0010\u0015\u001a\u00020\rH\u0002J\u0010\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u0003H\u0002J\u0010\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002J\u0011\u0010\u0019\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u0001H\u0086\u0002J\u0011\u0010\u0019\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\u0003H\u0086\u0002J\u0011\u0010\u0019\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u000bH\u0086\u0002J\u0011\u0010\u001a\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u0001H\u0086\u0002J\u0011\u0010\u001a\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\u0003H\u0086\u0002J\u0011\u0010\u001a\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u000bH\u0086\u0002J\u000e\u0010\u001b\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0003J\u000e\u0010\u001c\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u0001J\u000e\u0010\u001c\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u000bJ\u0010\u0010\u001d\u001a\u00020\r2\u0006\u0010\u001e\u001a\u00020\u0003H\u0002J\u0015\u0010\u001f\u001a\u00020\r2\u0006\u0010 \u001a\u00020\u0003H\u0000¢\u0006\u0002\b!J\b\u0010\"\u001a\u00020\u0003H\u0007R\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Landroidx/collection/MutableIntSet;", "Landroidx/collection/IntSet;", "initialCapacity", "", "(I)V", "growthLimit", "add", "", "element", "addAll", "elements", "", "adjustStorage", "", "adjustStorage$collection", "clear", "dropDeletes", "dropDeletes$collection", "findAbsoluteInsertIndex", "findFirstAvailableSlot", "hash1", "initializeGrowth", "initializeMetadata", "capacity", "initializeStorage", "minusAssign", "plusAssign", "remove", "removeAll", "removeElementAt", FirebaseAnalytics.Param.INDEX, "resizeStorage", "newCapacity", "resizeStorage$collection", "trim", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MutableIntSet extends IntSet {
     private int growthLimit;
 
@@ -25,7 +23,7 @@ public final class MutableIntSet extends IntSet {
         initializeStorage(ScatterMapKt.unloadedCapacity(i));
     }
 
-    public /* synthetic */ MutableIntSet(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public MutableIntSet(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 6 : i);
     }
 
@@ -81,92 +79,184 @@ public final class MutableIntSet extends IntSet {
         return i != this._size;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x006a, code lost:
-        if (((r7 & ((~r7) << 6)) & (-9187201950435737472L)) == 0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x006c, code lost:
-        r11 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean remove(int i) {
-        int i2;
-        MutableIntSet mutableIntSet = this;
-        int hashCode = Integer.hashCode(i) * ScatterMapKt.MurmurHashC1;
-        int i3 = hashCode ^ (hashCode << 16);
-        int i4 = i3 & 127;
-        int i5 = mutableIntSet._capacity;
-        int i6 = (i3 >>> 7) & i5;
-        int i7 = 0;
-        loop0: while (true) {
-            long[] jArr = mutableIntSet.metadata;
-            int i8 = i6 >> 3;
-            int i9 = (i6 & 7) << 3;
-            long j = ((jArr[i8 + 1] << (64 - i9)) & ((-i9) >> 63)) | (jArr[i8] >>> i9);
-            long j2 = (i4 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i2 = ((Long.numberOfTrailingZeros(j3) >> 3) + i6) & i5;
-                if (mutableIntSet.elements[i2] == i) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i7 += 8;
-            i6 = (i6 + i7) & i5;
-        }
-        boolean z = i2 >= 0;
-        if (z) {
-            removeElementAt(i2);
-        }
-        return z;
+    public final boolean remove(int r18) {
+        /*
+            r17 = this;
+            r0 = r17
+            r1 = r0
+            androidx.collection.IntSet r1 = (androidx.collection.IntSet) r1
+            int r2 = java.lang.Integer.hashCode(r18)
+            r3 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r2 = r2 * r3
+            int r3 = r2 << 16
+            r2 = r2 ^ r3
+            r3 = r2 & 127(0x7f, float:1.78E-43)
+            int r4 = r1._capacity
+            int r2 = r2 >>> 7
+            r2 = r2 & r4
+            r6 = 0
+        L18:
+            long[] r7 = r1.metadata
+            int r8 = r2 >> 3
+            r9 = r2 & 7
+            int r9 = r9 << 3
+            r10 = r7[r8]
+            long r10 = r10 >>> r9
+            r12 = 1
+            int r8 = r8 + r12
+            r13 = r7[r8]
+            int r7 = 64 - r9
+            long r7 = r13 << r7
+            long r13 = (long) r9
+            long r13 = -r13
+            r9 = 63
+            long r13 = r13 >> r9
+            long r7 = r7 & r13
+            long r7 = r7 | r10
+            long r9 = (long) r3
+            r13 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r9 = r9 * r13
+            long r9 = r9 ^ r7
+            long r13 = r9 - r13
+            long r9 = ~r9
+            long r9 = r9 & r13
+            r13 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r9 = r9 & r13
+        L44:
+            r15 = 0
+            int r11 = (r9 > r15 ? 1 : (r9 == r15 ? 0 : -1))
+            if (r11 == 0) goto L61
+            int r11 = java.lang.Long.numberOfTrailingZeros(r9)
+            int r11 = r11 >> 3
+            int r11 = r11 + r2
+            r11 = r11 & r4
+            int[] r15 = r1.elements
+            r15 = r15[r11]
+            r5 = r18
+            if (r15 != r5) goto L5b
+            goto L6d
+        L5b:
+            r15 = 1
+            long r15 = r9 - r15
+            long r9 = r9 & r15
+            goto L44
+        L61:
+            r5 = r18
+            long r9 = ~r7
+            r11 = 6
+            long r9 = r9 << r11
+            long r7 = r7 & r9
+            long r7 = r7 & r13
+            int r7 = (r7 > r15 ? 1 : (r7 == r15 ? 0 : -1))
+            if (r7 == 0) goto L78
+            r11 = -1
+        L6d:
+            if (r11 < 0) goto L71
+            r5 = r12
+            goto L72
+        L71:
+            r5 = 0
+        L72:
+            if (r5 == 0) goto L77
+            r0.removeElementAt(r11)
+        L77:
+            return r5
+        L78:
+            int r6 = r6 + 8
+            int r2 = r2 + r6
+            r2 = r2 & r4
+            goto L18
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.MutableIntSet.remove(int):boolean");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0064, code lost:
-        if (((r5 & ((~r5) << 6)) & (-9187201950435737472L)) == 0) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0066, code lost:
-        r11 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void minusAssign(int i) {
-        int i2;
-        MutableIntSet mutableIntSet = this;
-        int hashCode = Integer.hashCode(i) * ScatterMapKt.MurmurHashC1;
-        int i3 = hashCode ^ (hashCode << 16);
-        int i4 = i3 & 127;
-        int i5 = mutableIntSet._capacity;
-        int i6 = (i3 >>> 7) & i5;
-        int i7 = 0;
-        loop0: while (true) {
-            long[] jArr = mutableIntSet.metadata;
-            int i8 = i6 >> 3;
-            int i9 = (i6 & 7) << 3;
-            long j = ((jArr[i8 + 1] << (64 - i9)) & ((-i9) >> 63)) | (jArr[i8] >>> i9);
-            long j2 = (i4 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i2 = ((Long.numberOfTrailingZeros(j3) >> 3) + i6) & i5;
-                if (mutableIntSet.elements[i2] == i) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i7 += 8;
-            i6 = (i6 + i7) & i5;
-        }
-        if (i2 >= 0) {
-            removeElementAt(i2);
-        }
+    public final void minusAssign(int r15) {
+        /*
+            r14 = this;
+            r0 = r14
+            androidx.collection.IntSet r0 = (androidx.collection.IntSet) r0
+            int r1 = java.lang.Integer.hashCode(r15)
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            r2 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r0._capacity
+            int r1 = r1 >>> 7
+            r1 = r1 & r3
+            r4 = 0
+        L16:
+            long[] r5 = r0.metadata
+            int r6 = r1 >> 3
+            r7 = r1 & 7
+            int r7 = r7 << 3
+            r8 = r5[r6]
+            long r8 = r8 >>> r7
+            int r6 = r6 + 1
+            r10 = r5[r6]
+            int r5 = 64 - r7
+            long r5 = r10 << r5
+            long r10 = (long) r7
+            long r10 = -r10
+            r7 = 63
+            long r10 = r10 >> r7
+            long r5 = r5 & r10
+            long r5 = r5 | r8
+            long r7 = (long) r2
+            r9 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r7 = r7 * r9
+            long r7 = r7 ^ r5
+            long r9 = r7 - r9
+            long r7 = ~r7
+            long r7 = r7 & r9
+            r9 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r7 = r7 & r9
+        L42:
+            r11 = 0
+            int r13 = (r7 > r11 ? 1 : (r7 == r11 ? 0 : -1))
+            if (r13 == 0) goto L5d
+            int r11 = java.lang.Long.numberOfTrailingZeros(r7)
+            int r11 = r11 >> 3
+            int r11 = r11 + r1
+            r11 = r11 & r3
+            int[] r12 = r0.elements
+            r12 = r12[r11]
+            if (r12 != r15) goto L57
+            goto L67
+        L57:
+            r11 = 1
+            long r11 = r7 - r11
+            long r7 = r7 & r11
+            goto L42
+        L5d:
+            long r7 = ~r5
+            r13 = 6
+            long r7 = r7 << r13
+            long r5 = r5 & r7
+            long r5 = r5 & r9
+            int r5 = (r5 > r11 ? 1 : (r5 == r11 ? 0 : -1))
+            if (r5 == 0) goto L6d
+            r11 = -1
+        L67:
+            if (r11 < 0) goto L6c
+            r14.removeElementAt(r11)
+        L6c:
+            return
+        L6d:
+            int r4 = r4 + 8
+            int r1 = r1 + r4
+            r1 = r1 & r3
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.MutableIntSet.minusAssign(int):void");
     }
 
     public final boolean removeAll(int[] elements) {
@@ -238,7 +328,7 @@ public final class MutableIntSet extends IntSet {
     public final void adjustStorage$collection() {
         int compare;
         if (this._capacity > 8) {
-            compare = Long.compare(ULong.m10154constructorimpl(ULong.m10154constructorimpl(this._size) * 32) ^ Long.MIN_VALUE, ULong.m10154constructorimpl(ULong.m10154constructorimpl(this._capacity) * 25) ^ Long.MIN_VALUE);
+            compare = Long.compare(ULong.m10155constructorimpl(ULong.m10155constructorimpl(this._size) * 32) ^ Long.MIN_VALUE, ULong.m10155constructorimpl(ULong.m10155constructorimpl(this._capacity) * 25) ^ Long.MIN_VALUE);
             if (compare <= 0) {
                 dropDeletes$collection();
                 return;

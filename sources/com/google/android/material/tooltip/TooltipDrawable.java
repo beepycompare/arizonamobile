@@ -22,7 +22,6 @@ import com.google.android.material.shape.MarkerEdgeTreatment;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.OffsetEdgeTreatment;
 import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
-/* loaded from: classes4.dex */
 public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawableHelper.TextDrawableDelegate {
     private static final int DEFAULT_STYLE = R.style.Widget_MaterialComponents_Tooltip;
     private static final int DEFAULT_THEME_ATTR = R.attr.tooltipStyle;
@@ -64,8 +63,8 @@ public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawab
         this.fontMetrics = new Paint.FontMetrics();
         TextDrawableHelper textDrawableHelper = new TextDrawableHelper(this);
         this.textDrawableHelper = textDrawableHelper;
-        this.attachedViewLayoutChangeListener = new View.OnLayoutChangeListener() { // from class: com.google.android.material.tooltip.TooltipDrawable.1
-            @Override // android.view.View.OnLayoutChangeListener
+        this.attachedViewLayoutChangeListener = new View.OnLayoutChangeListener() {
+            @Override
             public void onLayoutChange(View view, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10) {
                 TooltipDrawable.this.updateLocationOnScreen(view);
             }
@@ -199,17 +198,17 @@ public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawab
         view.removeOnLayoutChangeListener(this.attachedViewLayoutChangeListener);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return (int) Math.max((this.padding * 2) + getTextWidth(), this.minWidth);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return (int) Math.max(this.textDrawableHelper.getTextPaint().getTextSize(), this.minHeight);
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         canvas.save();
         canvas.scale(this.tooltipScaleX, this.tooltipScaleY, getBounds().left + (getBounds().width() * this.tooltipPivotX), getBounds().top + (getBounds().height() * this.tooltipPivotY));
@@ -219,26 +218,24 @@ public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawab
         canvas.restore();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
-    public void onBoundsChange(Rect rect) {
+    @Override
+    protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         if (this.showMarker) {
             setShapeAppearanceModel(getShapeAppearanceModel().toBuilder().setBottomEdge(createMarkerEdge()).build());
         }
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable, com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
+    @Override
     public boolean onStateChange(int[] iArr) {
         return super.onStateChange(iArr);
     }
 
-    @Override // com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
+    @Override
     public void onTextSizeChange() {
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateLocationOnScreen(View view) {
         int[] iArr = new int[2];
         view.getLocationOnScreen(iArr);

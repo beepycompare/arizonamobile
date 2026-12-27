@@ -9,15 +9,13 @@ import androidx.compose.ui.unit.TextUnitKt;
 import androidx.compose.ui.unit.TextUnitType;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: TextAutoSize.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J#\u0010\t\u001a\u00020\u0003*\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016¢\u0006\u0004\b\u000f\u0010\u0010J\f\u0010\u0011\u001a\u00020\u0012*\u00020\u0013H\u0002J\f\u0010\u0014\u001a\u00020\u0012*\u00020\u0013H\u0002J\f\u0010\u0015\u001a\u00020\u0012*\u00020\u0013H\u0002J\u0013\u0010\u0016\u001a\u00020\u00122\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0096\u0002J\b\u0010\u0019\u001a\u00020\u001aH\u0016R\u0010\u0010\u0002\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\bR\u0010\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\bR\u0010\u0010\u0005\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\b¨\u0006\u001b"}, d2 = {"Landroidx/compose/foundation/text/AutoSizeStepBased;", "Landroidx/compose/foundation/text/TextAutoSize;", "minFontSize", "Landroidx/compose/ui/unit/TextUnit;", "maxFontSize", "stepSize", "<init>", "(JJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "J", "getFontSize", "Landroidx/compose/foundation/text/modifiers/TextAutoSizeLayoutScope;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "text", "Landroidx/compose/ui/text/AnnotatedString;", "getFontSize-Ci0_558", "(Landroidx/compose/foundation/text/modifiers/TextAutoSizeLayoutScope;JLandroidx/compose/ui/text/AnnotatedString;)J", "didOverflow", "", "Landroidx/compose/ui/text/TextLayoutResult;", "didOverflowBounds", "didOverflowByEllipsize", "equals", "other", "", "hashCode", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class AutoSizeStepBased implements TextAutoSize {
     private final long maxFontSize;
     private long minFontSize;
     private final long stepSize;
 
-    public /* synthetic */ AutoSizeStepBased(long j, long j2, long j3, DefaultConstructorMarker defaultConstructorMarker) {
+    public AutoSizeStepBased(long j, long j2, long j3, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3);
     }
 
@@ -56,8 +54,7 @@ final class AutoSizeStepBased implements TextAutoSize {
         }
     }
 
-    @Override // androidx.compose.foundation.text.TextAutoSize
-    /* renamed from: getFontSize-Ci0_558  reason: not valid java name */
+    @Override
     public long mo1476getFontSizeCi0_558(TextAutoSizeLayoutScope textAutoSizeLayoutScope, long j, AnnotatedString annotatedString) {
         float f = textAutoSizeLayoutScope.mo433toPxR2X_6o(this.stepSize);
         float f2 = textAutoSizeLayoutScope.mo433toPxR2X_6o(this.minFontSize);
@@ -114,7 +111,7 @@ final class AutoSizeStepBased implements TextAutoSize {
         return false;
     }
 
-    @Override // androidx.compose.foundation.text.TextAutoSize
+    @Override
     public boolean equals(Object obj) {
         if (obj == this) {
             return true;
@@ -126,7 +123,7 @@ final class AutoSizeStepBased implements TextAutoSize {
         return false;
     }
 
-    @Override // androidx.compose.foundation.text.TextAutoSize
+    @Override
     public int hashCode() {
         return (((TextUnit.m8355hashCodeimpl(this.minFontSize) * 31) + TextUnit.m8355hashCodeimpl(this.maxFontSize)) * 31) + TextUnit.m8355hashCodeimpl(this.stepSize);
     }

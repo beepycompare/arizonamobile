@@ -6,19 +6,15 @@ import com.google.android.gms.common.internal.Preconditions;
 import java.util.Collections;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzmx implements Runnable {
-    final /* synthetic */ AtomicReference zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ String zzc;
-    final /* synthetic */ zzr zzd;
-    final /* synthetic */ boolean zze;
-    final /* synthetic */ zznl zzf;
+final class zzmx implements Runnable {
+    final AtomicReference zza;
+    final String zzb;
+    final String zzc;
+    final zzr zzd;
+    final boolean zze;
+    final zznl zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmx(zznl zznlVar, AtomicReference atomicReference, String str, String str2, String str3, zzr zzrVar, boolean z) {
+    zzmx(zznl zznlVar, AtomicReference atomicReference, String str, String str2, String str3, zzr zzrVar, boolean z) {
         this.zza = atomicReference;
         this.zzb = str2;
         this.zzc = str3;
@@ -28,7 +24,7 @@ public final class zzmx implements Runnable {
         this.zzf = zznlVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         AtomicReference atomicReference;
         zznl zznlVar;

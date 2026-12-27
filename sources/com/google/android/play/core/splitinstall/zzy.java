@@ -4,19 +4,16 @@ import android.os.Bundle;
 import com.arizona.launcher.UpdateAnalyticsContract;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzy implements Runnable {
-    final /* synthetic */ SplitInstallRequest zza;
-    final /* synthetic */ zzaa zzb;
+    final SplitInstallRequest zza;
+    final zzaa zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzy(zzaa zzaaVar, SplitInstallRequest splitInstallRequest) {
+    zzy(zzaa zzaaVar, SplitInstallRequest splitInstallRequest) {
         this.zzb = zzaaVar;
         this.zza = splitInstallRequest;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzx zzxVar;
         List zze;

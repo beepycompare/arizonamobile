@@ -22,11 +22,8 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NavigationItem.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0002\u0018\u00002\u00020\u0001Bc\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\t\u0012\u0006\u0010\f\u001a\u00020\t\u0012\u0006\u0010\r\u001a\u00020\t\u0012\u0006\u0010\u000e\u001a\u00020\t\u0012\u0006\u0010\u000f\u001a\u00020\t¢\u0006\u0004\b\u0010\u0010\u0011J)\u0010!\u001a\u00020\"*\u00020#2\f\u0010$\u001a\b\u0012\u0004\u0012\u00020&0%2\u0006\u0010'\u001a\u00020(H\u0016¢\u0006\u0004\b)\u0010*J\"\u0010+\u001a\u00020,*\u00020-2\f\u0010$\u001a\b\u0012\u0004\u0012\u00020.0%2\u0006\u0010/\u001a\u00020,H\u0016R\u0013\u0010\u0002\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u0014\u001a\u0004\b\u0012\u0010\u0013R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0017\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0016R\u0013\u0010\b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u0018\u0010\u0019R\u0013\u0010\n\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u001b\u0010\u0019R\u0013\u0010\u000b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u001c\u0010\u0019R\u0013\u0010\f\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u001d\u0010\u0019R\u0013\u0010\r\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u001e\u0010\u0019R\u0013\u0010\u000e\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u001f\u0010\u0019R\u0013\u0010\u000f\u001a\u00020\t¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b \u0010\u0019¨\u00060"}, d2 = {"Landroidx/compose/material3/AnimatedMeasurePolicy;", "Landroidx/compose/ui/layout/MeasurePolicy;", "iconPosition", "Landroidx/compose/material3/NavigationItemIconPosition;", "iconPositionProgress", "Lkotlin/Function0;", "", "indicatorAnimationProgress", "topIconIndicatorHorizontalPadding", "Landroidx/compose/ui/unit/Dp;", "topIconIndicatorVerticalPadding", "topIconIndicatorToLabelVerticalPadding", "startIconIndicatorHorizontalPadding", "startIconIndicatorVerticalPadding", "startIconToLabelHorizontalPadding", "itemHorizontalPadding", "<init>", "(ILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;FFFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getIconPosition--xw1Ddg", "()I", "I", "getIconPositionProgress", "()Lkotlin/jvm/functions/Function0;", "getIndicatorAnimationProgress", "getTopIconIndicatorHorizontalPadding-D9Ej5fM", "()F", "F", "getTopIconIndicatorVerticalPadding-D9Ej5fM", "getTopIconIndicatorToLabelVerticalPadding-D9Ej5fM", "getStartIconIndicatorHorizontalPadding-D9Ej5fM", "getStartIconIndicatorVerticalPadding-D9Ej5fM", "getStartIconToLabelHorizontalPadding-D9Ej5fM", "getItemHorizontalPadding-D9Ej5fM", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;", "maxIntrinsicWidth", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "height", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class AnimatedMeasurePolicy implements MeasurePolicy {
+final class AnimatedMeasurePolicy implements MeasurePolicy {
     private final int iconPosition;
     private final Function0<Float> iconPositionProgress;
     private final Function0<Float> indicatorAnimationProgress;
@@ -38,7 +35,7 @@ public final class AnimatedMeasurePolicy implements MeasurePolicy {
     private final float topIconIndicatorToLabelVerticalPadding;
     private final float topIconIndicatorVerticalPadding;
 
-    public /* synthetic */ AnimatedMeasurePolicy(int i, Function0 function0, Function0 function02, float f, float f2, float f3, float f4, float f5, float f6, float f7, DefaultConstructorMarker defaultConstructorMarker) {
+    public AnimatedMeasurePolicy(int i, Function0 function0, Function0 function02, float f, float f2, float f3, float f4, float f5, float f6, float f7, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, function0, function02, f, f2, f3, f4, f5, f6, f7);
     }
 
@@ -55,7 +52,6 @@ public final class AnimatedMeasurePolicy implements MeasurePolicy {
         this.itemHorizontalPadding = f7;
     }
 
-    /* renamed from: getIconPosition--xw1Ddg  reason: not valid java name */
     public final int m2154getIconPositionxw1Ddg() {
         return this.iconPosition;
     }
@@ -68,43 +64,35 @@ public final class AnimatedMeasurePolicy implements MeasurePolicy {
         return this.indicatorAnimationProgress;
     }
 
-    /* renamed from: getTopIconIndicatorHorizontalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2159getTopIconIndicatorHorizontalPaddingD9Ej5fM() {
         return this.topIconIndicatorHorizontalPadding;
     }
 
-    /* renamed from: getTopIconIndicatorVerticalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2161getTopIconIndicatorVerticalPaddingD9Ej5fM() {
         return this.topIconIndicatorVerticalPadding;
     }
 
-    /* renamed from: getTopIconIndicatorToLabelVerticalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2160getTopIconIndicatorToLabelVerticalPaddingD9Ej5fM() {
         return this.topIconIndicatorToLabelVerticalPadding;
     }
 
-    /* renamed from: getStartIconIndicatorHorizontalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2156getStartIconIndicatorHorizontalPaddingD9Ej5fM() {
         return this.startIconIndicatorHorizontalPadding;
     }
 
-    /* renamed from: getStartIconIndicatorVerticalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2157getStartIconIndicatorVerticalPaddingD9Ej5fM() {
         return this.startIconIndicatorVerticalPadding;
     }
 
-    /* renamed from: getStartIconToLabelHorizontalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2158getStartIconToLabelHorizontalPaddingD9Ej5fM() {
         return this.startIconToLabelHorizontalPadding;
     }
 
-    /* renamed from: getItemHorizontalPadding-D9Ej5fM  reason: not valid java name */
     public final float m2155getItemHorizontalPaddingD9Ej5fM() {
         return this.itemHorizontalPadding;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         MeasureResult m2765placeAnimatedLabelAndIcon2QYhCQ8;
         MeasureScope measureScope2 = measureScope;
@@ -181,7 +169,7 @@ public final class AnimatedMeasurePolicy implements MeasurePolicy {
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         List<? extends IntrinsicMeasurable> list2 = list;
         int size = list2.size();

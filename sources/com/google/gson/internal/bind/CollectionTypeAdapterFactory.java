@@ -13,7 +13,6 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.Collection;
-/* loaded from: classes5.dex */
 public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
     private final ConstructorConstructor constructorConstructor;
 
@@ -21,7 +20,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
         this.constructorConstructor = constructorConstructor;
     }
 
-    @Override // com.google.gson.TypeAdapterFactory
+    @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
         Type type = typeToken.getType();
         Class<? super T> rawType = typeToken.getRawType();
@@ -32,13 +31,12 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
         return null;
     }
 
-    /* loaded from: classes5.dex */
     private static final class Adapter<E> extends TypeAdapter<Collection<E>> {
         private final ObjectConstructor<? extends Collection<E>> constructor;
         private final TypeAdapter<E> elementTypeAdapter;
 
-        @Override // com.google.gson.TypeAdapter
-        public /* bridge */ /* synthetic */ void write(JsonWriter jsonWriter, Object obj) throws IOException {
+        @Override
+        public void write(JsonWriter jsonWriter, Object obj) throws IOException {
             write(jsonWriter, (Collection) ((Collection) obj));
         }
 
@@ -47,7 +45,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
             this.constructor = objectConstructor;
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public Collection<E> read(JsonReader jsonReader) throws IOException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();

@@ -14,24 +14,21 @@ import java.util.List;
 import java.util.Map;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class g extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ i f314a;
-    public final /* synthetic */ BillingResult b;
-    public final /* synthetic */ List c;
+    public final i f313a;
+    public final BillingResult b;
+    public final List c;
 
     public g(i iVar, BillingResult billingResult, List list) {
-        this.f314a = iVar;
+        this.f313a = iVar;
         this.b = billingResult;
         this.c = list;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
         ProductType productType;
-        i iVar = this.f314a;
+        i iVar = this.f313a;
         BillingResult billingResult = this.b;
         List<Purchase> list = this.c;
         iVar.getClass();
@@ -51,7 +48,7 @@ public final class g extends SafeRunnable {
                     linkedHashMap.put(billingInfo.productId, billingInfo);
                 }
             }
-            Map<String, BillingInfo> billingInfoToUpdate = iVar.c.getUpdatePolicy().getBillingInfoToUpdate(iVar.f316a, linkedHashMap, iVar.c.getBillingInfoManager());
+            Map<String, BillingInfo> billingInfoToUpdate = iVar.c.getUpdatePolicy().getBillingInfoToUpdate(iVar.f315a, linkedHashMap, iVar.c.getBillingInfoManager());
             if (billingInfoToUpdate.isEmpty()) {
                 m.a(linkedHashMap, billingInfoToUpdate, iVar.d, iVar.c.getBillingInfoManager());
                 iVar.f.onUpdateFinished();
@@ -79,7 +76,7 @@ public final class g extends SafeRunnable {
                 }
             }
         }
-        i iVar2 = this.f314a;
+        i iVar2 = this.f313a;
         iVar2.e.a(iVar2);
     }
 }

@@ -19,17 +19,15 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: FlowLayoutOverflow.kt */
 @Deprecated(message = "FlowLayout overflow is no longer maintained")
 @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0007\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\u0089\u0001\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u00120\b\u0002\u0010\u0007\u001a*\u0012\u0013\u0012\u00110\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u000f\u0012\r\u0012\u0004\u0012\u00020\u000e0\r¢\u0006\u0002\b\u000f\u0018\u00010\b\u00120\b\u0002\u0010\u0010\u001a*\u0012\u0013\u0012\u00110\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u000f\u0012\r\u0012\u0004\u0012\u00020\u000e0\r¢\u0006\u0002\b\u000f\u0018\u00010\b¢\u0006\u0004\b\u0011\u0010\u0012¨\u0006\u0014"}, d2 = {"Landroidx/compose/foundation/layout/FlowRowOverflow;", "Landroidx/compose/foundation/layout/FlowLayoutOverflow;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Landroidx/compose/foundation/layout/FlowLayoutOverflow$OverflowType;", "minLinesToShowCollapse", "", "minCrossAxisSizeToShowCollapse", "seeMoreGetter", "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/FlowLayoutOverflowState;", "Lkotlin/ParameterName;", "name", RemoteConfigConstants.ResponseFieldKey.STATE, "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "collapseGetter", "<init>", "(Landroidx/compose/foundation/layout/FlowLayoutOverflow$OverflowType;IILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "Companion", "foundation-layout"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class FlowRowOverflow extends FlowLayoutOverflow {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
     private static final FlowRowOverflow Visible = new FlowRowOverflow(FlowLayoutOverflow.OverflowType.Visible, 0, 0, null, null, 30, null);
     private static final FlowRowOverflow Clip = new FlowRowOverflow(FlowLayoutOverflow.OverflowType.Clip, 0, 0, null, null, 30, null);
 
-    public /* synthetic */ FlowRowOverflow(FlowLayoutOverflow.OverflowType overflowType, int i, int i2, Function1 function1, Function1 function12, DefaultConstructorMarker defaultConstructorMarker) {
+    public FlowRowOverflow(FlowLayoutOverflow.OverflowType overflowType, int i, int i2, Function1 function1, Function1 function12, DefaultConstructorMarker defaultConstructorMarker) {
         this(overflowType, i, i2, function1, function12);
     }
 
@@ -37,22 +35,20 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
         super(overflowType, i, i2, function1, function12, null);
     }
 
-    /* synthetic */ FlowRowOverflow(FlowLayoutOverflow.OverflowType overflowType, int i, int i2, Function1 function1, Function1 function12, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    FlowRowOverflow(FlowLayoutOverflow.OverflowType overflowType, int i, int i2, Function1 function1, Function1 function12, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this(overflowType, (i3 & 2) != 0 ? 0 : i, (i3 & 4) != 0 ? 0 : i2, (i3 & 8) != 0 ? null : function1, (i3 & 16) != 0 ? null : function12);
     }
 
-    /* compiled from: FlowLayoutOverflow.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J+\u0010\f\u001a\u00020\u00052\u001c\u0010\r\u001a\u0018\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000e¢\u0006\u0002\b\u0011¢\u0006\u0002\b\u0012H\u0007¢\u0006\u0002\u0010\u0013J_\u0010\u0014\u001a\u00020\u00052\u001c\u0010\f\u001a\u0018\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000e¢\u0006\u0002\b\u0011¢\u0006\u0002\b\u00122\u001c\u0010\u0015\u001a\u0018\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000e¢\u0006\u0002\b\u0011¢\u0006\u0002\b\u00122\b\b\u0002\u0010\u0016\u001a\u00020\u00172\b\b\u0002\u0010\u0018\u001a\u00020\u0019H\u0007¢\u0006\u0004\b\u001a\u0010\u001bR\u001c\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0006\u0010\u0003\u001a\u0004\b\u0007\u0010\bR\u001c\u0010\t\u001a\u00020\u00058\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\n\u0010\u0003\u001a\u0004\b\u000b\u0010\b¨\u0006\u001c"}, d2 = {"Landroidx/compose/foundation/layout/FlowRowOverflow$Companion;", "", "<init>", "()V", "Visible", "Landroidx/compose/foundation/layout/FlowRowOverflow;", "getVisible$annotations", "getVisible", "()Landroidx/compose/foundation/layout/FlowRowOverflow;", "Clip", "getClip$annotations", "getClip", "expandIndicator", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/FlowRowOverflowScope;", "", "Landroidx/compose/runtime/Composable;", "Lkotlin/ExtensionFunctionType;", "(Lkotlin/jvm/functions/Function3;)Landroidx/compose/foundation/layout/FlowRowOverflow;", "expandOrCollapseIndicator", "collapseIndicator", "minRowsToShowCollapse", "", "minHeightToShowCollapse", "Landroidx/compose/ui/unit/Dp;", "expandOrCollapseIndicator--jt2gSs", "(Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;IFLandroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/layout/FlowRowOverflow;", "foundation-layout"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        public static /* synthetic */ void getClip$annotations() {
+        public static void getClip$annotations() {
         }
 
-        public static /* synthetic */ void getVisible$annotations() {
+        public static void getVisible$annotations() {
         }
 
         private Companion() {
@@ -67,12 +63,12 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
         }
 
         public final FlowRowOverflow expandIndicator(final Function3<? super FlowRowOverflowScope, ? super Composer, ? super Integer, Unit> function3) {
-            return new FlowRowOverflow(FlowLayoutOverflow.OverflowType.ExpandIndicator, 0, 0, new Function1() { // from class: androidx.compose.foundation.layout.FlowRowOverflow$Companion$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            return new FlowRowOverflow(FlowLayoutOverflow.OverflowType.ExpandIndicator, 0, 0, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Function2 composableLambdaInstance;
-                    composableLambdaInstance = ComposableLambdaKt.composableLambdaInstance(-982932461, true, new Function2() { // from class: androidx.compose.foundation.layout.FlowRowOverflow$Companion$$ExternalSyntheticLambda3
-                        @Override // kotlin.jvm.functions.Function2
+                    composableLambdaInstance = ComposableLambdaKt.composableLambdaInstance(-982932461, true, new Function2() {
+                        @Override
                         public final Object invoke(Object obj2, Object obj3) {
                             Unit expandIndicator$lambda$0$0;
                             expandIndicator$lambda$0$0 = FlowRowOverflow.Companion.expandIndicator$lambda$0$0(FlowLayoutOverflowState.this, r2, (Composer) obj2, ((Integer) obj3).intValue());
@@ -84,7 +80,6 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             }, null, 22, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final Unit expandIndicator$lambda$0$0(FlowLayoutOverflowState flowLayoutOverflowState, Function3 function3, Composer composer, int i) {
             ComposerKt.sourceInformation(composer, "C99@4786L9:FlowLayoutOverflow.kt#2w3rfo");
             if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -101,7 +96,6 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             return Unit.INSTANCE;
         }
 
-        /* renamed from: expandOrCollapseIndicator--jt2gSs  reason: not valid java name */
         public final FlowRowOverflow m928expandOrCollapseIndicatorjt2gSs(final Function3<? super FlowRowOverflowScope, ? super Composer, ? super Integer, Unit> function3, final Function3<? super FlowRowOverflowScope, ? super Composer, ? super Integer, Unit> function32, int i, float f, Composer composer, int i2, int i3) {
             ComposerKt.sourceInformationMarkerStart(composer, 1512952504, "C(expandOrCollapseIndicator)N(expandIndicator,collapseIndicator,minRowsToShowCollapse,minHeightToShowCollapse:c#ui.unit.Dp)136@6835L7,137@6903L1081:FlowLayoutOverflow.kt#2w3rfo");
             boolean z = true;
@@ -122,15 +116,15 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             boolean z2 = changed | z;
             Object rememberedValue = composer.rememberedValue();
             if (z2 || rememberedValue == Composer.Companion.getEmpty()) {
-                FlowRowOverflow flowRowOverflow = new FlowRowOverflow(FlowLayoutOverflow.OverflowType.ExpandOrCollapseIndicator, i4, mo428roundToPx0680j_4, new Function1() { // from class: androidx.compose.foundation.layout.FlowRowOverflow$Companion$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                FlowRowOverflow flowRowOverflow = new FlowRowOverflow(FlowLayoutOverflow.OverflowType.ExpandOrCollapseIndicator, i4, mo428roundToPx0680j_4, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Function2 expandOrCollapseIndicator__jt2gSs$lambda$1$0;
                         expandOrCollapseIndicator__jt2gSs$lambda$1$0 = FlowRowOverflow.Companion.expandOrCollapseIndicator__jt2gSs$lambda$1$0(Function3.this, (FlowLayoutOverflowState) obj);
                         return expandOrCollapseIndicator__jt2gSs$lambda$1$0;
                     }
-                }, new Function1() { // from class: androidx.compose.foundation.layout.FlowRowOverflow$Companion$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                }, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Function2 expandOrCollapseIndicator__jt2gSs$lambda$1$1;
                         expandOrCollapseIndicator__jt2gSs$lambda$1$1 = FlowRowOverflow.Companion.expandOrCollapseIndicator__jt2gSs$lambda$1$1(Function3.this, (FlowLayoutOverflowState) obj);
@@ -149,10 +143,9 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             return flowRowOverflow2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final Function2 expandOrCollapseIndicator__jt2gSs$lambda$1$0(final Function3 function3, final FlowLayoutOverflowState flowLayoutOverflowState) {
-            return ComposableLambdaKt.composableLambdaInstance(1742323353, true, new Function2() { // from class: androidx.compose.foundation.layout.FlowRowOverflow$Companion$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            return ComposableLambdaKt.composableLambdaInstance(1742323353, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit expandOrCollapseIndicator__jt2gSs$lambda$1$0$0;
                     expandOrCollapseIndicator__jt2gSs$lambda$1$0$0 = FlowRowOverflow.Companion.expandOrCollapseIndicator__jt2gSs$lambda$1$0$0(FlowLayoutOverflowState.this, function3, (Composer) obj, ((Integer) obj2).intValue());
@@ -161,7 +154,6 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final Unit expandOrCollapseIndicator__jt2gSs$lambda$1$0$0(FlowLayoutOverflowState flowLayoutOverflowState, Function3 function3, Composer composer, int i) {
             ComposerKt.sourceInformation(composer, "C146@7283L17:FlowLayoutOverflow.kt#2w3rfo");
             if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -178,10 +170,9 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final Function2 expandOrCollapseIndicator__jt2gSs$lambda$1$1(final Function3 function3, final FlowLayoutOverflowState flowLayoutOverflowState) {
-            return ComposableLambdaKt.composableLambdaInstance(-1862526094, true, new Function2() { // from class: androidx.compose.foundation.layout.FlowRowOverflow$Companion$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            return ComposableLambdaKt.composableLambdaInstance(-1862526094, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit expandOrCollapseIndicator__jt2gSs$lambda$1$1$0;
                     expandOrCollapseIndicator__jt2gSs$lambda$1$1$0 = FlowRowOverflow.Companion.expandOrCollapseIndicator__jt2gSs$lambda$1$1$0(FlowLayoutOverflowState.this, function3, (Composer) obj, ((Integer) obj2).intValue());
@@ -190,7 +181,6 @@ public final class FlowRowOverflow extends FlowLayoutOverflow {
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final Unit expandOrCollapseIndicator__jt2gSs$lambda$1$1$0(FlowLayoutOverflowState flowLayoutOverflowState, Function3 function3, Composer composer, int i) {
             ComposerKt.sourceInformation(composer, "C153@7547L19:FlowLayoutOverflow.kt#2w3rfo");
             if (!composer.shouldExecute((i & 3) != 2, i & 1)) {

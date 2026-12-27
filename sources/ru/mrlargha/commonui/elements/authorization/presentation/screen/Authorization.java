@@ -50,9 +50,7 @@ import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: Authorization.kt */
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b \n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 M2\u00020\u0001:\u0001MB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010&\u001a\u00020'H\u0002J\b\u0010(\u001a\u00020'H\u0002J\b\u0010)\u001a\u00020'H\u0002J\f\u0010*\u001a\u00020'*\u00020+H\u0002J\u0016\u0010,\u001a\u00020'2\u0006\u0010-\u001a\u00020\u00052\u0006\u0010.\u001a\u00020\u001bJ\n\u0010/\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u00100\u001a\u00020'H\u0002J\b\u00101\u001a\u00020'H\u0002J\b\u00102\u001a\u00020'H\u0002J\b\u00103\u001a\u00020'H\u0002J\b\u00104\u001a\u00020'H\u0002J\b\u00105\u001a\u00020'H\u0002J\b\u00106\u001a\u00020'H\u0002J\b\u00107\u001a\u00020'H\u0002J\u0018\u00108\u001a\u00020'2\u0006\u00109\u001a\u00020\u00052\u0006\u0010:\u001a\u00020\u001bH\u0002J\u0010\u0010;\u001a\u00020'2\u0006\u0010\u001f\u001a\u00020\u001bH\u0002J\n\u0010<\u001a\u0004\u0018\u00010\u001bH\u0002J\u0012\u0010=\u001a\u00020'2\b\u0010 \u001a\u0004\u0018\u00010\u001bH\u0002J\n\u0010>\u001a\u0004\u0018\u00010\u001bH\u0002J\n\u0010?\u001a\u0004\u0018\u00010\u001bH\u0002J\n\u0010@\u001a\u0004\u0018\u00010\u001bH\u0002J\u0006\u0010A\u001a\u00020'J\u0010\u0010B\u001a\u00020'2\u0006\u0010C\u001a\u00020\u001eH\u0016J\b\u0010D\u001a\u00020'H\u0016J\b\u0010E\u001a\u00020'H\u0002J\b\u0010F\u001a\u00020\u001eH\u0002J\b\u0010G\u001a\u00020'H\u0002J \u0010H\u001a\u00020'2\u0006\u0010I\u001a\u00020\u001b2\u0006\u0010J\u001a\u00020\u001b2\u0006\u0010!\u001a\u00020\u001eH\u0002J\n\u0010K\u001a\u0004\u0018\u00010LH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u001b0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u001b0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006N"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/Authorization;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "getTargetActivity", "()Landroid/app/Activity;", "getBackendID", "()I", "authorization", "Landroidx/constraintlayout/widget/ConstraintLayout;", "authorizationBinding", "Lru/mrlargha/commonui/databinding/AuthorizationBinding;", "loginButtonCooldown", "Lru/mrlargha/commonui/elements/authorization/presentation/screen/AuthorizationButtonCooldown;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "timer", "Landroid/os/CountDownTimer;", "sharedPreferences", "Landroid/content/SharedPreferences;", "arizonaLogotypeUri", "", "rodinaLogotypeUri", "isLoginError", "", "localPassword", "localUsername", "rememberMe", "arizonaServers", "", "rodinaServers", "recoveryHandlerId", "setFilter", "", "restoreSavedCreds", "loginAction", "checkRaisingContent", "Landroid/widget/EditText;", "onServerMessage", "actionType", "data", "getPassword", "checkBoxEnabled", "resetLoginText", "checkboxDisable", "enableError", "disableError", "disableLoading", "enableLoginButton", "disableLoginButton", "installServerLogotype", "serverId", "logotypeUri", "setLocalPassword", "getLocalPassword", "setLocalUsername", "getLocalUsername", "getUsername", "getServerId", "hideLoader", "setVisible", "visible", "onRemovedFromAuthorizationFlow", "setRegisteredState", "getRegisteredState", "setRegistrationWindow", "addRegData", HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "getUserAuthData", "Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationAccount$ContainerData;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Authorization implements InterfaceController {
     private static final long ALREADY_IN_GAME_COOLDOWN_MILLIS = 2000;
     public static final Companion Companion = new Companion(null);
@@ -113,8 +111,8 @@ public final class Authorization implements InterfaceController {
         this.rodinaServers = MapsKt.mapOf(TuplesKt.to(0, "Тестовый"), TuplesKt.to(1, "Центральный"), TuplesKt.to(2, "Южный"), TuplesKt.to(3, "Северный"), TuplesKt.to(4, "Восточный"), TuplesKt.to(5, "Западный"), TuplesKt.to(6, "Приморский"), TuplesKt.to(7, "Федеральный"), TuplesKt.to(101, "Москва"), TuplesKt.to(102, "Санкт-Петербург"), TuplesKt.to(103, "Екатеринбург"));
         this.recoveryHandlerId = RegistrationInterfaceType.RECOVERY_HANDLER.getId();
         this.videoBinding.video.addView(bind.auth, -1, -1);
-        bind.authForgotPassword.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.authForgotPassword.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Authorization._init_$lambda$0(Authorization.this, view);
             }
@@ -122,14 +120,14 @@ public final class Authorization implements InterfaceController {
         if (getUserAuthData() == null) {
             setRegistrationWindow();
         }
-        bind.authRememberCheckbox.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        bind.authRememberCheckbox.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Authorization._init_$lambda$1(Authorization.this, view);
             }
         });
-        bind.authLoginButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        bind.authLoginButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Authorization.this.loginAction();
             }
@@ -143,24 +141,24 @@ public final class Authorization implements InterfaceController {
         KeyboardEditText authPasswordEdit = bind.authPasswordEdit;
         Intrinsics.checkNotNullExpressionValue(authPasswordEdit, "authPasswordEdit");
         checkRaisingContent(authPasswordEdit);
-        bind.authUsernameEdit.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda10
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        bind.authUsernameEdit.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public final void onGlobalLayout() {
                 Authorization._init_$lambda$4(Authorization.this);
             }
         });
         KeyboardEditText authPasswordEdit2 = bind.authPasswordEdit;
         Intrinsics.checkNotNullExpressionValue(authPasswordEdit2, "authPasswordEdit");
-        authPasswordEdit2.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$special$$inlined$addTextChangedListener$default$1
-            @Override // android.text.TextWatcher
+        authPasswordEdit2.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 AuthorizationBinding authorizationBinding;
                 authorizationBinding = Authorization.this.authorizationBinding;
@@ -171,8 +169,8 @@ public final class Authorization implements InterfaceController {
                 }
             }
         });
-        bind.authAccountRegistrationButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.authAccountRegistrationButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Authorization._init_$lambda$6(Authorization.this, view);
             }
@@ -188,8 +186,7 @@ public final class Authorization implements InterfaceController {
         return this.targetActivity;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(Authorization authorization, View view) {
+    static final void _init_$lambda$0(Authorization authorization, View view) {
         if (authorization.timer != null) {
             authorization.resetLoginText();
             CountDownTimer countDownTimer = authorization.timer;
@@ -212,8 +209,7 @@ public final class Authorization implements InterfaceController {
         Toast.makeText(activity, activity.getString(R.string.auth_required_nickname_for_password_reset), 1).show();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(Authorization authorization, View view) {
+    static final void _init_$lambda$1(Authorization authorization, View view) {
         if (authorization.rememberMe) {
             authorization.checkboxDisable();
             authorization.rememberMe = false;
@@ -223,8 +219,7 @@ public final class Authorization implements InterfaceController {
         authorization.rememberMe = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$4(Authorization authorization) {
+    static final void _init_$lambda$4(Authorization authorization) {
         String obj;
         Editable text;
         Editable text2;
@@ -252,8 +247,7 @@ public final class Authorization implements InterfaceController {
         authorization.enableLoginButton();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$6(Authorization authorization, View view) {
+    static final void _init_$lambda$6(Authorization authorization, View view) {
         if (authorization.timer != null) {
             authorization.resetLoginText();
             CountDownTimer countDownTimer = authorization.timer;
@@ -271,8 +265,8 @@ public final class Authorization implements InterfaceController {
         KeyboardEditText keyboardEditText = authorizationBinding.authUsernameEdit;
         InputFilter[] filters = keyboardEditText.getFilters();
         Intrinsics.checkNotNullExpressionValue(filters, "getFilters(...)");
-        keyboardEditText.setFilters((InputFilter[]) ArraysKt.plus(filters, AuthorizationUtilsKt.getRuLettersFilter(new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        keyboardEditText.setFilters((InputFilter[]) ArraysKt.plus(filters, AuthorizationUtilsKt.getRuLettersFilter(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit filter$lambda$0$0;
                 filter$lambda$0$0 = Authorization.setFilter$lambda$0$0(Authorization.this);
@@ -282,8 +276,8 @@ public final class Authorization implements InterfaceController {
         KeyboardEditText keyboardEditText2 = authorizationBinding.authSurnameEdit;
         InputFilter[] filters2 = keyboardEditText2.getFilters();
         Intrinsics.checkNotNullExpressionValue(filters2, "getFilters(...)");
-        keyboardEditText2.setFilters((InputFilter[]) ArraysKt.plus(filters2, AuthorizationUtilsKt.getRuLettersFilter(new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        keyboardEditText2.setFilters((InputFilter[]) ArraysKt.plus(filters2, AuthorizationUtilsKt.getRuLettersFilter(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit filter$lambda$0$1;
                 filter$lambda$0$1 = Authorization.setFilter$lambda$0$1(Authorization.this);
@@ -292,7 +286,6 @@ public final class Authorization implements InterfaceController {
         })));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setFilter$lambda$0$0(Authorization authorization) {
         Activity activity = authorization.targetActivity;
         Activity activity2 = activity;
@@ -302,7 +295,6 @@ public final class Authorization implements InterfaceController {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setFilter$lambda$0$1(Authorization authorization) {
         Activity activity = authorization.targetActivity;
         Activity activity2 = activity;
@@ -312,7 +304,6 @@ public final class Authorization implements InterfaceController {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference failed for: r0v13, types: [ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$restoreSavedCreds$1$1] */
     private final void restoreSavedCreds() {
         RegistrationAccount.ContainerData userAuthData = getUserAuthData();
         if (userAuthData != null) {
@@ -331,20 +322,19 @@ public final class Authorization implements InterfaceController {
                     }
                     countDownTimer.cancel();
                 }
-                CountDownTimer start = new CountDownTimer() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$restoreSavedCreds$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                CountDownTimer start = new CountDownTimer() {
                     {
                         super(10000L, 1000L);
                     }
 
-                    @Override // android.os.CountDownTimer
+                    @Override
                     public void onTick(long j) {
                         AuthorizationBinding authorizationBinding;
                         authorizationBinding = Authorization.this.authorizationBinding;
                         authorizationBinding.authLoginText.setText(Authorization.this.getTargetActivity().getString(R.string.auth_connecting_in_seconds, new Object[]{Long.valueOf(j / 1000)}));
                     }
 
-                    @Override // android.os.CountDownTimer
+                    @Override
                     public void onFinish() {
                         Authorization.this.resetLoginText();
                         Authorization.this.loginAction();
@@ -369,7 +359,6 @@ public final class Authorization implements InterfaceController {
         checkboxDisable();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void loginAction() {
         Editable text;
         if (this.timer != null) {
@@ -426,22 +415,21 @@ public final class Authorization implements InterfaceController {
     private final void checkRaisingContent(final EditText editText) {
         final Ref.IntRef intRef = new Ref.IntRef();
         final AuthorizationBinding authorizationBinding = this.authorizationBinding;
-        editText.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        editText.post(new Runnable() {
+            @Override
             public final void run() {
                 Authorization.checkRaisingContent$lambda$0$0(AuthorizationBinding.this, editText, this, intRef);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void checkRaisingContent$lambda$0$0(final AuthorizationBinding authorizationBinding, EditText editText, final Authorization authorization, final Ref.IntRef intRef) {
         int[] iArr = new int[2];
         authorizationBinding.authPasswordEdit.getLocationOnScreen(iArr);
         final int height = iArr[1] + authorizationBinding.authPasswordEdit.getHeight();
         final int height2 = authorizationBinding.authBackground.getRootView().getHeight();
-        editText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$checkRaisingContent$1$1$1
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        editText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 int keyboardHeightOrNull = UtilsKt.getKeyboardHeightOrNull(Authorization.this.getTargetActivity());
                 if (keyboardHeightOrNull != intRef.element) {
@@ -498,8 +486,8 @@ public final class Authorization implements InterfaceController {
                     enableError();
                     Activity activity = this.targetActivity;
                     Toast.makeText(activity, activity.getString(R.string.auth_invalid_credentials), 0).show();
-                    this.loginButtonCooldown.start(5000L, new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function0
+                    this.loginButtonCooldown.start(5000L, new Function0() {
+                        @Override
                         public final Object invoke() {
                             return Authorization.onServerMessage$lambda$0(Authorization.this);
                         }
@@ -531,8 +519,8 @@ public final class Authorization implements InterfaceController {
                         countDownTimer4.cancel();
                     }
                     this.authorizationBinding.loaderContainer.setVisibility(0);
-                    this.authorizationBinding.loaderContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda5
-                        @Override // android.view.View.OnClickListener
+                    this.authorizationBinding.loaderContainer.setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             Authorization.onServerMessage$lambda$1(Authorization.this, view);
                         }
@@ -617,8 +605,8 @@ public final class Authorization implements InterfaceController {
                     this.authorizationBinding.authUsernameError.setVisibility(0);
                     this.authorizationBinding.authSurnameError.setVisibility(0);
                     this.isLoginError = true;
-                    this.loginButtonCooldown.start(2000L, new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$$ExternalSyntheticLambda6
-                        @Override // kotlin.jvm.functions.Function0
+                    this.loginButtonCooldown.start(2000L, new Function0() {
+                        @Override
                         public final Object invoke() {
                             return Authorization.onServerMessage$lambda$2(Authorization.this);
                         }
@@ -631,20 +619,17 @@ public final class Authorization implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onServerMessage$lambda$0(Authorization authorization) {
+    static final Unit onServerMessage$lambda$0(Authorization authorization) {
         authorization.disableError();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onServerMessage$lambda$1(Authorization authorization, View view) {
+    static final void onServerMessage$lambda$1(Authorization authorization, View view) {
         Activity activity = authorization.targetActivity;
         Toast.makeText(activity, activity.getString(R.string.loading), 0).show();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onServerMessage$lambda$2(Authorization authorization) {
+    static final Unit onServerMessage$lambda$2(Authorization authorization) {
         authorization.isLoginError = false;
         return Unit.INSTANCE;
     }
@@ -662,7 +647,6 @@ public final class Authorization implements InterfaceController {
         this.authorizationBinding.authRememberCheckboxMark.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void resetLoginText() {
         this.authorizationBinding.authLoginText.setText(this.targetActivity.getString(R.string.sign_in));
     }
@@ -679,7 +663,6 @@ public final class Authorization implements InterfaceController {
         this.isLoginError = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disableError() {
         this.authorizationBinding.authPasswordError.setVisibility(4);
         this.authorizationBinding.authUsernameError.setVisibility(4);
@@ -692,7 +675,6 @@ public final class Authorization implements InterfaceController {
         this.authorizationBinding.loaderContainer.setOnClickListener(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void enableLoginButton() {
         this.loginButtonCooldown.showEnabled();
     }
@@ -739,11 +721,9 @@ public final class Authorization implements InterfaceController {
         this.authorizationBinding.loaderContainer.setVisibility(8);
     }
 
-    /* compiled from: Authorization.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/Authorization$Companion;", "", "<init>", "()V", Authorization.REGDATA, "", "SP_NAME", Authorization.SERVER_ID, Authorization.NEW_ACCOUNT, "TAG", "LOGIN_ERROR_COOLDOWN_MILLIS", "", "ALREADY_IN_GAME_COOLDOWN_MILLIS", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -751,7 +731,7 @@ public final class Authorization implements InterfaceController {
         }
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         int i;
         ConstraintLayout constraintLayout = this.authorizationBinding.auth;
@@ -764,7 +744,7 @@ public final class Authorization implements InterfaceController {
         constraintLayout.setVisibility(i);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void onRemovedFromAuthorizationFlow() {
         CountDownTimer countDownTimer = this.timer;
         if (countDownTimer != null) {
@@ -800,7 +780,7 @@ public final class Authorization implements InterfaceController {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         String str3 = string;
         if (str3 != null && str3.length() != 0) {
-            Map map = (Map) new Gson().fromJson(string, new TypeToken<Map<String, ? extends RegistrationAccount.ContainerData>>() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$addRegData$type$1
+            Map map = (Map) new Gson().fromJson(string, new TypeToken<Map<String, ? extends RegistrationAccount.ContainerData>>() {
             }.getType());
             Intrinsics.checkNotNull(map);
             linkedHashMap.putAll(map);
@@ -812,7 +792,7 @@ public final class Authorization implements InterfaceController {
     }
 
     private final RegistrationAccount.ContainerData getUserAuthData() {
-        Map map = (Map) new Gson().fromJson(this.sharedPreferences.getString(REGDATA, new JSONObject().toString()), new TypeToken<Map<String, ? extends RegistrationAccount.ContainerData>>() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.Authorization$getUserAuthData$type$1
+        Map map = (Map) new Gson().fromJson(this.sharedPreferences.getString(REGDATA, new JSONObject().toString()), new TypeToken<Map<String, ? extends RegistrationAccount.ContainerData>>() {
         }.getType());
         Intrinsics.checkNotNull(map);
         return (RegistrationAccount.ContainerData) map.get(getServerId());

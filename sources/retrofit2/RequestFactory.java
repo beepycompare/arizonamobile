@@ -46,9 +46,7 @@ import retrofit2.http.QueryMap;
 import retrofit2.http.QueryName;
 import retrofit2.http.Tag;
 import retrofit2.http.Url;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes6.dex */
-public final class RequestFactory {
+final class RequestFactory {
     private final HttpUrl baseUrl;
     @Nullable
     private final MediaType contentType;
@@ -65,8 +63,7 @@ public final class RequestFactory {
     private final String relativeUrl;
     private final Class<?> service;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RequestFactory parseAnnotations(Retrofit retrofit, Class<?> cls, Method method) {
+    static RequestFactory parseAnnotations(Retrofit retrofit, Class<?> cls, Method method) {
         return new Builder(retrofit, cls, method).build();
     }
 
@@ -85,8 +82,7 @@ public final class RequestFactory {
         this.isKotlinSuspendFunction = builder.isKotlinSuspendFunction;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Request create(@Nullable Object obj, Object[] objArr) throws IOException {
+    Request create(@Nullable Object obj, Object[] objArr) throws IOException {
         ParameterHandler<?>[] parameterHandlerArr = this.parameterHandlers;
         int length = objArr.length;
         if (length != parameterHandlerArr.length) {
@@ -104,9 +100,7 @@ public final class RequestFactory {
         return requestBuilder.get().tag((Class<? super Class>) Invocation.class, (Class) new Invocation(this.service, obj, this.method, arrayList)).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class Builder {
+    static final class Builder {
         @Nullable
         MediaType contentType;
         boolean gotBody;

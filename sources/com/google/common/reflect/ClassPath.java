@@ -37,7 +37,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ClassPath {
     private static final String CLASS_FILE_NAME_EXTENSION = ".class";
     private final ImmutableSet<ResourceInfo> resources;
@@ -72,8 +71,8 @@ public final class ClassPath {
     }
 
     public ImmutableSet<ClassInfo> getTopLevelClasses() {
-        return FluentIterable.from(this.resources).filter(ClassInfo.class).filter(new Predicate() { // from class: com.google.common.reflect.ClassPath$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Predicate
+        return FluentIterable.from(this.resources).filter(ClassInfo.class).filter(new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 return ((ClassPath.ClassInfo) obj).isTopLevel();
             }
@@ -107,7 +106,6 @@ public final class ClassPath {
         return builder.build();
     }
 
-    /* loaded from: classes4.dex */
     public static class ResourceInfo {
         private final File file;
         final ClassLoader loader;
@@ -169,7 +167,6 @@ public final class ClassPath {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class ClassInfo extends ResourceInfo {
         private final String className;
 
@@ -209,7 +206,7 @@ public final class ClassPath {
             }
         }
 
-        @Override // com.google.common.reflect.ClassPath.ResourceInfo
+        @Override
         public String toString() {
             return this.className;
         }
@@ -225,9 +222,7 @@ public final class ClassPath {
         return builder.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class LocationInfo {
+    static final class LocationInfo {
         private final ClassLoader classloader;
         final File home;
 

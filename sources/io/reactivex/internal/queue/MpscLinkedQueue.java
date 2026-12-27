@@ -2,7 +2,6 @@ package io.reactivex.internal.queue;
 
 import io.reactivex.internal.fuseable.SimplePlainQueue;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MpscLinkedQueue<T> implements SimplePlainQueue<T> {
     private final AtomicReference<LinkedQueueNode<T>> producerNode = new AtomicReference<>();
     private final AtomicReference<LinkedQueueNode<T>> consumerNode = new AtomicReference<>();
@@ -13,7 +12,7 @@ public final class MpscLinkedQueue<T> implements SimplePlainQueue<T> {
         xchgProducerNode(linkedQueueNode);
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(T t) {
         if (t == null) {
             throw new NullPointerException("Null is not a valid element");
@@ -23,7 +22,7 @@ public final class MpscLinkedQueue<T> implements SimplePlainQueue<T> {
         return true;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimplePlainQueue, io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public T poll() {
         LinkedQueueNode<T> lvNext;
         LinkedQueueNode<T> lpConsumerNode = lpConsumerNode();
@@ -44,14 +43,14 @@ public final class MpscLinkedQueue<T> implements SimplePlainQueue<T> {
         }
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(T t, T t2) {
         offer(t);
         offer(t2);
         return true;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public void clear() {
         while (poll() != null && !isEmpty()) {
         }
@@ -77,14 +76,12 @@ public final class MpscLinkedQueue<T> implements SimplePlainQueue<T> {
         this.consumerNode.lazySet(linkedQueueNode);
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return lvConsumerNode() == lvProducerNode();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class LinkedQueueNode<E> extends AtomicReference<LinkedQueueNode<E>> {
+    static final class LinkedQueueNode<E> extends AtomicReference<LinkedQueueNode<E>> {
         private static final long serialVersionUID = 2404266111789071508L;
         private E value;
 

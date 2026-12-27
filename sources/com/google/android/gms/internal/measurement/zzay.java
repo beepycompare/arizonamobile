@@ -2,11 +2,8 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzay extends zzav {
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzay() {
+    protected zzay() {
         this.zza.add(zzbk.APPLY);
         this.zza.add(zzbk.BLOCK);
         this.zza.add(zzbk.BREAK);
@@ -37,7 +34,7 @@ public final class zzay extends zzav {
         return new zzan(zza.zzc(), zzb, arrayList, zzgVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzav
+    @Override
     public final zzao zza(String str, zzg zzgVar, List list) {
         zzao zzb;
         zzbk zzbkVar = zzbk.ADD;

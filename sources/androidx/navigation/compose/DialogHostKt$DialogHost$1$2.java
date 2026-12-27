@@ -15,18 +15,15 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: DialogHost.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 final class DialogHostKt$DialogHost$1$2 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ NavBackStackEntry $backStackEntry;
-    final /* synthetic */ DialogNavigator.Destination $destination;
-    final /* synthetic */ DialogNavigator $dialogNavigator;
-    final /* synthetic */ SnapshotStateList<NavBackStackEntry> $dialogsToDispose;
-    final /* synthetic */ SaveableStateHolder $saveableStateHolder;
+    final NavBackStackEntry $backStackEntry;
+    final DialogNavigator.Destination $destination;
+    final DialogNavigator $dialogNavigator;
+    final SnapshotStateList<NavBackStackEntry> $dialogsToDispose;
+    final SaveableStateHolder $saveableStateHolder;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DialogHostKt$DialogHost$1$2(NavBackStackEntry navBackStackEntry, DialogNavigator dialogNavigator, SaveableStateHolder saveableStateHolder, SnapshotStateList<NavBackStackEntry> snapshotStateList, DialogNavigator.Destination destination) {
+    DialogHostKt$DialogHost$1$2(NavBackStackEntry navBackStackEntry, DialogNavigator dialogNavigator, SaveableStateHolder saveableStateHolder, SnapshotStateList<NavBackStackEntry> snapshotStateList, DialogNavigator.Destination destination) {
         this.$backStackEntry = navBackStackEntry;
         this.$dialogNavigator = dialogNavigator;
         this.$saveableStateHolder = saveableStateHolder;
@@ -34,17 +31,16 @@ final class DialogHostKt$DialogHost$1$2 implements Function2<Composer, Integer, 
         this.$destination = destination;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult invoke$lambda$2$lambda$1(final SnapshotStateList snapshotStateList, final NavBackStackEntry navBackStackEntry, final DialogNavigator dialogNavigator, DisposableEffectScope disposableEffectScope) {
+    static final DisposableEffectResult invoke$lambda$2$lambda$1(final SnapshotStateList snapshotStateList, final NavBackStackEntry navBackStackEntry, final DialogNavigator dialogNavigator, DisposableEffectScope disposableEffectScope) {
         snapshotStateList.add(navBackStackEntry);
-        return new DisposableEffectResult() { // from class: androidx.navigation.compose.DialogHostKt$DialogHost$1$2$invoke$lambda$2$lambda$1$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 DialogNavigator.this.onTransitionComplete$navigation_compose_release(navBackStackEntry);
                 snapshotStateList.remove(navBackStackEntry);
@@ -66,8 +62,8 @@ final class DialogHostKt$DialogHost$1$2 implements Function2<Composer, Integer, 
             final DialogNavigator dialogNavigator = this.$dialogNavigator;
             Object rememberedValue = composer.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.navigation.compose.DialogHostKt$DialogHost$1$2$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DialogHostKt$DialogHost$1$2.invoke$lambda$2$lambda$1(SnapshotStateList.this, navBackStackEntry2, dialogNavigator, (DisposableEffectScope) obj);
                     }
@@ -80,9 +76,9 @@ final class DialogHostKt$DialogHost$1$2 implements Function2<Composer, Integer, 
             SaveableStateHolder saveableStateHolder = this.$saveableStateHolder;
             final DialogNavigator.Destination destination = this.$destination;
             final NavBackStackEntry navBackStackEntry4 = this.$backStackEntry;
-            NavBackStackEntryProviderKt.LocalOwnersProvider(navBackStackEntry3, saveableStateHolder, ComposableLambdaKt.rememberComposableLambda(-497631156, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.navigation.compose.DialogHostKt$DialogHost$1$2.2
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            NavBackStackEntryProviderKt.LocalOwnersProvider(navBackStackEntry3, saveableStateHolder, ComposableLambdaKt.rememberComposableLambda(-497631156, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }

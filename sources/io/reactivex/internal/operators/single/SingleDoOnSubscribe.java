@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Consumer;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class SingleDoOnSubscribe<T> extends Single<T> {
     final Consumer<? super Disposable> onSubscribe;
     final SingleSource<T> source;
@@ -18,12 +17,11 @@ public final class SingleDoOnSubscribe<T> extends Single<T> {
         this.onSubscribe = consumer;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new DoOnSubscribeSingleObserver(singleObserver, this.onSubscribe));
     }
 
-    /* loaded from: classes5.dex */
     static final class DoOnSubscribeSingleObserver<T> implements SingleObserver<T> {
         boolean done;
         final SingleObserver<? super T> downstream;
@@ -34,7 +32,7 @@ public final class SingleDoOnSubscribe<T> extends Single<T> {
             this.onSubscribe = consumer;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             try {
                 this.onSubscribe.accept(disposable);
@@ -47,7 +45,7 @@ public final class SingleDoOnSubscribe<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             if (this.done) {
                 return;
@@ -55,7 +53,7 @@ public final class SingleDoOnSubscribe<T> extends Single<T> {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);

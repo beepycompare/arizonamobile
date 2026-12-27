@@ -9,12 +9,9 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class D7 extends MessageNano {
     public static volatile D7[] s;
-
-    /* renamed from: a  reason: collision with root package name */
-    public int f513a;
+    public int f512a;
     public String b;
     public String c;
     public long d;
@@ -49,7 +46,7 @@ public final class D7 extends MessageNano {
     }
 
     public final D7 a() {
-        this.f513a = -1;
+        this.f512a = -1;
         this.b = "";
         this.c = "";
         this.d = -1L;
@@ -71,10 +68,10 @@ public final class D7 extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f513a;
+        int i = this.f512a;
         if (i != -1) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(1, i);
         }
@@ -139,9 +136,9 @@ public final class D7 extends MessageNano {
         return !Arrays.equals(this.r, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(18, this.r) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f513a;
+        int i = this.f512a;
         if (i != -1) {
             codedOutputByteBufferNano.writeInt32(1, i);
         }
@@ -213,8 +210,7 @@ public final class D7 extends MessageNano {
         return new D7().mergeFrom(codedInputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final D7 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -222,7 +218,7 @@ public final class D7 extends MessageNano {
                 case 0:
                     break;
                 case 8:
-                    this.f513a = codedInputByteBufferNano.readInt32();
+                    this.f512a = codedInputByteBufferNano.readInt32();
                     break;
                 case 18:
                     this.b = codedInputByteBufferNano.readString();
@@ -277,7 +273,7 @@ public final class D7 extends MessageNano {
                         this.p = readInt32;
                         break;
                     }
-                case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
+                case TsExtractor.TS_STREAM_TYPE_DTS_HD:
                     this.q = codedInputByteBufferNano.readInt32();
                     break;
                 case 146:

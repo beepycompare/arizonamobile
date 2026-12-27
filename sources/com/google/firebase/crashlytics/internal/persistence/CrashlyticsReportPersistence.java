@@ -23,7 +23,6 @@ import java.util.Locale;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes4.dex */
 public class CrashlyticsReportPersistence {
     private static final String EVENT_COUNTER_FORMAT = "%010d";
     private static final int EVENT_COUNTER_WIDTH = 10;
@@ -40,16 +39,16 @@ public class CrashlyticsReportPersistence {
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final int EVENT_NAME_LENGTH = "event".length() + 10;
     private static final CrashlyticsReportJsonTransform TRANSFORM = new CrashlyticsReportJsonTransform();
-    private static final Comparator<? super File> LATEST_SESSION_ID_FIRST_COMPARATOR = new Comparator() { // from class: com.google.firebase.crashlytics.internal.persistence.CrashlyticsReportPersistence$$ExternalSyntheticLambda0
-        @Override // java.util.Comparator
+    private static final Comparator<? super File> LATEST_SESSION_ID_FIRST_COMPARATOR = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             int compareTo;
             compareTo = ((File) obj2).getName().compareTo(((File) obj).getName());
             return compareTo;
         }
     };
-    private static final FilenameFilter EVENT_FILE_FILTER = new FilenameFilter() { // from class: com.google.firebase.crashlytics.internal.persistence.CrashlyticsReportPersistence$$ExternalSyntheticLambda1
-        @Override // java.io.FilenameFilter
+    private static final FilenameFilter EVENT_FILE_FILTER = new FilenameFilter() {
+        @Override
         public final boolean accept(File file, String str) {
             boolean startsWith;
             startsWith = str.startsWith("event");
@@ -255,7 +254,6 @@ public class CrashlyticsReportPersistence {
         return str.startsWith("event") && str.endsWith(PRIORITY_EVENT_SUFFIX);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isNormalPriorityEventFile(File file, String str) {
         return str.startsWith("event") && !str.endsWith(PRIORITY_EVENT_SUFFIX);
     }
@@ -265,16 +263,16 @@ public class CrashlyticsReportPersistence {
     }
 
     private int trimEvents(String str, int i) {
-        List<File> sessionFiles = this.fileStore.getSessionFiles(str, new FilenameFilter() { // from class: com.google.firebase.crashlytics.internal.persistence.CrashlyticsReportPersistence$$ExternalSyntheticLambda2
-            @Override // java.io.FilenameFilter
+        List<File> sessionFiles = this.fileStore.getSessionFiles(str, new FilenameFilter() {
+            @Override
             public final boolean accept(File file, String str2) {
                 boolean isNormalPriorityEventFile;
                 isNormalPriorityEventFile = CrashlyticsReportPersistence.isNormalPriorityEventFile(file, str2);
                 return isNormalPriorityEventFile;
             }
         });
-        Collections.sort(sessionFiles, new Comparator() { // from class: com.google.firebase.crashlytics.internal.persistence.CrashlyticsReportPersistence$$ExternalSyntheticLambda3
-            @Override // java.util.Comparator
+        Collections.sort(sessionFiles, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int oldestEventFileFirst;
                 oldestEventFileFirst = CrashlyticsReportPersistence.oldestEventFileFirst((File) obj, (File) obj2);
@@ -288,7 +286,6 @@ public class CrashlyticsReportPersistence {
         return str.substring(0, EVENT_NAME_LENGTH);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int oldestEventFileFirst(File file, File file2) {
         return getEventNameWithoutPriority(file.getName()).compareTo(getEventNameWithoutPriority(file2.getName()));
     }

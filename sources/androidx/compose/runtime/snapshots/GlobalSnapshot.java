@@ -11,46 +11,42 @@ import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* compiled from: Snapshot.kt */
 @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u0001\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u0001B\u001b\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u001e\u0010\t\u001a\u00020\n2\u0014\u0010\u000b\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\fH\u0016J4\u0010\u000f\u001a\u00020\u00012\u0014\u0010\u000b\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\f2\u0014\u0010\u0010\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\fH\u0016J\r\u0010\u0011\u001a\u00020\u000eH\u0010¢\u0006\u0002\b\u0012J\u0015\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\nH\u0010¢\u0006\u0002\b\u0016J\u0015\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\nH\u0010¢\u0006\u0002\b\u0018J\b\u0010\u0019\u001a\u00020\u001aH\u0016J\b\u0010\u001b\u001a\u00020\u000eH\u0016¨\u0006\u001c"}, d2 = {"Landroidx/compose/runtime/snapshots/GlobalSnapshot;", "Landroidx/compose/runtime/snapshots/MutableSnapshot;", "snapshotId", "", "Landroidx/compose/runtime/snapshots/SnapshotId;", "invalid", "Landroidx/compose/runtime/snapshots/SnapshotIdSet;", "<init>", "(JLandroidx/compose/runtime/snapshots/SnapshotIdSet;)V", "takeNestedSnapshot", "Landroidx/compose/runtime/snapshots/Snapshot;", "readObserver", "Lkotlin/Function1;", "", "", "takeNestedMutableSnapshot", "writeObserver", "notifyObjectsInitialized", "notifyObjectsInitialized$runtime", "nestedDeactivated", "", "snapshot", "nestedDeactivated$runtime", "nestedActivated", "nestedActivated$runtime", "apply", "Landroidx/compose/runtime/snapshots/SnapshotApplyResult;", "dispose", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class GlobalSnapshot extends MutableSnapshot {
     public static final int $stable = 8;
 
     public GlobalSnapshot(long j, SnapshotIdSet snapshotIdSet) {
-        super(j, snapshotIdSet, null, new Function1() { // from class: androidx.compose.runtime.snapshots.GlobalSnapshot$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        super(j, snapshotIdSet, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return GlobalSnapshot._init_$lambda$0(obj);
             }
         });
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot, androidx.compose.runtime.snapshots.Snapshot
+    @Override
     public void notifyObjectsInitialized$runtime() {
         SnapshotKt.advanceGlobalSnapshot();
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot, androidx.compose.runtime.snapshots.Snapshot
-    /* renamed from: nestedDeactivated$runtime */
+    @Override
     public Void mo4744nestedDeactivated$runtime(Snapshot snapshot) {
         SnapshotStateMapKt.unsupported();
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot, androidx.compose.runtime.snapshots.Snapshot
-    /* renamed from: nestedActivated$runtime */
+    @Override
     public Void mo4743nestedActivated$runtime(Snapshot snapshot) {
         SnapshotStateMapKt.unsupported();
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot
+    @Override
     public SnapshotApplyResult apply() {
         throw new IllegalStateException("Cannot apply the global snapshot directly. Call Snapshot.advanceGlobalSnapshot".toString());
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot, androidx.compose.runtime.snapshots.Snapshot
+    @Override
     public Snapshot takeNestedSnapshot(final Function1<Object, Unit> function1) {
         Map<SnapshotObserver, SnapshotInstanceObservers> map;
         Snapshot takeNewSnapshot;
@@ -65,8 +61,8 @@ public final class GlobalSnapshot extends MutableSnapshot {
         } else {
             map = null;
         }
-        takeNewSnapshot = SnapshotKt.takeNewSnapshot(new Function1<SnapshotIdSet, ReadonlySnapshot>() { // from class: androidx.compose.runtime.snapshots.GlobalSnapshot$takeNestedSnapshot$1$1
-            @Override // kotlin.jvm.functions.Function1
+        takeNewSnapshot = SnapshotKt.takeNewSnapshot(new Function1<SnapshotIdSet, ReadonlySnapshot>() {
+            @Override
             public final ReadonlySnapshot invoke(SnapshotIdSet snapshotIdSet) {
                 long j;
                 long j2;
@@ -85,7 +81,7 @@ public final class GlobalSnapshot extends MutableSnapshot {
         return readonlySnapshot;
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot
+    @Override
     public MutableSnapshot takeNestedMutableSnapshot(final Function1<Object, Unit> function1, Function1<Object, Unit> function12) {
         final Function1<Object, Unit> function13;
         Map<SnapshotObserver, SnapshotInstanceObservers> map;
@@ -103,8 +99,8 @@ public final class GlobalSnapshot extends MutableSnapshot {
             function13 = function12;
             map = null;
         }
-        takeNewSnapshot = SnapshotKt.takeNewSnapshot(new Function1<SnapshotIdSet, MutableSnapshot>() { // from class: androidx.compose.runtime.snapshots.GlobalSnapshot$takeNestedMutableSnapshot$1$1
-            @Override // kotlin.jvm.functions.Function1
+        takeNewSnapshot = SnapshotKt.takeNewSnapshot(new Function1<SnapshotIdSet, MutableSnapshot>() {
+            @Override
             public final MutableSnapshot invoke(SnapshotIdSet snapshotIdSet) {
                 long j;
                 long j2;
@@ -123,7 +119,7 @@ public final class GlobalSnapshot extends MutableSnapshot {
         return mutableSnapshot;
     }
 
-    @Override // androidx.compose.runtime.snapshots.MutableSnapshot, androidx.compose.runtime.snapshots.Snapshot
+    @Override
     public void dispose() {
         synchronized (SnapshotKt.getLock()) {
             releasePinnedSnapshotLocked$runtime();
@@ -131,8 +127,7 @@ public final class GlobalSnapshot extends MutableSnapshot {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(Object obj) {
+    static final Unit _init_$lambda$0(Object obj) {
         List list;
         synchronized (SnapshotKt.getLock()) {
             list = SnapshotKt.globalWriteObservers;

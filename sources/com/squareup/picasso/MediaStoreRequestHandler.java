@@ -3,7 +3,6 @@ package com.squareup.picasso;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
-import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -14,23 +13,20 @@ import com.squareup.picasso.Picasso;
 import com.squareup.picasso.RequestHandler;
 import java.io.IOException;
 import okio.Okio;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class MediaStoreRequestHandler extends ContentStreamRequestHandler {
+class MediaStoreRequestHandler extends ContentStreamRequestHandler {
     private static final String[] CONTENT_ORIENTATION = {"orientation"};
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MediaStoreRequestHandler(Context context) {
+    MediaStoreRequestHandler(Context context) {
         super(context);
     }
 
-    @Override // com.squareup.picasso.ContentStreamRequestHandler, com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         Uri uri = request.uri;
         return FirebaseAnalytics.Param.CONTENT.equals(uri.getScheme()) && "media".equals(uri.getAuthority());
     }
 
-    @Override // com.squareup.picasso.ContentStreamRequestHandler, com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         Request request2;
         Bitmap thumbnail;
@@ -72,44 +68,57 @@ public class MediaStoreRequestHandler extends ContentStreamRequestHandler {
         return PicassoKind.FULL;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0022, code lost:
-        r1.close();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static int getExifOrientation(ContentResolver contentResolver, Uri uri) {
-        Cursor cursor = null;
-        try {
-            cursor = contentResolver.query(uri, CONTENT_ORIENTATION, null, null, null);
-            if (cursor != null && cursor.moveToFirst()) {
-                int i = cursor.getInt(0);
-                if (cursor != null) {
-                    cursor.close();
-                }
-                return i;
-            }
-            return 0;
-        } catch (RuntimeException unused) {
-            if (cursor != null) {
-                cursor.close();
-            }
-            return 0;
-        } catch (Throwable th) {
-            if (cursor != null) {
-                cursor.close();
-            }
-            throw th;
-        }
+    static int getExifOrientation(android.content.ContentResolver r8, android.net.Uri r9) {
+        /*
+            r0 = 0
+            r1 = 0
+            java.lang.String[] r4 = com.squareup.picasso.MediaStoreRequestHandler.CONTENT_ORIENTATION     // Catch: java.lang.Throwable -> L26 java.lang.RuntimeException -> L2e
+            r6 = 0
+            r7 = 0
+            r5 = 0
+            r2 = r8
+            r3 = r9
+            android.database.Cursor r1 = r2.query(r3, r4, r5, r6, r7)     // Catch: java.lang.Throwable -> L26 java.lang.RuntimeException -> L2e
+            if (r1 == 0) goto L20
+            boolean r8 = r1.moveToFirst()     // Catch: java.lang.Throwable -> L26 java.lang.RuntimeException -> L2e
+            if (r8 != 0) goto L16
+            goto L20
+        L16:
+            int r8 = r1.getInt(r0)     // Catch: java.lang.Throwable -> L26 java.lang.RuntimeException -> L2e
+            if (r1 == 0) goto L1f
+            r1.close()
+        L1f:
+            return r8
+        L20:
+            if (r1 == 0) goto L25
+            r1.close()
+        L25:
+            return r0
+        L26:
+            r0 = move-exception
+            r8 = r0
+            if (r1 == 0) goto L2d
+            r1.close()
+        L2d:
+            throw r8
+        L2e:
+            if (r1 == 0) goto L33
+            r1.close()
+        L33:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.squareup.picasso.MediaStoreRequestHandler.getExifOrientation(android.content.ContentResolver, android.net.Uri):int");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public enum PicassoKind {
+    enum PicassoKind {
         MICRO(3, 96, 96),
         MINI(1, 512, RendererCapabilities.DECODER_SUPPORT_MASK),
         FULL(2, -1, -1);
-        
+
         final int androidKind;
         final int height;
         final int width;

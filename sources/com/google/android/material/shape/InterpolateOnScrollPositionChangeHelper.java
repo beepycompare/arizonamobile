@@ -3,15 +3,14 @@ package com.google.android.material.shape;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.ScrollView;
-/* loaded from: classes4.dex */
 public class InterpolateOnScrollPositionChangeHelper {
     private ScrollView containingScrollView;
     private MaterialShapeDrawable materialShapeDrawable;
     private View shapedView;
     private final int[] scrollLocation = new int[2];
     private final int[] containerLocation = new int[2];
-    private final ViewTreeObserver.OnScrollChangedListener scrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.google.android.material.shape.InterpolateOnScrollPositionChangeHelper.1
-        @Override // android.view.ViewTreeObserver.OnScrollChangedListener
+    private final ViewTreeObserver.OnScrollChangedListener scrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() {
+        @Override
         public void onScrollChanged() {
             InterpolateOnScrollPositionChangeHelper.this.updateInterpolationForScreenPosition();
         }

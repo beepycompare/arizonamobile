@@ -5,73 +5,72 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class SideSheetDialog extends SheetDialog<SideSheetCallback> {
     private static final int SIDE_SHEET_DIALOG_THEME_ATTR = R.attr.sideSheetDialogTheme;
     private static final int SIDE_SHEET_DIALOG_DEFAULT_THEME_RES = R.style.Theme_Material3_Light_SideSheetDialog;
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
+    @Override
     int getStateOnStart() {
         return 3;
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog, android.content.DialogInterface
-    public /* bridge */ /* synthetic */ void cancel() {
+    @Override
+    public void cancel() {
         super.cancel();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
-    public /* bridge */ /* synthetic */ boolean isDismissWithSheetAnimationEnabled() {
+    @Override
+    public boolean isDismissWithSheetAnimationEnabled() {
         return super.isDismissWithSheetAnimationEnabled();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog, android.view.Window.Callback
-    public /* bridge */ /* synthetic */ void onAttachedToWindow() {
+    @Override
+    public void onAttachedToWindow() {
         super.onAttachedToWindow();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog, android.view.Window.Callback
-    public /* bridge */ /* synthetic */ void onDetachedFromWindow() {
+    @Override
+    public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog
-    public /* bridge */ /* synthetic */ void setCancelable(boolean z) {
+    @Override
+    public void setCancelable(boolean z) {
         super.setCancelable(z);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog
-    public /* bridge */ /* synthetic */ void setCanceledOnTouchOutside(boolean z) {
+    @Override
+    public void setCanceledOnTouchOutside(boolean z) {
         super.setCanceledOnTouchOutside(z);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
-    public /* bridge */ /* synthetic */ void setContentView(int i) {
+    @Override
+    public void setContentView(int i) {
         super.setContentView(i);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
-    public /* bridge */ /* synthetic */ void setContentView(View view) {
+    @Override
+    public void setContentView(View view) {
         super.setContentView(view);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
-    public /* bridge */ /* synthetic */ void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+    @Override
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         super.setContentView(view, layoutParams);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
-    public /* bridge */ /* synthetic */ void setDismissWithSheetAnimationEnabled(boolean z) {
+    @Override
+    public void setDismissWithSheetAnimationEnabled(boolean z) {
         super.setDismissWithSheetAnimationEnabled(z);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
-    public /* bridge */ /* synthetic */ void setFitsSystemWindows(boolean z) {
+    @Override
+    public void setFitsSystemWindows(boolean z) {
         super.setFitsSystemWindows(z);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
-    public /* bridge */ /* synthetic */ void setSheetEdge(int i) {
+    @Override
+    public void setSheetEdge(int i) {
         super.setSheetEdge(i);
     }
 
@@ -83,14 +82,14 @@ public class SideSheetDialog extends SheetDialog<SideSheetCallback> {
         super(context, i, SIDE_SHEET_DIALOG_THEME_ATTR, SIDE_SHEET_DIALOG_DEFAULT_THEME_RES);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
+    @Override
     void addSheetCancelOnHideCallback(Sheet<SideSheetCallback> sheet) {
-        sheet.addCallback(new SideSheetCallback() { // from class: com.google.android.material.sidesheet.SideSheetDialog.1
-            @Override // com.google.android.material.sidesheet.SideSheetCallback, com.google.android.material.sidesheet.SheetCallback
+        sheet.addCallback(new SideSheetCallback() {
+            @Override
             public void onSlide(View view, float f) {
             }
 
-            @Override // com.google.android.material.sidesheet.SideSheetCallback, com.google.android.material.sidesheet.SheetCallback
+            @Override
             public void onStateChanged(View view, int i) {
                 if (i == 5) {
                     SideSheetDialog.this.cancel();
@@ -99,22 +98,22 @@ public class SideSheetDialog extends SheetDialog<SideSheetCallback> {
         });
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
+    @Override
     int getLayoutResId() {
         return R.layout.m3_side_sheet_dialog;
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
+    @Override
     int getDialogId() {
         return R.id.m3_side_sheet;
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
+    @Override
     Sheet<SideSheetCallback> getBehaviorFromSheet(FrameLayout frameLayout) {
         return SideSheetBehavior.from(frameLayout);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog
+    @Override
     public Sheet<SideSheetCallback> getBehavior() {
         Sheet behavior = super.getBehavior();
         if (!(behavior instanceof SideSheetBehavior)) {

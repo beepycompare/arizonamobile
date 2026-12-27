@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneArizonamobilCarsPageBinding implements ViewBinding {
     public final ConstraintLayout mpArizonamobilCarsPage;
     public final RecyclerView mpArizonamobileCars;
@@ -28,7 +27,7 @@ public final class MobilePhoneArizonamobilCarsPageBinding implements ViewBinding
         this.mpArizonamobileHeaderTitle = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -5,8 +5,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import java.util.IllegalFormatException;
 import java.util.Locale;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzm {
     private final String zza;
 

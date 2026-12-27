@@ -4,7 +4,6 @@ import com.google.common.collect.RegularImmutableMap;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class RegularImmutableBiMap<K, V> extends ImmutableBiMap<K, V> {
     static final RegularImmutableBiMap<Object, Object> EMPTY = new RegularImmutableBiMap<>();
     final transient Object[] alternatingKeysAndValues;
@@ -14,13 +13,11 @@ final class RegularImmutableBiMap<K, V> extends ImmutableBiMap<K, V> {
     private final transient int keyOffset;
     private final transient int size;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private RegularImmutableBiMap() {
         this.keyHashTable = null;
         this.alternatingKeysAndValues = new Object[0];
@@ -29,8 +26,7 @@ final class RegularImmutableBiMap<K, V> extends ImmutableBiMap<K, V> {
         this.inverse = this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RegularImmutableBiMap(Object[] alternatingKeysAndValues, int size) {
+    RegularImmutableBiMap(Object[] alternatingKeysAndValues, int size) {
         this.alternatingKeysAndValues = alternatingKeysAndValues;
         this.size = size;
         this.keyOffset = 0;
@@ -47,17 +43,17 @@ final class RegularImmutableBiMap<K, V> extends ImmutableBiMap<K, V> {
         this.inverse = inverse;
     }
 
-    @Override // java.util.Map
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // com.google.common.collect.ImmutableBiMap, com.google.common.collect.BiMap
+    @Override
     public ImmutableBiMap<V, K> inverse() {
         return this.inverse;
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         V v = (V) RegularImmutableMap.get(this.keyHashTable, this.alternatingKeysAndValues, this.size, this.keyOffset, key);
@@ -67,17 +63,17 @@ final class RegularImmutableBiMap<K, V> extends ImmutableBiMap<K, V> {
         return v;
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableSet<Map.Entry<K, V>> createEntrySet() {
         return new RegularImmutableMap.EntrySet(this, this.alternatingKeysAndValues, this.keyOffset, this.size);
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableSet<K> createKeySet() {
         return new RegularImmutableMap.KeySet(this, new RegularImmutableMap.KeysOrValuesAsList(this.alternatingKeysAndValues, this.keyOffset, this.size));
     }
 
-    @Override // com.google.common.collect.ImmutableBiMap, com.google.common.collect.ImmutableMap
+    @Override
     Object writeReplace() {
         return super.writeReplace();
     }

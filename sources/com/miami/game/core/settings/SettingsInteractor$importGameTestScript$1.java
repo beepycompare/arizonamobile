@@ -15,40 +15,35 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SettingsInteractor.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.settings.SettingsInteractor$importGameTestScript$1", f = "SettingsInteractor.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class SettingsInteractor$importGameTestScript$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Uri $uri;
-    private /* synthetic */ Object L$0;
+final class SettingsInteractor$importGameTestScript$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final Uri $uri;
+    private Object L$0;
     int label;
-    final /* synthetic */ SettingsInteractor this$0;
+    final SettingsInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SettingsInteractor$importGameTestScript$1(SettingsInteractor settingsInteractor, Uri uri, Continuation<? super SettingsInteractor$importGameTestScript$1> continuation) {
+    SettingsInteractor$importGameTestScript$1(SettingsInteractor settingsInteractor, Uri uri, Continuation<? super SettingsInteractor$importGameTestScript$1> continuation) {
         super(2, continuation);
         this.this$0 = settingsInteractor;
         this.$uri = uri;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         SettingsInteractor$importGameTestScript$1 settingsInteractor$importGameTestScript$1 = new SettingsInteractor$importGameTestScript$1(this.this$0, this.$uri, continuation);
         settingsInteractor$importGameTestScript$1.L$0 = obj;
         return settingsInteractor$importGameTestScript$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SettingsInteractor$importGameTestScript$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         LocalRepository localRepository;
         MutableStateFlow mutableStateFlow;
         LocalRepository localRepository2;
@@ -70,15 +65,15 @@ public final class SettingsInteractor$importGameTestScript$1 extends SuspendLamb
             localRepository2 = settingsInteractor.localRepository;
             settingsInteractor.saveSettings(SettingState.copy$default((SettingState) mutableStateFlow.getValue(), 0, 0, false, false, false, false, false, false, false, false, false, true, displayName, fileName, GameTestScriptStorage.listImportedScripts(localRepository2.getContext()), null, false, false, null, null, 1017855, null));
             settingsInteractor.showToast("Тестовый сценарий импортирован", 0);
-            m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
         SettingsInteractor settingsInteractor2 = this.this$0;
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            String message = m9977exceptionOrNullimpl.getMessage();
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
+            String message = m9978exceptionOrNullimpl.getMessage();
             if (message == null) {
                 message = "Не удалось импортировать сценарий";
             }

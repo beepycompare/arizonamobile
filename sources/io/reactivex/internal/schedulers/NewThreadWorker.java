@@ -11,7 +11,6 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public class NewThreadWorker extends Scheduler.Worker implements Disposable {
     volatile boolean disposed;
     private final ScheduledExecutorService executor;
@@ -20,12 +19,12 @@ public class NewThreadWorker extends Scheduler.Worker implements Disposable {
         this.executor = SchedulerPoolFactory.create(threadFactory);
     }
 
-    @Override // io.reactivex.Scheduler.Worker
+    @Override
     public Disposable schedule(Runnable runnable) {
         return schedule(runnable, 0L, null);
     }
 
-    @Override // io.reactivex.Scheduler.Worker
+    @Override
     public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
         if (this.disposed) {
             return EmptyDisposable.INSTANCE;
@@ -107,7 +106,7 @@ public class NewThreadWorker extends Scheduler.Worker implements Disposable {
         return scheduledRunnable;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         if (this.disposed) {
             return;
@@ -124,7 +123,7 @@ public class NewThreadWorker extends Scheduler.Worker implements Disposable {
         this.executor.shutdown();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.disposed;
     }

@@ -1,7 +1,6 @@
 package com.adjust.sdk.scheduler;
 
 import com.adjust.sdk.AdjustFactory;
-/* loaded from: classes3.dex */
 public class RunnableWrapper implements Runnable {
     private Runnable runnable;
 
@@ -9,7 +8,7 @@ public class RunnableWrapper implements Runnable {
         this.runnable = runnable;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         try {
             this.runnable.run();

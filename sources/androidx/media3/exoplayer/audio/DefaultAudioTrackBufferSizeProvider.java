@@ -4,10 +4,7 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.audio.DefaultAudioSink;
 import androidx.media3.extractor.ExtractorUtil;
 import com.google.common.base.Preconditions;
-import com.google.common.math.IntMath;
 import com.google.common.primitives.Ints;
-import java.math.RoundingMode;
-/* loaded from: classes3.dex */
 public class DefaultAudioTrackBufferSizeProvider implements DefaultAudioSink.AudioTrackBufferSizeProvider {
     private static final int AC3_BUFFER_MULTIPLICATION_FACTOR = 2;
     private static final int DTSHD_BUFFER_MULTIPLICATION_FACTOR = 4;
@@ -24,7 +21,6 @@ public class DefaultAudioTrackBufferSizeProvider implements DefaultAudioSink.Aud
     protected final int passthroughBufferDurationUs;
     protected final int pcmBufferMultiplicationFactor;
 
-    /* loaded from: classes3.dex */
     public static class Builder {
         private int minPcmBufferDurationUs = 250000;
         private int maxPcmBufferDurationUs = DefaultAudioTrackBufferSizeProvider.MAX_PCM_BUFFER_DURATION_US;
@@ -84,7 +80,7 @@ public class DefaultAudioTrackBufferSizeProvider implements DefaultAudioSink.Aud
         this.dtshdBufferMultiplicationFactor = builder.dtshdBufferMultiplicationFactor;
     }
 
-    @Override // androidx.media3.exoplayer.audio.DefaultAudioSink.AudioTrackBufferSizeProvider
+    @Override
     public int getBufferSizeInBytes(int i, int i2, int i3, int i4, int i5, int i6, double d) {
         return (((Math.max(i, (int) (get1xBufferSizeInBytes(i, i2, i3, i4, i5, i6) * d)) + i4) - 1) / i4) * i4;
     }
@@ -106,32 +102,43 @@ public class DefaultAudioTrackBufferSizeProvider implements DefaultAudioSink.Aud
         return Util.constrainValue(i * this.pcmBufferMultiplicationFactor, durationUsToBytes(this.minPcmBufferDurationUs, i2, i3), durationUsToBytes(this.maxPcmBufferDurationUs, i2, i3));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0013  */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x001a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected int getPassthroughBufferSizeInBytes(int i, int i2) {
-        int i3;
-        int nonPcmMaximumEncodedRateBytesPerSecond;
-        int i4 = this.passthroughBufferDurationUs;
-        if (i == 5) {
-            i3 = this.ac3BufferMultiplicationFactor;
-        } else {
-            if (i == 8) {
-                i3 = this.dtshdBufferMultiplicationFactor;
-            }
-            if (i2 == -1) {
-                nonPcmMaximumEncodedRateBytesPerSecond = IntMath.divide(i2, 8, RoundingMode.CEILING);
-            } else {
-                nonPcmMaximumEncodedRateBytesPerSecond = getNonPcmMaximumEncodedRateBytesPerSecond(i);
-            }
-            return Ints.checkedCast((i4 * nonPcmMaximumEncodedRateBytesPerSecond) / 1000000);
-        }
-        i4 *= i3;
-        if (i2 == -1) {
-        }
-        return Ints.checkedCast((i4 * nonPcmMaximumEncodedRateBytesPerSecond) / 1000000);
+    protected int getPassthroughBufferSizeInBytes(int r4, int r5) {
+        /*
+            r3 = this;
+            int r0 = r3.passthroughBufferDurationUs
+            r1 = 5
+            r2 = 8
+            if (r4 != r1) goto Lb
+            int r3 = r3.ac3BufferMultiplicationFactor
+        L9:
+            int r0 = r0 * r3
+            goto L10
+        Lb:
+            if (r4 != r2) goto L10
+            int r3 = r3.dtshdBufferMultiplicationFactor
+            goto L9
+        L10:
+            r3 = -1
+            if (r5 == r3) goto L1a
+            java.math.RoundingMode r3 = java.math.RoundingMode.CEILING
+            int r3 = com.google.common.math.IntMath.divide(r5, r2, r3)
+            goto L1e
+        L1a:
+            int r3 = getNonPcmMaximumEncodedRateBytesPerSecond(r4)
+        L1e:
+            long r4 = (long) r0
+            long r0 = (long) r3
+            long r4 = r4 * r0
+            r0 = 1000000(0xf4240, double:4.940656E-318)
+            long r4 = r4 / r0
+            int r3 = com.google.common.primitives.Ints.checkedCast(r4)
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.audio.DefaultAudioTrackBufferSizeProvider.getPassthroughBufferSizeInBytes(int, int):int");
     }
 
     protected int getOffloadBufferSizeInBytes(int i) {

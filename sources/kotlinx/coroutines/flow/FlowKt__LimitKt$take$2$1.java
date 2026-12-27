@@ -1,89 +1,98 @@
 package kotlinx.coroutines.flow;
 
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Limit.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class FlowKt__LimitKt$take$2$1<T> implements FlowCollector {
-    final /* synthetic */ Ref.IntRef $consumed;
-    final /* synthetic */ int $count;
-    final /* synthetic */ Object $ownershipMarker;
-    final /* synthetic */ FlowCollector<T> $this_flow;
+final class FlowKt__LimitKt$take$2$1<T> implements FlowCollector {
+    final Ref.IntRef $consumed;
+    final int $count;
+    final Object $ownershipMarker;
+    final FlowCollector<T> $this_flow;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FlowKt__LimitKt$take$2$1(Ref.IntRef intRef, int i, FlowCollector<? super T> flowCollector, Object obj) {
+    FlowKt__LimitKt$take$2$1(Ref.IntRef intRef, int i, FlowCollector<? super T> flowCollector, Object obj) {
         this.$consumed = intRef;
         this.$count = i;
         this.$this_flow = flowCollector;
         this.$ownershipMarker = obj;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005d, code lost:
-        if (r5.emit(r7, r0) == r1) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0071, code lost:
-        if (r6 == r1) goto L23;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(T t, Continuation<? super Unit> continuation) {
-        FlowKt__LimitKt$take$2$1$emit$1 flowKt__LimitKt$take$2$1$emit$1;
-        int i;
-        Object emitAbort$FlowKt__LimitKt;
-        if (continuation instanceof FlowKt__LimitKt$take$2$1$emit$1) {
-            flowKt__LimitKt$take$2$1$emit$1 = (FlowKt__LimitKt$take$2$1$emit$1) continuation;
-            if ((flowKt__LimitKt$take$2$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                flowKt__LimitKt$take$2$1$emit$1.label -= Integer.MIN_VALUE;
-                Object obj = flowKt__LimitKt$take$2$1$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = flowKt__LimitKt$take$2$1$emit$1.label;
-                if (i == 0) {
-                    if (i == 1) {
-                        Object obj2 = flowKt__LimitKt$take$2$1$emit$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        return Unit.INSTANCE;
-                    } else if (i == 2) {
-                        Object obj3 = flowKt__LimitKt$take$2$1$emit$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        return Unit.INSTANCE;
-                    } else {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    }
-                }
-                ResultKt.throwOnFailure(obj);
-                this.$consumed.element++;
-                int i2 = this.$consumed.element;
-                int i3 = this.$count;
-                FlowCollector<T> flowCollector = this.$this_flow;
-                if (i2 >= i3) {
-                    Object obj4 = this.$ownershipMarker;
-                    flowKt__LimitKt$take$2$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                    flowKt__LimitKt$take$2$1$emit$1.label = 2;
-                    emitAbort$FlowKt__LimitKt = FlowKt__LimitKt.emitAbort$FlowKt__LimitKt(flowCollector, t, obj4, flowKt__LimitKt$take$2$1$emit$1);
-                } else {
-                    flowKt__LimitKt$take$2$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                    flowKt__LimitKt$take$2$1$emit$1.label = 1;
-                }
-                return coroutine_suspended;
-            }
-        }
-        flowKt__LimitKt$take$2$1$emit$1 = new FlowKt__LimitKt$take$2$1$emit$1(this, continuation);
-        Object obj5 = flowKt__LimitKt$take$2$1$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowKt__LimitKt$take$2$1$emit$1.label;
-        if (i == 0) {
-        }
+    public final java.lang.Object emit(T r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof kotlinx.coroutines.flow.FlowKt__LimitKt$take$2$1$emit$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            kotlinx.coroutines.flow.FlowKt__LimitKt$take$2$1$emit$1 r0 = (kotlinx.coroutines.flow.FlowKt__LimitKt$take$2$1$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.FlowKt__LimitKt$take$2$1$emit$1 r0 = new kotlinx.coroutines.flow.FlowKt__LimitKt$take$2$1$emit$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L3d
+            if (r2 == r4) goto L37
+            if (r2 != r3) goto L2f
+            java.lang.Object r6 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L74
+        L2f:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L37:
+            java.lang.Object r6 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L60
+        L3d:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlin.jvm.internal.Ref$IntRef r8 = r6.$consumed
+            int r2 = r8.element
+            int r2 = r2 + r4
+            r8.element = r2
+            kotlin.jvm.internal.Ref$IntRef r8 = r6.$consumed
+            int r8 = r8.element
+            int r2 = r6.$count
+            kotlinx.coroutines.flow.FlowCollector<T> r5 = r6.$this_flow
+            if (r8 >= r2) goto L63
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$0 = r6
+            r0.label = r4
+            java.lang.Object r6 = r5.emit(r7, r0)
+            if (r6 != r1) goto L60
+            goto L73
+        L60:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        L63:
+            java.lang.Object r6 = r6.$ownershipMarker
+            java.lang.Object r8 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$0 = r8
+            r0.label = r3
+            java.lang.Object r6 = kotlinx.coroutines.flow.FlowKt__LimitKt.access$emitAbort$FlowKt__LimitKt(r5, r7, r6, r0)
+            if (r6 != r1) goto L74
+        L73:
+            return r1
+        L74:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__LimitKt$take$2$1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

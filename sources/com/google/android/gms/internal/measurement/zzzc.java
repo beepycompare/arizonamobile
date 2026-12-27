@@ -4,8 +4,6 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import okio.Utf8;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzzc implements zzyk {
     private static final Set zza = new HashSet(Arrays.asList(Boolean.class, Byte.class, Short.class, Integer.class, Long.class, Float.class, Double.class));
     private final StringBuilder zzd;
@@ -28,7 +26,7 @@ public final class zzzc implements zzyk {
         return -1;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyk
+    @Override
     public final void zza(String str, Object obj) {
         boolean z = this.zze;
         StringBuilder sb = this.zzd;

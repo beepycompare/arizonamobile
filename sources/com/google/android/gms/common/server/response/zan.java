@@ -9,16 +9,13 @@ import com.google.android.gms.common.server.response.FastJsonResponse;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zan extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zan> CREATOR = new zao();
     final int zaa;
     private final HashMap zab;
     private final String zac;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zan(int i, ArrayList arrayList, String str) {
+    zan(int i, ArrayList arrayList, String str) {
         this.zaa = i;
         HashMap hashMap = new HashMap();
         int size = arrayList.size();
@@ -55,7 +52,7 @@ public final class zan extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.zaa);

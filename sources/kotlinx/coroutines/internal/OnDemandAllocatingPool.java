@@ -13,21 +13,19 @@ import kotlin.collections.IntIterator;
 import kotlin.jvm.functions.Function1;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
-/* compiled from: OnDemandAllocatingPool.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002B#\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00028\u00000\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\r\u001a\u00020\u0004H\u0082\bJ\r\u0010\u000e\u001a\u00020\u000f*\u00020\u0004H\u0082\bJ\u0006\u0010\u0010\u001a\u00020\u000fJ\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\u0012J\r\u0010\u0013\u001a\u00020\u0014H\u0000¢\u0006\u0002\b\u0015J\b\u0010\u0016\u001a\u00020\u0014H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00028\u00000\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\t\u0010\t\u001a\u00020\nX\u0082\u0004R\u0011\u0010\u000b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\fX\u0082\u0004¨\u0006\u0017"}, d2 = {"Lkotlinx/coroutines/internal/OnDemandAllocatingPool;", ExifInterface.GPS_DIRECTION_TRUE, "", "maxCapacity", "", "create", "Lkotlin/Function1;", "<init>", "(ILkotlin/jvm/functions/Function1;)V", "controlState", "Lkotlinx/atomicfu/AtomicInt;", "elements", "Lkotlinx/atomicfu/AtomicArray;", "tryForbidNewElements", "isClosed", "", "allocate", "close", "", "stateRepresentation", "", "stateRepresentation$kotlinx_coroutines_core", "toString", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class OnDemandAllocatingPool<T> {
-    private static final /* synthetic */ AtomicIntegerFieldUpdater controlState$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(OnDemandAllocatingPool.class, "controlState$volatile");
-    private volatile /* synthetic */ int controlState$volatile;
+    private static final AtomicIntegerFieldUpdater controlState$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(OnDemandAllocatingPool.class, "controlState$volatile");
+    private volatile int controlState$volatile;
     private final Function1<Integer, T> create;
-    private final /* synthetic */ AtomicReferenceArray elements;
+    private final AtomicReferenceArray elements;
     private final int maxCapacity;
 
-    private final /* synthetic */ int getControlState$volatile() {
+    private final int getControlState$volatile() {
         return this.controlState$volatile;
     }
 
-    private final /* synthetic */ AtomicReferenceArray getElements() {
+    private final AtomicReferenceArray getElements() {
         return this.elements;
     }
 
@@ -35,17 +33,16 @@ public final class OnDemandAllocatingPool<T> {
         return (Integer.MIN_VALUE & i) != 0;
     }
 
-    private final /* synthetic */ void loop$atomicfu$ATOMIC_FIELD_UPDATER$Int(AtomicIntegerFieldUpdater atomicIntegerFieldUpdater, Object obj, Function1<? super Integer, Unit> function1) {
+    private final void loop$atomicfu$ATOMIC_FIELD_UPDATER$Int(AtomicIntegerFieldUpdater atomicIntegerFieldUpdater, Object obj, Function1<? super Integer, Unit> function1) {
         while (true) {
             function1.invoke(Integer.valueOf(atomicIntegerFieldUpdater.get(obj)));
         }
     }
 
-    private final /* synthetic */ void setControlState$volatile(int i) {
+    private final void setControlState$volatile(int i) {
         this.controlState$volatile = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public OnDemandAllocatingPool(int i, Function1<? super Integer, ? extends T> function1) {
         this.maxCapacity = i;
         this.create = function1;

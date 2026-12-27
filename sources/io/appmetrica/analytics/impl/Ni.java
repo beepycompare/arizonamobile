@@ -1,11 +1,10 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Ni extends S2 {
-    public Ni(AbstractC0271gg abstractC0271gg, C0441n5 c0441n5) {
-        super(abstractC0271gg, c0441n5);
+    public Ni(AbstractC0272gg abstractC0272gg, C0442n5 c0442n5) {
+        super(abstractC0272gg, c0442n5);
     }
 
-    public final boolean a(C0235f6 c0235f6) {
-        return a(c0235f6, new Mi());
+    public final boolean a(C0236f6 c0236f6) {
+        return a(c0236f6, new Mi());
     }
 }

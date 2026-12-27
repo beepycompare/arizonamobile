@@ -5,25 +5,22 @@ import io.reactivex.internal.util.NotificationLite;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class SerializedProcessor<T> extends FlowableProcessor<T> {
+final class SerializedProcessor<T> extends FlowableProcessor<T> {
     final FlowableProcessor<T> actual;
     volatile boolean done;
     boolean emitting;
     AppendOnlyLinkedArrayList<Object> queue;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SerializedProcessor(FlowableProcessor<T> flowableProcessor) {
+    SerializedProcessor(FlowableProcessor<T> flowableProcessor) {
         this.actual = flowableProcessor;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.actual.subscribe(subscriber);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         boolean z = true;
         if (!this.done) {
@@ -51,7 +48,7 @@ public final class SerializedProcessor<T> extends FlowableProcessor<T> {
         emitLoop();
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.done) {
             return;
@@ -75,7 +72,7 @@ public final class SerializedProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -105,7 +102,7 @@ public final class SerializedProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -144,22 +141,22 @@ public final class SerializedProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.actual.hasSubscribers();
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         return this.actual.hasThrowable();
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         return this.actual.getThrowable();
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         return this.actual.hasComplete();
     }

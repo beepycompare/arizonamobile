@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.io.InputStream;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzst implements zzrt {
     private zzst() {
     }
@@ -16,8 +14,8 @@ public final class zzst implements zzrt {
         return (InputStream) zzrsVar.zzc(zzrsVar.zza().zzd(zzrsVar.zzb())).get(0);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzrt
-    public final /* bridge */ /* synthetic */ Object zza(zzrs zzrsVar) throws IOException {
+    @Override
+    public final Object zza(zzrs zzrsVar) throws IOException {
         return zzc(zzrsVar);
     }
 }

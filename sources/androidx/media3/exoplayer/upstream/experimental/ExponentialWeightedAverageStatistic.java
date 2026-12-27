@@ -1,5 +1,4 @@
 package androidx.media3.exoplayer.upstream.experimental;
-/* loaded from: classes3.dex */
 public class ExponentialWeightedAverageStatistic implements BandwidthStatistic {
     public static final double DEFAULT_SMOOTHING_FACTOR = 0.9999d;
     private long bitrateEstimate;
@@ -14,7 +13,7 @@ public class ExponentialWeightedAverageStatistic implements BandwidthStatistic {
         this.bitrateEstimate = Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public void addSample(long j, long j2) {
         long j3 = (8000000 * j) / j2;
         if (this.bitrateEstimate == Long.MIN_VALUE) {
@@ -25,12 +24,12 @@ public class ExponentialWeightedAverageStatistic implements BandwidthStatistic {
         this.bitrateEstimate = (long) ((this.bitrateEstimate * pow) + ((1.0d - pow) * j3));
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public long getBandwidthEstimate() {
         return this.bitrateEstimate;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public void reset() {
         this.bitrateEstimate = Long.MIN_VALUE;
     }

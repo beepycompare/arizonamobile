@@ -14,35 +14,34 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public abstract class Timeline {
-    public static final Timeline EMPTY = new Timeline() { // from class: androidx.media3.common.Timeline.1
-        @Override // androidx.media3.common.Timeline
+    public static final Timeline EMPTY = new Timeline() {
+        @Override
         public int getIndexOfPeriod(Object obj) {
             return -1;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPeriodCount() {
             return 0;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getWindowCount() {
             return 0;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Window getWindow(int i, Window window, long j) {
             throw new IndexOutOfBoundsException();
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Period getPeriod(int i, Period period, boolean z) {
             throw new IndexOutOfBoundsException();
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Object getUidOfPeriod(int i) {
             throw new IndexOutOfBoundsException();
         }
@@ -63,7 +62,6 @@ public abstract class Timeline {
 
     public abstract int getWindowCount();
 
-    /* loaded from: classes2.dex */
     public static final class Window {
         public long defaultPositionUs;
         public long durationUs;
@@ -274,7 +272,6 @@ public abstract class Timeline {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Period {
         public AdPlaybackState adPlaybackState = AdPlaybackState.NONE;
         public long durationUs;
@@ -462,6 +459,9 @@ public abstract class Timeline {
             period.set(null, null, i2, j, j2, adPlaybackState, z);
             return period;
         }
+    }
+
+    protected Timeline() {
     }
 
     public final boolean isEmpty() {
@@ -692,16 +692,16 @@ public abstract class Timeline {
     }
 
     public static Timeline fromBundle(Bundle bundle, final int i) {
-        ImmutableList fromBundleListRetriever = fromBundleListRetriever(new Function() { // from class: androidx.media3.common.Timeline$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        ImmutableList fromBundleListRetriever = fromBundleListRetriever(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Timeline.Window fromBundle;
                 fromBundle = Timeline.Window.fromBundle((Bundle) obj, i);
                 return fromBundle;
             }
         }, bundle.getBinder(FIELD_WINDOWS));
-        ImmutableList fromBundleListRetriever2 = fromBundleListRetriever(new Function() { // from class: androidx.media3.common.Timeline$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
+        ImmutableList fromBundleListRetriever2 = fromBundleListRetriever(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Timeline.Period fromBundle;
                 fromBundle = Timeline.Period.fromBundle((Bundle) obj, i);
@@ -730,7 +730,6 @@ public abstract class Timeline {
         return iArr;
     }
 
-    /* loaded from: classes2.dex */
     public static final class RemotableTimeline extends Timeline {
         private final ImmutableList<Period> periods;
         private final int[] shuffledWindowIndices;
@@ -748,12 +747,12 @@ public abstract class Timeline {
             }
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getWindowCount() {
             return this.windows.size();
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Window getWindow(int i, Window window, long j) {
             Window window2 = this.windows.get(i);
             window.set(window2.uid, window2.mediaItem, window2.manifest, window2.presentationStartTimeMs, window2.windowStartTimeMs, window2.elapsedRealtimeEpochOffsetMs, window2.isSeekable, window2.isDynamic, window2.liveConfiguration, window2.defaultPositionUs, window2.durationUs, window2.firstPeriodIndex, window2.lastPeriodIndex, window2.positionInFirstPeriodUs);
@@ -761,7 +760,7 @@ public abstract class Timeline {
             return window;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getNextWindowIndex(int i, int i2, boolean z) {
             if (i2 == 1) {
                 return i;
@@ -775,7 +774,7 @@ public abstract class Timeline {
             }
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPreviousWindowIndex(int i, int i2, boolean z) {
             if (i2 == 1) {
                 return i;
@@ -789,7 +788,7 @@ public abstract class Timeline {
             }
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getLastWindowIndex(boolean z) {
             if (isEmpty()) {
                 return -1;
@@ -800,7 +799,7 @@ public abstract class Timeline {
             return getWindowCount() - 1;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getFirstWindowIndex(boolean z) {
             if (isEmpty()) {
                 return -1;
@@ -811,24 +810,24 @@ public abstract class Timeline {
             return 0;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPeriodCount() {
             return this.periods.size();
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Period getPeriod(int i, Period period, boolean z) {
             Period period2 = this.periods.get(i);
             period.set(period2.id, period2.uid, period2.windowIndex, period2.durationUs, period2.positionInWindowUs, period2.adPlaybackState, period2.isPlaceholder);
             return period;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getIndexOfPeriod(Object obj) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Object getUidOfPeriod(int i) {
             throw new UnsupportedOperationException();
         }

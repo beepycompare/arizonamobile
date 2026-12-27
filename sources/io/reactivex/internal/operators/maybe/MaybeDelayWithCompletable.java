@@ -8,7 +8,6 @@ import io.reactivex.MaybeSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeDelayWithCompletable<T> extends Maybe<T> {
     final CompletableSource other;
     final MaybeSource<T> source;
@@ -18,12 +17,11 @@ public final class MaybeDelayWithCompletable<T> extends Maybe<T> {
         this.other = completableSource;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.other.subscribe(new OtherObserver(maybeObserver, this.source));
     }
 
-    /* loaded from: classes5.dex */
     static final class OtherObserver<T> extends AtomicReference<Disposable> implements CompletableObserver, Disposable {
         private static final long serialVersionUID = 703409937383992161L;
         final MaybeObserver<? super T> downstream;
@@ -34,35 +32,34 @@ public final class MaybeDelayWithCompletable<T> extends Maybe<T> {
             this.source = maybeSource;
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.source.subscribe(new DelayWithMainObserver(this, this.downstream));
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DelayWithMainObserver<T> implements MaybeObserver<T> {
         final MaybeObserver<? super T> downstream;
         final AtomicReference<Disposable> parent;
@@ -72,22 +69,22 @@ public final class MaybeDelayWithCompletable<T> extends Maybe<T> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.replace(this.parent, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

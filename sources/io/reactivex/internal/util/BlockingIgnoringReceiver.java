@@ -3,7 +3,6 @@ package io.reactivex.internal.util;
 import io.reactivex.functions.Action;
 import io.reactivex.functions.Consumer;
 import java.util.concurrent.CountDownLatch;
-/* loaded from: classes5.dex */
 public final class BlockingIgnoringReceiver extends CountDownLatch implements Consumer<Throwable>, Action {
     public Throwable error;
 
@@ -11,13 +10,13 @@ public final class BlockingIgnoringReceiver extends CountDownLatch implements Co
         super(1);
     }
 
-    @Override // io.reactivex.functions.Consumer
+    @Override
     public void accept(Throwable th) {
         this.error = th;
         countDown();
     }
 
-    @Override // io.reactivex.functions.Action
+    @Override
     public void run() {
         countDown();
     }

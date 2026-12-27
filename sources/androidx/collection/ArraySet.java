@@ -16,9 +16,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMutableCollection;
 import kotlin.jvm.internal.markers.KMutableSet;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: ArraySet.jvm.kt */
 @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001f\n\u0002\u0010#\n\u0002\b\u0002\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\r\n\u0002\u0010)\n\u0002\b\n\n\u0002\u0010\u000e\n\u0002\b\u0003\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003:\u0001?B\u0019\b\u0016\u0012\u0010\u0010\u0004\u001a\f\u0012\u0006\b\u0001\u0012\u00028\u0000\u0018\u00010\u0000¢\u0006\u0002\u0010\u0005B\u0017\b\u0016\u0012\u000e\u0010\u0004\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u0006¢\u0006\u0002\u0010\u0007B\u0019\b\u0016\u0012\u0010\u0010\b\u001a\f\u0012\u0006\b\u0001\u0012\u00028\u0000\u0018\u00010\t¢\u0006\u0002\u0010\nB\u0011\b\u0007\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u0015\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\"J\u0016\u0010#\u001a\u00020$2\u000e\u0010\b\u001a\n\u0012\u0006\b\u0001\u0012\u00028\u00000\u0000J\u0016\u0010#\u001a\u00020 2\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006H\u0016J\b\u0010&\u001a\u00020$H\u0016J\u0016\u0010'\u001a\u00020 2\u0006\u0010!\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\"J\u0016\u0010(\u001a\u00020 2\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006H\u0016J\u000e\u0010)\u001a\u00020$2\u0006\u0010*\u001a\u00020\fJ\u0013\u0010+\u001a\u00020 2\b\u0010,\u001a\u0004\u0018\u00010\u0012H\u0096\u0002J\b\u0010-\u001a\u00020\fH\u0016J\u0010\u0010.\u001a\u00020\f2\b\u0010/\u001a\u0004\u0018\u00010\u0012J\b\u00100\u001a\u00020 H\u0016J\u000f\u00101\u001a\b\u0012\u0004\u0012\u00028\u000002H\u0096\u0002J\u0015\u00103\u001a\u00020 2\u0006\u0010!\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\"J\u0016\u00104\u001a\u00020 2\u000e\u0010\b\u001a\n\u0012\u0006\b\u0001\u0012\u00028\u00000\u0000J\u0016\u00104\u001a\u00020 2\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006H\u0016J\u0013\u00105\u001a\u00028\u00002\u0006\u00106\u001a\u00020\f¢\u0006\u0002\u00107J\u0016\u00108\u001a\u00020 2\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u0006H\u0016J\u0013\u00109\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00120\t¢\u0006\u0002\u0010\u0014J%\u00109\u001a\b\u0012\u0004\u0012\u0002H:0\t\"\u0004\b\u0001\u0010:2\f\u0010\b\u001a\b\u0012\u0004\u0012\u0002H:0\t¢\u0006\u0002\u0010;J\b\u0010<\u001a\u00020=H\u0016J\u0013\u0010>\u001a\u00028\u00002\u0006\u00106\u001a\u00020\f¢\u0006\u0002\u00107R\u001a\u0010\u000e\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\rR$\u0010\b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00120\tX\u0080\u000e¢\u0006\u0010\n\u0002\u0010\u0016\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\nR\u001a\u0010\u0017\u001a\u00020\u0018X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u0010¨\u0006@"}, d2 = {"Landroidx/collection/ArraySet;", ExifInterface.LONGITUDE_EAST, "", "", "set", "(Landroidx/collection/ArraySet;)V", "", "(Ljava/util/Collection;)V", "array", "", "([Ljava/lang/Object;)V", "capacity", "", "(I)V", "_size", "get_size$collection", "()I", "set_size$collection", "", "getArray$collection", "()[Ljava/lang/Object;", "setArray$collection", "[Ljava/lang/Object;", "hashes", "", "getHashes$collection", "()[I", "setHashes$collection", "([I)V", "size", "getSize", "add", "", "element", "(Ljava/lang/Object;)Z", "addAll", "", "elements", "clear", "contains", "containsAll", "ensureCapacity", "minimumCapacity", "equals", "other", "hashCode", "indexOf", "key", "isEmpty", "iterator", "", "remove", "removeAll", "removeAt", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "retainAll", "toArray", ExifInterface.GPS_DIRECTION_TRUE, "([Ljava/lang/Object;)[Ljava/lang/Object;", "toString", "", "valueAt", "ElementIterator", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollection, KMutableSet {
     private int _size;
     private Object[] array;
@@ -36,12 +34,12 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         }
     }
 
-    public /* synthetic */ ArraySet(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArraySet(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 0 : i);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final /* bridge */ int size() {
+    @Override
+    public final int size() {
         return getSize();
     }
 
@@ -89,7 +87,6 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ArraySet(E[] eArr) {
         this(0);
         if (eArr != null) {
@@ -100,12 +97,12 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public final Object[] toArray() {
         return ArraysKt.copyOfRange(this.array, 0, this._size);
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public final <T> T[] toArray(T[] array) {
         Intrinsics.checkNotNullParameter(array, "array");
         T[] tArr = (T[]) ArraySetJvmUtil.resizeForToArray(array, this._size);
@@ -114,31 +111,29 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return tArr;
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, java.util.Set
+    @Override
     public Iterator<E> iterator() {
         return new ElementIterator();
     }
 
-    /* compiled from: ArraySet.jvm.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\b\u0082\u0004\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u0015\u0010\u0003\u001a\u00028\u00002\u0006\u0010\u0004\u001a\u00020\u0005H\u0014¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\u0004\u001a\u00020\u0005H\u0014¨\u0006\t"}, d2 = {"Landroidx/collection/ArraySet$ElementIterator;", "Landroidx/collection/IndexBasedArrayIterator;", "(Landroidx/collection/ArraySet;)V", "elementAt", FirebaseAnalytics.Param.INDEX, "", "(I)Ljava/lang/Object;", "removeAt", "", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private final class ElementIterator extends IndexBasedArrayIterator<E> {
         public ElementIterator() {
             super(ArraySet.this.get_size$collection());
         }
 
-        @Override // androidx.collection.IndexBasedArrayIterator
+        @Override
         protected E elementAt(int i) {
             return ArraySet.this.valueAt(i);
         }
 
-        @Override // androidx.collection.IndexBasedArrayIterator
+        @Override
         protected void removeAt(int i) {
             ArraySet.this.removeAt(i);
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public void clear() {
         if (get_size$collection() != 0) {
             setHashes$collection(ContainerHelpersKt.EMPTY_INTS);
@@ -166,7 +161,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean contains(Object obj) {
         return indexOf(obj) >= 0;
     }
@@ -179,12 +174,12 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return (E) getArray$collection()[i];
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean isEmpty() {
         return get_size$collection() <= 0;
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean add(E e) {
         int i;
         int indexOf;
@@ -251,7 +246,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean remove(Object obj) {
         int indexOf = indexOf(obj);
         if (indexOf >= 0) {
@@ -315,7 +310,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return i2 != get_size$collection();
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -336,7 +331,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return false;
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         int[] hashes$collection = getHashes$collection();
         int i = get_size$collection();
@@ -371,7 +366,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return sb2;
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean containsAll(Collection<? extends Object> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         for (Object obj : elements) {
@@ -382,7 +377,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return true;
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean addAll(Collection<? extends E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         ensureCapacity(get_size$collection() + elements.size());
@@ -393,7 +388,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return z;
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean removeAll(Collection<? extends Object> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         boolean z = false;
@@ -403,7 +398,7 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, KMutableCollect
         return z;
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public boolean retainAll(Collection<? extends Object> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         boolean z = false;

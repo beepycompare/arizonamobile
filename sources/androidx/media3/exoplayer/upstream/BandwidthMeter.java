@@ -7,7 +7,6 @@ import androidx.media3.exoplayer.upstream.BandwidthMeter;
 import com.google.common.base.Preconditions;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes3.dex */
 public interface BandwidthMeter {
     void addEventListener(Handler handler, EventListener eventListener);
 
@@ -21,11 +20,9 @@ public interface BandwidthMeter {
 
     void removeEventListener(EventListener eventListener);
 
-    /* loaded from: classes3.dex */
     public interface EventListener {
         void onBandwidthSample(int i, long j, long j2);
 
-        /* loaded from: classes3.dex */
         public static final class EventDispatcher {
             private final CopyOnWriteArrayList<HandlerAndListener> listeners = new CopyOnWriteArrayList<>();
 
@@ -62,8 +59,8 @@ public interface BandwidthMeter {
                         i2 = i;
                         j3 = j;
                         j4 = j2;
-                        next.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.upstream.BandwidthMeter$EventListener$EventDispatcher$$ExternalSyntheticLambda0
-                            @Override // java.lang.Runnable
+                        next.handler.post(new Runnable() {
+                            @Override
                             public final void run() {
                                 BandwidthMeter.EventListener.EventDispatcher.HandlerAndListener.this.listener.onBandwidthSample(i2, j3, j4);
                             }
@@ -75,9 +72,7 @@ public interface BandwidthMeter {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes3.dex */
-            public static final class HandlerAndListener {
+            private static final class HandlerAndListener {
                 private final Handler handler;
                 private final EventListener listener;
                 private boolean released;

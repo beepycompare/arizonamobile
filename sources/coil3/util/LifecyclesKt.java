@@ -1,122 +1,118 @@
 package coil3.util;
 
-import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleObserver;
-import androidx.lifecycle.LifecycleOwner;
 import kotlin.Metadata;
-import kotlin.Result;
-import kotlin.ResultKt;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.DebugProbesKt;
-import kotlin.jvm.internal.Intrinsics;
-import kotlin.jvm.internal.Ref;
-import kotlinx.coroutines.CancellableContinuationImpl;
-/* compiled from: lifecycles.kt */
 @Metadata(d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u001a\u0012\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0080@¢\u0006\u0002\u0010\u0003\u001a\u0014\u0010\u0004\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¨\u0006\u0007"}, d2 = {"awaitStarted", "", "Landroidx/lifecycle/Lifecycle;", "(Landroidx/lifecycle/Lifecycle;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "removeAndAddObserver", "observer", "Landroidx/lifecycle/LifecycleObserver;", "coil-core_release"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class LifecyclesKt {
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00ad  */
-    /* JADX WARN: Type inference failed for: r3v1, types: [coil3.util.LifecyclesKt$awaitStarted$2$1, T] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object awaitStarted(Lifecycle lifecycle, Continuation<? super Unit> continuation) {
-        LifecyclesKt$awaitStarted$1 lifecyclesKt$awaitStarted$1;
-        int i;
-        Lifecycle lifecycle2;
-        Ref.ObjectRef objectRef;
-        Throwable th;
-        LifecycleObserver lifecycleObserver;
-        LifecycleObserver lifecycleObserver2;
-        if (continuation instanceof LifecyclesKt$awaitStarted$1) {
-            lifecyclesKt$awaitStarted$1 = (LifecyclesKt$awaitStarted$1) continuation;
-            if ((lifecyclesKt$awaitStarted$1.label & Integer.MIN_VALUE) != 0) {
-                lifecyclesKt$awaitStarted$1.label -= Integer.MIN_VALUE;
-                Object obj = lifecyclesKt$awaitStarted$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = lifecyclesKt$awaitStarted$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (lifecycle.getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
-                        return Unit.INSTANCE;
-                    }
-                    Ref.ObjectRef objectRef2 = new Ref.ObjectRef();
-                    try {
-                        lifecyclesKt$awaitStarted$1.L$0 = lifecycle;
-                        lifecyclesKt$awaitStarted$1.L$1 = objectRef2;
-                        lifecyclesKt$awaitStarted$1.I$0 = 0;
-                        lifecyclesKt$awaitStarted$1.label = 1;
-                        CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(lifecyclesKt$awaitStarted$1), 1);
-                        cancellableContinuationImpl.initCancellability();
-                        final CancellableContinuationImpl cancellableContinuationImpl2 = cancellableContinuationImpl;
-                        objectRef2.element = new DefaultLifecycleObserver() { // from class: coil3.util.LifecyclesKt$awaitStarted$2$1
-                            @Override // androidx.lifecycle.DefaultLifecycleObserver
-                            public void onStart(LifecycleOwner lifecycleOwner) {
-                                Result.Companion companion = Result.Companion;
-                                cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
-                            }
-                        };
-                        T t = objectRef2.element;
-                        Intrinsics.checkNotNull(t);
-                        lifecycle.addObserver((LifecycleObserver) t);
-                        Object result = cancellableContinuationImpl.getResult();
-                        if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                            DebugProbesKt.probeCoroutineSuspended(lifecyclesKt$awaitStarted$1);
-                        }
-                        if (result == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        lifecycle2 = lifecycle;
-                        objectRef = objectRef2;
-                    } catch (Throwable th2) {
-                        lifecycle2 = lifecycle;
-                        objectRef = objectRef2;
-                        th = th2;
-                        lifecycleObserver = (LifecycleObserver) objectRef.element;
-                        if (lifecycleObserver != null) {
-                            lifecycle2.removeObserver(lifecycleObserver);
-                        }
-                        throw th;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    int i2 = lifecyclesKt$awaitStarted$1.I$0;
-                    objectRef = (Ref.ObjectRef) lifecyclesKt$awaitStarted$1.L$1;
-                    lifecycle2 = (Lifecycle) lifecyclesKt$awaitStarted$1.L$0;
-                    try {
-                        ResultKt.throwOnFailure(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        lifecycleObserver = (LifecycleObserver) objectRef.element;
-                        if (lifecycleObserver != null) {
-                        }
-                        throw th;
-                    }
-                }
-                lifecycleObserver2 = (LifecycleObserver) objectRef.element;
-                if (lifecycleObserver2 != null) {
-                    lifecycle2.removeObserver(lifecycleObserver2);
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        lifecyclesKt$awaitStarted$1 = new LifecyclesKt$awaitStarted$1(continuation);
-        Object obj2 = lifecyclesKt$awaitStarted$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = lifecyclesKt$awaitStarted$1.label;
-        if (i != 0) {
-        }
-        lifecycleObserver2 = (LifecycleObserver) objectRef.element;
-        if (lifecycleObserver2 != null) {
-        }
-        return Unit.INSTANCE;
+    public static final java.lang.Object awaitStarted(androidx.lifecycle.Lifecycle r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+        /*
+            boolean r0 = r7 instanceof coil3.util.LifecyclesKt$awaitStarted$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            coil3.util.LifecyclesKt$awaitStarted$1 r0 = (coil3.util.LifecyclesKt$awaitStarted$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            coil3.util.LifecyclesKt$awaitStarted$1 r0 = new coil3.util.LifecyclesKt$awaitStarted$1
+            r0.<init>(r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3f
+            if (r2 != r3) goto L37
+            int r6 = r0.I$0
+            java.lang.Object r6 = r0.L$1
+            kotlin.jvm.internal.Ref$ObjectRef r6 = (kotlin.jvm.internal.Ref.ObjectRef) r6
+            java.lang.Object r0 = r0.L$0
+            androidx.lifecycle.Lifecycle r0 = (androidx.lifecycle.Lifecycle) r0
+            kotlin.ResultKt.throwOnFailure(r7)     // Catch: java.lang.Throwable -> L34
+            goto L96
+        L34:
+            r7 = move-exception
+            goto La7
+        L37:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L3f:
+            kotlin.ResultKt.throwOnFailure(r7)
+            androidx.lifecycle.Lifecycle$State r7 = r6.getCurrentState()
+            androidx.lifecycle.Lifecycle$State r2 = androidx.lifecycle.Lifecycle.State.STARTED
+            boolean r7 = r7.isAtLeast(r2)
+            if (r7 == 0) goto L51
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        L51:
+            kotlin.jvm.internal.Ref$ObjectRef r7 = new kotlin.jvm.internal.Ref$ObjectRef
+            r7.<init>()
+            r0.L$0 = r6     // Catch: java.lang.Throwable -> La2
+            r0.L$1 = r7     // Catch: java.lang.Throwable -> La2
+            r2 = 0
+            r0.I$0 = r2     // Catch: java.lang.Throwable -> La2
+            r0.label = r3     // Catch: java.lang.Throwable -> La2
+            r2 = r0
+            kotlin.coroutines.Continuation r2 = (kotlin.coroutines.Continuation) r2     // Catch: java.lang.Throwable -> La2
+            kotlinx.coroutines.CancellableContinuationImpl r4 = new kotlinx.coroutines.CancellableContinuationImpl     // Catch: java.lang.Throwable -> La2
+            kotlin.coroutines.Continuation r2 = kotlin.coroutines.intrinsics.IntrinsicsKt.intercepted(r2)     // Catch: java.lang.Throwable -> La2
+            r4.<init>(r2, r3)     // Catch: java.lang.Throwable -> La2
+            r4.initCancellability()     // Catch: java.lang.Throwable -> La2
+            r2 = r4
+            kotlinx.coroutines.CancellableContinuation r2 = (kotlinx.coroutines.CancellableContinuation) r2     // Catch: java.lang.Throwable -> La2
+            coil3.util.LifecyclesKt$awaitStarted$2$1 r3 = new coil3.util.LifecyclesKt$awaitStarted$2$1     // Catch: java.lang.Throwable -> La2
+            r3.<init>()     // Catch: java.lang.Throwable -> La2
+            r7.element = r3     // Catch: java.lang.Throwable -> La2
+            T r2 = r7.element     // Catch: java.lang.Throwable -> La2
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r2)     // Catch: java.lang.Throwable -> La2
+            androidx.lifecycle.LifecycleObserver r2 = (androidx.lifecycle.LifecycleObserver) r2     // Catch: java.lang.Throwable -> La2
+            r6.addObserver(r2)     // Catch: java.lang.Throwable -> La2
+            java.lang.Object r2 = r4.getResult()     // Catch: java.lang.Throwable -> La2
+            java.lang.Object r3 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()     // Catch: java.lang.Throwable -> La2
+            if (r2 != r3) goto L91
+            kotlin.coroutines.Continuation r0 = (kotlin.coroutines.Continuation) r0     // Catch: java.lang.Throwable -> La2
+            kotlin.coroutines.jvm.internal.DebugProbesKt.probeCoroutineSuspended(r0)     // Catch: java.lang.Throwable -> La2
+        L91:
+            if (r2 != r1) goto L94
+            return r1
+        L94:
+            r0 = r6
+            r6 = r7
+        L96:
+            T r6 = r6.element
+            androidx.lifecycle.LifecycleObserver r6 = (androidx.lifecycle.LifecycleObserver) r6
+            if (r6 == 0) goto L9f
+            r0.removeObserver(r6)
+        L9f:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        La2:
+            r0 = move-exception
+            r5 = r0
+            r0 = r6
+            r6 = r7
+            r7 = r5
+        La7:
+            T r6 = r6.element
+            androidx.lifecycle.LifecycleObserver r6 = (androidx.lifecycle.LifecycleObserver) r6
+            if (r6 == 0) goto Lb0
+            r0.removeObserver(r6)
+        Lb0:
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: coil3.util.LifecyclesKt.awaitStarted(androidx.lifecycle.Lifecycle, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public static final void removeAndAddObserver(Lifecycle lifecycle, LifecycleObserver lifecycleObserver) {

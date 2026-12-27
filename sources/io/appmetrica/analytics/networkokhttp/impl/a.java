@@ -1,11 +1,8 @@
 package io.appmetrica.analytics.networkokhttp.impl;
 
 import io.appmetrica.analytics.networkapi.Request;
-/* loaded from: classes5.dex */
-public abstract /* synthetic */ class a {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final /* synthetic */ int[] f1383a;
+public abstract class a {
+    public static final int[] f1382a;
 
     static {
         int[] iArr = new int[Request.Method.values().length];
@@ -37,6 +34,6 @@ public abstract /* synthetic */ class a {
             iArr[Request.Method.OPTIONS.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
-        f1383a = iArr;
+        f1382a = iArr;
     }
 }

@@ -5,7 +5,6 @@ import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class DeferredScalarSubscriber<T, R> extends DeferredScalarSubscription<R> implements FlowableSubscriber<T> {
     private static final long serialVersionUID = 2984505488220891551L;
     protected boolean hasValue;
@@ -36,7 +35,7 @@ public abstract class DeferredScalarSubscriber<T, R> extends DeferredScalarSubsc
         }
     }
 
-    @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         super.cancel();
         this.upstream.cancel();

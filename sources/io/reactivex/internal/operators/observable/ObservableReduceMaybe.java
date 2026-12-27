@@ -10,7 +10,6 @@ import io.reactivex.functions.BiFunction;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableReduceMaybe<T> extends Maybe<T> {
     final BiFunction<T, T, T> reducer;
     final ObservableSource<T> source;
@@ -20,12 +19,11 @@ public final class ObservableReduceMaybe<T> extends Maybe<T> {
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new ReduceObserver(maybeObserver, this.reducer));
     }
 
-    /* loaded from: classes5.dex */
     static final class ReduceObserver<T> implements Observer<T>, Disposable {
         boolean done;
         final MaybeObserver<? super T> downstream;
@@ -38,7 +36,7 @@ public final class ObservableReduceMaybe<T> extends Maybe<T> {
             this.reducer = biFunction;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -46,7 +44,7 @@ public final class ObservableReduceMaybe<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -65,7 +63,7 @@ public final class ObservableReduceMaybe<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -76,7 +74,7 @@ public final class ObservableReduceMaybe<T> extends Maybe<T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -92,12 +90,12 @@ public final class ObservableReduceMaybe<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.View;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-/* loaded from: classes4.dex */
 class ClickActionDelegate extends AccessibilityDelegateCompat {
     private final AccessibilityNodeInfoCompat.AccessibilityActionCompat clickAction;
 
@@ -12,7 +11,7 @@ class ClickActionDelegate extends AccessibilityDelegateCompat {
         this.clickAction = new AccessibilityNodeInfoCompat.AccessibilityActionCompat(16, context.getString(i));
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
+    @Override
     public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         accessibilityNodeInfoCompat.addAction(this.clickAction);

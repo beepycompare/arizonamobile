@@ -1,14 +1,13 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
-/* loaded from: classes5.dex */
 public final class Sh extends Ah {
     public Sh(W6 w6) {
         super(w6);
     }
 
-    @Override // io.appmetrica.analytics.impl.Ah, io.appmetrica.analytics.impl.Bh
+    @Override
     public final boolean a(Boolean bool) {
-        return !this.f465a.isRestrictedForSdk() && ((Boolean) WrapUtils.getOrDefault(bool, Boolean.TRUE)).booleanValue();
+        return !this.f464a.isRestrictedForSdk() && ((Boolean) WrapUtils.getOrDefault(bool, Boolean.TRUE)).booleanValue();
     }
 }

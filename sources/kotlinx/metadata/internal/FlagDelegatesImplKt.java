@@ -21,9 +21,7 @@ import kotlinx.metadata.Modality;
 import kotlinx.metadata.Visibility;
 import kotlinx.metadata.internal.metadata.ProtoBuf;
 import kotlinx.metadata.internal.metadata.deserialization.Flags;
-/* compiled from: FlagDelegatesImpl.kt */
 @Metadata(d1 = {"\u0000Z\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a(\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00050\u0004H\u0000\u001a\u0016\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00070\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a\u0016\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a\u0016\u0010\f\u001a\b\u0012\u0004\u0012\u00020\r0\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a.\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00100\u000f\"\u0004\b\u0000\u0010\u00022\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00050\u0004H\u0000\u001a.\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00120\u000f\"\u0004\b\u0000\u0010\u00022\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00050\u0004H\u0000\u001a\u0016\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00140\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a\u0016\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a\u0016\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00180\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a\u0016\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a.\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u001c0\u000f\"\u0004\b\u0000\u0010\u00022\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00050\u0004H\u0000¨\u0006\u001d"}, d2 = {"annotationsOn", "Lkotlinx/metadata/internal/BooleanFlagDelegate;", "Node", "flags", "Lkotlin/reflect/KMutableProperty1;", "", "classBooleanFlag", "Lkotlinx/metadata/KmClass;", "flag", "Lkotlinx/metadata/internal/FlagImpl;", "constructorBooleanFlag", "Lkotlinx/metadata/KmConstructor;", "functionBooleanFlag", "Lkotlinx/metadata/KmFunction;", "memberKindDelegate", "Lkotlinx/metadata/internal/EnumFlagDelegate;", "Lkotlinx/metadata/MemberKind;", "modalityDelegate", "Lkotlinx/metadata/Modality;", "propertyAccessorBooleanFlag", "Lkotlinx/metadata/KmPropertyAccessorAttributes;", "propertyBooleanFlag", "Lkotlinx/metadata/KmProperty;", "typeBooleanFlag", "Lkotlinx/metadata/KmType;", "valueParameterBooleanFlag", "Lkotlinx/metadata/KmValueParameter;", "visibilityDelegate", "Lkotlinx/metadata/Visibility;", "kotlinx-metadata"}, k = 2, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class FlagDelegatesImplKt {
     public static final <Node> EnumFlagDelegate<Node, Visibility> visibilityDelegate(KMutableProperty1<Node, Integer> flags) {
         Intrinsics.checkNotNullParameter(flags, "flags");
@@ -66,28 +64,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmClass> classBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$classBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmClass) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmClass.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmClass) obj).setFlags(((Number) obj2).intValue());
             }
@@ -96,28 +94,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmFunction> functionBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$functionBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmFunction) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmFunction.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmFunction) obj).setFlags(((Number) obj2).intValue());
             }
@@ -126,28 +124,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmConstructor> constructorBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$constructorBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmConstructor) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmConstructor.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmConstructor) obj).setFlags(((Number) obj2).intValue());
             }
@@ -156,28 +154,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmProperty> propertyBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$propertyBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmProperty) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmProperty.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmProperty) obj).setFlags(((Number) obj2).intValue());
             }
@@ -186,28 +184,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmPropertyAccessorAttributes> propertyAccessorBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$propertyAccessorBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmPropertyAccessorAttributes) obj).getFlags$kotlinx_metadata());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmPropertyAccessorAttributes.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags$kotlinx_metadata()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmPropertyAccessorAttributes) obj).setFlags$kotlinx_metadata(((Number) obj2).intValue());
             }
@@ -216,28 +214,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmType> typeBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$typeBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmType) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmType.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmType) obj).setFlags(((Number) obj2).intValue());
             }
@@ -246,28 +244,28 @@ public final class FlagDelegatesImplKt {
 
     public static final BooleanFlagDelegate<KmValueParameter> valueParameterBooleanFlag(FlagImpl flag) {
         Intrinsics.checkNotNullParameter(flag, "flag");
-        return new BooleanFlagDelegate<>(new MutablePropertyReference1() { // from class: kotlinx.metadata.internal.FlagDelegatesImplKt$valueParameterBooleanFlag$1
-            @Override // kotlin.reflect.KProperty1
+        return new BooleanFlagDelegate<>(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmValueParameter) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmValueParameter.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmValueParameter) obj).setFlags(((Number) obj2).intValue());
             }

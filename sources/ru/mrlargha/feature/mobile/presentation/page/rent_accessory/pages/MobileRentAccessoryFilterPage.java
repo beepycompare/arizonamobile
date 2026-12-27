@@ -25,19 +25,15 @@ import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.MobileRentAcc
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.RentAccessoryPage;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryCategoryModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryFilterModel;
-/* compiled from: MobileRentAccessoryFilterPage.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001c\u0010\n\u001a\u00020\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000fJ\b\u0010\u0010\u001a\u00020\u000bH\u0002J\u0018\u0010\u0011\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\b\u0010\u0012\u001a\u00020\u000bH\u0002J\b\u0010\u0013\u001a\u00020\u000bH\u0002J\b\u0010\u0014\u001a\u00020\u000bH\u0002J\b\u0010\u0015\u001a\u00020\u000bH\u0002J\u001c\u0010\u0016\u001a\u00020\u000b*\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0012\u0010\u001c\u001a\u00020\u000b2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0002J\b\u0010\u001f\u001a\u00020\u000bH\u0002J\b\u0010 \u001a\u00020\u000bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryFilterPage;", "", "parentContainer", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;", "<init>", "(Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;)V", "bindingPage", "Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryFilterBinding;", "currentFilter", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryFilterModel;", "event", "", "data", "", "eventType", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/MobileRentAccessoryEvent;", "show", "update", "setupListeners", "setSearchListeners", "setSortListeners", "setFilterListeners", "setCheckBox", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "imageView", "Landroid/widget/ImageView;", "isSelect", "", "setCategoryItem", CommonUrlParts.MODEL, "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryCategoryModel;", "setBizId", "hide", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryFilterPage {
     private final MobileRentAccessoryFilterBinding bindingPage;
     private MobileRentAccessoryFilterModel currentFilter;
     private final RentAccessoryPage parentContainer;
 
-    /* compiled from: MobileRentAccessoryFilterPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[MobileRentAccessoryEvent.values().length];
@@ -53,7 +49,6 @@ public final class MobileRentAccessoryFilterPage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(View view) {
     }
 
@@ -66,7 +61,7 @@ public final class MobileRentAccessoryFilterPage {
         this.currentFilter = new MobileRentAccessoryFilterModel(null, null, false, false, false, false, 0, 0, 255, null);
     }
 
-    public static /* synthetic */ void event$default(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, String str, MobileRentAccessoryEvent mobileRentAccessoryEvent, int i, Object obj) {
+    public static void event$default(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, String str, MobileRentAccessoryEvent mobileRentAccessoryEvent, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "";
         }
@@ -119,7 +114,6 @@ public final class MobileRentAccessoryFilterPage {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final void setupListeners() {
         MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding = this.bindingPage;
         CustomCardView btnClearFilter = mobileRentAccessoryFilterBinding.btnClearFilter;
@@ -146,69 +140,64 @@ public final class MobileRentAccessoryFilterPage {
         }
         setCategoryItem(mobileRentAccessoryCategoryModel);
         setBizId();
-        mobileRentAccessoryFilterBinding.filterContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.filterContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setupListeners$lambda$0$1(view);
             }
         });
-        mobileRentAccessoryFilterBinding.btnClose.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setupListeners$lambda$0$2(MobileRentAccessoryFilterPage.this, view);
             }
         });
-        mobileRentAccessoryFilterBinding.categoryContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.categoryContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setupListeners$lambda$0$3(MobileRentAccessoryFilterPage.this, view);
             }
         });
-        mobileRentAccessoryFilterBinding.btnFind.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.btnFind.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setupListeners$lambda$0$4(MobileRentAccessoryFilterPage.this, view);
             }
         });
-        mobileRentAccessoryFilterBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setupListeners$lambda$0$5(MobileRentAccessoryFilterPage.this, view);
             }
         });
-        mobileRentAccessoryFilterBinding.btnClearFilter.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.btnClearFilter.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setupListeners$lambda$0$6(MobileRentAccessoryFilterPage.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, View view) {
         mobileRentAccessoryFilterPage.currentFilter = new MobileRentAccessoryFilterModel(null, null, false, false, false, false, 0, 0, 255, null);
         mobileRentAccessoryFilterPage.parentContainer.navigatePage(RentAccessoryPage.Companion.RentAccessoryPages.MAIN);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, View view) {
         mobileRentAccessoryFilterPage.parentContainer.navigatePage(RentAccessoryPage.Companion.RentAccessoryPages.CATEGORIES);
         mobileRentAccessoryFilterPage.parentContainer.setAfterCategoryPage(RentAccessoryPage.Companion.RentAccessoryPages.FILTER);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$4(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, View view) {
         mobileRentAccessoryFilterPage.parentContainer.navigatePage(RentAccessoryPage.Companion.RentAccessoryPages.MAIN);
         mobileRentAccessoryFilterPage.parentContainer.getMainPage().event(StringKt.toStringJson(mobileRentAccessoryFilterPage.currentFilter), MobileRentAccessoryEvent.GET_FILTER);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$5(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, View view) {
         mobileRentAccessoryFilterPage.currentFilter = new MobileRentAccessoryFilterModel(null, null, false, false, false, false, 0, 0, 255, null);
         mobileRentAccessoryFilterPage.parentContainer.navigatePage(RentAccessoryPage.Companion.RentAccessoryPages.MAIN);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$6(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, View view) {
         mobileRentAccessoryFilterPage.currentFilter = new MobileRentAccessoryFilterModel(null, null, false, false, false, false, 0, 0, 255, null);
         mobileRentAccessoryFilterPage.parentContainer.navigatePage(RentAccessoryPage.Companion.RentAccessoryPages.MAIN);
@@ -227,16 +216,16 @@ public final class MobileRentAccessoryFilterPage {
         } else if (mobileRentAccessoryFilterModel.getName() == null) {
             str = "";
             editText.setText(str);
-            mobileRentAccessoryFilterBinding.etSearchByNumber.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$setSearchListeners$1$1
-                @Override // android.text.TextWatcher
+            mobileRentAccessoryFilterBinding.etSearchByNumber.addTextChangedListener(new TextWatcher() {
+                @Override
                 public void afterTextChanged(Editable editable) {
                 }
 
-                @Override // android.text.TextWatcher
+                @Override
                 public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 }
 
-                @Override // android.text.TextWatcher
+                @Override
                 public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                     MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel2;
                     MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel3;
@@ -268,16 +257,16 @@ public final class MobileRentAccessoryFilterPage {
         }
         str = String.valueOf(name);
         editText.setText(str);
-        mobileRentAccessoryFilterBinding.etSearchByNumber.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$setSearchListeners$1$1
-            @Override // android.text.TextWatcher
+        mobileRentAccessoryFilterBinding.etSearchByNumber.addTextChangedListener(new TextWatcher() {
+            @Override
             public void afterTextChanged(Editable editable) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel2;
                 MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel3;
@@ -310,21 +299,20 @@ public final class MobileRentAccessoryFilterPage {
         final MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding = this.bindingPage;
         mobileRentAccessoryFilterBinding.ivCost.setScaleY(this.currentFilter.isSortByPrice() ? -1.0f : 1.0f);
         mobileRentAccessoryFilterBinding.ivRating.setScaleY(this.currentFilter.isSortByRating() ? -1.0f : 1.0f);
-        mobileRentAccessoryFilterBinding.btnCost.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.btnCost.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setSortListeners$lambda$0$0(MobileRentAccessoryFilterPage.this, mobileRentAccessoryFilterBinding, view);
             }
         });
-        mobileRentAccessoryFilterBinding.btnRating.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.btnRating.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setSortListeners$lambda$0$1(MobileRentAccessoryFilterPage.this, mobileRentAccessoryFilterBinding, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setSortListeners$lambda$0$0(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding, View view) {
         MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel = mobileRentAccessoryFilterPage.currentFilter;
         mobileRentAccessoryFilterModel.setSortByPrice(!mobileRentAccessoryFilterModel.isSortByPrice());
@@ -335,7 +323,6 @@ public final class MobileRentAccessoryFilterPage {
         mobileRentAccessoryFilterBinding.ivRating.setScaleY(mobileRentAccessoryFilterPage.currentFilter.isSortByRating() ? -1.0f : 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setSortListeners$lambda$0$1(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding, View view) {
         MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel = mobileRentAccessoryFilterPage.currentFilter;
         mobileRentAccessoryFilterModel.setSortByRating(!mobileRentAccessoryFilterModel.isSortByRating());
@@ -348,21 +335,20 @@ public final class MobileRentAccessoryFilterPage {
 
     private final void setFilterListeners() {
         final MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding = this.bindingPage;
-        mobileRentAccessoryFilterBinding.onlySetFilter.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.onlySetFilter.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setFilterListeners$lambda$0$0(MobileRentAccessoryFilterPage.this, mobileRentAccessoryFilterBinding, view);
             }
         });
-        mobileRentAccessoryFilterBinding.onlySharpingTenPlus.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryFilterBinding.onlySharpingTenPlus.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryFilterPage.setFilterListeners$lambda$0$1(MobileRentAccessoryFilterPage.this, mobileRentAccessoryFilterBinding, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFilterListeners$lambda$0$0(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding, View view) {
         MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel = mobileRentAccessoryFilterPage.currentFilter;
         mobileRentAccessoryFilterModel.setOnlySet(!mobileRentAccessoryFilterModel.getOnlySet());
@@ -373,7 +359,6 @@ public final class MobileRentAccessoryFilterPage {
         mobileRentAccessoryFilterPage.setCheckBox(onlySetFilter, ivOnlySetFilter, mobileRentAccessoryFilterPage.currentFilter.getOnlySet());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFilterListeners$lambda$0$1(MobileRentAccessoryFilterPage mobileRentAccessoryFilterPage, MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding, View view) {
         MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel = mobileRentAccessoryFilterPage.currentFilter;
         mobileRentAccessoryFilterModel.setOnlySharpingTenPlus(!mobileRentAccessoryFilterModel.getOnlySharpingTenPlus());
@@ -439,16 +424,16 @@ public final class MobileRentAccessoryFilterPage {
     private final void setBizId() {
         MobileRentAccessoryFilterBinding mobileRentAccessoryFilterBinding = this.bindingPage;
         mobileRentAccessoryFilterBinding.etBizId.setText(this.currentFilter.getBizId() > 0 ? String.valueOf(this.currentFilter.getBizId()) : "");
-        mobileRentAccessoryFilterBinding.etBizId.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage$setBizId$1$1
-            @Override // android.text.TextWatcher
+        mobileRentAccessoryFilterBinding.etBizId.addTextChangedListener(new TextWatcher() {
+            @Override
             public void afterTextChanged(Editable editable) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel;
                 MobileRentAccessoryFilterModel mobileRentAccessoryFilterModel2;

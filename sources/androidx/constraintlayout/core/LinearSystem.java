@@ -6,7 +6,6 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.io.PrintStream;
 import java.util.Arrays;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class LinearSystem {
     public static long ARRAY_ROW_CREATION = 0;
     public static final boolean DEBUG = false;
@@ -40,9 +39,7 @@ public class LinearSystem {
     private SolverVariable[] mPoolVariables = new SolverVariable[1000];
     private int mPoolVariablesCount = 0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface Row {
+    interface Row {
         void addError(SolverVariable solverVariable);
 
         void clear();
@@ -62,9 +59,7 @@ public class LinearSystem {
         void updateFromSystem(LinearSystem linearSystem);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ValuesRow extends ArrayRow {
+    static class ValuesRow extends ArrayRow {
         ValuesRow(Cache cache) {
             this.variables = new SolverVariableValues(this, cache);
         }
@@ -446,76 +441,112 @@ public class LinearSystem {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void addConstraint(ArrayRow arrayRow) {
-        SolverVariable pickPivot;
-        if (arrayRow == null) {
-            return;
-        }
-        Metrics metrics = sMetrics;
-        if (metrics != null) {
-            metrics.constraints++;
-            if (arrayRow.mIsSimpleDefinition) {
-                sMetrics.simpleconstraints++;
-            }
-        }
-        boolean z = true;
-        if (this.mNumRows + 1 >= this.mMaxRows || this.mNumColumns + 1 >= this.mMaxColumns) {
-            increaseTableSize();
-        }
-        boolean z2 = false;
-        if (!arrayRow.mIsSimpleDefinition) {
-            arrayRow.updateFromSystem(this);
-            if (arrayRow.isEmpty()) {
-                return;
-            }
-            arrayRow.ensurePositiveConstant();
-            if (arrayRow.chooseSubject(this)) {
-                SolverVariable createExtraVariable = createExtraVariable();
-                arrayRow.mVariable = createExtraVariable;
-                int i = this.mNumRows;
-                addRow(arrayRow);
-                if (this.mNumRows == i + 1) {
-                    this.mTempGoal.initFromRow(arrayRow);
-                    optimize(this.mTempGoal, true);
-                    if (createExtraVariable.mDefinitionId == -1) {
-                        if (arrayRow.mVariable == createExtraVariable && (pickPivot = arrayRow.pickPivot(createExtraVariable)) != null) {
-                            Metrics metrics2 = sMetrics;
-                            if (metrics2 != null) {
-                                metrics2.pivots++;
-                            }
-                            arrayRow.pivot(pickPivot);
-                        }
-                        if (!arrayRow.mIsSimpleDefinition) {
-                            arrayRow.mVariable.updateReferencesWithNewDefinition(this, arrayRow);
-                        }
-                        boolean z3 = OPTIMIZED_ENGINE;
-                        Cache cache = this.mCache;
-                        if (z3) {
-                            cache.mOptimizedArrayRowPool.release(arrayRow);
-                        } else {
-                            cache.mArrayRowPool.release(arrayRow);
-                        }
-                        this.mNumRows--;
-                    }
-                    if (arrayRow.hasKeyVariable()) {
-                        return;
-                    }
-                    z2 = z;
-                }
-            }
-            z = false;
-            if (arrayRow.hasKeyVariable()) {
-            }
-        }
-        if (z2) {
-            return;
-        }
-        addRow(arrayRow);
+    public void addConstraint(androidx.constraintlayout.core.ArrayRow r8) {
+        /*
+            r7 = this;
+            if (r8 != 0) goto L4
+            goto La8
+        L4:
+            androidx.constraintlayout.core.Metrics r0 = androidx.constraintlayout.core.LinearSystem.sMetrics
+            r1 = 1
+            if (r0 == 0) goto L1a
+            long r3 = r0.constraints
+            long r3 = r3 + r1
+            r0.constraints = r3
+            boolean r0 = r8.mIsSimpleDefinition
+            if (r0 == 0) goto L1a
+            androidx.constraintlayout.core.Metrics r0 = androidx.constraintlayout.core.LinearSystem.sMetrics
+            long r3 = r0.simpleconstraints
+            long r3 = r3 + r1
+            r0.simpleconstraints = r3
+        L1a:
+            int r0 = r7.mNumRows
+            r3 = 1
+            int r0 = r0 + r3
+            int r4 = r7.mMaxRows
+            if (r0 >= r4) goto L29
+            int r0 = r7.mNumColumns
+            int r0 = r0 + r3
+            int r4 = r7.mMaxColumns
+            if (r0 < r4) goto L2c
+        L29:
+            r7.increaseTableSize()
+        L2c:
+            boolean r0 = r8.mIsSimpleDefinition
+            r4 = 0
+            if (r0 != 0) goto La3
+            r8.updateFromSystem(r7)
+            boolean r0 = r8.isEmpty()
+            if (r0 == 0) goto L3c
+            goto La8
+        L3c:
+            r8.ensurePositiveConstant()
+            boolean r0 = r8.chooseSubject(r7)
+            if (r0 == 0) goto L9a
+            androidx.constraintlayout.core.SolverVariable r0 = r7.createExtraVariable()
+            r8.mVariable = r0
+            int r5 = r7.mNumRows
+            r7.addRow(r8)
+            int r6 = r7.mNumRows
+            int r5 = r5 + r3
+            if (r6 != r5) goto L9a
+            androidx.constraintlayout.core.LinearSystem$Row r4 = r7.mTempGoal
+            r4.initFromRow(r8)
+            androidx.constraintlayout.core.LinearSystem$Row r4 = r7.mTempGoal
+            r7.optimize(r4, r3)
+            int r4 = r0.mDefinitionId
+            r5 = -1
+            if (r4 != r5) goto L9b
+            androidx.constraintlayout.core.SolverVariable r4 = r8.mVariable
+            if (r4 != r0) goto L7a
+            androidx.constraintlayout.core.SolverVariable r0 = r8.pickPivot(r0)
+            if (r0 == 0) goto L7a
+            androidx.constraintlayout.core.Metrics r4 = androidx.constraintlayout.core.LinearSystem.sMetrics
+            if (r4 == 0) goto L77
+            long r5 = r4.pivots
+            long r5 = r5 + r1
+            r4.pivots = r5
+        L77:
+            r8.pivot(r0)
+        L7a:
+            boolean r0 = r8.mIsSimpleDefinition
+            if (r0 != 0) goto L83
+            androidx.constraintlayout.core.SolverVariable r0 = r8.mVariable
+            r0.updateReferencesWithNewDefinition(r7, r8)
+        L83:
+            boolean r0 = androidx.constraintlayout.core.LinearSystem.OPTIMIZED_ENGINE
+            androidx.constraintlayout.core.Cache r1 = r7.mCache
+            if (r0 == 0) goto L8f
+            androidx.constraintlayout.core.Pools$Pool<androidx.constraintlayout.core.ArrayRow> r0 = r1.mOptimizedArrayRowPool
+            r0.release(r8)
+            goto L94
+        L8f:
+            androidx.constraintlayout.core.Pools$Pool<androidx.constraintlayout.core.ArrayRow> r0 = r1.mArrayRowPool
+            r0.release(r8)
+        L94:
+            int r0 = r7.mNumRows
+            int r0 = r0 - r3
+            r7.mNumRows = r0
+            goto L9b
+        L9a:
+            r3 = r4
+        L9b:
+            boolean r0 = r8.hasKeyVariable()
+            if (r0 != 0) goto La2
+            goto La8
+        La2:
+            r4 = r3
+        La3:
+            if (r4 != 0) goto La8
+            r7.addRow(r8)
+        La8:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.LinearSystem.addConstraint(androidx.constraintlayout.core.ArrayRow):void");
     }
 
     private void addRow(ArrayRow arrayRow) {

@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabj extends zzabh {
     private static final Map zza;
     private final zzyz zzb;
@@ -46,7 +44,7 @@ public final class zzabj extends zzabh {
         return new zzabj(i, zzyzVar, zzzaVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzabh
+    @Override
     protected final void zzb(zzabi zzabiVar, Object obj) {
         zzabiVar.zzc(obj, this.zzb, zzd());
     }

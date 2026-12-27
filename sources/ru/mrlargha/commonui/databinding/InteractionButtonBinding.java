@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.viewbinding.ViewBinding;
 import com.google.android.material.button.MaterialButton;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class InteractionButtonBinding implements ViewBinding {
     public final MaterialButton interaction;
     private final MaterialButton rootView;
@@ -16,7 +15,7 @@ public final class InteractionButtonBinding implements ViewBinding {
         this.interaction = interaction;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public MaterialButton getRoot() {
         return this.rootView;
     }

@@ -4,7 +4,6 @@ import com.arizona.launcher.data.repository.PreferencesRepository;
 import com.arizona.launcher.data.repository.settings.SettingsRepository;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class MainViewModel_Factory implements Factory<MainViewModel> {
     private final Provider<PreferencesRepository> preferencesRepositoryProvider;
     private final Provider<SettingsRepository> settingsRepositoryProvider;
@@ -14,7 +13,7 @@ public final class MainViewModel_Factory implements Factory<MainViewModel> {
         this.preferencesRepositoryProvider = preferencesRepositoryProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public MainViewModel get() {
         return newInstance(this.settingsRepositoryProvider.get(), this.preferencesRepositoryProvider.get());
     }

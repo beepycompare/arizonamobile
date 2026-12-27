@@ -7,7 +7,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
 import androidx.core.util.Preconditions;
-/* loaded from: classes2.dex */
 public class NotificationChannelCompat {
     public static final String DEFAULT_CHANNEL_ID = "miscellaneous";
     private static final int DEFAULT_LIGHT_COLOR = 0;
@@ -31,7 +30,6 @@ public class NotificationChannelCompat {
     boolean mVibrationEnabled;
     long[] mVibrationPattern;
 
-    /* loaded from: classes2.dex */
     public static class Builder {
         private final NotificationChannelCompat mChannel;
 
@@ -113,8 +111,7 @@ public class NotificationChannelCompat {
         this.mAudioAttributes = Notification.AUDIO_ATTRIBUTES_DEFAULT;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationChannelCompat(NotificationChannel notificationChannel) {
+    NotificationChannelCompat(NotificationChannel notificationChannel) {
         this(Api26Impl.getId(notificationChannel), Api26Impl.getImportance(notificationChannel));
         this.mName = Api26Impl.getName(notificationChannel);
         this.mDescription = Api26Impl.getDescription(notificationChannel);
@@ -140,8 +137,7 @@ public class NotificationChannelCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationChannel getNotificationChannel() {
+    NotificationChannel getNotificationChannel() {
         String str;
         String str2;
         if (Build.VERSION.SDK_INT < 26) {
@@ -238,7 +234,6 @@ public class NotificationChannelCompat {
         return this.mImportantConversation;
     }
 
-    /* loaded from: classes2.dex */
     static class Api26Impl {
         private Api26Impl() {
         }
@@ -336,7 +331,6 @@ public class NotificationChannelCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api29Impl {
         private Api29Impl() {
         }
@@ -346,7 +340,6 @@ public class NotificationChannelCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api30Impl {
         private Api30Impl() {
         }

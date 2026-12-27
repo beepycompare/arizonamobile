@@ -4,26 +4,21 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: StaticImageDecoder.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "coil3.decode.StaticImageDecoder", f = "StaticImageDecoder.kt", i = {0, 0}, l = {168}, m = "decode", n = {"$this$withPermit$iv", "$i$f$withPermit"}, s = {"L$0", "I$0"})
-/* loaded from: classes3.dex */
-public final class StaticImageDecoder$decode$1 extends ContinuationImpl {
+final class StaticImageDecoder$decode$1 extends ContinuationImpl {
     int I$0;
     Object L$0;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ StaticImageDecoder this$0;
+    Object result;
+    final StaticImageDecoder this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public StaticImageDecoder$decode$1(StaticImageDecoder staticImageDecoder, Continuation<? super StaticImageDecoder$decode$1> continuation) {
+    StaticImageDecoder$decode$1(StaticImageDecoder staticImageDecoder, Continuation<? super StaticImageDecoder$decode$1> continuation) {
         super(continuation);
         this.this$0 = staticImageDecoder;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

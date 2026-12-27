@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Action;
-/* loaded from: classes5.dex */
 public final class SingleDoOnTerminate<T> extends Single<T> {
     final Action onTerminate;
     final SingleSource<T> source;
@@ -17,12 +16,11 @@ public final class SingleDoOnTerminate<T> extends Single<T> {
         this.onTerminate = action;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new DoOnTerminate(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class DoOnTerminate implements SingleObserver<T> {
         final SingleObserver<? super T> downstream;
 
@@ -30,12 +28,12 @@ public final class SingleDoOnTerminate<T> extends Single<T> {
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.downstream.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 SingleDoOnTerminate.this.onTerminate.run();
@@ -46,7 +44,7 @@ public final class SingleDoOnTerminate<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             try {
                 SingleDoOnTerminate.this.onTerminate.run();

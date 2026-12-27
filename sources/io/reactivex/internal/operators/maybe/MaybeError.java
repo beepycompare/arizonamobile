@@ -3,7 +3,6 @@ package io.reactivex.internal.operators.maybe;
 import io.reactivex.Maybe;
 import io.reactivex.MaybeObserver;
 import io.reactivex.disposables.Disposables;
-/* loaded from: classes5.dex */
 public final class MaybeError<T> extends Maybe<T> {
     final Throwable error;
 
@@ -11,7 +10,7 @@ public final class MaybeError<T> extends Maybe<T> {
         this.error = th;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         maybeObserver.onSubscribe(Disposables.disposed());
         maybeObserver.onError(this.error);

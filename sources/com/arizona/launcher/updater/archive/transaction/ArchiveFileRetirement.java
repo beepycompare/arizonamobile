@@ -19,9 +19,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-/* compiled from: ArchiveFileRetirement.kt */
 @Metadata(d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 H2\u00020\u0001:\u0006CDEFGHB#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ\u001c\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000fJ\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\f\u001a\u00020\rJ\u0015\u0010\u0013\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\rH\u0000¢\u0006\u0002\b\u0014J\u0018\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00102\u0006\u0010\u0018\u001a\u00020\u0003H\u0002J,\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\r0\u001e2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\r0\u001eH\u0002J.\u0010 \u001a\u0004\u0018\u00010!2\u0006\u0010\u001b\u001a\u00020\"2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\r0\u001e2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\r0\u001eH\u0002J\u0018\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020\u00032\u0006\u0010&\u001a\u00020\u0003H\u0002J(\u0010'\u001a\b\u0012\u0004\u0012\u00020\r0\u001e*\b\u0012\u0004\u0012\u00020\r0\u001e2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010(\u001a\u00020)H\u0002J\n\u0010*\u001a\u0004\u0018\u00010!H\u0002J\u0012\u0010+\u001a\u0004\u0018\u00010!2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0018\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020\u00032\u0006\u0010/\u001a\u00020\rH\u0002J\u0010\u00100\u001a\u00020-2\u0006\u00101\u001a\u00020\u0003H\u0002J\u0010\u00102\u001a\u00020$2\u0006\u00103\u001a\u00020\u0003H\u0002J \u00104\u001a\u00020$2\u0006\u00105\u001a\u00020\u00032\u0006\u00106\u001a\u00020\u00032\u0006\u00107\u001a\u000208H\u0002J\u0018\u00109\u001a\u00020\u00032\u0006\u0010.\u001a\u00020\u00032\u0006\u0010/\u001a\u00020\rH\u0002J\u0018\u0010:\u001a\u00020)2\u0006\u00101\u001a\u00020\u00032\u0006\u0010.\u001a\u00020\u0003H\u0002J\u0018\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u0010H\u0002J@\u0010?\u001a\u00020!2\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u00102\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\r0\u001e2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\r0\u001e2\n\b\u0002\u0010@\u001a\u0004\u0018\u00010\rH\u0002J\f\u0010A\u001a\u00020!*\u00020BH\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0002\u001a\n \t*\u0004\u0018\u00010\u00030\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0006\u001a\n \t*\u0004\u0018\u00010\u00030\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\bJ\u0012\b\bK\u0012\u0004\b\u0003\u0010\u0000¨\u0006I"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement;", "", "gameRoot", "Ljava/io/File;", "fileOps", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementFileOps;", "workRoot", "<init>", "(Ljava/io/File;Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementFileOps;Ljava/io/File;)V", "kotlin.jvm.PlatformType", "quarantine", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult;", "transactionId", "", ArchiveFileRetirement.TRASH_ROOT, "", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "cleanupTrash", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveTrashCleanupResult;", "transactionTrashRoot", "transactionTrashRoot$app", "inspectAction", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection;", "owned", "trashRoot", "moveOne", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome;", "action", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$Move;", "quarantined", "", "alreadyQuarantined", "finishAlreadyQuarantined", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$AlreadyQuarantined;", "syncCompletedRename", "", "source", "trash", "afterCompletedRename", "renameCompleted", "", "validateGameRoot", "validateTransactionId", "inspectWithoutFollowing", "Lcom/arizona/launcher/updater/archive/io/ArchiveFsNodeType;", "root", "relativePath", "inspectAbsoluteWithoutFollowing", "candidate", "ensureDirectoryChain", "directory", "cleanupNode", "node", "deletionRoot", "counter", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$CleanupCounter;", "child", "isWithin", "failed", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection$Failed;", "code", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;", "operationFailure", UpdateServiceContract.BundleKey.DETAIL, "toResult", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementFailure;", "RetirementAction", "ActionInspection", "MoveOutcome", "CleanupCounter", "RetirementFailure", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveFileRetirement {
     @Deprecated
     public static final String TRANSACTIONS_ROOT = "transactions";
@@ -34,11 +32,9 @@ public final class ArchiveFileRetirement {
     public static final int $stable = 8;
     private static final Regex TRANSACTION_ID = new Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,95}");
 
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ArchiveFsNodeType.values().length];
@@ -75,7 +71,7 @@ public final class ArchiveFileRetirement {
         this.workRoot = workRoot.getAbsoluteFile();
     }
 
-    public /* synthetic */ ArchiveFileRetirement(File file, AndroidArchiveRetirementFileOps androidArchiveRetirementFileOps, File file2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArchiveFileRetirement(File file, AndroidArchiveRetirementFileOps androidArchiveRetirementFileOps, File file2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(file, (i & 2) != 0 ? AndroidArchiveRetirementFileOps.INSTANCE : androidArchiveRetirementFileOps, (i & 4) != 0 ? new File(file, ArchivePackageCommitter.DEFAULT_WORK_DIRECTORY) : file2);
     }
 
@@ -480,7 +476,7 @@ public final class ArchiveFileRetirement {
         return new ActionInspection.Failed(new ArchiveRetirementResult.Failure(archiveRetirementErrorCode, archiveOwnedPath.getRelativePath(), null, null, null, 28, null));
     }
 
-    static /* synthetic */ ArchiveRetirementResult.Failure operationFailure$default(ArchiveFileRetirement archiveFileRetirement, ArchiveRetirementErrorCode archiveRetirementErrorCode, ArchiveOwnedPath archiveOwnedPath, List list, List list2, String str, int i, Object obj) {
+    static ArchiveRetirementResult.Failure operationFailure$default(ArchiveFileRetirement archiveFileRetirement, ArchiveRetirementErrorCode archiveRetirementErrorCode, ArchiveOwnedPath archiveOwnedPath, List list, List list2, String str, int i, Object obj) {
         if ((i & 16) != 0) {
             str = null;
         }
@@ -495,21 +491,16 @@ public final class ArchiveFileRetirement {
         return new ArchiveRetirementResult.Failure(retirementFailure.getCode(), retirementFailure.getRelativePath(), retirementFailure.getMessage(), null, null, 24, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0003\u0006\u0007\bR\u0012\u0010\u0002\u001a\u00020\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005\u0082\u0001\u0003\t\n\u000b¨\u0006\fÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;", "", "owned", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "getOwned", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "AlreadyAbsent", "Move", "AlreadyQuarantined", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$AlreadyAbsent;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$AlreadyQuarantined;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$Move;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface RetirementAction {
+    private interface RetirementAction {
         ArchiveOwnedPath getOwned();
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$AlreadyAbsent;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;", "owned", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;)V", "getOwned", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class AlreadyAbsent implements RetirementAction {
             public static final int $stable = ArchiveOwnedPath.$stable;
             private final ArchiveOwnedPath owned;
 
-            public static /* synthetic */ AlreadyAbsent copy$default(AlreadyAbsent alreadyAbsent, ArchiveOwnedPath archiveOwnedPath, int i, Object obj) {
+            public static AlreadyAbsent copy$default(AlreadyAbsent alreadyAbsent, ArchiveOwnedPath archiveOwnedPath, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveOwnedPath = alreadyAbsent.owned;
                 }
@@ -545,22 +536,20 @@ public final class ArchiveFileRetirement {
                 this.owned = owned;
             }
 
-            @Override // com.arizona.launcher.updater.archive.transaction.ArchiveFileRetirement.RetirementAction
+            @Override
             public ArchiveOwnedPath getOwned() {
                 return this.owned;
             }
         }
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J'\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fÊ\u0001\f\b\u001b\u0012\b\b\u001c\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$Move;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;", "owned", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "source", "Ljava/io/File;", "trash", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;Ljava/io/File;Ljava/io/File;)V", "getOwned", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "getSource", "()Ljava/io/File;", "getTrash", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Move implements RetirementAction {
             public static final int $stable = 8;
             private final ArchiveOwnedPath owned;
             private final File source;
             private final File trash;
 
-            public static /* synthetic */ Move copy$default(Move move, ArchiveOwnedPath archiveOwnedPath, File file, File file2, int i, Object obj) {
+            public static Move copy$default(Move move, ArchiveOwnedPath archiveOwnedPath, File file, File file2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveOwnedPath = move.owned;
                 }
@@ -622,7 +611,7 @@ public final class ArchiveFileRetirement {
                 this.trash = trash;
             }
 
-            @Override // com.arizona.launcher.updater.archive.transaction.ArchiveFileRetirement.RetirementAction
+            @Override
             public ArchiveOwnedPath getOwned() {
                 return this.owned;
             }
@@ -636,16 +625,14 @@ public final class ArchiveFileRetirement {
             }
         }
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J'\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fÊ\u0001\f\b\u001b\u0012\b\b\u001c\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction$AlreadyQuarantined;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;", "owned", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "source", "Ljava/io/File;", "trash", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;Ljava/io/File;Ljava/io/File;)V", "getOwned", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "getSource", "()Ljava/io/File;", "getTrash", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class AlreadyQuarantined implements RetirementAction {
             public static final int $stable = 8;
             private final ArchiveOwnedPath owned;
             private final File source;
             private final File trash;
 
-            public static /* synthetic */ AlreadyQuarantined copy$default(AlreadyQuarantined alreadyQuarantined, ArchiveOwnedPath archiveOwnedPath, File file, File file2, int i, Object obj) {
+            public static AlreadyQuarantined copy$default(AlreadyQuarantined alreadyQuarantined, ArchiveOwnedPath archiveOwnedPath, File file, File file2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveOwnedPath = alreadyQuarantined.owned;
                 }
@@ -707,7 +694,7 @@ public final class ArchiveFileRetirement {
                 this.trash = trash;
             }
 
-            @Override // com.arizona.launcher.updater.archive.transaction.ArchiveFileRetirement.RetirementAction
+            @Override
             public ArchiveOwnedPath getOwned() {
                 return this.owned;
             }
@@ -722,20 +709,15 @@ public final class ArchiveFileRetirement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection;", "", "Ready", "Failed", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection$Failed;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection$Ready;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface ActionInspection {
+    private interface ActionInspection {
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection$Ready;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection;", "action", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;)V", "getAction", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementAction;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Ready implements ActionInspection {
             public static final int $stable = 8;
             private final RetirementAction action;
 
-            public static /* synthetic */ Ready copy$default(Ready ready, RetirementAction retirementAction, int i, Object obj) {
+            public static Ready copy$default(Ready ready, RetirementAction retirementAction, int i, Object obj) {
                 if ((i & 1) != 0) {
                     retirementAction = ready.action;
                 }
@@ -776,14 +758,12 @@ public final class ArchiveFileRetirement {
             }
         }
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection$Failed;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$ActionInspection;", "failure", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;)V", "getFailure", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements ActionInspection {
             public static final int $stable = 0;
             private final ArchiveRetirementResult.Failure failure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, ArchiveRetirementResult.Failure failure, int i, Object obj) {
+            public static Failed copy$default(Failed failed, ArchiveRetirementResult.Failure failure, int i, Object obj) {
                 if ((i & 1) != 0) {
                     failure = failed.failure;
                 }
@@ -825,15 +805,10 @@ public final class ArchiveFileRetirement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0004\u0002\u0003\u0004\u0005\u0082\u0001\u0004\u0006\u0007\b\t¨\u0006\nÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome;", "", "Moved", "AlreadyAbsent", "AlreadyQuarantined", "Failed", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$AlreadyAbsent;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$AlreadyQuarantined;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$Failed;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$Moved;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface MoveOutcome {
+    private interface MoveOutcome {
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$Moved;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Moved implements MoveOutcome {
             public static final int $stable = 0;
             public static final Moved INSTANCE = new Moved();
@@ -861,9 +836,7 @@ public final class ArchiveFileRetirement {
             }
         }
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$AlreadyAbsent;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class AlreadyAbsent implements MoveOutcome {
             public static final int $stable = 0;
             public static final AlreadyAbsent INSTANCE = new AlreadyAbsent();
@@ -891,9 +864,7 @@ public final class ArchiveFileRetirement {
             }
         }
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$AlreadyQuarantined;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class AlreadyQuarantined implements MoveOutcome {
             public static final int $stable = 0;
             public static final AlreadyQuarantined INSTANCE = new AlreadyQuarantined();
@@ -921,14 +892,12 @@ public final class ArchiveFileRetirement {
             }
         }
 
-        /* compiled from: ArchiveFileRetirement.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome$Failed;", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$MoveOutcome;", "failure", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;)V", "getFailure", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements MoveOutcome {
             public static final int $stable = 0;
             private final ArchiveRetirementResult.Failure failure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, ArchiveRetirementResult.Failure failure, int i, Object obj) {
+            public static Failed copy$default(Failed failed, ArchiveRetirementResult.Failure failure, int i, Object obj) {
                 if ((i & 1) != 0) {
                     failure = failed.failure;
                 }
@@ -970,18 +939,15 @@ public final class ArchiveFileRetirement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0011\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\n\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u000f\u001a\u00020\u0010HÖ\u0081\u0004R\u001a\u0010\u0002\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\u0005¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$CleanupCounter;", "", "deletedFiles", "", "<init>", "(I)V", "getDeletedFiles", "()I", "setDeletedFiles", "component1", "copy", "equals", "", "other", "hashCode", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class CleanupCounter {
+    private static final class CleanupCounter {
         private int deletedFiles;
 
         public CleanupCounter() {
             this(0, 1, null);
         }
 
-        public static /* synthetic */ CleanupCounter copy$default(CleanupCounter cleanupCounter, int i, int i2, Object obj) {
+        public static CleanupCounter copy$default(CleanupCounter cleanupCounter, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 i = cleanupCounter.deletedFiles;
             }
@@ -1015,7 +981,7 @@ public final class ArchiveFileRetirement {
             this.deletedFiles = i;
         }
 
-        public /* synthetic */ CleanupCounter(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public CleanupCounter(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this((i2 & 1) != 0 ? 0 : i);
         }
 
@@ -1028,16 +994,12 @@ public final class ArchiveFileRetirement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\t\b\u0002\u0018\u00002\u00020\u0001B1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$RetirementFailure;", "Ljava/io/IOException;", "code", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;", "relativePath", "", "message", "deletedFiles", "", "<init>", "(Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;Ljava/lang/String;Ljava/lang/String;I)V", "getCode", "()Lcom/arizona/launcher/updater/archive/transaction/ArchiveRetirementErrorCode;", "getRelativePath", "()Ljava/lang/String;", "getDeletedFiles", "()I", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class RetirementFailure extends IOException {
+    private static final class RetirementFailure extends IOException {
         private final ArchiveRetirementErrorCode code;
         private final int deletedFiles;
         private final String relativePath;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public RetirementFailure(ArchiveRetirementErrorCode code, String str, String str2, int i) {
             super(str2);
             Intrinsics.checkNotNullParameter(code, "code");
@@ -1046,7 +1008,7 @@ public final class ArchiveFileRetirement {
             this.deletedFiles = i;
         }
 
-        public /* synthetic */ RetirementFailure(ArchiveRetirementErrorCode archiveRetirementErrorCode, String str, String str2, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public RetirementFailure(ArchiveRetirementErrorCode archiveRetirementErrorCode, String str, String str2, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveRetirementErrorCode, (i2 & 2) != 0 ? null : str, (i2 & 4) != 0 ? null : str2, (i2 & 8) != 0 ? 0 : i);
         }
 
@@ -1063,11 +1025,9 @@ public final class ArchiveFileRetirement {
         }
     }
 
-    /* compiled from: ArchiveFileRetirement.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u000b"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveFileRetirement$Companion;", "", "<init>", "()V", "TRANSACTIONS_ROOT", "", "TRASH_ROOT", "TRANSACTION_ID", "Lkotlin/text/Regex;", "getTRANSACTION_ID", "()Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

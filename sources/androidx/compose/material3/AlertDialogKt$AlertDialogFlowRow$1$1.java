@@ -14,21 +14,17 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Ref;
-/* compiled from: AlertDialog.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class AlertDialogKt$AlertDialogFlowRow$1$1 implements MeasurePolicy {
-    final /* synthetic */ float $crossAxisSpacing;
-    final /* synthetic */ float $mainAxisSpacing;
+    final float $crossAxisSpacing;
+    final float $mainAxisSpacing;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AlertDialogKt$AlertDialogFlowRow$1$1(float f, float f2) {
+    AlertDialogKt$AlertDialogFlowRow$1$1(float f, float f2) {
         this.$mainAxisSpacing = f;
         this.$crossAxisSpacing = f2;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(final MeasureScope measureScope, List<? extends Measurable> list, long j) {
         int i;
         List<? extends Measurable> list2 = list;
@@ -71,8 +67,8 @@ final class AlertDialogKt$AlertDialogFlowRow$1$1 implements MeasurePolicy {
         final int max = Math.max(intRef.element, Constraints.m8115getMinWidthimpl(j));
         int max2 = Math.max(intRef2.element, Constraints.m8114getMinHeightimpl(j));
         final float f3 = this.$mainAxisSpacing;
-        return MeasureScope.layout$default(measureScope, max, max2, null, new Function1() { // from class: androidx.compose.material3.AlertDialogKt$AlertDialogFlowRow$1$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, max, max2, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return AlertDialogKt$AlertDialogFlowRow$1$1.measure_3p2s80s$lambda$4(arrayList, measureScope, f3, max, arrayList3, (Placeable.PlacementScope) obj);
             }
@@ -97,8 +93,7 @@ final class AlertDialogKt$AlertDialogFlowRow$1$1 implements MeasurePolicy {
         intRef2.element = 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$4(List list, MeasureScope measureScope, float f, int i, List list2, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$4(List list, MeasureScope measureScope, float f, int i, List list2, Placeable.PlacementScope placementScope) {
         int size = list.size();
         for (int i2 = 0; i2 < size; i2++) {
             List list3 = (List) list.get(i2);

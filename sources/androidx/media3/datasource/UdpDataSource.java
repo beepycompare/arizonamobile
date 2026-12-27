@@ -10,7 +10,6 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.MulticastSocket;
 import java.net.SocketTimeoutException;
-/* loaded from: classes2.dex */
 public final class UdpDataSource extends BaseDataSource {
     public static final int DEFAULT_MAX_PACKET_SIZE = 2000;
     public static final int DEFAULT_SOCKET_TIMEOUT_MILLIS = 8000;
@@ -25,7 +24,6 @@ public final class UdpDataSource extends BaseDataSource {
     private final int socketTimeoutMillis;
     private Uri uri;
 
-    /* loaded from: classes2.dex */
     public static final class UdpDataSourceException extends DataSourceException {
         public UdpDataSourceException(Throwable th, int i) {
             super(th, i);
@@ -48,7 +46,7 @@ public final class UdpDataSource extends BaseDataSource {
         this.packet = new DatagramPacket(bArr, 0, i);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws UdpDataSourceException {
         Uri uri = dataSpec.uri;
         this.uri = uri;
@@ -77,7 +75,7 @@ public final class UdpDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws UdpDataSourceException {
         if (i2 == 0) {
             return 0;
@@ -102,12 +100,12 @@ public final class UdpDataSource extends BaseDataSource {
         return min;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() {
         this.uri = null;
         MulticastSocket multicastSocket = this.multicastSocket;

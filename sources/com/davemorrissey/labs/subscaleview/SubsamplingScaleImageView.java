@@ -2,7 +2,6 @@ package com.davemorrissey.labs.subscaleview;
 
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -25,14 +24,12 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
 import androidx.core.internal.view.SupportMenu;
-import androidx.exifinterface.media.ExifInterface;
 import com.davemorrissey.labs.subscaleview.decoder.CompatDecoderFactory;
 import com.davemorrissey.labs.subscaleview.decoder.DecoderFactory;
 import com.davemorrissey.labs.subscaleview.decoder.ImageDecoder;
 import com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder;
 import com.davemorrissey.labs.subscaleview.decoder.SkiaImageDecoder;
 import com.davemorrissey.labs.subscaleview.decoder.SkiaImageRegionDecoder;
-import com.google.firebase.analytics.FirebaseAnalytics;
 import com.tbuonomo.viewpagerdotsindicator.BaseDotsIndicator;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.lang.ref.WeakReference;
@@ -46,7 +43,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* loaded from: classes4.dex */
 public class SubsamplingScaleImageView extends View {
     public static final int EASE_IN_OUT_QUAD = 2;
     public static final int EASE_OUT_QUAD = 1;
@@ -150,60 +146,56 @@ public class SubsamplingScaleImageView extends View {
     private static final List<Integer> VALID_PAN_LIMITS = Arrays.asList(1, 2, 3);
     private static final List<Integer> VALID_SCALE_TYPES = Arrays.asList(2, 1, 3, 4);
 
-    /* loaded from: classes4.dex */
     public static class DefaultOnAnimationEventListener implements OnAnimationEventListener {
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnAnimationEventListener
+        @Override
         public void onComplete() {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnAnimationEventListener
+        @Override
         public void onInterruptedByNewAnim() {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnAnimationEventListener
+        @Override
         public void onInterruptedByUser() {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class DefaultOnImageEventListener implements OnImageEventListener {
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnImageEventListener
+        @Override
         public void onImageLoadError(Exception exc) {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnImageEventListener
+        @Override
         public void onImageLoaded() {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnImageEventListener
+        @Override
         public void onPreviewLoadError(Exception exc) {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnImageEventListener
+        @Override
         public void onPreviewReleased() {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnImageEventListener
+        @Override
         public void onReady() {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnImageEventListener
+        @Override
         public void onTileLoadError(Exception exc) {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class DefaultOnStateChangedListener implements OnStateChangedListener {
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnStateChangedListener
+        @Override
         public void onCenterChanged(PointF pointF, int i) {
         }
 
-        @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnStateChangedListener
+        @Override
         public void onScaleChanged(float f, int i) {
         }
     }
 
-    /* loaded from: classes4.dex */
     public interface OnAnimationEventListener {
         void onComplete();
 
@@ -212,7 +204,6 @@ public class SubsamplingScaleImageView extends View {
         void onInterruptedByUser();
     }
 
-    /* loaded from: classes4.dex */
     public interface OnImageEventListener {
         void onImageLoadError(Exception exc);
 
@@ -227,7 +218,6 @@ public class SubsamplingScaleImageView extends View {
         void onTileLoadError(Exception exc);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnStateChangedListener {
         void onCenterChanged(PointF pointF, int i);
 
@@ -288,8 +278,8 @@ public class SubsamplingScaleImageView extends View {
         setDoubleTapZoomDpi(RodinaTrainSpeedGaugeView.MAX_SPEED_KMH);
         setMinimumTileDpi(320);
         setGestureDetector(context);
-        this.handler = new Handler(new Handler.Callback() { // from class: com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.1
-            @Override // android.os.Handler.Callback
+        this.handler = new Handler(new Handler.Callback() {
+            @Override
             public boolean handleMessage(Message message) {
                 if (message.what == 1 && SubsamplingScaleImageView.this.onLongClickListener != null) {
                     SubsamplingScaleImageView.this.maxTouchCount = 0;
@@ -483,10 +473,9 @@ public class SubsamplingScaleImageView extends View {
         setGestureDetector(getContext());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setGestureDetector(final Context context) {
-        this.detector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() { // from class: com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.2
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+        this.detector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+            @Override
             public boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
                 if (SubsamplingScaleImageView.this.panEnabled && SubsamplingScaleImageView.this.readySent && SubsamplingScaleImageView.this.vTranslate != null && motionEvent != null && motionEvent2 != null && ((Math.abs(motionEvent.getX() - motionEvent2.getX()) > 50.0f || Math.abs(motionEvent.getY() - motionEvent2.getY()) > 50.0f) && ((Math.abs(f) > 500.0f || Math.abs(f2) > 500.0f) && !SubsamplingScaleImageView.this.isZooming))) {
                     PointF pointF = new PointF(SubsamplingScaleImageView.this.vTranslate.x + (f * 0.25f), SubsamplingScaleImageView.this.vTranslate.y + (f2 * 0.25f));
@@ -496,13 +485,13 @@ public class SubsamplingScaleImageView extends View {
                 return super.onFling(motionEvent, motionEvent2, f, f2);
             }
 
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+            @Override
             public boolean onSingleTapConfirmed(MotionEvent motionEvent) {
                 SubsamplingScaleImageView.this.performClick();
                 return true;
             }
 
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+            @Override
             public boolean onDoubleTap(MotionEvent motionEvent) {
                 if (SubsamplingScaleImageView.this.zoomEnabled && SubsamplingScaleImageView.this.readySent && SubsamplingScaleImageView.this.vTranslate != null) {
                     SubsamplingScaleImageView.this.setGestureDetector(context);
@@ -529,8 +518,8 @@ public class SubsamplingScaleImageView extends View {
                 return super.onDoubleTapEvent(motionEvent);
             }
         });
-        this.singleDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() { // from class: com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.3
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+        this.singleDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+            @Override
             public boolean onSingleTapConfirmed(MotionEvent motionEvent) {
                 SubsamplingScaleImageView.this.performClick();
                 return true;
@@ -538,7 +527,7 @@ public class SubsamplingScaleImageView extends View {
         });
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         debug("onSizeChanged %dx%d -> %dx%d", Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i), Integer.valueOf(i2));
         PointF center = getCenter();
@@ -550,7 +539,7 @@ public class SubsamplingScaleImageView extends View {
         this.sPendingCenter = center;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         int mode2 = View.MeasureSpec.getMode(i2);
@@ -571,7 +560,7 @@ public class SubsamplingScaleImageView extends View {
         setMeasuredDimension(Math.max(size, getSuggestedMinimumWidth()), Math.max(size2, getSuggestedMinimumHeight()));
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         GestureDetector gestureDetector;
         Anim anim = this.anim;
@@ -617,209 +606,16 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x001f, code lost:
-        if (r1 != 262) goto L13;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean onTouchEventInternal(MotionEvent motionEvent) {
-        boolean z;
-        int pointerCount = motionEvent.getPointerCount();
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action != 2) {
-                    if (action != 5) {
-                        if (action != 6) {
-                            if (action != 261) {
-                            }
-                        }
-                    }
-                } else if (this.maxTouchCount > 0) {
-                    if (pointerCount >= 2) {
-                        float distance = distance(motionEvent.getX(0), motionEvent.getX(1), motionEvent.getY(0), motionEvent.getY(1));
-                        float x = (motionEvent.getX(0) + motionEvent.getX(1)) / 2.0f;
-                        float y = (motionEvent.getY(0) + motionEvent.getY(1)) / 2.0f;
-                        if (this.zoomEnabled && (distance(this.vCenterStart.x, x, this.vCenterStart.y, y) > 5.0f || Math.abs(distance - this.vDistStart) > 5.0f || this.isPanning)) {
-                            this.isZooming = true;
-                            this.isPanning = true;
-                            double d = this.scale;
-                            float min = Math.min(this.maxScale, (distance / this.vDistStart) * this.scaleStart);
-                            this.scale = min;
-                            if (min <= minScale()) {
-                                this.vDistStart = distance;
-                                this.scaleStart = minScale();
-                                this.vCenterStart.set(x, y);
-                                this.vTranslateStart.set(this.vTranslate);
-                            } else if (this.panEnabled) {
-                                float f = this.vCenterStart.x - this.vTranslateStart.x;
-                                float f2 = this.vCenterStart.y - this.vTranslateStart.y;
-                                float f3 = this.scale;
-                                float f4 = this.scaleStart;
-                                this.vTranslate.x = x - (f * (f3 / f4));
-                                this.vTranslate.y = y - (f2 * (f3 / f4));
-                                if ((sHeight() * d < getHeight() && this.scale * sHeight() >= getHeight()) || (d * sWidth() < getWidth() && this.scale * sWidth() >= getWidth())) {
-                                    fitToBounds(true);
-                                    this.vCenterStart.set(x, y);
-                                    this.vTranslateStart.set(this.vTranslate);
-                                    this.scaleStart = this.scale;
-                                    this.vDistStart = distance;
-                                }
-                            } else {
-                                PointF pointF = this.sRequestedCenter;
-                                PointF pointF2 = this.vTranslate;
-                                if (pointF != null) {
-                                    pointF2.x = (getWidth() / 2) - (this.scale * this.sRequestedCenter.x);
-                                    this.vTranslate.y = (getHeight() / 2) - (this.scale * this.sRequestedCenter.y);
-                                } else {
-                                    pointF2.x = (getWidth() / 2) - (this.scale * (sWidth() / 2));
-                                    this.vTranslate.y = (getHeight() / 2) - (this.scale * (sHeight() / 2));
-                                }
-                            }
-                            fitToBounds(true);
-                            refreshRequiredTiles(this.eagerLoadingEnabled);
-                            this.handler.removeMessages(1);
-                            invalidate();
-                            return true;
-                        }
-                    } else {
-                        if (this.isQuickScaling) {
-                            float abs = (Math.abs(this.quickScaleVStart.y - motionEvent.getY()) * 2.0f) + this.quickScaleThreshold;
-                            if (this.quickScaleLastDistance == -1.0f) {
-                                this.quickScaleLastDistance = abs;
-                            }
-                            boolean z2 = motionEvent.getY() > this.quickScaleVLastPoint.y;
-                            this.quickScaleVLastPoint.set(0.0f, motionEvent.getY());
-                            float abs2 = Math.abs(1.0f - (abs / this.quickScaleLastDistance)) * 0.5f;
-                            if (abs2 > 0.03f || this.quickScaleMoved) {
-                                this.quickScaleMoved = true;
-                                float f5 = this.quickScaleLastDistance > 0.0f ? z2 ? abs2 + 1.0f : 1.0f - abs2 : 1.0f;
-                                double d2 = this.scale;
-                                this.scale = Math.max(minScale(), Math.min(this.maxScale, this.scale * f5));
-                                if (this.panEnabled) {
-                                    float f6 = this.vCenterStart.x - this.vTranslateStart.x;
-                                    float f7 = this.vCenterStart.y - this.vTranslateStart.y;
-                                    float f8 = this.scale;
-                                    float f9 = this.scaleStart;
-                                    this.vTranslate.x = this.vCenterStart.x - (f6 * (f8 / f9));
-                                    this.vTranslate.y = this.vCenterStart.y - (f7 * (f8 / f9));
-                                    if ((sHeight() * d2 < getHeight() && this.scale * sHeight() >= getHeight()) || (d2 * sWidth() < getWidth() && this.scale * sWidth() >= getWidth())) {
-                                        fitToBounds(true);
-                                        this.vCenterStart.set(sourceToViewCoord(this.quickScaleSCenter));
-                                        this.vTranslateStart.set(this.vTranslate);
-                                        this.scaleStart = this.scale;
-                                        abs = 0.0f;
-                                    }
-                                } else {
-                                    PointF pointF3 = this.sRequestedCenter;
-                                    PointF pointF4 = this.vTranslate;
-                                    if (pointF3 != null) {
-                                        pointF4.x = (getWidth() / 2) - (this.scale * this.sRequestedCenter.x);
-                                        this.vTranslate.y = (getHeight() / 2) - (this.scale * this.sRequestedCenter.y);
-                                    } else {
-                                        pointF4.x = (getWidth() / 2) - (this.scale * (sWidth() / 2));
-                                        this.vTranslate.y = (getHeight() / 2) - (this.scale * (sHeight() / 2));
-                                    }
-                                }
-                            }
-                            this.quickScaleLastDistance = abs;
-                            fitToBounds(true);
-                            refreshRequiredTiles(this.eagerLoadingEnabled);
-                        } else if (!this.isZooming) {
-                            float abs3 = Math.abs(motionEvent.getX() - this.vCenterStart.x);
-                            float abs4 = Math.abs(motionEvent.getY() - this.vCenterStart.y);
-                            float f10 = this.density * 5.0f;
-                            int i = (abs3 > f10 ? 1 : (abs3 == f10 ? 0 : -1));
-                            if (i > 0 || abs4 > f10 || this.isPanning) {
-                                this.vTranslate.x = this.vTranslateStart.x + (motionEvent.getX() - this.vCenterStart.x);
-                                this.vTranslate.y = this.vTranslateStart.y + (motionEvent.getY() - this.vCenterStart.y);
-                                float f11 = this.vTranslate.x;
-                                float f12 = this.vTranslate.y;
-                                fitToBounds(true);
-                                boolean z3 = f11 != this.vTranslate.x;
-                                boolean z4 = f12 != this.vTranslate.y;
-                                boolean z5 = z3 && abs3 > abs4 && !this.isPanning;
-                                boolean z6 = z4 && abs4 > abs3 && !this.isPanning;
-                                boolean z7 = f12 == this.vTranslate.y && abs4 > 3.0f * f10;
-                                if (!z5 && !z6 && (!z3 || !z4 || z7 || this.isPanning)) {
-                                    this.isPanning = true;
-                                } else if (i > 0 || abs4 > f10) {
-                                    this.maxTouchCount = 0;
-                                    this.handler.removeMessages(1);
-                                    requestDisallowInterceptTouchEvent(false);
-                                }
-                                if (!this.panEnabled) {
-                                    this.vTranslate.x = this.vTranslateStart.x;
-                                    this.vTranslate.y = this.vTranslateStart.y;
-                                    requestDisallowInterceptTouchEvent(false);
-                                }
-                                refreshRequiredTiles(this.eagerLoadingEnabled);
-                            }
-                        }
-                        this.handler.removeMessages(1);
-                        invalidate();
-                        return true;
-                    }
-                }
-                return false;
-            }
-            this.handler.removeMessages(1);
-            if (this.isQuickScaling) {
-                this.isQuickScaling = false;
-                if (!this.quickScaleMoved) {
-                    doubleTapZoom(this.quickScaleSCenter, this.vCenterStart);
-                }
-            }
-            if (this.maxTouchCount <= 0 || !((z = this.isZooming) || this.isPanning)) {
-                if (pointerCount == 1) {
-                    this.isZooming = false;
-                    this.isPanning = false;
-                    this.maxTouchCount = 0;
-                }
-                return true;
-            }
-            if (z && pointerCount == 2) {
-                this.isPanning = true;
-                this.vTranslateStart.set(this.vTranslate.x, this.vTranslate.y);
-                int actionIndex = motionEvent.getActionIndex();
-                PointF pointF5 = this.vCenterStart;
-                if (actionIndex == 1) {
-                    pointF5.set(motionEvent.getX(0), motionEvent.getY(0));
-                } else {
-                    pointF5.set(motionEvent.getX(1), motionEvent.getY(1));
-                }
-            }
-            if (pointerCount < 3) {
-                this.isZooming = false;
-            }
-            if (pointerCount < 2) {
-                this.isPanning = false;
-                this.maxTouchCount = 0;
-            }
-            refreshRequiredTiles(true);
-            return true;
-        }
-        this.anim = null;
-        requestDisallowInterceptTouchEvent(true);
-        this.maxTouchCount = Math.max(this.maxTouchCount, pointerCount);
-        if (pointerCount >= 2) {
-            if (this.zoomEnabled) {
-                float distance2 = distance(motionEvent.getX(0), motionEvent.getX(1), motionEvent.getY(0), motionEvent.getY(1));
-                this.scaleStart = this.scale;
-                this.vDistStart = distance2;
-                this.vTranslateStart.set(this.vTranslate.x, this.vTranslate.y);
-                this.vCenterStart.set((motionEvent.getX(0) + motionEvent.getX(1)) / 2.0f, (motionEvent.getY(0) + motionEvent.getY(1)) / 2.0f);
-            } else {
-                this.maxTouchCount = 0;
-            }
-            this.handler.removeMessages(1);
-        } else if (!this.isQuickScaling) {
-            this.vTranslateStart.set(this.vTranslate.x, this.vTranslate.y);
-            this.vCenterStart.set(motionEvent.getX(), motionEvent.getY());
-            this.handler.sendEmptyMessageDelayed(1, 600L);
-        }
-        return true;
+    private boolean onTouchEventInternal(android.view.MotionEvent r11) {
+        /*
+            Method dump skipped, instructions count: 1204
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.onTouchEventInternal(android.view.MotionEvent):boolean");
     }
 
     private void requestDisallowInterceptTouchEvent(boolean z) {
@@ -829,7 +625,6 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void doubleTapZoom(PointF pointF, PointF pointF2) {
         SubsamplingScaleImageView subsamplingScaleImageView;
         if (!this.panEnabled) {
@@ -866,7 +661,7 @@ public class SubsamplingScaleImageView extends View {
         subsamplingScaleImageView.invalidate();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         int i;
         int i2;
@@ -1282,7 +1077,6 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void fitToBounds(boolean z, ScaleAndTranslate scaleAndTranslate) {
         float max;
         int max2;
@@ -1350,7 +1144,6 @@ public class SubsamplingScaleImageView extends View {
         this.vTranslate.set(vTranslateForSCenter(sWidth() / 2, sHeight() / 2, this.scale));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void initialiseTileMap(Point point) {
         debug("initialiseTileMap maxTileDimensions=%dx%d", Integer.valueOf(point.x), Integer.valueOf(point.y));
         this.tileMap = new LinkedHashMap();
@@ -1404,9 +1197,7 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TilesInitTask extends AsyncTask<Void, Void, int[]> {
+    private static class TilesInitTask extends AsyncTask<Void, Void, int[]> {
         private final WeakReference<Context> contextRef;
         private ImageRegionDecoder decoder;
         private final WeakReference<DecoderFactory<? extends ImageRegionDecoder>> decoderFactoryRef;
@@ -1421,8 +1212,7 @@ public class SubsamplingScaleImageView extends View {
             this.source = uri;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public int[] doInBackground(Void... voidArr) {
             try {
                 String uri = this.source.toString();
@@ -1455,8 +1245,7 @@ public class SubsamplingScaleImageView extends View {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public void onPostExecute(int[] iArr) {
             SubsamplingScaleImageView subsamplingScaleImageView = this.viewRef.get();
             if (subsamplingScaleImageView != null) {
@@ -1471,7 +1260,6 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void onTilesInited(ImageRegionDecoder imageRegionDecoder, int i, int i2, int i3) {
         int i4;
         int i5;
@@ -1506,9 +1294,7 @@ public class SubsamplingScaleImageView extends View {
         requestLayout();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TileLoadTask extends AsyncTask<Void, Void, Bitmap> {
+    private static class TileLoadTask extends AsyncTask<Void, Void, Bitmap> {
         private final WeakReference<ImageRegionDecoder> decoderRef;
         private Exception exception;
         private final WeakReference<Tile> tileRef;
@@ -1521,8 +1307,7 @@ public class SubsamplingScaleImageView extends View {
             tile.loading = true;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public Bitmap doInBackground(Void... voidArr) {
             try {
                 SubsamplingScaleImageView subsamplingScaleImageView = this.viewRef.get();
@@ -1560,8 +1345,7 @@ public class SubsamplingScaleImageView extends View {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public void onPostExecute(Bitmap bitmap) {
             SubsamplingScaleImageView subsamplingScaleImageView = this.viewRef.get();
             Tile tile = this.tileRef.get();
@@ -1581,7 +1365,6 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void onTileLoaded() {
         Bitmap bitmap;
         debug("onTileLoaded", new Object[0]);
@@ -1602,9 +1385,7 @@ public class SubsamplingScaleImageView extends View {
         invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class BitmapLoadTask extends AsyncTask<Void, Void, Integer> {
+    private static class BitmapLoadTask extends AsyncTask<Void, Void, Integer> {
         private Bitmap bitmap;
         private final WeakReference<Context> contextRef;
         private final WeakReference<DecoderFactory<? extends ImageDecoder>> decoderFactoryRef;
@@ -1621,8 +1402,7 @@ public class SubsamplingScaleImageView extends View {
             this.preview = z;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public Integer doInBackground(Void... voidArr) {
             try {
                 String uri = this.source.toString();
@@ -1646,8 +1426,7 @@ public class SubsamplingScaleImageView extends View {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.os.AsyncTask
+        @Override
         public void onPostExecute(Integer num) {
             SubsamplingScaleImageView subsamplingScaleImageView = this.viewRef.get();
             if (subsamplingScaleImageView != null) {
@@ -1670,7 +1449,6 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void onPreviewLoaded(Bitmap bitmap) {
         debug("onPreviewLoaded", new Object[0]);
         if (this.bitmap == null && !this.imageLoadedSent) {
@@ -1690,7 +1468,6 @@ public class SubsamplingScaleImageView extends View {
         bitmap.recycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void onImageLoaded(Bitmap bitmap, int i, boolean z) {
         OnImageEventListener onImageEventListener;
         debug("onImageLoaded", new Object[0]);
@@ -1719,66 +1496,125 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0063, code lost:
-        if (r1 == null) goto L18;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public int getExifOrientation(Context context, String str) {
-        int i = 0;
-        if (str.startsWith(FirebaseAnalytics.Param.CONTENT)) {
-            Cursor cursor = null;
-            try {
-                try {
-                    cursor = context.getContentResolver().query(Uri.parse(str), new String[]{"orientation"}, null, null, null);
-                    if (cursor != null && cursor.moveToFirst()) {
-                        int i2 = cursor.getInt(0);
-                        if (!VALID_ORIENTATIONS.contains(Integer.valueOf(i2)) || i2 == -1) {
-                            Log.w(TAG, "Unsupported orientation: " + i2);
-                        } else {
-                            i = i2;
-                        }
-                    }
-                } catch (Exception unused) {
-                    Log.w(TAG, "Could not get orientation of image from media store");
-                }
-            } finally {
-                if (cursor != null) {
-                    cursor.close();
-                }
-            }
-        } else if (str.startsWith("file:///") && !str.startsWith("file:///android_asset/")) {
-            try {
-                int attributeInt = new ExifInterface(str.substring("file:///".length() - 1)).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-                if (attributeInt != 1 && attributeInt != 0) {
-                    if (attributeInt == 6) {
-                        return 90;
-                    }
-                    if (attributeInt == 3) {
-                        return 180;
-                    }
-                    if (attributeInt == 8) {
-                        return ORIENTATION_270;
-                    }
-                    Log.w(TAG, "Unsupported EXIF orientation: " + attributeInt);
-                }
-                return 0;
-            } catch (Exception unused2) {
-                Log.w(TAG, "Could not get EXIF orientation of image");
-            }
-        }
-        return i;
+    public int getExifOrientation(android.content.Context r11, java.lang.String r12) {
+        /*
+            r10 = this;
+            java.lang.String r10 = "Unsupported orientation: "
+            java.lang.String r0 = "Unsupported EXIF orientation: "
+            java.lang.String r1 = "content"
+            boolean r1 = r12.startsWith(r1)
+            r2 = 1
+            r3 = 0
+            if (r1 == 0) goto L6c
+            r1 = 0
+            java.lang.String[] r6 = new java.lang.String[r2]     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            java.lang.String r0 = "orientation"
+            r6[r3] = r0     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            android.content.ContentResolver r4 = r11.getContentResolver()     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            android.net.Uri r5 = android.net.Uri.parse(r12)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            r8 = 0
+            r9 = 0
+            r7 = 0
+            android.database.Cursor r1 = r4.query(r5, r6, r7, r8, r9)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            if (r1 == 0) goto L53
+            boolean r11 = r1.moveToFirst()     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            if (r11 == 0) goto L53
+            int r11 = r1.getInt(r3)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            java.util.List<java.lang.Integer> r12 = com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.VALID_ORIENTATIONS     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            java.lang.Integer r0 = java.lang.Integer.valueOf(r11)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            boolean r12 = r12.contains(r0)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            if (r12 == 0) goto L41
+            r12 = -1
+            if (r11 == r12) goto L41
+            r3 = r11
+            goto L53
+        L41:
+            java.lang.String r12 = com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.TAG     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            r0.<init>(r10)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            java.lang.StringBuilder r10 = r0.append(r11)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            java.lang.String r10 = r10.toString()     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+            android.util.Log.w(r12, r10)     // Catch: java.lang.Throwable -> L59 java.lang.Exception -> L5c
+        L53:
+            if (r1 == 0) goto Lc2
+        L55:
+            r1.close()
+            goto Lc2
+        L59:
+            r0 = move-exception
+            r10 = r0
+            goto L66
+        L5c:
+            java.lang.String r10 = com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.TAG     // Catch: java.lang.Throwable -> L59
+            java.lang.String r11 = "Could not get orientation of image from media store"
+            android.util.Log.w(r10, r11)     // Catch: java.lang.Throwable -> L59
+            if (r1 == 0) goto Lc2
+            goto L55
+        L66:
+            if (r1 == 0) goto L6b
+            r1.close()
+        L6b:
+            throw r10
+        L6c:
+            java.lang.String r10 = "file:///"
+            boolean r11 = r12.startsWith(r10)
+            if (r11 == 0) goto Lc2
+            java.lang.String r11 = "file:///android_asset/"
+            boolean r11 = r12.startsWith(r11)
+            if (r11 != 0) goto Lc2
+            androidx.exifinterface.media.ExifInterface r11 = new androidx.exifinterface.media.ExifInterface     // Catch: java.lang.Exception -> Lbb
+            int r10 = r10.length()     // Catch: java.lang.Exception -> Lbb
+            int r10 = r10 - r2
+            java.lang.String r10 = r12.substring(r10)     // Catch: java.lang.Exception -> Lbb
+            r11.<init>(r10)     // Catch: java.lang.Exception -> Lbb
+            java.lang.String r10 = "Orientation"
+            int r10 = r11.getAttributeInt(r10, r2)     // Catch: java.lang.Exception -> Lbb
+            if (r10 == r2) goto Lba
+            if (r10 != 0) goto L95
+            goto Lba
+        L95:
+            r11 = 6
+            if (r10 != r11) goto L9b
+            r10 = 90
+            return r10
+        L9b:
+            r11 = 3
+            if (r10 != r11) goto La1
+            r10 = 180(0xb4, float:2.52E-43)
+            return r10
+        La1:
+            r11 = 8
+            if (r10 != r11) goto La8
+            r10 = 270(0x10e, float:3.78E-43)
+            return r10
+        La8:
+            java.lang.String r11 = com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.TAG     // Catch: java.lang.Exception -> Lbb
+            java.lang.StringBuilder r12 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> Lbb
+            r12.<init>(r0)     // Catch: java.lang.Exception -> Lbb
+            java.lang.StringBuilder r10 = r12.append(r10)     // Catch: java.lang.Exception -> Lbb
+            java.lang.String r10 = r10.toString()     // Catch: java.lang.Exception -> Lbb
+            android.util.Log.w(r11, r10)     // Catch: java.lang.Exception -> Lbb
+        Lba:
+            return r3
+        Lbb:
+            java.lang.String r10 = com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.TAG
+            java.lang.String r11 = "Could not get EXIF orientation of image"
+            android.util.Log.w(r10, r11)
+        Lc2:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.getExifOrientation(android.content.Context, java.lang.String):int");
     }
 
     private void execute(AsyncTask<Void, Void, ?> asyncTask) {
         asyncTask.executeOnExecutor(this.executor, new Void[0]);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Tile {
+    private static class Tile {
         private Bitmap bitmap;
         private Rect fileSRect;
         private boolean loading;
@@ -1791,9 +1627,7 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Anim {
+    private static class Anim {
         private long duration;
         private int easing;
         private boolean interruptible;
@@ -1817,9 +1651,7 @@ public class SubsamplingScaleImageView extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ScaleAndTranslate {
+    private static class ScaleAndTranslate {
         private float scale;
         private final PointF vTranslate;
 
@@ -1869,7 +1701,6 @@ public class SubsamplingScaleImageView extends View {
         return this.sHeight;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void fileSRect(Rect rect, Rect rect2) {
         if (getRequiredRotation() == 0) {
             rect2.set(rect);
@@ -2014,7 +1845,6 @@ public class SubsamplingScaleImageView extends View {
         return this.satTemp.vTranslate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public PointF limitedSCenter(float f, float f2, float f3, PointF pointF) {
         PointF vTranslateForSCenter = vTranslateForSCenter(f, f2, f3);
         pointF.set(((getPaddingLeft() + (((getWidth() - getPaddingRight()) - getPaddingLeft()) / 2)) - vTranslateForSCenter.x) / f3, ((getPaddingTop() + (((getHeight() - getPaddingBottom()) - getPaddingTop()) / 2)) - vTranslateForSCenter.y) / f3);
@@ -2037,7 +1867,6 @@ public class SubsamplingScaleImageView extends View {
         return Math.min((getWidth() - paddingLeft) / sWidth(), (getHeight() - paddingBottom) / sHeight());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float limitedScale(float f) {
         return Math.min(this.maxScale, Math.max(minScale(), f));
     }
@@ -2052,7 +1881,6 @@ public class SubsamplingScaleImageView extends View {
         return easeOutQuad(j, f, f2, j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void debug(String str, Object... objArr) {
         if (this.debug) {
             Log.d(TAG, String.format(str, objArr));
@@ -2318,7 +2146,7 @@ public class SubsamplingScaleImageView extends View {
         return (this.uri == null && this.bitmap == null) ? false : true;
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnLongClickListener(View.OnLongClickListener onLongClickListener) {
         this.onLongClickListener = onLongClickListener;
     }
@@ -2366,7 +2194,6 @@ public class SubsamplingScaleImageView extends View {
         return null;
     }
 
-    /* loaded from: classes4.dex */
     public final class AnimationBuilder {
         private long duration;
         private int easing;
@@ -2445,13 +2272,11 @@ public class SubsamplingScaleImageView extends View {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public AnimationBuilder withPanLimited(boolean z) {
             this.panLimited = z;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public AnimationBuilder withOrigin(int i) {
             this.origin = i;
             return this;

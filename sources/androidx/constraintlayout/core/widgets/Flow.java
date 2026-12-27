@@ -3,9 +3,7 @@ package androidx.constraintlayout.core.widgets;
 import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class Flow extends VirtualLayout {
     public static final int HORIZONTAL_ALIGN_CENTER = 2;
     public static final int HORIZONTAL_ALIGN_END = 1;
@@ -44,7 +42,7 @@ public class Flow extends VirtualLayout {
     private int[] mAlignedDimensions = null;
     private int mDisplayedWidgetsCount = 0;
 
-    @Override // androidx.constraintlayout.core.widgets.HelperWidget, androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void copy(ConstraintWidget constraintWidget, HashMap<ConstraintWidget, ConstraintWidget> hashMap) {
         super.copy(constraintWidget, hashMap);
         Flow flow = (Flow) constraintWidget;
@@ -149,7 +147,6 @@ public class Flow extends VirtualLayout {
         return this.mMaxElementsWrap;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getWidgetWidth(ConstraintWidget constraintWidget, int i) {
         ConstraintWidget constraintWidget2;
         if (constraintWidget == null) {
@@ -179,7 +176,6 @@ public class Flow extends VirtualLayout {
         return constraintWidget2.getWidth();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getWidgetHeight(ConstraintWidget constraintWidget, int i) {
         ConstraintWidget constraintWidget2;
         if (constraintWidget == null) {
@@ -209,7 +205,7 @@ public class Flow extends VirtualLayout {
         return constraintWidget2.getHeight();
     }
 
-    @Override // androidx.constraintlayout.core.widgets.VirtualLayout
+    @Override
     public void measure(int i, int i2, int i3, int i4) {
         if (this.mWidgetsCount > 0 && !measureChildren()) {
             setMeasure(0, 0);
@@ -300,9 +296,7 @@ public class Flow extends VirtualLayout {
         needsCallbackFromSolver(this.mWidgetsCount > 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class WidgetsList {
+    private class WidgetsList {
         private ConstraintAnchor mBottom;
         private ConstraintAnchor mLeft;
         private int mMax;
@@ -411,241 +405,16 @@ public class Flow extends VirtualLayout {
             this.mCount++;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:85:0x0142, code lost:
-            if (r18 != false) goto L83;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:86:0x0144, code lost:
-            r11 = 1.0f - r11;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:91:0x015d, code lost:
-            if (r18 != false) goto L83;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public void createConstraints(boolean z, int i, boolean z2) {
-            ConstraintWidget constraintWidget;
-            int i2;
-            char c;
-            int i3 = this.mCount;
-            for (int i4 = 0; i4 < i3 && this.mStartIndex + i4 < Flow.this.mDisplayedWidgetsCount; i4++) {
-                ConstraintWidget constraintWidget2 = Flow.this.mDisplayedWidgets[this.mStartIndex + i4];
-                if (constraintWidget2 != null) {
-                    constraintWidget2.resetAnchors();
-                }
-            }
-            if (i3 == 0 || this.mBiggest == null) {
-                return;
-            }
-            boolean z3 = z2 && i == 0;
-            int i5 = -1;
-            int i6 = -1;
-            for (int i7 = 0; i7 < i3; i7++) {
-                int i8 = z ? (i3 - 1) - i7 : i7;
-                if (this.mStartIndex + i8 >= Flow.this.mDisplayedWidgetsCount) {
-                    break;
-                }
-                ConstraintWidget constraintWidget3 = Flow.this.mDisplayedWidgets[this.mStartIndex + i8];
-                if (constraintWidget3 != null && constraintWidget3.getVisibility() == 0) {
-                    if (i5 == -1) {
-                        i5 = i7;
-                    }
-                    i6 = i7;
-                }
-            }
-            int i9 = this.mOrientation;
-            ConstraintWidget constraintWidget4 = this.mBiggest;
-            ConstraintWidget constraintWidget5 = null;
-            if (i9 == 0) {
-                constraintWidget4.setVerticalChainStyle(Flow.this.mVerticalStyle);
-                int i10 = this.mPaddingTop;
-                if (i > 0) {
-                    i10 += Flow.this.mVerticalGap;
-                }
-                constraintWidget4.mTop.connect(this.mTop, i10);
-                if (z2) {
-                    constraintWidget4.mBottom.connect(this.mBottom, this.mPaddingBottom);
-                }
-                if (i > 0) {
-                    this.mTop.mOwner.mBottom.connect(constraintWidget4.mTop, 0);
-                }
-                char c2 = 3;
-                if (Flow.this.mVerticalAlign == 3 && !constraintWidget4.hasBaseline()) {
-                    for (int i11 = 0; i11 < i3; i11++) {
-                        int i12 = z ? (i3 - 1) - i11 : i11;
-                        if (this.mStartIndex + i12 >= Flow.this.mDisplayedWidgetsCount) {
-                            break;
-                        }
-                        constraintWidget = Flow.this.mDisplayedWidgets[this.mStartIndex + i12];
-                        if (constraintWidget.hasBaseline()) {
-                            break;
-                        }
-                    }
-                }
-                constraintWidget = constraintWidget4;
-                int i13 = 0;
-                while (i13 < i3) {
-                    int i14 = z ? (i3 - 1) - i13 : i13;
-                    if (this.mStartIndex + i14 >= Flow.this.mDisplayedWidgetsCount) {
-                        return;
-                    }
-                    ConstraintWidget constraintWidget6 = Flow.this.mDisplayedWidgets[this.mStartIndex + i14];
-                    if (constraintWidget6 == null) {
-                        constraintWidget6 = constraintWidget5;
-                        c = c2;
-                    } else {
-                        if (i13 == 0) {
-                            i2 = 1;
-                            constraintWidget6.connect(constraintWidget6.mLeft, this.mLeft, this.mPaddingLeft);
-                        } else {
-                            i2 = 1;
-                        }
-                        if (i14 == 0) {
-                            int i15 = Flow.this.mHorizontalStyle;
-                            float f = Flow.this.mHorizontalBias;
-                            if (z) {
-                                f = 1.0f - f;
-                            }
-                            if (this.mStartIndex != 0 || Flow.this.mFirstHorizontalStyle == -1) {
-                                if (z2 && Flow.this.mLastHorizontalStyle != -1) {
-                                    i15 = Flow.this.mLastHorizontalStyle;
-                                    f = Flow.this.mLastHorizontalBias;
-                                }
-                                constraintWidget6.setHorizontalChainStyle(i15);
-                                constraintWidget6.setHorizontalBiasPercent(f);
-                            } else {
-                                i15 = Flow.this.mFirstHorizontalStyle;
-                                f = Flow.this.mFirstHorizontalBias;
-                            }
-                        }
-                        if (i13 == i3 - 1) {
-                            constraintWidget6.connect(constraintWidget6.mRight, this.mRight, this.mPaddingRight);
-                        }
-                        if (constraintWidget5 != null) {
-                            constraintWidget6.mLeft.connect(constraintWidget5.mRight, Flow.this.mHorizontalGap);
-                            if (i13 == i5) {
-                                constraintWidget6.mLeft.setGoneMargin(this.mPaddingLeft);
-                            }
-                            constraintWidget5.mRight.connect(constraintWidget6.mLeft, 0);
-                            if (i13 == i6 + 1) {
-                                constraintWidget5.mRight.setGoneMargin(this.mPaddingRight);
-                            }
-                        }
-                        if (constraintWidget6 != constraintWidget4) {
-                            c = 3;
-                            if (Flow.this.mVerticalAlign != 3 || !constraintWidget.hasBaseline() || constraintWidget6 == constraintWidget || !constraintWidget6.hasBaseline()) {
-                                int i16 = Flow.this.mVerticalAlign;
-                                if (i16 == 0) {
-                                    constraintWidget6.mTop.connect(constraintWidget4.mTop, 0);
-                                } else if (i16 == i2) {
-                                    constraintWidget6.mBottom.connect(constraintWidget4.mBottom, 0);
-                                } else if (z3) {
-                                    constraintWidget6.mTop.connect(this.mTop, this.mPaddingTop);
-                                    constraintWidget6.mBottom.connect(this.mBottom, this.mPaddingBottom);
-                                } else {
-                                    constraintWidget6.mTop.connect(constraintWidget4.mTop, 0);
-                                    constraintWidget6.mBottom.connect(constraintWidget4.mBottom, 0);
-                                }
-                            } else {
-                                constraintWidget6.mBaseline.connect(constraintWidget.mBaseline, 0);
-                            }
-                        } else {
-                            c = 3;
-                        }
-                    }
-                    i13++;
-                    c2 = c;
-                    constraintWidget5 = constraintWidget6;
-                }
-                return;
-            }
-            constraintWidget4.setHorizontalChainStyle(Flow.this.mHorizontalStyle);
-            int i17 = this.mPaddingLeft;
-            if (i > 0) {
-                i17 += Flow.this.mHorizontalGap;
-            }
-            if (z) {
-                constraintWidget4.mRight.connect(this.mRight, i17);
-                if (z2) {
-                    constraintWidget4.mLeft.connect(this.mLeft, this.mPaddingRight);
-                }
-                if (i > 0) {
-                    this.mRight.mOwner.mLeft.connect(constraintWidget4.mRight, 0);
-                }
-            } else {
-                constraintWidget4.mLeft.connect(this.mLeft, i17);
-                if (z2) {
-                    constraintWidget4.mRight.connect(this.mRight, this.mPaddingRight);
-                }
-                if (i > 0) {
-                    this.mLeft.mOwner.mRight.connect(constraintWidget4.mLeft, 0);
-                }
-            }
-            for (int i18 = 0; i18 < i3 && this.mStartIndex + i18 < Flow.this.mDisplayedWidgetsCount; i18++) {
-                ConstraintWidget constraintWidget7 = Flow.this.mDisplayedWidgets[this.mStartIndex + i18];
-                if (constraintWidget7 != null) {
-                    if (i18 == 0) {
-                        constraintWidget7.connect(constraintWidget7.mTop, this.mTop, this.mPaddingTop);
-                        int i19 = Flow.this.mVerticalStyle;
-                        float f2 = Flow.this.mVerticalBias;
-                        if (this.mStartIndex != 0 || Flow.this.mFirstVerticalStyle == -1) {
-                            if (z2 && Flow.this.mLastVerticalStyle != -1) {
-                                i19 = Flow.this.mLastVerticalStyle;
-                                f2 = Flow.this.mLastVerticalBias;
-                            }
-                        } else {
-                            i19 = Flow.this.mFirstVerticalStyle;
-                            f2 = Flow.this.mFirstVerticalBias;
-                        }
-                        constraintWidget7.setVerticalChainStyle(i19);
-                        constraintWidget7.setVerticalBiasPercent(f2);
-                    }
-                    if (i18 == i3 - 1) {
-                        constraintWidget7.connect(constraintWidget7.mBottom, this.mBottom, this.mPaddingBottom);
-                    }
-                    if (constraintWidget5 != null) {
-                        constraintWidget7.mTop.connect(constraintWidget5.mBottom, Flow.this.mVerticalGap);
-                        if (i18 == i5) {
-                            constraintWidget7.mTop.setGoneMargin(this.mPaddingTop);
-                        }
-                        constraintWidget5.mBottom.connect(constraintWidget7.mTop, 0);
-                        if (i18 == i6 + 1) {
-                            constraintWidget5.mBottom.setGoneMargin(this.mPaddingBottom);
-                        }
-                    }
-                    if (constraintWidget7 != constraintWidget4) {
-                        Flow flow = Flow.this;
-                        if (z) {
-                            int i20 = flow.mHorizontalAlign;
-                            if (i20 == 0) {
-                                constraintWidget7.mRight.connect(constraintWidget4.mRight, 0);
-                            } else if (i20 == 1) {
-                                constraintWidget7.mLeft.connect(constraintWidget4.mLeft, 0);
-                            } else if (i20 == 2) {
-                                constraintWidget7.mLeft.connect(constraintWidget4.mLeft, 0);
-                                constraintWidget7.mRight.connect(constraintWidget4.mRight, 0);
-                            }
-                        } else {
-                            int i21 = flow.mHorizontalAlign;
-                            if (i21 == 0) {
-                                constraintWidget7.mLeft.connect(constraintWidget4.mLeft, 0);
-                            } else if (i21 == 1) {
-                                constraintWidget7.mRight.connect(constraintWidget4.mRight, 0);
-                            } else if (i21 == 2) {
-                                if (z3) {
-                                    constraintWidget7.mLeft.connect(this.mLeft, this.mPaddingLeft);
-                                    constraintWidget7.mRight.connect(this.mRight, this.mPaddingRight);
-                                } else {
-                                    constraintWidget7.mLeft.connect(constraintWidget4.mLeft, 0);
-                                    constraintWidget7.mRight.connect(constraintWidget4.mRight, 0);
-                                }
-                            }
-                            constraintWidget5 = constraintWidget7;
-                        }
-                    }
-                    constraintWidget5 = constraintWidget7;
-                }
-            }
+        public void createConstraints(boolean r18, int r19, boolean r20) {
+            /*
+                Method dump skipped, instructions count: 889
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.widgets.Flow.WidgetsList.createConstraints(boolean, int, boolean):void");
         }
 
         public void measureMatchConstraints(int i) {
@@ -1073,144 +842,16 @@ public class Flow extends VirtualLayout {
         iArr[1] = widgetsList.getHeight();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x005c  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:103:0x010b -> B:40:0x0057). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:104:0x010d -> B:40:0x0057). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:106:0x0113 -> B:40:0x0057). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:107:0x0115 -> B:40:0x0057). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void measureAligned(ConstraintWidget[] constraintWidgetArr, int i, int i2, int i3, int[] iArr) {
-        int i4;
-        boolean z;
-        ConstraintWidget constraintWidget;
-        int i5 = this.mMaxElementsWrap;
-        if (i2 == 0) {
-            if (i5 <= 0) {
-                i5 = 0;
-                int i6 = 0;
-                for (int i7 = 0; i7 < i; i7++) {
-                    if (i7 > 0) {
-                        i6 += this.mHorizontalGap;
-                    }
-                    ConstraintWidget constraintWidget2 = constraintWidgetArr[i7];
-                    if (constraintWidget2 != null) {
-                        i6 += getWidgetWidth(constraintWidget2, i3);
-                        if (i6 > i3) {
-                            break;
-                        }
-                        i5++;
-                    }
-                }
-            }
-            i4 = i5;
-            i5 = 0;
-        } else {
-            if (i5 <= 0) {
-                i5 = 0;
-                int i8 = 0;
-                for (int i9 = 0; i9 < i; i9++) {
-                    if (i9 > 0) {
-                        i8 += this.mVerticalGap;
-                    }
-                    ConstraintWidget constraintWidget3 = constraintWidgetArr[i9];
-                    if (constraintWidget3 != null) {
-                        i8 += getWidgetHeight(constraintWidget3, i3);
-                        if (i8 > i3) {
-                            break;
-                        }
-                        i5++;
-                    }
-                }
-            }
-            i4 = 0;
-        }
-        if (this.mAlignedDimensions == null) {
-            this.mAlignedDimensions = new int[2];
-        }
-        if ((i5 != 0 || i2 != 1) && (i4 != 0 || i2 != 0)) {
-            z = false;
-            while (!z) {
-                if (i2 == 0) {
-                    i5 = (int) Math.ceil(i / i4);
-                } else {
-                    i4 = (int) Math.ceil(i / i5);
-                }
-                ConstraintWidget[] constraintWidgetArr2 = this.mAlignedBiggestElementsInCols;
-                if (constraintWidgetArr2 == null || constraintWidgetArr2.length < i4) {
-                    this.mAlignedBiggestElementsInCols = new ConstraintWidget[i4];
-                } else {
-                    Arrays.fill(constraintWidgetArr2, (Object) null);
-                }
-                ConstraintWidget[] constraintWidgetArr3 = this.mAlignedBiggestElementsInRows;
-                if (constraintWidgetArr3 == null || constraintWidgetArr3.length < i5) {
-                    this.mAlignedBiggestElementsInRows = new ConstraintWidget[i5];
-                } else {
-                    Arrays.fill(constraintWidgetArr3, (Object) null);
-                }
-                for (int i10 = 0; i10 < i4; i10++) {
-                    for (int i11 = 0; i11 < i5; i11++) {
-                        int i12 = (i11 * i4) + i10;
-                        if (i2 == 1) {
-                            i12 = (i10 * i5) + i11;
-                        }
-                        if (i12 < constraintWidgetArr.length && (constraintWidget = constraintWidgetArr[i12]) != null) {
-                            int widgetWidth = getWidgetWidth(constraintWidget, i3);
-                            ConstraintWidget constraintWidget4 = this.mAlignedBiggestElementsInCols[i10];
-                            if (constraintWidget4 == null || constraintWidget4.getWidth() < widgetWidth) {
-                                this.mAlignedBiggestElementsInCols[i10] = constraintWidget;
-                            }
-                            int widgetHeight = getWidgetHeight(constraintWidget, i3);
-                            ConstraintWidget constraintWidget5 = this.mAlignedBiggestElementsInRows[i11];
-                            if (constraintWidget5 == null || constraintWidget5.getHeight() < widgetHeight) {
-                                this.mAlignedBiggestElementsInRows[i11] = constraintWidget;
-                            }
-                        }
-                    }
-                }
-                int i13 = 0;
-                for (int i14 = 0; i14 < i4; i14++) {
-                    ConstraintWidget constraintWidget6 = this.mAlignedBiggestElementsInCols[i14];
-                    if (constraintWidget6 != null) {
-                        if (i14 > 0) {
-                            i13 += this.mHorizontalGap;
-                        }
-                        i13 += getWidgetWidth(constraintWidget6, i3);
-                    }
-                }
-                int i15 = 0;
-                for (int i16 = 0; i16 < i5; i16++) {
-                    ConstraintWidget constraintWidget7 = this.mAlignedBiggestElementsInRows[i16];
-                    if (constraintWidget7 != null) {
-                        if (i16 > 0) {
-                            i15 += this.mVerticalGap;
-                        }
-                        i15 += getWidgetHeight(constraintWidget7, i3);
-                    }
-                }
-                iArr[0] = i13;
-                iArr[1] = i15;
-                if (i2 != 0) {
-                    if (i15 > i3 && i5 > 1) {
-                        i5--;
-                    }
-                } else if (i13 > i3 && i4 > 1) {
-                    i4--;
-                }
-                while (!z) {
-                }
-            }
-            int[] iArr2 = this.mAlignedDimensions;
-            iArr2[0] = i4;
-            iArr2[1] = i5;
-        }
-        z = true;
-        while (!z) {
-        }
-        int[] iArr22 = this.mAlignedDimensions;
-        iArr22[0] = i4;
-        iArr22[1] = i5;
+    private void measureAligned(androidx.constraintlayout.core.widgets.ConstraintWidget[] r11, int r12, int r13, int r14, int[] r15) {
+        /*
+            Method dump skipped, instructions count: 290
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.widgets.Flow.measureAligned(androidx.constraintlayout.core.widgets.ConstraintWidget[], int, int, int, int[]):void");
     }
 
     private void createAlignedConstraints(boolean z) {
@@ -1297,7 +938,7 @@ public class Flow extends VirtualLayout {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void addToSolver(LinearSystem linearSystem, boolean z) {
         super.addToSolver(linearSystem, z);
         boolean z2 = getParent() != null && ((ConstraintWidgetContainer) getParent()).isRtl();

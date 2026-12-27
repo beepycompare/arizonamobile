@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
 import androidx.constraintlayout.widget.VirtualLayout;
-/* loaded from: classes2.dex */
 public class Flow extends VirtualLayout {
     public static final int CHAIN_PACKED = 2;
     public static final int CHAIN_SPREAD = 0;
@@ -43,17 +42,17 @@ public class Flow extends VirtualLayout {
         super(context, attributeSet, i);
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void resolveRtl(ConstraintWidget constraintWidget, boolean z) {
         this.mFlow.applyRtl(z);
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         onMeasure(this.mFlow, i, i2);
     }
 
-    @Override // androidx.constraintlayout.widget.VirtualLayout
+    @Override
     public void onMeasure(androidx.constraintlayout.core.widgets.VirtualLayout virtualLayout, int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
@@ -67,7 +66,7 @@ public class Flow extends VirtualLayout {
         setMeasuredDimension(0, 0);
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void loadParameters(ConstraintSet.Constraint constraint, HelperWidget helperWidget, ConstraintLayout.LayoutParams layoutParams, SparseArray<ConstraintWidget> sparseArray) {
         super.loadParameters(constraint, helperWidget, layoutParams, sparseArray);
         if (helperWidget instanceof androidx.constraintlayout.core.widgets.Flow) {
@@ -78,9 +77,8 @@ public class Flow extends VirtualLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.VirtualLayout, androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         this.mFlow = new androidx.constraintlayout.core.widgets.Flow();
         if (attributeSet != null) {

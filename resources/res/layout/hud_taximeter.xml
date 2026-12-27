@@ -27,4 +27,11 @@
     <include android:id="@+id/escape" android:visibility="gone" layout="@layout/hud_counter_escape"/>
     <include android:id="@+id/tofu_cooling" android:visibility="gone" layout="@layout/hud_counter_tofu_cooling"/>
     <include android:id="@+id/race_position" android:visibility="gone" layout="@layout/hud_counter_race_position"/>
+    <include android:id="@+id/firefighter" android:visibility="gone" layout="@layout/hud_counter_firefighter_participants"/>
+    <include android:id="@+id/werewolf_role" android:visibility="gone" layout="@layout/hud_counter_werewolf_role"/>
+    <include android:id="@+id/plague_zone" android:visibility="gone" layout="@layout/hud_counter_plague_zone"/>
+    <include android:id="@+id/plague_ship" android:visibility="gone" layout="@layout/hud_counter_plague_ship"/>
+    <include android:id="@+id/ghost_rift" android:visibility="gone" layout="@layout/hud_counter_ghost_rift"/>
+    <include android:id="@+id/epidemic_zone" android:visibility="gone" layout="@layout/hud_counter_epidemic_zone"/>
+    <include android:id="@+id/team_score" android:visibility="gone" layout="@layout/hud_counter_team_score"/>
 </FrameLayout>

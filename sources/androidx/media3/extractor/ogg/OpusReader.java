@@ -13,31 +13,32 @@ import com.google.common.collect.ImmutableList;
 import java.util.Arrays;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 final class OpusReader extends StreamReader {
     private boolean firstCommentHeaderSeen;
     private static final byte[] OPUS_ID_HEADER_SIGNATURE = {79, 112, 117, 115, 72, 101, 97, 100};
     private static final byte[] OPUS_COMMENT_HEADER_SIGNATURE = {79, 112, 117, 115, 84, 97, 103, 115};
 
+    OpusReader() {
+    }
+
     public static boolean verifyBitstreamType(ParsableByteArray parsableByteArray) {
         return peekPacketStartsWith(parsableByteArray, OPUS_ID_HEADER_SIGNATURE);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.extractor.ogg.StreamReader
-    public void reset(boolean z) {
+    @Override
+    protected void reset(boolean z) {
         super.reset(z);
         if (z) {
             this.firstCommentHeaderSeen = false;
         }
     }
 
-    @Override // androidx.media3.extractor.ogg.StreamReader
+    @Override
     protected long preparePayload(ParsableByteArray parsableByteArray) {
         return convertTimeToGranule(OpusUtil.getPacketDurationUs(parsableByteArray.getData()));
     }
 
-    @Override // androidx.media3.extractor.ogg.StreamReader
+    @Override
     @EnsuresNonNullIf(expression = {"#3.format"}, result = false)
     protected boolean readHeaders(ParsableByteArray parsableByteArray, long j, StreamReader.SetupData setupData) throws ParserException {
         if (peekPacketStartsWith(parsableByteArray, OPUS_ID_HEADER_SIGNATURE)) {

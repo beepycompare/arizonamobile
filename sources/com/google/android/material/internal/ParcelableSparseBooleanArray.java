@@ -3,11 +3,9 @@ package com.google.android.material.internal;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.SparseBooleanArray;
-/* loaded from: classes4.dex */
 public class ParcelableSparseBooleanArray extends SparseBooleanArray implements Parcelable {
-    public static final Parcelable.Creator<ParcelableSparseBooleanArray> CREATOR = new Parcelable.Creator<ParcelableSparseBooleanArray>() { // from class: com.google.android.material.internal.ParcelableSparseBooleanArray.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<ParcelableSparseBooleanArray> CREATOR = new Parcelable.Creator<ParcelableSparseBooleanArray>() {
+        @Override
         public ParcelableSparseBooleanArray createFromParcel(Parcel parcel) {
             int readInt = parcel.readInt();
             ParcelableSparseBooleanArray parcelableSparseBooleanArray = new ParcelableSparseBooleanArray(readInt);
@@ -21,14 +19,13 @@ public class ParcelableSparseBooleanArray extends SparseBooleanArray implements 
             return parcelableSparseBooleanArray;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public ParcelableSparseBooleanArray[] newArray(int i) {
             return new ParcelableSparseBooleanArray[i];
         }
     };
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -47,7 +44,7 @@ public class ParcelableSparseBooleanArray extends SparseBooleanArray implements 
         }
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int[] iArr = new int[size()];
         boolean[] zArr = new boolean[size()];

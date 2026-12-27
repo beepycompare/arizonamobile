@@ -23,20 +23,18 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonateBadgesMode
 import ru.mrlargha.commonui.elements.donate.utils.BadgesType;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: DonateBadgesAdapter.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0018\u0000 \u00122\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0003\u0010\u0011\u0012B\u0007¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0016J\u0018\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0010\u0010\u000f\u001a\u00020\n2\u0006\u0010\u000e\u001a\u00020\nH\u0016¨\u0006\u0013"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBadgesModelUi;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "<init>", "()V", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "", "holder", "position", "getItemViewType", "DonateBadgesViewHolder", "DonateBadgesTimeViewHolder", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, RecyclerView.ViewHolder> {
     public static final Companion Companion = new Companion(null);
-    private static final DonateBadgesAdapter$Companion$diffUtilCallback$1 diffUtilCallback = new DiffUtil.ItemCallback<DonateBadgesModelUi>() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBadgesAdapter$Companion$diffUtilCallback$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final DonateBadgesAdapter$Companion$diffUtilCallback$1 diffUtilCallback = new DiffUtil.ItemCallback<DonateBadgesModelUi>() {
+        @Override
         public boolean areItemsTheSame(DonateBadgesModelUi oldItem, DonateBadgesModelUi newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return Intrinsics.areEqual(oldItem, newItem);
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(DonateBadgesModelUi oldItem, DonateBadgesModelUi newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -48,7 +46,7 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
         super(diffUtilCallback);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         DonateBadgesItemBinding inflate = DonateBadgesItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
@@ -61,7 +59,7 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
         return new DonateBadgesViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         if (holder instanceof DonateBadgesViewHolder) {
@@ -75,9 +73,7 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
         }
     }
 
-    /* compiled from: DonateBadgesAdapter.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\r"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter$DonateBadgesViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DonateBadgesItemBinding;", "<init>", "(Lru/mrlargha/commonui/databinding/DonateBadgesItemBinding;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonateBadgesItemBinding;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBadgesModelUi;", "(Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBadgesModelUi;)Lkotlin/Unit;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class DonateBadgesViewHolder extends RecyclerView.ViewHolder {
         private final DonateBadgesItemBinding binding;
 
@@ -85,7 +81,6 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
             return this.binding;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public DonateBadgesViewHolder(DonateBadgesItemBinding binding) {
             super(binding.getRoot());
             Intrinsics.checkNotNullParameter(binding, "binding");
@@ -110,9 +105,7 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
         }
     }
 
-    /* compiled from: DonateBadgesAdapter.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\f"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter$DonateBadgesTimeViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DonateBadgesTimeItemBinding;", "<init>", "(Lru/mrlargha/commonui/databinding/DonateBadgesTimeItemBinding;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonateBadgesTimeItemBinding;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBadgesModelUi;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class DonateBadgesTimeViewHolder extends RecyclerView.ViewHolder {
         private final DonateBadgesTimeItemBinding binding;
 
@@ -120,7 +113,6 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
             return this.binding;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public DonateBadgesTimeViewHolder(DonateBadgesTimeItemBinding binding) {
             super(binding.getRoot());
             Intrinsics.checkNotNullParameter(binding, "binding");
@@ -138,8 +130,8 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
                 donateBadgesTimeItemBinding.tvLeftTime.setText(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, timeHM, 0.0f, null, 3, null));
                 return Unit.INSTANCE;
             }
-            return new Function0() { // from class: ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateBadgesAdapter$DonateBadgesTimeViewHolder$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            return new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit onBind$lambda$0$1;
                     onBind$lambda$0$1 = DonateBadgesAdapter.DonateBadgesTimeViewHolder.onBind$lambda$0$1(DonateBadgesTimeItemBinding.this);
@@ -148,7 +140,6 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
             };
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final Unit onBind$lambda$0$1(DonateBadgesTimeItemBinding donateBadgesTimeItemBinding) {
             LinearLayout root = donateBadgesTimeItemBinding.getRoot();
             Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
@@ -157,7 +148,7 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemViewType(int i) {
         Object obj;
         Iterator<E> it = BadgesType.getEntries().iterator();
@@ -178,11 +169,9 @@ public final class DonateBadgesAdapter extends ListAdapter<DonateBadgesModelUi, 
         return badgesType.getType();
     }
 
-    /* compiled from: DonateBadgesAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter$Companion;", "", "<init>", "()V", "diffUtilCallback", "ru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter$Companion$diffUtilCallback$1", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBadgesAdapter$Companion$diffUtilCallback$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

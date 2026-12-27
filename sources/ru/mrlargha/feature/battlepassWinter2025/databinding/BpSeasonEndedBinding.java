@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class BpSeasonEndedBinding implements ViewBinding {
     public final CustomCardView btnAccept;
     public final CustomCardView btnClose;
@@ -32,7 +31,7 @@ public final class BpSeasonEndedBinding implements ViewBinding {
         this.tvTitle = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

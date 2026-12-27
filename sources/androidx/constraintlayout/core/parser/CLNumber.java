@@ -1,5 +1,4 @@
 package androidx.constraintlayout.core.parser;
-/* loaded from: classes2.dex */
 public class CLNumber extends CLElement {
     float mValue;
 
@@ -17,7 +16,7 @@ public class CLNumber extends CLElement {
         return new CLNumber(cArr);
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     protected String toJSON() {
         float f = getFloat();
         int i = (int) f;
@@ -27,7 +26,7 @@ public class CLNumber extends CLElement {
         return "" + f;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     protected String toFormattedJSON(int i, int i2) {
         StringBuilder sb = new StringBuilder();
         addIndent(sb, i);
@@ -46,7 +45,7 @@ public class CLNumber extends CLElement {
         return ((float) ((int) f)) == f;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public int getInt() {
         if (Float.isNaN(this.mValue) && hasContent()) {
             this.mValue = Integer.parseInt(content());
@@ -54,7 +53,7 @@ public class CLNumber extends CLElement {
         return (int) this.mValue;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public float getFloat() {
         if (Float.isNaN(this.mValue) && hasContent()) {
             this.mValue = Float.parseFloat(content());
@@ -66,7 +65,7 @@ public class CLNumber extends CLElement {
         this.mValue = f;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -81,7 +80,7 @@ public class CLNumber extends CLElement {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public int hashCode() {
         int hashCode = super.hashCode() * 31;
         float f = this.mValue;

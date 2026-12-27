@@ -13,7 +13,6 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.motion.utils.ViewSpline;
 import androidx.constraintlayout.widget.R;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class KeyPosition extends KeyPositionBase {
     public static final String DRAWPATH = "drawPath";
     static final int KEY_TYPE = 2;
@@ -42,7 +41,7 @@ public class KeyPosition extends KeyPositionBase {
     private float mCalculatedPositionX = Float.NaN;
     private float mCalculatedPositionY = Float.NaN;
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void addValues(HashMap<String, ViewSpline> hashMap) {
     }
 
@@ -50,7 +49,7 @@ public class KeyPosition extends KeyPositionBase {
         this.mType = 2;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void load(Context context, AttributeSet attributeSet) {
         Loader.read(this, context.obtainStyledAttributes(attributeSet, R.styleable.KeyPosition));
     }
@@ -59,7 +58,7 @@ public class KeyPosition extends KeyPositionBase {
         this.mPositionType = i;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.KeyPositionBase
+    @Override
     void calcPosition(int i, int i2, float f, float f2, float f3, float f4) {
         int i3 = this.mPositionType;
         if (i3 == 1) {
@@ -96,17 +95,17 @@ public class KeyPosition extends KeyPositionBase {
         this.mCalculatedPositionY = (int) (f2 + (f5 * f8) + (f6 * f9));
     }
 
-    @Override // androidx.constraintlayout.motion.widget.KeyPositionBase
+    @Override
     float getPositionX() {
         return this.mCalculatedPositionX;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.KeyPositionBase
+    @Override
     float getPositionY() {
         return this.mCalculatedPositionY;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.KeyPositionBase
+    @Override
     public void positionAttributes(View view, RectF rectF, RectF rectF2, float f, float f2, String[] strArr, float[] fArr) {
         int i = this.mPositionType;
         if (i == 1) {
@@ -232,13 +231,12 @@ public class KeyPosition extends KeyPositionBase {
         fArr[1] = (f2 - centerY2) / f4;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.KeyPositionBase
+    @Override
     public boolean intersects(int i, int i2, RectF rectF, RectF rectF2, float f, float f2) {
         calcPosition(i, i2, rectF.centerX(), rectF.centerY(), rectF2.centerX(), rectF2.centerY());
         return Math.abs(f - this.mCalculatedPositionX) < 20.0f && Math.abs(f2 - this.mCalculatedPositionY) < 20.0f;
     }
 
-    /* loaded from: classes2.dex */
     private static class Loader {
         private static final int CURVE_FIT = 4;
         private static final int DRAW_PATH = 5;
@@ -274,7 +272,6 @@ public class KeyPosition extends KeyPositionBase {
             sAttrMap.append(R.styleable.KeyPosition_pathMotionArc, 10);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void read(KeyPosition keyPosition, TypedArray typedArray) {
             int indexCount = typedArray.getIndexCount();
             for (int i = 0; i < indexCount; i++) {
@@ -347,7 +344,7 @@ public class KeyPosition extends KeyPositionBase {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void setValue(String str, Object obj) {
         str.hashCode();
         char c = 65535;
@@ -424,7 +421,7 @@ public class KeyPosition extends KeyPositionBase {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public Key copy(Key key) {
         super.copy(key);
         KeyPosition keyPosition = (KeyPosition) key;
@@ -442,8 +439,7 @@ public class KeyPosition extends KeyPositionBase {
         return this;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
-    /* renamed from: clone */
+    @Override
     public Key mo8643clone() {
         return new KeyPosition().copy(this);
     }

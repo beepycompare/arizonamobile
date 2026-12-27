@@ -20,9 +20,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.ranges.RangesKt;
-/* compiled from: Scroll.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B\u001f\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007¢\u0006\u0004\b\t\u0010\nJ#\u0010\u0014\u001a\u00020\u0015*\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0016¢\u0006\u0004\b\u001b\u0010\u001cJ\u001c\u0010\u001d\u001a\u00020\u001e*\u00020\u001f2\u0006\u0010\u0017\u001a\u00020 2\u0006\u0010!\u001a\u00020\u001eH\u0016J\u001c\u0010\"\u001a\u00020\u001e*\u00020\u001f2\u0006\u0010\u0017\u001a\u00020 2\u0006\u0010#\u001a\u00020\u001eH\u0016J\u001c\u0010$\u001a\u00020\u001e*\u00020\u001f2\u0006\u0010\u0017\u001a\u00020 2\u0006\u0010!\u001a\u00020\u001eH\u0016J\u001c\u0010%\u001a\u00020\u001e*\u00020\u001f2\u0006\u0010\u0017\u001a\u00020 2\u0006\u0010#\u001a\u00020\u001eH\u0016J\f\u0010&\u001a\u00020'*\u00020(H\u0016R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR\u001a\u0010\u0006\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001a\u0010\b\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\u0010\"\u0004\b\u0013\u0010\u0012¨\u0006)"}, d2 = {"Landroidx/compose/foundation/ScrollNode;", "Landroidx/compose/ui/node/LayoutModifierNode;", "Landroidx/compose/ui/node/SemanticsModifierNode;", "Landroidx/compose/ui/Modifier$Node;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/ScrollState;", "reverseScrolling", "", "isVertical", "<init>", "(Landroidx/compose/foundation/ScrollState;ZZ)V", "getState", "()Landroidx/compose/foundation/ScrollState;", "setState", "(Landroidx/compose/foundation/ScrollState;)V", "getReverseScrolling", "()Z", "setReverseScrolling", "(Z)V", "setVertical", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "minIntrinsicWidth", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "height", "minIntrinsicHeight", "width", "maxIntrinsicWidth", "maxIntrinsicHeight", "applySemantics", "", "Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ScrollNode extends Modifier.Node implements LayoutModifierNode, SemanticsModifierNode {
     public static final int $stable = 8;
     private boolean isVertical;
@@ -59,8 +57,7 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         this.isVertical = z;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo69measure3p2s80s(MeasureScope measureScope, Measurable measurable, long j) {
         CheckScrollableContainerConstraintsKt.m315checkScrollableContainerConstraintsK40F9xA(j, this.isVertical ? Orientation.Vertical : Orientation.Horizontal);
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(Constraints.m8103copyZbe2FdA$default(j, 0, this.isVertical ? Constraints.m8113getMaxWidthimpl(j) : Integer.MAX_VALUE, 0, this.isVertical ? Integer.MAX_VALUE : Constraints.m8112getMaxHeightimpl(j), 5, null));
@@ -74,16 +71,15 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         this.state.setMaxValue$foundation(height);
         this.state.setViewportSize$foundation(this.isVertical ? coerceAtMost2 : coerceAtMost);
         this.state.setContentSize$foundation(this.isVertical ? mo6818measureBRTryo0.getHeight() : mo6818measureBRTryo0.getWidth());
-        return MeasureScope.layout$default(measureScope, coerceAtMost, coerceAtMost2, null, new Function1() { // from class: androidx.compose.foundation.ScrollNode$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, coerceAtMost, coerceAtMost2, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ScrollNode.measure_3p2s80s$lambda$0(ScrollNode.this, height, mo6818measureBRTryo0, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$0(ScrollNode scrollNode, int i, final Placeable placeable, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$0(ScrollNode scrollNode, int i, final Placeable placeable, Placeable.PlacementScope placementScope) {
         int value = scrollNode.state.getValue();
         if (value < 0) {
             value = 0;
@@ -95,8 +91,8 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         boolean z = scrollNode.isVertical;
         final int i3 = z ? 0 : i2;
         final int i4 = z ? i2 : 0;
-        placementScope.withMotionFrameOfReferencePlacement(new Function1() { // from class: androidx.compose.foundation.ScrollNode$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        placementScope.withMotionFrameOfReferencePlacement(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit measure_3p2s80s$lambda$0$0;
                 measure_3p2s80s$lambda$0$0 = ScrollNode.measure_3p2s80s$lambda$0$0(Placeable.this, i3, i4, (Placeable.PlacementScope) obj);
@@ -106,13 +102,12 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit measure_3p2s80s$lambda$0$0(Placeable placeable, int i, int i2, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.placeRelativeWithLayer$default(placementScope, placeable, i, i2, 0.0f, (Function1) null, 12, (Object) null);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         if (this.isVertical) {
             i = Integer.MAX_VALUE;
@@ -120,7 +115,7 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         return intrinsicMeasurable.minIntrinsicWidth(i);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         if (!this.isVertical) {
             i = Integer.MAX_VALUE;
@@ -128,7 +123,7 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         return intrinsicMeasurable.minIntrinsicHeight(i);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         if (this.isVertical) {
             i = Integer.MAX_VALUE;
@@ -136,7 +131,7 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         return intrinsicMeasurable.maxIntrinsicWidth(i);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         if (!this.isVertical) {
             i = Integer.MAX_VALUE;
@@ -144,18 +139,18 @@ public final class ScrollNode extends Modifier.Node implements LayoutModifierNod
         return intrinsicMeasurable.maxIntrinsicHeight(i);
     }
 
-    @Override // androidx.compose.ui.node.SemanticsModifierNode
+    @Override
     public void applySemantics(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
-        ScrollAxisRange scrollAxisRange = new ScrollAxisRange(new Function0() { // from class: androidx.compose.foundation.ScrollNode$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        ScrollAxisRange scrollAxisRange = new ScrollAxisRange(new Function0() {
+            @Override
             public final Object invoke() {
                 float value;
                 ScrollNode scrollNode = ScrollNode.this;
                 return Float.valueOf(value);
             }
-        }, new Function0() { // from class: androidx.compose.foundation.ScrollNode$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 float maxValue;
                 ScrollNode scrollNode = ScrollNode.this;

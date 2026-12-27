@@ -3,7 +3,6 @@ package com.google.android.material.animation;
 import android.graphics.Matrix;
 import android.util.Property;
 import android.widget.ImageView;
-/* loaded from: classes3.dex */
 public class ImageMatrixProperty extends Property<ImageView, Matrix> {
     private final Matrix matrix;
 
@@ -12,12 +11,12 @@ public class ImageMatrixProperty extends Property<ImageView, Matrix> {
         this.matrix = new Matrix();
     }
 
-    @Override // android.util.Property
+    @Override
     public void set(ImageView imageView, Matrix matrix) {
         imageView.setImageMatrix(matrix);
     }
 
-    @Override // android.util.Property
+    @Override
     public Matrix get(ImageView imageView) {
         this.matrix.set(imageView.getImageMatrix());
         return this.matrix;

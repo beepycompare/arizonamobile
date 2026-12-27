@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutWarehouseBinding implements ViewBinding {
     public final TextView etStoreMoney;
     public final ConstraintLayout parentLayout;
@@ -23,7 +22,7 @@ public final class LayoutWarehouseBinding implements ViewBinding {
         this.rvWarehouse = rvWarehouse;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

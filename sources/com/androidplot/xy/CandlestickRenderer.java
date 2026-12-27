@@ -10,7 +10,6 @@ import com.androidplot.ui.RenderStack;
 import com.androidplot.ui.SeriesBundle;
 import com.androidplot.xy.CandlestickFormatter;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class CandlestickRenderer<FormatterType extends CandlestickFormatter> extends GroupRenderer<FormatterType> {
     protected static final int CLOSE_INDEX = 3;
     protected static final int HIGH_INDEX = 0;
@@ -20,9 +19,8 @@ public class CandlestickRenderer<FormatterType extends CandlestickFormatter> ext
     protected void doDrawLegendIcon(Canvas canvas, RectF rectF, FormatterType formattertype) {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.SeriesRenderer
-    protected /* bridge */ /* synthetic */ void doDrawLegendIcon(Canvas canvas, RectF rectF, Formatter formatter) {
+    @Override
+    protected void doDrawLegendIcon(Canvas canvas, RectF rectF, Formatter formatter) {
         doDrawLegendIcon(canvas, rectF, (RectF) ((CandlestickFormatter) formatter));
     }
 
@@ -30,7 +28,7 @@ public class CandlestickRenderer<FormatterType extends CandlestickFormatter> ext
         super(xYPlot);
     }
 
-    @Override // com.androidplot.xy.GroupRenderer
+    @Override
     public void onRender(Canvas canvas, RectF rectF, List<SeriesBundle<XYSeries, ? extends FormatterType>> list, int i, RenderStack renderStack) {
         List<SeriesBundle<XYSeries, ? extends FormatterType>> list2 = list;
         int i2 = 0;
@@ -93,11 +91,8 @@ public class CandlestickRenderer<FormatterType extends CandlestickFormatter> ext
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.CandlestickRenderer$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$CandlestickFormatter$BodyStyle;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$xy$CandlestickFormatter$BodyStyle;
 
         static {
             int[] iArr = new int[CandlestickFormatter.BodyStyle.values().length];

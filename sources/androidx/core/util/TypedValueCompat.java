@@ -5,13 +5,11 @@ import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes2.dex */
 public class TypedValueCompat {
     private static final float INCHES_PER_MM = 0.03937008f;
     private static final float INCHES_PER_PT = 0.013888889f;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ComplexDimensionUnit {
     }
 
@@ -83,9 +81,7 @@ public class TypedValueCompat {
         return deriveDimension(2, f, displayMetrics);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api34Impl {
+    private static class Api34Impl {
         private Api34Impl() {
         }
 

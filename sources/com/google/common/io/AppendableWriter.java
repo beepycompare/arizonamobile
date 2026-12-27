@@ -7,43 +7,41 @@ import java.io.IOException;
 import java.io.Writer;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 class AppendableWriter extends Writer {
     private boolean closed;
     private final Appendable target;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppendableWriter(Appendable target) {
+    AppendableWriter(Appendable target) {
         this.target = (Appendable) Preconditions.checkNotNull(target);
     }
 
-    @Override // java.io.Writer
+    @Override
     public void write(char[] cbuf, int off, int len) throws IOException {
         checkNotClosed();
         this.target.append(new String(cbuf, off, len));
     }
 
-    @Override // java.io.Writer
+    @Override
     public void write(int c) throws IOException {
         checkNotClosed();
         this.target.append((char) c);
     }
 
-    @Override // java.io.Writer
+    @Override
     public void write(String str) throws IOException {
         Preconditions.checkNotNull(str);
         checkNotClosed();
         this.target.append(str);
     }
 
-    @Override // java.io.Writer
+    @Override
     public void write(String str, int off, int len) throws IOException {
         Preconditions.checkNotNull(str);
         checkNotClosed();
         this.target.append(str, off, len + off);
     }
 
-    @Override // java.io.Writer, java.io.Flushable
+    @Override
     public void flush() throws IOException {
         checkNotClosed();
         Appendable appendable = this.target;
@@ -52,7 +50,7 @@ class AppendableWriter extends Writer {
         }
     }
 
-    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.closed = true;
         Appendable appendable = this.target;
@@ -61,21 +59,21 @@ class AppendableWriter extends Writer {
         }
     }
 
-    @Override // java.io.Writer, java.lang.Appendable
+    @Override
     public Writer append(char c) throws IOException {
         checkNotClosed();
         this.target.append(c);
         return this;
     }
 
-    @Override // java.io.Writer, java.lang.Appendable
+    @Override
     public Writer append(@CheckForNull CharSequence charSeq) throws IOException {
         checkNotClosed();
         this.target.append(charSeq);
         return this;
     }
 
-    @Override // java.io.Writer, java.lang.Appendable
+    @Override
     public Writer append(@CheckForNull CharSequence charSeq, int start, int end) throws IOException {
         checkNotClosed();
         this.target.append(charSeq, start, end);

@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentFilterBinding implements ViewBinding {
     public final ImageView btnClose;
     public final CustomCardView btnCost;
@@ -50,7 +49,7 @@ public final class MpArizonaRentFilterBinding implements ViewBinding {
         this.tvRating = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

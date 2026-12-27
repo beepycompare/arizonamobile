@@ -3,7 +3,6 @@ package androidx.media3.datasource;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes3.dex */
 public final class DataSourceInputStream extends InputStream {
     private final DataSource dataSource;
     private final DataSpec dataSpec;
@@ -25,7 +24,7 @@ public final class DataSourceInputStream extends InputStream {
         checkOpened();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read() throws IOException {
         if (read(this.singleByteArray) == -1) {
             return -1;
@@ -33,12 +32,12 @@ public final class DataSourceInputStream extends InputStream {
         return this.singleByteArray[0] & 255;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr) throws IOException {
         return read(bArr, 0, bArr.length);
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         Preconditions.checkState(!this.closed);
         checkOpened();
@@ -50,7 +49,7 @@ public final class DataSourceInputStream extends InputStream {
         return read;
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         if (this.closed) {
             return;

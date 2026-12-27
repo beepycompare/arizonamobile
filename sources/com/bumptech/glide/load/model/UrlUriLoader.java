@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class UrlUriLoader<Data> implements ModelLoader<Uri, Data> {
     private static final Set<String> SCHEMES = Collections.unmodifiableSet(new HashSet(Arrays.asList("http", Constants.SCHEME)));
     private final ModelLoader<GlideUrl, Data> urlLoader;
@@ -18,23 +17,22 @@ public class UrlUriLoader<Data> implements ModelLoader<Uri, Data> {
         this.urlLoader = modelLoader;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(Uri uri, int i, int i2, Options options) {
         return this.urlLoader.buildLoadData(new GlideUrl(uri.toString()), i, i2, options);
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Uri uri) {
         return SCHEMES.contains(uri.getScheme());
     }
 
-    /* loaded from: classes4.dex */
     public static class StreamFactory implements ModelLoaderFactory<Uri, InputStream> {
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Uri, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new UrlUriLoader(multiModelLoaderFactory.build(GlideUrl.class, InputStream.class));
         }

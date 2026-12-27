@@ -1,17 +1,15 @@
 package androidx.datastore.preferences.protobuf;
 
 import java.nio.ByteBuffer;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public abstract class BufferAllocator {
-    private static final BufferAllocator UNPOOLED = new BufferAllocator() { // from class: androidx.datastore.preferences.protobuf.BufferAllocator.1
-        @Override // androidx.datastore.preferences.protobuf.BufferAllocator
+abstract class BufferAllocator {
+    private static final BufferAllocator UNPOOLED = new BufferAllocator() {
+        @Override
         public AllocatedBuffer allocateHeapBuffer(int capacity) {
             return AllocatedBuffer.wrap(new byte[capacity]);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BufferAllocator
+        @Override
         public AllocatedBuffer allocateDirectBuffer(int capacity) {
             return AllocatedBuffer.wrap(ByteBuffer.allocateDirect(capacity));
         }

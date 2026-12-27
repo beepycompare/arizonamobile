@@ -14,35 +14,30 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.databinding.HudImprovingSkillsBinding;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: HudImprovingSkills.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.elements.hud.presentation.hud_screens.HudImprovingSkills$startProgressBarAnimation$1", f = "HudImprovingSkills.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class HudImprovingSkills$startProgressBarAnimation$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ HudImprovingSkillsBinding $binding;
-    final /* synthetic */ HudImprovingSkillsModel $improvingSkillsModel;
+final class HudImprovingSkills$startProgressBarAnimation$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final HudImprovingSkillsBinding $binding;
+    final HudImprovingSkillsModel $improvingSkillsModel;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public HudImprovingSkills$startProgressBarAnimation$1(HudImprovingSkillsBinding hudImprovingSkillsBinding, HudImprovingSkillsModel hudImprovingSkillsModel, Continuation<? super HudImprovingSkills$startProgressBarAnimation$1> continuation) {
+    HudImprovingSkills$startProgressBarAnimation$1(HudImprovingSkillsBinding hudImprovingSkillsBinding, HudImprovingSkillsModel hudImprovingSkillsModel, Continuation<? super HudImprovingSkills$startProgressBarAnimation$1> continuation) {
         super(2, continuation);
         this.$binding = hudImprovingSkillsBinding;
         this.$improvingSkillsModel = hudImprovingSkillsModel;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new HudImprovingSkills$startProgressBarAnimation$1(this.$binding, this.$improvingSkillsModel, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((HudImprovingSkills$startProgressBarAnimation$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         int proc;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -56,8 +51,8 @@ public final class HudImprovingSkills$startProgressBarAnimation$1 extends Suspen
         ProgressBar progressBar = hudImprovingSkillsBinding.progressBar;
         Intrinsics.checkNotNullExpressionValue(progressBar, "progressBar");
         proc = HudImprovingSkills.INSTANCE.getProc(hudImprovingSkillsModel.getNextExp(), hudImprovingSkillsModel.getMaxExp());
-        hudImprovingSkills.animateProgressBar(progressBar, proc, 1000L, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.HudImprovingSkills$startProgressBarAnimation$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        hudImprovingSkills.animateProgressBar(progressBar, proc, 1000L, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit invokeSuspend$lambda$0$0;
                 invokeSuspend$lambda$0$0 = HudImprovingSkills$startProgressBarAnimation$1.invokeSuspend$lambda$0$0(HudImprovingSkillsModel.this, hudImprovingSkillsBinding);
@@ -67,7 +62,6 @@ public final class HudImprovingSkills$startProgressBarAnimation$1 extends Suspen
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit invokeSuspend$lambda$0$0(HudImprovingSkillsModel hudImprovingSkillsModel, HudImprovingSkillsBinding hudImprovingSkillsBinding) {
         if (hudImprovingSkillsModel.getNextExp() == hudImprovingSkillsModel.getMaxExp()) {
             hudImprovingSkillsBinding.skillToContainer.setBackgroundResource(R.drawable.hud_improving_skills_progress_yellow_bg);

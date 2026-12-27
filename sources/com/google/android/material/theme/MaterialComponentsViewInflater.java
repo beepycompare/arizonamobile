@@ -13,29 +13,28 @@ import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.radiobutton.MaterialRadioButton;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textview.MaterialTextView;
-/* loaded from: classes.dex */
 public class MaterialComponentsViewInflater extends AppCompatViewInflater {
-    @Override // androidx.appcompat.app.AppCompatViewInflater
+    @Override
     protected AppCompatButton createButton(Context context, AttributeSet attributeSet) {
         return new MaterialButton(context, attributeSet);
     }
 
-    @Override // androidx.appcompat.app.AppCompatViewInflater
+    @Override
     protected AppCompatCheckBox createCheckBox(Context context, AttributeSet attributeSet) {
         return new MaterialCheckBox(context, attributeSet);
     }
 
-    @Override // androidx.appcompat.app.AppCompatViewInflater
+    @Override
     protected AppCompatRadioButton createRadioButton(Context context, AttributeSet attributeSet) {
         return new MaterialRadioButton(context, attributeSet);
     }
 
-    @Override // androidx.appcompat.app.AppCompatViewInflater
+    @Override
     protected AppCompatTextView createTextView(Context context, AttributeSet attributeSet) {
         return new MaterialTextView(context, attributeSet);
     }
 
-    @Override // androidx.appcompat.app.AppCompatViewInflater
+    @Override
     protected AppCompatAutoCompleteTextView createAutoCompleteTextView(Context context, AttributeSet attributeSet) {
         return new MaterialAutoCompleteTextView(context, attributeSet);
     }

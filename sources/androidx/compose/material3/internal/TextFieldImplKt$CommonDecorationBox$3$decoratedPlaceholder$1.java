@@ -24,33 +24,27 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldImpl.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1 implements Function3<Modifier, Composer, Integer, Unit> {
-    final /* synthetic */ TextStyle $bodyLarge;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $placeholder;
-    final /* synthetic */ State<Float> $placeholderAlpha;
-    final /* synthetic */ long $placeholderColor;
+final class TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1 implements Function3<Modifier, Composer, Integer, Unit> {
+    final TextStyle $bodyLarge;
+    final Function2<Composer, Integer, Unit> $placeholder;
+    final State<Float> $placeholderAlpha;
+    final long $placeholderColor;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1(State<Float> state, long j, TextStyle textStyle, Function2<? super Composer, ? super Integer, Unit> function2) {
+    TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1(State<Float> state, long j, TextStyle textStyle, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$placeholderAlpha = state;
         this.$placeholderColor = j;
         this.$bodyLarge = textStyle;
         this.$placeholder = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Modifier modifier, Composer composer, Integer num) {
         invoke(modifier, composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(State state, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(State state, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(((Number) state.getValue()).floatValue());
         return Unit.INSTANCE;
     }
@@ -72,8 +66,8 @@ public final class TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1 
         final State<Float> state = this.$placeholderAlpha;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.internal.TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TextFieldImplKt$CommonDecorationBox$3$decoratedPlaceholder$1.invoke$lambda$1$lambda$0(State.this, (GraphicsLayerScope) obj);
                 }

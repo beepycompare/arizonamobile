@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankOtherRewardsSectionBinding implements ViewBinding {
     public final LinearLayout bankOtherChestsContainer;
     public final CustomCardView bankOtherOligarchChest;
@@ -37,7 +36,7 @@ public final class BankOtherRewardsSectionBinding implements ViewBinding {
         this.bankOtherStatisticsButton = customCardView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

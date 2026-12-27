@@ -6,7 +6,6 @@ import io.reactivex.internal.subscriptions.BasicQueueSubscription;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BackpressureHelper;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableRangeLong extends Flowable<Long> {
     final long end;
     final long start;
@@ -16,7 +15,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
         this.end = j + j2;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super Long> subscriber) {
         if (subscriber instanceof ConditionalSubscriber) {
             subscriber.onSubscribe(new RangeConditionalSubscription((ConditionalSubscriber) subscriber, this.start, this.end));
@@ -25,7 +24,6 @@ public final class FlowableRangeLong extends Flowable<Long> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class BaseRangeSubscription extends BasicQueueSubscription<Long> {
         private static final long serialVersionUID = -2252972430506210021L;
         volatile boolean cancelled;
@@ -34,7 +32,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
 
         abstract void fastPath();
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public final int requestFusion(int i) {
             return i & 1;
         }
@@ -46,7 +44,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
             this.end = j2;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final Long poll() {
             long j = this.index;
             if (j == this.end) {
@@ -56,17 +54,17 @@ public final class FlowableRangeLong extends Flowable<Long> {
             return Long.valueOf(j);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final boolean isEmpty() {
             return this.index == this.end;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final void clear() {
             this.index = this.end;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             if (SubscriptionHelper.validate(j) && BackpressureHelper.add(this, j) == 0) {
                 if (j == Long.MAX_VALUE) {
@@ -77,13 +75,12 @@ public final class FlowableRangeLong extends Flowable<Long> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             this.cancelled = true;
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class RangeSubscription extends BaseRangeSubscription {
         private static final long serialVersionUID = 2587302975077663557L;
         final Subscriber<? super Long> downstream;
@@ -93,7 +90,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableRangeLong.BaseRangeSubscription
+        @Override
         void fastPath() {
             long j = this.end;
             Subscriber<? super Long> subscriber = this.downstream;
@@ -109,7 +106,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
             subscriber.onComplete();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableRangeLong.BaseRangeSubscription
+        @Override
         void slowPath(long j) {
             long j2 = this.end;
             long j3 = this.index;
@@ -142,7 +139,6 @@ public final class FlowableRangeLong extends Flowable<Long> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class RangeConditionalSubscription extends BaseRangeSubscription {
         private static final long serialVersionUID = 2587302975077663557L;
         final ConditionalSubscriber<? super Long> downstream;
@@ -152,7 +148,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
             this.downstream = conditionalSubscriber;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableRangeLong.BaseRangeSubscription
+        @Override
         void fastPath() {
             long j = this.end;
             ConditionalSubscriber<? super Long> conditionalSubscriber = this.downstream;
@@ -168,7 +164,7 @@ public final class FlowableRangeLong extends Flowable<Long> {
             conditionalSubscriber.onComplete();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableRangeLong.BaseRangeSubscription
+        @Override
         void slowPath(long j) {
             long j2 = this.end;
             long j3 = this.index;

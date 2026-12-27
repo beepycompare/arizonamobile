@@ -2,21 +2,15 @@ package androidx.datastore.core;
 
 import androidx.exifinterface.media.ExifInterface;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
-import kotlin.jvm.functions.Function1;
-import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.sync.Mutex;
 import kotlinx.coroutines.sync.MutexKt;
-/* compiled from: SingleProcessCoordinator.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J2\u0010\u000f\u001a\u0002H\u0010\"\u0004\b\u0000\u0010\u00102\u001c\u0010\u0011\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00100\u0013\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0012H\u0096@¢\u0006\u0002\u0010\u0015J8\u0010\u0016\u001a\u0002H\u0010\"\u0004\b\u0000\u0010\u00102\"\u0010\u0011\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020\u0018\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00100\u0013\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0017H\u0096@¢\u0006\u0002\u0010\u0019J\u000e\u0010\u001a\u001a\u00020\u001bH\u0096@¢\u0006\u0002\u0010\u001cJ\u000e\u0010\u001d\u001a\u00020\u001bH\u0096@¢\u0006\u0002\u0010\u001cR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001e"}, d2 = {"Landroidx/datastore/core/SingleProcessCoordinator;", "Landroidx/datastore/core/InterProcessCoordinator;", "filePath", "", "<init>", "(Ljava/lang/String;)V", "mutex", "Lkotlinx/coroutines/sync/Mutex;", "version", "Landroidx/datastore/core/AtomicInt;", "updateNotifications", "Lkotlinx/coroutines/flow/Flow;", "", "getUpdateNotifications", "()Lkotlinx/coroutines/flow/Flow;", "lock", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "tryLock", "Lkotlin/Function2;", "", "(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getVersion", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "incrementAndGetVersion", "datastore-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SingleProcessCoordinator implements InterProcessCoordinator {
     private final String filePath;
     private final Mutex mutex;
@@ -31,171 +25,176 @@ public final class SingleProcessCoordinator implements InterProcessCoordinator {
         this.updateNotifications = FlowKt.flow(new SingleProcessCoordinator$updateNotifications$1(null));
     }
 
-    @Override // androidx.datastore.core.InterProcessCoordinator
+    @Override
     public Flow<Unit> getUpdateNotifications() {
         return this.updateNotifications;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0057, code lost:
-        if (r8 == r1) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0064, code lost:
-        if (r8 != r1) goto L13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
-        return r1;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0048  */
-    /* JADX WARN: Type inference failed for: r6v0, types: [androidx.datastore.core.SingleProcessCoordinator] */
-    /* JADX WARN: Type inference failed for: r6v1, types: [kotlinx.coroutines.sync.Mutex] */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v4, types: [kotlinx.coroutines.sync.Mutex] */
-    @Override // androidx.datastore.core.InterProcessCoordinator
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public <T> Object lock(Function1<? super Continuation<? super T>, ? extends Object> function1, Continuation<? super T> continuation) {
-        SingleProcessCoordinator$lock$1 singleProcessCoordinator$lock$1;
-        int i;
-        Mutex mutex;
-        try {
-            if (continuation instanceof SingleProcessCoordinator$lock$1) {
-                singleProcessCoordinator$lock$1 = (SingleProcessCoordinator$lock$1) continuation;
-                if ((singleProcessCoordinator$lock$1.label & Integer.MIN_VALUE) != 0) {
-                    singleProcessCoordinator$lock$1.label -= Integer.MIN_VALUE;
-                    Object obj = singleProcessCoordinator$lock$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = singleProcessCoordinator$lock$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        Mutex mutex2 = this.mutex;
-                        singleProcessCoordinator$lock$1.L$0 = function1;
-                        singleProcessCoordinator$lock$1.L$1 = mutex2;
-                        singleProcessCoordinator$lock$1.label = 1;
-                        Object lock = mutex2.lock(null, singleProcessCoordinator$lock$1);
-                        mutex = mutex2;
-                    } else if (i != 1) {
-                        if (i == 2) {
-                            Mutex mutex3 = (Mutex) singleProcessCoordinator$lock$1.L$0;
-                            ResultKt.throwOnFailure(obj);
-                            this = mutex3;
-                            return obj;
-                        }
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        function1 = (Function1) singleProcessCoordinator$lock$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        mutex = (Mutex) singleProcessCoordinator$lock$1.L$1;
-                    }
-                    singleProcessCoordinator$lock$1.L$0 = mutex;
-                    singleProcessCoordinator$lock$1.L$1 = null;
-                    singleProcessCoordinator$lock$1.label = 2;
-                    obj = function1.invoke(singleProcessCoordinator$lock$1);
-                    this = mutex;
-                }
-            }
-            if (i != 0) {
-            }
-            singleProcessCoordinator$lock$1.L$0 = mutex;
-            singleProcessCoordinator$lock$1.L$1 = null;
-            singleProcessCoordinator$lock$1.label = 2;
-            obj = function1.invoke(singleProcessCoordinator$lock$1);
-            this = mutex;
-        } finally {
-            this.unlock(null);
-        }
-        singleProcessCoordinator$lock$1 = new SingleProcessCoordinator$lock$1(this, continuation);
-        Object obj2 = singleProcessCoordinator$lock$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = singleProcessCoordinator$lock$1.label;
+    public <T> java.lang.Object lock(kotlin.jvm.functions.Function1<? super kotlin.coroutines.Continuation<? super T>, ? extends java.lang.Object> r7, kotlin.coroutines.Continuation<? super T> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof androidx.datastore.core.SingleProcessCoordinator$lock$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            androidx.datastore.core.SingleProcessCoordinator$lock$1 r0 = (androidx.datastore.core.SingleProcessCoordinator$lock$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            androidx.datastore.core.SingleProcessCoordinator$lock$1 r0 = new androidx.datastore.core.SingleProcessCoordinator$lock$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            r5 = 0
+            if (r2 == 0) goto L48
+            if (r2 == r4) goto L3c
+            if (r2 != r3) goto L34
+            java.lang.Object r6 = r0.L$0
+            kotlinx.coroutines.sync.Mutex r6 = (kotlinx.coroutines.sync.Mutex) r6
+            kotlin.ResultKt.throwOnFailure(r8)     // Catch: java.lang.Throwable -> L32
+            goto L67
+        L32:
+            r7 = move-exception
+            goto L6b
+        L34:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L3c:
+            java.lang.Object r6 = r0.L$1
+            kotlinx.coroutines.sync.Mutex r6 = (kotlinx.coroutines.sync.Mutex) r6
+            java.lang.Object r7 = r0.L$0
+            kotlin.jvm.functions.Function1 r7 = (kotlin.jvm.functions.Function1) r7
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L5a
+        L48:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.sync.Mutex r6 = r6.mutex
+            r0.L$0 = r7
+            r0.L$1 = r6
+            r0.label = r4
+            java.lang.Object r8 = r6.lock(r5, r0)
+            if (r8 != r1) goto L5a
+            goto L66
+        L5a:
+            r0.L$0 = r6     // Catch: java.lang.Throwable -> L32
+            r0.L$1 = r5     // Catch: java.lang.Throwable -> L32
+            r0.label = r3     // Catch: java.lang.Throwable -> L32
+            java.lang.Object r8 = r7.invoke(r0)     // Catch: java.lang.Throwable -> L32
+            if (r8 != r1) goto L67
+        L66:
+            return r1
+        L67:
+            r6.unlock(r5)
+            return r8
+        L6b:
+            r6.unlock(r5)
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.core.SingleProcessCoordinator.lock(kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0066  */
-    @Override // androidx.datastore.core.InterProcessCoordinator
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public <T> Object tryLock(Function2<? super Boolean, ? super Continuation<? super T>, ? extends Object> function2, Continuation<? super T> continuation) {
-        SingleProcessCoordinator$tryLock$1 singleProcessCoordinator$tryLock$1;
-        int i;
-        Mutex mutex;
-        boolean z;
-        Throwable th;
-        if (continuation instanceof SingleProcessCoordinator$tryLock$1) {
-            singleProcessCoordinator$tryLock$1 = (SingleProcessCoordinator$tryLock$1) continuation;
-            if ((singleProcessCoordinator$tryLock$1.label & Integer.MIN_VALUE) != 0) {
-                singleProcessCoordinator$tryLock$1.label -= Integer.MIN_VALUE;
-                Object obj = singleProcessCoordinator$tryLock$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = singleProcessCoordinator$tryLock$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    Mutex mutex2 = this.mutex;
-                    boolean tryLock = mutex2.tryLock(null);
-                    try {
-                        Boolean boxBoolean = Boxing.boxBoolean(tryLock);
-                        singleProcessCoordinator$tryLock$1.L$0 = mutex2;
-                        singleProcessCoordinator$tryLock$1.Z$0 = tryLock;
-                        singleProcessCoordinator$tryLock$1.label = 1;
-                        Object invoke = function2.invoke(boxBoolean, singleProcessCoordinator$tryLock$1);
-                        if (invoke == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        mutex = mutex2;
-                        z = tryLock;
-                        obj = invoke;
-                    } catch (Throwable th2) {
-                        mutex = mutex2;
-                        z = tryLock;
-                        th = th2;
-                        if (z) {
-                        }
-                        throw th;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    z = singleProcessCoordinator$tryLock$1.Z$0;
-                    mutex = (Mutex) singleProcessCoordinator$tryLock$1.L$0;
-                    try {
-                        ResultKt.throwOnFailure(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (z) {
-                            mutex.unlock(null);
-                        }
-                        throw th;
-                    }
-                }
-                if (z) {
-                    mutex.unlock(null);
-                }
-                return obj;
-            }
-        }
-        singleProcessCoordinator$tryLock$1 = new SingleProcessCoordinator$tryLock$1(this, continuation);
-        Object obj2 = singleProcessCoordinator$tryLock$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = singleProcessCoordinator$tryLock$1.label;
-        if (i != 0) {
-        }
-        if (z) {
-        }
-        return obj2;
+    public <T> java.lang.Object tryLock(kotlin.jvm.functions.Function2<? super java.lang.Boolean, ? super kotlin.coroutines.Continuation<? super T>, ? extends java.lang.Object> r7, kotlin.coroutines.Continuation<? super T> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof androidx.datastore.core.SingleProcessCoordinator$tryLock$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            androidx.datastore.core.SingleProcessCoordinator$tryLock$1 r0 = (androidx.datastore.core.SingleProcessCoordinator$tryLock$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            androidx.datastore.core.SingleProcessCoordinator$tryLock$1 r0 = new androidx.datastore.core.SingleProcessCoordinator$tryLock$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 0
+            r4 = 1
+            if (r2 == 0) goto L3b
+            if (r2 != r4) goto L33
+            boolean r6 = r0.Z$0
+            java.lang.Object r7 = r0.L$0
+            kotlinx.coroutines.sync.Mutex r7 = (kotlinx.coroutines.sync.Mutex) r7
+            kotlin.ResultKt.throwOnFailure(r8)     // Catch: java.lang.Throwable -> L31
+            goto L59
+        L31:
+            r8 = move-exception
+            goto L64
+        L33:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L3b:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.sync.Mutex r6 = r6.mutex
+            boolean r8 = r6.tryLock(r3)
+            java.lang.Boolean r2 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r8)     // Catch: java.lang.Throwable -> L5f
+            r0.L$0 = r6     // Catch: java.lang.Throwable -> L5f
+            r0.Z$0 = r8     // Catch: java.lang.Throwable -> L5f
+            r0.label = r4     // Catch: java.lang.Throwable -> L5f
+            java.lang.Object r7 = r7.invoke(r2, r0)     // Catch: java.lang.Throwable -> L5f
+            if (r7 != r1) goto L55
+            return r1
+        L55:
+            r5 = r7
+            r7 = r6
+            r6 = r8
+            r8 = r5
+        L59:
+            if (r6 == 0) goto L5e
+            r7.unlock(r3)
+        L5e:
+            return r8
+        L5f:
+            r7 = move-exception
+            r5 = r7
+            r7 = r6
+            r6 = r8
+            r8 = r5
+        L64:
+            if (r6 == 0) goto L69
+            r7.unlock(r3)
+        L69:
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.core.SingleProcessCoordinator.tryLock(kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    @Override // androidx.datastore.core.InterProcessCoordinator
+    @Override
     public Object getVersion(Continuation<? super Integer> continuation) {
         return Boxing.boxInt(this.version.get());
     }
 
-    @Override // androidx.datastore.core.InterProcessCoordinator
+    @Override
     public Object incrementAndGetVersion(Continuation<? super Integer> continuation) {
         return Boxing.boxInt(this.version.incrementAndGet());
     }

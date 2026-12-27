@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/office_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/office_background" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_background" android:scaleType="fitXY"/>
+    <FrameLayout android:layout_gravity="center" android:id="@+id/office_board" android:layout_width="@dimen/_280sdp" android:layout_height="@dimen/_160sdp" android:elevation="@dimen/_1sdp">
+        <ImageView android:id="@+id/office_grid_overlay" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_grid_overlay" android:scaleType="fitXY" android:alpha="0.1"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <FrameLayout android:id="@+id/office_fragment_one" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/office_fragment_image_one" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_fragment_1" android:scaleType="fitXY" android:alpha="0.05"/>
+                    <include android:id="@+id/office_fragment_target_one" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/_1sdp" layout="@layout/blueprint_office_fragment_target"/>
+                </FrameLayout>
+                <FrameLayout android:id="@+id/office_fragment_two" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/office_fragment_image_two" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_fragment_2" android:scaleType="fitXY" android:alpha="0.05"/>
+                    <include android:id="@+id/office_fragment_target_two" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/_1sdp" layout="@layout/blueprint_office_fragment_target"/>
+                </FrameLayout>
+                <FrameLayout android:id="@+id/office_fragment_three" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/office_fragment_image_three" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_fragment_3" android:scaleType="fitXY" android:alpha="0.05"/>
+                    <include android:id="@+id/office_fragment_target_three" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/_1sdp" layout="@layout/blueprint_office_fragment_target"/>
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <FrameLayout android:id="@+id/office_fragment_four" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/office_fragment_image_four" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_fragment_4" android:scaleType="fitXY" android:alpha="0.05"/>
+                    <include android:id="@+id/office_fragment_target_four" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/_1sdp" layout="@layout/blueprint_office_fragment_target"/>
+                </FrameLayout>
+                <FrameLayout android:id="@+id/office_fragment_five" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/office_fragment_image_five" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_fragment_5" android:scaleType="fitXY" android:alpha="0.05"/>
+                    <include android:id="@+id/office_fragment_target_five" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/_1sdp" layout="@layout/blueprint_office_fragment_target"/>
+                </FrameLayout>
+                <FrameLayout android:id="@+id/office_fragment_six" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                    <ImageView android:id="@+id/office_fragment_image_six" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/office_fragment_6" android:scaleType="fitXY" android:alpha="0.05"/>
+                    <include android:id="@+id/office_fragment_target_six" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="@dimen/_1sdp" layout="@layout/blueprint_office_fragment_target"/>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/office_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_35sdp">
+        <TextView android:textSize="@dimen/_14sdp" android:textColor="@android:color/white" android:id="@+id/office_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blueprint_office_title" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="#80ffffff" android:id="@+id/office_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:text="@string/blueprint_office_subtitle" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+    </LinearLayout>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/office_info_panel" android:padding="@dimen/_6sdp" android:layout_width="@dimen/_98sdp" android:layout_height="@dimen/_53sdp" android:layout_marginTop="@dimen/_10sdp" android:layout_marginStart="@dimen/_14sdp" app:backgroundMainColor="#cc000000" app:corners="@dimen/_2sdp">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_7sdp">
+                <ImageView android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/office_ic_info"/>
+                <TextView android:textSize="@dimen/_7sdp" android:textColor="#e4e9f6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blueprint_office_info_title" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_3sdp"/>
+            </LinearLayout>
+            <View android:background="#33ffffff" android:layout_width="match_parent" android:layout_height="@dimen/_1sdp" android:layout_marginTop="@dimen/_5sdp"/>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="#e4e9f6" android:id="@+id/office_info_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:text="@string/blueprint_office_info_initial" android:includeFontPadding="false" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/heading_now_64_regular"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|bottom" android:id="@+id/office_rewards_panel" android:paddingTop="@dimen/_7sdp" android:paddingBottom="@dimen/_7sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:paddingStart="@dimen/_9sdp" android:paddingEnd="@dimen/_9sdp" android:layout_marginEnd="@dimen/_24sdp" app:backgroundMainColor="#cc000000" app:corners="@dimen/_3sdp">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="#e4e9f6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blueprint_rewards_title" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/office_money_container" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="@dimen/_8sdp" android:layout_height="@dimen/_8sdp" android:src="@drawable/blueprint_ic_rub"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/office_money_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_3sdp"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/office_experience_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_7sdp">
+                    <ImageView android:layout_width="@dimen/_8sdp" android:layout_height="@dimen/_8sdp" android:src="@drawable/blueprint_ic_rank"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/office_experience_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_3sdp"/>
+                    <TextView android:textSize="@dimen/_4sdp" android:textColor="#80ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blueprint_rewards_experience" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_2sdp"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/office_drafts_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_7sdp">
+                    <ImageView android:layout_width="@dimen/_9sdp" android:layout_height="@dimen/_9sdp" android:src="@drawable/blueprint_ic_folder_blueprint"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/office_drafts_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_3sdp"/>
+                    <TextView android:textSize="@dimen/_4sdp" android:textColor="#80ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/blueprint_rewards_drafts" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_2sdp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|top" android:id="@+id/office_btn_close" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp" android:layout_marginTop="@dimen/_10sdp" android:contentDescription="@string/blueprint_office_close" android:layout_marginEnd="@dimen/_11sdp" app:backgroundMainColor="@android:color/white" app:corners="@dimen/_7sdp">
+        <ImageView android:layout_gravity="center" android:layout_width="@dimen/_11sdp" android:layout_height="@dimen/_11sdp" android:src="@drawable/office_ic_close"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

@@ -33,7 +33,6 @@ import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public class EventLogger implements AnalyticsListener {
     private static final Joiner COMMA_JOINER = Joiner.on(", ");
     private static final String DEFAULT_TAG = "EventLogger";
@@ -73,52 +72,52 @@ public class EventLogger implements AnalyticsListener {
         this(str);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onIsLoadingChanged(AnalyticsListener.EventTime eventTime, boolean z) {
         logd(eventTime, "loading", Boolean.toString(z));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPlaybackStateChanged(AnalyticsListener.EventTime eventTime, int i) {
         logd(eventTime, RemoteConfigConstants.ResponseFieldKey.STATE, getStateString(i));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPlayWhenReadyChanged(AnalyticsListener.EventTime eventTime, boolean z, int i) {
         logd(eventTime, "playWhenReady", z + ", " + getPlayWhenReadyChangeReasonString(i));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPlaybackSuppressionReasonChanged(AnalyticsListener.EventTime eventTime, int i) {
         logd(eventTime, "playbackSuppressionReason", getPlaybackSuppressionReasonString(i));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onIsPlayingChanged(AnalyticsListener.EventTime eventTime, boolean z) {
         logd(eventTime, "isPlaying", Boolean.toString(z));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onRepeatModeChanged(AnalyticsListener.EventTime eventTime, int i) {
         logd(eventTime, "repeatMode", getRepeatModeString(i));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onShuffleModeChanged(AnalyticsListener.EventTime eventTime, boolean z) {
         logd(eventTime, "shuffleModeEnabled", Boolean.toString(z));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPositionDiscontinuity(AnalyticsListener.EventTime eventTime, Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, int i) {
         logd(eventTime, "positionDiscontinuity", "reason=" + getDiscontinuityReasonString(i) + ", PositionInfo:old [" + positionInfo + "], PositionInfo:new [" + positionInfo2 + "]");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPlaybackParametersChanged(AnalyticsListener.EventTime eventTime, PlaybackParameters playbackParameters) {
         logd(eventTime, "playbackParameters", playbackParameters.toString());
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onTimelineChanged(AnalyticsListener.EventTime eventTime, int i) {
         int periodCount = eventTime.timeline.getPeriodCount();
         int windowCount = eventTime.timeline.getWindowCount();
@@ -140,17 +139,17 @@ public class EventLogger implements AnalyticsListener {
         logd("]");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onMediaItemTransition(AnalyticsListener.EventTime eventTime, MediaItem mediaItem, int i) {
         logd("mediaItem [" + getEventTimeString(eventTime) + ", reason=" + getMediaItemTransitionReasonString(i) + "]");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onPlayerError(AnalyticsListener.EventTime eventTime, PlaybackException playbackException) {
         loge(eventTime, "playerFailed", playbackException);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onTracksChanged(AnalyticsListener.EventTime eventTime, Tracks tracks) {
         Metadata metadata;
         logd("tracks [" + getEventTimeString(eventTime));
@@ -178,114 +177,114 @@ public class EventLogger implements AnalyticsListener {
         logd("]");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onMetadata(AnalyticsListener.EventTime eventTime, Metadata metadata) {
         logd("metadata [" + getEventTimeString(eventTime));
         printMetadata(metadata, "  ");
         logd("]");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioEnabled(AnalyticsListener.EventTime eventTime, DecoderCounters decoderCounters) {
         logd(eventTime, "audioEnabled");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioDecoderInitialized(AnalyticsListener.EventTime eventTime, String str, long j, long j2) {
         logd(eventTime, "audioDecoderInitialized", str);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioInputFormatChanged(AnalyticsListener.EventTime eventTime, Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
         logd(eventTime, "audioInputFormat", Format.toLogString(format));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioUnderrun(AnalyticsListener.EventTime eventTime, int i, long j, long j2) {
         loge(eventTime, "audioTrackUnderrun", i + ", " + j + ", " + j2, null);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioDecoderReleased(AnalyticsListener.EventTime eventTime, String str) {
         logd(eventTime, "audioDecoderReleased", str);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioDisabled(AnalyticsListener.EventTime eventTime, DecoderCounters decoderCounters) {
         logd(eventTime, "audioDisabled");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioSessionIdChanged(AnalyticsListener.EventTime eventTime, int i) {
         logd(eventTime, "audioSessionId", Integer.toString(i));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioAttributesChanged(AnalyticsListener.EventTime eventTime, AudioAttributes audioAttributes) {
         logd(eventTime, "audioAttributes", audioAttributes.contentType + StringUtils.COMMA + audioAttributes.flags + StringUtils.COMMA + audioAttributes.usage + StringUtils.COMMA + audioAttributes.allowedCapturePolicy);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onSkipSilenceEnabledChanged(AnalyticsListener.EventTime eventTime, boolean z) {
         logd(eventTime, "skipSilenceEnabled", Boolean.toString(z));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVolumeChanged(AnalyticsListener.EventTime eventTime, float f) {
         logd(eventTime, "volume", Float.toString(f));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioTrackInitialized(AnalyticsListener.EventTime eventTime, AudioSink.AudioTrackConfig audioTrackConfig) {
         logd(eventTime, "audioTrackInit", getAudioTrackConfigString(audioTrackConfig));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioTrackReleased(AnalyticsListener.EventTime eventTime, AudioSink.AudioTrackConfig audioTrackConfig) {
         logd(eventTime, "audioTrackReleased", getAudioTrackConfigString(audioTrackConfig));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onAudioPositionAdvancing(AnalyticsListener.EventTime eventTime, long j) {
         logd(eventTime, "audioPositionAdvancing", "since " + getTimeString(((j - System.currentTimeMillis()) + SystemClock.elapsedRealtime()) - this.startTimeMs));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoEnabled(AnalyticsListener.EventTime eventTime, DecoderCounters decoderCounters) {
         logd(eventTime, "videoEnabled");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoDecoderInitialized(AnalyticsListener.EventTime eventTime, String str, long j, long j2) {
         logd(eventTime, "videoDecoderInitialized", str);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoInputFormatChanged(AnalyticsListener.EventTime eventTime, Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
         logd(eventTime, "videoInputFormat", Format.toLogString(format));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDroppedVideoFrames(AnalyticsListener.EventTime eventTime, int i, long j) {
         logd(eventTime, "droppedFrames", Integer.toString(i));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoDecoderReleased(AnalyticsListener.EventTime eventTime, String str) {
         logd(eventTime, "videoDecoderReleased", str);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoDisabled(AnalyticsListener.EventTime eventTime, DecoderCounters decoderCounters) {
         logd(eventTime, "videoDisabled");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onRenderedFirstFrame(AnalyticsListener.EventTime eventTime, Object obj, long j) {
         logd(eventTime, "renderedFirstFrame", String.valueOf(obj));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onVideoSizeChanged(AnalyticsListener.EventTime eventTime, VideoSize videoSize) {
         StringBuilder sb = new StringBuilder("w=" + videoSize.width + ", h=" + videoSize.height);
         if (videoSize.pixelWidthHeightRatio != 1.0f) {
@@ -294,62 +293,62 @@ public class EventLogger implements AnalyticsListener {
         logd(eventTime, "videoSize", sb.toString());
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onLoadError(AnalyticsListener.EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
         printInternalError(eventTime, "loadError", iOException);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onSurfaceSizeChanged(AnalyticsListener.EventTime eventTime, int i, int i2) {
         logd(eventTime, "surfaceSize", "w=" + i + ", h=" + i2);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onUpstreamDiscarded(AnalyticsListener.EventTime eventTime, MediaLoadData mediaLoadData) {
         logd(eventTime, "upstreamDiscarded", Format.toLogString(mediaLoadData.trackFormat));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDownstreamFormatChanged(AnalyticsListener.EventTime eventTime, MediaLoadData mediaLoadData) {
         logd(eventTime, "downstreamFormat", Format.toLogString(mediaLoadData.trackFormat));
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmSessionAcquired(AnalyticsListener.EventTime eventTime, int i) {
         logd(eventTime, "drmSessionAcquired", "state=" + i);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmSessionManagerError(AnalyticsListener.EventTime eventTime, Exception exc) {
         printInternalError(eventTime, "drmSessionManagerError", exc);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmKeysRestored(AnalyticsListener.EventTime eventTime) {
         logd(eventTime, "drmKeysRestored");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmKeysRemoved(AnalyticsListener.EventTime eventTime) {
         logd(eventTime, "drmKeysRemoved");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmKeysLoaded(AnalyticsListener.EventTime eventTime, KeyRequestInfo keyRequestInfo) {
         logd(eventTime, "drmKeysLoaded");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDrmSessionReleased(AnalyticsListener.EventTime eventTime) {
         logd(eventTime, "drmSessionReleased");
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onRendererReadyChanged(AnalyticsListener.EventTime eventTime, int i, int i2, boolean z) {
         logd(eventTime, "rendererReady", "rendererIndex=" + i + ", " + Util.getTrackTypeString(i2) + ", " + z);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.AnalyticsListener
+    @Override
     public void onDroppedSeeksWhileScrubbing(AnalyticsListener.EventTime eventTime, int i) {
         logd(eventTime, "droppedSeeksWhileScrubbing", Integer.toString(i));
     }
@@ -622,9 +621,9 @@ public class EventLogger implements AnalyticsListener {
                 return "mono";
             case 12:
                 return "stereo";
-            case ComposerKt.providerMapsKey /* 204 */:
+            case ComposerKt.providerMapsKey:
                 return "quad";
-            case LauncherApkNetworkPolicy.IPV6_UNIQUE_LOCAL_PREFIX /* 252 */:
+            case LauncherApkNetworkPolicy.IPV6_UNIQUE_LOCAL_PREFIX:
                 return "5.1";
             case 6396:
                 return "7.1";

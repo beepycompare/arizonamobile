@@ -20,7 +20,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T, T> {
     final Function<? super T, ? extends Publisher<U>> debounceSelector;
 
@@ -29,14 +28,12 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
         this.debounceSelector = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new DebounceSubscriber(new SerializedSubscriber(subscriber), this.debounceSelector));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DebounceSubscriber<T, U> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
+    static final class DebounceSubscriber<T, U> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 6725975399620862591L;
         final Function<? super T, ? extends Publisher<U>> debounceSelector;
         final AtomicReference<Disposable> debouncer = new AtomicReference<>();
@@ -50,7 +47,7 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
             this.debounceSelector = function;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -59,7 +56,7 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -83,13 +80,13 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             DisposableHelper.dispose(this.debouncer);
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -107,14 +104,14 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
             DisposableHelper.dispose(this.debouncer);
@@ -132,7 +129,6 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        /* loaded from: classes5.dex */
         static final class DebounceInnerSubscriber<T, U> extends DisposableSubscriber<U> {
             boolean done;
             final long index;
@@ -146,7 +142,7 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
                 this.value = t;
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onNext(U u) {
                 if (this.done) {
                     return;
@@ -162,7 +158,7 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
                 }
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onError(Throwable th) {
                 if (this.done) {
                     RxJavaPlugins.onError(th);
@@ -172,7 +168,7 @@ public final class FlowableDebounce<T, U> extends AbstractFlowableWithUpstream<T
                 this.parent.onError(th);
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onComplete() {
                 if (this.done) {
                     return;

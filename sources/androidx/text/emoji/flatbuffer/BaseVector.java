@@ -1,7 +1,6 @@
 package androidx.text.emoji.flatbuffer;
 
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public class BaseVector {
     protected ByteBuffer bb;
     private int element_size;
@@ -12,13 +11,11 @@ public class BaseVector {
         return this.vector;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int __element(int i) {
+    protected int __element(int i) {
         return this.vector + (i * this.element_size);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void __reset(int i, int i2, ByteBuffer byteBuffer) {
+    protected void __reset(int i, int i2, ByteBuffer byteBuffer) {
         this.bb = byteBuffer;
         if (byteBuffer != null) {
             this.vector = i;

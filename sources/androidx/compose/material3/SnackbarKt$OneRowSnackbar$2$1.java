@@ -17,24 +17,19 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Snackbar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SnackbarKt$OneRowSnackbar$2$1 implements MeasurePolicy {
-    final /* synthetic */ String $actionTag;
-    final /* synthetic */ String $dismissActionTag;
-    final /* synthetic */ String $textTag;
+final class SnackbarKt$OneRowSnackbar$2$1 implements MeasurePolicy {
+    final String $actionTag;
+    final String $dismissActionTag;
+    final String $textTag;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SnackbarKt$OneRowSnackbar$2$1(String str, String str2, String str3) {
+    SnackbarKt$OneRowSnackbar$2$1(String str, String str2, String str3) {
         this.$actionTag = str;
         this.$dismissActionTag = str2;
         this.$textTag = str3;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         float f;
         Measurable measurable;
@@ -132,8 +127,8 @@ public final class SnackbarKt$OneRowSnackbar$2$1 implements MeasurePolicy {
                 final int i14 = i2;
                 final int height4 = mo6818measureBRTryo02 != null ? (i13 - mo6818measureBRTryo02.getHeight()) / 2 : 0;
                 final Placeable placeable = mo6818measureBRTryo0;
-                return MeasureScope.layout$default(measureScope2, min, i13, null, new Function1() { // from class: androidx.compose.material3.SnackbarKt$OneRowSnackbar$2$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                return MeasureScope.layout$default(measureScope2, min, i13, null, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return SnackbarKt$OneRowSnackbar$2$1.measure_3p2s80s$lambda$4(Placeable.this, i14, mo6818measureBRTryo02, i10, height4, placeable, i11, i12, (Placeable.PlacementScope) obj);
                     }
@@ -147,8 +142,7 @@ public final class SnackbarKt$OneRowSnackbar$2$1 implements MeasurePolicy {
         throw new KotlinNothingValueException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$4(Placeable placeable, int i, Placeable placeable2, int i2, int i3, Placeable placeable3, int i4, int i5, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$4(Placeable placeable, int i, Placeable placeable2, int i2, int i3, Placeable placeable3, int i4, int i5, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable, 0, i, 0.0f, 4, null);
         if (placeable2 != null) {
             Placeable.PlacementScope.placeRelative$default(placementScope, placeable2, i2, i3, 0.0f, 4, null);

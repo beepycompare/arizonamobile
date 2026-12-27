@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/neighbor_game_task_screen" android:layout_width="match_parent" android:layout_height="match_parent">
-    <com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView android:id="@+id/mapView" android:layout_width="match_parent" android:layout_height="match_parent"/>
-    <com.arizonagames.feature.arizona.family.GridOverlayView android:id="@+id/overlayView" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"/>
-</androidx.constraintlayout.widget.ConstraintLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:id="@+id/family_map" android:paddingTop="@dimen/_16sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@+id/map_controls" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/map_city_tabs" android:padding="@dimen/_4sdp" android:layout_width="@dimen/_367sdp" android:layout_height="@dimen/_35sdp" app:backgroundMainColor="#0dffffff" app:corners="@dimen/_8sdp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/tab_las_venturas" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" app:backgroundMainColor="#1affffff" app:corners="@dimen/_6sdp">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/white" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/family_map_tab_las_venturas" android:fontFamily="@font/pfdindisplaypro_regular"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/tab_san_fierro" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_4sdp" app:backgroundMainColor="#00000000" app:corners="@dimen/_6sdp">
+                    <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/white" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/family_map_tab_san_fierro" android:fontFamily="@font/pfdindisplaypro_regular"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </LinearLayout>
+        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        <TextView android:textSize="@dimen/_9sdp" android:textColor="#ababab" android:gravity="center" android:id="@+id/map_conditions" android:layout_width="@dimen/_367sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:includeFontPadding="false" android:fontFamily="@font/pfdindisplaypro_regular"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/map_viewport" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_10sdp" android:layout_weight="1">
+        <com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView android:id="@+id/mapView" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.22"/>
+        <com.arizonagames.feature.arizona.family.GridOverlayView android:id="@+id/overlayView" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    </FrameLayout>
+</LinearLayout>

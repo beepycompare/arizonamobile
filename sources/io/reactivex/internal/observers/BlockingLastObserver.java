@@ -1,12 +1,11 @@
 package io.reactivex.internal.observers;
-/* loaded from: classes5.dex */
 public final class BlockingLastObserver<T> extends BlockingBaseObserver<T> {
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         this.value = t;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         this.value = null;
         this.error = th;

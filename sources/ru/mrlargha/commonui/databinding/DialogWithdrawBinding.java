@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class DialogWithdrawBinding implements ViewBinding {
     public final ImageView btnCancel;
     public final CustomCardView btnMinus;
@@ -42,7 +41,7 @@ public final class DialogWithdrawBinding implements ViewBinding {
         this.withdraw = withdraw;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

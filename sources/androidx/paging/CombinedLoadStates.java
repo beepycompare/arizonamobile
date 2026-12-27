@@ -5,9 +5,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: CombinedLoadStates.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001B3\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b\t\u0010\nJ\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\u0018H\u0016J-\u0010\u0019\u001a\u00020\u001a2\u001e\u0010\u001b\u001a\u001a\u0012\u0004\u0012\u00020\u001d\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u001a0\u001cH\u0000¢\u0006\u0002\b\u001eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\fR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0011\u0010\u001f\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u0013\u0010!\u001a\u00020\u00138\u0007¢\u0006\b\n\u0000\u001a\u0004\b!\u0010 ¨\u0006\""}, d2 = {"Landroidx/paging/CombinedLoadStates;", "", "refresh", "Landroidx/paging/LoadState;", "prepend", "append", "source", "Landroidx/paging/LoadStates;", "mediator", "<init>", "(Landroidx/paging/LoadState;Landroidx/paging/LoadState;Landroidx/paging/LoadState;Landroidx/paging/LoadStates;Landroidx/paging/LoadStates;)V", "getRefresh", "()Landroidx/paging/LoadState;", "getPrepend", "getAppend", "getSource", "()Landroidx/paging/LoadStates;", "getMediator", "equals", "", "other", "hashCode", "", "toString", "", "forEach", "", "op", "Lkotlin/Function3;", "Landroidx/paging/LoadType;", "forEach$paging_common", "isIdle", "()Z", "hasError", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class CombinedLoadStates {
     private final LoadState append;
     private final boolean hasError;
@@ -17,42 +15,64 @@ public final class CombinedLoadStates {
     private final LoadState refresh;
     private final LoadStates source;
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0041  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public CombinedLoadStates(LoadState refresh, LoadState prepend, LoadState append, LoadStates source, LoadStates loadStates) {
-        boolean z;
-        Intrinsics.checkNotNullParameter(refresh, "refresh");
-        Intrinsics.checkNotNullParameter(prepend, "prepend");
-        Intrinsics.checkNotNullParameter(append, "append");
-        Intrinsics.checkNotNullParameter(source, "source");
-        this.refresh = refresh;
-        this.prepend = prepend;
-        this.append = append;
-        this.source = source;
-        this.mediator = loadStates;
-        boolean z2 = true;
-        if (source.isIdle()) {
-            if (loadStates != null ? loadStates.isIdle() : true) {
-                z = true;
-                this.isIdle = z;
-                if (!source.hasError()) {
-                    if (!(loadStates != null ? loadStates.hasError() : false)) {
-                        z2 = false;
-                    }
-                }
-                this.hasError = z2;
-            }
-        }
-        z = false;
-        this.isIdle = z;
-        if (!source.hasError()) {
-        }
-        this.hasError = z2;
+    public CombinedLoadStates(androidx.paging.LoadState r2, androidx.paging.LoadState r3, androidx.paging.LoadState r4, androidx.paging.LoadStates r5, androidx.paging.LoadStates r6) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "refresh"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+            java.lang.String r0 = "prepend"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            java.lang.String r0 = "append"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
+            java.lang.String r0 = "source"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            r1.<init>()
+            r1.refresh = r2
+            r1.prepend = r3
+            r1.append = r4
+            r1.source = r5
+            r1.mediator = r6
+            boolean r2 = r5.isIdle()
+            r3 = 1
+            r4 = 0
+            if (r2 == 0) goto L38
+            if (r6 == 0) goto L33
+            boolean r2 = r6.isIdle()
+            goto L34
+        L33:
+            r2 = r3
+        L34:
+            if (r2 == 0) goto L38
+            r2 = r3
+            goto L39
+        L38:
+            r2 = r4
+        L39:
+            r1.isIdle = r2
+            boolean r2 = r5.hasError()
+            if (r2 != 0) goto L4d
+            if (r6 == 0) goto L48
+            boolean r2 = r6.hasError()
+            goto L49
+        L48:
+            r2 = r4
+        L49:
+            if (r2 == 0) goto L4c
+            goto L4d
+        L4c:
+            r3 = r4
+        L4d:
+            r1.hasError = r3
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.CombinedLoadStates.<init>(androidx.paging.LoadState, androidx.paging.LoadState, androidx.paging.LoadState, androidx.paging.LoadStates, androidx.paging.LoadStates):void");
     }
 
-    public /* synthetic */ CombinedLoadStates(LoadState loadState, LoadState loadState2, LoadState loadState3, LoadStates loadStates, LoadStates loadStates2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public CombinedLoadStates(LoadState loadState, LoadState loadState2, LoadState loadState3, LoadStates loadStates, LoadStates loadStates2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(loadState, loadState2, loadState3, loadStates, (i & 16) != 0 ? null : loadStates2);
     }
 

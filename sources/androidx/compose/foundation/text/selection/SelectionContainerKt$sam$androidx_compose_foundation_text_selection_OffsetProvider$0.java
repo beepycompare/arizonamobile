@@ -6,15 +6,11 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SelectionContainer.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SelectionContainerKt$sam$androidx_compose_foundation_text_selection_OffsetProvider$0 implements OffsetProvider, FunctionAdapter {
-    private final /* synthetic */ Function0 function;
+final class SelectionContainerKt$sam$androidx_compose_foundation_text_selection_OffsetProvider$0 implements OffsetProvider, FunctionAdapter {
+    private final Function0 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SelectionContainerKt$sam$androidx_compose_foundation_text_selection_OffsetProvider$0(Function0 function0) {
+    SelectionContainerKt$sam$androidx_compose_foundation_text_selection_OffsetProvider$0(Function0 function0) {
         this.function = function0;
     }
 
@@ -25,7 +21,7 @@ public final class SelectionContainerKt$sam$androidx_compose_foundation_text_sel
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }
@@ -34,9 +30,8 @@ public final class SelectionContainerKt$sam$androidx_compose_foundation_text_sel
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.compose.foundation.text.selection.OffsetProvider
-    /* renamed from: provide-F1C5BW0 */
-    public final /* synthetic */ long mo1489provideF1C5BW0() {
+    @Override
+    public final long mo1489provideF1C5BW0() {
         return ((Offset) this.function.invoke()).m5113unboximpl();
     }
 }

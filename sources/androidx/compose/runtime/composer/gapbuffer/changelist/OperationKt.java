@@ -15,23 +15,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
-/* compiled from: Operation.kt */
 @Metadata(d1 = {"\u0000<\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u001a(\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u000e\u0010\u0006\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010\t\u001a\u00020\u0001H\u0002\u001a\u0010\u0010\n\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\u0002\u001a(\u0010\u000b\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\r2\u000e\u0010\u0006\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002\u001a3\u0010\u000e\u001a\u00020\u00032\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0011\u001a\u00020\u00052\b\u0010\u0012\u001a\u0004\u0018\u00010\r2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00030\u0014H\u0082\b\u001a(\u0010\u0015\u001a\u00020\u0016*\u00020\u00162\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0011\u001a\u00020\u00052\b\u0010\f\u001a\u0004\u0018\u00010\rH\u0002\u001a\u0014\u0010\u000e\u001a\u00020\u0010*\u00020\u00102\u0006\u0010\u0004\u001a\u00020\u0005H\u0002*\f\b\u0000\u0010\u0000\"\u00020\u00012\u00020\u0001¨\u0006\u0017"}, d2 = {"IntParameter", "", "positionToParentOf", "", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "applier", "Landroidx/compose/runtime/Applier;", "", FirebaseAnalytics.Param.INDEX, "currentNodeIndex", "positionToInsert", "anchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "withCurrentStackTrace", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "writer", FirebaseAnalytics.Param.LOCATION, "block", "Lkotlin/Function0;", "attachComposeStackTrace", "", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class OperationKt {
-    public static final /* synthetic */ Throwable access$attachComposeStackTrace(Throwable th, OperationErrorContext operationErrorContext, SlotWriter slotWriter, GapAnchor gapAnchor) {
+    public static final Throwable access$attachComposeStackTrace(Throwable th, OperationErrorContext operationErrorContext, SlotWriter slotWriter, GapAnchor gapAnchor) {
         return attachComposeStackTrace(th, operationErrorContext, slotWriter, gapAnchor);
     }
 
-    public static final /* synthetic */ int access$positionToInsert(SlotWriter slotWriter, GapAnchor gapAnchor, Applier applier) {
+    public static final int access$positionToInsert(SlotWriter slotWriter, GapAnchor gapAnchor, Applier applier) {
         return positionToInsert(slotWriter, gapAnchor, applier);
     }
 
-    public static final /* synthetic */ void access$positionToParentOf(SlotWriter slotWriter, Applier applier, int i) {
+    public static final void access$positionToParentOf(SlotWriter slotWriter, Applier applier, int i) {
         positionToParentOf(slotWriter, applier, i);
     }
 
-    public static final /* synthetic */ OperationErrorContext access$withCurrentStackTrace(OperationErrorContext operationErrorContext, SlotWriter slotWriter) {
+    public static final OperationErrorContext access$withCurrentStackTrace(OperationErrorContext operationErrorContext, SlotWriter slotWriter) {
         return withCurrentStackTrace(operationErrorContext, slotWriter);
     }
 
@@ -100,15 +98,15 @@ public final class OperationKt {
     }
 
     public static final Throwable attachComposeStackTrace(Throwable th, final OperationErrorContext operationErrorContext, final SlotWriter slotWriter, final GapAnchor gapAnchor) {
-        return operationErrorContext == null ? th : ComposeStackTraceKt.attachComposeStackTrace(th, new Function0() { // from class: androidx.compose.runtime.composer.gapbuffer.changelist.OperationKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return operationErrorContext == null ? th : ComposeStackTraceKt.attachComposeStackTrace(th, new Function0() {
+            @Override
             public final Object invoke() {
                 return OperationKt.attachComposeStackTrace$lambda$0(GapAnchor.this, slotWriter, operationErrorContext);
             }
         });
     }
 
-    public static final ComposeStackTrace attachComposeStackTrace$lambda$0(GapAnchor gapAnchor, SlotWriter slotWriter, OperationErrorContext operationErrorContext) {
+    static final ComposeStackTrace attachComposeStackTrace$lambda$0(GapAnchor gapAnchor, SlotWriter slotWriter, OperationErrorContext operationErrorContext) {
         if (gapAnchor != null) {
             slotWriter.seek(gapAnchor);
         }
@@ -123,8 +121,8 @@ public final class OperationKt {
     }
 
     public static final OperationErrorContext withCurrentStackTrace(final OperationErrorContext operationErrorContext, final SlotWriter slotWriter) {
-        return new OperationErrorContext() { // from class: androidx.compose.runtime.composer.gapbuffer.changelist.OperationKt$withCurrentStackTrace$1
-            @Override // androidx.compose.runtime.composer.gapbuffer.changelist.OperationErrorContext
+        return new OperationErrorContext() {
+            @Override
             public List<ComposeStackTraceFrame> buildStackTrace(Integer num) {
                 List<ComposeStackTraceFrame> buildStackTrace = OperationErrorContext.this.buildStackTrace(null);
                 int parent = slotWriter.getParent();
@@ -135,7 +133,7 @@ public final class OperationKt {
                 return CollectionsKt.plus((Collection) ComposeStackTraceBuilderKt.buildTrace(slotWriter2, num, parent, Integer.valueOf(slotWriter2.parent(parent))), (Iterable) buildStackTrace);
             }
 
-            @Override // androidx.compose.runtime.composer.gapbuffer.changelist.OperationErrorContext
+            @Override
             public boolean getSourceInformationEnabled() {
                 return OperationErrorContext.this.getSourceInformationEnabled();
             }

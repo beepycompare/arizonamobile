@@ -5,36 +5,34 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes5.dex */
 final class DisposeOnCancel implements Future<Object> {
     final Disposable upstream;
 
-    @Override // java.util.concurrent.Future
+    @Override
     public Object get() throws InterruptedException, ExecutionException {
         return null;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public Object get(long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
         return null;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         return false;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isDone() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DisposeOnCancel(Disposable disposable) {
+    DisposeOnCancel(Disposable disposable) {
         this.upstream = disposable;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean cancel(boolean z) {
         this.upstream.dispose();
         return false;

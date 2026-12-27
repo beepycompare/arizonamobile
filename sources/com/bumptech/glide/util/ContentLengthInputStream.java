@@ -5,7 +5,6 @@ import android.util.Log;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public final class ContentLengthInputStream extends FilterInputStream {
     private static final String TAG = "ContentLengthStream";
     private static final int UNKNOWN = -1;
@@ -40,12 +39,12 @@ public final class ContentLengthInputStream extends FilterInputStream {
         this.contentLength = j;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized int available() throws IOException {
         return (int) Math.max(this.contentLength - this.readSoFar, this.in.available());
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized int read() throws IOException {
         int read;
         read = super.read();
@@ -53,12 +52,12 @@ public final class ContentLengthInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read(byte[] bArr) throws IOException {
         return read(bArr, 0, bArr.length);
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized int read(byte[] bArr, int i, int i2) throws IOException {
         return checkReadSoFarOrThrow(super.read(bArr, i, i2));
     }

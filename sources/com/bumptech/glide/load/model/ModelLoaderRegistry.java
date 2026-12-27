@@ -7,7 +7,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class ModelLoaderRegistry {
     private final ModelLoaderCache cache;
     private final MultiModelLoaderFactory multiModelLoaderFactory;
@@ -93,9 +92,7 @@ public class ModelLoaderRegistry {
         return (Class<A>) a2.getClass();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ModelLoaderCache {
+    private static class ModelLoaderCache {
         private final Map<Class<?>, Entry<?>> cachedModelLoaders = new HashMap();
 
         ModelLoaderCache() {
@@ -119,9 +116,7 @@ public class ModelLoaderRegistry {
             return (List<ModelLoader<Model, ?>>) entry.loaders;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static class Entry<Model> {
+        private static class Entry<Model> {
             final List<ModelLoader<Model, ?>> loaders;
 
             public Entry(List<ModelLoader<Model, ?>> list) {

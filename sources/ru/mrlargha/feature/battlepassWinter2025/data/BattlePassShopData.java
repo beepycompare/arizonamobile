@@ -4,11 +4,8 @@ import android.graphics.Bitmap;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.annotations.SerializedName;
 import kotlin.Metadata;
-import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: BattlePassShopData.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u001d\b\u0086\b\u0018\u00002\u00020\u0001BK\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\u0004\b\r\u0010\u000eJ\t\u0010\"\u001a\u00020\u0003HÆ\u0003J\t\u0010#\u001a\u00020\u0003HÆ\u0003J\t\u0010$\u001a\u00020\u0003HÆ\u0003J\t\u0010%\u001a\u00020\u0003HÆ\u0003J\t\u0010&\u001a\u00020\bHÆ\u0003J\t\u0010'\u001a\u00020\nHÆ\u0003J\u000b\u0010(\u001a\u0004\u0018\u00010\fHÆ\u0003JQ\u0010)\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\fHÆ\u0001J\u0014\u0010*\u001a\u00020\b2\b\u0010+\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010,\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010-\u001a\u00020\nHÖ\u0081\u0004R%\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004\u0092\u0002\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0010R\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0010R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\u0017\"\u0004\b\u0018\u0010\u0019R\u001a\u0010\t\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u001c\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!¨\u0006."}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassShopData;", "", "itemId", "", FirebaseAnalytics.Param.PRICE, FirebaseAnalytics.Param.DISCOUNT, "priceWithDiscount", "isSelected", "", "savedName", "", "savedImage", "Landroid/graphics/Bitmap;", "<init>", "(IIIIZLjava/lang/String;Landroid/graphics/Bitmap;)V", "getItemId", "()I", "Lcom/google/gson/annotations/SerializedName;", "value", FirebaseAnalytics.Param.ITEM_ID, "getPrice", "getDiscount", "getPriceWithDiscount", "()Z", "setSelected", "(Z)V", "getSavedName", "()Ljava/lang/String;", "setSavedName", "(Ljava/lang/String;)V", "getSavedImage", "()Landroid/graphics/Bitmap;", "setSavedImage", "(Landroid/graphics/Bitmap;)V", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "equals", "other", "hashCode", "toString", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class BattlePassShopData {
     private final int discount;
     private boolean isSelected;
@@ -19,7 +16,7 @@ public final class BattlePassShopData {
     private Bitmap savedImage;
     private String savedName;
 
-    public static /* synthetic */ BattlePassShopData copy$default(BattlePassShopData battlePassShopData, int i, int i2, int i3, int i4, boolean z, String str, Bitmap bitmap, int i5, Object obj) {
+    public static BattlePassShopData copy$default(BattlePassShopData battlePassShopData, int i, int i2, int i3, int i4, boolean z, String str, Bitmap bitmap, int i5, Object obj) {
         if ((i5 & 1) != 0) {
             i = battlePassShopData.itemId;
         }
@@ -131,13 +128,39 @@ public final class BattlePassShopData {
         return this.discount;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ BattlePassShopData(int i, int i2, int i3, int i4, boolean z, String str, Bitmap bitmap, int i5, DefaultConstructorMarker defaultConstructorMarker) {
-        this(i, i2, i3, (i5 & 8) != 0 ? (i2 * i3) / 100 : i4, (i5 & 16) != 0 ? false : z, (i5 & 32) != 0 ? "" : str, (i5 & 64) != 0 ? null : bitmap);
-        i3 = (i5 & 4) != 0 ? 0 : i3;
+    public BattlePassShopData(int r2, int r3, int r4, int r5, boolean r6, java.lang.String r7, android.graphics.Bitmap r8, int r9, kotlin.jvm.internal.DefaultConstructorMarker r10) {
+        /*
+            r1 = this;
+            r10 = r9 & 4
+            r0 = 0
+            if (r10 == 0) goto L6
+            r4 = r0
+        L6:
+            r10 = r9 & 8
+            if (r10 == 0) goto Le
+            int r5 = r3 * r4
+            int r5 = r5 / 100
+        Le:
+            r10 = r9 & 16
+            if (r10 == 0) goto L13
+            r6 = r0
+        L13:
+            r10 = r9 & 32
+            if (r10 == 0) goto L19
+            java.lang.String r7 = ""
+        L19:
+            r9 = r9 & 64
+            if (r9 == 0) goto L1e
+            r8 = 0
+        L1e:
+            r1.<init>(r2, r3, r4, r5, r6, r7, r8)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.battlepassWinter2025.data.BattlePassShopData.<init>(int, int, int, int, boolean, java.lang.String, android.graphics.Bitmap, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
     public final int getPriceWithDiscount() {

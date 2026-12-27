@@ -3,7 +3,6 @@ package androidx.media3.datasource;
 import android.media.MediaDataSource;
 import android.net.Uri;
 import java.io.IOException;
-/* loaded from: classes2.dex */
 public class MediaDataSourceAdapter extends BaseDataSource {
     private long bytesRemaining;
     private final MediaDataSource mediaDataSource;
@@ -16,7 +15,7 @@ public class MediaDataSourceAdapter extends BaseDataSource {
         this.mediaDataSource = mediaDataSource;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         this.uri = dataSpec.uri;
         this.position = dataSpec.position;
@@ -38,7 +37,7 @@ public class MediaDataSourceAdapter extends BaseDataSource {
         return dataSpec.length != -1 ? dataSpec.length : this.bytesRemaining;
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws DataSourceException {
         if (i2 == 0) {
             return 0;
@@ -68,12 +67,12 @@ public class MediaDataSourceAdapter extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         this.uri = null;
         if (this.opened) {

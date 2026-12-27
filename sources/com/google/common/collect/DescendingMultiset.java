@@ -10,7 +10,6 @@ import java.util.NavigableSet;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class DescendingMultiset<E> extends ForwardingMultiset<E> implements SortedMultiset<E> {
     @CheckForNull
     @LazyInit
@@ -26,7 +25,10 @@ abstract class DescendingMultiset<E> extends ForwardingMultiset<E> implements So
 
     abstract SortedMultiset<E> forwardMultiset();
 
-    @Override // com.google.common.collect.SortedMultiset, com.google.common.collect.SortedIterable
+    DescendingMultiset() {
+    }
+
+    @Override
     public Comparator<? super E> comparator() {
         Comparator<? super E> comparator = this.comparator;
         if (comparator == null) {
@@ -37,7 +39,7 @@ abstract class DescendingMultiset<E> extends ForwardingMultiset<E> implements So
         return comparator;
     }
 
-    @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+    @Override
     public NavigableSet<E> elementSet() {
         NavigableSet<E> navigableSet = this.elementSet;
         if (navigableSet == null) {
@@ -48,57 +50,56 @@ abstract class DescendingMultiset<E> extends ForwardingMultiset<E> implements So
         return navigableSet;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollFirstEntry() {
         return forwardMultiset().pollLastEntry();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollLastEntry() {
         return forwardMultiset().pollFirstEntry();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> headMultiset(@ParametricNullness E toElement, BoundType boundType) {
         return forwardMultiset().tailMultiset(toElement, boundType).descendingMultiset();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> subMultiset(@ParametricNullness E fromElement, BoundType fromBoundType, @ParametricNullness E toElement, BoundType toBoundType) {
         return forwardMultiset().subMultiset(toElement, toBoundType, fromElement, fromBoundType).descendingMultiset();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> tailMultiset(@ParametricNullness E fromElement, BoundType boundType) {
         return forwardMultiset().headMultiset(fromElement, boundType).descendingMultiset();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public Multiset<E> delegate() {
         return forwardMultiset();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> descendingMultiset() {
         return forwardMultiset();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> firstEntry() {
         return forwardMultiset().lastEntry();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> lastEntry() {
         return forwardMultiset().firstEntry();
     }
 
-    @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+    @Override
     public Set<Multiset.Entry<E>> entrySet() {
         Set<Multiset.Entry<E>> set = this.entrySet;
         if (set == null) {
@@ -110,40 +111,40 @@ abstract class DescendingMultiset<E> extends ForwardingMultiset<E> implements So
     }
 
     Set<Multiset.Entry<E>> createEntrySet() {
-        return new Multisets.EntrySet<E>() { // from class: com.google.common.collect.DescendingMultiset.1EntrySetImpl
-            @Override // com.google.common.collect.Multisets.EntrySet
+        return new Multisets.EntrySet<E>() {
+            @Override
             Multiset<E> multiset() {
                 return DescendingMultiset.this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<Multiset.Entry<E>> iterator() {
                 return DescendingMultiset.this.entryIterator();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return DescendingMultiset.this.forwardMultiset().entrySet().size();
             }
         };
     }
 
-    @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    @Override
     public Iterator<E> iterator() {
         return Multisets.iteratorImpl(this);
     }
 
-    @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+    @Override
     public Object[] toArray() {
         return standardToArray();
     }
 
-    @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+    @Override
     public <T> T[] toArray(T[] array) {
         return (T[]) standardToArray(array);
     }
 
-    @Override // com.google.common.collect.ForwardingObject
+    @Override
     public String toString() {
         return entrySet().toString();
     }

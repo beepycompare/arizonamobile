@@ -6,7 +6,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Consumer;
 import io.reactivex.observables.ConnectableObservable;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableAutoConnect<T> extends Observable<T> {
     final AtomicInteger clients = new AtomicInteger();
     final Consumer<? super Disposable> connection;
@@ -19,7 +18,7 @@ public final class ObservableAutoConnect<T> extends Observable<T> {
         this.connection = consumer;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe((Observer<? super Object>) observer);
         if (this.clients.incrementAndGet() == this.numberOfObservers) {

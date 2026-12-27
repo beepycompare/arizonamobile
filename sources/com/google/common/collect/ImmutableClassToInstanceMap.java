@@ -9,7 +9,6 @@ import java.util.Map;
 import javax.annotation.CheckForNull;
 @Immutable(containerOf = {"B"})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? extends B>, B> implements ClassToInstanceMap<B>, Serializable {
     private static final ImmutableClassToInstanceMap<Object> EMPTY = new ImmutableClassToInstanceMap<>(ImmutableMap.of());
     private final ImmutableMap<Class<? extends B>, B> delegate;
@@ -26,7 +25,6 @@ public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? 
         return new Builder<>();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder<B> {
         private final ImmutableMap.Builder<Class<? extends B>, B> mapBuilder = ImmutableMap.builder();
 
@@ -35,7 +33,6 @@ public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? 
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public <T extends B> Builder<B> putAll(Map<? extends Class<? extends T>, ? extends T> map) {
             for (Map.Entry<? extends Class<? extends T>, ? extends T> entry : map.entrySet()) {
                 Class<? extends T> key = entry.getKey();
@@ -68,20 +65,18 @@ public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? 
         this.delegate = delegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+    @Override
     public Map<Class<? extends B>, B> delegate() {
         return this.delegate;
     }
 
-    /* JADX WARN: Type inference failed for: r0v2, types: [T extends B, java.lang.Object] */
-    @Override // com.google.common.collect.ClassToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T getInstance(Class<T> type) {
         return this.delegate.get(Preconditions.checkNotNull(type));
     }
 
-    @Override // com.google.common.collect.ClassToInstanceMap
+    @Override
     @CheckForNull
     @Deprecated
     public <T extends B> T putInstance(Class<T> type, T value) {

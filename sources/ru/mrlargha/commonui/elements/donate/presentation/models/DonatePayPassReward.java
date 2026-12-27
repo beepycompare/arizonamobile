@@ -6,9 +6,7 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: DonatePayPassState.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B;\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u001d\u001a\u0004\u0018\u00010\u0006HÆ\u0003J\u000f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\t0\bHÆ\u0003J\u0010\u0010\u001f\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0015JJ\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00062\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u0010!J\u0014\u0010\"\u001a\u00020\u00182\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010$\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010%\u001a\u00020&HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0017\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0015\u0010\n\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0016\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\u0017\u001a\u00020\u00188F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001a¨\u0006'"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassReward;", "", TtmlNode.ATTR_ID, "", FirebaseAnalytics.Param.LEVEL, "status", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassTierStatus;", "prizes", "", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassPrize;", FirebaseAnalytics.Param.PRICE, "<init>", "(IILru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassTierStatus;Ljava/util/List;Ljava/lang/Integer;)V", "getId", "()I", "getLevel", "getStatus", "()Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassTierStatus;", "getPrizes", "()Ljava/util/List;", "getPrice", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "canClaim", "", "getCanClaim", "()Z", "component1", "component2", "component3", "component4", "component5", "copy", "(IILru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassTierStatus;Ljava/util/List;Ljava/lang/Integer;)Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassReward;", "equals", "other", "hashCode", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonatePayPassReward {
     private final int id;
     private final int level;
@@ -16,7 +14,7 @@ public final class DonatePayPassReward {
     private final List<DonatePayPassPrize> prizes;
     private final DonatePayPassTierStatus status;
 
-    public static /* synthetic */ DonatePayPassReward copy$default(DonatePayPassReward donatePayPassReward, int i, int i2, DonatePayPassTierStatus donatePayPassTierStatus, List list, Integer num, int i3, Object obj) {
+    public static DonatePayPassReward copy$default(DonatePayPassReward donatePayPassReward, int i, int i2, DonatePayPassTierStatus donatePayPassTierStatus, List list, Integer num, int i3, Object obj) {
         if ((i3 & 1) != 0) {
             i = donatePayPassReward.id;
         }
@@ -99,7 +97,7 @@ public final class DonatePayPassReward {
         this.price = num;
     }
 
-    public /* synthetic */ DonatePayPassReward(int i, int i2, DonatePayPassTierStatus donatePayPassTierStatus, List list, Integer num, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public DonatePayPassReward(int i, int i2, DonatePayPassTierStatus donatePayPassTierStatus, List list, Integer num, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, i2, donatePayPassTierStatus, list, (i3 & 16) != 0 ? null : num);
     }
 

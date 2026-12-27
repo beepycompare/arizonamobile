@@ -12,7 +12,6 @@ import java.net.InetAddress;
 import java.net.SocketTimeoutException;
 import java.util.Arrays;
 import java.util.ConcurrentModificationException;
-/* loaded from: classes3.dex */
 public final class SntpClient {
     public static final String DEFAULT_NTP_HOST = "time.android.com";
     public static final int DEFAULT_TIMEOUT_MS = 1000;
@@ -39,14 +38,13 @@ public final class SntpClient {
     private static final Object loaderLock = new Object();
     private static final Object valueLock = new Object();
 
-    /* loaded from: classes3.dex */
     public interface InitializationCallback {
         void onInitializationFailed(IOException iOException);
 
         void onInitialized();
     }
 
-    static /* synthetic */ long access$400() throws IOException {
+    static long access$400() throws IOException {
         return loadNtpTimeOffsetMs();
     }
 
@@ -251,16 +249,15 @@ public final class SntpClient {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class NtpTimeLoadable implements Loader.Loadable {
-        @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+        @Override
         public void cancelLoad() {
         }
 
         private NtpTimeLoadable() {
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+        @Override
         public void load() throws IOException {
             synchronized (SntpClient.loaderLock) {
                 synchronized (SntpClient.valueLock) {
@@ -278,11 +275,10 @@ public final class SntpClient {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class NtpTimeCallback implements Loader.Callback<Loader.Loadable> {
         private final InitializationCallback callback;
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public void onLoadCanceled(Loader.Loadable loadable, long j, long j2, boolean z) {
         }
 
@@ -290,7 +286,7 @@ public final class SntpClient {
             this.callback = initializationCallback;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public void onLoadCompleted(Loader.Loadable loadable, long j, long j2) {
             if (this.callback != null) {
                 boolean isInitialized = SntpClient.isInitialized();
@@ -303,7 +299,7 @@ public final class SntpClient {
             }
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public Loader.LoadErrorAction onLoadError(Loader.Loadable loadable, long j, long j2, IOException iOException, int i) {
             InitializationCallback initializationCallback = this.callback;
             if (initializationCallback != null) {

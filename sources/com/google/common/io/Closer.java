@@ -9,10 +9,9 @@ import java.util.Deque;
 import java.util.logging.Level;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Closer implements Closeable {
-    private static final Suppressor SUPPRESSING_SUPPRESSOR = new Suppressor() { // from class: com.google.common.io.Closer$$ExternalSyntheticLambda0
-        @Override // com.google.common.io.Closer.Suppressor
+    private static final Suppressor SUPPRESSING_SUPPRESSOR = new Suppressor() {
+        @Override
         public final void suppress(Closeable closeable, Throwable th, Throwable th2) {
             Closer.lambda$static$0(closeable, th, th2);
         }
@@ -22,7 +21,6 @@ public final class Closer implements Closeable {
     @CheckForNull
     private Throwable thrown;
 
-    /* loaded from: classes4.dex */
     interface Suppressor {
         void suppress(Closeable closeable, Throwable thrown, Throwable suppressed);
     }
@@ -70,7 +68,7 @@ public final class Closer implements Closeable {
         throw new RuntimeException(e);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         Throwable th = this.thrown;
         while (!this.stack.isEmpty()) {
@@ -93,8 +91,7 @@ public final class Closer implements Closeable {
         throw new AssertionError(th);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(Closeable closeable, Throwable th, Throwable th2) {
+    static void lambda$static$0(Closeable closeable, Throwable th, Throwable th2) {
         if (th == th2) {
             return;
         }

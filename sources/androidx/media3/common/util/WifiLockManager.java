@@ -5,7 +5,6 @@ import android.net.wifi.WifiManager;
 import android.os.Looper;
 import androidx.media3.common.util.WifiLockManager;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes2.dex */
 public final class WifiLockManager {
     private static final String TAG = "WifiLockManager";
     private static final int UNREACTIVE_WIFILOCK_HANDLER_RELEASE_DELAY_MS = 1000;
@@ -16,7 +15,6 @@ public final class WifiLockManager {
     private final HandlerWrapper wifiLockHandler;
     private final WifiLockManagerInternal wifiLockManagerInternal;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean shouldAcquireWifilock(boolean z, boolean z2) {
         return z && z2;
     }
@@ -47,8 +45,8 @@ public final class WifiLockManager {
 
     private void postUpdateWifiLock(final boolean z, final boolean z2) {
         if (shouldAcquireWifilock(z, z2)) {
-            this.wifiLockHandler.post(new Runnable() { // from class: androidx.media3.common.util.WifiLockManager$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.wifiLockHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     WifiLockManager.this.m8832xfd5ac0b8(z, z2);
                 }
@@ -56,42 +54,34 @@ public final class WifiLockManager {
             return;
         }
         final AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        this.mainHandler.postDelayed(new Runnable() { // from class: androidx.media3.common.util.WifiLockManager$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.mainHandler.postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 WifiLockManager.this.m8833x97fb8339(atomicBoolean);
             }
         }, 1000L);
-        this.wifiLockHandler.post(new Runnable() { // from class: androidx.media3.common.util.WifiLockManager$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.wifiLockHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 WifiLockManager.this.m8834x329c45ba(atomicBoolean, z, z2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postUpdateWifiLock$0$androidx-media3-common-util-WifiLockManager  reason: not valid java name */
-    public /* synthetic */ void m8832xfd5ac0b8(boolean z, boolean z2) {
+    void m8832xfd5ac0b8(boolean z, boolean z2) {
         this.wifiLockManagerInternal.updateWifiLock(z, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postUpdateWifiLock$1$androidx-media3-common-util-WifiLockManager  reason: not valid java name */
-    public /* synthetic */ void m8833x97fb8339(AtomicBoolean atomicBoolean) {
+    void m8833x97fb8339(AtomicBoolean atomicBoolean) {
         this.wifiLockManagerInternal.forceReleaseWifiLock(atomicBoolean);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postUpdateWifiLock$2$androidx-media3-common-util-WifiLockManager  reason: not valid java name */
-    public /* synthetic */ void m8834x329c45ba(AtomicBoolean atomicBoolean, boolean z, boolean z2) {
+    void m8834x329c45ba(AtomicBoolean atomicBoolean, boolean z, boolean z2) {
         atomicBoolean.set(false);
         this.wifiLockManagerInternal.updateWifiLock(z, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class WifiLockManagerInternal {
+    private static final class WifiLockManagerInternal {
         private final Context applicationContext;
         private WifiManager.WifiLock wifiLock;
 
@@ -126,11 +116,10 @@ public final class WifiLockManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void forceReleaseWifiLock(final AtomicBoolean atomicBoolean) {
             if (atomicBoolean.get()) {
-                new Thread(new Runnable() { // from class: androidx.media3.common.util.WifiLockManager$WifiLockManagerInternal$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                new Thread(new Runnable() {
+                    @Override
                     public final void run() {
                         WifiLockManager.WifiLockManagerInternal.this.m8835xd91cfc11(atomicBoolean);
                     }
@@ -138,8 +127,6 @@ public final class WifiLockManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* renamed from: forceReleaseWifiLockInternal */
         public synchronized void m8835xd91cfc11(AtomicBoolean atomicBoolean) {
             WifiManager.WifiLock wifiLock;
             if (atomicBoolean.get() && (wifiLock = this.wifiLock) != null) {

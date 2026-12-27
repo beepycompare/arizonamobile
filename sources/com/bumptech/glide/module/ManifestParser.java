@@ -4,11 +4,9 @@ import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 @Deprecated
-/* loaded from: classes4.dex */
 public final class ManifestParser {
     private static final String GLIDE_MODULE_VALUE = "GlideModule";
     private static final String TAG = "ManifestParser";
@@ -60,48 +58,58 @@ public final class ManifestParser {
         return arrayList;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x002d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static GlideModule parseModule(String str) {
-        Class cls;
-        Class cls2;
-        Class cls3;
-        Object obj;
-        Class cls4;
-        try {
-            try {
-                obj = Class.forName(str).getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
-            } catch (IllegalAccessException e) {
-                throwInstantiateGlideModuleException(cls4, e);
-                obj = null;
-                if (!(obj instanceof GlideModule)) {
-                }
-            } catch (InstantiationException e2) {
-                throwInstantiateGlideModuleException(cls3, e2);
-                obj = null;
-                if (!(obj instanceof GlideModule)) {
-                }
-            } catch (NoSuchMethodException e3) {
-                throwInstantiateGlideModuleException(cls2, e3);
-                obj = null;
-                if (!(obj instanceof GlideModule)) {
-                }
-            } catch (InvocationTargetException e4) {
-                throwInstantiateGlideModuleException(cls, e4);
-                obj = null;
-                if (!(obj instanceof GlideModule)) {
-                }
-            }
-            if (!(obj instanceof GlideModule)) {
-                throw new RuntimeException("Expected instanceof GlideModule, but found: " + obj);
-            }
-            return (GlideModule) obj;
-        } catch (ClassNotFoundException e5) {
-            throw new IllegalArgumentException("Unable to find GlideModule implementation", e5);
-        }
+    private static com.bumptech.glide.module.GlideModule parseModule(java.lang.String r3) {
+        /*
+            java.lang.Class r3 = java.lang.Class.forName(r3)     // Catch: java.lang.ClassNotFoundException -> L42
+            r0 = 0
+            java.lang.Class[] r1 = new java.lang.Class[r0]     // Catch: java.lang.reflect.InvocationTargetException -> L12 java.lang.NoSuchMethodException -> L17 java.lang.IllegalAccessException -> L1c java.lang.InstantiationException -> L21
+            java.lang.reflect.Constructor r1 = r3.getDeclaredConstructor(r1)     // Catch: java.lang.reflect.InvocationTargetException -> L12 java.lang.NoSuchMethodException -> L17 java.lang.IllegalAccessException -> L1c java.lang.InstantiationException -> L21
+            java.lang.Object[] r0 = new java.lang.Object[r0]     // Catch: java.lang.reflect.InvocationTargetException -> L12 java.lang.NoSuchMethodException -> L17 java.lang.IllegalAccessException -> L1c java.lang.InstantiationException -> L21
+            java.lang.Object r3 = r1.newInstance(r0)     // Catch: java.lang.reflect.InvocationTargetException -> L12 java.lang.NoSuchMethodException -> L17 java.lang.IllegalAccessException -> L1c java.lang.InstantiationException -> L21
+            goto L26
+        L12:
+            r0 = move-exception
+            throwInstantiateGlideModuleException(r3, r0)
+            goto L25
+        L17:
+            r0 = move-exception
+            throwInstantiateGlideModuleException(r3, r0)
+            goto L25
+        L1c:
+            r0 = move-exception
+            throwInstantiateGlideModuleException(r3, r0)
+            goto L25
+        L21:
+            r0 = move-exception
+            throwInstantiateGlideModuleException(r3, r0)
+        L25:
+            r3 = 0
+        L26:
+            boolean r0 = r3 instanceof com.bumptech.glide.module.GlideModule
+            if (r0 == 0) goto L2d
+            com.bumptech.glide.module.GlideModule r3 = (com.bumptech.glide.module.GlideModule) r3
+            return r3
+        L2d:
+            java.lang.RuntimeException r0 = new java.lang.RuntimeException
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            java.lang.String r2 = "Expected instanceof GlideModule, but found: "
+            r1.<init>(r2)
+            java.lang.StringBuilder r3 = r1.append(r3)
+            java.lang.String r3 = r3.toString()
+            r0.<init>(r3)
+            throw r0
+        L42:
+            r3 = move-exception
+            java.lang.IllegalArgumentException r0 = new java.lang.IllegalArgumentException
+            java.lang.String r1 = "Unable to find GlideModule implementation"
+            r0.<init>(r1, r3)
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.module.ManifestParser.parseModule(java.lang.String):com.bumptech.glide.module.GlideModule");
     }
 
     private static void throwInstantiateGlideModuleException(Class<?> cls, Exception exc) {

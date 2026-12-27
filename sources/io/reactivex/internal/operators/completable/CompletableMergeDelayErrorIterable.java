@@ -10,7 +10,6 @@ import io.reactivex.internal.operators.completable.CompletableMergeDelayErrorArr
 import io.reactivex.internal.util.AtomicThrowable;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class CompletableMergeDelayErrorIterable extends Completable {
     final Iterable<? extends CompletableSource> sources;
 
@@ -18,7 +17,7 @@ public final class CompletableMergeDelayErrorIterable extends Completable {
         this.sources = iterable;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         CompositeDisposable compositeDisposable = new CompositeDisposable();
         completableObserver.onSubscribe(compositeDisposable);

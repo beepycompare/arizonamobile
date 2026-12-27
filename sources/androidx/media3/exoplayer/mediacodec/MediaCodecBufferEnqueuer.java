@@ -2,9 +2,7 @@ package androidx.media3.exoplayer.mediacodec;
 
 import android.os.Bundle;
 import androidx.media3.decoder.CryptoInfo;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public interface MediaCodecBufferEnqueuer {
+interface MediaCodecBufferEnqueuer {
     void flush();
 
     void maybeThrowException();

@@ -1,22 +1,19 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Of implements InterfaceC0610tj {
+public final class Of implements InterfaceC0611tj {
+    public final C0763zf f706a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0762zf f707a;
-
-    public Of(C0762zf c0762zf) {
-        this.f707a = c0762zf;
+    public Of(C0763zf c0763zf) {
+        this.f706a = c0763zf;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0610tj
+    @Override
     public final boolean a() {
-        return this.f707a.i();
+        return this.f706a.i();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0610tj
+    @Override
     public final void b() {
-        this.f707a.h();
+        this.f706a.h();
     }
 
     public Of() {

@@ -1,50 +1,39 @@
 package kotlin.sequences;
 
-import java.util.Iterator;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: Add missing generic type declarations: [R] */
-/* compiled from: _Sequences.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "R", "Lkotlin/sequences/SequenceScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "kotlin.sequences.SequencesKt___SequencesKt$runningFold$1", f = "_Sequences.kt", i = {0, 1, 1, 1}, l = {2607, 2611}, m = "invokeSuspend", n = {"$this$sequence", "$this$sequence", "accumulator", "element"}, nl = {2608, 2613}, s = {"L$0", "L$0", "L$1", "L$3"}, v = 2)
-/* loaded from: classes5.dex */
-public final class SequencesKt___SequencesKt$runningFold$1<R> extends RestrictedSuspendLambda implements Function2<SequenceScope<? super R>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ R $initial;
-    final /* synthetic */ Function2<R, T, R> $operation;
-    final /* synthetic */ Sequence<T> $this_runningFold;
-    private /* synthetic */ Object L$0;
+final class SequencesKt___SequencesKt$runningFold$1<R> extends RestrictedSuspendLambda implements Function2<SequenceScope<? super R>, Continuation<? super Unit>, Object> {
+    final R $initial;
+    final Function2<R, T, R> $operation;
+    final Sequence<T> $this_runningFold;
+    private Object L$0;
     Object L$1;
     Object L$2;
     Object L$3;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public SequencesKt___SequencesKt$runningFold$1(R r, Sequence<? extends T> sequence, Function2<? super R, ? super T, ? extends R> function2, Continuation<? super SequencesKt___SequencesKt$runningFold$1> continuation) {
+    SequencesKt___SequencesKt$runningFold$1(R r, Sequence<? extends T> sequence, Function2<? super R, ? super T, ? extends R> function2, Continuation<? super SequencesKt___SequencesKt$runningFold$1> continuation) {
         super(2, continuation);
         this.$initial = r;
         this.$this_runningFold = sequence;
         this.$operation = function2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         SequencesKt___SequencesKt$runningFold$1 sequencesKt___SequencesKt$runningFold$1 = new SequencesKt___SequencesKt$runningFold$1(this.$initial, this.$this_runningFold, this.$operation, continuation);
         sequencesKt___SequencesKt$runningFold$1.L$0 = obj;
         return sequencesKt___SequencesKt$runningFold$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((SequenceScope) ((SequenceScope) obj), continuation);
     }
 
@@ -52,53 +41,73 @@ public final class SequencesKt___SequencesKt$runningFold$1<R> extends Restricted
         return ((SequencesKt___SequencesKt$runningFold$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004a  */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        Object obj2;
-        Iterator it;
-        SequenceScope sequenceScope = (SequenceScope) this.L$0;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            this.L$0 = sequenceScope;
-            this.label = 1;
-            if (sequenceScope.yield(this.$initial, this) == coroutine_suspended) {
-                return coroutine_suspended;
-            }
-        } else if (i != 1) {
-            if (i == 2) {
-                it = (Iterator) this.L$2;
-                Object obj3 = this.L$1;
-                ResultKt.throwOnFailure(obj);
-                obj2 = obj3;
-                while (it.hasNext()) {
-                    Object next = it.next();
-                    obj2 = this.$operation.invoke(obj2, next);
-                    this.L$0 = sequenceScope;
-                    this.L$1 = obj2;
-                    this.L$2 = it;
-                    this.L$3 = SpillingKt.nullOutSpilledVariable(next);
-                    this.label = 2;
-                    if (sequenceScope.yield(obj2, this) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                }
-                return Unit.INSTANCE;
-            }
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            ResultKt.throwOnFailure(obj);
-        }
-        obj2 = this.$initial;
-        it = this.$this_runningFold.iterator();
-        while (it.hasNext()) {
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        /*
+            r6 = this;
+            java.lang.Object r0 = r6.L$0
+            kotlin.sequences.SequenceScope r0 = (kotlin.sequences.SequenceScope) r0
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r6.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L29
+            if (r2 == r4) goto L25
+            if (r2 != r3) goto L1d
+            java.lang.Object r2 = r6.L$2
+            java.util.Iterator r2 = (java.util.Iterator) r2
+            java.lang.Object r4 = r6.L$1
+            kotlin.ResultKt.throwOnFailure(r7)
+            r7 = r4
+            goto L44
+        L1d:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L25:
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L3c
+        L29:
+            kotlin.ResultKt.throwOnFailure(r7)
+            R r7 = r6.$initial
+            r2 = r6
+            kotlin.coroutines.Continuation r2 = (kotlin.coroutines.Continuation) r2
+            r6.L$0 = r0
+            r6.label = r4
+            java.lang.Object r7 = r0.yield(r7, r2)
+            if (r7 != r1) goto L3c
+            goto L6b
+        L3c:
+            R r7 = r6.$initial
+            kotlin.sequences.Sequence<T> r2 = r6.$this_runningFold
+            java.util.Iterator r2 = r2.iterator()
+        L44:
+            boolean r4 = r2.hasNext()
+            if (r4 == 0) goto L6c
+            java.lang.Object r4 = r2.next()
+            kotlin.jvm.functions.Function2<R, T, R> r5 = r6.$operation
+            java.lang.Object r7 = r5.invoke(r7, r4)
+            r5 = r6
+            kotlin.coroutines.Continuation r5 = (kotlin.coroutines.Continuation) r5
+            r6.L$0 = r0
+            r6.L$1 = r7
+            r6.L$2 = r2
+            java.lang.Object r4 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r4)
+            r6.L$3 = r4
+            r6.label = r3
+            java.lang.Object r4 = r0.yield(r7, r5)
+            if (r4 != r1) goto L44
+        L6b:
+            return r1
+        L6c:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.sequences.SequencesKt___SequencesKt$runningFold$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

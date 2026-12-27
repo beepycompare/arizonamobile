@@ -40,9 +40,7 @@ import kotlin.text.Regex;
 import kotlin.text.RegexOption;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.SerializersKt;
-/* compiled from: NavDeepLink.kt */
 @Metadata(d1 = {"\u0000\u0092\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0010!\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u001a\u0018\u0000 v2\u00020\u0001:\u0004stuvB'\b\u0000\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0006\u0010\u0007B\u0011\b\u0017\u0012\u0006\u0010\b\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\tJ*\u0010<\u001a\u00020=2\u0006\u0010\b\u001a\u00020\u00032\f\u0010>\u001a\b\u0012\u0004\u0012\u00020\u00030\u000f2\n\u0010?\u001a\u00060@j\u0002`AH\u0002J\u001b\u0010B\u001a\u00020\u00182\n\u0010\b\u001a\u00060Cj\u0002`DH\u0000¢\u0006\u0004\bE\u0010FJ\u0015\u0010B\u001a\u00020\u00182\u0006\u0010G\u001a\u00020HH\u0000¢\u0006\u0002\bEJ\u001d\u0010I\u001a\u00020\u00182\u000e\u0010\b\u001a\n\u0018\u00010Cj\u0004\u0018\u0001`DH\u0002¢\u0006\u0002\u0010FJ\u0012\u0010J\u001a\u00020\u00182\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003H\u0002J\u0012\u0010K\u001a\u00020\u00182\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003H\u0002J\u0010\u0010L\u001a\u00020M2\u0006\u0010\u0005\u001a\u00020\u0003H\u0007J7\u0010N\u001a\n\u0018\u00010Oj\u0004\u0018\u0001`P2\n\u0010Q\u001a\u00060Cj\u0002`D2\u0014\u0010R\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010T0SH\u0007¢\u0006\u0002\u0010UJ9\u0010V\u001a\u00060Oj\u0002`P2\u000e\u0010Q\u001a\n\u0018\u00010Cj\u0004\u0018\u0001`D2\u0014\u0010R\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010T0SH\u0000¢\u0006\u0004\bW\u0010UJ4\u0010X\u001a\u00020=2\b\u0010Y\u001a\u0004\u0018\u00010\u00032\n\u0010Z\u001a\u00060Oj\u0002`P2\u0014\u0010R\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010T0SH\u0002J2\u0010[\u001a\u00020\u00182\u0006\u0010\\\u001a\u00020]2\n\u0010Z\u001a\u00060Oj\u0002`P2\u0014\u0010R\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010T0SH\u0002J;\u0010^\u001a\u00020\u00182\n\u0010Q\u001a\u00060Cj\u0002`D2\n\u0010Z\u001a\u00060Oj\u0002`P2\u0014\u0010R\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010T0SH\u0002¢\u0006\u0002\u0010_J@\u0010`\u001a\u00020\u00182\f\u0010a\u001a\b\u0012\u0004\u0012\u00020\u0003062\u0006\u0010b\u001a\u00020\u001d2\n\u0010Z\u001a\u00060Oj\u0002`P2\u0014\u0010R\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010T0SH\u0002J\u001f\u0010c\u001a\u00020M2\u000e\u0010d\u001a\n\u0018\u00010Cj\u0004\u0018\u0001`DH\u0000¢\u0006\u0004\be\u0010fJ.\u0010g\u001a\u00020=2\n\u0010Z\u001a\u00060Oj\u0002`P2\u0006\u0010h\u001a\u00020\u00032\u0006\u00108\u001a\u00020\u00032\b\u0010i\u001a\u0004\u0018\u00010TH\u0002J0\u0010j\u001a\u00020\u00182\n\u0010Z\u001a\u00060Oj\u0002`P2\u0006\u0010h\u001a\u00020\u00032\b\u00108\u001a\u0004\u0018\u00010\u00032\b\u0010i\u001a\u0004\u0018\u00010TH\u0002J\u0013\u0010k\u001a\u00020\u00182\b\u0010l\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010m\u001a\u00020MH\u0016J\b\u0010n\u001a\u00020=H\u0002J\u0014\u0010o\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u001d0\u001cH\u0002J\u001c\u0010p\u001a\u0016\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u000f\u0012\u0004\u0012\u00020\u0003\u0018\u00010#H\u0002J\b\u0010q\u001a\u00020=H\u0002J\f\u0010r\u001a\u00020\u0003*\u00020\u0003H\u0002R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000bR\u0014\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00030\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0003X\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010\u0011\u001a\u0004\u0018\u00010\u00128BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0015\u0010\u0016\u001a\u0004\b\u0013\u0010\u0014R\u001b\u0010\u0017\u001a\u00020\u00188BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u001a\u0010\u0016\u001a\u0004\b\u0017\u0010\u0019R'\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u001d0\u001c8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b \u0010\u0016\u001a\u0004\b\u001e\u0010\u001fR\u000e\u0010!\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R/\u0010\"\u001a\u0016\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u000f\u0012\u0004\u0012\u00020\u0003\u0018\u00010#8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b&\u0010\u0016\u001a\u0004\b$\u0010%R!\u0010'\u001a\b\u0012\u0004\u0012\u00020\u00030\u000f8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b*\u0010\u0016\u001a\u0004\b(\u0010)R\u001d\u0010+\u001a\u0004\u0018\u00010\u00038BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b-\u0010\u0016\u001a\u0004\b,\u0010\u000bR\u001d\u0010.\u001a\u0004\u0018\u00010\u00128BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b0\u0010\u0016\u001a\u0004\b/\u0010\u0014R\u0010\u00101\u001a\u0004\u0018\u00010\u0003X\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u00102\u001a\u0004\u0018\u00010\u00128BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b4\u0010\u0016\u001a\u0004\b3\u0010\u0014R\u001a\u00105\u001a\b\u0012\u0004\u0012\u00020\u0003068@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b7\u0010)R&\u00109\u001a\u00020\u00182\u0006\u00108\u001a\u00020\u00188G@@X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b9\u0010\u0019\"\u0004\b:\u0010;¨\u0006w"}, d2 = {"Landroidx/navigation/NavDeepLink;", "", "uriPattern", "", "action", "mimeType", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "uri", "(Ljava/lang/String;)V", "getUriPattern", "()Ljava/lang/String;", "getAction", "getMimeType", "pathArgs", "", "pathRegex", "pathPattern", "Lkotlin/text/Regex;", "getPathPattern", "()Lkotlin/text/Regex;", "pathPattern$delegate", "Lkotlin/Lazy;", "isParameterizedQuery", "", "()Z", "isParameterizedQuery$delegate", "queryArgsMap", "", "Landroidx/navigation/NavDeepLink$ParamQuery;", "getQueryArgsMap", "()Ljava/util/Map;", "queryArgsMap$delegate", "isSingleQueryParamValueOnly", "fragArgsAndRegex", "Lkotlin/Pair;", "getFragArgsAndRegex", "()Lkotlin/Pair;", "fragArgsAndRegex$delegate", "fragArgs", "getFragArgs", "()Ljava/util/List;", "fragArgs$delegate", "fragRegex", "getFragRegex", "fragRegex$delegate", "fragPattern", "getFragPattern", "fragPattern$delegate", "mimeTypeRegex", "mimeTypePattern", "getMimeTypePattern", "mimeTypePattern$delegate", "argumentsNames", "", "getArgumentsNames$navigation_common_release", "value", "isExactDeepLink", "setExactDeepLink$navigation_common_release", "(Z)V", "buildRegex", "", "args", "uriRegex", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "matches", "Landroid/net/Uri;", "Landroidx/navigation/NavUri;", "matches$navigation_common_release", "(Landroid/net/Uri;)Z", "deepLinkRequest", "Landroidx/navigation/NavDeepLinkRequest;", "matchUri", "matchAction", "matchMimeType", "getMimeTypeMatchRating", "", "getMatchingArguments", "Landroid/os/Bundle;", "Landroidx/savedstate/SavedState;", "deepLink", "arguments", "", "Landroidx/navigation/NavArgument;", "(Landroid/net/Uri;Ljava/util/Map;)Landroid/os/Bundle;", "getMatchingPathAndQueryArgs", "getMatchingPathAndQueryArgs$navigation_common_release", "getMatchingUriFragment", "fragment", "savedState", "getMatchingPathArguments", "result", "Lkotlin/text/MatchResult;", "getMatchingQueryArguments", "(Landroid/net/Uri;Landroid/os/Bundle;Ljava/util/Map;)Z", "parseInputParams", "inputParams", "storedParam", "calculateMatchingPathSegments", "requestedLink", "calculateMatchingPathSegments$navigation_common_release", "(Landroid/net/Uri;)I", "parseArgument", "name", "argument", "parseArgumentForRepeatedParam", "equals", "other", "hashCode", "parsePath", "parseQuery", "parseFragment", "parseMime", "saveWildcardInRegex", "ParamQuery", "MimeType", "Builder", "Companion", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class NavDeepLink {
     private static final String ANY_SYMBOLS_IN_THE_TAIL = "([\\s\\S]+?)?";
     private final String action;
@@ -74,54 +72,54 @@ public final class NavDeepLink {
         this.action = str2;
         this.mimeType = str3;
         this.pathArgs = new ArrayList();
-        this.pathPattern$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.pathPattern$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return NavDeepLink.pathPattern_delegate$lambda$1(NavDeepLink.this);
             }
         });
-        this.isParameterizedQuery$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        this.isParameterizedQuery$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(NavDeepLink.isParameterizedQuery_delegate$lambda$2(NavDeepLink.this));
             }
         });
-        this.queryArgsMap$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.queryArgsMap$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() {
+            @Override
             public final Object invoke() {
                 Map parseQuery;
                 parseQuery = NavDeepLink.this.parseQuery();
                 return parseQuery;
             }
         });
-        this.fragArgsAndRegex$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        this.fragArgsAndRegex$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() {
+            @Override
             public final Object invoke() {
                 Pair parseFragment;
                 parseFragment = NavDeepLink.this.parseFragment();
                 return parseFragment;
             }
         });
-        this.fragArgs$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        this.fragArgs$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() {
+            @Override
             public final Object invoke() {
                 return NavDeepLink.fragArgs_delegate$lambda$5(NavDeepLink.this);
             }
         });
-        this.fragRegex$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        this.fragRegex$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() {
+            @Override
             public final Object invoke() {
                 return NavDeepLink.fragRegex_delegate$lambda$6(NavDeepLink.this);
             }
         });
-        this.fragPattern$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        this.fragPattern$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return NavDeepLink.fragPattern_delegate$lambda$8(NavDeepLink.this);
             }
         });
-        this.mimeTypePattern$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        this.mimeTypePattern$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return NavDeepLink.mimeTypePattern_delegate$lambda$10(NavDeepLink.this);
             }
@@ -146,8 +144,7 @@ public final class NavDeepLink {
         return (Regex) this.pathPattern$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Regex pathPattern_delegate$lambda$1(NavDeepLink navDeepLink) {
+    static final Regex pathPattern_delegate$lambda$1(NavDeepLink navDeepLink) {
         String str = navDeepLink.pathRegex;
         if (str != null) {
             return new Regex(str, RegexOption.IGNORE_CASE);
@@ -159,8 +156,7 @@ public final class NavDeepLink {
         return ((Boolean) this.isParameterizedQuery$delegate.getValue()).booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean isParameterizedQuery_delegate$lambda$2(NavDeepLink navDeepLink) {
+    static final boolean isParameterizedQuery_delegate$lambda$2(NavDeepLink navDeepLink) {
         String str = navDeepLink.uriPattern;
         return str != null && QUERY_PATTERN.matches(str);
     }
@@ -173,8 +169,7 @@ public final class NavDeepLink {
         return (Pair) this.fragArgsAndRegex$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List fragArgs_delegate$lambda$5(NavDeepLink navDeepLink) {
+    static final List fragArgs_delegate$lambda$5(NavDeepLink navDeepLink) {
         List<String> first;
         Pair<List<String>, String> fragArgsAndRegex = navDeepLink.getFragArgsAndRegex();
         return (fragArgsAndRegex == null || (first = fragArgsAndRegex.getFirst()) == null) ? new ArrayList() : first;
@@ -184,8 +179,7 @@ public final class NavDeepLink {
         return (List) this.fragArgs$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String fragRegex_delegate$lambda$6(NavDeepLink navDeepLink) {
+    static final String fragRegex_delegate$lambda$6(NavDeepLink navDeepLink) {
         Pair<List<String>, String> fragArgsAndRegex = navDeepLink.getFragArgsAndRegex();
         if (fragArgsAndRegex != null) {
             return fragArgsAndRegex.getSecond();
@@ -197,8 +191,7 @@ public final class NavDeepLink {
         return (String) this.fragRegex$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Regex fragPattern_delegate$lambda$8(NavDeepLink navDeepLink) {
+    static final Regex fragPattern_delegate$lambda$8(NavDeepLink navDeepLink) {
         String fragRegex = navDeepLink.getFragRegex();
         if (fragRegex != null) {
             return new Regex(fragRegex, RegexOption.IGNORE_CASE);
@@ -214,8 +207,7 @@ public final class NavDeepLink {
         return (Regex) this.mimeTypePattern$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Regex mimeTypePattern_delegate$lambda$10(NavDeepLink navDeepLink) {
+    static final Regex mimeTypePattern_delegate$lambda$10(NavDeepLink navDeepLink) {
         String str = navDeepLink.mimeTypeRegex;
         if (str != null) {
             return new Regex(str);
@@ -240,7 +232,6 @@ public final class NavDeepLink {
         this.isExactDeepLink = z;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public NavDeepLink(String uri) {
         this(uri, null, null);
         Intrinsics.checkNotNullParameter(uri, "uri");
@@ -351,8 +342,8 @@ public final class NavDeepLink {
         if (getMatchingPathArguments(matchEntire, bundleOf, arguments)) {
             if (!isParameterizedQuery() || getMatchingQueryArguments(deepLink, bundleOf, arguments)) {
                 getMatchingUriFragment(deepLink.getFragment(), bundleOf, arguments);
-                if (NavArgumentKt.missingRequiredArguments(arguments, new Function1() { // from class: androidx.navigation.NavDeepLink$$ExternalSyntheticLambda8
-                    @Override // kotlin.jvm.functions.Function1
+                if (NavArgumentKt.missingRequiredArguments(arguments, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return Boolean.valueOf(NavDeepLink.getMatchingArguments$lambda$13(bundleOf, (String) obj));
                     }
@@ -454,11 +445,8 @@ public final class NavDeepLink {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: NavDeepLink.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0005J\u000e\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0012\u001a\u00020\u0013J\u0006\u0010\u0014\u001a\u00020\u0013R\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00050\u000b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u0015"}, d2 = {"Landroidx/navigation/NavDeepLink$ParamQuery;", "", "<init>", "()V", "paramRegex", "", "getParamRegex", "()Ljava/lang/String;", "setParamRegex", "(Ljava/lang/String;)V", "arguments", "", "getArguments", "()Ljava/util/List;", "addArgumentName", "", "name", "getArgumentName", FirebaseAnalytics.Param.INDEX, "", "size", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ParamQuery {
+    private static final class ParamQuery {
         private final List<String> arguments = new ArrayList();
         private String paramRegex;
 
@@ -488,11 +476,8 @@ public final class NavDeepLink {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: NavDeepLink.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u000f\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\b\n\u0002\b\u0002\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0011\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0000H\u0096\u0002R\u001a\u0010\u0006\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\u0005R\u001a\u0010\n\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\b\"\u0004\b\f\u0010\u0005¨\u0006\u0010"}, d2 = {"Landroidx/navigation/NavDeepLink$MimeType;", "", "mimeType", "", "<init>", "(Ljava/lang/String;)V", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "getType", "()Ljava/lang/String;", "setType", "subType", "getSubType", "setSubType", "compareTo", "", "other", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class MimeType implements Comparable<MimeType> {
+    private static final class MimeType implements Comparable<MimeType> {
         private String subType;
         private String type;
 
@@ -532,7 +517,7 @@ public final class NavDeepLink {
             this.subType = str;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(MimeType other) {
             Intrinsics.checkNotNullParameter(other, "other");
             int i = Intrinsics.areEqual(this.type, other.type) ? 2 : 0;
@@ -559,9 +544,7 @@ public final class NavDeepLink {
         return hashCode2 + (str3 != null ? str3.hashCode() : 0);
     }
 
-    /* compiled from: NavDeepLink.kt */
     @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\t\b\u0017¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\b\u001a\u00020\u00002\u0006\u0010\u0004\u001a\u00020\u0005J<\u0010\b\u001a\u00020\u0000\"\n\b\u0000\u0010\t\u0018\u0001*\u00020\u00012\u0006\u0010\n\u001a\u00020\u00052\u001d\b\u0002\u0010\u000b\u001a\u0017\u0012\u0004\u0012\u00020\r\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u000e¢\u0006\u0002\b\u000f0\fH\u0086\bJG\u0010\b\u001a\u00020\u0000\"\b\b\u0000\u0010\t*\u00020\u00012\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u0002H\t0\u00112\u0006\u0010\n\u001a\u00020\u00052\u001d\b\u0002\u0010\u000b\u001a\u0017\u0012\u0004\u0012\u00020\r\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u000e¢\u0006\u0002\b\u000f0\fH\u0007J\u000e\u0010\u0012\u001a\u00020\u00002\u0006\u0010\u0006\u001a\u00020\u0005J\u000e\u0010\u0013\u001a\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u0005J\u0006\u0010\u0014\u001a\u00020\u0015R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Landroidx/navigation/NavDeepLink$Builder;", "", "<init>", "()V", "uriPattern", "", "action", "mimeType", "setUriPattern", ExifInterface.GPS_DIRECTION_TRUE, "basePath", "typeMap", "", "Lkotlin/reflect/KType;", "Landroidx/navigation/NavType;", "Lkotlin/jvm/JvmSuppressWildcards;", "route", "Lkotlin/reflect/KClass;", "setAction", "setMimeType", "build", "Landroidx/navigation/NavDeepLink;", "Companion", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Builder {
         public static final Companion Companion = new Companion(null);
         private String action;
@@ -595,8 +578,7 @@ public final class NavDeepLink {
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ Builder setUriPattern$default(Builder builder, String basePath, Map typeMap, int i, Object obj) {
+        public static Builder setUriPattern$default(Builder builder, String basePath, Map typeMap, int i, Object obj) {
             if ((i & 2) != 0) {
                 typeMap = MapsKt.emptyMap();
             }
@@ -606,15 +588,14 @@ public final class NavDeepLink {
             return builder.setUriPattern(Reflection.getOrCreateKotlinClass(Object.class), basePath, typeMap);
         }
 
-        public final /* synthetic */ <T> Builder setUriPattern(String basePath, Map<KType, NavType<?>> typeMap) {
+        public final <T> Builder setUriPattern(String basePath, Map<KType, NavType<?>> typeMap) {
             Intrinsics.checkNotNullParameter(basePath, "basePath");
             Intrinsics.checkNotNullParameter(typeMap, "typeMap");
             Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
             return setUriPattern(Reflection.getOrCreateKotlinClass(Object.class), basePath, typeMap);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ Builder setUriPattern$default(Builder builder, KClass kClass, String str, Map map, int i, Object obj) {
+        public static Builder setUriPattern$default(Builder builder, KClass kClass, String str, Map map, int i, Object obj) {
             if ((i & 4) != 0) {
                 map = MapsKt.emptyMap();
             }
@@ -648,11 +629,9 @@ public final class NavDeepLink {
             return new NavDeepLink(this.uriPattern, this.action, this.mimeType);
         }
 
-        /* compiled from: NavDeepLink.kt */
         @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0007J<\u0010\u0004\u001a\u00020\u0005\"\n\b\u0000\u0010\b\u0018\u0001*\u00020\u00012\u0006\u0010\t\u001a\u00020\u00072\u001d\b\u0002\u0010\n\u001a\u0017\u0012\u0004\u0012\u00020\f\u0012\r\u0012\u000b\u0012\u0002\b\u00030\r¢\u0006\u0002\b\u000e0\u000bH\u0087\bJ\u0010\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0010\u001a\u00020\u0007H\u0007J\u0010\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0012\u001a\u00020\u0007H\u0007¨\u0006\u0013"}, d2 = {"Landroidx/navigation/NavDeepLink$Builder$Companion;", "", "<init>", "()V", "fromUriPattern", "Landroidx/navigation/NavDeepLink$Builder;", "uriPattern", "", ExifInterface.GPS_DIRECTION_TRUE, "basePath", "typeMap", "", "Lkotlin/reflect/KType;", "Landroidx/navigation/NavType;", "Lkotlin/jvm/JvmSuppressWildcards;", "fromAction", "action", "fromMimeType", "mimeType", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -667,8 +646,7 @@ public final class NavDeepLink {
                 return builder;
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            public static /* synthetic */ Builder fromUriPattern$default(Companion companion, String basePath, Map typeMap, int i, Object obj) {
+            public static Builder fromUriPattern$default(Companion companion, String basePath, Map typeMap, int i, Object obj) {
                 if ((i & 2) != 0) {
                     typeMap = MapsKt.emptyMap();
                 }
@@ -681,7 +659,7 @@ public final class NavDeepLink {
             }
 
             @JvmStatic
-            public final /* synthetic */ <T> Builder fromUriPattern(String basePath, Map<KType, NavType<?>> typeMap) {
+            public final <T> Builder fromUriPattern(String basePath, Map<KType, NavType<?>> typeMap) {
                 Intrinsics.checkNotNullParameter(basePath, "basePath");
                 Intrinsics.checkNotNullParameter(typeMap, "typeMap");
                 Builder builder = new Builder();
@@ -711,11 +689,9 @@ public final class NavDeepLink {
         }
     }
 
-    /* compiled from: NavDeepLink.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082T¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Landroidx/navigation/NavDeepLink$Companion;", "", "<init>", "()V", "SCHEME_PATTERN", "Lkotlin/text/Regex;", "FILL_IN_PATTERN", "SCHEME_REGEX", "WILDCARD_REGEX", "PATH_REGEX", "QUERY_PATTERN", "ANY_SYMBOLS_IN_THE_TAIL", "", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -749,7 +725,6 @@ public final class NavDeepLink {
         this.pathRegex = saveWildcardInRegex(sb3);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Map<String, ParamQuery> parseQuery() {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         if (isParameterizedQuery()) {
@@ -798,7 +773,6 @@ public final class NavDeepLink {
         return linkedHashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Pair<List<String>, String> parseFragment() {
         if (this.uriPattern == null || NavUriUtils.INSTANCE.parse(this.uriPattern).getFragment() == null) {
             return null;
@@ -932,8 +906,7 @@ public final class NavDeepLink {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean getMatchingArguments$lambda$13(Bundle bundle, String argName) {
+    static final boolean getMatchingArguments$lambda$13(Bundle bundle, String argName) {
         Intrinsics.checkNotNullParameter(argName, "argName");
         return !SavedStateReader.m9076containsimpl(SavedStateReader.m9075constructorimpl(bundle), argName);
     }

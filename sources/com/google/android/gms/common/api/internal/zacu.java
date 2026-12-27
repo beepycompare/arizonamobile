@@ -4,15 +4,12 @@ import com.google.android.gms.common.api.Status;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zacu {
     public static final Status zaa = new Status(8, "The connection to Google Play services was lost");
     final Set zab = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
     private final zact zac = new zact(this);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zaa(BasePendingResult basePendingResult) {
+    final void zaa(BasePendingResult basePendingResult) {
         this.zab.add(basePendingResult);
         basePendingResult.zan(this.zac);
     }

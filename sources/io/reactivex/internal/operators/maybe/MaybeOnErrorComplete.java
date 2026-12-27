@@ -7,7 +7,6 @@ import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class MaybeOnErrorComplete<T> extends AbstractMaybeWithUpstream<T, T> {
     final Predicate<? super Throwable> predicate;
 
@@ -16,12 +15,11 @@ public final class MaybeOnErrorComplete<T> extends AbstractMaybeWithUpstream<T, 
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new OnErrorCompleteMaybeObserver(maybeObserver, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorCompleteMaybeObserver<T> implements MaybeObserver<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         final Predicate<? super Throwable> predicate;
@@ -32,7 +30,7 @@ public final class MaybeOnErrorComplete<T> extends AbstractMaybeWithUpstream<T, 
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -40,12 +38,12 @@ public final class MaybeOnErrorComplete<T> extends AbstractMaybeWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             try {
                 boolean test = this.predicate.test(th);
@@ -61,17 +59,17 @@ public final class MaybeOnErrorComplete<T> extends AbstractMaybeWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

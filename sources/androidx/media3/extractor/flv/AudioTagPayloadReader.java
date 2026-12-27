@@ -8,7 +8,6 @@ import androidx.media3.extractor.AacUtil;
 import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.flv.TagPayloadReader;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 final class AudioTagPayloadReader extends TagPayloadReader {
     private static final int AAC_PACKET_TYPE_AAC_RAW = 1;
     private static final int AAC_PACKET_TYPE_SEQUENCE_HEADER = 0;
@@ -21,7 +20,7 @@ final class AudioTagPayloadReader extends TagPayloadReader {
     private boolean hasOutputFormat;
     private boolean hasParsedAudioDataHeader;
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     public void seek() {
     }
 
@@ -29,7 +28,7 @@ final class AudioTagPayloadReader extends TagPayloadReader {
         super(trackOutput);
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     protected boolean parseHeader(ParsableByteArray parsableByteArray) throws TagPayloadReader.UnsupportedFormatException {
         if (!this.hasParsedAudioDataHeader) {
             int readUnsignedByte = parsableByteArray.readUnsignedByte();
@@ -51,7 +50,7 @@ final class AudioTagPayloadReader extends TagPayloadReader {
         return true;
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     protected boolean parsePayload(ParsableByteArray parsableByteArray, long j) throws ParserException {
         if (this.audioFormat == 2) {
             int bytesLeft = parsableByteArray.bytesLeft();

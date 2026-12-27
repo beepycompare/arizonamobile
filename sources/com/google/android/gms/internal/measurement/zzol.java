@@ -9,8 +9,6 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiFunction;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzol implements zzoh {
     private final AtomicBoolean zza = new AtomicBoolean(false);
     private final ConcurrentMap zzb;
@@ -23,16 +21,16 @@ public final class zzol implements zzoh {
         this.zzc = new ConcurrentHashMap();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzoh
+    @Override
     public final void zza(zzacr zzacrVar, Set set, String str) {
         zzok[] zzokVarArr;
         if (!set.isEmpty() && !this.zza.getAndSet(true)) {
             zzbu.zza().zzb(new zzoj(this, null));
         }
         final byte[] zzm = zzacrVar.zzm();
-        this.zzb.compute(str, new BiFunction() { // from class: com.google.android.gms.internal.measurement.zzoi
-            @Override // java.util.function.BiFunction
-            public final /* synthetic */ Object apply(Object obj, Object obj2) {
+        this.zzb.compute(str, new BiFunction() {
+            @Override
+            public final Object apply(Object obj, Object obj2) {
                 byte[] bArr = (byte[]) obj2;
                 byte[] bArr2 = zzm;
                 return Arrays.equals(bArr, bArr2) ? bArr : bArr2;

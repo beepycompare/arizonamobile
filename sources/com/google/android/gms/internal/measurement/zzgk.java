@@ -2,15 +2,12 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Collections;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgk extends zzadp implements zzafd {
     private zzgk() {
         throw null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzgk(byte[] bArr) {
+    zzgk(byte[] bArr) {
         super(zzgl.zzx());
     }
 

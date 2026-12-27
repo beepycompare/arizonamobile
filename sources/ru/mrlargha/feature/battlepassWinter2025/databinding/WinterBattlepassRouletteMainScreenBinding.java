@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.battlepassWinter2025.R;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassRouletteMainScreenBinding implements ViewBinding {
     public final TextView attempsCount;
     public final FrameLayout btn1;
@@ -69,7 +68,7 @@ public final class WinterBattlepassRouletteMainScreenBinding implements ViewBind
         this.tvBuy = textView10;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

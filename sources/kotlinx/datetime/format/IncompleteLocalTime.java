@@ -3,14 +3,10 @@ package kotlinx.datetime.format;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.text.StringsKt;
 import kotlinx.datetime.DateTimeFormatException;
 import kotlinx.datetime.LocalTime;
 import kotlinx.datetime.internal.format.parser.Copyable;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: LocalTimeFormat.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0000\u0018\u00002\u00020\u00012\b\u0012\u0004\u0012\u00020\u00000\u0002BO\u0012\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0004\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0004\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0004\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0004¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010\u001e\u001a\u00020\u001fJ\u000e\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u001fJ\b\u0010#\u001a\u00020\u0000H\u0016J\u0013\u0010$\u001a\u00020%2\b\u0010&\u001a\u0004\u0018\u00010'H\u0096\u0002J\b\u0010(\u001a\u00020\u0004H\u0016J\b\u0010)\u001a\u00020*H\u0016R\u001e\u0010\u0003\u001a\u0004\u0018\u00010\u0004X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001e\u0010\u0005\u001a\u0004\u0018\u00010\u0004X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\u0012\u0010\u000e\"\u0004\b\u0013\u0010\u0010R\u001c\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001e\u0010\b\u001a\u0004\u0018\u00010\u0004X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\u0018\u0010\u000e\"\u0004\b\u0019\u0010\u0010R\u001e\u0010\t\u001a\u0004\u0018\u00010\u0004X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\u001a\u0010\u000e\"\u0004\b\u001b\u0010\u0010R\u001e\u0010\n\u001a\u0004\u0018\u00010\u0004X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\u001c\u0010\u000e\"\u0004\b\u001d\u0010\u0010¨\u0006+"}, d2 = {"Lkotlinx/datetime/format/IncompleteLocalTime;", "Lkotlinx/datetime/format/TimeFieldContainer;", "Lkotlinx/datetime/internal/format/parser/Copyable;", "hour", "", "hourOfAmPm", "amPm", "Lkotlinx/datetime/format/AmPmMarker;", "minute", "second", "nanosecond", "<init>", "(Ljava/lang/Integer;Ljava/lang/Integer;Lkotlinx/datetime/format/AmPmMarker;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V", "getHour", "()Ljava/lang/Integer;", "setHour", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "getHourOfAmPm", "setHourOfAmPm", "getAmPm", "()Lkotlinx/datetime/format/AmPmMarker;", "setAmPm", "(Lkotlinx/datetime/format/AmPmMarker;)V", "getMinute", "setMinute", "getSecond", "setSecond", "getNanosecond", "setNanosecond", "toLocalTime", "Lkotlinx/datetime/LocalTime;", "populateFrom", "", "localTime", "copy", "equals", "", "other", "", "hashCode", "toString", "", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class IncompleteLocalTime implements TimeFieldContainer, Copyable<IncompleteLocalTime> {
     private AmPmMarker amPm;
     private Integer hour;
@@ -32,66 +28,66 @@ public final class IncompleteLocalTime implements TimeFieldContainer, Copyable<I
         this.nanosecond = num5;
     }
 
-    public /* synthetic */ IncompleteLocalTime(Integer num, Integer num2, AmPmMarker amPmMarker, Integer num3, Integer num4, Integer num5, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public IncompleteLocalTime(Integer num, Integer num2, AmPmMarker amPmMarker, Integer num3, Integer num4, Integer num5, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? null : num, (i & 2) != 0 ? null : num2, (i & 4) != 0 ? null : amPmMarker, (i & 8) != 0 ? null : num3, (i & 16) != 0 ? null : num4, (i & 32) != 0 ? null : num5);
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public Integer getHour() {
         return this.hour;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public void setHour(Integer num) {
         this.hour = num;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public Integer getHourOfAmPm() {
         return this.hourOfAmPm;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public void setHourOfAmPm(Integer num) {
         this.hourOfAmPm = num;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public AmPmMarker getAmPm() {
         return this.amPm;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public void setAmPm(AmPmMarker amPmMarker) {
         this.amPm = amPmMarker;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public Integer getMinute() {
         return this.minute;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public void setMinute(Integer num) {
         this.minute = num;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public Integer getSecond() {
         return this.second;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public void setSecond(Integer num) {
         this.second = num;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public Integer getNanosecond() {
         return this.nanosecond;
     }
 
-    @Override // kotlinx.datetime.format.TimeFieldContainer
+    @Override
     public void setNanosecond(Integer num) {
         this.nanosecond = num;
     }
@@ -148,7 +144,7 @@ public final class IncompleteLocalTime implements TimeFieldContainer, Copyable<I
         setNanosecond(Integer.valueOf(localTime.getNanosecond()));
     }
 
-    @Override // kotlinx.datetime.internal.format.parser.Copyable
+    @Override
     public IncompleteLocalTime copy() {
         return new IncompleteLocalTime(getHour(), getHourOfAmPm(), getAmPm(), getMinute(), getSecond(), getNanosecond());
     }
@@ -176,33 +172,55 @@ public final class IncompleteLocalTime implements TimeFieldContainer, Copyable<I
         return intValue4 + (nanosecond != null ? nanosecond.intValue() : 0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0055, code lost:
-        if (r4 == null) goto L17;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        Integer hour = getHour();
-        if (hour == null) {
-            hour = "??";
-        }
-        StringBuilder append = sb.append(hour).append(AbstractJsonLexerKt.COLON);
-        Integer minute = getMinute();
-        if (minute == null) {
-            minute = "??";
-        }
-        StringBuilder append2 = append.append(minute).append(AbstractJsonLexerKt.COLON);
-        Integer second = getSecond();
-        StringBuilder append3 = append2.append(second != null ? second : "??").append('.');
-        Integer nanosecond = getNanosecond();
-        if (nanosecond != null) {
-            String valueOf = String.valueOf(nanosecond.intValue());
-            str = StringsKt.padStart(valueOf, 9 - valueOf.length(), '0');
-        }
-        str = "???";
-        return append3.append(str).toString();
+    public java.lang.String toString() {
+        /*
+            r4 = this;
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            r0.<init>()
+            java.lang.Integer r1 = r4.getHour()
+            java.lang.String r2 = "??"
+            if (r1 != 0) goto Le
+            r1 = r2
+        Le:
+            java.lang.StringBuilder r0 = r0.append(r1)
+            r1 = 58
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.Integer r3 = r4.getMinute()
+            if (r3 != 0) goto L1f
+            r3 = r2
+        L1f:
+            java.lang.StringBuilder r0 = r0.append(r3)
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.Integer r1 = r4.getSecond()
+            if (r1 != 0) goto L2e
+            goto L2f
+        L2e:
+            r2 = r1
+        L2f:
+            java.lang.StringBuilder r0 = r0.append(r2)
+            r1 = 46
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.Integer r4 = r4.getNanosecond()
+            if (r4 == 0) goto L57
+            java.lang.Number r4 = (java.lang.Number) r4
+            int r4 = r4.intValue()
+            java.lang.String r4 = java.lang.String.valueOf(r4)
+            int r1 = r4.length()
+            int r1 = 9 - r1
+            r2 = 48
+            java.lang.String r4 = kotlin.text.StringsKt.padStart(r4, r1, r2)
+            if (r4 != 0) goto L59
+        L57:
+            java.lang.String r4 = "???"
+        L59:
+            java.lang.StringBuilder r4 = r0.append(r4)
+            java.lang.String r4 = r4.toString()
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.datetime.format.IncompleteLocalTime.toString():java.lang.String");
     }
 }

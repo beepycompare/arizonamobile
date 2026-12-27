@@ -13,9 +13,7 @@ import kotlinx.metadata.KmClassifier;
 import kotlinx.metadata.internal.extensions.ExtensionUtilsKt;
 import kotlinx.metadata.internal.extensions.KmTypeExtension;
 import kotlinx.metadata.internal.extensions.MetadataExtensions;
-/* compiled from: Nodes.kt */
 @Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u00002\u00020\u0001B\u0007\b\u0016¢\u0006\u0002\u0010\u0002B\u000f\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\u0010\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020\u0001H\u0007J\u0010\u0010*\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\u0017J\u0018\u0010+\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010,\u001a\u00020-H\u0017J\u0014\u0010.\u001a\u00020(2\n\u0010/\u001a\u000600j\u0002`1H\u0017J\u0010\u00102\u001a\u0002032\u0006\u00104\u001a\u000205H\u0017J\u001a\u00106\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u00042\b\u00107\u001a\u0004\u0018\u000100H\u0017J\u0010\u00108\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u0004H\u0017J\b\u00109\u001a\u00020(H\u0017J\u0014\u0010:\u001a\u00020(2\n\u0010/\u001a\u000600j\u0002`1H\u0017J\u0010\u0010;\u001a\u00020(2\u0006\u0010<\u001a\u00020\u0004H\u0017R\u001c\u0010\u0006\u001a\u0004\u0018\u00010\u0000X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u001a\u0010\u0010\u001a\u00020\u0011X\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00180\u0017X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u000fR$\u0010\u0003\u001a\u00020\u00048\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u001a\u0010\u0002\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u0005R\u001c\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u001c\u0010$\u001a\u0004\u0018\u00010\u0000X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010\b\"\u0004\b&\u0010\n¨\u0006="}, d2 = {"Lkotlinx/metadata/KmType;", "Lkotlinx/metadata/KmTypeVisitor;", "()V", "flags", "", "(I)V", "abbreviatedType", "getAbbreviatedType", "()Lkotlinx/metadata/KmType;", "setAbbreviatedType", "(Lkotlinx/metadata/KmType;)V", "arguments", "", "Lkotlinx/metadata/KmTypeProjection;", "getArguments", "()Ljava/util/List;", "classifier", "Lkotlinx/metadata/KmClassifier;", "getClassifier", "()Lkotlinx/metadata/KmClassifier;", "setClassifier", "(Lkotlinx/metadata/KmClassifier;)V", "extensions", "", "Lkotlinx/metadata/internal/extensions/KmTypeExtension;", "getExtensions$kotlinx_metadata", "getFlags$annotations", "getFlags", "()I", "setFlags", "flexibleTypeUpperBound", "Lkotlinx/metadata/KmFlexibleTypeUpperBound;", "getFlexibleTypeUpperBound", "()Lkotlinx/metadata/KmFlexibleTypeUpperBound;", "setFlexibleTypeUpperBound", "(Lkotlinx/metadata/KmFlexibleTypeUpperBound;)V", "outerType", "getOuterType", "setOuterType", "accept", "", "visitor", "visitAbbreviatedType", "visitArgument", "variance", "Lkotlinx/metadata/KmVariance;", "visitClass", "name", "", "Lkotlinx/metadata/ClassName;", "visitExtensions", "Lkotlinx/metadata/KmTypeExtensionVisitor;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lkotlinx/metadata/KmExtensionType;", "visitFlexibleTypeUpperBound", "typeFlexibilityId", "visitOuterType", "visitStarProjection", "visitTypeAlias", "visitTypeParameter", TtmlNode.ATTR_ID, "kotlinx-metadata"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class KmType extends KmTypeVisitor {
     private KmType abbreviatedType;
     private final List<KmTypeProjection> arguments;
@@ -26,7 +24,7 @@ public final class KmType extends KmTypeVisitor {
     private KmType outerType;
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Flag API is deprecated. Please use corresponding member extensions on KmType, such as KmType.isNullable")
-    public static /* synthetic */ void getFlags$annotations() {
+    public static void getFlags$annotations() {
     }
 
     public final int getFlags() {
@@ -100,27 +98,27 @@ public final class KmType extends KmTypeVisitor {
         return this.extensions;
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public void visitClass(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
         setClassifier(new KmClassifier.Class(name));
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public void visitTypeAlias(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
         setClassifier(new KmClassifier.TypeAlias(name));
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public void visitTypeParameter(int i) {
         setClassifier(new KmClassifier.TypeParameter(i));
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public KmTypeVisitor visitArgument(int i, KmVariance variance) {
         Intrinsics.checkNotNullParameter(variance, "variance");
@@ -129,13 +127,13 @@ public final class KmType extends KmTypeVisitor {
         return kmType;
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public void visitStarProjection() {
         this.arguments.add(KmTypeProjection.STAR);
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public KmTypeVisitor visitAbbreviatedType(int i) {
         KmType kmType = new KmType(i);
@@ -143,7 +141,7 @@ public final class KmType extends KmTypeVisitor {
         return kmType;
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public KmTypeVisitor visitOuterType(int i) {
         KmType kmType = new KmType(i);
@@ -151,7 +149,7 @@ public final class KmType extends KmTypeVisitor {
         return kmType;
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public KmTypeVisitor visitFlexibleTypeUpperBound(int i, String str) {
         KmType kmType = new KmType(i);
@@ -159,7 +157,7 @@ public final class KmType extends KmTypeVisitor {
         return kmType;
     }
 
-    @Override // kotlinx.metadata.KmTypeVisitor
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor API is deprecated as excessive and cumbersome. Please use nodes (such as KmClass) and their properties.")
     public KmTypeExtensionVisitor visitExtensions(KmExtensionType type) {
         Intrinsics.checkNotNullParameter(type, "type");

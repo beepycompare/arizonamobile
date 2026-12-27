@@ -21,7 +21,6 @@ import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.pool.FactoryPools;
 import java.util.Map;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedListener, EngineResource.ResourceListener {
     private static final int JOB_POOL_SIZE = 150;
     private static final String TAG = "Engine";
@@ -148,7 +147,7 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
         throw new IllegalArgumentException("Cannot release anything but an EngineResource");
     }
 
-    @Override // com.bumptech.glide.load.engine.EngineJobListener
+    @Override
     public synchronized void onEngineJobComplete(EngineJob<?> engineJob, Key key, EngineResource<?> engineResource) {
         if (engineResource != null) {
             if (engineResource.isMemoryCacheable()) {
@@ -158,17 +157,17 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
         this.jobs.removeIfCurrent(key, engineJob);
     }
 
-    @Override // com.bumptech.glide.load.engine.EngineJobListener
+    @Override
     public synchronized void onEngineJobCancelled(EngineJob<?> engineJob, Key key) {
         this.jobs.removeIfCurrent(key, engineJob);
     }
 
-    @Override // com.bumptech.glide.load.engine.cache.MemoryCache.ResourceRemovedListener
+    @Override
     public void onResourceRemoved(Resource<?> resource) {
         this.resourceRecycler.recycle(resource, true);
     }
 
-    @Override // com.bumptech.glide.load.engine.EngineResource.ResourceListener
+    @Override
     public void onResourceReleased(Key key, EngineResource<?> engineResource) {
         this.activeResources.deactivate(key);
         if (engineResource.isMemoryCacheable()) {
@@ -188,7 +187,6 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
         this.activeResources.shutdown();
     }
 
-    /* loaded from: classes4.dex */
     public class LoadStatus {
         private final ResourceCallback cb;
         private final EngineJob<?> engineJob;
@@ -205,9 +203,7 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class LazyDiskCacheProvider implements DecodeJob.DiskCacheProvider {
+    private static class LazyDiskCacheProvider implements DecodeJob.DiskCacheProvider {
         private volatile DiskCache diskCache;
         private final DiskCache.Factory factory;
 
@@ -222,7 +218,7 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
             this.diskCache.clear();
         }
 
-        @Override // com.bumptech.glide.load.engine.DecodeJob.DiskCacheProvider
+        @Override
         public DiskCache getDiskCache() {
             if (this.diskCache == null) {
                 synchronized (this) {
@@ -238,14 +234,11 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class DecodeJobFactory {
+    static class DecodeJobFactory {
         private int creationOrder;
         final DecodeJob.DiskCacheProvider diskCacheProvider;
-        final Pools.Pool<DecodeJob<?>> pool = FactoryPools.threadSafe(150, new FactoryPools.Factory<DecodeJob<?>>() { // from class: com.bumptech.glide.load.engine.Engine.DecodeJobFactory.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.bumptech.glide.util.pool.FactoryPools.Factory
+        final Pools.Pool<DecodeJob<?>> pool = FactoryPools.threadSafe(150, new FactoryPools.Factory<DecodeJob<?>>() {
+            @Override
             public DecodeJob<?> create() {
                 return new DecodeJob<>(DecodeJobFactory.this.diskCacheProvider, DecodeJobFactory.this.pool);
             }
@@ -263,15 +256,12 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class EngineJobFactory {
+    static class EngineJobFactory {
         final GlideExecutor animationExecutor;
         final GlideExecutor diskCacheExecutor;
         final EngineJobListener engineJobListener;
-        final Pools.Pool<EngineJob<?>> pool = FactoryPools.threadSafe(150, new FactoryPools.Factory<EngineJob<?>>() { // from class: com.bumptech.glide.load.engine.Engine.EngineJobFactory.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.bumptech.glide.util.pool.FactoryPools.Factory
+        final Pools.Pool<EngineJob<?>> pool = FactoryPools.threadSafe(150, new FactoryPools.Factory<EngineJob<?>>() {
+            @Override
             public EngineJob<?> create() {
                 return new EngineJob<>(EngineJobFactory.this.diskCacheExecutor, EngineJobFactory.this.sourceExecutor, EngineJobFactory.this.sourceUnlimitedExecutor, EngineJobFactory.this.animationExecutor, EngineJobFactory.this.engineJobListener, EngineJobFactory.this.resourceListener, EngineJobFactory.this.pool);
             }

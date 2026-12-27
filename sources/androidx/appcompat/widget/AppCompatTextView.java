@@ -28,7 +28,6 @@ import androidx.core.widget.TintableCompoundDrawablesView;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.function.IntFunction;
-/* loaded from: classes.dex */
 public class AppCompatTextView extends TextView implements TintableBackgroundView, TintableCompoundDrawablesView, AutoSizeableTextView, EmojiCompatConfigurationView {
     private final AppCompatBackgroundHelper mBackgroundTintHelper;
     private AppCompatEmojiTextHelper mEmojiTextViewHelper;
@@ -38,9 +37,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
     private final AppCompatTextClassifierHelper mTextClassifierHelper;
     private final AppCompatTextHelper mTextHelper;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public interface SuperCaller {
+    private interface SuperCaller {
         int getAutoSizeMaxTextSize();
 
         int getAutoSizeMinTextSize();
@@ -68,7 +65,6 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         void setTextClassifier(TextClassifier textClassifier);
     }
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<AppCompatTextView> {
         private int mAutoSizeMaxTextSizeId;
         private int mAutoSizeMinTextSizeId;
@@ -80,13 +76,13 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         private int mDrawableTintModeId;
         private boolean mPropertiesMapped = false;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mAutoSizeMaxTextSizeId = propertyMapper.mapInt("autoSizeMaxTextSize", R.attr.autoSizeMaxTextSize);
             this.mAutoSizeMinTextSizeId = propertyMapper.mapInt("autoSizeMinTextSize", R.attr.autoSizeMinTextSize);
             this.mAutoSizeStepGranularityId = propertyMapper.mapInt("autoSizeStepGranularity", R.attr.autoSizeStepGranularity);
-            this.mAutoSizeTextTypeId = propertyMapper.mapIntEnum("autoSizeTextType", R.attr.autoSizeTextType, new IntFunction<String>() { // from class: androidx.appcompat.widget.AppCompatTextView.InspectionCompanion.1
-                @Override // java.util.function.IntFunction
+            this.mAutoSizeTextTypeId = propertyMapper.mapIntEnum("autoSizeTextType", R.attr.autoSizeTextType, new IntFunction<String>() {
+                @Override
                 public String apply(int i) {
                     if (i != 0) {
                         if (i == 1) {
@@ -104,7 +100,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(AppCompatTextView appCompatTextView, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -151,7 +147,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return this.mEmojiTextViewHelper;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -160,7 +156,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -169,7 +165,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -177,7 +173,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -186,7 +182,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -194,7 +190,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -203,7 +199,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return null;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -212,28 +208,28 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setFilters(InputFilter[] inputFilterArr) {
         super.setFilters(getEmojiTextViewHelper().getFilters(inputFilterArr));
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
         getEmojiTextViewHelper().setAllCaps(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().setEnabled(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public boolean isEmojiCompatEnabled() {
         return getEmojiTextViewHelper().isEnabled();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -246,9 +242,8 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.TextView, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
         if (appCompatTextHelper != null) {
@@ -256,7 +251,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextSize(int i, float f) {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             super.setTextSize(i, f);
@@ -268,7 +263,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     protected void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
         if (this.mTextHelper == null || ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE || !this.mTextHelper.isAutoSizeEnabled()) {
@@ -277,7 +272,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         this.mTextHelper.autoSizeText();
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public void setAutoSizeTextTypeWithDefaults(int i) {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             getSuperCaller().setAutoSizeTextTypeWithDefaults(i);
@@ -289,7 +284,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) throws IllegalArgumentException {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             getSuperCaller().setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
@@ -301,7 +296,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) throws IllegalArgumentException {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             getSuperCaller().setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
@@ -313,7 +308,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public int getAutoSizeTextType() {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             return getSuperCaller().getAutoSizeTextType() == 1 ? 1 : 0;
@@ -325,7 +320,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return 0;
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public int getAutoSizeStepGranularity() {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             return getSuperCaller().getAutoSizeStepGranularity();
@@ -337,7 +332,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return -1;
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public int getAutoSizeMinTextSize() {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             return getSuperCaller().getAutoSizeMinTextSize();
@@ -349,7 +344,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return -1;
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public int getAutoSizeMaxTextSize() {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             return getSuperCaller().getAutoSizeMaxTextSize();
@@ -361,7 +356,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return -1;
     }
 
-    @Override // android.widget.TextView, androidx.core.widget.AutoSizeableTextView
+    @Override
     public int[] getAutoSizeTextAvailableSizes() {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             return getSuperCaller().getAutoSizeTextAvailableSizes();
@@ -373,14 +368,14 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return new int[0];
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.mTextHelper.populateSurroundingTextIfNeeded(this, onCreateInputConnection, editorInfo);
         return AppCompatHintHelper.onCreateInputConnection(onCreateInputConnection, editorInfo, this);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setFirstBaselineToTopHeight(int i) {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().setFirstBaselineToTopHeight(i);
@@ -389,7 +384,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setLastBaselineToBottomHeight(int i) {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().setLastBaselineToBottomHeight(i);
@@ -398,17 +393,17 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public int getFirstBaselineToTopHeight() {
         return TextViewCompat.getFirstBaselineToTopHeight(this);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public int getLastBaselineToBottomHeight() {
         return TextViewCompat.getLastBaselineToBottomHeight(this);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setLineHeight(int i) {
         TextViewCompat.setLineHeight(this, i);
     }
@@ -421,12 +416,12 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
     }
 
-    @Override // android.widget.TextView
+    @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
         return TextViewCompat.unwrapCustomSelectionActionModeCallback(super.getCustomSelectionActionModeCallback());
     }
@@ -454,13 +449,13 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public CharSequence getText() {
         consumeTextFutureAndSetBlocking();
         return super.getText();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextClassifier(TextClassifier textClassifier) {
         AppCompatTextClassifierHelper appCompatTextClassifierHelper;
         if (Build.VERSION.SDK_INT >= 28 || (appCompatTextClassifierHelper = this.mTextClassifierHelper) == null) {
@@ -470,7 +465,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public TextClassifier getTextClassifier() {
         AppCompatTextClassifierHelper appCompatTextClassifierHelper;
         if (Build.VERSION.SDK_INT >= 28 || (appCompatTextClassifierHelper = this.mTextClassifierHelper) == null) {
@@ -486,14 +481,13 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.TextView, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         consumeTextFutureAndSetBlocking();
         super.onMeasure(i, i2);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -502,7 +496,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -511,7 +505,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesWithIntrinsicBounds(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -520,7 +514,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
         setCompoundDrawablesWithIntrinsicBounds(i != 0 ? AppCompatResources.getDrawable(context, i) : null, i2 != 0 ? AppCompatResources.getDrawable(context, i2) : null, i3 != 0 ? AppCompatResources.getDrawable(context, i3) : null, i4 != 0 ? AppCompatResources.getDrawable(context, i4) : null);
@@ -530,7 +524,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -539,7 +533,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
         setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? AppCompatResources.getDrawable(context, i) : null, i2 != 0 ? AppCompatResources.getDrawable(context, i2) : null, i3 != 0 ? AppCompatResources.getDrawable(context, i3) : null, i4 != 0 ? AppCompatResources.getDrawable(context, i4) : null);
@@ -549,29 +543,29 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public ColorStateList getSupportCompoundDrawablesTintList() {
         return this.mTextHelper.getCompoundDrawableTintList();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         this.mTextHelper.setCompoundDrawableTintList(colorStateList);
         this.mTextHelper.applyCompoundDrawablesTints();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
         return this.mTextHelper.getCompoundDrawableTintMode();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         this.mTextHelper.setCompoundDrawableTintMode(mode);
         this.mTextHelper.applyCompoundDrawablesTints();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTypeface(Typeface typeface, int i) {
         if (this.mIsSetTypefaceProcessing) {
             return;
@@ -588,7 +582,7 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         if (Build.VERSION.SDK_INT < 30 || Build.VERSION.SDK_INT >= 33 || !onCheckIsTextEditor()) {
@@ -610,101 +604,95 @@ public class AppCompatTextView extends TextView implements TintableBackgroundVie
         return this.mSuperCaller;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class SuperCallerApi26 implements SuperCaller {
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+    class SuperCallerApi26 implements SuperCaller {
+        @Override
         public void setFirstBaselineToTopHeight(int i) {
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setLastBaselineToBottomHeight(int i) {
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setLineHeight(int i, float f) {
         }
 
         SuperCallerApi26() {
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public int getAutoSizeMaxTextSize() {
             return AppCompatTextView.super.getAutoSizeMaxTextSize();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public int getAutoSizeMinTextSize() {
             return AppCompatTextView.super.getAutoSizeMinTextSize();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public int getAutoSizeStepGranularity() {
             return AppCompatTextView.super.getAutoSizeStepGranularity();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public int[] getAutoSizeTextAvailableSizes() {
             return AppCompatTextView.super.getAutoSizeTextAvailableSizes();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public int getAutoSizeTextType() {
             return AppCompatTextView.super.getAutoSizeTextType();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public TextClassifier getTextClassifier() {
             return AppCompatTextView.super.getTextClassifier();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
             AppCompatTextView.super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
             AppCompatTextView.super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setAutoSizeTextTypeWithDefaults(int i) {
             AppCompatTextView.super.setAutoSizeTextTypeWithDefaults(i);
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setTextClassifier(TextClassifier textClassifier) {
             AppCompatTextView.super.setTextClassifier(textClassifier);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class SuperCallerApi28 extends SuperCallerApi26 {
+    class SuperCallerApi28 extends SuperCallerApi26 {
         SuperCallerApi28() {
             super();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCallerApi26, androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setFirstBaselineToTopHeight(int i) {
             AppCompatTextView.super.setFirstBaselineToTopHeight(i);
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCallerApi26, androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setLastBaselineToBottomHeight(int i) {
             AppCompatTextView.super.setLastBaselineToBottomHeight(i);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class SuperCallerApi34 extends SuperCallerApi28 {
+    class SuperCallerApi34 extends SuperCallerApi28 {
         SuperCallerApi34() {
             super();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatTextView.SuperCallerApi26, androidx.appcompat.widget.AppCompatTextView.SuperCaller
+        @Override
         public void setLineHeight(int i, float f) {
             AppCompatTextView.super.setLineHeight(i, f);
         }

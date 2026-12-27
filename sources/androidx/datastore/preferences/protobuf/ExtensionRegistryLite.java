@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public class ExtensionRegistryLite {
     static final ExtensionRegistryLite EMPTY_REGISTRY_LITE = new ExtensionRegistryLite(true);
     static final String EXTENSION_CLASS_NAME = "androidx.datastore.preferences.protobuf.Extension";
@@ -12,7 +11,6 @@ public class ExtensionRegistryLite {
     private static volatile ExtensionRegistryLite emptyRegistry;
     private final Map<ObjectIntPair, GeneratedMessageLite.GeneratedExtension<?, ?>> extensionsByNumber;
 
-    /* loaded from: classes2.dex */
     private static class ExtensionClassHolder {
         static final Class<?> INSTANCE = resolveExtensionClass();
 
@@ -88,8 +86,7 @@ public class ExtensionRegistryLite {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ExtensionRegistryLite() {
+    ExtensionRegistryLite() {
         this.extensionsByNumber = new HashMap();
     }
 
@@ -105,9 +102,7 @@ public class ExtensionRegistryLite {
         this.extensionsByNumber = Collections.emptyMap();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class ObjectIntPair {
+    private static final class ObjectIntPair {
         private final int number;
         private final Object object;
 

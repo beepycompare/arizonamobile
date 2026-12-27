@@ -3,8 +3,6 @@ package com.google.android.gms.internal.common;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzx {
     public static String zza(String str, Object... objArr) {
         int length;

@@ -2,32 +2,29 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.plugins.AppMetricaPlugins;
 import io.appmetrica.analytics.plugins.PluginErrorDetails;
-/* loaded from: classes5.dex */
 public final class L0 implements AppMetricaPlugins {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final N0 f641a;
+    public final N0 f640a;
 
     public L0(N0 n0) {
-        this.f641a = n0;
+        this.f640a = n0;
     }
 
-    @Override // io.appmetrica.analytics.plugins.AppMetricaPlugins
+    @Override
     public final void reportError(PluginErrorDetails pluginErrorDetails, String str) {
-        this.f641a.a(pluginErrorDetails, str);
+        this.f640a.a(pluginErrorDetails, str);
     }
 
-    @Override // io.appmetrica.analytics.plugins.AppMetricaPlugins
+    @Override
     public final void reportUnhandledException(PluginErrorDetails pluginErrorDetails) {
-        this.f641a.a(pluginErrorDetails);
+        this.f640a.a(pluginErrorDetails);
     }
 
     public L0() {
         this(new N0());
     }
 
-    @Override // io.appmetrica.analytics.plugins.AppMetricaPlugins
+    @Override
     public final void reportError(String str, String str2, PluginErrorDetails pluginErrorDetails) {
-        this.f641a.a(str, str2, pluginErrorDetails);
+        this.f640a.a(str, str2, pluginErrorDetails);
     }
 }

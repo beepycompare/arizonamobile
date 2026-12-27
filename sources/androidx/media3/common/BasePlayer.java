@@ -4,125 +4,127 @@ import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Util;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public abstract class BasePlayer implements Player {
     protected final Timeline.Window window = new Timeline.Window();
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean canAdvertiseSession() {
         return true;
     }
 
     protected abstract void seekTo(int i, long j, int i2, boolean z);
 
-    @Override // androidx.media3.common.Player
+    protected BasePlayer() {
+    }
+
+    @Override
     public final void setMediaItem(MediaItem mediaItem) {
         setMediaItems(ImmutableList.of(mediaItem));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void setMediaItem(MediaItem mediaItem, long j) {
         setMediaItems(ImmutableList.of(mediaItem), 0, j);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void setMediaItem(MediaItem mediaItem, boolean z) {
         setMediaItems(ImmutableList.of(mediaItem), z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void setMediaItems(List<MediaItem> list) {
         setMediaItems(list, true);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void addMediaItem(int i, MediaItem mediaItem) {
         addMediaItems(i, ImmutableList.of(mediaItem));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void addMediaItem(MediaItem mediaItem) {
         addMediaItems(ImmutableList.of(mediaItem));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void addMediaItems(List<MediaItem> list) {
         addMediaItems(Integer.MAX_VALUE, list);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void moveMediaItem(int i, int i2) {
         if (i != i2) {
             moveMediaItems(i, i + 1, i2);
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void replaceMediaItem(int i, MediaItem mediaItem) {
         replaceMediaItems(i, i + 1, ImmutableList.of(mediaItem));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void removeMediaItem(int i) {
         removeMediaItems(i, i + 1);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void clearMediaItems() {
         removeMediaItems(0, Integer.MAX_VALUE);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean isCommandAvailable(int i) {
         return getAvailableCommands().contains(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void play() {
         setPlayWhenReady(true);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void pause() {
         setPlayWhenReady(false);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean isPlaying() {
         return getPlaybackState() == 3 && getPlayWhenReady() && getPlaybackSuppressionReason() == 0;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekToDefaultPosition() {
         seekToDefaultPositionInternal(getCurrentMediaItemIndex(), 4);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekToDefaultPosition(int i) {
         seekToDefaultPositionInternal(i, 10);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekBack() {
         seekToOffset(-getSeekBackIncrement(), 11);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekForward() {
         seekToOffset(getSeekForwardIncrement(), 12);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean hasPreviousMediaItem() {
         return getPreviousMediaItemIndex() != -1;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekToPreviousMediaItem() {
         seekToPreviousMediaItemInternal(6);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekToPrevious() {
         if (getCurrentTimeline().isEmpty() || isPlayingAd()) {
             ignoreSeek(7);
@@ -142,17 +144,17 @@ public abstract class BasePlayer implements Player {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean hasNextMediaItem() {
         return getNextMediaItemIndex() != -1;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekToNextMediaItem() {
         seekToNextMediaItemInternal(8);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekToNext() {
         if (getCurrentTimeline().isEmpty() || isPlayingAd()) {
             ignoreSeek(9);
@@ -165,34 +167,34 @@ public abstract class BasePlayer implements Player {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekTo(long j) {
         seekToCurrentItem(j, 5);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void seekTo(int i, long j) {
         seekTo(i, j, 10, false);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final void setPlaybackSpeed(float f) {
         setPlaybackParameters(getPlaybackParameters().withSpeed(f));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public final int getCurrentWindowIndex() {
         return getCurrentMediaItemIndex();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public final int getNextWindowIndex() {
         return getNextMediaItemIndex();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final int getNextMediaItemIndex() {
         Timeline currentTimeline = getCurrentTimeline();
         if (currentTimeline.isEmpty()) {
@@ -201,13 +203,13 @@ public abstract class BasePlayer implements Player {
         return currentTimeline.getNextWindowIndex(getCurrentMediaItemIndex(), getRepeatModeForNavigation(), getShuffleModeEnabled());
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public final int getPreviousWindowIndex() {
         return getPreviousMediaItemIndex();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final int getPreviousMediaItemIndex() {
         Timeline currentTimeline = getCurrentTimeline();
         if (currentTimeline.isEmpty()) {
@@ -216,7 +218,7 @@ public abstract class BasePlayer implements Player {
         return currentTimeline.getPreviousWindowIndex(getCurrentMediaItemIndex(), getRepeatModeForNavigation(), getShuffleModeEnabled());
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final MediaItem getCurrentMediaItem() {
         Timeline currentTimeline = getCurrentTimeline();
         if (currentTimeline.isEmpty()) {
@@ -225,17 +227,17 @@ public abstract class BasePlayer implements Player {
         return currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).mediaItem;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final int getMediaItemCount() {
         return getCurrentTimeline().getWindowCount();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final MediaItem getMediaItemAt(int i) {
         return getCurrentTimeline().getWindow(i, this.window).mediaItem;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final Object getCurrentManifest() {
         Timeline currentTimeline = getCurrentTimeline();
         if (currentTimeline.isEmpty()) {
@@ -244,7 +246,7 @@ public abstract class BasePlayer implements Player {
         return currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).manifest;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final int getBufferedPercentage() {
         if (isCommandAvailable(16)) {
             long bufferedPosition = getBufferedPosition();
@@ -260,49 +262,49 @@ public abstract class BasePlayer implements Player {
         return 0;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public final boolean isCurrentWindowDynamic() {
         return isCurrentMediaItemDynamic();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean isCurrentMediaItemDynamic() {
         Timeline currentTimeline = getCurrentTimeline();
         return !currentTimeline.isEmpty() && currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).isDynamic;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public final boolean isCurrentWindowLive() {
         return isCurrentMediaItemLive();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean isCurrentMediaItemLive() {
         Timeline currentTimeline = getCurrentTimeline();
         return !currentTimeline.isEmpty() && currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).isLive();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final long getCurrentLiveOffset() {
         Timeline currentTimeline = getCurrentTimeline();
         return (currentTimeline.isEmpty() || currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).windowStartTimeMs == C.TIME_UNSET) ? C.TIME_UNSET : (this.window.getCurrentUnixTimeMs() - this.window.windowStartTimeMs) - getContentPosition();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public final boolean isCurrentWindowSeekable() {
         return isCurrentMediaItemSeekable();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final boolean isCurrentMediaItemSeekable() {
         Timeline currentTimeline = getCurrentTimeline();
         return !currentTimeline.isEmpty() && currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).isSeekable;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public final long getContentDuration() {
         Timeline currentTimeline = getCurrentTimeline();
         return currentTimeline.isEmpty() ? C.TIME_UNSET : currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).getDurationMs();

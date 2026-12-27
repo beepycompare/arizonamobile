@@ -21,118 +21,115 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
-public final class E0 implements InterfaceC0214eb {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f523a;
-    public final InterfaceC0189db b;
-    public final C0658vf c;
-    public final C0536qm d;
-    public final C0763zg e;
-    public final C0168cg f;
+public final class E0 implements InterfaceC0215eb {
+    public final Context f522a;
+    public final InterfaceC0190db b;
+    public final C0659vf c;
+    public final C0537qm d;
+    public final C0764zg e;
+    public final C0169cg f;
     public final Di g;
     public final Qi h;
     public final V7 i;
     public final Bl j;
     public volatile Lc k;
-    public final C0462o0 l;
+    public final C0463o0 l;
     public boolean m;
 
-    public E0(Context context, InterfaceC0189db interfaceC0189db) {
-        this.f523a = context;
-        this.b = interfaceC0189db;
-        C0658vf b = C0569s4.l().b(context);
+    public E0(Context context, InterfaceC0190db interfaceC0190db) {
+        this.f522a = context;
+        this.b = interfaceC0190db;
+        C0659vf b = C0570s4.l().b(context);
         this.c = b;
         ArrayList a2 = Sd.a();
-        C0569s4 l = C0569s4.l();
-        l.m().a(new C0130b4(context));
+        C0570s4 l = C0570s4.l();
+        l.m().a(new C0131b4(context));
         F0.a(context).a(a2);
-        C0168cg a3 = F0.a(context, F0.a(interfaceC0189db.b(), this));
+        C0169cg a3 = F0.a(context, F0.a(interfaceC0190db.b(), this));
         this.f = a3;
         V7 j = l.j();
         this.i = j;
-        Qi a4 = F0.a(a3, context, interfaceC0189db.getDefaultExecutor());
+        Qi a4 = F0.a(a3, context, interfaceC0190db.getDefaultExecutor());
         this.h = a4;
         j.a(a4);
-        C0536qm a5 = F0.a(context, a4, interfaceC0189db.b());
+        C0537qm a5 = F0.a(context, a4, interfaceC0190db.b());
         this.d = a5;
         a4.a(a5);
-        this.e = F0.a(a4, b, interfaceC0189db.b());
-        this.g = F0.a(context, a3, a4, interfaceC0189db.b(), a5);
+        this.e = F0.a(a4, b, interfaceC0190db.b());
+        this.g = F0.a(context, a3, a4, interfaceC0190db.b(), a5);
         this.j = l.o();
-        this.l = new C0462o0(b);
+        this.l = new C0463o0(b);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
-    public final InterfaceC0499pb c(ReporterConfig reporterConfig) {
+    @Override
+    public final InterfaceC0500pb c(ReporterConfig reporterConfig) {
         return this.g.b(reporterConfig);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void clearAppEnvironment() {
         j().clearAppEnvironment();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
-    public final C0575sa d() {
+    @Override
+    public final C0576sa d() {
         return this.d.e();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final String e() {
         return this.d.d();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final Map<String, String> g() {
         return this.d.b();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final AdvIdentifiersResult h() {
         return this.d.a();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final Lc i() {
         return this.k;
     }
 
-    public final InterfaceC0369kb j() {
+    public final InterfaceC0370kb j() {
         Lc lc = this.k;
         Intrinsics.checkNotNull(lc);
-        return lc.f650a;
+        return lc.f649a;
     }
 
     public final Di k() {
         return this.g;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void putAppEnvironmentValue(String str, String str2) {
         j().putAppEnvironmentValue(str, str2);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void setDataSendingEnabled(boolean z) {
         j().setDataSendingEnabled(z);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void setUserProfileID(String str) {
         j().setUserProfileID(str);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final void a(AppMetricaLibraryAdapterConfig appMetricaLibraryAdapterConfig) {
         Boolean bool;
         V7 v7 = this.i;
-        C0462o0 c0462o0 = this.l;
-        C0721y0 c0721y0 = c0462o0.b;
-        c0721y0.getClass();
+        C0463o0 c0463o0 = this.l;
+        C0722y0 c0722y0 = c0463o0.b;
+        c0722y0.getClass();
         AppMetricaConfig.Builder newConfigBuilder = AppMetricaConfig.newConfigBuilder("629a824d-c717-4ba5-bc0f-3f3968554d01");
-        if (c0721y0.f1288a.b() && Intrinsics.areEqual(c0721y0.b.f1317a, Boolean.TRUE)) {
+        if (c0722y0.f1287a.b() && Intrinsics.areEqual(c0722y0.b.f1316a, Boolean.TRUE)) {
             newConfigBuilder.handleFirstActivationAsUpdate(true);
         }
         Boolean bool2 = appMetricaLibraryAdapterConfig.advIdentifiersTracking;
@@ -141,7 +138,7 @@ public final class E0 implements InterfaceC0214eb {
         }
         newConfigBuilder.withAdvIdentifiersTracking(bool2.booleanValue());
         AppMetricaConfig build = newConfigBuilder.build();
-        AppMetricaConfig.Builder f = c0462o0.f1128a.f();
+        AppMetricaConfig.Builder f = c0463o0.f1127a.f();
         if (f != null) {
             if (f.build().advIdentifiersTracking == null && (bool = build.advIdentifiersTracking) != null) {
                 f.withAdvIdentifiersTracking(bool.booleanValue());
@@ -157,7 +154,7 @@ public final class E0 implements InterfaceC0214eb {
         }
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final void b(AppMetricaConfig appMetricaConfig) {
         boolean z;
         PublicLogger orCreateMainPublicLogger = LoggerStorage.getOrCreateMainPublicLogger(appMetricaConfig.apiKey);
@@ -185,29 +182,29 @@ public final class E0 implements InterfaceC0214eb {
         this.m = true;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.S6
+    @Override
     public final void a(int i, Bundle bundle) {
         this.d.b(bundle, null);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final void a(DeferredDeeplinkParametersListener deferredDeeplinkParametersListener) {
         this.e.a(deferredDeeplinkParametersListener);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final void a(DeferredDeeplinkListener deferredDeeplinkListener) {
         this.e.a(deferredDeeplinkListener);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final void a(ReporterConfig reporterConfig) {
         this.g.a(reporterConfig);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb
+    @Override
     public final void a(StartupParamsCallback startupParamsCallback, List<String> list) {
-        this.d.a(startupParamsCallback, list, Ib.c(this.f.f933a.getAsString("PROCESS_CFG_CLIDS")));
+        this.d.a(startupParamsCallback, list, Ib.c(this.f.f932a.getAsString("PROCESS_CFG_CLIDS")));
     }
 
     public final boolean a(PublicLogger publicLogger, AppMetricaConfig appMetricaConfig, Xc xc, boolean z) {
@@ -221,7 +218,7 @@ public final class E0 implements InterfaceC0214eb {
             this.k = lc;
             C5 c5 = this.j.b;
             synchronized (c5) {
-                c5.f493a = a2;
+                c5.f492a = a2;
                 Iterator it = c5.b.iterator();
                 while (it.hasNext()) {
                     ((Be) it.next()).consume(a2);
@@ -245,13 +242,13 @@ public final class E0 implements InterfaceC0214eb {
             PublicLogger.Companion.getAnonymousInstance().setEnabled(false);
         }
         boolean booleanValue = ((Boolean) WrapUtils.getOrDefault(appMetricaConfig.crashReporting, bool2)).booleanValue();
-        InterfaceC0189db interfaceC0189db = this.b;
+        InterfaceC0190db interfaceC0190db = this.b;
         if (booleanValue) {
-            interfaceC0189db.d().a(this.f523a, appMetricaConfig, this);
+            interfaceC0190db.d().a(this.f522a, appMetricaConfig, this);
             this.b.d().b();
             publicLogger.info("Register application crash handler", new Object[0]);
         } else {
-            interfaceC0189db.d().a();
+            interfaceC0190db.d().a();
             publicLogger.info("Disable all crash handlers", new Object[0]);
         }
         boolean booleanValue2 = ((Boolean) WrapUtils.getOrDefault(appMetricaConfig.sessionsAutoTrackingEnabled, bool2)).booleanValue();
@@ -261,19 +258,19 @@ public final class E0 implements InterfaceC0214eb {
         } else {
             synchronized (bl) {
                 if (bl.g) {
-                    bl.f486a.unregisterListener(bl.c, ActivityEvent.RESUMED);
-                    bl.f486a.unregisterListener(bl.d, ActivityEvent.PAUSED);
+                    bl.f485a.unregisterListener(bl.c, ActivityEvent.RESUMED);
+                    bl.f485a.unregisterListener(bl.d, ActivityEvent.PAUSED);
                     bl.g = false;
                 }
             }
         }
         this.f.d(appMetricaConfig);
-        C0536qm c0536qm = this.d;
-        c0536qm.e = publicLogger;
-        c0536qm.b(appMetricaConfig.customHosts);
-        C0536qm c0536qm2 = this.d;
+        C0537qm c0537qm = this.d;
+        c0537qm.e = publicLogger;
+        c0537qm.b(appMetricaConfig.customHosts);
+        C0537qm c0537qm2 = this.d;
         Object obj = appMetricaConfig.additionalConfig.get("YMM_clids");
-        c0536qm2.a(obj instanceof Map ? (Map) obj : null);
+        c0537qm2.a(obj instanceof Map ? (Map) obj : null);
         String str = (String) appMetricaConfig.additionalConfig.get("YMM_distributionReferrer");
         this.d.a(str);
         if (str != null) {
@@ -283,33 +280,33 @@ public final class E0 implements InterfaceC0214eb {
         this.d.i();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(Location location) {
         j().a(location);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(boolean z) {
         j().a(z);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(boolean z, boolean z2) {
         j().a(z, z2);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(String str, String str2) {
         j().a(str, str2);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(String str) {
         j().a(str);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0214eb, io.appmetrica.analytics.impl.InterfaceC0550rb
-    public final InterfaceC0525qb a() {
+    @Override
+    public final InterfaceC0526qb a() {
         return this.g;
     }
 }

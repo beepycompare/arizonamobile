@@ -19,21 +19,16 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.JobKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LauncherUpdateController.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizona.launcher.updater.apk.LauncherUpdateController$startLauncherApkDownload$job$1", f = "LauncherUpdateController.kt", i = {}, l = {ComposerKt.providerValuesKey}, m = "invokeSuspend", n = {}, nl = {ComposerKt.reuseKey}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class LauncherUpdateController$startLauncherApkDownload$job$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Object $owner;
-    final /* synthetic */ LauncherApkPreparation.Ready $preparation;
-    final /* synthetic */ long $token;
+final class LauncherUpdateController$startLauncherApkDownload$job$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final Object $owner;
+    final LauncherApkPreparation.Ready $preparation;
+    final long $token;
     int label;
-    final /* synthetic */ LauncherUpdateController this$0;
+    final LauncherUpdateController this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public LauncherUpdateController$startLauncherApkDownload$job$1(LauncherUpdateController launcherUpdateController, LauncherApkPreparation.Ready ready, Object obj, long j, Continuation<? super LauncherUpdateController$startLauncherApkDownload$job$1> continuation) {
+    LauncherUpdateController$startLauncherApkDownload$job$1(LauncherUpdateController launcherUpdateController, LauncherApkPreparation.Ready ready, Object obj, long j, Continuation<? super LauncherUpdateController$startLauncherApkDownload$job$1> continuation) {
         super(2, continuation);
         this.this$0 = launcherUpdateController;
         this.$preparation = ready;
@@ -41,17 +36,17 @@ public final class LauncherUpdateController$startLauncherApkDownload$job$1 exten
         this.$token = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new LauncherUpdateController$startLauncherApkDownload$job$1(this.this$0, this.$preparation, this.$owner, this.$token, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((LauncherUpdateController$startLauncherApkDownload$job$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         LauncherUpdateControllerCallbacks launcherUpdateControllerCallbacks;
         LauncherUpdateControllerCallbacks launcherUpdateControllerCallbacks2;

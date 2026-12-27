@@ -5,7 +5,6 @@ import android.os.LocaleList;
 import androidx.core.text.ICUCompat;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 public final class LocaleListCompat {
     private static final LocaleListCompat sEmptyLocaleList = create(new Locale[0]);
     private final LocaleListInterface mImpl;
@@ -72,8 +71,7 @@ public final class LocaleListCompat {
         return create(localeArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Locale forLanguageTagCompat(String str) {
+    static Locale forLanguageTagCompat(String str) {
         if (str.contains("-")) {
             String[] split = str.split("-", -1);
             if (split.length > 2) {
@@ -117,7 +115,6 @@ public final class LocaleListCompat {
         return Api21Impl.matchesLanguageAndScript(locale, locale2);
     }
 
-    /* loaded from: classes2.dex */
     static class Api21Impl {
         private static final Locale[] PSEUDO_LOCALE = {new Locale("en", "XA"), new Locale("ar", "XB")};
 
@@ -161,9 +158,7 @@ public final class LocaleListCompat {
         return this.mImpl.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 

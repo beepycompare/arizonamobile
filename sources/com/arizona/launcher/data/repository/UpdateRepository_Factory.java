@@ -2,7 +2,6 @@ package com.arizona.launcher.data.repository;
 
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class UpdateRepository_Factory implements Factory<UpdateRepository> {
     private final Provider<SecondaryUpdateApi> secondaryUpdateApiProvider;
     private final Provider<UpdateApi> updateApiProvider;
@@ -12,7 +11,7 @@ public final class UpdateRepository_Factory implements Factory<UpdateRepository>
         this.secondaryUpdateApiProvider = secondaryUpdateApiProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public UpdateRepository get() {
         return newInstance(this.updateApiProvider.get(), this.secondaryUpdateApiProvider.get());
     }

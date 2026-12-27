@@ -4,10 +4,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 import java.util.concurrent.locks.LockSupport;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> implements Runnable {
+abstract class InterruptibleTask<T> extends AtomicReference<Runnable> implements Runnable {
     private static final int MAX_BUSY_WAIT_SPINS = 1000;
     private static final Runnable DONE = new DoNothingRunnable();
     private static final Runnable PARKED = new DoNothingRunnable();
@@ -23,9 +21,11 @@ public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> imp
 
     abstract String toPendingString();
 
-    /* loaded from: classes4.dex */
+    InterruptibleTask() {
+    }
+
     private static final class DoNothingRunnable implements Runnable {
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
         }
 
@@ -33,8 +33,7 @@ public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> imp
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Thread currentThread = Thread.currentThread();
         Object obj = null;
@@ -97,8 +96,7 @@ public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> imp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void interruptTask() {
+    final void interruptTask() {
         Runnable runnable = get();
         if (runnable instanceof Thread) {
             Blocker blocker = new Blocker();
@@ -115,12 +113,10 @@ public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> imp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Blocker extends AbstractOwnableSynchronizer implements Runnable {
+    static final class Blocker extends AbstractOwnableSynchronizer implements Runnable {
         private final InterruptibleTask<?> task;
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
         }
 
@@ -128,7 +124,6 @@ public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> imp
             this.task = task;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOwner(Thread thread) {
             super.setExclusiveOwnerThread(thread);
         }
@@ -143,7 +138,7 @@ public abstract class InterruptibleTask<T> extends AtomicReference<Runnable> imp
         }
     }
 
-    @Override // java.util.concurrent.atomic.AtomicReference
+    @Override
     public final String toString() {
         String str;
         Runnable runnable = get();

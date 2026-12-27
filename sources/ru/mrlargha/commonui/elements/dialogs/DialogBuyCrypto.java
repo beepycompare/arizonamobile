@@ -1,6 +1,5 @@
 package ru.mrlargha.commonui.elements.dialogs;
 
-import android.app.Activity;
 import android.graphics.Rect;
 import android.text.Editable;
 import android.text.InputFilter;
@@ -9,9 +8,7 @@ import android.text.TextWatcher;
 import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -46,9 +43,7 @@ import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.money.MoneyFormatter;
-/* compiled from: DialogBuyCrypto.kt */
 @Metadata(d1 = {"\u0000¦\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0011\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 j2\u00020\u0001:\u0001jBG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\u0006\u0010\t\u001a\u00020\u0007\u0012\u0006\u0010\n\u001a\u00020\u0007\u0012\u0006\u0010\u000b\u001a\u00020\u0005\u0012\u0006\u0010\f\u001a\u00020\u0007¢\u0006\u0004\b\r\u0010\u000eJ\u0010\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020 H\u0016J\b\u0010*\u001a\u00020(H\u0002J\b\u0010+\u001a\u00020(H\u0002J\b\u0010,\u001a\u00020(H\u0002J\b\u0010-\u001a\u00020(H\u0002J\b\u0010.\u001a\u00020(H\u0002J\u0010\u0010/\u001a\u00020(2\u0006\u00100\u001a\u00020\u0005H\u0002J\u0017\u00101\u001a\u00020 2\b\u00102\u001a\u0004\u0018\u00010\u001eH\u0002¢\u0006\u0002\u00103J\u0019\u00104\u001a\u0004\u0018\u00010\u00072\b\u00102\u001a\u0004\u0018\u00010\u001eH\u0002¢\u0006\u0002\u00105J\u0017\u00106\u001a\u00020(2\b\u00107\u001a\u0004\u0018\u00010\u001eH\u0002¢\u0006\u0002\u00108J\u001d\u00109\u001a\b\u0012\u0004\u0012\u00020;0:2\b\u0010<\u001a\u0004\u0018\u00010\u001bH\u0002¢\u0006\u0002\u0010=J\u000f\u0010>\u001a\u0004\u0018\u00010\u001eH\u0002¢\u0006\u0002\u0010?J\b\u0010@\u001a\u00020\u0007H\u0002J\u0010\u0010A\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\u0007H\u0002J@\u0010B\u001a\u00020(2\u0006\u0010C\u001a\u00020\u00052\u0006\u0010D\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\u0007H\u0002J\u001a\u0010E\u001a\u00020(2\u0006\u0010F\u001a\u00020\u00072\b\u0010G\u001a\u0004\u0018\u00010HH\u0002J\u0010\u0010I\u001a\u00020(2\u0006\u0010J\u001a\u00020\u0007H\u0016J2\u0010K\u001a\u00020\u00162\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u00072\b\u0010L\u001a\u0004\u0018\u00010MH\u0002J.\u0010N\u001a\u00020\u0016*\u00020\u00162\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u00072\b\u0010O\u001a\u0004\u0018\u00010PH\u0002J.\u0010Q\u001a\u00020\u0016*\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u00072\b\u0010O\u001a\u0004\u0018\u00010PH\u0002J\f\u0010R\u001a\u00020P*\u00020MH\u0002J\f\u0010S\u001a\u00020T*\u00020\u0007H\u0002J\u0010\u0010U\u001a\u00020V2\u0006\u0010W\u001a\u00020\u0007H\u0002J\u0010\u0010X\u001a\u00020\u00072\u0006\u0010J\u001a\u00020\u0007H\u0002J\f\u0010Y\u001a\u00020\u0007*\u00020\u0007H\u0002J\u0010\u0010Z\u001a\u00020 2\u0006\u0010J\u001a\u00020\u0007H\u0002J\u0010\u0010[\u001a\u00020\u00072\u0006\u0010\u0018\u001a\u00020\u0007H\u0002J \u0010\\\u001a\u00020\u001e2\u0006\u0010]\u001a\u00020\u00162\u0006\u0010^\u001a\u00020\u001e2\u0006\u0010_\u001a\u00020\u0005H\u0002J\u0018\u0010`\u001a\u00020\u001e2\u0006\u0010a\u001a\u00020\u001e2\u0006\u0010b\u001a\u00020\u0005H\u0002J!\u0010c\u001a\u0004\u0018\u00010\u001e*\b\u0012\u0004\u0012\u00020e0d2\u0006\u0010J\u001a\u00020\u0007H\u0002¢\u0006\u0002\u0010fJ\u0013\u0010g\u001a\u0004\u0018\u00010\u001e*\u00020\u0007H\u0002¢\u0006\u0002\u0010hJ\u0018\u0010i\u001a\u00020\u001e2\u0006\u0010G\u001a\u00020\u001e2\u0006\u0010a\u001a\u00020\u001eH\u0002R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010!\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\"R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006k"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogBuyCrypto;", "Lru/mrlargha/commonui/elements/dialogs/AbstractDialog;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "caption", "", "infoData", "leftButtonText", "rightButtonText", "sampDialogId", "hintInput", "<init>", "(Landroid/app/Activity;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V", "dialogLayout", "Landroid/view/View;", "binding", "Lru/mrlargha/commonui/databinding/DialogBuyCryptoBinding;", "placeholderModel", "Lru/mrlargha/commonui/elements/dialogs/DialogPlaceholderModel;", "dialogInfo", "Lru/mrlargha/commonui/elements/dialogs/DialogBuyCryptoModel;", "placeholder", FirebaseAnalytics.Param.CURRENCY, "Lru/mrlargha/commonui/elements/dialogs/DialogCurrencyPresentation;", "limits", "Lru/mrlargha/commonui/elements/dialogs/DialogWithdrawLimitModel;", "summaryTitle", "resolvedCurrencyRate", "", "keyboardLayoutListenerAttached", "", "keyboardAwareTop", "Ljava/lang/Integer;", "dialogRect", "Landroid/graphics/Rect;", "keyboardLayoutListener", "Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;", "setVisibility", "", "visible", "addKeyboardLayoutListener", "removeKeyboardLayoutListener", "updateKeyboardAwarePosition", "setupUi", "updateSummaryFromInput", "dismiss", "responseButtonId", "updateValidationState", "currentValue", "(Ljava/lang/Long;)Z", "buildValidationError", "(Ljava/lang/Long;)Ljava/lang/String;", "updateSummaryCards", "amount", "(Ljava/lang/Long;)V", "buildInputFilters", "", "Landroid/text/InputFilter;", "inputLimits", "(Lru/mrlargha/commonui/elements/dialogs/DialogWithdrawLimitModel;)[Landroid/text/InputFilter;", "parseInputAmount", "()Ljava/lang/Long;", "getAmountInput", "resolvePlaceholder", "logIncomingPayload", "backendId", "dialogId", "logPayloadField", "name", "value", "", "consumeUserInput", "text", "buildDialogInfo", "placeholderBalanceInfo", "Lru/mrlargha/commonui/elements/dialogs/DialogInputHeaderInfo;", "withDefaults", "balanceInfo", "Lru/mrlargha/commonui/elements/dialogs/DialogBuyCryptoHeaderInfo;", "toLegacyDialogInfo", "toCryptoHeaderInfo", "extractLegacyBody", "Lru/mrlargha/commonui/elements/dialogs/LegacyCryptoBody;", "parseBody", "Lru/mrlargha/commonui/elements/dialogs/ParsedCryptoBody;", TtmlNode.TAG_BODY, "normalizeRichText", "stripColorTags", "containsMoneyToken", "buildDefaultPlaceholder", "resolveCurrencyRate", "info", "placeholderRate", "commissionPercent", "applyCommission", "rate", "percent", "firstMoneyValue", "", "Lkotlin/text/Regex;", "(Ljava/util/List;Ljava/lang/String;)Ljava/lang/Long;", "toMoneyLongOrNull", "(Ljava/lang/String;)Ljava/lang/Long;", "safeMultiply", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DialogBuyCrypto extends AbstractDialog {
     private static final long DEFAULT_MAX_INPUT = 999999;
     private static final long DEFAULT_MIN_INPUT = 1;
@@ -75,117 +70,22 @@ public final class DialogBuyCrypto extends AbstractDialog {
     private static final Regex LEGACY_BALANCE_REGEX = new Regex("(?:\\{[0-9A-Fa-f]{6,8}\\}\\s*)?(.*?(?:\\u0431\\u0430\\u043B\\u0430\\u043D\\u0441|balance).*?)(?:\\{[0-9A-Fa-f]{6,8}\\}\\s*)?(:[A-Za-z]+:\\s*[0-9][0-9\\s.,]*)\\s*", RegexOption.IGNORE_CASE);
     private static final List<Regex> RATE_TEXT_REGEXES = CollectionsKt.listOf((Object[]) new Regex[]{new Regex("1\\s*[^=\\n]*=\\s*(?::[A-Za-z]+:)?\\s*([0-9][0-9\\s.,]*)", RegexOption.IGNORE_CASE), new Regex("1\\s*[^\\n]*(?:\\u0437\\u0430|\\u0441\\u0442\\u043E\\u0438\\u0442|\\u0441\\u043E\\u0441\\u0442\\u0430\\u0432\\u043B\\u044F\\u0435\\u0442|:|-|\\u2013|\\u2014)\\s*(?::[A-Za-z]+:)?\\s*([0-9][0-9\\s.,]*)", RegexOption.IGNORE_CASE), new Regex("(?:\\u043A\\u0443\\u0440\\u0441|\\u0441\\u0442\\u043E\\u0438\\u043C\\u043E\\u0441\\u0442[\\u044C\\u0438]|\\u0446\\u0435\\u043D\\u0430)[^\\n]*?(?::[A-Za-z]+:)?\\s*([0-9][0-9\\s.,]*)", RegexOption.IGNORE_CASE)});
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(View view) {
+    static final void _init_$lambda$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x00df, code lost:
-        if (r9 != null) goto L33;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public DialogBuyCrypto(Activity targetActivity, int i, String caption, String infoData, String leftButtonText, String rightButtonText, int i2, String hintInput) {
-        super(targetActivity, i, i2);
-        String str;
-        int i3;
-        DialogInputHeaderInfo headerInfo;
-        String value;
-        Integer intOrNull;
-        String moneyTitle;
-        Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
-        Intrinsics.checkNotNullParameter(caption, "caption");
-        Intrinsics.checkNotNullParameter(infoData, "infoData");
-        Intrinsics.checkNotNullParameter(leftButtonText, "leftButtonText");
-        Intrinsics.checkNotNullParameter(rightButtonText, "rightButtonText");
-        Intrinsics.checkNotNullParameter(hintInput, "hintInput");
-        View inflate = LayoutInflater.from(targetActivity).inflate(R.layout.dialog_buy_crypto, (ViewGroup) null, false);
-        Intrinsics.checkNotNullExpressionValue(inflate, "inflate(...)");
-        this.dialogLayout = inflate;
-        DialogBuyCryptoBinding bind = DialogBuyCryptoBinding.bind(inflate);
-        Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
-        this.binding = bind;
-        DialogPlaceholderModel dialogPlaceholderModel = (DialogPlaceholderModel) ((!MapperKt.isJsonValid(hintInput) || Intrinsics.areEqual(hintInput, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(hintInput, "{}") || hintInput.length() == 0) ? null : MapperKt.getGson().fromJson(hintInput, (Class<Object>) DialogPlaceholderModel.class));
-        this.placeholderModel = dialogPlaceholderModel;
-        DialogBuyCryptoModel buildDialogInfo = buildDialogInfo(caption, infoData, leftButtonText, rightButtonText, dialogPlaceholderModel != null ? dialogPlaceholderModel.getBalanceInfo() : null);
-        this.dialogInfo = buildDialogInfo;
-        String resolvePlaceholder = resolvePlaceholder(hintInput);
-        this.placeholder = resolvePlaceholder;
-        DialogCurrencyResolver dialogCurrencyResolver = DialogCurrencyResolver.INSTANCE;
-        String currency = buildDialogInfo.getCurrency();
-        if (StringsKt.isBlank(currency)) {
-            currency = dialogPlaceholderModel != null ? dialogPlaceholderModel.getCurrency() : null;
-            if (currency == null) {
-                currency = "";
-            }
-        }
-        this.currency = dialogCurrencyResolver.resolve(currency, buildDialogInfo.getHeader(), buildDialogInfo.getBody(), resolvePlaceholder);
-        DialogWithdrawLimitModel limits = buildDialogInfo.getLimits();
-        this.limits = limits == null ? dialogPlaceholderModel != null ? dialogPlaceholderModel.getLimits() : null : limits;
-        if (dialogPlaceholderModel != null && (moneyTitle = dialogPlaceholderModel.getMoneyTitle()) != null) {
-            str = StringsKt.isBlank(moneyTitle) ? null : moneyTitle;
-        }
-        str = TOTAL_COST_PREFIX;
-        this.summaryTitle = str;
-        long currencyRate = dialogPlaceholderModel != null ? dialogPlaceholderModel.getCurrencyRate() : 0L;
-        if (dialogPlaceholderModel != null && (headerInfo = dialogPlaceholderModel.getHeaderInfo()) != null && (value = headerInfo.getValue()) != null) {
-            String str2 = value;
-            StringBuilder sb = new StringBuilder();
-            int length = str2.length();
-            for (int i4 = 0; i4 < length; i4++) {
-                char charAt = str2.charAt(i4);
-                if (Character.isDigit(charAt)) {
-                    sb.append(charAt);
-                }
-            }
-            String sb2 = sb.toString();
-            if (sb2 != null && (intOrNull = StringsKt.toIntOrNull(sb2)) != null) {
-                i3 = intOrNull.intValue();
-                this.resolvedCurrencyRate = resolveCurrencyRate(buildDialogInfo, currencyRate, i3);
-                this.dialogRect = new Rect();
-                this.keyboardLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda6
-                    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-                    public final void onGlobalLayout() {
-                        DialogBuyCrypto.this.updateKeyboardAwarePosition();
-                    }
-                };
-                logIncomingPayload(i, i2, caption, infoData, leftButtonText, rightButtonText, hintInput);
-                SAMPUIElement.addViewToConstraintLayout$default(this, this.dialogLayout, -2, -2, false, 8, null);
-                setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
-                setupUi();
-                setVisibility(true);
-                this.binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda7
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        DialogBuyCrypto._init_$lambda$0(view);
-                    }
-                });
-            }
-        }
-        i3 = 0;
-        this.resolvedCurrencyRate = resolveCurrencyRate(buildDialogInfo, currencyRate, i3);
-        this.dialogRect = new Rect();
-        this.keyboardLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda6
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-            public final void onGlobalLayout() {
-                DialogBuyCrypto.this.updateKeyboardAwarePosition();
-            }
-        };
-        logIncomingPayload(i, i2, caption, infoData, leftButtonText, rightButtonText, hintInput);
-        SAMPUIElement.addViewToConstraintLayout$default(this, this.dialogLayout, -2, -2, false, 8, null);
-        setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
-        setupUi();
-        setVisibility(true);
-        this.binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                DialogBuyCrypto._init_$lambda$0(view);
-            }
-        });
+    public DialogBuyCrypto(android.app.Activity r14, int r15, java.lang.String r16, java.lang.String r17, java.lang.String r18, java.lang.String r19, int r20, java.lang.String r21) {
+        /*
+            Method dump skipped, instructions count: 391
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto.<init>(android.app.Activity, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, java.lang.String):void");
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         if (z) {
             addKeyboardLayoutListener();
@@ -216,7 +116,6 @@ public final class DialogBuyCrypto extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateKeyboardAwarePosition() {
         int intValue;
         this.dialogLayout.getWindowVisibleDisplayFrame(this.dialogRect);
@@ -244,8 +143,8 @@ public final class DialogBuyCrypto extends AbstractDialog {
             if (num != null) {
                 intValue = num.intValue();
             } else {
-                this.dialogLayout.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda8
-                    @Override // java.lang.Runnable
+                this.dialogLayout.post(new Runnable() {
+                    @Override
                     public final void run() {
                         DialogBuyCrypto.updateKeyboardAwarePosition$lambda$2$updateKeyboardAwarePosition(DialogBuyCrypto.this);
                     }
@@ -263,7 +162,6 @@ public final class DialogBuyCrypto extends AbstractDialog {
         setPosition(SAMPUIElement.PositionType.CENTER_TOP, 0, coerceAtLeast);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void updateKeyboardAwarePosition$lambda$2$updateKeyboardAwarePosition(DialogBuyCrypto dialogBuyCrypto) {
         Intrinsics.checkNotNullParameter(dialogBuyCrypto, "<this>");
         dialogBuyCrypto.updateKeyboardAwarePosition();
@@ -353,16 +251,16 @@ public final class DialogBuyCrypto extends AbstractDialog {
         updateSummaryFromInput();
         EditText amountInput = dialogBuyCryptoBinding.amountInput;
         Intrinsics.checkNotNullExpressionValue(amountInput, "amountInput");
-        amountInput.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$setupUi$lambda$0$$inlined$doAfterTextChanged$1
-            @Override // android.text.TextWatcher
+        amountInput.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 Long parseInputAmount;
                 parseInputAmount = DialogBuyCrypto.this.parseInputAmount();
@@ -370,41 +268,40 @@ public final class DialogBuyCrypto extends AbstractDialog {
                 DialogBuyCrypto.this.updateValidationState(parseInputAmount);
             }
         });
-        dialogBuyCryptoBinding.amountInput.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda9
-            @Override // java.lang.Runnable
+        dialogBuyCryptoBinding.amountInput.post(new Runnable() {
+            @Override
             public final void run() {
                 DialogBuyCrypto.this.updateSummaryFromInput();
             }
         });
-        dialogBuyCryptoBinding.amountInput.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda10
-            @Override // android.widget.TextView.OnEditorActionListener
+        dialogBuyCryptoBinding.amountInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView2, int i, KeyEvent keyEvent) {
                 boolean z3;
                 z3 = DialogBuyCrypto.setupUi$lambda$0$4(DialogBuyCrypto.this, dialogBuyCryptoBinding, textView2, i, keyEvent);
                 return z3;
             }
         });
-        dialogBuyCryptoBinding.primaryButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        dialogBuyCryptoBinding.primaryButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogBuyCrypto.setupUi$lambda$0$5(DialogBuyCrypto.this, view);
             }
         });
-        dialogBuyCryptoBinding.secondaryButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        dialogBuyCryptoBinding.secondaryButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogBuyCrypto.this.dismiss(0);
             }
         });
-        dialogBuyCryptoBinding.btnCancel.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        dialogBuyCryptoBinding.btnCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogBuyCrypto.this.dismiss(0);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupUi$lambda$0$4(DialogBuyCrypto dialogBuyCrypto, DialogBuyCryptoBinding dialogBuyCryptoBinding, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 5 || i == 6) {
             SAMPUIElement.Companion.hideKeyboard(dialogBuyCrypto.getTargetActivity());
@@ -414,7 +311,6 @@ public final class DialogBuyCrypto extends AbstractDialog {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupUi$lambda$0$5(DialogBuyCrypto dialogBuyCrypto, View view) {
         SAMPUIElement.Companion.hideKeyboard(dialogBuyCrypto.getTargetActivity());
         Long parseInputAmount = dialogBuyCrypto.parseInputAmount();
@@ -424,19 +320,16 @@ public final class DialogBuyCrypto extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateSummaryFromInput() {
         updateSummaryCards(parseInputAmount());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void dismiss(int i) {
         SAMPUIElement.Companion.hideKeyboard(getTargetActivity());
         getNotifier().onDialogResponseWrapper(getSampDialogId(), i, -1, StringsKt.encodeToByteArray(getAmountInput()));
         getNotifier().destroyDialog();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean updateValidationState(Long l) {
         String buildValidationError = buildValidationError(l);
         TextView validationText = this.binding.validationText;
@@ -472,7 +365,6 @@ public final class DialogBuyCrypto extends AbstractDialog {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateSummaryCards(Long l) {
         DialogBuyCryptoBinding dialogBuyCryptoBinding = this.binding;
         long safeMultiply = safeMultiply(l != null ? l.longValue() : 0L, this.resolvedCurrencyRate);
@@ -481,16 +373,15 @@ public final class DialogBuyCrypto extends AbstractDialog {
 
     private final InputFilter[] buildInputFilters(DialogWithdrawLimitModel dialogWithdrawLimitModel) {
         final long max = Math.max(Math.max(1L, dialogWithdrawLimitModel != null ? dialogWithdrawLimitModel.getMinMoney() : 1L), dialogWithdrawLimitModel != null ? dialogWithdrawLimitModel.getMaxMoney() : DEFAULT_MAX_INPUT);
-        return new InputFilter[]{new InputFilter.LengthFilter(RangesKt.coerceAtLeast(String.valueOf(max).length(), 1)), new InputFilter() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda5
-            @Override // android.text.InputFilter
+        return new InputFilter[]{new InputFilter.LengthFilter(RangesKt.coerceAtLeast(String.valueOf(max).length(), 1)), new InputFilter() {
+            @Override
             public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
                 return DialogBuyCrypto.buildInputFilters$lambda$0(max, charSequence, i, i2, spanned, i3, i4);
             }
         }};
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence buildInputFilters$lambda$0(long j, CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+    static final CharSequence buildInputFilters$lambda$0(long j, CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         String sb = new StringBuilder(spanned).replace(i3, i4, charSequence.subSequence(i, i2).toString()).toString();
         Intrinsics.checkNotNullExpressionValue(sb, "toString(...)");
         if (sb.length() == 0) {
@@ -503,7 +394,6 @@ public final class DialogBuyCrypto extends AbstractDialog {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Long parseInputAmount() {
         String amountInput = getAmountInput();
         if (amountInput.length() <= 0) {
@@ -640,7 +530,7 @@ public final class DialogBuyCrypto extends AbstractDialog {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void consumeUserInput(String text) {
         Intrinsics.checkNotNullParameter(text, "text");
         setVisibility(true);
@@ -658,7 +548,6 @@ public final class DialogBuyCrypto extends AbstractDialog {
         this.binding.primaryButton.performClick();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final DialogBuyCryptoModel buildDialogInfo(String str, String str2, String str3, String str4, DialogInputHeaderInfo dialogInputHeaderInfo) {
         DialogBuyCryptoModel withDefaults;
         DialogBuyCryptoModel dialogBuyCryptoModel = null;
@@ -673,54 +562,76 @@ public final class DialogBuyCrypto extends AbstractDialog {
         return (dialogBuyCryptoModel2 == null || (withDefaults = withDefaults(dialogBuyCryptoModel2, str, str3, str4, cryptoHeaderInfo)) == null) ? toLegacyDialogInfo(str2, str, str3, str4, cryptoHeaderInfo) : withDefaults;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0069  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final DialogBuyCryptoModel withDefaults(DialogBuyCryptoModel dialogBuyCryptoModel, String str, String str2, String str3, DialogBuyCryptoHeaderInfo dialogBuyCryptoHeaderInfo) {
-        LegacyCryptoBody legacyCryptoBody;
-        DialogBuyCryptoHeaderInfo dialogBuyCryptoHeaderInfo2;
-        String primaryButton;
-        String secondaryButton;
-        if (dialogBuyCryptoModel.getHeaderInfo() == null && dialogBuyCryptoHeaderInfo == null) {
-            legacyCryptoBody = extractLegacyBody(dialogBuyCryptoModel.getBody());
-        } else {
-            legacyCryptoBody = new LegacyCryptoBody(null, StringsKt.trim((CharSequence) dialogBuyCryptoModel.getBody()).toString(), 1, null);
-        }
-        String header = dialogBuyCryptoModel.getHeader();
-        if (StringsKt.isBlank(header)) {
-            header = str;
-        }
-        String str4 = header;
-        DialogBuyCryptoHeaderInfo headerInfo = dialogBuyCryptoModel.getHeaderInfo();
-        if (headerInfo == null) {
-            if (dialogBuyCryptoHeaderInfo != null) {
-                dialogBuyCryptoHeaderInfo2 = dialogBuyCryptoHeaderInfo;
-                String body = legacyCryptoBody.getBody();
-                primaryButton = dialogBuyCryptoModel.getPrimaryButton();
-                if (StringsKt.isBlank(primaryButton)) {
-                    primaryButton = str2;
-                }
-                String str5 = primaryButton;
-                secondaryButton = dialogBuyCryptoModel.getSecondaryButton();
-                if (StringsKt.isBlank(secondaryButton)) {
-                    secondaryButton = str3;
-                }
-                return DialogBuyCryptoModel.copy$default(dialogBuyCryptoModel, 0, str4, dialogBuyCryptoHeaderInfo2, body, 0L, null, str5, secondaryButton, null, 305, null);
-            }
-            headerInfo = legacyCryptoBody.getHeaderInfo();
-        }
-        dialogBuyCryptoHeaderInfo2 = headerInfo;
-        String body2 = legacyCryptoBody.getBody();
-        primaryButton = dialogBuyCryptoModel.getPrimaryButton();
-        if (StringsKt.isBlank(primaryButton)) {
-        }
-        String str52 = primaryButton;
-        secondaryButton = dialogBuyCryptoModel.getSecondaryButton();
-        if (StringsKt.isBlank(secondaryButton)) {
-        }
-        return DialogBuyCryptoModel.copy$default(dialogBuyCryptoModel, 0, str4, dialogBuyCryptoHeaderInfo2, body2, 0L, null, str52, secondaryButton, null, 305, null);
+    private final ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoModel withDefaults(ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoModel r15, java.lang.String r16, java.lang.String r17, java.lang.String r18, ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoHeaderInfo r19) {
+        /*
+            r14 = this;
+            ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoHeaderInfo r0 = r15.getHeaderInfo()
+            if (r0 != 0) goto L11
+            if (r19 != 0) goto L11
+            java.lang.String r0 = r15.getBody()
+            ru.mrlargha.commonui.elements.dialogs.LegacyCryptoBody r14 = r14.extractLegacyBody(r0)
+            goto L26
+        L11:
+            ru.mrlargha.commonui.elements.dialogs.LegacyCryptoBody r14 = new ru.mrlargha.commonui.elements.dialogs.LegacyCryptoBody
+            java.lang.String r0 = r15.getBody()
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            java.lang.CharSequence r0 = kotlin.text.StringsKt.trim(r0)
+            java.lang.String r0 = r0.toString()
+            r1 = 1
+            r2 = 0
+            r14.<init>(r2, r0, r1, r2)
+        L26:
+            java.lang.String r0 = r15.getHeader()
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            boolean r1 = kotlin.text.StringsKt.isBlank(r0)
+            if (r1 == 0) goto L34
+            r0 = r16
+        L34:
+            r3 = r0
+            java.lang.String r3 = (java.lang.String) r3
+            ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoHeaderInfo r0 = r15.getHeaderInfo()
+            if (r0 != 0) goto L47
+            if (r19 != 0) goto L44
+            ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoHeaderInfo r0 = r14.getHeaderInfo()
+            goto L47
+        L44:
+            r4 = r19
+            goto L48
+        L47:
+            r4 = r0
+        L48:
+            java.lang.String r5 = r14.getBody()
+            java.lang.String r14 = r15.getPrimaryButton()
+            java.lang.CharSequence r14 = (java.lang.CharSequence) r14
+            boolean r0 = kotlin.text.StringsKt.isBlank(r14)
+            if (r0 == 0) goto L5a
+            r14 = r17
+        L5a:
+            r9 = r14
+            java.lang.String r9 = (java.lang.String) r9
+            java.lang.String r14 = r15.getSecondaryButton()
+            java.lang.CharSequence r14 = (java.lang.CharSequence) r14
+            boolean r0 = kotlin.text.StringsKt.isBlank(r14)
+            if (r0 == 0) goto L6b
+            r14 = r18
+        L6b:
+            r10 = r14
+            java.lang.String r10 = (java.lang.String) r10
+            r12 = 305(0x131, float:4.27E-43)
+            r13 = 0
+            r2 = 0
+            r6 = 0
+            r8 = 0
+            r11 = 0
+            r1 = r15
+            ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoModel r14 = ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoModel.copy$default(r1, r2, r3, r4, r5, r6, r8, r9, r10, r11, r12, r13)
+            return r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto.withDefaults(ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoModel, java.lang.String, java.lang.String, java.lang.String, ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoHeaderInfo):ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoModel");
     }
 
     private final DialogBuyCryptoModel toLegacyDialogInfo(String str, String str2, String str3, String str4, DialogBuyCryptoHeaderInfo dialogBuyCryptoHeaderInfo) {
@@ -739,17 +650,15 @@ public final class DialogBuyCrypto extends AbstractDialog {
 
     private final LegacyCryptoBody extractLegacyBody(String str) {
         final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-        return new LegacyCryptoBody((DialogBuyCryptoHeaderInfo) objectRef.element, StringsKt.trim((CharSequence) SequencesKt.joinToString$default(SequencesKt.mapNotNull(StringsKt.lineSequence(str), new Function1() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return new LegacyCryptoBody((DialogBuyCryptoHeaderInfo) objectRef.element, StringsKt.trim((CharSequence) SequencesKt.joinToString$default(SequencesKt.mapNotNull(StringsKt.lineSequence(str), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DialogBuyCrypto.extractLegacyBody$lambda$0(Ref.ObjectRef.this, this, (String) obj);
             }
         }), "\n", null, null, 0, null, null, 62, null)).toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Type inference failed for: r5v1, types: [T, ru.mrlargha.commonui.elements.dialogs.DialogBuyCryptoHeaderInfo] */
-    public static final String extractLegacyBody$lambda$0(Ref.ObjectRef objectRef, DialogBuyCrypto dialogBuyCrypto, String line) {
+    static final String extractLegacyBody$lambda$0(Ref.ObjectRef objectRef, DialogBuyCrypto dialogBuyCrypto, String line) {
         Intrinsics.checkNotNullParameter(line, "line");
         MatchResult matchEntire = LEGACY_BALANCE_REGEX.matchEntire(StringsKt.trim((CharSequence) line).toString());
         if (matchEntire == null || objectRef.element != 0) {
@@ -762,21 +671,20 @@ public final class DialogBuyCrypto extends AbstractDialog {
     private final ParsedCryptoBody parseBody(String str) {
         Regex regex = FRAMED_TEXT_REGEX;
         String str2 = str;
-        return new ParsedCryptoBody(SequencesKt.joinToString$default(SequencesKt.filter(SequencesKt.mapNotNull(Regex.findAll$default(regex, str2, 0, 2, null), new Function1() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        return new ParsedCryptoBody(SequencesKt.joinToString$default(SequencesKt.filter(SequencesKt.mapNotNull(Regex.findAll$default(regex, str2, 0, 2, null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DialogBuyCrypto.parseBody$lambda$0((MatchResult) obj);
             }
-        }), new Function1() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogBuyCrypto$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(DialogBuyCrypto.parseBody$lambda$1((String) obj));
             }
         }), "\n", null, null, 0, null, null, 62, null), StringsKt.trim((CharSequence) regex.replace(str2, "")).toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String parseBody$lambda$0(MatchResult it) {
+    static final String parseBody$lambda$0(MatchResult it) {
         Intrinsics.checkNotNullParameter(it, "it");
         String str = (String) CollectionsKt.getOrNull(it.getGroupValues(), 1);
         if (str != null) {
@@ -785,8 +693,7 @@ public final class DialogBuyCrypto extends AbstractDialog {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean parseBody$lambda$1(String it) {
+    static final boolean parseBody$lambda$1(String it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return !StringsKt.isBlank(it);
     }
@@ -848,7 +755,7 @@ public final class DialogBuyCrypto extends AbstractDialog {
     }
 
     private final long applyCommission(long j, int i) {
-        Long m9974constructorimpl;
+        Long m9975constructorimpl;
         if (j <= 0 || i <= 0) {
             return RangesKt.coerceAtLeast(j, 0L);
         }
@@ -856,15 +763,15 @@ public final class DialogBuyCrypto extends AbstractDialog {
         try {
             Result.Companion companion = Result.Companion;
             DialogBuyCrypto dialogBuyCrypto = this;
-            m9974constructorimpl = Result.m9974constructorimpl(Long.valueOf(Math.multiplyExact(j, j2) / 100));
+            m9975constructorimpl = Result.m9975constructorimpl(Long.valueOf(Math.multiplyExact(j, j2) / 100));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-            m9974constructorimpl = Long.MAX_VALUE;
+        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+            m9975constructorimpl = Long.MAX_VALUE;
         }
-        return ((Number) m9974constructorimpl).longValue();
+        return ((Number) m9975constructorimpl).longValue();
     }
 
     private final Long firstMoneyValue(List<Regex> list, String str) {
@@ -896,11 +803,9 @@ public final class DialogBuyCrypto extends AbstractDialog {
         return j * j2;
     }
 
-    /* compiled from: DialogBuyCrypto.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00050\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogBuyCrypto$Companion;", "", "<init>", "()V", "FRAMED_TEXT_REGEX", "Lkotlin/text/Regex;", "COLOR_TAG_REGEX", "LEGACY_BALANCE_REGEX", "RATE_TEXT_REGEXES", "", "KEYBOARD_MIN_HEIGHT_RATIO", "", "TOTAL_COST_PREFIX", "", "DEFAULT_MIN_INPUT", "", "DEFAULT_MAX_INPUT", "PAYLOAD_LOG_TAG", "LOG_CHUNK_SIZE", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

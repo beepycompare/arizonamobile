@@ -4,7 +4,6 @@ import androidx.media3.exoplayer.drm.ExoMediaDrm;
 import androidx.media3.exoplayer.drm.MediaDrmCallback;
 import com.google.common.base.Preconditions;
 import java.util.UUID;
-/* loaded from: classes3.dex */
 public final class LocalMediaDrmCallback implements MediaDrmCallback {
     private final MediaDrmCallback.Response keyResponse;
 
@@ -12,12 +11,12 @@ public final class LocalMediaDrmCallback implements MediaDrmCallback {
         this.keyResponse = new MediaDrmCallback.Response((byte[]) Preconditions.checkNotNull(bArr));
     }
 
-    @Override // androidx.media3.exoplayer.drm.MediaDrmCallback
+    @Override
     public MediaDrmCallback.Response executeProvisionRequest(UUID uuid, ExoMediaDrm.ProvisionRequest provisionRequest) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.MediaDrmCallback
+    @Override
     public MediaDrmCallback.Response executeKeyRequest(UUID uuid, ExoMediaDrm.KeyRequest keyRequest) {
         return this.keyResponse;
     }

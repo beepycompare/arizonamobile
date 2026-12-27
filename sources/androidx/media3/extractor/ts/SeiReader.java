@@ -10,13 +10,12 @@ import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class SeiReader {
     private final List<Format> closedCaptionFormats;
     private final String containerMimeType;
     private final TrackOutput[] outputs;
-    private final ReorderingBufferQueue reorderingBufferQueue = new ReorderingBufferQueue(new ReorderingBufferQueue.OutputConsumer() { // from class: androidx.media3.extractor.ts.SeiReader$$ExternalSyntheticLambda0
-        @Override // androidx.media3.container.ReorderingBufferQueue.OutputConsumer
+    private final ReorderingBufferQueue reorderingBufferQueue = new ReorderingBufferQueue(new ReorderingBufferQueue.OutputConsumer() {
+        @Override
         public final void consume(long j, ParsableByteArray parsableByteArray) {
             SeiReader.this.m9021lambda$new$0$androidxmedia3extractortsSeiReader(j, parsableByteArray);
         }
@@ -28,9 +27,7 @@ public final class SeiReader {
         this.outputs = new TrackOutput[list.size()];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-extractor-ts-SeiReader  reason: not valid java name */
-    public /* synthetic */ void m9021lambda$new$0$androidxmedia3extractortsSeiReader(long j, ParsableByteArray parsableByteArray) {
+    void m9021lambda$new$0$androidxmedia3extractortsSeiReader(long j, ParsableByteArray parsableByteArray) {
         CeaUtil.consume(j, parsableByteArray, this.outputs);
     }
 

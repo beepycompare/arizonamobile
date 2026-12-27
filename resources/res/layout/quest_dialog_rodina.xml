@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/quest_dialog_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:backgroundMainColor="@color/rodina_quest_dialog_shade_fade" app:backgroundSecondColor="@color/rodina_quest_dialog_shade" app:gradientAngle="90"/>
+    </LinearLayout>
+    <ImageView android:layout_gravity="start|bottom" android:id="@+id/quest_dialog_npc_image" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="@dimen/_74sdp" android:scaleType="fitEnd" android:adjustViewBounds="true"/>
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_24sdp">
+        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="0.19"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="0.62">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@+id/quest_dialog_npc_name_row" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/quest_dialog_npc_name_line_start" android:layout_width="0dp" android:layout_height="@dimen/_7sdp" android:layout_weight="1" android:layout_marginEnd="@dimen/_8sdp" app:backgroundMainColor="@color/rodina_quest_dialog_name_fade" app:backgroundSecondColor="@color/rodina_quest_dialog_name" app:gradientAngle="0"/>
+                    <TextView android:textSize="@dimen/_15sdp" android:textColor="@color/rodina_quest_dialog_name" android:id="@+id/quest_dialog_npc_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/quest_dialog_npc_name_line_end" android:layout_width="0dp" android:layout_height="@dimen/_7sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp" app:backgroundMainColor="@color/rodina_quest_dialog_name" app:backgroundSecondColor="@color/rodina_quest_dialog_name_fade" app:gradientAngle="0"/>
+                </LinearLayout>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|center_vertical" android:id="@+id/quest_dialog_close" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp" app:backgroundMainColor="@color/rodina_btn_bg" app:corners="@dimen/_5sdp">
+                    <ImageView android:layout_gravity="center" android:layout_width="@dimen/_10sdp" android:layout_height="@dimen/_10sdp" android:src="@drawable/cross" android:importantForAccessibility="no"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </FrameLayout>
+            <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/rodina_white" android:gravity="center_horizontal" android:id="@+id/quest_dialog_npc_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:lineSpacingExtra="@dimen/_2sdp" android:fontFamily="@font/inter_medium"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/quest_dialog_answers" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:overScrollMode="never" app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" app:spanCount="3"/>
+        </LinearLayout>
+        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="0.19"/>
+    </LinearLayout>
+</FrameLayout>

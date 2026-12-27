@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabq {
     private static final String[] zza = {"com.google.common.flogger.util.StackWalkerStackGetter", "com.google.common.flogger.util.JavaLangAccessStackGetter"};
     private static final zzabu zzb;

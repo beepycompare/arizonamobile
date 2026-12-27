@@ -1,32 +1,31 @@
 package com.squareup.picasso;
 
 import android.graphics.Bitmap;
-/* loaded from: classes5.dex */
 public interface Cache {
-    public static final Cache NONE = new Cache() { // from class: com.squareup.picasso.Cache.1
-        @Override // com.squareup.picasso.Cache
+    public static final Cache NONE = new Cache() {
+        @Override
         public void clear() {
         }
 
-        @Override // com.squareup.picasso.Cache
+        @Override
         public void clearKeyUri(String str) {
         }
 
-        @Override // com.squareup.picasso.Cache
+        @Override
         public Bitmap get(String str) {
             return null;
         }
 
-        @Override // com.squareup.picasso.Cache
+        @Override
         public int maxSize() {
             return 0;
         }
 
-        @Override // com.squareup.picasso.Cache
+        @Override
         public void set(String str, Bitmap bitmap) {
         }
 
-        @Override // com.squareup.picasso.Cache
+        @Override
         public int size() {
             return 0;
         }

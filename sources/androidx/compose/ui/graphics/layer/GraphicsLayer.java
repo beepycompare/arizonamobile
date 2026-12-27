@@ -1,6 +1,5 @@
 package androidx.compose.ui.graphics.layer;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Outline;
 import android.graphics.RectF;
@@ -14,7 +13,6 @@ import androidx.compose.ui.geometry.Rect;
 import androidx.compose.ui.geometry.RoundRectKt;
 import androidx.compose.ui.geometry.Size;
 import androidx.compose.ui.graphics.AndroidCanvas_androidKt;
-import androidx.compose.ui.graphics.AndroidImageBitmap_androidKt;
 import androidx.compose.ui.graphics.AndroidPaint_androidKt;
 import androidx.compose.ui.graphics.AndroidPath;
 import androidx.compose.ui.graphics.AndroidPath_androidKt;
@@ -22,7 +20,6 @@ import androidx.compose.ui.graphics.BlendMode;
 import androidx.compose.ui.graphics.ClipOp;
 import androidx.compose.ui.graphics.Color;
 import androidx.compose.ui.graphics.ColorFilter;
-import androidx.compose.ui.graphics.ImageBitmap;
 import androidx.compose.ui.graphics.Outline;
 import androidx.compose.ui.graphics.Paint;
 import androidx.compose.ui.graphics.Path;
@@ -40,17 +37,12 @@ import androidx.exifinterface.media.ExifInterface;
 import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AndroidGraphicsLayer.android.kt */
 @Metadata(d1 = {"\u0000â\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b)\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\t\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u0000 »\u00012\u00020\u0001:\u0002»\u0001B\u0011\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001f\u0010w\u001a\u00020\u000f2\u0006\u00105\u001a\u0002042\u0006\u0010;\u001a\u00020:H\u0002¢\u0006\u0004\bx\u0010yJ>\u0010z\u001a\u00020\u000f2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010;\u001a\u00020:2\u0017\u0010{\u001a\u0013\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000f0\r¢\u0006\u0002\b\u0010¢\u0006\u0004\b|\u0010}J\b\u0010~\u001a\u00020\u000fH\u0002J\f\u0010\u007f\u001a\u00020\u000f*\u00020\u000eH\u0002J\u0012\u0010\u0080\u0001\u001a\u00020\u000f2\u0007\u0010\u0081\u0001\u001a\u00020\u0000H\u0002J\u0013\u0010\u0082\u0001\u001a\u00020\u000f2\b\u0010\u0083\u0001\u001a\u00030\u0084\u0001H\u0002J\u0019\u0010\u0085\u0001\u001a\u00020\u000f2\b\u0010\u0086\u0001\u001a\u00030\u0087\u0001H\u0000¢\u0006\u0003\b\u0088\u0001J\t\u0010\u0089\u0001\u001a\u00020\u000fH\u0002J$\u0010\u008a\u0001\u001a\u00020\u000f2\b\u0010\u0086\u0001\u001a\u00030\u0087\u00012\t\u0010\u008b\u0001\u001a\u0004\u0018\u00010\u0000H\u0000¢\u0006\u0003\b\u008c\u0001J\t\u0010\u008d\u0001\u001a\u00020\u000fH\u0002J\t\u0010\u008e\u0001\u001a\u00020\u000fH\u0002J\n\u0010\u0091\u0001\u001a\u00030\u0090\u0001H\u0002J\t\u0010\u0092\u0001\u001a\u00020\u000fH\u0002J4\u0010\u0093\u0001\u001a\u0003H\u0094\u0001\"\u0005\b\u0000\u0010\u0094\u00012\u001a\u0010{\u001a\u0016\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001a\u0012\u0005\u0012\u0003H\u0094\u00010\u0095\u0001H\u0082\b¢\u0006\u0003\u0010\u0096\u0001J\u0014\u0010\u0097\u0001\u001a\u0004\u0018\u00010\u00132\u0007\u0010\u0098\u0001\u001a\u00020 H\u0002J\t\u0010\u0099\u0001\u001a\u00020\u0013H\u0002J\u000f\u0010\u009a\u0001\u001a\u00020\u000fH\u0000¢\u0006\u0003\b\u009b\u0001J\t\u0010\u009c\u0001\u001a\u00020\u000fH\u0002J\u000f\u0010\u009d\u0001\u001a\u00020\u000fH\u0000¢\u0006\u0003\b\u009e\u0001J\u000f\u0010\u009f\u0001\u001a\u00020\u000fH\u0001¢\u0006\u0003\b \u0001J\t\u0010©\u0001\u001a\u00020\u000fH\u0002J\u0010\u0010ª\u0001\u001a\u00020\u000f2\u0007\u0010\u0098\u0001\u001a\u00020 J/\u0010«\u0001\u001a\u00020\u000f2\b\b\u0002\u00105\u001a\u00020\u00172\b\b\u0002\u0010;\u001a\u00020\u001a2\t\b\u0002\u0010¬\u0001\u001a\u00020\u001c¢\u0006\u0006\b\u00ad\u0001\u0010®\u0001J#\u0010¯\u0001\u001a\u00020\u000f2\b\b\u0002\u00105\u001a\u00020\u00172\b\b\u0002\u0010;\u001a\u00020\u001a¢\u0006\u0005\b°\u0001\u0010yJ\u0011\u0010¸\u0001\u001a\u00030¹\u0001H\u0086@¢\u0006\u0003\u0010º\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001f\u0010\f\u001a\u0013\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000f0\r¢\u0006\u0002\b\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u001f\u0010\u0011\u001a\u0013\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000f0\r¢\u0006\u0002\b\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0018R\u0010\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0018R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010!\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010&X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010,\u001a\u00020\u00152\u0006\u0010+\u001a\u00020\u0015@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b,\u0010-R$\u0010/\u001a\u00020.2\u0006\u0010+\u001a\u00020.8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b0\u00101\"\u0004\b2\u00103R&\u00105\u001a\u0002042\u0006\u0010+\u001a\u000204@FX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0018\u001a\u0004\b6\u00107\"\u0004\b8\u00109R&\u0010;\u001a\u00020:2\u0006\u0010+\u001a\u00020:@BX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0018\u001a\u0004\b<\u00107\"\u0004\b=\u00109R$\u0010>\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b?\u0010@\"\u0004\bA\u0010BR$\u0010D\u001a\u00020C2\u0006\u0010+\u001a\u00020C8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bE\u00101\"\u0004\bF\u00103R(\u0010H\u001a\u0004\u0018\u00010G2\b\u0010+\u001a\u0004\u0018\u00010G8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bI\u0010J\"\u0004\bK\u0010LR&\u0010M\u001a\u00020\u00172\u0006\u0010+\u001a\u00020\u0017@FX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0018\u001a\u0004\bN\u00107\"\u0004\bO\u00109R$\u0010P\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bQ\u0010@\"\u0004\bR\u0010BR$\u0010S\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bT\u0010@\"\u0004\bU\u0010BR$\u0010V\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bW\u0010@\"\u0004\bX\u0010BR$\u0010Y\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bZ\u0010@\"\u0004\b[\u0010BR$\u0010\\\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b]\u0010@\"\u0004\b^\u0010BR$\u0010_\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b`\u0010@\"\u0004\ba\u0010BR$\u0010b\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bc\u0010@\"\u0004\bd\u0010BR$\u0010e\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bf\u0010@\"\u0004\bg\u0010BR$\u0010h\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bi\u0010@\"\u0004\bj\u0010BR*\u0010k\u001a\u00020\u00152\u0006\u0010+\u001a\u00020\u0015@FX\u0086\u000e¢\u0006\u0014\n\u0000\u0012\u0004\bl\u0010m\u001a\u0004\bn\u0010-\"\u0004\bo\u0010pR(\u0010r\u001a\u0004\u0018\u00010q2\b\u0010+\u001a\u0004\u0018\u00010q8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bs\u0010t\"\u0004\bu\u0010vR\u0012\u0010\u008f\u0001\u001a\u0005\u0018\u00010\u0090\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010¡\u0001\u001a\u00030¢\u00018F¢\u0006\u0007\u001a\u0005\b£\u0001\u00107R\u0014\u0010¤\u0001\u001a\u00030¢\u00018F¢\u0006\u0007\u001a\u0005\b¥\u0001\u00107R\u0014\u0010¦\u0001\u001a\u00020\u001e8F¢\u0006\b\u001a\u0006\b§\u0001\u0010¨\u0001R)\u0010²\u0001\u001a\u00030±\u00012\u0007\u0010+\u001a\u00030±\u00018F@FX\u0086\u000e¢\u0006\u000e\u001a\u0005\b³\u0001\u00107\"\u0005\b´\u0001\u00109R)\u0010µ\u0001\u001a\u00030±\u00012\u0007\u0010+\u001a\u00030±\u00018F@FX\u0086\u000e¢\u0006\u000e\u001a\u0005\b¶\u0001\u00107\"\u0005\b·\u0001\u00109¨\u0006¼\u0001"}, d2 = {"Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "", "impl", "Landroidx/compose/ui/graphics/layer/GraphicsLayerImpl;", "<init>", "(Landroidx/compose/ui/graphics/layer/GraphicsLayerImpl;)V", "getImpl$ui_graphics", "()Landroidx/compose/ui/graphics/layer/GraphicsLayerImpl;", "density", "Landroidx/compose/ui/unit/Density;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "drawBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "", "Lkotlin/ExtensionFunctionType;", "clipDrawBlock", "androidOutline", "Landroid/graphics/Outline;", "outlineDirty", "", "roundRectOutlineTopLeft", "Landroidx/compose/ui/geometry/Offset;", "J", "roundRectOutlineSize", "Landroidx/compose/ui/geometry/Size;", "roundRectCornerRadius", "", "internalOutline", "Landroidx/compose/ui/graphics/Outline;", "outlinePath", "Landroidx/compose/ui/graphics/Path;", "roundRectClipPath", "usePathForClip", "softwareDrawScope", "Landroidx/compose/ui/graphics/drawscope/CanvasDrawScope;", "softwareLayerPaint", "Landroidx/compose/ui/graphics/Paint;", "parentLayerUsages", "", "childDependenciesTracker", "Landroidx/compose/ui/graphics/layer/ChildLayerDependenciesTracker;", "value", "isReleased", "()Z", "Landroidx/compose/ui/graphics/layer/CompositingStrategy;", "compositingStrategy", "getCompositingStrategy-ke2Ky5w", "()I", "setCompositingStrategy-Wpw9cng", "(I)V", "Landroidx/compose/ui/unit/IntOffset;", "topLeft", "getTopLeft-nOcc-ac", "()J", "setTopLeft--gyyYBs", "(J)V", "Landroidx/compose/ui/unit/IntSize;", "size", "getSize-YbymL2g", "setSize-ozmzZPI", "alpha", "getAlpha", "()F", "setAlpha", "(F)V", "Landroidx/compose/ui/graphics/BlendMode;", "blendMode", "getBlendMode-0nO6VwU", "setBlendMode-s9anfk8", "Landroidx/compose/ui/graphics/ColorFilter;", "colorFilter", "getColorFilter", "()Landroidx/compose/ui/graphics/ColorFilter;", "setColorFilter", "(Landroidx/compose/ui/graphics/ColorFilter;)V", "pivotOffset", "getPivotOffset-F1C5BW0", "setPivotOffset-k-4lQ0M", "scaleX", "getScaleX", "setScaleX", "scaleY", "getScaleY", "setScaleY", "translationX", "getTranslationX", "setTranslationX", "translationY", "getTranslationY", "setTranslationY", "shadowElevation", "getShadowElevation", "setShadowElevation", "rotationX", "getRotationX", "setRotationX", "rotationY", "getRotationY", "setRotationY", "rotationZ", "getRotationZ", "setRotationZ", "cameraDistance", "getCameraDistance", "setCameraDistance", "clip", "getClip$annotations", "()V", "getClip", "setClip", "(Z)V", "Landroidx/compose/ui/graphics/RenderEffect;", "renderEffect", "getRenderEffect", "()Landroidx/compose/ui/graphics/RenderEffect;", "setRenderEffect", "(Landroidx/compose/ui/graphics/RenderEffect;)V", "setPosition", "setPosition-VbeCjmY", "(JJ)V", "record", "block", "record-mL-hObY", "(Landroidx/compose/ui/unit/Density;Landroidx/compose/ui/unit/LayoutDirection;JLkotlin/jvm/functions/Function1;)V", "recordInternal", "drawWithChildTracking", "addSubLayer", "graphicsLayer", "transformCanvas", "androidCanvas", "Landroid/graphics/Canvas;", "drawForPersistence", "canvas", "Landroidx/compose/ui/graphics/Canvas;", "drawForPersistence$ui_graphics", "recreateDisplayListIfNeeded", "draw", "parentLayer", "draw$ui_graphics", "onAddedToParentLayer", "onRemovedFromParentLayer", "pathBounds", "Landroid/graphics/RectF;", "obtainPathBounds", "configureOutlineAndClip", "resolveOutlinePosition", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlin/Function2;", "(Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;", "updatePathOutline", "path", "obtainAndroidOutline", "release", "release$ui_graphics", "discardContentIfReleasedAndHaveNoParentLayerUsages", "discardDisplayList", "discardDisplayList$ui_graphics", "emulateTrimMemory", "emulateTrimMemory$ui_graphics", "layerId", "", "getLayerId", "ownerViewId", "getOwnerViewId", "outline", "getOutline", "()Landroidx/compose/ui/graphics/Outline;", "resetOutlineParams", "setPathOutline", "setRoundRectOutline", "cornerRadius", "setRoundRectOutline-TNW_H78", "(JJF)V", "setRectOutline", "setRectOutline-tz77jQw", "Landroidx/compose/ui/graphics/Color;", "ambientShadowColor", "getAmbientShadowColor-0d7_KjU", "setAmbientShadowColor-8_81llA", "spotShadowColor", "getSpotShadowColor-0d7_KjU", "setSpotShadowColor-8_81llA", "toImageBitmap", "Landroidx/compose/ui/graphics/ImageBitmap;", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class GraphicsLayer {
     private static final LayerSnapshotImpl SnapshotImpl;
     private static final boolean isRobolectric;
@@ -74,30 +66,27 @@ public final class GraphicsLayer {
     public static final int $stable = 8;
     private Density density = DrawContextKt.getDefaultDensity();
     private LayoutDirection layoutDirection = LayoutDirection.Ltr;
-    private Function1<? super DrawScope, Unit> drawBlock = new Function1<DrawScope, Unit>() { // from class: androidx.compose.ui.graphics.layer.GraphicsLayer$drawBlock$1
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
+    private Function1<? super DrawScope, Unit> drawBlock = new Function1<DrawScope, Unit>() {
         public final void invoke2(DrawScope drawScope) {
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ Unit invoke(DrawScope drawScope) {
+        @Override
+        public Unit invoke(DrawScope drawScope) {
             invoke2(drawScope);
             return Unit.INSTANCE;
         }
     };
-    private final Function1<DrawScope, Unit> clipDrawBlock = new Function1<DrawScope, Unit>() { // from class: androidx.compose.ui.graphics.layer.GraphicsLayer$clipDrawBlock$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function1<DrawScope, Unit> clipDrawBlock = new Function1<DrawScope, Unit>() {
         {
             super(1);
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ Unit invoke(DrawScope drawScope) {
+        @Override
+        public Unit invoke(DrawScope drawScope) {
             invoke2(drawScope);
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2(DrawScope drawScope) {
             Path path;
             boolean z;
@@ -126,7 +115,7 @@ public final class GraphicsLayer {
     private long roundRectOutlineSize = Size.Companion.m5180getUnspecifiedNHjbRc();
     private final ChildLayerDependenciesTracker childDependenciesTracker = new ChildLayerDependenciesTracker();
 
-    public static /* synthetic */ void getClip$annotations() {
+    public static void getClip$annotations() {
     }
 
     public GraphicsLayer(GraphicsLayerImpl graphicsLayerImpl) {
@@ -145,12 +134,10 @@ public final class GraphicsLayer {
         return this.isReleased;
     }
 
-    /* renamed from: getCompositingStrategy-ke2Ky5w  reason: not valid java name */
     public final int m6011getCompositingStrategyke2Ky5w() {
         return this.impl.mo6027getCompositingStrategyke2Ky5w();
     }
 
-    /* renamed from: setCompositingStrategy-Wpw9cng  reason: not valid java name */
     public final void m6019setCompositingStrategyWpw9cng(int i) {
         if (CompositingStrategy.m5998equalsimpl0(this.impl.mo6027getCompositingStrategyke2Ky5w(), i)) {
             return;
@@ -158,12 +145,10 @@ public final class GraphicsLayer {
         this.impl.mo6032setCompositingStrategyWpw9cng(i);
     }
 
-    /* renamed from: getTopLeft-nOcc-ac  reason: not valid java name */
     public final long m6015getTopLeftnOccac() {
         return this.topLeft;
     }
 
-    /* renamed from: setTopLeft--gyyYBs  reason: not valid java name */
     public final void m6024setTopLeftgyyYBs(long j) {
         if (IntOffset.m8287equalsimpl0(this.topLeft, j)) {
             return;
@@ -172,12 +157,10 @@ public final class GraphicsLayer {
         m6005setPositionVbeCjmY(j, this.size);
     }
 
-    /* renamed from: getSize-YbymL2g  reason: not valid java name */
     public final long m6013getSizeYbymL2g() {
         return this.size;
     }
 
-    /* renamed from: setSize-ozmzZPI  reason: not valid java name */
     private final void m6008setSizeozmzZPI(long j) {
         if (IntSize.m8329equalsimpl0(this.size, j)) {
             return;
@@ -201,12 +184,10 @@ public final class GraphicsLayer {
         this.impl.setAlpha(f);
     }
 
-    /* renamed from: getBlendMode-0nO6VwU  reason: not valid java name */
     public final int m6010getBlendMode0nO6VwU() {
         return this.impl.mo6026getBlendMode0nO6VwU();
     }
 
-    /* renamed from: setBlendMode-s9anfk8  reason: not valid java name */
     public final void m6018setBlendModes9anfk8(int i) {
         if (BlendMode.m5257equalsimpl0(this.impl.mo6026getBlendMode0nO6VwU(), i)) {
             return;
@@ -225,12 +206,10 @@ public final class GraphicsLayer {
         this.impl.setColorFilter(colorFilter);
     }
 
-    /* renamed from: getPivotOffset-F1C5BW0  reason: not valid java name */
     public final long m6012getPivotOffsetF1C5BW0() {
         return this.pivotOffset;
     }
 
-    /* renamed from: setPivotOffset-k-4lQ0M  reason: not valid java name */
     public final void m6020setPivotOffsetk4lQ0M(long j) {
         if (Offset.m5100equalsimpl0(this.pivotOffset, j)) {
             return;
@@ -307,8 +286,7 @@ public final class GraphicsLayer {
         this.impl.setRotationX(f);
     }
 
-    /* renamed from: setRoundRectOutline-TNW_H78$default  reason: not valid java name */
-    public static /* synthetic */ void m6007setRoundRectOutlineTNW_H78$default(GraphicsLayer graphicsLayer, long j, long j2, float f, int i, Object obj) {
+    public static void m6007setRoundRectOutlineTNW_H78$default(GraphicsLayer graphicsLayer, long j, long j2, float f, int i, Object obj) {
         if ((i & 1) != 0) {
             j = Offset.Companion.m5119getZeroF1C5BW0();
         }
@@ -345,8 +323,7 @@ public final class GraphicsLayer {
         this.impl.setRotationZ(f);
     }
 
-    /* renamed from: setRectOutline-tz77jQw$default  reason: not valid java name */
-    public static /* synthetic */ void m6006setRectOutlinetz77jQw$default(GraphicsLayer graphicsLayer, long j, long j2, int i, Object obj) {
+    public static void m6006setRectOutlinetz77jQw$default(GraphicsLayer graphicsLayer, long j, long j2, int i, Object obj) {
         if ((i & 1) != 0) {
             j = Offset.Companion.m5119getZeroF1C5BW0();
         }
@@ -390,12 +367,10 @@ public final class GraphicsLayer {
         this.impl.setRenderEffect(renderEffect);
     }
 
-    /* renamed from: setPosition-VbeCjmY  reason: not valid java name */
     private final void m6005setPositionVbeCjmY(long j, long j2) {
         this.impl.mo6035setPositionH0pRuoY(IntOffset.m8288getXimpl(j), IntOffset.m8289getYimpl(j), j2);
     }
 
-    /* renamed from: record-mL-hObY  reason: not valid java name */
     public final void m6016recordmLhObY(Density density, LayoutDirection layoutDirection, long j, Function1<? super DrawScope, Unit> function1) {
         m6008setSizeozmzZPI(j);
         this.density = density;
@@ -409,7 +384,6 @@ public final class GraphicsLayer {
         this.impl.record(this.density, this.layoutDirection, this, this.clipDrawBlock);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void drawWithChildTracking(DrawScope drawScope) {
         ChildLayerDependenciesTracker childLayerDependenciesTracker = this.childDependenciesTracker;
         ChildLayerDependenciesTracker.access$setOldDependency$p(childLayerDependenciesTracker, ChildLayerDependenciesTracker.access$getDependency$p(childLayerDependenciesTracker));
@@ -835,7 +809,6 @@ public final class GraphicsLayer {
         configureOutlineAndClip();
     }
 
-    /* renamed from: setRoundRectOutline-TNW_H78  reason: not valid java name */
     public final void m6022setRoundRectOutlineTNW_H78(long j, long j2, float f) {
         if (Offset.m5100equalsimpl0(this.roundRectOutlineTopLeft, j) && Size.m5168equalsimpl0(this.roundRectOutlineSize, j2) && this.roundRectCornerRadius == f && this.outlinePath == null) {
             return;
@@ -847,17 +820,14 @@ public final class GraphicsLayer {
         configureOutlineAndClip();
     }
 
-    /* renamed from: setRectOutline-tz77jQw  reason: not valid java name */
     public final void m6021setRectOutlinetz77jQw(long j, long j2) {
         m6022setRoundRectOutlineTNW_H78(j, j2, 0.0f);
     }
 
-    /* renamed from: getAmbientShadowColor-0d7_KjU  reason: not valid java name */
     public final long m6009getAmbientShadowColor0d7_KjU() {
         return this.impl.mo6025getAmbientShadowColor0d7_KjU();
     }
 
-    /* renamed from: setAmbientShadowColor-8_81llA  reason: not valid java name */
     public final void m6017setAmbientShadowColor8_81llA(long j) {
         if (Color.m5349equalsimpl0(j, this.impl.mo6025getAmbientShadowColor0d7_KjU())) {
             return;
@@ -865,12 +835,10 @@ public final class GraphicsLayer {
         this.impl.mo6030setAmbientShadowColor8_81llA(j);
     }
 
-    /* renamed from: getSpotShadowColor-0d7_KjU  reason: not valid java name */
     public final long m6014getSpotShadowColor0d7_KjU() {
         return this.impl.mo6029getSpotShadowColor0d7_KjU();
     }
 
-    /* renamed from: setSpotShadowColor-8_81llA  reason: not valid java name */
     public final void m6023setSpotShadowColor8_81llA(long j) {
         if (Color.m5349equalsimpl0(j, this.impl.mo6029getSpotShadowColor0d7_KjU())) {
             return;
@@ -878,51 +846,60 @@ public final class GraphicsLayer {
         this.impl.mo6036setSpotShadowColor8_81llA(j);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0032  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object toImageBitmap(Continuation<? super ImageBitmap> continuation) {
-        GraphicsLayer$toImageBitmap$1 graphicsLayer$toImageBitmap$1;
-        int i;
-        if (continuation instanceof GraphicsLayer$toImageBitmap$1) {
-            graphicsLayer$toImageBitmap$1 = (GraphicsLayer$toImageBitmap$1) continuation;
-            if ((graphicsLayer$toImageBitmap$1.label & Integer.MIN_VALUE) != 0) {
-                graphicsLayer$toImageBitmap$1.label -= Integer.MIN_VALUE;
-                Object obj = graphicsLayer$toImageBitmap$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = graphicsLayer$toImageBitmap$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    LayerSnapshotImpl layerSnapshotImpl = SnapshotImpl;
-                    graphicsLayer$toImageBitmap$1.label = 1;
-                    obj = layerSnapshotImpl.toBitmap(this, graphicsLayer$toImageBitmap$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                }
-                return AndroidImageBitmap_androidKt.asImageBitmap((Bitmap) obj);
-            }
-        }
-        graphicsLayer$toImageBitmap$1 = new GraphicsLayer$toImageBitmap$1(this, continuation);
-        Object obj2 = graphicsLayer$toImageBitmap$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = graphicsLayer$toImageBitmap$1.label;
-        if (i != 0) {
-        }
-        return AndroidImageBitmap_androidKt.asImageBitmap((Bitmap) obj2);
+    public final java.lang.Object toImageBitmap(kotlin.coroutines.Continuation<? super androidx.compose.ui.graphics.ImageBitmap> r5) {
+        /*
+            r4 = this;
+            boolean r0 = r5 instanceof androidx.compose.ui.graphics.layer.GraphicsLayer$toImageBitmap$1
+            if (r0 == 0) goto L14
+            r0 = r5
+            androidx.compose.ui.graphics.layer.GraphicsLayer$toImageBitmap$1 r0 = (androidx.compose.ui.graphics.layer.GraphicsLayer$toImageBitmap$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r5 = r0.label
+            int r5 = r5 - r2
+            r0.label = r5
+            goto L19
+        L14:
+            androidx.compose.ui.graphics.layer.GraphicsLayer$toImageBitmap$1 r0 = new androidx.compose.ui.graphics.layer.GraphicsLayer$toImageBitmap$1
+            r0.<init>(r4, r5)
+        L19:
+            java.lang.Object r5 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L32
+            if (r2 != r3) goto L2a
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L40
+        L2a:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L32:
+            kotlin.ResultKt.throwOnFailure(r5)
+            androidx.compose.ui.graphics.layer.LayerSnapshotImpl r5 = androidx.compose.ui.graphics.layer.GraphicsLayer.SnapshotImpl
+            r0.label = r3
+            java.lang.Object r5 = r5.toBitmap(r4, r0)
+            if (r5 != r1) goto L40
+            return r1
+        L40:
+            android.graphics.Bitmap r5 = (android.graphics.Bitmap) r5
+            androidx.compose.ui.graphics.ImageBitmap r4 = androidx.compose.ui.graphics.AndroidImageBitmap_androidKt.asImageBitmap(r5)
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.graphics.layer.GraphicsLayer.toImageBitmap(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* compiled from: AndroidGraphicsLayer.android.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Landroidx/compose/ui/graphics/layer/GraphicsLayer$Companion;", "", "<init>", "()V", "isRobolectric", "", "SnapshotImpl", "Landroidx/compose/ui/graphics/layer/LayerSnapshotImpl;", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

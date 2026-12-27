@@ -5,12 +5,9 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LazyLayoutScrollScope.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.lazy.layout.LazyLayoutScrollScopeKt", f = "LazyLayoutScrollScope.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1}, l = {177, 264}, m = "animateScrollToItem", n = {"$this$animateScrollToItem", "loop", "anim", "loops", FirebaseAnalytics.Param.INDEX, "scrollOffset", "numOfItemsForTeleport", "targetDistancePx", "boundDistancePx", "minDistancePx", "forward", "$this$animateScrollToItem", FirebaseAnalytics.Param.INDEX, "scrollOffset"}, s = {"L$0", "L$1", "L$2", "L$3", "I$0", "I$1", "I$2", "F$0", "F$1", "F$2", "I$3", "L$0", "I$0", "I$1"}, v = 1)
-/* loaded from: classes.dex */
-public final class LazyLayoutScrollScopeKt$animateScrollToItem$1 extends ContinuationImpl {
+final class LazyLayoutScrollScopeKt$animateScrollToItem$1 extends ContinuationImpl {
     float F$0;
     float F$1;
     float F$2;
@@ -23,14 +20,13 @@ public final class LazyLayoutScrollScopeKt$animateScrollToItem$1 extends Continu
     Object L$2;
     Object L$3;
     int label;
-    /* synthetic */ Object result;
+    Object result;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LazyLayoutScrollScopeKt$animateScrollToItem$1(Continuation<? super LazyLayoutScrollScopeKt$animateScrollToItem$1> continuation) {
+    LazyLayoutScrollScopeKt$animateScrollToItem$1(Continuation<? super LazyLayoutScrollScopeKt$animateScrollToItem$1> continuation) {
         super(continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

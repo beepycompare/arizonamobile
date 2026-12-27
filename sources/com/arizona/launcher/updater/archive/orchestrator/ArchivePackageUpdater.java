@@ -25,13 +25,10 @@ import com.arizona.launcher.updater.archive.io.AndroidArchiveDirectoryCreator;
 import com.arizona.launcher.updater.archive.io.AndroidArchiveLivePayloadAccess;
 import com.arizona.launcher.updater.archive.io.ArchiveDirectoryCreator;
 import com.arizona.launcher.updater.archive.io.ArchiveLivePathSafety;
-import com.arizona.launcher.updater.archive.io.JvmArchiveDirectoryCreator;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
 import com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata;
 import com.arizona.launcher.updater.archive.model.ArchivePackage;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy;
 import com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterListener;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterResult;
 import com.arizona.launcher.updater.archive.planner.ArchivePlanType;
@@ -62,17 +59,13 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
@@ -84,12 +77,8 @@ import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.Deferred;
-import kotlinx.coroutines.Dispatchers;
-import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.SupervisorKt;
-/* compiled from: ArchivePackageUpdater.kt */
 @Metadata(d1 = {"\u0000\u009e\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 x2\u00020\u0001:\u0007vwxyz{|B×\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0011\u0012\u000e\b\u0002\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013\u0012\b\b\u0002\u0010\u0015\u001a\u00020\u0016\u0012\b\b\u0002\u0010\u0017\u001a\u00020\u0018\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u001a\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001c\u0012\b\b\u0002\u0010\u001d\u001a\u00020\u001e\u0012\u0014\b\u0002\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00020!\u0012\u0004\u0012\u00020\"0 \u0012\n\b\u0002\u0010#\u001a\u0004\u0018\u00010$\u0012\n\b\u0002\u0010%\u001a\u0004\u0018\u00010&\u0012\n\b\u0002\u0010'\u001a\u0004\u0018\u00010(\u0012\b\b\u0002\u0010)\u001a\u00020*¢\u0006\u0004\b+\u0010,J>\u0010/\u001a\u0002002\u0006\u00101\u001a\u0002022\u0006\u00103\u001a\u0002042\b\b\u0002\u00105\u001a\u0002062\u0014\b\u0002\u00107\u001a\u000e\u0012\u0004\u0012\u000204\u0012\u0004\u0012\u00020\u001408H\u0086@¢\u0006\u0002\u00109JB\u0010:\u001a\u0002002\u0006\u0010;\u001a\u00020<2\u0006\u00101\u001a\u0002022\u0006\u00103\u001a\u0002042\u0006\u00105\u001a\u0002062\u0012\u00107\u001a\u000e\u0012\u0004\u0012\u000204\u0012\u0004\u0012\u00020\u001408H\u0082@¢\u0006\u0002\u0010=J*\u0010>\u001a\u00020?2\u0006\u0010@\u001a\u00020\u00142\u0006\u0010A\u001a\u00020\u00142\u0006\u00105\u001a\u0002062\b\b\u0002\u0010B\u001a\u00020CH\u0002J$\u0010D\u001a\u00020E2\u0006\u0010F\u001a\u0002042\u0006\u0010G\u001a\u00020H2\n\b\u0002\u0010I\u001a\u0004\u0018\u000104H\u0002J\f\u0010J\u001a\u00020\u0016*\u00020HH\u0002J\u0016\u0010K\u001a\u00020E*\u00020E2\b\u0010I\u001a\u0004\u0018\u000104H\u0002J\u0010\u0010L\u001a\u00020M2\u0006\u00101\u001a\u000202H\u0002J\u0018\u0010N\u001a\u00020M2\u0006\u0010O\u001a\u00020!2\u0006\u00101\u001a\u000202H\u0002JF\u0010P\u001a\u00020!2\u0006\u0010Q\u001a\u00020!2\u0006\u0010R\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\b\b\u0002\u0010V\u001a\u00020\u00142\u000e\b\u0002\u0010W\u001a\b\u0012\u0004\u0012\u00020Y0X2\n\b\u0002\u0010Z\u001a\u0004\u0018\u000104H\u0002J\u001a\u0010[\u001a\u0004\u0018\u0001042\u0006\u0010\\\u001a\u0002042\u0006\u0010]\u001a\u000204H\u0002J&\u0010^\u001a\u00020\u00162\f\u0010_\u001a\b\u0012\u0004\u0012\u00020Y0X2\u000e\u0010`\u001a\n\u0012\u0004\u0012\u00020a\u0018\u00010XH\u0002J\f\u0010b\u001a\u00020\u0016*\u00020cH\u0002J\f\u0010d\u001a\u00020\u0016*\u00020cH\u0002J \u0010e\u001a\u00020f2\b\u0010g\u001a\u0004\u0018\u00010h2\u0006\u0010Q\u001a\u00020!H\u0082@¢\u0006\u0002\u0010iJ\u0010\u0010j\u001a\u00020\u00162\u0006\u0010k\u001a\u00020\u0003H\u0002J\u001e\u0010l\u001a\u00020\u00162\u0006\u0010k\u001a\u00020\u00032\f\u0010W\u001a\b\u0012\u0004\u0012\u00020Y0XH\u0002J.\u0010m\u001a\u00020n2\u0006\u0010F\u001a\u0002042\u0006\u0010o\u001a\u00020\u00032\u0006\u0010k\u001a\u00020\u00032\f\u0010W\u001a\b\u0012\u0004\u0012\u00020Y0XH\u0002J\u0018\u0010p\u001a\u00020\u00162\u0006\u0010o\u001a\u00020\u00032\u0006\u0010k\u001a\u00020\u0003H\u0002J\u0010\u0010q\u001a\u00020\u00162\u0006\u0010o\u001a\u00020\u0003H\u0002J\u0012\u0010r\u001a\u0004\u0018\u00010E2\u0006\u0010Q\u001a\u00020!H\u0002J\u0018\u0010s\u001a\u00020\"2\u0006\u0010t\u001a\u00020\u00032\u0006\u0010u\u001a\u00020\u0003H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00020!\u0012\u0004\u0012\u00020\"0 X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010&X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010'\u001a\u0004\u0018\u00010(X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010-\u001a\u0004\u0018\u00010.X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b~\u0012\b\b\u007f\u0012\u0004\b\u0003\u0010\u0000¨\u0006}"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater;", "", "gameRoot", "Ljava/io/File;", "downloadRoot", "workRoot", "stateStore", "Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;", "downloadClient", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadClient;", "verifier", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveVerifier;", "extractor", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveExtractor;", "committer", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveCommitter;", "retirementClient", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRetirementClient;", "nowEpochMs", "Lkotlin/Function0;", "", "allowInsecureLoopback", "", "runtimeCapacityPolicy", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityPolicy;", "downloadAheadPolicy", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadAheadPolicy;", "downloadAheadDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "archiveResumeStore", "Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadResumeStore;", "stateSaver", "Lkotlin/Function1;", "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "", "byteRangeSource", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeSource;", "byteRangeStreamer", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamer;", "livePathSafety", "Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;", "directoryCreator", "Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;", "<init>", "(Ljava/io/File;Ljava/io/File;Ljava/io/File;Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadClient;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveVerifier;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveExtractor;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveCommitter;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRetirementClient;Lkotlin/jvm/functions/Function0;ZLcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityPolicy;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadAheadPolicy;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadResumeStore;Lkotlin/jvm/functions/Function1;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeSource;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamer;Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;)V", "selectiveInstaller", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveSelectivePackageInstaller;", "execute", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult;", "plan", "Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;", "serverBaseUrl", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterListener;", "plannedArchiveDownloadBytesByPackage", "", "(Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;Ljava/lang/String;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterListener;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "executeTransaction", "scope", "Lkotlinx/coroutines/CoroutineScope;", "(Lkotlinx/coroutines/CoroutineScope;Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;Ljava/lang/String;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterListener;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "forwardingDownloadListener", "Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadListener;", "packageBase", "totalDownloadBytes", "networkPhaseRelay", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadNetworkPhaseRelay;", "downloadFailure", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "packageId", "result", "Lcom/arizona/launcher/updater/archive/download/ArchivePackageDownloadResult$Failure;", "cleanupDetail", "isStorageFailure", "withCleanupDetail", "prepareState", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState;", "prepareFullUpdate", UpdateServiceContract.BundleKey.CURRENT, "persistTransition", RemoteConfigConstants.ResponseFieldKey.STATE, "entry", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;", "bytesDownloaded", OriginalTzArchiveManifestParser.FILES_ROOT, "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageFileRecord;", "lastError", "resolvePackageUrl", "baseUrl", "packageUrl", "matchesPublishedEntries", "extracted", "published", "Lcom/arizona/launcher/updater/archive/model/ArchiveEntryMetadata;", "requiresArchiveRedownload", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractionErrorCode;", "canRetryEvictedCacheImmediately", "discardDisposableDownloadsAfterStorageFailure", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$StoragePressureCleanup;", "slot", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadAheadSlot;", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadAheadSlot;Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resetOwnedStaging", "stagingRoot", "hasCompleteExtractedStaging", "verifyCommittedPackageAndCleanup", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", "archiveFile", "cleanupCommittedArtifacts", "deleteArchiveForRedownload", "cleanupRetirementTrashIfPresent", "deleteOwnedNode", "node", "deletionRoot", "CommittedPackageCheck", "PreparedState", "Companion", "DownloadAheadSlot", "StoragePressureCleanup", "CommittedArtifacts", "DownloadNetworkPhaseRelay", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchivePackageUpdater {
     private static final String COMMITTED_ARTIFACT_CLEANUP_FAILED = "COMMITTED_ARTIFACT_CLEANUP_FAILED";
     private static final String DISCARDED_AFTER_INSUFFICIENT_STORAGE = "DISCARDED_AFTER_INSUFFICIENT_STORAGE";
@@ -124,12 +113,10 @@ public final class ArchivePackageUpdater {
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
 
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[ArchivePackagePhase.values().length];
@@ -219,7 +206,6 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ArchivePackageUpdater(File gameRoot, File downloadRoot, File workRoot, DurableArchiveStateStore stateStore, ArchiveDownloadClient downloadClient, ArchiveVerifier verifier, ArchiveExtractor extractor, ArchiveCommitter committer, ArchiveRetirementClient retirementClient, Function0<Long> nowEpochMs, boolean z, ArchiveRuntimeCapacityPolicy runtimeCapacityPolicy, ArchiveDownloadAheadPolicy downloadAheadPolicy, CoroutineDispatcher downloadAheadDispatcher, ArchiveDownloadResumeStore archiveResumeStore, Function1<? super ArchiveUpdaterState, Unit> stateSaver, ArchiveByteRangeSource archiveByteRangeSource, ArchiveByteRangeStreamer archiveByteRangeStreamer, ArchiveLivePathSafety archiveLivePathSafety, ArchiveDirectoryCreator directoryCreator) {
         Intrinsics.checkNotNullParameter(gameRoot, "gameRoot");
         Intrinsics.checkNotNullParameter(downloadRoot, "downloadRoot");
@@ -260,8 +246,8 @@ public final class ArchivePackageUpdater {
         this.directoryCreator = directoryCreator;
         ArchiveSelectivePackageInstaller archiveSelectivePackageInstaller = null;
         if (archiveByteRangeSource != null && archiveLivePathSafety != null) {
-            archiveSelectivePackageInstaller = new ArchiveSelectivePackageInstaller(gameRoot, new RemoteZipIndexFetcher(archiveByteRangeSource, null, 2, null), new RemoteZipEntryRangeReader(archiveByteRangeSource, archiveByteRangeStreamer2 == null ? ArchiveManifestResolverKt.asBufferedStreamer(archiveByteRangeSource) : archiveByteRangeStreamer2, directoryCreator), archiveLivePathSafety, directoryCreator, new Function2() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            archiveSelectivePackageInstaller = new ArchiveSelectivePackageInstaller(gameRoot, new RemoteZipIndexFetcher(archiveByteRangeSource, null, 2, null), new RemoteZipEntryRangeReader(archiveByteRangeSource, archiveByteRangeStreamer2 == null ? ArchiveManifestResolverKt.asBufferedStreamer(archiveByteRangeSource) : archiveByteRangeStreamer2, directoryCreator), archiveLivePathSafety, directoryCreator, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ArchivePackageUpdater.selectiveInstaller$lambda$0(ArchivePackageUpdater.this, (String) obj, (String) obj2);
                 }
@@ -270,87 +256,177 @@ public final class ArchivePackageUpdater {
         this.selectiveInstaller = archiveSelectivePackageInstaller;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ ArchivePackageUpdater(File file, File file2, File file3, DurableArchiveStateStore durableArchiveStateStore, ArchiveDownloadClient archiveDownloadClient, ArchiveVerifier archiveVerifier, ArchiveExtractor archiveExtractor, ArchiveCommitter archiveCommitter, ArchiveRetirementClient archiveRetirementClient, Function0 function0, boolean z, ArchiveRuntimeCapacityPolicy archiveRuntimeCapacityPolicy, ArchiveDownloadAheadPolicy archiveDownloadAheadPolicy, CoroutineDispatcher coroutineDispatcher, ArchiveDownloadResumeStore archiveDownloadResumeStore, Function1 function1, ArchiveByteRangeSource archiveByteRangeSource, ArchiveByteRangeStreamer archiveByteRangeStreamer, ArchiveLivePathSafety archiveLivePathSafety, ArchiveDirectoryCreator archiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(file, file2, file3, r6, archiveDownloadClient, archiveVerifier, archiveExtractor, archiveCommitter, r11, r12, r13, r14, r15, r16, r17, r18, (65536 & i) != 0 ? null : archiveByteRangeSource, (131072 & i) != 0 ? null : archiveByteRangeStreamer, (262144 & i) != 0 ? null : archiveLivePathSafety, (i & 524288) != 0 ? JvmArchiveDirectoryCreator.INSTANCE : archiveDirectoryCreator);
-        ArchiveRetirementClient archiveRetirementClient2;
-        DurableArchiveStateStore durableArchiveStateStore2;
-        AnonymousClass2 anonymousClass2;
-        ArchiveRetirementClient archiveRetirementClient3;
-        if ((i & 256) != 0) {
-            archiveRetirementClient3 = ArchivePackageUpdaterKt.archiveRetirementClient(file, file3);
-            archiveRetirementClient2 = archiveRetirementClient3;
-        } else {
-            archiveRetirementClient2 = archiveRetirementClient;
-        }
-        AnonymousClass1 anonymousClass1 = (i & 512) != 0 ? AnonymousClass1.INSTANCE : function0;
-        boolean z2 = (i & 1024) != 0 ? false : z;
-        ArchiveRuntimeCapacityPolicy.AssumeEnough assumeEnough = (i & 2048) != 0 ? ArchiveRuntimeCapacityPolicy.AssumeEnough.INSTANCE : archiveRuntimeCapacityPolicy;
-        ArchiveDownloadAheadPolicy.Disabled disabled = (i & 4096) != 0 ? ArchiveDownloadAheadPolicy.Disabled.INSTANCE : archiveDownloadAheadPolicy;
-        CoroutineDispatcher io2 = (i & 8192) != 0 ? Dispatchers.getIO() : coroutineDispatcher;
-        FileArchiveDownloadResumeStore fileArchiveDownloadResumeStore = (i & 16384) != 0 ? new FileArchiveDownloadResumeStore(null, null, 3, null) : archiveDownloadResumeStore;
-        if ((32768 & i) != 0) {
-            durableArchiveStateStore2 = durableArchiveStateStore;
-            anonymousClass2 = new AnonymousClass2(durableArchiveStateStore2);
-        } else {
-            durableArchiveStateStore2 = durableArchiveStateStore;
-            anonymousClass2 = function1;
-        }
+    public ArchivePackageUpdater(java.io.File r24, java.io.File r25, java.io.File r26, com.arizona.launcher.updater.archive.state.DurableArchiveStateStore r27, com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadClient r28, com.arizona.launcher.updater.archive.orchestrator.ArchiveVerifier r29, com.arizona.launcher.updater.archive.orchestrator.ArchiveExtractor r30, com.arizona.launcher.updater.archive.orchestrator.ArchiveCommitter r31, com.arizona.launcher.updater.archive.orchestrator.ArchiveRetirementClient r32, kotlin.jvm.functions.Function0 r33, boolean r34, com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy r35, com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy r36, kotlinx.coroutines.CoroutineDispatcher r37, com.arizona.launcher.updater.archive.download.ArchiveDownloadResumeStore r38, kotlin.jvm.functions.Function1 r39, com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeSource r40, com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamer r41, com.arizona.launcher.updater.archive.io.ArchiveLivePathSafety r42, com.arizona.launcher.updater.archive.io.ArchiveDirectoryCreator r43, int r44, kotlin.jvm.internal.DefaultConstructorMarker r45) {
+        /*
+            r23 = this;
+            r0 = r44
+            r1 = r0 & 256(0x100, float:3.59E-43)
+            r3 = r24
+            r5 = r26
+            if (r1 == 0) goto L10
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveRetirementClient r1 = com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdaterKt.access$archiveRetirementClient(r3, r5)
+            r11 = r1
+            goto L12
+        L10:
+            r11 = r32
+        L12:
+            r1 = r0 & 512(0x200, float:7.17E-43)
+            if (r1 == 0) goto L1c
+            com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$1 r1 = com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.AnonymousClass1.INSTANCE
+            kotlin.jvm.functions.Function0 r1 = (kotlin.jvm.functions.Function0) r1
+            r12 = r1
+            goto L1e
+        L1c:
+            r12 = r33
+        L1e:
+            r1 = r0 & 1024(0x400, float:1.435E-42)
+            if (r1 == 0) goto L25
+            r1 = 0
+            r13 = r1
+            goto L27
+        L25:
+            r13 = r34
+        L27:
+            r1 = r0 & 2048(0x800, float:2.87E-42)
+            if (r1 == 0) goto L31
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy$AssumeEnough r1 = com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy.AssumeEnough.INSTANCE
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy r1 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy) r1
+            r14 = r1
+            goto L33
+        L31:
+            r14 = r35
+        L33:
+            r1 = r0 & 4096(0x1000, float:5.74E-42)
+            if (r1 == 0) goto L3d
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy$Disabled r1 = com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy.Disabled.INSTANCE
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy r1 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy) r1
+            r15 = r1
+            goto L3f
+        L3d:
+            r15 = r36
+        L3f:
+            r1 = r0 & 8192(0x2000, float:1.148E-41)
+            if (r1 == 0) goto L4a
+            kotlinx.coroutines.CoroutineDispatcher r1 = kotlinx.coroutines.Dispatchers.getIO()
+            r16 = r1
+            goto L4c
+        L4a:
+            r16 = r37
+        L4c:
+            r1 = r0 & 16384(0x4000, float:2.2959E-41)
+            r2 = 0
+            if (r1 == 0) goto L5c
+            com.arizona.launcher.updater.archive.download.FileArchiveDownloadResumeStore r1 = new com.arizona.launcher.updater.archive.download.FileArchiveDownloadResumeStore
+            r4 = 3
+            r1.<init>(r2, r2, r4, r2)
+            com.arizona.launcher.updater.archive.download.ArchiveDownloadResumeStore r1 = (com.arizona.launcher.updater.archive.download.ArchiveDownloadResumeStore) r1
+            r17 = r1
+            goto L5e
+        L5c:
+            r17 = r38
+        L5e:
+            r1 = 32768(0x8000, float:4.5918E-41)
+            r1 = r1 & r0
+            if (r1 == 0) goto L70
+            com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$2 r1 = new com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$2
+            r6 = r27
+            r1.<init>(r6)
+            kotlin.jvm.functions.Function1 r1 = (kotlin.jvm.functions.Function1) r1
+            r18 = r1
+            goto L74
+        L70:
+            r6 = r27
+            r18 = r39
+        L74:
+            r1 = 65536(0x10000, float:9.1835E-41)
+            r1 = r1 & r0
+            if (r1 == 0) goto L7c
+            r19 = r2
+            goto L7e
+        L7c:
+            r19 = r40
+        L7e:
+            r1 = 131072(0x20000, float:1.83671E-40)
+            r1 = r1 & r0
+            if (r1 == 0) goto L86
+            r20 = r2
+            goto L88
+        L86:
+            r20 = r41
+        L88:
+            r1 = 262144(0x40000, float:3.67342E-40)
+            r1 = r1 & r0
+            if (r1 == 0) goto L90
+            r21 = r2
+            goto L92
+        L90:
+            r21 = r42
+        L92:
+            r1 = 524288(0x80000, float:7.34684E-40)
+            r0 = r0 & r1
+            if (r0 == 0) goto L9e
+            com.arizona.launcher.updater.archive.io.JvmArchiveDirectoryCreator r0 = com.arizona.launcher.updater.archive.io.JvmArchiveDirectoryCreator.INSTANCE
+            com.arizona.launcher.updater.archive.io.ArchiveDirectoryCreator r0 = (com.arizona.launcher.updater.archive.io.ArchiveDirectoryCreator) r0
+            r22 = r0
+            goto La0
+        L9e:
+            r22 = r43
+        La0:
+            r2 = r23
+            r4 = r25
+            r7 = r28
+            r8 = r29
+            r9 = r30
+            r10 = r31
+            r2.<init>(r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.<init>(java.io.File, java.io.File, java.io.File, com.arizona.launcher.updater.archive.state.DurableArchiveStateStore, com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadClient, com.arizona.launcher.updater.archive.orchestrator.ArchiveVerifier, com.arizona.launcher.updater.archive.orchestrator.ArchiveExtractor, com.arizona.launcher.updater.archive.orchestrator.ArchiveCommitter, com.arizona.launcher.updater.archive.orchestrator.ArchiveRetirementClient, kotlin.jvm.functions.Function0, boolean, com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityPolicy, com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadAheadPolicy, kotlinx.coroutines.CoroutineDispatcher, com.arizona.launcher.updater.archive.download.ArchiveDownloadResumeStore, kotlin.jvm.functions.Function1, com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeSource, com.arizona.launcher.updater.archive.orchestrator.ArchiveByteRangeStreamer, com.arizona.launcher.updater.archive.io.ArchiveLivePathSafety, com.arizona.launcher.updater.archive.io.ArchiveDirectoryCreator, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* renamed from: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class AnonymousClass1 extends FunctionReferenceImpl implements Function0<Long> {
+    static final class AnonymousClass1 extends FunctionReferenceImpl implements Function0<Long> {
         public static final AnonymousClass1 INSTANCE = new AnonymousClass1();
 
         AnonymousClass1() {
             super(0, System.class, "currentTimeMillis", "currentTimeMillis()J", 0);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlin.jvm.functions.Function0
+        @Override
         public final Long invoke() {
             return Long.valueOf(System.currentTimeMillis());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* renamed from: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class AnonymousClass2 extends FunctionReferenceImpl implements Function1<ArchiveUpdaterState, Unit> {
+    static final class AnonymousClass2 extends FunctionReferenceImpl implements Function1<ArchiveUpdaterState, Unit> {
         AnonymousClass2(Object obj) {
             super(1, obj, DurableArchiveStateStore.class, "save", "save(Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;)V", 0);
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ Unit invoke(ArchiveUpdaterState archiveUpdaterState) {
+        @Override
+        public Unit invoke(ArchiveUpdaterState archiveUpdaterState) {
             invoke2(archiveUpdaterState);
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2(ArchiveUpdaterState p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
             ((DurableArchiveStateStore) this.receiver).save(p0);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String selectiveInstaller$lambda$0(ArchivePackageUpdater archivePackageUpdater, String baseUrl, String packageUrl) {
+    static final String selectiveInstaller$lambda$0(ArchivePackageUpdater archivePackageUpdater, String baseUrl, String packageUrl) {
         Intrinsics.checkNotNullParameter(baseUrl, "baseUrl");
         Intrinsics.checkNotNullParameter(packageUrl, "packageUrl");
         return archivePackageUpdater.resolvePackageUrl(baseUrl, packageUrl);
     }
 
-    public static /* synthetic */ Object execute$default(ArchivePackageUpdater archivePackageUpdater, ArchiveUpdatePlan archiveUpdatePlan, String str, ArchiveUpdaterListener archiveUpdaterListener, Map map, Continuation continuation, int i, Object obj) {
+    public static Object execute$default(ArchivePackageUpdater archivePackageUpdater, ArchiveUpdatePlan archiveUpdatePlan, String str, ArchiveUpdaterListener archiveUpdaterListener, Map map, Continuation continuation, int i, Object obj) {
         if ((i & 4) != 0) {
             archiveUpdaterListener = ArchiveUpdaterListener.None.INSTANCE;
         }
@@ -366,13 +442,6 @@ public final class ArchivePackageUpdater {
         return SupervisorKt.supervisorScope(new ArchivePackageUpdater$execute$2(this, archiveUpdatePlan, str, archiveUpdaterListener, map, null), continuation);
     }
 
-    /*  JADX ERROR: JadxRuntimeException in pass: BlockProcessor
-        jadx.core.utils.exceptions.JadxRuntimeException: Unreachable block: B:389:0x273c
-        	at jadx.core.dex.visitors.blocks.BlockProcessor.checkForUnreachableBlocks(BlockProcessor.java:81)
-        	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:47)
-        	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-        */
-    /* JADX INFO: Access modifiers changed from: private */
     public final java.lang.Object executeTransaction(kotlinx.coroutines.CoroutineScope r107, com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlan r108, java.lang.String r109, com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterListener r110, java.util.Map<java.lang.String, java.lang.Long> r111, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterResult> r112) {
         /*
             Method dump skipped, instructions count: 32760
@@ -381,7 +450,7 @@ public final class ArchivePackageUpdater {
         throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.executeTransaction(kotlinx.coroutines.CoroutineScope, com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlan, java.lang.String, com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterListener, java.util.Map, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    static /* synthetic */ ArchiveUpdaterResult.Failure executeTransaction$expandToWholeZip$default(LinkedHashMap linkedHashMap, Ref.LongRef longRef, Ref.LongRef longRef2, ArchiveUpdaterListener archiveUpdaterListener, ArchivePackage archivePackage, long j, int i, Object obj) {
+    static ArchiveUpdaterResult.Failure executeTransaction$expandToWholeZip$default(LinkedHashMap linkedHashMap, Ref.LongRef longRef, Ref.LongRef longRef2, ArchiveUpdaterListener archiveUpdaterListener, ArchivePackage archivePackage, long j, int i, Object obj) {
         if ((i & 32) != 0) {
             j = 0;
         }
@@ -411,13 +480,12 @@ public final class ArchivePackageUpdater {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit executeTransaction$lambda$9(ArchiveUpdaterListener archiveUpdaterListener, Ref.LongRef longRef, Ref.LongRef longRef2, long j) {
+    static final Unit executeTransaction$lambda$9(ArchiveUpdaterListener archiveUpdaterListener, Ref.LongRef longRef, Ref.LongRef longRef2, long j) {
         archiveUpdaterListener.onDownloadProgress(RangesKt.coerceAtMost(longRef.element + j, longRef2.element), longRef2.element);
         return Unit.INSTANCE;
     }
 
-    static /* synthetic */ ArchiveDownloadListener forwardingDownloadListener$default(ArchivePackageUpdater archivePackageUpdater, long j, long j2, ArchiveUpdaterListener archiveUpdaterListener, DownloadNetworkPhaseRelay downloadNetworkPhaseRelay, int i, Object obj) {
+    static ArchiveDownloadListener forwardingDownloadListener$default(ArchivePackageUpdater archivePackageUpdater, long j, long j2, ArchiveUpdaterListener archiveUpdaterListener, DownloadNetworkPhaseRelay downloadNetworkPhaseRelay, int i, Object obj) {
         ArchiveUpdaterListener archiveUpdaterListener2;
         DownloadNetworkPhaseRelay downloadNetworkPhaseRelay2;
         if ((i & 8) != 0) {
@@ -430,24 +498,23 @@ public final class ArchivePackageUpdater {
         return archivePackageUpdater.forwardingDownloadListener(j, j2, archiveUpdaterListener2, downloadNetworkPhaseRelay2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ArchiveDownloadListener forwardingDownloadListener(final long j, final long j2, final ArchiveUpdaterListener archiveUpdaterListener, final DownloadNetworkPhaseRelay downloadNetworkPhaseRelay) {
-        return new ArchiveDownloadListener() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$forwardingDownloadListener$1
-            @Override // com.arizona.launcher.updater.archive.download.ArchiveDownloadListener
+        return new ArchiveDownloadListener() {
+            @Override
             public void onProgress(String packageId, long j3, long j4) {
                 Intrinsics.checkNotNullParameter(packageId, "packageId");
                 ArchivePackageUpdater.DownloadNetworkPhaseRelay.this.onProgress(packageId);
                 archiveUpdaterListener.onDownloadProgress(RangesKt.coerceAtMost(j + j3, j2), j2);
             }
 
-            @Override // com.arizona.launcher.updater.archive.download.ArchiveDownloadListener
+            @Override
             public void onRetry(String packageId, int i, long j3, DownloadFailureDetails failure) {
                 Intrinsics.checkNotNullParameter(packageId, "packageId");
                 Intrinsics.checkNotNullParameter(failure, "failure");
                 archiveUpdaterListener.onRetry(packageId, i, j3, failure.getSubtypeSuffix());
             }
 
-            @Override // com.arizona.launcher.updater.archive.download.ArchiveDownloadListener
+            @Override
             public void onWaitingForNetwork(String packageId, DownloadFailureDetails failure) {
                 Intrinsics.checkNotNullParameter(packageId, "packageId");
                 Intrinsics.checkNotNullParameter(failure, "failure");
@@ -456,7 +523,7 @@ public final class ArchivePackageUpdater {
         };
     }
 
-    static /* synthetic */ ArchiveUpdaterResult.Failure downloadFailure$default(ArchivePackageUpdater archivePackageUpdater, String str, ArchivePackageDownloadResult.Failure failure, String str2, int i, Object obj) {
+    static ArchiveUpdaterResult.Failure downloadFailure$default(ArchivePackageUpdater archivePackageUpdater, String str, ArchivePackageDownloadResult.Failure failure, String str2, int i, Object obj) {
         if ((i & 4) != 0) {
             str2 = null;
         }
@@ -639,7 +706,7 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    static /* synthetic */ ArchiveUpdaterState persistTransition$default(ArchivePackageUpdater archivePackageUpdater, ArchiveUpdaterState archiveUpdaterState, ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackagePhase archivePackagePhase, long j, List list, String str, int i, Object obj) {
+    static ArchiveUpdaterState persistTransition$default(ArchivePackageUpdater archivePackageUpdater, ArchiveUpdaterState archiveUpdaterState, ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackagePhase archivePackagePhase, long j, List list, String str, int i, Object obj) {
         if ((i & 8) != 0) {
             j = archivePackageJournalEntry.getBytesDownloaded();
         }
@@ -657,50 +724,105 @@ public final class ArchivePackageUpdater {
         return ArchivePackageUrlResolver.INSTANCE.resolve(str, str2, this.allowInsecureLoopback);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00a6  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean matchesPublishedEntries(List<ArchivePackageFileRecord> list, List<ArchiveEntryMetadata> list2) {
-        if (list2 == null) {
-            return true;
-        }
-        List<ArchivePackageFileRecord> list3 = list;
-        LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list3, 10)), 16));
-        for (Object obj : list3) {
-            String relativePath = ((ArchivePackageFileRecord) obj).getRelativePath();
-            Locale ROOT = Locale.ROOT;
-            Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
-            String lowerCase = relativePath.toLowerCase(ROOT);
-            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-            linkedHashMap.put(lowerCase, obj);
-        }
-        List<ArchiveEntryMetadata> list4 = list2;
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list4, 10)), 16));
-        for (Object obj2 : list4) {
-            String targetRelativePath = ((ArchiveEntryMetadata) obj2).getTargetRelativePath();
-            Locale ROOT2 = Locale.ROOT;
-            Intrinsics.checkNotNullExpressionValue(ROOT2, "ROOT");
-            String lowerCase2 = targetRelativePath.toLowerCase(ROOT2);
-            Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-            linkedHashMap2.put(lowerCase2, obj2);
-        }
-        if (Intrinsics.areEqual(linkedHashMap.keySet(), linkedHashMap2.keySet())) {
-            if (linkedHashMap.isEmpty()) {
-                return true;
-            }
-            for (Map.Entry entry : linkedHashMap.entrySet()) {
-                ArchivePackageFileRecord archivePackageFileRecord = (ArchivePackageFileRecord) entry.getValue();
-                ArchiveEntryMetadata archiveEntryMetadata = (ArchiveEntryMetadata) linkedHashMap2.get((String) entry.getKey());
-                if (archiveEntryMetadata == null || archiveEntryMetadata.getSize() != archivePackageFileRecord.getSize() || archiveEntryMetadata.getCrc32() != archivePackageFileRecord.getCrc32()) {
-                    return false;
-                }
-                while (r9.hasNext()) {
-                }
-            }
-            return true;
-        }
-        return false;
+    private final boolean matchesPublishedEntries(java.util.List<com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord> r9, java.util.List<com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata> r10) {
+        /*
+            r8 = this;
+            r8 = 1
+            if (r10 != 0) goto L4
+            return r8
+        L4:
+            java.lang.Iterable r9 = (java.lang.Iterable) r9
+            r0 = 10
+            int r1 = kotlin.collections.CollectionsKt.collectionSizeOrDefault(r9, r0)
+            int r1 = kotlin.collections.MapsKt.mapCapacity(r1)
+            r2 = 16
+            int r1 = kotlin.ranges.RangesKt.coerceAtLeast(r1, r2)
+            java.util.LinkedHashMap r3 = new java.util.LinkedHashMap
+            r3.<init>(r1)
+            java.util.Map r3 = (java.util.Map) r3
+            java.util.Iterator r9 = r9.iterator()
+        L21:
+            boolean r1 = r9.hasNext()
+            java.lang.String r4 = "toLowerCase(...)"
+            java.lang.String r5 = "ROOT"
+            if (r1 == 0) goto L47
+            java.lang.Object r1 = r9.next()
+            r6 = r1
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r6 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r6
+            java.lang.String r6 = r6.getRelativePath()
+            java.util.Locale r7 = java.util.Locale.ROOT
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r7, r5)
+            java.lang.String r5 = r6.toLowerCase(r7)
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r4)
+            r3.put(r5, r1)
+            goto L21
+        L47:
+            java.lang.Iterable r10 = (java.lang.Iterable) r10
+            int r9 = kotlin.collections.CollectionsKt.collectionSizeOrDefault(r10, r0)
+            int r9 = kotlin.collections.MapsKt.mapCapacity(r9)
+            int r9 = kotlin.ranges.RangesKt.coerceAtLeast(r9, r2)
+            java.util.LinkedHashMap r0 = new java.util.LinkedHashMap
+            r0.<init>(r9)
+            java.util.Map r0 = (java.util.Map) r0
+            java.util.Iterator r9 = r10.iterator()
+        L60:
+            boolean r10 = r9.hasNext()
+            if (r10 == 0) goto L81
+            java.lang.Object r10 = r9.next()
+            r1 = r10
+            com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata r1 = (com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata) r1
+            java.lang.String r1 = r1.getTargetRelativePath()
+            java.util.Locale r2 = java.util.Locale.ROOT
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r5)
+            java.lang.String r1 = r1.toLowerCase(r2)
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r4)
+            r0.put(r1, r10)
+            goto L60
+        L81:
+            java.util.Set r9 = r3.keySet()
+            java.util.Set r10 = r0.keySet()
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r10)
+            r10 = 0
+            if (r9 != 0) goto L91
+            return r10
+        L91:
+            boolean r9 = r3.isEmpty()
+            if (r9 == 0) goto L98
+            return r8
+        L98:
+            java.util.Set r9 = r3.entrySet()
+            java.util.Iterator r9 = r9.iterator()
+        La0:
+            boolean r1 = r9.hasNext()
+            if (r1 == 0) goto Lda
+            java.lang.Object r1 = r9.next()
+            java.util.Map$Entry r1 = (java.util.Map.Entry) r1
+            java.lang.Object r2 = r1.getKey()
+            java.lang.String r2 = (java.lang.String) r2
+            java.lang.Object r1 = r1.getValue()
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r1 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r1
+            java.lang.Object r2 = r0.get(r2)
+            com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata r2 = (com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata) r2
+            if (r2 == 0) goto Ld9
+            long r3 = r2.getSize()
+            long r5 = r1.getSize()
+            int r3 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r3 != 0) goto Ld9
+            long r2 = r2.getCrc32()
+            long r4 = r1.getCrc32()
+            int r1 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r1 != 0) goto Ld9
+            goto La0
+        Ld9:
+            return r10
+        Lda:
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.matchesPublishedEntries(java.util.List, java.util.List):boolean");
     }
 
     private final boolean requiresArchiveRedownload(SafeZipExtractionErrorCode safeZipExtractionErrorCode) {
@@ -727,115 +849,16 @@ public final class ArchivePackageUpdater {
         return i == 1 || i == 2 || i == 3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0040  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0125  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0128  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0107 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object discardDisposableDownloadsAfterStorageFailure(DownloadAheadSlot downloadAheadSlot, ArchiveUpdaterState archiveUpdaterState, Continuation<? super StoragePressureCleanup> continuation) {
-        ArchivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1 archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1;
-        int i;
-        ArchiveUpdaterState archiveUpdaterState2;
-        Deferred<ArchivePackageDownloadResult> result;
-        ArrayList arrayList;
-        boolean z;
-        if (continuation instanceof ArchivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1) {
-            archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1 = (ArchivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1) continuation;
-            if ((archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.label & Integer.MIN_VALUE) != 0) {
-                archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.label -= Integer.MIN_VALUE;
-                Object obj = archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (downloadAheadSlot == null || (result = downloadAheadSlot.getResult()) == null) {
-                        archiveUpdaterState2 = archiveUpdaterState;
-                        arrayList = new ArrayList();
-                        ArrayList<ArchivePackageJournalEntry> arrayList2 = new ArrayList();
-                        for (Object obj2 : archiveUpdaterState2.getPackages()) {
-                            if (((ArchivePackageJournalEntry) obj2).getPhase() == ArchivePackagePhase.DOWNLOADING) {
-                                arrayList2.add(obj2);
-                            }
-                        }
-                        z = false;
-                        for (ArchivePackageJournalEntry archivePackageJournalEntry : arrayList2) {
-                            if (!deleteArchiveForRedownload(ArchivePackagePaths.INSTANCE.archiveFile(this.downloadRoot, archivePackageJournalEntry.getIdentity()))) {
-                                arrayList.add("DOWNLOAD_ARTIFACT_CLEANUP_FAILED:" + archivePackageJournalEntry.getPackageId());
-                            } else {
-                                long longValue = this.nowEpochMs.invoke().longValue();
-                                archiveUpdaterState2 = ArchiveStateAdapter.INSTANCE.replacePackage(archiveUpdaterState2, ArchivePhaseTransitions.transition$default(ArchivePhaseTransitions.INSTANCE, archivePackageJournalEntry, ArchivePackagePhase.PLANNED, 0L, null, null, null, null, longValue, DISCARDED_AFTER_INSUFFICIENT_STORAGE, 120, null), longValue);
-                                z = true;
-                            }
-                        }
-                        if (z) {
-                            try {
-                                this.stateSaver.invoke(archiveUpdaterState2);
-                            } catch (IOException unused) {
-                                arrayList.add(DOWNLOAD_STATE_SAVE_FAILED);
-                            } catch (SecurityException unused2) {
-                                arrayList.add(DOWNLOAD_STATE_SAVE_FAILED);
-                            }
-                        }
-                        if (arrayList.isEmpty()) {
-                            arrayList = null;
-                        }
-                        return new StoragePressureCleanup(archiveUpdaterState2, arrayList != null ? CollectionsKt.joinToString$default(arrayList, StringUtils.PROCESS_POSTFIX_DELIMITER, null, null, 0, null, null, 62, null) : null);
-                    }
-                    archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.L$0 = SpillingKt.nullOutSpilledVariable(downloadAheadSlot);
-                    archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.L$1 = archiveUpdaterState;
-                    archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.label = 1;
-                    obj = JobKt.cancelAndJoin(result, archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    archiveUpdaterState2 = archiveUpdaterState;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    archiveUpdaterState2 = (ArchiveUpdaterState) archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.L$1;
-                    DownloadAheadSlot downloadAheadSlot2 = (DownloadAheadSlot) archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                Unit unit = (Unit) obj;
-                arrayList = new ArrayList();
-                ArrayList<ArchivePackageJournalEntry> arrayList22 = new ArrayList();
-                while (r3.hasNext()) {
-                }
-                z = false;
-                while (r3.hasNext()) {
-                }
-                if (z) {
-                }
-                if (arrayList.isEmpty()) {
-                }
-                return new StoragePressureCleanup(archiveUpdaterState2, arrayList != null ? CollectionsKt.joinToString$default(arrayList, StringUtils.PROCESS_POSTFIX_DELIMITER, null, null, 0, null, null, 62, null) : null);
-            }
-        }
-        archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1 = new ArchivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1(this, continuation);
-        Object obj3 = archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = archivePackageUpdater$discardDisposableDownloadsAfterStorageFailure$1.label;
-        if (i != 0) {
-        }
-        Unit unit2 = (Unit) obj3;
-        arrayList = new ArrayList();
-        ArrayList<ArchivePackageJournalEntry> arrayList222 = new ArrayList();
-        while (r3.hasNext()) {
-        }
-        z = false;
-        while (r3.hasNext()) {
-        }
-        if (z) {
-        }
-        if (arrayList.isEmpty()) {
-        }
-        return new StoragePressureCleanup(archiveUpdaterState2, arrayList != null ? CollectionsKt.joinToString$default(arrayList, StringUtils.PROCESS_POSTFIX_DELIMITER, null, null, 0, null, null, 62, null) : null);
+    public final java.lang.Object discardDisposableDownloadsAfterStorageFailure(com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.DownloadAheadSlot r23, com.arizona.launcher.updater.archive.state.ArchiveUpdaterState r24, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.StoragePressureCleanup> r25) {
+        /*
+            Method dump skipped, instructions count: 322
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.discardDisposableDownloadsAfterStorageFailure(com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$DownloadAheadSlot, com.arizona.launcher.updater.archive.state.ArchiveUpdaterState, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final boolean resetOwnedStaging(File file) {
@@ -859,34 +882,70 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x002d A[Catch: IOException | SecurityException -> 0x007d, TryCatch #0 {IOException | SecurityException -> 0x007d, blocks: (B:3:0x0001, B:5:0x0007, B:8:0x000e, B:10:0x0019, B:13:0x0023, B:14:0x0027, B:16:0x002d, B:18:0x0068, B:20:0x006e), top: B:28:0x0001 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean hasCompleteExtractedStaging(File file, List<ArchivePackageFileRecord> list) {
-        try {
-            if (file.isDirectory() && !list.isEmpty()) {
-                File canonicalFile = file.getCanonicalFile();
-                List<ArchivePackageFileRecord> list2 = list;
-                if ((list2 instanceof Collection) && list2.isEmpty()) {
-                    return true;
-                }
-                for (ArchivePackageFileRecord archivePackageFileRecord : list2) {
-                    File canonicalFile2 = new File(canonicalFile, archivePackageFileRecord.getRelativePath()).getCanonicalFile();
-                    String path = canonicalFile2.getPath();
-                    Intrinsics.checkNotNullExpressionValue(path, "getPath(...)");
-                    String path2 = canonicalFile.getPath();
-                    if (!StringsKt.startsWith$default(path, path2 + File.separator, false, 2, (Object) null) || !canonicalFile2.isFile() || canonicalFile2.length() != archivePackageFileRecord.getSize()) {
-                        return false;
-                    }
-                    while (r9.hasNext()) {
-                    }
-                }
-                return true;
-            }
-        } catch (IOException | SecurityException unused) {
-        }
-        return false;
+    private final boolean hasCompleteExtractedStaging(java.io.File r8, java.util.List<com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord> r9) {
+        /*
+            r7 = this;
+            r7 = 0
+            boolean r0 = r8.isDirectory()     // Catch: java.lang.Throwable -> L7d
+            if (r0 == 0) goto L7d
+            boolean r0 = r9.isEmpty()     // Catch: java.lang.Throwable -> L7d
+            if (r0 == 0) goto Le
+            goto L7d
+        Le:
+            java.io.File r8 = r8.getCanonicalFile()     // Catch: java.lang.Throwable -> L7d
+            java.lang.Iterable r9 = (java.lang.Iterable) r9     // Catch: java.lang.Throwable -> L7d
+            boolean r0 = r9 instanceof java.util.Collection     // Catch: java.lang.Throwable -> L7d
+            r1 = 1
+            if (r0 == 0) goto L23
+            r0 = r9
+            java.util.Collection r0 = (java.util.Collection) r0     // Catch: java.lang.Throwable -> L7d
+            boolean r0 = r0.isEmpty()     // Catch: java.lang.Throwable -> L7d
+            if (r0 == 0) goto L23
+            return r1
+        L23:
+            java.util.Iterator r9 = r9.iterator()     // Catch: java.lang.Throwable -> L7d
+        L27:
+            boolean r0 = r9.hasNext()     // Catch: java.lang.Throwable -> L7d
+            if (r0 == 0) goto L7c
+            java.lang.Object r0 = r9.next()     // Catch: java.lang.Throwable -> L7d
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r0 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r0     // Catch: java.lang.Throwable -> L7d
+            java.io.File r2 = new java.io.File     // Catch: java.lang.Throwable -> L7d
+            java.lang.String r3 = r0.getRelativePath()     // Catch: java.lang.Throwable -> L7d
+            r2.<init>(r8, r3)     // Catch: java.lang.Throwable -> L7d
+            java.io.File r2 = r2.getCanonicalFile()     // Catch: java.lang.Throwable -> L7d
+            java.lang.String r3 = r2.getPath()     // Catch: java.lang.Throwable -> L7d
+            java.lang.String r4 = "getPath(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r4)     // Catch: java.lang.Throwable -> L7d
+            java.lang.String r4 = r8.getPath()     // Catch: java.lang.Throwable -> L7d
+            java.lang.String r5 = java.io.File.separator     // Catch: java.lang.Throwable -> L7d
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L7d
+            r6.<init>()     // Catch: java.lang.Throwable -> L7d
+            java.lang.StringBuilder r4 = r6.append(r4)     // Catch: java.lang.Throwable -> L7d
+            java.lang.StringBuilder r4 = r4.append(r5)     // Catch: java.lang.Throwable -> L7d
+            java.lang.String r4 = r4.toString()     // Catch: java.lang.Throwable -> L7d
+            r5 = 2
+            r6 = 0
+            boolean r3 = kotlin.text.StringsKt.startsWith$default(r3, r4, r7, r5, r6)     // Catch: java.lang.Throwable -> L7d
+            if (r3 == 0) goto L7b
+            boolean r3 = r2.isFile()     // Catch: java.lang.Throwable -> L7d
+            if (r3 == 0) goto L7b
+            long r2 = r2.length()     // Catch: java.lang.Throwable -> L7d
+            long r4 = r0.getSize()     // Catch: java.lang.Throwable -> L7d
+            int r0 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r0 != 0) goto L7b
+            goto L27
+        L7b:
+            return r7
+        L7c:
+            return r1
+        L7d:
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.hasCompleteExtractedStaging(java.io.File, java.util.List):boolean");
     }
 
     private final CommittedPackageCheck verifyCommittedPackageAndCleanup(String str, File file, File file2, List<ArchivePackageFileRecord> list) {
@@ -910,15 +969,10 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0003\u0002\u0003\u0004\u0082\u0001\u0003\u0005\u0006\u0007¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", "", "Success", "PayloadMismatch", "Failed", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$PayloadMismatch;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$Success;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface CommittedPackageCheck {
+    private interface CommittedPackageCheck {
 
-        /* compiled from: ArchivePackageUpdater.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$Success;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Success implements CommittedPackageCheck {
             public static final int $stable = 0;
             public static final Success INSTANCE = new Success();
@@ -946,9 +1000,7 @@ public final class ArchivePackageUpdater {
             }
         }
 
-        /* compiled from: ArchivePackageUpdater.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$PayloadMismatch;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class PayloadMismatch implements CommittedPackageCheck {
             public static final int $stable = 0;
             public static final PayloadMismatch INSTANCE = new PayloadMismatch();
@@ -976,14 +1028,12 @@ public final class ArchivePackageUpdater {
             }
         }
 
-        /* compiled from: ArchivePackageUpdater.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", "failure", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;)V", "getFailure", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements CommittedPackageCheck {
             public static final int $stable = DownloadFailureDetails.$stable;
             private final ArchiveUpdaterResult.Failure failure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, ArchiveUpdaterResult.Failure failure, int i, Object obj) {
+            public static Failed copy$default(Failed failed, ArchiveUpdaterResult.Failure failure, int i, Object obj) {
                 if ((i & 1) != 0) {
                     failure = failed.failure;
                 }
@@ -1080,20 +1130,15 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState;", "", "Ready", "Failed", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState$Ready;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface PreparedState {
+    private interface PreparedState {
 
-        /* compiled from: ArchivePackageUpdater.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState$Ready;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState;", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "<init>", "(Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;)V", "getState", "()Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Ready implements PreparedState {
             public static final int $stable = ArchiveUpdaterState.$stable;
             private final ArchiveUpdaterState state;
 
-            public static /* synthetic */ Ready copy$default(Ready ready, ArchiveUpdaterState archiveUpdaterState, int i, Object obj) {
+            public static Ready copy$default(Ready ready, ArchiveUpdaterState archiveUpdaterState, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveUpdaterState = ready.state;
                 }
@@ -1134,14 +1179,12 @@ public final class ArchivePackageUpdater {
             }
         }
 
-        /* compiled from: ArchivePackageUpdater.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$PreparedState;", "code", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterErrorCode;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterErrorCode;)V", "getCode", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterErrorCode;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements PreparedState {
             public static final int $stable = 0;
             private final ArchiveUpdaterErrorCode code;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, ArchiveUpdaterErrorCode archiveUpdaterErrorCode, int i, Object obj) {
+            public static Failed copy$default(Failed failed, ArchiveUpdaterErrorCode archiveUpdaterErrorCode, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveUpdaterErrorCode = failed.code;
                 }
@@ -1183,18 +1226,16 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J.\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\b\b\u0002\u0010\f\u001a\u00020\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$Companion;", "", "<init>", "()V", "create", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater;", "context", "Landroid/content/Context;", "retryEnabled", "", "storageRoots", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageRoots;", "storageScope", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageScope;", ArchivePackageUpdater.DISCARDED_AFTER_INSUFFICIENT_STORAGE, "", ArchivePackageUpdater.STAGING_CLEANUP_FAILED, ArchivePackageUpdater.COMMITTED_ARTIFACT_CLEANUP_FAILED, ArchivePackageUpdater.STATE_SAVE_NO_SPACE_LEFT, ArchivePackageUpdater.DOWNLOAD_ARTIFACT_CLEANUP_FAILED, ArchivePackageUpdater.DOWNLOAD_STATE_SAVE_FAILED, ArchivePackageUpdater.RECOVERY_STATE_SAVE_FAILED, ArchivePackageUpdater.STAGING_INCOMPLETE_AFTER_EXTRACTION, ArchivePackageUpdater.INTERRUPTED_SELECTIVE_INSTALL, "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        public static /* synthetic */ ArchivePackageUpdater create$default(Companion companion, Context context, boolean z, ArchiveUpdaterStorageRoots archiveUpdaterStorageRoots, ArchiveUpdaterStorageScope archiveUpdaterStorageScope, int i, Object obj) {
+        public static ArchivePackageUpdater create$default(Companion companion, Context context, boolean z, ArchiveUpdaterStorageRoots archiveUpdaterStorageRoots, ArchiveUpdaterStorageScope archiveUpdaterStorageScope, int i, Object obj) {
             if ((i & 4) != 0) {
                 archiveUpdaterStorageRoots = null;
             }
@@ -1232,8 +1273,8 @@ public final class ArchivePackageUpdater {
             if (FlavorUtilKt.isDebug() || FlavorUtilKt.isStaging()) {
                 archivePackageUpdater$Companion$create$committer$1 = new ArchivePackageUpdater$Companion$create$committer$1(AndroidArchiveLivePayloadAccess.INSTANCE);
             } else {
-                archivePackageUpdater$Companion$create$committer$1 = new Function2() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$Companion$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function2
+                archivePackageUpdater$Companion$create$committer$1 = new Function2() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2) {
                         return ArchivePackageUpdater.Companion.create$lambda$0((File) obj, (File) obj2);
                     }
@@ -1241,8 +1282,8 @@ public final class ArchivePackageUpdater {
             }
             ArchivePackageCommitter archivePackageCommitter = new ArchivePackageCommitter(gameRoot, workRoot, null, null, androidArchiveDirectoryCreator, archivePackageUpdater$Companion$create$committer$1, 12, null);
             final SafeZipLimits safeZipLimits = new SafeZipLimits(0, 0L, 0L, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, 15, null);
-            ArchiveExtractor archiveExtractor = new ArchiveExtractor() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$Companion$$ExternalSyntheticLambda1
-                @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveExtractor
+            ArchiveExtractor archiveExtractor = new ArchiveExtractor() {
+                @Override
                 public final SafeZipExtractionResult extract(File file, File file2, long j) {
                     return ArchivePackageUpdater.Companion.create$lambda$1(SafeZipLimits.this, file, file2, j);
                 }
@@ -1253,32 +1294,26 @@ public final class ArchivePackageUpdater {
             return new ArchivePackageUpdater(gameRoot, downloadRoot, workRoot, forAndroid, new ArchivePackageUpdater$Companion$create$1(archivePackageDownloader), new ArchivePackageUpdater$Companion$create$2(WholeFileCrc32Verifier.INSTANCE), archiveExtractor, archivePackageUpdater$Companion$create$4, archiveRetirementClient, null, false, androidArchiveRuntimeCapacityPolicy, new AndroidArchiveDownloadAheadPolicy(gameRoot, downloadRoot), null, fileArchiveDownloadResumeStore, null, okHttpArchiveByteRangeSource, okHttpArchiveByteRangeSource.asStreamer(), ArchiveLivePathSafety.Companion.forAndroid(), AndroidArchiveDirectoryCreator.INSTANCE, 41472, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit create$lambda$0(File file, File file2) {
+        static final Unit create$lambda$0(File file, File file2) {
             Intrinsics.checkNotNullParameter(file, "<unused var>");
             Intrinsics.checkNotNullParameter(file2, "<unused var>");
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final SafeZipExtractionResult create$lambda$1(SafeZipLimits safeZipLimits, File archive, File stagingRoot, long j) {
+        static final SafeZipExtractionResult create$lambda$1(SafeZipLimits safeZipLimits, File archive, File stagingRoot, long j) {
             Intrinsics.checkNotNullParameter(archive, "archive");
             Intrinsics.checkNotNullParameter(stagingRoot, "stagingRoot");
             return new SafeZipExtractor(SafeZipLimits.copy$default(safeZipLimits, 0, Math.min(safeZipLimits.getMaxEntryUncompressedBytes(), j), j, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, 9, null), null, AndroidArchiveDirectoryCreator.INSTANCE, 2, null).extract(archive, stagingRoot);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J\t\u0010\u0013\u001a\u00020\bHÆ\u0003J-\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004J\n\u0010\u001a\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001b"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadAheadSlot;", "", "packageId", "", "result", "Lkotlinx/coroutines/Deferred;", "Lcom/arizona/launcher/updater/archive/download/ArchivePackageDownloadResult;", "networkPhaseRelay", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadNetworkPhaseRelay;", "<init>", "(Ljava/lang/String;Lkotlinx/coroutines/Deferred;Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadNetworkPhaseRelay;)V", "getPackageId", "()Ljava/lang/String;", "getResult", "()Lkotlinx/coroutines/Deferred;", "getNetworkPhaseRelay", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadNetworkPhaseRelay;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DownloadAheadSlot {
+    private static final class DownloadAheadSlot {
         private final DownloadNetworkPhaseRelay networkPhaseRelay;
         private final String packageId;
         private final Deferred<ArchivePackageDownloadResult> result;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ DownloadAheadSlot copy$default(DownloadAheadSlot downloadAheadSlot, String str, Deferred deferred, DownloadNetworkPhaseRelay downloadNetworkPhaseRelay, int i, Object obj) {
+        public static DownloadAheadSlot copy$default(DownloadAheadSlot downloadAheadSlot, String str, Deferred deferred, DownloadNetworkPhaseRelay downloadNetworkPhaseRelay, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = downloadAheadSlot.packageId;
             }
@@ -1331,7 +1366,6 @@ public final class ArchivePackageUpdater {
             return "DownloadAheadSlot(packageId=" + str + ", result=" + deferred + ", networkPhaseRelay=" + this.networkPhaseRelay + ")";
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public DownloadAheadSlot(String packageId, Deferred<? extends ArchivePackageDownloadResult> result, DownloadNetworkPhaseRelay networkPhaseRelay) {
             Intrinsics.checkNotNullParameter(packageId, "packageId");
             Intrinsics.checkNotNullParameter(result, "result");
@@ -1354,15 +1388,12 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$StoragePressureCleanup;", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", UpdateServiceContract.BundleKey.DETAIL, "", "<init>", "(Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;Ljava/lang/String;)V", "getState", "()Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "getDetail", "()Ljava/lang/String;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class StoragePressureCleanup {
+    private static final class StoragePressureCleanup {
         private final String detail;
         private final ArchiveUpdaterState state;
 
-        public static /* synthetic */ StoragePressureCleanup copy$default(StoragePressureCleanup storagePressureCleanup, ArchiveUpdaterState archiveUpdaterState, String str, int i, Object obj) {
+        public static StoragePressureCleanup copy$default(StoragePressureCleanup storagePressureCleanup, ArchiveUpdaterState archiveUpdaterState, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 archiveUpdaterState = storagePressureCleanup.state;
             }
@@ -1413,7 +1444,7 @@ public final class ArchivePackageUpdater {
             this.detail = str;
         }
 
-        public /* synthetic */ StoragePressureCleanup(ArchiveUpdaterState archiveUpdaterState, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public StoragePressureCleanup(ArchiveUpdaterState archiveUpdaterState, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveUpdaterState, (i & 2) != 0 ? null : str);
         }
 
@@ -1426,15 +1457,12 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0014"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedArtifacts;", "", "archiveFile", "Ljava/io/File;", "stagingRoot", "<init>", "(Ljava/io/File;Ljava/io/File;)V", "getArchiveFile", "()Ljava/io/File;", "getStagingRoot", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class CommittedArtifacts {
+    private static final class CommittedArtifacts {
         private final File archiveFile;
         private final File stagingRoot;
 
-        public static /* synthetic */ CommittedArtifacts copy$default(CommittedArtifacts committedArtifacts, File file, File file2, int i, Object obj) {
+        public static CommittedArtifacts copy$default(CommittedArtifacts committedArtifacts, File file, File file2, int i, Object obj) {
             if ((i & 1) != 0) {
                 file = committedArtifacts.archiveFile;
             }
@@ -1494,11 +1522,8 @@ public final class ArchivePackageUpdater {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchivePackageUpdater.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fJ\u000e\u0010\r\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fJ\u000e\u0010\u000e\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$DownloadNetworkPhaseRelay;", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterListener;", "reportingEnabled", "", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterListener;Z)V", "waitingForNetwork", "onProgress", "", "packageId", "", "onWaitingForNetwork", "promote", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DownloadNetworkPhaseRelay {
+    private static final class DownloadNetworkPhaseRelay {
         private final ArchiveUpdaterListener listener;
         private boolean reportingEnabled;
         private boolean waitingForNetwork;
@@ -1509,7 +1534,7 @@ public final class ArchivePackageUpdater {
             this.reportingEnabled = z;
         }
 
-        public /* synthetic */ DownloadNetworkPhaseRelay(ArchiveUpdaterListener archiveUpdaterListener, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public DownloadNetworkPhaseRelay(ArchiveUpdaterListener archiveUpdaterListener, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveUpdaterListener, (i & 2) != 0 ? true : z);
         }
 

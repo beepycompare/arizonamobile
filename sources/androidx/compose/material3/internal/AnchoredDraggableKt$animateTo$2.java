@@ -12,22 +12,17 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00052\u0006\u0010\u0006\u001a\u0002H\u0002H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/material3/internal/AnchoredDragScope;", "anchors", "Landroidx/compose/material3/internal/DraggableAnchors;", "latestTarget"}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.internal.AnchoredDraggableKt$animateTo$2", f = "AnchoredDraggable.kt", i = {}, l = {682}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
 final class AnchoredDraggableKt$animateTo$2<T> extends SuspendLambda implements Function4<AnchoredDragScope, DraggableAnchors<T>, T, Continuation<? super Unit>, Object> {
-    final /* synthetic */ AnchoredDraggableState<T> $this_animateTo;
-    final /* synthetic */ float $velocity;
-    private /* synthetic */ Object L$0;
-    /* synthetic */ Object L$1;
-    /* synthetic */ Object L$2;
+    final AnchoredDraggableState<T> $this_animateTo;
+    final float $velocity;
+    private Object L$0;
+    Object L$1;
+    Object L$2;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public AnchoredDraggableKt$animateTo$2(AnchoredDraggableState<T> anchoredDraggableState, float f, Continuation<? super AnchoredDraggableKt$animateTo$2> continuation) {
+    AnchoredDraggableKt$animateTo$2(AnchoredDraggableState<T> anchoredDraggableState, float f, Continuation<? super AnchoredDraggableKt$animateTo$2> continuation) {
         super(4, continuation);
         this.$this_animateTo = anchoredDraggableState;
         this.$velocity = f;
@@ -41,14 +36,12 @@ final class AnchoredDraggableKt$animateTo$2<T> extends SuspendLambda implements 
         return anchoredDraggableKt$animateTo$2.invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Object invoke(AnchoredDragScope anchoredDragScope, Object obj, Object obj2, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(AnchoredDragScope anchoredDragScope, Object obj, Object obj2, Continuation<? super Unit> continuation) {
         return invoke(anchoredDragScope, (DraggableAnchors<DraggableAnchors<T>>) obj, (DraggableAnchors<T>) obj2, continuation);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -62,8 +55,8 @@ final class AnchoredDraggableKt$animateTo$2<T> extends SuspendLambda implements 
                 this.L$0 = null;
                 this.L$1 = null;
                 this.label = 1;
-                if (SuspendAnimationKt.animate(floatRef.element, positionOf, this.$velocity, this.$this_animateTo.getAnimationSpec().invoke(), new Function2() { // from class: androidx.compose.material3.internal.AnchoredDraggableKt$animateTo$2$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function2
+                if (SuspendAnimationKt.animate(floatRef.element, positionOf, this.$velocity, this.$this_animateTo.getAnimationSpec().invoke(), new Function2() {
+                    @Override
                     public final Object invoke(Object obj2, Object obj3) {
                         return AnchoredDraggableKt$animateTo$2.invokeSuspend$lambda$0(AnchoredDragScope.this, floatRef, ((Float) obj2).floatValue(), ((Float) obj3).floatValue());
                     }
@@ -79,8 +72,7 @@ final class AnchoredDraggableKt$animateTo$2<T> extends SuspendLambda implements 
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(AnchoredDragScope anchoredDragScope, Ref.FloatRef floatRef, float f, float f2) {
+    static final Unit invokeSuspend$lambda$0(AnchoredDragScope anchoredDragScope, Ref.FloatRef floatRef, float f, float f2) {
         anchoredDragScope.dragTo(f, f2);
         floatRef.element = f;
         return Unit.INSTANCE;

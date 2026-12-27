@@ -11,32 +11,29 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: StyleAnimations.kt */
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
-@DebugMetadata(c = "androidx.compose.foundation.style.StyleAnimations$Entry$snapIn$1", f = "StyleAnimations.kt", i = {}, l = {91}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
+@DebugMetadata(c = "androidx.compose.foundation.style.StyleAnimations$Entry$snapIn$1", f = "StyleAnimations.kt", i = {}, l = {ExpressTestRenderer.CLICK_STOP}, m = "invokeSuspend", n = {}, s = {}, v = 1)
 final class StyleAnimations$Entry$snapIn$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ StyleAnimations.Entry this$0;
+    final StyleAnimations.Entry this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public StyleAnimations$Entry$snapIn$1(StyleAnimations.Entry entry, Continuation<? super StyleAnimations$Entry$snapIn$1> continuation) {
+    StyleAnimations$Entry$snapIn$1(StyleAnimations.Entry entry, Continuation<? super StyleAnimations$Entry$snapIn$1> continuation) {
         super(2, continuation);
         this.this$0 = entry;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new StyleAnimations$Entry$snapIn$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((StyleAnimations$Entry$snapIn$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

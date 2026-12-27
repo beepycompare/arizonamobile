@@ -14,7 +14,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class FileDescriptorDataSource extends BaseDataSource {
     private static final Set<FileDescriptor> inUseFileDescriptors = Sets.newConcurrentHashSet();
     private long bytesRemaining;
@@ -32,7 +31,7 @@ public class FileDescriptorDataSource extends BaseDataSource {
         this.length = j2;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws DataSourceException {
         try {
             this.uri = dataSpec.uri;
@@ -80,7 +79,7 @@ public class FileDescriptorDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws DataSourceException {
         if (i2 == 0) {
             return 0;
@@ -108,12 +107,12 @@ public class FileDescriptorDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws DataSourceException {
         this.uri = null;
         inUseFileDescriptors.remove(this.fileDescriptor);

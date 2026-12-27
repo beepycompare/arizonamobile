@@ -5,13 +5,11 @@ import coil3.util.Coroutines_nonJsCommonKt;
 import coil3.util.FileSystemsKt;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
-import java.io.EOFException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import kotlin.ExceptionsKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.coroutines.CoroutineContext;
@@ -26,17 +24,13 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okio.BufferedSink;
-import okio.BufferedSource;
 import okio.FileSystem;
 import okio.ForwardingFileSystem;
 import okio.Okio;
 import okio.Path;
 import okio.Sink;
-/* compiled from: DiskLruCache.kt */
 @Metadata(d1 = {"\u0000{\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0015*\u0001&\b\u0000\u0018\u0000 H2\u00060\u0001j\u0002`\u0002:\u0004EFGHB7\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\f¢\u0006\u0004\b\u000e\u0010\u000fJ\u0006\u0010(\u001a\u00020)J\b\u0010*\u001a\u00020)H\u0002J\b\u0010+\u001a\u00020\u001fH\u0002J\u0010\u0010,\u001a\u00020)2\u0006\u0010-\u001a\u00020\u0015H\u0002J\b\u0010.\u001a\u00020)H\u0002J\b\u0010/\u001a\u00020)H\u0002J\u0017\u00100\u001a\b\u0018\u000101R\u00020\u00002\u0006\u00102\u001a\u00020\u0015H\u0086\u0002J\u0014\u00103\u001a\b\u0018\u000104R\u00020\u00002\u0006\u00102\u001a\u00020\u0015J\u0006\u0010\u001c\u001a\u00020\nJ\u001c\u00105\u001a\u00020)2\n\u00106\u001a\u000604R\u00020\u00002\u0006\u00107\u001a\u00020!H\u0002J\b\u00108\u001a\u00020!H\u0002J\u000e\u00109\u001a\u00020!2\u0006\u00102\u001a\u00020\u0015J\u0014\u0010:\u001a\u00020!2\n\u0010;\u001a\u00060\u0016R\u00020\u0000H\u0002J\b\u0010<\u001a\u00020)H\u0002J\b\u0010=\u001a\u00020)H\u0016J\u0006\u0010>\u001a\u00020)J\b\u0010?\u001a\u00020)H\u0002J\b\u0010@\u001a\u00020!H\u0002J\b\u0010A\u001a\u00020)H\u0002J\u0006\u0010B\u001a\u00020)J\b\u0010C\u001a\u00020)H\u0002J\u0010\u0010D\u001a\u00020)2\u0006\u00102\u001a\u00020\u0015H\u0002R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0013\u001a\u0012\u0012\u0004\u0012\u00020\u0015\u0012\b\u0012\u00060\u0016R\u00020\u00000\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u0019\u001a\u00060\u001aj\u0002`\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0003\u001a\u00020&X\u0082\u0004¢\u0006\u0004\n\u0002\u0010'¨\u0006I"}, d2 = {"Lcoil3/disk/DiskLruCache;", "Ljava/lang/AutoCloseable;", "Lkotlin/AutoCloseable;", "fileSystem", "Lokio/FileSystem;", "directory", "Lokio/Path;", "cleanupCoroutineContext", "Lkotlin/coroutines/CoroutineContext;", "maxSize", "", RemoteConfigConstants.RequestFieldKey.APP_VERSION, "", "valueCount", "<init>", "(Lokio/FileSystem;Lokio/Path;Lkotlin/coroutines/CoroutineContext;JII)V", "journalFile", "journalFileTmp", "journalFileBackup", "lruEntries", "", "", "Lcoil3/disk/DiskLruCache$Entry;", "cleanupScope", "Lkotlinx/coroutines/CoroutineScope;", "lock", "", "Lkotlinx/atomicfu/locks/SynchronizedObject;", "size", "operationsSinceRewrite", "journalWriter", "Lokio/BufferedSink;", "hasJournalErrors", "", "initialized", "closed", "mostRecentTrimFailed", "mostRecentRebuildFailed", "coil3/disk/DiskLruCache$fileSystem$1", "Lcoil3/disk/DiskLruCache$fileSystem$1;", "initialize", "", "readJournal", "newJournalWriter", "readJournalLine", "line", "processJournal", "writeJournal", "get", "Lcoil3/disk/DiskLruCache$Snapshot;", "key", "edit", "Lcoil3/disk/DiskLruCache$Editor;", "completeEdit", "editor", FirebaseAnalytics.Param.SUCCESS, "journalRewriteRequired", "remove", "removeEntry", "entry", "checkNotClosed", "close", "flush", "trimToSize", "removeOldestEntry", "delete", "evictAll", "launchCleanup", "validateKey", "Snapshot", "Editor", "Entry", "Companion", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class DiskLruCache implements AutoCloseable {
     private static final String CLEAN = "CLEAN";
     private static final String DIRTY = "DIRTY";
@@ -69,7 +63,6 @@ public final class DiskLruCache implements AutoCloseable {
     public static final Companion Companion = new Companion(null);
     private static final Regex LEGAL_KEY_PATTERN = new Regex("[a-z0-9_-]{1,120}");
 
-    /* JADX WARN: Type inference failed for: r4v10, types: [coil3.disk.DiskLruCache$fileSystem$1] */
     public DiskLruCache(final FileSystem fileSystem, Path path, CoroutineContext coroutineContext, long j, int i, int i2) {
         this.directory = path;
         this.maxSize = j;
@@ -89,8 +82,8 @@ public final class DiskLruCache implements AutoCloseable {
         CoroutineDispatcher dispatcher = coil3.util.UtilsKt.getDispatcher(coroutineContext);
         this.cleanupScope = CoroutineScopeKt.CoroutineScope(plus.plus(CoroutineDispatcher.limitedParallelism$default(dispatcher == null ? Coroutines_nonJsCommonKt.ioCoroutineDispatcher() : dispatcher, 1, null, 2, null)));
         this.lock = new Object();
-        this.fileSystem = new ForwardingFileSystem(fileSystem) { // from class: coil3.disk.DiskLruCache$fileSystem$1
-            @Override // okio.ForwardingFileSystem, okio.FileSystem
+        this.fileSystem = new ForwardingFileSystem(fileSystem) {
+            @Override
             public Sink sink(Path path2, boolean z) {
                 Path parent = path2.parent();
                 if (parent != null) {
@@ -133,75 +126,120 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00d3 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private final void readJournal() {
-        BufferedSource buffer = Okio.buffer(source(this.journalFile));
-        try {
-            BufferedSource bufferedSource = buffer;
-            String readUtf8LineStrict = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict2 = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict3 = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict4 = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict5 = bufferedSource.readUtf8LineStrict();
-            if (!Intrinsics.areEqual(MAGIC, readUtf8LineStrict) || !Intrinsics.areEqual("1", readUtf8LineStrict2) || !Intrinsics.areEqual(String.valueOf(this.appVersion), readUtf8LineStrict3) || !Intrinsics.areEqual(String.valueOf(this.valueCount), readUtf8LineStrict4) || readUtf8LineStrict5.length() > 0) {
-                throw new IOException("unexpected journal header: [" + readUtf8LineStrict + ", " + readUtf8LineStrict2 + ", " + readUtf8LineStrict3 + ", " + readUtf8LineStrict4 + ", " + readUtf8LineStrict5 + AbstractJsonLexerKt.END_LIST);
-            }
-            int i = 0;
-            while (true) {
-                try {
-                    readJournalLine(bufferedSource.readUtf8LineStrict());
-                    i++;
-                } catch (EOFException unused) {
-                    this.operationsSinceRewrite = i - this.lruEntries.size();
-                    if (!bufferedSource.exhausted()) {
-                        writeJournal();
-                    } else {
-                        this.journalWriter = newJournalWriter();
-                    }
-                    Unit unit = Unit.INSTANCE;
-                    if (buffer != null) {
-                        try {
-                            buffer.close();
-                        } catch (Throwable th) {
-                            th = th;
-                            if (th == null) {
-                                throw th;
-                            }
-                            return;
-                        }
-                    }
-                    th = null;
-                    if (th == null) {
-                    }
-                }
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            if (buffer != null) {
-                try {
-                    buffer.close();
-                } catch (Throwable th3) {
-                    ExceptionsKt.addSuppressed(th, th3);
-                }
-            }
-        }
+        /*
+            r10 = this;
+            java.lang.String r0 = ", "
+            java.lang.String r1 = "unexpected journal header: ["
+            coil3.disk.DiskLruCache$fileSystem$1 r2 = r10.fileSystem
+            okio.FileSystem r2 = (okio.FileSystem) r2
+            okio.Path r3 = r10.journalFile
+            okio.Source r2 = r2.source(r3)
+            okio.BufferedSource r2 = okio.Okio.buffer(r2)
+            java.io.Closeable r2 = (java.io.Closeable) r2
+            r3 = r2
+            okio.BufferedSource r3 = (okio.BufferedSource) r3     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r4 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r5 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r6 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r7 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r8 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r9 = "libcore.io.DiskLruCache"
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r4)     // Catch: java.lang.Throwable -> Lc6
+            if (r9 == 0) goto L8d
+            java.lang.String r9 = "1"
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r5)     // Catch: java.lang.Throwable -> Lc6
+            if (r9 == 0) goto L8d
+            int r9 = r10.appVersion     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r9 = java.lang.String.valueOf(r9)     // Catch: java.lang.Throwable -> Lc6
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r6)     // Catch: java.lang.Throwable -> Lc6
+            if (r9 == 0) goto L8d
+            int r9 = r10.valueCount     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r9 = java.lang.String.valueOf(r9)     // Catch: java.lang.Throwable -> Lc6
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r7)     // Catch: java.lang.Throwable -> Lc6
+            if (r9 == 0) goto L8d
+            r9 = r8
+            java.lang.CharSequence r9 = (java.lang.CharSequence) r9     // Catch: java.lang.Throwable -> Lc6
+            int r9 = r9.length()     // Catch: java.lang.Throwable -> Lc6
+            if (r9 > 0) goto L8d
+            r0 = 0
+        L5e:
+            java.lang.String r1 = r3.readUtf8LineStrict()     // Catch: java.io.EOFException -> L68 java.lang.Throwable -> Lc6
+            r10.readJournalLine(r1)     // Catch: java.io.EOFException -> L68 java.lang.Throwable -> Lc6
+            int r0 = r0 + 1
+            goto L5e
+        L68:
+            java.util.Map<java.lang.String, coil3.disk.DiskLruCache$Entry> r1 = r10.lruEntries     // Catch: java.lang.Throwable -> Lc6
+            int r1 = r1.size()     // Catch: java.lang.Throwable -> Lc6
+            int r0 = r0 - r1
+            r10.operationsSinceRewrite = r0     // Catch: java.lang.Throwable -> Lc6
+            boolean r0 = r3.exhausted()     // Catch: java.lang.Throwable -> Lc6
+            if (r0 != 0) goto L7b
+            r10.writeJournal()     // Catch: java.lang.Throwable -> Lc6
+            goto L81
+        L7b:
+            okio.BufferedSink r0 = r10.newJournalWriter()     // Catch: java.lang.Throwable -> Lc6
+            r10.journalWriter = r0     // Catch: java.lang.Throwable -> Lc6
+        L81:
+            kotlin.Unit r10 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> Lc6
+            if (r2 == 0) goto L8b
+            r2.close()     // Catch: java.lang.Throwable -> L89
+            goto L8b
+        L89:
+            r10 = move-exception
+            goto Ld1
+        L8b:
+            r10 = 0
+            goto Ld1
+        L8d:
+            java.io.IOException r10 = new java.io.IOException     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lc6
+            r3.<init>(r1)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r3.append(r4)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r1.append(r5)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r1.append(r6)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r1 = r1.append(r7)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r0 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r0 = r0.append(r8)     // Catch: java.lang.Throwable -> Lc6
+            r1 = 93
+            java.lang.StringBuilder r0 = r0.append(r1)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r0 = r0.toString()     // Catch: java.lang.Throwable -> Lc6
+            r10.<init>(r0)     // Catch: java.lang.Throwable -> Lc6
+            throw r10     // Catch: java.lang.Throwable -> Lc6
+        Lc6:
+            r10 = move-exception
+            if (r2 == 0) goto Ld1
+            r2.close()     // Catch: java.lang.Throwable -> Lcd
+            goto Ld1
+        Lcd:
+            r0 = move-exception
+            kotlin.ExceptionsKt.addSuppressed(r10, r0)
+        Ld1:
+            if (r10 != 0) goto Ld4
+            return
+        Ld4:
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: coil3.disk.DiskLruCache.readJournal():void");
     }
 
     private final BufferedSink newJournalWriter() {
-        return Okio.buffer(new FaultHidingSink(appendingSink(this.journalFile), new Function1() { // from class: coil3.disk.DiskLruCache$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return Okio.buffer(new FaultHidingSink(appendingSink(this.journalFile), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DiskLruCache.newJournalWriter$lambda$4(DiskLruCache.this, (IOException) obj);
             }
         }));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit newJournalWriter$lambda$4(DiskLruCache diskLruCache, IOException iOException) {
+    static final Unit newJournalWriter$lambda$4(DiskLruCache diskLruCache, IOException iOException) {
         diskLruCache.hasJournalErrors = true;
         return Unit.INSTANCE;
     }
@@ -273,7 +311,6 @@ public final class DiskLruCache implements AutoCloseable {
         this.size = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void writeJournal() {
         synchronized (this.lock) {
             BufferedSink bufferedSink = this.journalWriter;
@@ -401,7 +438,6 @@ public final class DiskLruCache implements AutoCloseable {
         return j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void completeEdit(Editor editor, boolean z) {
         synchronized (this.lock) {
             Entry entry = editor.getEntry();
@@ -473,7 +509,6 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean journalRewriteRequired() {
         return this.operationsSinceRewrite >= 2000;
     }
@@ -495,7 +530,6 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean removeEntry(Entry entry) {
         BufferedSink bufferedSink;
         if (entry.getLockingSnapshotCount() > 0 && (bufferedSink = this.journalWriter) != null) {
@@ -537,7 +571,7 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    @Override // java.lang.AutoCloseable
+    @Override
     public void close() {
         synchronized (this.lock) {
             if (this.initialized && !this.closed) {
@@ -574,7 +608,6 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void trimToSize() {
         while (this.size > this.maxSize) {
             if (!removeOldestEntry()) {
@@ -620,9 +653,7 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0004\u0018\u00002\u00060\u0001j\u0002`\u0002B\u0013\u0012\n\u0010\u0003\u001a\u00060\u0004R\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fJ\b\u0010\u0010\u001a\u00020\u0011H\u0016J\f\u0010\u0012\u001a\b\u0018\u00010\u0013R\u00020\u0005R\u0015\u0010\u0003\u001a\u00060\u0004R\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lcoil3/disk/DiskLruCache$Snapshot;", "Ljava/lang/AutoCloseable;", "Lkotlin/AutoCloseable;", "entry", "Lcoil3/disk/DiskLruCache$Entry;", "Lcoil3/disk/DiskLruCache;", "<init>", "(Lcoil3/disk/DiskLruCache;Lcoil3/disk/DiskLruCache$Entry;)V", "getEntry", "()Lcoil3/disk/DiskLruCache$Entry;", "closed", "", coil3.util.UtilsKt.SCHEME_FILE, "Lokio/Path;", FirebaseAnalytics.Param.INDEX, "", "close", "", "closeAndEdit", "Lcoil3/disk/DiskLruCache$Editor;", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class Snapshot implements AutoCloseable {
         private boolean closed;
         private final Entry entry;
@@ -642,7 +673,7 @@ public final class DiskLruCache implements AutoCloseable {
             return this.entry.getCleanFiles().get(i);
         }
 
-        @Override // java.lang.AutoCloseable
+        @Override
         public void close() {
             if (this.closed) {
                 return;
@@ -672,9 +703,7 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0018\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0013\u0012\n\u0010\u0002\u001a\u00060\u0003R\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u000e\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012J\u0006\u0010\u0013\u001a\u00020\u0014J\u0006\u0010\u0015\u001a\u00020\u0014J\f\u0010\u0016\u001a\b\u0018\u00010\u0017R\u00020\u0004J\u0006\u0010\u0018\u001a\u00020\u0014J\u0010\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u001a\u001a\u00020\nH\u0002R\u0015\u0010\u0002\u001a\u00060\u0003R\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001b"}, d2 = {"Lcoil3/disk/DiskLruCache$Editor;", "", "entry", "Lcoil3/disk/DiskLruCache$Entry;", "Lcoil3/disk/DiskLruCache;", "<init>", "(Lcoil3/disk/DiskLruCache;Lcoil3/disk/DiskLruCache$Entry;)V", "getEntry", "()Lcoil3/disk/DiskLruCache$Entry;", "closed", "", "written", "", "getWritten", "()[Z", coil3.util.UtilsKt.SCHEME_FILE, "Lokio/Path;", FirebaseAnalytics.Param.INDEX, "", "detach", "", "commit", "commitAndGet", "Lcoil3/disk/DiskLruCache$Snapshot;", "abort", "complete", FirebaseAnalytics.Param.SUCCESS, "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class Editor {
         private boolean closed;
         private final Entry entry;
@@ -750,9 +779,7 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u0016\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0014\u0010*\u001a\u00020+2\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00030-J\u000e\u0010.\u001a\u00020+2\u0006\u0010/\u001a\u000200J\f\u00101\u001a\b\u0018\u000102R\u00020\u001fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR!\u0010\f\u001a\u0012\u0012\u0004\u0012\u00020\u000e0\rj\b\u0012\u0004\u0012\u00020\u000e`\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R!\u0010\u0012\u001a\u0012\u0012\u0004\u0012\u00020\u000e0\rj\b\u0012\u0004\u0012\u00020\u000e`\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0011R\u001a\u0010\u0014\u001a\u00020\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R\u001a\u0010\u001a\u001a\u00020\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u0017\"\u0004\b\u001c\u0010\u0019R \u0010\u001d\u001a\b\u0018\u00010\u001eR\u00020\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u001a\u0010$\u001a\u00020%X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b&\u0010'\"\u0004\b(\u0010)¨\u00063"}, d2 = {"Lcoil3/disk/DiskLruCache$Entry;", "", "key", "", "<init>", "(Lcoil3/disk/DiskLruCache;Ljava/lang/String;)V", "getKey", "()Ljava/lang/String;", "lengths", "", "getLengths", "()[J", "cleanFiles", "Ljava/util/ArrayList;", "Lokio/Path;", "Lkotlin/collections/ArrayList;", "getCleanFiles", "()Ljava/util/ArrayList;", "dirtyFiles", "getDirtyFiles", "readable", "", "getReadable", "()Z", "setReadable", "(Z)V", "zombie", "getZombie", "setZombie", "currentEditor", "Lcoil3/disk/DiskLruCache$Editor;", "Lcoil3/disk/DiskLruCache;", "getCurrentEditor", "()Lcoil3/disk/DiskLruCache$Editor;", "setCurrentEditor", "(Lcoil3/disk/DiskLruCache$Editor;)V", "lockingSnapshotCount", "", "getLockingSnapshotCount", "()I", "setLockingSnapshotCount", "(I)V", "setLengths", "", "strings", "", "writeLengths", "writer", "Lokio/BufferedSink;", "snapshot", "Lcoil3/disk/DiskLruCache$Snapshot;", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class Entry {
         private final ArrayList<Path> cleanFiles;
         private Editor currentEditor;
@@ -869,27 +896,25 @@ public final class DiskLruCache implements AutoCloseable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080T¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003R\u0014\u0010\u0007\u001a\u00020\u0005X\u0080T¢\u0006\b\n\u0000\u0012\u0004\b\b\u0010\u0003R\u0014\u0010\t\u001a\u00020\u0005X\u0080T¢\u0006\b\n\u0000\u0012\u0004\b\n\u0010\u0003R\u0014\u0010\u000b\u001a\u00020\u0005X\u0080T¢\u0006\b\n\u0000\u0012\u0004\b\f\u0010\u0003R\u0014\u0010\r\u001a\u00020\u0005X\u0080T¢\u0006\b\n\u0000\u0012\u0004\b\u000e\u0010\u0003R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lcoil3/disk/DiskLruCache$Companion;", "", "<init>", "()V", "JOURNAL_FILE", "", "getJOURNAL_FILE$coil_core_release$annotations", "JOURNAL_FILE_TMP", "getJOURNAL_FILE_TMP$coil_core_release$annotations", "JOURNAL_FILE_BACKUP", "getJOURNAL_FILE_BACKUP$coil_core_release$annotations", "MAGIC", "getMAGIC$coil_core_release$annotations", "VERSION", "getVERSION$coil_core_release$annotations", DiskLruCache.CLEAN, DiskLruCache.DIRTY, DiskLruCache.REMOVE, DiskLruCache.READ, "LEGAL_KEY_PATTERN", "Lkotlin/text/Regex;", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        public static /* synthetic */ void getJOURNAL_FILE$coil_core_release$annotations() {
+        public static void getJOURNAL_FILE$coil_core_release$annotations() {
         }
 
-        public static /* synthetic */ void getJOURNAL_FILE_BACKUP$coil_core_release$annotations() {
+        public static void getJOURNAL_FILE_BACKUP$coil_core_release$annotations() {
         }
 
-        public static /* synthetic */ void getJOURNAL_FILE_TMP$coil_core_release$annotations() {
+        public static void getJOURNAL_FILE_TMP$coil_core_release$annotations() {
         }
 
-        public static /* synthetic */ void getMAGIC$coil_core_release$annotations() {
+        public static void getMAGIC$coil_core_release$annotations() {
         }
 
-        public static /* synthetic */ void getVERSION$coil_core_release$annotations() {
+        public static void getVERSION$coil_core_release$annotations() {
         }
 
         private Companion() {

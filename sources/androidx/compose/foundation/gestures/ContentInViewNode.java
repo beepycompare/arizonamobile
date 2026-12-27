@@ -26,9 +26,7 @@ import kotlinx.coroutines.CancellableContinuation;
 import kotlinx.coroutines.CancellableContinuationImpl;
 import kotlinx.coroutines.CoroutineName;
 import kotlinx.coroutines.CoroutineStart;
-/* compiled from: ContentInViewNode.kt */
 @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004:\u0001GB9\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\f\u0012\u000e\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\u000e¢\u0006\u0004\b\u0010\u0010\u0011J\u0010\u0010!\u001a\u00020\u000f2\u0006\u0010\"\u001a\u00020\u000fH\u0016J\b\u0010#\u001a\u00020\fH\u0002J\u001e\u0010$\u001a\u00020%2\u000e\u0010\"\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\u000eH\u0096@¢\u0006\u0002\u0010&J\u0017\u0010'\u001a\u00020%2\u0006\u0010(\u001a\u00020\u0019H\u0016¢\u0006\u0004\b)\u0010*J\u0019\u0010+\u001a\u00020%2\b\b\u0002\u0010,\u001a\u00020-H\u0002¢\u0006\u0004\b.\u0010*J\u001f\u0010/\u001a\u0002002\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010,\u001a\u00020-H\u0002¢\u0006\u0004\b1\u00102J\n\u00103\u001a\u0004\u0018\u00010\u000fH\u0002J\u0010\u00104\u001a\u00020\u000f2\u0006\u00105\u001a\u00020\u000fH\u0002J'\u00106\u001a\u00020\n*\u00020\u000f2\b\b\u0002\u0010(\u001a\u00020\u00192\b\b\u0002\u00107\u001a\u00020-H\u0002¢\u0006\u0004\b8\u00109J'\u0010:\u001a\u00020;2\u0006\u00105\u001a\u00020\u000f2\u0006\u0010<\u001a\u00020\u00192\u0006\u00107\u001a\u00020-H\u0002¢\u0006\u0004\b=\u0010>J\u001c\u0010?\u001a\u00020@*\u00020\u00192\u0006\u0010A\u001a\u00020\u0019H\u0082\u0002¢\u0006\u0004\bB\u0010CJ\u001c\u0010?\u001a\u00020@*\u00020D2\u0006\u0010A\u001a\u00020DH\u0082\u0002¢\u0006\u0004\bE\u0010CJ \u0010F\u001a\u00020%2\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\u00020\nX\u0096D¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R \u0010\u001a\u001a\u00020\u00192\u0006\u0010\u0018\u001a\u00020\u0019@BX\u0080\u000e¢\u0006\n\n\u0002\u0010\u001d\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001e\u001a\u00020\u00198@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010\u001cR\u000e\u0010 \u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006H"}, d2 = {"Landroidx/compose/foundation/gestures/ContentInViewNode;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/foundation/relocation/BringIntoViewResponder;", "Landroidx/compose/ui/node/CompositionLocalConsumerModifierNode;", "Landroidx/compose/ui/node/MeasuredSizeAwareModifierNode;", "orientation", "Landroidx/compose/foundation/gestures/Orientation;", "scrollingLogic", "Landroidx/compose/foundation/gestures/ScrollingLogic;", "reverseDirection", "", "bringIntoViewSpec", "Landroidx/compose/foundation/gestures/BringIntoViewSpec;", "getFocusedRect", "Lkotlin/Function0;", "Landroidx/compose/ui/geometry/Rect;", "<init>", "(Landroidx/compose/foundation/gestures/Orientation;Landroidx/compose/foundation/gestures/ScrollingLogic;ZLandroidx/compose/foundation/gestures/BringIntoViewSpec;Lkotlin/jvm/functions/Function0;)V", "shouldAutoInvalidate", "getShouldAutoInvalidate", "()Z", "bringIntoViewRequests", "Landroidx/compose/foundation/gestures/BringIntoViewRequestPriorityQueue;", "trackingFocusedChild", "value", "Landroidx/compose/ui/unit/IntSize;", "viewportSize", "getViewportSize-YbymL2g$foundation", "()J", "J", "viewportSizeOrZero", "getViewportSizeOrZero-YbymL2g$foundation", "isAnimationRunning", "calculateRectForParent", "localRect", "requireBringIntoViewSpec", "bringChildIntoView", "", "(Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onRemeasured", "size", "onRemeasured-ozmzZPI", "(J)V", "launchAnimation", "viewportAdjustmentForReverseScroll", "Landroidx/compose/ui/unit/IntOffset;", "launchAnimation--gyyYBs", "calculateScrollDelta", "", "calculateScrollDelta-I_oMVgE", "(Landroidx/compose/foundation/gestures/BringIntoViewSpec;J)F", "findBringIntoViewRequest", "computeDestination", "childBounds", "isMaxVisible", "containerOffset", "isMaxVisible--EQwtKw", "(Landroidx/compose/ui/geometry/Rect;JJ)Z", "relocationOffset", "Landroidx/compose/ui/geometry/Offset;", "containerSize", "relocationOffset-fbGrOKE", "(Landroidx/compose/ui/geometry/Rect;JJ)J", "compareTo", "", "other", "compareTo-TemP2vQ", "(JJ)I", "Landroidx/compose/ui/geometry/Size;", "compareTo-iLBOSCw", "update", "Request", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ContentInViewNode extends Modifier.Node implements BringIntoViewResponder, CompositionLocalConsumerModifierNode, MeasuredSizeAwareModifierNode {
     public static final int $stable = 8;
     private BringIntoViewSpec bringIntoViewSpec;
@@ -42,11 +40,9 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
     private final BringIntoViewRequestPriorityQueue bringIntoViewRequests = new BringIntoViewRequestPriorityQueue();
     private long viewportSize = ContentInViewNodeKt.UnspecifiedIntSize;
 
-    /* compiled from: ContentInViewNode.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Orientation.values().length];
@@ -70,23 +66,21 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         this.getFocusedRect = function0;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public boolean getShouldAutoInvalidate() {
         return this.shouldAutoInvalidate;
     }
 
-    /* renamed from: getViewportSize-YbymL2g$foundation  reason: not valid java name */
     public final long m469getViewportSizeYbymL2g$foundation() {
         return this.viewportSize;
     }
 
-    /* renamed from: getViewportSizeOrZero-YbymL2g$foundation  reason: not valid java name */
     public final long m470getViewportSizeOrZeroYbymL2g$foundation() {
         long j = this.viewportSize;
         return IntSize.m8329equalsimpl0(j, ContentInViewNodeKt.UnspecifiedIntSize) ? IntSize.Companion.m8336getZeroYbymL2g() : j;
     }
 
-    @Override // androidx.compose.foundation.relocation.BringIntoViewResponder
+    @Override
     public Rect calculateRectForParent(Rect rect) {
         if (IntSize.m8329equalsimpl0(this.viewportSize, ContentInViewNodeKt.UnspecifiedIntSize)) {
             InlineClassHelperKt.throwIllegalStateException("Expected BringIntoViewRequester to not be used before parents are placed.");
@@ -99,7 +93,7 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         return bringIntoViewSpec == null ? (BringIntoViewSpec) CompositionLocalConsumerModifierNodeKt.currentValueOf(this, BringIntoViewSpec_androidKt.getLocalBringIntoViewSpec()) : bringIntoViewSpec;
     }
 
-    @Override // androidx.compose.foundation.relocation.BringIntoViewResponder
+    @Override
     public Object bringChildIntoView(Function0<Rect> function0, Continuation<? super Unit> continuation) {
         Rect invoke = function0.invoke();
         if (invoke == null || m465isMaxVisibleEQwtKw$default(this, invoke, 0L, 0L, 3, null)) {
@@ -117,8 +111,7 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.node.MeasuredSizeAwareModifierNode
-    /* renamed from: onRemeasured-ozmzZPI */
+    @Override
     public void mo423onRemeasuredozmzZPI(long j) {
         long m8299getZeronOccac;
         long m470getViewportSizeOrZeroYbymL2g$foundation = m470getViewportSizeOrZeroYbymL2g$foundation();
@@ -144,15 +137,13 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         m466launchAnimationgyyYBs(j2);
     }
 
-    /* renamed from: launchAnimation--gyyYBs$default  reason: not valid java name */
-    static /* synthetic */ void m467launchAnimationgyyYBs$default(ContentInViewNode contentInViewNode, long j, int i, Object obj) {
+    static void m467launchAnimationgyyYBs$default(ContentInViewNode contentInViewNode, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             j = IntOffset.Companion.m8299getZeronOccac();
         }
         contentInViewNode.m466launchAnimationgyyYBs(j);
     }
 
-    /* renamed from: launchAnimation--gyyYBs  reason: not valid java name */
     private final void m466launchAnimationgyyYBs(long j) {
         BringIntoViewSpec requireBringIntoViewSpec = requireBringIntoViewSpec();
         if (this.isAnimationRunning) {
@@ -161,8 +152,6 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         BuildersKt__Builders_commonKt.launch$default(getCoroutineScope(), null, CoroutineStart.UNDISPATCHED, new ContentInViewNode$launchAnimation$2(this, new UpdatableAnimationState(requireBringIntoViewSpec().getScrollAnimationSpec()), requireBringIntoViewSpec, j, null), 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: calculateScrollDelta-I_oMVgE  reason: not valid java name */
     public final float m461calculateScrollDeltaI_oMVgE(BringIntoViewSpec bringIntoViewSpec, long j) {
         long j2 = this.viewportSize;
         Rect findBringIntoViewRequest = findBringIntoViewRequest();
@@ -211,9 +200,7 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         return rect.m5140translatek4lQ0M(Offset.m5095constructorimpl(m468relocationOffsetfbGrOKE(rect, m470getViewportSizeOrZeroYbymL2g$foundation(), IntOffset.Companion.m8299getZeronOccac()) ^ (-9223372034707292160L)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: isMaxVisible--EQwtKw$default  reason: not valid java name */
-    public static /* synthetic */ boolean m465isMaxVisibleEQwtKw$default(ContentInViewNode contentInViewNode, Rect rect, long j, long j2, int i, Object obj) {
+    static boolean m465isMaxVisibleEQwtKw$default(ContentInViewNode contentInViewNode, Rect rect, long j, long j2, int i, Object obj) {
         if ((i & 1) != 0) {
             j = contentInViewNode.m470getViewportSizeOrZeroYbymL2g$foundation();
         }
@@ -224,13 +211,11 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         return contentInViewNode.m464isMaxVisibleEQwtKw(rect, j3, j2);
     }
 
-    /* renamed from: isMaxVisible--EQwtKw  reason: not valid java name */
     private final boolean m464isMaxVisibleEQwtKw(Rect rect, long j, long j2) {
         long m468relocationOffsetfbGrOKE = m468relocationOffsetfbGrOKE(rect, j, j2);
         return Math.abs(Float.intBitsToFloat((int) (m468relocationOffsetfbGrOKE >> 32))) <= 0.5f && Math.abs(Float.intBitsToFloat((int) (m468relocationOffsetfbGrOKE & 4294967295L))) <= 0.5f;
     }
 
-    /* renamed from: relocationOffset-fbGrOKE  reason: not valid java name */
     private final long m468relocationOffsetfbGrOKE(Rect rect, long j, long j2) {
         long m8343toSizeozmzZPI = IntSizeKt.m8343toSizeozmzZPI(j);
         int i = WhenMappings.$EnumSwitchMapping$0[this.orientation.ordinal()];
@@ -243,7 +228,6 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         return Offset.m5095constructorimpl((Float.floatToRawIntBits(0.0f) << 32) | (Float.floatToRawIntBits(requireBringIntoViewSpec().calculateScrollDistance(rect.getTop() - IntOffset.m8289getYimpl(j2), rect.getBottom() - rect.getTop(), Float.intBitsToFloat((int) (m8343toSizeozmzZPI & 4294967295L)))) & 4294967295L));
     }
 
-    /* renamed from: compareTo-TemP2vQ  reason: not valid java name */
     private final int m462compareToTemP2vQ(long j, long j2) {
         int i = WhenMappings.$EnumSwitchMapping$0[this.orientation.ordinal()];
         if (i != 1) {
@@ -255,7 +239,6 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         return Intrinsics.compare((int) (j & 4294967295L), (int) (j2 & 4294967295L));
     }
 
-    /* renamed from: compareTo-iLBOSCw  reason: not valid java name */
     private final int m463compareToiLBOSCw(long j, long j2) {
         int i = WhenMappings.$EnumSwitchMapping$0[this.orientation.ordinal()];
         if (i != 1) {
@@ -273,15 +256,12 @@ public final class ContentInViewNode extends Modifier.Node implements BringIntoV
         this.bringIntoViewSpec = bringIntoViewSpec;
     }
 
-    /* compiled from: ContentInViewNode.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0000\b\u0001\u0018\u00002\u00020\u0001B%\u0012\u000e\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\u0004\b\b\u0010\tJ\b\u0010\u000e\u001a\u00020\u000fH\u0016R\u0019\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u0010"}, d2 = {"Landroidx/compose/foundation/gestures/ContentInViewNode$Request;", "", "currentBounds", "Lkotlin/Function0;", "Landroidx/compose/ui/geometry/Rect;", "continuation", "Lkotlinx/coroutines/CancellableContinuation;", "", "<init>", "(Lkotlin/jvm/functions/Function0;Lkotlinx/coroutines/CancellableContinuation;)V", "getCurrentBounds", "()Lkotlin/jvm/functions/Function0;", "getContinuation", "()Lkotlinx/coroutines/CancellableContinuation;", "toString", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Request {
         public static final int $stable = 8;
         private final CancellableContinuation<Unit> continuation;
         private final Function0<Rect> currentBounds;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public Request(Function0<Rect> function0, CancellableContinuation<? super Unit> cancellableContinuation) {
             this.currentBounds = function0;
             this.continuation = cancellableContinuation;

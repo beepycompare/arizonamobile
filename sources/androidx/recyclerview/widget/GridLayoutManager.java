@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
-/* loaded from: classes3.dex */
 public class GridLayoutManager extends LinearLayoutManager {
     private static final boolean DEBUG = false;
     public static final int DEFAULT_SPAN_COUNT = -1;
@@ -81,7 +80,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         setSpanCount(i);
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager
+    @Override
     public void setStackFromEnd(boolean z) {
         if (z) {
             throw new UnsupportedOperationException("GridLayoutManager does not support stack from end. Consider using reverse layout");
@@ -89,7 +88,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         super.setStackFromEnd(false);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int getRowCountForAccessibility(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (this.mOrientation == 0) {
             return Math.min(this.mSpanCount, getItemCount());
@@ -100,7 +99,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return getSpanGroupIndex(recycler, state, state.getItemCount() - 1) + 1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int getColumnCountForAccessibility(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (this.mOrientation == 1) {
             return Math.min(this.mSpanCount, getItemCount());
@@ -111,7 +110,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return getSpanGroupIndex(recycler, state, state.getItemCount() - 1) + 1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityNodeInfoForItem(RecyclerView.Recycler recycler, RecyclerView.State state, View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
         if (!(layoutParams instanceof LayoutParams)) {
@@ -127,7 +126,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         }
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityNodeInfo(RecyclerView.Recycler recycler, RecyclerView.State state, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(recycler, state, accessibilityNodeInfoCompat);
         accessibilityNodeInfoCompat.setClassName(GridView.class.getName());
@@ -137,9 +136,8 @@ public class GridLayoutManager extends LinearLayoutManager {
         accessibilityNodeInfoCompat.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_IN_DIRECTION);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
-    public boolean performAccessibilityAction(int i, Bundle bundle) {
+    @Override
+    boolean performAccessibilityAction(int i, Bundle bundle) {
         RecyclerView.ViewHolder childViewHolder;
         int findScrollTargetPositionOnTheLeft;
         if (i != AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_IN_DIRECTION.getId() || i == -1) {
@@ -402,7 +400,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return (getRowIndices(i).contains(Integer.valueOf(this.mRowWithAccessibilityFocus)) && getColumnIndices(i).contains(Integer.valueOf(this.mColumnWithAccessibilityFocus))) ? false : true;
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (state.isPreLayout()) {
             cachePreLayoutSpanMapping();
@@ -411,7 +409,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         clearPreLayoutSpanMappingCache();
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutCompleted(RecyclerView.State state) {
         View findViewByPosition;
         super.onLayoutCompleted(state);
@@ -439,37 +437,37 @@ public class GridLayoutManager extends LinearLayoutManager {
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsAdded(RecyclerView recyclerView, int i, int i2) {
         this.mSpanSizeLookup.invalidateSpanIndexCache();
         this.mSpanSizeLookup.invalidateSpanGroupIndexCache();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsChanged(RecyclerView recyclerView) {
         this.mSpanSizeLookup.invalidateSpanIndexCache();
         this.mSpanSizeLookup.invalidateSpanGroupIndexCache();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsRemoved(RecyclerView recyclerView, int i, int i2) {
         this.mSpanSizeLookup.invalidateSpanIndexCache();
         this.mSpanSizeLookup.invalidateSpanGroupIndexCache();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsUpdated(RecyclerView recyclerView, int i, int i2, Object obj) {
         this.mSpanSizeLookup.invalidateSpanIndexCache();
         this.mSpanSizeLookup.invalidateSpanGroupIndexCache();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsMoved(RecyclerView recyclerView, int i, int i2, int i3) {
         this.mSpanSizeLookup.invalidateSpanIndexCache();
         this.mSpanSizeLookup.invalidateSpanGroupIndexCache();
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         if (this.mOrientation == 0) {
             return new LayoutParams(-2, -1);
@@ -477,12 +475,12 @@ public class GridLayoutManager extends LinearLayoutManager {
         return new LayoutParams(-1, -2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateLayoutParams(Context context, AttributeSet attributeSet) {
         return new LayoutParams(context, attributeSet);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
             return new LayoutParams((ViewGroup.MarginLayoutParams) layoutParams);
@@ -490,7 +488,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean checkLayoutParams(RecyclerView.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
@@ -516,7 +514,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         calculateItemBorders(height - paddingTop);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void setMeasuredDimension(Rect rect, int i, int i2) {
         int chooseSize;
         int chooseSize2;
@@ -575,9 +573,8 @@ public class GridLayoutManager extends LinearLayoutManager {
         return iArr2[i2 + i] - iArr2[i];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.recyclerview.widget.LinearLayoutManager
-    public void onAnchorReady(RecyclerView.Recycler recycler, RecyclerView.State state, LinearLayoutManager.AnchorInfo anchorInfo, int i) {
+    @Override
+    void onAnchorReady(RecyclerView.Recycler recycler, RecyclerView.State state, LinearLayoutManager.AnchorInfo anchorInfo, int i) {
         super.onAnchorReady(recycler, state, anchorInfo, i);
         updateMeasurements();
         if (state.getItemCount() > 0 && !state.isPreLayout()) {
@@ -593,14 +590,14 @@ public class GridLayoutManager extends LinearLayoutManager {
         }
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollHorizontallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         updateMeasurements();
         ensureViewSet();
         return super.scrollHorizontallyBy(i, recycler, state);
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollVerticallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         updateMeasurements();
         ensureViewSet();
@@ -631,7 +628,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         anchorInfo.mPosition = i2;
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager
+    @Override
     View findReferenceChild(RecyclerView.Recycler recycler, RecyclerView.State state, boolean z, boolean z2) {
         int i;
         int i2;
@@ -716,7 +713,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return this.mSpanSizeLookup.getSpanSize(convertPreLayoutPositionToPostLayout);
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager
+    @Override
     void collectPrefetchPositionsForLayoutState(RecyclerView.State state, LinearLayoutManager.LayoutState layoutState, RecyclerView.LayoutManager.LayoutPrefetchRegistry layoutPrefetchRegistry) {
         int i = this.mSpanCount;
         for (int i2 = 0; i2 < this.mSpanCount && layoutState.hasMore(state) && i > 0; i2++) {
@@ -727,186 +724,17 @@ public class GridLayoutManager extends LinearLayoutManager {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00a2, code lost:
-        r21.mFinished = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00a4, code lost:
-        return;
-     */
-    @Override // androidx.recyclerview.widget.LinearLayoutManager
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    void layoutChunk(RecyclerView.Recycler recycler, RecyclerView.State state, LinearLayoutManager.LayoutState layoutState, LinearLayoutManager.LayoutChunkResult layoutChunkResult) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int decoratedMeasurementInOther;
-        int i7;
-        int i8;
-        int i9;
-        int paddingLeft;
-        int decoratedMeasurementInOther2;
-        int i10;
-        int childMeasureSpec;
-        int i11;
-        View next;
-        GridLayoutManager gridLayoutManager = this;
-        int modeInOther = gridLayoutManager.mOrientationHelper.getModeInOther();
-        boolean z = modeInOther != 1073741824;
-        int i12 = gridLayoutManager.getChildCount() > 0 ? gridLayoutManager.mCachedBorders[gridLayoutManager.mSpanCount] : 0;
-        if (z) {
-            gridLayoutManager.updateMeasurements();
-        }
-        boolean z2 = layoutState.mItemDirection == 1;
-        int i13 = gridLayoutManager.mSpanCount;
-        if (!z2) {
-            i13 = gridLayoutManager.getSpanIndex(recycler, state, layoutState.mCurrentPosition) + gridLayoutManager.getSpanSize(recycler, state, layoutState.mCurrentPosition);
-        }
-        int i14 = 0;
-        while (i14 < gridLayoutManager.mSpanCount && layoutState.hasMore(state) && i13 > 0) {
-            int i15 = layoutState.mCurrentPosition;
-            int spanSize = gridLayoutManager.getSpanSize(recycler, state, i15);
-            if (spanSize > gridLayoutManager.mSpanCount) {
-                throw new IllegalArgumentException("Item at position " + i15 + " requires " + spanSize + " spans but GridLayoutManager has only " + gridLayoutManager.mSpanCount + " spans.");
-            }
-            i13 -= spanSize;
-            if (i13 < 0 || (next = layoutState.next(recycler)) == null) {
-                break;
-            }
-            gridLayoutManager.mSet[i14] = next;
-            i14++;
-        }
-        gridLayoutManager.assignSpans(recycler, state, i14, z2);
-        float f = 0.0f;
-        int i16 = 0;
-        for (int i17 = 0; i17 < i14; i17++) {
-            View view = gridLayoutManager.mSet[i17];
-            if (layoutState.mScrapList == null) {
-                if (z2) {
-                    gridLayoutManager.addView(view);
-                } else {
-                    gridLayoutManager.addView(view, 0);
-                }
-            } else if (z2) {
-                gridLayoutManager.addDisappearingView(view);
-            } else {
-                gridLayoutManager.addDisappearingView(view, 0);
-            }
-            gridLayoutManager.calculateItemDecorationsForChild(view, gridLayoutManager.mDecorInsets);
-            gridLayoutManager.measureChild(view, modeInOther, false);
-            int decoratedMeasurement = gridLayoutManager.mOrientationHelper.getDecoratedMeasurement(view);
-            if (decoratedMeasurement > i16) {
-                i16 = decoratedMeasurement;
-            }
-            float decoratedMeasurementInOther3 = (gridLayoutManager.mOrientationHelper.getDecoratedMeasurementInOther(view) * 1.0f) / ((LayoutParams) view.getLayoutParams()).mSpanSize;
-            if (decoratedMeasurementInOther3 > f) {
-                f = decoratedMeasurementInOther3;
-            }
-        }
-        if (z) {
-            gridLayoutManager.guessMeasurement(f, i12);
-            i16 = 0;
-            for (int i18 = 0; i18 < i14; i18++) {
-                View view2 = gridLayoutManager.mSet[i18];
-                gridLayoutManager.measureChild(view2, 1073741824, true);
-                int decoratedMeasurement2 = gridLayoutManager.mOrientationHelper.getDecoratedMeasurement(view2);
-                if (decoratedMeasurement2 > i16) {
-                    i16 = decoratedMeasurement2;
-                }
-            }
-        }
-        for (int i19 = 0; i19 < i14; i19++) {
-            View view3 = gridLayoutManager.mSet[i19];
-            if (gridLayoutManager.mOrientationHelper.getDecoratedMeasurement(view3) != i16) {
-                LayoutParams layoutParams = (LayoutParams) view3.getLayoutParams();
-                Rect rect = layoutParams.mDecorInsets;
-                int i20 = rect.top + rect.bottom + layoutParams.topMargin + layoutParams.bottomMargin;
-                int i21 = rect.left + rect.right + layoutParams.leftMargin + layoutParams.rightMargin;
-                int spaceForSpanRange = gridLayoutManager.getSpaceForSpanRange(layoutParams.mSpanIndex, layoutParams.mSpanSize);
-                if (gridLayoutManager.mOrientation == 1) {
-                    i11 = getChildMeasureSpec(spaceForSpanRange, 1073741824, i21, layoutParams.width, false);
-                    childMeasureSpec = View.MeasureSpec.makeMeasureSpec(i16 - i20, 1073741824);
-                } else {
-                    int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i16 - i21, 1073741824);
-                    childMeasureSpec = getChildMeasureSpec(spaceForSpanRange, 1073741824, i20, layoutParams.height, false);
-                    i11 = makeMeasureSpec;
-                }
-                gridLayoutManager.measureChildWithDecorationsAndMargin(view3, i11, childMeasureSpec, true);
-            }
-        }
-        layoutChunkResult.mConsumed = i16;
-        if (gridLayoutManager.mOrientation == 1) {
-            if (layoutState.mLayoutDirection == -1) {
-                i6 = layoutState.mOffset;
-                i10 = i6 - i16;
-            } else {
-                i10 = layoutState.mOffset;
-                i6 = i10 + i16;
-            }
-            i4 = i10;
-            i5 = 0;
-            i3 = 0;
-        } else {
-            if (layoutState.mLayoutDirection == -1) {
-                i2 = layoutState.mOffset;
-                i = i2 - i16;
-            } else {
-                i = layoutState.mOffset;
-                i2 = i + i16;
-            }
-            i3 = i;
-            i4 = 0;
-            i5 = i2;
-            i6 = 0;
-        }
-        int i22 = 0;
-        while (true) {
-            View[] viewArr = gridLayoutManager.mSet;
-            if (i22 < i14) {
-                int i23 = i6;
-                View view4 = viewArr[i22];
-                LayoutParams layoutParams2 = (LayoutParams) view4.getLayoutParams();
-                if (gridLayoutManager.mOrientation == 1) {
-                    if (gridLayoutManager.isLayoutRTL()) {
-                        decoratedMeasurementInOther2 = gridLayoutManager.getPaddingLeft() + gridLayoutManager.mCachedBorders[gridLayoutManager.mSpanCount - layoutParams2.mSpanIndex];
-                        paddingLeft = decoratedMeasurementInOther2 - gridLayoutManager.mOrientationHelper.getDecoratedMeasurementInOther(view4);
-                    } else {
-                        paddingLeft = gridLayoutManager.mCachedBorders[layoutParams2.mSpanIndex] + gridLayoutManager.getPaddingLeft();
-                        decoratedMeasurementInOther2 = gridLayoutManager.mOrientationHelper.getDecoratedMeasurementInOther(view4) + paddingLeft;
-                    }
-                    int i24 = i4;
-                    i7 = decoratedMeasurementInOther2;
-                    i8 = paddingLeft;
-                    i9 = i24;
-                    decoratedMeasurementInOther = i23;
-                } else {
-                    int paddingTop = gridLayoutManager.getPaddingTop() + gridLayoutManager.mCachedBorders[layoutParams2.mSpanIndex];
-                    decoratedMeasurementInOther = gridLayoutManager.mOrientationHelper.getDecoratedMeasurementInOther(view4) + paddingTop;
-                    i7 = i5;
-                    i8 = i3;
-                    i9 = paddingTop;
-                }
-                gridLayoutManager.layoutDecoratedWithMargins(view4, i8, i9, i7, decoratedMeasurementInOther);
-                int i25 = i9;
-                i3 = i8;
-                i5 = i7;
-                i4 = i25;
-                i6 = decoratedMeasurementInOther;
-                if (layoutParams2.isItemRemoved() || layoutParams2.isItemChanged()) {
-                    layoutChunkResult.mIgnoreConsumed = true;
-                }
-                layoutChunkResult.mFocusable = view4.hasFocusable() | layoutChunkResult.mFocusable;
-                i22++;
-                gridLayoutManager = this;
-            } else {
-                Arrays.fill(viewArr, (Object) null);
-                return;
-            }
-        }
+    void layoutChunk(androidx.recyclerview.widget.RecyclerView.Recycler r18, androidx.recyclerview.widget.RecyclerView.State r19, androidx.recyclerview.widget.LinearLayoutManager.LayoutState r20, androidx.recyclerview.widget.LinearLayoutManager.LayoutChunkResult r21) {
+        /*
+            Method dump skipped, instructions count: 551
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.GridLayoutManager.layoutChunk(androidx.recyclerview.widget.RecyclerView$Recycler, androidx.recyclerview.widget.RecyclerView$State, androidx.recyclerview.widget.LinearLayoutManager$LayoutState, androidx.recyclerview.widget.LinearLayoutManager$LayoutChunkResult):void");
     }
 
     private void measureChild(View view, int i, boolean z) {
@@ -987,7 +815,6 @@ public class GridLayoutManager extends LinearLayoutManager {
         requestLayout();
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class SpanSizeLookup {
         final SparseIntArray mSpanIndexCache = new SparseIntArray();
         final SparseIntArray mSpanGroupIndexCache = new SparseIntArray();
@@ -1052,46 +879,52 @@ public class GridLayoutManager extends LinearLayoutManager {
             return spanGroupIndex;
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:12:0x0024  */
-        /* JADX WARN: Removed duplicated region for block: B:18:0x0033  */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:14:0x002b -> B:17:0x0030). Please submit an issue!!! */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:15:0x002d -> B:17:0x0030). Please submit an issue!!! */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:16:0x002f -> B:17:0x0030). Please submit an issue!!! */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public int getSpanIndex(int i, int i2) {
-            int i3;
-            int i4;
-            int spanSize = getSpanSize(i);
-            if (spanSize == i2) {
-                return 0;
-            }
-            if (!this.mCacheSpanIndices || (i3 = findFirstKeyLessThan(this.mSpanIndexCache, i)) < 0) {
-                i3 = 0;
-                i4 = 0;
-                if (i3 >= i) {
-                    int spanSize2 = getSpanSize(i3);
-                    i4 += spanSize2;
-                    if (i4 == i2) {
-                        i4 = 0;
-                    } else if (i4 > i2) {
-                        i4 = spanSize2;
-                    }
-                    i3++;
-                    if (i3 >= i) {
-                        if (spanSize + i4 <= i2) {
-                            return i4;
-                        }
-                        return 0;
-                    }
-                }
-            } else {
-                i4 = this.mSpanIndexCache.get(i3) + getSpanSize(i3);
-                i3++;
-                if (i3 >= i) {
-                }
-            }
+        public int getSpanIndex(int r6, int r7) {
+            /*
+                r5 = this;
+                int r0 = r5.getSpanSize(r6)
+                r1 = 0
+                if (r0 != r7) goto L8
+                return r1
+            L8:
+                boolean r2 = r5.mCacheSpanIndices
+                if (r2 == 0) goto L20
+                android.util.SparseIntArray r2 = r5.mSpanIndexCache
+                int r2 = findFirstKeyLessThan(r2, r6)
+                if (r2 < 0) goto L20
+                android.util.SparseIntArray r3 = r5.mSpanIndexCache
+                int r3 = r3.get(r2)
+                int r4 = r5.getSpanSize(r2)
+                int r3 = r3 + r4
+                goto L30
+            L20:
+                r2 = r1
+                r3 = r2
+            L22:
+                if (r2 >= r6) goto L33
+                int r4 = r5.getSpanSize(r2)
+                int r3 = r3 + r4
+                if (r3 != r7) goto L2d
+                r3 = r1
+                goto L30
+            L2d:
+                if (r3 <= r7) goto L30
+                r3 = r4
+            L30:
+                int r2 = r2 + 1
+                goto L22
+            L33:
+                int r0 = r0 + r3
+                if (r0 > r7) goto L37
+                return r3
+            L37:
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup.getSpanIndex(int, int):int");
         }
 
         static int findFirstKeyLessThan(SparseIntArray sparseIntArray, int i) {
@@ -1147,178 +980,25 @@ public class GridLayoutManager extends LinearLayoutManager {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00d7, code lost:
-        if (r13 == (r2 > r15)) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x00f7, code lost:
-        if (r13 == (r2 > r4)) goto L50;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00ff  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0115  */
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public View onFocusSearchFailed(View view, int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
-        int childCount;
-        int i2;
-        int i3;
-        View view2;
-        View view3;
-        View view4;
-        int i4;
-        int i5;
-        int i6;
-        RecyclerView.Recycler recycler2 = recycler;
-        RecyclerView.State state2 = state;
-        View findContainingItemView = findContainingItemView(view);
-        View view5 = null;
-        if (findContainingItemView == null) {
-            return null;
-        }
-        LayoutParams layoutParams = (LayoutParams) findContainingItemView.getLayoutParams();
-        int i7 = layoutParams.mSpanIndex;
-        int i8 = layoutParams.mSpanIndex + layoutParams.mSpanSize;
-        if (super.onFocusSearchFailed(view, i, recycler, state) == null) {
-            return null;
-        }
-        if ((convertFocusDirectionToLayoutDirection(i) == 1) != this.mShouldReverseLayout) {
-            i3 = getChildCount() - 1;
-            childCount = -1;
-            i2 = -1;
-        } else {
-            childCount = getChildCount();
-            i2 = 1;
-            i3 = 0;
-        }
-        boolean z = this.mOrientation == 1 && isLayoutRTL();
-        int spanGroupIndex = getSpanGroupIndex(recycler2, state2, i3);
-        int i9 = -1;
-        int i10 = -1;
-        int i11 = 0;
-        int i12 = 0;
-        int i13 = i3;
-        View view6 = null;
-        while (i13 != childCount) {
-            int spanGroupIndex2 = getSpanGroupIndex(recycler2, state2, i13);
-            View childAt = getChildAt(i13);
-            if (childAt == findContainingItemView) {
-                break;
-            }
-            if (!childAt.hasFocusable() || spanGroupIndex2 == spanGroupIndex) {
-                LayoutParams layoutParams2 = (LayoutParams) childAt.getLayoutParams();
-                int i14 = layoutParams2.mSpanIndex;
-                view2 = findContainingItemView;
-                int i15 = layoutParams2.mSpanIndex + layoutParams2.mSpanSize;
-                if (childAt.hasFocusable() && i14 == i7 && i15 == i8) {
-                    return childAt;
-                }
-                if (!(childAt.hasFocusable() && view5 == null) && (childAt.hasFocusable() || view6 != null)) {
-                    view3 = view5;
-                    int min = Math.min(i15, i8) - Math.max(i14, i7);
-                    if (childAt.hasFocusable()) {
-                        if (min <= i11) {
-                            if (min == i11) {
-                            }
-                        }
-                    } else if (view3 == null) {
-                        view4 = view6;
-                        i4 = i11;
-                        if (isViewPartiallyVisible(childAt, false, true)) {
-                            i5 = i12;
-                            if (min > i5) {
-                                i6 = i10;
-                            } else {
-                                if (min == i5) {
-                                    i6 = i10;
-                                } else {
-                                    i6 = i10;
-                                }
-                                i10 = i6;
-                                i12 = i5;
-                                view6 = view4;
-                                i11 = i4;
-                                view5 = view3;
-                                i13 += i2;
-                                recycler2 = recycler;
-                                state2 = state;
-                                findContainingItemView = view2;
-                            }
-                            if (!childAt.hasFocusable()) {
-                                i10 = i6;
-                                i12 = i5;
-                                i9 = layoutParams2.mSpanIndex;
-                                view6 = view4;
-                                view5 = childAt;
-                                i11 = Math.min(i15, i8) - Math.max(i14, i7);
-                                i13 += i2;
-                                recycler2 = recycler;
-                                state2 = state;
-                                findContainingItemView = view2;
-                            } else {
-                                int i16 = layoutParams2.mSpanIndex;
-                                i12 = Math.min(i15, i8) - Math.max(i14, i7);
-                                view6 = childAt;
-                                i10 = i16;
-                                i11 = i4;
-                                view5 = view3;
-                                i13 += i2;
-                                recycler2 = recycler;
-                                state2 = state;
-                                findContainingItemView = view2;
-                            }
-                        }
-                        i6 = i10;
-                        i5 = i12;
-                        i10 = i6;
-                        i12 = i5;
-                        view6 = view4;
-                        i11 = i4;
-                        view5 = view3;
-                        i13 += i2;
-                        recycler2 = recycler;
-                        state2 = state;
-                        findContainingItemView = view2;
-                    }
-                } else {
-                    view3 = view5;
-                }
-                view4 = view6;
-                i4 = i11;
-                i6 = i10;
-                i5 = i12;
-                if (!childAt.hasFocusable()) {
-                }
-            } else if (view5 != null) {
-                break;
-            } else {
-                view2 = findContainingItemView;
-                view3 = view5;
-            }
-            view4 = view6;
-            i4 = i11;
-            i6 = i10;
-            i5 = i12;
-            i10 = i6;
-            i12 = i5;
-            view6 = view4;
-            i11 = i4;
-            view5 = view3;
-            i13 += i2;
-            recycler2 = recycler;
-            state2 = state;
-            findContainingItemView = view2;
-        }
-        View view7 = view5;
-        return view7 != null ? view7 : view6;
+    public android.view.View onFocusSearchFailed(android.view.View r24, int r25, androidx.recyclerview.widget.RecyclerView.Recycler r26, androidx.recyclerview.widget.RecyclerView.State r27) {
+        /*
+            Method dump skipped, instructions count: 323
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.recyclerview.widget.GridLayoutManager.onFocusSearchFailed(android.view.View, int, androidx.recyclerview.widget.RecyclerView$Recycler, androidx.recyclerview.widget.RecyclerView$State):android.view.View");
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean supportsPredictiveItemAnimations() {
         return this.mPendingSavedState == null && !this.mPendingSpanCountChange;
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollRange(RecyclerView.State state) {
         if (this.mUsingSpansToEstimateScrollBarDimensions) {
             return computeScrollRangeWithSpanInfo(state);
@@ -1326,7 +1006,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return super.computeHorizontalScrollRange(state);
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollRange(RecyclerView.State state) {
         if (this.mUsingSpansToEstimateScrollBarDimensions) {
             return computeScrollRangeWithSpanInfo(state);
@@ -1334,7 +1014,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return super.computeVerticalScrollRange(state);
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollOffset(RecyclerView.State state) {
         if (this.mUsingSpansToEstimateScrollBarDimensions) {
             return computeScrollOffsetWithSpanInfo(state);
@@ -1342,7 +1022,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         return super.computeHorizontalScrollOffset(state);
     }
 
-    @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollOffset(RecyclerView.State state) {
         if (this.mUsingSpansToEstimateScrollBarDimensions) {
             return computeScrollOffsetWithSpanInfo(state);
@@ -1402,20 +1082,18 @@ public class GridLayoutManager extends LinearLayoutManager {
         return 0;
     }
 
-    /* loaded from: classes3.dex */
     public static final class DefaultSpanSizeLookup extends SpanSizeLookup {
-        @Override // androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
+        @Override
         public int getSpanSize(int i) {
             return 1;
         }
 
-        @Override // androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
+        @Override
         public int getSpanIndex(int i, int i2) {
             return i % i2;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class LayoutParams extends RecyclerView.LayoutParams {
         public static final int INVALID_SPAN_ID = -1;
         int mSpanIndex;
@@ -1460,9 +1138,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Api21Impl {
+    private static class Api21Impl {
         private Api21Impl() {
         }
 

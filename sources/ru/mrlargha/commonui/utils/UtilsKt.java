@@ -25,7 +25,6 @@ import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestBuilder;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.gms.common.internal.ImagesContract;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
@@ -55,10 +54,7 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
-import kotlin.io.ByteStreamsKt;
 import kotlin.io.CloseableKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
@@ -70,7 +66,6 @@ import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
-import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.NonCancellable;
 import kotlinx.coroutines.sync.Mutex;
 import kotlinx.coroutines.sync.MutexKt;
@@ -86,9 +81,7 @@ import ru.mrlargha.commonui.elements.inventory.domain.InventoryCatalogKt;
 import ru.mrlargha.commonui.elements.inventory.domain.InventorySendRequest;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
-/* compiled from: Utils.kt */
-@Metadata(d1 = {"\u0000\u0095\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010#\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010%\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b*\u0003EHM\u001a\u0012\u0010+\u001a\u00020\u001b*\u00020,2\u0006\u0010-\u001a\u00020\u0002\u001a\n\u0010.\u001a\u00020/*\u000200\u001a\n\u00101\u001a\u00020\u0002*\u000200\u001a\"\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u00022\b\b\u0002\u00106\u001a\u00020\u0015\u001a\"\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u00152\b\b\u0002\u00106\u001a\u00020\u0015\u001a\u0019\u0010P\u001a\u0004\u0018\u00010\u00032\b\u0010Q\u001a\u0004\u0018\u00010\u0002H\u0000¢\u0006\u0002\u0010R\u001a\u0016\u0010S\u001a\u0004\u0018\u00010T*\u00020U2\u0006\u0010V\u001a\u00020\u001aH\u0000\u001a$\u0010W\u001a\b\u0012\u0004\u0012\u00020T0X2\f\u0010Y\u001a\b\u0012\u0004\u0012\u00020U0\u00052\u0006\u0010V\u001a\u00020\u001aH\u0000\u001a\u0012\u0010Z\u001a\u0004\u0018\u0001032\u0006\u0010[\u001a\u00020TH\u0000\u001a\u0018\u0010\\\u001a\u0004\u0018\u0001032\u0006\u0010[\u001a\u00020TH\u0080@¢\u0006\u0002\u0010]\u001a\u001c\u0010^\u001a\u00020\u001b2\f\u0010_\u001a\b\u0012\u0004\u0012\u00020T0XH\u0080@¢\u0006\u0002\u0010`\u001a\u0018\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015\u001a\u0018\u0010a\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015\u001a\u001e\u0010b\u001a\u00020c2\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0002\u0010d\u001a\u0012\u0010e\u001a\u0004\u0018\u0001032\u0006\u0010f\u001a\u00020gH\u0002\u001a\u0018\u0010h\u001a\u0004\u0018\u0001032\u0006\u0010i\u001a\u00020\u0015H\u0082@¢\u0006\u0002\u0010j\u001a\u0012\u0010k\u001a\u0004\u0018\u0001032\u0006\u0010l\u001a\u00020\u0015H\u0002\u001a&\u0010m\u001a\u0004\u0018\u0001032\u0012\u0010n\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u0002030o2\u0006\u0010l\u001a\u00020\u0015H\u0002\u001a\u001c\u0010p\u001a\u0004\u0018\u0001032\u0006\u0010f\u001a\u00020g2\b\b\u0002\u0010q\u001a\u00020\u0002H\u0002\u001a \u0010r\u001a\u00020\u00022\u0006\u0010s\u001a\u00020\u00022\u0006\u0010t\u001a\u00020\u00022\u0006\u0010q\u001a\u00020\u0002H\u0002\u001aM\u0010u\u001a\u0002Hv\"\u0004\b\u0000\u0010v*\u0002Hv2\u0017\u0010w\u001a\u0013\u0012\u0004\u0012\u0002Hv\u0012\u0004\u0012\u00020\u001a0\u0019¢\u0006\u0002\bx2\u0017\u0010y\u001a\u0013\u0012\u0004\u0012\u0002Hv\u0012\u0004\u0012\u00020\u001b0\u0019¢\u0006\u0002\bxH\u0086\bø\u0001\u0000¢\u0006\u0002\u0010z\u001a&\u0010{\u001a\u00020\u001a2\u0006\u0010|\u001a\u00020U2\u0006\u0010}\u001a\u00020~H\u0007b\f\b\u007f\u0012\b\b\u0004\u0012\u0004\b\u0003\u00100\u001a\u000f\u0010\u0080\u0001\u001a\u0005\u0018\u00010\u0081\u0001*\u00030\u0082\u0001\u001a\u0010\u0010\u0083\u0001\u001a\u00020\u00152\u0007\u0010\u0084\u0001\u001a\u00020\u0015\u001a\u0010\u0010\u0085\u0001\u001a\u00020\u00022\u0007\u0010\u0086\u0001\u001a\u00020\u0002\u001a\u001c\u0010\u0087\u0001\u001a\u0004\u0018\u00010\u00152\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0007\u0010\u008a\u0001\u001a\u00020\u0015\u001a\u0010\u0010\u008b\u0001\u001a\u00020\u00022\u0007\u0010\u008c\u0001\u001a\u00020\u0002\u001a\u0016\u0010\u008d\u0001\u001a\b\u0012\u0004\u0012\u00020\u00150\u00052\u0007\u0010\u008e\u0001\u001a\u000200\u001a!\u0010\u008f\u0001\u001a\u00020\u001b2\u0006\u0010}\u001a\u00020,2\u0007\u0010\u0090\u0001\u001a\u00020\u00022\u0007\u0010\u008e\u0001\u001a\u000200\u001a\"\u0010\u008f\u0001\u001a\u00020\u001b2\u0007\u0010}\u001a\u00030\u0091\u00012\u0007\u0010\u0090\u0001\u001a\u00020\u00022\u0007\u0010\u008e\u0001\u001a\u000200\u001a\u0010\u0010\u0092\u0001\u001a\u00020\u00152\u0007\u0010\u0093\u0001\u001a\u00020\u0015\u001a\u001a\u0010\u0094\u0001\u001a\u00020\u001b2\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u0007\u0010\u0097\u0001\u001a\u000203\u001a\u001b\u0010\u0098\u0001\u001a\u00020\u001b2\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001\u001a3\u0010\u0099\u0001\u001a\u00020\u001b2\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0007\u0010\u009a\u0001\u001a\u00020\u001a2\u0017\b\u0002\u0010\u009b\u0001\u001a\u0010\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u0019\u001a'\u0010\u009c\u0001\u001a\u00020\u001b2\u0013\u0010\u009d\u0001\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b0\u00192\u0007\u0010\u009e\u0001\u001a\u00020\u001aH\u0002\u001a3\u0010\u009f\u0001\u001a\u00020\u001b2\u0007\u0010 \u0001\u001a\u00020\u00152\u000f\u0010¡\u0001\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u00052\u0007\u0010\u009e\u0001\u001a\u00020\u001aH\u0082@¢\u0006\u0003\u0010¢\u0001\u001a(\u0010£\u0001\u001a\u00020\u001b2\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0007\u0010¤\u0001\u001a\u00020\u00022\f\b\u0002\u0010¥\u0001\u001a\u0005\u0018\u00010¦\u0001\u001a,\u0010§\u0001\u001a\u00020\u001b2\b\u0010¨\u0001\u001a\u00030©\u00012\u0007\u0010ª\u0001\u001a\u00020\u00022\u0007\u0010«\u0001\u001a\u00020U2\u0007\u0010¬\u0001\u001a\u00020U\u001a\u001d\u0010\u00ad\u0001\u001a\u0004\u0018\u00010U2\t\u0010®\u0001\u001a\u0004\u0018\u00010U2\u0007\u0010¯\u0001\u001a\u00020U\u001a\u0010\u0010°\u0001\u001a\u00020\u00152\u0007\u0010±\u0001\u001a\u00020\u0015\u001a\u0019\u0010²\u0001\u001a\u00020\u00152\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0006\u00105\u001a\u00020\u0002\u001a\u0019\u0010³\u0001\u001a\u00020\u00152\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0006\u00105\u001a\u00020\u0002\u001a\u0007\u0010´\u0001\u001a\u00020\u0015\u001a\u0014\u0010µ\u0001\u001a\u00020\u00152\t\u0010¶\u0001\u001a\u0004\u0018\u00010\u0015H\u0002\u001a\u0011\u0010·\u0001\u001a\u00020\u001a2\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001\u001a\u0012\u0010¸\u0001\u001a\u00030¹\u00012\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001\u001a\u0010\u0010º\u0001\u001a\u00020\u00152\u0007\u0010»\u0001\u001a\u00020\u0002\u001a\u0011\u0010¼\u0001\u001a\u00020\u00152\b\u0010½\u0001\u001a\u00030¾\u0001\u001a\u001d\u0010¿\u0001\u001a\u00020\u001b*\u00020,2\u0007\u0010À\u0001\u001a\u00020\u00152\u0007\u0010\u0086\u0001\u001a\u00020\u0002\u001a\r\u0010Á\u0001\u001a\u00030Â\u0001*\u00030\u0089\u0001\u001a*\u0010Ã\u0001\u001a\u00020\u001b2\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010Ä\u0001\u001a \u0010Å\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0007\u0010Æ\u0001\u001a\u00020\u00152\t\b\u0002\u0010Ç\u0001\u001a\u00020\u0015\u001a%\u0010È\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010Ä\u0001\u001a%\u0010É\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010Ä\u0001\u001a%\u0010Ê\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010Ä\u0001\u001a'\u0010Ë\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\b\b\u0002\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0002H\u0086@¢\u0006\u0003\u0010Ì\u0001\"\u001a\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001X\u0082\u000e¢\u0006\u0002\n\u0000\"0\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u00052\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u0005@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n\"\u001c\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010\"\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000\",\u0010\u0016\u001a \u0012\u0004\u0012\u00020\u0015\u0012\u0016\u0012\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b0\u00190\u00180\u0017X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000\"\u001a\u0010\u001d\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!\"\u0011\u0010\"\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b\"\u0010\u001f\"\u001a\u0010#\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010\u001f\"\u0004\b%\u0010!\"\u0011\u0010&\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b&\u0010\u001f\"\u001a\u0010'\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010\u001f\"\u0004\b)\u0010!\"\u0011\u0010*\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b*\u0010\u001f\"\u000e\u00107\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u00108\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u00109\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010:\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010;\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010<\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010=\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u0016\u0010>\u001a\b\u0012\u0004\u0012\u00020\u00120?X\u0082\u0004¢\u0006\u0004\n\u0002\u0010@\"\u0016\u0010A\u001a\b\u0012\u0004\u0012\u00020B0?X\u0082\u0004¢\u0006\u0004\n\u0002\u0010C\"\u0010\u0010D\u001a\u00020EX\u0082\u0004¢\u0006\u0004\n\u0002\u0010F\"\u0010\u0010G\u001a\u00020HX\u0082\u0004¢\u0006\u0004\n\u0002\u0010I\"\u000e\u0010J\u001a\u00020KX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010L\u001a\u00020MX\u0082\u0004¢\u0006\u0004\n\u0002\u0010N\"\u000e\u0010O\u001a\u00020BX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006Í\u0001"}, d2 = {"itemsNameById", "", "", "Lru/mrlargha/commonui/utils/ItemsInfo;", "value", "", "itemsName", "getItemsName", "()Ljava/util/List;", "setItemsName", "(Ljava/util/List;)V", "zipFileIcons", "Ljava/util/zip/ZipFile;", "getZipFileIcons", "()Ljava/util/zip/ZipFile;", "setZipFileIcons", "(Ljava/util/zip/ZipFile;)V", "inventoryCatalogLoadLock", "", "inventoryCatalogLoadingKeys", "", "", "inventoryCatalogCallbacks", "", "", "Lkotlin/Function1;", "", "", "inventoryCatalogSourceKey", "_isArizonaType", "get_isArizonaType", "()Z", "set_isArizonaType", "(Z)V", "isArizonaType", "_isBrazilType", "get_isBrazilType", "set_isBrazilType", "isBrazilType", "_isDebug", "get_isDebug", "set_isDebug", "isDebug", "setTextTimeFormat", "Landroid/widget/TextView;", "time", "getAnimationScale", "", "Landroid/app/Activity;", "getKeyboardHeightOrNull", "getIconFromArchive", "Landroid/graphics/Bitmap;", "folderName", "item", "gearsIconName", "MAX_DIM", "INVENTORY_ICON_MAX_DIM", "ICON_BITMAP_CACHE_BYTES", "INVENTORY_ICON_BITMAP_CACHE_BYTES", "ICON_DECODE_STRIPE_COUNT", "INVENTORY_ICON_PRELOAD_CONCURRENCY", "EFFECT_BYTE_CACHE_BYTES", "iconDecodeLocks", "", "[Ljava/lang/Object;", "inventoryIconDecodeMutexes", "Lkotlinx/coroutines/sync/Mutex;", "[Lkotlinx/coroutines/sync/Mutex;", "iconBitmapCache", "ru/mrlargha/commonui/utils/UtilsKt$iconBitmapCache$1", "Lru/mrlargha/commonui/utils/UtilsKt$iconBitmapCache$1;", "inventoryIconBitmapCache", "ru/mrlargha/commonui/utils/UtilsKt$inventoryIconBitmapCache$1", "Lru/mrlargha/commonui/utils/UtilsKt$inventoryIconBitmapCache$1;", "inventoryIconPreloadSemaphore", "Lkotlinx/coroutines/sync/Semaphore;", "effectByteCache", "ru/mrlargha/commonui/utils/UtilsKt$effectByteCache$1", "Lru/mrlargha/commonui/utils/UtilsKt$effectByteCache$1;", "effectByteReadMutex", "getItemInfo", "itemId", "(Ljava/lang/Integer;)Lru/mrlargha/commonui/utils/ItemsInfo;", "toInventoryIconRequest", "Lru/mrlargha/commonui/utils/InventoryIconRequest;", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "preferCustomIcon", "inventoryIconRequests", "", "items", "getCachedInventoryIcon", "request", "loadInventoryIcon", "(Lru/mrlargha/commonui/utils/InventoryIconRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "preloadInventoryIcons", "requests", "(Ljava/util/Set;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getIconFromArchiveWithFormat", "getArchiveEntryBytesWithFormat", "Lru/mrlargha/commonui/utils/ArchiveEntryBytes;", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getBitmapFromEntry", "entry", "Ljava/util/zip/ZipEntry;", "loadInventoryIconFromArchiveEntry", "entryName", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getCachedIconBitmap", "cacheKey", "getCachedBitmap", "cache", "Landroid/util/LruCache;", "decodeBitmapFromEntry", "maxDim", "calculateInSampleSizeToMax", "srcW", "srcH", "applyIf", ExifInterface.GPS_DIRECTION_TRUE, "predicate", "Lkotlin/ExtensionFunctionType;", "block", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "setDragClick", "itemVal", "view", "Landroid/view/View;", "Landroidx/annotation/RequiresApi;", "getInventoryDragState", "Lru/mrlargha/commonui/utils/InventoryDragState;", "Landroid/view/DragEvent;", "updateJsonString", "jsonString", "getColorTint", "color", "getJsonFromAssets", "context", "Landroid/content/Context;", "fileName", "nextMultipleOfFive", "x", "getItemsDescription", "targetActivity", "setDrawableEnd", "viewInt", "Landroid/widget/EditText;", "deleteSvgWord", "svg", "setImage", "imageView", "Landroid/widget/ImageView;", "bitmap", "setNotLoadedImage", "checkItemsName", "isArizona", "onComplete", "dispatchInventoryCatalogCallback", "callback", FirebaseAnalytics.Param.SUCCESS, "completeInventoryCatalogLoad", "key", "catalog", "(Ljava/lang/String;Ljava/util/List;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getItemsJson", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "dir", "Ljava/io/File;", "sendData", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "backendID", "fromItem", "toItem", "updateInventoryItem", "originalItem", "newItem", "convertPngToWebp", "png", "defineArzMenuText", "defineRodMenuText", "getDeviceName", "capitalize", CmcdData.STREAMING_FORMAT_SS, "getArizonaType", "getServerId", "Lru/mrlargha/commonui/elements/hud/presentation/models/ServerInfoItem;", "formatNumberWithSpaces", "number", "formatTime", "millisUntilFinished", "", "setColoredTextBeforeDot", "fullText", "getBaseShredPref", "Landroid/content/SharedPreferences;", "loadGifFromZipAsync", "(Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "gifLoadFromCdn", ImagesContract.URL, "fallbackImage", "gifGetFromZipAcyncGif", "gifGetFromZipAcync", "setImageFromZipAcync", "setImageFromArchive", "(Landroid/widget/ImageView;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000\u0095\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010#\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010%\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b*\u0003EHM\u001a\u0012\u0010+\u001a\u00020\u001b*\u00020,2\u0006\u0010-\u001a\u00020\u0002\u001a\n\u0010.\u001a\u00020/*\u000200\u001a\n\u00101\u001a\u00020\u0002*\u000200\u001a\"\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u00022\b\b\u0002\u00106\u001a\u00020\u0015\u001a\"\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u00152\b\b\u0002\u00106\u001a\u00020\u0015\u001a\u0019\u0010P\u001a\u0004\u0018\u00010\u00032\b\u0010Q\u001a\u0004\u0018\u00010\u0002H\u0000¢\u0006\u0002\u0010R\u001a\u0016\u0010S\u001a\u0004\u0018\u00010T*\u00020U2\u0006\u0010V\u001a\u00020\u001aH\u0000\u001a$\u0010W\u001a\b\u0012\u0004\u0012\u00020T0X2\f\u0010Y\u001a\b\u0012\u0004\u0012\u00020U0\u00052\u0006\u0010V\u001a\u00020\u001aH\u0000\u001a\u0012\u0010Z\u001a\u0004\u0018\u0001032\u0006\u0010[\u001a\u00020TH\u0000\u001a\u0018\u0010\\\u001a\u0004\u0018\u0001032\u0006\u0010[\u001a\u00020TH\u0080@¢\u0006\u0002\u0010]\u001a\u001c\u0010^\u001a\u00020\u001b2\f\u0010_\u001a\b\u0012\u0004\u0012\u00020T0XH\u0080@¢\u0006\u0002\u0010`\u001a\u0018\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015\u001a\u0018\u0010a\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015\u001a\u001e\u0010b\u001a\u00020c2\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0002\u0010d\u001a\u0012\u0010e\u001a\u0004\u0018\u0001032\u0006\u0010f\u001a\u00020gH\u0002\u001a\u0018\u0010h\u001a\u0004\u0018\u0001032\u0006\u0010i\u001a\u00020\u0015H\u0082@¢\u0006\u0002\u0010j\u001a\u0012\u0010k\u001a\u0004\u0018\u0001032\u0006\u0010l\u001a\u00020\u0015H\u0002\u001a&\u0010m\u001a\u0004\u0018\u0001032\u0012\u0010n\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u0002030o2\u0006\u0010l\u001a\u00020\u0015H\u0002\u001a\u001c\u0010p\u001a\u0004\u0018\u0001032\u0006\u0010f\u001a\u00020g2\b\b\u0002\u0010q\u001a\u00020\u0002H\u0002\u001a \u0010r\u001a\u00020\u00022\u0006\u0010s\u001a\u00020\u00022\u0006\u0010t\u001a\u00020\u00022\u0006\u0010q\u001a\u00020\u0002H\u0002\u001aM\u0010u\u001a\u0002Hv\"\u0004\b\u0000\u0010v*\u0002Hv2\u0017\u0010w\u001a\u0013\u0012\u0004\u0012\u0002Hv\u0012\u0004\u0012\u00020\u001a0\u0019¢\u0006\u0002\bx2\u0017\u0010y\u001a\u0013\u0012\u0004\u0012\u0002Hv\u0012\u0004\u0012\u00020\u001b0\u0019¢\u0006\u0002\bxH\u0086\bø\u0001\u0000¢\u0006\u0002\u0010z\u001a&\u0010{\u001a\u00020\u001a2\u0006\u0010|\u001a\u00020U2\u0006\u0010}\u001a\u00020~H\u0007b\f\b\u007f\u0012\b\b\u0004\u0012\u0004\b\u0003\u00100\u001a\u000f\u0010\u0080\u0001\u001a\u0005\u0018\u00010\u0081\u0001*\u00030\u0082\u0001\u001a\u0010\u0010\u0083\u0001\u001a\u00020\u00152\u0007\u0010\u0084\u0001\u001a\u00020\u0015\u001a\u0010\u0010\u0085\u0001\u001a\u00020\u00022\u0007\u0010\u0086\u0001\u001a\u00020\u0002\u001a\u001c\u0010\u0087\u0001\u001a\u0004\u0018\u00010\u00152\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0007\u0010\u008a\u0001\u001a\u00020\u0015\u001a\u0010\u0010\u008b\u0001\u001a\u00020\u00022\u0007\u0010\u008c\u0001\u001a\u00020\u0002\u001a\u0016\u0010\u008d\u0001\u001a\b\u0012\u0004\u0012\u00020\u00150\u00052\u0007\u0010\u008e\u0001\u001a\u000200\u001a!\u0010\u008f\u0001\u001a\u00020\u001b2\u0006\u0010}\u001a\u00020,2\u0007\u0010\u0090\u0001\u001a\u00020\u00022\u0007\u0010\u008e\u0001\u001a\u000200\u001a\"\u0010\u008f\u0001\u001a\u00020\u001b2\u0007\u0010}\u001a\u00030\u0091\u00012\u0007\u0010\u0090\u0001\u001a\u00020\u00022\u0007\u0010\u008e\u0001\u001a\u000200\u001a\u0010\u0010\u0092\u0001\u001a\u00020\u00152\u0007\u0010\u0093\u0001\u001a\u00020\u0015\u001a\u001a\u0010\u0094\u0001\u001a\u00020\u001b2\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u0007\u0010\u0097\u0001\u001a\u000203\u001a\u001b\u0010\u0098\u0001\u001a\u00020\u001b2\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001\u001a3\u0010\u0099\u0001\u001a\u00020\u001b2\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0007\u0010\u009a\u0001\u001a\u00020\u001a2\u0017\b\u0002\u0010\u009b\u0001\u001a\u0010\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u0019\u001a'\u0010\u009c\u0001\u001a\u00020\u001b2\u0013\u0010\u009d\u0001\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b0\u00192\u0007\u0010\u009e\u0001\u001a\u00020\u001aH\u0002\u001a3\u0010\u009f\u0001\u001a\u00020\u001b2\u0007\u0010 \u0001\u001a\u00020\u00152\u000f\u0010¡\u0001\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u00052\u0007\u0010\u009e\u0001\u001a\u00020\u001aH\u0082@¢\u0006\u0003\u0010¢\u0001\u001a(\u0010£\u0001\u001a\u00020\u001b2\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0007\u0010¤\u0001\u001a\u00020\u00022\f\b\u0002\u0010¥\u0001\u001a\u0005\u0018\u00010¦\u0001\u001a,\u0010§\u0001\u001a\u00020\u001b2\b\u0010¨\u0001\u001a\u00030©\u00012\u0007\u0010ª\u0001\u001a\u00020\u00022\u0007\u0010«\u0001\u001a\u00020U2\u0007\u0010¬\u0001\u001a\u00020U\u001a\u001d\u0010\u00ad\u0001\u001a\u0004\u0018\u00010U2\t\u0010®\u0001\u001a\u0004\u0018\u00010U2\u0007\u0010¯\u0001\u001a\u00020U\u001a\u0010\u0010°\u0001\u001a\u00020\u00152\u0007\u0010±\u0001\u001a\u00020\u0015\u001a\u0019\u0010²\u0001\u001a\u00020\u00152\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0006\u00105\u001a\u00020\u0002\u001a\u0019\u0010³\u0001\u001a\u00020\u00152\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\u0006\u00105\u001a\u00020\u0002\u001a\u0007\u0010´\u0001\u001a\u00020\u0015\u001a\u0014\u0010µ\u0001\u001a\u00020\u00152\t\u0010¶\u0001\u001a\u0004\u0018\u00010\u0015H\u0002\u001a\u0011\u0010·\u0001\u001a\u00020\u001a2\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001\u001a\u0012\u0010¸\u0001\u001a\u00030¹\u00012\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001\u001a\"\u0010º\u0001\u001a\u00020\u001b2\b\u0010\u0088\u0001\u001a\u00030\u0089\u00012\t\u0010»\u0001\u001a\u0004\u0018\u00010\u0002¢\u0006\u0003\u0010¼\u0001\u001a\u0019\u0010½\u0001\u001a\u0004\u0018\u00010\u00022\b\u0010\u0088\u0001\u001a\u00030\u0089\u0001¢\u0006\u0003\u0010¾\u0001\u001a\u0010\u0010¿\u0001\u001a\u00020\u00152\u0007\u0010À\u0001\u001a\u00020\u0002\u001a\u0011\u0010Á\u0001\u001a\u00020\u00152\b\u0010Â\u0001\u001a\u00030Ã\u0001\u001a\u001d\u0010Ä\u0001\u001a\u00020\u001b*\u00020,2\u0007\u0010Å\u0001\u001a\u00020\u00152\u0007\u0010\u0086\u0001\u001a\u00020\u0002\u001a\r\u0010Æ\u0001\u001a\u00030Ç\u0001*\u00030\u0089\u0001\u001a*\u0010È\u0001\u001a\u00020\u001b2\b\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010É\u0001\u001a \u0010Ê\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0007\u0010Ë\u0001\u001a\u00020\u00152\t\b\u0002\u0010Ì\u0001\u001a\u00020\u0015\u001a%\u0010Í\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010É\u0001\u001a%\u0010Î\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010É\u0001\u001a%\u0010Ï\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\u0006\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0015H\u0086@¢\u0006\u0003\u0010É\u0001\u001a'\u0010Ð\u0001\u001a\u00020\u001b*\u00030\u0096\u00012\b\b\u0002\u00104\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u0002H\u0086@¢\u0006\u0003\u0010Ñ\u0001\"\u001a\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001X\u0082\u000e¢\u0006\u0002\n\u0000\"0\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u00052\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u0005@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n\"\u001c\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010\"\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000\",\u0010\u0016\u001a \u0012\u0004\u0012\u00020\u0015\u0012\u0016\u0012\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001b0\u00190\u00180\u0017X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000\"\u001a\u0010\u001d\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!\"\u0011\u0010\"\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b\"\u0010\u001f\"\u001a\u0010#\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010\u001f\"\u0004\b%\u0010!\"\u0011\u0010&\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b&\u0010\u001f\"\u001a\u0010'\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010\u001f\"\u0004\b)\u0010!\"\u0011\u0010*\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b*\u0010\u001f\"\u000e\u00107\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u00108\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u00109\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010:\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010;\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010<\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010=\u001a\u00020\u0002X\u0082T¢\u0006\u0002\n\u0000\"\u0016\u0010>\u001a\b\u0012\u0004\u0012\u00020\u00120?X\u0082\u0004¢\u0006\u0004\n\u0002\u0010@\"\u0016\u0010A\u001a\b\u0012\u0004\u0012\u00020B0?X\u0082\u0004¢\u0006\u0004\n\u0002\u0010C\"\u0010\u0010D\u001a\u00020EX\u0082\u0004¢\u0006\u0004\n\u0002\u0010F\"\u0010\u0010G\u001a\u00020HX\u0082\u0004¢\u0006\u0004\n\u0002\u0010I\"\u000e\u0010J\u001a\u00020KX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010L\u001a\u00020MX\u0082\u0004¢\u0006\u0004\n\u0002\u0010N\"\u000e\u0010O\u001a\u00020BX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006Ò\u0001"}, d2 = {"itemsNameById", "", "", "Lru/mrlargha/commonui/utils/ItemsInfo;", "value", "", "itemsName", "getItemsName", "()Ljava/util/List;", "setItemsName", "(Ljava/util/List;)V", "zipFileIcons", "Ljava/util/zip/ZipFile;", "getZipFileIcons", "()Ljava/util/zip/ZipFile;", "setZipFileIcons", "(Ljava/util/zip/ZipFile;)V", "inventoryCatalogLoadLock", "", "inventoryCatalogLoadingKeys", "", "", "inventoryCatalogCallbacks", "", "", "Lkotlin/Function1;", "", "", "inventoryCatalogSourceKey", "_isArizonaType", "get_isArizonaType", "()Z", "set_isArizonaType", "(Z)V", "isArizonaType", "_isBrazilType", "get_isBrazilType", "set_isBrazilType", "isBrazilType", "_isDebug", "get_isDebug", "set_isDebug", "isDebug", "setTextTimeFormat", "Landroid/widget/TextView;", "time", "getAnimationScale", "", "Landroid/app/Activity;", "getKeyboardHeightOrNull", "getIconFromArchive", "Landroid/graphics/Bitmap;", "folderName", "item", "gearsIconName", "MAX_DIM", "INVENTORY_ICON_MAX_DIM", "ICON_BITMAP_CACHE_BYTES", "INVENTORY_ICON_BITMAP_CACHE_BYTES", "ICON_DECODE_STRIPE_COUNT", "INVENTORY_ICON_PRELOAD_CONCURRENCY", "EFFECT_BYTE_CACHE_BYTES", "iconDecodeLocks", "", "[Ljava/lang/Object;", "inventoryIconDecodeMutexes", "Lkotlinx/coroutines/sync/Mutex;", "[Lkotlinx/coroutines/sync/Mutex;", "iconBitmapCache", "ru/mrlargha/commonui/utils/UtilsKt$iconBitmapCache$1", "Lru/mrlargha/commonui/utils/UtilsKt$iconBitmapCache$1;", "inventoryIconBitmapCache", "ru/mrlargha/commonui/utils/UtilsKt$inventoryIconBitmapCache$1", "Lru/mrlargha/commonui/utils/UtilsKt$inventoryIconBitmapCache$1;", "inventoryIconPreloadSemaphore", "Lkotlinx/coroutines/sync/Semaphore;", "effectByteCache", "ru/mrlargha/commonui/utils/UtilsKt$effectByteCache$1", "Lru/mrlargha/commonui/utils/UtilsKt$effectByteCache$1;", "effectByteReadMutex", "getItemInfo", "itemId", "(Ljava/lang/Integer;)Lru/mrlargha/commonui/utils/ItemsInfo;", "toInventoryIconRequest", "Lru/mrlargha/commonui/utils/InventoryIconRequest;", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "preferCustomIcon", "inventoryIconRequests", "", "items", "getCachedInventoryIcon", "request", "loadInventoryIcon", "(Lru/mrlargha/commonui/utils/InventoryIconRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "preloadInventoryIcons", "requests", "(Ljava/util/Set;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getIconFromArchiveWithFormat", "getArchiveEntryBytesWithFormat", "Lru/mrlargha/commonui/utils/ArchiveEntryBytes;", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getBitmapFromEntry", "entry", "Ljava/util/zip/ZipEntry;", "loadInventoryIconFromArchiveEntry", "entryName", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getCachedIconBitmap", "cacheKey", "getCachedBitmap", "cache", "Landroid/util/LruCache;", "decodeBitmapFromEntry", "maxDim", "calculateInSampleSizeToMax", "srcW", "srcH", "applyIf", ExifInterface.GPS_DIRECTION_TRUE, "predicate", "Lkotlin/ExtensionFunctionType;", "block", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "setDragClick", "itemVal", "view", "Landroid/view/View;", "Landroidx/annotation/RequiresApi;", "getInventoryDragState", "Lru/mrlargha/commonui/utils/InventoryDragState;", "Landroid/view/DragEvent;", "updateJsonString", "jsonString", "getColorTint", "color", "getJsonFromAssets", "context", "Landroid/content/Context;", "fileName", "nextMultipleOfFive", "x", "getItemsDescription", "targetActivity", "setDrawableEnd", "viewInt", "Landroid/widget/EditText;", "deleteSvgWord", "svg", "setImage", "imageView", "Landroid/widget/ImageView;", "bitmap", "setNotLoadedImage", "checkItemsName", "isArizona", "onComplete", "dispatchInventoryCatalogCallback", "callback", FirebaseAnalytics.Param.SUCCESS, "completeInventoryCatalogLoad", "key", "catalog", "(Ljava/lang/String;Ljava/util/List;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getItemsJson", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "dir", "Ljava/io/File;", "sendData", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "backendID", "fromItem", "toItem", "updateInventoryItem", "originalItem", "newItem", "convertPngToWebp", "png", "defineArzMenuText", "defineRodMenuText", "getDeviceName", "capitalize", CmcdData.STREAMING_FORMAT_SS, "getArizonaType", "getServerId", "Lru/mrlargha/commonui/elements/hud/presentation/models/ServerInfoItem;", "saveGameServerPort", "port", "(Landroid/content/Context;Ljava/lang/Integer;)V", "getGameServerPort", "(Landroid/content/Context;)Ljava/lang/Integer;", "formatNumberWithSpaces", "number", "formatTime", "millisUntilFinished", "", "setColoredTextBeforeDot", "fullText", "getBaseShredPref", "Landroid/content/SharedPreferences;", "loadGifFromZipAsync", "(Landroid/widget/ImageView;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "gifLoadFromCdn", ImagesContract.URL, "fallbackImage", "gifGetFromZipAcyncGif", "gifGetFromZipAcync", "setImageFromZipAcync", "setImageFromArchive", "(Landroid/widget/ImageView;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
 public final class UtilsKt {
     private static final int EFFECT_BYTE_CACHE_BYTES = 4194304;
     private static final int ICON_BITMAP_CACHE_BYTES = 8388608;
@@ -115,9 +108,6 @@ public final class UtilsKt {
     private static boolean _isArizonaType = true;
     private static boolean _isDebug = true;
 
-    /* JADX WARN: Type inference failed for: r1v2, types: [ru.mrlargha.commonui.utils.UtilsKt$effectByteCache$1] */
-    /* JADX WARN: Type inference failed for: r2v2, types: [ru.mrlargha.commonui.utils.UtilsKt$iconBitmapCache$1] */
-    /* JADX WARN: Type inference failed for: r2v3, types: [ru.mrlargha.commonui.utils.UtilsKt$inventoryIconBitmapCache$1] */
     static {
         Object[] objArr = new Object[4];
         for (int i = 0; i < 4; i++) {
@@ -129,18 +119,16 @@ public final class UtilsKt {
             mutexArr[i2] = MutexKt.Mutex$default(false, 1, null);
         }
         inventoryIconDecodeMutexes = mutexArr;
-        iconBitmapCache = new LruCache<String, Bitmap>() { // from class: ru.mrlargha.commonui.utils.UtilsKt$iconBitmapCache$1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // android.util.LruCache
+        iconBitmapCache = new LruCache<String, Bitmap>() {
+            @Override
             public int sizeOf(String key, Bitmap value) {
                 Intrinsics.checkNotNullParameter(key, "key");
                 Intrinsics.checkNotNullParameter(value, "value");
                 return value.getAllocationByteCount();
             }
         };
-        inventoryIconBitmapCache = new LruCache<String, Bitmap>() { // from class: ru.mrlargha.commonui.utils.UtilsKt$inventoryIconBitmapCache$1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // android.util.LruCache
+        inventoryIconBitmapCache = new LruCache<String, Bitmap>() {
+            @Override
             public int sizeOf(String key, Bitmap value) {
                 Intrinsics.checkNotNullParameter(key, "key");
                 Intrinsics.checkNotNullParameter(value, "value");
@@ -148,9 +136,8 @@ public final class UtilsKt {
             }
         };
         inventoryIconPreloadSemaphore = SemaphoreKt.Semaphore$default(4, 0, 2, null);
-        effectByteCache = new LruCache<String, byte[]>() { // from class: ru.mrlargha.commonui.utils.UtilsKt$effectByteCache$1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // android.util.LruCache
+        effectByteCache = new LruCache<String, byte[]>() {
+            @Override
             public int sizeOf(String key, byte[] value) {
                 Intrinsics.checkNotNullParameter(key, "key");
                 Intrinsics.checkNotNullParameter(value, "value");
@@ -249,97 +236,126 @@ public final class UtilsKt {
         return 0;
     }
 
-    public static /* synthetic */ Bitmap getIconFromArchive$default(String str, int i, String str2, int i2, Object obj) {
+    public static Bitmap getIconFromArchive$default(String str, int i, String str2, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             str2 = "";
         }
         return getIconFromArchive(str, i, str2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x005a A[Catch: Exception -> 0x0060, TRY_LEAVE, TryCatch #0 {Exception -> 0x0060, blocks: (B:3:0x000b, B:6:0x0015, B:8:0x0019, B:14:0x005a, B:9:0x0033, B:11:0x0037), top: B:20:0x000b }] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005f A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Bitmap getIconFromArchive(String folderName, int i, String gearsIconName) {
-        ZipEntry entry;
-        Intrinsics.checkNotNullParameter(folderName, "folderName");
-        Intrinsics.checkNotNullParameter(gearsIconName, "gearsIconName");
-        try {
-            if (Intrinsics.areEqual(folderName, "gears")) {
-                ZipFile zipFile = zipFileIcons;
-                if (zipFile != null) {
-                    entry = zipFile.getEntry(folderName + "/" + gearsIconName);
-                    if (entry == null) {
-                        return getBitmapFromEntry(entry);
-                    }
-                    return null;
-                }
-                entry = null;
-                if (entry == null) {
-                }
-            } else {
-                ZipFile zipFile2 = zipFileIcons;
-                if (zipFile2 != null) {
-                    entry = zipFile2.getEntry(folderName + "/" + i + ".webp");
-                    if (entry == null) {
-                    }
-                }
-                entry = null;
-                if (entry == null) {
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public static final android.graphics.Bitmap getIconFromArchive(java.lang.String r3, int r4, java.lang.String r5) {
+        /*
+            java.lang.String r0 = "folderName"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            java.lang.String r0 = "gearsIconName"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            r0 = 0
+            java.lang.String r1 = "gears"
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r1)     // Catch: java.lang.Exception -> L60
+            java.lang.String r2 = "/"
+            if (r1 == 0) goto L33
+            java.util.zip.ZipFile r4 = ru.mrlargha.commonui.utils.UtilsKt.zipFileIcons     // Catch: java.lang.Exception -> L60
+            if (r4 == 0) goto L57
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L60
+            r1.<init>()     // Catch: java.lang.Exception -> L60
+            java.lang.StringBuilder r3 = r1.append(r3)     // Catch: java.lang.Exception -> L60
+            java.lang.StringBuilder r3 = r3.append(r2)     // Catch: java.lang.Exception -> L60
+            java.lang.StringBuilder r3 = r3.append(r5)     // Catch: java.lang.Exception -> L60
+            java.lang.String r3 = r3.toString()     // Catch: java.lang.Exception -> L60
+            java.util.zip.ZipEntry r3 = r4.getEntry(r3)     // Catch: java.lang.Exception -> L60
+            goto L58
+        L33:
+            java.util.zip.ZipFile r5 = ru.mrlargha.commonui.utils.UtilsKt.zipFileIcons     // Catch: java.lang.Exception -> L60
+            if (r5 == 0) goto L57
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L60
+            r1.<init>()     // Catch: java.lang.Exception -> L60
+            java.lang.StringBuilder r3 = r1.append(r3)     // Catch: java.lang.Exception -> L60
+            java.lang.StringBuilder r3 = r3.append(r2)     // Catch: java.lang.Exception -> L60
+            java.lang.StringBuilder r3 = r3.append(r4)     // Catch: java.lang.Exception -> L60
+            java.lang.String r4 = ".webp"
+            java.lang.StringBuilder r3 = r3.append(r4)     // Catch: java.lang.Exception -> L60
+            java.lang.String r3 = r3.toString()     // Catch: java.lang.Exception -> L60
+            java.util.zip.ZipEntry r3 = r5.getEntry(r3)     // Catch: java.lang.Exception -> L60
+            goto L58
+        L57:
+            r3 = r0
+        L58:
+            if (r3 == 0) goto L5f
+            android.graphics.Bitmap r3 = getBitmapFromEntry(r3)     // Catch: java.lang.Exception -> L60
+            return r3
+        L5f:
+            return r0
+        L60:
+            r3 = move-exception
+            r3.printStackTrace()
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.getIconFromArchive(java.lang.String, int, java.lang.String):android.graphics.Bitmap");
     }
 
-    public static /* synthetic */ Bitmap getIconFromArchive$default(String str, String str2, String str3, int i, Object obj) {
+    public static Bitmap getIconFromArchive$default(String str, String str2, String str3, int i, Object obj) {
         if ((i & 4) != 0) {
             str3 = "";
         }
         return getIconFromArchive(str, str2, str3);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0059 A[Catch: Exception -> 0x005f, TRY_LEAVE, TryCatch #0 {Exception -> 0x005f, blocks: (B:3:0x0010, B:6:0x001a, B:8:0x001e, B:14:0x0059, B:9:0x0038, B:11:0x003c), top: B:20:0x0010 }] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005e A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Bitmap getIconFromArchive(String folderName, String item, String gearsIconName) {
-        ZipEntry entry;
-        Intrinsics.checkNotNullParameter(folderName, "folderName");
-        Intrinsics.checkNotNullParameter(item, "item");
-        Intrinsics.checkNotNullParameter(gearsIconName, "gearsIconName");
-        try {
-            if (Intrinsics.areEqual(folderName, "gears")) {
-                ZipFile zipFile = zipFileIcons;
-                if (zipFile != null) {
-                    entry = zipFile.getEntry(folderName + "/" + gearsIconName);
-                    if (entry == null) {
-                        return getBitmapFromEntry(entry);
-                    }
-                    return null;
-                }
-                entry = null;
-                if (entry == null) {
-                }
-            } else {
-                ZipFile zipFile2 = zipFileIcons;
-                if (zipFile2 != null) {
-                    entry = zipFile2.getEntry(folderName + "/" + item);
-                    if (entry == null) {
-                    }
-                }
-                entry = null;
-                if (entry == null) {
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public static final android.graphics.Bitmap getIconFromArchive(java.lang.String r3, java.lang.String r4, java.lang.String r5) {
+        /*
+            java.lang.String r0 = "folderName"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            java.lang.String r0 = "item"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
+            java.lang.String r0 = "gearsIconName"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            r0 = 0
+            java.lang.String r1 = "gears"
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r1)     // Catch: java.lang.Exception -> L5f
+            java.lang.String r2 = "/"
+            if (r1 == 0) goto L38
+            java.util.zip.ZipFile r4 = ru.mrlargha.commonui.utils.UtilsKt.zipFileIcons     // Catch: java.lang.Exception -> L5f
+            if (r4 == 0) goto L56
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L5f
+            r1.<init>()     // Catch: java.lang.Exception -> L5f
+            java.lang.StringBuilder r3 = r1.append(r3)     // Catch: java.lang.Exception -> L5f
+            java.lang.StringBuilder r3 = r3.append(r2)     // Catch: java.lang.Exception -> L5f
+            java.lang.StringBuilder r3 = r3.append(r5)     // Catch: java.lang.Exception -> L5f
+            java.lang.String r3 = r3.toString()     // Catch: java.lang.Exception -> L5f
+            java.util.zip.ZipEntry r3 = r4.getEntry(r3)     // Catch: java.lang.Exception -> L5f
+            goto L57
+        L38:
+            java.util.zip.ZipFile r5 = ru.mrlargha.commonui.utils.UtilsKt.zipFileIcons     // Catch: java.lang.Exception -> L5f
+            if (r5 == 0) goto L56
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L5f
+            r1.<init>()     // Catch: java.lang.Exception -> L5f
+            java.lang.StringBuilder r3 = r1.append(r3)     // Catch: java.lang.Exception -> L5f
+            java.lang.StringBuilder r3 = r3.append(r2)     // Catch: java.lang.Exception -> L5f
+            java.lang.StringBuilder r3 = r3.append(r4)     // Catch: java.lang.Exception -> L5f
+            java.lang.String r3 = r3.toString()     // Catch: java.lang.Exception -> L5f
+            java.util.zip.ZipEntry r3 = r5.getEntry(r3)     // Catch: java.lang.Exception -> L5f
+            goto L57
+        L56:
+            r3 = r0
+        L57:
+            if (r3 == 0) goto L5e
+            android.graphics.Bitmap r3 = getBitmapFromEntry(r3)     // Catch: java.lang.Exception -> L5f
+            return r3
+        L5e:
+            return r0
+        L5f:
+            r3 = move-exception
+            r3.printStackTrace()
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.getIconFromArchive(java.lang.String, java.lang.String, java.lang.String):android.graphics.Bitmap");
     }
 
     public static final ItemsInfo getItemInfo(Integer num) {
@@ -382,16 +398,15 @@ public final class UtilsKt {
 
     public static final Set<InventoryIconRequest> inventoryIconRequests(List<InventoryItem> items, final boolean z) {
         Intrinsics.checkNotNullParameter(items, "items");
-        return (Set) SequencesKt.toCollection(SequencesKt.mapNotNull(CollectionsKt.asSequence(items), new Function1() { // from class: ru.mrlargha.commonui.utils.UtilsKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return (Set) SequencesKt.toCollection(SequencesKt.mapNotNull(CollectionsKt.asSequence(items), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UtilsKt.inventoryIconRequests$lambda$0(z, (InventoryItem) obj);
             }
         }), new LinkedHashSet());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final InventoryIconRequest inventoryIconRequests$lambda$0(boolean z, InventoryItem it) {
+    static final InventoryIconRequest inventoryIconRequests$lambda$0(boolean z, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return toInventoryIconRequest(it, z);
     }
@@ -405,53 +420,82 @@ public final class UtilsKt {
         return loadInventoryIconFromArchiveEntry(inventoryIconRequest.getEntryName(), continuation);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object preloadInventoryIcons(Set<InventoryIconRequest> set, Continuation<? super Unit> continuation) {
-        UtilsKt$preloadInventoryIcons$1 utilsKt$preloadInventoryIcons$1;
-        int i;
-        if (continuation instanceof UtilsKt$preloadInventoryIcons$1) {
-            utilsKt$preloadInventoryIcons$1 = (UtilsKt$preloadInventoryIcons$1) continuation;
-            if ((utilsKt$preloadInventoryIcons$1.label & Integer.MIN_VALUE) != 0) {
-                utilsKt$preloadInventoryIcons$1.label -= Integer.MIN_VALUE;
-                Object obj = utilsKt$preloadInventoryIcons$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = utilsKt$preloadInventoryIcons$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj2 : set) {
-                        if (getCachedInventoryIcon((InventoryIconRequest) obj2) == null) {
-                            arrayList.add(obj2);
-                        }
-                    }
-                    ArrayList arrayList2 = arrayList;
-                    utilsKt$preloadInventoryIcons$1.L$0 = SpillingKt.nullOutSpilledVariable(set);
-                    utilsKt$preloadInventoryIcons$1.L$1 = SpillingKt.nullOutSpilledVariable(arrayList2);
-                    utilsKt$preloadInventoryIcons$1.label = 1;
-                    if (CoroutineScopeKt.coroutineScope(new UtilsKt$preloadInventoryIcons$2(arrayList2, null), utilsKt$preloadInventoryIcons$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    List list = (List) utilsKt$preloadInventoryIcons$1.L$1;
-                    Set set2 = (Set) utilsKt$preloadInventoryIcons$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        utilsKt$preloadInventoryIcons$1 = new UtilsKt$preloadInventoryIcons$1(continuation);
-        Object obj3 = utilsKt$preloadInventoryIcons$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$preloadInventoryIcons$1.label;
-        if (i != 0) {
-        }
-        return Unit.INSTANCE;
+    public static final java.lang.Object preloadInventoryIcons(java.util.Set<ru.mrlargha.commonui.utils.InventoryIconRequest> r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+        /*
+            boolean r0 = r7 instanceof ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$1
+            r0.<init>(r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3a
+            if (r2 != r3) goto L32
+            java.lang.Object r6 = r0.L$1
+            java.util.List r6 = (java.util.List) r6
+            java.lang.Object r6 = r0.L$0
+            java.util.Set r6 = (java.util.Set) r6
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L81
+        L32:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L3a:
+            kotlin.ResultKt.throwOnFailure(r7)
+            r7 = r6
+            java.lang.Iterable r7 = (java.lang.Iterable) r7
+            java.util.ArrayList r2 = new java.util.ArrayList
+            r2.<init>()
+            java.util.Collection r2 = (java.util.Collection) r2
+            java.util.Iterator r7 = r7.iterator()
+        L4b:
+            boolean r4 = r7.hasNext()
+            if (r4 == 0) goto L62
+            java.lang.Object r4 = r7.next()
+            r5 = r4
+            ru.mrlargha.commonui.utils.InventoryIconRequest r5 = (ru.mrlargha.commonui.utils.InventoryIconRequest) r5
+            android.graphics.Bitmap r5 = getCachedInventoryIcon(r5)
+            if (r5 != 0) goto L4b
+            r2.add(r4)
+            goto L4b
+        L62:
+            java.util.List r2 = (java.util.List) r2
+            ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$2 r7 = new ru.mrlargha.commonui.utils.UtilsKt$preloadInventoryIcons$2
+            r4 = 0
+            r7.<init>(r2, r4)
+            kotlin.jvm.functions.Function2 r7 = (kotlin.jvm.functions.Function2) r7
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$0 = r6
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r2)
+            r0.L$1 = r6
+            r0.label = r3
+            java.lang.Object r6 = kotlinx.coroutines.CoroutineScopeKt.coroutineScope(r7, r0)
+            if (r6 != r1) goto L81
+            return r1
+        L81:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.preloadInventoryIcons(java.util.Set, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public static final Bitmap getIconFromArchive(String folderName, String item) {
@@ -476,106 +520,18 @@ public final class UtilsKt {
         return getBitmapFromEntry(entry);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0069 A[Catch: all -> 0x0119, TryCatch #3 {all -> 0x0119, blocks: (B:18:0x0061, B:20:0x0069, B:21:0x0070, B:23:0x008d, B:24:0x0094, B:26:0x00bd, B:46:0x0104, B:48:0x010d, B:44:0x00f9, B:45:0x00ff, B:28:0x00c3, B:32:0x00e2), top: B:56:0x0061 }] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0070 A[Catch: all -> 0x0119, TryCatch #3 {all -> 0x0119, blocks: (B:18:0x0061, B:20:0x0069, B:21:0x0070, B:23:0x008d, B:24:0x0094, B:26:0x00bd, B:46:0x0104, B:48:0x010d, B:44:0x00f9, B:45:0x00ff, B:28:0x00c3, B:32:0x00e2), top: B:56:0x0061 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object getArchiveEntryBytesWithFormat(String str, String str2, Continuation<? super ArchiveEntryBytes> continuation) {
-        UtilsKt$getArchiveEntryBytesWithFormat$1 utilsKt$getArchiveEntryBytesWithFormat$1;
-        int i;
-        Mutex mutex;
-        String str3;
-        CoroutineContext coroutineContext;
-        ZipFile zipFile;
-        ArchiveEntryBytes archiveEntryBytes;
-        try {
-            if (continuation instanceof UtilsKt$getArchiveEntryBytesWithFormat$1) {
-                utilsKt$getArchiveEntryBytesWithFormat$1 = (UtilsKt$getArchiveEntryBytesWithFormat$1) continuation;
-                if ((utilsKt$getArchiveEntryBytesWithFormat$1.label & Integer.MIN_VALUE) != 0) {
-                    utilsKt$getArchiveEntryBytesWithFormat$1.label -= Integer.MIN_VALUE;
-                    Object obj = utilsKt$getArchiveEntryBytesWithFormat$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = utilsKt$getArchiveEntryBytesWithFormat$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        CoroutineContext context = utilsKt$getArchiveEntryBytesWithFormat$1.getContext();
-                        mutex = effectByteReadMutex;
-                        utilsKt$getArchiveEntryBytesWithFormat$1.L$0 = str;
-                        utilsKt$getArchiveEntryBytesWithFormat$1.L$1 = str2;
-                        utilsKt$getArchiveEntryBytesWithFormat$1.L$2 = context;
-                        utilsKt$getArchiveEntryBytesWithFormat$1.L$3 = mutex;
-                        utilsKt$getArchiveEntryBytesWithFormat$1.label = 1;
-                        if (mutex.lock(null, utilsKt$getArchiveEntryBytesWithFormat$1) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        str3 = str2;
-                        coroutineContext = context;
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        coroutineContext = (CoroutineContext) utilsKt$getArchiveEntryBytesWithFormat$1.L$2;
-                        str3 = (String) utilsKt$getArchiveEntryBytesWithFormat$1.L$1;
-                        ResultKt.throwOnFailure(obj);
-                        mutex = (Mutex) utilsKt$getArchiveEntryBytesWithFormat$1.L$3;
-                        str = (String) utilsKt$getArchiveEntryBytesWithFormat$1.L$0;
-                    }
-                    JobKt.ensureActive(coroutineContext);
-                    zipFile = zipFileIcons;
-                    if (zipFile != null) {
-                        archiveEntryBytes = new ArchiveEntryBytes(false, null);
-                    } else {
-                        ZipEntry entry = zipFile.getEntry(str + "/" + str3);
-                        if (entry == null) {
-                            archiveEntryBytes = new ArchiveEntryBytes(false, null);
-                        } else {
-                            String str4 = System.identityHashCode(zipFile) + StringUtils.PROCESS_POSTFIX_DELIMITER + entry.getName();
-                            byte[] bArr = effectByteCache.get(str4);
-                            if (bArr != null) {
-                                archiveEntryBytes = new ArchiveEntryBytes(true, bArr);
-                            } else {
-                                try {
-                                    InputStream inputStream = zipFile.getInputStream(entry);
-                                    BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream, 32768);
-                                    byte[] readBytes = ByteStreamsKt.readBytes(bufferedInputStream);
-                                    CloseableKt.closeFinally(bufferedInputStream, null);
-                                    CloseableKt.closeFinally(inputStream, null);
-                                    archiveEntryBytes = new ArchiveEntryBytes(true, readBytes);
-                                } catch (OutOfMemoryError unused) {
-                                    archiveEntryBytes = new ArchiveEntryBytes(true, null);
-                                } catch (Throwable unused2) {
-                                    archiveEntryBytes = new ArchiveEntryBytes(true, null);
-                                }
-                                JobKt.ensureActive(coroutineContext);
-                                byte[] bytes = archiveEntryBytes.getBytes();
-                                if (bytes != null) {
-                                    effectByteCache.put(str4, bytes);
-                                }
-                            }
-                        }
-                    }
-                    return archiveEntryBytes;
-                }
-            }
-            JobKt.ensureActive(coroutineContext);
-            zipFile = zipFileIcons;
-            if (zipFile != null) {
-            }
-            return archiveEntryBytes;
-        } finally {
-            mutex.unlock(null);
-        }
-        utilsKt$getArchiveEntryBytesWithFormat$1 = new UtilsKt$getArchiveEntryBytesWithFormat$1(continuation);
-        Object obj2 = utilsKt$getArchiveEntryBytesWithFormat$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$getArchiveEntryBytesWithFormat$1.label;
-        if (i != 0) {
-        }
+    public static final java.lang.Object getArchiveEntryBytesWithFormat(java.lang.String r6, java.lang.String r7, kotlin.coroutines.Continuation<? super ru.mrlargha.commonui.utils.ArchiveEntryBytes> r8) {
+        /*
+            Method dump skipped, instructions count: 286
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.getArchiveEntryBytesWithFormat(java.lang.String, java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Bitmap getBitmapFromEntry(ZipEntry zipEntry) {
         Bitmap cachedIconBitmap;
         String name = zipEntry.getName();
@@ -598,91 +554,113 @@ public final class UtilsKt {
         return cachedIconBitmap;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009d A[Catch: all -> 0x00ae, TryCatch #0 {all -> 0x00ae, blocks: (B:26:0x008f, B:28:0x009d, B:30:0x00a5), top: B:39:0x008f }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object loadInventoryIconFromArchiveEntry(String str, Continuation<? super Bitmap> continuation) {
-        UtilsKt$loadInventoryIconFromArchiveEntry$1 utilsKt$loadInventoryIconFromArchiveEntry$1;
-        int i;
-        CoroutineContext context;
-        ZipEntry entry;
-        Mutex mutex;
-        ZipEntry zipEntry;
-        Bitmap cachedBitmap;
-        try {
-            if (continuation instanceof UtilsKt$loadInventoryIconFromArchiveEntry$1) {
-                utilsKt$loadInventoryIconFromArchiveEntry$1 = (UtilsKt$loadInventoryIconFromArchiveEntry$1) continuation;
-                if ((utilsKt$loadInventoryIconFromArchiveEntry$1.label & Integer.MIN_VALUE) != 0) {
-                    utilsKt$loadInventoryIconFromArchiveEntry$1.label -= Integer.MIN_VALUE;
-                    Object obj = utilsKt$loadInventoryIconFromArchiveEntry$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = utilsKt$loadInventoryIconFromArchiveEntry$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        Bitmap cachedBitmap2 = getCachedBitmap(inventoryIconBitmapCache, str);
-                        if (cachedBitmap2 != null) {
-                            return cachedBitmap2;
-                        }
-                        context = utilsKt$loadInventoryIconFromArchiveEntry$1.getContext();
-                        JobKt.ensureActive(context);
-                        ZipFile zipFile = zipFileIcons;
-                        if (zipFile == null || (entry = zipFile.getEntry(str)) == null) {
-                            return null;
-                        }
-                        mutex = inventoryIconDecodeMutexes[(str.hashCode() & Integer.MAX_VALUE) % 4];
-                        utilsKt$loadInventoryIconFromArchiveEntry$1.L$0 = str;
-                        utilsKt$loadInventoryIconFromArchiveEntry$1.L$1 = context;
-                        utilsKt$loadInventoryIconFromArchiveEntry$1.L$2 = entry;
-                        utilsKt$loadInventoryIconFromArchiveEntry$1.L$3 = SpillingKt.nullOutSpilledVariable(mutex);
-                        utilsKt$loadInventoryIconFromArchiveEntry$1.L$4 = mutex;
-                        utilsKt$loadInventoryIconFromArchiveEntry$1.label = 1;
-                        if (mutex.lock(null, utilsKt$loadInventoryIconFromArchiveEntry$1) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        zipEntry = entry;
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        Mutex mutex2 = (Mutex) utilsKt$loadInventoryIconFromArchiveEntry$1.L$3;
-                        zipEntry = (ZipEntry) utilsKt$loadInventoryIconFromArchiveEntry$1.L$2;
-                        context = (CoroutineContext) utilsKt$loadInventoryIconFromArchiveEntry$1.L$1;
-                        ResultKt.throwOnFailure(obj);
-                        mutex = (Mutex) utilsKt$loadInventoryIconFromArchiveEntry$1.L$4;
-                        str = (String) utilsKt$loadInventoryIconFromArchiveEntry$1.L$0;
-                    }
-                    JobKt.ensureActive(context);
-                    UtilsKt$inventoryIconBitmapCache$1 utilsKt$inventoryIconBitmapCache$1 = inventoryIconBitmapCache;
-                    cachedBitmap = getCachedBitmap(utilsKt$inventoryIconBitmapCache$1, str);
-                    if (cachedBitmap == null) {
-                        cachedBitmap = decodeBitmapFromEntry(zipEntry, 256);
-                        if (cachedBitmap != null) {
-                            utilsKt$inventoryIconBitmapCache$1.put(str, cachedBitmap);
-                        } else {
-                            cachedBitmap = null;
-                        }
-                    }
-                    return cachedBitmap;
-                }
-            }
-            JobKt.ensureActive(context);
-            UtilsKt$inventoryIconBitmapCache$1 utilsKt$inventoryIconBitmapCache$12 = inventoryIconBitmapCache;
-            cachedBitmap = getCachedBitmap(utilsKt$inventoryIconBitmapCache$12, str);
-            if (cachedBitmap == null) {
-            }
-            return cachedBitmap;
-        } finally {
-            mutex.unlock(null);
-        }
-        utilsKt$loadInventoryIconFromArchiveEntry$1 = new UtilsKt$loadInventoryIconFromArchiveEntry$1(continuation);
-        Object obj2 = utilsKt$loadInventoryIconFromArchiveEntry$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$loadInventoryIconFromArchiveEntry$1.label;
-        if (i != 0) {
-        }
+    public static final java.lang.Object loadInventoryIconFromArchiveEntry(java.lang.String r8, kotlin.coroutines.Continuation<? super android.graphics.Bitmap> r9) {
+        /*
+            boolean r0 = r9 instanceof ru.mrlargha.commonui.utils.UtilsKt$loadInventoryIconFromArchiveEntry$1
+            if (r0 == 0) goto L14
+            r0 = r9
+            ru.mrlargha.commonui.utils.UtilsKt$loadInventoryIconFromArchiveEntry$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$loadInventoryIconFromArchiveEntry$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$loadInventoryIconFromArchiveEntry$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$loadInventoryIconFromArchiveEntry$1
+            r0.<init>(r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            r4 = 0
+            if (r2 == 0) goto L49
+            if (r2 != r3) goto L41
+            java.lang.Object r8 = r0.L$4
+            kotlinx.coroutines.sync.Mutex r8 = (kotlinx.coroutines.sync.Mutex) r8
+            java.lang.Object r1 = r0.L$3
+            kotlinx.coroutines.sync.Mutex r1 = (kotlinx.coroutines.sync.Mutex) r1
+            java.lang.Object r1 = r0.L$2
+            java.util.zip.ZipEntry r1 = (java.util.zip.ZipEntry) r1
+            java.lang.Object r2 = r0.L$1
+            kotlin.coroutines.CoroutineContext r2 = (kotlin.coroutines.CoroutineContext) r2
+            java.lang.Object r0 = r0.L$0
+            java.lang.String r0 = (java.lang.String) r0
+            kotlin.ResultKt.throwOnFailure(r9)
+            r5 = r8
+            r8 = r0
+            goto L8f
+        L41:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+            r8.<init>(r9)
+            throw r8
+        L49:
+            kotlin.ResultKt.throwOnFailure(r9)
+            ru.mrlargha.commonui.utils.UtilsKt$inventoryIconBitmapCache$1 r9 = ru.mrlargha.commonui.utils.UtilsKt.inventoryIconBitmapCache
+            android.util.LruCache r9 = (android.util.LruCache) r9
+            android.graphics.Bitmap r9 = getCachedBitmap(r9, r8)
+            if (r9 == 0) goto L57
+            return r9
+        L57:
+            kotlin.coroutines.CoroutineContext r2 = r0.getContext()
+            kotlinx.coroutines.JobKt.ensureActive(r2)
+            java.util.zip.ZipFile r9 = ru.mrlargha.commonui.utils.UtilsKt.zipFileIcons
+            if (r9 == 0) goto Lb3
+            java.util.zip.ZipEntry r9 = r9.getEntry(r8)
+            if (r9 != 0) goto L69
+            goto Lb3
+        L69:
+            kotlinx.coroutines.sync.Mutex[] r5 = ru.mrlargha.commonui.utils.UtilsKt.inventoryIconDecodeMutexes
+            int r6 = r8.hashCode()
+            r7 = 2147483647(0x7fffffff, float:NaN)
+            r6 = r6 & r7
+            int r6 = r6 % 4
+            r5 = r5[r6]
+            r0.L$0 = r8
+            r0.L$1 = r2
+            r0.L$2 = r9
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r5)
+            r0.L$3 = r6
+            r0.L$4 = r5
+            r0.label = r3
+            java.lang.Object r0 = r5.lock(r4, r0)
+            if (r0 != r1) goto L8e
+            return r1
+        L8e:
+            r1 = r9
+        L8f:
+            kotlinx.coroutines.JobKt.ensureActive(r2)     // Catch: java.lang.Throwable -> Lae
+            ru.mrlargha.commonui.utils.UtilsKt$inventoryIconBitmapCache$1 r9 = ru.mrlargha.commonui.utils.UtilsKt.inventoryIconBitmapCache     // Catch: java.lang.Throwable -> Lae
+            r0 = r9
+            android.util.LruCache r0 = (android.util.LruCache) r0     // Catch: java.lang.Throwable -> Lae
+            android.graphics.Bitmap r0 = getCachedBitmap(r0, r8)     // Catch: java.lang.Throwable -> Lae
+            if (r0 != 0) goto Laa
+            r0 = 256(0x100, float:3.59E-43)
+            android.graphics.Bitmap r0 = decodeBitmapFromEntry(r1, r0)     // Catch: java.lang.Throwable -> Lae
+            if (r0 == 0) goto La9
+            r9.put(r8, r0)     // Catch: java.lang.Throwable -> Lae
+            goto Laa
+        La9:
+            r0 = r4
+        Laa:
+            r5.unlock(r4)
+            return r0
+        Lae:
+            r8 = move-exception
+            r5.unlock(r4)
+            throw r8
+        Lb3:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.loadInventoryIconFromArchiveEntry(java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private static final Bitmap getCachedIconBitmap(String str) {
@@ -701,7 +679,7 @@ public final class UtilsKt {
         return bitmap;
     }
 
-    static /* synthetic */ Bitmap decodeBitmapFromEntry$default(ZipEntry zipEntry, int i, int i2, Object obj) {
+    static Bitmap decodeBitmapFromEntry$default(ZipEntry zipEntry, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 1024;
         }
@@ -893,7 +871,7 @@ public final class UtilsKt {
         imageView.setImageResource(R.drawable.baseline_warning_24);
     }
 
-    public static /* synthetic */ void checkItemsName$default(Context context, boolean z, Function1 function1, int i, Object obj) {
+    public static void checkItemsName$default(Context context, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 4) != 0) {
             function1 = null;
         }
@@ -903,7 +881,7 @@ public final class UtilsKt {
     public static final void checkItemsName(Context context, boolean z, Function1<? super Boolean, Unit> function1) {
         boolean z2;
         boolean z3;
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
         String inventoryCatalogKey = InventoryCatalogKt.inventoryCatalogKey(z);
         synchronized (inventoryCatalogLoadLock) {
@@ -934,18 +912,18 @@ public final class UtilsKt {
                 Context applicationContext = context.getApplicationContext();
                 Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
                 ArizonaRetrofit arizonaRetrofit = new ArizonaRetrofit(applicationContext, 0);
-                m9974constructorimpl = Result.m9974constructorimpl(TuplesKt.to(arizonaRetrofit, ArizonaRetrofit.create$default(arizonaRetrofit, InventoryApi.class, false, null, null, 14, null)));
+                m9975constructorimpl = Result.m9975constructorimpl(TuplesKt.to(arizonaRetrofit, ArizonaRetrofit.create$default(arizonaRetrofit, InventoryApi.class, false, null, null, 14, null)));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-            if (m9977exceptionOrNullimpl != null) {
-                Log.e("InventoryCatalog", "Unable to create catalog '" + inventoryCatalogKey + "' request", m9977exceptionOrNullimpl);
+            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+            if (m9978exceptionOrNullimpl != null) {
+                Log.e("InventoryCatalog", "Unable to create catalog '" + inventoryCatalogKey + "' request", m9978exceptionOrNullimpl);
                 BuildersKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain().getImmediate()), null, null, new UtilsKt$checkItemsName$clientAndApi$2$1(inventoryCatalogKey, null), 3, null);
                 return;
             }
-            Pair pair = (Pair) m9974constructorimpl;
+            Pair pair = (Pair) m9975constructorimpl;
             BuildersKt.launch$default(((ArizonaRetrofit) pair.component1()).getScope(), Dispatchers.getIO(), null, new UtilsKt$checkItemsName$3((InventoryApi) pair.component2(), inventoryCatalogKey, null), 2, null);
         }
     }
@@ -954,7 +932,6 @@ public final class UtilsKt {
         BuildersKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain().getImmediate()), null, null, new UtilsKt$dispatchInventoryCatalogCallback$1(function1, z, null), 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Object completeInventoryCatalogLoad(String str, List<ItemsInfo> list, boolean z, Continuation<? super Unit> continuation) {
         List<Function1<Boolean, Unit>> remove;
         synchronized (inventoryCatalogLoadLock) {
@@ -972,7 +949,7 @@ public final class UtilsKt {
         return withContext == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? withContext : Unit.INSTANCE;
     }
 
-    public static /* synthetic */ void getItemsJson$default(Context context, int i, File file, int i2, Object obj) {
+    public static void getItemsJson$default(Context context, int i, File file, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             file = context.getExternalFilesDir(null);
         }
@@ -1010,439 +987,16 @@ public final class UtilsKt {
         frontendNotifier.clickedWrapper(i, -1, 1, bytes);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:102:0x0159  */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x0177  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x017c  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x004d  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x005c  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x008d  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0098  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00bc  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00cc  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x00fb  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0126  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0135  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0147  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final InventoryItem updateInventoryItem(InventoryItem inventoryItem, InventoryItem newItem) {
-        Integer num;
-        Long amount;
-        Integer color;
-        Integer bits;
-        Integer available;
-        Integer enchant;
-        Integer num2;
-        Integer blackout;
-        Long time;
-        Integer itemStrength;
-        Integer isActive;
-        Integer breaks;
-        Integer acsSlot;
-        String str;
-        Integer num3;
-        Integer gunSlot;
-        Integer num4;
-        Bitmap photoBitmap;
-        String effect;
-        String str2;
-        Integer effectType;
-        Integer num5;
-        Integer quality;
-        Integer num6;
-        String customIcon;
-        Intrinsics.checkNotNullParameter(newItem, "newItem");
-        boolean areEqual = Intrinsics.areEqual(inventoryItem != null ? inventoryItem.getItem() : null, newItem.getItem());
-        if (inventoryItem != null) {
-            int slot = newItem.getSlot();
-            Integer item = newItem.getItem();
-            if (item == null) {
-                item = inventoryItem.getItem();
-            }
-            Integer num7 = item;
-            int id = newItem.getId();
-            String text = newItem.getText();
-            if (text == null) {
-                text = inventoryItem.getText();
-            }
-            String str3 = text;
-            Integer item_type = newItem.getItem_type();
-            if (item_type == null) {
-                item_type = inventoryItem.getItem_type();
-                if (!areEqual) {
-                    num = null;
-                    amount = newItem.getAmount();
-                    if (amount == null) {
-                        amount = inventoryItem.getAmount();
-                    }
-                    Long l = amount;
-                    Integer background = newItem.getBackground();
-                    color = newItem.getColor();
-                    if (color == null) {
-                        color = inventoryItem.getColor();
-                    }
-                    Integer num8 = color;
-                    bits = newItem.getBits();
-                    if (bits == null) {
-                        bits = inventoryItem.getBits();
-                    }
-                    Integer num9 = bits;
-                    available = newItem.getAvailable();
-                    if (available == null) {
-                        available = inventoryItem.getAvailable();
-                    }
-                    Integer num10 = available;
-                    enchant = newItem.getEnchant();
-                    if (enchant == null) {
-                        enchant = inventoryItem.getEnchant();
-                        if (!areEqual) {
-                            num2 = null;
-                            blackout = newItem.getBlackout();
-                            if (blackout == null) {
-                                blackout = inventoryItem.getBlackout();
-                            }
-                            Integer num11 = blackout;
-                            time = newItem.getTime();
-                            if (time == null) {
-                                time = inventoryItem.getTime();
-                            }
-                            Long l2 = time;
-                            itemStrength = newItem.getItemStrength();
-                            if (itemStrength == null) {
-                                itemStrength = inventoryItem.getItemStrength();
-                            }
-                            Integer num12 = itemStrength;
-                            isActive = newItem.isActive();
-                            if (isActive == null) {
-                                isActive = inventoryItem.isActive();
-                            }
-                            Integer num13 = isActive;
-                            breaks = newItem.getBreaks();
-                            if (breaks == null) {
-                                breaks = inventoryItem.getBreaks();
-                            }
-                            Integer num14 = breaks;
-                            int inventoryType = newItem.getInventoryType();
-                            acsSlot = newItem.getAcsSlot();
-                            if (acsSlot == null) {
-                                acsSlot = inventoryItem.getAcsSlot();
-                                if (newItem.getItem() != null) {
-                                    str = null;
-                                    int intValue = newItem.getItem().intValue();
-                                    Integer item2 = inventoryItem.getItem();
-                                    if (item2 == null || intValue != item2.intValue()) {
-                                        num3 = null;
-                                        gunSlot = newItem.getGunSlot();
-                                        if (gunSlot == null) {
-                                            gunSlot = inventoryItem.getGunSlot();
-                                            if (newItem.getItem() != null) {
-                                                int intValue2 = newItem.getItem().intValue();
-                                                Integer item3 = inventoryItem.getItem();
-                                                if (item3 == null || intValue2 != item3.intValue()) {
-                                                    num4 = str;
-                                                    photoBitmap = newItem.getPhotoBitmap();
-                                                    if (photoBitmap == null) {
-                                                        photoBitmap = inventoryItem.getPhotoBitmap();
-                                                        if (!areEqual) {
-                                                            photoBitmap = str;
-                                                        }
-                                                    }
-                                                    effect = newItem.getEffect();
-                                                    if (effect == null) {
-                                                        effect = inventoryItem.getEffect();
-                                                        if (!areEqual) {
-                                                            str2 = str;
-                                                            effectType = newItem.getEffectType();
-                                                            if (effectType == null) {
-                                                                effectType = inventoryItem.getEffectType();
-                                                                if (!areEqual) {
-                                                                    num5 = str;
-                                                                    quality = newItem.getQuality();
-                                                                    if (quality == null) {
-                                                                        quality = inventoryItem.getQuality();
-                                                                        if (!areEqual) {
-                                                                            num6 = str;
-                                                                            customIcon = newItem.getCustomIcon();
-                                                                            if (customIcon == null) {
-                                                                                customIcon = inventoryItem.getCustomIcon();
-                                                                            }
-                                                                            String str4 = customIcon;
-                                                                            Boolean loading = newItem.getLoading();
-                                                                            return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str4, Boolean.valueOf(loading != null ? loading.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                                                                        }
-                                                                    }
-                                                                    num6 = quality;
-                                                                    customIcon = newItem.getCustomIcon();
-                                                                    if (customIcon == null) {
-                                                                    }
-                                                                    String str42 = customIcon;
-                                                                    Boolean loading2 = newItem.getLoading();
-                                                                    if (loading2 != null) {
-                                                                    }
-                                                                    return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str42, Boolean.valueOf(loading2 != null ? loading2.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                                                                }
-                                                            }
-                                                            num5 = effectType;
-                                                            quality = newItem.getQuality();
-                                                            if (quality == null) {
-                                                            }
-                                                            num6 = quality;
-                                                            customIcon = newItem.getCustomIcon();
-                                                            if (customIcon == null) {
-                                                            }
-                                                            String str422 = customIcon;
-                                                            Boolean loading22 = newItem.getLoading();
-                                                            if (loading22 != null) {
-                                                            }
-                                                            return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str422, Boolean.valueOf(loading22 != null ? loading22.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                                                        }
-                                                    }
-                                                    str2 = effect;
-                                                    effectType = newItem.getEffectType();
-                                                    if (effectType == null) {
-                                                    }
-                                                    num5 = effectType;
-                                                    quality = newItem.getQuality();
-                                                    if (quality == null) {
-                                                    }
-                                                    num6 = quality;
-                                                    customIcon = newItem.getCustomIcon();
-                                                    if (customIcon == null) {
-                                                    }
-                                                    String str4222 = customIcon;
-                                                    Boolean loading222 = newItem.getLoading();
-                                                    if (loading222 != null) {
-                                                    }
-                                                    return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str4222, Boolean.valueOf(loading222 != null ? loading222.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                                                }
-                                            }
-                                        }
-                                        num4 = gunSlot;
-                                        photoBitmap = newItem.getPhotoBitmap();
-                                        if (photoBitmap == null) {
-                                        }
-                                        effect = newItem.getEffect();
-                                        if (effect == null) {
-                                        }
-                                        str2 = effect;
-                                        effectType = newItem.getEffectType();
-                                        if (effectType == null) {
-                                        }
-                                        num5 = effectType;
-                                        quality = newItem.getQuality();
-                                        if (quality == null) {
-                                        }
-                                        num6 = quality;
-                                        customIcon = newItem.getCustomIcon();
-                                        if (customIcon == null) {
-                                        }
-                                        String str42222 = customIcon;
-                                        Boolean loading2222 = newItem.getLoading();
-                                        if (loading2222 != null) {
-                                        }
-                                        return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str42222, Boolean.valueOf(loading2222 != null ? loading2222.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                                    }
-                                    num3 = acsSlot;
-                                    gunSlot = newItem.getGunSlot();
-                                    if (gunSlot == null) {
-                                    }
-                                    num4 = gunSlot;
-                                    photoBitmap = newItem.getPhotoBitmap();
-                                    if (photoBitmap == null) {
-                                    }
-                                    effect = newItem.getEffect();
-                                    if (effect == null) {
-                                    }
-                                    str2 = effect;
-                                    effectType = newItem.getEffectType();
-                                    if (effectType == null) {
-                                    }
-                                    num5 = effectType;
-                                    quality = newItem.getQuality();
-                                    if (quality == null) {
-                                    }
-                                    num6 = quality;
-                                    customIcon = newItem.getCustomIcon();
-                                    if (customIcon == null) {
-                                    }
-                                    String str422222 = customIcon;
-                                    Boolean loading22222 = newItem.getLoading();
-                                    if (loading22222 != null) {
-                                    }
-                                    return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str422222, Boolean.valueOf(loading22222 != null ? loading22222.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                                }
-                            }
-                            str = null;
-                            num3 = acsSlot;
-                            gunSlot = newItem.getGunSlot();
-                            if (gunSlot == null) {
-                            }
-                            num4 = gunSlot;
-                            photoBitmap = newItem.getPhotoBitmap();
-                            if (photoBitmap == null) {
-                            }
-                            effect = newItem.getEffect();
-                            if (effect == null) {
-                            }
-                            str2 = effect;
-                            effectType = newItem.getEffectType();
-                            if (effectType == null) {
-                            }
-                            num5 = effectType;
-                            quality = newItem.getQuality();
-                            if (quality == null) {
-                            }
-                            num6 = quality;
-                            customIcon = newItem.getCustomIcon();
-                            if (customIcon == null) {
-                            }
-                            String str4222222 = customIcon;
-                            Boolean loading222222 = newItem.getLoading();
-                            if (loading222222 != null) {
-                            }
-                            return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num11, l2, num12, num13, num14, inventoryType, num3, photoBitmap, false, false, str2, num5, num6, str4222222, Boolean.valueOf(loading222222 != null ? loading222222.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                        }
-                    }
-                    num2 = enchant;
-                    blackout = newItem.getBlackout();
-                    if (blackout == null) {
-                    }
-                    Integer num112 = blackout;
-                    time = newItem.getTime();
-                    if (time == null) {
-                    }
-                    Long l22 = time;
-                    itemStrength = newItem.getItemStrength();
-                    if (itemStrength == null) {
-                    }
-                    Integer num122 = itemStrength;
-                    isActive = newItem.isActive();
-                    if (isActive == null) {
-                    }
-                    Integer num132 = isActive;
-                    breaks = newItem.getBreaks();
-                    if (breaks == null) {
-                    }
-                    Integer num142 = breaks;
-                    int inventoryType2 = newItem.getInventoryType();
-                    acsSlot = newItem.getAcsSlot();
-                    if (acsSlot == null) {
-                    }
-                    str = null;
-                    num3 = acsSlot;
-                    gunSlot = newItem.getGunSlot();
-                    if (gunSlot == null) {
-                    }
-                    num4 = gunSlot;
-                    photoBitmap = newItem.getPhotoBitmap();
-                    if (photoBitmap == null) {
-                    }
-                    effect = newItem.getEffect();
-                    if (effect == null) {
-                    }
-                    str2 = effect;
-                    effectType = newItem.getEffectType();
-                    if (effectType == null) {
-                    }
-                    num5 = effectType;
-                    quality = newItem.getQuality();
-                    if (quality == null) {
-                    }
-                    num6 = quality;
-                    customIcon = newItem.getCustomIcon();
-                    if (customIcon == null) {
-                    }
-                    String str42222222 = customIcon;
-                    Boolean loading2222222 = newItem.getLoading();
-                    if (loading2222222 != null) {
-                    }
-                    return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l, background, num8, num9, num10, num2, num112, l22, num122, num132, num142, inventoryType2, num3, photoBitmap, false, false, str2, num5, num6, str42222222, Boolean.valueOf(loading2222222 != null ? loading2222222.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-                }
-            }
-            num = item_type;
-            amount = newItem.getAmount();
-            if (amount == null) {
-            }
-            Long l3 = amount;
-            Integer background2 = newItem.getBackground();
-            color = newItem.getColor();
-            if (color == null) {
-            }
-            Integer num82 = color;
-            bits = newItem.getBits();
-            if (bits == null) {
-            }
-            Integer num92 = bits;
-            available = newItem.getAvailable();
-            if (available == null) {
-            }
-            Integer num102 = available;
-            enchant = newItem.getEnchant();
-            if (enchant == null) {
-            }
-            num2 = enchant;
-            blackout = newItem.getBlackout();
-            if (blackout == null) {
-            }
-            Integer num1122 = blackout;
-            time = newItem.getTime();
-            if (time == null) {
-            }
-            Long l222 = time;
-            itemStrength = newItem.getItemStrength();
-            if (itemStrength == null) {
-            }
-            Integer num1222 = itemStrength;
-            isActive = newItem.isActive();
-            if (isActive == null) {
-            }
-            Integer num1322 = isActive;
-            breaks = newItem.getBreaks();
-            if (breaks == null) {
-            }
-            Integer num1422 = breaks;
-            int inventoryType22 = newItem.getInventoryType();
-            acsSlot = newItem.getAcsSlot();
-            if (acsSlot == null) {
-            }
-            str = null;
-            num3 = acsSlot;
-            gunSlot = newItem.getGunSlot();
-            if (gunSlot == null) {
-            }
-            num4 = gunSlot;
-            photoBitmap = newItem.getPhotoBitmap();
-            if (photoBitmap == null) {
-            }
-            effect = newItem.getEffect();
-            if (effect == null) {
-            }
-            str2 = effect;
-            effectType = newItem.getEffectType();
-            if (effectType == null) {
-            }
-            num5 = effectType;
-            quality = newItem.getQuality();
-            if (quality == null) {
-            }
-            num6 = quality;
-            customIcon = newItem.getCustomIcon();
-            if (customIcon == null) {
-            }
-            String str422222222 = customIcon;
-            Boolean loading22222222 = newItem.getLoading();
-            if (loading22222222 != null) {
-            }
-            return InventoryItem.copy$default(inventoryItem, slot, num7, id, str3, num, l3, background2, num82, num92, num102, num2, num1122, l222, num1222, num1322, num1422, inventoryType22, num3, photoBitmap, false, false, str2, num5, num6, str422222222, Boolean.valueOf(loading22222222 != null ? loading22222222.booleanValue() : false), newItem.getHold(), num4, 1572864, null);
-        }
-        return null;
+    public static final ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem updateInventoryItem(ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem r34, ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem r35) {
+        /*
+            Method dump skipped, instructions count: 409
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.updateInventoryItem(ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem, ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem):ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem");
     }
 
     public static final String convertPngToWebp(String png) {
@@ -1649,6 +1203,20 @@ public final class UtilsKt {
         return new ServerInfoItem(string != null ? string : "", i, baseShredPref.getInt(ru.mrlargha.commonui.elements.hud.presentation.models.SharedPreferenceKeys.ACCOUNT_ID.getKeyName(), 0));
     }
 
+    public static final void saveGameServerPort(Context context, Integer num) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        getBaseShredPref(context).edit().putInt(ru.mrlargha.commonui.elements.hud.presentation.models.SharedPreferenceKeys.SERVER_PORT.getKeyName(), num != null ? num.intValue() : 0).apply();
+    }
+
+    public static final Integer getGameServerPort(Context context) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        Integer valueOf = Integer.valueOf(getBaseShredPref(context).getInt(ru.mrlargha.commonui.elements.hud.presentation.models.SharedPreferenceKeys.SERVER_PORT.getKeyName(), 0));
+        if (valueOf.intValue() > 0) {
+            return valueOf;
+        }
+        return null;
+    }
+
     public static final String formatNumberWithSpaces(int i) {
         StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
         String format = String.format("%,d", Arrays.copyOf(new Object[]{Integer.valueOf(i)}, 1));
@@ -1685,62 +1253,86 @@ public final class UtilsKt {
         return sharedPreferences;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object loadGifFromZipAsync(ImageView imageView, String str, String str2, Continuation<? super Unit> continuation) {
-        UtilsKt$loadGifFromZipAsync$1 utilsKt$loadGifFromZipAsync$1;
-        int i;
-        byte[] bArr;
-        if (continuation instanceof UtilsKt$loadGifFromZipAsync$1) {
-            utilsKt$loadGifFromZipAsync$1 = (UtilsKt$loadGifFromZipAsync$1) continuation;
-            if ((utilsKt$loadGifFromZipAsync$1.label & Integer.MIN_VALUE) != 0) {
-                utilsKt$loadGifFromZipAsync$1.label -= Integer.MIN_VALUE;
-                Object obj = utilsKt$loadGifFromZipAsync$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = utilsKt$loadGifFromZipAsync$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    utilsKt$loadGifFromZipAsync$1.L$0 = imageView;
-                    utilsKt$loadGifFromZipAsync$1.L$1 = SpillingKt.nullOutSpilledVariable(str);
-                    utilsKt$loadGifFromZipAsync$1.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                    utilsKt$loadGifFromZipAsync$1.label = 1;
-                    obj = BuildersKt.withContext(Dispatchers.getIO(), new UtilsKt$loadGifFromZipAsync$bytes$1(str, str2, null), utilsKt$loadGifFromZipAsync$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    String str3 = (String) utilsKt$loadGifFromZipAsync$1.L$2;
-                    String str4 = (String) utilsKt$loadGifFromZipAsync$1.L$1;
-                    imageView = (ImageView) utilsKt$loadGifFromZipAsync$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                bArr = (byte[]) obj;
-                if (bArr != null) {
-                    return Unit.INSTANCE;
-                }
-                Glide.with(imageView).asGif().load(bArr).diskCacheStrategy(DiskCacheStrategy.DATA).into(imageView);
-                return Unit.INSTANCE;
-            }
-        }
-        utilsKt$loadGifFromZipAsync$1 = new UtilsKt$loadGifFromZipAsync$1(continuation);
-        Object obj2 = utilsKt$loadGifFromZipAsync$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$loadGifFromZipAsync$1.label;
-        if (i != 0) {
-        }
-        bArr = (byte[]) obj2;
-        if (bArr != null) {
-        }
+    public static final java.lang.Object loadGifFromZipAsync(android.widget.ImageView r5, java.lang.String r6, java.lang.String r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            boolean r0 = r8 instanceof ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$1
+            r0.<init>(r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3e
+            if (r2 != r3) goto L36
+            java.lang.Object r5 = r0.L$2
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$1
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$0
+            android.widget.ImageView r5 = (android.widget.ImageView) r5
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L66
+        L36:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3e:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.CoroutineDispatcher r8 = kotlinx.coroutines.Dispatchers.getIO()
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$bytes$1 r2 = new ru.mrlargha.commonui.utils.UtilsKt$loadGifFromZipAsync$bytes$1
+            r4 = 0
+            r2.<init>(r6, r7, r4)
+            kotlin.jvm.functions.Function2 r2 = (kotlin.jvm.functions.Function2) r2
+            r0.L$0 = r5
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$1 = r6
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$2 = r6
+            r0.label = r3
+            java.lang.Object r8 = kotlinx.coroutines.BuildersKt.withContext(r8, r2, r0)
+            if (r8 != r1) goto L66
+            return r1
+        L66:
+            byte[] r8 = (byte[]) r8
+            if (r8 != 0) goto L6d
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        L6d:
+            r6 = r5
+            android.view.View r6 = (android.view.View) r6
+            com.bumptech.glide.RequestManager r6 = com.bumptech.glide.Glide.with(r6)
+            com.bumptech.glide.RequestBuilder r6 = r6.asGif()
+            com.bumptech.glide.RequestBuilder r6 = r6.load(r8)
+            com.bumptech.glide.load.engine.DiskCacheStrategy r7 = com.bumptech.glide.load.engine.DiskCacheStrategy.DATA
+            com.bumptech.glide.request.BaseRequestOptions r6 = r6.diskCacheStrategy(r7)
+            com.bumptech.glide.RequestBuilder r6 = (com.bumptech.glide.RequestBuilder) r6
+            r6.into(r5)
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.loadGifFromZipAsync(android.widget.ImageView, java.lang.String, java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ void gifLoadFromCdn$default(ImageView imageView, String str, String str2, int i, Object obj) {
+    public static void gifLoadFromCdn$default(ImageView imageView, String str, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = "";
         }
@@ -1757,231 +1349,307 @@ public final class UtilsKt {
         Glide.with(imageView2).asGif().load(url).placeholder(R.drawable.loading_gif).error((Object) load).into(imageView);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object gifGetFromZipAcyncGif(ImageView imageView, String str, String str2, Continuation<? super Unit> continuation) {
-        UtilsKt$gifGetFromZipAcyncGif$1 utilsKt$gifGetFromZipAcyncGif$1;
-        int i;
-        byte[] bArr;
-        if (continuation instanceof UtilsKt$gifGetFromZipAcyncGif$1) {
-            utilsKt$gifGetFromZipAcyncGif$1 = (UtilsKt$gifGetFromZipAcyncGif$1) continuation;
-            if ((utilsKt$gifGetFromZipAcyncGif$1.label & Integer.MIN_VALUE) != 0) {
-                utilsKt$gifGetFromZipAcyncGif$1.label -= Integer.MIN_VALUE;
-                Object obj = utilsKt$gifGetFromZipAcyncGif$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = utilsKt$gifGetFromZipAcyncGif$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    utilsKt$gifGetFromZipAcyncGif$1.L$0 = imageView;
-                    utilsKt$gifGetFromZipAcyncGif$1.L$1 = SpillingKt.nullOutSpilledVariable(str);
-                    utilsKt$gifGetFromZipAcyncGif$1.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                    utilsKt$gifGetFromZipAcyncGif$1.label = 1;
-                    obj = BuildersKt.withContext(Dispatchers.getIO(), new UtilsKt$gifGetFromZipAcyncGif$bytes$1(str, str2, null), utilsKt$gifGetFromZipAcyncGif$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    String str3 = (String) utilsKt$gifGetFromZipAcyncGif$1.L$2;
-                    String str4 = (String) utilsKt$gifGetFromZipAcyncGif$1.L$1;
-                    imageView = (ImageView) utilsKt$gifGetFromZipAcyncGif$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                bArr = (byte[]) obj;
-                if (bArr != null) {
-                    return Unit.INSTANCE;
-                }
-                Glide.with(imageView).asGif().load(bArr).diskCacheStrategy(DiskCacheStrategy.DATA).into(imageView);
-                return Unit.INSTANCE;
-            }
-        }
-        utilsKt$gifGetFromZipAcyncGif$1 = new UtilsKt$gifGetFromZipAcyncGif$1(continuation);
-        Object obj2 = utilsKt$gifGetFromZipAcyncGif$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$gifGetFromZipAcyncGif$1.label;
-        if (i != 0) {
-        }
-        bArr = (byte[]) obj2;
-        if (bArr != null) {
-        }
+    public static final java.lang.Object gifGetFromZipAcyncGif(android.widget.ImageView r5, java.lang.String r6, java.lang.String r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            boolean r0 = r8 instanceof ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$1
+            r0.<init>(r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3e
+            if (r2 != r3) goto L36
+            java.lang.Object r5 = r0.L$2
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$1
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$0
+            android.widget.ImageView r5 = (android.widget.ImageView) r5
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L66
+        L36:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3e:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.CoroutineDispatcher r8 = kotlinx.coroutines.Dispatchers.getIO()
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$bytes$1 r2 = new ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcyncGif$bytes$1
+            r4 = 0
+            r2.<init>(r6, r7, r4)
+            kotlin.jvm.functions.Function2 r2 = (kotlin.jvm.functions.Function2) r2
+            r0.L$0 = r5
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$1 = r6
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$2 = r6
+            r0.label = r3
+            java.lang.Object r8 = kotlinx.coroutines.BuildersKt.withContext(r8, r2, r0)
+            if (r8 != r1) goto L66
+            return r1
+        L66:
+            byte[] r8 = (byte[]) r8
+            if (r8 != 0) goto L6d
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        L6d:
+            r6 = r5
+            android.view.View r6 = (android.view.View) r6
+            com.bumptech.glide.RequestManager r6 = com.bumptech.glide.Glide.with(r6)
+            com.bumptech.glide.RequestBuilder r6 = r6.asGif()
+            com.bumptech.glide.RequestBuilder r6 = r6.load(r8)
+            com.bumptech.glide.load.engine.DiskCacheStrategy r7 = com.bumptech.glide.load.engine.DiskCacheStrategy.DATA
+            com.bumptech.glide.request.BaseRequestOptions r6 = r6.diskCacheStrategy(r7)
+            com.bumptech.glide.RequestBuilder r6 = (com.bumptech.glide.RequestBuilder) r6
+            r6.into(r5)
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.gifGetFromZipAcyncGif(android.widget.ImageView, java.lang.String, java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object gifGetFromZipAcync(ImageView imageView, String str, String str2, Continuation<? super Unit> continuation) {
-        UtilsKt$gifGetFromZipAcync$1 utilsKt$gifGetFromZipAcync$1;
-        int i;
-        byte[] bArr;
-        if (continuation instanceof UtilsKt$gifGetFromZipAcync$1) {
-            utilsKt$gifGetFromZipAcync$1 = (UtilsKt$gifGetFromZipAcync$1) continuation;
-            if ((utilsKt$gifGetFromZipAcync$1.label & Integer.MIN_VALUE) != 0) {
-                utilsKt$gifGetFromZipAcync$1.label -= Integer.MIN_VALUE;
-                Object obj = utilsKt$gifGetFromZipAcync$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = utilsKt$gifGetFromZipAcync$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    utilsKt$gifGetFromZipAcync$1.L$0 = imageView;
-                    utilsKt$gifGetFromZipAcync$1.L$1 = SpillingKt.nullOutSpilledVariable(str);
-                    utilsKt$gifGetFromZipAcync$1.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                    utilsKt$gifGetFromZipAcync$1.label = 1;
-                    obj = BuildersKt.withContext(Dispatchers.getIO(), new UtilsKt$gifGetFromZipAcync$bytes$1(str, str2, null), utilsKt$gifGetFromZipAcync$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    String str3 = (String) utilsKt$gifGetFromZipAcync$1.L$2;
-                    String str4 = (String) utilsKt$gifGetFromZipAcync$1.L$1;
-                    imageView = (ImageView) utilsKt$gifGetFromZipAcync$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                bArr = (byte[]) obj;
-                if (bArr != null) {
-                    return Unit.INSTANCE;
-                }
-                Glide.with(imageView).load(bArr).dontAnimate().into(imageView);
-                return Unit.INSTANCE;
-            }
-        }
-        utilsKt$gifGetFromZipAcync$1 = new UtilsKt$gifGetFromZipAcync$1(continuation);
-        Object obj2 = utilsKt$gifGetFromZipAcync$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$gifGetFromZipAcync$1.label;
-        if (i != 0) {
-        }
-        bArr = (byte[]) obj2;
-        if (bArr != null) {
-        }
+    public static final java.lang.Object gifGetFromZipAcync(android.widget.ImageView r5, java.lang.String r6, java.lang.String r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            boolean r0 = r8 instanceof ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$1
+            r0.<init>(r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3e
+            if (r2 != r3) goto L36
+            java.lang.Object r5 = r0.L$2
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$1
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$0
+            android.widget.ImageView r5 = (android.widget.ImageView) r5
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L66
+        L36:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3e:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.CoroutineDispatcher r8 = kotlinx.coroutines.Dispatchers.getIO()
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$bytes$1 r2 = new ru.mrlargha.commonui.utils.UtilsKt$gifGetFromZipAcync$bytes$1
+            r4 = 0
+            r2.<init>(r6, r7, r4)
+            kotlin.jvm.functions.Function2 r2 = (kotlin.jvm.functions.Function2) r2
+            r0.L$0 = r5
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$1 = r6
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$2 = r6
+            r0.label = r3
+            java.lang.Object r8 = kotlinx.coroutines.BuildersKt.withContext(r8, r2, r0)
+            if (r8 != r1) goto L66
+            return r1
+        L66:
+            byte[] r8 = (byte[]) r8
+            if (r8 != 0) goto L6d
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        L6d:
+            r6 = r5
+            android.view.View r6 = (android.view.View) r6
+            com.bumptech.glide.RequestManager r6 = com.bumptech.glide.Glide.with(r6)
+            com.bumptech.glide.RequestBuilder r6 = r6.load(r8)
+            com.bumptech.glide.request.BaseRequestOptions r6 = r6.dontAnimate()
+            com.bumptech.glide.RequestBuilder r6 = (com.bumptech.glide.RequestBuilder) r6
+            r6.into(r5)
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.gifGetFromZipAcync(android.widget.ImageView, java.lang.String, java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object setImageFromZipAcync(ImageView imageView, String str, String str2, Continuation<? super Unit> continuation) {
-        UtilsKt$setImageFromZipAcync$1 utilsKt$setImageFromZipAcync$1;
-        int i;
-        Bitmap bitmap;
-        if (continuation instanceof UtilsKt$setImageFromZipAcync$1) {
-            utilsKt$setImageFromZipAcync$1 = (UtilsKt$setImageFromZipAcync$1) continuation;
-            if ((utilsKt$setImageFromZipAcync$1.label & Integer.MIN_VALUE) != 0) {
-                utilsKt$setImageFromZipAcync$1.label -= Integer.MIN_VALUE;
-                Object obj = utilsKt$setImageFromZipAcync$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = utilsKt$setImageFromZipAcync$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    utilsKt$setImageFromZipAcync$1.L$0 = imageView;
-                    utilsKt$setImageFromZipAcync$1.L$1 = SpillingKt.nullOutSpilledVariable(str);
-                    utilsKt$setImageFromZipAcync$1.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                    utilsKt$setImageFromZipAcync$1.label = 1;
-                    obj = BuildersKt.withContext(Dispatchers.getIO(), new UtilsKt$setImageFromZipAcync$bytes$1(str, str2, null), utilsKt$setImageFromZipAcync$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    String str3 = (String) utilsKt$setImageFromZipAcync$1.L$2;
-                    String str4 = (String) utilsKt$setImageFromZipAcync$1.L$1;
-                    imageView = (ImageView) utilsKt$setImageFromZipAcync$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                bitmap = (Bitmap) obj;
-                if (bitmap != null) {
-                    return Unit.INSTANCE;
-                }
-                imageView.setImageBitmap(bitmap);
-                return Unit.INSTANCE;
-            }
-        }
-        utilsKt$setImageFromZipAcync$1 = new UtilsKt$setImageFromZipAcync$1(continuation);
-        Object obj2 = utilsKt$setImageFromZipAcync$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = utilsKt$setImageFromZipAcync$1.label;
-        if (i != 0) {
-        }
-        bitmap = (Bitmap) obj2;
-        if (bitmap != null) {
-        }
+    public static final java.lang.Object setImageFromZipAcync(android.widget.ImageView r5, java.lang.String r6, java.lang.String r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            boolean r0 = r8 instanceof ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$1
+            r0.<init>(r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3e
+            if (r2 != r3) goto L36
+            java.lang.Object r5 = r0.L$2
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$1
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$0
+            android.widget.ImageView r5 = (android.widget.ImageView) r5
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L66
+        L36:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3e:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.CoroutineDispatcher r8 = kotlinx.coroutines.Dispatchers.getIO()
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$bytes$1 r2 = new ru.mrlargha.commonui.utils.UtilsKt$setImageFromZipAcync$bytes$1
+            r4 = 0
+            r2.<init>(r6, r7, r4)
+            kotlin.jvm.functions.Function2 r2 = (kotlin.jvm.functions.Function2) r2
+            r0.L$0 = r5
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$1 = r6
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$2 = r6
+            r0.label = r3
+            java.lang.Object r8 = kotlinx.coroutines.BuildersKt.withContext(r8, r2, r0)
+            if (r8 != r1) goto L66
+            return r1
+        L66:
+            android.graphics.Bitmap r8 = (android.graphics.Bitmap) r8
+            if (r8 != 0) goto L6d
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        L6d:
+            r5.setImageBitmap(r8)
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.setImageFromZipAcync(android.widget.ImageView, java.lang.String, java.lang.String, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003c  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0068  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object setImageFromArchive(ImageView imageView, String str, int i, Continuation<? super Unit> continuation) {
-        UtilsKt$setImageFromArchive$1 utilsKt$setImageFromArchive$1;
-        int i2;
-        Bitmap bitmap;
-        if (continuation instanceof UtilsKt$setImageFromArchive$1) {
-            utilsKt$setImageFromArchive$1 = (UtilsKt$setImageFromArchive$1) continuation;
-            if ((utilsKt$setImageFromArchive$1.label & Integer.MIN_VALUE) != 0) {
-                utilsKt$setImageFromArchive$1.label -= Integer.MIN_VALUE;
-                Object obj = utilsKt$setImageFromArchive$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i2 = utilsKt$setImageFromArchive$1.label;
-                if (i2 != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    utilsKt$setImageFromArchive$1.L$0 = imageView;
-                    utilsKt$setImageFromArchive$1.L$1 = SpillingKt.nullOutSpilledVariable(str);
-                    utilsKt$setImageFromArchive$1.I$0 = i;
-                    utilsKt$setImageFromArchive$1.label = 1;
-                    obj = BuildersKt.withContext(Dispatchers.getIO(), new UtilsKt$setImageFromArchive$bitmap$1(str, i, null), utilsKt$setImageFromArchive$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i2 != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    int i3 = utilsKt$setImageFromArchive$1.I$0;
-                    String str2 = (String) utilsKt$setImageFromArchive$1.L$1;
-                    imageView = (ImageView) utilsKt$setImageFromArchive$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                bitmap = (Bitmap) obj;
-                if (bitmap == null) {
-                    setImage(imageView, bitmap);
-                } else {
-                    Context context = imageView.getContext();
-                    Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
-                    setNotLoadedImage(imageView, context);
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        utilsKt$setImageFromArchive$1 = new UtilsKt$setImageFromArchive$1(continuation);
-        Object obj2 = utilsKt$setImageFromArchive$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i2 = utilsKt$setImageFromArchive$1.label;
-        if (i2 != 0) {
-        }
-        bitmap = (Bitmap) obj2;
-        if (bitmap == null) {
-        }
-        return Unit.INSTANCE;
+    public static final java.lang.Object setImageFromArchive(android.widget.ImageView r5, java.lang.String r6, int r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            boolean r0 = r8 instanceof ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$1 r0 = (ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$1 r0 = new ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$1
+            r0.<init>(r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3c
+            if (r2 != r3) goto L34
+            int r5 = r0.I$0
+            java.lang.Object r5 = r0.L$1
+            java.lang.String r5 = (java.lang.String) r5
+            java.lang.Object r5 = r0.L$0
+            android.widget.ImageView r5 = (android.widget.ImageView) r5
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L60
+        L34:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3c:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlinx.coroutines.CoroutineDispatcher r8 = kotlinx.coroutines.Dispatchers.getIO()
+            kotlin.coroutines.CoroutineContext r8 = (kotlin.coroutines.CoroutineContext) r8
+            ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$bitmap$1 r2 = new ru.mrlargha.commonui.utils.UtilsKt$setImageFromArchive$bitmap$1
+            r4 = 0
+            r2.<init>(r6, r7, r4)
+            kotlin.jvm.functions.Function2 r2 = (kotlin.jvm.functions.Function2) r2
+            r0.L$0 = r5
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$1 = r6
+            r0.I$0 = r7
+            r0.label = r3
+            java.lang.Object r8 = kotlinx.coroutines.BuildersKt.withContext(r8, r2, r0)
+            if (r8 != r1) goto L60
+            return r1
+        L60:
+            android.graphics.Bitmap r8 = (android.graphics.Bitmap) r8
+            if (r8 == 0) goto L68
+            setImage(r5, r8)
+            goto L74
+        L68:
+            android.content.Context r6 = r5.getContext()
+            java.lang.String r7 = "getContext(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r7)
+            setNotLoadedImage(r5, r6)
+        L74:
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.UtilsKt.setImageFromArchive(android.widget.ImageView, java.lang.String, int, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object setImageFromArchive$default(ImageView imageView, String str, int i, Continuation continuation, int i2, Object obj) {
+    public static Object setImageFromArchive$default(ImageView imageView, String str, int i, Continuation continuation, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             str = "items";
         }

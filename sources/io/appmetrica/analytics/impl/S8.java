@@ -1,13 +1,10 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class S8 {
+    public final C0236f6 f765a;
+    public final EnumC0162c9 b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0235f6 f766a;
-    public final EnumC0161c9 b;
-
-    public S8(C0235f6 c0235f6, EnumC0161c9 enumC0161c9) {
-        this.f766a = c0235f6;
-        this.b = enumC0161c9;
+    public S8(C0236f6 c0236f6, EnumC0162c9 enumC0162c9) {
+        this.f765a = c0236f6;
+        this.b = enumC0162c9;
     }
 }

@@ -11,7 +11,6 @@ import java.nio.ByteBuffer;
 import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes4.dex */
 public final class ByteBufferUtil {
     private static final AtomicReference<byte[]> BUFFER_REF = new AtomicReference<>();
     private static final int BUFFER_SIZE = 16384;
@@ -180,9 +179,7 @@ public final class ByteBufferUtil {
         return new SafeArray(byteBuffer.array(), byteBuffer.arrayOffset(), byteBuffer.limit());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SafeArray {
+    static final class SafeArray {
         final byte[] data;
         final int limit;
         final int offset;
@@ -194,13 +191,12 @@ public final class ByteBufferUtil {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class ByteBufferStream extends InputStream {
         private static final int UNSET = -1;
         private final ByteBuffer byteBuffer;
         private int markPos = -1;
 
-        @Override // java.io.InputStream
+        @Override
         public boolean markSupported() {
             return true;
         }
@@ -209,12 +205,12 @@ public final class ByteBufferUtil {
             this.byteBuffer = byteBuffer;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int available() {
             return this.byteBuffer.remaining();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() {
             if (this.byteBuffer.hasRemaining()) {
                 return this.byteBuffer.get() & 255;
@@ -222,12 +218,12 @@ public final class ByteBufferUtil {
             return -1;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public synchronized void mark(int i) {
             this.markPos = this.byteBuffer.position();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] bArr, int i, int i2) {
             if (this.byteBuffer.hasRemaining()) {
                 int min = Math.min(i2, available());
@@ -237,7 +233,7 @@ public final class ByteBufferUtil {
             return -1;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public synchronized void reset() throws IOException {
             int i = this.markPos;
             if (i == -1) {
@@ -246,7 +242,7 @@ public final class ByteBufferUtil {
             this.byteBuffer.position(i);
         }
 
-        @Override // java.io.InputStream
+        @Override
         public long skip(long j) {
             if (this.byteBuffer.hasRemaining()) {
                 long min = Math.min(j, available());

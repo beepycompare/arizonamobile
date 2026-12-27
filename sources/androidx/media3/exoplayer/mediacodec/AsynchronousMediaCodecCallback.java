@@ -9,9 +9,7 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter;
 import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
+final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
     private final HandlerThread callbackThread;
     private MediaFormat currentFormat;
     private Handler handler;
@@ -28,8 +26,7 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
     private final ArrayDeque<MediaCodec.BufferInfo> bufferInfos = new ArrayDeque<>();
     private final ArrayDeque<MediaFormat> formats = new ArrayDeque<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AsynchronousMediaCodecCallback(HandlerThread handlerThread) {
+    AsynchronousMediaCodecCallback(HandlerThread handlerThread) {
         this.callbackThread = handlerThread;
     }
 
@@ -105,8 +102,8 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
     public void flush() {
         synchronized (this.lock) {
             this.pendingFlushCount++;
-            ((Handler) Util.castNonNull(this.handler)).post(new Runnable() { // from class: androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecCallback$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            ((Handler) Util.castNonNull(this.handler)).post(new Runnable() {
+                @Override
                 public final void run() {
                     AsynchronousMediaCodecCallback.this.onFlushCompleted();
                 }
@@ -114,7 +111,7 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
         }
     }
 
-    @Override // android.media.MediaCodec.Callback
+    @Override
     public void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
         synchronized (this.lock) {
             this.availableInputBuffers.addLast(i);
@@ -125,7 +122,7 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
         }
     }
 
-    @Override // android.media.MediaCodec.Callback
+    @Override
     public void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
         synchronized (this.lock) {
             MediaFormat mediaFormat = this.pendingOutputFormat;
@@ -142,7 +139,7 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
         }
     }
 
-    @Override // android.media.MediaCodec.Callback
+    @Override
     public void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
         synchronized (this.lock) {
             this.mediaCodecException = codecException;
@@ -155,7 +152,7 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
         }
     }
 
-    @Override // android.media.MediaCodec.Callback
+    @Override
     public void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
         synchronized (this.lock) {
             addOutputFormat(mediaFormat);
@@ -169,7 +166,6 @@ public final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onFlushCompleted() {
         synchronized (this.lock) {
             if (this.shutDown) {

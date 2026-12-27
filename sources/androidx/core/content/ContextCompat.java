@@ -29,7 +29,6 @@ import java.io.File;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.concurrent.Executor;
-/* loaded from: classes2.dex */
 public class ContextCompat {
     private static final String DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION_SUFFIX = ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
     public static final int RECEIVER_EXPORTED = 2;
@@ -38,8 +37,10 @@ public class ContextCompat {
     private static final String TAG = "ContextCompat";
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface RegisterReceiverFlags {
+    }
+
+    protected ContextCompat() {
     }
 
     public static boolean startActivities(Context context, Intent[] intentArr) {
@@ -216,7 +217,6 @@ public class ContextCompat {
         return str;
     }
 
-    /* loaded from: classes2.dex */
     static class Api24Impl {
         private Api24Impl() {
         }
@@ -234,9 +234,7 @@ public class ContextCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -252,7 +250,6 @@ public class ContextCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api28Impl {
         private Api28Impl() {
         }
@@ -262,7 +259,6 @@ public class ContextCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api30Impl {
         private Api30Impl() {
         }
@@ -285,9 +281,7 @@ public class ContextCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api33Impl {
+    static class Api33Impl {
         private Api33Impl() {
         }
 

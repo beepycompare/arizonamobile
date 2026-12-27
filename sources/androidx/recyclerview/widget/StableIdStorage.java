@@ -1,47 +1,42 @@
 package androidx.recyclerview.widget;
 
 import androidx.collection.LongSparseArray;
-/* loaded from: classes3.dex */
 interface StableIdStorage {
 
-    /* loaded from: classes3.dex */
     public interface StableIdLookup {
         long localToGlobal(long j);
     }
 
     StableIdLookup createStableIdLookup();
 
-    /* loaded from: classes3.dex */
     public static class NoStableIdStorage implements StableIdStorage {
-        private final StableIdLookup mNoIdLookup = new StableIdLookup() { // from class: androidx.recyclerview.widget.StableIdStorage.NoStableIdStorage.1
-            @Override // androidx.recyclerview.widget.StableIdStorage.StableIdLookup
+        private final StableIdLookup mNoIdLookup = new StableIdLookup() {
+            @Override
             public long localToGlobal(long j) {
                 return -1L;
             }
         };
 
-        @Override // androidx.recyclerview.widget.StableIdStorage
+        @Override
         public StableIdLookup createStableIdLookup() {
             return this.mNoIdLookup;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class SharedPoolStableIdStorage implements StableIdStorage {
-        private final StableIdLookup mSameIdLookup = new StableIdLookup() { // from class: androidx.recyclerview.widget.StableIdStorage.SharedPoolStableIdStorage.1
-            @Override // androidx.recyclerview.widget.StableIdStorage.StableIdLookup
+        private final StableIdLookup mSameIdLookup = new StableIdLookup() {
+            @Override
             public long localToGlobal(long j) {
                 return j;
             }
         };
 
-        @Override // androidx.recyclerview.widget.StableIdStorage
+        @Override
         public StableIdLookup createStableIdLookup() {
             return this.mSameIdLookup;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class IsolatedStableIdStorage implements StableIdStorage {
         long mNextStableId = 0;
 
@@ -51,19 +46,18 @@ interface StableIdStorage {
             return j;
         }
 
-        @Override // androidx.recyclerview.widget.StableIdStorage
+        @Override
         public StableIdLookup createStableIdLookup() {
             return new WrapperStableIdLookup();
         }
 
-        /* loaded from: classes3.dex */
         class WrapperStableIdLookup implements StableIdLookup {
             private final LongSparseArray<Long> mLocalToGlobalLookup = new LongSparseArray<>();
 
             WrapperStableIdLookup() {
             }
 
-            @Override // androidx.recyclerview.widget.StableIdStorage.StableIdLookup
+            @Override
             public long localToGlobal(long j) {
                 Long l = this.mLocalToGlobalLookup.get(j);
                 if (l == null) {

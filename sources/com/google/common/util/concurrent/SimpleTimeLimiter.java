@@ -18,7 +18,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class SimpleTimeLimiter implements TimeLimiter {
     private final ExecutorService executor;
 
@@ -30,7 +29,7 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         return new SimpleTimeLimiter(executor);
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     public <T> T newProxy(T target, Class<T> interfaceType, long timeoutDuration, TimeUnit timeoutUnit) {
         Preconditions.checkNotNull(target);
         Preconditions.checkNotNull(interfaceType);
@@ -40,14 +39,12 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         return (T) newProxy(interfaceType, new AnonymousClass1(this, target, timeoutDuration, timeoutUnit, findInterruptibleMethods(interfaceType)));
     }
 
-    /* renamed from: com.google.common.util.concurrent.SimpleTimeLimiter$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
     class AnonymousClass1 implements InvocationHandler {
-        final /* synthetic */ SimpleTimeLimiter this$0;
-        final /* synthetic */ Set val$interruptibleMethods;
-        final /* synthetic */ Object val$target;
-        final /* synthetic */ long val$timeoutDuration;
-        final /* synthetic */ TimeUnit val$timeoutUnit;
+        final SimpleTimeLimiter this$0;
+        final Set val$interruptibleMethods;
+        final Object val$target;
+        final long val$timeoutDuration;
+        final TimeUnit val$timeoutUnit;
 
         AnonymousClass1(final SimpleTimeLimiter this$0, final Object val$target, final long val$timeoutDuration, final TimeUnit val$timeoutUnit, final Set val$interruptibleMethods) {
             this.val$target = val$target;
@@ -57,20 +54,19 @@ public final class SimpleTimeLimiter implements TimeLimiter {
             this.this$0 = this$0;
         }
 
-        @Override // java.lang.reflect.InvocationHandler
+        @Override
         @CheckForNull
         public Object invoke(Object obj, final Method method, @CheckForNull final Object[] args) throws Throwable {
             final Object obj2 = this.val$target;
-            return this.this$0.callWithTimeout(new Callable() { // from class: com.google.common.util.concurrent.SimpleTimeLimiter$1$$ExternalSyntheticLambda0
-                @Override // java.util.concurrent.Callable
+            return this.this$0.callWithTimeout(new Callable() {
+                @Override
                 public final Object call() {
                     return SimpleTimeLimiter.AnonymousClass1.lambda$invoke$0(method, obj2, args);
                 }
             }, this.val$timeoutDuration, this.val$timeoutUnit, this.val$interruptibleMethods.contains(method));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ Object lambda$invoke$0(Method method, Object obj, Object[] objArr) throws Exception {
+        static Object lambda$invoke$0(Method method, Object obj, Object[] objArr) throws Exception {
             try {
                 return method.invoke(obj, objArr);
             } catch (InvocationTargetException e) {
@@ -83,7 +79,6 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         return interfaceType.cast(Proxy.newProxyInstance(interfaceType.getClassLoader(), new Class[]{interfaceType}, handler));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @ParametricNullness
     public <T> T callWithTimeout(Callable<T> callable, long timeoutDuration, TimeUnit timeoutUnit, boolean amInterruptible) throws Exception {
         Preconditions.checkNotNull(callable);
@@ -106,7 +101,7 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         }
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     @ParametricNullness
     public <T> T callWithTimeout(Callable<T> callable, long timeoutDuration, TimeUnit timeoutUnit) throws TimeoutException, InterruptedException, ExecutionException {
         Preconditions.checkNotNull(callable);
@@ -129,7 +124,7 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         }
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     @ParametricNullness
     public <T> T callUninterruptiblyWithTimeout(Callable<T> callable, long timeoutDuration, TimeUnit timeoutUnit) throws TimeoutException, ExecutionException {
         Preconditions.checkNotNull(callable);
@@ -147,7 +142,7 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         }
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     public void runWithTimeout(Runnable runnable, long timeoutDuration, TimeUnit timeoutUnit) throws TimeoutException, InterruptedException {
         Preconditions.checkNotNull(runnable);
         Preconditions.checkNotNull(timeoutUnit);
@@ -169,7 +164,7 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         }
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     public void runUninterruptiblyWithTimeout(Runnable runnable, long timeoutDuration, TimeUnit timeoutUnit) throws TimeoutException {
         Preconditions.checkNotNull(runnable);
         Preconditions.checkNotNull(timeoutUnit);
@@ -186,7 +181,6 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Exception throwCause(Exception e, boolean combineStackTraces) throws Exception {
         Throwable cause = e.getCause();
         if (cause == null) {

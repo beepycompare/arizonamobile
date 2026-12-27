@@ -50,24 +50,19 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ServerItem.kt */
 @Metadata(d1 = {"\u0000@\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\u001aW\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00010\u00052\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00010\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0007b\u0002\b\nb\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r¢\u0006\u0002\u0010\t\u001a9\u0010\u000e\u001a\u00020\u00012\u0006\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0012\u001a\u00020\u0013H\u0003b\u0002\b\nb\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r¢\u0006\u0002\u0010\u0014\u001a7\u0010\u0015\u001a\u00020\u00012\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0012\u001a\u00020\u0013H\u0003b\u0002\b\nb\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r¢\u0006\u0002\u0010\u0019¨\u0006\u001a"}, d2 = {"ServerItem", "", "serverModel", "Lcom/miami/game/core/server/model/ServerModel;", "onSelect", "Lkotlin/Function1;", "onFavorite", "isSelected", "", "(Lcom/miami/game/core/server/model/ServerModel;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ZLandroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "ServerName", "name", "", "imageUrl", "modifier", "Landroidx/compose/ui/Modifier;", "(Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V", "ServerOnline", "online", "", "max", "(IILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V", "select-server"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ServerItemKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ServerItem$lambda$2(ServerModel serverModel, Function1 function1, Function1 function12, boolean z, int i, Composer composer, int i2) {
+    static final Unit ServerItem$lambda$2(ServerModel serverModel, Function1 function1, Function1 function12, boolean z, int i, Composer composer, int i2) {
         ServerItem(serverModel, function1, function12, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ServerName$lambda$1(String str, String str2, Modifier modifier, int i, Composer composer, int i2) {
+    static final Unit ServerName$lambda$1(String str, String str2, Modifier modifier, int i, Composer composer, int i2) {
         ServerName(str, str2, modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ServerOnline$lambda$1(int i, int i2, Modifier modifier, int i3, Composer composer, int i4) {
+    static final Unit ServerOnline$lambda$1(int i, int i2, Modifier modifier, int i3, Composer composer, int i4) {
         ServerOnline(i, i2, modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i3 | 1));
         return Unit.INSTANCE;
     }
@@ -117,8 +112,8 @@ public final class ServerItemKt {
             boolean changedInstance = startRestartGroup.changedInstance(serverModel) | ((i2 & 112) == 32);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.ServerItemKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ServerItem$lambda$0$0;
                         ServerItem$lambda$0$0 = ServerItemKt.ServerItem$lambda$0$0(Function1.this, serverModel);
@@ -130,8 +125,8 @@ public final class ServerItemKt {
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             final long j = m5383getTransparent0d7_KjU;
             composer2 = startRestartGroup;
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableLambdaKt.rememberComposableLambda(1759199162, true, new Function3() { // from class: com.miami.game.feature.select.server.ui.compose.ServerItemKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function3
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableLambdaKt.rememberComposableLambda(1759199162, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return ServerItemKt.ServerItem$lambda$1(m5347copywmQWz5c$default, j, serverModel, onFavorite, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -142,8 +137,8 @@ public final class ServerItemKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerItemKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerItemKt.ServerItem$lambda$2(ServerModel.this, onSelect, onFavorite, z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -151,14 +146,12 @@ public final class ServerItemKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ServerItem$lambda$0$0(Function1 function1, ServerModel serverModel) {
         function1.invoke(serverModel);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ServerItem$lambda$1(long j, long j2, final ServerModel serverModel, final Function1 function1, BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit ServerItem$lambda$1(long j, long j2, final ServerModel serverModel, final Function1 function1, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C43@1902L1527:ServerItem.kt#2ojkxh");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -239,8 +232,8 @@ public final class ServerItemKt {
             boolean changed = composer.changed(function1) | composer.changedInstance(serverModel);
             Object rememberedValue = composer.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.ServerItemKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ServerItem$lambda$1$0$1$0;
                         ServerItem$lambda$1$0$1$0 = ServerItemKt.ServerItem$lambda$1$0$1$0(Function1.this, serverModel);
@@ -264,7 +257,6 @@ public final class ServerItemKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ServerItem$lambda$1$0$1$0(Function1 function1, ServerModel serverModel) {
         function1.invoke(serverModel);
         return Unit.INSTANCE;
@@ -342,7 +334,7 @@ public final class ServerItemKt {
             long sp = TextUnitKt.getSp(0.6d);
             TextUnitKt.m8367checkArithmeticR2X_6o(sp);
             str3 = str;
-            TextKt.m3157TextNvy7gAk(str3, null, m5385getWhite0d7_KjU, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(21.0f), startRestartGroup, i4), null, null, null, TextUnitKt.pack(TextUnit.m8352getRawTypeimpl(sp), -TextUnit.m8354getValueimpl(sp)), null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(22.0f), startRestartGroup, i4), 0, false, 0, 0, null, labelMedium, startRestartGroup, (i3 & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 0, 128746);
+            TextKt.m3157TextNvy7gAk(str3, null, m5385getWhite0d7_KjU, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(21.0f), startRestartGroup, i4), null, null, null, TextUnitKt.pack(TextUnit.m8352getRawTypeimpl(sp), -TextUnit.m8354getValueimpl(sp)), null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(22.0f), startRestartGroup, i4), 0, false, 0, 0, null, labelMedium, startRestartGroup, (i3 & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 0, 128746);
             startRestartGroup = startRestartGroup;
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -356,8 +348,8 @@ public final class ServerItemKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerItemKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerItemKt.ServerName$lambda$1(str3, str2, modifier, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -416,8 +408,8 @@ public final class ServerItemKt {
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 129289880, "C118@4492L10,119@4537L13,120@4577L13,116@4401L190,123@4702L10,124@4747L13,121@4600L212:ServerItem.kt#2ojkxh");
             composer2 = startRestartGroup;
-            TextKt.m3157TextNvy7gAk(String.valueOf(i), null, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(21.0f), startRestartGroup, 6), null, null, null, 0L, null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(21.0f), startRestartGroup, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 129002);
-            TextKt.m3157TextNvy7gAk(" / " + i2, OffsetKt.m1010offsetVpY3zN4$default(Modifier.Companion, 0.0f, Dp.m8160constructorimpl(-Dp.m8160constructorimpl(1.0f)), 1, null), Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.5f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(15.0f), composer2, 6), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, 6).getBodySmall(), composer2, 432, 0, 131048);
+            TextKt.m3157TextNvy7gAk(String.valueOf(i), null, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(21.0f), startRestartGroup, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(21.0f), startRestartGroup, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 129002);
+            TextKt.m3157TextNvy7gAk(" / " + i2, OffsetKt.m1010offsetVpY3zN4$default(Modifier.Companion, 0.0f, Dp.m8160constructorimpl(-Dp.m8160constructorimpl(1.0f)), 1, null), Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.5f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(15.0f), composer2, 6), null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, 6).getBodySmall(), composer2, 432, 0, 131048);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             composer2.endNode();
@@ -430,8 +422,8 @@ public final class ServerItemKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerItemKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerItemKt.ServerOnline$lambda$1(i, i2, modifier, i3, (Composer) obj, ((Integer) obj2).intValue());
                 }

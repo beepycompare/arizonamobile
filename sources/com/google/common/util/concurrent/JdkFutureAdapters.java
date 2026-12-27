@@ -8,7 +8,6 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class JdkFutureAdapters {
     public static <V> ListenableFuture<V> listenInPoolThread(Future<V> future) {
         if (future instanceof ListenableFuture) {
@@ -25,9 +24,7 @@ public final class JdkFutureAdapters {
         return new ListenableFutureAdapter(future, executor);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ListenableFutureAdapter<V> extends ForwardingFuture<V> implements ListenableFuture<V> {
+    private static class ListenableFutureAdapter<V> extends ForwardingFuture<V> implements ListenableFuture<V> {
         private static final Executor defaultAdapterExecutor;
         private static final ThreadFactory threadFactory;
         private final Executor adapterExecutor;
@@ -52,32 +49,29 @@ public final class JdkFutureAdapters {
             this.adapterExecutor = (Executor) Preconditions.checkNotNull(adapterExecutor);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.util.concurrent.ForwardingFuture, com.google.common.collect.ForwardingObject
+        @Override
         public Future<V> delegate() {
             return this.delegate;
         }
 
-        @Override // com.google.common.util.concurrent.ListenableFuture
+        @Override
         public void addListener(Runnable listener, Executor exec) {
             this.executionList.add(listener, exec);
             if (this.hasListeners.compareAndSet(false, true)) {
                 if (this.delegate.isDone()) {
                     this.executionList.execute();
                 } else {
-                    this.adapterExecutor.execute(new Runnable() { // from class: com.google.common.util.concurrent.JdkFutureAdapters$ListenableFutureAdapter$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
+                    this.adapterExecutor.execute(new Runnable() {
+                        @Override
                         public final void run() {
-                            JdkFutureAdapters.ListenableFutureAdapter.this.m9733x6e801c7a();
+                            JdkFutureAdapters.ListenableFutureAdapter.this.m9734x6e801c7a();
                         }
                     });
                 }
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$addListener$0$com-google-common-util-concurrent-JdkFutureAdapters$ListenableFutureAdapter  reason: not valid java name */
-        public /* synthetic */ void m9733x6e801c7a() {
+        void m9734x6e801c7a() {
             try {
                 Uninterruptibles.getUninterruptibly(this.delegate);
             } catch (Throwable unused) {

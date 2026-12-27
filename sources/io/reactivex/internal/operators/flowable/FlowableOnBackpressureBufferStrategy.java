@@ -15,7 +15,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowableWithUpstream<T, T> {
     final long bufferSize;
     final Action onOverflow;
@@ -28,12 +27,11 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
         this.strategy = backpressureOverflowStrategy;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new OnBackpressureBufferStrategySubscriber(subscriber, this.onOverflow, this.strategy, this.bufferSize));
     }
 
-    /* loaded from: classes5.dex */
     static final class OnBackpressureBufferStrategySubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 3240706908776709697L;
         final long bufferSize;
@@ -54,7 +52,7 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
             this.bufferSize = j;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -63,7 +61,7 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             boolean z;
             boolean z2;
@@ -111,7 +109,7 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -122,13 +120,13 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -136,7 +134,7 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
@@ -151,117 +149,109 @@ public final class FlowableOnBackpressureBufferStrategy<T> extends AbstractFlowa
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:34:0x0050, code lost:
-            if (r10 != 0) goto L55;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:36:0x0054, code lost:
-            if (r14.cancelled == false) goto L33;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:37:0x0056, code lost:
-            clear(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:38:0x0059, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:39:0x005a, code lost:
-            r4 = r14.done;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:40:0x005c, code lost:
-            monitor-enter(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:41:0x005d, code lost:
-            r5 = r0.isEmpty();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:42:0x0061, code lost:
-            monitor-exit(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:43:0x0062, code lost:
-            if (r4 == false) goto L55;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:44:0x0064, code lost:
-            r4 = r14.error;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:45:0x0066, code lost:
-            if (r4 == null) goto L41;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:46:0x0068, code lost:
-            clear(r0);
-            r1.onError(r4);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:47:0x006e, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:48:0x006f, code lost:
-            if (r5 == false) goto L55;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:49:0x0071, code lost:
-            r1.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:50:0x0074, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:55:0x007a, code lost:
-            if (r8 == 0) goto L58;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:56:0x007c, code lost:
-            io.reactivex.internal.util.BackpressureHelper.produced(r14.requested, r8);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:57:0x0081, code lost:
-            r3 = addAndGet(-r3);
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drain() {
-            T poll;
-            if (getAndIncrement() != 0) {
-                return;
-            }
-            Deque<T> deque = this.deque;
-            Subscriber<? super T> subscriber = this.downstream;
-            int i = 1;
-            do {
-                long j = this.requested.get();
-                long j2 = 0;
-                while (true) {
-                    int i2 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
-                    if (i2 == 0) {
-                        break;
-                    } else if (this.cancelled) {
-                        clear(deque);
-                        return;
-                    } else {
-                        boolean z = this.done;
-                        synchronized (deque) {
-                            poll = deque.poll();
-                        }
-                        boolean z2 = poll == null;
-                        if (z) {
-                            Throwable th = this.error;
-                            if (th != null) {
-                                clear(deque);
-                                subscriber.onError(th);
-                                return;
-                            } else if (z2) {
-                                subscriber.onComplete();
-                                return;
-                            }
-                        }
-                        if (z2) {
-                            break;
-                        }
-                        subscriber.onNext(poll);
-                        j2++;
-                    }
-                }
-            } while (i != 0);
+            /*
+                r14 = this;
+                int r0 = r14.getAndIncrement()
+                if (r0 == 0) goto L8
+                goto L88
+            L8:
+                java.util.Deque<T> r0 = r14.deque
+                org.reactivestreams.Subscriber<? super T> r1 = r14.downstream
+                r2 = 1
+                r3 = r2
+            Le:
+                java.util.concurrent.atomic.AtomicLong r4 = r14.requested
+                long r4 = r4.get()
+                r6 = 0
+                r8 = r6
+            L17:
+                int r10 = (r8 > r4 ? 1 : (r8 == r4 ? 0 : -1))
+                if (r10 == 0) goto L50
+                boolean r11 = r14.cancelled
+                if (r11 == 0) goto L23
+                r14.clear(r0)
+                return
+            L23:
+                boolean r11 = r14.done
+                monitor-enter(r0)
+                java.lang.Object r12 = r0.poll()     // Catch: java.lang.Throwable -> L4d
+                monitor-exit(r0)     // Catch: java.lang.Throwable -> L4d
+                if (r12 != 0) goto L2f
+                r13 = r2
+                goto L30
+            L2f:
+                r13 = 0
+            L30:
+                if (r11 == 0) goto L43
+                java.lang.Throwable r11 = r14.error
+                if (r11 == 0) goto L3d
+                r14.clear(r0)
+                r1.onError(r11)
+                return
+            L3d:
+                if (r13 == 0) goto L43
+                r1.onComplete()
+                return
+            L43:
+                if (r13 == 0) goto L46
+                goto L50
+            L46:
+                r1.onNext(r12)
+                r10 = 1
+                long r8 = r8 + r10
+                goto L17
+            L4d:
+                r14 = move-exception
+                monitor-exit(r0)     // Catch: java.lang.Throwable -> L4d
+                throw r14
+            L50:
+                if (r10 != 0) goto L78
+                boolean r4 = r14.cancelled
+                if (r4 == 0) goto L5a
+                r14.clear(r0)
+                return
+            L5a:
+                boolean r4 = r14.done
+                monitor-enter(r0)
+                boolean r5 = r0.isEmpty()     // Catch: java.lang.Throwable -> L75
+                monitor-exit(r0)     // Catch: java.lang.Throwable -> L75
+                if (r4 == 0) goto L78
+                java.lang.Throwable r4 = r14.error
+                if (r4 == 0) goto L6f
+                r14.clear(r0)
+                r1.onError(r4)
+                return
+            L6f:
+                if (r5 == 0) goto L78
+                r1.onComplete()
+                return
+            L75:
+                r14 = move-exception
+                monitor-exit(r0)     // Catch: java.lang.Throwable -> L75
+                throw r14
+            L78:
+                int r4 = (r8 > r6 ? 1 : (r8 == r6 ? 0 : -1))
+                if (r4 == 0) goto L81
+                java.util.concurrent.atomic.AtomicLong r4 = r14.requested
+                io.reactivex.internal.util.BackpressureHelper.produced(r4, r8)
+            L81:
+                int r3 = -r3
+                int r3 = r14.addAndGet(r3)
+                if (r3 != 0) goto Le
+            L88:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableOnBackpressureBufferStrategy.OnBackpressureBufferStrategySubscriber.drain():void");
         }
     }
 
-    /* renamed from: io.reactivex.internal.operators.flowable.FlowableOnBackpressureBufferStrategy$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$io$reactivex$BackpressureOverflowStrategy;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$io$reactivex$BackpressureOverflowStrategy;
 
         static {
             int[] iArr = new int[BackpressureOverflowStrategy.values().length];

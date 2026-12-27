@@ -47,12 +47,10 @@ import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import androidx.core.view.ViewCompat;
 import androidx.cursoradapter.widget.CursorAdapter;
 import androidx.customview.view.AbsSavedState;
-import androidx.media3.extractor.ts.PsExtractor;
 import com.google.android.gms.actions.SearchIntents;
 import java.lang.reflect.Method;
 import java.util.WeakHashMap;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* loaded from: classes.dex */
 public class SearchView extends LinearLayoutCompat implements CollapsibleActionView {
     static final boolean DBG = false;
     private static final String IME_OPTION_NO_MICROPHONE = "nm";
@@ -109,26 +107,22 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
     private boolean mVoiceButtonEnabled;
     private final Intent mVoiceWebSearchIntent;
 
-    /* loaded from: classes.dex */
     public interface OnCloseListener {
         boolean onClose();
     }
 
-    /* loaded from: classes.dex */
     public interface OnQueryTextListener {
         boolean onQueryTextChange(String str);
 
         boolean onQueryTextSubmit(String str);
     }
 
-    /* loaded from: classes.dex */
     public interface OnSuggestionListener {
         boolean onSuggestionClick(int i);
 
         boolean onSuggestionSelect(int i);
     }
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<SearchView> {
         private int mIconifiedByDefaultId;
         private int mImeOptionsId;
@@ -136,7 +130,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         private boolean mPropertiesMapped = false;
         private int mQueryHintId;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mImeOptionsId = propertyMapper.mapInt("imeOptions", 16843364);
             this.mMaxWidthId = propertyMapper.mapInt("maxWidth", 16843039);
@@ -145,7 +139,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(SearchView searchView, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -175,14 +169,14 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         this.mSearchSrtTextViewBoundsExpanded = new Rect();
         this.mTemp = new int[2];
         this.mTemp2 = new int[2];
-        this.mUpdateDrawableStateRunnable = new Runnable() { // from class: androidx.appcompat.widget.SearchView.1
-            @Override // java.lang.Runnable
+        this.mUpdateDrawableStateRunnable = new Runnable() {
+            @Override
             public void run() {
                 SearchView.this.updateFocusedState();
             }
         };
-        this.mReleaseCursorRunnable = new Runnable() { // from class: androidx.appcompat.widget.SearchView.2
-            @Override // java.lang.Runnable
+        this.mReleaseCursorRunnable = new Runnable() {
+            @Override
             public void run() {
                 if (SearchView.this.mSuggestionsAdapter instanceof SuggestionsAdapter) {
                     SearchView.this.mSuggestionsAdapter.changeCursor(null);
@@ -190,8 +184,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             }
         };
         this.mOutsideDrawablesCache = new WeakHashMap<>();
-        View.OnClickListener onClickListener = new View.OnClickListener() { // from class: androidx.appcompat.widget.SearchView.5
-            @Override // android.view.View.OnClickListener
+        View.OnClickListener onClickListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 ImageView imageView = SearchView.this.mSearchButton;
                 SearchView searchView = SearchView.this;
@@ -221,8 +215,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             }
         };
         this.mOnClickListener = onClickListener;
-        this.mTextKeyListener = new View.OnKeyListener() { // from class: androidx.appcompat.widget.SearchView.6
-            @Override // android.view.View.OnKeyListener
+        this.mTextKeyListener = new View.OnKeyListener() {
+            @Override
             public boolean onKey(View view, int i2, KeyEvent keyEvent) {
                 if (SearchView.this.mSearchable == null) {
                     return false;
@@ -239,42 +233,42 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
                 return false;
             }
         };
-        TextView.OnEditorActionListener onEditorActionListener = new TextView.OnEditorActionListener() { // from class: androidx.appcompat.widget.SearchView.7
-            @Override // android.widget.TextView.OnEditorActionListener
+        TextView.OnEditorActionListener onEditorActionListener = new TextView.OnEditorActionListener() {
+            @Override
             public boolean onEditorAction(TextView textView, int i2, KeyEvent keyEvent) {
                 SearchView.this.onSubmitQuery();
                 return true;
             }
         };
         this.mOnEditorActionListener = onEditorActionListener;
-        AdapterView.OnItemClickListener onItemClickListener = new AdapterView.OnItemClickListener() { // from class: androidx.appcompat.widget.SearchView.8
-            @Override // android.widget.AdapterView.OnItemClickListener
+        AdapterView.OnItemClickListener onItemClickListener = new AdapterView.OnItemClickListener() {
+            @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i2, long j) {
                 SearchView.this.onItemClicked(i2, 0, null);
             }
         };
         this.mOnItemClickListener = onItemClickListener;
-        AdapterView.OnItemSelectedListener onItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: androidx.appcompat.widget.SearchView.9
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+        AdapterView.OnItemSelectedListener onItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+            @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
             }
 
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+            @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i2, long j) {
                 SearchView.this.onItemSelected(i2);
             }
         };
         this.mOnItemSelectedListener = onItemSelectedListener;
-        this.mTextWatcher = new TextWatcher() { // from class: androidx.appcompat.widget.SearchView.10
-            @Override // android.text.TextWatcher
+        this.mTextWatcher = new TextWatcher() {
+            @Override
             public void afterTextChanged(Editable editable) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
                 SearchView.this.onTextChanged(charSequence);
             }
@@ -321,8 +315,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         searchAutoComplete.setOnItemClickListener(onItemClickListener);
         searchAutoComplete.setOnItemSelectedListener(onItemSelectedListener);
         searchAutoComplete.setOnKeyListener(this.mTextKeyListener);
-        searchAutoComplete.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: androidx.appcompat.widget.SearchView.3
-            @Override // android.view.View.OnFocusChangeListener
+        searchAutoComplete.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
             public void onFocusChange(View view, boolean z) {
                 if (SearchView.this.mOnQueryTextFocusChangeListener != null) {
                     SearchView.this.mOnQueryTextFocusChangeListener.onFocusChange(SearchView.this, z);
@@ -356,8 +350,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         View findViewById3 = findViewById(searchAutoComplete.getDropDownAnchor());
         this.mDropDownAnchor = findViewById3;
         if (findViewById3 != null) {
-            findViewById3.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.appcompat.widget.SearchView.4
-                @Override // android.view.View.OnLayoutChangeListener
+            findViewById3.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
                 public void onLayoutChange(View view, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
                     SearchView.this.adjustDropDownSizeAndPosition();
                 }
@@ -367,13 +361,11 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         updateQueryHint();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSuggestionRowLayout() {
+    int getSuggestionRowLayout() {
         return this.mSuggestionRowLayout;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSuggestionCommitIconResId() {
+    int getSuggestionCommitIconResId() {
         return this.mSuggestionCommitIconResId;
     }
 
@@ -411,7 +403,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         return this.mSearchSrcTextView.getInputType();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean requestFocus(int i, Rect rect) {
         if (!this.mClearingFocus && isFocusable()) {
             if (!isIconified()) {
@@ -426,7 +418,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void clearFocus() {
         this.mClearingFocus = true;
         super.clearFocus();
@@ -553,9 +545,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         return this.mMaxWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         int i3;
         if (isIconified()) {
             super.onMeasure(i, i2);
@@ -584,9 +575,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (z) {
             getChildBoundsWithinSearchView(this.mSearchSrcTextView, this.mSearchSrcTextViewBounds);
@@ -692,15 +682,14 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         removeCallbacks(this.mUpdateDrawableStateRunnable);
         post(this.mReleaseCursorRunnable);
         super.onDetachedFromWindow();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onQueryRefine(CharSequence charSequence) {
+    protected void onQueryRefine(CharSequence charSequence) {
         setQuery(charSequence);
     }
 
@@ -861,13 +850,13 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onWindowFocusChanged(boolean z) {
         super.onWindowFocusChanged(z);
         postUpdateFocusedState();
     }
 
-    @Override // androidx.appcompat.view.CollapsibleActionView
+    @Override
     public void onActionViewCollapsed() {
         setQuery("", false);
         clearFocus();
@@ -876,7 +865,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         this.mExpandedInActionView = false;
     }
 
-    @Override // androidx.appcompat.view.CollapsibleActionView
+    @Override
     public void onActionViewExpanded() {
         if (this.mExpandedInActionView) {
             return;
@@ -889,22 +878,19 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         setIconified(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.appcompat.widget.SearchView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -920,7 +906,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             this.isIconified = ((Boolean) parcel.readValue(null)).booleanValue();
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeValue(Boolean.valueOf(this.isIconified));
@@ -931,14 +917,14 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.isIconified = isIconified();
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -1147,7 +1133,6 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         return context.getResources().getConfiguration().orientation == 2;
     }
 
-    /* loaded from: classes.dex */
     private static class UpdatableTouchDelegate extends TouchDelegate {
         private final Rect mActualBounds;
         private boolean mDelegateTargeted;
@@ -1175,7 +1160,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             this.mActualBounds.set(rect2);
         }
 
-        @Override // android.view.TouchDelegate
+        @Override
         public boolean onTouchEvent(MotionEvent motionEvent) {
             boolean z;
             boolean z2;
@@ -1220,18 +1205,17 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         }
     }
 
-    /* loaded from: classes.dex */
     public static class SearchAutoComplete extends AppCompatAutoCompleteTextView {
         private boolean mHasPendingShowSoftInputRequest;
         final Runnable mRunShowSoftInputIfNecessary;
         private SearchView mSearchView;
         private int mThreshold;
 
-        @Override // android.widget.AutoCompleteTextView
+        @Override
         public void performCompletion() {
         }
 
-        @Override // android.widget.AutoCompleteTextView
+        @Override
         protected void replaceText(CharSequence charSequence) {
         }
 
@@ -1245,8 +1229,8 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
 
         public SearchAutoComplete(Context context, AttributeSet attributeSet, int i) {
             super(context, attributeSet, i);
-            this.mRunShowSoftInputIfNecessary = new Runnable() { // from class: androidx.appcompat.widget.SearchView.SearchAutoComplete.1
-                @Override // java.lang.Runnable
+            this.mRunShowSoftInputIfNecessary = new Runnable() {
+                @Override
                 public void run() {
                     SearchAutoComplete.this.showSoftInputIfNecessary();
                 }
@@ -1254,7 +1238,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             this.mThreshold = getThreshold();
         }
 
-        @Override // android.view.View
+        @Override
         protected void onFinishInflate() {
             super.onFinishInflate();
             setMinWidth((int) TypedValue.applyDimension(1, getSearchViewTextMinWidthDp(), getResources().getDisplayMetrics()));
@@ -1264,7 +1248,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             this.mSearchView = searchView;
         }
 
-        @Override // android.widget.AutoCompleteTextView
+        @Override
         public void setThreshold(int i) {
             super.setThreshold(i);
             this.mThreshold = i;
@@ -1274,7 +1258,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             return TextUtils.getTrimmedLength(getText()) == 0;
         }
 
-        @Override // android.widget.AutoCompleteTextView, android.widget.TextView, android.view.View
+        @Override
         public void onWindowFocusChanged(boolean z) {
             super.onWindowFocusChanged(z);
             if (z && this.mSearchView.hasFocus() && getVisibility() == 0) {
@@ -1285,18 +1269,18 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             }
         }
 
-        @Override // android.widget.AutoCompleteTextView, android.widget.TextView, android.view.View
+        @Override
         protected void onFocusChanged(boolean z, int i, Rect rect) {
             super.onFocusChanged(z, i, rect);
             this.mSearchView.onTextFocusChanged();
         }
 
-        @Override // android.widget.AutoCompleteTextView
+        @Override
         public boolean enoughToFilter() {
             return this.mThreshold <= 0 || super.enoughToFilter();
         }
 
-        @Override // android.widget.AutoCompleteTextView, android.widget.TextView, android.view.View
+        @Override
         public boolean onKeyPreIme(int i, KeyEvent keyEvent) {
             if (i == 4) {
                 if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
@@ -1325,12 +1309,18 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             int i = configuration.screenWidthDp;
             int i2 = configuration.screenHeightDp;
             if (i < 960 || i2 < 720 || configuration.orientation != 2) {
-                return i < 600 ? (i < 640 || i2 < 480) ? RodinaTrainSpeedGaugeView.MAX_SPEED_KMH : PsExtractor.AUDIO_STREAM : PsExtractor.AUDIO_STREAM;
+                if (i < 600) {
+                    if (i < 640 || i2 < 480) {
+                        return RodinaTrainSpeedGaugeView.MAX_SPEED_KMH;
+                    }
+                    return 192;
+                }
+                return 192;
             }
             return 256;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatAutoCompleteTextView, android.widget.TextView, android.view.View
+        @Override
         public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
             InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
             if (this.mHasPendingShowSoftInputRequest) {
@@ -1375,9 +1365,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class PreQAutoCompleteTextViewReflector {
+    private static class PreQAutoCompleteTextViewReflector {
         private Method mDoAfterTextChanged;
         private Method mDoBeforeTextChanged;
         private Method mEnsureImeVisible;
@@ -1447,9 +1435,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 

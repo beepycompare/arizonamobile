@@ -5,7 +5,6 @@ import com.google.common.base.Supplier;
 import com.google.common.collect.ForwardingSet;
 import java.util.Set;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class InvalidatableSet<E> extends ForwardingSet<E> {
     private final Set<E> delegate;
     private final Supplier<String> errorMessage;
@@ -15,8 +14,7 @@ final class InvalidatableSet<E> extends ForwardingSet<E> {
         return new InvalidatableSet<>((Set) Preconditions.checkNotNull(delegate), (Supplier) Preconditions.checkNotNull(validator), (Supplier) Preconditions.checkNotNull(errorMessage));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public Set<E> delegate() {
         validate();
         return this.delegate;
@@ -28,7 +26,7 @@ final class InvalidatableSet<E> extends ForwardingSet<E> {
         this.errorMessage = errorMessage;
     }
 
-    @Override // com.google.common.collect.ForwardingSet, java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         return this.delegate.hashCode();
     }

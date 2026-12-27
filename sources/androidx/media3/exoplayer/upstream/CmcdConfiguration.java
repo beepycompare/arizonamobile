@@ -11,7 +11,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.UUID;
-/* loaded from: classes3.dex */
 public final class CmcdConfiguration {
     public static final String CMCD_QUERY_PARAMETER_KEY = "CMCD";
     public static final String KEY_BITRATE = "br";
@@ -47,28 +46,24 @@ public final class CmcdConfiguration {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface CmcdKey {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface DataTransmissionMode {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface HeaderKey {
     }
 
-    /* loaded from: classes3.dex */
     public interface Factory {
-        public static final Factory DEFAULT = new Factory() { // from class: androidx.media3.exoplayer.upstream.CmcdConfiguration$Factory$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.upstream.CmcdConfiguration.Factory
+        public static final Factory DEFAULT = new Factory() {
+            @Override
             public final CmcdConfiguration createCmcdConfiguration(MediaItem mediaItem) {
                 return CmcdConfiguration.Factory.lambda$static$0(mediaItem);
             }
@@ -76,7 +71,7 @@ public final class CmcdConfiguration {
 
         CmcdConfiguration createCmcdConfiguration(MediaItem mediaItem);
 
-        static /* synthetic */ CmcdConfiguration lambda$static$0(MediaItem mediaItem) {
+        static CmcdConfiguration lambda$static$0(MediaItem mediaItem) {
             String str;
             String uuid = UUID.randomUUID().toString();
             if (mediaItem.mediaId != null) {
@@ -84,12 +79,11 @@ public final class CmcdConfiguration {
             } else {
                 str = "";
             }
-            return new CmcdConfiguration(uuid, str, new RequestConfig() { // from class: androidx.media3.exoplayer.upstream.CmcdConfiguration.Factory.1
+            return new CmcdConfiguration(uuid, str, new RequestConfig() {
             });
         }
     }
 
-    /* loaded from: classes3.dex */
     public interface RequestConfig {
         default int getRequestedMaximumThroughputKbps(int i) {
             return C.RATE_UNSET_INT;

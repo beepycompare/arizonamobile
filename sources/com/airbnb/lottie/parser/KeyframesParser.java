@@ -7,15 +7,13 @@ import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 class KeyframesParser {
     static JsonReader.Options NAMES = JsonReader.Options.of("k");
 
     private KeyframesParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> List<Keyframe<T>> parse(JsonReader jsonReader, LottieComposition lottieComposition, float f, ValueParser<T> valueParser, boolean z) throws IOException {
+    static <T> List<Keyframe<T>> parse(JsonReader jsonReader, LottieComposition lottieComposition, float f, ValueParser<T> valueParser, boolean z) throws IOException {
         JsonReader jsonReader2;
         LottieComposition lottieComposition2;
         float f2;

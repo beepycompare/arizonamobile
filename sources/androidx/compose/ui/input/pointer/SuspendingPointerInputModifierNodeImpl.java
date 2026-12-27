@@ -19,7 +19,6 @@ import kotlin.Deprecated;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.Result;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.ContinuationKt;
@@ -36,9 +35,7 @@ import kotlinx.coroutines.CancellableContinuation;
 import kotlinx.coroutines.CancellableContinuationImpl;
 import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
-/* compiled from: SuspendingPointerInputFilter.kt */
 @Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004:\u0001_B=\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0006\u0012\u0014\b\u0002\u0010\b\u001a\u000e\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u0006\u0018\u00010\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\f\u0010\rBZ\b\u0017\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006\u0012\u0012\u0010\b\u001a\u000e\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u0006\u0018\u00010\t\u0012'\u0010\u000e\u001a#\b\u0001\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u000f¢\u0006\u0002\b\u0012¢\u0006\u0004\b\f\u0010\u0013J\b\u0010I\u001a\u00020\u0011H\u0016J\b\u0010J\u001a\u00020\u0011H\u0016J\b\u0010K\u001a\u00020\u0011H\u0016J\b\u0010L\u001a\u00020\u0011H\u0016J?\u0010M\u001a\u00020\u00112\b\u0010\u0005\u001a\u0004\u0018\u00010\u00062\b\u0010\u0007\u001a\u0004\u0018\u00010\u00062\u0012\u0010\b\u001a\u000e\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u0006\u0018\u00010\t2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0004\bN\u0010\rJ-\u0010O\u001a\u00020\u00112\u0006\u0010P\u001a\u00020Q2\u001a\u0010R\u001a\u0016\u0012\f\u0012\n\u0012\u0002\b\u000308R\u00020\u0000\u0012\u0004\u0012\u00020\u00110SH\u0082\bJ\u0018\u0010T\u001a\u00020\u00112\u0006\u0010U\u001a\u0002052\u0006\u0010P\u001a\u00020QH\u0002J'\u0010V\u001a\u00020\u00112\u0006\u0010U\u001a\u0002052\u0006\u0010P\u001a\u00020Q2\u0006\u0010W\u001a\u00020/H\u0016¢\u0006\u0004\bX\u0010YJ\b\u0010Z\u001a\u00020\u0011H\u0016J=\u0010[\u001a\u0002H\\\"\u0004\b\u0000\u0010\\2'\u0010R\u001a#\b\u0001\u0012\u0004\u0012\u00020]\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\\0\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u000f¢\u0006\u0002\b\u0012H\u0096@¢\u0006\u0002\u0010^R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\b\u001a\u000e\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u0006\u0018\u00010\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0014R3\u0010\u0015\u001a%\b\u0001\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0018\u00010\u000f¢\u0006\u0002\b\u0012X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0016R\u000e\u0010\u0017\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000Rl\u0010\u0019\u001a#\b\u0001\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u000f¢\u0006\u0002\b\u00122'\u0010\u0018\u001a#\b\u0001\u0012\u0004\u0012\u00020\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u000f¢\u0006\u0002\b\u00128V@VX\u0097\u000e¢\u0006\u0012\u0012\u0004\b\u001a\u0010\u001b\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR$\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u000b8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u0014\u0010$\u001a\u00020%8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b&\u0010'R\u0014\u0010(\u001a\u00020%8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b)\u0010'R\u0014\u0010*\u001a\u00020+8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b,\u0010-R\u0014\u0010.\u001a\u00020/8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b0\u00101R\u0010\u00102\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u00106\u001a\u0010\u0012\f\u0012\n\u0012\u0002\b\u000308R\u00020\u000007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00109\u001a\u00060\u0006j\u0002`:X\u0082\u0004¢\u0006\u0004\n\u0002\u0010;R\u001c\u0010<\u001a\u0010\u0012\f\u0012\n\u0012\u0002\b\u000308R\u00020\u000007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010=\u001a\u0004\u0018\u000105X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010>\u001a\u00020/X\u0082\u000e¢\u0006\u0004\n\u0002\u0010?R\u0014\u0010@\u001a\u00020A8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bB\u00101R\u001a\u0010C\u001a\u00020DX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u0010F\"\u0004\bG\u0010H¨\u0006`"}, d2 = {"Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNode;", "Landroidx/compose/ui/input/pointer/PointerInputScope;", "Landroidx/compose/ui/unit/Density;", "key1", "", "key2", UserMetadata.KEYDATA_FILENAME, "", "pointerInputEventHandler", "Landroidx/compose/ui/input/pointer/PointerInputEventHandler;", "<init>", "(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;Landroidx/compose/ui/input/pointer/PointerInputEventHandler;)V", "pointerInputEvent", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "Lkotlin/ExtensionFunctionType;", "(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V", "[Ljava/lang/Object;", "_deprecatedPointerInputHandler", "Lkotlin/jvm/functions/Function2;", "_pointerInputEventHandler", "value", "pointerInputHandler", "getPointerInputHandler$annotations", "()V", "getPointerInputHandler", "()Lkotlin/jvm/functions/Function2;", "setPointerInputHandler", "(Lkotlin/jvm/functions/Function2;)V", "getPointerInputEventHandler", "()Landroidx/compose/ui/input/pointer/PointerInputEventHandler;", "setPointerInputEventHandler", "(Landroidx/compose/ui/input/pointer/PointerInputEventHandler;)V", "density", "", "getDensity", "()F", "fontScale", "getFontScale", "viewConfiguration", "Landroidx/compose/ui/platform/ViewConfiguration;", "getViewConfiguration", "()Landroidx/compose/ui/platform/ViewConfiguration;", "size", "Landroidx/compose/ui/unit/IntSize;", "getSize-YbymL2g", "()J", "pointerInputJob", "Lkotlinx/coroutines/Job;", "currentEvent", "Landroidx/compose/ui/input/pointer/PointerEvent;", "pointerHandlers", "Landroidx/compose/runtime/collection/MutableVector;", "Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine;", "pointerHandlersLock", "Landroidx/compose/ui/platform/SynchronizedObject;", "Ljava/lang/Object;", "dispatchingPointerHandlers", "lastPointerEvent", "boundsSize", "J", "extendedTouchPadding", "Landroidx/compose/ui/geometry/Size;", "getExtendedTouchPadding-NH-jbRc", "interceptOutOfBoundsChildEvents", "", "getInterceptOutOfBoundsChildEvents", "()Z", "setInterceptOutOfBoundsChildEvents", "(Z)V", "onDetach", "onDensityChange", "onViewConfigurationChange", "resetPointerInputHandler", "update", "update$ui", "forEachCurrentPointerHandler", "pass", "Landroidx/compose/ui/input/pointer/PointerEventPass;", "block", "Lkotlin/Function1;", "dispatchPointerEvent", "pointerEvent", "onPointerEvent", "bounds", "onPointerEvent-H0pRuoY", "(Landroidx/compose/ui/input/pointer/PointerEvent;Landroidx/compose/ui/input/pointer/PointerEventPass;J)V", "onCancelPointerInput", "awaitPointerEventScope", "R", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;", "(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "PointerEventHandlerCoroutine", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node implements SuspendingPointerInputModifierNode, PointerInputScope, Density {
     public static final int $stable = 0;
     private Function2<? super PointerInputScope, ? super Continuation<? super Unit>, ? extends Object> _deprecatedPointerInputHandler;
@@ -55,11 +52,9 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
     private final Object pointerHandlersLock;
     private Job pointerInputJob;
 
-    /* compiled from: SuspendingPointerInputFilter.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[PointerEventPass.values().length];
@@ -80,7 +75,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
     }
 
     @Deprecated(message = "Super property deprecated")
-    public static /* synthetic */ void getPointerInputHandler$annotations() {
+    public static void getPointerInputHandler$annotations() {
     }
 
     public SuspendingPointerInputModifierNodeImpl(Object obj, Object obj2, Object[] objArr, PointerInputEventHandler pointerInputEventHandler) {
@@ -98,14 +93,14 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
         this.boundsSize = IntSize.Companion.m8336getZeroYbymL2g();
     }
 
-    public /* synthetic */ SuspendingPointerInputModifierNodeImpl(Object obj, Object obj2, Object[] objArr, PointerInputEventHandler pointerInputEventHandler, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public SuspendingPointerInputModifierNodeImpl(Object obj, Object obj2, Object[] objArr, PointerInputEventHandler pointerInputEventHandler, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? null : obj, (i & 2) != 0 ? null : obj2, (i & 4) != 0 ? null : objArr, pointerInputEventHandler);
     }
 
     @Deprecated(message = "Exists to maintain compatibility with previous API shape")
     public SuspendingPointerInputModifierNodeImpl(Object obj, Object obj2, Object[] objArr, Function2<? super PointerInputScope, ? super Continuation<? super Unit>, ? extends Object> function2) {
-        this(obj, obj2, objArr, new PointerInputEventHandler() { // from class: androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.1
-            @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+        this(obj, obj2, objArr, new PointerInputEventHandler() {
+            @Override
             public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                 return Unit.INSTANCE;
             }
@@ -113,86 +108,84 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
         this._deprecatedPointerInputHandler = function2;
     }
 
-    @Override // androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
+    @Override
     public Function2<PointerInputScope, Continuation<? super Unit>, Object> getPointerInputHandler() {
         Function2 function2 = this._deprecatedPointerInputHandler;
         return function2 == null ? new SuspendingPointerInputModifierNodeImpl$pointerInputHandler$1(null) : function2;
     }
 
-    @Override // androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
+    @Override
     public void setPointerInputHandler(Function2<? super PointerInputScope, ? super Continuation<? super Unit>, ? extends Object> function2) {
         resetPointerInputHandler();
         this._deprecatedPointerInputHandler = function2;
     }
 
-    @Override // androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
+    @Override
     public void setPointerInputEventHandler(PointerInputEventHandler pointerInputEventHandler) {
         resetPointerInputHandler();
         this._deprecatedPointerInputHandler = null;
         this._pointerInputEventHandler = pointerInputEventHandler;
     }
 
-    @Override // androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
+    @Override
     public PointerInputEventHandler getPointerInputEventHandler() {
         return this._pointerInputEventHandler;
     }
 
-    @Override // androidx.compose.ui.unit.Density
+    @Override
     public float getDensity() {
         return DelegatableNodeKt.requireLayoutNode(this).getDensity().getDensity();
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
+    @Override
     public float getFontScale() {
         return DelegatableNodeKt.requireLayoutNode(this).getDensity().getFontScale();
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputScope
+    @Override
     public ViewConfiguration getViewConfiguration() {
         return DelegatableNodeKt.requireLayoutNode(this).getViewConfiguration();
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputScope
-    /* renamed from: getSize-YbymL2g */
+    @Override
     public long mo425getSizeYbymL2g() {
         return this.boundsSize;
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputScope
-    /* renamed from: getExtendedTouchPadding-NH-jbRc */
+    @Override
     public long mo424getExtendedTouchPaddingNHjbRc() {
         long j = mo435toSizeXkaWNTQ(getViewConfiguration().mo7050getMinimumTouchTargetSizeMYxV2XQ());
         long mo425getSizeYbymL2g = mo425getSizeYbymL2g();
         return Size.m5163constructorimpl((Float.floatToRawIntBits(Math.max(0.0f, Float.intBitsToFloat((int) (j >> 32)) - ((int) (mo425getSizeYbymL2g >> 32))) / 2.0f) << 32) | (Float.floatToRawIntBits(Math.max(0.0f, Float.intBitsToFloat((int) (j & 4294967295L)) - ((int) (mo425getSizeYbymL2g & 4294967295L))) / 2.0f) & 4294967295L));
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputScope
+    @Override
     public boolean getInterceptOutOfBoundsChildEvents() {
         return this.interceptOutOfBoundsChildEvents;
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputScope
+    @Override
     public void setInterceptOutOfBoundsChildEvents(boolean z) {
         this.interceptOutOfBoundsChildEvents = z;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         resetPointerInputHandler();
         super.onDetach();
     }
 
-    @Override // androidx.compose.ui.node.DelegatableNode, androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onDensityChange() {
         resetPointerInputHandler();
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onViewConfigurationChange() {
         resetPointerInputHandler();
     }
 
-    @Override // androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
+    @Override
     public void resetPointerInputHandler() {
         Job job = this.pointerInputJob;
         if (job != null) {
@@ -257,8 +250,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
         }
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
-    /* renamed from: onPointerEvent-H0pRuoY */
+    @Override
     public void mo257onPointerEventH0pRuoY(PointerEvent pointerEvent, PointerEventPass pointerEventPass, long j) {
         Job launch$default;
         this.boundsSize = j;
@@ -290,7 +282,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
         this.lastPointerEvent = pointerEvent;
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onCancelPointerInput() {
         PointerEvent pointerEvent = this.lastPointerEvent;
         if (pointerEvent == null) {
@@ -320,128 +312,110 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SuspendingPointerInputFilter.kt */
     @Metadata(d1 = {"\u0000¤\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u0003\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\b\u0082\u0004\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\u00020\u00032\b\u0012\u0004\u0012\u0002H\u00010\u0004B\u0015\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\n2\u0006\u0010\u001e\u001a\u00020\fJ\u0010\u0010\u001f\u001a\u00020\u001c2\b\u0010 \u001a\u0004\u0018\u00010!J\u001b\u0010&\u001a\u00020\u001c2\f\u0010'\u001a\b\u0012\u0004\u0012\u00028\u00000(H\u0016¢\u0006\u0002\u0010)J\u0016\u0010*\u001a\u00020\n2\u0006\u0010\u001e\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010+JG\u0010,\u001a\u0004\u0018\u0001H-\"\u0004\b\u0001\u0010-2\u0006\u0010.\u001a\u00020/2'\u00100\u001a#\b\u0001\u0012\u0004\u0012\u00020\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u0002H-0\u0004\u0012\u0006\u0012\u0004\u0018\u00010201¢\u0006\u0002\b3H\u0096@¢\u0006\u0002\u00104JE\u00105\u001a\u0002H-\"\u0004\b\u0001\u0010-2\u0006\u0010.\u001a\u00020/2'\u00100\u001a#\b\u0001\u0012\u0004\u0012\u00020\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u0002H-0\u0004\u0012\u0006\u0012\u0004\u0018\u00010201¢\u0006\u0002\b3H\u0096@¢\u0006\u0002\u00104J\u0014\u00106\u001a\u000207*\u000208H\u0097\u0001¢\u0006\u0004\b9\u0010:J\u0014\u00106\u001a\u000207*\u00020;H\u0097\u0001¢\u0006\u0004\b<\u0010=J\u0014\u0010>\u001a\u000208*\u000207H\u0097\u0001¢\u0006\u0004\b?\u0010@J\u0014\u0010>\u001a\u000208*\u00020AH\u0097\u0001¢\u0006\u0004\b?\u0010BJ\u0014\u0010>\u001a\u000208*\u00020;H\u0097\u0001¢\u0006\u0004\bC\u0010DJ\u0014\u0010E\u001a\u00020F*\u00020\u0019H\u0097\u0001¢\u0006\u0004\bG\u0010HJ\u0014\u0010I\u001a\u00020A*\u000208H\u0097\u0001¢\u0006\u0004\bJ\u0010BJ\u0014\u0010I\u001a\u00020A*\u00020;H\u0097\u0001¢\u0006\u0004\bK\u0010DJ\r\u0010L\u001a\u00020M*\u00020NH\u0097\u0001J\u0014\u0010O\u001a\u00020\u0019*\u00020FH\u0097\u0001¢\u0006\u0004\bP\u0010HJ\u0014\u0010Q\u001a\u00020;*\u000207H\u0097\u0001¢\u0006\u0004\bR\u0010SJ\u0014\u0010Q\u001a\u00020;*\u00020AH\u0097\u0001¢\u0006\u0004\bR\u0010TJ\u0014\u0010Q\u001a\u00020;*\u000208H\u0097\u0001¢\u0006\u0004\bU\u0010TR\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0014\u0010\u0010\u001a\u00020\u00118VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0014\u001a\u00020\u00158VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0017R\u0014\u0010\u0018\u001a\u00020\u00198VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0013R\u0014\u0010\"\u001a\u00020#X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u0014\u0010V\u001a\u00020A8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\bW\u0010XR\u0014\u0010Y\u001a\u00020A8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\bZ\u0010X¨\u0006["}, d2 = {"Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine;", "R", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;", "Landroidx/compose/ui/unit/Density;", "Lkotlin/coroutines/Continuation;", "completion", "<init>", "(Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl;Lkotlin/coroutines/Continuation;)V", "pointerAwaiter", "Lkotlinx/coroutines/CancellableContinuation;", "Landroidx/compose/ui/input/pointer/PointerEvent;", "awaitPass", "Landroidx/compose/ui/input/pointer/PointerEventPass;", "currentEvent", "getCurrentEvent", "()Landroidx/compose/ui/input/pointer/PointerEvent;", "size", "Landroidx/compose/ui/unit/IntSize;", "getSize-YbymL2g", "()J", "viewConfiguration", "Landroidx/compose/ui/platform/ViewConfiguration;", "getViewConfiguration", "()Landroidx/compose/ui/platform/ViewConfiguration;", "extendedTouchPadding", "Landroidx/compose/ui/geometry/Size;", "getExtendedTouchPadding-NH-jbRc", "offerPointerEvent", "", "event", "pass", "cancel", "cause", "", "context", "Lkotlin/coroutines/CoroutineContext;", "getContext", "()Lkotlin/coroutines/CoroutineContext;", "resumeWith", "result", "Lkotlin/Result;", "(Ljava/lang/Object;)V", "awaitPointerEvent", "(Landroidx/compose/ui/input/pointer/PointerEventPass;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "withTimeoutOrNull", ExifInterface.GPS_DIRECTION_TRUE, "timeMillis", "", "block", "Lkotlin/Function2;", "", "Lkotlin/ExtensionFunctionType;", "(JLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "withTimeout", "roundToPx", "", "Landroidx/compose/ui/unit/Dp;", "roundToPx-0680j_4", "(F)I", "Landroidx/compose/ui/unit/TextUnit;", "roundToPx--R2X_6o", "(J)I", "toDp", "toDp-u2uoSUM", "(I)F", "", "(F)F", "toDp-GaN1DYA", "(J)F", "toDpSize", "Landroidx/compose/ui/unit/DpSize;", "toDpSize-k-rfVVM", "(J)J", "toPx", "toPx-0680j_4", "toPx--R2X_6o", "toRect", "Landroidx/compose/ui/geometry/Rect;", "Landroidx/compose/ui/unit/DpRect;", "toSize", "toSize-XkaWNTQ", "toSp", "toSp-kPz2Gy4", "(I)J", "(F)J", "toSp-0xMU5do", "density", "getDensity", "()F", "fontScale", "getFontScale", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public final class PointerEventHandlerCoroutine<R> implements AwaitPointerEventScope, Density, Continuation<R> {
-        private final /* synthetic */ SuspendingPointerInputModifierNodeImpl $$delegate_0;
+    private final class PointerEventHandlerCoroutine<R> implements AwaitPointerEventScope, Density, Continuation<R> {
+        private final SuspendingPointerInputModifierNodeImpl $$delegate_0;
         private final Continuation<R> completion;
         private CancellableContinuation<? super PointerEvent> pointerAwaiter;
         private PointerEventPass awaitPass = PointerEventPass.Main;
         private final CoroutineContext context = EmptyCoroutineContext.INSTANCE;
 
-        @Override // androidx.compose.ui.unit.Density
+        @Override
         public float getDensity() {
             return this.$$delegate_0.getDensity();
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
+        @Override
         public float getFontScale() {
             return this.$$delegate_0.getFontScale();
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: roundToPx--R2X_6o */
+        @Override
         public int mo427roundToPxR2X_6o(long j) {
             return this.$$delegate_0.mo427roundToPxR2X_6o(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: roundToPx-0680j_4 */
+        @Override
         public int mo428roundToPx0680j_4(float f) {
             return this.$$delegate_0.mo428roundToPx0680j_4(f);
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
-        /* renamed from: toDp-GaN1DYA */
+        @Override
         public float mo429toDpGaN1DYA(long j) {
             return this.$$delegate_0.mo429toDpGaN1DYA(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toDp-u2uoSUM */
+        @Override
         public float mo430toDpu2uoSUM(float f) {
             return this.$$delegate_0.mo430toDpu2uoSUM(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toDp-u2uoSUM */
+        @Override
         public float mo431toDpu2uoSUM(int i) {
             return this.$$delegate_0.mo431toDpu2uoSUM(i);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toDpSize-k-rfVVM */
+        @Override
         public long mo432toDpSizekrfVVM(long j) {
             return this.$$delegate_0.mo432toDpSizekrfVVM(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toPx--R2X_6o */
+        @Override
         public float mo433toPxR2X_6o(long j) {
             return this.$$delegate_0.mo433toPxR2X_6o(j);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toPx-0680j_4 */
+        @Override
         public float mo434toPx0680j_4(float f) {
             return this.$$delegate_0.mo434toPx0680j_4(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
+        @Override
         public Rect toRect(DpRect dpRect) {
             return this.$$delegate_0.toRect(dpRect);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toSize-XkaWNTQ */
+        @Override
         public long mo435toSizeXkaWNTQ(long j) {
             return this.$$delegate_0.mo435toSizeXkaWNTQ(j);
         }
 
-        @Override // androidx.compose.ui.unit.FontScaling
-        /* renamed from: toSp-0xMU5do */
+        @Override
         public long mo436toSp0xMU5do(float f) {
             return this.$$delegate_0.mo436toSp0xMU5do(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toSp-kPz2Gy4 */
+        @Override
         public long mo437toSpkPz2Gy4(float f) {
             return this.$$delegate_0.mo437toSpkPz2Gy4(f);
         }
 
-        @Override // androidx.compose.ui.unit.Density
-        /* renamed from: toSp-kPz2Gy4 */
+        @Override
         public long mo438toSpkPz2Gy4(int i) {
             return this.$$delegate_0.mo438toSpkPz2Gy4(i);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public PointerEventHandlerCoroutine(Continuation<? super R> continuation) {
             this.$$delegate_0 = SuspendingPointerInputModifierNodeImpl.this;
             this.completion = continuation;
         }
 
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
+        @Override
         public PointerEvent getCurrentEvent() {
             return SuspendingPointerInputModifierNodeImpl.this.currentEvent;
         }
 
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
-        /* renamed from: getSize-YbymL2g */
+        @Override
         public long mo6570getSizeYbymL2g() {
             return SuspendingPointerInputModifierNodeImpl.this.boundsSize;
         }
 
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
+        @Override
         public ViewConfiguration getViewConfiguration() {
             return SuspendingPointerInputModifierNodeImpl.this.getViewConfiguration();
         }
 
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
-        /* renamed from: getExtendedTouchPadding-NH-jbRc */
+        @Override
         public long mo6569getExtendedTouchPaddingNHjbRc() {
             return SuspendingPointerInputModifierNodeImpl.this.mo424getExtendedTouchPaddingNHjbRc();
         }
@@ -453,7 +427,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
             }
             this.pointerAwaiter = null;
             Result.Companion companion = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9974constructorimpl(pointerEvent));
+            cancellableContinuation.resumeWith(Result.m9975constructorimpl(pointerEvent));
         }
 
         public final void cancel(Throwable th) {
@@ -464,12 +438,12 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
             this.pointerAwaiter = null;
         }
 
-        @Override // kotlin.coroutines.Continuation
+        @Override
         public CoroutineContext getContext() {
             return this.context;
         }
 
-        @Override // kotlin.coroutines.Continuation
+        @Override
         public void resumeWith(Object obj) {
             Object obj2 = SuspendingPointerInputModifierNodeImpl.this.pointerHandlersLock;
             SuspendingPointerInputModifierNodeImpl suspendingPointerInputModifierNodeImpl = SuspendingPointerInputModifierNodeImpl.this;
@@ -480,115 +454,157 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
             this.completion.resumeWith(obj);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-        /* JADX WARN: Removed duplicated region for block: B:15:0x0032  */
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public <T> Object withTimeoutOrNull(long j, Function2<? super AwaitPointerEventScope, ? super Continuation<? super T>, ? extends Object> function2, Continuation<? super T> continuation) {
-            SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1 suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1;
-            int i;
-            try {
-                if (continuation instanceof SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1) {
-                    suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1 = (SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1) continuation;
-                    if ((suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.label & Integer.MIN_VALUE) != 0) {
-                        suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.label -= Integer.MIN_VALUE;
-                        Object obj = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.result;
-                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        i = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.label;
-                        if (i == 0) {
-                            if (i == 1) {
-                                ResultKt.throwOnFailure(obj);
-                                return obj;
-                            }
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        }
-                        ResultKt.throwOnFailure(obj);
-                        suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.label = 1;
-                        Object withTimeout = withTimeout(j, function2, suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1);
-                        return withTimeout == coroutine_suspended ? coroutine_suspended : withTimeout;
-                    }
-                }
-                if (i == 0) {
-                }
-            } catch (PointerEventTimeoutCancellationException unused) {
-                return null;
-            }
-            suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1 = new SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1(this, continuation);
-            Object obj2 = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1.label;
+        public <T> java.lang.Object withTimeoutOrNull(long r5, kotlin.jvm.functions.Function2<? super androidx.compose.ui.input.pointer.AwaitPointerEventScope, ? super kotlin.coroutines.Continuation<? super T>, ? extends java.lang.Object> r7, kotlin.coroutines.Continuation<? super T> r8) {
+            /*
+                r4 = this;
+                boolean r0 = r8 instanceof androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1
+                if (r0 == 0) goto L14
+                r0 = r8
+                androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1 r0 = (androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r8 = r0.label
+                int r8 = r8 - r2
+                r0.label = r8
+                goto L19
+            L14:
+                androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1 r0 = new androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeoutOrNull$1
+                r0.<init>(r4, r8)
+            L19:
+                java.lang.Object r8 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 1
+                if (r2 == 0) goto L32
+                if (r2 != r3) goto L2a
+                kotlin.ResultKt.throwOnFailure(r8)     // Catch: androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException -> L3f
+                return r8
+            L2a:
+                java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+                java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+                r4.<init>(r5)
+                throw r4
+            L32:
+                kotlin.ResultKt.throwOnFailure(r8)
+                r0.label = r3     // Catch: androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException -> L3f
+                java.lang.Object r4 = r4.withTimeout(r5, r7, r0)     // Catch: androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException -> L3f
+                if (r4 != r1) goto L3e
+                return r1
+            L3e:
+                return r4
+            L3f:
+                r4 = 0
+                return r4
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.PointerEventHandlerCoroutine.withTimeoutOrNull(long, kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation):java.lang.Object");
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-        /* JADX WARN: Removed duplicated region for block: B:18:0x0039  */
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public <T> Object withTimeout(long j, Function2<? super AwaitPointerEventScope, ? super Continuation<? super T>, ? extends Object> function2, Continuation<? super T> continuation) {
-            SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1 suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1;
-            int i;
-            Job launch$default;
-            Throwable th;
-            Job job;
-            CancellableContinuation<? super PointerEvent> cancellableContinuation;
-            if (continuation instanceof SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1) {
-                suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1 = (SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1) continuation;
-                if ((suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.label & Integer.MIN_VALUE) != 0) {
-                    suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.label -= Integer.MIN_VALUE;
-                    Object obj = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        if (j <= 0 && (cancellableContinuation = this.pointerAwaiter) != null) {
-                            Result.Companion companion = Result.Companion;
-                            cancellableContinuation.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(new PointerEventTimeoutCancellationException(j))));
-                        }
-                        launch$default = BuildersKt__Builders_commonKt.launch$default(SuspendingPointerInputModifierNodeImpl.this.getCoroutineScope(), null, null, new SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$job$1(j, this, null), 3, null);
-                        try {
-                            suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.L$0 = launch$default;
-                            suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.label = 1;
-                            obj = function2.invoke(this, suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1);
-                            if (obj == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                            job = launch$default;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            job = launch$default;
-                            job.cancel((CancellationException) CancelTimeoutCancellationException.INSTANCE);
-                            throw th;
-                        }
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        job = (Job) suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.L$0;
-                        try {
-                            ResultKt.throwOnFailure(obj);
-                        } catch (Throwable th3) {
-                            th = th3;
-                            job.cancel((CancellationException) CancelTimeoutCancellationException.INSTANCE);
-                            throw th;
-                        }
-                    }
-                    job.cancel((CancellationException) CancelTimeoutCancellationException.INSTANCE);
-                    return obj;
-                }
-            }
-            suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1 = new SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1(this, continuation);
-            Object obj2 = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = suspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1.label;
-            if (i != 0) {
-            }
-            job.cancel((CancellationException) CancelTimeoutCancellationException.INSTANCE);
-            return obj2;
+        public <T> java.lang.Object withTimeout(long r12, kotlin.jvm.functions.Function2<? super androidx.compose.ui.input.pointer.AwaitPointerEventScope, ? super kotlin.coroutines.Continuation<? super T>, ? extends java.lang.Object> r14, kotlin.coroutines.Continuation<? super T> r15) {
+            /*
+                r11 = this;
+                boolean r0 = r15 instanceof androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1
+                if (r0 == 0) goto L14
+                r0 = r15
+                androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1 r0 = (androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r15 = r0.label
+                int r15 = r15 - r2
+                r0.label = r15
+                goto L19
+            L14:
+                androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1 r0 = new androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$1
+                r0.<init>(r11, r15)
+            L19:
+                java.lang.Object r15 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 1
+                if (r2 == 0) goto L39
+                if (r2 != r3) goto L31
+                java.lang.Object r11 = r0.L$0
+                kotlinx.coroutines.Job r11 = (kotlinx.coroutines.Job) r11
+                kotlin.ResultKt.throwOnFailure(r15)     // Catch: java.lang.Throwable -> L2e
+                goto L7f
+            L2e:
+                r0 = move-exception
+                r12 = r0
+                goto L8c
+            L31:
+                java.lang.IllegalStateException r11 = new java.lang.IllegalStateException
+                java.lang.String r12 = "call to 'resume' before 'invoke' with coroutine"
+                r11.<init>(r12)
+                throw r11
+            L39:
+                kotlin.ResultKt.throwOnFailure(r15)
+                r4 = 0
+                int r15 = (r12 > r4 ? 1 : (r12 == r4 ? 0 : -1))
+                if (r15 > 0) goto L5c
+                kotlinx.coroutines.CancellableContinuation<? super androidx.compose.ui.input.pointer.PointerEvent> r15 = r11.pointerAwaiter
+                if (r15 == 0) goto L5c
+                kotlin.coroutines.Continuation r15 = (kotlin.coroutines.Continuation) r15
+                kotlin.Result$Companion r2 = kotlin.Result.Companion
+                androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException r2 = new androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
+                r2.<init>(r12)
+                java.lang.Throwable r2 = (java.lang.Throwable) r2
+                java.lang.Object r2 = kotlin.ResultKt.createFailure(r2)
+                java.lang.Object r2 = kotlin.Result.m9975constructorimpl(r2)
+                r15.resumeWith(r2)
+            L5c:
+                androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl r15 = androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.this
+                kotlinx.coroutines.CoroutineScope r4 = r15.getCoroutineScope()
+                androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$job$1 r15 = new androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$withTimeout$job$1
+                r2 = 0
+                r15.<init>(r12, r11, r2)
+                r7 = r15
+                kotlin.jvm.functions.Function2 r7 = (kotlin.jvm.functions.Function2) r7
+                r8 = 3
+                r9 = 0
+                r5 = 0
+                r6 = 0
+                kotlinx.coroutines.Job r12 = kotlinx.coroutines.BuildersKt.launch$default(r4, r5, r6, r7, r8, r9)
+                r0.L$0 = r12     // Catch: java.lang.Throwable -> L87
+                r0.label = r3     // Catch: java.lang.Throwable -> L87
+                java.lang.Object r15 = r14.invoke(r11, r0)     // Catch: java.lang.Throwable -> L87
+                if (r15 != r1) goto L7e
+                return r1
+            L7e:
+                r11 = r12
+            L7f:
+                androidx.compose.ui.input.pointer.CancelTimeoutCancellationException r12 = androidx.compose.ui.input.pointer.CancelTimeoutCancellationException.INSTANCE
+                java.util.concurrent.CancellationException r12 = (java.util.concurrent.CancellationException) r12
+                r11.cancel(r12)
+                return r15
+            L87:
+                r0 = move-exception
+                r11 = r0
+                r10 = r12
+                r12 = r11
+                r11 = r10
+            L8c:
+                androidx.compose.ui.input.pointer.CancelTimeoutCancellationException r13 = androidx.compose.ui.input.pointer.CancelTimeoutCancellationException.INSTANCE
+                java.util.concurrent.CancellationException r13 = (java.util.concurrent.CancellationException) r13
+                r11.cancel(r13)
+                throw r12
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.PointerEventHandlerCoroutine.withTimeout(long, kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation):java.lang.Object");
         }
 
-        @Override // androidx.compose.ui.input.pointer.AwaitPointerEventScope
+        @Override
         public Object awaitPointerEvent(PointerEventPass pointerEventPass, Continuation<? super PointerEvent> continuation) {
             CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
             cancellableContinuationImpl.initCancellability();
@@ -634,7 +650,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
         }
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputScope
+    @Override
     public <R> Object awaitPointerEventScope(Function2<? super AwaitPointerEventScope, ? super Continuation<? super R>, ? extends Object> function2, Continuation<? super R> continuation) {
         CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
         cancellableContinuationImpl.initCancellability();
@@ -644,23 +660,20 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
             this.pointerHandlers.add(pointerEventHandlerCoroutine);
             Continuation<Unit> createCoroutine = ContinuationKt.createCoroutine(function2, pointerEventHandlerCoroutine, pointerEventHandlerCoroutine);
             Result.Companion companion = Result.Companion;
-            createCoroutine.resumeWith(Result.m9974constructorimpl(Unit.INSTANCE));
+            createCoroutine.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
             Unit unit = Unit.INSTANCE;
         }
-        cancellableContinuationImpl2.invokeOnCancellation(new Function1<Throwable, Unit>() { // from class: androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl$awaitPointerEventScope$2$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        cancellableContinuationImpl2.invokeOnCancellation(new Function1<Throwable, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Throwable th) {
+            @Override
+            public Unit invoke(Throwable th) {
                 invoke2(th);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Throwable th) {
                 pointerEventHandlerCoroutine.cancel(th);
             }

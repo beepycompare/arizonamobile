@@ -41,12 +41,10 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: SharedTransitionScope.kt */
 @Metadata(d1 = {"\u0000Ü\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u001e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0001\u0018\u00002\u00020\u00012\u00020\u0002:\u0002\u008a\u0001B\u0019\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u001a\u0010$\u001a\u00020%*\u00020%2\f\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00120\u000bH\u0016J\"\u0010'\u001a\u00020%*\u00020%2\u0006\u0010(\u001a\u00020)2\f\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00120\u000bH\u0016JD\u0010+\u001a\u00020%*\u00020%2\u0006\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020/2\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020\u00122\u0006\u0010(\u001a\u00020)2\u0006\u00105\u001a\u000206H\u0016J\\\u00107\u001a\u00020%*\u00020%2\u0006\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020/2\u0006\u00108\u001a\u0002092\u0006\u0010:\u001a\u00020;2\u0006\u00100\u001a\u0002012\u0006\u0010<\u001a\u00020=2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020\u00122\u0006\u0010(\u001a\u00020)2\u0006\u00105\u001a\u000206H\u0016JD\u0010>\u001a\u00020%*\u00020%2\u0006\u0010,\u001a\u00020-2\u0006\u0010?\u001a\u00020\u00122\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020\u00122\u0006\u0010(\u001a\u00020)2\u0006\u00105\u001a\u000206H\u0016JS\u0010@\u001a\u00020%*\u00020%2\u0006\u0010,\u001a\u00020-2\u0006\u0010?\u001a\u00020\u00122\b\b\u0002\u00100\u001a\u0002012\b\b\u0002\u00102\u001a\u0002032\b\b\u0002\u00104\u001a\u00020\u00122\b\b\u0002\u0010(\u001a\u00020)2\b\b\u0002\u00105\u001a\u000206H\u0000¢\u0006\u0002\bAJ\u0010\u0010B\u001a\u0002062\u0006\u0010C\u001a\u00020DH\u0016J\r\u0010G\u001a\u00020\fH\u0000¢\u0006\u0002\bHJ\b\u0010I\u001a\u00020\fH\u0002J\b\u0010J\u001a\u00020\fH\u0002Jp\u0010K\u001a\u00020%\"\u0004\b\u0000\u0010L*\u00020%2\u0006\u0010,\u001a\u00020-2\u000e\u0010M\u001a\n\u0012\u0004\u0012\u0002HL\u0018\u00010N2\u0012\u0010?\u001a\u000e\u0012\u0004\u0012\u0002HL\u0012\u0004\u0012\u00020\u00120O2\u0006\u00100\u001a\u0002012\b\b\u0002\u00102\u001a\u0002032\u0006\u0010P\u001a\u00020\u00122\u0006\u00104\u001a\u00020\u00122\u0006\u0010(\u001a\u00020)2\u0006\u00105\u001a\u000206H\u0002JM\u0010Q\u001a\u00020R2\u0006\u0010+\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u00102\u001a\u0002032\u0006\u0010P\u001a\u00020\u00122\u0006\u0010,\u001a\u00020-2\u0006\u00105\u001a\u0002062\u0006\u0010(\u001a\u00020)2\u0006\u00104\u001a\u00020\u0012H\u0003¢\u0006\u0002\u0010VJ\u0010\u0010n\u001a\u00020S2\u0006\u0010o\u001a\u00020iH\u0002J\u0015\u0010p\u001a\u00020\f2\u0006\u0010q\u001a\u00020rH\u0000¢\u0006\u0002\bsJ\u0015\u0010t\u001a\u00020\f2\u0006\u0010u\u001a\u00020RH\u0000¢\u0006\u0002\bvJ\u0015\u0010w\u001a\u00020\f2\u0006\u0010u\u001a\u00020RH\u0000¢\u0006\u0002\bxJ\u0015\u0010y\u001a\u00020\f2\u0006\u0010z\u001a\u00020fH\u0000¢\u0006\u0002\b{J\u0015\u0010|\u001a\u00020\f2\u0006\u0010z\u001a\u00020fH\u0000¢\u0006\u0002\b}J1\u0010~\u001a\u00020\u007f*\u00020X2\u0007\u0010\u0080\u0001\u001a\u00020X2\u0007\u0010\u0081\u0001\u001a\u00020\u007f2\u0007\u0010\u0082\u0001\u001a\u00020\u0012H\u0096\u0001¢\u0006\u0006\b\u0083\u0001\u0010\u0084\u0001J\u000e\u0010\u0085\u0001\u001a\u00020X*\u00020XH\u0096\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\"\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R+\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0011\u001a\u00020\u00128V@RX\u0096\u008e\u0002¢\u0006\u0012\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u001c\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR,\u0010\u001f\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b8\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b \u0010!\u001a\u0004\b\"\u0010\u000e\"\u0004\b#\u0010\u0010R\u001a\u0010E\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bF\u0010\u000eR$\u0010Y\u001a\u00020X2\u0006\u0010W\u001a\u00020X8@@@X\u0080\u000e¢\u0006\f\u001a\u0004\bZ\u0010[\"\u0004\b\\\u0010]R\"\u0010^\u001a\u0004\u0018\u00010X2\b\u0010W\u001a\u0004\u0018\u00010X@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b_\u0010[R$\u0010`\u001a\u00020X2\u0006\u0010W\u001a\u00020X8@@@X\u0080\u000e¢\u0006\f\u001a\u0004\ba\u0010[\"\u0004\bb\u0010]R\u0010\u0010c\u001a\u0004\u0018\u00010XX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010d\u001a\b\u0012\u0004\u0012\u00020f0eX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010g\u001a\u000e\u0012\u0004\u0012\u00020i\u0012\u0004\u0012\u00020S0hX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010j\u001a\b\u0012\u0004\u0012\u00020S0k8Â\u0002X\u0082\u0004¢\u0006\u0006\u001a\u0004\bl\u0010mR\u001a\u0010\u0086\u0001\u001a\u00020X*\u00030\u0087\u0001X\u0096\u0005¢\u0006\b\u001a\u0006\b\u0088\u0001\u0010\u0089\u0001¨\u0006\u008b\u0001"}, d2 = {"Landroidx/compose/animation/SharedTransitionScopeImpl;", "Landroidx/compose/animation/SharedTransitionScope;", "Landroidx/compose/ui/layout/LookaheadScope;", "lookaheadScope", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "<init>", "(Landroidx/compose/ui/layout/LookaheadScope;Lkotlinx/coroutines/CoroutineScope;)V", "getCoroutineScope", "()Lkotlinx/coroutines/CoroutineScope;", "invalidateOverlay", "Lkotlin/Function0;", "", "getInvalidateOverlay", "()Lkotlin/jvm/functions/Function0;", "setInvalidateOverlay", "(Lkotlin/jvm/functions/Function0;)V", "<set-?>", "", "isTransitionActive", "()Z", "setTransitionActive", "(Z)V", "isTransitionActive$delegate", "Landroidx/compose/runtime/MutableState;", "lookaheadAnimationVisualDebugHelper", "Landroidx/compose/animation/LookaheadAnimationVisualDebugHelper;", "getLookaheadAnimationVisualDebugHelper$animation", "()Landroidx/compose/animation/LookaheadAnimationVisualDebugHelper;", "setLookaheadAnimationVisualDebugHelper$animation", "(Landroidx/compose/animation/LookaheadAnimationVisualDebugHelper;)V", "testBlockToRun", "getTestBlockToRun$annotations", "()V", "getTestBlockToRun", "setTestBlockToRun", "skipToLookaheadSize", "Landroidx/compose/ui/Modifier;", "enabled", "renderInSharedTransitionScopeOverlay", "zIndexInOverlay", "", "renderInOverlay", "sharedElement", "sharedContentState", "Landroidx/compose/animation/SharedTransitionScope$SharedContentState;", "animatedVisibilityScope", "Landroidx/compose/animation/AnimatedVisibilityScope;", "boundsTransform", "Landroidx/compose/animation/BoundsTransform;", "placeholderSize", "Landroidx/compose/animation/SharedTransitionScope$PlaceholderSize;", "renderInOverlayDuringTransition", "clipInOverlayDuringTransition", "Landroidx/compose/animation/SharedTransitionScope$OverlayClip;", "sharedBounds", "enter", "Landroidx/compose/animation/EnterTransition;", "exit", "Landroidx/compose/animation/ExitTransition;", "resizeMode", "Landroidx/compose/animation/SharedTransitionScope$ResizeMode;", "sharedElementWithCallerManagedVisibility", "visible", "sharedBoundsWithCallerManagedVisibility", "sharedBoundsWithCallerManagedVisibility$animation", "OverlayClip", "clipShape", "Landroidx/compose/ui/graphics/Shape;", "observeAnimatingBlock", "getObserveAnimatingBlock$animation", "updateTransitionActiveness", "updateTransitionActiveness$animation", "attachLookaheadAnimationVisualDebugHelper", "detachLookaheadAnimationVisualDebugHelper", "sharedBoundsImpl", ExifInterface.GPS_DIRECTION_TRUE, "parentTransition", "Landroidx/compose/animation/core/Transition;", "Lkotlin/Function1;", "renderOnlyWhenVisible", "rememberSharedElementState", "Landroidx/compose/animation/SharedElementEntry;", "Landroidx/compose/animation/SharedElement;", "boundsAnimation", "Landroidx/compose/animation/BoundsAnimation;", "(Landroidx/compose/animation/SharedElement;Landroidx/compose/animation/BoundsAnimation;Landroidx/compose/animation/SharedTransitionScope$PlaceholderSize;ZLandroidx/compose/animation/SharedTransitionScope$SharedContentState;Landroidx/compose/animation/SharedTransitionScope$OverlayClip;FZLandroidx/compose/runtime/Composer;I)Landroidx/compose/animation/SharedElementEntry;", "value", "Landroidx/compose/ui/layout/LayoutCoordinates;", "root", "getRoot$animation", "()Landroidx/compose/ui/layout/LayoutCoordinates;", "setRoot$animation", "(Landroidx/compose/ui/layout/LayoutCoordinates;)V", "nullableRoot", "getNullableRoot$animation", "lookaheadRoot", "getLookaheadRoot$animation", "setLookaheadRoot$animation", "_nullableLookaheadRoot", "renderers", "Landroidx/compose/runtime/snapshots/SnapshotStateList;", "Landroidx/compose/animation/LayerRenderer;", "sharedElements", "Landroidx/compose/runtime/snapshots/SnapshotStateMap;", "", "sharedElementsIterator", "", "getSharedElementsIterator", "()Ljava/util/Collection;", "sharedElementsFor", "key", "drawInOverlay", "scope", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "drawInOverlay$animation", "onEntryRemoved", "sharedElementState", "onEntryRemoved$animation", "onEntryAdded", "onEntryAdded$animation", "onLayerRendererCreated", "renderer", "onLayerRendererCreated$animation", "onLayerRendererRemoved", "onLayerRendererRemoved$animation", "localLookaheadPositionOf", "Landroidx/compose/ui/geometry/Offset;", "sourceCoordinates", "relativeToSource", "includeMotionFrameOfReference", "localLookaheadPositionOf-au-aQtc", "(Landroidx/compose/ui/layout/LayoutCoordinates;Landroidx/compose/ui/layout/LayoutCoordinates;JZ)J", "toLookaheadCoordinates", "lookaheadScopeCoordinates", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "getLookaheadScopeCoordinates", "(Landroidx/compose/ui/layout/Placeable$PlacementScope;)Landroidx/compose/ui/layout/LayoutCoordinates;", "ShapeBasedClip", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SharedTransitionScopeImpl implements SharedTransitionScope, LookaheadScope {
     public static final int $stable = 0;
-    private final /* synthetic */ LookaheadScope $$delegate_0;
+    private final LookaheadScope $$delegate_0;
     private LayoutCoordinates _nullableLookaheadRoot;
     private final CoroutineScope coroutineScope;
     private Function0<Unit> invalidateOverlay;
@@ -58,21 +56,20 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
     private final SnapshotStateMap<Object, SharedElement> sharedElements;
     private Function0<Unit> testBlockToRun;
 
-    public static /* synthetic */ void getTestBlockToRun$annotations() {
+    public static void getTestBlockToRun$annotations() {
     }
 
-    @Override // androidx.compose.ui.layout.LookaheadScope
+    @Override
     public LayoutCoordinates getLookaheadScopeCoordinates(Placeable.PlacementScope placementScope) {
         return this.$$delegate_0.getLookaheadScopeCoordinates(placementScope);
     }
 
-    @Override // androidx.compose.ui.layout.LookaheadScope
-    /* renamed from: localLookaheadPositionOf-au-aQtc  reason: not valid java name */
+    @Override
     public long mo152localLookaheadPositionOfauaQtc(LayoutCoordinates layoutCoordinates, LayoutCoordinates layoutCoordinates2, long j, boolean z) {
         return this.$$delegate_0.mo152localLookaheadPositionOfauaQtc(layoutCoordinates, layoutCoordinates2, j, z);
     }
 
-    @Override // androidx.compose.ui.layout.LookaheadScope
+    @Override
     public LayoutCoordinates toLookaheadCoordinates(LayoutCoordinates layoutCoordinates) {
         return this.$$delegate_0.toLookaheadCoordinates(layoutCoordinates);
     }
@@ -83,19 +80,17 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         this.coroutineScope = coroutineScope;
         mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
         this.isTransitionActive$delegate = mutableStateOf$default;
-        this.observeAnimatingBlock = new Function0<Unit>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$observeAnimatingBlock$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.observeAnimatingBlock = new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 Collection values = SharedTransitionScopeImpl.this.sharedElements.toMap().values();
                 if ((values instanceof Collection) && values.isEmpty()) {
@@ -126,7 +121,7 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         this.isTransitionActive$delegate.setValue(Boolean.valueOf(z));
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public boolean isTransitionActive() {
         return ((Boolean) this.isTransitionActive$delegate.getValue()).booleanValue();
     }
@@ -147,42 +142,40 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         this.testBlockToRun = function0;
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public Modifier skipToLookaheadSize(Modifier modifier, Function0<Boolean> function0) {
         return modifier.then(new SkipToLookaheadSizeElement(null, function0, 1, null));
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public Modifier renderInSharedTransitionScopeOverlay(Modifier modifier, float f, Function0<Boolean> function0) {
         return modifier.then(new RenderInTransitionOverlayNodeElement(this, function0, f));
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public Modifier sharedElement(Modifier modifier, SharedTransitionScope.SharedContentState sharedContentState, AnimatedVisibilityScope animatedVisibilityScope, BoundsTransform boundsTransform, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z, float f, SharedTransitionScope.OverlayClip overlayClip) {
-        return sharedBoundsImpl(modifier, sharedContentState, animatedVisibilityScope.getTransition(), new Function1<EnterExitState, Boolean>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedElement$1
-            @Override // kotlin.jvm.functions.Function1
+        return sharedBoundsImpl(modifier, sharedContentState, animatedVisibilityScope.getTransition(), new Function1<EnterExitState, Boolean>() {
+            @Override
             public final Boolean invoke(EnterExitState enterExitState) {
                 return Boolean.valueOf(enterExitState == EnterExitState.Visible);
             }
         }, boundsTransform, placeholderSize, true, z, f, overlayClip);
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public Modifier sharedBounds(Modifier modifier, final SharedTransitionScope.SharedContentState sharedContentState, final AnimatedVisibilityScope animatedVisibilityScope, final EnterTransition enterTransition, final ExitTransition exitTransition, BoundsTransform boundsTransform, final SharedTransitionScope.ResizeMode resizeMode, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z, float f, SharedTransitionScope.OverlayClip overlayClip) {
-        return ComposedModifierKt.composed$default(sharedBoundsImpl(modifier, sharedContentState, animatedVisibilityScope.getTransition(), new Function1<EnterExitState, Boolean>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedBounds$1
-            @Override // kotlin.jvm.functions.Function1
+        return ComposedModifierKt.composed$default(sharedBoundsImpl(modifier, sharedContentState, animatedVisibilityScope.getTransition(), new Function1<EnterExitState, Boolean>() {
+            @Override
             public final Boolean invoke(EnterExitState enterExitState) {
                 return Boolean.valueOf(enterExitState == EnterExitState.Visible);
             }
-        }, boundsTransform, placeholderSize, false, z, f, overlayClip), null, new Function3<Modifier, Composer, Integer, Modifier>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedBounds$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        }, boundsTransform, placeholderSize, false, z, f, overlayClip), null, new Function3<Modifier, Composer, Integer, Modifier>() {
             {
                 super(3);
             }
 
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
+            @Override
+            public Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
                 return invoke(modifier2, composer, num.intValue());
             }
 
@@ -201,14 +194,12 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
                 final SharedTransitionScope.SharedContentState sharedContentState2 = sharedContentState;
                 Object rememberedValue = composer.rememberedValue();
                 if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = (Function0) new Function0<Boolean>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedBounds$2$1$1
-                        /* JADX INFO: Access modifiers changed from: package-private */
+                    rememberedValue = (Function0) new Function0<Boolean>() {
                         {
                             super(0);
                         }
 
-                        /* JADX WARN: Can't rename method to resolve collision */
-                        @Override // kotlin.jvm.functions.Function0
+                        @Override
                         public final Boolean invoke() {
                             return Boolean.valueOf(SharedTransitionScope.SharedContentState.this.isMatchFound());
                         }
@@ -227,14 +218,12 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
                     final SharedTransitionScope.SharedContentState sharedContentState3 = sharedContentState;
                     Object rememberedValue2 = composer.rememberedValue();
                     if (changedInstance2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                        rememberedValue2 = (Function0) new Function0<Boolean>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedBounds$2$2$1
-                            /* JADX INFO: Access modifiers changed from: package-private */
+                        rememberedValue2 = (Function0) new Function0<Boolean>() {
                             {
                                 super(0);
                             }
 
-                            /* JADX WARN: Can't rename method to resolve collision */
-                            @Override // kotlin.jvm.functions.Function0
+                            @Override
                             public final Boolean invoke() {
                                 return Boolean.valueOf(SharedTransitionScope.SharedContentState.this.isMatchFound());
                             }
@@ -259,23 +248,21 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         }, 1, null);
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public Modifier sharedElementWithCallerManagedVisibility(Modifier modifier, SharedTransitionScope.SharedContentState sharedContentState, final boolean z, BoundsTransform boundsTransform, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z2, float f, SharedTransitionScope.OverlayClip overlayClip) {
-        return sharedBoundsImpl(modifier, sharedContentState, null, new Function1<Unit, Boolean>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedElementWithCallerManagedVisibility$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return sharedBoundsImpl(modifier, sharedContentState, null, new Function1<Unit, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(Unit unit) {
                 return Boolean.valueOf(z);
             }
         }, boundsTransform, placeholderSize, true, z2, f, overlayClip);
     }
 
-    public static /* synthetic */ Modifier sharedBoundsWithCallerManagedVisibility$animation$default(SharedTransitionScopeImpl sharedTransitionScopeImpl, Modifier modifier, SharedTransitionScope.SharedContentState sharedContentState, boolean z, BoundsTransform boundsTransform, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z2, float f, SharedTransitionScope.OverlayClip overlayClip, int i, Object obj) {
+    public static Modifier sharedBoundsWithCallerManagedVisibility$animation$default(SharedTransitionScopeImpl sharedTransitionScopeImpl, Modifier modifier, SharedTransitionScope.SharedContentState sharedContentState, boolean z, BoundsTransform boundsTransform, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z2, float f, SharedTransitionScope.OverlayClip overlayClip, int i, Object obj) {
         if ((i & 4) != 0) {
             boundsTransform = SharedTransitionDefaults.INSTANCE.getBoundsTransform();
         }
@@ -287,21 +274,19 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
     }
 
     public final Modifier sharedBoundsWithCallerManagedVisibility$animation(Modifier modifier, SharedTransitionScope.SharedContentState sharedContentState, final boolean z, BoundsTransform boundsTransform, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z2, float f, SharedTransitionScope.OverlayClip overlayClip) {
-        return sharedBoundsImpl(modifier, sharedContentState, null, new Function1<Unit, Boolean>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedBoundsWithCallerManagedVisibility$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return sharedBoundsImpl(modifier, sharedContentState, null, new Function1<Unit, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(Unit unit) {
                 return Boolean.valueOf(z);
             }
         }, boundsTransform, placeholderSize, false, z2, f, overlayClip);
     }
 
-    @Override // androidx.compose.animation.SharedTransitionScope
+    @Override
     public SharedTransitionScope.OverlayClip OverlayClip(Shape shape) {
         return new ShapeBasedClip(shape);
     }
@@ -326,18 +311,14 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         lookaheadAnimationVisualDebugHelper.onDetach$animation(this.coroutineScope);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final <T> Modifier sharedBoundsImpl(Modifier modifier, final SharedTransitionScope.SharedContentState sharedContentState, final Transition<T> transition, final Function1<? super T, Boolean> function1, final BoundsTransform boundsTransform, final SharedTransitionScope.PlaceholderSize placeholderSize, final boolean z, final boolean z2, final float f, final SharedTransitionScope.OverlayClip overlayClip) {
-        return ComposedModifierKt.composed$default(modifier, null, new Function3<Modifier, Composer, Integer, Modifier>() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$sharedBoundsImpl$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        return ComposedModifierKt.composed$default(modifier, null, new Function3<Modifier, Composer, Integer, Modifier>() {
             {
                 super(3);
             }
 
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
+            @Override
+            public Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
                 return invoke(modifier2, composer, num.intValue());
             }
 
@@ -462,7 +443,6 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         }, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final SharedElementEntry rememberSharedElementState(SharedElement sharedElement, BoundsAnimation boundsAnimation, SharedTransitionScope.PlaceholderSize placeholderSize, boolean z, SharedTransitionScope.SharedContentState sharedContentState, SharedTransitionScope.OverlayClip overlayClip, float f, boolean z2, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 864401334, "C(rememberSharedElementState)N(sharedElement,boundsAnimation,placeholderSize,renderOnlyWhenVisible,sharedContentState,clipInOverlayDuringTransition,zIndexInOverlay,renderInOverlayDuringTransition)1368@75103L504:SharedTransitionScope.kt#xbi5r1");
         if (ComposerKt.isTraceInProgress()) {
@@ -524,7 +504,6 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         return this.sharedElements.toMap().values();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final SharedElement sharedElementsFor(Object obj) {
         SharedElement sharedElement = this.sharedElements.get(obj);
         if (sharedElement == null) {
@@ -538,8 +517,8 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
     public final void drawInOverlay$animation(ContentDrawScope contentDrawScope) {
         SnapshotStateList<LayerRenderer> snapshotStateList = this.renderers;
         if (snapshotStateList.size() > 1) {
-            CollectionsKt.sortWith(snapshotStateList, new Comparator() { // from class: androidx.compose.animation.SharedTransitionScopeImpl$drawInOverlay$$inlined$sortBy$1
-                @Override // java.util.Comparator
+            CollectionsKt.sortWith(snapshotStateList, new Comparator() {
+                @Override
                 public final int compare(T t, T t2) {
                     LayerRenderer layerRenderer = (LayerRenderer) t;
                     float f = -1.0f;
@@ -601,9 +580,7 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
         this.renderers.remove(layerRenderer);
     }
 
-    /* compiled from: SharedTransitionScope.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J(\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/compose/animation/SharedTransitionScopeImpl$ShapeBasedClip;", "Landroidx/compose/animation/SharedTransitionScope$OverlayClip;", "clipShape", "Landroidx/compose/ui/graphics/Shape;", "<init>", "(Landroidx/compose/ui/graphics/Shape;)V", "getClipShape", "()Landroidx/compose/ui/graphics/Shape;", "path", "Landroidx/compose/ui/graphics/Path;", "getClipPath", "sharedContentState", "Landroidx/compose/animation/SharedTransitionScope$SharedContentState;", "bounds", "Landroidx/compose/ui/geometry/Rect;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "density", "Landroidx/compose/ui/unit/Density;", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class ShapeBasedClip implements SharedTransitionScope.OverlayClip {
         private final Shape clipShape;
         private final Path path = AndroidPath_androidKt.Path();
@@ -616,7 +593,7 @@ public final class SharedTransitionScopeImpl implements SharedTransitionScope, L
             return this.clipShape;
         }
 
-        @Override // androidx.compose.animation.SharedTransitionScope.OverlayClip
+        @Override
         public Path getClipPath(SharedTransitionScope.SharedContentState sharedContentState, Rect rect, LayoutDirection layoutDirection, Density density) {
             this.path.reset();
             OutlineKt.addOutline(this.path, this.clipShape.mo344createOutlinePq9zytI(rect.m5136getSizeNHjbRc(), layoutDirection, density));

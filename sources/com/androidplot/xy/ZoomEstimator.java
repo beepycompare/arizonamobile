@@ -1,9 +1,8 @@
 package com.androidplot.xy;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes3.dex */
 public class ZoomEstimator extends Estimator {
-    @Override // com.androidplot.xy.Estimator
+    @Override
     public void run(XYPlot xYPlot, XYSeriesBundle xYSeriesBundle) {
         if (xYSeriesBundle.getSeries() instanceof SampledXYSeries) {
             SampledXYSeries sampledXYSeries = (SampledXYSeries) xYSeriesBundle.getSeries();

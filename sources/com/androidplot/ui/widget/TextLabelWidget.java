@@ -11,7 +11,6 @@ import com.androidplot.ui.Size;
 import com.androidplot.ui.SizeMode;
 import com.androidplot.ui.TextOrientation;
 import com.androidplot.util.FontUtils;
-/* loaded from: classes3.dex */
 public class TextLabelWidget extends Widget {
     private boolean autoPackEnabled;
     private Paint labelPaint;
@@ -40,14 +39,14 @@ public class TextLabelWidget extends Widget {
         this.orientation = textOrientation;
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     protected void onMetricsChanged(Size size, Size size2) {
         if (this.autoPackEnabled) {
             pack();
         }
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     public void onPostInit() {
         if (this.autoPackEnabled) {
             pack();
@@ -68,11 +67,8 @@ public class TextLabelWidget extends Widget {
         refreshLayout();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.widget.TextLabelWidget$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$TextOrientation;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$TextOrientation;
 
         static {
             int[] iArr = new int[TextOrientation.values().length];
@@ -92,7 +88,7 @@ public class TextLabelWidget extends Widget {
         }
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     public void doOnDraw(Canvas canvas, RectF rectF) {
         String str = this.text;
         if (str == null || str.length() == 0) {

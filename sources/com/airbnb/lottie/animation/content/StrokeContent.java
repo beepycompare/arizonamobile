@@ -12,7 +12,6 @@ import com.airbnb.lottie.model.content.ShapeStroke;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.DropShadow;
 import com.airbnb.lottie.value.LottieValueCallback;
-/* loaded from: classes3.dex */
 public class StrokeContent extends BaseStrokeContent {
     private final BaseKeyframeAnimation<Integer, Integer> colorAnimation;
     private BaseKeyframeAnimation<ColorFilter, ColorFilter> colorFilterAnimation;
@@ -31,7 +30,7 @@ public class StrokeContent extends BaseStrokeContent {
         baseLayer.addAnimation(createAnimation);
     }
 
-    @Override // com.airbnb.lottie.animation.content.BaseStrokeContent, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         if (this.hidden) {
             return;
@@ -43,12 +42,12 @@ public class StrokeContent extends BaseStrokeContent {
         super.draw(canvas, matrix, i, dropShadow);
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.animation.content.BaseStrokeContent, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         super.addValueCallback(t, lottieValueCallback);
         if (t == LottieProperty.STROKE_COLOR) {

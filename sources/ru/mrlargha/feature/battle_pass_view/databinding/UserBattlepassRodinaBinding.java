@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battle_pass_view.R;
-/* loaded from: classes6.dex */
 public final class UserBattlepassRodinaBinding implements ViewBinding {
     public final CustomCardView btnClose;
     public final CustomCardView contentCard;
@@ -38,7 +37,7 @@ public final class UserBattlepassRodinaBinding implements ViewBinding {
         this.tvTitleText = appCompatTextView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

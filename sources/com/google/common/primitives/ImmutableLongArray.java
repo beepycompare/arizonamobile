@@ -13,7 +13,6 @@ import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.url._UrlKt;
 @ElementTypesAreNonnullByDefault
 @Immutable
-/* loaded from: classes4.dex */
 public final class ImmutableLongArray implements Serializable {
     private static final ImmutableLongArray EMPTY = new ImmutableLongArray(new long[0]);
     private final long[] array;
@@ -83,7 +82,6 @@ public final class ImmutableLongArray implements Serializable {
         return new Builder(10);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private long[] array;
         private int count = 0;
@@ -231,31 +229,29 @@ public final class ImmutableLongArray implements Serializable {
         return new AsList();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class AsList extends AbstractList<Long> implements RandomAccess, Serializable {
+    static class AsList extends AbstractList<Long> implements RandomAccess, Serializable {
         private final ImmutableLongArray parent;
 
         private AsList(ImmutableLongArray parent) {
             this.parent = parent;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.parent.length();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Long get(int index) {
             return Long.valueOf(this.parent.get(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean contains(@CheckForNull Object target) {
             return indexOf(target) >= 0;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int indexOf(@CheckForNull Object target) {
             if (target instanceof Long) {
                 return this.parent.indexOf(((Long) target).longValue());
@@ -263,7 +259,7 @@ public final class ImmutableLongArray implements Serializable {
             return -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object target) {
             if (target instanceof Long) {
                 return this.parent.lastIndexOf(((Long) target).longValue());
@@ -271,12 +267,12 @@ public final class ImmutableLongArray implements Serializable {
             return -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<Long> subList(int fromIndex, int toIndex) {
             return this.parent.subArray(fromIndex, toIndex).asList();
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof AsList) {
                 return this.parent.equals(((AsList) object).parent);
@@ -301,12 +297,12 @@ public final class ImmutableLongArray implements Serializable {
             return false;
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public int hashCode() {
             return this.parent.hashCode();
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return this.parent.toString();
         }

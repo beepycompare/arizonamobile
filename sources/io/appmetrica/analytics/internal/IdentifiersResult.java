@@ -3,10 +3,9 @@ package io.appmetrica.analytics.internal;
 import android.os.Parcel;
 import android.os.Parcelable;
 import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
-import io.appmetrica.analytics.impl.C0706xb;
-/* loaded from: classes5.dex */
+import io.appmetrica.analytics.impl.C0707xb;
 public class IdentifiersResult implements Parcelable {
-    public static final Parcelable.Creator<IdentifiersResult> CREATOR = new C0706xb();
+    public static final Parcelable.Creator<IdentifiersResult> CREATOR = new C0707xb();
     public final String errorExplanation;
     public final String id;
     public final IdentifierStatus status;
@@ -17,7 +16,7 @@ public class IdentifiersResult implements Parcelable {
         this.errorExplanation = str2;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -57,7 +56,7 @@ public class IdentifiersResult implements Parcelable {
         return "IdentifiersResult{id='" + this.id + "', status=" + this.status + ", errorExplanation='" + this.errorExplanation + "'}";
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeString(this.id);
         parcel.writeString(this.status.getValue());

@@ -39,7 +39,6 @@ import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Supplier;
 import java.util.List;
-/* loaded from: classes3.dex */
 public interface ExoPlayer extends Player {
     @Deprecated
     public static final long DEFAULT_DETACH_SURFACE_TIMEOUT_MS = 2000;
@@ -52,7 +51,6 @@ public interface ExoPlayer extends Player {
     @Deprecated
     public static final int DEFAULT_STUCK_SUPPRESSED_DETECTION_TIMEOUT_MS = 600000;
 
-    /* loaded from: classes3.dex */
     public interface AudioOffloadListener {
         default void onOffloadedPlayback(boolean z) {
         }
@@ -103,7 +101,7 @@ public interface ExoPlayer extends Player {
 
     Looper getPlaybackLooper();
 
-    @Override // androidx.media3.common.Player
+    @Override
     ExoPlaybackException getPlayerError();
 
     PreloadConfiguration getPreloadConfiguration();
@@ -148,7 +146,7 @@ public interface ExoPlayer extends Player {
     @Deprecated
     void prepare(MediaSource mediaSource, boolean z, boolean z2);
 
-    @Override // androidx.media3.common.Player
+    @Override
     void release();
 
     void removeAnalyticsListener(AnalyticsListener analyticsListener);
@@ -159,10 +157,10 @@ public interface ExoPlayer extends Player {
 
     void removeVideoCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener);
 
-    @Override // androidx.media3.common.Player
+    @Override
     void replaceMediaItem(int i, MediaItem mediaItem);
 
-    @Override // androidx.media3.common.Player
+    @Override
     void replaceMediaItems(int i, int i2, List<MediaItem> list);
 
     void setAudioCodecParameters(CodecParameters codecParameters);
@@ -231,7 +229,6 @@ public interface ExoPlayer extends Player {
 
     void setWakeMode(int i);
 
-    /* loaded from: classes3.dex */
     public static class PreloadConfiguration {
         public static final PreloadConfiguration DEFAULT = new PreloadConfiguration(C.TIME_UNSET);
         public final long targetPreloadDurationUs;
@@ -241,7 +238,6 @@ public interface ExoPlayer extends Player {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         public static final long DEFAULT_DETACH_SURFACE_TIMEOUT_MS = 2000;
         public static final long DEFAULT_RELEASE_TIMEOUT_MS = 500;
@@ -295,83 +291,67 @@ public interface ExoPlayer extends Player {
         int wakeMode;
         boolean wakeModeSet;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ TrackSelector lambda$new$10(TrackSelector trackSelector) {
+        static TrackSelector lambda$new$10(TrackSelector trackSelector) {
             return trackSelector;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ LoadControl lambda$new$11(LoadControl loadControl) {
+        static LoadControl lambda$new$11(LoadControl loadControl) {
             return loadControl;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ BandwidthMeter lambda$new$12(BandwidthMeter bandwidthMeter) {
+        static BandwidthMeter lambda$new$12(BandwidthMeter bandwidthMeter) {
             return bandwidthMeter;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ AnalyticsCollector lambda$new$13(AnalyticsCollector analyticsCollector, Clock clock) {
+        static AnalyticsCollector lambda$new$13(AnalyticsCollector analyticsCollector, Clock clock) {
             return analyticsCollector;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ RenderersFactory lambda$new$2(RenderersFactory renderersFactory) {
+        static RenderersFactory lambda$new$2(RenderersFactory renderersFactory) {
             return renderersFactory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ MediaSource.Factory lambda$new$5(MediaSource.Factory factory) {
+        static MediaSource.Factory lambda$new$5(MediaSource.Factory factory) {
             return factory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ RenderersFactory lambda$new$6(RenderersFactory renderersFactory) {
+        static RenderersFactory lambda$new$6(RenderersFactory renderersFactory) {
             return renderersFactory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ MediaSource.Factory lambda$new$7(MediaSource.Factory factory) {
+        static MediaSource.Factory lambda$new$7(MediaSource.Factory factory) {
             return factory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ RenderersFactory lambda$new$8(RenderersFactory renderersFactory) {
+        static RenderersFactory lambda$new$8(RenderersFactory renderersFactory) {
             return renderersFactory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ MediaSource.Factory lambda$new$9(MediaSource.Factory factory) {
+        static MediaSource.Factory lambda$new$9(MediaSource.Factory factory) {
             return factory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ AnalyticsCollector lambda$setAnalyticsCollector$21(AnalyticsCollector analyticsCollector, Clock clock) {
+        static AnalyticsCollector lambda$setAnalyticsCollector$21(AnalyticsCollector analyticsCollector, Clock clock) {
             return analyticsCollector;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ BandwidthMeter lambda$setBandwidthMeter$20(BandwidthMeter bandwidthMeter) {
+        static BandwidthMeter lambda$setBandwidthMeter$20(BandwidthMeter bandwidthMeter) {
             return bandwidthMeter;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ LoadControl lambda$setLoadControl$19(LoadControl loadControl) {
+        static LoadControl lambda$setLoadControl$19(LoadControl loadControl) {
             return loadControl;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ MediaSource.Factory lambda$setMediaSourceFactory$17(MediaSource.Factory factory) {
+        static MediaSource.Factory lambda$setMediaSourceFactory$17(MediaSource.Factory factory) {
             return factory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ RenderersFactory lambda$setRenderersFactory$16(RenderersFactory renderersFactory) {
+        static RenderersFactory lambda$setRenderersFactory$16(RenderersFactory renderersFactory) {
             return renderersFactory;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ TrackSelector lambda$setTrackSelector$18(TrackSelector trackSelector) {
+        static TrackSelector lambda$setTrackSelector$18(TrackSelector trackSelector) {
             return trackSelector;
         }
 
@@ -381,37 +361,35 @@ public interface ExoPlayer extends Player {
         }
 
         public Builder(final Context context) {
-            this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Supplier
+            this(context, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$0(context);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda3
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$1(context);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ RenderersFactory lambda$new$0(Context context) {
+        static RenderersFactory lambda$new$0(Context context) {
             return new DefaultRenderersFactory(context);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ MediaSource.Factory lambda$new$1(Context context) {
+        static MediaSource.Factory lambda$new$1(Context context) {
             return new DefaultMediaSourceFactory(context, new DefaultExtractorsFactory());
         }
 
         public Builder(final Context context, final RenderersFactory renderersFactory) {
-            this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda7
-                @Override // com.google.common.base.Supplier
+            this(context, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$2(RenderersFactory.this);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda8
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$3(context);
                 }
@@ -419,19 +397,18 @@ public interface ExoPlayer extends Player {
             Preconditions.checkNotNull(renderersFactory);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ MediaSource.Factory lambda$new$3(Context context) {
+        static MediaSource.Factory lambda$new$3(Context context) {
             return new DefaultMediaSourceFactory(context, new DefaultExtractorsFactory());
         }
 
         public Builder(final Context context, final MediaSource.Factory factory) {
-            this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda20
-                @Override // com.google.common.base.Supplier
+            this(context, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$4(context);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda21
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$5(MediaSource.Factory.this);
                 }
@@ -439,19 +416,18 @@ public interface ExoPlayer extends Player {
             Preconditions.checkNotNull(factory);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ RenderersFactory lambda$new$4(Context context) {
+        static RenderersFactory lambda$new$4(Context context) {
             return new DefaultRenderersFactory(context);
         }
 
         public Builder(Context context, final RenderersFactory renderersFactory, final MediaSource.Factory factory) {
-            this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda5
-                @Override // com.google.common.base.Supplier
+            this(context, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$6(RenderersFactory.this);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda6
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$7(MediaSource.Factory.this);
                 }
@@ -461,33 +437,33 @@ public interface ExoPlayer extends Player {
         }
 
         public Builder(Context context, final RenderersFactory renderersFactory, final MediaSource.Factory factory, final TrackSelector trackSelector, final LoadControl loadControl, final BandwidthMeter bandwidthMeter, final AnalyticsCollector analyticsCollector) {
-            this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda9
-                @Override // com.google.common.base.Supplier
+            this(context, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$8(RenderersFactory.this);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda10
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$9(MediaSource.Factory.this);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda12
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$10(TrackSelector.this);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda13
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$11(LoadControl.this);
                 }
-            }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda14
-                @Override // com.google.common.base.Supplier
+            }, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$12(BandwidthMeter.this);
                 }
-            }, new Function() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda15
-                @Override // com.google.common.base.Function
+            }, new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return ExoPlayer.Builder.lambda$new$13(AnalyticsCollector.this, (Clock) obj);
                 }
@@ -500,28 +476,27 @@ public interface ExoPlayer extends Player {
         }
 
         private Builder(final Context context, Supplier<RenderersFactory> supplier, Supplier<MediaSource.Factory> supplier2) {
-            this(context, supplier, supplier2, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda16
-                @Override // com.google.common.base.Supplier
+            this(context, supplier, supplier2, new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$14(context);
                 }
-            }, new ExoPlayer$Builder$$ExternalSyntheticLambda17(), new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda18
-                @Override // com.google.common.base.Supplier
+            }, new ExoPlayer$Builder$$ExternalSyntheticLambda17(), new Supplier() {
+                @Override
                 public final Object get() {
                     BandwidthMeter singletonInstance;
                     singletonInstance = DefaultBandwidthMeter.getSingletonInstance(context);
                     return singletonInstance;
                 }
-            }, new Function() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda19
-                @Override // com.google.common.base.Function
+            }, new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return new DefaultAnalyticsCollector((Clock) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ TrackSelector lambda$new$14(Context context) {
+        static TrackSelector lambda$new$14(Context context) {
             return new DefaultTrackSelector(context);
         }
 
@@ -587,8 +562,8 @@ public interface ExoPlayer extends Player {
         public Builder setRenderersFactory(final RenderersFactory renderersFactory) {
             Preconditions.checkState(!this.buildCalled);
             Preconditions.checkNotNull(renderersFactory);
-            this.renderersFactorySupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda4
-                @Override // com.google.common.base.Supplier
+            this.renderersFactorySupplier = new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setRenderersFactory$16(RenderersFactory.this);
                 }
@@ -599,8 +574,8 @@ public interface ExoPlayer extends Player {
         public Builder setMediaSourceFactory(final MediaSource.Factory factory) {
             Preconditions.checkState(!this.buildCalled);
             Preconditions.checkNotNull(factory);
-            this.mediaSourceFactorySupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda23
-                @Override // com.google.common.base.Supplier
+            this.mediaSourceFactorySupplier = new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setMediaSourceFactory$17(MediaSource.Factory.this);
                 }
@@ -611,8 +586,8 @@ public interface ExoPlayer extends Player {
         public Builder setTrackSelector(final TrackSelector trackSelector) {
             Preconditions.checkState(!this.buildCalled);
             Preconditions.checkNotNull(trackSelector);
-            this.trackSelectorSupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda22
-                @Override // com.google.common.base.Supplier
+            this.trackSelectorSupplier = new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setTrackSelector$18(TrackSelector.this);
                 }
@@ -623,8 +598,8 @@ public interface ExoPlayer extends Player {
         public Builder setLoadControl(final LoadControl loadControl) {
             Preconditions.checkState(!this.buildCalled);
             Preconditions.checkNotNull(loadControl);
-            this.loadControlSupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Supplier
+            this.loadControlSupplier = new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setLoadControl$19(LoadControl.this);
                 }
@@ -635,8 +610,8 @@ public interface ExoPlayer extends Player {
         public Builder setBandwidthMeter(final BandwidthMeter bandwidthMeter) {
             Preconditions.checkState(!this.buildCalled);
             Preconditions.checkNotNull(bandwidthMeter);
-            this.bandwidthMeterSupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda11
-                @Override // com.google.common.base.Supplier
+            this.bandwidthMeterSupplier = new Supplier() {
+                @Override
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setBandwidthMeter$20(BandwidthMeter.this);
                 }
@@ -654,8 +629,8 @@ public interface ExoPlayer extends Player {
         public Builder setAnalyticsCollector(final AnalyticsCollector analyticsCollector) {
             Preconditions.checkState(!this.buildCalled);
             Preconditions.checkNotNull(analyticsCollector);
-            this.analyticsCollectorFunction = new Function() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            this.analyticsCollectorFunction = new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return ExoPlayer.Builder.lambda$setAnalyticsCollector$21(AnalyticsCollector.this, (Clock) obj);
                 }
@@ -859,8 +834,7 @@ public interface ExoPlayer extends Player {
             return new ExoPlayerImpl(this, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SimpleExoPlayer buildSimpleExoPlayer() {
+        SimpleExoPlayer buildSimpleExoPlayer() {
             Preconditions.checkState(!this.buildCalled);
             this.buildCalled = true;
             return new SimpleExoPlayer(this);

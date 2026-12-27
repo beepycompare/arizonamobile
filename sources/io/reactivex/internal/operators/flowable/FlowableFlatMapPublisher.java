@@ -4,7 +4,6 @@ import io.reactivex.Flowable;
 import io.reactivex.functions.Function;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableFlatMapPublisher<T, U> extends Flowable<U> {
     final int bufferSize;
     final boolean delayErrors;
@@ -20,7 +19,7 @@ public final class FlowableFlatMapPublisher<T, U> extends Flowable<U> {
         this.bufferSize = i2;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super U> subscriber) {
         if (FlowableScalarXMap.tryScalarXMapSubscribe(this.source, subscriber, this.mapper)) {
             return;

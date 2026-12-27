@@ -6,14 +6,12 @@ import androidx.media3.exoplayer.MediaPeriodQueue;
 import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.media3.extractor.ts.TsExtractor;
-import com.google.android.gms.location.LocationRequest;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.UnsignedLongs;
 import java.math.RoundingMode;
 import okhttp3.internal.connection.RealConnection;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class LongMath {
     static final long FLOOR_SQRT_MAX_LONG = 3037000499L;
     static final long MAX_POWER_OF_SQRT2_UNSIGNED = -5402926248376769404L;
@@ -24,7 +22,7 @@ public final class LongMath {
     static final long[] halfPowersOf10 = {3, 31, 316, 3162, 31622, 316227, 3162277, 31622776, 316227766, 3162277660L, 31622776601L, 316227766016L, 3162277660168L, 31622776601683L, 316227766016837L, 3162277660168379L, 31622776601683793L, 316227766016837933L, 3162277660168379331L};
     static final long[] factorials = {1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600, 6227020800L, 87178291200L, 1307674368000L, 20922789888000L, 355687428096000L, 6402373705728000L, 121645100408832000L, 2432902008176640000L};
     static final int[] biggestBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 3810779, 121977, 16175, 4337, 1733, 887, 534, 361, 265, 206, 169, 143, GapComposerKt.nodeKey, 111, 101, 94, 88, 83, 79, 76, 74, 72, 70, 69, 68, 67, 67, 66, 66, 66, 66};
-    static final int[] biggestSimpleBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 2642246, 86251, 11724, 3218, 1313, 684, 419, 287, 214, 169, TsExtractor.TS_STREAM_TYPE_DTS_UHD, 119, LocationRequest.PRIORITY_NO_POWER, 95, 87, 81, 76, 73, 70, 68, 66, 64, 63, 62, 62, 61, 61, 61};
+    static final int[] biggestSimpleBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 2642246, 86251, 11724, 3218, 1313, 684, 419, 287, 214, 169, TsExtractor.TS_STREAM_TYPE_DTS_UHD, 119, 105, 95, 87, 81, 76, 73, 70, 68, 66, 64, 63, 62, 62, 61, 61, 61};
     private static final long[][] millerRabinBaseSets = {new long[]{291830, 126401071349994536L}, new long[]{885594168, 725270293939359937L, 3569819667048198375L}, new long[]{273919523040L, 15, 7363882082L, 992620450144556L}, new long[]{47636622961200L, 2, 2570940, 211991001, 3749873356L}, new long[]{7999252175582850L, 2, 4130806001517L, 149795463772692060L, 186635894390467037L, 3967304179347715805L}, new long[]{585226005592931976L, 2, 123635709730000L, 9233062284813009L, 43835965440333360L, 761179012939631437L, 1263739024124850375L}, new long[]{Long.MAX_VALUE, 2, 325, 9375, 28178, 450775, 9780504, 1795265022}};
 
     static boolean fitsInInt(long x) {
@@ -66,11 +64,8 @@ public final class LongMath {
         return 1 << (63 - Long.numberOfLeadingZeros(x));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.math.LongMath$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$java$math$RoundingMode;
 
         static {
             int[] iArr = new int[RoundingMode.values().length];
@@ -110,7 +105,6 @@ public final class LongMath {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static int log2(long x, RoundingMode mode) {
         MathPreconditions.checkPositive("x", x);
         switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[mode.ordinal()]) {
@@ -533,21 +527,19 @@ public final class LongMath {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum MillerRabinTester {
-        SMALL { // from class: com.google.common.math.LongMath.MillerRabinTester.1
-            @Override // com.google.common.math.LongMath.MillerRabinTester
+    private enum MillerRabinTester {
+        SMALL {
+            @Override
             long mulMod(long a2, long b, long m) {
                 return (a2 * b) % m;
             }
 
-            @Override // com.google.common.math.LongMath.MillerRabinTester
+            @Override
             long squareMod(long a2, long m) {
                 return (a2 * a2) % m;
             }
         },
-        LARGE { // from class: com.google.common.math.LongMath.MillerRabinTester.2
+        LARGE {
             private long plusMod(long a2, long b, long m) {
                 int i = (a2 > (m - b) ? 1 : (a2 == (m - b) ? 0 : -1));
                 long j = a2 + b;
@@ -564,7 +556,7 @@ public final class LongMath {
                 return a2;
             }
 
-            @Override // com.google.common.math.LongMath.MillerRabinTester
+            @Override
             long mulMod(long a2, long b, long m) {
                 long j = a2 >>> 32;
                 long j2 = b >>> 32;
@@ -577,7 +569,7 @@ public final class LongMath {
                 return plusMod(times2ToThe32Mod(times2ToThe32Mod + (j2 * j3), m), UnsignedLongs.remainder(j3 * j4, m), m);
             }
 
-            @Override // com.google.common.math.LongMath.MillerRabinTester
+            @Override
             long squareMod(long a2, long m) {
                 long j = a2 >>> 32;
                 long j2 = a2 & 4294967295L;
@@ -594,7 +586,7 @@ public final class LongMath {
 
         abstract long squareMod(long a2, long m);
 
-        /* synthetic */ MillerRabinTester(AnonymousClass1 anonymousClass1) {
+        MillerRabinTester(AnonymousClass1 anonymousClass1) {
             this();
         }
 

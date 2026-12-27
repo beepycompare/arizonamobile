@@ -8,7 +8,6 @@ import android.widget.ImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassRouletteItemBinding implements ViewBinding {
     public final ImageView prise;
     public final ImageView priseBg;
@@ -20,7 +19,7 @@ public final class WinterBattlepassRouletteItemBinding implements ViewBinding {
         this.priseBg = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

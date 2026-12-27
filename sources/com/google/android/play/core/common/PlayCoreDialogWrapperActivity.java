@@ -6,8 +6,6 @@ import android.content.Intent;
 import android.content.IntentSender;
 import android.os.Bundle;
 import android.os.ResultReceiver;
-/* compiled from: com.google.android.play:core-common@@2.0.3 */
-/* loaded from: classes4.dex */
 public class PlayCoreDialogWrapperActivity extends Activity {
     private ResultReceiver zza;
 
@@ -18,7 +16,7 @@ public class PlayCoreDialogWrapperActivity extends Activity {
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     protected final void onActivityResult(int i, int i2, Intent intent) {
         ResultReceiver resultReceiver;
         super.onActivityResult(i, i2, intent);
@@ -32,7 +30,7 @@ public class PlayCoreDialogWrapperActivity extends Activity {
         finish();
     }
 
-    @Override // android.app.Activity
+    @Override
     protected final void onCreate(Bundle bundle) {
         Intent intent;
         PlayCoreDialogWrapperActivity playCoreDialogWrapperActivity;
@@ -70,7 +68,7 @@ public class PlayCoreDialogWrapperActivity extends Activity {
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     protected final void onSaveInstanceState(Bundle bundle) {
         bundle.putParcelable("result_receiver", this.zza);
     }

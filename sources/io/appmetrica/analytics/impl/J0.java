@@ -2,11 +2,8 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class J0 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f607a;
+    public final String f606a;
     public final String b;
     public final CounterConfigurationReporterType c;
     public final int d;
@@ -14,7 +11,7 @@ public final class J0 {
     public final String f;
 
     public J0(String str, String str2, CounterConfigurationReporterType counterConfigurationReporterType, int i, String str3, String str4) {
-        this.f607a = str;
+        this.f606a = str;
         this.b = str2;
         this.c = counterConfigurationReporterType;
         this.d = i;
@@ -28,7 +25,7 @@ public final class J0 {
         }
         if (obj instanceof J0) {
             J0 j0 = (J0) obj;
-            return Intrinsics.areEqual(this.f607a, j0.f607a) && Intrinsics.areEqual(this.b, j0.b) && this.c == j0.c && this.d == j0.d && Intrinsics.areEqual(this.e, j0.e) && Intrinsics.areEqual(this.f, j0.f);
+            return Intrinsics.areEqual(this.f606a, j0.f606a) && Intrinsics.areEqual(this.b, j0.b) && this.c == j0.c && this.d == j0.d && Intrinsics.areEqual(this.e, j0.e) && Intrinsics.areEqual(this.f, j0.f);
         }
         return false;
     }
@@ -36,12 +33,12 @@ public final class J0 {
     public final int hashCode() {
         int hashCode = this.b.hashCode();
         int hashCode2 = this.c.hashCode();
-        int hashCode3 = (this.e.hashCode() + ((Integer.hashCode(this.d) + ((hashCode2 + ((hashCode + (this.f607a.hashCode() * 31)) * 31)) * 31)) * 31)) * 31;
+        int hashCode3 = (this.e.hashCode() + ((Integer.hashCode(this.d) + ((hashCode2 + ((hashCode + (this.f606a.hashCode() * 31)) * 31)) * 31)) * 31)) * 31;
         String str = this.f;
         return hashCode3 + (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        return "AppMetricaNativeCrashMetadata(apiKey=" + this.f607a + ", packageName=" + this.b + ", reporterType=" + this.c + ", processID=" + this.d + ", processSessionID=" + this.e + ", errorEnvironment=" + this.f + ')';
+        return "AppMetricaNativeCrashMetadata(apiKey=" + this.f606a + ", packageName=" + this.b + ", reporterType=" + this.c + ", processID=" + this.d + ", processSessionID=" + this.e + ", errorEnvironment=" + this.f + ')';
     }
 }

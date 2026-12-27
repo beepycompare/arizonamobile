@@ -27,7 +27,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.regex.Pattern;
-/* loaded from: classes4.dex */
 public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
     private static final String ASSET_PREFIX = "file:///android_asset/";
     private static final String FILE_PREFIX = "file://";
@@ -67,7 +66,7 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         debug = z;
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public Point init(Context context, Uri uri) throws Exception {
         this.context = context;
         this.uri = uri;
@@ -80,8 +79,8 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
             return;
         }
         debug("Starting lazy init of additional decoders");
-        new Thread() { // from class: com.davemorrissey.labs.subscaleview.decoder.SkiaPooledImageRegionDecoder.1
-            @Override // java.lang.Thread, java.lang.Runnable
+        new Thread() {
+            @Override
             public void run() {
                 while (SkiaPooledImageRegionDecoder.this.decoderPool != null) {
                     SkiaPooledImageRegionDecoder skiaPooledImageRegionDecoder = SkiaPooledImageRegionDecoder.this;
@@ -103,7 +102,6 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         }.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void initialiseDecoder() throws Exception {
         BitmapRegionDecoder bitmapRegionDecoder;
         Resources resourcesForApplication;
@@ -197,7 +195,7 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         }
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public Bitmap decodeRegion(Rect rect, int i) {
         debug("Decode region " + rect + " on thread " + Thread.currentThread().getName());
         if (rect.width() < this.imageDimensions.x || rect.height() < this.imageDimensions.y) {
@@ -230,7 +228,7 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         }
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public synchronized boolean isReady() {
         boolean z;
         DecoderPool decoderPool = this.decoderPool;
@@ -240,7 +238,7 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         return z;
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public synchronized void recycle() {
         this.decoderLock.writeLock().lock();
         DecoderPool decoderPool = this.decoderPool;
@@ -274,9 +272,7 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class DecoderPool {
+    private static class DecoderPool {
         private final Semaphore available;
         private final Map<BitmapRegionDecoder, Boolean> decoders;
 
@@ -285,36 +281,30 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
             this.decoders = new ConcurrentHashMap();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public synchronized boolean isEmpty() {
             return this.decoders.isEmpty();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public synchronized int size() {
             return this.decoders.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public BitmapRegionDecoder acquire() {
             this.available.acquireUninterruptibly();
             return getNextAvailable();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void release(BitmapRegionDecoder bitmapRegionDecoder) {
             if (markAsUnused(bitmapRegionDecoder)) {
                 this.available.release();
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public synchronized void add(BitmapRegionDecoder bitmapRegionDecoder) {
             this.decoders.put(bitmapRegionDecoder, false);
             this.available.release();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public synchronized void recycle() {
             while (!this.decoders.isEmpty()) {
                 BitmapRegionDecoder acquire = acquire();
@@ -353,8 +343,8 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
 
     private int getNumCoresOldPhones() {
         try {
-            return new File("/sys/devices/system/cpu/").listFiles(new FileFilter() { // from class: com.davemorrissey.labs.subscaleview.decoder.SkiaPooledImageRegionDecoder.1CpuFilter
-                @Override // java.io.FileFilter
+            return new File("/sys/devices/system/cpu/").listFiles(new FileFilter() {
+                @Override
                 public boolean accept(File file) {
                     return Pattern.matches("cpu[0-9]+", file.getName());
                 }
@@ -374,7 +364,6 @@ public class SkiaPooledImageRegionDecoder implements ImageRegionDecoder {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void debug(String str) {
         if (debug) {
             Log.d(TAG, str);

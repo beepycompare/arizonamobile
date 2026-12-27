@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.StaticSessionData;
-/* loaded from: classes4.dex */
 final class AutoValue_StaticSessionData_DeviceData extends StaticSessionData.DeviceData {
     private final int arch;
     private final int availableProcessors;
@@ -13,8 +12,7 @@ final class AutoValue_StaticSessionData_DeviceData extends StaticSessionData.Dev
     private final int state;
     private final long totalRam;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_StaticSessionData_DeviceData(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+    AutoValue_StaticSessionData_DeviceData(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
         this.arch = i;
         if (str == null) {
             throw new NullPointerException("Null model");
@@ -35,47 +33,47 @@ final class AutoValue_StaticSessionData_DeviceData extends StaticSessionData.Dev
         this.modelClass = str3;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public int arch() {
         return this.arch;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public String model() {
         return this.model;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public int availableProcessors() {
         return this.availableProcessors;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public long totalRam() {
         return this.totalRam;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public long diskSpace() {
         return this.diskSpace;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public boolean isEmulator() {
         return this.isEmulator;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public int state() {
         return this.state;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public String manufacturer() {
         return this.manufacturer;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.DeviceData
+    @Override
     public String modelClass() {
         return this.modelClass;
     }

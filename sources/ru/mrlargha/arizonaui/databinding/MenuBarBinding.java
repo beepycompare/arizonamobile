@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class MenuBarBinding implements ViewBinding {
     public final MaterialButton escape;
     public final MaterialButton menu;
@@ -22,7 +21,7 @@ public final class MenuBarBinding implements ViewBinding {
         this.menuBarLayout = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

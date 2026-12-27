@@ -11,7 +11,6 @@ import android.view.View;
 import android.view.ViewOutlineProvider;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.constraintlayout.widget.R;
-/* loaded from: classes2.dex */
 public class MotionButton extends AppCompatButton {
     private Path mPath;
     RectF mRect;
@@ -68,8 +67,8 @@ public class MotionButton extends AppCompatButton {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.MotionButton.1
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         int width = MotionButton.this.getWidth();
                         int height = MotionButton.this.getHeight();
@@ -112,8 +111,8 @@ public class MotionButton extends AppCompatButton {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.MotionButton.2
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         outline.setRoundRect(0, 0, MotionButton.this.getWidth(), MotionButton.this.getHeight(), MotionButton.this.mRound);
                     }
@@ -144,7 +143,7 @@ public class MotionButton extends AppCompatButton {
         return this.mRound;
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
     }

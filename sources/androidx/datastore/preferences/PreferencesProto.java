@@ -19,10 +19,8 @@ import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class PreferencesProto {
 
-    /* loaded from: classes2.dex */
     public interface PreferenceMapOrBuilder extends MessageLiteOrBuilder {
         boolean containsPreferences(String str);
 
@@ -38,7 +36,6 @@ public final class PreferencesProto {
         Value getPreferencesOrThrow(String str);
     }
 
-    /* loaded from: classes2.dex */
     public interface StringSetOrBuilder extends MessageLiteOrBuilder {
         String getStrings(int i);
 
@@ -49,7 +46,6 @@ public final class PreferencesProto {
         List<String> getStringsList();
     }
 
-    /* loaded from: classes2.dex */
     public interface ValueOrBuilder extends MessageLiteOrBuilder {
         boolean getBoolean();
 
@@ -94,7 +90,6 @@ public final class PreferencesProto {
     private PreferencesProto() {
     }
 
-    /* loaded from: classes2.dex */
     public static final class PreferenceMap extends GeneratedMessageLite<PreferenceMap, Builder> implements PreferenceMapOrBuilder {
         private static final PreferenceMap DEFAULT_INSTANCE;
         private static volatile Parser<PreferenceMap> PARSER = null;
@@ -104,7 +99,6 @@ public final class PreferencesProto {
         private PreferenceMap() {
         }
 
-        /* loaded from: classes2.dex */
         private static final class PreferencesDefaultEntryHolder {
             static final MapEntryLite<String, Value> defaultEntry = MapEntryLite.newDefaultInstance(WireFormat.FieldType.STRING, "", WireFormat.FieldType.MESSAGE, Value.getDefaultInstance());
 
@@ -123,36 +117,36 @@ public final class PreferencesProto {
             return this.preferences_;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+        @Override
         public int getPreferencesCount() {
             return internalGetPreferences().size();
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+        @Override
         public boolean containsPreferences(String str) {
             str.getClass();
             return internalGetPreferences().containsKey(str);
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+        @Override
         @Deprecated
         public Map<String, Value> getPreferences() {
             return getPreferencesMap();
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+        @Override
         public Map<String, Value> getPreferencesMap() {
             return Collections.unmodifiableMap(internalGetPreferences());
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+        @Override
         public Value getPreferencesOrDefault(String str, Value value) {
             str.getClass();
             MapFieldLite<String, Value> internalGetPreferences = internalGetPreferences();
             return internalGetPreferences.containsKey(str) ? internalGetPreferences.get(str) : value;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+        @Override
         public Value getPreferencesOrThrow(String str) {
             str.getClass();
             MapFieldLite<String, Value> internalGetPreferences = internalGetPreferences();
@@ -162,7 +156,6 @@ public final class PreferencesProto {
             return internalGetPreferences.get(str);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public Map<String, Value> getMutablePreferencesMap() {
             return internalGetMutablePreferences();
         }
@@ -223,9 +216,8 @@ public final class PreferencesProto {
             return DEFAULT_INSTANCE.createBuilder(preferenceMap);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<PreferenceMap, Builder> implements PreferenceMapOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -233,12 +225,12 @@ public final class PreferencesProto {
                 super(PreferenceMap.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+            @Override
             public int getPreferencesCount() {
                 return ((PreferenceMap) this.instance).getPreferencesMap().size();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+            @Override
             public boolean containsPreferences(String str) {
                 str.getClass();
                 return ((PreferenceMap) this.instance).getPreferencesMap().containsKey(str);
@@ -257,25 +249,25 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+            @Override
             @Deprecated
             public Map<String, Value> getPreferences() {
                 return getPreferencesMap();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+            @Override
             public Map<String, Value> getPreferencesMap() {
                 return Collections.unmodifiableMap(((PreferenceMap) this.instance).getPreferencesMap());
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+            @Override
             public Value getPreferencesOrDefault(String str, Value value) {
                 str.getClass();
                 Map<String, Value> preferencesMap = ((PreferenceMap) this.instance).getPreferencesMap();
                 return preferencesMap.containsKey(str) ? preferencesMap.get(str) : value;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.PreferenceMapOrBuilder
+            @Override
             public Value getPreferencesOrThrow(String str) {
                 str.getClass();
                 Map<String, Value> preferencesMap = ((PreferenceMap) this.instance).getPreferencesMap();
@@ -300,7 +292,7 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()]) {
@@ -349,10 +341,8 @@ public final class PreferencesProto {
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.PreferencesProto$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -388,7 +378,6 @@ public final class PreferencesProto {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Value extends GeneratedMessageLite<Value, Builder> implements ValueOrBuilder {
         public static final int BOOLEAN_FIELD_NUMBER = 1;
         public static final int BYTES_FIELD_NUMBER = 8;
@@ -406,7 +395,6 @@ public final class PreferencesProto {
         private Value() {
         }
 
-        /* loaded from: classes2.dex */
         public enum ValueCase {
             BOOLEAN(1),
             FLOAT(2),
@@ -417,7 +405,7 @@ public final class PreferencesProto {
             DOUBLE(7),
             BYTES(8),
             VALUE_NOT_SET(0);
-            
+
             private final int value;
 
             ValueCase(int i) {
@@ -459,23 +447,22 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public ValueCase getValueCase() {
             return ValueCase.forNumber(this.valueCase_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearValue() {
             this.valueCase_ = 0;
             this.value_ = null;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasBoolean() {
             return this.valueCase_ == 1;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean getBoolean() {
             if (this.valueCase_ == 1) {
                 return ((Boolean) this.value_).booleanValue();
@@ -483,13 +470,11 @@ public final class PreferencesProto {
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setBoolean(boolean z) {
             this.valueCase_ = 1;
             this.value_ = Boolean.valueOf(z);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearBoolean() {
             if (this.valueCase_ == 1) {
                 this.valueCase_ = 0;
@@ -497,12 +482,12 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasFloat() {
             return this.valueCase_ == 2;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public float getFloat() {
             if (this.valueCase_ == 2) {
                 return ((Float) this.value_).floatValue();
@@ -510,13 +495,11 @@ public final class PreferencesProto {
             return 0.0f;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFloat(float f) {
             this.valueCase_ = 2;
             this.value_ = Float.valueOf(f);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFloat() {
             if (this.valueCase_ == 2) {
                 this.valueCase_ = 0;
@@ -524,12 +507,12 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasInteger() {
             return this.valueCase_ == 3;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public int getInteger() {
             if (this.valueCase_ == 3) {
                 return ((Integer) this.value_).intValue();
@@ -537,13 +520,11 @@ public final class PreferencesProto {
             return 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setInteger(int i) {
             this.valueCase_ = 3;
             this.value_ = Integer.valueOf(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearInteger() {
             if (this.valueCase_ == 3) {
                 this.valueCase_ = 0;
@@ -551,12 +532,12 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasLong() {
             return this.valueCase_ == 4;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public long getLong() {
             if (this.valueCase_ == 4) {
                 return ((Long) this.value_).longValue();
@@ -564,13 +545,11 @@ public final class PreferencesProto {
             return 0L;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLong(long j) {
             this.valueCase_ = 4;
             this.value_ = Long.valueOf(j);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearLong() {
             if (this.valueCase_ == 4) {
                 this.valueCase_ = 0;
@@ -578,12 +557,12 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasString() {
             return this.valueCase_ == 5;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public String getString() {
             if (this.valueCase_ == 5) {
                 return (String) this.value_;
@@ -591,7 +570,7 @@ public final class PreferencesProto {
             return "";
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public ByteString getStringBytes() {
             String str;
             if (this.valueCase_ != 5) {
@@ -602,14 +581,12 @@ public final class PreferencesProto {
             return ByteString.copyFromUtf8(str);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setString(String str) {
             str.getClass();
             this.valueCase_ = 5;
             this.value_ = str;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearString() {
             if (this.valueCase_ == 5) {
                 this.valueCase_ = 0;
@@ -617,18 +594,17 @@ public final class PreferencesProto {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setStringBytes(ByteString byteString) {
             this.value_ = byteString.toStringUtf8();
             this.valueCase_ = 5;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasStringSet() {
             return this.valueCase_ == 6;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public StringSet getStringSet() {
             if (this.valueCase_ == 6) {
                 return (StringSet) this.value_;
@@ -636,14 +612,12 @@ public final class PreferencesProto {
             return StringSet.getDefaultInstance();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setStringSet(StringSet stringSet) {
             stringSet.getClass();
             this.value_ = stringSet;
             this.valueCase_ = 6;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeStringSet(StringSet stringSet) {
             stringSet.getClass();
             if (this.valueCase_ == 6 && this.value_ != StringSet.getDefaultInstance()) {
@@ -654,7 +628,6 @@ public final class PreferencesProto {
             this.valueCase_ = 6;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearStringSet() {
             if (this.valueCase_ == 6) {
                 this.valueCase_ = 0;
@@ -662,23 +635,21 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasDouble() {
             return this.valueCase_ == 7;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public double getDouble() {
             return this.valueCase_ == 7 ? ((Double) this.value_).doubleValue() : FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDouble(double d) {
             this.valueCase_ = 7;
             this.value_ = Double.valueOf(d);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDouble() {
             if (this.valueCase_ == 7) {
                 this.valueCase_ = 0;
@@ -686,12 +657,12 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public boolean hasBytes() {
             return this.valueCase_ == 8;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+        @Override
         public ByteString getBytes() {
             if (this.valueCase_ == 8) {
                 return (ByteString) this.value_;
@@ -699,14 +670,12 @@ public final class PreferencesProto {
             return ByteString.EMPTY;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setBytes(ByteString byteString) {
             byteString.getClass();
             this.valueCase_ = 8;
             this.value_ = byteString;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearBytes() {
             if (this.valueCase_ == 8) {
                 this.valueCase_ = 0;
@@ -770,9 +739,8 @@ public final class PreferencesProto {
             return DEFAULT_INSTANCE.createBuilder(value);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<Value, Builder> implements ValueOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -780,7 +748,7 @@ public final class PreferencesProto {
                 super(Value.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public ValueCase getValueCase() {
                 return ((Value) this.instance).getValueCase();
             }
@@ -791,12 +759,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasBoolean() {
                 return ((Value) this.instance).hasBoolean();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean getBoolean() {
                 return ((Value) this.instance).getBoolean();
             }
@@ -813,12 +781,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasFloat() {
                 return ((Value) this.instance).hasFloat();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public float getFloat() {
                 return ((Value) this.instance).getFloat();
             }
@@ -835,12 +803,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasInteger() {
                 return ((Value) this.instance).hasInteger();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public int getInteger() {
                 return ((Value) this.instance).getInteger();
             }
@@ -857,12 +825,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasLong() {
                 return ((Value) this.instance).hasLong();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public long getLong() {
                 return ((Value) this.instance).getLong();
             }
@@ -879,17 +847,17 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasString() {
                 return ((Value) this.instance).hasString();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public String getString() {
                 return ((Value) this.instance).getString();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public ByteString getStringBytes() {
                 return ((Value) this.instance).getStringBytes();
             }
@@ -912,12 +880,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasStringSet() {
                 return ((Value) this.instance).hasStringSet();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public StringSet getStringSet() {
                 return ((Value) this.instance).getStringSet();
             }
@@ -946,12 +914,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasDouble() {
                 return ((Value) this.instance).hasDouble();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public double getDouble() {
                 return ((Value) this.instance).getDouble();
             }
@@ -968,12 +936,12 @@ public final class PreferencesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public boolean hasBytes() {
                 return ((Value) this.instance).hasBytes();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.ValueOrBuilder
+            @Override
             public ByteString getBytes() {
                 return ((Value) this.instance).getBytes();
             }
@@ -991,7 +959,7 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()]) {
@@ -1040,7 +1008,6 @@ public final class PreferencesProto {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class StringSet extends GeneratedMessageLite<StringSet, Builder> implements StringSetOrBuilder {
         private static final StringSet DEFAULT_INSTANCE;
         private static volatile Parser<StringSet> PARSER = null;
@@ -1050,22 +1017,22 @@ public final class PreferencesProto {
         private StringSet() {
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+        @Override
         public List<String> getStringsList() {
             return this.strings_;
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+        @Override
         public int getStringsCount() {
             return this.strings_.size();
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+        @Override
         public String getStrings(int i) {
             return this.strings_.get(i);
         }
 
-        @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+        @Override
         public ByteString getStringsBytes(int i) {
             return ByteString.copyFromUtf8(this.strings_.get(i));
         }
@@ -1078,32 +1045,27 @@ public final class PreferencesProto {
             this.strings_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setStrings(int i, String str) {
             str.getClass();
             ensureStringsIsMutable();
             this.strings_.set(i, str);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addStrings(String str) {
             str.getClass();
             ensureStringsIsMutable();
             this.strings_.add(str);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllStrings(Iterable<String> iterable) {
             ensureStringsIsMutable();
             AbstractMessageLite.addAll(iterable, this.strings_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearStrings() {
             this.strings_ = GeneratedMessageLite.emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addStringsBytes(ByteString byteString) {
             ensureStringsIsMutable();
             this.strings_.add(byteString.toStringUtf8());
@@ -1165,9 +1127,8 @@ public final class PreferencesProto {
             return DEFAULT_INSTANCE.createBuilder(stringSet);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<StringSet, Builder> implements StringSetOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -1175,22 +1136,22 @@ public final class PreferencesProto {
                 super(StringSet.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+            @Override
             public List<String> getStringsList() {
                 return Collections.unmodifiableList(((StringSet) this.instance).getStringsList());
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+            @Override
             public int getStringsCount() {
                 return ((StringSet) this.instance).getStringsCount();
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+            @Override
             public String getStrings(int i) {
                 return ((StringSet) this.instance).getStrings(i);
             }
 
-            @Override // androidx.datastore.preferences.PreferencesProto.StringSetOrBuilder
+            @Override
             public ByteString getStringsBytes(int i) {
                 return ((StringSet) this.instance).getStringsBytes(i);
             }
@@ -1226,7 +1187,7 @@ public final class PreferencesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()]) {

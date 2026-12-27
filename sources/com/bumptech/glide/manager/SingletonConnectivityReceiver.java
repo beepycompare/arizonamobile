@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 final class SingletonConnectivityReceiver {
     private static final String TAG = "ConnectivityMonitor";
     private static volatile SingletonConnectivityReceiver instance;
@@ -24,16 +23,13 @@ final class SingletonConnectivityReceiver {
     private boolean isRegistered;
     final Set<ConnectivityMonitor.ConnectivityListener> listeners = new HashSet();
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface FrameworkConnectivityMonitor {
+    private interface FrameworkConnectivityMonitor {
         boolean register();
 
         void unregister();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SingletonConnectivityReceiver get(Context context) {
+    static SingletonConnectivityReceiver get(Context context) {
         if (instance == null) {
             synchronized (SingletonConnectivityReceiver.class) {
                 if (instance == null) {
@@ -49,14 +45,13 @@ final class SingletonConnectivityReceiver {
     }
 
     private SingletonConnectivityReceiver(final Context context) {
-        this.frameworkConnectivityMonitor = new FrameworkConnectivityMonitorPostApi24(GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier<ConnectivityManager>() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.bumptech.glide.util.GlideSuppliers.GlideSupplier
+        this.frameworkConnectivityMonitor = new FrameworkConnectivityMonitorPostApi24(GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier<ConnectivityManager>() {
+            @Override
             public ConnectivityManager get() {
                 return (ConnectivityManager) context.getSystemService("connectivity");
             }
-        }), new ConnectivityMonitor.ConnectivityListener() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.2
-            @Override // com.bumptech.glide.manager.ConnectivityMonitor.ConnectivityListener
+        }), new ConnectivityMonitor.ConnectivityListener() {
+            @Override
             public void onConnectivityChanged(boolean z) {
                 ArrayList<ConnectivityMonitor.ConnectivityListener> arrayList;
                 Util.assertMainThread();
@@ -70,14 +65,12 @@ final class SingletonConnectivityReceiver {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void register(ConnectivityMonitor.ConnectivityListener connectivityListener) {
+    synchronized void register(ConnectivityMonitor.ConnectivityListener connectivityListener) {
         this.listeners.add(connectivityListener);
         maybeRegisterReceiver();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void unregister(ConnectivityMonitor.ConnectivityListener connectivityListener) {
+    synchronized void unregister(ConnectivityMonitor.ConnectivityListener connectivityListener) {
         this.listeners.remove(connectivityListener);
         maybeUnregisterReceiver();
     }
@@ -96,33 +89,29 @@ final class SingletonConnectivityReceiver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FrameworkConnectivityMonitorPostApi24 implements FrameworkConnectivityMonitor {
+    private static final class FrameworkConnectivityMonitorPostApi24 implements FrameworkConnectivityMonitor {
         private final GlideSuppliers.GlideSupplier<ConnectivityManager> connectivityManager;
         boolean isConnected;
         final ConnectivityMonitor.ConnectivityListener listener;
         private final ConnectivityManager.NetworkCallback networkCallback = new AnonymousClass1();
 
-        /* renamed from: com.bumptech.glide.manager.SingletonConnectivityReceiver$FrameworkConnectivityMonitorPostApi24$1  reason: invalid class name */
-        /* loaded from: classes4.dex */
         class AnonymousClass1 extends ConnectivityManager.NetworkCallback {
             AnonymousClass1() {
             }
 
-            @Override // android.net.ConnectivityManager.NetworkCallback
+            @Override
             public void onAvailable(Network network) {
                 postOnConnectivityChange(true);
             }
 
-            @Override // android.net.ConnectivityManager.NetworkCallback
+            @Override
             public void onLost(Network network) {
                 postOnConnectivityChange(false);
             }
 
             private void postOnConnectivityChange(final boolean z) {
-                Util.postOnUiThread(new Runnable() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPostApi24.1.1
-                    @Override // java.lang.Runnable
+                Util.postOnUiThread(new Runnable() {
+                    @Override
                     public void run() {
                         AnonymousClass1.this.onConnectivityChange(z);
                     }
@@ -144,7 +133,7 @@ final class SingletonConnectivityReceiver {
             this.listener = connectivityListener;
         }
 
-        @Override // com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitor
+        @Override
         public boolean register() {
             this.isConnected = this.connectivityManager.get().getActiveNetwork() != null;
             try {
@@ -158,18 +147,17 @@ final class SingletonConnectivityReceiver {
             }
         }
 
-        @Override // com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitor
+        @Override
         public void unregister() {
             this.connectivityManager.get().unregisterNetworkCallback(this.networkCallback);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class FrameworkConnectivityMonitorPreApi24 implements FrameworkConnectivityMonitor {
         static final Executor EXECUTOR = AsyncTask.SERIAL_EXECUTOR;
         private final GlideSuppliers.GlideSupplier<ConnectivityManager> connectivityManager;
-        final BroadcastReceiver connectivityReceiver = new BroadcastReceiver() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPreApi24.1
-            @Override // android.content.BroadcastReceiver
+        final BroadcastReceiver connectivityReceiver = new BroadcastReceiver() {
+            @Override
             public void onReceive(Context context, Intent intent) {
                 FrameworkConnectivityMonitorPreApi24.this.onConnectivityChange();
             }
@@ -185,10 +173,10 @@ final class SingletonConnectivityReceiver {
             this.listener = connectivityListener;
         }
 
-        @Override // com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitor
+        @Override
         public boolean register() {
-            EXECUTOR.execute(new Runnable() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPreApi24.2
-                @Override // java.lang.Runnable
+            EXECUTOR.execute(new Runnable() {
+                @Override
                 public void run() {
                     FrameworkConnectivityMonitorPreApi24 frameworkConnectivityMonitorPreApi24 = FrameworkConnectivityMonitorPreApi24.this;
                     frameworkConnectivityMonitorPreApi24.isConnected = frameworkConnectivityMonitorPreApi24.isConnected();
@@ -206,10 +194,10 @@ final class SingletonConnectivityReceiver {
             return true;
         }
 
-        @Override // com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitor
+        @Override
         public void unregister() {
-            EXECUTOR.execute(new Runnable() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPreApi24.3
-                @Override // java.lang.Runnable
+            EXECUTOR.execute(new Runnable() {
+                @Override
                 public void run() {
                     if (FrameworkConnectivityMonitorPreApi24.this.isRegistered) {
                         FrameworkConnectivityMonitorPreApi24.this.isRegistered = false;
@@ -220,8 +208,8 @@ final class SingletonConnectivityReceiver {
         }
 
         void onConnectivityChange() {
-            EXECUTOR.execute(new Runnable() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPreApi24.4
-                @Override // java.lang.Runnable
+            EXECUTOR.execute(new Runnable() {
+                @Override
                 public void run() {
                     boolean z = FrameworkConnectivityMonitorPreApi24.this.isConnected;
                     FrameworkConnectivityMonitorPreApi24 frameworkConnectivityMonitorPreApi24 = FrameworkConnectivityMonitorPreApi24.this;
@@ -238,8 +226,8 @@ final class SingletonConnectivityReceiver {
         }
 
         void notifyChangeOnUiThread(final boolean z) {
-            Util.postOnUiThread(new Runnable() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPreApi24.5
-                @Override // java.lang.Runnable
+            Util.postOnUiThread(new Runnable() {
+                @Override
                 public void run() {
                     FrameworkConnectivityMonitorPreApi24.this.listener.onConnectivityChanged(z);
                 }

@@ -8,7 +8,6 @@ import io.reactivex.schedulers.Timed;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableTimeInterval<T> extends AbstractFlowableWithUpstream<T, Timed<T>> {
     final Scheduler scheduler;
     final TimeUnit unit;
@@ -19,12 +18,11 @@ public final class FlowableTimeInterval<T> extends AbstractFlowableWithUpstream<
         this.unit = timeUnit;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super Timed<T>> subscriber) {
         this.source.subscribe((FlowableSubscriber) new TimeIntervalSubscriber(subscriber, this.unit, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeIntervalSubscriber<T> implements FlowableSubscriber<T>, Subscription {
         final Subscriber<? super Timed<T>> downstream;
         long lastTime;
@@ -38,7 +36,7 @@ public final class FlowableTimeInterval<T> extends AbstractFlowableWithUpstream<
             this.unit = timeUnit;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.lastTime = this.scheduler.now(this.unit);
@@ -47,7 +45,7 @@ public final class FlowableTimeInterval<T> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             long now = this.scheduler.now(this.unit);
             long j = this.lastTime;
@@ -55,22 +53,22 @@ public final class FlowableTimeInterval<T> extends AbstractFlowableWithUpstream<
             this.downstream.onNext(new Timed(t, now - j, this.unit));
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

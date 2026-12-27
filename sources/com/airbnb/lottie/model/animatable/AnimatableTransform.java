@@ -8,7 +8,6 @@ import com.airbnb.lottie.animation.content.ModifierContent;
 import com.airbnb.lottie.animation.keyframe.TransformKeyframeAnimation;
 import com.airbnb.lottie.model.content.ContentModel;
 import com.airbnb.lottie.model.layer.BaseLayer;
-/* loaded from: classes3.dex */
 public class AnimatableTransform implements ModifierContent, ContentModel {
     private final AnimatablePathValue anchorPoint;
     private boolean autoOrient;
@@ -24,7 +23,7 @@ public class AnimatableTransform implements ModifierContent, ContentModel {
     private final AnimatableFloatValue skewAngle;
     private final AnimatableFloatValue startOpacity;
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return null;
     }

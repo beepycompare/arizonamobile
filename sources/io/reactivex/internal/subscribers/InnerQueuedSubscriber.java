@@ -7,7 +7,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.QueueDrainHelper;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class InnerQueuedSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Subscription {
     private static final long serialVersionUID = 22876611072430776L;
     volatile boolean done;
@@ -24,7 +23,7 @@ public final class InnerQueuedSubscriber<T> extends AtomicReference<Subscription
         this.limit = i - (i >> 2);
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.setOnce(this, subscription)) {
             if (subscription instanceof QueueSubscription) {
@@ -48,7 +47,7 @@ public final class InnerQueuedSubscriber<T> extends AtomicReference<Subscription
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         int i = this.fusionMode;
         InnerQueuedSubscriberSupport<T> innerQueuedSubscriberSupport = this.parent;
@@ -59,17 +58,17 @@ public final class InnerQueuedSubscriber<T> extends AtomicReference<Subscription
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         this.parent.innerError(this, th);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         this.parent.innerComplete(this);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         if (this.fusionMode != 1) {
             long j2 = this.produced + j;
@@ -94,7 +93,7 @@ public final class InnerQueuedSubscriber<T> extends AtomicReference<Subscription
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         SubscriptionHelper.cancel(this);
     }

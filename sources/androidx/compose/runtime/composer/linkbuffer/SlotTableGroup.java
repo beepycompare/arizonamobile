@@ -10,11 +10,8 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMappedMarker;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SlotTable.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u001c\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010(\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u00012\b\u0012\u0004\u0012\u00020\u00010\u0002B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\n\u0010\u0005\u001a\u00060\u0006j\u0002`\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\u0006¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00010%H\u0096\u0002J\b\u0010*\u001a\u00020+H\u0002J\u0012\u0010,\u001a\u0004\u0018\u00010\u00012\u0006\u0010-\u001a\u00020\u0014H\u0016J\u0013\u0010.\u001a\u00020\u00112\b\u0010/\u001a\u0004\u0018\u00010\u0014H\u0096\u0002J\b\u00100\u001a\u00020\u0006H\u0016R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\u0005\u001a\u00060\u0006j\u0002`\u0007¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0014\u0010\u0010\u001a\u00020\u00118VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0012R\u0014\u0010\u0013\u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016R\u0016\u0010\u0017\u001a\u0004\u0018\u00010\u00188VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u0016\u0010\u001b\u001a\u0004\u0018\u00010\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u0016R\u001c\u0010\u001d\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u00028VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001fR\u0014\u0010 \u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\u0016R\u001a\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00010\u00028VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b#\u0010\u001fR\u0014\u0010&\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b'\u0010\u000eR\u0014\u0010(\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b)\u0010\u000e¨\u00061"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTableGroup;", "Landroidx/compose/runtime/tooling/CompositionGroup;", "", "table", "Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "group", "", "Landroidx/compose/runtime/composer/linkbuffer/GroupAddress;", "version", "<init>", "(Landroidx/compose/runtime/composer/linkbuffer/SlotTable;II)V", "getTable", "()Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "getGroup", "()I", "getVersion", "isEmpty", "", "()Z", "key", "", "getKey", "()Ljava/lang/Object;", "sourceInfo", "", "getSourceInfo", "()Ljava/lang/String;", "node", "getNode", "data", "getData", "()Ljava/lang/Iterable;", "identity", "getIdentity", "compositionGroups", "getCompositionGroups", "iterator", "", "groupSize", "getGroupSize", "slotsSize", "getSlotsSize", "validateRead", "", "find", "identityToFind", "equals", "other", "hashCode", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SlotTableGroup implements CompositionGroup, Iterable<CompositionGroup>, KMappedMarker {
+final class SlotTableGroup implements CompositionGroup, Iterable<CompositionGroup>, KMappedMarker {
     private final int group;
     private final SlotTable table;
     private final int version;
@@ -33,7 +30,7 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         return this.group;
     }
 
-    public /* synthetic */ SlotTableGroup(SlotTable slotTable, int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public SlotTableGroup(SlotTable slotTable, int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this(slotTable, i, (i3 & 4) != 0 ? slotTable.getVersion() : i2);
     }
 
@@ -41,18 +38,18 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         return this.version;
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionData
+    @Override
     public boolean isEmpty() {
         return this.table.firstChildOf$runtime(this.group) == -1;
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public Object getKey() {
         Object groupObjectKey$runtime = this.table.groupObjectKey$runtime(this.group);
         return groupObjectKey$runtime == null ? Integer.valueOf(this.table.groupKeyOf$runtime(this.group)) : groupObjectKey$runtime;
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public String getSourceInfo() {
         boolean groupHasAux$runtime = this.table.groupHasAux$runtime(this.group);
         SlotTable slotTable = this.table;
@@ -70,12 +67,12 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         return null;
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public Object getNode() {
         return this.table.groupNode$runtime(this.group);
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public Iterable<Object> getData() {
         LinkGroupSourceInformation sourceInformationOf = this.table.getAddressSpace().sourceInformationOf(this.group);
         if (sourceInformationOf != null) {
@@ -84,18 +81,18 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         return new DataIterator(this.table, this.group);
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public Object getIdentity() {
         validateRead();
         return this.table.getAddressSpace().anchorOfAddress(this.group);
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionData
+    @Override
     public Iterable<CompositionGroup> getCompositionGroups() {
         return this;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<CompositionGroup> iterator() {
         validateRead();
         LinkGroupSourceInformation sourceInformationOf = this.table.getAddressSpace().sourceInformationOf(this.group);
@@ -106,7 +103,7 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         return new GroupIterator(slotTable, slotTable.firstChildOf$runtime(this.group));
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public int getGroupSize() {
         int i;
         SlotTableAddressSpace addressSpace = this.table.getAddressSpace();
@@ -133,7 +130,7 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         }
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionGroup
+    @Override
     public int getSlotsSize() {
         int i;
         int i2;
@@ -207,7 +204,7 @@ public final class SlotTableGroup implements CompositionGroup, Iterable<Composit
         return (CompositionGroup) CollectionsKt.firstOrNull((List<? extends Object>) CollectionsKt.drop(compositionGroup.getCompositionGroups(), i));
     }
 
-    @Override // androidx.compose.runtime.tooling.CompositionData
+    @Override
     public CompositionGroup find(Object obj) {
         if (obj instanceof LinkAnchor) {
             return find$findAnchoredGroup(this, (LinkAnchor) obj);

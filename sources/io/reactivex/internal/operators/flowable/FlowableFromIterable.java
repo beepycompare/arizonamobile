@@ -10,7 +10,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BackpressureHelper;
 import java.util.Iterator;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableFromIterable<T> extends Flowable<T> {
     final Iterable<? extends T> source;
 
@@ -18,7 +17,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
         this.source = iterable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         try {
             subscribe(subscriber, this.source.iterator());
@@ -43,7 +42,6 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class BaseRangeSubscription<T> extends BasicQueueSubscription<T> {
         private static final long serialVersionUID = -2252972430506210021L;
         volatile boolean cancelled;
@@ -52,7 +50,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
 
         abstract void fastPath();
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public final int requestFusion(int i) {
             return i & 1;
         }
@@ -63,7 +61,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             this.it = it;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final T poll() {
             Iterator<? extends T> it = this.it;
             if (it == null) {
@@ -77,18 +75,18 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             return (T) ObjectHelper.requireNonNull(this.it.next(), "Iterator.next() returned a null value");
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final boolean isEmpty() {
             Iterator<? extends T> it = this.it;
             return it == null || !it.hasNext();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final void clear() {
             this.it = null;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             if (SubscriptionHelper.validate(j) && BackpressureHelper.add(this, j) == 0) {
                 if (j == Long.MAX_VALUE) {
@@ -99,15 +97,13 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             this.cancelled = true;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class IteratorSubscription<T> extends BaseRangeSubscription<T> {
+    static final class IteratorSubscription<T> extends BaseRangeSubscription<T> {
         private static final long serialVersionUID = -6022804456014692607L;
         final Subscriber<? super T> downstream;
 
@@ -116,7 +112,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromIterable.BaseRangeSubscription
+        @Override
         void fastPath() {
             Iterator<? extends T> it = this.it;
             Subscriber<? super T> subscriber = this.downstream;
@@ -155,7 +151,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromIterable.BaseRangeSubscription
+        @Override
         void slowPath(long j) {
             Iterator<? extends T> it = this.it;
             Subscriber<? super T> subscriber = this.downstream;
@@ -209,9 +205,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class IteratorConditionalSubscription<T> extends BaseRangeSubscription<T> {
+    static final class IteratorConditionalSubscription<T> extends BaseRangeSubscription<T> {
         private static final long serialVersionUID = -6022804456014692607L;
         final ConditionalSubscriber<? super T> downstream;
 
@@ -220,7 +214,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             this.downstream = conditionalSubscriber;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromIterable.BaseRangeSubscription
+        @Override
         void fastPath() {
             Iterator<? extends T> it = this.it;
             ConditionalSubscriber<? super T> conditionalSubscriber = this.downstream;
@@ -259,7 +253,7 @@ public final class FlowableFromIterable<T> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableFromIterable.BaseRangeSubscription
+        @Override
         void slowPath(long j) {
             Iterator<? extends T> it = this.it;
             ConditionalSubscriber<? super T> conditionalSubscriber = this.downstream;

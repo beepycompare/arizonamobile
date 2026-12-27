@@ -10,9 +10,7 @@ import com.google.android.gms.common.util.PlatformVersion;
 import com.google.firebase.FirebaseApp;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class Metadata {
+class Metadata {
     private static final String ACTION_C2DM_REGISTER = "com.google.android.c2dm.intent.REGISTER";
     private static final String ACTION_IID_TOKEN_REQUEST = "com.google.iid.TOKEN_REQUEST";
     static final int GMSCORE_NOT_FOUND = 0;
@@ -26,13 +24,11 @@ public class Metadata {
     private int gmsVersionCode;
     private int iidImplementation = 0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Metadata(Context context) {
+    Metadata(Context context) {
         this.context = context;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isGmscorePresent() {
+    boolean isGmscorePresent() {
         return getIidImplementation() != 0;
     }
 
@@ -71,8 +67,7 @@ public class Metadata {
         return this.iidImplementation;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getDefaultSenderId(FirebaseApp firebaseApp) {
+    static String getDefaultSenderId(FirebaseApp firebaseApp) {
         String gcmSenderId = firebaseApp.getOptions().getGcmSenderId();
         if (gcmSenderId != null) {
             return gcmSenderId;
@@ -92,24 +87,21 @@ public class Metadata {
         return applicationId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized String getAppVersionCode() {
+    synchronized String getAppVersionCode() {
         if (this.appVersionCode == null) {
             populateAppVersionInfo();
         }
         return this.appVersionCode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized String getAppVersionName() {
+    synchronized String getAppVersionName() {
         if (this.appVersionName == null) {
             populateAppVersionInfo();
         }
         return this.appVersionName;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized int getGmsVersionCode() {
+    synchronized int getGmsVersionCode() {
         PackageInfo packageInfo;
         if (this.gmsVersionCode == 0 && (packageInfo = getPackageInfo("com.google.android.gms")) != null) {
             this.gmsVersionCode = packageInfo.versionCode;

@@ -4062,6 +4062,21 @@
         <item name="gridBackgroundColor">@color/ap_white</item>
         <item name="rangeLineColor">@color/ap_black</item>
     </style>
+    <style name="HudPlagueShipStatLabel" parent="">
+        <item name="android:textSize">@dimen/_5sdp</item>
+        <item name="android:textColor">#d9dcd6</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+        <item name="android:layout_marginStart">@dimen/_2sdp</item>
+    </style>
+    <style name="HudPlagueShipStatValue" parent="@style/HudPlagueShipStatLabel">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
     <style name="MaterialAlertDialog.Material3" parent="@style/MaterialAlertDialog.MaterialComponents">
         <item name="android:layout">@layout/m3_alert_dialog</item>
         <item name="backgroundTint">?attr/colorSurfaceContainerHigh</item>
@@ -8072,97 +8087,99 @@
         <item name="winterBpAccent">@color/winter_bp_pink_action</item>
         <item name="winterBpAction">@color/winter_bp_pink_action</item>
         <item name="winterBpExperienceShadow">@color/winter_bp_pink_action_dark</item>
-        <item name="winterBpLevelFreeBg">@color/winter_bp_pink_surface_translucent</item>
+        <item name="winterBpLevelFreeBg">@color/winter_bp_pink_card_free</item>
         <item name="winterBpLevelFreeLockedOverlay">@color/winter_bp_pink_locked_overlay</item>
         <item name="winterBpLevelFreePattern">@null</item>
-        <item name="winterBpLevelFreeText">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpLevelFreeText">@color/winter_bp_pink_text_light</item>
         <item name="winterBpLevelLockFree">@color/winter_bp_pink_lock_free</item>
         <item name="winterBpLevelLockPremium">@color/winter_bp_pink_lock_premium</item>
-        <item name="winterBpLevelPremiumEnd">@color/winter_bp_pink_gradient_end</item>
+        <item name="winterBpLevelPremiumEnd">@color/winter_bp_pink_card_premium_end</item>
         <item name="winterBpLevelPremiumLockedOverlay">@color/winter_bp_pink_locked_overlay</item>
-        <item name="winterBpLevelPremiumStart">@color/winter_bp_pink_gradient_start</item>
+        <item name="winterBpLevelPremiumStart">@color/winter_bp_pink_card_premium_start</item>
         <item name="winterBpLevelPremiumText">@color/winter_bp_white</item>
         <item name="winterBpLevelProgressNotPassed">@color/winter_bp_pink_surface</item>
-        <item name="winterBpLevelProgressNotPassedText">@color/winter_bp_pink_action</item>
+        <item name="winterBpLevelProgressNotPassedText">@color/winter_bp_pink_text_light</item>
         <item name="winterBpLevelProgressPassed">@color/winter_bp_pink_action</item>
-        <item name="winterBpLevelProgressPassedText">@color/winter_bp_white</item>
+        <item name="winterBpLevelProgressPassedText">@color/winter_bp_pink_text_dark</item>
         <item name="winterBpLevelPurchaseTitleAccentFont">@font/heading_now_65</item>
         <item name="winterBpLevelPurchaseTitleAllCaps">true</item>
         <item name="winterBpLevelPurchaseTitleFont">@font/heading_now_65</item>
-        <item name="winterBpLevelReceived">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpLevelSetBorder">@color/winter_bp_pink_border</item>
-        <item name="winterBpLevelSetEnd">@color/winter_bp_pink_gradient_end</item>
-        <item name="winterBpLevelSetLink">@color/winter_bp_pink_surface</item>
-        <item name="winterBpLevelSetStart">@color/winter_bp_pink_gradient_start</item>
-        <item name="winterBpLevelSetTextMuted">@color/winter_bp_pink_surface</item>
+        <item name="winterBpLevelReceived">@color/winter_bp_pink_text_muted</item>
+        <item name="winterBpLevelSetBorder">@color/winter_bp_pink_card_premium_border</item>
+        <item name="winterBpLevelSetEnd">@color/winter_bp_pink_card_premium_end</item>
+        <item name="winterBpLevelSetLink">@color/winter_bp_pink_text_light</item>
+        <item name="winterBpLevelSetStart">@color/winter_bp_pink_card_premium_start</item>
+        <item name="winterBpLevelSetTextMuted">@color/winter_bp_pink_text_muted</item>
         <item name="winterBpMainInfoBg">@color/winter_bp_pink_surface_translucent</item>
         <item name="winterBpMainInfoIcon">@color/winter_bp_pink_action</item>
-        <item name="winterBpMainInfoText">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpMainProgressTrack">@color/winter_bp_pink_surface</item>
+        <item name="winterBpMainInfoText">@color/winter_bp_pink_text_light</item>
+        <item name="winterBpMainProgressTrack">@color/winter_bp_pink_progress_track</item>
         <item name="winterBpModalBackground">@color/winter_bp_modal_background</item>
         <item name="winterBpModalOverlay">@color/winter_bp_modal_overlay</item>
         <item name="winterBpNavActiveText">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpNavInactiveText">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpNavInactiveText">@color/winter_bp_pink_text_light</item>
         <item name="winterBpNavSelectedBg">@color/winter_bp_pink_action</item>
         <item name="winterBpOnAction">@color/winter_bp_pink_on_action</item>
-        <item name="winterBpPremiumCardBg">@color/winter_bp_pink_surface</item>
+        <item name="winterBpPremiumCardBg">@color/winter_bp_pink_surface_translucent</item>
         <item name="winterBpPremiumCardBorder">@color/winter_bp_pink_border</item>
         <item name="winterBpPremiumCardPattern">@null</item>
-        <item name="winterBpPremiumCardText">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpPremiumCardText">@color/winter_bp_pink_text_light</item>
         <item name="winterBpPremiumCheck">@color/winter_bp_pink_action</item>
         <item name="winterBpPremiumChipBg">@color/winter_bp_pink_chip</item>
-        <item name="winterBpPremiumEnd">@color/winter_bp_pink_gradient_end</item>
+        <item name="winterBpPremiumEnd">@color/winter_bp_pink_card_premium_end</item>
         <item name="winterBpPremiumLightEnd">@color/winter_bp_pink_surface</item>
-        <item name="winterBpPremiumLightStart">@color/winter_bp_white</item>
-        <item name="winterBpPremiumOutline">@color/winter_bp_pink_border</item>
-        <item name="winterBpPremiumPlusButtonBg">@color/winter_bp_pink_action_dark</item>
-        <item name="winterBpPremiumPlusButtonText">@color/winter_bp_white</item>
-        <item name="winterBpPremiumPlusHeading">@color/winter_bp_white</item>
+        <item name="winterBpPremiumLightStart">@color/winter_bp_pink_surface_alt</item>
+        <item name="winterBpPremiumOutline">@color/winter_bp_pink_action</item>
+        <item name="winterBpPremiumPlusButtonBg">@color/winter_bp_pink_action</item>
+        <item name="winterBpPremiumPlusButtonText">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpPremiumPlusHeading">@color/winter_bp_pink_text_light</item>
         <item name="winterBpPremiumStandardButtonBg">@color/winter_bp_white</item>
         <item name="winterBpPremiumStandardButtonText">@color/winter_bp_pink_text_dark</item>
         <item name="winterBpPremiumStandardHeadingEnd">@color/winter_bp_pink_action</item>
         <item name="winterBpPremiumStandardHeadingStart">@color/winter_bp_pink_action</item>
-        <item name="winterBpPremiumStart">@color/winter_bp_pink_gradient_start</item>
+        <item name="winterBpPremiumStart">@color/winter_bp_pink_card_premium_start</item>
         <item name="winterBpPremiumTextAccent">@color/winter_bp_pink_action</item>
         <item name="winterBpPurchaseButtonBg">@color/winter_bp_white</item>
         <item name="winterBpPurchaseButtonText">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpPurchaseTitleAccentColor">@color/winter_bp_pink_accent_orange</item>
-        <item name="winterBpPurchaseTitlePrimaryColor">@color/winter_bp_pink_accent_orange</item>
-        <item name="winterBpSelectedText">@color/winter_bp_white</item>
+        <item name="winterBpPurchaseTitleAccentColor">@color/winter_bp_pink_action</item>
+        <item name="winterBpPurchaseTitlePrimaryColor">@color/winter_bp_pink_action</item>
+        <item name="winterBpSelectedText">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpTaskBorder">@color/winter_bp_pink_border</item>
         <item name="winterBpTaskCategoryPremiumEnd">@color/winter_bp_pink_gradient_end</item>
         <item name="winterBpTaskCategoryPremiumStart">@color/winter_bp_pink_gradient_start</item>
         <item name="winterBpTaskCategorySelectedEnd">@color/winter_bp_pink_gradient_end</item>
         <item name="winterBpTaskCategorySelectedStart">@color/winter_bp_pink_gradient_start</item>
-        <item name="winterBpTaskCategoryUnselectedBg">@color/winter_bp_pink_surface_translucent</item>
+        <item name="winterBpTaskCategoryUnselectedBg">@color/winter_bp_pink_category_unselected</item>
         <item name="winterBpTaskInfoAccent">@color/winter_bp_pink_action</item>
         <item name="winterBpTaskLockEnd">@color/winter_bp_pink_surface_translucent</item>
         <item name="winterBpTaskLockIcon">@color/winter_bp_pink_action</item>
         <item name="winterBpTaskLockStart">@color/winter_bp_pink_surface_translucent</item>
-        <item name="winterBpTaskLockTextColors">#FF201F25,#FFFDBA08</item>
+        <item name="winterBpTaskLockTextColors">#FFFFFFFF,#FFFDBA08</item>
         <item name="winterBpTaskPattern">@null</item>
         <item name="winterBpTaskProgressDone">@color/winter_bp_pink_action</item>
         <item name="winterBpTaskRemainingBg">@color/winter_bp_pink_surface_translucent</item>
-        <item name="winterBpTaskSelectedBg">@color/winter_bp_pink_surface</item>
+        <item name="winterBpTaskSelectedBg">@color/winter_bp_pink_surface_translucent</item>
+        <item name="winterBpTaskSelectedBorder">@color/winter_bp_pink_task_selected_border</item>
         <item name="winterBpTaskSurfaceBg">@color/winter_bp_pink_surface_translucent</item>
-        <item name="winterBpTaskSurfaceText">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpTaskSurfaceTrack">@color/winter_bp_pink_text_disabled</item>
+        <item name="winterBpTaskSurfaceText">@color/winter_bp_pink_text_light</item>
+        <item name="winterBpTaskSurfaceTrack">@color/winter_bp_pink_action</item>
         <item name="winterBpTaskTextDisabled">@color/winter_bp_pink_text_disabled</item>
         <item name="winterBpTaskTextMuted">@color/winter_bp_pink_text_muted</item>
-        <item name="winterBpTaskTextSoft">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpTaskTimerLabel">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpTaskTextSoft">@color/winter_bp_pink_text_light</item>
+        <item name="winterBpTaskTimerLabel">@color/winter_bp_pink_text_light</item>
         <item name="winterBpTaskTimerValue">@color/winter_bp_pink_action</item>
         <item name="winterBpTaskUnselectedBg">@color/winter_bp_pink_surface_translucent</item>
         <item name="winterBpTextDark">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpTextLight">@color/winter_bp_pink_surface</item>
-        <item name="winterBpTrackLabelBorder">@color/winter_bp_white_30</item>
-        <item name="winterBpTrackPremiumEnd">@color/winter_bp_pink_gradient_end</item>
-        <item name="winterBpTrackPremiumStart">@color/winter_bp_pink_action</item>
+        <item name="winterBpTextLight">@color/winter_bp_pink_text_light</item>
+        <item name="winterBpTrackLabelBorder">@color/winter_bp_pink_border</item>
+        <item name="winterBpTrackPremiumEnd">@color/winter_bp_pink_card_premium_end</item>
+        <item name="winterBpTrackPremiumStart">@color/winter_bp_pink_card_premium_start</item>
         <item name="winterBpTrackPremiumText">@color/winter_bp_white</item>
         <item name="winterBpTrackUsualBg">@color/winter_bp_pink_surface_translucent</item>
-        <item name="winterBpTrackUsualText">@color/winter_bp_pink_text_dark</item>
+        <item name="winterBpTrackUsualText">@color/winter_bp_pink_text_light</item>
         <item name="winterBpWelcomeIntroText">@string/battlepass_welcome_intro_rodina</item>
-        <item name="winterBpWelcomeText">@color/winter_bp_pink_text_dark</item>
-        <item name="winterBpWelcomeTextColors">#FF201F25,#FFE77C0F</item>
+        <item name="winterBpWelcomeText">@color/winter_bp_pink_text_light</item>
+        <item name="winterBpWelcomeTextColors">#FFFFFFFF,#FFFDBA08</item>
     </style>
     <style name="ThemeOverlay.WinterBattlePass.PurpleWaves" parent="">
         <item name="winterBpAccent">@color/winter_bp_accent_purple</item>
@@ -8259,6 +8276,90 @@
         <item name="winterBpWelcomeIntroText">@string/battlepass_welcome_intro_arizona</item>
         <item name="winterBpWelcomeText">@color/winter_bp_white</item>
         <item name="winterBpWelcomeTextColors">#FFFFFFFF,#FFFFF600</item>
+    </style>
+    <style name="ThemeOverlay.WinterBattlePass.WildNight" parent="@style/ThemeOverlay.WinterBattlePass.PurpleWaves">
+        <item name="winterBpAccent">@color/wild_night_action</item>
+        <item name="winterBpAction">@color/wild_night_action</item>
+        <item name="winterBpExperienceShadow">@color/wild_night_action</item>
+        <item name="winterBpLevelFreeBg">@color/wild_night_level_free_surface</item>
+        <item name="winterBpLevelFreeLockedOverlay">@android:color/transparent</item>
+        <item name="winterBpLevelFreeText">@color/wild_night_text</item>
+        <item name="winterBpLevelLockFree">@color/wild_night_text_muted</item>
+        <item name="winterBpLevelLockPremium">@color/wild_night_text_muted</item>
+        <item name="winterBpLevelPremiumEnd">@color/wild_night_level_premium_end</item>
+        <item name="winterBpLevelPremiumLockedOverlay">@android:color/transparent</item>
+        <item name="winterBpLevelPremiumStart">@color/wild_night_level_premium_start</item>
+        <item name="winterBpLevelPremiumText">@color/wild_night_text</item>
+        <item name="winterBpLevelProgressNotPassed">@color/wild_night_track</item>
+        <item name="winterBpLevelProgressNotPassedText">@color/wild_night_text</item>
+        <item name="winterBpLevelProgressPassed">@color/wild_night_action</item>
+        <item name="winterBpLevelProgressPassedText">@color/wild_night_on_action</item>
+        <item name="winterBpLevelReceived">@color/wild_night_action</item>
+        <item name="winterBpLevelSetBorder">@color/wild_night_card_border</item>
+        <item name="winterBpMainInfoBg">@color/wild_night_overlay</item>
+        <item name="winterBpMainInfoIcon">@color/wild_night_action</item>
+        <item name="winterBpMainInfoText">@color/wild_night_text</item>
+        <item name="winterBpMainProgressTrack">@color/wild_night_surface_muted</item>
+        <item name="winterBpModalBackground">@color/wild_night_surface</item>
+        <item name="winterBpModalOverlay">@color/wild_night_dialog_overlay</item>
+        <item name="winterBpNavActiveText">@color/wild_night_text</item>
+        <item name="winterBpNavInactiveText">@color/wild_night_on_action</item>
+        <item name="winterBpNavSelectedBg">@android:color/transparent</item>
+        <item name="winterBpOnAction">@color/wild_night_text_dark</item>
+        <item name="winterBpPremiumCardBg">@color/wild_night_surface</item>
+        <item name="winterBpPremiumCardBorder">@color/wild_night_border</item>
+        <item name="winterBpPremiumCardText">@color/wild_night_text</item>
+        <item name="winterBpPremiumCheck">@color/wild_night_action</item>
+        <item name="winterBpPremiumChipBg">@color/wild_night_surface_muted</item>
+        <item name="winterBpPremiumEnd">@color/wild_night_green_dark</item>
+        <item name="winterBpPremiumOutline">@color/wild_night_action</item>
+        <item name="winterBpPremiumPlusButtonBg">@color/wild_night_action</item>
+        <item name="winterBpPremiumPlusButtonText">@color/wild_night_text_dark</item>
+        <item name="winterBpPremiumPlusHeading">@color/wild_night_action</item>
+        <item name="winterBpPremiumStandardButtonBg">@color/wild_night_text</item>
+        <item name="winterBpPremiumStandardButtonText">@color/wild_night_text_dark</item>
+        <item name="winterBpPremiumStart">@color/wild_night_surface_alt</item>
+        <item name="winterBpPremiumTextAccent">@color/wild_night_action</item>
+        <item name="winterBpPurchaseButtonBg">@color/wild_night_action</item>
+        <item name="winterBpPurchaseButtonText">@color/wild_night_text_dark</item>
+        <item name="winterBpPurchaseTitleAccentColor">@color/wild_night_action</item>
+        <item name="winterBpPurchaseTitlePrimaryColor">@color/wild_night_text</item>
+        <item name="winterBpSelectedText">@color/wild_night_text_dark</item>
+        <item name="winterBpTaskBorder">@color/wild_night_card_border</item>
+        <item name="winterBpTaskCategoryPremiumEnd">@color/wild_night_action</item>
+        <item name="winterBpTaskCategoryPremiumStart">@color/wild_night_action</item>
+        <item name="winterBpTaskCategorySelectedEnd">@color/wild_night_text</item>
+        <item name="winterBpTaskCategorySelectedStart">@color/wild_night_text</item>
+        <item name="winterBpTaskCategoryUnselectedBg">@color/wild_night_rating_chip</item>
+        <item name="winterBpTaskInfoAccent">@color/wild_night_action</item>
+        <item name="winterBpTaskLockEnd">@color/wild_night_task_lock</item>
+        <item name="winterBpTaskLockIcon">@color/wild_night_action</item>
+        <item name="winterBpTaskLockStart">@color/wild_night_task_lock</item>
+        <item name="winterBpTaskLockTextColors">#FFFFFFFF,#FFFFFF00</item>
+        <item name="winterBpTaskPattern">@null</item>
+        <item name="winterBpTaskProgressDone">@color/wild_night_action</item>
+        <item name="winterBpTaskRemainingBg">@color/wild_night_task_deadline_bg</item>
+        <item name="winterBpTaskSelectedBg">@color/wild_night_task_selected</item>
+        <item name="winterBpTaskSelectedBorder">@color/wild_night_action</item>
+        <item name="winterBpTaskSurfaceBg">@color/wild_night_task_card</item>
+        <item name="winterBpTaskSurfaceText">@color/wild_night_text</item>
+        <item name="winterBpTaskSurfaceTrack">@color/wild_night_text</item>
+        <item name="winterBpTaskTextDisabled">@color/wild_night_nav_inactive</item>
+        <item name="winterBpTaskTextMuted">@color/wild_night_text_muted</item>
+        <item name="winterBpTaskTextSoft">@color/wild_night_level_package_description</item>
+        <item name="winterBpTaskTimerLabel">@color/wild_night_action</item>
+        <item name="winterBpTaskTimerValue">@color/wild_night_text</item>
+        <item name="winterBpTaskUnselectedBg">@color/wild_night_task_card</item>
+        <item name="winterBpTextDark">@color/wild_night_text_dark</item>
+        <item name="winterBpTextLight">@color/wild_night_text</item>
+        <item name="winterBpTrackLabelBorder">@color/wild_night_border</item>
+        <item name="winterBpTrackPremiumEnd">@color/wild_night_green_dark</item>
+        <item name="winterBpTrackPremiumStart">@color/wild_night_surface_alt</item>
+        <item name="winterBpTrackPremiumText">@color/wild_night_text</item>
+        <item name="winterBpTrackUsualBg">@color/wild_night_surface</item>
+        <item name="winterBpTrackUsualText">@color/wild_night_text</item>
+        <item name="winterBpWelcomeIntroText">@string/wild_night_welcome_intro</item>
+        <item name="winterBpWelcomeText">@color/wild_night_text</item>
     </style>
     <style name="TradeCurrencyOptionTextStyle" parent="">
         <item name="android:textSize">@dimen/_7sdp</item>
@@ -11142,6 +11243,65 @@
     </style>
     <style name="Widget.Support.CoordinatorLayout" parent="@android:style/Widget">
         <item name="statusBarBackground">#000000</item>
+    </style>
+    <style name="WildNightPremiumBenefit" parent="">
+        <item name="android:textSize">@dimen/_4sdp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_65</item>
+        <item name="android:layout_marginStart">@dimen/_3sdp</item>
+    </style>
+    <style name="WildNightPremiumNote" parent="">
+        <item name="android:textSize">@dimen/_4sdp</item>
+        <item name="android:textColor">@color/wild_night_premium_plus_text</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_1sdp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
+    </style>
+    <style name="WildNightRatingChipText" parent="">
+        <item name="android:textSize">@dimen/_6sdp</item>
+        <item name="android:textColor">@color/wild_night_text</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
+    </style>
+    <style name="WildNightRatingHeaderText" parent="">
+        <item name="android:textSize">@dimen/_6sdp</item>
+        <item name="android:textColor">@color/wild_night_nav_inactive</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
+    </style>
+    <style name="WildNightRatingPageButton" parent="">
+        <item name="android:layout_width">@dimen/_40sdp</item>
+        <item name="android:layout_height">@dimen/_17sdp</item>
+        <item name="backgroundMainColor">@color/wild_night_rating_chip</item>
+        <item name="corners">@dimen/_4sdp</item>
+    </style>
+    <style name="WildNightRatingTabText" parent="">
+        <item name="android:textSize">@dimen/_6sdp</item>
+        <item name="android:textColor">@color/wild_night_text</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
     </style>
     <style name="biz_switch" parent="">
         <item name="android:layout_width">wrap_content</item>

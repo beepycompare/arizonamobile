@@ -3,16 +3,13 @@ package com.google.android.gms.common.config;
 import android.os.Binder;
 import android.os.StrictMode;
 import android.util.Log;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class GservicesValue<T> {
     private static final Object zzc = new Object();
     protected final String zza;
     protected final Object zzb;
     private Object zzd = null;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public GservicesValue(String str, Object obj) {
+    protected GservicesValue(String str, Object obj) {
         this.zza = str;
         this.zzb = obj;
     }

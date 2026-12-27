@@ -1,64 +1,61 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences;
-/* loaded from: classes5.dex */
 public abstract class Q2 implements ModulePreferences {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Zl f729a;
+    public final Zl f728a;
 
     public Q2(Zl zl) {
-        this.f729a = zl;
+        this.f728a = zl;
     }
 
     public abstract String a(String str);
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final void flushAsync() {
-        this.f729a.flushAsync();
+        this.f728a.flushAsync();
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final boolean getBoolean(String str, boolean z) {
-        return ((Yd) this.f729a).a(str, z);
+        return ((Yd) this.f728a).a(str, z);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final int getInt(String str, int i) {
-        return ((Yd) this.f729a).a(str, i);
+        return ((Yd) this.f728a).a(str, i);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final long getLong(String str, long j) {
-        return ((Yd) this.f729a).a(a(str), j);
+        return ((Yd) this.f728a).a(a(str), j);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final String getString(String str, String str2) {
-        return ((Yd) this.f729a).a(a(str), str2);
+        return ((Yd) this.f728a).a(a(str), str2);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final void putBoolean(String str, boolean z) {
-        Yd yd = (Yd) this.f729a;
+        Yd yd = (Yd) this.f728a;
         yd.d(yd.g(a(str)), z);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final void putInt(String str, int i) {
-        Yd yd = (Yd) this.f729a;
+        Yd yd = (Yd) this.f728a;
         yd.d(yd.g(str), i);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final void putLong(String str, long j) {
-        Yd yd = (Yd) this.f729a;
+        Yd yd = (Yd) this.f728a;
         yd.d(yd.g(a(str)), j);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.ModulePreferences
+    @Override
     public final void putString(String str, String str2) {
-        Yd yd = (Yd) this.f729a;
+        Yd yd = (Yd) this.f728a;
         yd.d(yd.g(a(str)), str2);
     }
 }

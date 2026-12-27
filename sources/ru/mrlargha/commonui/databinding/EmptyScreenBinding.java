@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class EmptyScreenBinding implements ViewBinding {
     public final ConstraintLayout parentLayout;
     private final ConstraintLayout rootView;
@@ -16,7 +15,7 @@ public final class EmptyScreenBinding implements ViewBinding {
         this.parentLayout = parentLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

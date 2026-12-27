@@ -16,7 +16,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes4.dex */
 public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
     private static final String TAG = "CustomViewTarget";
     private static final int VIEW_TAG_ID = R.id.glide_custom_view_target_tag;
@@ -26,7 +25,7 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
     private final SizeDeterminer sizeDeterminer;
     protected final T view;
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
     }
 
@@ -35,11 +34,11 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
     protected void onResourceLoading(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
     }
 
@@ -62,13 +61,13 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
         if (this.attachStateListener != null) {
             return this;
         }
-        this.attachStateListener = new View.OnAttachStateChangeListener() { // from class: com.bumptech.glide.request.target.CustomViewTarget.1
-            @Override // android.view.View.OnAttachStateChangeListener
+        this.attachStateListener = new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View view) {
                 CustomViewTarget.this.resumeMyRequest();
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View view) {
                 CustomViewTarget.this.pauseMyRequest();
             }
@@ -81,23 +80,23 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
         return this.view;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void getSize(SizeReadyCallback sizeReadyCallback) {
         this.sizeDeterminer.getSize(sizeReadyCallback);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void removeCallback(SizeReadyCallback sizeReadyCallback) {
         this.sizeDeterminer.removeCallback(sizeReadyCallback);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void onLoadStarted(Drawable drawable) {
         maybeAddAttachStateListener();
         onResourceLoading(drawable);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void onLoadCleared(Drawable drawable) {
         this.sizeDeterminer.clearCallbacksAndListener();
         onResourceCleared(drawable);
@@ -107,12 +106,12 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
         maybeRemoveAttachStateListener();
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void setRequest(Request request) {
         setTag(request);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final Request getRequest() {
         Object tag = getTag();
         if (tag != null) {
@@ -171,7 +170,6 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
         this.isAttachStateListenerAdded = false;
     }
 
-    /* loaded from: classes4.dex */
     static final class SizeDeterminer {
         private static final int PENDING_SIZE = 0;
         static Integer maxDisplayLength;
@@ -285,16 +283,14 @@ public abstract class CustomViewTarget<T extends View, Z> implements Target<Z> {
             return getMaxDisplayLength(this.view.getContext());
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class SizeDeterminerLayoutListener implements ViewTreeObserver.OnPreDrawListener {
+        private static final class SizeDeterminerLayoutListener implements ViewTreeObserver.OnPreDrawListener {
             private final WeakReference<SizeDeterminer> sizeDeterminerRef;
 
             SizeDeterminerLayoutListener(SizeDeterminer sizeDeterminer) {
                 this.sizeDeterminerRef = new WeakReference<>(sizeDeterminer);
             }
 
-            @Override // android.view.ViewTreeObserver.OnPreDrawListener
+            @Override
             public boolean onPreDraw() {
                 if (Log.isLoggable(CustomViewTarget.TAG, 2)) {
                     Log.v(CustomViewTarget.TAG, "OnGlobalLayoutListener called attachStateListener=" + this);

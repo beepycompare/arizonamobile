@@ -2,15 +2,11 @@ package io.appmetrica.analytics.billinginterface.internal;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes5.dex */
 public class Period {
-
-    /* renamed from: a  reason: collision with root package name */
-    private static final Pattern f291a = Pattern.compile("P(\\d+)(\\S+)");
+    private static final Pattern f290a = Pattern.compile("P(\\d+)(\\S+)");
     public final int number;
     public final TimeUnit timeUnit;
 
-    /* loaded from: classes5.dex */
     public enum TimeUnit {
         TIME_UNIT_UNKNOWN,
         DAY,
@@ -26,7 +22,7 @@ public class Period {
 
     public static Period parse(String str) {
         TimeUnit timeUnit;
-        Matcher matcher = f291a.matcher(str);
+        Matcher matcher = f290a.matcher(str);
         if (matcher.find()) {
             String group = matcher.group(1);
             String group2 = matcher.group(2);

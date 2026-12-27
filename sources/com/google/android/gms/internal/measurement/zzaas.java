@@ -7,10 +7,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaas extends zzaag {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final Set zzb;
     private static final zzzq zzc;
     private static final zzaaq zzd;
@@ -27,7 +25,7 @@ public final class zzaas extends zzaag {
         zzd = new zzaaq(null);
     }
 
-    public /* synthetic */ zzaas(String str, String str2, boolean z, int i, Level level, Set set, zzzq zzzqVar, byte[] bArr) {
+    zzaas(String str, String str2, boolean z, int i, Level level, Set set, zzzq zzzqVar, byte[] bArr) {
         super(str2);
         this.zze = zzaal.zza("", str2, true);
         this.zzi = 2;
@@ -40,73 +38,118 @@ public final class zzaas extends zzaag {
         return zzd;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x00cf  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static void zzi(zzzd zzzdVar, String str, int i, Level level, Set set, zzzq zzzqVar) {
-        String sb;
-        int zzb2;
-        Boolean bool = (Boolean) zzzdVar.zzl().zzd(zzyx.zza);
-        if (bool != null && bool.booleanValue()) {
-            return;
-        }
-        zzaaa zzh = zzaaa.zzh(zzaad.zzj(), zzzdVar.zzl());
-        boolean z = zzzdVar.zze().intValue() < level.intValue();
-        if (!z) {
-            int i2 = zzaae.zza;
-            if (zzzdVar.zzh() == null && zzh.zzb() <= set.size() && set.containsAll(zzh.zzc())) {
-                sb = zzzh.zza(zzzdVar.zzj());
-                Throwable th = (Throwable) zzzdVar.zzl().zzd(zzxx.zza);
-                zzb2 = zzaal.zzb(zzzdVar.zze());
-                if (zzb2 != 2) {
-                    Log.v(str, sb, th);
-                    return;
-                } else if (zzb2 == 3) {
-                    Log.d(str, sb, th);
-                    return;
-                } else if (zzb2 == 4) {
-                    Log.i(str, sb, th);
-                    return;
-                } else if (zzb2 != 5) {
-                    Log.e(str, sb, th);
-                    return;
-                } else {
-                    Log.w(str, sb, th);
-                    return;
-                }
-            }
-        }
-        StringBuilder sb2 = new StringBuilder();
-        if (zzze.zza(2, zzzdVar.zzg(), sb2)) {
-            sb2.append(" ");
-        }
-        if (z && zzzdVar.zzh() != null) {
-            sb2.append("(REDACTED) ");
-            sb2.append(zzzdVar.zzh().zzb());
-        } else {
-            zzyy.zza(zzzdVar, sb2);
-            int i3 = zzaae.zza;
-            zzzc zzzcVar = new zzzc("[CONTEXT ", " ]", sb2);
-            zzh.zza(zzzqVar, zzzcVar);
-            zzzcVar.zzb();
-        }
-        sb = sb2.toString();
-        Throwable th2 = (Throwable) zzzdVar.zzl().zzd(zzxx.zza);
-        zzb2 = zzaal.zzb(zzzdVar.zze());
-        if (zzb2 != 2) {
-        }
+    public static void zzi(com.google.android.gms.internal.measurement.zzzd r3, java.lang.String r4, int r5, java.util.logging.Level r6, java.util.Set r7, com.google.android.gms.internal.measurement.zzzq r8) {
+        /*
+            com.google.android.gms.internal.measurement.zzzj r5 = r3.zzl()
+            com.google.android.gms.internal.measurement.zzyl r0 = com.google.android.gms.internal.measurement.zzyx.zza
+            java.lang.Object r5 = r5.zzd(r0)
+            java.lang.Boolean r5 = (java.lang.Boolean) r5
+            if (r5 == 0) goto L15
+            boolean r5 = r5.booleanValue()
+            if (r5 == 0) goto L15
+            return
+        L15:
+            com.google.android.gms.internal.measurement.zzzj r5 = com.google.android.gms.internal.measurement.zzaad.zzj()
+            com.google.android.gms.internal.measurement.zzzj r0 = r3.zzl()
+            com.google.android.gms.internal.measurement.zzaaa r5 = com.google.android.gms.internal.measurement.zzaaa.zzh(r5, r0)
+            java.util.logging.Level r0 = r3.zze()
+            int r0 = r0.intValue()
+            int r6 = r6.intValue()
+            if (r0 >= r6) goto L31
+            r6 = 1
+            goto L32
+        L31:
+            r6 = 0
+        L32:
+            r0 = 2
+            if (r6 != 0) goto L5b
+            int r1 = com.google.android.gms.internal.measurement.zzaae.zza
+            com.google.android.gms.internal.measurement.zzaaf r1 = r3.zzh()
+            if (r1 != 0) goto L5b
+            int r1 = r5.zzb()
+            int r2 = r7.size()
+            if (r1 > r2) goto L5b
+            java.util.Set r1 = r5.zzc()
+            boolean r7 = r7.containsAll(r1)
+            if (r7 != 0) goto L52
+            goto L5b
+        L52:
+            java.lang.Object r5 = r3.zzj()
+            java.lang.String r5 = com.google.android.gms.internal.measurement.zzzh.zza(r5)
+            goto La0
+        L5b:
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder
+            r7.<init>()
+            com.google.android.gms.internal.measurement.zzyc r1 = r3.zzg()
+            boolean r1 = com.google.android.gms.internal.measurement.zzze.zza(r0, r1, r7)
+            if (r1 == 0) goto L6f
+            java.lang.String r1 = " "
+            r7.append(r1)
+        L6f:
+            if (r6 == 0) goto L88
+            com.google.android.gms.internal.measurement.zzaaf r6 = r3.zzh()
+            if (r6 == 0) goto L88
+            java.lang.String r5 = "(REDACTED) "
+            r7.append(r5)
+            com.google.android.gms.internal.measurement.zzaaf r5 = r3.zzh()
+            java.lang.String r5 = r5.zzb()
+            r7.append(r5)
+            goto L9c
+        L88:
+            com.google.android.gms.internal.measurement.zzyy.zza(r3, r7)
+            int r6 = com.google.android.gms.internal.measurement.zzaae.zza
+            com.google.android.gms.internal.measurement.zzzc r6 = new com.google.android.gms.internal.measurement.zzzc
+            java.lang.String r1 = "[CONTEXT "
+            java.lang.String r2 = " ]"
+            r6.<init>(r1, r2, r7)
+            r5.zza(r8, r6)
+            r6.zzb()
+        L9c:
+            java.lang.String r5 = r7.toString()
+        La0:
+            com.google.android.gms.internal.measurement.zzzj r6 = r3.zzl()
+            com.google.android.gms.internal.measurement.zzyl r7 = com.google.android.gms.internal.measurement.zzxx.zza
+            java.lang.Object r6 = r6.zzd(r7)
+            java.lang.Throwable r6 = (java.lang.Throwable) r6
+            java.util.logging.Level r3 = r3.zze()
+            int r3 = com.google.android.gms.internal.measurement.zzaal.zzb(r3)
+            if (r3 == r0) goto Lcf
+            r7 = 3
+            if (r3 == r7) goto Lcb
+            r7 = 4
+            if (r3 == r7) goto Lc7
+            r7 = 5
+            if (r3 == r7) goto Lc3
+            android.util.Log.e(r4, r5, r6)
+            return
+        Lc3:
+            android.util.Log.w(r4, r5, r6)
+            return
+        Lc7:
+            android.util.Log.i(r4, r5, r6)
+            return
+        Lcb:
+            android.util.Log.d(r4, r5, r6)
+            return
+        Lcf:
+            android.util.Log.v(r4, r5, r6)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzaas.zzi(com.google.android.gms.internal.measurement.zzzd, java.lang.String, int, java.util.logging.Level, java.util.Set, com.google.android.gms.internal.measurement.zzzq):void");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final boolean zzb(Level level) {
         String str = this.zze;
         int zzb2 = zzaal.zzb(level);
         return Log.isLoggable(str, zzb2) || Log.isLoggable(TtmlNode.COMBINE_ALL, zzb2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final void zzc(zzzd zzzdVar) {
         zzi(zzzdVar, this.zze, 2, this.zzf, this.zzg, this.zzh);
     }

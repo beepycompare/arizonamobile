@@ -15,18 +15,14 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.math.MathKt;
-/* compiled from: BottomSheetScaffold.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1 implements MultiContentMeasurePolicy {
-    final /* synthetic */ Function0<Float> $sheetOffset;
-    final /* synthetic */ SheetState $sheetState;
+    final Function0<Float> $sheetOffset;
+    final SheetState $sheetState;
 
-    /* compiled from: BottomSheetScaffold.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[SheetValue.values().length];
@@ -46,14 +42,12 @@ final class BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1 implements Multi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1(SheetState sheetState, Function0<Float> function0) {
+    BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1(SheetState sheetState, Function0<Float> function0) {
         this.$sheetState = sheetState;
         this.$sheetOffset = function0;
     }
 
-    @Override // androidx.compose.ui.layout.MultiContentMeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo924measure3p2s80s(MeasureScope measureScope, List<? extends List<? extends Measurable>> list, long j) {
         Integer valueOf;
         List<? extends Measurable> list2 = list.get(0);
@@ -111,16 +105,15 @@ final class BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1 implements Multi
         final ArrayList arrayList8 = arrayList7;
         final SheetState sheetState = this.$sheetState;
         final Function0<Float> function0 = this.$sheetOffset;
-        return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BottomSheetScaffoldKt$BottomSheetScaffoldLayout$1$1.measure_3p2s80s$lambda$12(arrayList2, m8113getMaxWidthimpl, arrayList8, sheetState, function0, m8112getMaxHeightimpl, arrayList6, arrayList4, intValue, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$12(List list, int i, List list2, SheetState sheetState, Function0 function0, int i2, List list3, List list4, int i3, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$12(List list, int i, List list2, SheetState sheetState, Function0 function0, int i2, List list3, List list4, int i3, Placeable.PlacementScope placementScope) {
         Integer valueOf;
         Integer valueOf2;
         int roundToInt;

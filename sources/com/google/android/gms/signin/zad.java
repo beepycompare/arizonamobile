@@ -3,8 +3,6 @@ package com.google.android.gms.signin;
 import com.google.android.gms.common.Scopes;
 import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.Scope;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zad {
     public static final Api.ClientKey zaa;
     public static final Api.ClientKey zab;

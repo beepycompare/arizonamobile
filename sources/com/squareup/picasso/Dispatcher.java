@@ -20,9 +20,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class Dispatcher {
+class Dispatcher {
     static final int AIRPLANE_MODE_CHANGE = 10;
     private static final int AIRPLANE_MODE_OFF = 0;
     private static final int AIRPLANE_MODE_ON = 1;
@@ -58,8 +56,7 @@ public class Dispatcher {
     final ExecutorService service;
     final Stats stats;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Dispatcher(Context context, ExecutorService executorService, Handler handler, Downloader downloader, Cache cache, Stats stats) {
+    Dispatcher(Context context, ExecutorService executorService, Handler handler, Downloader downloader, Cache cache, Stats stats) {
         DispatcherThread dispatcherThread = new DispatcherThread();
         this.dispatcherThread = dispatcherThread;
         dispatcherThread.start();
@@ -83,60 +80,52 @@ public class Dispatcher {
         networkBroadcastReceiver.register();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void shutdown() {
+    void shutdown() {
         ExecutorService executorService = this.service;
         if (executorService instanceof PicassoExecutorService) {
             executorService.shutdown();
         }
         this.downloader.shutdown();
         this.dispatcherThread.quit();
-        Picasso.HANDLER.post(new Runnable() { // from class: com.squareup.picasso.Dispatcher.1
-            @Override // java.lang.Runnable
+        Picasso.HANDLER.post(new Runnable() {
+            @Override
             public void run() {
                 Dispatcher.this.receiver.unregister();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchSubmit(Action action) {
+    void dispatchSubmit(Action action) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(1, action));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchCancel(Action action) {
+    void dispatchCancel(Action action) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(2, action));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchPauseTag(Object obj) {
+    void dispatchPauseTag(Object obj) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(11, obj));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchResumeTag(Object obj) {
+    void dispatchResumeTag(Object obj) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(12, obj));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchComplete(BitmapHunter bitmapHunter) {
+    void dispatchComplete(BitmapHunter bitmapHunter) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(4, bitmapHunter));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchRetry(BitmapHunter bitmapHunter) {
+    void dispatchRetry(BitmapHunter bitmapHunter) {
         Handler handler = this.handler;
         handler.sendMessageDelayed(handler.obtainMessage(5, bitmapHunter), 500L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchFailed(BitmapHunter bitmapHunter) {
+    void dispatchFailed(BitmapHunter bitmapHunter) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(6, bitmapHunter));
     }
@@ -405,7 +394,6 @@ public class Dispatcher {
         Utils.log(DISPATCHER_THREAD_NAME, "delivered", sb.toString());
     }
 
-    /* loaded from: classes5.dex */
     private static class DispatcherHandler extends Handler {
         private final Dispatcher dispatcher;
 
@@ -414,7 +402,7 @@ public class Dispatcher {
             this.dispatcher = dispatcher;
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(final Message message) {
             switch (message.what) {
                 case 1:
@@ -426,8 +414,8 @@ public class Dispatcher {
                 case 3:
                 case 8:
                 default:
-                    Picasso.HANDLER.post(new Runnable() { // from class: com.squareup.picasso.Dispatcher.DispatcherHandler.1
-                        @Override // java.lang.Runnable
+                    Picasso.HANDLER.post(new Runnable() {
+                        @Override
                         public void run() {
                             throw new AssertionError("Unknown handler message received: " + message.what);
                         }
@@ -461,15 +449,12 @@ public class Dispatcher {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static class DispatcherThread extends HandlerThread {
+    static class DispatcherThread extends HandlerThread {
         DispatcherThread() {
             super("Picasso-Dispatcher", 10);
         }
     }
 
-    /* loaded from: classes5.dex */
     static class NetworkBroadcastReceiver extends BroadcastReceiver {
         static final String EXTRA_AIRPLANE_STATE = "state";
         private final Dispatcher dispatcher;
@@ -491,7 +476,7 @@ public class Dispatcher {
             this.dispatcher.context.unregisterReceiver(this);
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             if (intent == null) {
                 return;

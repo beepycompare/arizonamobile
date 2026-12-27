@@ -1,5 +1,4 @@
 package io.appmetrica.analytics.protobuf.nano;
-/* loaded from: classes5.dex */
 public final class FieldArray implements Cloneable {
     private static final FieldData DELETED = new FieldData();
     private FieldData[] mData;
@@ -7,8 +6,7 @@ public final class FieldArray implements Cloneable {
     private boolean mGarbage;
     private int mSize;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FieldArray() {
+    FieldArray() {
         this(10);
     }
 
@@ -72,8 +70,7 @@ public final class FieldArray implements Cloneable {
         return idealByteArraySize(i * 4) / 4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FieldData dataAt(int i) {
+    FieldData dataAt(int i) {
         if (this.mGarbage) {
             gc();
         }
@@ -91,8 +88,7 @@ public final class FieldArray implements Cloneable {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FieldData get(int i) {
+    FieldData get(int i) {
         FieldData fieldData;
         int binarySearch = binarySearch(i);
         if (binarySearch < 0 || (fieldData = this.mData[binarySearch]) == DELETED) {
@@ -116,8 +112,7 @@ public final class FieldArray implements Cloneable {
         return size() == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void put(int i, FieldData fieldData) {
+    void put(int i, FieldData fieldData) {
         int binarySearch = binarySearch(i);
         if (binarySearch >= 0) {
             this.mData[binarySearch] = fieldData;
@@ -162,8 +157,7 @@ public final class FieldArray implements Cloneable {
         this.mSize++;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void remove(int i) {
+    void remove(int i) {
         int binarySearch = binarySearch(i);
         if (binarySearch >= 0) {
             FieldData[] fieldDataArr = this.mData;
@@ -176,8 +170,7 @@ public final class FieldArray implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int size() {
+    int size() {
         if (this.mGarbage) {
             gc();
         }
@@ -201,15 +194,14 @@ public final class FieldArray implements Cloneable {
         return true;
     }
 
-    /* renamed from: clone */
-    public final FieldArray m9966clone() {
+    public final FieldArray m9967clone() {
         int size = size();
         FieldArray fieldArray = new FieldArray(size);
         System.arraycopy(this.mFieldNumbers, 0, fieldArray.mFieldNumbers, 0, size);
         for (int i = 0; i < size; i++) {
             FieldData fieldData = this.mData[i];
             if (fieldData != null) {
-                fieldArray.mData[i] = fieldData.m9967clone();
+                fieldArray.mData[i] = fieldData.m9968clone();
             }
         }
         fieldArray.mSize = size;

@@ -44,63 +44,61 @@ import kotlinx.metadata.internal.protobuf.GeneratedMessageLite;
 import kotlinx.metadata.jvm.JvmFieldSignature;
 import kotlinx.metadata.jvm.JvmMemberSignatureKt;
 import kotlinx.metadata.jvm.JvmMethodSignature;
-/* compiled from: JvmMetadataExtensions.kt */
 @Metadata(d1 = {"\u0000\u009c\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016J\b\u0010\u0005\u001a\u00020\u0006H\u0016J\b\u0010\u0007\u001a\u00020\bH\u0016J\b\u0010\t\u001a\u00020\nH\u0016J\b\u0010\u000b\u001a\u00020\fH\u0016J\b\u0010\r\u001a\u00020\u000eH\u0016J\n\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010\u0013\u001a\u00020\u0014H\u0016J\n\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0016J \u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010\u001f\u001a\u00020\u00182\u0006\u0010 \u001a\u00020!2\u0006\u0010\u001b\u001a\u00020\"2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010#\u001a\u00020\u00182\u0006\u0010$\u001a\u00020%2\u0006\u0010\u001b\u001a\u00020&2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010'\u001a\u00020\u00182\u0006\u0010(\u001a\u00020)2\u0006\u0010\u001b\u001a\u00020*2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010+\u001a\u00020\u00182\u0006\u0010,\u001a\u00020-2\u0006\u0010\u001b\u001a\u00020.2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010/\u001a\u00020\u00182\u0006\u00100\u001a\u0002012\u0006\u0010\u001b\u001a\u0002022\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u00103\u001a\u00020\u00182\u0006\u00104\u001a\u0002052\u0006\u0010\u001b\u001a\u0002062\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u00107\u001a\u00020\u00182\u0006\u00108\u001a\u0002092\u0006\u0010\u001b\u001a\u00020:2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010;\u001a\u00020\u00182\u0006\u0010<\u001a\u00020=2\u0006\u0010\u001b\u001a\u00020>2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010?\u001a\u00020\u00182\u0006\u0010@\u001a\u00020A2\u0006\u0010\u001b\u001a\u00020B2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016J \u0010C\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020D2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010F\u001a\u00020\u00182\u0006\u0010 \u001a\u00020!2\u0006\u0010\u001b\u001a\u00020G2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010H\u001a\u00020\u00182\u0006\u0010$\u001a\u00020%2\u0006\u0010\u001b\u001a\u00020I2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010J\u001a\u00020\u00182\u0006\u0010(\u001a\u00020)2\u0006\u0010\u001b\u001a\u00020K2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010L\u001a\u00020\u00182\u0006\u0010,\u001a\u00020-2\u0006\u0010\u001b\u001a\u00020M2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010N\u001a\u00020\u00182\u0006\u00100\u001a\u0002012\u0006\u0010\u001b\u001a\u00020O2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010P\u001a\u00020\u00182\u0006\u0010Q\u001a\u0002052\u0006\u0010\u001b\u001a\u00020R2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010S\u001a\u00020\u00182\u0006\u0010T\u001a\u0002092\u0006\u0010\u001b\u001a\u00020U2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010V\u001a\u00020\u00182\u0006\u0010<\u001a\u00020=2\u0006\u0010\u001b\u001a\u00020W2\u0006\u0010\u001d\u001a\u00020EH\u0016J \u0010X\u001a\u00020\u00182\u0006\u0010Y\u001a\u00020A2\u0006\u0010\u001b\u001a\u00020Z2\u0006\u0010\u001d\u001a\u00020EH\u0016J\u0014\u0010[\u001a\u00020\\*\u00020]2\u0006\u0010\u001d\u001a\u00020EH\u0002¨\u0006^"}, d2 = {"Lkotlinx/metadata/jvm/internal/JvmMetadataExtensions;", "Lkotlinx/metadata/internal/extensions/MetadataExtensions;", "()V", "createClassExtension", "Lkotlinx/metadata/internal/extensions/KmClassExtension;", "createConstructorExtension", "Lkotlinx/metadata/internal/extensions/KmConstructorExtension;", "createFunctionExtension", "Lkotlinx/metadata/internal/extensions/KmFunctionExtension;", "createModuleFragmentExtensions", "Lkotlinx/metadata/internal/extensions/KmModuleFragmentExtension;", "createPackageExtension", "Lkotlinx/metadata/internal/extensions/KmPackageExtension;", "createPropertyExtension", "Lkotlinx/metadata/internal/extensions/KmPropertyExtension;", "createTypeAliasExtension", "Lkotlinx/metadata/internal/extensions/KmTypeAliasExtension;", "createTypeExtension", "Lkotlinx/metadata/internal/extensions/KmTypeExtension;", "createTypeParameterExtension", "Lkotlinx/metadata/internal/extensions/KmTypeParameterExtension;", "createValueParameterExtension", "Lkotlinx/metadata/internal/extensions/KmValueParameterExtension;", "readClassExtensions", "", "kmClass", "Lkotlinx/metadata/KmClass;", "proto", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Class;", "c", "Lkotlinx/metadata/internal/ReadContext;", "readConstructorExtensions", "kmConstructor", "Lkotlinx/metadata/KmConstructor;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Constructor;", "readFunctionExtensions", "kmFunction", "Lkotlinx/metadata/KmFunction;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Function;", "readModuleFragmentExtensions", "kmModuleFragment", "Lkotlinx/metadata/internal/common/KmModuleFragment;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$PackageFragment;", "readPackageExtensions", "kmPackage", "Lkotlinx/metadata/KmPackage;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Package;", "readPropertyExtensions", "kmProperty", "Lkotlinx/metadata/KmProperty;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Property;", "readTypeAliasExtensions", "kmTypeAlias", "Lkotlinx/metadata/KmTypeAlias;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeAlias;", "readTypeExtensions", "kmType", "Lkotlinx/metadata/KmType;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Type;", "readTypeParameterExtensions", "kmTypeParameter", "Lkotlinx/metadata/KmTypeParameter;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeParameter;", "readValueParameterExtensions", "kmValueParameter", "Lkotlinx/metadata/KmValueParameter;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$ValueParameter;", "writeClassExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Class$Builder;", "Lkotlinx/metadata/internal/WriteContext;", "writeConstructorExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Constructor$Builder;", "writeFunctionExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Function$Builder;", "writeModuleFragmentExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$PackageFragment$Builder;", "writePackageExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Package$Builder;", "writePropertyExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Property$Builder;", "writeTypeAliasExtensions", "typeAlias", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeAlias$Builder;", "writeTypeExtensions", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lkotlinx/metadata/internal/metadata/ProtoBuf$Type$Builder;", "writeTypeParameterExtensions", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeParameter$Builder;", "writeValueParameterExtensions", "valueParameter", "Lkotlinx/metadata/internal/metadata/ProtoBuf$ValueParameter$Builder;", "toJvmMethodSignature", "Lkotlinx/metadata/internal/metadata/jvm/JvmProtoBuf$JvmMethodSignature;", "Lkotlinx/metadata/jvm/JvmMemberSignature;", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class JvmMetadataExtensions implements MetadataExtensions {
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmTypeAliasExtension createTypeAliasExtension() {
         return null;
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmValueParameterExtension createValueParameterExtension() {
         return null;
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readModuleFragmentExtensions(KmModuleFragment kmModuleFragment, ProtoBuf.PackageFragment proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmModuleFragment, "kmModuleFragment");
         Intrinsics.checkNotNullParameter(proto, "proto");
         Intrinsics.checkNotNullParameter(c, "c");
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readTypeAliasExtensions(KmTypeAlias kmTypeAlias, ProtoBuf.TypeAlias proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmTypeAlias, "kmTypeAlias");
         Intrinsics.checkNotNullParameter(proto, "proto");
         Intrinsics.checkNotNullParameter(c, "c");
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readValueParameterExtensions(KmValueParameter kmValueParameter, ProtoBuf.ValueParameter proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmValueParameter, "kmValueParameter");
         Intrinsics.checkNotNullParameter(proto, "proto");
         Intrinsics.checkNotNullParameter(c, "c");
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeModuleFragmentExtensions(KmModuleFragment kmModuleFragment, ProtoBuf.PackageFragment.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(kmModuleFragment, "kmModuleFragment");
         Intrinsics.checkNotNullParameter(proto, "proto");
         Intrinsics.checkNotNullParameter(c, "c");
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeTypeAliasExtensions(KmTypeAlias typeAlias, ProtoBuf.TypeAlias.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(typeAlias, "typeAlias");
         Intrinsics.checkNotNullParameter(proto, "proto");
         Intrinsics.checkNotNullParameter(c, "c");
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeValueParameterExtensions(KmValueParameter valueParameter, ProtoBuf.ValueParameter.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(valueParameter, "valueParameter");
         Intrinsics.checkNotNullParameter(proto, "proto");
         Intrinsics.checkNotNullParameter(c, "c");
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readClassExtensions(KmClass kmClass, ProtoBuf.Class proto, ReadContext c) {
         String str;
         Intrinsics.checkNotNullParameter(kmClass, "kmClass");
@@ -134,7 +132,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readPackageExtensions(KmPackage kmPackage, ProtoBuf.Package proto, ReadContext c) {
         String str;
         Intrinsics.checkNotNullParameter(kmPackage, "kmPackage");
@@ -155,7 +153,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         jvm.setModuleName(str);
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readFunctionExtensions(KmFunction kmFunction, ProtoBuf.Function proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmFunction, "kmFunction");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -171,7 +169,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readPropertyExtensions(KmProperty kmProperty, ProtoBuf.Property proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmProperty, "kmProperty");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -195,7 +193,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         jvm.setSyntheticMethodForDelegate(delegateMethod != null ? new JvmMethodSignature(c.get(delegateMethod.getName()), c.get(delegateMethod.getDesc())) : null);
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readConstructorExtensions(KmConstructor kmConstructor, ProtoBuf.Constructor proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmConstructor, "kmConstructor");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -205,7 +203,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         jvm.setSignature(jvmConstructorSignature != null ? JvmMemberSignatureKt.wrapAsPublic(jvmConstructorSignature) : null);
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readTypeParameterExtensions(KmTypeParameter kmTypeParameter, ProtoBuf.TypeParameter proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmTypeParameter, "kmTypeParameter");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -218,7 +216,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void readTypeExtensions(KmType kmType, ProtoBuf.Type proto, ReadContext c) {
         Intrinsics.checkNotNullParameter(kmType, "kmType");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -234,7 +232,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeClassExtensions(KmClass kmClass, ProtoBuf.Class.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(kmClass, "kmClass");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -256,7 +254,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writePackageExtensions(KmPackage kmPackage, ProtoBuf.Package.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(kmPackage, "kmPackage");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -272,7 +270,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         proto.setExtension(JvmProtoBuf.packageModuleName, Integer.valueOf(c.get(moduleName)));
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeFunctionExtensions(KmFunction kmFunction, ProtoBuf.Function.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(kmFunction, "kmFunction");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -288,7 +286,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writePropertyExtensions(KmProperty kmProperty, ProtoBuf.Property.Builder proto, WriteContext c) {
         boolean z;
         Intrinsics.checkNotNullParameter(kmProperty, "kmProperty");
@@ -344,7 +342,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeConstructorExtensions(KmConstructor kmConstructor, ProtoBuf.Constructor.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(kmConstructor, "kmConstructor");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -355,7 +353,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeTypeParameterExtensions(KmTypeParameter kmTypeParameter, ProtoBuf.TypeParameter.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(kmTypeParameter, "kmTypeParameter");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -365,7 +363,7 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public void writeTypeExtensions(KmType type, ProtoBuf.Type.Builder proto, WriteContext c) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(proto, "proto");
@@ -379,54 +377,54 @@ public final class JvmMetadataExtensions implements MetadataExtensions {
         }
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmClassExtension createClassExtension() {
         return new JvmClassExtension();
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmPackageExtension createPackageExtension() {
         return new JvmPackageExtension();
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmModuleFragmentExtension createModuleFragmentExtensions() {
-        return new KmModuleFragmentExtension() { // from class: kotlinx.metadata.jvm.internal.JvmMetadataExtensions$createModuleFragmentExtensions$1
+        return new KmModuleFragmentExtension() {
             private final KmExtensionType type = new KmExtensionType(Reflection.getOrCreateKotlinClass(KmModuleFragmentExtension.class));
 
-            @Override // kotlinx.metadata.internal.extensions.KmExtension
+            @Override
             public void accept(KmModuleFragmentExtensionVisitor visitor) {
                 Intrinsics.checkNotNullParameter(visitor, "visitor");
             }
 
-            @Override // kotlinx.metadata.KmExtensionVisitor
+            @Override
             public KmExtensionType getType() {
                 return this.type;
             }
         };
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmFunctionExtension createFunctionExtension() {
         return new JvmFunctionExtension();
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmPropertyExtension createPropertyExtension() {
         return new JvmPropertyExtension();
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmConstructorExtension createConstructorExtension() {
         return new JvmConstructorExtension();
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmTypeParameterExtension createTypeParameterExtension() {
         return new JvmTypeParameterExtension();
     }
 
-    @Override // kotlinx.metadata.internal.extensions.MetadataExtensions
+    @Override
     public KmTypeExtension createTypeExtension() {
         return new JvmTypeExtension();
     }

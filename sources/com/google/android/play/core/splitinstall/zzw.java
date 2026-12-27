@@ -1,22 +1,18 @@
 package com.google.android.play.core.splitinstall;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzw implements Runnable {
-    final /* synthetic */ SplitInstallSessionState zza;
-    final /* synthetic */ int zzb;
-    final /* synthetic */ int zzc;
-    final /* synthetic */ zzx zzd;
+final class zzw implements Runnable {
+    final SplitInstallSessionState zza;
+    final int zzb;
+    final int zzc;
+    final zzx zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzw(zzx zzxVar, SplitInstallSessionState splitInstallSessionState, int i, int i2) {
+    zzw(zzx zzxVar, SplitInstallSessionState splitInstallSessionState, int i, int i2) {
         this.zzd = zzxVar;
         this.zza = splitInstallSessionState;
         this.zzb = i;
         this.zzc = i2;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzx zzxVar = this.zzd;
         SplitInstallSessionState splitInstallSessionState = this.zza;

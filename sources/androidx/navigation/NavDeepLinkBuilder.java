@@ -23,9 +23,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.sequences.SequencesKt;
-/* compiled from: NavDeepLinkBuilder.android.kt */
 @Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u000234B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\u0011\b\u0010\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\u0004\u0010\bJ\u0018\u0010\u0019\u001a\u00020\u00002\u0010\u0010\u001a\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u000e0\u001bJ\u000e\u0010\u0019\u001a\u00020\u00002\u0006\u0010\u001c\u001a\u00020\u001dJ\u0010\u0010\u001e\u001a\u00020\u00002\b\b\u0001\u0010\u001f\u001a\u00020 J\u000e\u0010\u001e\u001a\u00020\u00002\u0006\u0010!\u001a\u00020\u0012J$\u0010\"\u001a\u00020\u00002\b\b\u0001\u0010#\u001a\u00020 2\u0010\b\u0002\u0010$\u001a\n\u0018\u00010\u0017j\u0004\u0018\u0001`\u0018H\u0007J\"\u0010\"\u001a\u00020\u00002\u0006\u0010%\u001a\u00020&2\u0010\b\u0002\u0010$\u001a\n\u0018\u00010\u0017j\u0004\u0018\u0001`\u0018H\u0007J$\u0010'\u001a\u00020\u00002\b\b\u0001\u0010#\u001a\u00020 2\u0010\b\u0002\u0010$\u001a\n\u0018\u00010\u0017j\u0004\u0018\u0001`\u0018H\u0007J\"\u0010'\u001a\u00020\u00002\u0006\u0010(\u001a\u00020&2\u0010\b\u0002\u0010$\u001a\n\u0018\u00010\u0017j\u0004\u0018\u0001`\u0018H\u0007J\u0014\u0010)\u001a\u0004\u0018\u00010*2\b\b\u0001\u0010#\u001a\u00020 H\u0002J\b\u0010+\u001a\u00020,H\u0002J\b\u0010-\u001a\u00020,H\u0002J\u0016\u0010.\u001a\u00020\u00002\u000e\u0010$\u001a\n\u0018\u00010\u0017j\u0004\u0018\u0001`\u0018J\u0006\u0010/\u001a\u000200J\u0006\u00101\u001a\u000202R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\u00020\nX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0016\u001a\n\u0018\u00010\u0017j\u0004\u0018\u0001`\u0018X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00065"}, d2 = {"Landroidx/navigation/NavDeepLinkBuilder;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "navController", "Landroidx/navigation/NavController;", "(Landroidx/navigation/NavController;)V", "navContext", "Landroidx/navigation/internal/NavContext;", "getNavContext$navigation_runtime_release", "()Landroidx/navigation/internal/NavContext;", "activity", "Landroid/app/Activity;", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "graph", "Landroidx/navigation/NavGraph;", "destinations", "", "Landroidx/navigation/NavDeepLinkBuilder$DeepLinkDestination;", "globalArgs", "Landroid/os/Bundle;", "Landroidx/savedstate/SavedState;", "setComponentName", "activityClass", "Ljava/lang/Class;", "componentName", "Landroid/content/ComponentName;", "setGraph", "navGraphId", "", "navGraph", "setDestination", "destId", "args", "destRoute", "", "addDestination", "route", "findDestination", "Landroidx/navigation/NavDestination;", "verifyAllDestinations", "", "fillInIntent", "setArguments", "createTaskStackBuilder", "Landroidx/core/app/TaskStackBuilder;", "createPendingIntent", "Landroid/app/PendingIntent;", "DeepLinkDestination", "PermissiveNavigatorProvider", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class NavDeepLinkBuilder {
     private final Activity activity;
     private final Context context;
@@ -58,13 +56,13 @@ public final class NavDeepLinkBuilder {
         Intrinsics.checkNotNullParameter(context, "context");
         this.context = context;
         this.navContext = new NavContext(context);
-        Activity activity = (Activity) SequencesKt.firstOrNull(SequencesKt.mapNotNull(SequencesKt.generateSequence(context, new Function1() { // from class: androidx.navigation.NavDeepLinkBuilder$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Activity activity = (Activity) SequencesKt.firstOrNull(SequencesKt.mapNotNull(SequencesKt.generateSequence(context, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return NavDeepLinkBuilder.activity$lambda$0((Context) obj);
             }
-        }), new Function1() { // from class: androidx.navigation.NavDeepLinkBuilder$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        }), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return NavDeepLinkBuilder.activity$lambda$1((Context) obj);
             }
@@ -87,10 +85,8 @@ public final class NavDeepLinkBuilder {
         return this.navContext;
     }
 
-    /* compiled from: NavDeepLinkBuilder.android.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0002\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u000e\u0010\u0004\u001a\n\u0018\u00010\u0005j\u0004\u0018\u0001`\u0006¢\u0006\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0019\u0010\u0004\u001a\n\u0018\u00010\u0005j\u0004\u0018\u0001`\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\r"}, d2 = {"Landroidx/navigation/NavDeepLinkBuilder$DeepLinkDestination;", "", "destinationId", "", "arguments", "Landroid/os/Bundle;", "Landroidx/savedstate/SavedState;", "<init>", "(ILandroid/os/Bundle;)V", "getDestinationId", "()I", "getArguments", "()Landroid/os/Bundle;", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DeepLinkDestination {
+    private static final class DeepLinkDestination {
         private final Bundle arguments;
         private final int destinationId;
 
@@ -108,7 +104,7 @@ public final class NavDeepLinkBuilder {
         }
     }
 
-    public static final Context activity$lambda$0(Context it) {
+    static final Context activity$lambda$0(Context it) {
         Intrinsics.checkNotNullParameter(it, "it");
         ContextWrapper contextWrapper = it instanceof ContextWrapper ? (ContextWrapper) it : null;
         if (contextWrapper != null) {
@@ -117,7 +113,7 @@ public final class NavDeepLinkBuilder {
         return null;
     }
 
-    public static final Activity activity$lambda$1(Context it) {
+    static final Activity activity$lambda$1(Context it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it instanceof Activity) {
             return (Activity) it;
@@ -125,7 +121,6 @@ public final class NavDeepLinkBuilder {
         return null;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public NavDeepLinkBuilder(NavController navController) {
         this(navController.getContext());
         Intrinsics.checkNotNullParameter(navController, "navController");
@@ -154,7 +149,7 @@ public final class NavDeepLinkBuilder {
         return this;
     }
 
-    public static /* synthetic */ NavDeepLinkBuilder setDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, int i, Bundle bundle, int i2, Object obj) {
+    public static NavDeepLinkBuilder setDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, int i, Bundle bundle, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             bundle = null;
         }
@@ -170,7 +165,7 @@ public final class NavDeepLinkBuilder {
         return this;
     }
 
-    public static /* synthetic */ NavDeepLinkBuilder setDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, String str, Bundle bundle, int i, Object obj) {
+    public static NavDeepLinkBuilder setDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, String str, Bundle bundle, int i, Object obj) {
         if ((i & 2) != 0) {
             bundle = null;
         }
@@ -187,7 +182,7 @@ public final class NavDeepLinkBuilder {
         return this;
     }
 
-    public static /* synthetic */ NavDeepLinkBuilder addDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, int i, Bundle bundle, int i2, Object obj) {
+    public static NavDeepLinkBuilder addDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, int i, Bundle bundle, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             bundle = null;
         }
@@ -202,7 +197,7 @@ public final class NavDeepLinkBuilder {
         return this;
     }
 
-    public static /* synthetic */ NavDeepLinkBuilder addDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, String str, Bundle bundle, int i, Object obj) {
+    public static NavDeepLinkBuilder addDestination$default(NavDeepLinkBuilder navDeepLinkBuilder, String str, Bundle bundle, int i, Object obj) {
         if ((i & 2) != 0) {
             bundle = null;
         }
@@ -310,23 +305,21 @@ public final class NavDeepLinkBuilder {
         return pendingIntent;
     }
 
-    /* compiled from: NavDeepLinkBuilder.android.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\u0007\u001a\u0002H\b\"\u0010\b\u0000\u0010\b*\n\u0012\u0006\b\u0001\u0012\u00020\u00060\u00052\u0006\u0010\t\u001a\u00020\nH\u0016¢\u0006\u0002\u0010\u000bR\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Landroidx/navigation/NavDeepLinkBuilder$PermissiveNavigatorProvider;", "Landroidx/navigation/NavigatorProvider;", "<init>", "()V", "mDestNavigator", "Landroidx/navigation/Navigator;", "Landroidx/navigation/NavDestination;", "getNavigator", ExifInterface.GPS_DIRECTION_TRUE, "name", "", "(Ljava/lang/String;)Landroidx/navigation/Navigator;", "navigation-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class PermissiveNavigatorProvider extends NavigatorProvider {
-        private final Navigator<NavDestination> mDestNavigator = new Navigator<NavDestination>() { // from class: androidx.navigation.NavDeepLinkBuilder$PermissiveNavigatorProvider$mDestNavigator$1
-            @Override // androidx.navigation.Navigator
+        private final Navigator<NavDestination> mDestNavigator = new Navigator<NavDestination>() {
+            @Override
             public NavDestination createDestination() {
                 return new NavDestination("permissive");
             }
 
-            @Override // androidx.navigation.Navigator
+            @Override
             public NavDestination navigate(NavDestination destination, Bundle bundle, NavOptions navOptions, Navigator.Extras extras) {
                 Intrinsics.checkNotNullParameter(destination, "destination");
                 throw new IllegalStateException("navigate is not supported");
             }
 
-            @Override // androidx.navigation.Navigator
+            @Override
             public boolean popBackStack() {
                 throw new IllegalStateException("popBackStack is not supported");
             }
@@ -336,7 +329,7 @@ public final class NavDeepLinkBuilder {
             addNavigator(new NavGraphNavigator(this));
         }
 
-        @Override // androidx.navigation.NavigatorProvider
+        @Override
         public <T extends Navigator<? extends NavDestination>> T getNavigator(String name) {
             Intrinsics.checkNotNullParameter(name, "name");
             try {

@@ -9,30 +9,27 @@ import io.appmetrica.analytics.gpllibrary.internal.GplLibraryWrapper;
 import io.appmetrica.analytics.gpllibrary.internal.IGplLibraryWrapper;
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class b implements LastKnownLocationExtractor {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f1335a;
+    public final Context f1334a;
     public final PermissionResolutionStrategy b;
     public final LocationListener c;
     public final IHandlerExecutor d;
     public final d e = new d();
 
     public b(Context context, PermissionResolutionStrategy permissionResolutionStrategy, LocationListener locationListener, IHandlerExecutor iHandlerExecutor) {
-        this.f1335a = context;
+        this.f1334a = context;
         this.b = permissionResolutionStrategy;
         this.c = locationListener;
         this.d = iHandlerExecutor;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor
+    @Override
     public final void updateLastKnownLocation() {
         IGplLibraryWrapper gplLibraryWrapper;
-        if (this.b.hasNecessaryPermissions(this.f1335a)) {
+        if (this.b.hasNecessaryPermissions(this.f1334a)) {
             try {
                 d dVar = this.e;
-                Context context = this.f1335a;
+                Context context = this.f1334a;
                 LocationListener locationListener = this.c;
                 IHandlerExecutor iHandlerExecutor = this.d;
                 dVar.getClass();

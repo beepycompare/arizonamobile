@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzxx {
     public static final zzyl zza = zzyl.zzc("cause", Throwable.class);
     public static final zzyl zzb = zzyl.zzc("ratelimit_count", Integer.class);

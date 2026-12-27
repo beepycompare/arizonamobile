@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizona.common.ui.AvatarView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MessengerProfileLayoutBinding implements ViewBinding {
     public final AvatarView avatar;
     public final RecyclerView colorsRv;
@@ -31,7 +30,7 @@ public final class MessengerProfileLayoutBinding implements ViewBinding {
         this.phone = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

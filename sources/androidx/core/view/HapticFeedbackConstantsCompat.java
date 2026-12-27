@@ -1,9 +1,7 @@
 package androidx.core.view;
 
-import android.os.Build;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes2.dex */
 public final class HapticFeedbackConstantsCompat {
     public static final int CLOCK_TICK = 4;
     public static final int CONFIRM = 16;
@@ -31,65 +29,86 @@ public final class HapticFeedbackConstantsCompat {
     public static final int VIRTUAL_KEY_RELEASE = 8;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface HapticFeedbackFlags {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface HapticFeedbackType {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0029, code lost:
-        if (r5 != 17) goto L33;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0037  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int getFeedbackConstantOrFallback(int i) {
-        if (i == -1) {
-            return -1;
-        }
-        int i2 = 0;
-        if (Build.VERSION.SDK_INT < 34) {
-            switch (i) {
-                case 21:
-                case 23:
-                case 26:
-                    i = 6;
-                    break;
-                case 22:
-                case 24:
-                case 27:
-                    i = 4;
-                    break;
-                case 25:
-                    i = 0;
-                    break;
+    static int getFeedbackConstantOrFallback(int r5) {
+        /*
+            r0 = -1
+            if (r5 != r0) goto L4
+            return r0
+        L4:
+            int r1 = android.os.Build.VERSION.SDK_INT
+            r2 = 34
+            r3 = 0
+            r4 = 6
+            if (r1 >= r2) goto L15
+            switch(r5) {
+                case 21: goto L14;
+                case 22: goto L12;
+                case 23: goto L14;
+                case 24: goto L12;
+                case 25: goto L10;
+                case 26: goto L14;
+                case 27: goto L12;
+                default: goto Lf;
             }
-        }
-        if (Build.VERSION.SDK_INT < 30) {
-            if (i != 12) {
-                if (i == 13) {
-                    i2 = 6;
-                } else if (i != 16) {
-                }
-                if (Build.VERSION.SDK_INT < 27 || !(i2 == 7 || i2 == 8 || i2 == 9)) {
-                    return i2;
-                }
-                return -1;
-            }
-            i2 = 1;
-            if (Build.VERSION.SDK_INT < 27) {
-            }
-            return i2;
-        }
-        i2 = i;
-        if (Build.VERSION.SDK_INT < 27) {
-        }
-        return i2;
+        Lf:
+            goto L15
+        L10:
+            r5 = r3
+            goto L15
+        L12:
+            r5 = 4
+            goto L15
+        L14:
+            r5 = r4
+        L15:
+            int r1 = android.os.Build.VERSION.SDK_INT
+            r2 = 30
+            if (r1 >= r2) goto L30
+            r1 = 12
+            if (r5 == r1) goto L2e
+            r1 = 13
+            if (r5 == r1) goto L2c
+            r1 = 16
+            if (r5 == r1) goto L2e
+            r1 = 17
+            if (r5 == r1) goto L31
+            goto L30
+        L2c:
+            r3 = r4
+            goto L31
+        L2e:
+            r3 = 1
+            goto L31
+        L30:
+            r3 = r5
+        L31:
+            int r5 = android.os.Build.VERSION.SDK_INT
+            r1 = 27
+            if (r5 >= r1) goto L44
+            r5 = 7
+            if (r3 == r5) goto L43
+            r5 = 8
+            if (r3 == r5) goto L43
+            r5 = 9
+            if (r3 == r5) goto L43
+            goto L44
+        L43:
+            return r0
+        L44:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.view.HapticFeedbackConstantsCompat.getFeedbackConstantOrFallback(int):int");
     }
 
     private HapticFeedbackConstantsCompat() {

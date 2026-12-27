@@ -7,7 +7,6 @@ import io.reactivex.internal.util.NotificationLite;
 import io.reactivex.subscribers.DefaultSubscriber;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class BlockingFlowableMostRecent<T> implements Iterable<T> {
     final T initialValue;
     final Flowable<T> source;
@@ -17,14 +16,13 @@ public final class BlockingFlowableMostRecent<T> implements Iterable<T> {
         this.initialValue = t;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         MostRecentSubscriber mostRecentSubscriber = new MostRecentSubscriber(this.initialValue);
         this.source.subscribe((FlowableSubscriber) mostRecentSubscriber);
         return mostRecentSubscriber.getIterable();
     }
 
-    /* loaded from: classes5.dex */
     static final class MostRecentSubscriber<T> extends DefaultSubscriber<T> {
         volatile Object value;
 
@@ -32,17 +30,17 @@ public final class BlockingFlowableMostRecent<T> implements Iterable<T> {
             this.value = NotificationLite.next(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.value = NotificationLite.complete();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.value = NotificationLite.error(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.value = NotificationLite.next(t);
         }
@@ -51,22 +49,20 @@ public final class BlockingFlowableMostRecent<T> implements Iterable<T> {
             return new Iterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class Iterator implements java.util.Iterator<T> {
+        final class Iterator implements java.util.Iterator<T> {
             private Object buf;
 
             Iterator() {
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 Object obj = MostRecentSubscriber.this.value;
                 this.buf = obj;
                 return !NotificationLite.isComplete(obj);
             }
 
-            @Override // java.util.Iterator
+            @Override
             public T next() {
                 try {
                     if (this.buf == null) {
@@ -86,7 +82,7 @@ public final class BlockingFlowableMostRecent<T> implements Iterable<T> {
                 }
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 throw new UnsupportedOperationException("Read only iterator");
             }

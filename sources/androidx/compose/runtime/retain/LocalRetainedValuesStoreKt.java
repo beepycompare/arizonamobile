@@ -12,12 +12,10 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
-/* compiled from: LocalRetainedValuesStore.kt */
 @Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a(\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00022\u0011\u0010\b\u001a\r\u0012\u0004\u0012\u00020\u00060\t¢\u0006\u0002\b\nH\u0007¢\u0006\u0002\u0010\u000b\"\u0017\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0003\u0010\u0004¨\u0006\f"}, d2 = {"LocalRetainedValuesStore", "Landroidx/compose/runtime/ProvidableCompositionLocal;", "Landroidx/compose/runtime/retain/RetainedValuesStore;", "getLocalRetainedValuesStore", "()Landroidx/compose/runtime/ProvidableCompositionLocal;", "LocalRetainedValuesStoreProvider", "", "store", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/runtime/retain/RetainedValuesStore;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "runtime-retain"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LocalRetainedValuesStoreKt {
-    private static final ProvidableCompositionLocal<RetainedValuesStore> LocalRetainedValuesStore = CompositionLocalKt.staticCompositionLocalOf(new Function0() { // from class: androidx.compose.runtime.retain.LocalRetainedValuesStoreKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function0
+    private static final ProvidableCompositionLocal<RetainedValuesStore> LocalRetainedValuesStore = CompositionLocalKt.staticCompositionLocalOf(new Function0() {
+        @Override
         public final Object invoke() {
             RetainedValuesStore retainedValuesStore;
             retainedValuesStore = ForgetfulRetainedValuesStore.INSTANCE;
@@ -25,8 +23,7 @@ public final class LocalRetainedValuesStoreKt {
         }
     });
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LocalRetainedValuesStoreProvider$lambda$2(RetainedValuesStore retainedValuesStore, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit LocalRetainedValuesStoreProvider$lambda$2(RetainedValuesStore retainedValuesStore, Function2 function2, int i, Composer composer, int i2) {
         LocalRetainedValuesStoreProvider(retainedValuesStore, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -72,8 +69,8 @@ public final class LocalRetainedValuesStoreKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.runtime.retain.LocalRetainedValuesStoreKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return LocalRetainedValuesStoreKt.LocalRetainedValuesStoreProvider$lambda$2(RetainedValuesStore.this, function2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

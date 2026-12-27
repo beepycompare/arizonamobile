@@ -26,38 +26,33 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: OutlinedTextField.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class OutlinedTextFieldKt$OutlinedTextField$3 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ TextFieldColors $colors;
-    final /* synthetic */ boolean $enabled;
-    final /* synthetic */ MutableInteractionSource $interactionSource;
-    final /* synthetic */ boolean $isError;
-    final /* synthetic */ KeyboardActions $keyboardActions;
-    final /* synthetic */ KeyboardOptions $keyboardOptions;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $label;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $leadingIcon;
-    final /* synthetic */ int $maxLines;
-    final /* synthetic */ TextStyle $mergedTextStyle;
-    final /* synthetic */ int $minLines;
-    final /* synthetic */ Modifier $modifier;
-    final /* synthetic */ Function1<String, Unit> $onValueChange;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $placeholder;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $prefix;
-    final /* synthetic */ boolean $readOnly;
-    final /* synthetic */ Shape $shape;
-    final /* synthetic */ boolean $singleLine;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $suffix;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $supportingText;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $trailingIcon;
-    final /* synthetic */ String $value;
-    final /* synthetic */ VisualTransformation $visualTransformation;
+final class OutlinedTextFieldKt$OutlinedTextField$3 implements Function2<Composer, Integer, Unit> {
+    final TextFieldColors $colors;
+    final boolean $enabled;
+    final MutableInteractionSource $interactionSource;
+    final boolean $isError;
+    final KeyboardActions $keyboardActions;
+    final KeyboardOptions $keyboardOptions;
+    final Function2<Composer, Integer, Unit> $label;
+    final Function2<Composer, Integer, Unit> $leadingIcon;
+    final int $maxLines;
+    final TextStyle $mergedTextStyle;
+    final int $minLines;
+    final Modifier $modifier;
+    final Function1<String, Unit> $onValueChange;
+    final Function2<Composer, Integer, Unit> $placeholder;
+    final Function2<Composer, Integer, Unit> $prefix;
+    final boolean $readOnly;
+    final Shape $shape;
+    final boolean $singleLine;
+    final Function2<Composer, Integer, Unit> $suffix;
+    final Function2<Composer, Integer, Unit> $supportingText;
+    final Function2<Composer, Integer, Unit> $trailingIcon;
+    final String $value;
+    final VisualTransformation $visualTransformation;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public OutlinedTextFieldKt$OutlinedTextField$3(Modifier modifier, Function2<? super Composer, ? super Integer, Unit> function2, boolean z, TextFieldColors textFieldColors, String str, Function1<? super String, Unit> function1, boolean z2, boolean z3, TextStyle textStyle, KeyboardOptions keyboardOptions, KeyboardActions keyboardActions, boolean z4, int i, int i2, VisualTransformation visualTransformation, MutableInteractionSource mutableInteractionSource, Function2<? super Composer, ? super Integer, Unit> function22, Function2<? super Composer, ? super Integer, Unit> function23, Function2<? super Composer, ? super Integer, Unit> function24, Function2<? super Composer, ? super Integer, Unit> function25, Function2<? super Composer, ? super Integer, Unit> function26, Function2<? super Composer, ? super Integer, Unit> function27, Shape shape) {
+    OutlinedTextFieldKt$OutlinedTextField$3(Modifier modifier, Function2<? super Composer, ? super Integer, Unit> function2, boolean z, TextFieldColors textFieldColors, String str, Function1<? super String, Unit> function1, boolean z2, boolean z3, TextStyle textStyle, KeyboardOptions keyboardOptions, KeyboardActions keyboardActions, boolean z4, int i, int i2, VisualTransformation visualTransformation, MutableInteractionSource mutableInteractionSource, Function2<? super Composer, ? super Integer, Unit> function22, Function2<? super Composer, ? super Integer, Unit> function23, Function2<? super Composer, ? super Integer, Unit> function24, Function2<? super Composer, ? super Integer, Unit> function25, Function2<? super Composer, ? super Integer, Unit> function26, Function2<? super Composer, ? super Integer, Unit> function27, Shape shape) {
         this.$modifier = modifier;
         this.$label = function2;
         this.$isError = z;
@@ -83,8 +78,8 @@ public final class OutlinedTextFieldKt$OutlinedTextField$3 implements Function2<
         this.$shape = shape;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -107,8 +102,8 @@ public final class OutlinedTextFieldKt$OutlinedTextField$3 implements Function2<
             ComposerKt.sourceInformationMarkerStart(composer, 1356337290, "CC(remember):OutlinedTextField.kt#9igjgp");
             Object rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.OutlinedTextFieldKt$OutlinedTextField$3$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit unit;
                         SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj;
@@ -146,9 +141,9 @@ public final class OutlinedTextFieldKt$OutlinedTextField$3 implements Function2<
         final Function2<Composer, Integer, Unit> function27 = this.$supportingText;
         final TextFieldColors textFieldColors = this.$colors;
         final Shape shape = this.$shape;
-        BasicTextFieldKt.BasicTextField(this.$value, this.$onValueChange, m1101defaultMinSizeVpY3zN4, this.$enabled, this.$readOnly, this.$mergedTextStyle, this.$keyboardOptions, this.$keyboardActions, this.$singleLine, this.$maxLines, this.$minLines, this.$visualTransformation, (Function1<? super TextLayoutResult, Unit>) null, this.$interactionSource, solidColor, ComposableLambdaKt.rememberComposableLambda(-1189274459, true, new Function3<Function2<? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() { // from class: androidx.compose.material3.OutlinedTextFieldKt$OutlinedTextField$3.2
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Unit invoke(Function2<? super Composer, ? super Integer, ? extends Unit> function28, Composer composer2, Integer num) {
+        BasicTextFieldKt.BasicTextField(this.$value, this.$onValueChange, m1101defaultMinSizeVpY3zN4, this.$enabled, this.$readOnly, this.$mergedTextStyle, this.$keyboardOptions, this.$keyboardActions, this.$singleLine, this.$maxLines, this.$minLines, this.$visualTransformation, (Function1<? super TextLayoutResult, Unit>) null, this.$interactionSource, solidColor, ComposableLambdaKt.rememberComposableLambda(-1189274459, true, new Function3<Function2<? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Function2<? super Composer, ? super Integer, ? extends Unit> function28, Composer composer2, Integer num) {
                 invoke((Function2<? super Composer, ? super Integer, Unit>) function28, composer2, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -189,9 +184,9 @@ public final class OutlinedTextFieldKt$OutlinedTextField$3 implements Function2<
                 final MutableInteractionSource mutableInteractionSource3 = mutableInteractionSource;
                 final TextFieldColors textFieldColors3 = textFieldColors;
                 final Shape shape2 = shape;
-                outlinedTextFieldDefaults.DecorationBox(str2, function28, z5, z6, visualTransformation2, mutableInteractionSource2, z7, function29, function210, function211, function212, function213, function214, function215, textFieldColors2, null, ComposableLambdaKt.rememberComposableLambda(-656940872, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.OutlinedTextFieldKt.OutlinedTextField.3.2.1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                outlinedTextFieldDefaults.DecorationBox(str2, function28, z5, z6, visualTransformation2, mutableInteractionSource2, z7, function29, function210, function211, function212, function213, function214, function215, textFieldColors2, null, ComposableLambdaKt.rememberComposableLambda(-656940872, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer3, Integer num) {
                         invoke(composer3, num.intValue());
                         return Unit.INSTANCE;
                     }

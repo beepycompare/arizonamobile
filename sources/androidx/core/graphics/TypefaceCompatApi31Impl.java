@@ -6,7 +6,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.core.provider.FontsContractCompat;
 import java.io.IOException;
-/* loaded from: classes2.dex */
 public class TypefaceCompatApi31Impl extends TypefaceCompatApi29Impl {
     private static final String TAG = "TypefaceCompatApi31Impl";
 
@@ -19,7 +18,7 @@ public class TypefaceCompatApi31Impl extends TypefaceCompatApi29Impl {
         return create;
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatApi29Impl
+    @Override
     protected Font getFontFromSystemFont(FontsContractCompat.FontInfo fontInfo) {
         Typeface systemFontFamily;
         Font guessPrimaryFont;

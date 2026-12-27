@@ -26,7 +26,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowableWithUpstream<T, Flowable<T>> {
     final int bufferSize;
     final Function<? super B, ? extends Publisher<V>> close;
@@ -39,14 +38,12 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
         this.bufferSize = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super Flowable<T>> subscriber) {
         this.source.subscribe((FlowableSubscriber) new WindowBoundaryMainSubscriber(new SerializedSubscriber(subscriber), this.open, this.close, this.bufferSize));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WindowBoundaryMainSubscriber<T, B, V> extends QueueDrainSubscriber<T, Object, Flowable<T>> implements Subscription {
+    static final class WindowBoundaryMainSubscriber<T, B, V> extends QueueDrainSubscriber<T, Object, Flowable<T>> implements Subscription {
         final AtomicReference<Disposable> boundary;
         final int bufferSize;
         final Function<? super B, ? extends Publisher<V>> close;
@@ -57,7 +54,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
         final AtomicLong windows;
         final List<UnicastProcessor<T>> ws;
 
-        @Override // io.reactivex.internal.subscribers.QueueDrainSubscriber, io.reactivex.internal.util.QueueDrain
+        @Override
         public boolean accept(Subscriber<? super Flowable<T>> subscriber, Object obj) {
             return false;
         }
@@ -76,7 +73,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             atomicLong.lazySet(1L);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -92,7 +89,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -113,7 +110,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             drainLoop();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -130,7 +127,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -152,12 +149,12 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.stopWindows.compareAndSet(false, true)) {
                 DisposableHelper.dispose(this.boundary);
@@ -263,9 +260,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WindowOperation<T, B> {
+    static final class WindowOperation<T, B> {
         final B open;
         final UnicastProcessor<T> w;
 
@@ -275,7 +270,6 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class OperatorWindowBoundaryOpenSubscriber<T, B> extends DisposableSubscriber<B> {
         final WindowBoundaryMainSubscriber<T, B, ?> parent;
 
@@ -283,25 +277,23 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             this.parent = windowBoundaryMainSubscriber;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(B b) {
             this.parent.open(b);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.error(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.onComplete();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class OperatorWindowBoundaryCloseSubscriber<T, V> extends DisposableSubscriber<V> {
+    static final class OperatorWindowBoundaryCloseSubscriber<T, V> extends DisposableSubscriber<V> {
         boolean done;
         final WindowBoundaryMainSubscriber<T, ?, V> parent;
         final UnicastProcessor<T> w;
@@ -311,13 +303,13 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             this.w = unicastProcessor;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(V v) {
             cancel();
             onComplete();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -327,7 +319,7 @@ public final class FlowableWindowBoundarySelector<T, B, V> extends AbstractFlowa
             this.parent.error(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

@@ -3,11 +3,8 @@ package com.google.android.play.core.splitinstall.internal;
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.util.Collection;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzbi extends zzbj {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbi(Object obj, Field field, Class cls) {
+    zzbi(Object obj, Field field, Class cls) {
         super(obj, field, Array.newInstance(cls, 0).getClass());
     }
 

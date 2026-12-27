@@ -4,32 +4,27 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class zaa implements IInterface {
     private final IBinder zaa;
     private final String zab;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zaa(IBinder iBinder, String str) {
+    protected zaa(IBinder iBinder, String str) {
         this.zaa = iBinder;
         this.zab = str;
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
         return this.zaa;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Parcel zaa() {
+    protected final Parcel zaa() {
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken(this.zab);
         return obtain;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Parcel zab(int i, Parcel parcel) throws RemoteException {
+    protected final Parcel zab(int i, Parcel parcel) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             try {
@@ -45,8 +40,7 @@ public class zaa implements IInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zac(int i, Parcel parcel) throws RemoteException {
+    protected final void zac(int i, Parcel parcel) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             this.zaa.transact(i, parcel, obtain, 0);
@@ -57,8 +51,7 @@ public class zaa implements IInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zad(int i, Parcel parcel) throws RemoteException {
+    protected final void zad(int i, Parcel parcel) throws RemoteException {
         try {
             this.zaa.transact(1, parcel, null, 1);
         } finally {

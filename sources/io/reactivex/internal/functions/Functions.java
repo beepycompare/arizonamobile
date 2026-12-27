@@ -32,7 +32,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class Functions {
     static final Function<Object, Object> IDENTITY = new Identity();
     public static final Runnable EMPTY_RUNNABLE = new EmptyRunnable();
@@ -115,7 +114,6 @@ public final class Functions {
         return (Comparator<T>) NATURAL_COMPARATOR;
     }
 
-    /* loaded from: classes5.dex */
     static final class FutureAction implements Action {
         final Future<?> future;
 
@@ -123,7 +121,7 @@ public final class Functions {
             this.future = future;
         }
 
-        @Override // io.reactivex.functions.Action
+        @Override
         public void run() throws Exception {
             this.future.get();
         }
@@ -133,7 +131,6 @@ public final class Functions {
         return new FutureAction(future);
     }
 
-    /* loaded from: classes5.dex */
     static final class JustValue<T, U> implements Callable<U>, Function<T, U> {
         final U value;
 
@@ -141,12 +138,12 @@ public final class Functions {
             this.value = u;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public U call() throws Exception {
             return this.value;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public U apply(T t) throws Exception {
             return this.value;
         }
@@ -160,7 +157,6 @@ public final class Functions {
         return new JustValue(u);
     }
 
-    /* loaded from: classes5.dex */
     static final class CastToClass<T, U> implements Function<T, U> {
         final Class<U> clazz;
 
@@ -168,7 +164,7 @@ public final class Functions {
             this.clazz = cls;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public U apply(T t) throws Exception {
             return this.clazz.cast(t);
         }
@@ -178,7 +174,6 @@ public final class Functions {
         return new CastToClass(cls);
     }
 
-    /* loaded from: classes5.dex */
     static final class ArrayListCapacityCallable<T> implements Callable<List<T>> {
         final int capacity;
 
@@ -186,7 +181,7 @@ public final class Functions {
             this.capacity = i;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public List<T> call() throws Exception {
             return new ArrayList(this.capacity);
         }
@@ -196,7 +191,6 @@ public final class Functions {
         return new ArrayListCapacityCallable(i);
     }
 
-    /* loaded from: classes5.dex */
     static final class EqualsPredicate<T> implements Predicate<T> {
         final T value;
 
@@ -204,7 +198,7 @@ public final class Functions {
             this.value = t;
         }
 
-        @Override // io.reactivex.functions.Predicate
+        @Override
         public boolean test(T t) throws Exception {
             return ObjectHelper.equals(t, this.value);
         }
@@ -214,11 +208,10 @@ public final class Functions {
         return new EqualsPredicate(t);
     }
 
-    /* loaded from: classes5.dex */
     enum HashSetCallable implements Callable<Set<Object>> {
         INSTANCE;
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public Set<Object> call() throws Exception {
             return new HashSet();
         }
@@ -228,7 +221,6 @@ public final class Functions {
         return HashSetCallable.INSTANCE;
     }
 
-    /* loaded from: classes5.dex */
     static final class NotificationOnNext<T> implements Consumer<T> {
         final Consumer<? super Notification<T>> onNotification;
 
@@ -236,13 +228,12 @@ public final class Functions {
             this.onNotification = consumer;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(T t) throws Exception {
             this.onNotification.accept(Notification.createOnNext(t));
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class NotificationOnError<T> implements Consumer<Throwable> {
         final Consumer<? super Notification<T>> onNotification;
 
@@ -250,13 +241,12 @@ public final class Functions {
             this.onNotification = consumer;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Throwable th) throws Exception {
             this.onNotification.accept(Notification.createOnError(th));
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class NotificationOnComplete<T> implements Action {
         final Consumer<? super Notification<T>> onNotification;
 
@@ -264,7 +254,7 @@ public final class Functions {
             this.onNotification = consumer;
         }
 
-        @Override // io.reactivex.functions.Action
+        @Override
         public void run() throws Exception {
             this.onNotification.accept(Notification.createOnComplete());
         }
@@ -282,7 +272,6 @@ public final class Functions {
         return new NotificationOnComplete(consumer);
     }
 
-    /* loaded from: classes5.dex */
     static final class ActionConsumer<T> implements Consumer<T> {
         final Action action;
 
@@ -290,7 +279,7 @@ public final class Functions {
             this.action = action;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(T t) throws Exception {
             this.action.run();
         }
@@ -300,7 +289,6 @@ public final class Functions {
         return new ActionConsumer(action);
     }
 
-    /* loaded from: classes5.dex */
     static final class ClassFilter<T, U> implements Predicate<T> {
         final Class<U> clazz;
 
@@ -308,7 +296,7 @@ public final class Functions {
             this.clazz = cls;
         }
 
-        @Override // io.reactivex.functions.Predicate
+        @Override
         public boolean test(T t) throws Exception {
             return this.clazz.isInstance(t);
         }
@@ -318,7 +306,6 @@ public final class Functions {
         return new ClassFilter(cls);
     }
 
-    /* loaded from: classes5.dex */
     static final class BooleanSupplierPredicateReverse<T> implements Predicate<T> {
         final BooleanSupplier supplier;
 
@@ -326,7 +313,7 @@ public final class Functions {
             this.supplier = booleanSupplier;
         }
 
-        @Override // io.reactivex.functions.Predicate
+        @Override
         public boolean test(T t) throws Exception {
             return !this.supplier.getAsBoolean();
         }
@@ -336,14 +323,12 @@ public final class Functions {
         return new BooleanSupplierPredicateReverse(booleanSupplier);
     }
 
-    /* loaded from: classes5.dex */
     static final class TimestampFunction<T> implements Function<T, Timed<T>> {
         final Scheduler scheduler;
         final TimeUnit unit;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((TimestampFunction<T>) obj);
         }
 
@@ -352,7 +337,7 @@ public final class Functions {
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Timed<T> apply(T t) throws Exception {
             return new Timed<>(t, this.scheduler.now(this.unit), this.unit);
         }
@@ -362,13 +347,11 @@ public final class Functions {
         return new TimestampFunction(timeUnit, scheduler);
     }
 
-    /* loaded from: classes5.dex */
     static final class ToMapKeySelector<K, T> implements BiConsumer<Map<K, T>, T> {
         private final Function<? super T, ? extends K> keySelector;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiConsumer
-        public /* bridge */ /* synthetic */ void accept(Object obj, Object obj2) throws Exception {
+        @Override
+        public void accept(Object obj, Object obj2) throws Exception {
             accept((Map<K, Map<K, T>>) obj, (Map<K, T>) obj2);
         }
 
@@ -385,14 +368,12 @@ public final class Functions {
         return new ToMapKeySelector(function);
     }
 
-    /* loaded from: classes5.dex */
     static final class ToMapKeyValueSelector<K, V, T> implements BiConsumer<Map<K, V>, T> {
         private final Function<? super T, ? extends K> keySelector;
         private final Function<? super T, ? extends V> valueSelector;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiConsumer
-        public /* bridge */ /* synthetic */ void accept(Object obj, Object obj2) throws Exception {
+        @Override
+        public void accept(Object obj, Object obj2) throws Exception {
             accept((Map) ((Map) obj), (Map<K, V>) obj2);
         }
 
@@ -410,15 +391,13 @@ public final class Functions {
         return new ToMapKeyValueSelector(function2, function);
     }
 
-    /* loaded from: classes5.dex */
     static final class ToMultimapKeyValueSelector<K, V, T> implements BiConsumer<Map<K, Collection<V>>, T> {
         private final Function<? super K, ? extends Collection<? super V>> collectionFactory;
         private final Function<? super T, ? extends K> keySelector;
         private final Function<? super T, ? extends V> valueSelector;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiConsumer
-        public /* bridge */ /* synthetic */ void accept(Object obj, Object obj2) throws Exception {
+        @Override
+        public void accept(Object obj, Object obj2) throws Exception {
             accept((Map) ((Map) obj), (Map<K, Collection<V>>) obj2);
         }
 
@@ -443,11 +422,10 @@ public final class Functions {
         return new ToMultimapKeyValueSelector(function3, function2, function);
     }
 
-    /* loaded from: classes5.dex */
     enum NaturalComparator implements Comparator<Object> {
         INSTANCE;
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(Object obj, Object obj2) {
             return ((Comparable) obj).compareTo(obj2);
         }
@@ -457,12 +435,11 @@ public final class Functions {
         return NaturalComparator.INSTANCE;
     }
 
-    /* loaded from: classes5.dex */
     static final class ListSorter<T> implements Function<List<T>, List<T>> {
         final Comparator<? super T> comparator;
 
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((List) ((List) obj));
         }
 
@@ -480,7 +457,6 @@ public final class Functions {
         return new ListSorter(comparator);
     }
 
-    /* loaded from: classes5.dex */
     static final class Array2Func<T1, T2, R> implements Function<Object[], R> {
         final BiFunction<? super T1, ? super T2, ? extends R> f;
 
@@ -488,7 +464,7 @@ public final class Functions {
             this.f = biFunction;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 2) {
                 throw new IllegalArgumentException("Array of size 2 expected but got " + objArr.length);
@@ -497,7 +473,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array3Func<T1, T2, T3, R> implements Function<Object[], R> {
         final Function3<T1, T2, T3, R> f;
 
@@ -505,8 +480,7 @@ public final class Functions {
             this.f = function3;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 3) {
                 throw new IllegalArgumentException("Array of size 3 expected but got " + objArr.length);
@@ -515,7 +489,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array4Func<T1, T2, T3, T4, R> implements Function<Object[], R> {
         final Function4<T1, T2, T3, T4, R> f;
 
@@ -523,8 +496,7 @@ public final class Functions {
             this.f = function4;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 4) {
                 throw new IllegalArgumentException("Array of size 4 expected but got " + objArr.length);
@@ -533,7 +505,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array5Func<T1, T2, T3, T4, T5, R> implements Function<Object[], R> {
         private final Function5<T1, T2, T3, T4, T5, R> f;
 
@@ -541,8 +512,7 @@ public final class Functions {
             this.f = function5;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 5) {
                 throw new IllegalArgumentException("Array of size 5 expected but got " + objArr.length);
@@ -551,7 +521,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array6Func<T1, T2, T3, T4, T5, T6, R> implements Function<Object[], R> {
         final Function6<T1, T2, T3, T4, T5, T6, R> f;
 
@@ -559,8 +528,7 @@ public final class Functions {
             this.f = function6;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 6) {
                 throw new IllegalArgumentException("Array of size 6 expected but got " + objArr.length);
@@ -569,7 +537,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array7Func<T1, T2, T3, T4, T5, T6, T7, R> implements Function<Object[], R> {
         final Function7<T1, T2, T3, T4, T5, T6, T7, R> f;
 
@@ -577,8 +544,7 @@ public final class Functions {
             this.f = function7;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 7) {
                 throw new IllegalArgumentException("Array of size 7 expected but got " + objArr.length);
@@ -587,7 +553,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array8Func<T1, T2, T3, T4, T5, T6, T7, T8, R> implements Function<Object[], R> {
         final Function8<T1, T2, T3, T4, T5, T6, T7, T8, R> f;
 
@@ -595,8 +560,7 @@ public final class Functions {
             this.f = function8;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 8) {
                 throw new IllegalArgumentException("Array of size 8 expected but got " + objArr.length);
@@ -605,7 +569,6 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Array9Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, R> implements Function<Object[], R> {
         final Function9<T1, T2, T3, T4, T5, T6, T7, T8, T9, R> f;
 
@@ -613,8 +576,7 @@ public final class Functions {
             this.f = function9;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(Object[] objArr) throws Exception {
             if (objArr.length != 9) {
                 throw new IllegalArgumentException("Array of size 9 expected but got " + objArr.length);
@@ -623,9 +585,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Identity implements Function<Object, Object> {
-        @Override // io.reactivex.functions.Function
+        @Override
         public Object apply(Object obj) {
             return obj;
         }
@@ -638,9 +599,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class EmptyRunnable implements Runnable {
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
         }
 
@@ -652,9 +612,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class EmptyAction implements Action {
-        @Override // io.reactivex.functions.Action
+        @Override
         public void run() {
         }
 
@@ -666,9 +625,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class EmptyConsumer implements Consumer<Object> {
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Object obj) {
         }
 
@@ -680,31 +638,28 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ErrorConsumer implements Consumer<Throwable> {
         ErrorConsumer() {
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Throwable th) {
             RxJavaPlugins.onError(th);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorMissingConsumer implements Consumer<Throwable> {
         OnErrorMissingConsumer() {
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Throwable th) {
             RxJavaPlugins.onError(new OnErrorNotImplementedException(th));
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class EmptyLongConsumer implements LongConsumer {
-        @Override // io.reactivex.functions.LongConsumer
+        @Override
         public void accept(long j) {
         }
 
@@ -712,9 +667,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class TruePredicate implements Predicate<Object> {
-        @Override // io.reactivex.functions.Predicate
+        @Override
         public boolean test(Object obj) {
             return true;
         }
@@ -723,9 +677,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class FalsePredicate implements Predicate<Object> {
-        @Override // io.reactivex.functions.Predicate
+        @Override
         public boolean test(Object obj) {
             return false;
         }
@@ -734,9 +687,8 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class NullCallable implements Callable<Object> {
-        @Override // java.util.concurrent.Callable
+        @Override
         public Object call() {
             return null;
         }
@@ -745,23 +697,21 @@ public final class Functions {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class NaturalObjectComparator implements Comparator<Object> {
         NaturalObjectComparator() {
         }
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(Object obj, Object obj2) {
             return ((Comparable) obj).compareTo(obj2);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class MaxRequestSubscription implements Consumer<Subscription> {
         MaxRequestSubscription() {
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Subscription subscription) throws Exception {
             subscription.request(Long.MAX_VALUE);
         }
@@ -771,7 +721,6 @@ public final class Functions {
         return new BoundedConsumer(i);
     }
 
-    /* loaded from: classes5.dex */
     public static class BoundedConsumer implements Consumer<Subscription> {
         final int bufferSize;
 
@@ -779,7 +728,7 @@ public final class Functions {
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Subscription subscription) throws Exception {
             subscription.request(this.bufferSize);
         }

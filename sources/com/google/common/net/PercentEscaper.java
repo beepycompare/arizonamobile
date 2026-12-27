@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.escape.UnicodeEscaper;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class PercentEscaper extends UnicodeEscaper {
     private static final char[] PLUS_SIGN = {'+'};
     private static final char[] UPPER_HEX_DIGITS = "0123456789ABCDEF".toCharArray();
@@ -37,7 +36,7 @@ public final class PercentEscaper extends UnicodeEscaper {
         return zArr;
     }
 
-    @Override // com.google.common.escape.UnicodeEscaper
+    @Override
     protected int nextEscapeIndex(CharSequence csq, int index, int end) {
         Preconditions.checkNotNull(csq);
         while (index < end) {
@@ -51,7 +50,7 @@ public final class PercentEscaper extends UnicodeEscaper {
         return index;
     }
 
-    @Override // com.google.common.escape.UnicodeEscaper, com.google.common.escape.Escaper
+    @Override
     public String escape(String s) {
         Preconditions.checkNotNull(s);
         int length = s.length();
@@ -65,10 +64,9 @@ public final class PercentEscaper extends UnicodeEscaper {
         return s;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.escape.UnicodeEscaper
+    @Override
     @CheckForNull
-    public char[] escape(int cp) {
+    protected char[] escape(int cp) {
         boolean[] zArr = this.safeOctets;
         if (cp >= zArr.length || !zArr[cp]) {
             if (cp == 32 && this.plusForSpace) {

@@ -2,19 +2,17 @@ package com.google.android.datatransport.cct.internal;
 
 import com.google.firebase.encoders.annotations.Encodable;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_BatchedLogRequest extends BatchedLogRequest {
     private final List<LogRequest> logRequests;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_BatchedLogRequest(List<LogRequest> list) {
+    AutoValue_BatchedLogRequest(List<LogRequest> list) {
         if (list == null) {
             throw new NullPointerException("Null logRequests");
         }
         this.logRequests = list;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.BatchedLogRequest
+    @Override
     @Encodable.Field(name = "logRequest")
     public List<LogRequest> getLogRequests() {
         return this.logRequests;

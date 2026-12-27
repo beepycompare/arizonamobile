@@ -14,7 +14,6 @@ import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 public final class H263Reader implements ElementaryStreamReader {
     private static final float[] PIXEL_WIDTH_HEIGHT_RATIO_BY_ASPECT_RATIO_INFO = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
     private static final int START_CODE_VALUE_GROUP_OF_VOP = 179;
@@ -43,15 +42,14 @@ public final class H263Reader implements ElementaryStreamReader {
         this(null, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public H263Reader(UserDataReader userDataReader, String str) {
+    H263Reader(UserDataReader userDataReader, String str) {
         this.userDataReader = userDataReader;
         this.containerMimeType = str;
         this.prefixFlags = new boolean[4];
         this.csdBuffer = new CsdBuffer(128);
         this.pesTimeUs = C.TIME_UNSET;
         if (userDataReader != null) {
-            this.userData = new NalUnitTargetBuffer(START_CODE_VALUE_USER_DATA, 128);
+            this.userData = new NalUnitTargetBuffer(178, 128);
             this.userDataParsable = new ParsableByteArray();
             return;
         }
@@ -59,7 +57,7 @@ public final class H263Reader implements ElementaryStreamReader {
         this.userDataParsable = null;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         NalUnitUtil.clearPrefixFlags(this.prefixFlags);
         this.csdBuffer.reset();
@@ -75,7 +73,7 @@ public final class H263Reader implements ElementaryStreamReader {
         this.pesTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
@@ -87,12 +85,12 @@ public final class H263Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.pesTimeUs = j;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         Preconditions.checkNotNull(this.sampleReader);
         Preconditions.checkNotNull(this.output);
@@ -133,7 +131,7 @@ public final class H263Reader implements ElementaryStreamReader {
                     ((ParsableByteArray) Util.castNonNull(this.userDataParsable)).reset(this.userData.nalData, NalUnitUtil.unescapeStream(this.userData.nalData, this.userData.nalLength));
                     ((UserDataReader) Util.castNonNull(this.userDataReader)).consume(this.pesTimeUs, this.userDataParsable);
                 }
-                if (i2 == START_CODE_VALUE_USER_DATA && parsableByteArray.getData()[findNalUnit + 2] == 1) {
+                if (i2 == 178 && parsableByteArray.getData()[findNalUnit + 2] == 1) {
                     this.userData.startNalUnit(i2);
                 }
             }
@@ -152,7 +150,7 @@ public final class H263Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
         Preconditions.checkNotNull(this.sampleReader);
         if (z) {
@@ -233,9 +231,7 @@ public final class H263Reader implements ElementaryStreamReader {
         return new Format.Builder().setId(str).setContainerMimeType(str2).setSampleMimeType(MimeTypes.VIDEO_MP4V).setWidth(readBits5).setHeight(readBits6).setPixelWidthHeightRatio(f).setInitializationData(Collections.singletonList(copyOf)).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CsdBuffer {
+    private static final class CsdBuffer {
         private static final byte[] START_CODE = {0, 0, 1};
         private static final int STATE_EXPECT_VIDEO_OBJECT_LAYER_START = 3;
         private static final int STATE_EXPECT_VIDEO_OBJECT_START = 2;
@@ -315,7 +311,6 @@ public final class H263Reader implements ElementaryStreamReader {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class SampleReader {
         private static final int OFFSET_VOP_CODING_TYPE = 1;
         private static final int VOP_CODING_TYPE_INTRA = 0;

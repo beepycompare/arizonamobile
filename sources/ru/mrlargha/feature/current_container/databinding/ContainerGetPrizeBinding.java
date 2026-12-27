@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.current_container.R;
-/* loaded from: classes6.dex */
 public final class ContainerGetPrizeBinding implements ViewBinding {
     public final RecyclerView ccRcView;
     public final ConstraintLayout cgp;
@@ -33,7 +32,7 @@ public final class ContainerGetPrizeBinding implements ViewBinding {
         this.cgpTitle = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

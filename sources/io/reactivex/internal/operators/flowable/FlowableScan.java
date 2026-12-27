@@ -9,7 +9,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
     final BiFunction<T, T, T> accumulator;
 
@@ -18,12 +17,11 @@ public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
         this.accumulator = biFunction;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new ScanSubscriber(subscriber, this.accumulator));
     }
 
-    /* loaded from: classes5.dex */
     static final class ScanSubscriber<T> implements FlowableSubscriber<T>, Subscription {
         final BiFunction<T, T, T> accumulator;
         boolean done;
@@ -36,7 +34,7 @@ public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
             this.accumulator = biFunction;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -44,8 +42,7 @@ public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        /* JADX WARN: Type inference failed for: r4v3, types: [T, java.lang.Object] */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -68,7 +65,7 @@ public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -78,7 +75,7 @@ public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -87,12 +84,12 @@ public final class FlowableScan<T> extends AbstractFlowableWithUpstream<T, T> {
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

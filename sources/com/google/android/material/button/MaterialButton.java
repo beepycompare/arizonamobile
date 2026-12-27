@@ -2,7 +2,6 @@ package com.google.android.material.button;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
@@ -32,23 +31,17 @@ import androidx.dynamicanimation.animation.FloatPropertyCompat;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.SpringForce;
 import com.google.android.material.R;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.motion.MotionUtils;
-import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearance;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
-import com.google.android.material.shape.StateListShapeAppearanceModel;
 import com.google.android.material.shape.StateListSizeChange;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
-/* loaded from: classes4.dex */
 public class MaterialButton extends AppCompatButton implements Checkable, Shapeable {
     public static final int ICON_GRAVITY_END = 3;
     public static final int ICON_GRAVITY_START = 1;
@@ -99,54 +92,48 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_Button;
     private static final int MATERIAL_SIZE_OVERLAY_ATTR = R.attr.materialSizeOverlay;
-    private static final FloatPropertyCompat<MaterialButton> WIDTH_INCREASE = new FloatPropertyCompat<MaterialButton>("widthIncrease") { // from class: com.google.android.material.button.MaterialButton.1
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    private static final FloatPropertyCompat<MaterialButton> WIDTH_INCREASE = new FloatPropertyCompat<MaterialButton>("widthIncrease") {
+        @Override
         public float getValue(MaterialButton materialButton) {
             return materialButton.getDisplayedWidthIncrease();
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public void setValue(MaterialButton materialButton, float f) {
             materialButton.setDisplayedWidthIncrease(f);
         }
     };
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface IconGravity {
     }
 
-    /* loaded from: classes4.dex */
     public interface OnCheckedChangeListener {
         void onCheckedChanged(MaterialButton materialButton, boolean z);
     }
 
-    /* loaded from: classes4.dex */
     interface OnPressedChangeListener {
         void onPressedChanged(MaterialButton materialButton, boolean z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum WidthChangeDirection {
+    enum WidthChangeDirection {
         NONE,
         START,
         END,
         BOTH
     }
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<MaterialButton> {
         private int mIconPaddingId;
         private boolean mPropertiesMapped = false;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mIconPaddingId = propertyMapper.mapInt("iconPadding", R.attr.iconPadding);
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(MaterialButton materialButton, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -163,57 +150,16 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this(context, attributeSet, R.attr.materialButtonStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialButton(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4, new int[]{MATERIAL_SIZE_OVERLAY_ATTR}), attributeSet, i);
-        ColorStateList colorStateList;
-        int i2 = DEF_STYLE_RES;
-        this.onCheckedChangeListeners = new LinkedHashSet<>();
-        this.checked = false;
-        this.broadcasting = false;
-        this.orientation = Integer.MIN_VALUE;
-        this.originalWidth = -2.14748365E9f;
-        this.originalPaddingStart = Integer.MIN_VALUE;
-        this.originalPaddingEnd = Integer.MIN_VALUE;
-        this.allowedWidthDecrease = Integer.MIN_VALUE;
-        this.widthChangeDirection = WidthChangeDirection.BOTH;
-        Context context2 = getContext();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.MaterialButton, i, i2, new int[0]);
-        this.iconPadding = obtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialButton_iconPadding, 0);
-        this.iconTintMode = ViewUtils.parseTintMode(obtainStyledAttributes.getInt(R.styleable.MaterialButton_iconTintMode, -1), PorterDuff.Mode.SRC_IN);
-        this.iconTint = MaterialResources.getColorStateList(getContext(), obtainStyledAttributes, R.styleable.MaterialButton_iconTint);
-        this.icon = MaterialResources.getDrawable(getContext(), obtainStyledAttributes, R.styleable.MaterialButton_icon);
-        this.iconGravity = obtainStyledAttributes.getInteger(R.styleable.MaterialButton_iconGravity, 1);
-        this.iconSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialButton_iconSize, 0);
-        this.secondaryIconTintMode = ViewUtils.parseTintMode(obtainStyledAttributes.getInt(R.styleable.MaterialButton_secondaryIconTintMode, -1), PorterDuff.Mode.SRC_IN);
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialButton_secondaryIconTint)) {
-            colorStateList = MaterialResources.getColorStateList(getContext(), obtainStyledAttributes, R.styleable.MaterialButton_secondaryIconTint);
-        } else {
-            colorStateList = this.iconTint;
-        }
-        this.secondaryIconTint = colorStateList;
-        this.secondaryIconGravity = obtainStyledAttributes.getInteger(R.styleable.MaterialButton_secondaryIconGravity, 3);
-        Drawable drawable = MaterialResources.getDrawable(getContext(), obtainStyledAttributes, R.styleable.MaterialButton_secondaryIcon);
-        this.secondaryIcon = drawable;
-        this.stopNullSecondaryIconUpdate = drawable == null;
-        ShapeAppearance create = StateListShapeAppearanceModel.create(context2, obtainStyledAttributes, R.styleable.MaterialButton_shapeAppearance);
-        create = create == null ? ShapeAppearanceModel.builder(context2, attributeSet, i, i2).build() : create;
-        boolean z = obtainStyledAttributes.getBoolean(R.styleable.MaterialButton_opticalCenterEnabled, false);
-        MaterialButtonHelper materialButtonHelper = new MaterialButtonHelper(this, create);
-        this.materialButtonHelper = materialButtonHelper;
-        materialButtonHelper.loadFromAttributes(obtainStyledAttributes);
-        setCheckedInternal(obtainStyledAttributes.getBoolean(R.styleable.MaterialButton_android_checked, false));
-        if (create instanceof StateListShapeAppearanceModel) {
-            materialButtonHelper.setCornerSpringForce(createSpringForce());
-        }
-        setOpticalCenterEnabled(z);
-        obtainStyledAttributes.recycle();
-        setCompoundDrawablePadding(this.iconPadding);
-        updateIcon(this.icon != null);
-        updateSecondaryIcon(this.secondaryIcon != null);
+    public MaterialButton(android.content.Context r7, android.util.AttributeSet r8, int r9) {
+        /*
+            Method dump skipped, instructions count: 271
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.button.MaterialButton.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
     private void initializeSizeAnimation() {
@@ -231,18 +177,16 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         if (springAnimation == null || !springAnimation.isRunning()) {
             return false;
         }
-        post(new Runnable() { // from class: com.google.android.material.button.MaterialButton$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public final void run() {
-                MaterialButton.this.m9575x69e9bdf6(runnable);
+                MaterialButton.this.m9576x69e9bdf6(runnable);
             }
         });
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeRunAfterWidthAnimation$0$com-google-android-material-button-MaterialButton  reason: not valid java name */
-    public /* synthetic */ void m9575x69e9bdf6(Runnable runnable) {
+    void m9576x69e9bdf6(Runnable runnable) {
         runnable.run();
         recoverOriginalLayoutParams();
         requestLayout();
@@ -259,7 +203,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.accessibilityClassName = str;
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(getA11yClassName());
@@ -268,21 +212,21 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         accessibilityNodeInfo.setClickable(isClickable());
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    @Override
     public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         accessibilityEvent.setClassName(getA11yClassName());
         accessibilityEvent.setChecked(isChecked());
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.checked = this.checked;
         return savedState;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -293,7 +237,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         setChecked(savedState.checked);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.setSupportBackgroundTintList(colorStateList);
@@ -302,7 +246,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         if (isUsingOriginalBackground()) {
             return this.materialButtonHelper.getSupportBackgroundTintList();
@@ -310,7 +254,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return super.getSupportBackgroundTintList();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.setSupportBackgroundTintMode(mode);
@@ -319,7 +263,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         if (isUsingOriginalBackground()) {
             return this.materialButtonHelper.getSupportBackgroundTintMode();
@@ -327,27 +271,27 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return super.getSupportBackgroundTintMode();
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundTintList(ColorStateList colorStateList) {
         setSupportBackgroundTintList(colorStateList);
     }
 
-    @Override // android.view.View
+    @Override
     public ColorStateList getBackgroundTintList() {
         return getSupportBackgroundTintList();
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundTintMode(PorterDuff.Mode mode) {
         setSupportBackgroundTintMode(mode);
     }
 
-    @Override // android.view.View
+    @Override
     public PorterDuff.Mode getBackgroundTintMode() {
         return getSupportBackgroundTintMode();
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundColor(int i) {
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.setBackgroundColor(i);
@@ -356,17 +300,17 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackground(Drawable drawable) {
         setBackgroundDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         setBackgroundDrawable(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         if (isUsingOriginalBackground()) {
             if (drawable != getBackground()) {
@@ -381,9 +325,8 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         super.setBackgroundDrawable(drawable);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.AppCompatButton, android.widget.TextView, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         super.onLayout(z, i, i2, i3, i4);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
@@ -391,9 +334,9 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         int i6 = getResources().getConfiguration().orientation;
         if (this.orientation != i6) {
             this.orientation = i6;
-            this.originalWidth = -2.14748365E9f;
+            this.originalWidth = -2.1474836E9f;
         }
-        if (this.originalWidth == -2.14748365E9f) {
+        if (this.originalWidth == -2.1474836E9f) {
             this.originalWidth = getMeasuredWidth();
             if (this.originalLayoutParams == null && (getParent() instanceof MaterialButtonGroup) && ((MaterialButtonGroup) getParent()).getButtonSizeChange() != null) {
                 this.originalLayoutParams = (LinearLayout.LayoutParams) getLayoutParams();
@@ -424,40 +367,37 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.isInHorizontalButtonGroup = isInHorizontalButtonGroup();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void recoverOriginalLayoutParams() {
+    void recoverOriginalLayoutParams() {
         LinearLayout.LayoutParams layoutParams = this.originalLayoutParams;
         if (layoutParams != null) {
             setLayoutParams(layoutParams);
             this.originalLayoutParams = null;
-            this.originalWidth = -2.14748365E9f;
+            this.originalWidth = -2.1474836E9f;
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setWidth(int i) {
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         super.setWidth(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.AppCompatButton, android.widget.TextView
-    public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override
+    protected void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
         updateSecondaryIconPosition(getMeasuredWidth(), getMeasuredHeight());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.TextView, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (isUsingOriginalBackground()) {
             MaterialShapeUtils.setParentAbsoluteElevation(this, this.materialButtonHelper.getMaterialShapeDrawable());
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         if (isUsingOriginalBackground()) {
@@ -465,7 +405,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void refreshDrawableState() {
         super.refreshDrawableState();
         if (this.icon != null) {
@@ -475,25 +415,25 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         super.setText(charSequence, bufferType);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.widget.TextView
+    @Override
     public void setTextAppearance(Context context, int i) {
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         super.setTextAppearance(context, i);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.widget.TextView
+    @Override
     public void setTextSize(int i, float f) {
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         super.setTextSize(i, f);
     }
 
-    @Override // android.view.View
+    @Override
     public void setTextAlignment(int i) {
         super.setTextAlignment(i);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
@@ -659,15 +599,14 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return getLayoutDirection() == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setInternalBackground(Drawable drawable) {
+    void setInternalBackground(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablePadding(int i) {
         if (getCompoundDrawablePadding() != i) {
-            this.originalWidth = -2.14748365E9f;
+            this.originalWidth = -2.1474836E9f;
         }
         super.setCompoundDrawablePadding(i);
     }
@@ -683,20 +622,19 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconPadding;
     }
 
-    /* renamed from: setIconSize */
-    public void m9577xc9d1887c(final int i) {
+    public void m9578xc9d1887c(final int i) {
         if (i < 0) {
             throw new IllegalArgumentException("iconSize cannot be less than 0");
         }
-        if (this.iconSize == i || maybeRunAfterWidthAnimation(new Runnable() { // from class: com.google.android.material.button.MaterialButton$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        if (this.iconSize == i || maybeRunAfterWidthAnimation(new Runnable() {
+            @Override
             public final void run() {
-                MaterialButton.this.m9577xc9d1887c(i);
+                MaterialButton.this.m9578xc9d1887c(i);
             }
         })) {
             return;
         }
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         this.iconSize = i;
         updateIcon(true);
         updateSecondaryIcon(true);
@@ -706,24 +644,23 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconSize;
     }
 
-    /* renamed from: setIcon */
-    public void m9580x11712a47(final Drawable drawable) {
-        if (this.icon == drawable || maybeRunAfterWidthAnimation(new Runnable() { // from class: com.google.android.material.button.MaterialButton$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+    public void m9581x11712a47(final Drawable drawable) {
+        if (this.icon == drawable || maybeRunAfterWidthAnimation(new Runnable() {
+            @Override
             public final void run() {
-                MaterialButton.this.m9576x85a2f9c(drawable);
+                MaterialButton.this.m9577x85a2f9c(drawable);
             }
         })) {
             return;
         }
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         this.icon = drawable;
         updateIcon(true);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
     }
 
     public void setIconResource(int i) {
-        m9580x11712a47(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
+        m9581x11712a47(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
     public Drawable getIcon() {
@@ -757,15 +694,15 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
     }
 
     public void setSecondaryIcon(final Drawable drawable) {
-        if (this.secondaryIcon == drawable || maybeRunAfterWidthAnimation(new Runnable() { // from class: com.google.android.material.button.MaterialButton$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        if (this.secondaryIcon == drawable || maybeRunAfterWidthAnimation(new Runnable() {
+            @Override
             public final void run() {
-                MaterialButton.this.m9580x11712a47(drawable);
+                MaterialButton.this.m9581x11712a47(drawable);
             }
         })) {
             return;
         }
-        this.originalWidth = -2.14748365E9f;
+        this.originalWidth = -2.1474836E9f;
         this.secondaryIcon = drawable;
         this.stopNullSecondaryIconUpdate = false;
         updateSecondaryIcon(true);
@@ -1113,7 +1050,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.materialButtonHelper.getInsetRight();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 2);
         if (isCheckable()) {
@@ -1137,7 +1074,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.onCheckedChangeListeners.clear();
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public void setChecked(boolean z) {
         setCheckedInternal(z);
     }
@@ -1162,17 +1099,17 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.broadcasting = false;
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public boolean isChecked() {
         return this.checked;
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public void toggle() {
         setChecked(!this.checked);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean performClick() {
         boolean z;
         if (isEnabled() && this.materialButtonHelper.isToggleCheckedStateOnClick()) {
@@ -1207,7 +1144,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public void setShapeAppearanceModel(ShapeAppearanceModel shapeAppearanceModel) {
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.setShapeAppearance(shapeAppearanceModel);
@@ -1216,7 +1153,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         throw new IllegalStateException("Attempted to set ShapeAppearanceModel on a MaterialButton which has an overwritten background.");
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public ShapeAppearanceModel getShapeAppearanceModel() {
         if (isUsingOriginalBackground()) {
             return this.materialButtonHelper.getShapeAppearanceModel();
@@ -1250,12 +1187,11 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.materialButtonHelper.getCornerSpringForce();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOnPressedChangeListenerInternal(OnPressedChangeListener onPressedChangeListener) {
+    void setOnPressedChangeListenerInternal(OnPressedChangeListener onPressedChangeListener) {
         this.onPressedChangeListenerInternal = onPressedChangeListener;
     }
 
-    @Override // android.view.View
+    @Override
     public void setPressed(boolean z) {
         OnPressedChangeListener onPressedChangeListener = this.onPressedChangeListenerInternal;
         if (onPressedChangeListener != null) {
@@ -1270,8 +1206,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return (materialButtonHelper == null || materialButtonHelper.isBackgroundOverwritten()) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setShouldDrawSurfaceColorStroke(boolean z) {
+    void setShouldDrawSurfaceColorStroke(boolean z) {
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.setShouldDrawSurfaceColorStroke(z);
         }
@@ -1307,41 +1242,35 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return (getParent() instanceof MaterialButtonGroup) && ((MaterialButtonGroup) getParent()).getOrientation() == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSizeChange(StateListSizeChange stateListSizeChange) {
+    void setSizeChange(StateListSizeChange stateListSizeChange) {
         if (this.sizeChange != stateListSizeChange) {
             this.sizeChange = stateListSizeChange;
             maybeAnimateSize(true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setWidthChangeMax(int i) {
+    void setWidthChangeMax(int i) {
         if (this.widthChangeMax != i) {
             this.widthChangeMax = i;
             maybeAnimateSize(true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setWidthChangeDirection(WidthChangeDirection widthChangeDirection) {
+    void setWidthChangeDirection(WidthChangeDirection widthChangeDirection) {
         if (this.widthChangeDirection != widthChangeDirection) {
             this.widthChangeDirection = widthChangeDirection;
             maybeAnimateSize(true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAllowedWidthDecrease() {
+    int getAllowedWidthDecrease() {
         return this.allowedWidthDecrease;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getDisplayedWidthIncrease() {
         return this.displayedWidthIncrease;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setDisplayedWidthIncrease(float f) {
         if (this.displayedWidthIncrease != f) {
             this.displayedWidthIncrease = f;
@@ -1353,8 +1282,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDisplayedWidthDecrease(int i) {
+    void setDisplayedWidthDecrease(int i) {
         this.displayedWidthDecrease = Math.min(i, this.allowedWidthDecrease);
         updatePaddingsAndSizeForWidthAnimation();
         invalidate();
@@ -1365,27 +1293,25 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
             this.opticalCenterEnabled = z;
             MaterialButtonHelper materialButtonHelper = this.materialButtonHelper;
             if (z) {
-                materialButtonHelper.setCornerSizeChangeListener(new MaterialShapeDrawable.OnCornerSizeChangeListener() { // from class: com.google.android.material.button.MaterialButton$$ExternalSyntheticLambda4
-                    @Override // com.google.android.material.shape.MaterialShapeDrawable.OnCornerSizeChangeListener
+                materialButtonHelper.setCornerSizeChangeListener(new MaterialShapeDrawable.OnCornerSizeChangeListener() {
+                    @Override
                     public final void onCornerSizeChange(float f) {
-                        MaterialButton.this.m9578x6fa58539(f);
+                        MaterialButton.this.m9579x6fa58539(f);
                     }
                 });
             } else {
                 materialButtonHelper.setCornerSizeChangeListener(null);
             }
-            post(new Runnable() { // from class: com.google.android.material.button.MaterialButton$$ExternalSyntheticLambda5
-                @Override // java.lang.Runnable
+            post(new Runnable() {
+                @Override
                 public final void run() {
-                    MaterialButton.this.m9579xb330a2fa();
+                    MaterialButton.this.m9580xb330a2fa();
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOpticalCenterEnabled$4$com-google-android-material-button-MaterialButton  reason: not valid java name */
-    public /* synthetic */ void m9578x6fa58539(float f) {
+    void m9579x6fa58539(float f) {
         int i = (int) (f * 0.11f);
         if (this.opticalCenterShift != i) {
             this.opticalCenterShift = i;
@@ -1394,9 +1320,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOpticalCenterEnabled$5$com-google-android-material-button-MaterialButton  reason: not valid java name */
-    public /* synthetic */ void m9579xb330a2fa() {
+    void m9580xb330a2fa() {
         this.opticalCenterShift = getOpticalCenterShift();
         updatePaddingsAndSizeForWidthAnimation();
         invalidate();
@@ -1428,22 +1352,19 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.button.MaterialButton.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1462,7 +1383,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
             readFromParcel(parcel);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.checked ? 1 : 0);

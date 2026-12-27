@@ -7,7 +7,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class PromoMainBinding implements ViewBinding {
     public final ActivationPageBinding activate;
     public final LevelLockerBinding levelLocker;
@@ -29,7 +28,7 @@ public final class PromoMainBinding implements ViewBinding {
         this.topbar = topbarBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

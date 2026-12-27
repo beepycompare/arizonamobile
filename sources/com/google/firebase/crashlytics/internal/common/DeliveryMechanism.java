@@ -1,11 +1,10 @@
 package com.google.firebase.crashlytics.internal.common;
-/* loaded from: classes4.dex */
 public enum DeliveryMechanism {
     DEVELOPER(1),
     USER_SIDELOAD(2),
     TEST_DISTRIBUTION(3),
     APP_STORE(4);
-    
+
     private final int id;
 
     DeliveryMechanism(int i) {
@@ -16,7 +15,7 @@ public enum DeliveryMechanism {
         return this.id;
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         return Integer.toString(this.id);
     }

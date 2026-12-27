@@ -7,8 +7,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import kotlin.text.Typography;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzaao extends zzaag {
     static final boolean zza;
     static final boolean zzb;
@@ -95,12 +93,12 @@ final class zzaao extends zzaag {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final boolean zzb(Level level) {
         return this.zze == null || this.zze.zzb(level);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final void zzc(zzzd zzzdVar) {
         if (this.zze != null) {
             this.zze.zzc(zzzdVar);
@@ -116,7 +114,7 @@ final class zzaao extends zzaag {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaag, com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final void zzd(RuntimeException runtimeException, zzzd zzzdVar) {
         if (this.zze != null) {
             this.zze.zzd(runtimeException, zzzdVar);

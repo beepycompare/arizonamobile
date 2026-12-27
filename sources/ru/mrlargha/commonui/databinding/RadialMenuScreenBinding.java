@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class RadialMenuScreenBinding implements ViewBinding {
     public final RadialMenuBottomItemsBinding bottomItem;
     public final RadialMenuCenterElementBinding centerElement;
@@ -40,7 +39,7 @@ public final class RadialMenuScreenBinding implements ViewBinding {
         this.topItem = topItem;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

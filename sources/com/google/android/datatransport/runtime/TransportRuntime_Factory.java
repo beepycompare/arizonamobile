@@ -6,7 +6,6 @@ import com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploade
 import com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkInitializer;
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class TransportRuntime_Factory implements Factory<TransportRuntime> {
     private final Provider<Clock> eventClockProvider;
     private final Provider<WorkInitializer> initializerProvider;
@@ -22,7 +21,7 @@ public final class TransportRuntime_Factory implements Factory<TransportRuntime>
         this.initializerProvider = provider5;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public TransportRuntime get() {
         return newInstance(this.eventClockProvider.get(), this.uptimeClockProvider.get(), this.schedulerProvider.get(), this.uploaderProvider.get(), this.initializerProvider.get());
     }

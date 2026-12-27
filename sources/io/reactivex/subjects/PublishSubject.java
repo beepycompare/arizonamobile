@@ -8,7 +8,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class PublishSubject<T> extends Subject<T> {
     Throwable error;
     final AtomicReference<PublishDisposable<T>[]> subscribers = new AtomicReference<>(EMPTY);
@@ -23,7 +22,7 @@ public final class PublishSubject<T> extends Subject<T> {
     PublishSubject() {
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         PublishDisposable<T> publishDisposable = new PublishDisposable<>(observer, this);
         observer.onSubscribe(publishDisposable);
@@ -92,14 +91,14 @@ public final class PublishSubject<T> extends Subject<T> {
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.subscribers, publishDisposableArr, publishDisposableArr2));
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.subscribers.get() == TERMINATED) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         for (PublishDisposable<T> publishDisposable : this.subscribers.get()) {
@@ -107,7 +106,7 @@ public final class PublishSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         PublishDisposable<T>[] publishDisposableArr = this.subscribers.get();
@@ -123,7 +122,7 @@ public final class PublishSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         PublishDisposable<T>[] publishDisposableArr = this.subscribers.get();
         PublishDisposable<T>[] publishDisposableArr2 = TERMINATED;
@@ -136,12 +135,12 @@ public final class PublishSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasObservers() {
         return this.subscribers.get().length != 0;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public Throwable getThrowable() {
         if (this.subscribers.get() == TERMINATED) {
             return this.error;
@@ -149,19 +148,17 @@ public final class PublishSubject<T> extends Subject<T> {
         return null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasThrowable() {
         return this.subscribers.get() == TERMINATED && this.error != null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasComplete() {
         return this.subscribers.get() == TERMINATED && this.error == null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class PublishDisposable<T> extends AtomicBoolean implements Disposable {
+    static final class PublishDisposable<T> extends AtomicBoolean implements Disposable {
         private static final long serialVersionUID = 3562861878281475070L;
         final Observer<? super T> downstream;
         final PublishSubject<T> parent;
@@ -193,14 +190,14 @@ public final class PublishSubject<T> extends Subject<T> {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (compareAndSet(false, true)) {
                 this.parent.remove(this);
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get();
         }

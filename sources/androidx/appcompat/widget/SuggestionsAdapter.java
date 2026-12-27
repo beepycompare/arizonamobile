@@ -29,7 +29,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.WeakHashMap;
-/* loaded from: classes.dex */
 class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickListener {
     private static final boolean DBG = false;
     static final int INVALID_INDEX = -1;
@@ -53,7 +52,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
     private int mText2UrlCol;
     private ColorStateList mUrlColor;
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, android.widget.BaseAdapter, android.widget.Adapter
+    @Override
     public boolean hasStableIds() {
         return false;
     }
@@ -83,7 +82,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         return this.mQueryRefinement;
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, androidx.cursoradapter.widget.CursorFilter.CursorFilterClient
+    @Override
     public Cursor runQueryOnBackgroundThread(CharSequence charSequence) {
         String obj = charSequence == null ? "" : charSequence.toString();
         if (this.mSearchView.getVisibility() == 0 && this.mSearchView.getWindowVisibility() == 0) {
@@ -105,13 +104,13 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         this.mClosed = true;
     }
 
-    @Override // android.widget.BaseAdapter
+    @Override
     public void notifyDataSetChanged() {
         super.notifyDataSetChanged();
         updateSpinnerState(getCursor());
     }
 
-    @Override // android.widget.BaseAdapter
+    @Override
     public void notifyDataSetInvalidated() {
         super.notifyDataSetInvalidated();
         updateSpinnerState(getCursor());
@@ -124,7 +123,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         }
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, androidx.cursoradapter.widget.CursorFilter.CursorFilterClient
+    @Override
     public void changeCursor(Cursor cursor) {
         if (this.mClosed) {
             Log.w(LOG_TAG, "Tried to change cursor after adapter was closed.");
@@ -149,7 +148,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         }
     }
 
-    @Override // androidx.cursoradapter.widget.ResourceCursorAdapter, androidx.cursoradapter.widget.CursorAdapter
+    @Override
     public View newView(Context context, Cursor cursor, ViewGroup viewGroup) {
         View newView = super.newView(context, cursor, viewGroup);
         newView.setTag(new ChildViewCache(newView));
@@ -157,9 +156,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         return newView;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static final class ChildViewCache {
+    private static final class ChildViewCache {
         public final ImageView mIcon1;
         public final ImageView mIcon2;
         public final ImageView mIconRefine;
@@ -175,7 +172,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         }
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter
+    @Override
     public void bindView(View view, Context context, Cursor cursor) {
         CharSequence stringOrNull;
         ChildViewCache childViewCache = (ChildViewCache) view.getTag();
@@ -218,7 +215,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         childViewCache.mIconRefine.setVisibility(8);
     }
 
-    @Override // android.view.View.OnClickListener
+    @Override
     public void onClick(View view) {
         Object tag = view.getTag();
         if (tag instanceof CharSequence) {
@@ -274,7 +271,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         drawable.setVisible(true, false);
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, androidx.cursoradapter.widget.CursorFilter.CursorFilterClient
+    @Override
     public CharSequence convertToString(Cursor cursor) {
         String columnString;
         String columnString2;
@@ -294,7 +291,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         return columnString2;
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, android.widget.Adapter
+    @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         try {
             return super.getView(i, view, viewGroup);
@@ -308,7 +305,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
         }
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, android.widget.BaseAdapter, android.widget.SpinnerAdapter
+    @Override
     public View getDropDownView(int i, View view, ViewGroup viewGroup) {
         try {
             return super.getDropDownView(i, view, viewGroup);

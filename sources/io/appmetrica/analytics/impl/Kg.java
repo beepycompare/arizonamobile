@@ -1,20 +1,17 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Kg implements Lg {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Bg f634a;
+    public final Bg f633a;
 
     public Kg(Bg bg) {
-        this.f634a = bg;
+        this.f633a = bg;
     }
 
-    @Override // io.appmetrica.analytics.impl.Lg
+    @Override
     public final Bg a() {
-        return this.f634a;
+        return this.f633a;
     }
 
     public final String toString() {
-        return "Success(referrerInfo=" + this.f634a + ')';
+        return "Success(referrerInfo=" + this.f633a + ')';
     }
 }

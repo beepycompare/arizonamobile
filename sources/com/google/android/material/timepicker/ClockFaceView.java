@@ -14,7 +14,6 @@ import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.util.DisplayMetrics;
 import android.util.SparseArray;
-import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -30,7 +29,6 @@ import com.google.android.material.R;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.timepicker.ClockHandView;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateListener {
     private static final float EPSILON = 0.001f;
     private static final int INITIAL_CAPACITY = 12;
@@ -52,7 +50,6 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
     private final AccessibilityDelegateCompat valueAccessibilityDelegate;
     private String[] values;
 
-    /* loaded from: classes4.dex */
     interface OnEnterKeyPressedListener {
         void onEnterKeyPressed();
     }
@@ -87,16 +84,16 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         ColorStateList colorStateList2 = MaterialResources.getColorStateList(context, obtainStyledAttributes, R.styleable.ClockFaceView_clockFaceBackgroundColor);
         setBackgroundColor(colorStateList2 != null ? colorStateList2.getDefaultColor() : defaultColor);
         obtainStyledAttributes.recycle();
-        setOutlineProvider(new ViewOutlineProvider() { // from class: com.google.android.material.timepicker.ClockFaceView.1
-            @Override // android.view.ViewOutlineProvider
+        setOutlineProvider(new ViewOutlineProvider() {
+            @Override
             public void getOutline(View view, Outline outline) {
                 outline.setOval(0, 0, view.getWidth(), view.getHeight());
             }
         });
         setFocusable(true);
         setClipToOutline(true);
-        this.valueAccessibilityDelegate = new AccessibilityDelegateCompat() { // from class: com.google.android.material.timepicker.ClockFaceView.2
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        this.valueAccessibilityDelegate = new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 int intValue = ((Integer) view.getTag(R.id.material_value_index)).intValue();
@@ -108,7 +105,7 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
                 accessibilityNodeInfoCompat.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK);
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public boolean performAccessibilityAction(View view, int i2, Bundle bundle) {
                 if (i2 == 16) {
                     long uptimeMillis = SystemClock.uptimeMillis();
@@ -167,7 +164,7 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         this.clockHandView.setMultiLevel(z);
     }
 
-    @Override // com.google.android.material.timepicker.RadialViewGroup
+    @Override
     protected void updateLayoutParams() {
         super.updateLayoutParams();
         for (int i = 0; i < this.textViewPool.size(); i++) {
@@ -175,13 +172,13 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo).setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(1, this.values.length, false, 1));
     }
 
-    @Override // com.google.android.material.timepicker.RadialViewGroup
+    @Override
     public void setRadius(int i) {
         if (i != getRadius()) {
             super.setRadius(i);
@@ -189,9 +186,8 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         findIntersectingTextView();
     }
@@ -244,17 +240,16 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         return null;
     }
 
-    @Override // com.google.android.material.timepicker.ClockHandView.OnRotateListener
+    @Override
     public void onRotate(float f, boolean z) {
-        if (Math.abs(this.currentHandRotation - f) > EPSILON) {
+        if (Math.abs(this.currentHandRotation - f) > 0.001f) {
             this.currentHandRotation = f;
             findIntersectingTextView();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
         int max3 = (int) (this.clockSize / max3(this.minimumHeight / displayMetrics.heightPixels, this.minimumWidth / displayMetrics.widthPixels, 1.0f));
         if (View.MeasureSpec.getMode(i) != 0) {
@@ -281,63 +276,87 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         return -1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0042  */
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        int length;
-        int selectedIndex = getSelectedIndex();
-        if (!isShown() || selectedIndex == -1) {
-            return super.onKeyDown(i, keyEvent);
-        }
-        if (i != 66) {
-            switch (i) {
-                case 19:
-                case 22:
-                    length = (selectedIndex + 1) % this.values.length;
-                    if (length == selectedIndex) {
-                        int i2 = (length / 12) + 1;
-                        if (i2 != getCurrentLevel()) {
-                            setCurrentLevel(i2);
-                        }
-                        setHandRotation((length % 12) * 30.0f);
-                        return true;
-                    }
-                    return super.onKeyDown(i, keyEvent);
-                case 20:
-                case 21:
-                    String[] strArr = this.values;
-                    length = ((selectedIndex - 1) + strArr.length) % strArr.length;
-                    if (length == selectedIndex) {
-                    }
-                    break;
-                case 23:
-                    break;
-                default:
-                    return super.onKeyDown(i, keyEvent);
+    public boolean onKeyDown(int r6, android.view.KeyEvent r7) {
+        /*
+            r5 = this;
+            int r0 = r5.getSelectedIndex()
+            boolean r1 = r5.isShown()
+            if (r1 == 0) goto L4f
+            r1 = -1
+            if (r0 != r1) goto Le
+            goto L4f
+        Le:
+            r1 = 66
+            r2 = 1
+            if (r6 == r1) goto L47
+            switch(r6) {
+                case 19: goto L24;
+                case 20: goto L1b;
+                case 21: goto L1b;
+                case 22: goto L24;
+                case 23: goto L47;
+                default: goto L16;
             }
-        }
-        OnEnterKeyPressedListener onEnterKeyPressedListener = this.onEnterKeyPressedListener;
-        if (onEnterKeyPressedListener != null) {
-            onEnterKeyPressedListener.onEnterKeyPressed();
-        }
-        return true;
+        L16:
+            boolean r5 = super.onKeyDown(r6, r7)
+            return r5
+        L1b:
+            int r1 = r0 + (-1)
+            java.lang.String[] r3 = r5.values
+            int r4 = r3.length
+            int r1 = r1 + r4
+            int r3 = r3.length
+            int r1 = r1 % r3
+            goto L2a
+        L24:
+            int r1 = r0 + 1
+            java.lang.String[] r3 = r5.values
+            int r3 = r3.length
+            int r1 = r1 % r3
+        L2a:
+            if (r1 == r0) goto L42
+            int r6 = r1 / 12
+            int r6 = r6 + r2
+            int r7 = r5.getCurrentLevel()
+            if (r6 == r7) goto L38
+            r5.setCurrentLevel(r6)
+        L38:
+            int r1 = r1 % 12
+            float r6 = (float) r1
+            r7 = 1106247680(0x41f00000, float:30.0)
+            float r6 = r6 * r7
+            r5.setHandRotation(r6)
+            return r2
+        L42:
+            boolean r5 = super.onKeyDown(r6, r7)
+            return r5
+        L47:
+            com.google.android.material.timepicker.ClockFaceView$OnEnterKeyPressedListener r5 = r5.onEnterKeyPressedListener
+            if (r5 == 0) goto L4e
+            r5.onEnterKeyPressed()
+        L4e:
+            return r2
+        L4f:
+            boolean r5 = super.onKeyDown(r6, r7)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.timepicker.ClockFaceView.onKeyDown(int, android.view.KeyEvent):boolean");
     }
 
     private static float max3(float f, float f2, float f3) {
         return Math.max(Math.max(f, f2), f3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCurrentLevel() {
+    int getCurrentLevel() {
         return this.clockHandView.getCurrentLevel();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCurrentLevel(int i) {
+    void setCurrentLevel(int i) {
         this.clockHandView.setCurrentLevel(i);
     }
 

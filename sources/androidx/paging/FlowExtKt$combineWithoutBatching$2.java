@@ -17,20 +17,15 @@ import kotlinx.coroutines.CompletableJob;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.JobKt__JobKt;
 import kotlinx.coroutines.flow.Flow;
-/* JADX INFO: Add missing generic type declarations: [R] */
-/* compiled from: FlowExt.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "R", "Landroidx/paging/SimpleProducerScope;"}, k = 3, mv = {2, 1, 0}, xi = 176)
 @DebugMetadata(c = "androidx.paging.FlowExtKt$combineWithoutBatching$2", f = "FlowExt.kt", i = {}, l = {146}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
 public final class FlowExtKt$combineWithoutBatching$2<R> extends SuspendLambda implements Function2<SimpleProducerScope<R>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Flow<T2> $otherFlow;
-    final /* synthetic */ Flow<T1> $this_combineWithoutBatching;
-    final /* synthetic */ Function4<T1, T2, CombineSource, Continuation<? super R>, Object> $transform;
-    private /* synthetic */ Object L$0;
+    final Flow<T2> $otherFlow;
+    final Flow<T1> $this_combineWithoutBatching;
+    final Function4<T1, T2, CombineSource, Continuation<? super R>, Object> $transform;
+    private Object L$0;
     int label;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public FlowExtKt$combineWithoutBatching$2(Flow<? extends T1> flow, Flow<? extends T2> flow2, Function4<? super T1, ? super T2, ? super CombineSource, ? super Continuation<? super R>, ? extends Object> function4, Continuation<? super FlowExtKt$combineWithoutBatching$2> continuation) {
         super(2, continuation);
         this.$this_combineWithoutBatching = flow;
@@ -38,7 +33,7 @@ public final class FlowExtKt$combineWithoutBatching$2<R> extends SuspendLambda i
         this.$transform = function4;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         FlowExtKt$combineWithoutBatching$2 flowExtKt$combineWithoutBatching$2 = new FlowExtKt$combineWithoutBatching$2(this.$this_combineWithoutBatching, this.$otherFlow, this.$transform, continuation);
         flowExtKt$combineWithoutBatching$2.L$0 = obj;
@@ -49,12 +44,12 @@ public final class FlowExtKt$combineWithoutBatching$2<R> extends SuspendLambda i
         return ((FlowExtKt$combineWithoutBatching$2) create(simpleProducerScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((SimpleProducerScope) ((SimpleProducerScope) obj), continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         CompletableJob Job$default;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -104,24 +99,20 @@ public final class FlowExtKt$combineWithoutBatching$2<R> extends SuspendLambda i
         return Unit.INSTANCE;
     }
 
-    /* compiled from: FlowExt.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-    /* renamed from: androidx.paging.FlowExtKt$combineWithoutBatching$2$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
     public static final class AnonymousClass2 implements Function0<Unit> {
-        final /* synthetic */ CompletableJob $parentJob;
+        final CompletableJob $parentJob;
 
         public AnonymousClass2(CompletableJob completableJob) {
             this.$parentJob = completableJob;
         }
 
-        @Override // kotlin.jvm.functions.Function0
-        public /* bridge */ /* synthetic */ Unit invoke() {
+        @Override
+        public Unit invoke() {
             invoke2();
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2() {
             Job.cancel$default((Job) this.$parentJob, (CancellationException) null, 1, (Object) null);
         }

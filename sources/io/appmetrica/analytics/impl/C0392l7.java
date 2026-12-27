@@ -1,0 +1,20 @@
+package io.appmetrica.analytics.impl;
+
+import android.database.sqlite.SQLiteDatabase;
+import io.appmetrica.analytics.coreapi.internal.db.DatabaseScript;
+import io.appmetrica.analytics.modulesapi.internal.common.TableDescription;
+import io.appmetrica.analytics.modulesapi.internal.service.ModuleServicesDatabase;
+import java.sql.SQLException;
+public final class C0392l7 extends DatabaseScript {
+    @Override
+    public final void runScript(SQLiteDatabase sQLiteDatabase) throws SQLException {
+        sQLiteDatabase.execSQL("CREATE TABLE IF NOT EXISTS preferences (key TEXT PRIMARY KEY,value TEXT,type INTEGER)");
+        sQLiteDatabase.execSQL("CREATE TABLE IF NOT EXISTS binary_data (data_key TEXT PRIMARY KEY,value BLOB)");
+        sQLiteDatabase.execSQL("CREATE TABLE IF NOT EXISTS temp_cache (id INTEGER PRIMARY KEY,scope TEXT,data BLOB,timestamp INTEGER)");
+        for (ModuleServicesDatabase moduleServicesDatabase : Na.I.p().a()) {
+            for (TableDescription tableDescription : moduleServicesDatabase.getTables()) {
+                sQLiteDatabase.execSQL(tableDescription.getCreateTableScript());
+            }
+        }
+    }
+}

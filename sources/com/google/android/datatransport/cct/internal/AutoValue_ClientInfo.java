@@ -1,7 +1,6 @@
 package com.google.android.datatransport.cct.internal;
 
 import com.google.android.datatransport.cct.internal.ClientInfo;
-/* loaded from: classes4.dex */
 final class AutoValue_ClientInfo extends ClientInfo {
     private final AndroidClientInfo androidClientInfo;
     private final ClientInfo.ClientType clientType;
@@ -11,12 +10,12 @@ final class AutoValue_ClientInfo extends ClientInfo {
         this.androidClientInfo = androidClientInfo;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.ClientInfo
+    @Override
     public ClientInfo.ClientType getClientType() {
         return this.clientType;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.ClientInfo
+    @Override
     public AndroidClientInfo getAndroidClientInfo() {
         return this.androidClientInfo;
     }
@@ -49,24 +48,26 @@ final class AutoValue_ClientInfo extends ClientInfo {
         return hashCode ^ (androidClientInfo != null ? androidClientInfo.hashCode() : 0);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends ClientInfo.Builder {
         private AndroidClientInfo androidClientInfo;
         private ClientInfo.ClientType clientType;
 
-        @Override // com.google.android.datatransport.cct.internal.ClientInfo.Builder
+        Builder() {
+        }
+
+        @Override
         public ClientInfo.Builder setClientType(ClientInfo.ClientType clientType) {
             this.clientType = clientType;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.ClientInfo.Builder
+        @Override
         public ClientInfo.Builder setAndroidClientInfo(AndroidClientInfo androidClientInfo) {
             this.androidClientInfo = androidClientInfo;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.ClientInfo.Builder
+        @Override
         public ClientInfo build() {
             return new AutoValue_ClientInfo(this.clientType, this.androidClientInfo);
         }

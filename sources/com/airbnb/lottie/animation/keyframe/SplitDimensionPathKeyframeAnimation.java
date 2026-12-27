@@ -4,7 +4,6 @@ import android.graphics.PointF;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 public class SplitDimensionPathKeyframeAnimation extends BaseKeyframeAnimation<PointF, PointF> {
     private final PointF point;
     private final PointF pointWithCallbackValues;
@@ -44,7 +43,7 @@ public class SplitDimensionPathKeyframeAnimation extends BaseKeyframeAnimation<P
         }
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public void setProgress(float f) {
         this.xAnimation.setProgress(f);
         this.yAnimation.setProgress(f);
@@ -54,15 +53,12 @@ public class SplitDimensionPathKeyframeAnimation extends BaseKeyframeAnimation<P
         }
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public PointF getValue() {
         return getValue((Keyframe<PointF>) null, 0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public PointF getValue(Keyframe<PointF> keyframe, float f) {
         Float f2;
         Keyframe<Float> currentKeyframe;

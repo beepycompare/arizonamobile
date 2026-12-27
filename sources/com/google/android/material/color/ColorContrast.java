@@ -10,7 +10,6 @@ import android.view.ContextThemeWrapper;
 import androidx.core.content.ContextCompat;
 import java.util.LinkedHashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class ColorContrast {
     private static final float HIGH_CONTRAST_THRESHOLD = 0.6666667f;
     private static final float MEDIUM_CONTRAST_THRESHOLD = 0.33333334f;
@@ -40,54 +39,70 @@ public class ColorContrast {
         return Build.VERSION.SDK_INT >= 34;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0031 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0032 A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static int getContrastThemeOverlayResourceId(Context context, ColorContrastOptions colorContrastOptions) {
-        UiModeManager uiModeManager = (UiModeManager) context.getSystemService("uimode");
-        if (isContrastAvailable() && uiModeManager != null) {
-            float contrast = uiModeManager.getContrast();
-            int mediumContrastThemeOverlay = colorContrastOptions.getMediumContrastThemeOverlay();
-            int highContrastThemeOverlay = colorContrastOptions.getHighContrastThemeOverlay();
-            if (contrast >= HIGH_CONTRAST_THRESHOLD) {
-                return highContrastThemeOverlay == 0 ? mediumContrastThemeOverlay : highContrastThemeOverlay;
-            } else if (contrast >= MEDIUM_CONTRAST_THRESHOLD) {
-                if (mediumContrastThemeOverlay == 0) {
-                }
-            }
-        }
-        return 0;
+    private static int getContrastThemeOverlayResourceId(android.content.Context r3, com.google.android.material.color.ColorContrastOptions r4) {
+        /*
+            java.lang.String r0 = "uimode"
+            java.lang.Object r3 = r3.getSystemService(r0)
+            android.app.UiModeManager r3 = (android.app.UiModeManager) r3
+            boolean r0 = isContrastAvailable()
+            r1 = 0
+            if (r0 == 0) goto L33
+            if (r3 != 0) goto L12
+            goto L33
+        L12:
+            float r3 = r3.getContrast()
+            int r0 = r4.getMediumContrastThemeOverlay()
+            int r4 = r4.getHighContrastThemeOverlay()
+            r2 = 1059760811(0x3f2aaaab, float:0.6666667)
+            int r2 = (r3 > r2 ? 1 : (r3 == r2 ? 0 : -1))
+            if (r2 < 0) goto L28
+            if (r4 != 0) goto L31
+            goto L32
+        L28:
+            r2 = 1051372203(0x3eaaaaab, float:0.33333334)
+            int r3 = (r3 > r2 ? 1 : (r3 == r2 ? 0 : -1))
+            if (r3 < 0) goto L33
+            if (r0 != 0) goto L32
+        L31:
+            return r4
+        L32:
+            return r0
+        L33:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.color.ColorContrast.getContrastThemeOverlayResourceId(android.content.Context, com.google.android.material.color.ColorContrastOptions):int");
     }
 
-    /* loaded from: classes4.dex */
     private static class ColorContrastActivityLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
         private final Set<Activity> activitiesInStack = new LinkedHashSet();
         private final ColorContrastOptions colorContrastOptions;
         private UiModeManager.ContrastChangeListener contrastChangeListener;
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityCreated(Activity activity, Bundle bundle) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityPaused(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityResumed(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityStarted(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityStopped(Activity activity) {
         }
 
@@ -95,11 +110,11 @@ public class ColorContrast {
             this.colorContrastOptions = colorContrastOptions;
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityPreCreated(Activity activity, Bundle bundle) {
             UiModeManager uiModeManager = (UiModeManager) activity.getSystemService("uimode");
             if (uiModeManager != null && this.activitiesInStack.isEmpty() && this.contrastChangeListener == null) {
-                this.contrastChangeListener = new UiModeManager.ContrastChangeListener() { // from class: com.google.android.material.color.ColorContrast.ColorContrastActivityLifecycleCallbacks.1
+                this.contrastChangeListener = new UiModeManager.ContrastChangeListener() {
                     public void onContrastChanged(float f) {
                         for (Activity activity2 : ColorContrastActivityLifecycleCallbacks.this.activitiesInStack) {
                             activity2.recreate();
@@ -114,7 +129,7 @@ public class ColorContrast {
             }
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityDestroyed(Activity activity) {
             this.activitiesInStack.remove(activity);
             UiModeManager uiModeManager = (UiModeManager) activity.getSystemService("uimode");

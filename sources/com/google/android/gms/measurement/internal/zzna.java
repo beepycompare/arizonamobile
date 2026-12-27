@@ -1,20 +1,17 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzna implements Runnable {
-    final /* synthetic */ zzgb zza;
-    final /* synthetic */ zznf zzb;
+    final zzgb zza;
+    final zznf zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzna(zznf zznfVar, zzgb zzgbVar) {
+    zzna(zznf zznfVar, zzgb zzgbVar) {
         this.zza = zzgbVar;
         Objects.requireNonNull(zznfVar);
         this.zzb = zznfVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zznf zznfVar = this.zzb;
         synchronized (zznfVar) {

@@ -2,17 +2,16 @@ package io.appmetrica.analytics.location.impl;
 
 import io.appmetrica.analytics.gpllibrary.internal.GplLibraryWrapper;
 import io.appmetrica.analytics.gpllibrary.internal.IGplLibraryWrapper;
-/* loaded from: classes5.dex */
 public final class a implements IGplLibraryWrapper {
-    @Override // io.appmetrica.analytics.gpllibrary.internal.IGplLibraryWrapper
+    @Override
     public final void startLocationUpdates(GplLibraryWrapper.Priority priority) throws Throwable {
     }
 
-    @Override // io.appmetrica.analytics.gpllibrary.internal.IGplLibraryWrapper
+    @Override
     public final void stopLocationUpdates() throws Throwable {
     }
 
-    @Override // io.appmetrica.analytics.gpllibrary.internal.IGplLibraryWrapper
+    @Override
     public final void updateLastKnownLocation() throws Throwable {
     }
 }

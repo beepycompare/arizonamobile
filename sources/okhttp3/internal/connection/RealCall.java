@@ -45,9 +45,7 @@ import okhttp3.internal.http.RetryAndFollowUpInterceptor;
 import okhttp3.internal.platform.Platform;
 import okio.AsyncTimeout;
 import okio.Timeout;
-/* compiled from: RealCall.kt */
 @Metadata(d1 = {"\u0000É\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u001a\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000e\n\u0002\b\u0005*\u0001\u0019\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003:\u0002uvB\u001f\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\b\u0010\u0018\u001a\u00020;H\u0016J'\u0010<\u001a\u0004\u0018\u0001H=\"\b\b\u0000\u0010=*\u00020\u001e2\f\u0010>\u001a\b\u0012\u0004\u0012\u0002H=0?H\u0016¢\u0006\u0002\u0010@J%\u0010<\u001a\u0004\u0018\u0001H=\"\u0004\b\u0000\u0010=2\u000e\u0010>\u001a\n\u0012\u0006\b\u0001\u0012\u0002H=0AH\u0016¢\u0006\u0002\u0010BJ3\u0010<\u001a\u0002H=\"\b\b\u0000\u0010=*\u00020\u001e2\f\u0010>\u001a\b\u0012\u0004\u0012\u0002H=0?2\f\u0010C\u001a\b\u0012\u0004\u0012\u0002H=0DH\u0016¢\u0006\u0002\u0010EJ3\u0010<\u001a\u0002H=\"\b\b\u0000\u0010=*\u00020\u001e2\f\u0010>\u001a\b\u0012\u0004\u0012\u0002H=0A2\f\u0010C\u001a\b\u0012\u0004\u0012\u0002H=0DH\u0016¢\u0006\u0002\u0010FJ\b\u0010G\u001a\u00020\u0001H\u0016J\b\u0010H\u001a\u00020\u0007H\u0016J\b\u0010I\u001a\u00020JH\u0016J\b\u0010K\u001a\u00020\tH\u0016J\b\u0010L\u001a\u00020MH\u0016J\u0010\u0010N\u001a\u00020J2\u0006\u0010O\u001a\u00020PH\u0016J\b\u0010Q\u001a\u00020\tH\u0016J\b\u0010R\u001a\u00020JH\u0002J\r\u0010S\u001a\u00020MH\u0000¢\u0006\u0002\bTJ\u001e\u0010U\u001a\u00020J2\u0006\u0010H\u001a\u00020\u00072\u0006\u0010V\u001a\u00020\t2\u0006\u0010W\u001a\u00020XJ\u0015\u0010Y\u001a\u00020'2\u0006\u0010W\u001a\u00020XH\u0000¢\u0006\u0002\bZJ\u000e\u0010[\u001a\u00020J2\u0006\u0010#\u001a\u00020\"JI\u0010\\\u001a\u0004\u0018\u00010]2\u0006\u00101\u001a\u00020'2\b\b\u0002\u0010^\u001a\u00020\t2\b\b\u0002\u0010_\u001a\u00020\t2\b\b\u0002\u0010`\u001a\u00020\t2\b\b\u0002\u0010a\u001a\u00020\t2\b\u0010b\u001a\u0004\u0018\u00010]H\u0000¢\u0006\u0002\bcJ\u0019\u0010d\u001a\u0004\u0018\u00010]2\b\u0010b\u001a\u0004\u0018\u00010]H\u0000¢\u0006\u0002\beJ\u0014\u0010f\u001a\u0004\u0018\u00010]2\b\u0010b\u001a\u0004\u0018\u00010]H\u0002J\u000f\u0010g\u001a\u0004\u0018\u00010hH\u0000¢\u0006\u0002\biJ\u0014\u0010j\u001a\u0004\u0018\u00010]2\b\u0010k\u001a\u0004\u0018\u00010]H\u0002J\u0006\u0010&\u001a\u00020JJ\u0006\u0010l\u001a\u00020JJ\u0015\u0010m\u001a\u00020J2\u0006\u0010n\u001a\u00020\tH\u0000¢\u0006\u0002\boJ\u0006\u0010p\u001a\u00020\tJ\b\u0010q\u001a\u00020rH\u0002J\r\u0010s\u001a\u00020rH\u0000¢\u0006\u0002\btR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\u00020\u0015X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0010\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001aR\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010#\u001a\u0004\u0018\u00010\"2\b\u0010!\u001a\u0004\u0018\u00010\"@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u000e\u0010&\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010(\u001a\u0004\u0018\u00010'2\b\u0010!\u001a\u0004\u0018\u00010'@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*R\u000e\u0010+\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00101\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00102\u001a\b\u0012\u0004\u0012\u00020403X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b5\u00106R\u001c\u00107\u001a\u0010\u0012\f\u0012\n :*\u0004\u0018\u0001090908X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006w"}, d2 = {"Lokhttp3/internal/connection/RealCall;", "Lokhttp3/Call;", "", "Lokhttp3/internal/concurrent/Lockable;", "client", "Lokhttp3/OkHttpClient;", "originalRequest", "Lokhttp3/Request;", "forWebSocket", "", "<init>", "(Lokhttp3/OkHttpClient;Lokhttp3/Request;Z)V", "getClient", "()Lokhttp3/OkHttpClient;", "getOriginalRequest", "()Lokhttp3/Request;", "getForWebSocket", "()Z", "connectionPool", "Lokhttp3/internal/connection/RealConnectionPool;", "eventListener", "Lokhttp3/EventListener;", "getEventListener$okhttp", "()Lokhttp3/EventListener;", "timeout", "okhttp3/internal/connection/RealCall$timeout$1", "Lokhttp3/internal/connection/RealCall$timeout$1;", "executed", "Ljava/util/concurrent/atomic/AtomicBoolean;", "callStackTrace", "", "exchangeFinder", "Lokhttp3/internal/connection/ExchangeFinder;", "value", "Lokhttp3/internal/connection/RealConnection;", "connection", "getConnection", "()Lokhttp3/internal/connection/RealConnection;", "timeoutEarlyExit", "Lokhttp3/internal/connection/Exchange;", "interceptorScopedExchange", "getInterceptorScopedExchange$okhttp", "()Lokhttp3/internal/connection/Exchange;", "requestBodyOpen", "responseBodyOpen", "socketSinkOpen", "socketSourceOpen", "expectMoreExchanges", "canceled", "exchange", "plansToCancel", "Ljava/util/concurrent/CopyOnWriteArrayList;", "Lokhttp3/internal/connection/RoutePlanner$Plan;", "getPlansToCancel$okhttp", "()Ljava/util/concurrent/CopyOnWriteArrayList;", "tags", "Ljava/util/concurrent/atomic/AtomicReference;", "Lokhttp3/internal/Tags;", "kotlin.jvm.PlatformType", "Lokio/Timeout;", "tag", ExifInterface.GPS_DIRECTION_TRUE, ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lkotlin/reflect/KClass;", "(Lkotlin/reflect/KClass;)Ljava/lang/Object;", "Ljava/lang/Class;", "(Ljava/lang/Class;)Ljava/lang/Object;", "computeIfAbsent", "Lkotlin/Function0;", "(Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "(Ljava/lang/Class;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "clone", "request", "cancel", "", "isCanceled", "execute", "Lokhttp3/Response;", "enqueue", "responseCallback", "Lokhttp3/Callback;", "isExecuted", "callStart", "getResponseWithInterceptorChain", "getResponseWithInterceptorChain$okhttp", "enterNetworkInterceptorExchange", "newRoutePlanner", "chain", "Lokhttp3/internal/http/RealInterceptorChain;", "initExchange", "initExchange$okhttp", "acquireConnectionNoEvents", "messageDone", "Ljava/io/IOException;", "requestDone", "responseDone", "socketSourceDone", "socketSinkDone", "e", "messageDone$okhttp", "noMoreExchanges", "noMoreExchanges$okhttp", "callDone", "releaseConnectionNoEvents", "Ljava/net/Socket;", "releaseConnectionNoEvents$okhttp", "timeoutExit", "cause", "upgradeToSocket", "exitNetworkInterceptorExchange", "closeExchange", "exitNetworkInterceptorExchange$okhttp", "retryAfterFailure", "toLoggableString", "", "redactedUrl", "redactedUrl$okhttp", "AsyncCall", "CallReference", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RealCall implements Call, Cloneable, Lockable {
     private Object callStackTrace;
     private volatile boolean canceled;
@@ -71,7 +69,6 @@ public final class RealCall implements Call, Cloneable, Lockable {
     private final RealCall$timeout$1 timeout;
     private boolean timeoutEarlyExit;
 
-    /* JADX WARN: Type inference failed for: r5v5, types: [okhttp3.internal.connection.RealCall$timeout$1] */
     public RealCall(OkHttpClient client, Request originalRequest, boolean z) {
         Intrinsics.checkNotNullParameter(client, "client");
         Intrinsics.checkNotNullParameter(originalRequest, "originalRequest");
@@ -80,8 +77,8 @@ public final class RealCall implements Call, Cloneable, Lockable {
         this.forWebSocket = z;
         this.connectionPool = client.connectionPool().getDelegate$okhttp();
         this.eventListener = client.eventListenerFactory().create(this);
-        ?? r5 = new AsyncTimeout() { // from class: okhttp3.internal.connection.RealCall$timeout$1
-            @Override // okio.AsyncTimeout
+        ?? r5 = new AsyncTimeout() {
+            @Override
             protected void timedOut() {
                 RealCall.this.cancel();
             }
@@ -122,48 +119,48 @@ public final class RealCall implements Call, Cloneable, Lockable {
         return this.plansToCancel;
     }
 
-    @Override // okhttp3.Call
+    @Override
     public Timeout timeout() {
         return this.timeout;
     }
 
-    @Override // okhttp3.Call
+    @Override
     public <T> T tag(KClass<T> type) {
         Intrinsics.checkNotNullParameter(type, "type");
         return (T) JvmClassMappingKt.getJavaClass((KClass) type).cast(this.tags.get().get(type));
     }
 
-    @Override // okhttp3.Call
+    @Override
     public <T> T tag(Class<? extends T> type) {
         Intrinsics.checkNotNullParameter(type, "type");
         return (T) tag(JvmClassMappingKt.getKotlinClass(type));
     }
 
-    @Override // okhttp3.Call
+    @Override
     public <T> T tag(KClass<T> type, Function0<? extends T> computeIfAbsent) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(computeIfAbsent, "computeIfAbsent");
         return (T) TagsKt.computeIfAbsent(this.tags, type, computeIfAbsent);
     }
 
-    @Override // okhttp3.Call
+    @Override
     public <T> T tag(Class<T> type, Function0<? extends T> computeIfAbsent) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(computeIfAbsent, "computeIfAbsent");
         return (T) TagsKt.computeIfAbsent(this.tags, JvmClassMappingKt.getKotlinClass(type), computeIfAbsent);
     }
 
-    @Override // okhttp3.Call
+    @Override
     public Call clone() {
         return new RealCall(this.client, this.originalRequest, this.forWebSocket);
     }
 
-    @Override // okhttp3.Call
+    @Override
     public Request request() {
         return this.originalRequest;
     }
 
-    @Override // okhttp3.Call
+    @Override
     public void cancel() {
         if (this.canceled) {
             return;
@@ -176,17 +173,17 @@ public final class RealCall implements Call, Cloneable, Lockable {
         Iterator<RoutePlanner.Plan> it = this.plansToCancel.iterator();
         Intrinsics.checkNotNullExpressionValue(it, "iterator(...)");
         while (it.hasNext()) {
-            it.next().mo11841cancel();
+            it.next().mo11842cancel();
         }
         this.eventListener.canceled(this);
     }
 
-    @Override // okhttp3.Call
+    @Override
     public boolean isCanceled() {
         return this.canceled;
     }
 
-    @Override // okhttp3.Call
+    @Override
     public Response execute() {
         if (!this.executed.compareAndSet(false, true)) {
             throw new IllegalStateException("Already Executed".toString());
@@ -201,7 +198,7 @@ public final class RealCall implements Call, Cloneable, Lockable {
         }
     }
 
-    @Override // okhttp3.Call
+    @Override
     public void enqueue(Callback responseCallback) {
         Intrinsics.checkNotNullParameter(responseCallback, "responseCallback");
         if (!this.executed.compareAndSet(false, true)) {
@@ -211,7 +208,7 @@ public final class RealCall implements Call, Cloneable, Lockable {
         this.client.dispatcher().enqueue$okhttp(new AsyncCall(this, responseCallback));
     }
 
-    @Override // okhttp3.Call
+    @Override
     public boolean isExecuted() {
         return this.executed.get();
     }
@@ -318,7 +315,7 @@ public final class RealCall implements Call, Cloneable, Lockable {
         throw new AssertionError("Thread " + Thread.currentThread().getName() + " MUST hold lock on " + realConnection);
     }
 
-    public static /* synthetic */ IOException messageDone$okhttp$default(RealCall realCall, Exchange exchange, boolean z, boolean z2, boolean z3, boolean z4, IOException iOException, int i, Object obj) {
+    public static IOException messageDone$okhttp$default(RealCall realCall, Exchange exchange, boolean z, boolean z2, boolean z3, boolean z4, IOException iOException, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -334,83 +331,101 @@ public final class RealCall implements Call, Cloneable, Lockable {
         return realCall.messageDone$okhttp(exchange, z, z2, z3, z4, iOException);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0032 A[Catch: all -> 0x001b, TryCatch #0 {all -> 0x001b, blocks: (B:70:0x0016, B:85:0x0032, B:87:0x0036, B:89:0x003a, B:91:0x003e, B:92:0x0040, B:94:0x0045, B:96:0x0049, B:98:0x004d, B:103:0x0056, B:108:0x0060, B:76:0x0020, B:79:0x0026, B:82:0x002c), top: B:120:0x0016 }] */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0036 A[Catch: all -> 0x001b, TryCatch #0 {all -> 0x001b, blocks: (B:70:0x0016, B:85:0x0032, B:87:0x0036, B:89:0x003a, B:91:0x003e, B:92:0x0040, B:94:0x0045, B:96:0x0049, B:98:0x004d, B:103:0x0056, B:108:0x0060, B:76:0x0020, B:79:0x0026, B:82:0x002c), top: B:120:0x0016 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x003a A[Catch: all -> 0x001b, TryCatch #0 {all -> 0x001b, blocks: (B:70:0x0016, B:85:0x0032, B:87:0x0036, B:89:0x003a, B:91:0x003e, B:92:0x0040, B:94:0x0045, B:96:0x0049, B:98:0x004d, B:103:0x0056, B:108:0x0060, B:76:0x0020, B:79:0x0026, B:82:0x002c), top: B:120:0x0016 }] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x003e A[Catch: all -> 0x001b, TryCatch #0 {all -> 0x001b, blocks: (B:70:0x0016, B:85:0x0032, B:87:0x0036, B:89:0x003a, B:91:0x003e, B:92:0x0040, B:94:0x0045, B:96:0x0049, B:98:0x004d, B:103:0x0056, B:108:0x0060, B:76:0x0020, B:79:0x0026, B:82:0x002c), top: B:120:0x0016 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final IOException messageDone$okhttp(Exchange exchange, boolean z, boolean z2, boolean z3, boolean z4, IOException iOException) {
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        Intrinsics.checkNotNullParameter(exchange, "exchange");
-        if (Intrinsics.areEqual(exchange, this.exchange)) {
-            synchronized (this) {
-                z5 = false;
-                if (z) {
-                    try {
-                        if (!this.requestBodyOpen) {
-                        }
-                        if (z) {
-                            this.requestBodyOpen = false;
-                        }
-                        if (z2) {
-                            this.responseBodyOpen = false;
-                        }
-                        if (z4) {
-                            this.socketSinkOpen = false;
-                        }
-                        if (z3) {
-                            this.socketSourceOpen = false;
-                        }
-                        z7 = (!this.requestBodyOpen || this.responseBodyOpen || this.socketSinkOpen || this.socketSourceOpen) ? false : true;
-                        if (z7 && !this.expectMoreExchanges) {
-                            z5 = true;
-                        }
-                        boolean z8 = z5;
-                        z5 = z7;
-                        z6 = z8;
-                        Unit unit = Unit.INSTANCE;
-                    } catch (Throwable th) {
-                        throw th;
-                    }
-                }
-                if ((!z2 || !this.responseBodyOpen) && ((!z4 || !this.socketSinkOpen) && (!z3 || !this.socketSourceOpen))) {
-                    z6 = false;
-                    Unit unit2 = Unit.INSTANCE;
-                }
-                if (z) {
-                }
-                if (z2) {
-                }
-                if (z4) {
-                }
-                if (z3) {
-                }
-                if (!this.requestBodyOpen) {
-                }
-                if (z7) {
-                    z5 = true;
-                }
-                boolean z82 = z5;
-                z5 = z7;
-                z6 = z82;
-                Unit unit22 = Unit.INSTANCE;
-            }
-            if (z5) {
-                this.exchange = null;
-                RealConnection realConnection = this.connection;
-                if (realConnection != null) {
-                    realConnection.incrementSuccessCount$okhttp();
-                }
-            }
-            if (z6) {
-                return callDone(iOException);
-            }
-        }
-        return iOException;
+    public final java.io.IOException messageDone$okhttp(okhttp3.internal.connection.Exchange r4, boolean r5, boolean r6, boolean r7, boolean r8, java.io.IOException r9) {
+        /*
+            r3 = this;
+            java.lang.String r0 = "exchange"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
+            okhttp3.internal.connection.Exchange r0 = r3.exchange
+            boolean r4 = kotlin.jvm.internal.Intrinsics.areEqual(r4, r0)
+            if (r4 != 0) goto Lf
+            goto L76
+        Lf:
+            r4 = r3
+            okhttp3.internal.concurrent.Lockable r4 = (okhttp3.internal.concurrent.Lockable) r4
+            monitor-enter(r4)
+            r0 = 0
+            if (r5 == 0) goto L1e
+            boolean r1 = r3.requestBodyOpen     // Catch: java.lang.Throwable -> L1b
+            if (r1 != 0) goto L30
+            goto L1e
+        L1b:
+            r3 = move-exception
+            goto L77
+        L1e:
+            if (r6 == 0) goto L24
+            boolean r1 = r3.responseBodyOpen     // Catch: java.lang.Throwable -> L1b
+            if (r1 != 0) goto L30
+        L24:
+            if (r8 == 0) goto L2a
+            boolean r1 = r3.socketSinkOpen     // Catch: java.lang.Throwable -> L1b
+            if (r1 != 0) goto L30
+        L2a:
+            if (r7 == 0) goto L5f
+            boolean r1 = r3.socketSourceOpen     // Catch: java.lang.Throwable -> L1b
+            if (r1 == 0) goto L5f
+        L30:
+            if (r5 == 0) goto L34
+            r3.requestBodyOpen = r0     // Catch: java.lang.Throwable -> L1b
+        L34:
+            if (r6 == 0) goto L38
+            r3.responseBodyOpen = r0     // Catch: java.lang.Throwable -> L1b
+        L38:
+            if (r8 == 0) goto L3c
+            r3.socketSinkOpen = r0     // Catch: java.lang.Throwable -> L1b
+        L3c:
+            if (r7 == 0) goto L40
+            r3.socketSourceOpen = r0     // Catch: java.lang.Throwable -> L1b
+        L40:
+            boolean r5 = r3.requestBodyOpen     // Catch: java.lang.Throwable -> L1b
+            r6 = 1
+            if (r5 != 0) goto L53
+            boolean r5 = r3.responseBodyOpen     // Catch: java.lang.Throwable -> L1b
+            if (r5 != 0) goto L53
+            boolean r5 = r3.socketSinkOpen     // Catch: java.lang.Throwable -> L1b
+            if (r5 != 0) goto L53
+            boolean r5 = r3.socketSourceOpen     // Catch: java.lang.Throwable -> L1b
+            if (r5 != 0) goto L53
+            r5 = r6
+            goto L54
+        L53:
+            r5 = r0
+        L54:
+            if (r5 == 0) goto L5b
+            boolean r7 = r3.expectMoreExchanges     // Catch: java.lang.Throwable -> L1b
+            if (r7 != 0) goto L5b
+            r0 = r6
+        L5b:
+            r2 = r0
+            r0 = r5
+            r5 = r2
+            goto L60
+        L5f:
+            r5 = r0
+        L60:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L1b
+            monitor-exit(r4)
+            if (r0 == 0) goto L6f
+            r4 = 0
+            r3.exchange = r4
+            okhttp3.internal.connection.RealConnection r4 = r3.connection
+            if (r4 == 0) goto L6f
+            r4.incrementSuccessCount$okhttp()
+        L6f:
+            if (r5 == 0) goto L76
+            java.io.IOException r3 = r3.callDone(r9)
+            return r3
+        L76:
+            return r9
+        L77:
+            monitor-exit(r4)
+            throw r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.connection.RealCall.messageDone$okhttp(okhttp3.internal.connection.Exchange, boolean, boolean, boolean, boolean, java.io.IOException):java.io.IOException");
     }
 
     public final IOException noMoreExchanges$okhttp(IOException iOException) {
@@ -578,13 +593,11 @@ public final class RealCall implements Call, Cloneable, Lockable {
         return this.originalRequest.url().redact();
     }
 
-    /* compiled from: RealCall.kt */
     @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0012\u0010\u000b\u001a\u00020\f2\n\u0010\r\u001a\u00060\u0000R\u00020\u000eJ\u000e\u0010\u001a\u001a\u00020\f2\u0006\u0010\u001b\u001a\u00020\u001cJ\u0019\u0010\u001d\u001a\u00020\f2\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010\u001fH\u0000¢\u0006\u0002\b J\b\u0010!\u001a\u00020\fH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u000f\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u00148F¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016R\u0011\u0010\u0017\u001a\u00020\u000e8F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019¨\u0006\""}, d2 = {"Lokhttp3/internal/connection/RealCall$AsyncCall;", "Ljava/lang/Runnable;", "responseCallback", "Lokhttp3/Callback;", "<init>", "(Lokhttp3/internal/connection/RealCall;Lokhttp3/Callback;)V", "value", "Ljava/util/concurrent/atomic/AtomicInteger;", "callsPerHost", "getCallsPerHost", "()Ljava/util/concurrent/atomic/AtomicInteger;", "reuseCallsPerHostFrom", "", "other", "Lokhttp3/internal/connection/RealCall;", "host", "", "getHost", "()Ljava/lang/String;", "request", "Lokhttp3/Request;", "getRequest", "()Lokhttp3/Request;", NotificationCompat.CATEGORY_CALL, "getCall", "()Lokhttp3/internal/connection/RealCall;", "executeOn", "executorService", "Ljava/util/concurrent/ExecutorService;", "failRejected", "e", "Ljava/util/concurrent/RejectedExecutionException;", "failRejected$okhttp", "run", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class AsyncCall implements Runnable {
         private volatile AtomicInteger callsPerHost;
         private final Callback responseCallback;
-        final /* synthetic */ RealCall this$0;
+        final RealCall this$0;
 
         public AsyncCall(RealCall realCall, Callback responseCallback) {
             Intrinsics.checkNotNullParameter(responseCallback, "responseCallback");
@@ -630,7 +643,7 @@ public final class RealCall implements Call, Cloneable, Lockable {
             }
         }
 
-        public static /* synthetic */ void failRejected$okhttp$default(AsyncCall asyncCall, RejectedExecutionException rejectedExecutionException, int i, Object obj) {
+        public static void failRejected$okhttp$default(AsyncCall asyncCall, RejectedExecutionException rejectedExecutionException, int i, Object obj) {
             if ((i & 1) != 0) {
                 rejectedExecutionException = null;
             }
@@ -645,7 +658,7 @@ public final class RealCall implements Call, Cloneable, Lockable {
             this.responseCallback.onFailure(this.this$0, interruptedIOException2);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             OkHttpClient client;
             RealCall realCall = this.this$0;
@@ -697,13 +710,10 @@ public final class RealCall implements Call, Cloneable, Lockable {
         }
     }
 
-    /* compiled from: RealCall.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\b\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0019\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Lokhttp3/internal/connection/RealCall$CallReference;", "Ljava/lang/ref/WeakReference;", "Lokhttp3/internal/connection/RealCall;", "referent", "callStackTrace", "", "<init>", "(Lokhttp3/internal/connection/RealCall;Ljava/lang/Object;)V", "getCallStackTrace", "()Ljava/lang/Object;", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class CallReference extends WeakReference<RealCall> {
         private final Object callStackTrace;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public CallReference(RealCall referent, Object obj) {
             super(referent);
             Intrinsics.checkNotNullParameter(referent, "referent");

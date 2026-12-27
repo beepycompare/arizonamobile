@@ -3,31 +3,27 @@ package io.appmetrica.analytics.adrevenue.other.impl;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* loaded from: classes5.dex */
 public final class k implements Converter {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final b f247a;
+    public final b f246a;
 
     public k() {
         this(null, 1, null);
     }
 
     public final byte[] a(j jVar) {
-        return MessageNano.toByteArray(this.f247a.fromModel(jVar));
+        return MessageNano.toByteArray(this.f246a.fromModel(jVar));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object fromModel(Object obj) {
-        return MessageNano.toByteArray(this.f247a.fromModel((j) obj));
+        return MessageNano.toByteArray(this.f246a.fromModel((j) obj));
     }
 
     public k(b bVar) {
-        this.f247a = bVar;
+        this.f246a = bVar;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final j toModel(byte[] bArr) {
         c cVar;
         try {
@@ -35,11 +31,11 @@ public final class k implements Converter {
         } catch (Throwable unused) {
             cVar = new c();
         }
-        this.f247a.getClass();
-        return new j(cVar.f241a, cVar.b);
+        this.f246a.getClass();
+        return new j(cVar.f240a, cVar.b);
     }
 
-    public /* synthetic */ k(b bVar, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public k(b bVar, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new b() : bVar);
     }
 }

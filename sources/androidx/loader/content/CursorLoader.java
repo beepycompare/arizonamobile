@@ -10,7 +10,6 @@ import androidx.loader.content.Loader;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class CursorLoader extends AsyncTaskLoader<Cursor> {
     CancellationSignal mCancellationSignal;
     Cursor mCursor;
@@ -21,8 +20,7 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
     String mSortOrder;
     Uri mUri;
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.loader.content.AsyncTaskLoader
+    @Override
     public Cursor loadInBackground() {
         synchronized (this) {
             if (isLoadInBackgroundCanceled()) {
@@ -53,7 +51,7 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
         }
     }
 
-    @Override // androidx.loader.content.AsyncTaskLoader
+    @Override
     public void cancelLoadInBackground() {
         super.cancelLoadInBackground();
         synchronized (this) {
@@ -64,7 +62,7 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
         }
     }
 
-    @Override // androidx.loader.content.Loader
+    @Override
     public void deliverResult(Cursor cursor) {
         if (isReset()) {
             if (cursor != null) {
@@ -99,7 +97,7 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
         this.mSortOrder = str2;
     }
 
-    @Override // androidx.loader.content.Loader
+    @Override
     protected void onStartLoading() {
         Cursor cursor = this.mCursor;
         if (cursor != null) {
@@ -110,12 +108,12 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
         }
     }
 
-    @Override // androidx.loader.content.Loader
+    @Override
     protected void onStopLoading() {
         cancelLoad();
     }
 
-    @Override // androidx.loader.content.AsyncTaskLoader
+    @Override
     public void onCanceled(Cursor cursor) {
         if (cursor == null || cursor.isClosed()) {
             return;
@@ -123,9 +121,8 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
         cursor.close();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.loader.content.Loader
-    public void onReset() {
+    @Override
+    protected void onReset() {
         super.onReset();
         onStopLoading();
         Cursor cursor = this.mCursor;
@@ -175,7 +172,7 @@ public class CursorLoader extends AsyncTaskLoader<Cursor> {
         this.mSortOrder = str;
     }
 
-    @Override // androidx.loader.content.AsyncTaskLoader, androidx.loader.content.Loader
+    @Override
     @Deprecated
     public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         super.dump(str, fileDescriptor, printWriter, strArr);

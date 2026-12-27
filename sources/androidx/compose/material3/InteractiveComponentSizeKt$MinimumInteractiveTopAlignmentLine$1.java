@@ -4,10 +4,8 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.math.MathKt;
-/* compiled from: InteractiveComponentSize.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-/* synthetic */ class InteractiveComponentSizeKt$MinimumInteractiveTopAlignmentLine$1 extends FunctionReferenceImpl implements Function2<Integer, Integer, Integer> {
+class InteractiveComponentSizeKt$MinimumInteractiveTopAlignmentLine$1 extends FunctionReferenceImpl implements Function2<Integer, Integer, Integer> {
     public static final InteractiveComponentSizeKt$MinimumInteractiveTopAlignmentLine$1 INSTANCE = new InteractiveComponentSizeKt$MinimumInteractiveTopAlignmentLine$1();
 
     InteractiveComponentSizeKt$MinimumInteractiveTopAlignmentLine$1() {
@@ -18,8 +16,8 @@ import kotlin.math.MathKt;
         return Integer.valueOf(Math.min(i, i2));
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Integer invoke(Integer num, Integer num2) {
+    @Override
+    public Integer invoke(Integer num, Integer num2) {
         return invoke(num.intValue(), num2.intValue());
     }
 }

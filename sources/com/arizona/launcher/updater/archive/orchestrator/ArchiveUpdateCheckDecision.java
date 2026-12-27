@@ -7,14 +7,10 @@ import kotlin.Metadata;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveUpdateCheckCoordinator.kt */
 @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bp\u0018\u00002\u00020\u0001:\u0003\u0002\u0003\u0004\u0082\u0001\u0003\u0005\u0006\u0007¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;", "", "UseArchive", "Bootstrap", "Block", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Bootstrap;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$UseArchive;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public interface ArchiveUpdateCheckDecision {
 
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\b\u0016\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\u0014\b\u0002\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00050\u000b¢\u0006\u0004\b\r\u0010\u000eJ\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0007HÆ\u0003J\t\u0010\u001e\u001a\u00020\tHÆ\u0003J\u0015\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00050\u000bHÆ\u0003JG\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\u0014\b\u0002\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00050\u000bHÆ\u0001J\u0014\u0010!\u001a\u00020\t2\b\u0010\"\u001a\u0004\u0018\u00010#HÖ\u0083\u0004J\n\u0010$\u001a\u00020%HÖ\u0081\u0004J\n\u0010&\u001a\u00020\fHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u001d\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00050\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0011\u0010\u0019\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0012Ê\u0001\f\b(\u0012\b\b)\u0012\u0004\b\u0003\u0010\u0000¨\u0006'"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$UseArchive;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;", "plan", "Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;", "downloadBytes", "", "storageRequirements", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageRequirements;", "requiresFinalization", "", "plannedArchiveDownloadBytesByPackage", "", "", "<init>", "(Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;JLcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageRequirements;ZLjava/util/Map;)V", "getPlan", "()Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;", "getDownloadBytes", "()J", "getStorageRequirements", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveStorageRequirements;", "getRequiresFinalization", "()Z", "getPlannedArchiveDownloadBytesByPackage", "()Ljava/util/Map;", "requiredFreeSpaceBytes", "getRequiredFreeSpaceBytes", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class UseArchive implements ArchiveUpdateCheckDecision {
         public static final int $stable = ArchiveStorageRequirements.$stable | ArchiveUpdatePlan.$stable;
         private final long downloadBytes;
@@ -23,7 +19,7 @@ public interface ArchiveUpdateCheckDecision {
         private final boolean requiresFinalization;
         private final ArchiveStorageRequirements storageRequirements;
 
-        public static /* synthetic */ UseArchive copy$default(UseArchive useArchive, ArchiveUpdatePlan archiveUpdatePlan, long j, ArchiveStorageRequirements archiveStorageRequirements, boolean z, Map map, int i, Object obj) {
+        public static UseArchive copy$default(UseArchive useArchive, ArchiveUpdatePlan archiveUpdatePlan, long j, ArchiveStorageRequirements archiveStorageRequirements, boolean z, Map map, int i, Object obj) {
             if ((i & 1) != 0) {
                 archiveUpdatePlan = useArchive.plan;
             }
@@ -122,7 +118,7 @@ public interface ArchiveUpdateCheckDecision {
             return this.requiresFinalization;
         }
 
-        public /* synthetic */ UseArchive(ArchiveUpdatePlan archiveUpdatePlan, long j, ArchiveStorageRequirements archiveStorageRequirements, boolean z, Map map, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public UseArchive(ArchiveUpdatePlan archiveUpdatePlan, long j, ArchiveStorageRequirements archiveStorageRequirements, boolean z, Map map, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveUpdatePlan, j, archiveStorageRequirements, (i & 8) != 0 ? false : z, (i & 16) != 0 ? MapsKt.emptyMap() : map);
         }
 
@@ -135,14 +131,12 @@ public interface ArchiveUpdateCheckDecision {
         }
     }
 
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Bootstrap;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;", "pending", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveBootstrapPending;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveBootstrapPending;)V", "getPending", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveBootstrapPending;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Bootstrap implements ArchiveUpdateCheckDecision {
         public static final int $stable = 0;
         private final ArchiveBootstrapPending pending;
 
-        public static /* synthetic */ Bootstrap copy$default(Bootstrap bootstrap, ArchiveBootstrapPending archiveBootstrapPending, int i, Object obj) {
+        public static Bootstrap copy$default(Bootstrap bootstrap, ArchiveBootstrapPending archiveBootstrapPending, int i, Object obj) {
             if ((i & 1) != 0) {
                 archiveBootstrapPending = bootstrap.pending;
             }
@@ -183,15 +177,13 @@ public interface ArchiveUpdateCheckDecision {
         }
     }
 
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bÊ\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;", "code", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckBlockCode;", UpdateServiceContract.BundleKey.DETAIL, "", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckBlockCode;Ljava/lang/String;)V", "getCode", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckBlockCode;", "getDetail", "()Ljava/lang/String;", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Block implements ArchiveUpdateCheckDecision {
         public static final int $stable = 0;
         private final ArchiveUpdateCheckBlockCode code;
         private final String detail;
 
-        public static /* synthetic */ Block copy$default(Block block, ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode, String str, int i, Object obj) {
+        public static Block copy$default(Block block, ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 archiveUpdateCheckBlockCode = block.code;
             }
@@ -242,7 +234,7 @@ public interface ArchiveUpdateCheckDecision {
             this.detail = str;
         }
 
-        public /* synthetic */ Block(ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Block(ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(archiveUpdateCheckBlockCode, (i & 2) != 0 ? null : str);
         }
 

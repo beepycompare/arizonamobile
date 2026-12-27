@@ -18,37 +18,32 @@ import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.databinding.ItemInventoryBinding;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LavkaTypeViewHolder.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.elements.shop.viewholder.LavkaTypeViewHolder$bind$1$3", f = "LavkaTypeViewHolder.kt", i = {}, l = {58}, m = "invokeSuspend", n = {}, nl = {61}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class LavkaTypeViewHolder$bind$1$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ InventoryItem $itemVal;
-    final /* synthetic */ ItemInventoryBinding $this_with;
+final class LavkaTypeViewHolder$bind$1$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final InventoryItem $itemVal;
+    final ItemInventoryBinding $this_with;
     int label;
-    final /* synthetic */ LavkaTypeViewHolder this$0;
+    final LavkaTypeViewHolder this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public LavkaTypeViewHolder$bind$1$3(ItemInventoryBinding itemInventoryBinding, LavkaTypeViewHolder lavkaTypeViewHolder, InventoryItem inventoryItem, Continuation<? super LavkaTypeViewHolder$bind$1$3> continuation) {
+    LavkaTypeViewHolder$bind$1$3(ItemInventoryBinding itemInventoryBinding, LavkaTypeViewHolder lavkaTypeViewHolder, InventoryItem inventoryItem, Continuation<? super LavkaTypeViewHolder$bind$1$3> continuation) {
         super(2, continuation);
         this.$this_with = itemInventoryBinding;
         this.this$0 = lavkaTypeViewHolder;
         this.$itemVal = inventoryItem;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new LavkaTypeViewHolder$bind$1$3(this.$this_with, this.this$0, this.$itemVal, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((LavkaTypeViewHolder$bind$1$3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         ItemInventoryBinding itemInventoryBinding;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

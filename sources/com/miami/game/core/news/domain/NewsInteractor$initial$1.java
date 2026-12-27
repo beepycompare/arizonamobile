@@ -13,33 +13,28 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NewsInteractor.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.news.domain.NewsInteractor$initial$1", f = "NewsInteractor.kt", i = {}, l = {39}, m = "invokeSuspend", n = {}, nl = {40}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class NewsInteractor$initial$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class NewsInteractor$initial$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ NewsInteractor this$0;
+    final NewsInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public NewsInteractor$initial$1(NewsInteractor newsInteractor, Continuation<? super NewsInteractor$initial$1> continuation) {
+    NewsInteractor$initial$1(NewsInteractor newsInteractor, Continuation<? super NewsInteractor$initial$1> continuation) {
         super(2, continuation);
         this.this$0 = newsInteractor;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new NewsInteractor$initial$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((NewsInteractor$initial$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         CoroutineScope coroutineScope;
         MutableStateFlow mutableStateFlow;
@@ -73,33 +68,28 @@ public final class NewsInteractor$initial$1 extends SuspendLambda implements Fun
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: NewsInteractor.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "com.miami.game.core.news.domain.NewsInteractor$initial$1$3", f = "NewsInteractor.kt", i = {}, l = {46}, m = "invokeSuspend", n = {}, nl = {47}, s = {}, v = 2)
-    /* renamed from: com.miami.game.core.news.domain.NewsInteractor$initial$1$3  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static final class AnonymousClass3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class AnonymousClass3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
-        final /* synthetic */ NewsInteractor this$0;
+        final NewsInteractor this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass3(NewsInteractor newsInteractor, Continuation<? super AnonymousClass3> continuation) {
             super(2, continuation);
             this.this$0 = newsInteractor;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass3(this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;

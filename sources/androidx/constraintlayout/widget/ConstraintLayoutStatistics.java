@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.Metrics;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.text.DecimalFormat;
-/* loaded from: classes2.dex */
 public class ConstraintLayoutStatistics {
     public static final int DURATION_OF_CHILD_MEASURES = 5;
     public static final int DURATION_OF_LAYOUT = 7;
@@ -49,7 +48,6 @@ public class ConstraintLayoutStatistics {
         this.mMetrics.reset();
     }
 
-    /* renamed from: clone */
     public ConstraintLayoutStatistics m8645clone() {
         return new ConstraintLayoutStatistics(this);
     }

@@ -18,7 +18,6 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
     long index;
     final ReadWriteLock lock;
@@ -57,7 +56,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         this.value.lazySet(ObjectHelper.requireNonNull(t, "defaultValue is null"));
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         BehaviorSubscription<T> behaviorSubscription = new BehaviorSubscription<>(subscriber, this);
         subscriber.onSubscribe(behaviorSubscription);
@@ -78,7 +77,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (this.terminalEvent.get() != null) {
             subscription.cancel();
@@ -87,7 +86,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.terminalEvent.get() != null) {
@@ -100,7 +99,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, null, th)) {
@@ -113,7 +112,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, null, ExceptionHelper.TERMINATED)) {
             Object complete = NotificationLite.complete();
@@ -142,7 +141,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         return true;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.subscribers.get().length != 0;
     }
@@ -151,7 +150,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         return this.subscribers.get().length;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         Object obj = this.value.get();
         if (NotificationLite.isError(obj)) {
@@ -168,7 +167,6 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         return (T) NotificationLite.getValue(obj);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public Object[] getValues() {
         Object[] objArr = EMPTY_ARRAY;
@@ -176,7 +174,6 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         return values == objArr ? new Object[0] : values;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public T[] getValues(T[] tArr) {
         Object obj = this.value.get();
@@ -201,12 +198,12 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         return tArr;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         return NotificationLite.isComplete(this.value.get());
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         return NotificationLite.isError(this.value.get());
     }
@@ -283,9 +280,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         lock.unlock();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BehaviorSubscription<T> extends AtomicLong implements Subscription, AppendOnlyLinkedArrayList.NonThrowingPredicate<Object> {
+    static final class BehaviorSubscription<T> extends AtomicLong implements Subscription, AppendOnlyLinkedArrayList.NonThrowingPredicate<Object> {
         private static final long serialVersionUID = 3293175281126227086L;
         volatile boolean cancelled;
         final Subscriber<? super T> downstream;
@@ -301,14 +296,14 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
             this.state = behaviorProcessor;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -371,7 +366,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
             test(obj);
         }
 
-        @Override // io.reactivex.internal.util.AppendOnlyLinkedArrayList.NonThrowingPredicate, io.reactivex.functions.Predicate
+        @Override
         public boolean test(Object obj) {
             if (this.cancelled) {
                 return true;

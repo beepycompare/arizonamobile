@@ -3,7 +3,6 @@ package com.miami.game.core.downloader.sync.domain;
 import com.miami.game.core.downloader.sync.data.DownloaderSyncRepository;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class DownloaderSyncInteractor_Factory implements Factory<DownloaderSyncInteractor> {
     private final Provider<DownloaderSyncRepository> repositoryProvider;
 
@@ -11,7 +10,7 @@ public final class DownloaderSyncInteractor_Factory implements Factory<Downloade
         this.repositoryProvider = repositoryProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public DownloaderSyncInteractor get() {
         return newInstance(this.repositoryProvider.get());
     }

@@ -9,7 +9,6 @@ import io.reactivex.observers.SerializedObserver;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstream<T, T> {
     final boolean emitLast;
     final long period;
@@ -24,7 +23,7 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
         this.emitLast = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SerializedObserver serializedObserver = new SerializedObserver(observer);
         if (this.emitLast) {
@@ -34,7 +33,6 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class SampleTimedObserver<T> extends AtomicReference<T> implements Observer<T>, Disposable, Runnable {
         private static final long serialVersionUID = -3517602651313910099L;
         final Observer<? super T> downstream;
@@ -53,7 +51,7 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -64,18 +62,18 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             lazySet(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             cancelTimer();
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             cancelTimer();
             complete();
@@ -85,13 +83,13 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
             DisposableHelper.dispose(this.timer);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             cancelTimer();
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
@@ -104,7 +102,6 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleTimedNoLast<T> extends SampleTimedObserver<T> {
         private static final long serialVersionUID = -7139995637533111443L;
 
@@ -112,18 +109,17 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
             super(observer, j, timeUnit, scheduler);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableSampleTimed.SampleTimedObserver
+        @Override
         void complete() {
             this.downstream.onComplete();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             emit();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleTimedEmitLast<T> extends SampleTimedObserver<T> {
         private static final long serialVersionUID = -7139995637533111443L;
         final AtomicInteger wip;
@@ -133,7 +129,7 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
             this.wip = new AtomicInteger(1);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableSampleTimed.SampleTimedObserver
+        @Override
         void complete() {
             emit();
             if (this.wip.decrementAndGet() == 0) {
@@ -141,7 +137,7 @@ public final class ObservableSampleTimed<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.wip.incrementAndGet() == 2) {
                 emit();

@@ -48,9 +48,7 @@ import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.feature.calendar.RewardsAdapter;
 import ru.mrlargha.feature.calendar.databinding.DailyRewardsLayoutBinding;
 import ru.mrlargha.feature.calendar.databinding.OctoberStreetLayoutBinding;
-/* compiled from: DailyRewardsScreen.kt */
 @Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u000b\u0018\u00002\u00020\u0001:\u0005,-./0B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0015\u001a\u00020\u00162\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\u0010\u0010\u001a\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00020\u001cH\u0002J\u0010\u0010\u001d\u001a\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J\b\u0010 \u001a\u00020\u0016H\u0002J\b\u0010!\u001a\u00020\u0016H\u0002J\b\u0010\"\u001a\u00020\u0010H\u0002J\u0010\u0010#\u001a\u00020\u00162\u0006\u0010\r\u001a\u00020\u0010H\u0002J\b\u0010$\u001a\u00020\u0016H\u0002J\u0018\u0010%\u001a\u00020\u00162\u0006\u0010\u001e\u001a\u00020&2\u0006\u0010'\u001a\u00020\u0005H\u0016J\u0016\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\u0006\u0010\u001e\u001a\u00020&H\u0002J\u0017\u0010)\u001a\u0004\u0018\u00010\u00162\u0006\u0010*\u001a\u00020\u0014H\u0002¢\u0006\u0002\u0010+R\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "legacyScreenLayout", "Landroid/view/View;", "kotlin.jvm.PlatformType", "screenLayout", "Landroid/widget/FrameLayout;", "binding", "Lru/mrlargha/feature/calendar/databinding/DailyRewardsLayoutBinding;", "octoberBinding", "Lru/mrlargha/feature/calendar/databinding/OctoberStreetLayoutBinding;", "rewardsAdapter", "Lru/mrlargha/feature/calendar/RewardsAdapter;", "isOctoberStreet", "", "setRewardsInfo", "", "rewards", "", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$RewardInfo;", "updateInfo", "info", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$UpdatePlayerInfo;", "updateMainInfo", "data", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$ScreenDataInfo;", "showOctoberStreet", "showLegacy", "obtainOctoberBinding", "configureOctoberInsets", "updateOctoberScrollbar", "onBackendMessageHandled", "", "subId", "parseArizonaRewards", "setVisibleDetail", "isVisible", "(Z)Lkotlin/Unit;", "RewardInfo", "UpdatePlayerInfo", "ScreenDataInfo", "BackgroundType", "Spawner", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DailyRewardsScreen extends SAMPUIElement {
     private final DailyRewardsLayoutBinding binding;
     private boolean isOctoberStreet;
@@ -59,11 +57,9 @@ public final class DailyRewardsScreen extends SAMPUIElement {
     private final RewardsAdapter rewardsAdapter;
     private final FrameLayout screenLayout;
 
-    /* compiled from: DailyRewardsScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[BackgroundType.values().length];
@@ -103,7 +99,6 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DailyRewardsScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -128,35 +123,34 @@ public final class DailyRewardsScreen extends SAMPUIElement {
             EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
             ImageView exitButton = dailyRewardsLayoutBinding.exitButton;
             Intrinsics.checkNotNullExpressionValue(exitButton, "exitButton");
-            EasyAnimation.animateClick$default(easyAnimation, exitButton, 0L, new Function0() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            EasyAnimation.animateClick$default(easyAnimation, exitButton, 0L, new Function0() {
+                @Override
                 public final Object invoke() {
                     return DailyRewardsScreen.lambda$0$0(DailyRewardsScreen.this);
                 }
             }, null, 5, null);
         }
-        rewardsAdapter.setOnRewardItemClickListener(new RewardsAdapter.OnRewardItemClickListener() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen.2
-            @Override // ru.mrlargha.feature.calendar.RewardsAdapter.OnRewardItemClickListener
+        rewardsAdapter.setOnRewardItemClickListener(new RewardsAdapter.OnRewardItemClickListener() {
+            @Override
             public void onRewardItemClickListener(int i2) {
                 if (i2 == 0) {
                     SAMPUIElement.notifyClick$default(DailyRewardsScreen.this, 0, 1, null, 4, null);
                 }
             }
 
-            @Override // ru.mrlargha.feature.calendar.RewardsAdapter.OnRewardItemClickListener
+            @Override
             public void onClaimRewardClick(int i2) {
                 DailyRewardsScreen.this.notifyClick(0, 1, "{\"day\":" + i2 + "}");
             }
 
-            @Override // ru.mrlargha.feature.calendar.RewardsAdapter.OnRewardItemClickListener
+            @Override
             public void onRestoreRewardClick(int i2) {
                 DailyRewardsScreen.this.notifyClick(0, 2, "{\"day\":" + i2 + "}");
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$0(DailyRewardsScreen dailyRewardsScreen) {
+    static final Unit lambda$0$0(DailyRewardsScreen dailyRewardsScreen) {
         SAMPUIElement.notifyClick$default(dailyRewardsScreen, 0, 0, null, 4, null);
         return Unit.INSTANCE;
     }
@@ -181,8 +175,8 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         if (octoberStreetLayoutBinding2 == null || (leftFadingEdgeRecyclerView = octoberStreetLayoutBinding2.rewardsRc) == null) {
             return;
         }
-        leftFadingEdgeRecyclerView.post(new Runnable() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        leftFadingEdgeRecyclerView.post(new Runnable() {
+            @Override
             public final void run() {
                 DailyRewardsScreen.this.updateOctoberScrollbar();
             }
@@ -275,8 +269,8 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         FrameLayout root2 = obtainOctoberBinding.getRoot();
         Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
         root2.setVisibility(0);
-        obtainOctoberBinding.rewardsRc.post(new Runnable() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
+        obtainOctoberBinding.rewardsRc.post(new Runnable() {
+            @Override
             public final void run() {
                 DailyRewardsScreen.this.updateOctoberScrollbar();
             }
@@ -326,23 +320,23 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         ImageView exitButton = inflate.exitButton;
         Intrinsics.checkNotNullExpressionValue(exitButton, "exitButton");
-        EasyAnimation.animateClick$default(easyAnimation, exitButton, 0L, new Function0() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, exitButton, 0L, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit obtainOctoberBinding$lambda$1$0;
                 obtainOctoberBinding$lambda$1$0 = DailyRewardsScreen.obtainOctoberBinding$lambda$1$0(DailyRewardsScreen.this);
                 return obtainOctoberBinding$lambda$1$0;
             }
         }, null, 5, null);
-        inflate.rewardsRc.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$obtainOctoberBinding$2$2
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        inflate.rewardsRc.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrolled(RecyclerView recyclerView, int i, int i2) {
                 Intrinsics.checkNotNullParameter(recyclerView, "recyclerView");
                 DailyRewardsScreen.this.updateOctoberScrollbar();
             }
         });
-        inflate.rewardsRc.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnLayoutChangeListener
+        inflate.rewardsRc.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                 DailyRewardsScreen.this.updateOctoberScrollbar();
             }
@@ -356,7 +350,6 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         return inflate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit obtainOctoberBinding$lambda$1$0(DailyRewardsScreen dailyRewardsScreen) {
         SAMPUIElement.notifyClick$default(dailyRewardsScreen, 0, 0, null, 4, null);
         return Unit.INSTANCE;
@@ -372,16 +365,15 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         final int paddingTop = octoberStreetLayoutBinding.contentContainer.getPaddingTop();
         final int paddingEnd = octoberStreetLayoutBinding.contentContainer.getPaddingEnd();
         final int paddingBottom = octoberStreetLayoutBinding.contentContainer.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(octoberStreetLayoutBinding.getRoot(), new OnApplyWindowInsetsListener() { // from class: ru.mrlargha.feature.calendar.DailyRewardsScreen$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(octoberStreetLayoutBinding.getRoot(), new OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 return DailyRewardsScreen.configureOctoberInsets$lambda$0(OctoberStreetLayoutBinding.this, paddingStart, paddingTop, paddingEnd, paddingBottom, i, marginEnd, view, windowInsetsCompat);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final WindowInsetsCompat configureOctoberInsets$lambda$0(OctoberStreetLayoutBinding octoberStreetLayoutBinding, int i, int i2, int i3, int i4, int i5, int i6, View view, WindowInsetsCompat insets) {
+    static final WindowInsetsCompat configureOctoberInsets$lambda$0(OctoberStreetLayoutBinding octoberStreetLayoutBinding, int i, int i2, int i3, int i4, int i5, int i6, View view, WindowInsetsCompat insets) {
         Intrinsics.checkNotNullParameter(view, "<unused var>");
         Intrinsics.checkNotNullParameter(insets, "insets");
         Insets insets2 = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
@@ -397,7 +389,6 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         return insets;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateOctoberScrollbar() {
         OctoberStreetLayoutBinding octoberStreetLayoutBinding = this.octoberBinding;
         if (octoberStreetLayoutBinding == null) {
@@ -427,7 +418,7 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         List<RewardInfo> listModel;
         Intrinsics.checkNotNullParameter(data, "data");
@@ -492,9 +483,7 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         return null;
     }
 
-    /* compiled from: DailyRewardsScreen.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b.\b\u0086\b\u0018\u00002\u00020\u0001B\u0085\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\u0006\u0012\b\b\u0002\u0010\n\u001a\u00020\b\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0006¢\u0006\u0004\b\u0011\u0010\u0012J\t\u0010$\u001a\u00020\u0003HÆ\u0003J\t\u0010%\u001a\u00020\u0003HÆ\u0003J\t\u0010&\u001a\u00020\u0006HÆ\u0003J\t\u0010'\u001a\u00020\bHÆ\u0003J\t\u0010(\u001a\u00020\u0006HÆ\u0003J\t\u0010)\u001a\u00020\bHÆ\u0003J\u000b\u0010*\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010+\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u001eJ\u0010\u0010,\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u001eJ\u0010\u0010-\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u001eJ\u0010\u0010.\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u001eJ\u0010\u0010/\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u001eJ\u0092\u0001\u00100\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\u00062\b\b\u0002\u0010\n\u001a\u00020\b2\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0006HÆ\u0001¢\u0006\u0002\u00101J\u0014\u00102\u001a\u00020\b2\b\u00103\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u00104\u001a\u00020\u0006HÖ\u0081\u0004J\n\u00105\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0014R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\t\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0017R\u0011\u0010\n\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0019R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0014R\u0015\u0010\f\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u001f\u001a\u0004\b\u001d\u0010\u001eR\u0015\u0010\r\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u001f\u001a\u0004\b \u0010\u001eR\u0015\u0010\u000e\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u001f\u001a\u0004\b!\u0010\u001eR\u0015\u0010\u000f\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u001f\u001a\u0004\b\"\u0010\u001eR\u0015\u0010\u0010\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u001f\u001a\u0004\b#\u0010\u001e¨\u00066"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen$RewardInfo;", "", "title", "", "image", "amount", "", "missed", "", "restorePrice", NotificationStatsPayloadFactory.API_EVENT_RECEIVED, "restoreCurrency", TtmlNode.ATTR_ID, "day", RemoteConfigConstants.ResponseFieldKey.STATE, FirebaseAnalytics.Param.PRICE, FirebaseAnalytics.Param.CURRENCY, "<init>", "(Ljava/lang/String;Ljava/lang/String;IZIZLjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V", "getTitle", "()Ljava/lang/String;", "getImage", "getAmount", "()I", "getMissed", "()Z", "getRestorePrice", "getReceived", "getRestoreCurrency", "getId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getDay", "getState", "getPrice", "getCurrency", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "copy", "(Ljava/lang/String;Ljava/lang/String;IZIZLjava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)Lru/mrlargha/feature/calendar/DailyRewardsScreen$RewardInfo;", "equals", "other", "hashCode", "toString", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class RewardInfo {
         private final int amount;
         private final Integer currency;
@@ -509,7 +498,7 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         private final Integer state;
         private final String title;
 
-        public static /* synthetic */ RewardInfo copy$default(RewardInfo rewardInfo, String str, String str2, int i, boolean z, int i2, boolean z2, String str3, Integer num, Integer num2, Integer num3, Integer num4, Integer num5, int i3, Object obj) {
+        public static RewardInfo copy$default(RewardInfo rewardInfo, String str, String str2, int i, boolean z, int i2, boolean z2, String str3, Integer num, Integer num2, Integer num3, Integer num4, Integer num5, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 str = rewardInfo.title;
             }
@@ -670,7 +659,7 @@ public final class DailyRewardsScreen extends SAMPUIElement {
             this.currency = num5;
         }
 
-        public /* synthetic */ RewardInfo(String str, String str2, int i, boolean z, int i2, boolean z2, String str3, Integer num, Integer num2, Integer num3, Integer num4, Integer num5, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+        public RewardInfo(String str, String str2, int i, boolean z, int i2, boolean z2, String str3, Integer num, Integer num2, Integer num3, Integer num4, Integer num5, int i3, DefaultConstructorMarker defaultConstructorMarker) {
             this(str, str2, i, (i3 & 8) != 0 ? false : z, (i3 & 16) != 0 ? 0 : i2, (i3 & 32) != 0 ? false : z2, (i3 & 64) != 0 ? null : str3, (i3 & 128) != 0 ? null : num, (i3 & 256) != 0 ? null : num2, (i3 & 512) != 0 ? null : num3, (i3 & 1024) != 0 ? null : num4, (i3 & 2048) != 0 ? null : num5);
         }
 
@@ -723,16 +712,14 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: DailyRewardsScreen.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J1\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0017\u001a\u00020\u0018HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u0019"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen$UpdatePlayerInfo;", "", "currentDay", "", "needToPlay", "played", NotificationStatsPayloadFactory.API_EVENT_RECEIVED, "<init>", "(IIII)V", "getCurrentDay", "()I", "getNeedToPlay", "getPlayed", "getReceived", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class UpdatePlayerInfo {
         private final int currentDay;
         private final int needToPlay;
         private final int played;
         private final int received;
 
-        public static /* synthetic */ UpdatePlayerInfo copy$default(UpdatePlayerInfo updatePlayerInfo, int i, int i2, int i3, int i4, int i5, Object obj) {
+        public static UpdatePlayerInfo copy$default(UpdatePlayerInfo updatePlayerInfo, int i, int i2, int i3, int i4, int i5, Object obj) {
             if ((i5 & 1) != 0) {
                 i = updatePlayerInfo.currentDay;
             }
@@ -814,14 +801,12 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: DailyRewardsScreen.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010\u0013\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0014"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen$ScreenDataInfo;", "", "header", "", M2.g, "", "<init>", "(Ljava/lang/String;I)V", "getHeader", "()Ljava/lang/String;", "getBackground", "()I", "component1", "component2", "copy", "equals", "", "other", "hashCode", "toString", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ScreenDataInfo {
         private final int background;
         private final String header;
 
-        public static /* synthetic */ ScreenDataInfo copy$default(ScreenDataInfo screenDataInfo, String str, int i, int i2, Object obj) {
+        public static ScreenDataInfo copy$default(ScreenDataInfo screenDataInfo, String str, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 str = screenDataInfo.header;
             }
@@ -879,14 +864,10 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: DailyRewardsScreen.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u000e\b\u0086\u0081\u0002\u0018\u0000 \u00102\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\u0010B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000f¨\u0006\u0011"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen$BackgroundType;", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "<init>", "(Ljava/lang/String;II)V", "getType", "()I", "DAILY_REWARD", "NEW_YEAR", "MAY_REWARD", "AUTUMN_REWARD", "WELCOME", "RODINA_CAR_1", "RODINA_CAR_2", "OCTOBER_STREET", "Companion", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class BackgroundType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ BackgroundType[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final BackgroundType[] $VALUES;
         public static final Companion Companion;
         private final int type;
         public static final BackgroundType DAILY_REWARD = new BackgroundType("DAILY_REWARD", 0, 0);
@@ -898,7 +879,7 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         public static final BackgroundType RODINA_CAR_2 = new BackgroundType("RODINA_CAR_2", 6, 6);
         public static final BackgroundType OCTOBER_STREET = new BackgroundType("OCTOBER_STREET", 7, 7);
 
-        private static final /* synthetic */ BackgroundType[] $values() {
+        private static final BackgroundType[] $values() {
             return new BackgroundType[]{DAILY_REWARD, NEW_YEAR, MAY_REWARD, AUTUMN_REWARD, WELCOME, RODINA_CAR_1, RODINA_CAR_2, OCTOBER_STREET};
         }
 
@@ -929,11 +910,9 @@ public final class DailyRewardsScreen extends SAMPUIElement {
             Companion = new Companion(null);
         }
 
-        /* compiled from: DailyRewardsScreen.kt */
         @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen$BackgroundType$Companion;", "", "<init>", "()V", "fromType", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$BackgroundType;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -959,19 +938,17 @@ public final class DailyRewardsScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: DailyRewardsScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/feature/calendar/DailyRewardsScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.DAILY_REWARD);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new DailyRewardsScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

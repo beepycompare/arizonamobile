@@ -2,7 +2,6 @@ package com.google.android.material.appbar;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.util.Pair;
@@ -13,13 +12,10 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.drawable.DrawableCompat;
 import com.google.android.material.R;
 import com.google.android.material.drawable.DrawableUtils;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ToolbarUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class MaterialToolbar extends Toolbar {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_Toolbar;
     private static final ImageView.ScaleType[] LOGO_SCALE_TYPE_ARRAY = {ImageView.ScaleType.MATRIX, ImageView.ScaleType.FIT_XY, ImageView.ScaleType.FIT_START, ImageView.ScaleType.FIT_CENTER, ImageView.ScaleType.FIT_END, ImageView.ScaleType.CENTER, ImageView.ScaleType.CENTER_CROP, ImageView.ScaleType.CENTER_INSIDE};
@@ -37,37 +33,65 @@ public class MaterialToolbar extends Toolbar {
         this(context, attributeSet, androidx.appcompat.R.attr.toolbarStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialToolbar(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        Context context2 = getContext();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.MaterialToolbar, i, i2, new int[0]);
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialToolbar_navigationIconTint)) {
-            setNavigationIconTint(obtainStyledAttributes.getColor(R.styleable.MaterialToolbar_navigationIconTint, -1));
-        }
-        this.titleCentered = obtainStyledAttributes.getBoolean(R.styleable.MaterialToolbar_titleCentered, false);
-        this.subtitleCentered = obtainStyledAttributes.getBoolean(R.styleable.MaterialToolbar_subtitleCentered, false);
-        int i3 = obtainStyledAttributes.getInt(R.styleable.MaterialToolbar_logoScaleType, -1);
-        if (i3 >= 0) {
-            ImageView.ScaleType[] scaleTypeArr = LOGO_SCALE_TYPE_ARRAY;
-            if (i3 < scaleTypeArr.length) {
-                this.logoScaleType = scaleTypeArr[i3];
-            }
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialToolbar_logoAdjustViewBounds)) {
-            this.logoAdjustViewBounds = Boolean.valueOf(obtainStyledAttributes.getBoolean(R.styleable.MaterialToolbar_logoAdjustViewBounds, false));
-        }
-        obtainStyledAttributes.recycle();
-        initBackground(context2, ShapeAppearanceModel.builder(context2, attributeSet, i, i2).build());
+    public MaterialToolbar(android.content.Context r7, android.util.AttributeSet r8, int r9) {
+        /*
+            r6 = this;
+            int r4 = com.google.android.material.appbar.MaterialToolbar.DEF_STYLE_RES
+            android.content.Context r7 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r7, r8, r9, r4)
+            r6.<init>(r7, r8, r9)
+            android.content.Context r0 = r6.getContext()
+            int[] r2 = com.google.android.material.R.styleable.MaterialToolbar
+            r7 = 0
+            int[] r5 = new int[r7]
+            r1 = r8
+            r3 = r9
+            android.content.res.TypedArray r8 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_navigationIconTint
+            boolean r9 = r8.hasValue(r9)
+            r2 = -1
+            if (r9 == 0) goto L2a
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_navigationIconTint
+            int r9 = r8.getColor(r9, r2)
+            r6.setNavigationIconTint(r9)
+        L2a:
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_titleCentered
+            boolean r9 = r8.getBoolean(r9, r7)
+            r6.titleCentered = r9
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_subtitleCentered
+            boolean r9 = r8.getBoolean(r9, r7)
+            r6.subtitleCentered = r9
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_logoScaleType
+            int r9 = r8.getInt(r9, r2)
+            if (r9 < 0) goto L4b
+            android.widget.ImageView$ScaleType[] r2 = com.google.android.material.appbar.MaterialToolbar.LOGO_SCALE_TYPE_ARRAY
+            int r5 = r2.length
+            if (r9 >= r5) goto L4b
+            r9 = r2[r9]
+            r6.logoScaleType = r9
+        L4b:
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_logoAdjustViewBounds
+            boolean r9 = r8.hasValue(r9)
+            if (r9 == 0) goto L5f
+            int r9 = com.google.android.material.R.styleable.MaterialToolbar_logoAdjustViewBounds
+            boolean r7 = r8.getBoolean(r9, r7)
+            java.lang.Boolean r7 = java.lang.Boolean.valueOf(r7)
+            r6.logoAdjustViewBounds = r7
+        L5f:
+            r8.recycle()
+            com.google.android.material.shape.ShapeAppearanceModel$Builder r7 = com.google.android.material.shape.ShapeAppearanceModel.builder(r0, r1, r3, r4)
+            com.google.android.material.shape.ShapeAppearanceModel r7 = r7.build()
+            r6.initBackground(r0, r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.appbar.MaterialToolbar.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         maybeCenterTitleViews();
         updateLogoImageView();
@@ -162,20 +186,19 @@ public class MaterialToolbar extends Toolbar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this);
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         MaterialShapeUtils.setElevation(this, f);
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
+    @Override
     public void setNavigationIcon(Drawable drawable) {
         super.setNavigationIcon(maybeTintNavigationIcon(drawable));
     }

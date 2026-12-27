@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.SolverVariable;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class Barrier extends HelperWidget {
     public static final int BOTTOM = 3;
     public static final int LEFT = 0;
@@ -18,7 +17,7 @@ public class Barrier extends HelperWidget {
     private int mMargin = 0;
     boolean mResolved = false;
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public boolean allowedInBarrier() {
         return true;
     }
@@ -51,17 +50,17 @@ public class Barrier extends HelperWidget {
         return this.mAllowsGoneWidget;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public boolean isResolvedHorizontally() {
         return this.mResolved;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public boolean isResolvedVertically() {
         return this.mResolved;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.HelperWidget, androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void copy(ConstraintWidget constraintWidget, HashMap<ConstraintWidget, ConstraintWidget> hashMap) {
         super.copy(constraintWidget, hashMap);
         Barrier barrier = (Barrier) constraintWidget;
@@ -70,7 +69,7 @@ public class Barrier extends HelperWidget {
         this.mMargin = barrier.mMargin;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public String toString() {
         String str = "[Barrier] " + getDebugName() + " {";
         for (int i = 0; i < this.mWidgetsCount; i++) {
@@ -83,8 +82,7 @@ public class Barrier extends HelperWidget {
         return str + "}";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void markWidgets() {
+    protected void markWidgets() {
         for (int i = 0; i < this.mWidgetsCount; i++) {
             ConstraintWidget constraintWidget = this.mWidgets[i];
             if (this.mAllowsGoneWidget || constraintWidget.allowedInBarrier()) {
@@ -98,7 +96,7 @@ public class Barrier extends HelperWidget {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void addToSolver(LinearSystem linearSystem, boolean z) {
         boolean z2;
         int i;

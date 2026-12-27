@@ -9,16 +9,14 @@ import kotlin.Pair;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: RoundedPolygon.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0014\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u0000 (2\u00020\u0001:\u0001(B#\b\u0000\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\n\u0010\u0005\u001a\u00060\u0006j\u0002`\u0007¢\u0006\u0004\b\b\u0010\tJ\u000e\u0010\u0018\u001a\u00020\u00002\u0006\u0010\u0019\u001a\u00020\u001aJ\u0006\u0010\u001b\u001a\u00020\u0000J\b\u0010\u001c\u001a\u00020\u001dH\u0016J\u0010\u0010\u001e\u001a\u00020\u001f2\b\b\u0002\u0010 \u001a\u00020\u001fJ\u001c\u0010!\u001a\u00020\u001f2\b\b\u0002\u0010 \u001a\u00020\u001f2\b\b\u0002\u0010\"\u001a\u00020#H\u0007J\u0013\u0010$\u001a\u00020#2\b\u0010%\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010&\u001a\u00020'H\u0016R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u001a\u0010\u0005\u001a\u00060\u0006j\u0002`\u0007X\u0080\u0004¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0011\u0010\u000f\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0012R\u0017\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u000b¨\u0006)"}, d2 = {"Landroidx/graphics/shapes/RoundedPolygon;", "", "features", "", "Landroidx/graphics/shapes/Feature;", TtmlNode.CENTER, "Landroidx/collection/FloatFloatPair;", "Landroidx/graphics/shapes/Point;", "<init>", "(Ljava/util/List;JLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getFeatures", "()Ljava/util/List;", "getCenter-1ufDz9w$graphics_shapes", "()J", "J", "centerX", "", "getCenterX", "()F", "centerY", "getCenterY", "cubics", "Landroidx/graphics/shapes/Cubic;", "getCubics", "transformed", "f", "Landroidx/graphics/shapes/PointTransformer;", "normalized", "toString", "", "calculateMaxBounds", "", "bounds", "calculateBounds", "approximate", "", "equals", "other", "hashCode", "", "Companion", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class RoundedPolygon {
     public static final Companion Companion = new Companion(null);
     private final long center;
     private final List<Cubic> cubics;
     private final List<Feature> features;
 
-    public /* synthetic */ RoundedPolygon(List list, long j, DefaultConstructorMarker defaultConstructorMarker) {
+    public RoundedPolygon(List list, long j, DefaultConstructorMarker defaultConstructorMarker) {
         this(list, j);
     }
 
@@ -31,7 +29,6 @@ public final class RoundedPolygon {
         return calculateBounds$default(this, bounds, false, 2, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private RoundedPolygon(List<? extends Feature> features, long j) {
         List<Cubic> list;
         List<Cubic> list2;
@@ -118,7 +115,6 @@ public final class RoundedPolygon {
         }
     }
 
-    /* renamed from: getCenter-1ufDz9w$graphics_shapes  reason: not valid java name */
     public final long m8782getCenter1ufDz9w$graphics_shapes() {
         return this.center;
     }
@@ -157,9 +153,8 @@ public final class RoundedPolygon {
         final float max = Math.max(f, f2);
         final float f3 = ((max - f) / 2.0f) - calculateBounds$default[0];
         final float f4 = ((max - f2) / 2.0f) - calculateBounds$default[1];
-        return transformed(new PointTransformer() { // from class: androidx.graphics.shapes.RoundedPolygon$normalized$1
-            @Override // androidx.graphics.shapes.PointTransformer
-            /* renamed from: transform-XgqJiTY */
+        return transformed(new PointTransformer() {
+            @Override
             public final long mo8772transformXgqJiTY(float f5, float f6) {
                 float f7 = f5 + f3;
                 float f8 = max;
@@ -172,7 +167,7 @@ public final class RoundedPolygon {
         return "[RoundedPolygon. Cubics = " + CollectionsKt.joinToString$default(this.cubics, null, null, null, 0, null, null, 63, null) + " || Features = " + CollectionsKt.joinToString$default(this.features, null, null, null, 0, null, null, 63, null) + " || Center = (" + getCenterX() + ", " + getCenterY() + ")]";
     }
 
-    public static /* synthetic */ float[] calculateMaxBounds$default(RoundedPolygon roundedPolygon, float[] fArr, int i, Object obj) {
+    public static float[] calculateMaxBounds$default(RoundedPolygon roundedPolygon, float[] fArr, int i, Object obj) {
         if ((i & 1) != 0) {
             fArr = new float[4];
         }
@@ -200,7 +195,7 @@ public final class RoundedPolygon {
         return bounds;
     }
 
-    public static /* synthetic */ float[] calculateBounds$default(RoundedPolygon roundedPolygon, float[] fArr, boolean z, int i, Object obj) {
+    public static float[] calculateBounds$default(RoundedPolygon roundedPolygon, float[] fArr, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             fArr = new float[4];
         }
@@ -234,11 +229,9 @@ public final class RoundedPolygon {
         return bounds;
     }
 
-    /* compiled from: RoundedPolygon.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Landroidx/graphics/shapes/RoundedPolygon$Companion;", "", "<init>", "()V", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

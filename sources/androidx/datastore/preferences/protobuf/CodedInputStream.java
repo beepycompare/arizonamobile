@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes2.dex */
 public abstract class CodedInputStream {
     private static final int DEFAULT_BUFFER_SIZE = 4096;
     private static final int DEFAULT_SIZE_LIMIT = Integer.MAX_VALUE;
@@ -140,8 +139,7 @@ public abstract class CodedInputStream {
         return newInstance(input, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CodedInputStream newInstance(final Iterable<ByteBuffer> bufs, final boolean bufferIsImmutable) {
+    static CodedInputStream newInstance(final Iterable<ByteBuffer> bufs, final boolean bufferIsImmutable) {
         boolean z = false;
         int i = 0;
         for (ByteBuffer byteBuffer : bufs) {
@@ -166,8 +164,7 @@ public abstract class CodedInputStream {
         return newInstance(buf, off, len, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CodedInputStream newInstance(final byte[] buf, final int off, final int len, final boolean bufferIsImmutable) {
+    static CodedInputStream newInstance(final byte[] buf, final int off, final int len, final boolean bufferIsImmutable) {
         ArrayDecoder arrayDecoder = new ArrayDecoder(buf, off, len, bufferIsImmutable);
         try {
             arrayDecoder.pushLimit(len);
@@ -181,8 +178,7 @@ public abstract class CodedInputStream {
         return newInstance(buf, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CodedInputStream newInstance(ByteBuffer buf, boolean bufferIsImmutable) {
+    static CodedInputStream newInstance(ByteBuffer buf, boolean bufferIsImmutable) {
         if (buf.hasArray()) {
             return newInstance(buf.array(), buf.arrayOffset() + buf.position(), buf.remaining(), bufferIsImmutable);
         }
@@ -259,8 +255,7 @@ public abstract class CodedInputStream {
         this.shouldDiscardUnknownFields = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean shouldDiscardUnknownFields() {
+    final boolean shouldDiscardUnknownFields() {
         return this.shouldDiscardUnknownFields;
     }
 
@@ -302,9 +297,7 @@ public abstract class CodedInputStream {
         return readRawVarint32(read, input);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class ArrayDecoder extends CodedInputStream {
+    private static final class ArrayDecoder extends CodedInputStream {
         private final byte[] buffer;
         private int bufferSizeAfterLimit;
         private int currentLimit;
@@ -325,7 +318,7 @@ public abstract class CodedInputStream {
             this.immutable = immutable;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readTag() throws IOException {
             if (isAtEnd()) {
                 this.lastTag = 0;
@@ -339,19 +332,19 @@ public abstract class CodedInputStream {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void checkLastTagWas(final int value) throws InvalidProtocolBufferException {
             if (this.lastTag != value) {
                 throw InvalidProtocolBufferException.invalidEndTag();
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getLastTag() {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -378,7 +371,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag, final CodedOutputStream output) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -416,47 +409,47 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public double readDouble() throws IOException {
             return Double.longBitsToDouble(readRawLittleEndian64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public float readFloat() throws IOException {
             return Float.intBitsToFloat(readRawLittleEndian32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readUInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean readBool() throws IOException {
             return readRawVarint64() != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readString() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0 && readRawVarint32 <= this.limit - this.pos) {
@@ -473,7 +466,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readStringRequireUtf8() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0) {
@@ -494,7 +487,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.truncatedMessage();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readGroup(final int fieldNumber, final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -503,7 +496,7 @@ public abstract class CodedInputStream {
             this.recursionDepth--;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readGroup(final int fieldNumber, final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -513,13 +506,13 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         @Deprecated
         public void readUnknownGroup(final int fieldNumber, final MessageLite.Builder builder) throws IOException {
             readGroup(fieldNumber, builder, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readMessage(final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -534,7 +527,7 @@ public abstract class CodedInputStream {
             popLimit(pushLimit);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readMessage(final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -550,7 +543,7 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteString readBytes() throws IOException {
             ByteString copyFrom;
             int readRawVarint32 = readRawVarint32();
@@ -573,12 +566,12 @@ public abstract class CodedInputStream {
             return ByteString.wrap(readRawBytes(readRawVarint32));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readByteArray() throws IOException {
             return readRawBytes(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteBuffer readByteBuffer() throws IOException {
             ByteBuffer wrap;
             int readRawVarint32 = readRawVarint32();
@@ -604,37 +597,37 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.truncatedMessage();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readUInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readEnum() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSInt32() throws IOException {
             return decodeZigZag32(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSInt64() throws IOException {
             return decodeZigZag64(readRawVarint64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawVarint32() throws IOException {
             int i;
             int i2 = this.pos;
@@ -727,7 +720,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawVarint64() throws IOException {
             long j;
             long j2;
@@ -806,7 +799,7 @@ public abstract class CodedInputStream {
             return readRawVarint64SlowPath();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         long readRawVarint64SlowPath() throws IOException {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
@@ -819,7 +812,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawLittleEndian32() throws IOException {
             int i = this.pos;
             if (this.limit - i < 4) {
@@ -830,7 +823,7 @@ public abstract class CodedInputStream {
             return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawLittleEndian64() throws IOException {
             int i = this.pos;
             if (this.limit - i < 8) {
@@ -841,17 +834,17 @@ public abstract class CodedInputStream {
             return ((bArr[i + 7] & 255) << 56) | (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void enableAliasing(boolean enabled) {
             this.enableAliasing = enabled;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void resetSizeCounter() {
             this.startPos = this.pos;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int pushLimit(int byteLimit) throws InvalidProtocolBufferException {
             if (byteLimit < 0) {
                 throw InvalidProtocolBufferException.negativeSize();
@@ -883,13 +876,13 @@ public abstract class CodedInputStream {
             this.bufferSizeAfterLimit = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void popLimit(final int oldLimit) {
             this.currentLimit = oldLimit;
             recomputeBufferSizeAfterLimit();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getBytesUntilLimit() {
             int i = this.currentLimit;
             if (i == Integer.MAX_VALUE) {
@@ -898,17 +891,17 @@ public abstract class CodedInputStream {
             return i - getTotalBytesRead();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean isAtEnd() throws IOException {
             return this.pos == this.limit;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getTotalBytesRead() {
             return this.pos - this.startPos;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte readRawByte() throws IOException {
             int i = this.pos;
             if (i == this.limit) {
@@ -919,7 +912,7 @@ public abstract class CodedInputStream {
             return bArr[i];
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readRawBytes(final int length) throws IOException {
             if (length > 0) {
                 int i = this.limit;
@@ -939,7 +932,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.truncatedMessage();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void skipRawBytes(final int length) throws IOException {
             if (length >= 0) {
                 int i = this.limit;
@@ -956,9 +949,7 @@ public abstract class CodedInputStream {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class UnsafeDirectNioDecoder extends CodedInputStream {
+    private static final class UnsafeDirectNioDecoder extends CodedInputStream {
         private final long address;
         private final ByteBuffer buffer;
         private int bufferSizeAfterLimit;
@@ -987,7 +978,7 @@ public abstract class CodedInputStream {
             this.immutable = immutable;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readTag() throws IOException {
             if (isAtEnd()) {
                 this.lastTag = 0;
@@ -1001,19 +992,19 @@ public abstract class CodedInputStream {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void checkLastTagWas(final int value) throws InvalidProtocolBufferException {
             if (this.lastTag != value) {
                 throw InvalidProtocolBufferException.invalidEndTag();
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getLastTag() {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -1040,7 +1031,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag, final CodedOutputStream output) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -1078,47 +1069,47 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public double readDouble() throws IOException {
             return Double.longBitsToDouble(readRawLittleEndian64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public float readFloat() throws IOException {
             return Float.intBitsToFloat(readRawLittleEndian32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readUInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean readBool() throws IOException {
             return readRawVarint64() != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readString() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 <= 0 || readRawVarint32 > remaining()) {
@@ -1138,7 +1129,7 @@ public abstract class CodedInputStream {
             return str;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readStringRequireUtf8() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0 && readRawVarint32 <= remaining()) {
@@ -1155,7 +1146,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readGroup(final int fieldNumber, final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -1164,7 +1155,7 @@ public abstract class CodedInputStream {
             this.recursionDepth--;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readGroup(final int fieldNumber, final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -1174,13 +1165,13 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         @Deprecated
         public void readUnknownGroup(final int fieldNumber, final MessageLite.Builder builder) throws IOException {
             readGroup(fieldNumber, builder, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readMessage(final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -1195,7 +1186,7 @@ public abstract class CodedInputStream {
             popLimit(pushLimit);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readMessage(final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -1211,7 +1202,7 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteString readBytes() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 <= 0 || readRawVarint32 > remaining()) {
@@ -1237,12 +1228,12 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readByteArray() throws IOException {
             return readRawBytes(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteBuffer readByteBuffer() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 <= 0 || readRawVarint32 > remaining()) {
@@ -1268,97 +1259,136 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readUInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readEnum() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSInt32() throws IOException {
             return decodeZigZag32(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSInt64() throws IOException {
             return decodeZigZag64(readRawVarint64());
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:33:0x008c, code lost:
-            if (androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r3) < 0) goto L36;
-         */
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public int readRawVarint32() throws IOException {
-            int i;
-            long j = this.pos;
-            if (this.limit != j) {
-                long j2 = 1 + j;
-                byte b = UnsafeUtil.getByte(j);
-                if (b >= 0) {
-                    this.pos = j2;
-                    return b;
-                } else if (this.limit - j2 >= 9) {
-                    long j3 = 2 + j;
-                    int i2 = (UnsafeUtil.getByte(j2) << 7) ^ b;
-                    if (i2 < 0) {
-                        i = i2 ^ (-128);
-                    } else {
-                        long j4 = 3 + j;
-                        int i3 = i2 ^ (UnsafeUtil.getByte(j3) << Ascii.SO);
-                        if (i3 >= 0) {
-                            i = i3 ^ 16256;
-                        } else {
-                            j3 = 4 + j;
-                            int i4 = i3 ^ (UnsafeUtil.getByte(j4) << Ascii.NAK);
-                            if (i4 < 0) {
-                                i = (-2080896) ^ i4;
-                            } else {
-                                j4 = 5 + j;
-                                byte b2 = UnsafeUtil.getByte(j3);
-                                int i5 = (i4 ^ (b2 << Ascii.FS)) ^ 266354560;
-                                if (b2 < 0) {
-                                    j3 = 6 + j;
-                                    if (UnsafeUtil.getByte(j4) < 0) {
-                                        j4 = 7 + j;
-                                        if (UnsafeUtil.getByte(j3) < 0) {
-                                            j3 = 8 + j;
-                                            if (UnsafeUtil.getByte(j4) < 0) {
-                                                j4 = j + 9;
-                                                if (UnsafeUtil.getByte(j3) < 0) {
-                                                    j3 = 10 + j;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    i = i5;
-                                }
-                                i = i5;
-                            }
-                        }
-                        j3 = j4;
-                    }
-                    this.pos = j3;
-                    return i;
-                }
-            }
-            return (int) readRawVarint64SlowPath();
+        public int readRawVarint32() throws java.io.IOException {
+            /*
+                r9 = this;
+                long r0 = r9.pos
+                long r2 = r9.limit
+                int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+                if (r2 != 0) goto La
+                goto L8e
+            La:
+                r2 = 1
+                long r2 = r2 + r0
+                byte r4 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r0)
+                if (r4 < 0) goto L16
+                r9.pos = r2
+                return r4
+            L16:
+                long r5 = r9.limit
+                long r5 = r5 - r2
+                r7 = 9
+                int r5 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
+                if (r5 >= 0) goto L21
+                goto L8e
+            L21:
+                r5 = 2
+                long r5 = r5 + r0
+                byte r2 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r2)
+                int r2 = r2 << 7
+                r2 = r2 ^ r4
+                if (r2 >= 0) goto L31
+                r0 = r2 ^ (-128(0xffffffffffffff80, float:NaN))
+                goto L98
+            L31:
+                r3 = 3
+                long r3 = r3 + r0
+                byte r5 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r5)
+                int r5 = r5 << 14
+                r2 = r2 ^ r5
+                if (r2 < 0) goto L41
+                r0 = r2 ^ 16256(0x3f80, float:2.278E-41)
+            L3f:
+                r5 = r3
+                goto L98
+            L41:
+                r5 = 4
+                long r5 = r5 + r0
+                byte r3 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r3)
+                int r3 = r3 << 21
+                r2 = r2 ^ r3
+                if (r2 >= 0) goto L52
+                r0 = -2080896(0xffffffffffe03f80, float:NaN)
+                r0 = r0 ^ r2
+                goto L98
+            L52:
+                r3 = 5
+                long r3 = r3 + r0
+                byte r5 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r5)
+                int r6 = r5 << 28
+                r2 = r2 ^ r6
+                r6 = 266354560(0xfe03f80, float:2.2112565E-29)
+                r2 = r2 ^ r6
+                if (r5 >= 0) goto L96
+                r5 = 6
+                long r5 = r5 + r0
+                byte r3 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r3)
+                if (r3 >= 0) goto L94
+                r3 = 7
+                long r3 = r3 + r0
+                byte r5 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r5)
+                if (r5 >= 0) goto L96
+                r5 = 8
+                long r5 = r5 + r0
+                byte r3 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r3)
+                if (r3 >= 0) goto L94
+                long r3 = r0 + r7
+                byte r5 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r5)
+                if (r5 >= 0) goto L96
+                r5 = 10
+                long r5 = r5 + r0
+                byte r0 = androidx.datastore.preferences.protobuf.UnsafeUtil.getByte(r3)
+                if (r0 >= 0) goto L94
+            L8e:
+                long r0 = r9.readRawVarint64SlowPath()
+                int r9 = (int) r0
+                return r9
+            L94:
+                r0 = r2
+                goto L98
+            L96:
+                r0 = r2
+                goto L3f
+            L98:
+                r9.pos = r5
+                return r0
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.CodedInputStream.UnsafeDirectNioDecoder.readRawVarint32():int");
         }
 
         private void skipRawVarint() throws IOException {
@@ -1389,7 +1419,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawVarint64() throws IOException {
             long j;
             long j2;
@@ -1471,7 +1501,7 @@ public abstract class CodedInputStream {
             return readRawVarint64SlowPath();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         long readRawVarint64SlowPath() throws IOException {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
@@ -1484,7 +1514,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawLittleEndian32() throws IOException {
             long j = this.pos;
             if (this.limit - j < 4) {
@@ -1494,7 +1524,7 @@ public abstract class CodedInputStream {
             return (UnsafeUtil.getByte(j) & 255) | ((UnsafeUtil.getByte(1 + j) & 255) << 8) | ((UnsafeUtil.getByte(2 + j) & 255) << 16) | ((UnsafeUtil.getByte(j + 3) & 255) << 24);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawLittleEndian64() throws IOException {
             long j = this.pos;
             if (this.limit - j < 8) {
@@ -1504,17 +1534,17 @@ public abstract class CodedInputStream {
             return ((UnsafeUtil.getByte(j + 7) & 255) << 56) | (UnsafeUtil.getByte(j) & 255) | ((UnsafeUtil.getByte(1 + j) & 255) << 8) | ((UnsafeUtil.getByte(2 + j) & 255) << 16) | ((UnsafeUtil.getByte(3 + j) & 255) << 24) | ((UnsafeUtil.getByte(4 + j) & 255) << 32) | ((UnsafeUtil.getByte(5 + j) & 255) << 40) | ((UnsafeUtil.getByte(6 + j) & 255) << 48);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void enableAliasing(boolean enabled) {
             this.enableAliasing = enabled;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void resetSizeCounter() {
             this.startPos = this.pos;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int pushLimit(int byteLimit) throws InvalidProtocolBufferException {
             if (byteLimit < 0) {
                 throw InvalidProtocolBufferException.negativeSize();
@@ -1529,13 +1559,13 @@ public abstract class CodedInputStream {
             return i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void popLimit(final int oldLimit) {
             this.currentLimit = oldLimit;
             recomputeBufferSizeAfterLimit();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getBytesUntilLimit() {
             int i = this.currentLimit;
             if (i == Integer.MAX_VALUE) {
@@ -1544,17 +1574,17 @@ public abstract class CodedInputStream {
             return i - getTotalBytesRead();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean isAtEnd() throws IOException {
             return this.pos == this.limit;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getTotalBytesRead() {
             return (int) (this.pos - this.startPos);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte readRawByte() throws IOException {
             long j = this.pos;
             if (j == this.limit) {
@@ -1564,7 +1594,7 @@ public abstract class CodedInputStream {
             return UnsafeUtil.getByte(j);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readRawBytes(final int length) throws IOException {
             if (length < 0 || length > remaining()) {
                 if (length <= 0) {
@@ -1583,7 +1613,7 @@ public abstract class CodedInputStream {
             return bArr;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void skipRawBytes(final int length) throws IOException {
             if (length >= 0 && length <= remaining()) {
                 this.pos += length;
@@ -1637,9 +1667,7 @@ public abstract class CodedInputStream {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class StreamDecoder extends CodedInputStream {
+    private static final class StreamDecoder extends CodedInputStream {
         private final byte[] buffer;
         private int bufferSize;
         private int bufferSizeAfterLimit;
@@ -1650,13 +1678,11 @@ public abstract class CodedInputStream {
         private RefillCallback refillCallback;
         private int totalBytesRetired;
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public interface RefillCallback {
+        private interface RefillCallback {
             void onRefill();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void enableAliasing(boolean enabled) {
         }
 
@@ -1699,7 +1725,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readTag() throws IOException {
             if (isAtEnd()) {
                 this.lastTag = 0;
@@ -1713,19 +1739,19 @@ public abstract class CodedInputStream {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void checkLastTagWas(final int value) throws InvalidProtocolBufferException {
             if (this.lastTag != value) {
                 throw InvalidProtocolBufferException.invalidEndTag();
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getLastTag() {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -1752,7 +1778,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag, final CodedOutputStream output) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -1790,7 +1816,6 @@ public abstract class CodedInputStream {
             }
         }
 
-        /* loaded from: classes2.dex */
         private class SkippedDataSink implements RefillCallback {
             private ByteArrayOutputStream byteArrayStream;
             private int lastPos;
@@ -1799,7 +1824,7 @@ public abstract class CodedInputStream {
                 this.lastPos = StreamDecoder.this.pos;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.CodedInputStream.StreamDecoder.RefillCallback
+            @Override
             public void onRefill() {
                 if (this.byteArrayStream == null) {
                     this.byteArrayStream = new ByteArrayOutputStream();
@@ -1819,47 +1844,47 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public double readDouble() throws IOException {
             return Double.longBitsToDouble(readRawLittleEndian64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public float readFloat() throws IOException {
             return Float.intBitsToFloat(readRawLittleEndian32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readUInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean readBool() throws IOException {
             return readRawVarint64() != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readString() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0 && readRawVarint32 <= this.bufferSize - this.pos) {
@@ -1882,7 +1907,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readStringRequireUtf8() throws IOException {
             byte[] readRawBytesSlowPath;
             int readRawVarint32 = readRawVarint32();
@@ -1909,7 +1934,7 @@ public abstract class CodedInputStream {
             return Utf8.decodeUtf8(readRawBytesSlowPath, i, readRawVarint32);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readGroup(final int fieldNumber, final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -1918,7 +1943,7 @@ public abstract class CodedInputStream {
             this.recursionDepth--;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readGroup(final int fieldNumber, final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -1928,13 +1953,13 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         @Deprecated
         public void readUnknownGroup(final int fieldNumber, final MessageLite.Builder builder) throws IOException {
             readGroup(fieldNumber, builder, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readMessage(final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -1949,7 +1974,7 @@ public abstract class CodedInputStream {
             popLimit(pushLimit);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readMessage(final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -1965,7 +1990,7 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteString readBytes() throws IOException {
             int readRawVarint32 = readRawVarint32();
             int i = this.bufferSize;
@@ -1984,7 +2009,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readByteArray() throws IOException {
             int readRawVarint32 = readRawVarint32();
             int i = this.bufferSize;
@@ -2000,7 +2025,7 @@ public abstract class CodedInputStream {
             return copyOfRange;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteBuffer readByteBuffer() throws IOException {
             int readRawVarint32 = readRawVarint32();
             int i = this.bufferSize;
@@ -2019,37 +2044,37 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readUInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readEnum() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSInt32() throws IOException {
             return decodeZigZag32(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSInt64() throws IOException {
             return decodeZigZag64(readRawVarint64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawVarint32() throws IOException {
             int i;
             int i2 = this.pos;
@@ -2142,7 +2167,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawVarint64() throws IOException {
             long j;
             long j2;
@@ -2221,7 +2246,7 @@ public abstract class CodedInputStream {
             return readRawVarint64SlowPath();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         long readRawVarint64SlowPath() throws IOException {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
@@ -2234,7 +2259,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawLittleEndian32() throws IOException {
             int i = this.pos;
             if (this.bufferSize - i < 4) {
@@ -2246,7 +2271,7 @@ public abstract class CodedInputStream {
             return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawLittleEndian64() throws IOException {
             int i = this.pos;
             if (this.bufferSize - i < 8) {
@@ -2258,12 +2283,12 @@ public abstract class CodedInputStream {
             return ((bArr[i + 7] & 255) << 56) | (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void resetSizeCounter() {
             this.totalBytesRetired = -this.pos;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int pushLimit(int byteLimit) throws InvalidProtocolBufferException {
             if (byteLimit < 0) {
                 throw InvalidProtocolBufferException.negativeSize();
@@ -2295,13 +2320,13 @@ public abstract class CodedInputStream {
             this.bufferSizeAfterLimit = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void popLimit(final int oldLimit) {
             this.currentLimit = oldLimit;
             recomputeBufferSizeAfterLimit();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getBytesUntilLimit() {
             int i = this.currentLimit;
             if (i == Integer.MAX_VALUE) {
@@ -2310,12 +2335,12 @@ public abstract class CodedInputStream {
             return i - (this.totalBytesRetired + this.pos);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean isAtEnd() throws IOException {
             return this.pos == this.bufferSize && !tryRefillBuffer(1);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getTotalBytesRead() {
             return this.totalBytesRetired + this.pos;
         }
@@ -2373,7 +2398,7 @@ public abstract class CodedInputStream {
             return false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte readRawByte() throws IOException {
             if (this.pos == this.bufferSize) {
                 refillBuffer(1);
@@ -2384,7 +2409,7 @@ public abstract class CodedInputStream {
             return bArr[i];
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readRawBytes(final int size) throws IOException {
             int i = this.pos;
             if (size <= this.bufferSize - i && size > 0) {
@@ -2494,7 +2519,7 @@ public abstract class CodedInputStream {
             return ByteString.wrap(bArr);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void skipRawBytes(final int size) throws IOException {
             int i = this.bufferSize;
             int i2 = this.pos;
@@ -2563,9 +2588,7 @@ public abstract class CodedInputStream {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class IterableDirectByteBufferDecoder extends CodedInputStream {
+    private static final class IterableDirectByteBufferDecoder extends CodedInputStream {
         private int bufferSizeAfterCurrentLimit;
         private long currentAddress;
         private ByteBuffer currentByteBuffer;
@@ -2624,7 +2647,7 @@ public abstract class CodedInputStream {
             this.currentByteBufferLimit += addressOffset;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readTag() throws IOException {
             if (isAtEnd()) {
                 this.lastTag = 0;
@@ -2638,19 +2661,19 @@ public abstract class CodedInputStream {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void checkLastTagWas(final int value) throws InvalidProtocolBufferException {
             if (this.lastTag != value) {
                 throw InvalidProtocolBufferException.invalidEndTag();
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getLastTag() {
             return this.lastTag;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -2677,7 +2700,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean skipField(final int tag, final CodedOutputStream output) throws IOException {
             int tagWireType = WireFormat.getTagWireType(tag);
             if (tagWireType == 0) {
@@ -2715,47 +2738,47 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public double readDouble() throws IOException {
             return Double.longBitsToDouble(readRawLittleEndian64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public float readFloat() throws IOException {
             return Float.intBitsToFloat(readRawLittleEndian32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readUInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readInt64() throws IOException {
             return readRawVarint64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean readBool() throws IOException {
             return readRawVarint64() != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readString() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0) {
@@ -2784,7 +2807,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public String readStringRequireUtf8() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0) {
@@ -2811,7 +2834,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readGroup(final int fieldNumber, final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -2820,7 +2843,7 @@ public abstract class CodedInputStream {
             this.recursionDepth--;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readGroup(final int fieldNumber, final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             checkRecursionLimit();
             this.recursionDepth++;
@@ -2830,13 +2853,13 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         @Deprecated
         public void readUnknownGroup(final int fieldNumber, final MessageLite.Builder builder) throws IOException {
             readGroup(fieldNumber, builder, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void readMessage(final MessageLite.Builder builder, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -2851,7 +2874,7 @@ public abstract class CodedInputStream {
             popLimit(pushLimit);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public <T extends MessageLite> T readMessage(final Parser<T> parser, final ExtensionRegistryLite extensionRegistry) throws IOException {
             int readRawVarint32 = readRawVarint32();
             checkRecursionLimit();
@@ -2867,7 +2890,7 @@ public abstract class CodedInputStream {
             return parsePartialFrom;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteString readBytes() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0) {
@@ -2915,12 +2938,12 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readByteArray() throws IOException {
             return readRawBytes(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public ByteBuffer readByteBuffer() throws IOException {
             int readRawVarint32 = readRawVarint32();
             if (readRawVarint32 > 0) {
@@ -2952,37 +2975,37 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readUInt32() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readEnum() throws IOException {
             return readRawVarint32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSFixed32() throws IOException {
             return readRawLittleEndian32();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSFixed64() throws IOException {
             return readRawLittleEndian64();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readSInt32() throws IOException {
             return decodeZigZag32(readRawVarint32());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readSInt64() throws IOException {
             return decodeZigZag64(readRawVarint64());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawVarint32() throws IOException {
             int i;
             long j = this.currentByteBufferPos;
@@ -3044,7 +3067,7 @@ public abstract class CodedInputStream {
             return (int) readRawVarint64SlowPath();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawVarint64() throws IOException {
             long j;
             long j2;
@@ -3124,7 +3147,7 @@ public abstract class CodedInputStream {
             return readRawVarint64SlowPath();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         long readRawVarint64SlowPath() throws IOException {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
@@ -3137,7 +3160,7 @@ public abstract class CodedInputStream {
             throw InvalidProtocolBufferException.malformedVarint();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int readRawLittleEndian32() throws IOException {
             if (currentRemaining() >= 4) {
                 long j = this.currentByteBufferPos;
@@ -3147,7 +3170,7 @@ public abstract class CodedInputStream {
             return ((readRawByte() & 255) << 24) | (readRawByte() & 255) | ((readRawByte() & 255) << 8) | ((readRawByte() & 255) << 16);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public long readRawLittleEndian64() throws IOException {
             if (currentRemaining() >= 8) {
                 long j = this.currentByteBufferPos;
@@ -3157,17 +3180,17 @@ public abstract class CodedInputStream {
             return ((readRawByte() & 255) << 56) | (readRawByte() & 255) | ((readRawByte() & 255) << 8) | ((readRawByte() & 255) << 16) | ((readRawByte() & 255) << 24) | ((readRawByte() & 255) << 32) | ((readRawByte() & 255) << 40) | ((readRawByte() & 255) << 48);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void enableAliasing(boolean enabled) {
             this.enableAliasing = enabled;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void resetSizeCounter() {
             this.startOffset = (int) ((this.totalBytesRead + this.currentByteBufferPos) - this.currentByteBufferStartPos);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int pushLimit(int byteLimit) throws InvalidProtocolBufferException {
             if (byteLimit < 0) {
                 throw InvalidProtocolBufferException.negativeSize();
@@ -3196,13 +3219,13 @@ public abstract class CodedInputStream {
             this.bufferSizeAfterCurrentLimit = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void popLimit(final int oldLimit) {
             this.currentLimit = oldLimit;
             recomputeBufferSizeAfterLimit();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getBytesUntilLimit() {
             int i = this.currentLimit;
             if (i == Integer.MAX_VALUE) {
@@ -3211,17 +3234,17 @@ public abstract class CodedInputStream {
             return i - getTotalBytesRead();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public boolean isAtEnd() throws IOException {
             return (((long) this.totalBytesRead) + this.currentByteBufferPos) - this.currentByteBufferStartPos == ((long) this.totalBufferSize);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public int getTotalBytesRead() {
             return (int) (((this.totalBytesRead - this.startOffset) + this.currentByteBufferPos) - this.currentByteBufferStartPos);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte readRawByte() throws IOException {
             if (currentRemaining() == 0) {
                 getNextByteBuffer();
@@ -3231,7 +3254,7 @@ public abstract class CodedInputStream {
             return UnsafeUtil.getByte(j);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public byte[] readRawBytes(final int length) throws IOException {
             if (length >= 0) {
                 long j = length;
@@ -3279,7 +3302,7 @@ public abstract class CodedInputStream {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.CodedInputStream
+        @Override
         public void skipRawBytes(final int length) throws IOException {
             if (length < 0 || length > ((this.totalBufferSize - this.totalBytesRead) - this.currentByteBufferPos) + this.currentByteBufferStartPos) {
                 if (length < 0) {

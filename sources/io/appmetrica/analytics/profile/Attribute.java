@@ -1,34 +1,33 @@
 package io.appmetrica.analytics.profile;
 
-import io.appmetrica.analytics.impl.C0167cf;
-import io.appmetrica.analytics.impl.C0319ic;
-import io.appmetrica.analytics.impl.C0770zn;
+import io.appmetrica.analytics.impl.C0168cf;
+import io.appmetrica.analytics.impl.C0320ic;
+import io.appmetrica.analytics.impl.C0771zn;
 import io.appmetrica.analytics.impl.D4;
 import io.appmetrica.analytics.impl.Dl;
 import io.appmetrica.analytics.impl.O8;
 import io.appmetrica.analytics.impl.On;
 import io.appmetrica.analytics.impl.Sb;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
-/* loaded from: classes5.dex */
 public final class Attribute {
     public static BirthDateAttribute birthDate() {
         return new BirthDateAttribute();
     }
 
     public static BooleanAttribute customBoolean(String str) {
-        return new BooleanAttribute(str, new Sb(), new C0319ic(new D4(100)));
+        return new BooleanAttribute(str, new Sb(), new C0320ic(new D4(100)));
     }
 
     public static CounterAttribute customCounter(String str) {
-        return new CounterAttribute(str, new Sb(), new C0319ic(new D4(100)));
+        return new CounterAttribute(str, new Sb(), new C0320ic(new D4(100)));
     }
 
     public static NumberAttribute customNumber(String str) {
-        return new NumberAttribute(str, new Sb(), new C0319ic(new D4(100)));
+        return new NumberAttribute(str, new Sb(), new C0320ic(new D4(100)));
     }
 
     public static StringAttribute customString(String str) {
-        return new StringAttribute(str, new C0770zn(200, "String attribute \"" + str + "\"", PublicLogger.getAnonymousInstance()), new Sb(), new C0319ic(new D4(100)));
+        return new StringAttribute(str, new C0771zn(200, "String attribute \"" + str + "\"", PublicLogger.getAnonymousInstance()), new Sb(), new C0320ic(new D4(100)));
     }
 
     public static FirstPartyDataEmailSha256Attribute emailHash() {
@@ -48,7 +47,7 @@ public final class Attribute {
     }
 
     public static FirstPartyDataPhoneSha256Attribute phoneHash() {
-        return new FirstPartyDataPhoneSha256Attribute(new Dl(new C0167cf()));
+        return new FirstPartyDataPhoneSha256Attribute(new Dl(new C0168cf()));
     }
 
     public static FirstPartyDataTelegramLoginSha256Attribute telegramLoginHash() {

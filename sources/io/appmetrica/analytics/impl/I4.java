@@ -1,15 +1,12 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public abstract class I4 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Li f593a;
+    public final Li f592a;
 
     public I4(Li li) {
-        this.f593a = li;
+        this.f592a = li;
     }
 
     public final Li a() {
-        return this.f593a;
+        return this.f592a;
     }
 }

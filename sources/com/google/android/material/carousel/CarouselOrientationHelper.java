@@ -4,52 +4,40 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes4.dex */
 abstract class CarouselOrientationHelper {
     final int orientation;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void containMaskWithinBounds(RectF rectF, RectF rectF2, RectF rectF3);
+    abstract void containMaskWithinBounds(RectF rectF, RectF rectF2, RectF rectF3);
 
     abstract int getDecoratedCrossAxisMeasurement(View view);
 
     abstract float getMaskMargins(RecyclerView.LayoutParams layoutParams);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract RectF getMaskRect(float f, float f2, float f3, float f4);
+    abstract RectF getMaskRect(float f, float f2, float f3, float f4);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getParentBottom();
+    abstract int getParentBottom();
 
     abstract int getParentEnd();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getParentLeft();
+    abstract int getParentLeft();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getParentRight();
+    abstract int getParentRight();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getParentStart();
+    abstract int getParentStart();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int getParentTop();
+    abstract int getParentTop();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void layoutDecoratedWithMargins(View view, int i, int i2);
+    abstract void layoutDecoratedWithMargins(View view, int i, int i2);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void moveMaskOnEdgeOutsideBounds(RectF rectF, RectF rectF2, RectF rectF3);
+    abstract void moveMaskOnEdgeOutsideBounds(RectF rectF, RectF rectF2, RectF rectF3);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void offsetChild(View view, Rect rect, float f, float f2);
+    abstract void offsetChild(View view, Rect rect, float f, float f2);
 
     private CarouselOrientationHelper(int i) {
         this.orientation = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CarouselOrientationHelper createOrientationHelper(CarouselLayoutManager carouselLayoutManager, int i) {
+    static CarouselOrientationHelper createOrientationHelper(CarouselLayoutManager carouselLayoutManager, int i) {
         if (i != 0) {
             if (i == 1) {
                 return createVerticalHelper(carouselLayoutManager);
@@ -60,60 +48,60 @@ abstract class CarouselOrientationHelper {
     }
 
     private static CarouselOrientationHelper createVerticalHelper(final CarouselLayoutManager carouselLayoutManager) {
-        return new CarouselOrientationHelper(1) { // from class: com.google.android.material.carousel.CarouselOrientationHelper.1
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+        return new CarouselOrientationHelper(1) {
+            @Override
             int getParentTop() {
                 return 0;
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentLeft() {
                 return carouselLayoutManager.getPaddingLeft();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentStart() {
                 return getParentTop();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentRight() {
                 return carouselLayoutManager.getWidth() - carouselLayoutManager.getPaddingRight();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentEnd() {
                 return getParentBottom();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentBottom() {
                 return carouselLayoutManager.getHeight();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getDecoratedCrossAxisMeasurement(View view) {
                 RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
                 return carouselLayoutManager.getDecoratedMeasuredWidth(view) + layoutParams.leftMargin + layoutParams.rightMargin;
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void layoutDecoratedWithMargins(View view, int i, int i2) {
                 int parentLeft = getParentLeft();
                 carouselLayoutManager.layoutDecoratedWithMargins(view, parentLeft, i, parentLeft + getDecoratedCrossAxisMeasurement(view), i2);
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public float getMaskMargins(RecyclerView.LayoutParams layoutParams) {
                 return layoutParams.topMargin + layoutParams.bottomMargin;
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public RectF getMaskRect(float f, float f2, float f3, float f4) {
                 return new RectF(0.0f, f3, f2, f - f3);
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void containMaskWithinBounds(RectF rectF, RectF rectF2, RectF rectF3) {
                 if (rectF2.top < rectF3.top && rectF2.bottom > rectF3.top) {
                     float f = rectF3.top - rectF2.top;
@@ -128,7 +116,7 @@ abstract class CarouselOrientationHelper {
                 rectF2.bottom = Math.max(rectF2.bottom - f2, rectF2.top);
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void moveMaskOnEdgeOutsideBounds(RectF rectF, RectF rectF2, RectF rectF3) {
                 if (rectF2.bottom <= rectF3.top) {
                     rectF.bottom = ((float) Math.floor(rectF.bottom)) - 1.0f;
@@ -140,7 +128,7 @@ abstract class CarouselOrientationHelper {
                 }
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void offsetChild(View view, Rect rect, float f, float f2) {
                 view.offsetTopAndBottom((int) (f2 - (rect.top + f)));
             }
@@ -148,60 +136,60 @@ abstract class CarouselOrientationHelper {
     }
 
     private static CarouselOrientationHelper createHorizontalHelper(final CarouselLayoutManager carouselLayoutManager) {
-        return new CarouselOrientationHelper(0) { // from class: com.google.android.material.carousel.CarouselOrientationHelper.2
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+        return new CarouselOrientationHelper(0) {
+            @Override
             int getParentLeft() {
                 return 0;
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentStart() {
                 return carouselLayoutManager.isLayoutRtl() ? getParentRight() : getParentLeft();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentRight() {
                 return carouselLayoutManager.getWidth();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentEnd() {
                 return carouselLayoutManager.isLayoutRtl() ? getParentLeft() : getParentRight();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentTop() {
                 return carouselLayoutManager.getPaddingTop();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getParentBottom() {
                 return carouselLayoutManager.getHeight() - carouselLayoutManager.getPaddingBottom();
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             int getDecoratedCrossAxisMeasurement(View view) {
                 RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
                 return carouselLayoutManager.getDecoratedMeasuredHeight(view) + layoutParams.topMargin + layoutParams.bottomMargin;
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void layoutDecoratedWithMargins(View view, int i, int i2) {
                 int parentTop = getParentTop();
                 carouselLayoutManager.layoutDecoratedWithMargins(view, i, parentTop, i2, parentTop + getDecoratedCrossAxisMeasurement(view));
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public float getMaskMargins(RecyclerView.LayoutParams layoutParams) {
                 return layoutParams.rightMargin + layoutParams.leftMargin;
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public RectF getMaskRect(float f, float f2, float f3, float f4) {
                 return new RectF(f4, 0.0f, f2 - f4, f);
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void containMaskWithinBounds(RectF rectF, RectF rectF2, RectF rectF3) {
                 if (rectF2.left < rectF3.left && rectF2.right > rectF3.left) {
                     float f = rectF3.left - rectF2.left;
@@ -216,7 +204,7 @@ abstract class CarouselOrientationHelper {
                 rectF2.right = Math.max(rectF2.right - f2, rectF2.left);
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void moveMaskOnEdgeOutsideBounds(RectF rectF, RectF rectF2, RectF rectF3) {
                 if (rectF2.right <= rectF3.left) {
                     rectF.right = ((float) Math.floor(rectF.right)) - 1.0f;
@@ -228,7 +216,7 @@ abstract class CarouselOrientationHelper {
                 }
             }
 
-            @Override // com.google.android.material.carousel.CarouselOrientationHelper
+            @Override
             public void offsetChild(View view, Rect rect, float f, float f2) {
                 view.offsetLeftAndRight((int) (f2 - (rect.left + f)));
             }

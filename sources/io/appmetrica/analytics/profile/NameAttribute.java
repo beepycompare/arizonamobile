@@ -1,12 +1,10 @@
 package io.appmetrica.analytics.profile;
 
-import io.appmetrica.analytics.impl.C0122am;
-import io.appmetrica.analytics.impl.C0599t8;
-import io.appmetrica.analytics.impl.C0770zn;
-/* loaded from: classes5.dex */
+import io.appmetrica.analytics.impl.C0123am;
+import io.appmetrica.analytics.impl.C0600t8;
+import io.appmetrica.analytics.impl.C0771zn;
 public class NameAttribute extends StringAttribute {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NameAttribute() {
-        super("appmetrica_name", new C0770zn(100, "Name attribute"), new C0599t8(), new C0122am());
+    NameAttribute() {
+        super("appmetrica_name", new C0771zn(100, "Name attribute"), new C0600t8(), new C0123am());
     }
 }

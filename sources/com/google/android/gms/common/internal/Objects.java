@@ -6,17 +6,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Objects {
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static final class ToStringHelper {
         private final List zza;
         private final Object zzb;
 
-        /* synthetic */ ToStringHelper(Object obj, byte[] bArr) {
+        ToStringHelper(Object obj, byte[] bArr) {
             Preconditions.checkNotNull(obj);
             this.zzb = obj;
             this.zza = new ArrayList();

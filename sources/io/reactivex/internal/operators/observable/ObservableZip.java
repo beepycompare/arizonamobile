@@ -13,7 +13,6 @@ import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableZip<T, R> extends Observable<R> {
     final int bufferSize;
     final boolean delayError;
@@ -29,7 +28,7 @@ public final class ObservableZip<T, R> extends Observable<R> {
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super R> observer) {
         int length;
         ObservableSource<? extends T>[] observableSourceArr = this.sources;
@@ -55,7 +54,6 @@ public final class ObservableZip<T, R> extends Observable<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ZipCoordinator<T, R> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = 2983708048395377667L;
         volatile boolean cancelled;
@@ -86,7 +84,7 @@ public final class ObservableZip<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -98,7 +96,7 @@ public final class ObservableZip<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -212,9 +210,7 @@ public final class ObservableZip<T, R> extends Observable<R> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ZipObserver<T, R> implements Observer<T> {
+    static final class ZipObserver<T, R> implements Observer<T> {
         volatile boolean done;
         Throwable error;
         final ZipCoordinator<T, R> parent;
@@ -226,25 +222,25 @@ public final class ObservableZip<T, R> extends Observable<R> {
             this.queue = new SpscLinkedArrayQueue<>(i);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.queue.offer(t);
             this.parent.drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             this.parent.drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             this.parent.drain();

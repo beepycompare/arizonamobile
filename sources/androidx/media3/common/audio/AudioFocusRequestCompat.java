@@ -10,7 +10,6 @@ import androidx.media3.common.audio.AudioFocusRequestCompat;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class AudioFocusRequestCompat {
     private final boolean acceptsDelayedFocusGain;
     private final AudioAttributes audioAttributes;
@@ -81,12 +80,10 @@ public final class AudioFocusRequestCompat {
         return Objects.hash(Integer.valueOf(this.focusGain), this.onAudioFocusChangeListener, this.focusChangeHandler, this.audioAttributes, Boolean.valueOf(this.pauseOnDuck));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioFocusRequest getAudioFocusRequest() {
+    AudioFocusRequest getAudioFocusRequest() {
         return (AudioFocusRequest) Preconditions.checkNotNull(this.frameworkAudioFocusRequest);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private boolean acceptsDelayedFocusGain;
         private AudioAttributes audioAttributes;
@@ -154,9 +151,7 @@ public final class AudioFocusRequestCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class OnAudioFocusChangeListenerHandlerCompat implements AudioManager.OnAudioFocusChangeListener {
+    private static class OnAudioFocusChangeListenerHandlerCompat implements AudioManager.OnAudioFocusChangeListener {
         private final Handler handler;
         private final AudioManager.OnAudioFocusChangeListener listener;
 
@@ -165,16 +160,14 @@ public final class AudioFocusRequestCompat {
             this.handler = Util.createHandler(handler.getLooper(), null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onAudioFocusChange$0$androidx-media3-common-audio-AudioFocusRequestCompat$OnAudioFocusChangeListenerHandlerCompat  reason: not valid java name */
-        public /* synthetic */ void m8820xd2a61c9d(int i) {
+        void m8820xd2a61c9d(int i) {
             this.listener.onAudioFocusChange(i);
         }
 
-        @Override // android.media.AudioManager.OnAudioFocusChangeListener
+        @Override
         public void onAudioFocusChange(final int i) {
-            Util.postOrRun(this.handler, new Runnable() { // from class: androidx.media3.common.audio.AudioFocusRequestCompat$OnAudioFocusChangeListenerHandlerCompat$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            Util.postOrRun(this.handler, new Runnable() {
+                @Override
                 public final void run() {
                     AudioFocusRequestCompat.OnAudioFocusChangeListenerHandlerCompat.this.m8820xd2a61c9d(i);
                 }

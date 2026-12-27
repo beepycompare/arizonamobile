@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.state;
 
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
-/* loaded from: classes2.dex */
 public class Dimension {
     Object mInitialValue;
     boolean mIsSuggested;
@@ -18,7 +17,6 @@ public class Dimension {
     public static final Object PERCENT_DIMENSION = new String("PERCENT_DIMENSION");
     public static final Object RATIO_DIMENSION = new String("RATIO_DIMENSION");
 
-    /* loaded from: classes2.dex */
     public enum Type {
         FIXED,
         WRAP,
@@ -222,8 +220,7 @@ public class Dimension {
         this.mValue = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getValue() {
+    int getValue() {
         return this.mValue;
     }
 

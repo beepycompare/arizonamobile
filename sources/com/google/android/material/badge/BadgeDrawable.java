@@ -27,7 +27,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
 import java.util.Locale;
-/* loaded from: classes4.dex */
 public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDrawableDelegate {
     public static final int BADGE_CONTENT_NOT_TRUNCATED = -2;
     public static final int BADGE_FIXED_EDGE_END = 1;
@@ -62,31 +61,28 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
     private final TextDrawableHelper textDrawableHelper;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface BadgeGravity {
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BadgeState.State getSavedState() {
+    BadgeState.State getSavedState() {
         return this.state.getOverridingState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static BadgeDrawable createFromSavedState(Context context, BadgeState.State state) {
+    static BadgeDrawable createFromSavedState(Context context, BadgeState.State state) {
         return new BadgeDrawable(context, 0, DEFAULT_THEME_ATTR, DEFAULT_STYLE, state);
     }
 
@@ -344,12 +340,12 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         updateBadgeCoordinates(view, weakReference2 != null ? weakReference2.get() : null);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.state.getAlpha();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.state.setAlpha(i);
         onAlphaUpdated();
@@ -360,17 +356,17 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.badgeBounds.height();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.badgeBounds.width();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (getBounds().isEmpty() || getAlpha() == 0 || !isVisible()) {
             return;
@@ -381,12 +377,12 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         }
     }
 
-    @Override // com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
+    @Override
     public void onTextSizeChange() {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable, com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
+    @Override
     public boolean onStateChange(int[] iArr) {
         return super.onStateChange(iArr);
     }
@@ -489,8 +485,7 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         return this.state.getHorizontalOffsetWithText();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAdditionalHorizontalOffset(int i) {
+    void setAdditionalHorizontalOffset(int i) {
         this.state.setAdditionalHorizontalOffset(i);
         updateCenterAndBounds();
     }
@@ -535,8 +530,7 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         return this.state.getLargeFontVerticalOffsetAdjustment();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAdditionalVerticalOffset(int i) {
+    void setAdditionalVerticalOffset(int i) {
         this.state.setAdditionalVerticalOffset(i);
         updateCenterAndBounds();
     }

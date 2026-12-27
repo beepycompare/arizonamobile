@@ -1,13 +1,13 @@
 package com.arizona.game.core;
-/* loaded from: classes3.dex */
 final class TouchpadClickStabilizer {
     static final float RADIUS = 48.0f;
     static final float TOP_ZONE = 0.35f;
     private final Anchor[] anchors = {new Anchor(), new Anchor()};
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Anchor {
+    TouchpadClickStabilizer() {
+    }
+
+    private static final class Anchor {
         boolean active;
         int id;
         boolean stabilized;
@@ -18,8 +18,7 @@ final class TouchpadClickStabilizer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void begin(TouchpadJitterFilter[] touchpadJitterFilterArr, float f) {
+    void begin(TouchpadJitterFilter[] touchpadJitterFilterArr, float f) {
         clear();
         for (TouchpadJitterFilter touchpadJitterFilter : touchpadJitterFilterArr) {
             if (touchpadJitterFilter.active) {
@@ -28,8 +27,7 @@ final class TouchpadClickStabilizer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void apply(int i, float f, float f2, float f3, float[] fArr) {
+    void apply(int i, float f, float f2, float f3, float[] fArr) {
         Anchor find = find(i);
         if (find == null) {
             find = add(i, f, f2, f3);
@@ -52,8 +50,7 @@ final class TouchpadClickStabilizer {
         fArr[1] = find.y + (f5 * f6);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void retain(TouchpadJitterFilter[] touchpadJitterFilterArr) {
+    void retain(TouchpadJitterFilter[] touchpadJitterFilterArr) {
         Anchor[] anchorArr;
         for (Anchor anchor : this.anchors) {
             if (anchor.active) {
@@ -68,8 +65,7 @@ final class TouchpadClickStabilizer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clear() {
+    void clear() {
         for (Anchor anchor : this.anchors) {
             anchor.active = false;
         }

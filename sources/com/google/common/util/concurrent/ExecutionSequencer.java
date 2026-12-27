@@ -8,15 +8,12 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ExecutionSequencer {
     private final AtomicReference<ListenableFuture<Void>> ref = new AtomicReference<>(Futures.immediateVoidFuture());
     @LazyInit
     private ThreadConfinedTaskQueue latestTaskQueue = new ThreadConfinedTaskQueue();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum RunningState {
+    enum RunningState {
         NOT_RUN,
         CANCELLED,
         STARTED
@@ -29,7 +26,6 @@ public final class ExecutionSequencer {
         return new ExecutionSequencer();
     }
 
-    /* loaded from: classes4.dex */
     private static final class ThreadConfinedTaskQueue {
         @CheckForNull
         Executor nextExecutor;
@@ -46,14 +42,14 @@ public final class ExecutionSequencer {
     public <T> ListenableFuture<T> submit(final Callable<T> callable, Executor executor) {
         Preconditions.checkNotNull(callable);
         Preconditions.checkNotNull(executor);
-        return submitAsync(new AsyncCallable<T>(this) { // from class: com.google.common.util.concurrent.ExecutionSequencer.1
-            final /* synthetic */ ExecutionSequencer this$0;
+        return submitAsync(new AsyncCallable<T>(this) {
+            final ExecutionSequencer this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.util.concurrent.AsyncCallable
+            @Override
             public ListenableFuture<T> call() throws Exception {
                 return Futures.immediateFuture(callable.call());
             }
@@ -68,14 +64,14 @@ public final class ExecutionSequencer {
         Preconditions.checkNotNull(callable);
         Preconditions.checkNotNull(executor);
         final TaskNonReentrantExecutor taskNonReentrantExecutor = new TaskNonReentrantExecutor(executor, this);
-        AsyncCallable<T> asyncCallable = new AsyncCallable<T>(this) { // from class: com.google.common.util.concurrent.ExecutionSequencer.2
-            final /* synthetic */ ExecutionSequencer this$0;
+        AsyncCallable<T> asyncCallable = new AsyncCallable<T>(this) {
+            final ExecutionSequencer this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.util.concurrent.AsyncCallable
+            @Override
             public ListenableFuture<T> call() throws Exception {
                 if (!taskNonReentrantExecutor.trySetStarted()) {
                     return Futures.immediateCancelledFuture();
@@ -92,8 +88,8 @@ public final class ExecutionSequencer {
         final TrustedListenableFutureTask create2 = TrustedListenableFutureTask.create(asyncCallable);
         andSet.addListener(create2, taskNonReentrantExecutor);
         final ListenableFuture<T> nonCancellationPropagating = Futures.nonCancellationPropagating(create2);
-        Runnable runnable = new Runnable() { // from class: com.google.common.util.concurrent.ExecutionSequencer$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 ExecutionSequencer.lambda$submitAsync$0(TrustedListenableFutureTask.this, create, andSet, nonCancellationPropagating, taskNonReentrantExecutor);
             }
@@ -103,8 +99,7 @@ public final class ExecutionSequencer {
         return nonCancellationPropagating;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$submitAsync$0(TrustedListenableFutureTask trustedListenableFutureTask, SettableFuture settableFuture, ListenableFuture listenableFuture, ListenableFuture listenableFuture2, TaskNonReentrantExecutor taskNonReentrantExecutor) {
+    static void lambda$submitAsync$0(TrustedListenableFutureTask trustedListenableFutureTask, SettableFuture settableFuture, ListenableFuture listenableFuture, ListenableFuture listenableFuture2, TaskNonReentrantExecutor taskNonReentrantExecutor) {
         if (trustedListenableFutureTask.isDone()) {
             settableFuture.setFuture(listenableFuture);
         } else if (listenableFuture2.isCancelled() && taskNonReentrantExecutor.trySetCancelled()) {
@@ -112,9 +107,7 @@ public final class ExecutionSequencer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class TaskNonReentrantExecutor extends AtomicReference<RunningState> implements Executor, Runnable {
+    private static final class TaskNonReentrantExecutor extends AtomicReference<RunningState> implements Executor, Runnable {
         @CheckForNull
         Executor delegate;
         @CheckForNull
@@ -131,7 +124,7 @@ public final class ExecutionSequencer {
             this.sequencer = sequencer;
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable task) {
             if (get() == RunningState.CANCELLED) {
                 this.delegate = null;
@@ -157,7 +150,7 @@ public final class ExecutionSequencer {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Executor executor;
             Thread currentThread = Thread.currentThread();
@@ -187,12 +180,10 @@ public final class ExecutionSequencer {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean trySetStarted() {
             return compareAndSet(RunningState.NOT_RUN, RunningState.STARTED);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean trySetCancelled() {
             return compareAndSet(RunningState.NOT_RUN, RunningState.CANCELLED);
         }

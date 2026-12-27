@@ -2,17 +2,17 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.common.collect.ImmutableList;
 import java.util.UUID;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzvo extends zzwv {
+final class zzvo extends zzwv {
     private ImmutableList zza;
     private ImmutableList zzb;
     private UUID zzc;
     private long zzd;
     private byte zze;
 
-    @Override // com.google.android.gms.internal.measurement.zzwv
+    zzvo() {
+    }
+
+    @Override
     public final zzwv zza(ImmutableList immutableList) {
         if (immutableList != null) {
             this.zza = immutableList;
@@ -21,7 +21,7 @@ public final class zzvo extends zzwv {
         throw new NullPointerException("Null spansNames");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwv
+    @Override
     public final zzwv zzb(ImmutableList immutableList) {
         if (immutableList != null) {
             this.zzb = immutableList;
@@ -30,7 +30,7 @@ public final class zzvo extends zzwv {
         throw new NullPointerException("Null extras");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwv
+    @Override
     public final zzwv zzc(UUID uuid) {
         if (uuid != null) {
             this.zzc = uuid;
@@ -39,14 +39,14 @@ public final class zzvo extends zzwv {
         throw new NullPointerException("Null rootTraceId");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwv
+    @Override
     public final zzwv zzd(long j) {
         this.zzd = -1L;
         this.zze = (byte) 1;
         return this;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwv
+    @Override
     public final zzww zze() {
         ImmutableList immutableList;
         ImmutableList immutableList2;

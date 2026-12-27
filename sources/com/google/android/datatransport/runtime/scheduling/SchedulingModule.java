@@ -10,14 +10,12 @@ import com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkSch
 import com.google.android.datatransport.runtime.scheduling.persistence.EventStore;
 import com.google.android.datatransport.runtime.time.Clock;
 @Module
-/* loaded from: classes4.dex */
 public abstract class SchedulingModule {
     @Binds
     abstract Scheduler scheduler(DefaultScheduler defaultScheduler);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Provides
-    public static WorkScheduler workScheduler(Context context, EventStore eventStore, SchedulerConfig schedulerConfig, Clock clock) {
+    static WorkScheduler workScheduler(Context context, EventStore eventStore, SchedulerConfig schedulerConfig, Clock clock) {
         return new JobInfoScheduler(context, eventStore, schedulerConfig);
     }
 }

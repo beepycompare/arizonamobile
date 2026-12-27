@@ -6,12 +6,8 @@ import android.os.Bundle;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class AccountPicker {
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class AccountChooserOptions {
         private Account zza;
         private ArrayList zzb;
@@ -20,8 +16,6 @@ public final class AccountPicker {
         private String zze;
         private Bundle zzf;
 
-        /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-        /* loaded from: classes4.dex */
         public static class Builder {
             private Account zza;
             private ArrayList zzb;
@@ -74,51 +68,51 @@ public final class AccountPicker {
             }
         }
 
-        final /* synthetic */ Account zza() {
+        final Account zza() {
             return this.zza;
         }
 
-        final /* synthetic */ void zzb(Account account) {
+        final void zzb(Account account) {
             this.zza = account;
         }
 
-        final /* synthetic */ ArrayList zzc() {
+        final ArrayList zzc() {
             return this.zzb;
         }
 
-        final /* synthetic */ void zzd(ArrayList arrayList) {
+        final void zzd(ArrayList arrayList) {
             this.zzb = arrayList;
         }
 
-        final /* synthetic */ ArrayList zze() {
+        final ArrayList zze() {
             return this.zzc;
         }
 
-        final /* synthetic */ void zzf(ArrayList arrayList) {
+        final void zzf(ArrayList arrayList) {
             this.zzc = arrayList;
         }
 
-        final /* synthetic */ boolean zzg() {
+        final boolean zzg() {
             return this.zzd;
         }
 
-        final /* synthetic */ void zzh(boolean z) {
+        final void zzh(boolean z) {
             this.zzd = z;
         }
 
-        final /* synthetic */ String zzi() {
+        final String zzi() {
             return this.zze;
         }
 
-        final /* synthetic */ void zzj(String str) {
+        final void zzj(String str) {
             this.zze = str;
         }
 
-        final /* synthetic */ Bundle zzk() {
+        final Bundle zzk() {
             return this.zzf;
         }
 
-        final /* synthetic */ void zzl(Bundle bundle) {
+        final void zzl(Bundle bundle) {
             this.zzf = bundle;
         }
     }

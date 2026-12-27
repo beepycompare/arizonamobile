@@ -3,11 +3,9 @@ package com.google.android.material.internal;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.SparseIntArray;
-/* loaded from: classes4.dex */
 public class ParcelableSparseIntArray extends SparseIntArray implements Parcelable {
-    public static final Parcelable.Creator<ParcelableSparseIntArray> CREATOR = new Parcelable.Creator<ParcelableSparseIntArray>() { // from class: com.google.android.material.internal.ParcelableSparseIntArray.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<ParcelableSparseIntArray> CREATOR = new Parcelable.Creator<ParcelableSparseIntArray>() {
+        @Override
         public ParcelableSparseIntArray createFromParcel(Parcel parcel) {
             int readInt = parcel.readInt();
             ParcelableSparseIntArray parcelableSparseIntArray = new ParcelableSparseIntArray(readInt);
@@ -21,14 +19,13 @@ public class ParcelableSparseIntArray extends SparseIntArray implements Parcelab
             return parcelableSparseIntArray;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public ParcelableSparseIntArray[] newArray(int i) {
             return new ParcelableSparseIntArray[i];
         }
     };
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -46,7 +43,7 @@ public class ParcelableSparseIntArray extends SparseIntArray implements Parcelab
         }
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int[] iArr = new int[size()];
         int[] iArr2 = new int[size()];

@@ -42,7 +42,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class ServerSideAdInsertionMediaSource extends BaseMediaSource implements MediaSource.MediaSourceCaller, MediaSourceEventListener, DrmSessionEventListener {
     private final AdPlaybackStateUpdater adPlaybackStateUpdater;
     private SharedMediaPeriod lastUsedMediaPeriod;
@@ -53,7 +52,6 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
     private final MediaSourceEventListener.EventDispatcher mediaSourceEventDispatcherWithoutId = createEventDispatcher(null);
     private final DrmSessionEventListener.EventDispatcher drmEventDispatcherWithoutId = createDrmEventDispatcher(null);
 
-    /* loaded from: classes3.dex */
     public interface AdPlaybackStateUpdater {
         boolean onAdPlaybackStateUpdateRequested(Timeline timeline);
     }
@@ -93,8 +91,8 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             if (handler == null) {
                 this.adPlaybackStates = immutableMap;
             } else {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.ServerSideAdInsertionMediaSource$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         ServerSideAdInsertionMediaSource.this.m8961x8b1696bf(immutableMap, timeline);
                     }
@@ -103,9 +101,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setAdPlaybackStates$0$androidx-media3-exoplayer-source-ads-ServerSideAdInsertionMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8961x8b1696bf(ImmutableMap immutableMap, Timeline timeline) {
+    void m8961x8b1696bf(ImmutableMap immutableMap, Timeline timeline) {
         AdPlaybackState adPlaybackState;
         for (SharedMediaPeriod sharedMediaPeriod : this.mediaPeriods.values()) {
             AdPlaybackState adPlaybackState2 = (AdPlaybackState) immutableMap.get(sharedMediaPeriod.periodUid);
@@ -121,22 +117,22 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         refreshSourceInfo(new ServerSideAdInsertionTimeline(timeline, immutableMap));
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaItem getMediaItem() {
         return this.mediaSource.getMediaItem();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return this.mediaSource.canUpdateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void updateMediaItem(MediaItem mediaItem) {
         this.mediaSource.updateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void prepareSourceInternal(TransferListener transferListener) {
         Handler createHandlerForCurrentLooper = Util.createHandlerForCurrentLooper();
         synchronized (this) {
@@ -147,23 +143,23 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         this.mediaSource.prepareSource(this, transferListener, getPlayerId());
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() throws IOException {
         this.mediaSource.maybeThrowSourceInfoRefreshError();
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void enableInternal() {
         this.mediaSource.enable(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void disableInternal() {
         releaseLastUsedMediaPeriod();
         this.mediaSource.disable(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
+    @Override
     public void onSourceInfoRefreshed(MediaSource mediaSource, Timeline timeline) {
         AdPlaybackStateUpdater adPlaybackStateUpdater = this.adPlaybackStateUpdater;
         if ((adPlaybackStateUpdater == null || !adPlaybackStateUpdater.onAdPlaybackStateUpdateRequested(timeline)) && !this.adPlaybackStates.isEmpty()) {
@@ -171,7 +167,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void releaseSourceInternal() {
         releaseLastUsedMediaPeriod();
         synchronized (this) {
@@ -182,7 +178,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         this.mediaSource.removeDrmEventListener(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         SharedMediaPeriod sharedMediaPeriod;
         Pair<Long, Object> pair = new Pair<>(Long.valueOf(mediaPeriodId.windowSequenceNumber), mediaPeriodId.periodUid);
@@ -216,7 +212,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         return mediaPeriodImpl;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         MediaPeriodImpl mediaPeriodImpl = (MediaPeriodImpl) mediaPeriod;
         mediaPeriodImpl.sharedPeriod.remove(mediaPeriodImpl);
@@ -230,7 +226,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+    @Override
     public void onDrmSessionAcquired(int i, MediaSource.MediaPeriodId mediaPeriodId, int i2) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, null, true);
         if (mediaPeriodForEvent == null) {
@@ -240,7 +236,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+    @Override
     public void onDrmKeysLoaded(int i, MediaSource.MediaPeriodId mediaPeriodId, KeyRequestInfo keyRequestInfo) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, null, false);
         if (mediaPeriodForEvent == null) {
@@ -250,7 +246,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+    @Override
     public void onDrmSessionManagerError(int i, MediaSource.MediaPeriodId mediaPeriodId, Exception exc) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, null, false);
         if (mediaPeriodForEvent == null) {
@@ -260,7 +256,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+    @Override
     public void onDrmKeysRestored(int i, MediaSource.MediaPeriodId mediaPeriodId) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, null, false);
         if (mediaPeriodForEvent == null) {
@@ -270,7 +266,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+    @Override
     public void onDrmKeysRemoved(int i, MediaSource.MediaPeriodId mediaPeriodId) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, null, false);
         if (mediaPeriodForEvent == null) {
@@ -280,7 +276,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+    @Override
     public void onDrmSessionReleased(int i, MediaSource.MediaPeriodId mediaPeriodId) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, null, false);
         if (mediaPeriodForEvent == null) {
@@ -290,7 +286,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+    @Override
     public void onLoadStarted(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, int i2) {
         if (i2 == 0) {
             MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, mediaLoadData, true);
@@ -303,7 +299,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+    @Override
     public void onLoadCompleted(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, mediaLoadData, true);
         if (mediaPeriodForEvent == null) {
@@ -314,7 +310,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         mediaPeriodForEvent.mediaSourceEventDispatcher.loadCompleted(loadEventInfo, correctMediaLoadData(mediaPeriodForEvent, mediaLoadData, (AdPlaybackState) Preconditions.checkNotNull(this.adPlaybackStates.get(mediaPeriodForEvent.mediaPeriodId.periodUid))));
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+    @Override
     public void onLoadCanceled(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, mediaLoadData, true);
         if (mediaPeriodForEvent == null) {
@@ -325,7 +321,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         mediaPeriodForEvent.mediaSourceEventDispatcher.loadCanceled(loadEventInfo, correctMediaLoadData(mediaPeriodForEvent, mediaLoadData, (AdPlaybackState) Preconditions.checkNotNull(this.adPlaybackStates.get(mediaPeriodForEvent.mediaPeriodId.periodUid))));
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+    @Override
     public void onLoadError(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, mediaLoadData, true);
         if (mediaPeriodForEvent == null) {
@@ -338,7 +334,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         mediaPeriodForEvent.mediaSourceEventDispatcher.loadError(loadEventInfo, correctMediaLoadData(mediaPeriodForEvent, mediaLoadData, (AdPlaybackState) Preconditions.checkNotNull(this.adPlaybackStates.get(mediaPeriodForEvent.mediaPeriodId.periodUid))), iOException, z);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+    @Override
     public void onUpstreamDiscarded(int i, MediaSource.MediaPeriodId mediaPeriodId, MediaLoadData mediaLoadData) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, mediaLoadData, false);
         if (mediaPeriodForEvent == null) {
@@ -348,7 +344,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+    @Override
     public void onDownstreamFormatChanged(int i, MediaSource.MediaPeriodId mediaPeriodId, MediaLoadData mediaLoadData) {
         MediaPeriodImpl mediaPeriodForEvent = getMediaPeriodForEvent(mediaPeriodId, mediaLoadData, false);
         if (mediaPeriodForEvent == null) {
@@ -388,7 +384,6 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         return (MediaPeriodImpl) list.get(0).mediaPeriods.get(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long getMediaPeriodEndPositionUs(MediaPeriodImpl mediaPeriodImpl, AdPlaybackState adPlaybackState) {
         MediaSource.MediaPeriodId mediaPeriodId = mediaPeriodImpl.mediaPeriodId;
         if (mediaPeriodId.isAd()) {
@@ -408,7 +403,6 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MediaLoadData correctMediaLoadData(MediaPeriodImpl mediaPeriodImpl, MediaLoadData mediaLoadData, AdPlaybackState adPlaybackState) {
         return new MediaLoadData(mediaLoadData.dataType, mediaLoadData.trackType, mediaLoadData.trackFormat, mediaLoadData.trackSelectionReason, mediaLoadData.trackSelectionData, correctMediaLoadDataPositionMs(mediaLoadData.mediaStartTimeMs, mediaPeriodImpl, adPlaybackState), correctMediaLoadDataPositionMs(mediaLoadData.mediaEndTimeMs, mediaPeriodImpl, adPlaybackState));
     }
@@ -428,9 +422,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         return Util.usToMs(mediaPeriodPositionUsForContent);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SharedMediaPeriod implements MediaPeriod.Callback {
+    private static final class SharedMediaPeriod implements MediaPeriod.Callback {
         private final MediaPeriod actualMediaPeriod;
         private AdPlaybackState adPlaybackState;
         private boolean hasStartedPreparing;
@@ -666,7 +658,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             this.activeLoads.remove(Long.valueOf(loadEventInfo.loadTaskId));
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+        @Override
         public void onPrepared(MediaPeriod mediaPeriod) {
             this.isPrepared = true;
             for (int i = 0; i < this.mediaPeriods.size(); i++) {
@@ -674,7 +666,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+        @Override
         public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
             MediaPeriodImpl mediaPeriodImpl = this.loadingPeriod;
             if (mediaPeriodImpl == null) {
@@ -737,7 +729,6 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ServerSideAdInsertionTimeline extends ForwardingTimeline {
         private final ImmutableMap<Object, AdPlaybackState> adPlaybackStates;
 
@@ -752,7 +743,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             this.adPlaybackStates = immutableMap;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
             super.getWindow(i, window, j);
             Timeline.Period period = new Timeline.Period();
@@ -772,7 +763,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             return window;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
             long mediaPeriodPositionUsForContent;
             super.getPeriod(i, period, true);
@@ -801,9 +792,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class MediaPeriodImpl implements MediaPeriod {
+    static final class MediaPeriodImpl implements MediaPeriod {
         public MediaPeriod.Callback callback;
         public final DrmSessionEventListener.EventDispatcher drmEventDispatcher;
         public boolean[] hasNotifiedDownstreamFormatChange = new boolean[0];
@@ -813,7 +802,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         public final MediaSourceEventListener.EventDispatcher mediaSourceEventDispatcher;
         public final SharedMediaPeriod sharedPeriod;
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long setEndPositionUs(long j) {
             return Long.MIN_VALUE;
         }
@@ -833,28 +822,28 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             this.isPrepared = true;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public void prepare(MediaPeriod.Callback callback, long j) {
             this.callback = callback;
             this.sharedPeriod.prepare(this, j);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public void maybeThrowPrepareError() throws IOException {
             this.sharedPeriod.maybeThrowPrepareError();
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public TrackGroupArray getTrackGroups() {
             return this.sharedPeriod.getTrackGroups();
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public List<StreamKey> getStreamKeys(List<ExoTrackSelection> list) {
             return this.sharedPeriod.getStreamKeys(list);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
             if (this.hasNotifiedDownstreamFormatChange.length == 0) {
                 this.hasNotifiedDownstreamFormatChange = new boolean[sampleStreamArr.length];
@@ -862,55 +851,53 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             return this.sharedPeriod.selectTracks(this, exoTrackSelectionArr, zArr, sampleStreamArr, zArr2, j);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public void discardBuffer(long j, boolean z) {
             this.sharedPeriod.discardBuffer(this, j, z);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long readDiscontinuity() {
             return this.sharedPeriod.readDiscontinuity(this);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long seekToUs(long j) {
             return this.sharedPeriod.seekToUs(this, j);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
             return this.sharedPeriod.getAdjustedSeekPositionUs(this, j, seekParameters);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public long getBufferedPositionUs() {
             return this.sharedPeriod.getBufferedPositionUs(this);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public long getNextLoadPositionUs() {
             return this.sharedPeriod.getNextLoadPositionUs(this);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public boolean continueLoading(LoadingInfo loadingInfo) {
             return this.sharedPeriod.continueLoading(this, loadingInfo);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public boolean isLoading() {
             return this.sharedPeriod.isLoading(this);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public void reevaluateBuffer(long j) {
             this.sharedPeriod.reevaluateBuffer(this, j);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SampleStreamImpl implements SampleStream {
+    private static final class SampleStreamImpl implements SampleStream {
         private final MediaPeriodImpl mediaPeriod;
         private final int streamIndex;
 
@@ -919,22 +906,22 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
             this.streamIndex = i;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return this.mediaPeriod.sharedPeriod.isReady(this.streamIndex);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() throws IOException {
             this.mediaPeriod.sharedPeriod.maybeThrowError(this.streamIndex);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             return this.mediaPeriod.sharedPeriod.readData(this.mediaPeriod, this.streamIndex, formatHolder, decoderInputBuffer, i);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             return this.mediaPeriod.sharedPeriod.skipData(this.mediaPeriod, this.streamIndex, j);
         }

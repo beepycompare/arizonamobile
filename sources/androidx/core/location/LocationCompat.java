@@ -8,7 +8,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes2.dex */
 public final class LocationCompat {
     public static final String EXTRA_BEARING_ACCURACY = "bearingAccuracy";
     public static final String EXTRA_IS_MOCK = "mockLocation";
@@ -39,7 +38,7 @@ public final class LocationCompat {
         if (Build.VERSION.SDK_INT >= 26) {
             return Api26Impl.hasVerticalAccuracy(location);
         }
-        return containsExtra(location, "verticalAccuracy");
+        return containsExtra(location, EXTRA_VERTICAL_ACCURACY);
     }
 
     public static float getVerticalAccuracyMeters(Location location) {
@@ -50,14 +49,14 @@ public final class LocationCompat {
         if (extras == null) {
             return 0.0f;
         }
-        return extras.getFloat("verticalAccuracy", 0.0f);
+        return extras.getFloat(EXTRA_VERTICAL_ACCURACY, 0.0f);
     }
 
     public static void setVerticalAccuracyMeters(Location location, float f) {
         if (Build.VERSION.SDK_INT >= 26) {
             Api26Impl.setVerticalAccuracyMeters(location, f);
         } else {
-            getOrCreateExtras(location).putFloat("verticalAccuracy", f);
+            getOrCreateExtras(location).putFloat(EXTRA_VERTICAL_ACCURACY, f);
         }
     }
 
@@ -71,7 +70,7 @@ public final class LocationCompat {
         } else if (Build.VERSION.SDK_INT >= 26) {
             Api26Impl.removeVerticalAccuracy(location);
         } else {
-            removeExtra(location, "verticalAccuracy");
+            removeExtra(location, EXTRA_VERTICAL_ACCURACY);
         }
     }
 
@@ -238,7 +237,6 @@ public final class LocationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api34Impl {
         private Api34Impl() {
         }
@@ -276,7 +274,6 @@ public final class LocationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api33Impl {
         private Api33Impl() {
         }
@@ -294,7 +291,6 @@ public final class LocationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api29Impl {
         private Api29Impl() {
         }
@@ -324,9 +320,7 @@ public final class LocationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    private static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -481,7 +475,6 @@ public final class LocationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api26Impl {
         private Api26Impl() {
         }
@@ -630,7 +623,6 @@ public final class LocationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api31Impl {
         private Api31Impl() {
         }

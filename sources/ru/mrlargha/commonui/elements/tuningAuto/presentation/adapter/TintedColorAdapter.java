@@ -11,21 +11,19 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.databinding.ItemTuningSelectColorBinding;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.SelectedColors;
-/* compiled from: TintedColorAdapter.kt */
 @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 \u00112\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0001\u0011B!\u0012\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005¢\u0006\u0004\b\b\u0010\tJ\u0018\u0010\n\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u0006H\u0016J\u0018\u0010\u000e\u001a\u00020\u00072\u0006\u0010\u000f\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0006H\u0016R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/tuningAuto/domain/SelectedColors;", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorViewHolder;", "onItemClicked", "Lkotlin/Function2;", "", "", "<init>", "(Lkotlin/jvm/functions/Function2;)V", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class TintedColorAdapter extends ListAdapter<SelectedColors, TintedColorViewHolder> {
     private final Function2<SelectedColors, Integer, Unit> onItemClicked;
     public static final Companion Companion = new Companion(null);
-    private static final TintedColorAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<SelectedColors>() { // from class: ru.mrlargha.commonui.elements.tuningAuto.presentation.adapter.TintedColorAdapter$Companion$COMPARATOR$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final TintedColorAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<SelectedColors>() {
+        @Override
         public boolean areItemsTheSame(SelectedColors oldItem, SelectedColors newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return oldItem.getColor() == newItem.getColor();
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(SelectedColors oldItem, SelectedColors newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -33,15 +31,13 @@ public final class TintedColorAdapter extends ListAdapter<SelectedColors, Tinted
         }
     };
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public TintedColorAdapter(Function2<? super SelectedColors, ? super Integer, Unit> onItemClicked) {
         super(COMPARATOR);
         Intrinsics.checkNotNullParameter(onItemClicked, "onItemClicked");
         this.onItemClicked = onItemClicked;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public TintedColorViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         ItemTuningSelectColorBinding inflate = ItemTuningSelectColorBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
@@ -49,7 +45,7 @@ public final class TintedColorAdapter extends ListAdapter<SelectedColors, Tinted
         return new TintedColorViewHolder(inflate, this.onItemClicked);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(TintedColorViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         SelectedColors item = getItem(i);
@@ -57,11 +53,9 @@ public final class TintedColorAdapter extends ListAdapter<SelectedColors, Tinted
         holder.bind(item);
     }
 
-    /* compiled from: TintedColorAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorAdapter$Companion;", "", "<init>", "()V", "COMPARATOR", "ru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorAdapter$Companion$COMPARATOR$1", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorAdapter$Companion$COMPARATOR$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

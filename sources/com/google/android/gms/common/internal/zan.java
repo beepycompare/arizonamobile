@@ -10,8 +10,6 @@ import com.google.android.gms.common.api.GoogleApiClient;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicInteger;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zan implements Handler.Callback {
     private final zam zab;
     private final Handler zah;
@@ -28,7 +26,7 @@ public final class zan implements Handler.Callback {
         this.zah = new com.google.android.gms.internal.base.zao(looper, this);
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     public final boolean handleMessage(Message message) {
         if (message.what == 1) {
             GoogleApiClient.ConnectionCallbacks connectionCallbacks = (GoogleApiClient.ConnectionCallbacks) message.obj;

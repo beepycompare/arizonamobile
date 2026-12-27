@@ -2,7 +2,6 @@ package com.google.android.material.radiobutton;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.RippleDrawable;
@@ -11,10 +10,6 @@ import androidx.appcompat.widget.AppCompatRadioButton;
 import androidx.core.widget.CompoundButtonCompat;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.resources.MaterialResources;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class MaterialRadioButton extends AppCompatRadioButton {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_CompoundButton_RadioButton;
     private static final int[][] ENABLED_CHECKED_STATES = {new int[]{16842910, 16842912}, new int[]{16842910, -16842912}, new int[]{-16842910, 16842912}, new int[]{-16842910, -16842912}};
@@ -29,26 +24,47 @@ public class MaterialRadioButton extends AppCompatRadioButton {
         this(context, attributeSet, androidx.appcompat.R.attr.radioButtonStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialRadioButton(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        Context context2 = getContext();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.MaterialRadioButton, i, i2, new int[0]);
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialRadioButton_buttonTint)) {
-            CompoundButtonCompat.setButtonTintList(this, MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.MaterialRadioButton_buttonTint));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.MaterialRadioButton_rippleColor)) {
-            setRippleColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.MaterialRadioButton_rippleColor));
-        }
-        this.useMaterialThemeColors = obtainStyledAttributes.getBoolean(R.styleable.MaterialRadioButton_useMaterialThemeColors, false);
-        obtainStyledAttributes.recycle();
+    public MaterialRadioButton(android.content.Context r7, android.util.AttributeSet r8, int r9) {
+        /*
+            r6 = this;
+            int r4 = com.google.android.material.radiobutton.MaterialRadioButton.DEF_STYLE_RES
+            android.content.Context r7 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r7, r8, r9, r4)
+            r6.<init>(r7, r8, r9)
+            android.content.Context r0 = r6.getContext()
+            int[] r2 = com.google.android.material.R.styleable.MaterialRadioButton
+            r7 = 0
+            int[] r5 = new int[r7]
+            r1 = r8
+            r3 = r9
+            android.content.res.TypedArray r8 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r9 = com.google.android.material.R.styleable.MaterialRadioButton_buttonTint
+            boolean r9 = r8.hasValue(r9)
+            if (r9 == 0) goto L29
+            int r9 = com.google.android.material.R.styleable.MaterialRadioButton_buttonTint
+            android.content.res.ColorStateList r9 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r8, r9)
+            androidx.core.widget.CompoundButtonCompat.setButtonTintList(r6, r9)
+        L29:
+            int r9 = com.google.android.material.R.styleable.MaterialRadioButton_rippleColor
+            boolean r9 = r8.hasValue(r9)
+            if (r9 == 0) goto L3a
+            int r9 = com.google.android.material.R.styleable.MaterialRadioButton_rippleColor
+            android.content.res.ColorStateList r9 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r8, r9)
+            r6.setRippleColor(r9)
+        L3a:
+            int r9 = com.google.android.material.R.styleable.MaterialRadioButton_useMaterialThemeColors
+            boolean r7 = r8.getBoolean(r9, r7)
+            r6.useMaterialThemeColors = r7
+            r8.recycle()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.radiobutton.MaterialRadioButton.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.useMaterialThemeColors && CompoundButtonCompat.getButtonTintList(this) == null) {

@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstream<T, R> {
     final Callable<? extends MaybeSource<? extends R>> onCompleteSupplier;
     final Function<? super Throwable, ? extends MaybeSource<? extends R>> onErrorMapper;
@@ -23,12 +22,11 @@ public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstr
         this.onCompleteSupplier = callable;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         this.source.subscribe(new FlatMapMaybeObserver(maybeObserver, this.onSuccessMapper, this.onErrorMapper, this.onCompleteSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapMaybeObserver<T, R> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable {
         private static final long serialVersionUID = 4375739915521278546L;
         final MaybeObserver<? super R> downstream;
@@ -44,18 +42,18 @@ public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstr
             this.onCompleteSupplier = callable;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -63,7 +61,7 @@ public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstr
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 ((MaybeSource) ObjectHelper.requireNonNull(this.onSuccessMapper.apply(t), "The onSuccessMapper returned a null MaybeSource")).subscribe(new InnerObserver());
@@ -73,7 +71,7 @@ public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstr
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             try {
                 ((MaybeSource) ObjectHelper.requireNonNull(this.onErrorMapper.apply(th), "The onErrorMapper returned a null MaybeSource")).subscribe(new InnerObserver());
@@ -83,7 +81,7 @@ public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstr
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             try {
                 ((MaybeSource) ObjectHelper.requireNonNull(this.onCompleteSupplier.call(), "The onCompleteSupplier returned a null MaybeSource")).subscribe(new InnerObserver());
@@ -93,27 +91,26 @@ public final class MaybeFlatMapNotification<T, R> extends AbstractMaybeWithUpstr
             }
         }
 
-        /* loaded from: classes5.dex */
         final class InnerObserver implements MaybeObserver<R> {
             InnerObserver() {
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(FlatMapMaybeObserver.this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(R r) {
                 FlatMapMaybeObserver.this.downstream.onSuccess(r);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 FlatMapMaybeObserver.this.downstream.onError(th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 FlatMapMaybeObserver.this.downstream.onComplete();
             }

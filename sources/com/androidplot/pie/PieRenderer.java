@@ -10,7 +10,6 @@ import com.androidplot.ui.SeriesBundle;
 import com.androidplot.ui.SeriesRenderer;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PieRenderer extends SeriesRenderer<PieChart, Segment, SegmentFormatter> {
     private static final float FULL_PIE_DEGS = 360.0f;
     private static final float HALF_PIE_DEGS = 180.0f;
@@ -19,7 +18,6 @@ public class PieRenderer extends SeriesRenderer<PieChart, Segment, SegmentFormat
     private float extentDegs;
     private float startDegs;
 
-    /* loaded from: classes3.dex */
     public enum DonutMode {
         PERCENT,
         PIXELS
@@ -42,8 +40,7 @@ public class PieRenderer extends SeriesRenderer<PieChart, Segment, SegmentFormat
         return (rectF.width() < rectF.height() ? rectF.width() : rectF.height()) / 2.0f;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void onRender(Canvas canvas, RectF rectF, Segment segment, SegmentFormatter segmentFormatter, RenderStack renderStack) {
         renderStack.disable(getClass());
         float radius = getRadius(rectF);
@@ -135,11 +132,8 @@ public class PieRenderer extends SeriesRenderer<PieChart, Segment, SegmentFormat
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.pie.PieRenderer$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$pie$PieRenderer$DonutMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$pie$PieRenderer$DonutMode;
 
         static {
             int[] iArr = new int[DonutMode.values().length];
@@ -159,8 +153,7 @@ public class PieRenderer extends SeriesRenderer<PieChart, Segment, SegmentFormat
         canvas.drawText(segment.getTitle(), pointF.x, pointF.y, segmentFormatter.getLabelPaint());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void doDrawLegendIcon(Canvas canvas, RectF rectF, SegmentFormatter segmentFormatter) {
         throw new UnsupportedOperationException("Not yet implemented.");
     }

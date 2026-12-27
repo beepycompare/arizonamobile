@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_ApplicationExitInfo_BuildIdMappingForArch extends CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch {
     private final String arch;
     private final String buildId;
@@ -13,17 +12,17 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo_BuildIdMappingForArc
         this.buildId = str3;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch
+    @Override
     public String getArch() {
         return this.arch;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch
+    @Override
     public String getLibraryName() {
         return this.libraryName;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch
+    @Override
     public String getBuildId() {
         return this.buildId;
     }
@@ -49,14 +48,15 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo_BuildIdMappingForArc
         return this.buildId.hashCode() ^ ((((this.arch.hashCode() ^ 1000003) * 1000003) ^ this.libraryName.hashCode()) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder {
+    static final class Builder extends CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder {
         private String arch;
         private String buildId;
         private String libraryName;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder setArch(String str) {
             if (str == null) {
                 throw new NullPointerException("Null arch");
@@ -65,7 +65,7 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo_BuildIdMappingForArc
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder setLibraryName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null libraryName");
@@ -74,7 +74,7 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo_BuildIdMappingForArc
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder setBuildId(String str) {
             if (str == null) {
                 throw new NullPointerException("Null buildId");
@@ -83,7 +83,7 @@ final class AutoValue_CrashlyticsReport_ApplicationExitInfo_BuildIdMappingForArc
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch.Builder
+        @Override
         public CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch build() {
             if (this.arch == null || this.libraryName == null || this.buildId == null) {
                 StringBuilder sb = new StringBuilder();

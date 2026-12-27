@@ -3,11 +3,8 @@ package com.google.android.gms.measurement.internal;
 import com.google.android.gms.common.internal.Preconditions;
 import java.lang.Thread;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzhw implements Thread.UncaughtExceptionHandler {
-    final /* synthetic */ zzhz zza;
+final class zzhw implements Thread.UncaughtExceptionHandler {
+    final zzhz zza;
     private final String zzb;
 
     public zzhw(zzhz zzhzVar, String str) {
@@ -17,7 +14,7 @@ public final class zzhw implements Thread.UncaughtExceptionHandler {
         this.zzb = str;
     }
 
-    @Override // java.lang.Thread.UncaughtExceptionHandler
+    @Override
     public final synchronized void uncaughtException(Thread thread, Throwable th) {
         this.zza.zzu.zzaW().zzb().zzb(this.zzb, th);
     }

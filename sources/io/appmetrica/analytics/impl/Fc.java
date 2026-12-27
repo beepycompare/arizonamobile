@@ -1,21 +1,18 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Fc implements L9 {
+    public final A5 f548a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final A5 f549a;
-
-    public Fc(P9 p9, C0159c7 c0159c7, C0272gh c0272gh, F4 f4, C0260g5 c0260g5, C0684wf c0684wf) {
-        Ec ec = new Ec(c0159c7, c0272gh, this, f4, c0684wf);
-        this.f549a = new A5(p9, ec.a(), ec.b(), c0260g5);
+    public Fc(P9 p9, C0160c7 c0160c7, C0273gh c0273gh, F4 f4, C0261g5 c0261g5, C0685wf c0685wf) {
+        Ec ec = new Ec(c0160c7, c0273gh, this, f4, c0685wf);
+        this.f548a = new A5(p9, ec.a(), ec.b(), c0261g5);
     }
 
-    @Override // io.appmetrica.analytics.impl.L9
+    @Override
     public final K9 a() {
-        return this.f549a;
+        return this.f548a;
     }
 
     public final A5 b() {
-        return this.f549a;
+        return this.f548a;
     }
 }

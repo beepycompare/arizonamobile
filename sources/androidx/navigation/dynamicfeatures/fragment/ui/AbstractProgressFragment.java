@@ -30,9 +30,7 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AbstractProgressFragment.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\t\n\u0002\b\b\b&\u0018\u0000 /2\u00020\u0001:\u0002/0B\t\b\u0016¢\u0006\u0004\b\u0002\u0010\u0003B\u0011\b\u0016\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0002\u0010\u0006J\u0012\u0010\u001c\u001a\u00020\u001d2\b\u0010\u001e\u001a\u0004\u0018\u00010\u0012H\u0016J\u001a\u0010\u001f\u001a\u00020\u001d2\u0006\u0010 \u001a\u00020!2\b\u0010\u001e\u001a\u0004\u0018\u00010\u0012H\u0016J\r\u0010\"\u001a\u00020\u001dH\u0000¢\u0006\u0002\b#J\u0010\u0010$\u001a\u00020\u001d2\u0006\u0010%\u001a\u00020\u0012H\u0016J\"\u0010&\u001a\u00020\u001d2\b\b\u0001\u0010'\u001a\u00020\u00052\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020)H$J\b\u0010+\u001a\u00020\u001dH$J\u0012\u0010,\u001a\u00020\u001d2\b\b\u0001\u0010-\u001a\u00020\u0005H$J\b\u0010.\u001a\u00020\u001dH\u0014R\u001b\u0010\u0007\u001a\u00020\b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u000b\u0010\f\u001a\u0004\b\t\u0010\nR\u001b\u0010\r\u001a\u00020\u00058BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0010\u0010\f\u001a\u0004\b\u000e\u0010\u000fR\u001d\u0010\u0011\u001a\u0004\u0018\u00010\u00128BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0015\u0010\f\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0018\u001a\u0010\u0012\f\u0012\n \u001b*\u0004\u0018\u00010\u001a0\u001a0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Landroidx/navigation/dynamicfeatures/fragment/ui/AbstractProgressFragment;", "Landroidx/fragment/app/Fragment;", "<init>", "()V", "contentLayoutId", "", "(I)V", "installViewModel", "Landroidx/navigation/dynamicfeatures/fragment/ui/InstallViewModel;", "getInstallViewModel", "()Landroidx/navigation/dynamicfeatures/fragment/ui/InstallViewModel;", "installViewModel$delegate", "Lkotlin/Lazy;", "destinationId", "getDestinationId", "()I", "destinationId$delegate", "destinationArgs", "Landroid/os/Bundle;", "getDestinationArgs", "()Landroid/os/Bundle;", "destinationArgs$delegate", "navigated", "", "intentSenderLauncher", "Landroidx/activity/result/ActivityResultLauncher;", "Landroidx/activity/result/IntentSenderRequest;", "kotlin.jvm.PlatformType", "onCreate", "", "savedInstanceState", "onViewCreated", "view", "Landroid/view/View;", "navigate", "navigate$navigation_dynamic_features_fragment_release", "onSaveInstanceState", "outState", "onProgress", "status", "bytesDownloaded", "", "bytesTotal", "onCancelled", "onFailed", "errorCode", "onInstalled", "Companion", "StateObserver", "navigation-dynamic-features-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public abstract class AbstractProgressFragment extends Fragment {
     public static final Companion Companion = new Companion(null);
     private static final int INSTALL_REQUEST_CODE = 1;
@@ -52,11 +50,9 @@ public abstract class AbstractProgressFragment extends Fragment {
 
     protected abstract void onProgress(int i, long j, long j2);
 
-    /* compiled from: AbstractProgressFragment.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Landroidx/navigation/dynamicfeatures/fragment/ui/AbstractProgressFragment$Companion;", "", "<init>", "()V", "INSTALL_REQUEST_CODE", "", "TAG", "", "navigation-dynamic-features-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -68,8 +64,7 @@ public abstract class AbstractProgressFragment extends Fragment {
         return (InstallViewModel) this.installViewModel$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final InstallViewModel installViewModel_delegate$lambda$0(AbstractProgressFragment abstractProgressFragment) {
+    static final InstallViewModel installViewModel_delegate$lambda$0(AbstractProgressFragment abstractProgressFragment) {
         ViewModelStore viewModelStore = abstractProgressFragment.getViewModelStore();
         Intrinsics.checkNotNullExpressionValue(viewModelStore, "<get-viewModelStore>(...)");
         ViewModelProvider.Factory factory = InstallViewModel.Companion.getFACTORY();
@@ -87,30 +82,30 @@ public abstract class AbstractProgressFragment extends Fragment {
     }
 
     public AbstractProgressFragment() {
-        this.installViewModel$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.installViewModel$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return AbstractProgressFragment.installViewModel_delegate$lambda$0(AbstractProgressFragment.this);
             }
         });
-        this.destinationId$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        this.destinationId$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 int i;
                 i = AbstractProgressFragment.this.requireArguments().getInt(Constants.DESTINATION_ID);
                 return Integer.valueOf(i);
             }
         });
-        this.destinationArgs$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.destinationArgs$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 Bundle bundle;
                 bundle = AbstractProgressFragment.this.requireArguments().getBundle(Constants.DESTINATION_ARGS);
                 return bundle;
             }
         });
-        ActivityResultLauncher<IntentSenderRequest> registerForActivityResult = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), new ActivityResultCallback() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda3
-            @Override // androidx.activity.result.ActivityResultCallback
+        ActivityResultLauncher<IntentSenderRequest> registerForActivityResult = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), new ActivityResultCallback() {
+            @Override
             public final void onActivityResult(Object obj) {
                 AbstractProgressFragment.intentSenderLauncher$lambda$3(AbstractProgressFragment.this, (ActivityResult) obj);
             }
@@ -121,30 +116,30 @@ public abstract class AbstractProgressFragment extends Fragment {
 
     public AbstractProgressFragment(int i) {
         super(i);
-        this.installViewModel$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.installViewModel$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return AbstractProgressFragment.installViewModel_delegate$lambda$0(AbstractProgressFragment.this);
             }
         });
-        this.destinationId$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        this.destinationId$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 int i2;
                 i2 = AbstractProgressFragment.this.requireArguments().getInt(Constants.DESTINATION_ID);
                 return Integer.valueOf(i2);
             }
         });
-        this.destinationArgs$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.destinationArgs$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 Bundle bundle;
                 bundle = AbstractProgressFragment.this.requireArguments().getBundle(Constants.DESTINATION_ARGS);
                 return bundle;
             }
         });
-        ActivityResultLauncher<IntentSenderRequest> registerForActivityResult = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), new ActivityResultCallback() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$$ExternalSyntheticLambda3
-            @Override // androidx.activity.result.ActivityResultCallback
+        ActivityResultLauncher<IntentSenderRequest> registerForActivityResult = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), new ActivityResultCallback() {
+            @Override
             public final void onActivityResult(Object obj) {
                 AbstractProgressFragment.intentSenderLauncher$lambda$3(AbstractProgressFragment.this, (ActivityResult) obj);
             }
@@ -153,14 +148,13 @@ public abstract class AbstractProgressFragment extends Fragment {
         this.intentSenderLauncher = registerForActivityResult;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void intentSenderLauncher$lambda$3(AbstractProgressFragment abstractProgressFragment, ActivityResult activityResult) {
+    static final void intentSenderLauncher$lambda$3(AbstractProgressFragment abstractProgressFragment, ActivityResult activityResult) {
         if (activityResult.getResultCode() == 0) {
             abstractProgressFragment.onCancelled();
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle != null) {
@@ -168,7 +162,7 @@ public abstract class AbstractProgressFragment extends Fragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         Intrinsics.checkNotNullParameter(view, "view");
         if (this.navigated) {
@@ -200,19 +194,17 @@ public abstract class AbstractProgressFragment extends Fragment {
         getInstallViewModel().setInstallMonitor(dynamicInstallMonitor);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle outState) {
         Intrinsics.checkNotNullParameter(outState, "outState");
         super.onSaveInstanceState(outState);
         outState.putBoolean(Constants.KEY_NAVIGATED, this.navigated);
     }
 
-    /* compiled from: AbstractProgressFragment.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0082\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0002H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Landroidx/navigation/dynamicfeatures/fragment/ui/AbstractProgressFragment$StateObserver;", "Landroidx/lifecycle/Observer;", "Lcom/google/android/play/core/splitinstall/SplitInstallSessionState;", "monitor", "Landroidx/navigation/dynamicfeatures/DynamicInstallMonitor;", "<init>", "(Landroidx/navigation/dynamicfeatures/fragment/ui/AbstractProgressFragment;Landroidx/navigation/dynamicfeatures/DynamicInstallMonitor;)V", "onChanged", "", "sessionState", "navigation-dynamic-features-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private final class StateObserver implements Observer<SplitInstallSessionState> {
         private final DynamicInstallMonitor monitor;
-        final /* synthetic */ AbstractProgressFragment this$0;
+        final AbstractProgressFragment this$0;
 
         public StateObserver(AbstractProgressFragment abstractProgressFragment, DynamicInstallMonitor monitor) {
             Intrinsics.checkNotNullParameter(monitor, "monitor");
@@ -220,7 +212,7 @@ public abstract class AbstractProgressFragment extends Fragment {
             this.monitor = monitor;
         }
 
-        @Override // androidx.lifecycle.Observer
+        @Override
         public void onChanged(SplitInstallSessionState sessionState) {
             Intrinsics.checkNotNullParameter(sessionState, "sessionState");
             if (sessionState.hasTerminalStatus()) {
@@ -255,8 +247,8 @@ public abstract class AbstractProgressFragment extends Fragment {
                             abstractProgressFragment.onFailed(-100);
                             return;
                         } else {
-                            splitInstallManager.startConfirmationDialogForResult(sessionState, new IntentSenderForResultStarter() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment$StateObserver$$ExternalSyntheticLambda0
-                                @Override // com.google.android.play.core.common.IntentSenderForResultStarter
+                            splitInstallManager.startConfirmationDialogForResult(sessionState, new IntentSenderForResultStarter() {
+                                @Override
                                 public final void startIntentSenderForResult(IntentSender intentSender, int i, Intent intent, int i2, int i3, int i4, Bundle bundle) {
                                     AbstractProgressFragment.StateObserver.onChanged$lambda$0(AbstractProgressFragment.this, intentSender, i, intent, i2, i3, i4, bundle);
                                 }
@@ -272,8 +264,7 @@ public abstract class AbstractProgressFragment extends Fragment {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void onChanged$lambda$0(AbstractProgressFragment abstractProgressFragment, IntentSender intent, int i, Intent intent2, int i2, int i3, int i4, Bundle bundle) {
+        static final void onChanged$lambda$0(AbstractProgressFragment abstractProgressFragment, IntentSender intent, int i, Intent intent2, int i2, int i3, int i4, Bundle bundle) {
             Intrinsics.checkNotNullParameter(intent, "intent");
             abstractProgressFragment.intentSenderLauncher.launch(new IntentSenderRequest.Builder(intent).setFillInIntent(intent2).setFlags(i3, i2).build());
         }

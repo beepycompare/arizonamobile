@@ -4,36 +4,32 @@ import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 abstract class zzace<E> extends AbstractList<E> implements zzaef<E> {
     private boolean zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzace(boolean z) {
+    zzace(boolean z) {
         this.zza = z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public void add(int i, Object obj) {
         zzcM();
         super.add(i, obj);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public final boolean addAll(int i, Collection collection) {
         zzcM();
         return super.addAll(i, collection);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final void clear() {
         zzcM();
         super.clear();
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object obj) {
         if (obj == this) {
             return true;
@@ -57,7 +53,7 @@ abstract class zzace<E> extends AbstractList<E> implements zzaef<E> {
         return false;
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         int size = size();
         int i = 1;
@@ -67,64 +63,61 @@ abstract class zzace<E> extends AbstractList<E> implements zzaef<E> {
         return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public Object remove(int i) {
         zzcM();
         return super.remove(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final boolean removeAll(Collection collection) {
         zzcM();
         return super.removeAll(collection);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final boolean retainAll(Collection collection) {
         zzcM();
         return super.retainAll(collection);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public Object set(int i, Object obj) {
         zzcM();
         return super.set(i, obj);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaef
+    @Override
     public final boolean zza() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaef
+    @Override
     public final void zzb() {
         if (this.zza) {
             this.zza = false;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzcM() {
+    protected final void zzcM() {
         if (!this.zza) {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(Object obj) {
         zzcM();
         return super.add(obj);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection collection) {
         zzcM();
         return super.addAll(collection);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final boolean remove(Object obj) {
         zzcM();
         int indexOf = indexOf(obj);

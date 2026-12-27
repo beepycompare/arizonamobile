@@ -17,26 +17,25 @@ import java.io.IOException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public class ProfileInstaller {
     public static final int DIAGNOSTIC_CURRENT_PROFILE_DOES_NOT_EXIST = 2;
     public static final int DIAGNOSTIC_CURRENT_PROFILE_EXISTS = 1;
     public static final int DIAGNOSTIC_PROFILE_IS_COMPRESSED = 5;
     public static final int DIAGNOSTIC_REF_PROFILE_DOES_NOT_EXIST = 4;
     public static final int DIAGNOSTIC_REF_PROFILE_EXISTS = 3;
-    private static final DiagnosticsCallback EMPTY_DIAGNOSTICS = new DiagnosticsCallback() { // from class: androidx.profileinstaller.ProfileInstaller.1
-        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+    private static final DiagnosticsCallback EMPTY_DIAGNOSTICS = new DiagnosticsCallback() {
+        @Override
         public void onDiagnosticReceived(int i, Object obj) {
         }
 
-        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        @Override
         public void onResultReceived(int i, Object obj) {
         }
     };
-    static final DiagnosticsCallback LOG_DIAGNOSTICS = new DiagnosticsCallback() { // from class: androidx.profileinstaller.ProfileInstaller.2
+    static final DiagnosticsCallback LOG_DIAGNOSTICS = new DiagnosticsCallback() {
         static final String TAG = "ProfileInstaller";
 
-        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        @Override
         public void onDiagnosticReceived(int i, Object obj) {
             String str;
             if (i == 1) {
@@ -55,7 +54,7 @@ public class ProfileInstaller {
             Log.d(TAG, str);
         }
 
-        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        @Override
         public void onResultReceived(int i, Object obj) {
             String str;
             switch (i) {
@@ -125,11 +124,9 @@ public class ProfileInstaller {
     private static final String TAG = "ProfileInstaller";
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface DiagnosticCode {
     }
 
-    /* loaded from: classes3.dex */
     public interface DiagnosticsCallback {
         void onDiagnosticReceived(int i, Object obj);
 
@@ -137,7 +134,6 @@ public class ProfileInstaller {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ResultCode {
     }
 
@@ -145,8 +141,8 @@ public class ProfileInstaller {
     }
 
     static void result(Executor executor, final DiagnosticsCallback diagnosticsCallback, final int i, final Object obj) {
-        executor.execute(new Runnable() { // from class: androidx.profileinstaller.ProfileInstaller$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        executor.execute(new Runnable() {
+            @Override
             public final void run() {
                 ProfileInstaller.DiagnosticsCallback.this.onResultReceived(i, obj);
             }
@@ -154,8 +150,8 @@ public class ProfileInstaller {
     }
 
     static void diagnostic(Executor executor, final DiagnosticsCallback diagnosticsCallback, final int i, final Object obj) {
-        executor.execute(new Runnable() { // from class: androidx.profileinstaller.ProfileInstaller$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        executor.execute(new Runnable() {
+            @Override
             public final void run() {
                 ProfileInstaller.DiagnosticsCallback.this.onDiagnosticReceived(i, obj);
             }
@@ -214,8 +210,7 @@ public class ProfileInstaller {
         writeProfile(context, executor, diagnosticsCallback, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void writeProfile(Context context, Executor executor, DiagnosticsCallback diagnosticsCallback, boolean z) {
+    static void writeProfile(Context context, Executor executor, DiagnosticsCallback diagnosticsCallback, boolean z) {
         Context applicationContext = context.getApplicationContext();
         String packageName = applicationContext.getPackageName();
         ApplicationInfo applicationInfo = applicationContext.getApplicationInfo();
@@ -241,8 +236,7 @@ public class ProfileInstaller {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void writeSkipFile(Context context, Executor executor, DiagnosticsCallback diagnosticsCallback) {
+    static void writeSkipFile(Context context, Executor executor, DiagnosticsCallback diagnosticsCallback) {
         try {
             noteProfileWrittenFor(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
             result(executor, diagnosticsCallback, 10, null);
@@ -251,8 +245,7 @@ public class ProfileInstaller {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void deleteSkipFile(Context context, Executor executor, DiagnosticsCallback diagnosticsCallback) {
+    static void deleteSkipFile(Context context, Executor executor, DiagnosticsCallback diagnosticsCallback) {
         deleteProfileWrittenFor(context.getFilesDir());
         result(executor, diagnosticsCallback, 11, null);
     }

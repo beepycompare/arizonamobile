@@ -11,9 +11,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveStateValidation.kt */
 @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0006J\u001e\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0006Jr\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u000b\u001a\u00020\u00062\b\b\u0002\u0010\u0013\u001a\u00020\u00142\n\b\u0002\u0010\u0015\u001a\u0004\u0018\u00010\u00162\u000e\b\u0002\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\u000e\b\u0002\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\u000e\b\u0002\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\b\b\u0002\u0010\u001c\u001a\u00020\u00142\n\b\u0002\u0010\u001d\u001a\u0004\u0018\u00010\u000fJ:\u0010\u001e\u001a\u00020\u00112\u0006\u0010\u001f\u001a\u00020\u00112\u0006\u0010 \u001a\u00020\u00162\u000e\b\u0002\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00190\u00182\b\b\u0002\u0010!\u001a\u00020\u00062\b\b\u0002\u0010\u001c\u001a\u00020\u0014R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b#\u0012\b\b$\u0012\u0004\b\u0003\u0010\u0002¨\u0006\""}, d2 = {"Lcom/arizona/launcher/updater/archive/state/ArchivePhaseTransitions;", "", "<init>", "()V", "allowed", "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;", "", "isAllowed", "", "from", TypedValues.TransitionType.S_TO, "requireAllowed", "", "packageId", "", "transition", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "entry", "bytesDownloaded", "", "previousCommitted", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", OriginalTzArchiveManifestParser.FILES_ROOT, "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageFileRecord;", "desiredFiles", "previousFiles", "phaseUpdatedAtEpochMs", "lastError", "beginUpdate", "committed", "newIdentity", "targetPhase", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchivePhaseTransitions {
     public static final int $stable = 0;
     public static final ArchivePhaseTransitions INSTANCE = new ArchivePhaseTransitions();
@@ -38,7 +36,7 @@ public final class ArchivePhaseTransitions {
         }
     }
 
-    public static /* synthetic */ ArchivePackageJournalEntry transition$default(ArchivePhaseTransitions archivePhaseTransitions, ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity, List list, List list2, List list3, long j2, String str, int i, Object obj) {
+    public static ArchivePackageJournalEntry transition$default(ArchivePhaseTransitions archivePhaseTransitions, ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackagePhase archivePackagePhase, long j, ArchivePackageIdentity archivePackageIdentity, List list, List list2, List list3, long j2, String str, int i, Object obj) {
         return archivePhaseTransitions.transition(archivePackageJournalEntry, archivePackagePhase, (i & 4) != 0 ? archivePackageJournalEntry.getBytesDownloaded() : j, (i & 8) != 0 ? archivePackageJournalEntry.getPreviousCommitted() : archivePackageIdentity, (i & 16) != 0 ? archivePackageJournalEntry.getFiles() : list, (i & 32) != 0 ? archivePackageJournalEntry.getDesiredFiles() : list2, (i & 64) != 0 ? archivePackageJournalEntry.getPreviousFiles() : list3, (i & 128) != 0 ? archivePackageJournalEntry.getPhaseUpdatedAtEpochMs() : j2, (i & 256) != 0 ? archivePackageJournalEntry.getLastError() : str);
     }
 
@@ -54,7 +52,7 @@ public final class ArchivePhaseTransitions {
         return copy$default;
     }
 
-    public static /* synthetic */ ArchivePackageJournalEntry beginUpdate$default(ArchivePhaseTransitions archivePhaseTransitions, ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackageIdentity archivePackageIdentity, List list, ArchivePackagePhase archivePackagePhase, long j, int i, Object obj) {
+    public static ArchivePackageJournalEntry beginUpdate$default(ArchivePhaseTransitions archivePhaseTransitions, ArchivePackageJournalEntry archivePackageJournalEntry, ArchivePackageIdentity archivePackageIdentity, List list, ArchivePackagePhase archivePackagePhase, long j, int i, Object obj) {
         List list2 = list;
         if ((i & 4) != 0) {
             list2 = CollectionsKt.emptyList();

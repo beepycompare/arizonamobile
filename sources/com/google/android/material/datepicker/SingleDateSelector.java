@@ -20,19 +20,16 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
-/* loaded from: classes4.dex */
 public class SingleDateSelector implements DateSelector<Long> {
-    public static final Parcelable.Creator<SingleDateSelector> CREATOR = new Parcelable.Creator<SingleDateSelector>() { // from class: com.google.android.material.datepicker.SingleDateSelector.2
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<SingleDateSelector> CREATOR = new Parcelable.Creator<SingleDateSelector>() {
+        @Override
         public SingleDateSelector createFromParcel(Parcel parcel) {
             SingleDateSelector singleDateSelector = new SingleDateSelector();
             singleDateSelector.selectedItem = (Long) parcel.readValue(Long.class.getClassLoader());
             return singleDateSelector;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public SingleDateSelector[] newArray(int i) {
             return new SingleDateSelector[i];
         }
@@ -41,37 +38,36 @@ public class SingleDateSelector implements DateSelector<Long> {
     private Long selectedItem;
     private SimpleDateFormat textInputFormat;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public void select(long j) {
         this.selectedItem = Long.valueOf(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearSelection() {
         this.selectedItem = null;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public void setSelection(Long l) {
         this.selectedItem = l == null ? null : Long.valueOf(UtcDates.canonicalYearMonthDay(l.longValue()));
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public boolean isSelectionComplete() {
         return this.selectedItem != null;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public Collection<Pair<Long, Long>> getSelectedRanges() {
         return new ArrayList();
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public Collection<Long> getSelectedDays() {
         ArrayList arrayList = new ArrayList();
         Long l = this.selectedItem;
@@ -81,13 +77,12 @@ public class SingleDateSelector implements DateSelector<Long> {
         return arrayList;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public Long getSelection() {
         return this.selectedItem;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public void setTextInputFormat(SimpleDateFormat simpleDateFormat) {
         if (simpleDateFormat != null) {
             simpleDateFormat = (SimpleDateFormat) UtcDates.getNormalizedFormat(simpleDateFormat);
@@ -95,7 +90,7 @@ public class SingleDateSelector implements DateSelector<Long> {
         this.textInputFormat = simpleDateFormat;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public View onCreateTextInputView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle, CalendarConstraints calendarConstraints, final OnSelectionChangedListener<Long> onSelectionChangedListener) {
         String defaultTextInputHint;
         View inflate = layoutInflater.inflate(R.layout.mtrl_picker_text_input_date, viewGroup, false);
@@ -129,8 +124,8 @@ public class SingleDateSelector implements DateSelector<Long> {
                 editText.setSelection(text.length());
             }
         }
-        editText.addTextChangedListener(new DateFormatTextWatcher(str, simpleDateFormat2, textInputLayout, calendarConstraints) { // from class: com.google.android.material.datepicker.SingleDateSelector.1
-            @Override // com.google.android.material.datepicker.DateFormatTextWatcher
+        editText.addTextChangedListener(new DateFormatTextWatcher(str, simpleDateFormat2, textInputLayout, calendarConstraints) {
+            @Override
             void onValidDate(Long l2) {
                 SingleDateSelector singleDateSelector = SingleDateSelector.this;
                 if (l2 == null) {
@@ -142,7 +137,7 @@ public class SingleDateSelector implements DateSelector<Long> {
                 onSelectionChangedListener.onSelectionChanged(SingleDateSelector.this.getSelection());
             }
 
-            @Override // com.google.android.material.datepicker.DateFormatTextWatcher
+            @Override
             void onInvalidDate() {
                 SingleDateSelector.this.error = textInputLayout.getError();
                 onSelectionChangedListener.onIncompleteSelectionChanged();
@@ -154,12 +149,12 @@ public class SingleDateSelector implements DateSelector<Long> {
         return inflate;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public int getDefaultThemeResId(Context context) {
         return MaterialAttributes.resolveOrThrow(context, R.attr.materialCalendarTheme, MaterialDatePicker.class.getCanonicalName());
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public String getSelectionDisplayString(Context context) {
         Resources resources = context.getResources();
         Long l = this.selectedItem;
@@ -169,7 +164,7 @@ public class SingleDateSelector implements DateSelector<Long> {
         return resources.getString(R.string.mtrl_picker_date_header_selected, DateStrings.getYearMonthDay(l.longValue()));
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public String getSelectionContentDescription(Context context) {
         String yearMonthDay;
         Resources resources = context.getResources();
@@ -182,7 +177,7 @@ public class SingleDateSelector implements DateSelector<Long> {
         return resources.getString(R.string.mtrl_picker_announce_current_selection, yearMonthDay);
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public String getError() {
         if (TextUtils.isEmpty(this.error)) {
             return null;
@@ -190,12 +185,12 @@ public class SingleDateSelector implements DateSelector<Long> {
         return this.error.toString();
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public int getDefaultTitleResId() {
         return R.string.mtrl_picker_date_header_title;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeValue(this.selectedItem);
     }

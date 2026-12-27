@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneUberPriorityItemBinding implements ViewBinding {
     public final AppCompatImageView mpUberPriority;
     public final TextView mpUberPriorityDescription;
@@ -25,7 +24,7 @@ public final class MobilePhoneUberPriorityItemBinding implements ViewBinding {
         this.mpUberPriorityTitle = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

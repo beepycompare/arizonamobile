@@ -10,7 +10,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes.dex */
 public final class PlaybackStateCompat implements Parcelable {
     public static final long ACTION_FAST_FORWARD = 64;
     public static final long ACTION_PAUSE = 2;
@@ -35,15 +34,13 @@ public final class PlaybackStateCompat implements Parcelable {
     public static final long ACTION_SKIP_TO_PREVIOUS = 16;
     public static final long ACTION_SKIP_TO_QUEUE_ITEM = 4096;
     public static final long ACTION_STOP = 1;
-    public static final Parcelable.Creator<PlaybackStateCompat> CREATOR = new Parcelable.Creator<PlaybackStateCompat>() { // from class: android.support.v4.media.session.PlaybackStateCompat.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<PlaybackStateCompat> CREATOR = new Parcelable.Creator<PlaybackStateCompat>() {
+        @Override
         public PlaybackStateCompat createFromParcel(Parcel parcel) {
             return new PlaybackStateCompat(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public PlaybackStateCompat[] newArray(int i) {
             return new PlaybackStateCompat[i];
         }
@@ -98,32 +95,26 @@ public final class PlaybackStateCompat implements Parcelable {
     final long mUpdateTime;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface Actions {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface ErrorCode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface MediaKeyAction {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface RepeatMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface ShuffleMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface State {
     }
 
@@ -152,7 +143,7 @@ public final class PlaybackStateCompat implements Parcelable {
         return j == 512 ? 85 : 0;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -201,7 +192,7 @@ public final class PlaybackStateCompat implements Parcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(this.mState);
         parcel.writeLong(this.mPosition);
@@ -298,17 +289,14 @@ public final class PlaybackStateCompat implements Parcelable {
         return this.mStateObj;
     }
 
-    /* loaded from: classes.dex */
     public static final class CustomAction implements Parcelable {
-        public static final Parcelable.Creator<CustomAction> CREATOR = new Parcelable.Creator<CustomAction>() { // from class: android.support.v4.media.session.PlaybackStateCompat.CustomAction.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<CustomAction> CREATOR = new Parcelable.Creator<CustomAction>() {
+            @Override
             public CustomAction createFromParcel(Parcel parcel) {
                 return new CustomAction(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public CustomAction[] newArray(int i) {
                 return new CustomAction[i];
             }
@@ -319,7 +307,7 @@ public final class PlaybackStateCompat implements Parcelable {
         private final int mIcon;
         private final CharSequence mName;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -338,7 +326,7 @@ public final class PlaybackStateCompat implements Parcelable {
             this.mExtras = parcel.readBundle(MediaSessionCompat.class.getClassLoader());
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeString(this.mAction);
             TextUtils.writeToParcel(this.mName, parcel, i);
@@ -385,7 +373,6 @@ public final class PlaybackStateCompat implements Parcelable {
             return "Action:mName='" + ((Object) this.mName) + ", mIcon=" + this.mIcon + ", mExtras=" + this.mExtras;
         }
 
-        /* loaded from: classes.dex */
         public static final class Builder {
             private final String mAction;
             private Bundle mExtras;
@@ -418,7 +405,6 @@ public final class PlaybackStateCompat implements Parcelable {
         }
     }
 
-    /* loaded from: classes.dex */
     public static final class Builder {
         private long mActions;
         private long mActiveItemId;

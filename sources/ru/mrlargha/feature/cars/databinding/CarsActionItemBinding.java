@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.cars.R;
-/* loaded from: classes6.dex */
 public final class CarsActionItemBinding implements ViewBinding {
     public final CustomCardView carsActionItem;
     public final ImageView itemIc;
@@ -23,7 +22,7 @@ public final class CarsActionItemBinding implements ViewBinding {
         this.itemValue = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

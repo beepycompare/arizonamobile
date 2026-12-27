@@ -8,7 +8,6 @@ import android.view.Choreographer;
 import androidx.collection.SimpleArrayMap;
 import androidx.dynamicanimation.animation.AnimationHandler;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 public class AnimationHandler {
     private static final ThreadLocal<AnimationHandler> sAnimatorHandler = new ThreadLocal<>();
     public DurationScaleChangeListener mDurationScaleChangeListener;
@@ -16,8 +15,8 @@ public class AnimationHandler {
     private final SimpleArrayMap<AnimationFrameCallback, Long> mDelayedCallbackStartTime = new SimpleArrayMap<>();
     final ArrayList<AnimationFrameCallback> mAnimationCallbacks = new ArrayList<>();
     private final AnimationCallbackDispatcher mCallbackDispatcher = new AnimationCallbackDispatcher();
-    private final Runnable mRunnable = new Runnable() { // from class: androidx.dynamicanimation.animation.AnimationHandler$$ExternalSyntheticLambda0
-        @Override // java.lang.Runnable
+    private final Runnable mRunnable = new Runnable() {
+        @Override
         public final void run() {
             AnimationHandler.this.m8735x83fff5a8();
         }
@@ -26,20 +25,16 @@ public class AnimationHandler {
     private boolean mListDirty = false;
     public float mDurationScale = 1.0f;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface AnimationFrameCallback {
+    interface AnimationFrameCallback {
         boolean doAnimationFrame(long j);
     }
 
-    /* loaded from: classes2.dex */
     public interface DurationScaleChangeListener {
         boolean register();
 
         boolean unregister();
     }
 
-    /* loaded from: classes2.dex */
     private class AnimationCallbackDispatcher {
         private AnimationCallbackDispatcher() {
         }
@@ -54,14 +49,11 @@ public class AnimationHandler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-dynamicanimation-animation-AnimationHandler  reason: not valid java name */
-    public /* synthetic */ void m8735x83fff5a8() {
+    void m8735x83fff5a8() {
         this.mCallbackDispatcher.dispatchAnimationFrame();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AnimationHandler getInstance() {
+    static AnimationHandler getInstance() {
         ThreadLocal<AnimationHandler> threadLocal = sAnimatorHandler;
         if (threadLocal.get() == null) {
             threadLocal.set(new AnimationHandler(new FrameCallbackScheduler16()));
@@ -73,8 +65,7 @@ public class AnimationHandler {
         this.mScheduler = frameCallbackScheduler;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addAnimationFrameCallback(AnimationFrameCallback animationFrameCallback, long j) {
+    void addAnimationFrameCallback(AnimationFrameCallback animationFrameCallback, long j) {
         if (this.mAnimationCallbacks.size() == 0) {
             this.mScheduler.postFrameCallback(this.mRunnable);
             if (Build.VERSION.SDK_INT >= 33) {
@@ -93,8 +84,7 @@ public class AnimationHandler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeCallback(AnimationFrameCallback animationFrameCallback) {
+    void removeCallback(AnimationFrameCallback animationFrameCallback) {
         this.mDelayedCallbackStartTime.remove(animationFrameCallback);
         int indexOf = this.mAnimationCallbacks.indexOf(animationFrameCallback);
         if (indexOf >= 0) {
@@ -114,8 +104,7 @@ public class AnimationHandler {
         cleanUpList();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isCurrentThread() {
+    boolean isCurrentThread() {
         return this.mScheduler.isCurrentThread();
     }
 
@@ -151,12 +140,10 @@ public class AnimationHandler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FrameCallbackScheduler getScheduler() {
+    FrameCallbackScheduler getScheduler() {
         return this.mScheduler;
     }
 
-    /* loaded from: classes2.dex */
     static final class FrameCallbackScheduler16 implements FrameCallbackScheduler {
         private final Choreographer mChoreographer = Choreographer.getInstance();
         private final Looper mLooper = Looper.myLooper();
@@ -164,17 +151,17 @@ public class AnimationHandler {
         FrameCallbackScheduler16() {
         }
 
-        @Override // androidx.dynamicanimation.animation.FrameCallbackScheduler
+        @Override
         public void postFrameCallback(final Runnable runnable) {
-            this.mChoreographer.postFrameCallback(new Choreographer.FrameCallback() { // from class: androidx.dynamicanimation.animation.AnimationHandler$FrameCallbackScheduler16$$ExternalSyntheticLambda0
-                @Override // android.view.Choreographer.FrameCallback
+            this.mChoreographer.postFrameCallback(new Choreographer.FrameCallback() {
+                @Override
                 public final void doFrame(long j) {
                     runnable.run();
                 }
             });
         }
 
-        @Override // androidx.dynamicanimation.animation.FrameCallbackScheduler
+        @Override
         public boolean isCurrentThread() {
             return Thread.currentThread() == this.mLooper.getThread();
         }
@@ -184,17 +171,16 @@ public class AnimationHandler {
         return this.mDurationScale;
     }
 
-    /* loaded from: classes2.dex */
     public class DurationScaleChangeListener33 implements DurationScaleChangeListener {
         ValueAnimator.DurationScaleChangeListener mListener;
 
         public DurationScaleChangeListener33() {
         }
 
-        @Override // androidx.dynamicanimation.animation.AnimationHandler.DurationScaleChangeListener
+        @Override
         public boolean register() {
             if (this.mListener == null) {
-                ValueAnimator.DurationScaleChangeListener durationScaleChangeListener = new ValueAnimator.DurationScaleChangeListener() { // from class: androidx.dynamicanimation.animation.AnimationHandler$DurationScaleChangeListener33$$ExternalSyntheticLambda0
+                ValueAnimator.DurationScaleChangeListener durationScaleChangeListener = new ValueAnimator.DurationScaleChangeListener() {
                     public final void onChanged(float f) {
                         AnimationHandler.DurationScaleChangeListener33.this.m8736xb804c881(f);
                     }
@@ -205,13 +191,11 @@ public class AnimationHandler {
             return true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$register$0$androidx-dynamicanimation-animation-AnimationHandler$DurationScaleChangeListener33  reason: not valid java name */
-        public /* synthetic */ void m8736xb804c881(float f) {
+        void m8736xb804c881(float f) {
             AnimationHandler.this.mDurationScale = f;
         }
 
-        @Override // androidx.dynamicanimation.animation.AnimationHandler.DurationScaleChangeListener
+        @Override
         public boolean unregister() {
             boolean unregisterDurationScaleChangeListener = ValueAnimator.unregisterDurationScaleChangeListener(this.mListener);
             this.mListener = null;

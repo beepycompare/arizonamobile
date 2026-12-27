@@ -5,7 +5,6 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class CountingOutputStream extends FilterOutputStream {
     private long count;
 
@@ -17,19 +16,19 @@ public final class CountingOutputStream extends FilterOutputStream {
         return this.count;
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public void write(byte[] b, int off, int len) throws IOException {
         this.out.write(b, off, len);
         this.count += len;
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public void write(int b) throws IOException {
         this.out.write(b);
         this.count++;
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.out.close();
     }

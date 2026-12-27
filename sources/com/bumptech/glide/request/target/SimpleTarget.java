@@ -2,12 +2,11 @@ package com.bumptech.glide.request.target;
 
 import com.bumptech.glide.util.Util;
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class SimpleTarget<Z> extends BaseTarget<Z> {
     private final int height;
     private final int width;
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void removeCallback(SizeReadyCallback sizeReadyCallback) {
     }
 
@@ -20,7 +19,7 @@ public abstract class SimpleTarget<Z> extends BaseTarget<Z> {
         this.height = i2;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public final void getSize(SizeReadyCallback sizeReadyCallback) {
         boolean isValidDimensions = Util.isValidDimensions(this.width, this.height);
         int i = this.width;

@@ -25,9 +25,7 @@ import ru.mrlargha.commonui.databinding.DiceGameBinding;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: DiceScreen.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010 \n\u0002\b\n\u0018\u00002\u00020\u0001:\u0001*B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0005H\u0016J\u0017\u0010\u0018\u001a\u00020\u00142\b\u0010\u0019\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0002\u0010\u001aJ\b\u0010\u001b\u001a\u00020\u0014H\u0002J\b\u0010\u001c\u001a\u00020\u0014H\u0002J\u0012\u0010\u001d\u001a\u00020\u00142\b\u0010\u001e\u001a\u0004\u0018\u00010\u0016H\u0002J\u001a\u0010\u001f\u001a\u00020\u00142\u0010\u0010 \u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010!H\u0002J\u0010\u0010\"\u001a\u00020\u00142\u0006\u0010#\u001a\u00020\u0016H\u0002J\u001a\u0010$\u001a\u00020\u00142\u0010\u0010%\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010!H\u0002J\u0010\u0010&\u001a\u00020\u00142\u0006\u0010'\u001a\u00020\u0005H\u0002J\u0010\u0010(\u001a\u00020\u00142\u0006\u0010'\u001a\u00020\u0005H\u0002J\u000e\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00050!H\u0002R\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006+"}, d2 = {"Lru/mrlargha/commonui/elements/dice/DiceScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "diceGame", "Landroid/view/View;", "kotlin.jvm.PlatformType", "diceGameBinding", "Lru/mrlargha/commonui/databinding/DiceGameBinding;", "dicePlayerAdapter", "Lru/mrlargha/commonui/elements/dice/DicePlayerAdapter;", "diceChatAdapter", "Lru/mrlargha/commonui/elements/dice/DiceChatAdapter;", "dec", "Ljava/text/DecimalFormat;", "onBackendMessageHandled", "", "data", "", "subId", "updateTimer", "time", "(Ljava/lang/Integer;)V", "setClockInvisible", "makeBet", "setVisibilityBetButton", "text", "setCubes", "cubes", "", "setStatus", "status", "setReadyBets", "bets", "setCurrentBet", "bet", "setSumBet", "getDicesList", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DiceScreen extends SAMPUIElement {
     private final DecimalFormat dec;
     private final DiceChatAdapter diceChatAdapter;
@@ -35,7 +33,6 @@ public final class DiceScreen extends SAMPUIElement {
     private final DiceGameBinding diceGameBinding;
     private final DicePlayerAdapter dicePlayerAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DiceScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -56,14 +53,14 @@ public final class DiceScreen extends SAMPUIElement {
         bind.gamerRecycler.setLayoutManager(new LinearLayoutManager(activity, 1, false));
         bind.chatRecycler.setAdapter(diceChatAdapter);
         bind.chatRecycler.setLayoutManager(new LinearLayoutManager(activity, 1, false));
-        bind.sendButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        bind.sendButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DiceScreen.this.notifyClick(1, -1, String.valueOf(bind.enterMessage.getText()));
             }
         });
-        bind.exitButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.exitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(DiceScreen.this, 0, -1, null, 4, null);
             }
@@ -72,7 +69,7 @@ public final class DiceScreen extends SAMPUIElement {
         bind.timer.setVisibility(8);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         switch (i) {
@@ -156,8 +153,8 @@ public final class DiceScreen extends SAMPUIElement {
     private final void makeBet() {
         final DiceGameBinding diceGameBinding = this.diceGameBinding;
         if (diceGameBinding.betWhiteButton.getVisibility() == 0) {
-            diceGameBinding.betWhiteButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            diceGameBinding.betWhiteButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DiceScreen.makeBet$lambda$0$0(DiceScreen.this, diceGameBinding, view);
                 }
@@ -165,36 +162,35 @@ public final class DiceScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void makeBet$lambda$0$0(final DiceScreen diceScreen, final DiceGameBinding diceGameBinding, View view) {
         if (Intrinsics.areEqual(diceScreen.getTargetActivity().getString(R.string.dice_make_bet), diceGameBinding.makeBidText.getText())) {
             diceGameBinding.diceBetScreen.setVisibility(0);
-            diceGameBinding.bet50kButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            diceGameBinding.bet50kButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     DiceScreen.makeBet$lambda$0$0$0(DiceGameBinding.this, view2);
                 }
             });
-            diceGameBinding.bet100kButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
+            diceGameBinding.bet100kButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     DiceScreen.makeBet$lambda$0$0$1(DiceGameBinding.this, view2);
                 }
             });
-            diceGameBinding.bet500kButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            diceGameBinding.bet500kButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     DiceScreen.makeBet$lambda$0$0$2(DiceGameBinding.this, view2);
                 }
             });
-            diceGameBinding.bet1kkButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda4
-                @Override // android.view.View.OnClickListener
+            diceGameBinding.bet1kkButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     DiceScreen.makeBet$lambda$0$0$3(DiceGameBinding.this, view2);
                 }
             });
-            diceGameBinding.betButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dice.DiceScreen$$ExternalSyntheticLambda5
-                @Override // android.view.View.OnClickListener
+            diceGameBinding.betButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     DiceScreen.makeBet$lambda$0$0$4(DiceScreen.this, diceGameBinding, view2);
                 }
@@ -204,27 +200,22 @@ public final class DiceScreen extends SAMPUIElement {
         SAMPUIElement.notifyClick$default(diceScreen, 2, -1, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void makeBet$lambda$0$0$0(DiceGameBinding diceGameBinding, View view) {
         diceGameBinding.enterBet.setText(diceGameBinding.bet50kButtonText.getText().toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void makeBet$lambda$0$0$1(DiceGameBinding diceGameBinding, View view) {
         diceGameBinding.enterBet.setText(diceGameBinding.bet100kButtonText.getText().toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void makeBet$lambda$0$0$2(DiceGameBinding diceGameBinding, View view) {
         diceGameBinding.enterBet.setText(diceGameBinding.bet500kButtonText.getText().toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void makeBet$lambda$0$0$3(DiceGameBinding diceGameBinding, View view) {
         diceGameBinding.enterBet.setText(diceGameBinding.bet1kkButtonText.getText().toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void makeBet$lambda$0$0$4(DiceScreen diceScreen, DiceGameBinding diceGameBinding, View view) {
         diceScreen.notifyClick(2, -1, String.valueOf(diceGameBinding.enterBet.getText()));
         diceGameBinding.diceBetScreen.setVisibility(8);
@@ -343,19 +334,17 @@ public final class DiceScreen extends SAMPUIElement {
         return CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(R.drawable.dice_1_ic), Integer.valueOf(R.drawable.dice_2_ic), Integer.valueOf(R.drawable.dice_3_ic), Integer.valueOf(R.drawable.dice_4_ic), Integer.valueOf(R.drawable.dice_5_ic), Integer.valueOf(R.drawable.dice_6_ic)});
     }
 
-    /* compiled from: DiceScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/dice/DiceScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.DICE_SCREEN);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new DiceScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

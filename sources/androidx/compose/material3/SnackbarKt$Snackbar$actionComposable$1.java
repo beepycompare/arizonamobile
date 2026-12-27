@@ -9,24 +9,20 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Snackbar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SnackbarKt$Snackbar$actionComposable$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ long $actionColor;
-    final /* synthetic */ String $actionLabel;
-    final /* synthetic */ SnackbarData $snackbarData;
+final class SnackbarKt$Snackbar$actionComposable$1 implements Function2<Composer, Integer, Unit> {
+    final long $actionColor;
+    final String $actionLabel;
+    final SnackbarData $snackbarData;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SnackbarKt$Snackbar$actionComposable$1(long j, SnackbarData snackbarData, String str) {
+    SnackbarKt$Snackbar$actionComposable$1(long j, SnackbarData snackbarData, String str) {
         this.$actionColor = j;
         this.$snackbarData = snackbarData;
         this.$actionLabel = str;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -46,8 +42,8 @@ public final class SnackbarKt$Snackbar$actionComposable$1 implements Function2<C
         final SnackbarData snackbarData = this.$snackbarData;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.SnackbarKt$Snackbar$actionComposable$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return SnackbarKt$Snackbar$actionComposable$1.invoke$lambda$1$lambda$0(SnackbarData.this);
                 }
@@ -56,9 +52,9 @@ public final class SnackbarKt$Snackbar$actionComposable$1 implements Function2<C
         }
         ComposerKt.sourceInformationMarkerEnd(composer);
         final String str = this.$actionLabel;
-        ButtonKt.TextButton((Function0) rememberedValue, null, false, null, m2219textButtonColorsro_MJ88, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(521110564, true, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.SnackbarKt$Snackbar$actionComposable$1.2
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer2, Integer num) {
+        ButtonKt.TextButton((Function0) rememberedValue, null, false, null, m2219textButtonColorsro_MJ88, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(521110564, true, new Function3<RowScope, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(RowScope rowScope, Composer composer2, Integer num) {
                 invoke(rowScope, composer2, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -83,8 +79,7 @@ public final class SnackbarKt$Snackbar$actionComposable$1 implements Function2<C
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SnackbarData snackbarData) {
+    static final Unit invoke$lambda$1$lambda$0(SnackbarData snackbarData) {
         snackbarData.performAction();
         return Unit.INSTANCE;
     }

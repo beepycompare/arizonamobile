@@ -14,18 +14,14 @@ import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
     public static final JsonElementTypeAdapter ADAPTER = new JsonElementTypeAdapter();
 
     private JsonElementTypeAdapter() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.gson.internal.bind.JsonElementTypeAdapter$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
             int[] iArr = new int[JsonToken.values().length];
@@ -88,8 +84,7 @@ public class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
         return new JsonPrimitive(jsonReader.nextString());
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public JsonElement read(JsonReader jsonReader) throws IOException {
         if (jsonReader instanceof JsonTreeReader) {
             return ((JsonTreeReader) jsonReader).nextJsonElement();
@@ -132,7 +127,7 @@ public class JsonElementTypeAdapter extends TypeAdapter<JsonElement> {
         }
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, JsonElement jsonElement) throws IOException {
         if (jsonElement == null || jsonElement.isJsonNull()) {
             jsonWriter.nullValue();

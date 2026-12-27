@@ -9,18 +9,16 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableOnBackpressureError<T> extends AbstractFlowableWithUpstream<T, T> {
     public FlowableOnBackpressureError(Flowable<T> flowable) {
         super(flowable);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new BackpressureErrorSubscriber(subscriber));
     }
 
-    /* loaded from: classes5.dex */
     static final class BackpressureErrorSubscriber<T> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -3176480756392482682L;
         boolean done;
@@ -31,7 +29,7 @@ public final class FlowableOnBackpressureError<T> extends AbstractFlowableWithUp
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -40,7 +38,7 @@ public final class FlowableOnBackpressureError<T> extends AbstractFlowableWithUp
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -54,7 +52,7 @@ public final class FlowableOnBackpressureError<T> extends AbstractFlowableWithUp
             onError(new MissingBackpressureException("could not emit value due to lack of requests"));
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -64,7 +62,7 @@ public final class FlowableOnBackpressureError<T> extends AbstractFlowableWithUp
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -73,14 +71,14 @@ public final class FlowableOnBackpressureError<T> extends AbstractFlowableWithUp
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

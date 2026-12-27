@@ -1,11 +1,10 @@
 package com.google.thirdparty.publicsuffix;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public enum PublicSuffixType {
     PRIVATE(AbstractJsonLexerKt.COLON, AbstractJsonLexerKt.COMMA),
     REGISTRY('!', '?');
-    
+
     private final char innerNodeCode;
     private final char leafNodeCode;
 
@@ -22,8 +21,7 @@ public enum PublicSuffixType {
         return this.innerNodeCode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static PublicSuffixType fromCode(char code) {
+    static PublicSuffixType fromCode(char code) {
         PublicSuffixType[] values;
         for (PublicSuffixType publicSuffixType : values()) {
             if (publicSuffixType.getInnerNodeCode() == code || publicSuffixType.getLeafNodeCode() == code) {

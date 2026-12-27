@@ -1,23 +1,20 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public enum Aa {
     UNKNOWN(0),
     FIRST_OCCURRENCE(1),
     NON_FIRST_OCCURENCE(2);
-    
 
-    /* renamed from: a  reason: collision with root package name */
-    public final int f461a;
+    public final int f460a;
 
     Aa(int i) {
-        this.f461a = i;
+        this.f460a = i;
     }
 
     public static Aa a(Integer num) {
         Aa[] values;
         if (num != null) {
             for (Aa aa : values()) {
-                if (aa.f461a == num.intValue()) {
+                if (aa.f460a == num.intValue()) {
                     return aa;
                 }
             }

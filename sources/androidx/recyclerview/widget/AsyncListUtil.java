@@ -5,7 +5,6 @@ import android.util.SparseBooleanArray;
 import android.util.SparseIntArray;
 import androidx.recyclerview.widget.ThreadUtil;
 import androidx.recyclerview.widget.TileList;
-/* loaded from: classes3.dex */
 public class AsyncListUtil<T> {
     static final boolean DEBUG = false;
     static final String TAG = "AsyncListUtil";
@@ -28,7 +27,6 @@ public class AsyncListUtil<T> {
     int mRequestedGeneration = 0;
     final SparseIntArray mMissingPositions = new SparseIntArray();
 
-    /* loaded from: classes3.dex */
     public static abstract class DataCallback<T> {
         public abstract void fillData(T[] tArr, int i, int i2);
 
@@ -47,8 +45,8 @@ public class AsyncListUtil<T> {
     }
 
     public AsyncListUtil(Class<T> cls, int i, DataCallback<T> dataCallback, ViewCallback viewCallback) {
-        ThreadUtil.MainThreadCallback<T> mainThreadCallback = new ThreadUtil.MainThreadCallback<T>() { // from class: androidx.recyclerview.widget.AsyncListUtil.1
-            @Override // androidx.recyclerview.widget.ThreadUtil.MainThreadCallback
+        ThreadUtil.MainThreadCallback<T> mainThreadCallback = new ThreadUtil.MainThreadCallback<T>() {
+            @Override
             public void updateItemCount(int i2, int i3) {
                 if (isRequestedGeneration(i2)) {
                     AsyncListUtil.this.mItemCount = i3;
@@ -61,7 +59,7 @@ public class AsyncListUtil<T> {
                 }
             }
 
-            @Override // androidx.recyclerview.widget.ThreadUtil.MainThreadCallback
+            @Override
             public void addTile(int i2, TileList.Tile<T> tile) {
                 boolean isRequestedGeneration = isRequestedGeneration(i2);
                 AsyncListUtil asyncListUtil = AsyncListUtil.this;
@@ -87,7 +85,7 @@ public class AsyncListUtil<T> {
                 }
             }
 
-            @Override // androidx.recyclerview.widget.ThreadUtil.MainThreadCallback
+            @Override
             public void removeTile(int i2, int i3) {
                 if (isRequestedGeneration(i2)) {
                     TileList.Tile<T> removeAtPos = AsyncListUtil.this.mTileList.removeAtPos(i3);
@@ -119,7 +117,7 @@ public class AsyncListUtil<T> {
             }
         };
         this.mMainThreadCallback = mainThreadCallback;
-        ThreadUtil.BackgroundCallback<T> backgroundCallback = new ThreadUtil.BackgroundCallback<T>() { // from class: androidx.recyclerview.widget.AsyncListUtil.2
+        ThreadUtil.BackgroundCallback<T> backgroundCallback = new ThreadUtil.BackgroundCallback<T>() {
             private int mFirstRequiredTileStart;
             private int mGeneration;
             private int mItemCount;
@@ -127,7 +125,7 @@ public class AsyncListUtil<T> {
             final SparseBooleanArray mLoadedTiles = new SparseBooleanArray();
             private TileList.Tile<T> mRecycledRoot;
 
-            @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+            @Override
             public void refresh(int i2) {
                 this.mGeneration = i2;
                 this.mLoadedTiles.clear();
@@ -135,7 +133,7 @@ public class AsyncListUtil<T> {
                 AsyncListUtil.this.mMainThreadProxy.updateItemCount(this.mGeneration, this.mItemCount);
             }
 
-            @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+            @Override
             public void updateRange(int i2, int i3, int i4, int i5, int i6) {
                 if (i2 > i3) {
                     return;
@@ -166,7 +164,7 @@ public class AsyncListUtil<T> {
                 }
             }
 
-            @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+            @Override
             public void loadTile(int i2, int i3) {
                 if (isTileLoaded(i2)) {
                     return;
@@ -179,7 +177,7 @@ public class AsyncListUtil<T> {
                 addTile(acquireTile);
             }
 
-            @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+            @Override
             public void recycleTile(TileList.Tile<T> tile) {
                 AsyncListUtil.this.mDataCallback.recycleData(tile.mItems, tile.mItemCount);
                 tile.mNext = this.mRecycledRoot;
@@ -318,7 +316,6 @@ public class AsyncListUtil<T> {
         backgroundCallback.updateRange(i4, i5, iArr7[0], iArr7[1], this.mScrollHint);
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class ViewCallback {
         public static final int HINT_SCROLL_ASC = 2;
         public static final int HINT_SCROLL_DESC = 1;

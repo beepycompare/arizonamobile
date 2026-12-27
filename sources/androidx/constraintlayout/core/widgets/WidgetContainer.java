@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.widgets;
 
 import androidx.constraintlayout.core.Cache;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 public class WidgetContainer extends ConstraintWidget {
     public ArrayList<ConstraintWidget> mChildren;
 
@@ -20,7 +19,7 @@ public class WidgetContainer extends ConstraintWidget {
         this.mChildren = new ArrayList<>();
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void reset() {
         this.mChildren.clear();
         super.reset();
@@ -62,7 +61,7 @@ public class WidgetContainer extends ConstraintWidget {
         return constraintWidgetContainer;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void setOffset(int i, int i2) {
         super.setOffset(i, i2);
         int size = this.mChildren.size();
@@ -85,7 +84,7 @@ public class WidgetContainer extends ConstraintWidget {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void resetSolverVariables(Cache cache) {
         super.resetSolverVariables(cache);
         int size = this.mChildren.size();

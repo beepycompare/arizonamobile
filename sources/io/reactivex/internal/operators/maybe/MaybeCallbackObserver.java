@@ -11,7 +11,6 @@ import io.reactivex.internal.functions.Functions;
 import io.reactivex.observers.LambdaConsumerIntrospection;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeCallbackObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable, LambdaConsumerIntrospection {
     private static final long serialVersionUID = -6076952298809384986L;
     final Action onComplete;
@@ -24,22 +23,22 @@ public final class MaybeCallbackObserver<T> extends AtomicReference<Disposable> 
         this.onComplete = action;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return DisposableHelper.isDisposed(get());
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         DisposableHelper.setOnce(this, disposable);
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSuccess(T t) {
         lazySet(DisposableHelper.DISPOSED);
         try {
@@ -50,7 +49,7 @@ public final class MaybeCallbackObserver<T> extends AtomicReference<Disposable> 
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onError(Throwable th) {
         lazySet(DisposableHelper.DISPOSED);
         try {
@@ -61,7 +60,7 @@ public final class MaybeCallbackObserver<T> extends AtomicReference<Disposable> 
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         lazySet(DisposableHelper.DISPOSED);
         try {
@@ -72,7 +71,7 @@ public final class MaybeCallbackObserver<T> extends AtomicReference<Disposable> 
         }
     }
 
-    @Override // io.reactivex.observers.LambdaConsumerIntrospection
+    @Override
     public boolean hasCustomOnError() {
         return this.onError != Functions.ON_ERROR_MISSING;
     }

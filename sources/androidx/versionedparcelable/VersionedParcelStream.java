@@ -16,7 +16,6 @@ import java.io.OutputStream;
 import java.lang.reflect.Method;
 import java.nio.charset.Charset;
 import java.util.Set;
-/* loaded from: classes3.dex */
 class VersionedParcelStream extends VersionedParcel {
     private static final int TYPE_BOOLEAN = 5;
     private static final int TYPE_BOOLEAN_ARRAY = 6;
@@ -44,22 +43,22 @@ class VersionedParcelStream extends VersionedParcel {
     private final DataInputStream mMasterInput;
     private final DataOutputStream mMasterOutput;
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public boolean isStream() {
         return true;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     protected CharSequence readCharSequence() {
         return null;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public <T extends Parcelable> T readParcelable() {
         return null;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public IBinder readStrongBinder() {
         return null;
     }
@@ -73,8 +72,8 @@ class VersionedParcelStream extends VersionedParcel {
         this.mCount = 0;
         this.mFieldId = -1;
         this.mFieldSize = -1;
-        DataInputStream dataInputStream = inputStream != null ? new DataInputStream(new FilterInputStream(inputStream) { // from class: androidx.versionedparcelable.VersionedParcelStream.1
-            @Override // java.io.FilterInputStream, java.io.InputStream
+        DataInputStream dataInputStream = inputStream != null ? new DataInputStream(new FilterInputStream(inputStream) {
+            @Override
             public int read() throws IOException {
                 if (VersionedParcelStream.this.mFieldSize != -1 && VersionedParcelStream.this.mCount >= VersionedParcelStream.this.mFieldSize) {
                     throw new IOException();
@@ -84,7 +83,7 @@ class VersionedParcelStream extends VersionedParcel {
                 return read;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int read(byte[] bArr, int i, int i2) throws IOException {
                 if (VersionedParcelStream.this.mFieldSize != -1 && VersionedParcelStream.this.mCount >= VersionedParcelStream.this.mFieldSize) {
                     throw new IOException();
@@ -96,7 +95,7 @@ class VersionedParcelStream extends VersionedParcel {
                 return read;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public long skip(long j) throws IOException {
                 if (VersionedParcelStream.this.mFieldSize != -1 && VersionedParcelStream.this.mCount >= VersionedParcelStream.this.mFieldSize) {
                     throw new IOException();
@@ -115,7 +114,7 @@ class VersionedParcelStream extends VersionedParcel {
         this.mCurrentOutput = dataOutputStream;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void setSerializationFlags(boolean z, boolean z2) {
         if (!z) {
             throw new RuntimeException("Serialization of this object is not allowed");
@@ -123,7 +122,7 @@ class VersionedParcelStream extends VersionedParcel {
         this.mIgnoreParcelables = z2;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void closeField() {
         FieldBuffer fieldBuffer = this.mFieldBuffer;
         if (fieldBuffer != null) {
@@ -138,12 +137,12 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     protected VersionedParcel createSubParcel() {
         return new VersionedParcelStream(this.mCurrentInput, this.mCurrentOutput, this.mReadCache, this.mWriteCache, this.mParcelizerCache);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public boolean readField(int i) {
         while (true) {
             try {
@@ -174,7 +173,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void setOutputField(int i) {
         closeField();
         FieldBuffer fieldBuffer = new FieldBuffer(i, this.mMasterOutput);
@@ -182,7 +181,7 @@ class VersionedParcelStream extends VersionedParcel {
         this.mCurrentOutput = fieldBuffer.mDataStream;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeByteArray(byte[] bArr) {
         DataOutputStream dataOutputStream = this.mCurrentOutput;
         try {
@@ -197,7 +196,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeByteArray(byte[] bArr, int i, int i2) {
         DataOutputStream dataOutputStream = this.mCurrentOutput;
         try {
@@ -212,14 +211,14 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     protected void writeCharSequence(CharSequence charSequence) {
         if (!this.mIgnoreParcelables) {
             throw new RuntimeException("CharSequence cannot be written to an OutputStream");
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeInt(int i) {
         try {
             this.mCurrentOutput.writeInt(i);
@@ -228,7 +227,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeLong(long j) {
         try {
             this.mCurrentOutput.writeLong(j);
@@ -237,7 +236,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeFloat(float f) {
         try {
             this.mCurrentOutput.writeFloat(f);
@@ -246,7 +245,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeDouble(double d) {
         try {
             this.mCurrentOutput.writeDouble(d);
@@ -255,7 +254,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeString(String str) {
         try {
             if (str != null) {
@@ -270,7 +269,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeBoolean(boolean z) {
         try {
             this.mCurrentOutput.writeBoolean(z);
@@ -279,28 +278,28 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeStrongBinder(IBinder iBinder) {
         if (!this.mIgnoreParcelables) {
             throw new RuntimeException("Binders cannot be written to an OutputStream");
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeParcelable(Parcelable parcelable) {
         if (!this.mIgnoreParcelables) {
             throw new RuntimeException("Parcelables cannot be written to an OutputStream");
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeStrongInterface(IInterface iInterface) {
         if (!this.mIgnoreParcelables) {
             throw new RuntimeException("Binders cannot be written to an OutputStream");
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public int readInt() {
         try {
             return this.mCurrentInput.readInt();
@@ -309,7 +308,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public long readLong() {
         try {
             return this.mCurrentInput.readLong();
@@ -318,7 +317,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public float readFloat() {
         try {
             return this.mCurrentInput.readFloat();
@@ -327,7 +326,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public double readDouble() {
         try {
             return this.mCurrentInput.readDouble();
@@ -336,7 +335,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public String readString() {
         try {
             int readInt = this.mCurrentInput.readInt();
@@ -351,7 +350,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public byte[] readByteArray() {
         try {
             int readInt = this.mCurrentInput.readInt();
@@ -366,7 +365,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public boolean readBoolean() {
         try {
             return this.mCurrentInput.readBoolean();
@@ -375,7 +374,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeBundle(Bundle bundle) {
         try {
             if (bundle != null) {
@@ -393,7 +392,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public Bundle readBundle() {
         int readInt = readInt();
         if (readInt < 0) {
@@ -505,9 +504,7 @@ class VersionedParcelStream extends VersionedParcel {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class FieldBuffer {
+    private static class FieldBuffer {
         final DataOutputStream mDataStream;
         private final int mFieldId;
         final ByteArrayOutputStream mOutput;

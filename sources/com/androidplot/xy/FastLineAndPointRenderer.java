@@ -7,7 +7,6 @@ import com.androidplot.ui.RenderStack;
 import com.androidplot.ui.SeriesRenderer;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class FastLineAndPointRenderer extends XYSeriesRenderer<XYSeries, Formatter> {
     private static final int MINIMUM_NUMBER_OF_POINTS_TO_DEFINE_A_LINE = 4;
     private float[] points;
@@ -20,8 +19,7 @@ public class FastLineAndPointRenderer extends XYSeriesRenderer<XYSeries, Formatt
         this.segmentLengths = new ArrayList();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void onRender(Canvas canvas, RectF rectF, XYSeries xYSeries, Formatter formatter, RenderStack renderStack) {
         this.segmentOffsets.clear();
         this.segmentLengths.clear();
@@ -82,8 +80,7 @@ public class FastLineAndPointRenderer extends XYSeriesRenderer<XYSeries, Formatt
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void doDrawLegendIcon(Canvas canvas, RectF rectF, Formatter formatter) {
         Canvas canvas2;
         if (formatter.hasLinePaint()) {
@@ -97,25 +94,23 @@ public class FastLineAndPointRenderer extends XYSeriesRenderer<XYSeries, Formatt
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class Formatter extends LineAndPointFormatter {
         public Formatter(Integer num, Integer num2, PointLabelFormatter pointLabelFormatter) {
             super(num, num2, null, pointLabelFormatter);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.androidplot.xy.LineAndPointFormatter
-        public void initLinePaint(Integer num) {
+        @Override
+        protected void initLinePaint(Integer num) {
             super.initLinePaint(num);
             getLinePaint().setAntiAlias(false);
         }
 
-        @Override // com.androidplot.xy.LineAndPointFormatter, com.androidplot.ui.Formatter
+        @Override
         public Class<? extends SeriesRenderer> getRendererClass() {
             return FastLineAndPointRenderer.class;
         }
 
-        @Override // com.androidplot.xy.LineAndPointFormatter, com.androidplot.ui.Formatter
+        @Override
         public SeriesRenderer doGetRendererInstance(XYPlot xYPlot) {
             return new FastLineAndPointRenderer(xYPlot);
         }

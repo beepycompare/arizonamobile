@@ -5,15 +5,14 @@ import com.androidplot.ui.Formatter;
 import com.androidplot.util.LayerHash;
 import com.androidplot.util.Layerable;
 import com.androidplot.xy.XYRegionFormatter;
-/* loaded from: classes3.dex */
 public abstract class XYSeriesFormatter<XYRegionFormatterType extends XYRegionFormatter> extends Formatter<XYPlot> {
     private PointLabelFormatter pointLabelFormatter;
     private PointLabeler pointLabeler;
     LayerHash<RectRegion, XYRegionFormatterType> regions;
 
     public XYSeriesFormatter() {
-        this.pointLabeler = new PointLabeler() { // from class: com.androidplot.xy.XYSeriesFormatter.1
-            @Override // com.androidplot.xy.PointLabeler
+        this.pointLabeler = new PointLabeler() {
+            @Override
             public String getLabel(XYSeries xYSeries, int i) {
                 return String.valueOf(xYSeries.getY(i));
             }
@@ -23,8 +22,8 @@ public abstract class XYSeriesFormatter<XYRegionFormatterType extends XYRegionFo
 
     public XYSeriesFormatter(Context context, int i) {
         super(context, i);
-        this.pointLabeler = new PointLabeler() { // from class: com.androidplot.xy.XYSeriesFormatter.1
-            @Override // com.androidplot.xy.PointLabeler
+        this.pointLabeler = new PointLabeler() {
+            @Override
             public String getLabel(XYSeries xYSeries, int i2) {
                 return String.valueOf(xYSeries.getY(i2));
             }

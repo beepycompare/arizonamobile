@@ -4,7 +4,6 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.core.state.WidgetFrame;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class MotionWidget implements TypedValues {
     public static final int FILL_PARENT = -1;
     public static final int GONE_UNSET = Integer.MIN_VALUE;
@@ -33,7 +32,6 @@ public class MotionWidget implements TypedValues {
     float mTransitionPathRotate;
     WidgetFrame mWidgetFrame;
 
-    /* loaded from: classes2.dex */
     public static class Motion {
         private static final int INTERPOLATOR_REFERENCE_ID = -2;
         private static final int INTERPOLATOR_UNDEFINED = -3;
@@ -53,7 +51,6 @@ public class MotionWidget implements TypedValues {
         public int mQuantizeInterpolatorID = -1;
     }
 
-    /* loaded from: classes2.dex */
     public static class PropertySet {
         public int visibility = 4;
         public int mVisibilityMode = 0;
@@ -69,7 +66,7 @@ public class MotionWidget implements TypedValues {
         return null;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, boolean z) {
         return false;
     }
@@ -119,7 +116,7 @@ public class MotionWidget implements TypedValues {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (setValueAttributes(i, i2)) {
             return true;
@@ -127,7 +124,7 @@ public class MotionWidget implements TypedValues {
         return setValueMotion(i, i2);
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         if (setValueAttributes(i, f)) {
             return true;
@@ -135,7 +132,7 @@ public class MotionWidget implements TypedValues {
         return setValueMotion(i, f);
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i == 605) {
             this.mMotion.mAnimateRelativeTo = str;
@@ -146,25 +143,25 @@ public class MotionWidget implements TypedValues {
 
     public boolean setValueMotion(int i, int i2) {
         switch (i) {
-            case TypedValues.MotionType.TYPE_ANIMATE_CIRCLEANGLE_TO /* 606 */:
+            case TypedValues.MotionType.TYPE_ANIMATE_CIRCLEANGLE_TO:
                 this.mMotion.mAnimateCircleAngleTo = i2;
                 return true;
-            case TypedValues.MotionType.TYPE_PATHMOTION_ARC /* 607 */:
+            case TypedValues.MotionType.TYPE_PATHMOTION_ARC:
                 this.mMotion.mPathMotionArc = i2;
                 return true;
-            case TypedValues.MotionType.TYPE_DRAW_PATH /* 608 */:
+            case TypedValues.MotionType.TYPE_DRAW_PATH:
                 this.mMotion.mDrawPath = i2;
                 return true;
-            case TypedValues.MotionType.TYPE_POLAR_RELATIVETO /* 609 */:
+            case TypedValues.MotionType.TYPE_POLAR_RELATIVETO:
                 this.mMotion.mPolarRelativeTo = i2;
                 return true;
-            case TypedValues.MotionType.TYPE_QUANTIZE_MOTIONSTEPS /* 610 */:
+            case TypedValues.MotionType.TYPE_QUANTIZE_MOTIONSTEPS:
                 this.mMotion.mQuantizeMotionSteps = i2;
                 return true;
-            case TypedValues.MotionType.TYPE_QUANTIZE_INTERPOLATOR_TYPE /* 611 */:
+            case TypedValues.MotionType.TYPE_QUANTIZE_INTERPOLATOR_TYPE:
                 this.mMotion.mQuantizeInterpolatorType = i2;
                 return true;
-            case TypedValues.MotionType.TYPE_QUANTIZE_INTERPOLATOR_ID /* 612 */:
+            case TypedValues.MotionType.TYPE_QUANTIZE_INTERPOLATOR_ID:
                 this.mMotion.mQuantizeInterpolatorID = i2;
                 return true;
             default:
@@ -192,7 +189,7 @@ public class MotionWidget implements TypedValues {
             case 601:
                 this.mMotion.mPathRotate = f;
                 return true;
-            case TypedValues.MotionType.TYPE_QUANTIZE_MOTION_PHASE /* 602 */:
+            case TypedValues.MotionType.TYPE_QUANTIZE_MOTION_PHASE:
                 this.mMotion.mQuantizeMotionPhase = f;
                 return true;
             default:
@@ -241,7 +238,7 @@ public class MotionWidget implements TypedValues {
             case 315:
                 this.mProgress = f;
                 return true;
-            case TypedValues.AttributesType.TYPE_PATH_ROTATE /* 316 */:
+            case TypedValues.AttributesType.TYPE_PATH_ROTATE:
                 this.mTransitionPathRotate = f;
                 return true;
         }
@@ -276,12 +273,12 @@ public class MotionWidget implements TypedValues {
                 return this.mWidgetFrame.pivotY;
             case 315:
                 return this.mProgress;
-            case TypedValues.AttributesType.TYPE_PATH_ROTATE /* 316 */:
+            case TypedValues.AttributesType.TYPE_PATH_ROTATE:
                 return this.mTransitionPathRotate;
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         int id = TypedValues.AttributesType.getId(str);
         return id != -1 ? id : TypedValues.MotionType.getId(str);

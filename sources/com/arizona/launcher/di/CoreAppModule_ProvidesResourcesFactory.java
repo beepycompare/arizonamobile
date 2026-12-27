@@ -5,7 +5,6 @@ import android.content.res.Resources;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class CoreAppModule_ProvidesResourcesFactory implements Factory<Resources> {
     private final Provider<Context> contextProvider;
 
@@ -13,7 +12,7 @@ public final class CoreAppModule_ProvidesResourcesFactory implements Factory<Res
         this.contextProvider = contextProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Resources get() {
         return providesResources(this.contextProvider.get());
     }

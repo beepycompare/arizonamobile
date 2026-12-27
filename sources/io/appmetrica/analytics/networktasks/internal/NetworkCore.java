@@ -10,11 +10,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.Executor;
 import java.util.concurrent.LinkedBlockingQueue;
-/* loaded from: classes5.dex */
 public class NetworkCore extends InterruptionSafeThread {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final LinkedBlockingQueue f1401a;
+    private final LinkedBlockingQueue f1400a;
     private final Object b;
     private final Object c;
     private volatile d d;
@@ -25,15 +22,15 @@ public class NetworkCore extends InterruptionSafeThread {
         this(iExecutionPolicy, new g());
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override
     public void run() {
         NetworkTask networkTask = null;
         while (isRunning()) {
             try {
                 synchronized (this.c) {
                 }
-                this.d = (d) this.f1401a.take();
-                networkTask = this.d.f1390a;
+                this.d = (d) this.f1400a.take();
+                networkTask = this.d.f1389a;
                 Executor executor = networkTask.getExecutor();
                 this.e.getClass();
                 executor.execute(new h(networkTask, this, new f()));
@@ -68,8 +65,8 @@ public class NetworkCore extends InterruptionSafeThread {
         if (this.f.canBeExecuted()) {
             synchronized (this.b) {
                 d dVar = new d(networkTask);
-                if (isRunning() && !this.f1401a.contains(dVar) && !dVar.equals(this.d) && networkTask.onTaskAdded()) {
-                    this.f1401a.offer(dVar);
+                if (isRunning() && !this.f1400a.contains(dVar) && !dVar.equals(this.d) && networkTask.onTaskAdded()) {
+                    this.f1400a.offer(dVar);
                 }
             }
         }
@@ -77,17 +74,17 @@ public class NetworkCore extends InterruptionSafeThread {
 
     public void stopTasks() {
         synchronized (this.c) {
-            ArrayList arrayList = new ArrayList(this.f1401a.size());
-            this.f1401a.drainTo(arrayList);
+            ArrayList arrayList = new ArrayList(this.f1400a.size());
+            this.f1400a.drainTo(arrayList);
             Iterator it = arrayList.iterator();
             while (it.hasNext()) {
-                ((d) it.next()).f1390a.onTaskRemoved();
+                ((d) it.next()).f1389a.onTaskRemoved();
             }
         }
     }
 
     NetworkCore(IExecutionPolicy iExecutionPolicy, g gVar) {
-        this.f1401a = new LinkedBlockingQueue();
+        this.f1400a = new LinkedBlockingQueue();
         this.b = new Object();
         this.c = new Object();
         this.f = iExecutionPolicy;

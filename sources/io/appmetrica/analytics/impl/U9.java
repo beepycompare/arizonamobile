@@ -7,11 +7,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class U9 implements IHandlerExecutor {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Looper f793a;
+    public final Looper f792a;
     public final Handler b;
     public final Eb c;
 
@@ -20,61 +17,61 @@ public final class U9 implements IHandlerExecutor {
     }
 
     public static Eb a(String str) {
-        Eb eb = new Eb(str + "-" + Zd.f876a.incrementAndGet());
+        Eb eb = new Eb(str + "-" + Zd.f875a.incrementAndGet());
         eb.start();
         return eb;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor, java.util.concurrent.Executor
+    @Override
     public final void execute(Runnable runnable) {
         this.b.post(runnable);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor
+    @Override
     public final void executeDelayed(Runnable runnable, long j) {
         this.b.postDelayed(runnable, TimeUnit.MILLISECONDS.toMillis(j));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.IHandlerExecutor
+    @Override
     public final Handler getHandler() {
         return this.b;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.IHandlerExecutor
+    @Override
     public final Looper getLooper() {
-        return this.f793a;
+        return this.f792a;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.IInterruptionSafeThread
+    @Override
     public final boolean isRunning() {
         boolean z;
         Eb eb = this.c;
         synchronized (eb) {
-            z = eb.f531a;
+            z = eb.f530a;
         }
         return z;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor
+    @Override
     public final void remove(Runnable runnable) {
         this.b.removeCallbacks(runnable);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor
+    @Override
     public final void removeAll() {
         this.b.removeCallbacksAndMessages(null);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.IInterruptionSafeThread
+    @Override
     public final void stopRunning() {
         Eb eb = this.c;
         synchronized (eb) {
-            eb.f531a = false;
+            eb.f530a = false;
             eb.interrupt();
         }
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor
+    @Override
     public final <T> Future<T> submit(Callable<T> callable) {
         FutureTask futureTask = new FutureTask(callable);
         this.b.post(futureTask);
@@ -87,11 +84,11 @@ public final class U9 implements IHandlerExecutor {
 
     public U9(Eb eb, Looper looper, Handler handler) {
         this.c = eb;
-        this.f793a = looper;
+        this.f792a = looper;
         this.b = handler;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor
+    @Override
     public final void executeDelayed(Runnable runnable, long j, TimeUnit timeUnit) {
         this.b.postDelayed(runnable, timeUnit.toMillis(j));
     }

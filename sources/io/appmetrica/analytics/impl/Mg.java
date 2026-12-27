@@ -4,15 +4,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.ResultReceiver;
 import com.adjust.sdk.Constants;
-/* loaded from: classes5.dex */
 public final class Mg extends ResultReceiver {
+    public final C0764zg f669a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0763zg f670a;
-
-    public Mg(Handler handler, C0763zg c0763zg) {
+    public Mg(Handler handler, C0764zg c0764zg) {
         super(handler);
-        this.f670a = c0763zg;
+        this.f669a = c0764zg;
     }
 
     public static void a(ResultReceiver resultReceiver, Bg bg) {
@@ -23,7 +20,7 @@ public final class Mg extends ResultReceiver {
         }
     }
 
-    @Override // android.os.ResultReceiver
+    @Override
     public final void onReceiveResult(int i, Bundle bundle) {
         if (i == 1) {
             Bg bg = null;
@@ -34,7 +31,7 @@ public final class Mg extends ResultReceiver {
                 }
             } catch (Throwable unused) {
             }
-            this.f670a.a(bg);
+            this.f669a.a(bg);
         }
     }
 }

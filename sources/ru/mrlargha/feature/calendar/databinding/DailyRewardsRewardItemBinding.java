@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.calendar.R;
-/* loaded from: classes6.dex */
 public final class DailyRewardsRewardItemBinding implements ViewBinding {
     public final ConstraintLayout dayContainer;
     public final TextView dayTitle;
@@ -44,7 +43,7 @@ public final class DailyRewardsRewardItemBinding implements ViewBinding {
         this.timePgb = progressBar;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

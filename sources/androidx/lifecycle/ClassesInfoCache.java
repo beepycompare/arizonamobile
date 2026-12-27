@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 @Deprecated
-/* loaded from: classes2.dex */
 final class ClassesInfoCache {
     private static final int CALL_TYPE_NO_ARG = 0;
     private static final int CALL_TYPE_PROVIDER = 1;
@@ -20,8 +19,7 @@ final class ClassesInfoCache {
     ClassesInfoCache() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasLifecycleMethods(Class<?> cls) {
+    boolean hasLifecycleMethods(Class<?> cls) {
         Boolean bool = this.mHasLifecycleMethods.get(cls);
         if (bool != null) {
             return bool.booleanValue();
@@ -45,8 +43,7 @@ final class ClassesInfoCache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CallbackInfo getInfo(Class<?> cls) {
+    CallbackInfo getInfo(Class<?> cls) {
         CallbackInfo callbackInfo = this.mCallbackMap.get(cls);
         return callbackInfo != null ? callbackInfo : createInfo(cls, null);
     }
@@ -111,10 +108,8 @@ final class ClassesInfoCache {
         return callbackInfo;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    /* loaded from: classes2.dex */
-    public static class CallbackInfo {
+    static class CallbackInfo {
         final Map<Lifecycle.Event, List<MethodReference>> mEventToHandlers = new HashMap();
         final Map<MethodReference, Lifecycle.Event> mHandlerToEvent;
 
@@ -131,8 +126,7 @@ final class ClassesInfoCache {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void invokeCallbacks(LifecycleOwner lifecycleOwner, Lifecycle.Event event, Object obj) {
+        void invokeCallbacks(LifecycleOwner lifecycleOwner, Lifecycle.Event event, Object obj) {
             invokeMethodsForEvent(this.mEventToHandlers.get(event), lifecycleOwner, event, obj);
             invokeMethodsForEvent(this.mEventToHandlers.get(Lifecycle.Event.ON_ANY), lifecycleOwner, event, obj);
         }
@@ -146,10 +140,8 @@ final class ClassesInfoCache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    /* loaded from: classes2.dex */
-    public static final class MethodReference {
+    static final class MethodReference {
         final int mCallType;
         final Method mMethod;
 

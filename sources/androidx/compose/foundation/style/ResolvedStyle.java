@@ -53,9 +53,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.sequences.Sequence;
-/* compiled from: ResolvedStyle.kt */
 @Metadata(d1 = {"\u0000Ä\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\bB\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b,\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0001\u0018\u00002\u00020\u00012\u00020\u0002B\t\b\u0000¢\u0006\u0004\b\u0003\u0010\u0004J#\u0010Ä\u0001\u001a\u00020\u00062\u0007\u0010Å\u0001\u001a\u00020\u00002\t\b\u0002\u0010Æ\u0001\u001a\u00020\u0006H\u0000¢\u0006\u0003\bÇ\u0001J\u000f\u0010È\u0001\u001a\u00020\u0000H\u0000¢\u0006\u0003\bÉ\u0001J\u000f\u0010Ê\u0001\u001a\u00020\u0000H\u0000¢\u0006\u0003\bË\u0001J\u0019\u0010Ì\u0001\u001a\u00030Í\u00012\u0007\u0010Î\u0001\u001a\u00020\u0000H\u0000¢\u0006\u0003\bÏ\u0001J\u0019\u0010Ð\u0001\u001a\u00030Í\u00012\u0007\u0010Î\u0001\u001a\u00020\u0000H\u0000¢\u0006\u0003\bÑ\u0001J\u0010\u0010Ò\u0001\u001a\u00030Í\u0001H\u0000¢\u0006\u0003\bÓ\u0001J4\u0010Ô\u0001\u001a\u00030Í\u00012\b\u0010Õ\u0001\u001a\u00030Ö\u00012\u0006\u0010\u0010\u001a\u00020\u00112\b\u0010×\u0001\u001a\u00030Ø\u00012\u0006\u0010\u000e\u001a\u00020\u000fH\u0000¢\u0006\u0003\bÙ\u0001J:\u0010Ú\u0001\u001a\u00030Í\u00012\b\u0010Õ\u0001\u001a\u00030Ö\u00012\b\u0010×\u0001\u001a\u00030Ø\u00012\u0006\u0010\u000e\u001a\u00020\u000f2\f\b\u0002\u0010Û\u0001\u001a\u0005\u0018\u00010Ü\u0001H\u0000¢\u0006\u0003\bÝ\u0001J\u0019\u0010Þ\u0001\u001a\u00030Í\u00012\u0007\u0010ß\u0001\u001a\u00020\u0000H\u0000¢\u0006\u0003\bà\u0001J\u001a\u0010á\u0001\u001a\u00030â\u00012\b\u0010ã\u0001\u001a\u00030â\u0001H\u0000¢\u0006\u0003\bä\u0001J\u0011\u0010å\u0001\u001a\n\u0012\u0005\u0012\u00030ç\u00010æ\u0001H\u0002J\u001b\u0010\u0012\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bó\u0001\u0010\u0016J\u001b\u0010\u0017\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bô\u0001\u0010\u0016J\u001b\u0010\u001a\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bõ\u0001\u0010\u0016J\u001b\u0010\u001d\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bö\u0001\u0010\u0016J\u001c\u0010÷\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bø\u0001\u0010\u0016J\u001c\u0010ù\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bú\u0001\u0010\u0016J\u001c\u0010û\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\bü\u0001\u0010\u0016J9\u0010û\u0001\u001a\u00030Í\u00012\b\u0010ý\u0001\u001a\u00030ò\u00012\u0007\u0010>\u001a\u00030ò\u00012\b\u0010þ\u0001\u001a\u00030ò\u00012\u0007\u0010D\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\bÿ\u0001\u0010\u0080\u0002J'\u0010û\u0001\u001a\u00030Í\u00012\b\u0010\u0081\u0002\u001a\u00030ò\u00012\b\u0010\u0082\u0002\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\b\u0083\u0002\u0010\u0084\u0002J\u001b\u0010 \u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u0085\u0002\u0010\u0016J\u001b\u0010#\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u0086\u0002\u0010\u0016J\u001b\u0010&\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u0087\u0002\u0010\u0016J\u001b\u0010)\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u0088\u0002\u0010\u0016J\u001c\u0010\u0089\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u008a\u0002\u0010\u0016J\u001c\u0010\u008b\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u008c\u0002\u0010\u0016J\u001c\u0010\u008d\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u008e\u0002\u0010\u0016J9\u0010\u008d\u0002\u001a\u00030Í\u00012\b\u0010ý\u0001\u001a\u00030ò\u00012\u0007\u0010>\u001a\u00030ò\u00012\b\u0010þ\u0001\u001a\u00030ò\u00012\u0007\u0010D\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\b\u008f\u0002\u0010\u0080\u0002J'\u0010\u008d\u0002\u001a\u00030Í\u00012\b\u0010\u0081\u0002\u001a\u00030ò\u00012\b\u0010\u0082\u0002\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\b\u0090\u0002\u0010\u0084\u0002J\u001b\u0010,\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u0091\u0002\u0010\u0016J\u001a\u0010S\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020TH\u0016¢\u0006\u0005\b\u0092\u0002\u0010XJ\u0012\u0010Z\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020[H\u0016J%\u0010\u0093\u0002\u001a\u00030Í\u00012\u0007\u0010/\u001a\u00030ò\u00012\u0007\u0010\u0094\u0002\u001a\u00020TH\u0016¢\u0006\u0006\b\u0095\u0002\u0010\u0096\u0002J%\u0010\u0093\u0002\u001a\u00030Í\u00012\u0007\u0010/\u001a\u00030ò\u00012\u0007\u0010\u0097\u0002\u001a\u00020[H\u0016¢\u0006\u0006\b\u0098\u0002\u0010\u0099\u0002J\u001b\u0010/\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u009a\u0002\u0010\u0016J\u001b\u00102\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u009b\u0002\u0010\u0016J%\u0010\u009c\u0002\u001a\u00030Í\u00012\u0007\u0010/\u001a\u00030ò\u00012\u0007\u00102\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\b\u009d\u0002\u0010\u0084\u0002J\u001c\u0010\u009c\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b\u009e\u0002\u0010\u0016J\u001c\u0010\u009c\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030\u009f\u0002H\u0016¢\u0006\u0005\b \u0002\u0010XJ\u0012\u0010/\u001a\u00030Í\u00012\u0007\u0010¡\u0002\u001a\u00020\fH\u0016J\u0012\u00102\u001a\u00030Í\u00012\u0007\u0010¡\u0002\u001a\u00020\fH\u0016J\u001b\u0010;\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b¢\u0002\u0010\u0016J\u001b\u0010>\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b£\u0002\u0010\u0016J\u001b\u0010A\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b¤\u0002\u0010\u0016J\u001b\u0010D\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b¥\u0002\u0010\u0016J\u001b\u0010M\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b¦\u0002\u0010\u0016J\u001b\u0010G\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b§\u0002\u0010\u0016J\u001c\u0010¨\u0002\u001a\u00030Í\u00012\b\u0010\u009c\u0002\u001a\u00030\u009f\u0002H\u0016¢\u0006\u0005\b©\u0002\u0010XJ%\u0010¨\u0002\u001a\u00030Í\u00012\u0007\u0010/\u001a\u00030ò\u00012\u0007\u00102\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\bª\u0002\u0010\u0084\u0002J\u001b\u0010P\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b«\u0002\u0010\u0016J\u001b\u0010J\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030ò\u0001H\u0016¢\u0006\u0005\b¬\u0002\u0010\u0016J\u001c\u0010\u00ad\u0002\u001a\u00030Í\u00012\b\u0010\u009c\u0002\u001a\u00030\u009f\u0002H\u0016¢\u0006\u0005\b®\u0002\u0010XJ%\u0010\u00ad\u0002\u001a\u00030Í\u00012\u0007\u0010/\u001a\u00030ò\u00012\u0007\u00102\u001a\u00030ò\u0001H\u0016¢\u0006\u0006\b¯\u0002\u0010\u0084\u0002J\u0012\u0010w\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0012\u0010z\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0012\u0010}\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0013\u0010°\u0002\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0013\u0010\u0080\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0013\u0010\u0083\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u001c\u0010±\u0002\u001a\u00030Í\u00012\u0007\u0010²\u0002\u001a\u00020\f2\u0007\u0010³\u0002\u001a\u00020\fH\u0016J\u001c\u0010±\u0002\u001a\u00030Í\u00012\b\u0010´\u0002\u001a\u00030µ\u0002H\u0016¢\u0006\u0005\b¶\u0002\u0010XJ\u0013\u0010\u0086\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0013\u0010\u0089\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u0013\u0010\u008c\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u001c\u0010\u008f\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030\u0090\u0001H\u0016¢\u0006\u0005\b·\u0002\u0010XJ\u0012\u0010l\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\u000fH\u0016J\u0013\u0010\u0096\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020\fH\u0016J\u001b\u0010¸\u0002\u001a\u00030Í\u00012\u0007\u0010\u0094\u0002\u001a\u00020TH\u0016¢\u0006\u0005\b¹\u0002\u0010XJ\u0013\u0010¸\u0002\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020[H\u0016J\u001b\u0010º\u0002\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020TH\u0016¢\u0006\u0005\b»\u0002\u0010XJ\u0013\u0010º\u0002\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020[H\u0016J\u0012\u0010q\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020rH\u0016J\u0014\u0010¼\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030Ö\u0001H\u0016J$\u0010¼\u0002\u001a\u00030Í\u00012\u000e\u0010½\u0002\u001a\t\u0012\u0004\u0012\u00020\f0¾\u00022\b\u0010ñ\u0001\u001a\u00030Ö\u0001H\u0016J4\u0010¼\u0002\u001a\u00030Í\u00012\u000e\u0010¿\u0002\u001a\t\u0012\u0004\u0012\u00020\f0¾\u00022\u000e\u0010À\u0002\u001a\t\u0012\u0004\u0012\u00020\f0¾\u00022\b\u0010ñ\u0001\u001a\u00030Ö\u0001H\u0016J\u0014\u0010Æ\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030Ï\u0002H\u0016J(\u0010Æ\u0002\u001a\u00030Í\u00012\u0016\u0010ñ\u0001\u001a\f\u0012\u0007\b\u0001\u0012\u00030Ï\u00020Ð\u0002\"\u00030Ï\u0002H\u0016¢\u0006\u0003\u0010Ñ\u0002J\u0014\u0010Ì\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030Ï\u0002H\u0016J(\u0010Ì\u0002\u001a\u00030Í\u00012\u0016\u0010ñ\u0001\u001a\f\u0012\u0007\b\u0001\u0012\u00030Ï\u00020Ð\u0002\"\u00030Ï\u0002H\u0016¢\u0006\u0003\u0010Ñ\u0002J\u0014\u0010Ò\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030â\u0001H\u0016J\u001b\u0010\u0099\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020TH\u0016¢\u0006\u0005\bì\u0002\u0010XJ\u0013\u0010\u009c\u0001\u001a\u00030Í\u00012\u0007\u0010ñ\u0001\u001a\u00020[H\u0016J\u0014\u0010è\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030é\u0002H\u0016J\u0014\u0010\u009f\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030 \u0001H\u0016J\u0014\u0010¥\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030¦\u0001H\u0016J\u001c\u0010«\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030¬\u0001H\u0016¢\u0006\u0005\bí\u0002\u0010XJ\u001c\u0010¯\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030¬\u0001H\u0016¢\u0006\u0005\bî\u0002\u0010XJ\u001c\u0010²\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030¬\u0001H\u0016¢\u0006\u0005\bï\u0002\u0010XJ\u001c\u0010µ\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030¶\u0001H\u0016¢\u0006\u0005\bð\u0002\u0010\u0016J\u001d\u0010º\u0001\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030»\u0001H\u0016¢\u0006\u0006\bñ\u0002\u0010¿\u0001J\u001d\u0010Ó\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030Ô\u0002H\u0016¢\u0006\u0006\bò\u0002\u0010¿\u0001J\u001d\u0010Ö\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030×\u0002H\u0016¢\u0006\u0006\bó\u0002\u0010¿\u0001J\u001d\u0010Ù\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030Ú\u0002H\u0016¢\u0006\u0006\bô\u0002\u0010¿\u0001J\u001d\u0010Ü\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030Ý\u0002H\u0016¢\u0006\u0006\bõ\u0002\u0010¿\u0001J\u0014\u0010ß\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030à\u0002H\u0016J\u001d\u0010å\u0002\u001a\u00030Í\u00012\b\u0010ñ\u0001\u001a\u00030æ\u0002H\u0016¢\u0006\u0006\bö\u0002\u0010¿\u0001Ju\u0010Û\u0001\u001a\u00030Í\u0001\"\u0005\b\u0000\u0010Â\u00022\u000f\u0010÷\u0002\u001a\n\u0012\u0005\u0012\u0003HÂ\u00020ø\u00022\b\u0010ñ\u0001\u001a\u00030Ö\u00012G\u0010ù\u0002\u001aB\u0012\u001e\u0012\u001c\u0012\u0005\u0012\u0003HÂ\u00020ø\u0002¢\u0006\u000f\bû\u0002\u0012\n\bü\u0002\u0012\u0005\b\b(÷\u0002\u0012\u0017\u0012\u00150Ü\u0001¢\u0006\u000f\bû\u0002\u0012\n\bü\u0002\u0012\u0005\b\b(Û\u0001\u0012\u0004\u0012\u00020\u000f0ú\u0002H\u0016J*\u0010ý\u0002\u001a\u00030Í\u00012\u0006\u0010\u0010\u001a\u00020\u00112\b\u0010×\u0001\u001a\u00030Ø\u00012\u0006\u0010\u000e\u001a\u00020\u000fH\u0000¢\u0006\u0003\bþ\u0002J\u0010\u0010ÿ\u0002\u001a\u00030Í\u0001H\u0000¢\u0006\u0003\b\u0080\u0003J\u0012\u0010\u0081\u0003\u001a\u00020\t2\u0007\u0010\u0082\u0003\u001a\u00020\u0006H\u0002J%\u0010\u0083\u0003\u001a\u00030Í\u00012\u0007\u0010÷\u0002\u001a\u00020\u00062\u000f\u0010\u0084\u0003\u001a\n\u0012\u0005\u0012\u00030Í\u00010\u0085\u0003H\u0082\bJ&\u0010\u0083\u0003\u001a\u00030Í\u00012\u0007\u0010÷\u0002\u001a\u00020\u00062\u0007\u0010ù\u0002\u001a\u00020\u000f2\b\u0010Õ\u0001\u001a\u00030Ö\u0001H\u0002J\u000b\u0010\u0086\u0003\u001a\u00030Í\u0001H\u0082\bR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\n\u001a\u00020\u00068\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0012\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u001a\u0010\u0017\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0014\"\u0004\b\u0019\u0010\u0016R\u001a\u0010\u001a\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u0014\"\u0004\b\u001c\u0010\u0016R\u001a\u0010\u001d\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u0014\"\u0004\b\u001f\u0010\u0016R\u001a\u0010 \u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\u0014\"\u0004\b\"\u0010\u0016R\u001a\u0010#\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010\u0014\"\u0004\b%\u0010\u0016R\u001a\u0010&\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b'\u0010\u0014\"\u0004\b(\u0010\u0016R\u001a\u0010)\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010\u0014\"\u0004\b+\u0010\u0016R\u001a\u0010,\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b-\u0010\u0014\"\u0004\b.\u0010\u0016R\u001a\u0010/\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b0\u0010\u0014\"\u0004\b1\u0010\u0016R\u001a\u00102\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b3\u0010\u0014\"\u0004\b4\u0010\u0016R\u001a\u00105\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u0010\u0014\"\u0004\b7\u0010\u0016R\u001a\u00108\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b9\u0010\u0014\"\u0004\b:\u0010\u0016R\u001a\u0010;\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b<\u0010\u0014\"\u0004\b=\u0010\u0016R\u001a\u0010>\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u0010\u0014\"\u0004\b@\u0010\u0016R\u001a\u0010A\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bB\u0010\u0014\"\u0004\bC\u0010\u0016R\u001a\u0010D\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u0010\u0014\"\u0004\bF\u0010\u0016R\u001a\u0010G\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bH\u0010\u0014\"\u0004\bI\u0010\u0016R\u001a\u0010J\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bK\u0010\u0014\"\u0004\bL\u0010\u0016R\u001a\u0010M\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bN\u0010\u0014\"\u0004\bO\u0010\u0016R\u001a\u0010P\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bQ\u0010\u0014\"\u0004\bR\u0010\u0016R\u001c\u0010S\u001a\u00020TX\u0080\u000e¢\u0006\u0010\n\u0002\u0010Y\u001a\u0004\bU\u0010V\"\u0004\bW\u0010XR\u001c\u0010Z\u001a\u0004\u0018\u00010[X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\\\u0010]\"\u0004\b^\u0010_R\u001c\u0010`\u001a\u00020TX\u0080\u000e¢\u0006\u0010\n\u0002\u0010Y\u001a\u0004\ba\u0010V\"\u0004\bb\u0010XR\u001c\u0010c\u001a\u0004\u0018\u00010[X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bd\u0010]\"\u0004\be\u0010_R\u001c\u0010f\u001a\u00020TX\u0080\u000e¢\u0006\u0010\n\u0002\u0010Y\u001a\u0004\bg\u0010V\"\u0004\bh\u0010XR\u001c\u0010i\u001a\u0004\u0018\u00010[X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bj\u0010]\"\u0004\bk\u0010_R\u001a\u0010l\u001a\u00020\u000fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bm\u0010n\"\u0004\bo\u0010pR\u001a\u0010q\u001a\u00020rX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bs\u0010t\"\u0004\bu\u0010vR\u001a\u0010w\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bx\u0010\u0014\"\u0004\by\u0010\u0016R\u001a\u0010z\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b{\u0010\u0014\"\u0004\b|\u0010\u0016R\u001a\u0010}\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b~\u0010\u0014\"\u0004\b\u007f\u0010\u0016R\u001d\u0010\u0080\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0081\u0001\u0010\u0014\"\u0005\b\u0082\u0001\u0010\u0016R\u001d\u0010\u0083\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0084\u0001\u0010\u0014\"\u0005\b\u0085\u0001\u0010\u0016R\u001d\u0010\u0086\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0087\u0001\u0010\u0014\"\u0005\b\u0088\u0001\u0010\u0016R\u001d\u0010\u0089\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u008a\u0001\u0010\u0014\"\u0005\b\u008b\u0001\u0010\u0016R\u001d\u0010\u008c\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u008d\u0001\u0010\u0014\"\u0005\b\u008e\u0001\u0010\u0016R \u0010\u008f\u0001\u001a\u00030\u0090\u0001X\u0080\u000e¢\u0006\u0012\n\u0002\u0010Y\u001a\u0005\b\u0091\u0001\u0010V\"\u0005\b\u0092\u0001\u0010XR\u001d\u0010\u0093\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0094\u0001\u0010\u0014\"\u0005\b\u0095\u0001\u0010\u0016R\u001d\u0010\u0096\u0001\u001a\u00020\fX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0097\u0001\u0010\u0014\"\u0005\b\u0098\u0001\u0010\u0016R\u001f\u0010\u0099\u0001\u001a\u00020TX\u0080\u000e¢\u0006\u0012\n\u0002\u0010Y\u001a\u0005\b\u009a\u0001\u0010V\"\u0005\b\u009b\u0001\u0010XR\u001f\u0010\u009c\u0001\u001a\u0004\u0018\u00010[X\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u009d\u0001\u0010]\"\u0005\b\u009e\u0001\u0010_R\"\u0010\u009f\u0001\u001a\u0005\u0018\u00010 \u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b¡\u0001\u0010¢\u0001\"\u0006\b£\u0001\u0010¤\u0001R\"\u0010¥\u0001\u001a\u0005\u0018\u00010¦\u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b§\u0001\u0010¨\u0001\"\u0006\b©\u0001\u0010ª\u0001R \u0010«\u0001\u001a\u00030¬\u0001X\u0080\u000e¢\u0006\u0012\n\u0002\u0010Y\u001a\u0005\b\u00ad\u0001\u0010V\"\u0005\b®\u0001\u0010XR \u0010¯\u0001\u001a\u00030¬\u0001X\u0080\u000e¢\u0006\u0012\n\u0002\u0010Y\u001a\u0005\b°\u0001\u0010V\"\u0005\b±\u0001\u0010XR \u0010²\u0001\u001a\u00030¬\u0001X\u0080\u000e¢\u0006\u0012\n\u0002\u0010Y\u001a\u0005\b³\u0001\u0010V\"\u0005\b´\u0001\u0010XR!\u0010µ\u0001\u001a\u00030¶\u0001X\u0080\u000e¢\u0006\u0013\n\u0003\u0010¹\u0001\u001a\u0005\b·\u0001\u0010\u0014\"\u0005\b¸\u0001\u0010\u0016R#\u0010º\u0001\u001a\u00030»\u0001X\u0080\u000e¢\u0006\u0015\n\u0003\u0010À\u0001\u001a\u0006\b¼\u0001\u0010½\u0001\"\u0006\b¾\u0001\u0010¿\u0001R\u001f\u0010Á\u0001\u001a\u00020\u0006X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bÂ\u0001\u0010½\u0001\"\u0006\bÃ\u0001\u0010¿\u0001R\u001f\u0010è\u0001\u001a\n\u0012\u0005\u0012\u00030ç\u00010é\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bê\u0001\u0010ë\u0001R\u0016\u0010×\u0001\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\bì\u0001\u0010\u0014R\u0016\u0010í\u0001\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\bî\u0001\u0010\u0014R\u0018\u0010Û\u0001\u001a\u00030Ü\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bï\u0001\u0010ð\u0001R+\u0010Á\u0002\u001a\u0003HÂ\u0002\"\u0005\b\u0000\u0010Â\u0002*\n\u0012\u0005\u0012\u0003HÂ\u00020Ã\u00028VX\u0096\u0004¢\u0006\b\u001a\u0006\bÄ\u0002\u0010Å\u0002R\"\u0010Æ\u0002\u001a\u0005\u0018\u00010Ç\u0002X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bÈ\u0002\u0010É\u0002\"\u0006\bÊ\u0002\u0010Ë\u0002R\"\u0010Ì\u0002\u001a\u0005\u0018\u00010Ç\u0002X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bÍ\u0002\u0010É\u0002\"\u0006\bÎ\u0002\u0010Ë\u0002R\u0018\u0010Ó\u0002\u001a\u00030Ô\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bÕ\u0002\u0010½\u0001R\u0018\u0010Ö\u0002\u001a\u00030×\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bØ\u0002\u0010½\u0001R\u0018\u0010Ù\u0002\u001a\u00030Ú\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bÛ\u0002\u0010½\u0001R\u0018\u0010Ü\u0002\u001a\u00030Ý\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bÞ\u0002\u0010½\u0001R\u0018\u0010ß\u0002\u001a\u00030à\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bá\u0002\u0010â\u0002R\u0016\u0010ã\u0002\u001a\u00020\u000f8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bä\u0002\u0010nR\u0018\u0010å\u0002\u001a\u00030æ\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bç\u0002\u0010½\u0001R\u0018\u0010è\u0002\u001a\u00030é\u00028@X\u0080\u0004¢\u0006\b\u001a\u0006\bê\u0002\u0010ë\u0002R\u0018\u0010\u0087\u0003\u001a\u00020\u00068Â\u0002X\u0082\u0004¢\u0006\b\u001a\u0006\b\u0088\u0003\u0010½\u0001¨\u0006\u0089\u0003"}, d2 = {"Landroidx/compose/foundation/style/ResolvedStyle;", "Landroidx/compose/foundation/style/StyleScope;", "Landroidx/compose/ui/platform/InspectableValue;", "<init>", "()V", "compositeHash", "", "currentIndex", "indexStack", "Landroidx/collection/MutableIntList;", "flags", "_density", "", "_fontScale", "animating", "", "node", "Landroidx/compose/foundation/style/StyleOuterNode;", "contentPaddingStart", "getContentPaddingStart$foundation", "()F", "setContentPaddingStart$foundation", "(F)V", "contentPaddingEnd", "getContentPaddingEnd$foundation", "setContentPaddingEnd$foundation", "contentPaddingTop", "getContentPaddingTop$foundation", "setContentPaddingTop$foundation", "contentPaddingBottom", "getContentPaddingBottom$foundation", "setContentPaddingBottom$foundation", "externalPaddingStart", "getExternalPaddingStart$foundation", "setExternalPaddingStart$foundation", "externalPaddingEnd", "getExternalPaddingEnd$foundation", "setExternalPaddingEnd$foundation", "externalPaddingTop", "getExternalPaddingTop$foundation", "setExternalPaddingTop$foundation", "externalPaddingBottom", "getExternalPaddingBottom$foundation", "setExternalPaddingBottom$foundation", "borderWidth", "getBorderWidth$foundation", "setBorderWidth$foundation", "width", "getWidth$foundation", "setWidth$foundation", "height", "getHeight$foundation", "setHeight$foundation", "widthFraction", "getWidthFraction$foundation", "setWidthFraction$foundation", "heightFraction", "getHeightFraction$foundation", "setHeightFraction$foundation", TtmlNode.LEFT, "getLeft$foundation", "setLeft$foundation", "top", "getTop$foundation", "setTop$foundation", TtmlNode.RIGHT, "getRight$foundation", "setRight$foundation", "bottom", "getBottom$foundation", "setBottom$foundation", "minHeight", "getMinHeight$foundation", "setMinHeight$foundation", "maxHeight", "getMaxHeight$foundation", "setMaxHeight$foundation", "minWidth", "getMinWidth$foundation", "setMinWidth$foundation", "maxWidth", "getMaxWidth$foundation", "setMaxWidth$foundation", "borderColor", "Landroidx/compose/ui/graphics/Color;", "getBorderColor-0d7_KjU$foundation", "()J", "setBorderColor-8_81llA$foundation", "(J)V", "J", "borderBrush", "Landroidx/compose/ui/graphics/Brush;", "getBorderBrush$foundation", "()Landroidx/compose/ui/graphics/Brush;", "setBorderBrush$foundation", "(Landroidx/compose/ui/graphics/Brush;)V", TtmlNode.ATTR_TTS_BACKGROUND_COLOR, "getBackgroundColor-0d7_KjU$foundation", "setBackgroundColor-8_81llA$foundation", "backgroundBrush", "getBackgroundBrush$foundation", "setBackgroundBrush$foundation", "foregroundColor", "getForegroundColor-0d7_KjU$foundation", "setForegroundColor-8_81llA$foundation", "foregroundBrush", "getForegroundBrush$foundation", "setForegroundBrush$foundation", "clip", "getClip$foundation", "()Z", "setClip$foundation", "(Z)V", "shape", "Landroidx/compose/ui/graphics/Shape;", "getShape$foundation", "()Landroidx/compose/ui/graphics/Shape;", "setShape$foundation", "(Landroidx/compose/ui/graphics/Shape;)V", "alpha", "getAlpha$foundation", "setAlpha$foundation", "scaleX", "getScaleX$foundation", "setScaleX$foundation", "scaleY", "getScaleY$foundation", "setScaleY$foundation", "translationX", "getTranslationX$foundation", "setTranslationX$foundation", "translationY", "getTranslationY$foundation", "setTranslationY$foundation", "rotationX", "getRotationX$foundation", "setRotationX$foundation", "rotationY", "getRotationY$foundation", "setRotationY$foundation", "rotationZ", "getRotationZ$foundation", "setRotationZ$foundation", "transformOrigin", "Landroidx/compose/ui/graphics/TransformOrigin;", "getTransformOrigin-SzJe1aQ$foundation", "setTransformOrigin-__ExYCQ$foundation", "cameraDistance", "getCameraDistance$foundation", "setCameraDistance$foundation", "zIndex", "getZIndex$foundation", "setZIndex$foundation", "contentColor", "getContentColor-0d7_KjU$foundation", "setContentColor-8_81llA$foundation", "contentBrush", "getContentBrush$foundation", "setContentBrush$foundation", TtmlNode.ATTR_TTS_FONT_FAMILY, "Landroidx/compose/ui/text/font/FontFamily;", "getFontFamily$foundation", "()Landroidx/compose/ui/text/font/FontFamily;", "setFontFamily$foundation", "(Landroidx/compose/ui/text/font/FontFamily;)V", "textIndent", "Landroidx/compose/ui/text/style/TextIndent;", "getTextIndent$foundation", "()Landroidx/compose/ui/text/style/TextIndent;", "setTextIndent$foundation", "(Landroidx/compose/ui/text/style/TextIndent;)V", TtmlNode.ATTR_TTS_FONT_SIZE, "Landroidx/compose/ui/unit/TextUnit;", "getFontSize-XSAIIZE$foundation", "setFontSize--R2X_6o$foundation", "lineHeight", "getLineHeight-XSAIIZE$foundation", "setLineHeight--R2X_6o$foundation", "letterSpacing", "getLetterSpacing-XSAIIZE$foundation", "setLetterSpacing--R2X_6o$foundation", "baselineShift", "Landroidx/compose/ui/text/style/BaselineShift;", "getBaselineShift-y9eOQZs$foundation", "setBaselineShift-4Dl_Bck$foundation", "F", "lineBreak", "Landroidx/compose/ui/text/style/LineBreak;", "getLineBreak-rAG3T2k$foundation", "()I", "setLineBreak-CZqVlQI$foundation", "(I)V", "I", "textEnums", "getTextEnums$foundation", "setTextEnums$foundation", "diff", "other", "filterFlags", "diff$foundation", "copy", "copy$foundation", "copyInheritedStyles", "copyInheritedStyles$foundation", "copyInheritedStylesInto", "", TypedValues.AttributesType.S_TARGET, "copyInheritedStylesInto$foundation", "copyInto", "copyInto$foundation", "clear", "clear$foundation", "resolve", "style", "Landroidx/compose/foundation/style/Style;", "density", "Landroidx/compose/ui/unit/Density;", "resolve$foundation", "resolveForTesting", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/style/StyleState;", "resolveForTesting$foundation", "applyInheritableStyles", "source", "applyInheritableStyles$foundation", "toTextStyle", "Landroidx/compose/ui/text/TextStyle;", "fallback", "toTextStyle$foundation", "valueElements", "", "Landroidx/compose/ui/platform/ValueElement;", "inspectableElements", "Lkotlin/sequences/Sequence;", "getInspectableElements", "()Lkotlin/sequences/Sequence;", "getDensity", "fontScale", "getFontScale", "getState", "()Landroidx/compose/foundation/style/StyleState;", "value", "Landroidx/compose/ui/unit/Dp;", "contentPaddingStart-0680j_4", "contentPaddingEnd-0680j_4", "contentPaddingTop-0680j_4", "contentPaddingBottom-0680j_4", "contentPaddingHorizontal", "contentPaddingHorizontal-0680j_4", "contentPaddingVertical", "contentPaddingVertical-0680j_4", "contentPadding", "contentPadding-0680j_4", TtmlNode.START, TtmlNode.END, "contentPadding-a9UjIt4", "(FFFF)V", "horizontal", "vertical", "contentPadding-YgX7TsA", "(FF)V", "externalPaddingStart-0680j_4", "externalPaddingEnd-0680j_4", "externalPaddingTop-0680j_4", "externalPaddingBottom-0680j_4", "externalPaddingHorizontal", "externalPaddingHorizontal-0680j_4", "externalPaddingVertical", "externalPaddingVertical-0680j_4", "externalPadding", "externalPadding-0680j_4", "externalPadding-a9UjIt4", "externalPadding-YgX7TsA", "borderWidth-0680j_4", "borderColor-8_81llA", "border", "color", "border-cXLIe8U", "(FJ)V", "brush", "border-D5KLDUw", "(FLandroidx/compose/ui/graphics/Brush;)V", "width-0680j_4", "height-0680j_4", "size", "size-YgX7TsA", "size-0680j_4", "Landroidx/compose/ui/unit/DpSize;", "size-EaSLcWc", "fraction", "left-0680j_4", "top-0680j_4", "right-0680j_4", "bottom-0680j_4", "minWidth-0680j_4", "minHeight-0680j_4", "minSize", "minSize-EaSLcWc", "minSize-YgX7TsA", "maxWidth-0680j_4", "maxHeight-0680j_4", "maxSize", "maxSize-EaSLcWc", "maxSize-YgX7TsA", "scale", "translation", "x", "y", TypedValues.CycleType.S_WAVE_OFFSET, "Landroidx/compose/ui/geometry/Offset;", "translation-k-4lQ0M", "transformOrigin-__ExYCQ", M2.g, "background-8_81llA", "foreground", "foreground-8_81llA", "animate", "spec", "Landroidx/compose/animation/core/AnimationSpec;", "toSpec", "fromSpec", "currentValue", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/runtime/CompositionLocal;", "getCurrentValue", "(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;", "dropShadow", "", "getDropShadow$foundation", "()Ljava/lang/Object;", "setDropShadow$foundation", "(Ljava/lang/Object;)V", "innerShadow", "getInnerShadow$foundation", "setInnerShadow$foundation", "Landroidx/compose/ui/graphics/shadow/Shadow;", "", "([Landroidx/compose/ui/graphics/shadow/Shadow;)V", "textStyle", TtmlNode.ATTR_TTS_FONT_STYLE, "Landroidx/compose/ui/text/font/FontStyle;", "getFontStyle-_-LCdwA$foundation", TtmlNode.ATTR_TTS_TEXT_ALIGN, "Landroidx/compose/ui/text/style/TextAlign;", "getTextAlign-e0LSkKk$foundation", "textDirection", "Landroidx/compose/ui/text/style/TextDirection;", "getTextDirection-s_7X-co$foundation", "hyphens", "Landroidx/compose/ui/text/style/Hyphens;", "getHyphens-vmbZdU8$foundation", TtmlNode.ATTR_TTS_FONT_WEIGHT, "Landroidx/compose/ui/text/font/FontWeight;", "getFontWeight$foundation", "()Landroidx/compose/ui/text/font/FontWeight;", "isFontWeightSpecified", "isFontWeightSpecified$foundation", "fontSynthesis", "Landroidx/compose/ui/text/font/FontSynthesis;", "getFontSynthesis-GVVA2EU$foundation", TtmlNode.ATTR_TTS_TEXT_DECORATION, "Landroidx/compose/ui/text/style/TextDecoration;", "getTextDecoration$foundation", "()Landroidx/compose/ui/text/style/TextDecoration;", "contentColor-8_81llA", "fontSize--R2X_6o", "lineHeight--R2X_6o", "letterSpacing--R2X_6o", "baselineShift-4Dl_Bck", "lineBreak-CZqVlQI", "fontStyle-nzbMABs", "textAlign-aXe7zB0", "textDirection-Hejc4pk", "hyphens--3fSNIE", "fontSynthesis-6p3vJLY", "key", "Landroidx/compose/foundation/style/StyleStateKey;", AppMeasurementSdk.ConditionalUserProperty.ACTIVE, "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "startResolve", "startResolve$foundation", "doneResolve", "doneResolve$foundation", "pushIndex", FirebaseAnalytics.Param.INDEX, "group", "block", "Lkotlin/Function0;", "skippedGroup", "currentCompositeHash", "getCurrentCompositeHash", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ResolvedStyle implements StyleScope, InspectableValue {
     public static final int $stable = 0;
     private boolean animating;
@@ -287,12 +285,10 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.maxWidth = f;
     }
 
-    /* renamed from: getBorderColor-0d7_KjU$foundation  reason: not valid java name */
     public final long m1415getBorderColor0d7_KjU$foundation() {
         return this.borderColor;
     }
 
-    /* renamed from: setBorderColor-8_81llA$foundation  reason: not valid java name */
     public final void m1445setBorderColor8_81llA$foundation(long j) {
         this.borderColor = j;
     }
@@ -305,12 +301,10 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.borderBrush = brush;
     }
 
-    /* renamed from: getBackgroundColor-0d7_KjU$foundation  reason: not valid java name */
     public final long m1413getBackgroundColor0d7_KjU$foundation() {
         return this.backgroundColor;
     }
 
-    /* renamed from: setBackgroundColor-8_81llA$foundation  reason: not valid java name */
     public final void m1443setBackgroundColor8_81llA$foundation(long j) {
         this.backgroundColor = j;
     }
@@ -323,12 +317,10 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.backgroundBrush = brush;
     }
 
-    /* renamed from: getForegroundColor-0d7_KjU$foundation  reason: not valid java name */
     public final long m1420getForegroundColor0d7_KjU$foundation() {
         return this.foregroundColor;
     }
 
-    /* renamed from: setForegroundColor-8_81llA$foundation  reason: not valid java name */
     public final void m1448setForegroundColor8_81llA$foundation(long j) {
         this.foregroundColor = j;
     }
@@ -421,12 +413,10 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.rotationZ = f;
     }
 
-    /* renamed from: getTransformOrigin-SzJe1aQ$foundation  reason: not valid java name */
     public final long m1427getTransformOriginSzJe1aQ$foundation() {
         return this.transformOrigin;
     }
 
-    /* renamed from: setTransformOrigin-__ExYCQ$foundation  reason: not valid java name */
     public final void m1452setTransformOrigin__ExYCQ$foundation(long j) {
         this.transformOrigin = j;
     }
@@ -447,12 +437,10 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.zIndex = f;
     }
 
-    /* renamed from: getContentColor-0d7_KjU$foundation  reason: not valid java name */
     public final long m1416getContentColor0d7_KjU$foundation() {
         return this.contentColor;
     }
 
-    /* renamed from: setContentColor-8_81llA$foundation  reason: not valid java name */
     public final void m1446setContentColor8_81llA$foundation(long j) {
         this.contentColor = j;
     }
@@ -481,52 +469,42 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.textIndent = textIndent;
     }
 
-    /* renamed from: getFontSize-XSAIIZE$foundation  reason: not valid java name */
     public final long m1417getFontSizeXSAIIZE$foundation() {
         return this.fontSize;
     }
 
-    /* renamed from: setFontSize--R2X_6o$foundation  reason: not valid java name */
     public final void m1447setFontSizeR2X_6o$foundation(long j) {
         this.fontSize = j;
     }
 
-    /* renamed from: getLineHeight-XSAIIZE$foundation  reason: not valid java name */
     public final long m1424getLineHeightXSAIIZE$foundation() {
         return this.lineHeight;
     }
 
-    /* renamed from: setLineHeight--R2X_6o$foundation  reason: not valid java name */
     public final void m1451setLineHeightR2X_6o$foundation(long j) {
         this.lineHeight = j;
     }
 
-    /* renamed from: getLetterSpacing-XSAIIZE$foundation  reason: not valid java name */
     public final long m1422getLetterSpacingXSAIIZE$foundation() {
         return this.letterSpacing;
     }
 
-    /* renamed from: setLetterSpacing--R2X_6o$foundation  reason: not valid java name */
     public final void m1449setLetterSpacingR2X_6o$foundation(long j) {
         this.letterSpacing = j;
     }
 
-    /* renamed from: getBaselineShift-y9eOQZs$foundation  reason: not valid java name */
     public final float m1414getBaselineShifty9eOQZs$foundation() {
         return this.baselineShift;
     }
 
-    /* renamed from: setBaselineShift-4Dl_Bck$foundation  reason: not valid java name */
     public final void m1444setBaselineShift4Dl_Bck$foundation(float f) {
         this.baselineShift = f;
     }
 
-    /* renamed from: getLineBreak-rAG3T2k$foundation  reason: not valid java name */
     public final int m1423getLineBreakrAG3T2k$foundation() {
         return this.lineBreak;
     }
 
-    /* renamed from: setLineBreak-CZqVlQI$foundation  reason: not valid java name */
     public final void m1450setLineBreakCZqVlQI$foundation(int i) {
         this.lineBreak = i;
     }
@@ -539,7 +517,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.textEnums = i;
     }
 
-    public static /* synthetic */ int diff$foundation$default(ResolvedStyle resolvedStyle, ResolvedStyle resolvedStyle2, int i, int i2, Object obj) {
+    public static int diff$foundation$default(ResolvedStyle resolvedStyle, ResolvedStyle resolvedStyle2, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = -1;
         }
@@ -653,7 +631,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         doneResolve$foundation();
     }
 
-    public static /* synthetic */ void resolveForTesting$foundation$default(ResolvedStyle resolvedStyle, Style style, Density density, boolean z, StyleState styleState, int i, Object obj) {
+    public static void resolveForTesting$foundation$default(ResolvedStyle resolvedStyle, Style style, Density density, boolean z, StyleState styleState, int i, Object obj) {
         if ((i & 8) != 0) {
             styleState = null;
         }
@@ -1019,58 +997,53 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         return list.add(new ValueElement(str, obj));
     }
 
-    @Override // androidx.compose.ui.platform.InspectableValue
+    @Override
     public Sequence<ValueElement> getInspectableElements() {
         return CollectionsKt.asSequence(valueElements());
     }
 
-    @Override // androidx.compose.ui.unit.Density
+    @Override
     public float getDensity() {
         return this._density;
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
+    @Override
     public float getFontScale() {
         return this._fontScale;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public StyleState getState() {
         StyleOuterNode styleOuterNode = this.node;
         Intrinsics.checkNotNull(styleOuterNode);
         return styleOuterNode.getState$foundation();
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPaddingStart-0680j_4  reason: not valid java name */
+    @Override
     public void mo1397contentPaddingStart0680j_4(float f) {
         this.flags |= 1;
         this.contentPaddingStart = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPaddingEnd-0680j_4  reason: not valid java name */
+    @Override
     public void mo1395contentPaddingEnd0680j_4(float f) {
         this.flags |= 1;
         this.contentPaddingEnd = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPaddingTop-0680j_4  reason: not valid java name */
+    @Override
     public void mo1398contentPaddingTop0680j_4(float f) {
         this.flags |= 1;
         this.contentPaddingTop = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPaddingBottom-0680j_4  reason: not valid java name */
+    @Override
     public void mo1394contentPaddingBottom0680j_4(float f) {
         this.flags |= 1;
         this.contentPaddingBottom = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPaddingHorizontal-0680j_4  reason: not valid java name */
+    @Override
     public void mo1396contentPaddingHorizontal0680j_4(float f) {
         this.flags |= 1;
         float f2 = mo428roundToPx0680j_4(f);
@@ -1078,8 +1051,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.contentPaddingEnd = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPaddingVertical-0680j_4  reason: not valid java name */
+    @Override
     public void mo1399contentPaddingVertical0680j_4(float f) {
         this.flags |= 1;
         float f2 = mo428roundToPx0680j_4(f);
@@ -1087,8 +1059,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.contentPaddingBottom = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPadding-0680j_4  reason: not valid java name */
+    @Override
     public void mo1391contentPadding0680j_4(float f) {
         this.flags |= 1;
         float f2 = mo428roundToPx0680j_4(f);
@@ -1098,8 +1069,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.contentPaddingBottom = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPadding-a9UjIt4  reason: not valid java name */
+    @Override
     public void mo1393contentPaddinga9UjIt4(float f, float f2, float f3, float f4) {
         this.flags |= 1;
         this.contentPaddingTop = mo428roundToPx0680j_4(f2);
@@ -1108,8 +1078,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.contentPaddingStart = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentPadding-YgX7TsA  reason: not valid java name */
+    @Override
     public void mo1392contentPaddingYgX7TsA(float f, float f2) {
         this.flags |= 1;
         float f3 = mo428roundToPx0680j_4(f2);
@@ -1120,36 +1089,31 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.contentPaddingStart = f4;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPaddingStart-0680j_4  reason: not valid java name */
+    @Override
     public void mo1406externalPaddingStart0680j_4(float f) {
         this.flags |= 8;
         this.externalPaddingStart = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPaddingEnd-0680j_4  reason: not valid java name */
+    @Override
     public void mo1404externalPaddingEnd0680j_4(float f) {
         this.flags |= 8;
         this.externalPaddingEnd = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPaddingTop-0680j_4  reason: not valid java name */
+    @Override
     public void mo1407externalPaddingTop0680j_4(float f) {
         this.flags |= 8;
         this.externalPaddingTop = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPaddingBottom-0680j_4  reason: not valid java name */
+    @Override
     public void mo1403externalPaddingBottom0680j_4(float f) {
         this.flags |= 8;
         this.externalPaddingBottom = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPaddingHorizontal-0680j_4  reason: not valid java name */
+    @Override
     public void mo1405externalPaddingHorizontal0680j_4(float f) {
         this.flags |= 8;
         float f2 = mo428roundToPx0680j_4(f);
@@ -1157,8 +1121,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.externalPaddingEnd = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPaddingVertical-0680j_4  reason: not valid java name */
+    @Override
     public void mo1408externalPaddingVertical0680j_4(float f) {
         this.flags |= 8;
         float f2 = mo428roundToPx0680j_4(f);
@@ -1166,8 +1129,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.externalPaddingBottom = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPadding-0680j_4  reason: not valid java name */
+    @Override
     public void mo1400externalPadding0680j_4(float f) {
         this.flags |= 8;
         float f2 = mo428roundToPx0680j_4(f);
@@ -1177,8 +1139,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.externalPaddingBottom = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPadding-a9UjIt4  reason: not valid java name */
+    @Override
     public void mo1402externalPaddinga9UjIt4(float f, float f2, float f3, float f4) {
         this.flags |= 8;
         this.externalPaddingTop = mo428roundToPx0680j_4(f2);
@@ -1187,8 +1148,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.externalPaddingStart = mo428roundToPx0680j_4(f);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: externalPadding-YgX7TsA  reason: not valid java name */
+    @Override
     public void mo1401externalPaddingYgX7TsA(float f, float f2) {
         this.flags |= 8;
         float f3 = mo428roundToPx0680j_4(f2);
@@ -1199,8 +1159,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.externalPaddingStart = f4;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: borderWidth-0680j_4  reason: not valid java name */
+    @Override
     public void mo1388borderWidth0680j_4(float f) {
         float ceil;
         this.flags |= 3;
@@ -1212,53 +1171,47 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.borderWidth = ceil;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: borderColor-8_81llA  reason: not valid java name */
+    @Override
     public void mo1387borderColor8_81llA(long j) {
         this.flags |= 2;
         this.borderColor = j;
         this.borderBrush = null;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void borderBrush(Brush brush) {
         this.flags |= 2;
         this.borderBrush = brush;
         this.borderColor = Color.Companion.m5384getUnspecified0d7_KjU();
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: border-cXLIe8U  reason: not valid java name */
+    @Override
     public void mo1386bordercXLIe8U(float f, long j) {
         mo1388borderWidth0680j_4(f);
         mo1387borderColor8_81llA(j);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: border-D5KLDUw  reason: not valid java name */
+    @Override
     public void mo1385borderD5KLDUw(float f, Brush brush) {
         mo1388borderWidth0680j_4(f);
         borderBrush(brush);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: width-0680j_4  reason: not valid java name */
+    @Override
     public void mo1461width0680j_4(float f) {
         this.flags |= 8;
         this.width = f * this._density;
         this.widthFraction = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: height-0680j_4  reason: not valid java name */
+    @Override
     public void mo1428height0680j_4(float f) {
         this.flags |= 8;
         this.height = f * this._density;
         this.heightFraction = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: size-YgX7TsA  reason: not valid java name */
+    @Override
     public void mo1455sizeYgX7TsA(float f, float f2) {
         this.flags |= 8;
         float f3 = this._density;
@@ -1268,8 +1221,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.heightFraction = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: size-0680j_4  reason: not valid java name */
+    @Override
     public void mo1453size0680j_4(float f) {
         this.flags |= 8;
         float f2 = f * this._density;
@@ -1279,8 +1231,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.heightFraction = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: size-EaSLcWc  reason: not valid java name */
+    @Override
     public void mo1454sizeEaSLcWc(long j) {
         this.flags |= 8;
         this.width = DpSize.m8258getWidthD9Ej5fM(j) * this._density;
@@ -1289,239 +1240,223 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.heightFraction = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void width(float f) {
         this.flags |= 8;
         this.widthFraction = f;
         this.width = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void height(float f) {
         this.flags |= 8;
         this.heightFraction = f;
         this.height = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: left-0680j_4  reason: not valid java name */
+    @Override
     public void mo1430left0680j_4(float f) {
         this.flags |= 8;
         this.left = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: top-0680j_4  reason: not valid java name */
+    @Override
     public void mo1458top0680j_4(float f) {
         this.flags |= 8;
         this.top = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: right-0680j_4  reason: not valid java name */
+    @Override
     public void mo1442right0680j_4(float f) {
         this.flags |= 8;
         this.right = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: bottom-0680j_4  reason: not valid java name */
+    @Override
     public void mo1389bottom0680j_4(float f) {
         this.flags |= 8;
         this.bottom = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: minWidth-0680j_4  reason: not valid java name */
+    @Override
     public void mo1441minWidth0680j_4(float f) {
         this.flags |= 8;
         this.minWidth = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: minHeight-0680j_4  reason: not valid java name */
+    @Override
     public void mo1438minHeight0680j_4(float f) {
         this.flags |= 8;
         this.minHeight = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: minSize-EaSLcWc  reason: not valid java name */
+    @Override
     public void mo1439minSizeEaSLcWc(long j) {
         mo1441minWidth0680j_4(DpSize.m8258getWidthD9Ej5fM(j));
         mo1438minHeight0680j_4(DpSize.m8256getHeightD9Ej5fM(j));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: minSize-YgX7TsA  reason: not valid java name */
+    @Override
     public void mo1440minSizeYgX7TsA(float f, float f2) {
         mo1441minWidth0680j_4(f);
         mo1438minHeight0680j_4(f2);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: maxWidth-0680j_4  reason: not valid java name */
+    @Override
     public void mo1437maxWidth0680j_4(float f) {
         this.flags |= 8;
         this.maxWidth = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: maxHeight-0680j_4  reason: not valid java name */
+    @Override
     public void mo1434maxHeight0680j_4(float f) {
         this.flags |= 8;
         this.maxHeight = f * this._density;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: maxSize-EaSLcWc  reason: not valid java name */
+    @Override
     public void mo1435maxSizeEaSLcWc(long j) {
         mo1437maxWidth0680j_4(DpSize.m8258getWidthD9Ej5fM(j));
         mo1434maxHeight0680j_4(DpSize.m8256getHeightD9Ej5fM(j));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: maxSize-YgX7TsA  reason: not valid java name */
+    @Override
     public void mo1436maxSizeYgX7TsA(float f, float f2) {
         mo1437maxWidth0680j_4(f);
         mo1434maxHeight0680j_4(f2);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void alpha(float f) {
         this.flags |= 4;
         this.alpha = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void scaleX(float f) {
         this.flags |= 4;
         this.scaleX = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void scaleY(float f) {
         this.flags |= 4;
         this.scaleY = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void scale(float f) {
         this.flags |= 4;
         this.scaleX = f;
         this.scaleY = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void translationX(float f) {
         this.flags |= 4;
         this.translationX = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void translationY(float f) {
         this.flags |= 4;
         this.translationY = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void translation(float f, float f2) {
         this.flags |= 4;
         this.translationX = f;
         this.translationY = f2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: translation-k-4lQ0M  reason: not valid java name */
+    @Override
     public void mo1460translationk4lQ0M(long j) {
         this.flags |= 4;
         this.translationX = Float.intBitsToFloat((int) (j >> 32));
         this.translationY = Float.intBitsToFloat((int) (j & 4294967295L));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void rotationX(float f) {
         this.flags |= 4;
         this.rotationX = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void rotationY(float f) {
         this.flags |= 4;
         this.rotationY = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void rotationZ(float f) {
         this.flags |= 4;
         this.rotationZ = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: transformOrigin-__ExYCQ  reason: not valid java name */
+    @Override
     public void mo1459transformOrigin__ExYCQ(long j) {
         this.flags |= 4;
         this.transformOrigin = j;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void clip(boolean z) {
         this.flags |= 4;
         this.clip = z;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void zIndex(float f) {
         this.zIndex = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: background-8_81llA  reason: not valid java name */
+    @Override
     public void mo1383background8_81llA(long j) {
         this.flags |= 2;
         this.backgroundColor = j;
         this.backgroundBrush = null;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void background(Brush brush) {
         this.flags |= 2;
         this.backgroundBrush = brush;
         this.backgroundColor = Color.Companion.m5384getUnspecified0d7_KjU();
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: foreground-8_81llA  reason: not valid java name */
+    @Override
     public void mo1412foreground8_81llA(long j) {
         this.flags |= 2;
         this.foregroundColor = j;
         this.foregroundBrush = null;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void foreground(Brush brush) {
         this.flags |= 2;
         this.foregroundBrush = brush;
         this.foregroundColor = Color.Companion.m5384getUnspecified0d7_KjU();
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void shape(Shape shape) {
         this.flags |= 6;
         this.shape = shape;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void animate(Style style) {
         animate(ResolvedStyleKt.access$getDefaultSpringSpec$p(), ResolvedStyleKt.access$getDefaultSpringSpec$p(), style);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void animate(AnimationSpec<Float> animationSpec, Style style) {
         animate(animationSpec, animationSpec, style);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void animate(AnimationSpec<Float> animationSpec, AnimationSpec<Float> animationSpec2, Style style) {
         this.flags |= 16;
         int i = this.currentIndex;
@@ -1545,7 +1480,7 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.compositeHash = ResolvedStyleKt.access$updateHashExit(this.compositeHash, i2);
     }
 
-    @Override // androidx.compose.runtime.CompositionLocalAccessorScope
+    @Override
     public <T> T getCurrentValue(CompositionLocal<T> compositionLocal) {
         StyleOuterNode styleOuterNode = this.node;
         Intrinsics.checkNotNull(styleOuterNode);
@@ -1568,31 +1503,31 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         this.innerShadow = obj;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void dropShadow(androidx.compose.ui.graphics.shadow.Shadow shadow) {
         this.dropShadow = shadow;
         this.flags |= 2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void dropShadow(androidx.compose.ui.graphics.shadow.Shadow... shadowArr) {
         this.dropShadow = shadowArr;
         this.flags |= 2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void innerShadow(androidx.compose.ui.graphics.shadow.Shadow shadow) {
         this.innerShadow = shadow;
         this.flags |= 2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void innerShadow(androidx.compose.ui.graphics.shadow.Shadow... shadowArr) {
         this.innerShadow = shadowArr;
         this.flags |= 2;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void textStyle(TextStyle textStyle) {
         SpanStyle spanStyle = textStyle.toSpanStyle();
         if (spanStyle.m7549getColor0d7_KjU() != 16) {
@@ -1653,7 +1588,6 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         }
     }
 
-    /* renamed from: getFontStyle-_-LCdwA$foundation  reason: not valid java name */
     public final int m1418getFontStyle_LCdwA$foundation() {
         if ((this.textEnums & 1) == 1) {
             return FontStyle.Companion.m7726getItalic_LCdwA();
@@ -1661,17 +1595,14 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         return FontStyle.Companion.m7727getNormal_LCdwA();
     }
 
-    /* renamed from: getTextAlign-e0LSkKk$foundation  reason: not valid java name */
     public final int m1425getTextAligne0LSkKk$foundation() {
         return TextAlign.Companion.m8045valueOfIgVj0fw((this.textEnums & 28) >> 2);
     }
 
-    /* renamed from: getTextDirection-s_7X-co$foundation  reason: not valid java name */
     public final int m1426getTextDirections_7Xco$foundation() {
         return TextDirection.Companion.m8061valueOfE8nx0Ws((this.textEnums & 112) >> 4);
     }
 
-    /* renamed from: getHyphens-vmbZdU8$foundation  reason: not valid java name */
     public final int m1421getHyphensvmbZdU8$foundation() {
         return Hyphens.Companion.m7933valueOfkPa1_AA((this.textEnums & ViewUtils.EDGE_TO_EDGE_FLAGS) >> 8);
     }
@@ -1684,7 +1615,6 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         return ((this.textEnums & 134086656) >> 17) != 0;
     }
 
-    /* renamed from: getFontSynthesis-GVVA2EU$foundation  reason: not valid java name */
     public final int m1419getFontSynthesisGVVA2EU$foundation() {
         return FontSynthesis.Companion.m7741valueOf9CiegCU(((this.textEnums & 15360) >> 10) & 7);
     }
@@ -1693,116 +1623,105 @@ public final class ResolvedStyle implements StyleScope, InspectableValue {
         return TextDecoration.Companion.valueOf(((this.textEnums & 114688) >> 14) & 3);
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: contentColor-8_81llA  reason: not valid java name */
+    @Override
     public void mo1390contentColor8_81llA(long j) {
         this.flags |= 64;
         this.contentColor = j;
         this.contentBrush = null;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void contentBrush(Brush brush) {
         this.flags |= 64;
         this.contentBrush = brush;
         this.contentColor = Color.Companion.m5384getUnspecified0d7_KjU();
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void textDecoration(TextDecoration textDecoration) {
         this.flags |= 64;
         this.textEnums = ((textDecoration.getMask() | 4) << 14) | this.textEnums;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void fontFamily(FontFamily fontFamily) {
         this.flags |= 32;
         this.fontFamily = fontFamily;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void textIndent(TextIndent textIndent) {
         this.flags |= 32;
         this.textIndent = textIndent;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: fontSize--R2X_6o  reason: not valid java name */
+    @Override
     public void mo1409fontSizeR2X_6o(long j) {
         this.flags |= 32;
         this.fontSize = j;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: lineHeight--R2X_6o  reason: not valid java name */
+    @Override
     public void mo1433lineHeightR2X_6o(long j) {
         this.flags |= 32;
         this.lineHeight = j;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: letterSpacing--R2X_6o  reason: not valid java name */
+    @Override
     public void mo1431letterSpacingR2X_6o(long j) {
         this.flags |= 32;
         this.letterSpacing = j;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: baselineShift-4Dl_Bck  reason: not valid java name */
+    @Override
     public void mo1384baselineShift4Dl_Bck(float f) {
         this.flags |= 32;
         this.baselineShift = f;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: lineBreak-CZqVlQI  reason: not valid java name */
+    @Override
     public void mo1432lineBreakCZqVlQI(int i) {
         this.flags |= 32;
         this.lineBreak = i;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: fontStyle-nzbMABs  reason: not valid java name */
+    @Override
     public void mo1410fontStylenzbMABs(int i) {
         this.flags |= 32;
         this.textEnums = ((i | 2) & 3) | (this.textEnums & (-4));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: textAlign-aXe7zB0  reason: not valid java name */
+    @Override
     public void mo1456textAlignaXe7zB0(int i) {
         this.flags |= 32;
         this.textEnums = ((i << 2) & 28) | (this.textEnums & (-29));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: textDirection-Hejc4pk  reason: not valid java name */
+    @Override
     public void mo1457textDirectionHejc4pk(int i) {
         this.flags |= 32;
         this.textEnums = ((i << 4) & 112) | (this.textEnums & (-113));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: hyphens--3fSNIE  reason: not valid java name */
+    @Override
     public void mo1429hyphens3fSNIE(int i) {
         this.flags |= 32;
         this.textEnums = ((i << 8) & ViewUtils.EDGE_TO_EDGE_FLAGS) | (this.textEnums & (-769));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public void fontWeight(FontWeight fontWeight) {
         this.flags |= 32;
         this.textEnums = ((fontWeight.getWeight() << 17) & 134086656) | (this.textEnums & (-134086657));
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
-    /* renamed from: fontSynthesis-6p3vJLY  reason: not valid java name */
+    @Override
     public void mo1411fontSynthesis6p3vJLY(int i) {
         this.flags |= 32;
         this.textEnums = (((i & 7) | 8) << 10) | this.textEnums;
     }
 
-    @Override // androidx.compose.foundation.style.StyleScope
+    @Override
     public <T> void state(StyleStateKey<T> styleStateKey, Style style, Function2<? super StyleStateKey<T>, ? super StyleState, Boolean> function2) {
         group(styleStateKey.hashCode(), function2.invoke(styleStateKey, getState()).booleanValue(), style);
     }

@@ -6,9 +6,8 @@ import android.graphics.PorterDuffXfermode;
 import android.os.Build;
 import android.os.LocaleList;
 import com.airbnb.lottie.utils.MiscUtils;
-/* loaded from: classes3.dex */
 public class LPaint extends Paint {
-    @Override // android.graphics.Paint
+    @Override
     public void setTextLocales(LocaleList localeList) {
     }
 
@@ -28,7 +27,7 @@ public class LPaint extends Paint {
         setXfermode(new PorterDuffXfermode(mode));
     }
 
-    @Override // android.graphics.Paint
+    @Override
     public void setAlpha(int i) {
         if (Build.VERSION.SDK_INT < 30) {
             setColor((MiscUtils.clamp(i, 0, 255) << 24) | (getColor() & 16777215));

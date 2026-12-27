@@ -39,7 +39,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 public class FirebaseMessaging {
     private static final String EXTRA_DUMMY_P_INTENT = "app";
     static final String GMS_PACKAGE = "com.google.android.gms";
@@ -64,20 +63,18 @@ public class FirebaseMessaging {
     private boolean syncScheduledOrRunning;
     private final Task<TopicsSubscriber> topicsSubscriberTask;
     private static final long MAX_DELAY_SEC = TimeUnit.HOURS.toSeconds(8);
-    static Provider<TransportFactory> transportFactory = new Provider() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda8
-        @Override // com.google.firebase.inject.Provider
+    static Provider<TransportFactory> transportFactory = new Provider() {
+        @Override
         public final Object get() {
             return FirebaseMessaging.lambda$static$0();
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TransportFactory lambda$clearTransportFactoryForTest$12() {
+    static TransportFactory lambda$clearTransportFactoryForTest$12() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TransportFactory lambda$static$0() {
+    static TransportFactory lambda$static$0() {
         return null;
     }
 
@@ -115,8 +112,7 @@ public class FirebaseMessaging {
         return firebaseMessaging;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FirebaseMessaging(FirebaseApp firebaseApp, FirebaseInstanceIdInternal firebaseInstanceIdInternal, Provider<UserAgentPublisher> provider, Provider<HeartBeatInfo> provider2, FirebaseInstallationsApi firebaseInstallationsApi, Provider<TransportFactory> provider3, Subscriber subscriber) {
+    FirebaseMessaging(FirebaseApp firebaseApp, FirebaseInstanceIdInternal firebaseInstanceIdInternal, Provider<UserAgentPublisher> provider, Provider<HeartBeatInfo> provider2, FirebaseInstallationsApi firebaseInstallationsApi, Provider<TransportFactory> provider3, Subscriber subscriber) {
         this(firebaseApp, firebaseInstanceIdInternal, provider, provider2, firebaseInstallationsApi, provider3, subscriber, new Metadata(firebaseApp.getApplicationContext()));
     }
 
@@ -146,54 +142,48 @@ public class FirebaseMessaging {
             Log.w("FirebaseMessaging", "Context " + applicationContext2 + " was not an application, can't register for lifecycle callbacks. Some notification events may be dropped as a result.");
         }
         if (firebaseInstanceIdInternal != null) {
-            firebaseInstanceIdInternal.addNewTokenListener(new FirebaseInstanceIdInternal.NewTokenListener() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda3
-                @Override // com.google.firebase.iid.internal.FirebaseInstanceIdInternal.NewTokenListener
+            firebaseInstanceIdInternal.addNewTokenListener(new FirebaseInstanceIdInternal.NewTokenListener() {
+                @Override
                 public final void onNewToken(String str) {
-                    FirebaseMessaging.this.m9794lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str);
+                    FirebaseMessaging.this.m9795lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str);
                 }
             });
         }
-        executor2.execute(new Runnable() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        executor2.execute(new Runnable() {
+            @Override
             public final void run() {
-                FirebaseMessaging.this.m9795lambda$new$2$comgooglefirebasemessagingFirebaseMessaging();
+                FirebaseMessaging.this.m9796lambda$new$2$comgooglefirebasemessagingFirebaseMessaging();
             }
         });
         Task<TopicsSubscriber> createInstance = TopicsSubscriber.createInstance(this, metadata, gmsRpc, applicationContext, FcmExecutors.newTopicsSyncExecutor());
         this.topicsSubscriberTask = createInstance;
-        createInstance.addOnSuccessListener(executor2, new OnSuccessListener() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda5
-            @Override // com.google.android.gms.tasks.OnSuccessListener
+        createInstance.addOnSuccessListener(executor2, new OnSuccessListener() {
+            @Override
             public final void onSuccess(Object obj) {
-                FirebaseMessaging.this.m9796lambda$new$3$comgooglefirebasemessagingFirebaseMessaging((TopicsSubscriber) obj);
+                FirebaseMessaging.this.m9797lambda$new$3$comgooglefirebasemessagingFirebaseMessaging((TopicsSubscriber) obj);
             }
         });
-        executor2.execute(new Runnable() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        executor2.execute(new Runnable() {
+            @Override
             public final void run() {
-                FirebaseMessaging.this.m9797lambda$new$4$comgooglefirebasemessagingFirebaseMessaging();
+                FirebaseMessaging.this.m9798lambda$new$4$comgooglefirebasemessagingFirebaseMessaging();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9795lambda$new$2$comgooglefirebasemessagingFirebaseMessaging() {
+    void m9796lambda$new$2$comgooglefirebasemessagingFirebaseMessaging() {
         if (isAutoInitEnabled()) {
             startSyncIfNecessary();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$3$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9796lambda$new$3$comgooglefirebasemessagingFirebaseMessaging(TopicsSubscriber topicsSubscriber) {
+    void m9797lambda$new$3$comgooglefirebasemessagingFirebaseMessaging(TopicsSubscriber topicsSubscriber) {
         if (isAutoInitEnabled()) {
             topicsSubscriber.startTopicsSyncIfNecessary();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: initializeProxyNotifications */
-    public void m9797lambda$new$4$comgooglefirebasemessagingFirebaseMessaging() {
+    public void m9798lambda$new$4$comgooglefirebasemessagingFirebaseMessaging() {
         ProxyNotificationInitializer.initialize(this.context);
         ProxyNotificationPreferences.setProxyRetention(this.context, this.gmsRpc, shouldRetainProxyNotifications());
         if (shouldRetainProxyNotifications()) {
@@ -213,17 +203,15 @@ public class FirebaseMessaging {
     }
 
     private void handleProxiedNotificationData() {
-        this.gmsRpc.getProxyNotificationData().addOnSuccessListener(this.initExecutor, new OnSuccessListener() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda12
-            @Override // com.google.android.gms.tasks.OnSuccessListener
+        this.gmsRpc.getProxyNotificationData().addOnSuccessListener(this.initExecutor, new OnSuccessListener() {
+            @Override
             public final void onSuccess(Object obj) {
-                FirebaseMessaging.this.m9793x8ede5a30((CloudMessage) obj);
+                FirebaseMessaging.this.m9794x8ede5a30((CloudMessage) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$handleProxiedNotificationData$5$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9793x8ede5a30(CloudMessage cloudMessage) {
+    void m9794x8ede5a30(CloudMessage cloudMessage) {
         if (cloudMessage != null) {
             MessagingAnalytics.logNotificationReceived(cloudMessage.getIntent());
             handleProxiedNotificationData();
@@ -252,17 +240,15 @@ public class FirebaseMessaging {
     }
 
     public Task<Void> setNotificationDelegationEnabled(boolean z) {
-        return ProxyNotificationInitializer.setEnableProxyNotification(this.initExecutor, this.context, z).addOnSuccessListener(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OnSuccessListener() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda10
-            @Override // com.google.android.gms.tasks.OnSuccessListener
+        return ProxyNotificationInitializer.setEnableProxyNotification(this.initExecutor, this.context, z).addOnSuccessListener(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OnSuccessListener() {
+            @Override
             public final void onSuccess(Object obj) {
-                FirebaseMessaging.this.m9798x6495830d((Void) obj);
+                FirebaseMessaging.this.m9799x6495830d((Void) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setNotificationDelegationEnabled$6$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9798x6495830d(Void r2) {
+    void m9799x6495830d(Void r2) {
         ProxyNotificationPreferences.setProxyRetention(this.context, this.gmsRpc, shouldRetainProxyNotifications());
     }
 
@@ -272,18 +258,16 @@ public class FirebaseMessaging {
             return firebaseInstanceIdInternal.getTokenTask();
         }
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.initExecutor.execute(new Runnable() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda11
-            @Override // java.lang.Runnable
+        this.initExecutor.execute(new Runnable() {
+            @Override
             public final void run() {
-                FirebaseMessaging.this.m9792x6a533e85(taskCompletionSource);
+                FirebaseMessaging.this.m9793x6a533e85(taskCompletionSource);
             }
         });
         return taskCompletionSource.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getToken$7$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9792x6a533e85(TaskCompletionSource taskCompletionSource) {
+    void m9793x6a533e85(TaskCompletionSource taskCompletionSource) {
         try {
             taskCompletionSource.setResult(blockingGetToken());
         } catch (Exception e) {
@@ -294,10 +278,10 @@ public class FirebaseMessaging {
     public Task<Void> deleteToken() {
         if (this.iid != null) {
             final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-            this.initExecutor.execute(new Runnable() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.initExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
-                    FirebaseMessaging.this.m9790xd5738b77(taskCompletionSource);
+                    FirebaseMessaging.this.m9791xd5738b77(taskCompletionSource);
                 }
             });
             return taskCompletionSource.getTask();
@@ -305,19 +289,17 @@ public class FirebaseMessaging {
             return Tasks.forResult(null);
         } else {
             final TaskCompletionSource taskCompletionSource2 = new TaskCompletionSource();
-            FcmExecutors.newNetworkIOExecutor().execute(new Runnable() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            FcmExecutors.newNetworkIOExecutor().execute(new Runnable() {
+                @Override
                 public final void run() {
-                    FirebaseMessaging.this.m9791xd4fd2578(taskCompletionSource2);
+                    FirebaseMessaging.this.m9792xd4fd2578(taskCompletionSource2);
                 }
             });
             return taskCompletionSource2.getTask();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$deleteToken$8$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9790xd5738b77(TaskCompletionSource taskCompletionSource) {
+    void m9791xd5738b77(TaskCompletionSource taskCompletionSource) {
         try {
             this.iid.deleteToken(Metadata.getDefaultSenderId(this.firebaseApp), INSTANCE_ID_SCOPE);
             taskCompletionSource.setResult(null);
@@ -326,9 +308,7 @@ public class FirebaseMessaging {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$deleteToken$9$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ void m9791xd4fd2578(TaskCompletionSource taskCompletionSource) {
+    void m9792xd4fd2578(TaskCompletionSource taskCompletionSource) {
         try {
             Tasks.await(this.gmsRpc.deleteToken());
             getStore(this.context).deleteToken(getSubtype(), Metadata.getDefaultSenderId(this.firebaseApp));
@@ -339,8 +319,8 @@ public class FirebaseMessaging {
     }
 
     public Task<Void> subscribeToTopic(final String str) {
-        return this.topicsSubscriberTask.onSuccessTask(new SuccessContinuation() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        return this.topicsSubscriberTask.onSuccessTask(new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
                 Task subscribeToTopic;
                 subscribeToTopic = ((TopicsSubscriber) obj).subscribeToTopic(str);
@@ -350,8 +330,8 @@ public class FirebaseMessaging {
     }
 
     public Task<Void> unsubscribeFromTopic(final String str) {
-        return this.topicsSubscriberTask.onSuccessTask(new SuccessContinuation() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda13
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        return this.topicsSubscriberTask.onSuccessTask(new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
                 Task unsubscribeFromTopic;
                 unsubscribeFromTopic = ((TopicsSubscriber) obj).unsubscribeFromTopic(str);
@@ -383,37 +363,32 @@ public class FirebaseMessaging {
     }
 
     static void clearTransportFactoryForTest() {
-        transportFactory = new Provider() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda7
-            @Override // com.google.firebase.inject.Provider
+        transportFactory = new Provider() {
+            @Override
             public final Object get() {
                 return FirebaseMessaging.lambda$clearTransportFactoryForTest$12();
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isGmsCorePresent() {
+    boolean isGmsCorePresent() {
         return this.metadata.isGmscorePresent();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Context getApplicationContext() {
+    Context getApplicationContext() {
         return this.context;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void setSyncScheduledOrRunning(boolean z) {
+    synchronized void setSyncScheduledOrRunning(boolean z) {
         this.syncScheduledOrRunning = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void syncWithDelaySecondsInternal(long j) {
+    synchronized void syncWithDelaySecondsInternal(long j) {
         enqueueTaskWithDelaySeconds(new SyncTask(this, Math.min(Math.max(30L, 2 * j), MAX_DELAY_SEC)), j);
         this.syncScheduledOrRunning = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void enqueueTaskWithDelaySeconds(Runnable runnable, long j) {
+    void enqueueTaskWithDelaySeconds(Runnable runnable, long j) {
         synchronized (FirebaseMessaging.class) {
             if (syncExecutor == null) {
                 syncExecutor = new ScheduledThreadPoolExecutor(1, new NamedThreadFactory("TAG"));
@@ -422,7 +397,6 @@ public class FirebaseMessaging {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void startSyncIfNecessary() {
         FirebaseInstanceIdInternal firebaseInstanceIdInternal = this.iid;
         if (firebaseInstanceIdInternal != null) {
@@ -442,8 +416,7 @@ public class FirebaseMessaging {
         return getStore(this.context).getToken(getSubtype(), Metadata.getDefaultSenderId(this.firebaseApp));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String blockingGetToken() throws IOException {
+    String blockingGetToken() throws IOException {
         FirebaseInstanceIdInternal firebaseInstanceIdInternal = this.iid;
         if (firebaseInstanceIdInternal != null) {
             try {
@@ -458,10 +431,10 @@ public class FirebaseMessaging {
         }
         final String defaultSenderId = Metadata.getDefaultSenderId(this.firebaseApp);
         try {
-            return (String) Tasks.await(this.requestDeduplicator.getOrStartGetTokenRequest(defaultSenderId, new RequestDeduplicator.GetTokenRequest() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda14
-                @Override // com.google.firebase.messaging.RequestDeduplicator.GetTokenRequest
+            return (String) Tasks.await(this.requestDeduplicator.getOrStartGetTokenRequest(defaultSenderId, new RequestDeduplicator.GetTokenRequest() {
+                @Override
                 public final Task start() {
-                    return FirebaseMessaging.this.m9789xb7d2b1c4(defaultSenderId, tokenWithoutTriggeringSync);
+                    return FirebaseMessaging.this.m9790xb7d2b1c4(defaultSenderId, tokenWithoutTriggeringSync);
                 }
             }));
         } catch (InterruptedException | ExecutionException e2) {
@@ -469,23 +442,19 @@ public class FirebaseMessaging {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$blockingGetToken$14$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ Task m9789xb7d2b1c4(final String str, final Store.Token token) {
-        return this.gmsRpc.getToken().onSuccessTask(this.fileExecutor, new SuccessContinuation() { // from class: com.google.firebase.messaging.FirebaseMessaging$$ExternalSyntheticLambda9
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+    Task m9790xb7d2b1c4(final String str, final Store.Token token) {
+        return this.gmsRpc.getToken().onSuccessTask(this.fileExecutor, new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
-                return FirebaseMessaging.this.m9788xb84917c3(str, token, (String) obj);
+                return FirebaseMessaging.this.m9789xb84917c3(str, token, (String) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$blockingGetToken$13$com-google-firebase-messaging-FirebaseMessaging  reason: not valid java name */
-    public /* synthetic */ Task m9788xb84917c3(String str, Store.Token token, String str2) throws Exception {
+    Task m9789xb84917c3(String str, Store.Token token, String str2) throws Exception {
         getStore(this.context).saveToken(getSubtype(), str, str2, this.metadata.getAppVersionCode());
         if (token == null || !str2.equals(token.token)) {
-            m9794lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str2);
+            m9795lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str2);
         }
         return Tasks.forResult(str2);
     }
@@ -501,9 +470,7 @@ public class FirebaseMessaging {
         return token == null || token.needsRefresh(this.metadata.getAppVersionCode());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: invokeOnTokenRefresh */
-    public void m9794lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(String str) {
+    public void m9795lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(String str) {
         if (FirebaseApp.DEFAULT_APP_NAME.equals(this.firebaseApp.getName())) {
             if (Log.isLoggable("FirebaseMessaging", 3)) {
                 Log.d("FirebaseMessaging", "Invoking onNewToken for app: " + this.firebaseApp.getName());
@@ -514,9 +481,7 @@ public class FirebaseMessaging {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class AutoInit {
+    private class AutoInit {
         private static final String AUTO_INIT_PREF = "auto_init";
         private static final String FCM_PREFERENCES = "com.google.firebase.messaging";
         private static final String MANIFEST_METADATA_AUTO_INIT_ENABLED = "firebase_messaging_auto_init_enabled";
@@ -536,10 +501,10 @@ public class FirebaseMessaging {
             Boolean readEnabled = readEnabled();
             this.autoInitEnabled = readEnabled;
             if (readEnabled == null) {
-                EventHandler<DataCollectionDefaultChange> eventHandler = new EventHandler() { // from class: com.google.firebase.messaging.FirebaseMessaging$AutoInit$$ExternalSyntheticLambda0
-                    @Override // com.google.firebase.events.EventHandler
+                EventHandler<DataCollectionDefaultChange> eventHandler = new EventHandler() {
+                    @Override
                     public final void handle(Event event) {
-                        FirebaseMessaging.AutoInit.this.m9799x1061f0b8(event);
+                        FirebaseMessaging.AutoInit.this.m9800x1061f0b8(event);
                     }
                 };
                 this.dataCollectionDefaultChangeEventHandler = eventHandler;
@@ -548,9 +513,7 @@ public class FirebaseMessaging {
             this.initialized = true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$initialize$0$com-google-firebase-messaging-FirebaseMessaging$AutoInit  reason: not valid java name */
-        public /* synthetic */ void m9799x1061f0b8(Event event) {
+        void m9800x1061f0b8(Event event) {
             if (isEnabled()) {
                 FirebaseMessaging.this.startSyncIfNecessary();
             }

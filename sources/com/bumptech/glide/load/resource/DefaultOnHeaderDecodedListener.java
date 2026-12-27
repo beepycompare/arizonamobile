@@ -11,7 +11,6 @@ import com.bumptech.glide.load.PreferredColorSpace;
 import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy;
 import com.bumptech.glide.load.resource.bitmap.Downsampler;
 import com.bumptech.glide.load.resource.bitmap.HardwareConfigState;
-/* loaded from: classes4.dex */
 public final class DefaultOnHeaderDecodedListener implements ImageDecoder.OnHeaderDecodedListener {
     private static final String TAG = "ImageDecoder";
     private final DecodeFormat decodeFormat;
@@ -31,7 +30,7 @@ public final class DefaultOnHeaderDecodedListener implements ImageDecoder.OnHead
         this.preferredColorSpace = (PreferredColorSpace) options.get(Downsampler.PREFERRED_COLOR_SPACE);
     }
 
-    @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
+    @Override
     public void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
         if (this.hardwareConfigState.isHardwareConfigAllowed(this.requestedWidth, this.requestedHeight, this.isHardwareConfigAllowed, false)) {
             imageDecoder.setAllocator(3);
@@ -41,8 +40,8 @@ public final class DefaultOnHeaderDecodedListener implements ImageDecoder.OnHead
         if (this.decodeFormat == DecodeFormat.PREFER_RGB_565) {
             imageDecoder.setMemorySizePolicy(0);
         }
-        imageDecoder.setOnPartialImageListener(new ImageDecoder.OnPartialImageListener() { // from class: com.bumptech.glide.load.resource.DefaultOnHeaderDecodedListener.1
-            @Override // android.graphics.ImageDecoder.OnPartialImageListener
+        imageDecoder.setOnPartialImageListener(new ImageDecoder.OnPartialImageListener() {
+            @Override
             public boolean onPartialImage(ImageDecoder.DecodeException decodeException) {
                 return false;
             }

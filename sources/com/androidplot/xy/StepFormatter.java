@@ -1,7 +1,6 @@
 package com.androidplot.xy;
 
 import com.androidplot.ui.SeriesRenderer;
-/* loaded from: classes3.dex */
 public class StepFormatter extends LineAndPointFormatter {
     public StepFormatter() {
     }
@@ -11,12 +10,12 @@ public class StepFormatter extends LineAndPointFormatter {
         initFillPaint(num2);
     }
 
-    @Override // com.androidplot.xy.LineAndPointFormatter, com.androidplot.ui.Formatter
+    @Override
     public Class<? extends SeriesRenderer> getRendererClass() {
         return StepRenderer.class;
     }
 
-    @Override // com.androidplot.xy.LineAndPointFormatter, com.androidplot.ui.Formatter
+    @Override
     public SeriesRenderer doGetRendererInstance(XYPlot xYPlot) {
         return new StepRenderer(xYPlot);
     }

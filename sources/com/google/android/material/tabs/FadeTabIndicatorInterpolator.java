@@ -4,14 +4,14 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import com.google.android.material.animation.AnimationUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class FadeTabIndicatorInterpolator extends TabIndicatorInterpolator {
+class FadeTabIndicatorInterpolator extends TabIndicatorInterpolator {
     private static final float FADE_THRESHOLD = 0.5f;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.tabs.TabIndicatorInterpolator
-    public void updateIndicatorForOffset(TabLayout tabLayout, View view, View view2, float f, Drawable drawable) {
+    FadeTabIndicatorInterpolator() {
+    }
+
+    @Override
+    void updateIndicatorForOffset(TabLayout tabLayout, View view, View view2, float f, Drawable drawable) {
         float lerp;
         int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
         if (i >= 0) {

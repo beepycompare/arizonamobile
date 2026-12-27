@@ -21,7 +21,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableConcatMapCompletable<T> extends Completable {
     final ErrorMode errorMode;
     final Function<? super T, ? extends CompletableSource> mapper;
@@ -35,12 +34,11 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.source.subscribe((FlowableSubscriber) new ConcatMapCompletableObserver(completableObserver, this.mapper, this.errorMode, this.prefetch));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatMapCompletableObserver<T> extends AtomicInteger implements FlowableSubscriber<T>, Disposable {
         private static final long serialVersionUID = 3610901111000061034L;
         volatile boolean active;
@@ -64,7 +62,7 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
             this.queue = new SpscArrayQueue(i);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -73,7 +71,7 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.queue.offer(t)) {
                 drain();
@@ -83,7 +81,7 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
             onError(new MissingBackpressureException("Queue full?!"));
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (this.errorMode == ErrorMode.IMMEDIATE) {
@@ -105,13 +103,13 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.upstream.cancel();
@@ -121,7 +119,7 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
@@ -207,9 +205,7 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
             this.queue.clear();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class ConcatMapInnerObserver extends AtomicReference<Disposable> implements CompletableObserver {
+        static final class ConcatMapInnerObserver extends AtomicReference<Disposable> implements CompletableObserver {
             private static final long serialVersionUID = 5638352172918776687L;
             final ConcatMapCompletableObserver<?> parent;
 
@@ -217,17 +213,17 @@ public final class FlowableConcatMapCompletable<T> extends Completable {
                 this.parent = concatMapCompletableObserver;
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.replace(this, disposable);
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(th);
             }
 
-            @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.innerComplete();
             }

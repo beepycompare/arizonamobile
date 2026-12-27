@@ -7,10 +7,8 @@ import android.animation.PropertyValuesHolder;
 import android.animation.TimeInterpolator;
 import android.view.View;
 import androidx.transition.Transition;
-/* loaded from: classes3.dex */
 class TranslationAnimationCreator {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Animator createAnimation(View view, TransitionValues transitionValues, int i, int i2, float f, float f2, float f3, float f4, TimeInterpolator timeInterpolator, Transition transition) {
+    static Animator createAnimation(View view, TransitionValues transitionValues, int i, int i2, float f, float f2, float f3, float f4, TimeInterpolator timeInterpolator, Transition transition) {
         float translationX = view.getTranslationX();
         float translationY = view.getTranslationY();
         int[] iArr = (int[]) transitionValues.view.getTag(R.id.transition_position);
@@ -31,7 +29,6 @@ class TranslationAnimationCreator {
         return ofPropertyValuesHolder;
     }
 
-    /* loaded from: classes3.dex */
     private static class TransitionPositionListener extends AnimatorListenerAdapter implements Transition.TransitionListener {
         private boolean mIsTransitionCanceled;
         private final View mMovingView;
@@ -42,7 +39,7 @@ class TranslationAnimationCreator {
         private int[] mTransitionPosition;
         private final View mViewInHierarchy;
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition) {
         }
 
@@ -58,14 +55,14 @@ class TranslationAnimationCreator {
             }
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationCancel(Animator animator) {
             this.mIsTransitionCanceled = true;
             this.mMovingView.setTranslationX(this.mTerminalX);
             this.mMovingView.setTranslationY(this.mTerminalY);
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator, boolean z) {
             if (z) {
                 return;
@@ -74,12 +71,12 @@ class TranslationAnimationCreator {
             this.mMovingView.setTranslationY(this.mTerminalY);
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             onAnimationEnd(animator, false);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition, boolean z) {
             if (this.mIsTransitionCanceled) {
                 return;
@@ -87,19 +84,19 @@ class TranslationAnimationCreator {
             this.mViewInHierarchy.setTag(R.id.transition_position, null);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
             onTransitionEnd(transition, false);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
             this.mIsTransitionCanceled = true;
             this.mMovingView.setTranslationX(this.mTerminalX);
             this.mMovingView.setTranslationY(this.mTerminalY);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             setInterruptedPosition();
             this.mPausedX = this.mMovingView.getTranslationX();
@@ -108,7 +105,7 @@ class TranslationAnimationCreator {
             this.mMovingView.setTranslationY(this.mTerminalY);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             this.mMovingView.setTranslationX(this.mPausedX);
             this.mMovingView.setTranslationY(this.mPausedY);

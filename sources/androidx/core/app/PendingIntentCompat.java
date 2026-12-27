@@ -12,11 +12,9 @@ import java.io.Closeable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.concurrent.CountDownLatch;
-/* loaded from: classes2.dex */
 public final class PendingIntentCompat {
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Flags {
     }
 
@@ -84,8 +82,7 @@ public final class PendingIntentCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int addMutabilityFlags(boolean z, int i) {
+    static int addMutabilityFlags(boolean z, int i) {
         int i2;
         if (!z) {
             i2 = 67108864;
@@ -100,7 +97,6 @@ public final class PendingIntentCompat {
     private PendingIntentCompat() {
     }
 
-    /* loaded from: classes2.dex */
     private static class Api26Impl {
         private Api26Impl() {
         }
@@ -110,9 +106,7 @@ public final class PendingIntentCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class GatedCallback implements Closeable {
+    private static class GatedCallback implements Closeable {
         private PendingIntent.OnFinished mCallback;
         private final CountDownLatch mComplete = new CountDownLatch(1);
         private boolean mSuccess = false;
@@ -125,8 +119,8 @@ public final class PendingIntentCompat {
             if (this.mCallback == null) {
                 return null;
             }
-            return new PendingIntent.OnFinished() { // from class: androidx.core.app.PendingIntentCompat$GatedCallback$$ExternalSyntheticLambda0
-                @Override // android.app.PendingIntent.OnFinished
+            return new PendingIntent.OnFinished() {
+                @Override
                 public final void onSendFinished(PendingIntent pendingIntent, Intent intent, int i, String str, Bundle bundle) {
                     PendingIntentCompat.GatedCallback.this.onSendFinished(pendingIntent, intent, i, str, bundle);
                 }
@@ -137,7 +131,7 @@ public final class PendingIntentCompat {
             this.mSuccess = true;
         }
 
-        @Override // java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             if (!this.mSuccess) {
                 this.mCallback = null;
@@ -145,7 +139,6 @@ public final class PendingIntentCompat {
             this.mComplete.countDown();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void onSendFinished(PendingIntent pendingIntent, Intent intent, int i, String str, Bundle bundle) {
             boolean z = false;
             while (true) {

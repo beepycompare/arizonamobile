@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class RodinaQuestDialogBinding implements ViewBinding {
     public final Guideline guideline28;
     public final Guideline guidelineEnd;
@@ -40,7 +39,7 @@ public final class RodinaQuestDialogBinding implements ViewBinding {
         this.rodinaQuestTitle = rodinaQuestTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

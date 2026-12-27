@@ -3,9 +3,7 @@ package androidx.compose.material3;
 import androidx.compose.ui.graphics.Color;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: NavigationBar.kt */
 @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003¢\u0006\u0004\b\n\u0010\u000bJS\u0010\u0015\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00032\b\b\u0002\u0010\t\u001a\u00020\u0003¢\u0006\u0004\b\u0016\u0010\u0017J\u001f\u0010\u0018\u001a\u00020\u00032\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001aH\u0001¢\u0006\u0004\b\u001c\u0010\u001dJ\u001f\u0010\u001e\u001a\u00020\u00032\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001aH\u0001¢\u0006\u0004\b\u001f\u0010\u001dJ\u0013\u0010\"\u001a\u00020\u001a2\b\u0010#\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010$\u001a\u00020%H\u0016R\u0013\u0010\u0002\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0013\u0010\u0004\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u000f\u0010\rR\u0013\u0010\u0005\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0010\u0010\rR\u0013\u0010\u0006\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0011\u0010\rR\u0013\u0010\u0007\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0012\u0010\rR\u0013\u0010\b\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0013\u0010\rR\u0013\u0010\t\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0014\u0010\rR\u0014\u0010 \u001a\u00020\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\r¨\u0006&"}, d2 = {"Landroidx/compose/material3/NavigationBarItemColors;", "", "selectedIconColor", "Landroidx/compose/ui/graphics/Color;", "selectedTextColor", "selectedIndicatorColor", "unselectedIconColor", "unselectedTextColor", "disabledIconColor", "disabledTextColor", "<init>", "(JJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getSelectedIconColor-0d7_KjU", "()J", "J", "getSelectedTextColor-0d7_KjU", "getSelectedIndicatorColor-0d7_KjU", "getUnselectedIconColor-0d7_KjU", "getUnselectedTextColor-0d7_KjU", "getDisabledIconColor-0d7_KjU", "getDisabledTextColor-0d7_KjU", "copy", "copy-4JmcsL4", "(JJJJJJJ)Landroidx/compose/material3/NavigationBarItemColors;", "iconColor", "selected", "", "enabled", "iconColor-WaAFU9c$material3", "(ZZ)J", "textColor", "textColor-WaAFU9c$material3", "indicatorColor", "getIndicatorColor-0d7_KjU$material3", "equals", "other", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class NavigationBarItemColors {
     public static final int $stable = 0;
     private final long disabledIconColor;
@@ -16,7 +14,7 @@ public final class NavigationBarItemColors {
     private final long unselectedIconColor;
     private final long unselectedTextColor;
 
-    public /* synthetic */ NavigationBarItemColors(long j, long j2, long j3, long j4, long j5, long j6, long j7, DefaultConstructorMarker defaultConstructorMarker) {
+    public NavigationBarItemColors(long j, long j2, long j3, long j4, long j5, long j6, long j7, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, j4, j5, j6, j7);
     }
 
@@ -30,47 +28,38 @@ public final class NavigationBarItemColors {
         this.disabledTextColor = j7;
     }
 
-    /* renamed from: getSelectedIconColor-0d7_KjU  reason: not valid java name */
     public final long m2710getSelectedIconColor0d7_KjU() {
         return this.selectedIconColor;
     }
 
-    /* renamed from: getSelectedTextColor-0d7_KjU  reason: not valid java name */
     public final long m2712getSelectedTextColor0d7_KjU() {
         return this.selectedTextColor;
     }
 
-    /* renamed from: getSelectedIndicatorColor-0d7_KjU  reason: not valid java name */
     public final long m2711getSelectedIndicatorColor0d7_KjU() {
         return this.selectedIndicatorColor;
     }
 
-    /* renamed from: getUnselectedIconColor-0d7_KjU  reason: not valid java name */
     public final long m2713getUnselectedIconColor0d7_KjU() {
         return this.unselectedIconColor;
     }
 
-    /* renamed from: getUnselectedTextColor-0d7_KjU  reason: not valid java name */
     public final long m2714getUnselectedTextColor0d7_KjU() {
         return this.unselectedTextColor;
     }
 
-    /* renamed from: getDisabledIconColor-0d7_KjU  reason: not valid java name */
     public final long m2707getDisabledIconColor0d7_KjU() {
         return this.disabledIconColor;
     }
 
-    /* renamed from: getDisabledTextColor-0d7_KjU  reason: not valid java name */
     public final long m2708getDisabledTextColor0d7_KjU() {
         return this.disabledTextColor;
     }
 
-    /* renamed from: copy-4JmcsL4  reason: not valid java name */
     public final NavigationBarItemColors m2706copy4JmcsL4(long j, long j2, long j3, long j4, long j5, long j6, long j7) {
         return new NavigationBarItemColors(j != 16 ? j : this.selectedIconColor, j2 != 16 ? j2 : this.selectedTextColor, j3 != 16 ? j3 : this.selectedIndicatorColor, j4 != 16 ? j4 : this.unselectedIconColor, j5 != 16 ? j5 : this.unselectedTextColor, j6 != 16 ? j6 : this.disabledIconColor, j7 != 16 ? j7 : this.disabledTextColor, null);
     }
 
-    /* renamed from: iconColor-WaAFU9c$material3  reason: not valid java name */
     public final long m2715iconColorWaAFU9c$material3(boolean z, boolean z2) {
         if (z2) {
             if (z) {
@@ -81,7 +70,6 @@ public final class NavigationBarItemColors {
         return this.disabledIconColor;
     }
 
-    /* renamed from: textColor-WaAFU9c$material3  reason: not valid java name */
     public final long m2716textColorWaAFU9c$material3(boolean z, boolean z2) {
         if (z2) {
             if (z) {
@@ -92,7 +80,6 @@ public final class NavigationBarItemColors {
         return this.disabledTextColor;
     }
 
-    /* renamed from: getIndicatorColor-0d7_KjU$material3  reason: not valid java name */
     public final long m2709getIndicatorColor0d7_KjU$material3() {
         return this.selectedIndicatorColor;
     }

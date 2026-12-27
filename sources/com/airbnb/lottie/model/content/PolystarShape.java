@@ -8,7 +8,6 @@ import com.airbnb.lottie.animation.content.PolystarContent;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
-/* loaded from: classes3.dex */
 public class PolystarShape implements ContentModel {
     private final boolean hidden;
     private final AnimatableFloatValue innerRadius;
@@ -22,11 +21,10 @@ public class PolystarShape implements ContentModel {
     private final AnimatableFloatValue rotation;
     private final Type type;
 
-    /* loaded from: classes3.dex */
     public enum Type {
         STAR(1),
         POLYGON(2);
-        
+
         private final int value;
 
         Type(int i) {
@@ -102,7 +100,7 @@ public class PolystarShape implements ContentModel {
         return this.isReversed;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new PolystarContent(lottieDrawable, baseLayer, this);
     }

@@ -2,10 +2,9 @@ package io.appmetrica.analytics.impl;
 
 import java.util.Comparator;
 import kotlin.comparisons.ComparisonsKt;
-/* loaded from: classes5.dex */
 public final class Dd implements Comparator {
-    @Override // java.util.Comparator
+    @Override
     public final int compare(Object obj, Object obj2) {
-        return ComparisonsKt.compareValues(((Bd) obj).f481a, ((Bd) obj2).f481a);
+        return ComparisonsKt.compareValues(((Bd) obj).f480a, ((Bd) obj2).f480a);
     }
 }

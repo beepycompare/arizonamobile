@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.item.rating.R;
-/* loaded from: classes6.dex */
 public final class RatingTopbarBinding implements ViewBinding {
     public final CustomCardView card1;
     public final CustomCardView card2;
@@ -40,7 +39,7 @@ public final class RatingTopbarBinding implements ViewBinding {
         this.text4 = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

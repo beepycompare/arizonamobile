@@ -8,20 +8,16 @@ import com.google.errorprone.annotations.Immutable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
 @Immutable(containerOf = {"R", "C", ExifInterface.GPS_MEASUREMENT_INTERRUPTED})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class SparseImmutableTable<R, C, V> extends RegularImmutableTable<R, C, V> {
+final class SparseImmutableTable<R, C, V> extends RegularImmutableTable<R, C, V> {
     static final ImmutableTable<Object, Object, Object> EMPTY = new SparseImmutableTable(ImmutableList.of(), ImmutableSet.of(), ImmutableSet.of());
     private final int[] cellColumnInRowIndices;
     private final int[] cellRowIndices;
     private final ImmutableMap<C, ImmutableMap<R, V>> columnMap;
     private final ImmutableMap<R, ImmutableMap<C, V>> rowMap;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public SparseImmutableTable(ImmutableList<Table.Cell<R, C, V>> cellList, ImmutableSet<R> rowSpace, ImmutableSet<C> columnSpace) {
+    SparseImmutableTable(ImmutableList<Table.Cell<R, C, V>> cellList, ImmutableSet<R> rowSpace, ImmutableSet<C> columnSpace) {
         ImmutableMap indexMap = Maps.indexMap(rowSpace);
         LinkedHashMap newLinkedHashMap = Maps.newLinkedHashMap();
         UnmodifiableIterator<R> it = rowSpace.iterator();
@@ -60,35 +56,35 @@ public final class SparseImmutableTable<R, C, V> extends RegularImmutableTable<R
         this.columnMap = builder2.buildOrThrow();
     }
 
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.Table
+    @Override
     public ImmutableMap<C, Map<R, V>> columnMap() {
         return ImmutableMap.copyOf((Map) this.columnMap);
     }
 
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.Table
+    @Override
     public ImmutableMap<R, Map<C, V>> rowMap() {
         return ImmutableMap.copyOf((Map) this.rowMap);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public int size() {
         return this.cellRowIndices.length;
     }
 
-    @Override // com.google.common.collect.RegularImmutableTable
+    @Override
     Table.Cell<R, C, V> getCell(int index) {
         Map.Entry<R, ImmutableMap<C, V>> entry = this.rowMap.entrySet().asList().get(this.cellRowIndices[index]);
         Map.Entry<C, V> entry2 = entry.getValue().entrySet().asList().get(this.cellColumnInRowIndices[index]);
         return cellOf(entry.getKey(), entry2.getKey(), entry2.getValue());
     }
 
-    @Override // com.google.common.collect.RegularImmutableTable
+    @Override
     V getValue(int index) {
         int i = this.cellRowIndices[index];
         return this.rowMap.values().asList().get(i).values().asList().get(this.cellColumnInRowIndices[index]);
     }
 
-    @Override // com.google.common.collect.RegularImmutableTable, com.google.common.collect.ImmutableTable
+    @Override
     Object writeReplace() {
         ImmutableMap indexMap = Maps.indexMap(columnKeySet());
         int[] iArr = new int[cellSet().size()];

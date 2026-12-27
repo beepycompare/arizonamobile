@@ -3,7 +3,6 @@ package com.androidplot.xy;
 import android.content.Context;
 import android.graphics.Paint;
 import com.androidplot.ui.SeriesRenderer;
-/* loaded from: classes3.dex */
 public class BarFormatter extends LineAndPointFormatter {
     private Paint borderPaint;
     private Paint fillPaint;
@@ -12,12 +11,12 @@ public class BarFormatter extends LineAndPointFormatter {
     private float marginRight;
     private float marginTop;
 
-    @Override // com.androidplot.xy.LineAndPointFormatter
+    @Override
     public Paint getFillPaint() {
         return this.fillPaint;
     }
 
-    @Override // com.androidplot.xy.LineAndPointFormatter
+    @Override
     public void setFillPaint(Paint paint) {
         this.fillPaint = paint;
     }
@@ -52,12 +51,12 @@ public class BarFormatter extends LineAndPointFormatter {
         configure(context, i);
     }
 
-    @Override // com.androidplot.xy.LineAndPointFormatter, com.androidplot.ui.Formatter
+    @Override
     public Class<? extends SeriesRenderer> getRendererClass() {
         return BarRenderer.class;
     }
 
-    @Override // com.androidplot.xy.LineAndPointFormatter, com.androidplot.ui.Formatter
+    @Override
     public SeriesRenderer doGetRendererInstance(XYPlot xYPlot) {
         return new BarRenderer(xYPlot);
     }

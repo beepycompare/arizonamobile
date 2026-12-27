@@ -8,7 +8,6 @@ import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
 import androidx.media3.exoplayer.upstream.Loader;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class DefaultLoadErrorHandlingPolicy implements LoadErrorHandlingPolicy {
     private static final int DEFAULT_BEHAVIOR_MIN_LOADABLE_RETRY_COUNT = -1;
     public static final long DEFAULT_LOCATION_EXCLUSION_MS = 300000;
@@ -27,7 +26,7 @@ public class DefaultLoadErrorHandlingPolicy implements LoadErrorHandlingPolicy {
         this.minimumLoadableRetryCount = i;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+    @Override
     public LoadErrorHandlingPolicy.FallbackSelection getFallbackSelectionFor(LoadErrorHandlingPolicy.FallbackOptions fallbackOptions, LoadErrorHandlingPolicy.LoadErrorInfo loadErrorInfo) {
         if (isEligibleForFallback(loadErrorInfo.exception)) {
             if (fallbackOptions.isFallbackAvailable(1)) {
@@ -41,12 +40,12 @@ public class DefaultLoadErrorHandlingPolicy implements LoadErrorHandlingPolicy {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+    @Override
     public long getRetryDelayMsFor(LoadErrorHandlingPolicy.LoadErrorInfo loadErrorInfo) {
         return isAnyCauseNonRetriable(loadErrorInfo.exception) ? C.TIME_UNSET : Math.min((loadErrorInfo.errorCount - 1) * 1000, 5000);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+    @Override
     public int getMinimumLoadableRetryCount(int i) {
         int i2 = this.minimumLoadableRetryCount;
         return i2 == -1 ? i == 7 ? 6 : 3 : i2;

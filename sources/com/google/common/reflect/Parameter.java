@@ -8,7 +8,6 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Parameter implements AnnotatedElement {
     private final Object annotatedType;
     private final ImmutableList<Annotation> annotations;
@@ -16,8 +15,7 @@ public final class Parameter implements AnnotatedElement {
     private final int position;
     private final TypeToken<?> type;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Parameter(Invokable<?, ?> declaration, int position, TypeToken<?> type, Annotation[] annotations, Object annotatedType) {
+    Parameter(Invokable<?, ?> declaration, int position, TypeToken<?> type, Annotation[] annotations, Object annotatedType) {
         this.declaration = declaration;
         this.position = position;
         this.type = type;
@@ -33,12 +31,12 @@ public final class Parameter implements AnnotatedElement {
         return this.declaration;
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public boolean isAnnotationPresent(Class<? extends Annotation> annotationType) {
         return getAnnotation(annotationType) != null;
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     @CheckForNull
     public <A extends Annotation> A getAnnotation(Class<A> annotationType) {
         Preconditions.checkNotNull(annotationType);
@@ -52,29 +50,29 @@ public final class Parameter implements AnnotatedElement {
         return null;
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public Annotation[] getAnnotations() {
         return getDeclaredAnnotations();
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public <A extends Annotation> A[] getAnnotationsByType(Class<A> annotationType) {
         return (A[]) getDeclaredAnnotationsByType(annotationType);
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public Annotation[] getDeclaredAnnotations() {
         return (Annotation[]) this.annotations.toArray(new Annotation[0]);
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     @CheckForNull
     public <A extends Annotation> A getDeclaredAnnotation(Class<A> annotationType) {
         Preconditions.checkNotNull(annotationType);
         return (A) FluentIterable.from(this.annotations).filter(annotationType).first().orNull();
     }
 
-    @Override // java.lang.reflect.AnnotatedElement
+    @Override
     public <A extends Annotation> A[] getDeclaredAnnotationsByType(Class<A> annotationType) {
         return (A[]) ((Annotation[]) FluentIterable.from(this.annotations).filter(annotationType).toArray(annotationType));
     }

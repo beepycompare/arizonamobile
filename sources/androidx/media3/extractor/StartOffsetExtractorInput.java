@@ -1,7 +1,6 @@
 package androidx.media3.extractor;
 
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class StartOffsetExtractorInput extends ForwardingExtractorInput {
     private final long startOffset;
 
@@ -11,22 +10,22 @@ public final class StartOffsetExtractorInput extends ForwardingExtractorInput {
         this.startOffset = j;
     }
 
-    @Override // androidx.media3.extractor.ForwardingExtractorInput, androidx.media3.extractor.ExtractorInput
+    @Override
     public long getPosition() {
         return super.getPosition() - this.startOffset;
     }
 
-    @Override // androidx.media3.extractor.ForwardingExtractorInput, androidx.media3.extractor.ExtractorInput
+    @Override
     public long getPeekPosition() {
         return super.getPeekPosition() - this.startOffset;
     }
 
-    @Override // androidx.media3.extractor.ForwardingExtractorInput, androidx.media3.extractor.ExtractorInput
+    @Override
     public long getLength() {
         return super.getLength() - this.startOffset;
     }
 
-    @Override // androidx.media3.extractor.ForwardingExtractorInput, androidx.media3.extractor.ExtractorInput
+    @Override
     public <E extends Throwable> void setRetryPosition(long j, E e) throws Throwable {
         super.setRetryPosition(j + this.startOffset, e);
     }

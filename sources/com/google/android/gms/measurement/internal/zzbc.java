@@ -4,8 +4,6 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbc {
     final String zza;
     final String zzb;
@@ -15,8 +13,7 @@ public final class zzbc {
     final long zzf;
     final zzbf zzg;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbc(zzic zzicVar, String str, String str2, String str3, long j, long j2, long j3, Bundle bundle) {
+    zzbc(zzic zzicVar, String str, String str2, String str3, long j, long j2, long j3, Bundle bundle) {
         zzbf zzbfVar;
         Preconditions.checkNotEmpty(str2);
         Preconditions.checkNotEmpty(str3);
@@ -70,8 +67,7 @@ public final class zzbc {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbc zza(zzic zzicVar, long j) {
+    final zzbc zza(zzic zzicVar, long j) {
         return new zzbc(zzicVar, this.zzc, this.zza, this.zzb, this.zzd, this.zze, j, this.zzg);
     }
 

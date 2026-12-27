@@ -8,7 +8,6 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 final class WeightTypefaceApi26 {
     private static final String NATIVE_CREATE_FROM_TYPEFACE_WITH_EXACT_STYLE_METHOD = "nativeCreateFromTypefaceWithExactStyle";
     private static final String NATIVE_INSTANCE_FIELD = "native_instance";
@@ -46,8 +45,7 @@ final class WeightTypefaceApi26 {
         return sNativeInstance != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Typeface createWeightStyle(Typeface typeface, int i, boolean z) {
+    static Typeface createWeightStyle(Typeface typeface, int i, boolean z) {
         if (isPrivateApiAvailable()) {
             int i2 = (i << 1) | (z ? 1 : 0);
             synchronized (sWeightCacheLock) {

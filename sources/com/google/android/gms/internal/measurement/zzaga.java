@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.util.Arrays;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaga {
     private static final zzaga zza = new zzaga(0, new int[0], new Object[0], false);
     private int zzb;
@@ -28,13 +26,11 @@ public final class zzaga {
         return zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzaga zzb() {
+    static zzaga zzb() {
         return new zzaga(0, new int[8], new Object[8], true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzaga zzc(zzaga zzagaVar, zzaga zzagaVar2) {
+    static zzaga zzc(zzaga zzagaVar, zzaga zzagaVar2) {
         int i = zzagaVar.zzb + zzagaVar2.zzb;
         int[] copyOf = Arrays.copyOf(zzagaVar.zzc, i);
         System.arraycopy(zzagaVar2.zzc, 0, copyOf, zzagaVar.zzb, zzagaVar2.zzb);
@@ -122,8 +118,7 @@ public final class zzaga {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzf(zzago zzagoVar) throws IOException {
+    final void zzf(zzago zzagoVar) throws IOException {
         for (int i = 0; i < this.zzb; i++) {
             zzagoVar.zzv(this.zzc[i] >>> 3, this.zzd[i]);
         }
@@ -217,15 +212,13 @@ public final class zzaga {
         return i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzj(StringBuilder sb, int i) {
+    final void zzj(StringBuilder sb, int i) {
         for (int i2 = 0; i2 < this.zzb; i2++) {
             zzafe.zzb(sb, i, String.valueOf(this.zzc[i2] >>> 3), this.zzd[i2]);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzk(int i, Object obj) {
+    final void zzk(int i, Object obj) {
         zze();
         zzm(this.zzb + 1);
         int[] iArr = this.zzc;
@@ -235,8 +228,7 @@ public final class zzaga {
         this.zzb = i2 + 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzaga zzl(zzaga zzagaVar) {
+    final zzaga zzl(zzaga zzagaVar) {
         if (zzagaVar.equals(zza)) {
             return this;
         }

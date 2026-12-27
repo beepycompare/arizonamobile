@@ -12,7 +12,6 @@ import androidx.appcompat.R;
 import androidx.core.graphics.drawable.DrawableCompat;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes.dex */
 public class DrawerArrowDrawable extends Drawable {
     public static final int ARROW_DIRECTION_END = 3;
     public static final int ARROW_DIRECTION_LEFT = 0;
@@ -33,7 +32,6 @@ public class DrawerArrowDrawable extends Drawable {
     private boolean mVerticalMirror;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface ArrowDirection {
     }
 
@@ -41,7 +39,7 @@ public class DrawerArrowDrawable extends Drawable {
         return f + ((f2 - f) * f3);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -164,7 +162,7 @@ public class DrawerArrowDrawable extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         float f;
         Rect bounds = getBounds();
@@ -207,7 +205,7 @@ public class DrawerArrowDrawable extends Drawable {
         canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         if (i != this.mPaint.getAlpha()) {
             this.mPaint.setAlpha(i);
@@ -215,18 +213,18 @@ public class DrawerArrowDrawable extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.mPaint.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.mSize;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.mSize;
     }

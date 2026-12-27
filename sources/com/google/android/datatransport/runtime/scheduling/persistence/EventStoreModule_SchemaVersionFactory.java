@@ -1,9 +1,8 @@
 package com.google.android.datatransport.runtime.scheduling.persistence;
 
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
-/* loaded from: classes4.dex */
 public final class EventStoreModule_SchemaVersionFactory implements Factory<Integer> {
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Integer get() {
         return Integer.valueOf(schemaVersion());
     }
@@ -16,7 +15,6 @@ public final class EventStoreModule_SchemaVersionFactory implements Factory<Inte
         return EventStoreModule.schemaVersion();
     }
 
-    /* loaded from: classes4.dex */
     private static final class InstanceHolder {
         private static final EventStoreModule_SchemaVersionFactory INSTANCE = new EventStoreModule_SchemaVersionFactory();
 

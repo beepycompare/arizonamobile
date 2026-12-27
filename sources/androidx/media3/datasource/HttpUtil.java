@@ -11,8 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* loaded from: classes2.dex */
+import kotlin.UByte$$ExternalSyntheticBackportN;
 public final class HttpUtil {
     private static final String TAG = "HttpUtil";
     private static final Pattern CONTENT_RANGE_WITH_START_AND_END = Pattern.compile("bytes (\\d+)-(\\d+)/(?:\\d+|\\*)");
@@ -45,44 +44,81 @@ public final class HttpUtil {
         return -1L;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002f  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static long getContentLength(String str, String str2) {
-        long parseLong;
-        if (!TextUtils.isEmpty(str)) {
-            try {
-                parseLong = Long.parseLong(str);
-            } catch (NumberFormatException unused) {
-                Log.e(TAG, "Unexpected Content-Length [" + str + "]");
-            }
-            if (TextUtils.isEmpty(str2)) {
-                Matcher matcher = CONTENT_RANGE_WITH_START_AND_END.matcher(str2);
-                if (matcher.matches()) {
-                    try {
-                        long parseLong2 = (Long.parseLong((String) Preconditions.checkNotNull(matcher.group(2))) - Long.parseLong((String) Preconditions.checkNotNull(matcher.group(1)))) + 1;
-                        if (parseLong < 0) {
-                            return parseLong2;
-                        }
-                        if (parseLong != parseLong2) {
-                            Log.w(TAG, "Inconsistent headers [" + str + "] [" + str2 + "]");
-                            return Math.max(parseLong, parseLong2);
-                        }
-                        return parseLong;
-                    } catch (NumberFormatException unused2) {
-                        Log.e(TAG, "Unexpected Content-Range [" + str2 + "]");
-                        return parseLong;
-                    }
-                }
-                return parseLong;
-            }
-            return parseLong;
-        }
-        parseLong = -1;
-        if (TextUtils.isEmpty(str2)) {
-        }
+    public static long getContentLength(java.lang.String r10, java.lang.String r11) {
+        /*
+            java.lang.String r0 = "Inconsistent headers ["
+            boolean r1 = android.text.TextUtils.isEmpty(r10)
+            java.lang.String r2 = "]"
+            java.lang.String r3 = "HttpUtil"
+            if (r1 != 0) goto L27
+            long r4 = java.lang.Long.parseLong(r10)     // Catch: java.lang.NumberFormatException -> L11
+            goto L29
+        L11:
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            java.lang.String r4 = "Unexpected Content-Length ["
+            r1.<init>(r4)
+            java.lang.StringBuilder r1 = r1.append(r10)
+            java.lang.StringBuilder r1 = r1.append(r2)
+            java.lang.String r1 = r1.toString()
+            androidx.media3.common.util.Log.e(r3, r1)
+        L27:
+            r4 = -1
+        L29:
+            boolean r1 = android.text.TextUtils.isEmpty(r11)
+            if (r1 != 0) goto La3
+            java.util.regex.Pattern r1 = androidx.media3.datasource.HttpUtil.CONTENT_RANGE_WITH_START_AND_END
+            java.util.regex.Matcher r1 = r1.matcher(r11)
+            boolean r6 = r1.matches()
+            if (r6 == 0) goto La3
+            r6 = 2
+            java.lang.String r6 = r1.group(r6)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.Object r6 = com.google.common.base.Preconditions.checkNotNull(r6)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.String r6 = (java.lang.String) r6     // Catch: java.lang.NumberFormatException -> L8d
+            long r6 = java.lang.Long.parseLong(r6)     // Catch: java.lang.NumberFormatException -> L8d
+            r8 = 1
+            java.lang.String r1 = r1.group(r8)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.Object r1 = com.google.common.base.Preconditions.checkNotNull(r1)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.String r1 = (java.lang.String) r1     // Catch: java.lang.NumberFormatException -> L8d
+            long r8 = java.lang.Long.parseLong(r1)     // Catch: java.lang.NumberFormatException -> L8d
+            long r6 = r6 - r8
+            r8 = 1
+            long r6 = r6 + r8
+            r8 = 0
+            int r1 = (r4 > r8 ? 1 : (r4 == r8 ? 0 : -1))
+            if (r1 >= 0) goto L65
+            r4 = r6
+            goto La3
+        L65:
+            int r1 = (r4 > r6 ? 1 : (r4 == r6 ? 0 : -1))
+            if (r1 == 0) goto La3
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder     // Catch: java.lang.NumberFormatException -> L8d
+            r1.<init>(r0)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.StringBuilder r10 = r1.append(r10)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.String r0 = "] ["
+            java.lang.StringBuilder r10 = r10.append(r0)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.StringBuilder r10 = r10.append(r11)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.StringBuilder r10 = r10.append(r2)     // Catch: java.lang.NumberFormatException -> L8d
+            java.lang.String r10 = r10.toString()     // Catch: java.lang.NumberFormatException -> L8d
+            androidx.media3.common.util.Log.w(r3, r10)     // Catch: java.lang.NumberFormatException -> L8d
+            long r10 = java.lang.Math.max(r4, r6)     // Catch: java.lang.NumberFormatException -> L8d
+            r4 = r10
+            goto La3
+        L8d:
+            java.lang.StringBuilder r10 = new java.lang.StringBuilder
+            java.lang.String r0 = "Unexpected Content-Range ["
+            r10.<init>(r0)
+            java.lang.StringBuilder r10 = r10.append(r11)
+            java.lang.StringBuilder r10 = r10.append(r2)
+            java.lang.String r10 = r10.toString()
+            androidx.media3.common.util.Log.e(r3, r10)
+        La3:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.datasource.HttpUtil.getContentLength(java.lang.String, java.lang.String):long");
     }
 
     public static void storeCookiesFromHeaders(String str, Map<String, List<String>> map, CookieHandler cookieHandler) {
@@ -113,6 +149,6 @@ public final class HttpUtil {
                 sb.append(str2).append("; ");
             }
         }
-        return UByte$$ExternalSyntheticBackport0.m(sb.toString());
+        return UByte$$ExternalSyntheticBackportN.m(sb.toString());
     }
 }

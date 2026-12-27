@@ -10,8 +10,8 @@ import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.container.OpusUtil;
 import androidx.media3.exoplayer.RendererCapabilities;
-import androidx.media3.extractor.ts.PsExtractor;
 import androidx.window.core.layout.WindowSizeClass;
+import com.arizonagames.feature.minigames.wireconnection.WireConnectionView;
 import com.google.android.material.internal.ViewUtils;
 import java.io.IOException;
 import java.lang.annotation.Documented;
@@ -22,7 +22,6 @@ import java.lang.annotation.Target;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes3.dex */
 public final class DtsUtil {
     public static final int DTS_EXPRESS_MAX_RATE_BITS_PER_SECOND = 768000;
     public static final int DTS_HD_MAX_RATE_BYTES_PER_SECOND = 2250000;
@@ -52,10 +51,10 @@ public final class DtsUtil {
     private static final int SYNC_VALUE_UHD_FTOC_SYNC_BE = 1078008818;
     private static final int SYNC_VALUE_UHD_FTOC_SYNC_LE = -233094848;
     private static final int[] CHANNELS_BY_AMODE = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    private static final int[] SAMPLE_RATE_BY_SFREQ = {-1, 8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, OpusUtil.SAMPLE_RATE, -1, -1};
-    private static final int[] TWICE_BITRATE_KBPS_BY_RATE = {64, 112, 128, PsExtractor.AUDIO_STREAM, 224, 256, RendererCapabilities.DECODER_SUPPORT_MASK, 448, 512, 640, ViewUtils.EDGE_TO_EDGE_FLAGS, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
+    private static final int[] SAMPLE_RATE_BY_SFREQ = {-1, 8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, -1, -1, 11025, 22050, 44100, -1, -1, WireConnectionView.MAX_CONTACT_GENERATION_ATTEMPTS, 24000, OpusUtil.SAMPLE_RATE, -1, -1};
+    private static final int[] TWICE_BITRATE_KBPS_BY_RATE = {64, 112, 128, 192, 224, 256, RendererCapabilities.DECODER_SUPPORT_MASK, 448, 512, 640, ViewUtils.EDGE_TO_EDGE_FLAGS, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
     public static final int DTS_MAX_RATE_BYTES_PER_SECOND = 192000;
-    private static final int[] SAMPLE_RATE_BY_INDEX = {8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, OpusUtil.SAMPLE_RATE, 96000, DTS_MAX_RATE_BYTES_PER_SECOND, 384000};
+    private static final int[] SAMPLE_RATE_BY_INDEX = {8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, WireConnectionView.MAX_CONTACT_GENERATION_ATTEMPTS, 24000, OpusUtil.SAMPLE_RATE, 96000, DTS_MAX_RATE_BYTES_PER_SECOND, 384000};
     private static final int[] UHD_FTOC_PAYLOAD_LENGTH_TABLE = {5, 8, 10, 12};
     private static final int[] UHD_METADATA_CHUNK_SIZE_LENGTH_TABLE = {6, 9, 12, 15};
     private static final int[] UHD_AUDIO_CHUNK_ID_LENGTH_TABLE = {2, 4, 6, 8};
@@ -65,14 +64,12 @@ public final class DtsUtil {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface DtsAudioMimeType {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface FrameType {
     }
 
@@ -89,7 +86,6 @@ public final class DtsUtil {
         return (i == SYNC_VALUE_UHD_FTOC_NONSYNC_BE || i == SYNC_VALUE_UHD_FTOC_NONSYNC_LE) ? 4 : 0;
     }
 
-    /* loaded from: classes3.dex */
     public static final class DtsHeader {
         public final int bitrate;
         public final int channelCount;
@@ -179,39 +175,84 @@ public final class DtsUtil {
         return (((i2 >> 2) | i) + 1) * 32;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int getDtsFrameSize(byte[] bArr) {
-        int i;
-        byte b;
-        int i2;
-        int i3;
-        byte b2;
-        boolean z = false;
-        byte b3 = bArr[0];
-        if (b3 != -2) {
-            if (b3 == -1) {
-                i3 = ((bArr[7] & 3) << 12) | ((bArr[6] & 255) << 4);
-                b2 = bArr[9];
-            } else if (b3 == 31) {
-                i3 = ((bArr[6] & 3) << 12) | ((bArr[7] & 255) << 4);
-                b2 = bArr[8];
-            } else {
-                i = ((bArr[5] & 3) << 12) | ((bArr[6] & 255) << 4);
-                b = bArr[7];
-            }
-            i2 = (((b2 & 60) >> 2) | i3) + 1;
-            z = true;
-            return !z ? (i2 * 16) / 14 : i2;
-        }
-        i = ((bArr[4] & 3) << 12) | ((bArr[7] & 255) << 4);
-        b = bArr[6];
-        i2 = (((b & 240) >> 4) | i) + 1;
-        if (!z) {
-        }
+    public static int getDtsFrameSize(byte[] r7) {
+        /*
+            r0 = 0
+            r1 = r7[r0]
+            r2 = -2
+            r3 = 6
+            r4 = 7
+            r5 = 1
+            r6 = 4
+            if (r1 == r2) goto L4a
+            r2 = -1
+            if (r1 == r2) goto L32
+            r2 = 31
+            if (r1 == r2) goto L21
+            r1 = 5
+            r1 = r7[r1]
+            r1 = r1 & 3
+            int r1 = r1 << 12
+            r2 = r7[r3]
+            r2 = r2 & 255(0xff, float:3.57E-43)
+            int r2 = r2 << r6
+            r1 = r1 | r2
+            r7 = r7[r4]
+            goto L58
+        L21:
+            r0 = r7[r3]
+            r0 = r0 & 3
+            int r0 = r0 << 12
+            r1 = r7[r4]
+            r1 = r1 & 255(0xff, float:3.57E-43)
+            int r1 = r1 << r6
+            r0 = r0 | r1
+            r1 = 8
+            r7 = r7[r1]
+            goto L42
+        L32:
+            r0 = r7[r4]
+            r0 = r0 & 3
+            int r0 = r0 << 12
+            r1 = r7[r3]
+            r1 = r1 & 255(0xff, float:3.57E-43)
+            int r1 = r1 << r6
+            r0 = r0 | r1
+            r1 = 9
+            r7 = r7[r1]
+        L42:
+            r7 = r7 & 60
+            int r7 = r7 >> 2
+            r7 = r7 | r0
+            int r7 = r7 + r5
+            r0 = r5
+            goto L5d
+        L4a:
+            r1 = r7[r6]
+            r1 = r1 & 3
+            int r1 = r1 << 12
+            r2 = r7[r4]
+            r2 = r2 & 255(0xff, float:3.57E-43)
+            int r2 = r2 << r6
+            r1 = r1 | r2
+            r7 = r7[r3]
+        L58:
+            r7 = r7 & 240(0xf0, float:3.36E-43)
+            int r7 = r7 >> r6
+            r7 = r7 | r1
+            int r7 = r7 + r5
+        L5d:
+            if (r0 == 0) goto L63
+            int r7 = r7 * 16
+            int r7 = r7 / 14
+        L63:
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.DtsUtil.getDtsFrameSize(byte[]):int");
     }
 
     public static DtsHeader parseDtsHdHeader(byte[] bArr) throws ParserException {

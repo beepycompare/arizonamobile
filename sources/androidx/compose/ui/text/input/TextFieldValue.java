@@ -15,21 +15,19 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: TextFieldValue.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0007\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0007\u0010\bB)\b\u0016\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0007\u0010\u000bJ-\u0010\u0015\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0016\u0010\u0017J+\u0010\u0015\u001a\u00020\u00002\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0016\u0010\u0018J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010\u001c\u001a\u00020\u001dH\u0016J\b\u0010\u001e\u001a\u00020\nH\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\t\u001a\u00020\n8F¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\u0004\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b\u0010\u0010\u0011R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014¨\u0006 "}, d2 = {"Landroidx/compose/ui/text/input/TextFieldValue;", "", "annotatedString", "Landroidx/compose/ui/text/AnnotatedString;", "selection", "Landroidx/compose/ui/text/TextRange;", "composition", "<init>", "(Landroidx/compose/ui/text/AnnotatedString;JLandroidx/compose/ui/text/TextRange;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "text", "", "(Ljava/lang/String;JLandroidx/compose/ui/text/TextRange;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "getAnnotatedString", "()Landroidx/compose/ui/text/AnnotatedString;", "getText", "()Ljava/lang/String;", "getSelection-d9O1mEE", "()J", "J", "getComposition-MzsxiRA", "()Landroidx/compose/ui/text/TextRange;", "copy", "copy-3r_uNRQ", "(Landroidx/compose/ui/text/AnnotatedString;JLandroidx/compose/ui/text/TextRange;)Landroidx/compose/ui/text/input/TextFieldValue;", "(Ljava/lang/String;JLandroidx/compose/ui/text/TextRange;)Landroidx/compose/ui/text/input/TextFieldValue;", "equals", "", "other", "hashCode", "", "toString", "Companion", "ui-text"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class TextFieldValue {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
-    private static final Saver<TextFieldValue, Object> Saver = SaverKt.Saver(new Function2() { // from class: androidx.compose.ui.text.input.TextFieldValue$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<TextFieldValue, Object> Saver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Object arrayListOf;
             arrayListOf = CollectionsKt.arrayListOf(SaversKt.save(r2.annotatedString, SaversKt.getAnnotatedStringSaver(), r1), SaversKt.save(TextRange.m7596boximpl(((TextFieldValue) obj2).selection), SaversKt.getSaver(TextRange.Companion), (SaverScope) obj));
             return arrayListOf;
         }
-    }, new Function1() { // from class: androidx.compose.ui.text.input.TextFieldValue$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return TextFieldValue.Saver$lambda$1(obj);
         }
@@ -38,11 +36,11 @@ public final class TextFieldValue {
     private final TextRange composition;
     private final long selection;
 
-    public /* synthetic */ TextFieldValue(AnnotatedString annotatedString, long j, TextRange textRange, DefaultConstructorMarker defaultConstructorMarker) {
+    public TextFieldValue(AnnotatedString annotatedString, long j, TextRange textRange, DefaultConstructorMarker defaultConstructorMarker) {
         this(annotatedString, j, textRange);
     }
 
-    public /* synthetic */ TextFieldValue(String str, long j, TextRange textRange, DefaultConstructorMarker defaultConstructorMarker) {
+    public TextFieldValue(String str, long j, TextRange textRange, DefaultConstructorMarker defaultConstructorMarker) {
         this(str, j, textRange);
     }
 
@@ -56,11 +54,11 @@ public final class TextFieldValue {
         return this.annotatedString;
     }
 
-    public /* synthetic */ TextFieldValue(AnnotatedString annotatedString, long j, TextRange textRange, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public TextFieldValue(AnnotatedString annotatedString, long j, TextRange textRange, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(annotatedString, (i & 2) != 0 ? TextRange.Companion.m7613getZerod9O1mEE() : j, (i & 4) != 0 ? null : textRange, (DefaultConstructorMarker) null);
     }
 
-    public /* synthetic */ TextFieldValue(String str, long j, TextRange textRange, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public TextFieldValue(String str, long j, TextRange textRange, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? "" : str, (i & 2) != 0 ? TextRange.Companion.m7613getZerod9O1mEE() : j, (i & 4) != 0 ? null : textRange, (DefaultConstructorMarker) null);
     }
 
@@ -72,18 +70,15 @@ public final class TextFieldValue {
         return this.annotatedString.getText();
     }
 
-    /* renamed from: getSelection-d9O1mEE  reason: not valid java name */
     public final long m7858getSelectiond9O1mEE() {
         return this.selection;
     }
 
-    /* renamed from: getComposition-MzsxiRA  reason: not valid java name */
     public final TextRange m7857getCompositionMzsxiRA() {
         return this.composition;
     }
 
-    /* renamed from: copy-3r_uNRQ$default  reason: not valid java name */
-    public static /* synthetic */ TextFieldValue m7853copy3r_uNRQ$default(TextFieldValue textFieldValue, AnnotatedString annotatedString, long j, TextRange textRange, int i, Object obj) {
+    public static TextFieldValue m7853copy3r_uNRQ$default(TextFieldValue textFieldValue, AnnotatedString annotatedString, long j, TextRange textRange, int i, Object obj) {
         if ((i & 1) != 0) {
             annotatedString = textFieldValue.annotatedString;
         }
@@ -96,13 +91,11 @@ public final class TextFieldValue {
         return textFieldValue.m7855copy3r_uNRQ(annotatedString, j, textRange);
     }
 
-    /* renamed from: copy-3r_uNRQ  reason: not valid java name */
     public final TextFieldValue m7855copy3r_uNRQ(AnnotatedString annotatedString, long j, TextRange textRange) {
         return new TextFieldValue(annotatedString, j, textRange, (DefaultConstructorMarker) null);
     }
 
-    /* renamed from: copy-3r_uNRQ$default  reason: not valid java name */
-    public static /* synthetic */ TextFieldValue m7854copy3r_uNRQ$default(TextFieldValue textFieldValue, String str, long j, TextRange textRange, int i, Object obj) {
+    public static TextFieldValue m7854copy3r_uNRQ$default(TextFieldValue textFieldValue, String str, long j, TextRange textRange, int i, Object obj) {
         if ((i & 2) != 0) {
             j = textFieldValue.selection;
         }
@@ -112,7 +105,6 @@ public final class TextFieldValue {
         return textFieldValue.m7856copy3r_uNRQ(str, j, textRange);
     }
 
-    /* renamed from: copy-3r_uNRQ  reason: not valid java name */
     public final TextFieldValue m7856copy3r_uNRQ(String str, long j, TextRange textRange) {
         return new TextFieldValue(new AnnotatedString(str, null, 2, null), j, textRange, (DefaultConstructorMarker) null);
     }
@@ -138,11 +130,9 @@ public final class TextFieldValue {
         return "TextFieldValue(text='" + ((Object) this.annotatedString) + "', selection=" + ((Object) TextRange.m7611toStringimpl(this.selection)) + ", composition=" + this.composition + ')';
     }
 
-    /* compiled from: TextFieldValue.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001d\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Landroidx/compose/ui/text/input/TextFieldValue$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/ui/text/input/TextFieldValue;", "getSaver", "()Landroidx/compose/runtime/saveable/Saver;", "ui-text"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -154,8 +144,7 @@ public final class TextFieldValue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final TextFieldValue Saver$lambda$1(Object obj) {
+    static final TextFieldValue Saver$lambda$1(Object obj) {
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.collections.List<kotlin.Any>");
         List list = (List) obj;
         Object obj2 = list.get(0);

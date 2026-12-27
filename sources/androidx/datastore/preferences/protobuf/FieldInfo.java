@@ -2,7 +2,6 @@ package androidx.datastore.preferences.protobuf;
 
 import androidx.datastore.preferences.protobuf.Internal;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 final class FieldInfo implements Comparable<FieldInfo> {
     private final java.lang.reflect.Field cachedSizeField;
     private final boolean enforceUtf8;
@@ -148,7 +147,7 @@ final class FieldInfo implements Comparable<FieldInfo> {
         return this.enumVerifier;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(FieldInfo o) {
         return this.fieldNumber - o.fieldNumber;
     }
@@ -181,10 +180,8 @@ final class FieldInfo implements Comparable<FieldInfo> {
         return this.cachedSizeField;
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.FieldInfo$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$FieldType;
 
         static {
             int[] iArr = new int[FieldType.values().length];
@@ -224,7 +221,6 @@ final class FieldInfo implements Comparable<FieldInfo> {
         return new Builder(null);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private java.lang.reflect.Field cachedSizeField;
         private boolean enforceUtf8;
@@ -239,7 +235,7 @@ final class FieldInfo implements Comparable<FieldInfo> {
         private boolean required;
         private FieldType type;
 
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 

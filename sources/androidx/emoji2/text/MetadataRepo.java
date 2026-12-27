@@ -9,7 +9,6 @@ import androidx.emoji2.text.flatbuffer.MetadataList;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class MetadataRepo {
     private static final int DEFAULT_ROOT_SIZE = 1024;
     private static final String S_TRACE_CREATE_REPO = "EmojiCompat.MetadataRepo.create";
@@ -70,18 +69,15 @@ public final class MetadataRepo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Typeface getTypeface() {
+    Typeface getTypeface() {
         return this.mTypeface;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMetadataVersion() {
+    int getMetadataVersion() {
         return this.mMetadataList.version();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Node getRootNode() {
+    Node getRootNode() {
         return this.mRootNode;
     }
 
@@ -99,9 +95,7 @@ public final class MetadataRepo {
         this.mRootNode.put(typefaceEmojiRasterizer, 0, typefaceEmojiRasterizer.getCodepointsLength() - 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Node {
+    static class Node {
         private final SparseArray<Node> mChildren;
         private TypefaceEmojiRasterizer mData;
 
@@ -113,8 +107,7 @@ public final class MetadataRepo {
             this.mChildren = new SparseArray<>(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Node get(int i) {
+        Node get(int i) {
             SparseArray<Node> sparseArray = this.mChildren;
             if (sparseArray == null) {
                 return null;
@@ -122,8 +115,7 @@ public final class MetadataRepo {
             return sparseArray.get(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public final TypefaceEmojiRasterizer getData() {
+        final TypefaceEmojiRasterizer getData() {
             return this.mData;
         }
 

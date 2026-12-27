@@ -18,16 +18,12 @@ import kotlinx.metadata.KmAnnotationArgument;
 import kotlinx.metadata.internal.metadata.ProtoBuf;
 import kotlinx.metadata.internal.metadata.deserialization.Flags;
 import kotlinx.metadata.internal.metadata.deserialization.NameResolver;
-/* compiled from: ReadUtils.kt */
 @Metadata(d1 = {"\u0000,\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u001a\u0018\u0010\u0000\u001a\u00060\u0001j\u0002`\u0002*\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0000\u001a\u0012\u0010\u0006\u001a\u00020\u0007*\u00020\b2\u0006\u0010\t\u001a\u00020\u0003\u001a\u0014\u0010\n\u001a\u0004\u0018\u00010\u000b*\u00020\f2\u0006\u0010\t\u001a\u00020\u0003¨\u0006\r"}, d2 = {"getClassName", "", "Lkotlinx/metadata/ClassName;", "Lkotlinx/metadata/internal/metadata/deserialization/NameResolver;", FirebaseAnalytics.Param.INDEX, "", "readAnnotation", "Lkotlinx/metadata/KmAnnotation;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Annotation;", "strings", "readAnnotationArgument", "Lkotlinx/metadata/KmAnnotationArgument;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Annotation$Argument$Value;", "kotlinx-metadata"}, k = 2, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ReadUtilsKt {
 
-    /* compiled from: ReadUtils.kt */
     @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ProtoBuf.Annotation.Argument.Value.Type.values().length];
@@ -118,15 +114,15 @@ public final class ReadUtilsKt {
                 if (i != 2) {
                     if (i != 3) {
                         if (i == 4) {
-                            return new KmAnnotationArgument.ULongValue(ULong.m10154constructorimpl(value.getIntValue()), null);
+                            return new KmAnnotationArgument.ULongValue(ULong.m10155constructorimpl(value.getIntValue()), null);
                         }
                         throw new IllegalStateException(("Cannot read value of unsigned type: " + value.getType()).toString());
                     }
-                    return new KmAnnotationArgument.UIntValue(UInt.m10075constructorimpl((int) value.getIntValue()), null);
+                    return new KmAnnotationArgument.UIntValue(UInt.m10076constructorimpl((int) value.getIntValue()), null);
                 }
-                return new KmAnnotationArgument.UShortValue(UShort.m10261constructorimpl((short) value.getIntValue()), null);
+                return new KmAnnotationArgument.UShortValue(UShort.m10262constructorimpl((short) value.getIntValue()), null);
             }
-            return new KmAnnotationArgument.UByteValue(UByte.m9992constructorimpl((byte) value.getIntValue()), null);
+            return new KmAnnotationArgument.UByteValue(UByte.m9993constructorimpl((byte) value.getIntValue()), null);
         }
         ProtoBuf.Annotation.Argument.Value.Type type2 = value.getType();
         switch (type2 != null ? WhenMappings.$EnumSwitchMapping$0[type2.ordinal()] : -1) {

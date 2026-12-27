@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzan extends zzai implements zzak {
     protected final List zza;
     protected final List zzb;
@@ -21,7 +19,7 @@ public final class zzan extends zzai implements zzak {
         this.zzc = zzanVar.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzai
+    @Override
     public final zzao zza(zzg zzgVar, List list) {
         zzg zzc = this.zzc.zzc();
         int i = 0;
@@ -49,7 +47,7 @@ public final class zzan extends zzai implements zzak {
         return zzao.zzf;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzai, com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzt() {
         return new zzan(this);
     }

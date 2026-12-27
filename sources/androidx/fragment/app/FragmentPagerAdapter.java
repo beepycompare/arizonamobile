@@ -7,7 +7,6 @@ import androidx.lifecycle.Lifecycle;
 import androidx.viewpager.widget.PagerAdapter;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 @Deprecated
-/* loaded from: classes2.dex */
 public abstract class FragmentPagerAdapter extends PagerAdapter {
     public static final int BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT = 1;
     @Deprecated
@@ -26,11 +25,11 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         return i;
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public void restoreState(Parcelable parcelable, ClassLoader classLoader) {
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public Parcelable saveState() {
         return null;
     }
@@ -47,14 +46,14 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         this.mBehavior = i;
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public void startUpdate(ViewGroup viewGroup) {
         if (viewGroup.getId() == -1) {
             throw new IllegalStateException("ViewPager with adapter " + this + " requires a view id");
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public Object instantiateItem(ViewGroup viewGroup, int i) {
         if (this.mCurTransaction == null) {
             this.mCurTransaction = this.mFragmentManager.beginTransaction();
@@ -78,7 +77,7 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         return findFragmentByTag;
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public void destroyItem(ViewGroup viewGroup, int i, Object obj) {
         Fragment fragment = (Fragment) obj;
         if (this.mCurTransaction == null) {
@@ -90,7 +89,7 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public void setPrimaryItem(ViewGroup viewGroup, int i, Object obj) {
         Fragment fragment = (Fragment) obj;
         Fragment fragment2 = this.mCurrentPrimaryItem;
@@ -119,7 +118,7 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public void finishUpdate(ViewGroup viewGroup) {
         FragmentTransaction fragmentTransaction = this.mCurTransaction;
         if (fragmentTransaction != null) {
@@ -135,7 +134,7 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
+    @Override
     public boolean isViewFromObject(View view, Object obj) {
         return ((Fragment) obj).getView() == view;
     }

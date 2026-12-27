@@ -9,7 +9,6 @@ import com.airbnb.lottie.model.content.ShapeData;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframeAnimation.AnimationListener {
     private static final float ROUNDED_CORNER_MAGIC_NUMBER = 0.5519f;
     private final LottieDrawable lottieDrawable;
@@ -17,7 +16,7 @@ public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframe
     private final BaseKeyframeAnimation<Float, Float> roundedCorners;
     private ShapeData shapeData;
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
     }
 
@@ -30,12 +29,12 @@ public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframe
         createAnimation.addUpdateListener(this);
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         this.lottieDrawable.invalidateSelf();
     }
@@ -44,112 +43,22 @@ public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframe
         return this.roundedCorners;
     }
 
-    @Override // com.airbnb.lottie.animation.content.ShapeModifierContent
+    @Override
     public void addUpdateListener(BaseKeyframeAnimation.AnimationListener animationListener) {
         this.roundedCorners.addUpdateListener(animationListener);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x009b, code lost:
-        if (r6 != (r0.size() - 1)) goto L34;
-     */
-    @Override // com.airbnb.lottie.animation.content.ShapeModifierContent
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public ShapeData modifyShape(ShapeData shapeData) {
-        boolean z;
-        List<CubicCurveData> list;
-        ShapeData shapeData2;
-        boolean z2;
-        List<CubicCurveData> curves = shapeData.getCurves();
-        if (curves.size() > 2) {
-            float floatValue = this.roundedCorners.getValue().floatValue();
-            if (floatValue != 0.0f) {
-                ShapeData shapeData3 = getShapeData(shapeData);
-                shapeData3.setInitialPoint(shapeData.getInitialPoint().x, shapeData.getInitialPoint().y);
-                List<CubicCurveData> curves2 = shapeData3.getCurves();
-                boolean isClosed = shapeData.isClosed();
-                int i = 0;
-                int i2 = 0;
-                while (i < curves.size()) {
-                    CubicCurveData cubicCurveData = curves.get(i);
-                    CubicCurveData cubicCurveData2 = curves.get(floorMod(i - 1, curves.size()));
-                    CubicCurveData cubicCurveData3 = curves.get(floorMod(i - 2, curves.size()));
-                    PointF vertex = (i != 0 || isClosed) ? cubicCurveData2.getVertex() : shapeData.getInitialPoint();
-                    PointF controlPoint2 = (i != 0 || isClosed) ? cubicCurveData2.getControlPoint2() : vertex;
-                    PointF controlPoint1 = cubicCurveData.getControlPoint1();
-                    PointF vertex2 = cubicCurveData3.getVertex();
-                    PointF vertex3 = cubicCurveData.getVertex();
-                    if (!shapeData.isClosed()) {
-                        z = true;
-                        if (i != 0) {
-                        }
-                        if (!controlPoint2.equals(vertex) && controlPoint1.equals(vertex) && !z) {
-                            float f = vertex.x - vertex2.x;
-                            float f2 = vertex.y - vertex2.y;
-                            float f3 = vertex3.x - vertex.x;
-                            float f4 = vertex3.y - vertex.y;
-                            z2 = isClosed;
-                            list = curves;
-                            ShapeData shapeData4 = shapeData3;
-                            float min = Math.min(floatValue / ((float) Math.hypot(f, f2)), 0.5f);
-                            float min2 = Math.min(floatValue / ((float) Math.hypot(f3, f4)), 0.5f);
-                            float f5 = vertex.x + ((vertex2.x - vertex.x) * min);
-                            float f6 = vertex.y + ((vertex2.y - vertex.y) * min);
-                            float f7 = vertex.x + ((vertex3.x - vertex.x) * min2);
-                            float f8 = vertex.y + ((vertex3.y - vertex.y) * min2);
-                            float f9 = f5 - ((f5 - vertex.x) * ROUNDED_CORNER_MAGIC_NUMBER);
-                            float f10 = f6 - ((f6 - vertex.y) * ROUNDED_CORNER_MAGIC_NUMBER);
-                            float f11 = f7 - ((f7 - vertex.x) * ROUNDED_CORNER_MAGIC_NUMBER);
-                            float f12 = f8 - ((f8 - vertex.y) * ROUNDED_CORNER_MAGIC_NUMBER);
-                            CubicCurveData cubicCurveData4 = curves2.get(floorMod(i2 - 1, curves2.size()));
-                            CubicCurveData cubicCurveData5 = curves2.get(i2);
-                            cubicCurveData4.setControlPoint2(f5, f6);
-                            cubicCurveData4.setVertex(f5, f6);
-                            shapeData2 = shapeData4;
-                            if (i == 0) {
-                                shapeData2.setInitialPoint(f5, f6);
-                            }
-                            cubicCurveData5.setControlPoint1(f9, f10);
-                            cubicCurveData5.setControlPoint2(f11, f12);
-                            cubicCurveData5.setVertex(f7, f8);
-                            curves2.get(i2 + 1).setControlPoint1(f7, f8);
-                            i2 += 2;
-                        } else {
-                            list = curves;
-                            shapeData2 = shapeData3;
-                            z2 = isClosed;
-                            CubicCurveData cubicCurveData6 = curves2.get(floorMod(i2 - 1, curves2.size()));
-                            cubicCurveData6.setControlPoint2(cubicCurveData2.getControlPoint2().x, cubicCurveData2.getControlPoint2().y);
-                            cubicCurveData6.setVertex(cubicCurveData2.getVertex().x, cubicCurveData2.getVertex().y);
-                            curves2.get(i2).setControlPoint1(cubicCurveData.getControlPoint1().x, cubicCurveData.getControlPoint1().y);
-                            i2++;
-                        }
-                        i++;
-                        shapeData3 = shapeData2;
-                        isClosed = z2;
-                        curves = list;
-                    }
-                    z = false;
-                    if (!controlPoint2.equals(vertex)) {
-                    }
-                    list = curves;
-                    shapeData2 = shapeData3;
-                    z2 = isClosed;
-                    CubicCurveData cubicCurveData62 = curves2.get(floorMod(i2 - 1, curves2.size()));
-                    cubicCurveData62.setControlPoint2(cubicCurveData2.getControlPoint2().x, cubicCurveData2.getControlPoint2().y);
-                    cubicCurveData62.setVertex(cubicCurveData2.getVertex().x, cubicCurveData2.getVertex().y);
-                    curves2.get(i2).setControlPoint1(cubicCurveData.getControlPoint1().x, cubicCurveData.getControlPoint1().y);
-                    i2++;
-                    i++;
-                    shapeData3 = shapeData2;
-                    isClosed = z2;
-                    curves = list;
-                }
-                return shapeData3;
-            }
-        }
-        return shapeData;
+    public com.airbnb.lottie.model.content.ShapeData modifyShape(com.airbnb.lottie.model.content.ShapeData r18) {
+        /*
+            Method dump skipped, instructions count: 431
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.animation.content.RoundedCornersContent.modifyShape(com.airbnb.lottie.model.content.ShapeData):com.airbnb.lottie.model.content.ShapeData");
     }
 
     private ShapeData getShapeData(ShapeData shapeData) {

@@ -2,13 +2,11 @@ package io.appmetrica.analytics.protobuf.nano;
 
 import io.appmetrica.analytics.protobuf.nano.ExtendableMessageNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public abstract class ExtendableMessageNano<M extends ExtendableMessageNano<M>> extends MessageNano {
     protected FieldArray unknownFieldData;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    public int computeSerializedSize() {
+    @Override
+    protected int computeSerializedSize() {
         if (this.unknownFieldData != null) {
             int i = 0;
             for (int i2 = 0; i2 < this.unknownFieldData.size(); i2++) {
@@ -82,7 +80,7 @@ public abstract class ExtendableMessageNano<M extends ExtendableMessageNano<M>> 
         return false;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
         if (this.unknownFieldData == null) {
             return;
@@ -92,10 +90,9 @@ public abstract class ExtendableMessageNano<M extends ExtendableMessageNano<M>> 
         }
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: clone */
-    public M mo9965clone() throws CloneNotSupportedException {
-        M m = (M) super.mo9965clone();
+    @Override
+    public M mo9966clone() throws CloneNotSupportedException {
+        M m = (M) super.mo9966clone();
         InternalNano.cloneUnknownFieldData(this, m);
         return m;
     }

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class Ap2022PromoScreenBinding implements ViewBinding {
     public final Guideline centerGuide;
     public final AppCompatImageView closeButton;
@@ -38,7 +37,7 @@ public final class Ap2022PromoScreenBinding implements ViewBinding {
         this.purchaseButton = appCompatImageView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

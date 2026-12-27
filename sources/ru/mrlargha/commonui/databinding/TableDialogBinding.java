@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class TableDialogBinding implements ViewBinding {
     public final ImageView btnCancel;
     public final DialogButtonsBinding buttons;
@@ -28,7 +27,7 @@ public final class TableDialogBinding implements ViewBinding {
         this.recyclerView = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

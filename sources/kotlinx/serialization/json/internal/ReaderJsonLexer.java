@@ -6,22 +6,19 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.JsonConfiguration;
-/* compiled from: ReaderJsonLexer.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0019\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u0005\n\u0000\n\u0002\u0010\f\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\r\b\u0010\u0018\u00002\u00020\u0001B#\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\n\u0010\u0014\u001a\u00020\u0015H\u0096\u0080\u0004J\u0012\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u000fH\u0082\u0080\u0004J\u0012\u0010\u0019\u001a\u00020\u000f2\u0006\u0010\u001a\u001a\u00020\u000fH\u0096\u0080\u0004J\n\u0010\u001b\u001a\u00020\u001cH\u0096\u0080\u0004J\u0012\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u001d\u001a\u00020\u001eH\u0096\u0080\u0004J\n\u0010\u001f\u001a\u00020\u000fH\u0096\u0080\u0004J\n\u0010 \u001a\u00020\u0017H\u0096\u0080\u0004J\n\u0010!\u001a\u00020\"H\u0096\u0080\u0004J\u001a\u0010#\u001a\u00020\u000f2\u0006\u0010$\u001a\u00020\u001e2\u0006\u0010%\u001a\u00020\u000fH\u0096\u0080\u0004J\u001a\u0010&\u001a\u00020\"2\u0006\u0010%\u001a\u00020\u000f2\u0006\u0010'\u001a\u00020\u000fH\u0096\u0080\u0004J\u001a\u0010(\u001a\u00020\u00172\u0006\u0010)\u001a\u00020\u000f2\u0006\u0010*\u001a\u00020\u000fH\u0094\u0080\u0004J\u001c\u0010+\u001a\u0004\u0018\u00010\"2\u0006\u0010,\u001a\u00020\"2\u0006\u0010-\u001a\u00020\u0015H\u0096\u0080\u0004J\n\u0010.\u001a\u00020\u0017H\u0086\u0080\u0004R\u0015\u0010\u0002\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\u0004\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0013\u0010\u000e\u001a\u00020\u000f8\u0004@\u0004X\u0085\u008e\b¢\u0006\u0002\n\u0000R\u0015\u0010\u0010\u001a\u00020\u0011X\u0094\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013¨\u0006/"}, d2 = {"Lkotlinx/serialization/json/internal/ReaderJsonLexer;", "Lkotlinx/serialization/json/internal/AbstractJsonLexer;", "reader", "Lkotlinx/serialization/json/internal/InternalJsonReader;", "buffer", "", "configuration", "Lkotlinx/serialization/json/JsonConfiguration;", "<init>", "(Lkotlinx/serialization/json/internal/InternalJsonReader;[CLkotlinx/serialization/json/JsonConfiguration;)V", "getReader", "()Lkotlinx/serialization/json/internal/InternalJsonReader;", "getBuffer", "()[C", "threshold", "", "source", "Lkotlinx/serialization/json/internal/ArrayAsSequence;", "getSource", "()Lkotlinx/serialization/json/internal/ArrayAsSequence;", "canConsumeValue", "", "preload", "", "unprocessedCount", "prefetchOrEof", "position", "consumeNextToken", "", "expected", "", "skipWhitespaces", "ensureHaveChars", "consumeKeyString", "", "indexOf", "char", "startPos", "substring", "endPos", "appendRange", "fromIndex", "toIndex", "peekLeadingMatchingValue", "keyToMatch", "isLenient", "release", "kotlinx-serialization-json"}, k = 1, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public class ReaderJsonLexer extends AbstractJsonLexer {
     private final char[] buffer;
     private final InternalJsonReader reader;
     private final ArrayAsSequence source;
     protected int threshold;
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public String peekLeadingMatchingValue(String keyToMatch, boolean z) {
         Intrinsics.checkNotNullParameter(keyToMatch, "keyToMatch");
         return null;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ReaderJsonLexer(InternalJsonReader reader, char[] buffer, JsonConfiguration configuration) {
         super(configuration);
         Intrinsics.checkNotNullParameter(reader, "reader");
@@ -38,7 +35,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         return this.reader;
     }
 
-    public /* synthetic */ ReaderJsonLexer(InternalJsonReader internalJsonReader, char[] cArr, JsonConfiguration jsonConfiguration, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ReaderJsonLexer(InternalJsonReader internalJsonReader, char[] cArr, JsonConfiguration jsonConfiguration, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(internalJsonReader, (i & 2) != 0 ? CharArrayPoolBatchSize.INSTANCE.take() : cArr, jsonConfiguration);
     }
 
@@ -46,13 +43,12 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         return this.buffer;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public ArrayAsSequence getSource() {
         return this.source;
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public boolean canConsumeValue() {
         ensureHaveChars();
         int i = this.currentPosition;
@@ -93,7 +89,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         this.currentPosition = 0;
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public int prefetchOrEof(int i) {
         if (i < getSource().length()) {
             return i;
@@ -103,7 +99,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         return (this.currentPosition != 0 || getSource().length() == 0) ? -1 : 0;
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public byte consumeNextToken() {
         ensureHaveChars();
         ArrayAsSequence source = getSource();
@@ -125,7 +121,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         }
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public void consumeNextToken(char c) {
         ensureHaveChars();
         ArrayAsSequence source = getSource();
@@ -151,7 +147,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         }
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public int skipWhitespaces() {
         int prefetchOrEof;
         char charAt;
@@ -167,7 +163,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         return prefetchOrEof;
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public void ensureHaveChars() {
         int length = getSource().length() - this.currentPosition;
         if (length > this.threshold) {
@@ -176,7 +172,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         preload(length);
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public String consumeKeyString() {
         consumeNextToken('\"');
         int i = this.currentPosition;
@@ -201,7 +197,7 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         return substring(i, indexOf);
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public int indexOf(char c, int i) {
         ArrayAsSequence source = getSource();
         int length = source.length();
@@ -214,12 +210,12 @@ public class ReaderJsonLexer extends AbstractJsonLexer {
         return -1;
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     public String substring(int i, int i2) {
         return getSource().substring(i, i2);
     }
 
-    @Override // kotlinx.serialization.json.internal.AbstractJsonLexer
+    @Override
     protected void appendRange(int i, int i2) {
         Intrinsics.checkNotNullExpressionValue(getEscapedString().append(getSource().getBuffer$kotlinx_serialization_json(), i, i2 - i), "append(...)");
     }

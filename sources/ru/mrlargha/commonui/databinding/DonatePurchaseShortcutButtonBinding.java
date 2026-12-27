@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonatePurchaseShortcutButtonBinding implements ViewBinding {
     public final ImageView ivShortcutArt;
     private final FrameLayout rootView;
@@ -21,7 +20,7 @@ public final class DonatePurchaseShortcutButtonBinding implements ViewBinding {
         this.tvShortcutLabel = tvShortcutLabel;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

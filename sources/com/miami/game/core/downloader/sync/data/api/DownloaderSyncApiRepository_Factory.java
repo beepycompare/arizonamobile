@@ -5,7 +5,6 @@ import com.miami.game.core.downloader.Downloader;
 import com.miami.game.core.files.Files;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class DownloaderSyncApiRepository_Factory implements Factory<DownloaderSyncApiRepository> {
     private final Provider<ConnectionResolver> connectionResolverProvider;
     private final Provider<Downloader> downloaderProvider;
@@ -17,7 +16,7 @@ public final class DownloaderSyncApiRepository_Factory implements Factory<Downlo
         this.filesProvider = filesProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public DownloaderSyncApiRepository get() {
         return newInstance(this.downloaderProvider.get(), this.connectionResolverProvider.get(), this.filesProvider.get());
     }

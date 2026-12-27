@@ -7,7 +7,6 @@ import com.google.android.gms.stats.WakeLock;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 final class WakeLockHolder {
     private static final String EXTRA_WAKEFUL_INTENT = "com.google.firebase.iid.WakeLockHolder.wakefulintent";
     static final long WAKE_LOCK_ACQUIRE_TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(1);
@@ -25,8 +24,7 @@ final class WakeLockHolder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ComponentName startWakefulService(Context context, Intent intent) {
+    static ComponentName startWakefulService(Context context, Intent intent) {
         synchronized (syncObject) {
             checkAndInitWakeLock(context);
             boolean isWakefulIntent = isWakefulIntent(intent);
@@ -42,8 +40,7 @@ final class WakeLockHolder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void sendWakefulServiceIntent(Context context, WithinAppServiceConnection withinAppServiceConnection, final Intent intent) {
+    static void sendWakefulServiceIntent(Context context, WithinAppServiceConnection withinAppServiceConnection, final Intent intent) {
         synchronized (syncObject) {
             checkAndInitWakeLock(context);
             boolean isWakefulIntent = isWakefulIntent(intent);
@@ -51,8 +48,8 @@ final class WakeLockHolder {
             if (!isWakefulIntent) {
                 wakeLock.acquire(WAKE_LOCK_ACQUIRE_TIMEOUT_MILLIS);
             }
-            withinAppServiceConnection.sendIntent(intent).addOnCompleteListener(new OnCompleteListener() { // from class: com.google.firebase.messaging.WakeLockHolder$$ExternalSyntheticLambda0
-                @Override // com.google.android.gms.tasks.OnCompleteListener
+            withinAppServiceConnection.sendIntent(intent).addOnCompleteListener(new OnCompleteListener() {
+                @Override
                 public final void onComplete(Task task) {
                     WakeLockHolder.completeWakefulIntent(intent);
                 }
@@ -68,7 +65,6 @@ final class WakeLockHolder {
         return intent.getBooleanExtra(EXTRA_WAKEFUL_INTENT, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     public static void completeWakefulIntent(Intent intent) {
         synchronized (syncObject) {
             if (wakeLock != null && isWakefulIntent(intent)) {

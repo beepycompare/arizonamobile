@@ -3,7 +3,6 @@ package androidx.constraintlayout.core.parser;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class CLContainer extends CLElement {
     ArrayList<CLElement> mElements;
 
@@ -23,7 +22,7 @@ public class CLContainer extends CLElement {
         }
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         Iterator<CLElement> it = this.mElements.iterator();
@@ -288,8 +287,7 @@ public class CLContainer extends CLElement {
         return null;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    /* renamed from: clone */
+    @Override
     public CLContainer mo8641clone() {
         CLContainer cLContainer = (CLContainer) super.mo8641clone();
         ArrayList<CLElement> arrayList = new ArrayList<>(this.mElements.size());
@@ -303,7 +301,7 @@ public class CLContainer extends CLElement {
         return cLContainer;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -314,7 +312,7 @@ public class CLContainer extends CLElement {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public int hashCode() {
         return Objects.hash(this.mElements, Integer.valueOf(super.hashCode()));
     }

@@ -6,9 +6,7 @@ import androidx.compose.ui.graphics.ColorFilter;
 import androidx.compose.ui.graphics.drawscope.DrawScope;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: ColorPainter.kt */
 @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\r\u001a\u00020\u000e*\u00020\u000fH\u0014J\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\t\u001a\u00020\nH\u0014J\u0012\u0010\u0012\u001a\u00020\u00112\b\u0010\u000b\u001a\u0004\u0018\u00010\fH\u0014J\u0013\u0010\u0013\u001a\u00020\u00112\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015H\u0096\u0002J\b\u0010\u0016\u001a\u00020\u0017H\u0016J\b\u0010\u0018\u001a\u00020\u0019H\u0016R\u0013\u0010\u0002\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\u00020\u001bX\u0096\u0004¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u001c\u0010\u0007¨\u0006\u001d"}, d2 = {"Landroidx/compose/ui/graphics/painter/ColorPainter;", "Landroidx/compose/ui/graphics/painter/Painter;", "color", "Landroidx/compose/ui/graphics/Color;", "<init>", "(JLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getColor-0d7_KjU", "()J", "J", "alpha", "", "colorFilter", "Landroidx/compose/ui/graphics/ColorFilter;", "onDraw", "", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "applyAlpha", "", "applyColorFilter", "equals", "other", "", "hashCode", "", "toString", "", "intrinsicSize", "Landroidx/compose/ui/geometry/Size;", "getIntrinsicSize-NH-jbRc", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ColorPainter extends Painter {
     public static final int $stable = 8;
     private float alpha;
@@ -16,7 +14,7 @@ public final class ColorPainter extends Painter {
     private ColorFilter colorFilter;
     private final long intrinsicSize;
 
-    public /* synthetic */ ColorPainter(long j, DefaultConstructorMarker defaultConstructorMarker) {
+    public ColorPainter(long j, DefaultConstructorMarker defaultConstructorMarker) {
         this(j);
     }
 
@@ -26,24 +24,22 @@ public final class ColorPainter extends Painter {
         this.intrinsicSize = Size.Companion.m5180getUnspecifiedNHjbRc();
     }
 
-    /* renamed from: getColor-0d7_KjU  reason: not valid java name */
     public final long m6046getColor0d7_KjU() {
         return this.color;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.compose.ui.graphics.painter.Painter
-    public void onDraw(DrawScope drawScope) {
+    @Override
+    protected void onDraw(DrawScope drawScope) {
         DrawScope.m5916drawRectnJ9OG0$default(drawScope, this.color, 0L, 0L, this.alpha, null, this.colorFilter, 0, 86, null);
     }
 
-    @Override // androidx.compose.ui.graphics.painter.Painter
+    @Override
     protected boolean applyAlpha(float f) {
         this.alpha = f;
         return true;
     }
 
-    @Override // androidx.compose.ui.graphics.painter.Painter
+    @Override
     protected boolean applyColorFilter(ColorFilter colorFilter) {
         this.colorFilter = colorFilter;
         return true;
@@ -64,8 +60,7 @@ public final class ColorPainter extends Painter {
         return "ColorPainter(color=" + ((Object) Color.m5356toStringimpl(this.color)) + ')';
     }
 
-    @Override // androidx.compose.ui.graphics.painter.Painter
-    /* renamed from: getIntrinsicSize-NH-jbRc */
+    @Override
     public long mo6042getIntrinsicSizeNHjbRc() {
         return this.intrinsicSize;
     }

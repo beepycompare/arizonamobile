@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryFilterBinding implements ViewBinding {
     public final CustomCardView btnClearFilter;
     public final ImageView btnClose;
@@ -59,7 +58,7 @@ public final class MobileRentAccessoryFilterBinding implements ViewBinding {
         this.tvRating = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

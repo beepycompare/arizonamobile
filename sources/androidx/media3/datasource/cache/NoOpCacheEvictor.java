@@ -1,27 +1,26 @@
 package androidx.media3.datasource.cache;
-/* loaded from: classes2.dex */
 public final class NoOpCacheEvictor implements CacheEvictor {
-    @Override // androidx.media3.datasource.cache.CacheEvictor
+    @Override
     public void onCacheInitialized() {
     }
 
-    @Override // androidx.media3.datasource.cache.Cache.Listener
+    @Override
     public void onSpanAdded(Cache cache, CacheSpan cacheSpan) {
     }
 
-    @Override // androidx.media3.datasource.cache.Cache.Listener
+    @Override
     public void onSpanRemoved(Cache cache, CacheSpan cacheSpan) {
     }
 
-    @Override // androidx.media3.datasource.cache.Cache.Listener
+    @Override
     public void onSpanTouched(Cache cache, CacheSpan cacheSpan, CacheSpan cacheSpan2) {
     }
 
-    @Override // androidx.media3.datasource.cache.CacheEvictor
+    @Override
     public void onStartFile(Cache cache, String str, long j, long j2) {
     }
 
-    @Override // androidx.media3.datasource.cache.CacheEvictor
+    @Override
     public boolean requiresCacheSpanTouches() {
         return false;
     }

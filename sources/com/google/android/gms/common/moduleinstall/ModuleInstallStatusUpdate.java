@@ -7,8 +7,6 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class ModuleInstallStatusUpdate extends AbstractSafeParcelable {
     public static final Parcelable.Creator<ModuleInstallStatusUpdate> CREATOR = new zad();
     private final int zaa;
@@ -18,9 +16,7 @@ public class ModuleInstallStatusUpdate extends AbstractSafeParcelable {
     private final int zae;
     private final ProgressInfo zaf;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Retention(RetentionPolicy.CLASS)
-    /* loaded from: classes4.dex */
     public @interface InstallState {
         public static final int STATE_CANCELED = 3;
         public static final int STATE_COMPLETED = 4;
@@ -32,8 +28,6 @@ public class ModuleInstallStatusUpdate extends AbstractSafeParcelable {
         public static final int STATE_UNKNOWN = 0;
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class ProgressInfo {
         private final long zaa;
         private final long zab;
@@ -78,7 +72,7 @@ public class ModuleInstallStatusUpdate extends AbstractSafeParcelable {
         return this.zaa;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, getSessionId());

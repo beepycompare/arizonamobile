@@ -10,8 +10,6 @@ import androidx.core.app.PendingIntentCompat;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.google.android.gms.common.util.DeviceProperties;
 import com.google.android.gms.common.wrappers.Wrappers;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GoogleApiAvailabilityLight {
     public static final String GOOGLE_PLAY_SERVICES_PACKAGE = "com.google.android.gms";
     public static final String GOOGLE_PLAY_STORE_PACKAGE = "com.android.vending";
@@ -19,6 +17,9 @@ public class GoogleApiAvailabilityLight {
     static final String TRACKING_SOURCE_NOTIFICATION = "n";
     public static final int GOOGLE_PLAY_SERVICES_VERSION_CODE = GooglePlayServicesUtilLight.GOOGLE_PLAY_SERVICES_VERSION_CODE;
     private static final GoogleApiAvailabilityLight zza = new GoogleApiAvailabilityLight();
+
+    GoogleApiAvailabilityLight() {
+    }
 
     public static GoogleApiAvailabilityLight getInstance() {
         return zza;

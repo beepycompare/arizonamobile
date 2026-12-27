@@ -9,19 +9,16 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: DateInput.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class DateInputKt$DateInputContent$3 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ String $pattern;
+    final String $pattern;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DateInputKt$DateInputContent$3(String str) {
+    DateInputKt$DateInputContent$3(String str) {
         this.$pattern = str;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -40,8 +37,8 @@ final class DateInputKt$DateInputContent$3 implements Function2<Composer, Intege
         ComposerKt.sourceInformationMarkerStart(composer, 435026812, "CC(remember):DateInput.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DateInputKt$DateInputContent$3$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit unit;
                     SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj;

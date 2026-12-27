@@ -2,20 +2,17 @@ package com.google.android.gms.measurement.internal;
 
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzho implements com.google.android.gms.internal.measurement.zzo {
-    final /* synthetic */ String zza;
-    final /* synthetic */ zzht zzb;
+    final String zza;
+    final zzht zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzho(zzht zzhtVar, String str) {
+    zzho(zzht zzhtVar, String str) {
         this.zza = str;
         Objects.requireNonNull(zzhtVar);
         this.zzb = zzhtVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzo
+    @Override
     public final String zza(String str) {
         Map map = (Map) this.zzb.zzE().get(this.zza);
         if (map == null || !map.containsKey(str)) {

@@ -11,7 +11,6 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.ref.WeakReference;
-/* loaded from: classes4.dex */
 public class ListItemRevealLayout extends ViewGroup implements RevealableListItem {
     private static final int UNSET = -1;
     private int intrinsicHeight;
@@ -52,7 +51,7 @@ public class ListItemRevealLayout extends ViewGroup implements RevealableListIte
         obtainTintedStyledAttributes.recycle();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int childCount = getChildCount();
         if (shouldRemeasureIntrinsicSizes(this.originalHeightMeasureSpec, i2, this.intrinsicHeight) || shouldRemeasureIntrinsicSizes(this.originalWidthMeasureSpec, i, this.intrinsicWidth)) {
@@ -85,7 +84,7 @@ public class ListItemRevealLayout extends ViewGroup implements RevealableListIte
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         int i6 = this.revealedWidth;
@@ -235,17 +234,17 @@ public class ListItemRevealLayout extends ViewGroup implements RevealableListIte
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return new ViewGroup.MarginLayoutParams(-2, -2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new ViewGroup.MarginLayoutParams(getContext(), attributeSet);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return new ViewGroup.MarginLayoutParams(layoutParams);
     }
@@ -255,7 +254,7 @@ public class ListItemRevealLayout extends ViewGroup implements RevealableListIte
         requestLayout();
     }
 
-    @Override // com.google.android.material.listitem.RevealableListItem
+    @Override
     public int getIntrinsicWidth() {
         int i = this.intrinsicWidth;
         if (i != -1) {
@@ -264,7 +263,7 @@ public class ListItemRevealLayout extends ViewGroup implements RevealableListIte
         return 0;
     }
 
-    @Override // com.google.android.material.listitem.RevealableListItem
+    @Override
     public void setRevealedWidth(int i) {
         int max = Math.max(0, i);
         if (this.revealedWidth == max) {
@@ -331,12 +330,12 @@ public class ListItemRevealLayout extends ViewGroup implements RevealableListIte
         return null;
     }
 
-    @Override // com.google.android.material.listitem.RevealableListItem
+    @Override
     public void setPrimaryActionSwipeMode(int i) {
         this.primaryActionSwipeMode = i;
     }
 
-    @Override // com.google.android.material.listitem.RevealableListItem
+    @Override
     public int getPrimaryActionSwipeMode() {
         return this.primaryActionSwipeMode;
     }

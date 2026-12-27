@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class CasinoLayoutBinding implements ViewBinding {
     public final ConstraintLayout actionButton;
     public final Guideline actionButtonTopLine;
@@ -54,7 +53,7 @@ public final class CasinoLayoutBinding implements ViewBinding {
         this.winTitle = winTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

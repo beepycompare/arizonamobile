@@ -5,15 +5,13 @@ import com.airbnb.lottie.model.animatable.AnimatableShapeValue;
 import com.airbnb.lottie.model.content.ShapePath;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class ShapePathParser {
     static JsonReader.Options NAMES = JsonReader.Options.of("nm", "ind", "ks", "hd");
 
     private ShapePathParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ShapePath parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static ShapePath parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String str = null;
         int i = 0;
         boolean z = false;

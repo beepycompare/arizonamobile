@@ -14,7 +14,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Publisher;
-/* loaded from: classes5.dex */
 public final class FlowableSequenceEqualSingle<T> extends Single<Boolean> implements FuseToFlowable<Boolean> {
     final BiPredicate<? super T, ? super T> comparer;
     final Publisher<? extends T> first;
@@ -28,19 +27,18 @@ public final class FlowableSequenceEqualSingle<T> extends Single<Boolean> implem
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     public void subscribeActual(SingleObserver<? super Boolean> singleObserver) {
         EqualCoordinator equalCoordinator = new EqualCoordinator(singleObserver, this.prefetch, this.comparer);
         singleObserver.onSubscribe(equalCoordinator);
         equalCoordinator.subscribe(this.first, this.second);
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToFlowable
+    @Override
     public Flowable<Boolean> fuseToFlowable() {
         return RxJavaPlugins.onAssembly(new FlowableSequenceEqual(this.first, this.second, this.comparer, this.prefetch));
     }
 
-    /* loaded from: classes5.dex */
     static final class EqualCoordinator<T> extends AtomicInteger implements Disposable, FlowableSequenceEqual.EqualCoordinatorHelper {
         private static final long serialVersionUID = -6178010334400373240L;
         final BiPredicate<? super T, ? super T> comparer;
@@ -63,7 +61,7 @@ public final class FlowableSequenceEqualSingle<T> extends Single<Boolean> implem
             publisher2.subscribe(this.second);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.first.cancel();
             this.second.cancel();
@@ -73,7 +71,7 @@ public final class FlowableSequenceEqualSingle<T> extends Single<Boolean> implem
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.first.get() == SubscriptionHelper.CANCELLED;
         }
@@ -85,7 +83,7 @@ public final class FlowableSequenceEqualSingle<T> extends Single<Boolean> implem
             this.second.clear();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSequenceEqual.EqualCoordinatorHelper
+        @Override
         public void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -174,7 +172,7 @@ public final class FlowableSequenceEqualSingle<T> extends Single<Boolean> implem
             } while (i != 0);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSequenceEqual.EqualCoordinatorHelper
+        @Override
         public void innerError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 drain();

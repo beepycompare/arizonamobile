@@ -4,15 +4,12 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzcw extends zzbl implements zzcy {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzcw(IBinder iBinder) {
+    zzcw(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.measurement.api.internal.IEventHandlerProxy");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcy
+    @Override
     public final void zze(String str, String str2, Bundle bundle, long j) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -22,7 +19,7 @@ public final class zzcw extends zzbl implements zzcy {
         zzc(1, zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcy
+    @Override
     public final int zzf() throws RemoteException {
         Parcel zzP = zzP(2, zza());
         int readInt = zzP.readInt();

@@ -1,23 +1,20 @@
 package com.google.android.gms.dynamic;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zag implements zah {
-    final /* synthetic */ DeferredLifecycleHelper zaa;
+    final DeferredLifecycleHelper zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zag(DeferredLifecycleHelper deferredLifecycleHelper) {
+    zag(DeferredLifecycleHelper deferredLifecycleHelper) {
         Objects.requireNonNull(deferredLifecycleHelper);
         this.zaa = deferredLifecycleHelper;
     }
 
-    @Override // com.google.android.gms.dynamic.zah
+    @Override
     public final int zaa() {
         return 5;
     }
 
-    @Override // com.google.android.gms.dynamic.zah
+    @Override
     public final void zab(LifecycleDelegate lifecycleDelegate) {
         this.zaa.zaa().onResume();
     }

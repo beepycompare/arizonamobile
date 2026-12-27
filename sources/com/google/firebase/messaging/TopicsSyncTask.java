@@ -9,9 +9,7 @@ import android.net.NetworkInfo;
 import android.os.PowerManager;
 import android.util.Log;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class TopicsSyncTask implements Runnable {
+class TopicsSyncTask implements Runnable {
     private static final Object TOPIC_SYNC_TASK_LOCK = new Object();
     private static Boolean hasAccessNetworkStatePermission;
     private static Boolean hasWakeLockPermission;
@@ -21,12 +19,11 @@ public class TopicsSyncTask implements Runnable {
     private final PowerManager.WakeLock syncWakeLock;
     private final TopicsSubscriber topicsSubscriber;
 
-    static /* synthetic */ boolean access$100() {
+    static boolean access$100() {
         return isLoggable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TopicsSyncTask(TopicsSubscriber topicsSubscriber, Context context, Metadata metadata, long j) {
+    TopicsSyncTask(TopicsSubscriber topicsSubscriber, Context context, Metadata metadata, long j) {
         this.topicsSubscriber = topicsSubscriber;
         this.context = context;
         this.nextDelaySeconds = j;
@@ -34,7 +31,7 @@ public class TopicsSyncTask implements Runnable {
         this.syncWakeLock = ((PowerManager) context.getSystemService("power")).newWakeLock(1, Constants.FCM_WAKE_LOCK);
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         if (hasWakeLockPermission(this.context)) {
             this.syncWakeLock.acquire(Constants.WAKE_LOCK_ACQUIRE_TIMEOUT_MILLIS);
@@ -95,7 +92,6 @@ public class TopicsSyncTask implements Runnable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized boolean isDeviceConnected() {
         boolean z;
         ConnectivityManager connectivityManager = (ConnectivityManager) this.context.getSystemService("connectivity");
@@ -159,7 +155,6 @@ public class TopicsSyncTask implements Runnable {
         return "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest";
     }
 
-    /* loaded from: classes4.dex */
     class ConnectivityChangeReceiver extends BroadcastReceiver {
         private TopicsSyncTask task;
 
@@ -167,7 +162,7 @@ public class TopicsSyncTask implements Runnable {
             this.task = topicsSyncTask;
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public synchronized void onReceive(Context context, Intent intent) {
             TopicsSyncTask topicsSyncTask = this.task;
             if (topicsSyncTask == null) {

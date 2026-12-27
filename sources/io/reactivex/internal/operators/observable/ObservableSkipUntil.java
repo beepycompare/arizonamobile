@@ -6,7 +6,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.ArrayCompositeDisposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.observers.SerializedObserver;
-/* loaded from: classes5.dex */
 public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstream<T, T> {
     final ObservableSource<U> other;
 
@@ -15,7 +14,7 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
         this.other = observableSource2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SerializedObserver serializedObserver = new SerializedObserver(observer);
         ArrayCompositeDisposable arrayCompositeDisposable = new ArrayCompositeDisposable(2);
@@ -25,7 +24,6 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
         this.source.subscribe(skipUntilObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class SkipUntilObserver<T> implements Observer<T> {
         final Observer<? super T> downstream;
         final ArrayCompositeDisposable frc;
@@ -38,7 +36,7 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
             this.frc = arrayCompositeDisposable;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -46,7 +44,7 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.notSkippingLocal) {
                 this.downstream.onNext(t);
@@ -56,20 +54,19 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.frc.dispose();
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.frc.dispose();
             this.downstream.onComplete();
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SkipUntil implements Observer<U> {
         final ArrayCompositeDisposable frc;
         final SerializedObserver<T> serial;
@@ -82,7 +79,7 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
             this.serial = serializedObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -90,19 +87,19 @@ public final class ObservableSkipUntil<T, U> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(U u) {
             this.upstream.dispose();
             this.sus.notSkipping = true;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.frc.dispose();
             this.serial.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.sus.notSkipping = true;
         }

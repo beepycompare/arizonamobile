@@ -1,6 +1,5 @@
 package androidx.media3.extractor.text.cea;
 
-import android.graphics.Color;
 import android.text.Layout;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -27,7 +26,6 @@ import java.util.List;
 import kotlin.text.Typography;
 import okio.Utf8;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class Cea708Decoder extends CeaDecoder {
     private static final int CC_VALID_FLAG = 4;
     private static final int CHARACTER_BIG_CARONS = 42;
@@ -120,28 +118,28 @@ public final class Cea708Decoder extends CeaDecoder {
     private final ParsableBitArray captionChannelPacketData = new ParsableBitArray();
     private int previousSequenceNumber = -1;
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder, androidx.media3.decoder.Decoder
-    public /* bridge */ /* synthetic */ SubtitleInputBuffer dequeueInputBuffer() throws SubtitleDecoderException {
+    @Override
+    public SubtitleInputBuffer dequeueInputBuffer() throws SubtitleDecoderException {
         return super.dequeueInputBuffer();
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder, androidx.media3.decoder.Decoder
-    public /* bridge */ /* synthetic */ SubtitleOutputBuffer dequeueOutputBuffer() throws SubtitleDecoderException {
+    @Override
+    public SubtitleOutputBuffer dequeueOutputBuffer() throws SubtitleDecoderException {
         return super.dequeueOutputBuffer();
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder
-    public /* bridge */ /* synthetic */ void queueInputBuffer(SubtitleInputBuffer subtitleInputBuffer) throws SubtitleDecoderException {
+    @Override
+    public void queueInputBuffer(SubtitleInputBuffer subtitleInputBuffer) throws SubtitleDecoderException {
         super.queueInputBuffer(subtitleInputBuffer);
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder, androidx.media3.decoder.Decoder
-    public /* bridge */ /* synthetic */ void release() {
+    @Override
+    public void release() {
         super.release();
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder, androidx.media3.extractor.text.SubtitleDecoder
-    public /* bridge */ /* synthetic */ void setPositionUs(long j) {
+    @Override
+    public void setPositionUs(long j) {
         super.setPositionUs(j);
     }
 
@@ -163,12 +161,12 @@ public final class Cea708Decoder extends CeaDecoder {
         }
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder, androidx.media3.decoder.Decoder
+    @Override
     public String getName() {
         return TAG;
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder, androidx.media3.decoder.Decoder
+    @Override
     public void flush() {
         super.flush();
         this.cues = null;
@@ -179,18 +177,18 @@ public final class Cea708Decoder extends CeaDecoder {
         this.currentDtvCcPacket = null;
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder
+    @Override
     protected boolean isNewSubtitleDataAvailable() {
         return this.cues != this.lastCues;
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder
+    @Override
     protected Subtitle createSubtitle() {
         this.lastCues = this.cues;
         return new CeaSubtitle((List) Preconditions.checkNotNull(this.cues));
     }
 
-    @Override // androidx.media3.extractor.text.cea.CeaDecoder
+    @Override
     protected void decode(SubtitleInputBuffer subtitleInputBuffer) {
         ByteBuffer byteBuffer = (ByteBuffer) Preconditions.checkNotNull(subtitleInputBuffer.data);
         this.ccData.reset(byteBuffer.array(), byteBuffer.limit());
@@ -367,9 +365,9 @@ public final class Cea708Decoder extends CeaDecoder {
             case 128:
             case 129:
             case 130:
-            case COMMAND_CW3 /* 131 */:
-            case COMMAND_CW4 /* 132 */:
-            case COMMAND_CW5 /* 133 */:
+            case COMMAND_CW3:
+            case COMMAND_CW4:
+            case COMMAND_CW5:
             case 134:
             case 135:
                 int i3 = i - 128;
@@ -387,7 +385,7 @@ public final class Cea708Decoder extends CeaDecoder {
                     i2++;
                 }
                 return;
-            case COMMAND_DSW /* 137 */:
+            case COMMAND_DSW:
                 for (int i4 = 1; i4 <= 8; i4++) {
                     if (this.captionChannelPacketData.readBit()) {
                         this.cueInfoBuilders[8 - i4].setVisibility(true);
@@ -417,15 +415,15 @@ public final class Cea708Decoder extends CeaDecoder {
                     i2++;
                 }
                 return;
-            case COMMAND_DLY /* 141 */:
+            case COMMAND_DLY:
                 this.captionChannelPacketData.skipBits(8);
                 return;
-            case COMMAND_DLC /* 142 */:
+            case COMMAND_DLC:
                 return;
-            case COMMAND_RST /* 143 */:
+            case COMMAND_RST:
                 resetCueBuilders();
                 return;
-            case COMMAND_SPA /* 144 */:
+            case COMMAND_SPA:
                 if (!this.currentCueInfoBuilder.isDefined()) {
                     this.captionChannelPacketData.skipBits(16);
                     return;
@@ -433,7 +431,7 @@ public final class Cea708Decoder extends CeaDecoder {
                     handleSetPenAttributes();
                     return;
                 }
-            case COMMAND_SPC /* 145 */:
+            case COMMAND_SPC:
                 if (!this.currentCueInfoBuilder.isDefined()) {
                     this.captionChannelPacketData.skipBits(24);
                     return;
@@ -441,7 +439,7 @@ public final class Cea708Decoder extends CeaDecoder {
                     handleSetPenColor();
                     return;
                 }
-            case COMMAND_SPL /* 146 */:
+            case COMMAND_SPL:
                 if (!this.currentCueInfoBuilder.isDefined()) {
                     this.captionChannelPacketData.skipBits(16);
                     return;
@@ -466,11 +464,11 @@ public final class Cea708Decoder extends CeaDecoder {
                 }
             case 152:
             case 153:
-            case COMMAND_DF2 /* 154 */:
-            case COMMAND_DF3 /* 155 */:
-            case COMMAND_DF4 /* 156 */:
-            case COMMAND_DF5 /* 157 */:
-            case COMMAND_DF6 /* 158 */:
+            case COMMAND_DF2:
+            case COMMAND_DF3:
+            case COMMAND_DF4:
+            case COMMAND_DF5:
+            case COMMAND_DF6:
             case 159:
                 int i6 = i - 152;
                 handleDefineWindow(i6);
@@ -561,25 +559,25 @@ public final class Cea708Decoder extends CeaDecoder {
                     return;
                 default:
                     switch (i) {
-                        case CHARACTER_ONE_EIGHTH /* 118 */:
+                        case CHARACTER_ONE_EIGHTH:
                             this.currentCueInfoBuilder.append((char) 8539);
                             return;
-                        case CHARACTER_THREE_EIGHTHS /* 119 */:
+                        case CHARACTER_THREE_EIGHTHS:
                             this.currentCueInfoBuilder.append((char) 8540);
                             return;
-                        case CHARACTER_FIVE_EIGHTHS /* 120 */:
+                        case CHARACTER_FIVE_EIGHTHS:
                             this.currentCueInfoBuilder.append((char) 8541);
                             return;
-                        case CHARACTER_SEVEN_EIGHTHS /* 121 */:
+                        case CHARACTER_SEVEN_EIGHTHS:
                             this.currentCueInfoBuilder.append((char) 8542);
                             return;
-                        case CHARACTER_VERTICAL_BORDER /* 122 */:
+                        case CHARACTER_VERTICAL_BORDER:
                             this.currentCueInfoBuilder.append((char) 9474);
                             return;
-                        case CHARACTER_UPPER_RIGHT_BORDER /* 123 */:
+                        case CHARACTER_UPPER_RIGHT_BORDER:
                             this.currentCueInfoBuilder.append((char) 9488);
                             return;
-                        case CHARACTER_LOWER_LEFT_BORDER /* 124 */:
+                        case CHARACTER_LOWER_LEFT_BORDER:
                             this.currentCueInfoBuilder.append((char) 9492);
                             return;
                         case 125:
@@ -682,9 +680,7 @@ public final class Cea708Decoder extends CeaDecoder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class DtvCcPacket {
+    private static final class DtvCcPacket {
         int currentIndex = 0;
         public final byte[] packetData;
         public final int packetSize;
@@ -697,9 +693,7 @@ public final class Cea708Decoder extends CeaDecoder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CueInfoBuilder {
+    private static final class CueInfoBuilder {
         private static final int BORDER_AND_EDGE_TYPE_NONE = 0;
         private static final int BORDER_AND_EDGE_TYPE_UNIFORM = 3;
         public static final int COLOR_SOLID_BLACK;
@@ -959,132 +953,77 @@ public final class Cea708Decoder extends CeaDecoder {
             return new SpannableString(spannableStringBuilder);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Removed duplicated region for block: B:23:0x0064  */
-        /* JADX WARN: Removed duplicated region for block: B:24:0x006d  */
-        /* JADX WARN: Removed duplicated region for block: B:27:0x0088  */
-        /* JADX WARN: Removed duplicated region for block: B:28:0x008b  */
-        /* JADX WARN: Removed duplicated region for block: B:34:0x0097  */
-        /* JADX WARN: Removed duplicated region for block: B:35:0x0099  */
-        /* JADX WARN: Removed duplicated region for block: B:42:0x00a6  */
-        /* JADX WARN: Type inference failed for: r7v10 */
-        /* JADX WARN: Type inference failed for: r7v7 */
-        /* JADX WARN: Type inference failed for: r7v8 */
-        /* JADX WARN: Type inference failed for: r7v9, types: [int] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public Cea708CueInfo build() {
-            Layout.Alignment alignment;
-            boolean z;
-            float f;
-            float f2;
-            int i;
-            boolean z2;
-            ?? r7;
-            if (isEmpty()) {
-                return null;
-            }
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i2 = 0; i2 < this.rolledUpCaptions.size(); i2++) {
-                spannableStringBuilder.append((CharSequence) this.rolledUpCaptions.get(i2));
-                spannableStringBuilder.append('\n');
-            }
-            spannableStringBuilder.append((CharSequence) buildSpannableString());
-            int i3 = this.justification;
-            int i4 = 1;
-            if (i3 != 0) {
-                if (i3 == 1) {
-                    alignment = Layout.Alignment.ALIGN_OPPOSITE;
-                } else if (i3 == 2) {
-                    alignment = Layout.Alignment.ALIGN_CENTER;
-                } else if (i3 != 3) {
-                    throw new IllegalArgumentException("Unexpected justification value: " + this.justification);
-                }
-                z = this.relativePositioning;
-                int i5 = this.horizontalAnchor;
-                if (!z) {
-                    f = i5 / 99.0f;
-                    f2 = this.verticalAnchor / 99.0f;
-                } else {
-                    f = i5 / 209.0f;
-                    f2 = this.verticalAnchor / 74.0f;
-                }
-                float f3 = (f * 0.9f) + 0.05f;
-                float f4 = (f2 * 0.9f) + 0.05f;
-                i = this.anchorId;
-                if (i / 3 != 0) {
-                    z2 = true;
-                    i4 = 0;
-                } else if (i / 3 == 1) {
-                    z2 = true;
-                } else {
-                    z2 = true;
-                    i4 = 2;
-                }
-                if (i % 3 != 0) {
-                    r7 = 0;
-                } else {
-                    r7 = i % 3 == z2 ? z2 : 2;
-                }
-                if (this.windowFillColor == COLOR_SOLID_BLACK) {
-                    z2 = false;
-                }
-                return new Cea708CueInfo(spannableStringBuilder, alignment, f4, 0, i4, f3, r7, -3.4028235E38f, z2, this.windowFillColor, this.priority);
-            }
-            alignment = Layout.Alignment.ALIGN_NORMAL;
-            z = this.relativePositioning;
-            int i52 = this.horizontalAnchor;
-            if (!z) {
-            }
-            float f32 = (f * 0.9f) + 0.05f;
-            float f42 = (f2 * 0.9f) + 0.05f;
-            i = this.anchorId;
-            if (i / 3 != 0) {
-            }
-            if (i % 3 != 0) {
-            }
-            if (this.windowFillColor == COLOR_SOLID_BLACK) {
-            }
-            return new Cea708CueInfo(spannableStringBuilder, alignment, f42, 0, i4, f32, r7, -3.4028235E38f, z2, this.windowFillColor, this.priority);
+        public androidx.media3.extractor.text.cea.Cea708Decoder.Cea708CueInfo build() {
+            /*
+                Method dump skipped, instructions count: 182
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.cea.Cea708Decoder.CueInfoBuilder.build():androidx.media3.extractor.text.cea.Cea708Decoder$Cea708CueInfo");
         }
 
         public static int getArgbColorFromCeaColor(int i, int i2, int i3) {
             return getArgbColorFromCeaColor(i, i2, i3, 0);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:14:0x0024  */
-        /* JADX WARN: Removed duplicated region for block: B:15:0x0026  */
-        /* JADX WARN: Removed duplicated region for block: B:17:0x0029  */
-        /* JADX WARN: Removed duplicated region for block: B:18:0x002b  */
-        /* JADX WARN: Removed duplicated region for block: B:20:0x002e  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public static int getArgbColorFromCeaColor(int i, int i2, int i3, int i4) {
-            int i5;
-            Preconditions.checkElementIndex(i, 4);
-            Preconditions.checkElementIndex(i2, 4);
-            Preconditions.checkElementIndex(i3, 4);
-            Preconditions.checkElementIndex(i4, 4);
-            if (i4 != 0 && i4 != 1) {
-                if (i4 == 2) {
-                    i5 = 127;
-                } else if (i4 == 3) {
-                    i5 = 0;
-                }
-                return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
-            }
-            i5 = 255;
-            return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
+        public static int getArgbColorFromCeaColor(int r4, int r5, int r6, int r7) {
+            /*
+                r0 = 4
+                com.google.common.base.Preconditions.checkElementIndex(r4, r0)
+                com.google.common.base.Preconditions.checkElementIndex(r5, r0)
+                com.google.common.base.Preconditions.checkElementIndex(r6, r0)
+                com.google.common.base.Preconditions.checkElementIndex(r7, r0)
+                r0 = 0
+                r1 = 1
+                r2 = 255(0xff, float:3.57E-43)
+                if (r7 == 0) goto L21
+                if (r7 == r1) goto L21
+                r3 = 2
+                if (r7 == r3) goto L1e
+                r3 = 3
+                if (r7 == r3) goto L1c
+                goto L21
+            L1c:
+                r7 = r0
+                goto L22
+            L1e:
+                r7 = 127(0x7f, float:1.78E-43)
+                goto L22
+            L21:
+                r7 = r2
+            L22:
+                if (r4 <= r1) goto L26
+                r4 = r2
+                goto L27
+            L26:
+                r4 = r0
+            L27:
+                if (r5 <= r1) goto L2b
+                r5 = r2
+                goto L2c
+            L2b:
+                r5 = r0
+            L2c:
+                if (r6 <= r1) goto L2f
+                r0 = r2
+            L2f:
+                int r4 = android.graphics.Color.argb(r7, r4, r5, r0)
+                return r4
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.cea.Cea708Decoder.CueInfoBuilder.getArgbColorFromCeaColor(int, int, int, int):int");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Cea708CueInfo {
-        private static final Comparator<Cea708CueInfo> LEAST_IMPORTANT_FIRST = new Comparator() { // from class: androidx.media3.extractor.text.cea.Cea708Decoder$Cea708CueInfo$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+    private static final class Cea708CueInfo {
+        private static final Comparator<Cea708CueInfo> LEAST_IMPORTANT_FIRST = new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compare;
                 compare = Integer.compare(((Cea708Decoder.Cea708CueInfo) obj2).priority, ((Cea708Decoder.Cea708CueInfo) obj).priority);

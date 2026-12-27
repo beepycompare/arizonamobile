@@ -22,9 +22,7 @@ import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.core.widget.TextViewCompat;
 import java.lang.ref.WeakReference;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class AppCompatTextHelper {
+class AppCompatTextHelper {
     private static final int MONOSPACE = 3;
     private static final int SANS = 1;
     private static final int SERIF = 2;
@@ -43,14 +41,12 @@ public class AppCompatTextHelper {
     private int mStyle = 0;
     private int mFontWeight = -1;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppCompatTextHelper(TextView textView) {
+    AppCompatTextHelper(TextView textView) {
         this.mView = textView;
         this.mAutoSizeTextHelper = new AppCompatTextViewAutoSizeHelper(textView);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void loadFromAttributes(AttributeSet attributeSet, int i) {
+    void loadFromAttributes(AttributeSet attributeSet, int i) {
         boolean z;
         boolean z2;
         String str;
@@ -227,12 +223,12 @@ public class AppCompatTextHelper {
             if (!context.isRestricted()) {
                 final WeakReference weakReference = new WeakReference(this.mView);
                 try {
-                    Typeface font = tintTypedArray.getFont(i, this.mStyle, new ResourcesCompat.FontCallback() { // from class: androidx.appcompat.widget.AppCompatTextHelper.1
-                        @Override // androidx.core.content.res.ResourcesCompat.FontCallback
+                    Typeface font = tintTypedArray.getFont(i, this.mStyle, new ResourcesCompat.FontCallback() {
+                        @Override
                         public void onFontRetrievalFailed(int i5) {
                         }
 
-                        @Override // androidx.core.content.res.ResourcesCompat.FontCallback
+                        @Override
                         public void onFontRetrieved(Typeface typeface) {
                             int i5;
                             if (Build.VERSION.SDK_INT >= 28 && (i5 = i3) != -1) {
@@ -282,8 +278,8 @@ public class AppCompatTextHelper {
                 boolean isAttachedToWindow = textView.isAttachedToWindow();
                 final int i = this.mStyle;
                 if (isAttachedToWindow) {
-                    textView.post(new Runnable() { // from class: androidx.appcompat.widget.AppCompatTextHelper.2
-                        @Override // java.lang.Runnable
+                    textView.post(new Runnable() {
+                        @Override
                         public void run() {
                             textView.setTypeface(typeface, i);
                         }
@@ -295,8 +291,7 @@ public class AppCompatTextHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onSetTextAppearance(Context context, int i) {
+    void onSetTextAppearance(Context context, int i) {
         String string;
         TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, i, R.styleable.TextAppearance);
         if (obtainStyledAttributes.hasValue(R.styleable.TextAppearance_textAllCaps)) {
@@ -316,18 +311,15 @@ public class AppCompatTextHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAllCaps(boolean z) {
+    void setAllCaps(boolean z) {
         this.mView.setAllCaps(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onSetCompoundDrawables() {
+    void onSetCompoundDrawables() {
         applyCompoundDrawablesTints();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void applyCompoundDrawablesTints() {
+    void applyCompoundDrawablesTints() {
         if (this.mDrawableLeftTint != null || this.mDrawableTopTint != null || this.mDrawableRightTint != null || this.mDrawableBottomTint != null) {
             Drawable[] compoundDrawables = this.mView.getCompoundDrawables();
             applyCompoundDrawableTint(compoundDrawables[0], this.mDrawableLeftTint);
@@ -361,29 +353,25 @@ public class AppCompatTextHelper {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    void onLayout(boolean z, int i, int i2, int i3, int i4) {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE) {
             return;
         }
         autoSizeText();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setTextSize(int i, float f) {
+    void setTextSize(int i, float f) {
         if (ViewUtils.SDK_LEVEL_SUPPORTS_AUTOSIZE || isAutoSizeEnabled()) {
             return;
         }
         setTextSizeInternal(i, f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void autoSizeText() {
+    void autoSizeText() {
         this.mAutoSizeTextHelper.autoSizeText();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isAutoSizeEnabled() {
+    boolean isAutoSizeEnabled() {
         return this.mAutoSizeTextHelper.isAutoSizeEnabled();
     }
 
@@ -391,48 +379,39 @@ public class AppCompatTextHelper {
         this.mAutoSizeTextHelper.setTextSizeInternal(i, f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAutoSizeTextTypeWithDefaults(int i) {
+    void setAutoSizeTextTypeWithDefaults(int i) {
         this.mAutoSizeTextHelper.setAutoSizeTextTypeWithDefaults(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) throws IllegalArgumentException {
+    void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) throws IllegalArgumentException {
         this.mAutoSizeTextHelper.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) throws IllegalArgumentException {
+    void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) throws IllegalArgumentException {
         this.mAutoSizeTextHelper.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAutoSizeTextType() {
+    int getAutoSizeTextType() {
         return this.mAutoSizeTextHelper.getAutoSizeTextType();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAutoSizeStepGranularity() {
+    int getAutoSizeStepGranularity() {
         return this.mAutoSizeTextHelper.getAutoSizeStepGranularity();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAutoSizeMinTextSize() {
+    int getAutoSizeMinTextSize() {
         return this.mAutoSizeTextHelper.getAutoSizeMinTextSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getAutoSizeMaxTextSize() {
+    int getAutoSizeMaxTextSize() {
         return this.mAutoSizeTextHelper.getAutoSizeMaxTextSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int[] getAutoSizeTextAvailableSizes() {
+    int[] getAutoSizeTextAvailableSizes() {
         return this.mAutoSizeTextHelper.getAutoSizeTextAvailableSizes();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getCompoundDrawableTintList() {
+    ColorStateList getCompoundDrawableTintList() {
         TintInfo tintInfo = this.mDrawableTint;
         if (tintInfo != null) {
             return tintInfo.mTintList;
@@ -440,8 +419,7 @@ public class AppCompatTextHelper {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCompoundDrawableTintList(ColorStateList colorStateList) {
+    void setCompoundDrawableTintList(ColorStateList colorStateList) {
         if (this.mDrawableTint == null) {
             this.mDrawableTint = new TintInfo();
         }
@@ -450,8 +428,7 @@ public class AppCompatTextHelper {
         setCompoundTints();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PorterDuff.Mode getCompoundDrawableTintMode() {
+    PorterDuff.Mode getCompoundDrawableTintMode() {
         TintInfo tintInfo = this.mDrawableTint;
         if (tintInfo != null) {
             return tintInfo.mTintMode;
@@ -459,8 +436,7 @@ public class AppCompatTextHelper {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCompoundDrawableTintMode(PorterDuff.Mode mode) {
+    void setCompoundDrawableTintMode(PorterDuff.Mode mode) {
         if (this.mDrawableTint == null) {
             this.mDrawableTint = new TintInfo();
         }
@@ -528,15 +504,13 @@ public class AppCompatTextHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void populateSurroundingTextIfNeeded(TextView textView, InputConnection inputConnection, EditorInfo editorInfo) {
+    void populateSurroundingTextIfNeeded(TextView textView, InputConnection inputConnection, EditorInfo editorInfo) {
         if (Build.VERSION.SDK_INT >= 30 || inputConnection == null) {
             return;
         }
         EditorInfoCompat.setInitialSurroundingText(editorInfo, textView.getText());
     }
 
-    /* loaded from: classes.dex */
     static class Api26Impl {
         private Api26Impl() {
         }
@@ -558,7 +532,6 @@ public class AppCompatTextHelper {
         }
     }
 
-    /* loaded from: classes.dex */
     static class Api24Impl {
         private Api24Impl() {
         }
@@ -572,7 +545,6 @@ public class AppCompatTextHelper {
         }
     }
 
-    /* loaded from: classes.dex */
     static class Api21Impl {
         private Api21Impl() {
         }
@@ -582,9 +554,7 @@ public class AppCompatTextHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 

@@ -14,7 +14,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.ts.TsExtractor;
 import com.google.common.base.Preconditions;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes2.dex */
 public final class WearUnsuitableOutputPlaybackSuppressionResolverListener implements Player.Listener {
     public static final long DEFAULT_PLAYBACK_SUPPRESSION_AUTO_RESUME_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(5);
     private static final String EXTRA_BLUETOOTH_SETTINGS_CLOSE_ON_CONNECT = "EXTRA_CLOSE_ON_CONNECT";
@@ -56,7 +55,7 @@ public final class WearUnsuitableOutputPlaybackSuppressionResolverListener imple
         this.wakeLock = wakeLock;
     }
 
-    @Override // androidx.media3.common.Player.Listener
+    @Override
     public void onEvents(Player player, Player.Events events) {
         if (Util.isWear(this.applicationContext)) {
             if ((events.contains(6) || events.contains(5)) && player.getPlayWhenReady() && player.getPlaybackSuppressionReason() == 3) {

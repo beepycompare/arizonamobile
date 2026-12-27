@@ -22,9 +22,7 @@ import ru.mrlargha.feature.battlepassWinter2025.R;
 import ru.mrlargha.feature.battlepassWinter2025.databinding.WinterBattlepassRouletteOldPriseItemBinding;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.OldPriseAdapter;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.data.OldPrise;
-/* compiled from: OldPriseAdapter.kt */
 @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0016B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0014\u0010\b\u001a\u00020\t2\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00070\u000bJ\b\u0010\f\u001a\u00020\rH\u0016J\u0018\u0010\u000e\u001a\u00020\u00022\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\rH\u0016J\u0018\u0010\u0012\u001a\u00020\t2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\rH\u0016J\u0010\u0010\u0015\u001a\u00020\t2\u0006\u0010\u0013\u001a\u00020\u0002H\u0016R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/OldPriseAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/feature/battlepassWinter2025/roulette/OldPriseAdapter$OldPriseViewHolder;", "<init>", "()V", "priseList", "", "Lru/mrlargha/feature/battlepassWinter2025/roulette/data/OldPrise;", "setPriseList", "", "list", "", "getItemCount", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "onViewRecycled", "OldPriseViewHolder", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class OldPriseAdapter extends RecyclerView.Adapter<OldPriseViewHolder> {
     private List<OldPrise> priseList = new ArrayList();
 
@@ -34,12 +32,12 @@ public final class OldPriseAdapter extends RecyclerView.Adapter<OldPriseViewHold
         notifyDataSetChanged();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.priseList.size();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public OldPriseViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.winter_battlepass_roulette_old_prise_item, parent, false);
@@ -47,28 +45,25 @@ public final class OldPriseAdapter extends RecyclerView.Adapter<OldPriseViewHold
         return new OldPriseViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(OldPriseViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.bind(this.priseList.get(i));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onViewRecycled(OldPriseViewHolder holder) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.cancelImageLoading();
         super.onViewRecycled((OldPriseAdapter) holder);
     }
 
-    /* compiled from: OldPriseAdapter.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fJ\u0006\u0010\u0010\u001a\u00020\rR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/OldPriseAdapter$OldPriseViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "itemView", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "binding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassRouletteOldPriseItemBinding;", "loadImageJob", "Lkotlinx/coroutines/Job;", "isClicked", "", "bind", "", "prise", "Lru/mrlargha/feature/battlepassWinter2025/roulette/data/OldPrise;", "cancelImageLoading", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class OldPriseViewHolder extends RecyclerView.ViewHolder {
         private final WinterBattlepassRouletteOldPriseItemBinding binding;
         private boolean isClicked;
         private Job loadImageJob;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public OldPriseViewHolder(View itemView) {
             super(itemView);
             Intrinsics.checkNotNullParameter(itemView, "itemView");
@@ -77,7 +72,6 @@ public final class OldPriseAdapter extends RecyclerView.Adapter<OldPriseViewHold
             this.binding = bind;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         public final void bind(final OldPrise prise) {
             int i;
             int i2;
@@ -172,16 +166,15 @@ public final class OldPriseAdapter extends RecyclerView.Adapter<OldPriseViewHold
             cancelImageLoading();
             launch$default = BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain()), null, null, new OldPriseAdapter$OldPriseViewHolder$bind$1(this, prise, null), 3, null);
             this.loadImageJob = launch$default;
-            this.binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.OldPriseAdapter$OldPriseViewHolder$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            this.binding.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     OldPriseAdapter.OldPriseViewHolder.bind$lambda$0(OldPriseAdapter.OldPriseViewHolder.this, prise, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void bind$lambda$0(OldPriseViewHolder oldPriseViewHolder, OldPrise oldPrise, View view) {
+        static final void bind$lambda$0(OldPriseViewHolder oldPriseViewHolder, OldPrise oldPrise, View view) {
             if (oldPriseViewHolder.isClicked) {
                 oldPriseViewHolder.binding.imagePrise.setImageBitmap(RoulettePrisesPicasso.INSTANCE.getBitmap(oldPrise.getImage()));
             } else {

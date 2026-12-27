@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneDriverOrdersPageBinding implements ViewBinding {
     public final ConstraintLayout driverActionContainer;
     public final TextView driverAvailableOrders;
@@ -63,7 +62,7 @@ public final class MobilePhoneDriverOrdersPageBinding implements ViewBinding {
         this.mpDriverOrdersPage = constraintLayout7;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

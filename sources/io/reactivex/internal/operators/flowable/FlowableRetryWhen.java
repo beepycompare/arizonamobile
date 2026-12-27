@@ -12,7 +12,6 @@ import io.reactivex.subscribers.SerializedSubscriber;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableRetryWhen<T> extends AbstractFlowableWithUpstream<T, T> {
     final Function<? super Flowable<Throwable>, ? extends Publisher<?>> handler;
 
@@ -21,7 +20,7 @@ public final class FlowableRetryWhen<T> extends AbstractFlowableWithUpstream<T, 
         this.handler = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         SerializedSubscriber serializedSubscriber = new SerializedSubscriber(subscriber);
         FlowableProcessor<T> serialized = UnicastProcessor.create(8).toSerialized();
@@ -39,7 +38,6 @@ public final class FlowableRetryWhen<T> extends AbstractFlowableWithUpstream<T, 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class RetryWhenSubscriber<T> extends FlowableRepeatWhen.WhenSourceSubscriber<T, Throwable> {
         private static final long serialVersionUID = -2680129890138081029L;
 
@@ -47,12 +45,12 @@ public final class FlowableRetryWhen<T> extends AbstractFlowableWithUpstream<T, 
             super(subscriber, flowableProcessor, subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             again(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.receiver.cancel();
             this.downstream.onComplete();

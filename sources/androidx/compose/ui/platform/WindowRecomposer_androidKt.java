@@ -41,13 +41,11 @@ import kotlinx.coroutines.channels.ChannelKt;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.SharingStarted;
 import kotlinx.coroutines.flow.StateFlow;
-/* compiled from: WindowRecomposer.android.kt */
 @Metadata(d1 = {"\u00008\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\f\u0010\b\u001a\u0004\u0018\u00010\u0001*\u00020\u0003\u001a\f\u0010\u000e\u001a\u00020\r*\u00020\u000bH\u0002\u001a\u0016\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\r0\f2\u0006\u0010\u0010\u001a\u00020\u000bH\u0002\u001a \u0010\u001a\u001a\u00020\u0015*\u00020\u00032\b\b\u0002\u0010\u001b\u001a\u00020\u001c2\n\b\u0002\u0010\u001d\u001a\u0004\u0018\u00010\u001e\",\u0010\u0002\u001a\u0004\u0018\u00010\u0001*\u00020\u00032\b\u0010\u0000\u001a\u0004\u0018\u00010\u00018F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0004\u0010\u0005\"\u0004\b\u0006\u0010\u0007\" \u0010\t\u001a\u0014\u0012\u0004\u0012\u00020\u000b\u0012\n\u0012\b\u0012\u0004\u0012\u00020\r0\f0\nX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0018\u0010\u0011\u001a\u00020\u0003*\u00020\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013\"\u001e\u0010\u0014\u001a\u00020\u0015*\u00020\u00038@X\u0080\u0004¢\u0006\f\u0012\u0004\b\u0016\u0010\u0017\u001a\u0004\b\u0018\u0010\u0019¨\u0006\u001f"}, d2 = {"value", "Landroidx/compose/runtime/CompositionContext;", "compositionContext", "Landroid/view/View;", "getCompositionContext", "(Landroid/view/View;)Landroidx/compose/runtime/CompositionContext;", "setCompositionContext", "(Landroid/view/View;Landroidx/compose/runtime/CompositionContext;)V", "findViewTreeCompositionContext", "animationScale", "Landroidx/collection/MutableScatterMap;", "Landroid/content/Context;", "Lkotlinx/coroutines/flow/StateFlow;", "", "readAnimationScale", "getAnimationScaleFlowFor", "applicationContext", "contentChild", "getContentChild", "(Landroid/view/View;)Landroid/view/View;", "windowRecomposer", "Landroidx/compose/runtime/Recomposer;", "getWindowRecomposer$annotations", "(Landroid/view/View;)V", "getWindowRecomposer", "(Landroid/view/View;)Landroidx/compose/runtime/Recomposer;", "createLifecycleAwareWindowRecomposer", "coroutineContext", "Lkotlin/coroutines/CoroutineContext;", "lifecycle", "Landroidx/lifecycle/Lifecycle;", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class WindowRecomposer_androidKt {
     private static final MutableScatterMap<Context, StateFlow<Float>> animationScale = ScatterMapKt.mutableScatterMapOf();
 
-    public static /* synthetic */ void getWindowRecomposer$annotations(View view) {
+    public static void getWindowRecomposer$annotations(View view) {
     }
 
     public static final CompositionContext getCompositionContext(View view) {
@@ -76,13 +74,10 @@ public final class WindowRecomposer_androidKt {
         return compositionContext;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float readAnimationScale(Context context) {
         return Settings.Global.getFloat(context.getContentResolver(), "animator_duration_scale", 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Type inference failed for: r5v1, types: [androidx.compose.ui.platform.WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$contentObserver$1] */
     public static final StateFlow<Float> getAnimationScaleFlowFor(Context context) {
         StateFlow<Float> stateFlow;
         MutableScatterMap<Context, StateFlow<Float>> mutableScatterMap = animationScale;
@@ -93,8 +88,8 @@ public final class WindowRecomposer_androidKt {
                 Uri uriFor = Settings.Global.getUriFor("animator_duration_scale");
                 final Channel Channel$default = ChannelKt.Channel$default(-1, null, null, 6, null);
                 final Handler createAsync = HandlerCompat.createAsync(Looper.getMainLooper());
-                stateFlow2 = FlowKt.stateIn(FlowKt.flow(new WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1(contentResolver, uriFor, new ContentObserver(createAsync) { // from class: androidx.compose.ui.platform.WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$contentObserver$1
-                    @Override // android.database.ContentObserver
+                stateFlow2 = FlowKt.stateIn(FlowKt.flow(new WindowRecomposer_androidKt$getAnimationScaleFlowFor$1$1$1(contentResolver, uriFor, new ContentObserver(createAsync) {
+                    @Override
                     public void onChange(boolean z, Uri uri) {
                         Channel$default.mo9057trySendJP2dKIU(Unit.INSTANCE);
                     }
@@ -134,7 +129,7 @@ public final class WindowRecomposer_androidKt {
         throw new IllegalStateException("root viewTreeParentCompositionContext is not a Recomposer".toString());
     }
 
-    public static /* synthetic */ Recomposer createLifecycleAwareWindowRecomposer$default(View view, CoroutineContext coroutineContext, Lifecycle lifecycle, int i, Object obj) {
+    public static Recomposer createLifecycleAwareWindowRecomposer$default(View view, CoroutineContext coroutineContext, Lifecycle lifecycle, int i, Object obj) {
         if ((i & 1) != 0) {
             coroutineContext = EmptyCoroutineContext.INSTANCE;
         }
@@ -144,7 +139,6 @@ public final class WindowRecomposer_androidKt {
         return createLifecycleAwareWindowRecomposer(view, coroutineContext, lifecycle);
     }
 
-    /* JADX WARN: Type inference failed for: r3v7, types: [T, androidx.compose.ui.platform.MotionDurationScaleImpl] */
     public static final Recomposer createLifecycleAwareWindowRecomposer(final View view, CoroutineContext coroutineContext, Lifecycle lifecycle) {
         final PausableMonotonicFrameClock pausableMonotonicFrameClock;
         if (coroutineContext.get(ContinuationInterceptor.Key) == null || coroutineContext.get(MonotonicFrameClock.Key) == null) {
@@ -173,24 +167,22 @@ public final class WindowRecomposer_androidKt {
             lifecycle = lifecycleOwner != null ? lifecycleOwner.getLifecycle() : null;
         }
         if (lifecycle != null) {
-            view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: androidx.compose.ui.platform.WindowRecomposer_androidKt$createLifecycleAwareWindowRecomposer$1
-                @Override // android.view.View.OnAttachStateChangeListener
+            view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewAttachedToWindow(View view2) {
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewDetachedFromWindow(View view2) {
                     view.removeOnAttachStateChangeListener(this);
                     recomposer.cancel();
                 }
             });
-            lifecycle.addObserver(new LifecycleEventObserver() { // from class: androidx.compose.ui.platform.WindowRecomposer_androidKt$createLifecycleAwareWindowRecomposer$2
+            lifecycle.addObserver(new LifecycleEventObserver() {
 
-                /* compiled from: WindowRecomposer.android.kt */
                 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-                /* loaded from: classes2.dex */
-                public static final /* synthetic */ class WhenMappings {
-                    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+                public static final class WhenMappings {
+                    public static final int[] $EnumSwitchMapping$0;
 
                     static {
                         int[] iArr = new int[Lifecycle.Event.values().length];
@@ -226,7 +218,7 @@ public final class WindowRecomposer_androidKt {
                     }
                 }
 
-                @Override // androidx.lifecycle.LifecycleEventObserver
+                @Override
                 public void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                     switch (WhenMappings.$EnumSwitchMapping$0[event.ordinal()]) {
                         case 1:

@@ -6,51 +6,39 @@ import java.lang.Comparable;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, Serializable {
+abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, Serializable {
     private static final long serialVersionUID = 0;
     final C endpoint;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Cut<C> canonical(DiscreteDomain<C> domain) {
+    Cut<C> canonical(DiscreteDomain<C> domain) {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void describeAsLowerBound(StringBuilder sb);
+    abstract void describeAsLowerBound(StringBuilder sb);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void describeAsUpperBound(StringBuilder sb);
+    abstract void describeAsUpperBound(StringBuilder sb);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public abstract C greatestValueBelow(DiscreteDomain<C> domain);
+    abstract C greatestValueBelow(DiscreteDomain<C> domain);
 
     public abstract int hashCode();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean isLessThan(C value);
+    abstract boolean isLessThan(C value);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public abstract C leastValueAbove(DiscreteDomain<C> domain);
+    abstract C leastValueAbove(DiscreteDomain<C> domain);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract BoundType typeAsLowerBound();
+    abstract BoundType typeAsLowerBound();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract BoundType typeAsUpperBound();
+    abstract BoundType typeAsUpperBound();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract Cut<C> withLowerBoundType(BoundType boundType, DiscreteDomain<C> domain);
+    abstract Cut<C> withLowerBoundType(BoundType boundType, DiscreteDomain<C> domain);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract Cut<C> withUpperBoundType(BoundType boundType, DiscreteDomain<C> domain);
+    abstract Cut<C> withUpperBoundType(BoundType boundType, DiscreteDomain<C> domain);
 
-    @Override // java.lang.Comparable
-    public /* bridge */ /* synthetic */ int compareTo(Object that) {
+    @Override
+    public int compareTo(Object that) {
         return compareTo((Cut) ((Cut) that));
     }
 
@@ -69,8 +57,7 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
         return compareOrThrow != 0 ? compareOrThrow : Boolean.compare(this instanceof AboveValue, that instanceof AboveValue);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public C endpoint() {
+    C endpoint() {
         return this.endpoint;
     }
 
@@ -86,23 +73,20 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <C extends Comparable> Cut<C> belowAll() {
+    static <C extends Comparable> Cut<C> belowAll() {
         return BelowAll.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class BelowAll extends Cut<Comparable<?>> {
+    private static final class BelowAll extends Cut<Comparable<?>> {
         private static final BelowAll INSTANCE = new BelowAll();
         private static final long serialVersionUID = 0;
 
-        @Override // com.google.common.collect.Cut, java.lang.Comparable
+        @Override
         public int compareTo(Cut<Comparable<?>> o) {
             return o == this ? 0 : -1;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         boolean isLessThan(Comparable<?> value) {
             return true;
         }
@@ -111,52 +95,52 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             super("");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Comparable<?> endpoint() {
             throw new IllegalStateException("range unbounded on this side");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsLowerBound() {
             throw new IllegalStateException();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsUpperBound() {
             throw new AssertionError("this statement should be unreachable");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<Comparable<?>> withLowerBoundType(BoundType boundType, DiscreteDomain<Comparable<?>> domain) {
             throw new IllegalStateException();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<Comparable<?>> withUpperBoundType(BoundType boundType, DiscreteDomain<Comparable<?>> domain) {
             throw new AssertionError("this statement should be unreachable");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsLowerBound(StringBuilder sb) {
             sb.append("(-∞");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsUpperBound(StringBuilder sb) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Comparable<?> leastValueAbove(DiscreteDomain<Comparable<?>> domain) {
             return domain.minValue();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Comparable<?> greatestValueBelow(DiscreteDomain<Comparable<?>> domain) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<Comparable<?>> canonical(DiscreteDomain<Comparable<?>> domain) {
             try {
                 return Cut.belowValue(domain.minValue());
@@ -165,7 +149,7 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             }
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         public int hashCode() {
             return System.identityHashCode(this);
         }
@@ -179,23 +163,20 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <C extends Comparable> Cut<C> aboveAll() {
+    static <C extends Comparable> Cut<C> aboveAll() {
         return AboveAll.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class AboveAll extends Cut<Comparable<?>> {
+    private static final class AboveAll extends Cut<Comparable<?>> {
         private static final AboveAll INSTANCE = new AboveAll();
         private static final long serialVersionUID = 0;
 
-        @Override // com.google.common.collect.Cut, java.lang.Comparable
+        @Override
         public int compareTo(Cut<Comparable<?>> o) {
             return o == this ? 0 : 1;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         boolean isLessThan(Comparable<?> value) {
             return false;
         }
@@ -204,52 +185,52 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             super("");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Comparable<?> endpoint() {
             throw new IllegalStateException("range unbounded on this side");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsLowerBound() {
             throw new AssertionError("this statement should be unreachable");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsUpperBound() {
             throw new IllegalStateException();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<Comparable<?>> withLowerBoundType(BoundType boundType, DiscreteDomain<Comparable<?>> domain) {
             throw new AssertionError("this statement should be unreachable");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<Comparable<?>> withUpperBoundType(BoundType boundType, DiscreteDomain<Comparable<?>> domain) {
             throw new IllegalStateException();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsLowerBound(StringBuilder sb) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsUpperBound(StringBuilder sb) {
             sb.append("+∞)");
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Comparable<?> leastValueAbove(DiscreteDomain<Comparable<?>> domain) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Comparable<?> greatestValueBelow(DiscreteDomain<Comparable<?>> domain) {
             return domain.maxValue();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         public int hashCode() {
             return System.identityHashCode(this);
         }
@@ -263,18 +244,15 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <C extends Comparable> Cut<C> belowValue(C endpoint) {
+    static <C extends Comparable> Cut<C> belowValue(C endpoint) {
         return new BelowValue(endpoint);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class BelowValue<C extends Comparable> extends Cut<C> {
+    private static final class BelowValue<C extends Comparable> extends Cut<C> {
         private static final long serialVersionUID = 0;
 
-        @Override // com.google.common.collect.Cut, java.lang.Comparable
-        public /* bridge */ /* synthetic */ int compareTo(Object that) {
+        @Override
+        public int compareTo(Object that) {
             return super.compareTo((Cut) ((Cut) that));
         }
 
@@ -282,22 +260,22 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             super((Comparable) Preconditions.checkNotNull(endpoint));
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         boolean isLessThan(C value) {
             return Range.compareOrThrow(this.endpoint, value) <= 0;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsLowerBound() {
             return BoundType.CLOSED;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsUpperBound() {
             return BoundType.OPEN;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<C> withLowerBoundType(BoundType boundType, DiscreteDomain<C> domain) {
             int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i != 1) {
@@ -310,7 +288,7 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             return this;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<C> withUpperBoundType(BoundType boundType, DiscreteDomain<C> domain) {
             int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i == 1) {
@@ -323,28 +301,28 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             }
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsLowerBound(StringBuilder sb) {
             sb.append(AbstractJsonLexerKt.BEGIN_LIST).append(this.endpoint);
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsUpperBound(StringBuilder sb) {
             sb.append(this.endpoint).append(')');
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         C leastValueAbove(DiscreteDomain<C> domain) {
             return this.endpoint;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         @CheckForNull
         C greatestValueBelow(DiscreteDomain<C> domain) {
             return domain.previous(this.endpoint);
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         public int hashCode() {
             return this.endpoint.hashCode();
         }
@@ -354,10 +332,8 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
         }
     }
 
-    /* renamed from: com.google.common.collect.Cut$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$BoundType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$common$collect$BoundType;
 
         static {
             int[] iArr = new int[BoundType.values().length];
@@ -373,18 +349,15 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <C extends Comparable> Cut<C> aboveValue(C endpoint) {
+    static <C extends Comparable> Cut<C> aboveValue(C endpoint) {
         return new AboveValue(endpoint);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class AboveValue<C extends Comparable> extends Cut<C> {
+    private static final class AboveValue<C extends Comparable> extends Cut<C> {
         private static final long serialVersionUID = 0;
 
-        @Override // com.google.common.collect.Cut, java.lang.Comparable
-        public /* bridge */ /* synthetic */ int compareTo(Object that) {
+        @Override
+        public int compareTo(Object that) {
             return super.compareTo((Cut) ((Cut) that));
         }
 
@@ -392,22 +365,22 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             super((Comparable) Preconditions.checkNotNull(endpoint));
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         boolean isLessThan(C value) {
             return Range.compareOrThrow(this.endpoint, value) < 0;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsLowerBound() {
             return BoundType.OPEN;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         BoundType typeAsUpperBound() {
             return BoundType.CLOSED;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<C> withLowerBoundType(BoundType boundType, DiscreteDomain<C> domain) {
             int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i == 1) {
@@ -420,7 +393,7 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             }
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<C> withUpperBoundType(BoundType boundType, DiscreteDomain<C> domain) {
             int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i != 1) {
@@ -433,34 +406,34 @@ public abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, S
             return this;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsLowerBound(StringBuilder sb) {
             sb.append('(').append(this.endpoint);
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         void describeAsUpperBound(StringBuilder sb) {
             sb.append(this.endpoint).append(AbstractJsonLexerKt.END_LIST);
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         @CheckForNull
         C leastValueAbove(DiscreteDomain<C> domain) {
             return domain.next(this.endpoint);
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         C greatestValueBelow(DiscreteDomain<C> domain) {
             return this.endpoint;
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         Cut<C> canonical(DiscreteDomain<C> domain) {
             C leastValueAbove = leastValueAbove(domain);
             return leastValueAbove != null ? belowValue(leastValueAbove) : Cut.aboveAll();
         }
 
-        @Override // com.google.common.collect.Cut
+        @Override
         public int hashCode() {
             return ~this.endpoint.hashCode();
         }

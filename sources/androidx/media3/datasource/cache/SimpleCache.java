@@ -21,7 +21,6 @@ import java.util.NavigableSet;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
-/* loaded from: classes2.dex */
 public final class SimpleCache implements Cache {
     private static final int SUBDIRECTORY_COUNT = 10;
     private static final String TAG = "SimpleCache";
@@ -86,7 +85,6 @@ public final class SimpleCache implements Cache {
         this(file, cacheEvictor, new CachedContentIndex(databaseProvider, file, bArr, z, z2), (databaseProvider == null || z2) ? null : new CacheFileMetadataIndex(databaseProvider));
     }
 
-    /* JADX WARN: Type inference failed for: r3v2, types: [androidx.media3.datasource.cache.SimpleCache$1] */
     SimpleCache(File file, CacheEvictor cacheEvictor, CachedContentIndex cachedContentIndex, CacheFileMetadataIndex cacheFileMetadataIndex) {
         if (!lockFolder(file)) {
             throw new IllegalStateException("Another SimpleCache instance uses the folder: " + file);
@@ -100,8 +98,8 @@ public final class SimpleCache implements Cache {
         this.touchCacheSpans = cacheEvictor.requiresCacheSpanTouches();
         this.uid = -1L;
         final ConditionVariable conditionVariable = new ConditionVariable();
-        new Thread("ExoPlayer:SimpleCacheInit") { // from class: androidx.media3.datasource.cache.SimpleCache.1
-            @Override // java.lang.Thread, java.lang.Runnable
+        new Thread("ExoPlayer:SimpleCacheInit") {
+            @Override
             public void run() {
                 synchronized (SimpleCache.this) {
                     conditionVariable.open();
@@ -120,12 +118,12 @@ public final class SimpleCache implements Cache {
         }
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized long getUid() {
         return this.uid;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void release() {
         File file;
         if (this.released) {
@@ -144,7 +142,7 @@ public final class SimpleCache implements Cache {
         this.released = true;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized NavigableSet<CacheSpan> addListener(String str, Cache.Listener listener) {
         Preconditions.checkState(!this.released);
         Preconditions.checkNotNull(str);
@@ -158,7 +156,7 @@ public final class SimpleCache implements Cache {
         return getCachedSpans(str);
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void removeListener(String str, Cache.Listener listener) {
         if (this.released) {
             return;
@@ -172,7 +170,7 @@ public final class SimpleCache implements Cache {
         }
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized NavigableSet<CacheSpan> getCachedSpans(String str) {
         TreeSet treeSet;
         Preconditions.checkState(!this.released);
@@ -184,19 +182,19 @@ public final class SimpleCache implements Cache {
         return treeSet;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized Set<String> getKeys() {
         Preconditions.checkState(!this.released);
         return new HashSet(this.contentIndex.getKeys());
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized long getCacheSpace() {
         Preconditions.checkState(!this.released);
         return this.totalSpace;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized CacheSpan startReadWrite(String str, long j, long j2) throws InterruptedException, Cache.CacheException {
         CacheSpan startReadWriteNonBlocking;
         Preconditions.checkState(!this.released);
@@ -210,7 +208,7 @@ public final class SimpleCache implements Cache {
         return startReadWriteNonBlocking;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized CacheSpan startReadWriteNonBlocking(String str, long j, long j2) throws Cache.CacheException {
         Preconditions.checkState(!this.released);
         checkInitialization();
@@ -224,7 +222,7 @@ public final class SimpleCache implements Cache {
         }
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized File startFile(String str, long j, long j2) throws Cache.CacheException {
         Throwable th;
         SimpleCache simpleCache;
@@ -264,7 +262,7 @@ public final class SimpleCache implements Cache {
         return SimpleCacheSpan.getCacheFile(file, cachedContent.id, j, System.currentTimeMillis());
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void commitFile(File file, long j) throws Cache.CacheException {
         boolean z = true;
         Preconditions.checkState(!this.released);
@@ -300,7 +298,7 @@ public final class SimpleCache implements Cache {
         }
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void releaseHoleSpan(CacheSpan cacheSpan) {
         Preconditions.checkState(!this.released);
         CachedContent cachedContent = (CachedContent) Preconditions.checkNotNull(this.contentIndex.get(cacheSpan.key));
@@ -309,7 +307,7 @@ public final class SimpleCache implements Cache {
         notifyAll();
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void removeResource(String str) {
         Preconditions.checkState(!this.released);
         for (CacheSpan cacheSpan : getCachedSpans(str)) {
@@ -317,31 +315,46 @@ public final class SimpleCache implements Cache {
         }
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void removeSpan(CacheSpan cacheSpan) {
         Preconditions.checkState(!this.released);
         removeSpanInternal(cacheSpan);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0016, code lost:
-        if (r3.getCachedBytesLength(r4, r6) >= r6) goto L8;
-     */
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public synchronized boolean isCached(String str, long j, long j2) {
-        boolean z;
-        z = true;
-        Preconditions.checkState(!this.released);
-        CachedContent cachedContent = this.contentIndex.get(str);
-        if (cachedContent != null) {
-        }
-        z = false;
-        return z;
+    public synchronized boolean isCached(java.lang.String r3, long r4, long r6) {
+        /*
+            r2 = this;
+            monitor-enter(r2)
+            boolean r0 = r2.released     // Catch: java.lang.Throwable -> L1c
+            r1 = 1
+            r0 = r0 ^ r1
+            com.google.common.base.Preconditions.checkState(r0)     // Catch: java.lang.Throwable -> L1c
+            androidx.media3.datasource.cache.CachedContentIndex r0 = r2.contentIndex     // Catch: java.lang.Throwable -> L1c
+            androidx.media3.datasource.cache.CachedContent r3 = r0.get(r3)     // Catch: java.lang.Throwable -> L1c
+            if (r3 == 0) goto L19
+            long r3 = r3.getCachedBytesLength(r4, r6)     // Catch: java.lang.Throwable -> L1c
+            int r3 = (r3 > r6 ? 1 : (r3 == r6 ? 0 : -1))
+            if (r3 < 0) goto L19
+            goto L1a
+        L19:
+            r1 = 0
+        L1a:
+            monitor-exit(r2)
+            return r1
+        L1c:
+            r3 = move-exception
+            monitor-exit(r2)     // Catch: java.lang.Throwable -> L1c
+            throw r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.datasource.cache.SimpleCache.isCached(java.lang.String, long, long):boolean");
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized long getCachedLength(String str, long j, long j2) {
         CachedContent cachedContent;
         Preconditions.checkState(!this.released);
@@ -352,7 +365,7 @@ public final class SimpleCache implements Cache {
         return cachedContent != null ? cachedContent.getCachedBytesLength(j, j2) : -j2;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized long getCachedBytes(String str, long j, long j2) {
         long j3;
         long j4 = j2 == -1 ? Long.MAX_VALUE : j2 + j;
@@ -370,7 +383,7 @@ public final class SimpleCache implements Cache {
         return j3;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized void applyContentMetadataMutations(String str, ContentMetadataMutations contentMetadataMutations) throws Cache.CacheException {
         Preconditions.checkState(!this.released);
         checkInitialization();
@@ -382,13 +395,12 @@ public final class SimpleCache implements Cache {
         }
     }
 
-    @Override // androidx.media3.datasource.cache.Cache
+    @Override
     public synchronized ContentMetadata getContentMetadata(String str) {
         Preconditions.checkState(!this.released);
         return this.contentIndex.getContentMetadata(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void initialize() {
         if (!this.cacheDir.exists()) {
             try {

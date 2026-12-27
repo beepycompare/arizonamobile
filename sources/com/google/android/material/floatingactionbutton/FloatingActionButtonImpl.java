@@ -40,9 +40,7 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class FloatingActionButtonImpl {
+class FloatingActionButtonImpl {
     static final int ANIM_STATE_HIDING = 1;
     static final int ANIM_STATE_NONE = 0;
     static final int ANIM_STATE_SHOWING = 2;
@@ -97,30 +95,24 @@ public class FloatingActionButtonImpl {
     private final RectF tmpRectF2 = new RectF();
     private final Matrix tmpMatrix = new Matrix();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface InternalTransformationCallback {
+    interface InternalTransformationCallback {
         void onScaleChanged();
 
         void onTranslationChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface InternalVisibilityChangedListener {
+    interface InternalVisibilityChangedListener {
         void onHidden();
 
         void onShown();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FloatingActionButtonImpl(FloatingActionButton floatingActionButton, ShadowViewDelegate shadowViewDelegate) {
+    FloatingActionButtonImpl(FloatingActionButton floatingActionButton, ShadowViewDelegate shadowViewDelegate) {
         this.view = floatingActionButton;
         this.shadowViewDelegate = shadowViewDelegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void initializeBackgroundDrawable(ColorStateList colorStateList, PorterDuff.Mode mode, ColorStateList colorStateList2, int i) {
+    void initializeBackgroundDrawable(ColorStateList colorStateList, PorterDuff.Mode mode, ColorStateList colorStateList2, int i) {
         Drawable drawable;
         MaterialShapeDrawable createShapeDrawable = createShapeDrawable();
         this.shapeDrawable = createShapeDrawable;
@@ -142,8 +134,7 @@ public class FloatingActionButtonImpl {
         this.contentBackground = rippleDrawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBackgroundTintList(ColorStateList colorStateList) {
+    void setBackgroundTintList(ColorStateList colorStateList) {
         MaterialShapeDrawable materialShapeDrawable = this.shapeDrawable;
         if (materialShapeDrawable != null) {
             materialShapeDrawable.setTintList(colorStateList);
@@ -154,21 +145,18 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBackgroundTintMode(PorterDuff.Mode mode) {
+    void setBackgroundTintMode(PorterDuff.Mode mode) {
         MaterialShapeDrawable materialShapeDrawable = this.shapeDrawable;
         if (materialShapeDrawable != null) {
             materialShapeDrawable.setTintMode(mode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMinTouchTargetSize(int i) {
+    void setMinTouchTargetSize(int i) {
         this.minTouchTargetSize = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setRippleColor(ColorStateList colorStateList) {
+    void setRippleColor(ColorStateList colorStateList) {
         Drawable drawable = this.rippleDrawable;
         if (drawable instanceof RippleDrawable) {
             ((RippleDrawable) drawable).setColor(RippleUtils.sanitizeRippleDrawableColor(colorStateList));
@@ -177,55 +165,47 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setElevation(float f) {
+    final void setElevation(float f) {
         if (this.elevation != f) {
             this.elevation = f;
             onElevationsChanged(f, this.hoveredFocusedTranslationZ, this.pressedTranslationZ);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getElevation() {
+    float getElevation() {
         return this.view.getElevation();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getHoveredFocusedTranslationZ() {
+    float getHoveredFocusedTranslationZ() {
         return this.hoveredFocusedTranslationZ;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPressedTranslationZ() {
+    float getPressedTranslationZ() {
         return this.pressedTranslationZ;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setHoveredFocusedTranslationZ(float f) {
+    final void setHoveredFocusedTranslationZ(float f) {
         if (this.hoveredFocusedTranslationZ != f) {
             this.hoveredFocusedTranslationZ = f;
             onElevationsChanged(this.elevation, f, this.pressedTranslationZ);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setPressedTranslationZ(float f) {
+    final void setPressedTranslationZ(float f) {
         if (this.pressedTranslationZ != f) {
             this.pressedTranslationZ = f;
             onElevationsChanged(this.elevation, this.hoveredFocusedTranslationZ, f);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setMaxImageSize(int i) {
+    final void setMaxImageSize(int i) {
         if (this.maxImageSize != i) {
             this.maxImageSize = i;
             updateImageMatrixScale();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void updateImageMatrixScale() {
+    final void updateImageMatrixScale() {
         setImageMatrixScale(this.imageMatrixScale);
     }
 
@@ -252,8 +232,7 @@ public class FloatingActionButtonImpl {
         matrix.postScale(f, f, i2 / 2.0f, i2 / 2.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setShapeAppearance(ShapeAppearanceModel shapeAppearanceModel) {
+    final void setShapeAppearance(ShapeAppearanceModel shapeAppearanceModel) {
         this.shapeAppearance = shapeAppearanceModel;
         MaterialShapeDrawable materialShapeDrawable = this.shapeDrawable;
         if (materialShapeDrawable != null) {
@@ -269,28 +248,23 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final ShapeAppearanceModel getShapeAppearance() {
+    final ShapeAppearanceModel getShapeAppearance() {
         return this.shapeAppearance;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final MotionSpec getShowMotionSpec() {
+    final MotionSpec getShowMotionSpec() {
         return this.showMotionSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setShowMotionSpec(MotionSpec motionSpec) {
+    final void setShowMotionSpec(MotionSpec motionSpec) {
         this.showMotionSpec = motionSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final MotionSpec getHideMotionSpec() {
+    final MotionSpec getHideMotionSpec() {
         return this.hideMotionSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setHideMotionSpec(MotionSpec motionSpec) {
+    final void setHideMotionSpec(MotionSpec motionSpec) {
         this.hideMotionSpec = motionSpec;
     }
 
@@ -298,18 +272,15 @@ public class FloatingActionButtonImpl {
         return this.ensureMinTouchTargetSize && this.view.getSizeDimension() < this.minTouchTargetSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean getEnsureMinTouchTargetSize() {
+    boolean getEnsureMinTouchTargetSize() {
         return this.ensureMinTouchTargetSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEnsureMinTouchTargetSize(boolean z) {
+    void setEnsureMinTouchTargetSize(boolean z) {
         this.ensureMinTouchTargetSize = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setShadowPaddingEnabled(boolean z) {
+    void setShadowPaddingEnabled(boolean z) {
         this.shadowPaddingEnabled = z;
         updatePadding();
     }
@@ -345,8 +316,7 @@ public class FloatingActionButtonImpl {
         return stateListAnimator;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateShapeElevation(float f) {
+    void updateShapeElevation(float f) {
         MaterialShapeDrawable materialShapeDrawable = this.shapeDrawable;
         if (materialShapeDrawable != null) {
             materialShapeDrawable.setElevation(f);
@@ -375,16 +345,14 @@ public class FloatingActionButtonImpl {
         this.view.setTranslationZ(0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addOnShowAnimationListener(Animator.AnimatorListener animatorListener) {
+    void addOnShowAnimationListener(Animator.AnimatorListener animatorListener) {
         if (this.showListeners == null) {
             this.showListeners = new ArrayList<>();
         }
         this.showListeners.add(animatorListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeOnShowAnimationListener(Animator.AnimatorListener animatorListener) {
+    void removeOnShowAnimationListener(Animator.AnimatorListener animatorListener) {
         ArrayList<Animator.AnimatorListener> arrayList = this.showListeners;
         if (arrayList == null) {
             return;
@@ -407,8 +375,7 @@ public class FloatingActionButtonImpl {
         arrayList.remove(animatorListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void hide(final InternalVisibilityChangedListener internalVisibilityChangedListener, final boolean z) {
+    void hide(final InternalVisibilityChangedListener internalVisibilityChangedListener, final boolean z) {
         FloatingActionButtonImpl floatingActionButtonImpl;
         AnimatorSet createDefaultAnimator;
         if (isOrWillBeHidden()) {
@@ -427,10 +394,10 @@ public class FloatingActionButtonImpl {
                 floatingActionButtonImpl = this;
                 createDefaultAnimator = floatingActionButtonImpl.createDefaultAnimator(0.0f, 0.4f, 0.4f, HIDE_ANIM_DURATION_ATTR, HIDE_ANIM_EASING_ATTR);
             }
-            createDefaultAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.1
+            createDefaultAnimator.addListener(new AnimatorListenerAdapter() {
                 private boolean cancelled;
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationStart(Animator animator2) {
                     FloatingActionButtonImpl.this.view.internalSetVisibility(0, z);
                     FloatingActionButtonImpl.this.animState = 1;
@@ -438,12 +405,12 @@ public class FloatingActionButtonImpl {
                     this.cancelled = false;
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationCancel(Animator animator2) {
                     this.cancelled = true;
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator2) {
                     FloatingActionButtonImpl.this.animState = 0;
                     FloatingActionButtonImpl.this.currentAnimator = null;
@@ -475,8 +442,7 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void show(final InternalVisibilityChangedListener internalVisibilityChangedListener, final boolean z) {
+    void show(final InternalVisibilityChangedListener internalVisibilityChangedListener, final boolean z) {
         AnimatorSet createDefaultAnimator;
         if (isOrWillBeShown()) {
             return;
@@ -501,15 +467,15 @@ public class FloatingActionButtonImpl {
             } else {
                 createDefaultAnimator = createDefaultAnimator(1.0f, 1.0f, 1.0f, SHOW_ANIM_DURATION_ATTR, SHOW_ANIM_EASING_ATTR);
             }
-            createDefaultAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.2
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            createDefaultAnimator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationStart(Animator animator2) {
                     FloatingActionButtonImpl.this.view.internalSetVisibility(0, z);
                     FloatingActionButtonImpl.this.animState = 2;
                     FloatingActionButtonImpl.this.currentAnimator = animator2;
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator2) {
                     FloatingActionButtonImpl.this.animState = 0;
                     FloatingActionButtonImpl.this.currentAnimator = null;
@@ -553,9 +519,8 @@ public class FloatingActionButtonImpl {
         workAroundOreoBug(ofFloat3);
         arrayList.add(ofFloat3);
         calculateImageMatrixFromScale(f3, this.tmpMatrix);
-        ObjectAnimator ofObject = ObjectAnimator.ofObject(this.view, new ImageMatrixProperty(), new MatrixEvaluator() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.3
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.android.material.animation.MatrixEvaluator, android.animation.TypeEvaluator
+        ObjectAnimator ofObject = ObjectAnimator.ofObject(this.view, new ImageMatrixProperty(), new MatrixEvaluator() {
+            @Override
             public Matrix evaluate(float f4, Matrix matrix, Matrix matrix2) {
                 FloatingActionButtonImpl.this.imageMatrixScale = f4;
                 return super.evaluate(f4, matrix, matrix2);
@@ -577,10 +542,10 @@ public class FloatingActionButtonImpl {
         final float scaleY = this.view.getScaleY();
         final float f4 = this.imageMatrixScale;
         final Matrix matrix = new Matrix(this.tmpMatrix);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButtonImpl$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                FloatingActionButtonImpl.this.m9638x7a82a444(alpha, f, scaleX, f2, scaleY, f4, f3, matrix, valueAnimator);
+                FloatingActionButtonImpl.this.m9639x7a82a444(alpha, f, scaleX, f2, scaleY, f4, f3, matrix, valueAnimator);
             }
         });
         arrayList.add(ofFloat);
@@ -590,9 +555,7 @@ public class FloatingActionButtonImpl {
         return animatorSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$createDefaultAnimator$0$com-google-android-material-floatingactionbutton-FloatingActionButtonImpl  reason: not valid java name */
-    public /* synthetic */ void m9638x7a82a444(float f, float f2, float f3, float f4, float f5, float f6, float f7, Matrix matrix, ValueAnimator valueAnimator) {
+    void m9639x7a82a444(float f, float f2, float f3, float f4, float f5, float f6, float f7, Matrix matrix, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.view.setAlpha(AnimationUtils.lerp(f, f2, 0.0f, 0.2f, floatValue));
         this.view.setScaleX(AnimationUtils.lerp(f3, f4, floatValue));
@@ -606,10 +569,10 @@ public class FloatingActionButtonImpl {
         if (Build.VERSION.SDK_INT != 26) {
             return;
         }
-        objectAnimator.setEvaluator(new TypeEvaluator<Float>() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.4
+        objectAnimator.setEvaluator(new TypeEvaluator<Float>() {
             final FloatEvaluator floatEvaluator = new FloatEvaluator();
 
-            @Override // android.animation.TypeEvaluator
+            @Override
             public Float evaluate(float f, Float f2, Float f3) {
                 float floatValue = this.floatEvaluator.evaluate(f, (Number) f2, (Number) f3).floatValue();
                 if (floatValue < 0.1f) {
@@ -620,16 +583,14 @@ public class FloatingActionButtonImpl {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addTransformationCallback(InternalTransformationCallback internalTransformationCallback) {
+    void addTransformationCallback(InternalTransformationCallback internalTransformationCallback) {
         if (this.transformationCallbacks == null) {
             this.transformationCallbacks = new ArrayList<>();
         }
         this.transformationCallbacks.add(internalTransformationCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeTransformationCallback(InternalTransformationCallback internalTransformationCallback) {
+    void removeTransformationCallback(InternalTransformationCallback internalTransformationCallback) {
         ArrayList<InternalTransformationCallback> arrayList = this.transformationCallbacks;
         if (arrayList == null) {
             return;
@@ -637,8 +598,7 @@ public class FloatingActionButtonImpl {
         arrayList.remove(internalTransformationCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onTranslationChanged() {
+    void onTranslationChanged() {
         ArrayList<InternalTransformationCallback> arrayList = this.transformationCallbacks;
         if (arrayList != null) {
             Iterator<InternalTransformationCallback> it = arrayList.iterator();
@@ -648,8 +608,7 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onScaleChanged() {
+    void onScaleChanged() {
         ArrayList<InternalTransformationCallback> arrayList = this.transformationCallbacks;
         if (arrayList != null) {
             Iterator<InternalTransformationCallback> it = arrayList.iterator();
@@ -659,18 +618,15 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Drawable getContentBackground() {
+    final Drawable getContentBackground() {
         return this.contentBackground;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onCompatShadowChanged() {
+    void onCompatShadowChanged() {
         updatePadding();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void updatePadding() {
+    final void updatePadding() {
         Rect rect = this.tmpRect;
         getPadding(rect);
         onPaddingUpdated(rect);
@@ -682,7 +638,7 @@ public class FloatingActionButtonImpl {
             int touchTargetPadding = getTouchTargetPadding();
             float elevation = this.shadowPaddingEnabled ? getElevation() + this.pressedTranslationZ : 0.0f;
             int max = Math.max(touchTargetPadding, (int) Math.ceil(elevation));
-            int max2 = Math.max(touchTargetPadding, (int) Math.ceil(elevation * SHADOW_MULTIPLIER));
+            int max2 = Math.max(touchTargetPadding, (int) Math.ceil(elevation * 1.5f));
             rect.set(max, max2, max, max2);
         } else if (ignoreExpandBoundsForA11y()) {
             int sizeDimension = (this.minTouchTargetSize - this.view.getSizeDimension()) / 2;
@@ -692,8 +648,7 @@ public class FloatingActionButtonImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getTouchTargetPadding() {
+    int getTouchTargetPadding() {
         if (this.ensureMinTouchTargetSize) {
             return Math.max((this.minTouchTargetSize - this.view.getSizeDimension()) / 2, 0);
         }
@@ -713,16 +668,14 @@ public class FloatingActionButtonImpl {
         return this.shadowViewDelegate.isCompatPaddingEnabled() || ignoreExpandBoundsForA11y();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onAttachedToWindow() {
+    void onAttachedToWindow() {
         MaterialShapeDrawable materialShapeDrawable = this.shapeDrawable;
         if (materialShapeDrawable != null) {
             MaterialShapeUtils.setParentAbsoluteElevation(this.view, materialShapeDrawable);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onDetachedFromWindow() {
+    void onDetachedFromWindow() {
         ViewTreeObserver viewTreeObserver = this.view.getViewTreeObserver();
         ViewTreeObserver.OnPreDrawListener onPreDrawListener = this.preDrawListener;
         if (onPreDrawListener != null) {
@@ -744,15 +697,13 @@ public class FloatingActionButtonImpl {
         return new AlwaysStatefulMaterialShapeDrawable((ShapeAppearanceModel) Preconditions.checkNotNull(this.shapeAppearance));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isOrWillBeShown() {
+    boolean isOrWillBeShown() {
         int visibility = this.view.getVisibility();
         int i = this.animState;
         return visibility != 0 ? i == 2 : i != 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isOrWillBeHidden() {
+    boolean isOrWillBeHidden() {
         int visibility = this.view.getVisibility();
         int i = this.animState;
         return visibility == 0 ? i == 1 : i != 2;
@@ -769,10 +720,8 @@ public class FloatingActionButtonImpl {
         return this.view.isLaidOut() && !this.view.isInEditMode();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class AlwaysStatefulMaterialShapeDrawable extends MaterialShapeDrawable {
-        @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    static class AlwaysStatefulMaterialShapeDrawable extends MaterialShapeDrawable {
+        @Override
         public boolean isStateful() {
             return true;
         }

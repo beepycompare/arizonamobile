@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneMessengerPageBinding implements ViewBinding {
     public final MessengerEmptyContactsLayoutBinding emptyContactsLayout;
     public final MessengerEmptyMessagesLayoutBinding emptyMessagesLayout;
@@ -42,7 +41,7 @@ public final class MobilePhoneMessengerPageBinding implements ViewBinding {
         this.settingsLayout = messengerProfileLayoutBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

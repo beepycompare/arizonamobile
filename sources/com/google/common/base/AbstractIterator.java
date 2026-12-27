@@ -4,15 +4,12 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractIterator<T> implements Iterator<T> {
     @CheckForNull
     private T next;
     private State state = State.NOT_READY;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum State {
+    private enum State {
         READY,
         NOT_READY,
         DONE,
@@ -22,14 +19,16 @@ abstract class AbstractIterator<T> implements Iterator<T> {
     @CheckForNull
     protected abstract T computeNext();
 
-    /* JADX INFO: Access modifiers changed from: protected */
+    protected AbstractIterator() {
+    }
+
     @CheckForNull
-    public final T endOfData() {
+    protected final T endOfData() {
         this.state = State.DONE;
         return null;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         Preconditions.checkState(this.state != State.FAILED);
         int ordinal = this.state.ordinal();
@@ -52,7 +51,7 @@ abstract class AbstractIterator<T> implements Iterator<T> {
         return false;
     }
 
-    @Override // java.util.Iterator
+    @Override
     @ParametricNullness
     public final T next() {
         if (!hasNext()) {
@@ -64,7 +63,7 @@ abstract class AbstractIterator<T> implements Iterator<T> {
         return t;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final void remove() {
         throw new UnsupportedOperationException();
     }

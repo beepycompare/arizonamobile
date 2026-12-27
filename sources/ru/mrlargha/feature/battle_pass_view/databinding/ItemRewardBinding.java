@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battle_pass_view.R;
-/* loaded from: classes6.dex */
 public final class ItemRewardBinding implements ViewBinding {
     public final CustomCardView cvReward;
     public final ImageView ivReward;
@@ -28,7 +27,7 @@ public final class ItemRewardBinding implements ViewBinding {
         this.tvRewardDesc = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -15,7 +15,6 @@ import java.util.SortedSet;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements Set<E> {
     private static final int CUTOFF = 751619276;
     private static final double DESIRED_LOAD_FACTOR = 0.7d;
@@ -25,7 +24,6 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     @LazyInit
     private transient ImmutableList<E> asList;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean shouldTrim(int actualUnique, int expectedUnique) {
         return actualUnique < (expectedUnique >> 1) + (expectedUnique >> 2);
     }
@@ -34,7 +32,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return false;
     }
 
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public abstract UnmodifiableIterator<E> iterator();
 
     public static <E> Collector<E, ?, ImmutableSet<E>> toImmutableSet() {
@@ -80,7 +78,6 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return construct(length, objArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> ImmutableSet<E> construct(int n, Object... elements) {
         if (n != 0) {
             if (n == 1) {
@@ -126,8 +123,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return of();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int chooseTableSize(int setSize) {
+    static int chooseTableSize(int setSize) {
         int max = Math.max(setSize, 2);
         if (max < CUTOFF) {
             int highestOneBit = Integer.highestOneBit(max - 1) << 1;
@@ -180,7 +176,10 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return of();
     }
 
-    @Override // java.util.Collection, java.util.Set
+    ImmutableSet() {
+    }
+
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;
@@ -191,12 +190,12 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return Sets.equalsImpl(this, object);
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         return Sets.hashCodeImpl(this);
     }
 
-    @Override // com.google.common.collect.ImmutableCollection
+    @Override
     public ImmutableList<E> asList() {
         ImmutableList<E> immutableList = this.asList;
         if (immutableList == null) {
@@ -207,12 +206,10 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return immutableList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmutableList<E> createAsList() {
+    ImmutableList<E> createAsList() {
         return ImmutableList.asImmutableList(toArray());
     }
 
-    /* loaded from: classes4.dex */
     private static class SerializedForm implements Serializable {
         private static final long serialVersionUID = 0;
         final Object[] elements;
@@ -226,9 +223,8 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(toArray());
     }
 
@@ -245,21 +241,18 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return new Builder<>(expectedSize, true);
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<E> extends ImmutableCollection.ArrayBasedBuilder<E> {
         private int hashCode;
         @CheckForNull
         Object[] hashTable;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.ArrayBasedBuilder add(Object element) {
+        @Override
+        public ImmutableCollection.ArrayBasedBuilder add(Object element) {
             return add((Builder<E>) element);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ ImmutableCollection.Builder add(Object element) {
+        @Override
+        public ImmutableCollection.Builder add(Object element) {
             return add((Builder<E>) element);
         }
 
@@ -267,15 +260,14 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             super(4);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(int capacity, boolean makeHashTable) {
+        Builder(int capacity, boolean makeHashTable) {
             super(capacity);
             if (makeHashTable) {
                 this.hashTable = new Object[ImmutableSet.chooseTableSize(capacity)];
             }
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E element) {
             Preconditions.checkNotNull(element);
             if (this.hashTable != null && ImmutableSet.chooseTableSize(this.size) <= this.hashTable.length) {
@@ -287,7 +279,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E... elements) {
             if (this.hashTable != null) {
                 for (E e : elements) {
@@ -321,7 +313,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             }
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.ArrayBasedBuilder, com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterable<? extends E> elements) {
             Preconditions.checkNotNull(elements);
             if (this.hashTable != null) {
@@ -334,7 +326,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterator<? extends E> elements) {
             Preconditions.checkNotNull(elements);
             while (elements.hasNext()) {
@@ -343,9 +335,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Multi-variable type inference failed */
-        public Builder<E> combine(Builder<E> other) {
+        Builder<E> combine(Builder<E> other) {
             if (this.hashTable != null) {
                 for (int i = 0; i < other.size; i++) {
                     add((Builder<E>) Objects.requireNonNull(other.contents[i]));
@@ -356,7 +346,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public ImmutableSet<E> build() {
             ImmutableSet<E> construct;
             int i = this.size;

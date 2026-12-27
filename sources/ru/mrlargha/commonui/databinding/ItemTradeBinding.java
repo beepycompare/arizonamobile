@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemTradeBinding implements ViewBinding {
     public final CardView cvColoredItem;
     public final CardView item;
@@ -34,7 +33,7 @@ public final class ItemTradeBinding implements ViewBinding {
         this.viewCenter = viewCenter;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

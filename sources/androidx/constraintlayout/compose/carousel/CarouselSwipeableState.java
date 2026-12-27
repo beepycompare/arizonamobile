@@ -15,16 +15,12 @@ import androidx.compose.runtime.saveable.SaverKt;
 import androidx.compose.runtime.saveable.SaverScope;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.exifinterface.media.ExifInterface;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.Pair;
-import kotlin.ResultKt;
 import kotlin.TuplesKt;
 import kotlin.Unit;
-import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
@@ -40,9 +36,7 @@ import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.FlowKt;
-/* compiled from: CarouselSwipeable.kt */
 @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\b\u0017\b\u0011\u0018\u0000 r*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0001rBB\u0012\u0006\u0010\u0003\u001a\u00028\u0000\u0012\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012#\b\u0002\u0010\u0007\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f0\b¢\u0006\u0002\u0010\rJ$\u0010[\u001a\u00020\\2\u0006\u0010]\u001a\u00020\u00062\f\u0010^\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005H\u0082@¢\u0006\u0002\u0010_J&\u0010`\u001a\u00020\\2\u0006\u0010M\u001a\u00028\u00002\u000e\b\u0002\u0010a\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005H\u0086@¢\u0006\u0002\u0010bJ!\u0010c\u001a\u00020\\2\u0012\u0010d\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00028\u00000\u0011H\u0000¢\u0006\u0002\beJ\u000e\u0010f\u001a\u00020\u00062\u0006\u0010g\u001a\u00020\u0006J\u0016\u0010h\u001a\u00020\\2\u0006\u0010i\u001a\u00020\u0006H\u0086@¢\u0006\u0002\u0010jJ8\u0010k\u001a\u00020\\2\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00028\u00000\u00112\u0012\u0010d\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00028\u00000\u0011H\u0080@¢\u0006\u0004\bm\u0010nJ\u0016\u0010o\u001a\u00020\\2\u0006\u0010]\u001a\u00020\u0006H\u0082@¢\u0006\u0002\u0010jJ\u0016\u0010p\u001a\u00020\\2\u0006\u0010M\u001a\u00028\u0000H\u0086@¢\u0006\u0002\u0010qR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000RC\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00028\u00000\u00112\u0012\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00028\u00000\u00118@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u001a\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0016\u0010\u001b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R/\u0010\u0007\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f0\bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR+\u0010\u001f\u001a\u00028\u00002\u0006\u0010\u0010\u001a\u00028\u00008F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b$\u0010\u0018\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u0011\u0010%\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b&\u0010'R\u0014\u0010(\u001a\u00020)X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R+\u0010,\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\f8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b0\u0010\u0018\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R \u00101\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00028\u00000\u001102X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00103\u001a\u00020\u0006X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u0010'\"\u0004\b5\u00106R\u001a\u00107\u001a\u00020\u0006X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b8\u0010'\"\u0004\b9\u00106R\u0011\u0010:\u001a\u00020;8F¢\u0006\u0006\u001a\u0004\b<\u0010=R\u000e\u0010>\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010?\u001a\u00020;8F¢\u0006\u0006\u001a\u0004\b@\u0010=R\u000e\u0010A\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010B\u001a\b\u0012\u0004\u0012\u00028\u00000C8F¢\u0006\u0006\u001a\u0004\bD\u0010ER/\u0010G\u001a\u0004\u0018\u00010F2\b\u0010\u0010\u001a\u0004\u0018\u00010F8@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\bL\u0010\u0018\u001a\u0004\bH\u0010I\"\u0004\bJ\u0010KR\u0011\u0010M\u001a\u00028\u00008F¢\u0006\u0006\u001a\u0004\bN\u0010!RO\u0010P\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060O2\u0018\u0010\u0010\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060O8@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\bU\u0010\u0018\u001a\u0004\bQ\u0010R\"\u0004\bS\u0010TR+\u0010V\u001a\u00020\u00062\u0006\u0010\u0010\u001a\u00020\u00068@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\bY\u0010Z\u001a\u0004\bW\u0010'\"\u0004\bX\u00106¨\u0006s"}, d2 = {"Landroidx/constraintlayout/compose/carousel/CarouselSwipeableState;", ExifInterface.GPS_DIRECTION_TRUE, "", "initialValue", "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "", "confirmStateChange", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "newValue", "", "(Ljava/lang/Object;Landroidx/compose/animation/core/AnimationSpec;Lkotlin/jvm/functions/Function1;)V", "absoluteOffset", "Landroidx/compose/runtime/MutableFloatState;", "<set-?>", "", "anchors", "getAnchors$constraintlayout_compose_release", "()Ljava/util/Map;", "setAnchors$constraintlayout_compose_release", "(Ljava/util/Map;)V", "anchors$delegate", "Landroidx/compose/runtime/MutableState;", "getAnimationSpec$constraintlayout_compose_release", "()Landroidx/compose/animation/core/AnimationSpec;", "animationTarget", "Landroidx/compose/runtime/MutableState;", "getConfirmStateChange$constraintlayout_compose_release", "()Lkotlin/jvm/functions/Function1;", "currentValue", "getCurrentValue", "()Ljava/lang/Object;", "setCurrentValue", "(Ljava/lang/Object;)V", "currentValue$delegate", "direction", "getDirection", "()F", "draggableState", "Landroidx/compose/foundation/gestures/DraggableState;", "getDraggableState$constraintlayout_compose_release", "()Landroidx/compose/foundation/gestures/DraggableState;", "isAnimationRunning", "()Z", "setAnimationRunning", "(Z)V", "isAnimationRunning$delegate", "latestNonEmptyAnchorsFlow", "Lkotlinx/coroutines/flow/Flow;", "maxBound", "getMaxBound$constraintlayout_compose_release", "setMaxBound$constraintlayout_compose_release", "(F)V", "minBound", "getMinBound$constraintlayout_compose_release", "setMinBound$constraintlayout_compose_release", TypedValues.CycleType.S_WAVE_OFFSET, "Landroidx/compose/runtime/FloatState;", "getOffset", "()Landroidx/compose/runtime/FloatState;", "offsetState", "overflow", "getOverflow", "overflowState", "progress", "Landroidx/constraintlayout/compose/carousel/SwipeProgress;", "getProgress", "()Landroidx/constraintlayout/compose/carousel/SwipeProgress;", "Landroidx/constraintlayout/compose/carousel/ResistanceConfig;", "resistance", "getResistance$constraintlayout_compose_release", "()Landroidx/constraintlayout/compose/carousel/ResistanceConfig;", "setResistance$constraintlayout_compose_release", "(Landroidx/constraintlayout/compose/carousel/ResistanceConfig;)V", "resistance$delegate", "targetValue", "getTargetValue", "Lkotlin/Function2;", "thresholds", "getThresholds$constraintlayout_compose_release", "()Lkotlin/jvm/functions/Function2;", "setThresholds$constraintlayout_compose_release", "(Lkotlin/jvm/functions/Function2;)V", "thresholds$delegate", "velocityThreshold", "getVelocityThreshold$constraintlayout_compose_release", "setVelocityThreshold$constraintlayout_compose_release", "velocityThreshold$delegate", "Landroidx/compose/runtime/MutableFloatState;", "animateInternalToOffset", "", TypedValues.AttributesType.S_TARGET, "spec", "(FLandroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "animateTo", "anim", "(Ljava/lang/Object;Landroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "ensureInit", "newAnchors", "ensureInit$constraintlayout_compose_release", "performDrag", "delta", "performFling", "velocity", "(FLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processNewAnchors", "oldAnchors", "processNewAnchors$constraintlayout_compose_release", "(Ljava/util/Map;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "snapInternalToOffset", "snapTo", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public class CarouselSwipeableState<T> {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -63,7 +57,6 @@ public class CarouselSwipeableState<T> {
     private final MutableState thresholds$delegate;
     private final MutableFloatState velocityThreshold$delegate;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public CarouselSwipeableState(T t, AnimationSpec<Float> animationSpec, Function1<? super T, Boolean> function1) {
         MutableState mutableStateOf$default;
         MutableState mutableStateOf$default2;
@@ -84,46 +77,38 @@ public class CarouselSwipeableState<T> {
         this.animationTarget = mutableStateOf$default3;
         mutableStateOf$default4 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(MapsKt.emptyMap(), null, 2, null);
         this.anchors$delegate = mutableStateOf$default4;
-        final Flow snapshotFlow = SnapshotStateKt.snapshotFlow(new Function0<Map<Float, ? extends T>>(this) { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$latestNonEmptyAnchorsFlow$1
-            final /* synthetic */ CarouselSwipeableState<T> this$0;
+        final Flow snapshotFlow = SnapshotStateKt.snapshotFlow(new Function0<Map<Float, ? extends T>>(this) {
+            final CarouselSwipeableState<T> this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
                 this.this$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final Map<Float, T> invoke() {
                 return this.this$0.getAnchors$constraintlayout_compose_release();
             }
         });
-        this.latestNonEmptyAnchorsFlow = FlowKt.take(new Flow<Map<Float, ? extends T>>() { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1
+        this.latestNonEmptyAnchorsFlow = FlowKt.take(new Flow<Map<Float, ? extends T>>() {
 
-            /* compiled from: Emitters.kt */
             @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 8, 0}, xi = 48)
-            /* renamed from: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1$2  reason: invalid class name */
-            /* loaded from: classes2.dex */
             public static final class AnonymousClass2<T> implements FlowCollector {
-                final /* synthetic */ FlowCollector $this_unsafeFlow;
+                final FlowCollector $this_unsafeFlow;
 
-                /* compiled from: Emitters.kt */
                 @Metadata(k = 3, mv = {1, 8, 0}, xi = 48)
                 @DebugMetadata(c = "androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1$2", f = "CarouselSwipeable.kt", i = {}, l = {223}, m = "emit", n = {}, s = {})
-                /* renamed from: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1$2$1  reason: invalid class name */
-                /* loaded from: classes2.dex */
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     Object L$0;
                     Object L$1;
                     int label;
-                    /* synthetic */ Object result;
+                    Object result;
 
                     public AnonymousClass1(Continuation continuation) {
                         super(continuation);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Object invokeSuspend(Object obj) {
                         this.result = obj;
                         this.label |= Integer.MIN_VALUE;
@@ -135,50 +120,65 @@ public class CarouselSwipeableState<T> {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
-                /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-                /* JADX WARN: Removed duplicated region for block: B:14:0x0032  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public final Object emit(Object obj, Continuation continuation) {
-                    AnonymousClass1 anonymousClass1;
-                    int i;
-                    if (continuation instanceof AnonymousClass1) {
-                        anonymousClass1 = (AnonymousClass1) continuation;
-                        if ((anonymousClass1.label & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label -= Integer.MIN_VALUE;
-                            Object obj2 = anonymousClass1.result;
-                            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                            i = anonymousClass1.label;
-                            if (i != 0) {
-                                ResultKt.throwOnFailure(obj2);
-                                FlowCollector flowCollector = this.$this_unsafeFlow;
-                                if (!((Map) obj).isEmpty()) {
-                                    anonymousClass1.label = 1;
-                                    if (flowCollector.emit(obj, anonymousClass1) == coroutine_suspended) {
-                                        return coroutine_suspended;
-                                    }
-                                }
-                            } else if (i != 1) {
-                                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                            } else {
-                                ResultKt.throwOnFailure(obj2);
-                            }
-                            return Unit.INSTANCE;
-                        }
-                    }
-                    anonymousClass1 = new AnonymousClass1(continuation);
-                    Object obj22 = anonymousClass1.result;
-                    Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = anonymousClass1.label;
-                    if (i != 0) {
-                    }
-                    return Unit.INSTANCE;
+                public final java.lang.Object emit(java.lang.Object r5, kotlin.coroutines.Continuation r6) {
+                    /*
+                        r4 = this;
+                        boolean r0 = r6 instanceof androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1.AnonymousClass2.AnonymousClass1
+                        if (r0 == 0) goto L14
+                        r0 = r6
+                        androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1$2$1 r0 = (androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1.AnonymousClass2.AnonymousClass1) r0
+                        int r1 = r0.label
+                        r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                        r1 = r1 & r2
+                        if (r1 == 0) goto L14
+                        int r6 = r0.label
+                        int r6 = r6 - r2
+                        r0.label = r6
+                        goto L19
+                    L14:
+                        androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1$2$1 r0 = new androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1$2$1
+                        r0.<init>(r6)
+                    L19:
+                        java.lang.Object r6 = r0.result
+                        java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                        int r2 = r0.label
+                        r3 = 1
+                        if (r2 == 0) goto L32
+                        if (r2 != r3) goto L2a
+                        kotlin.ResultKt.throwOnFailure(r6)
+                        goto L4c
+                    L2a:
+                        java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+                        java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+                        r4.<init>(r5)
+                        throw r4
+                    L32:
+                        kotlin.ResultKt.throwOnFailure(r6)
+                        kotlinx.coroutines.flow.FlowCollector r4 = r4.$this_unsafeFlow
+                        r6 = r0
+                        kotlin.coroutines.Continuation r6 = (kotlin.coroutines.Continuation) r6
+                        r6 = r5
+                        java.util.Map r6 = (java.util.Map) r6
+                        boolean r6 = r6.isEmpty()
+                        if (r6 != 0) goto L4c
+                        r0.label = r3
+                        java.lang.Object r4 = r4.emit(r5, r0)
+                        if (r4 != r1) goto L4c
+                        return r1
+                    L4c:
+                        kotlin.Unit r4 = kotlin.Unit.INSTANCE
+                        return r4
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$special$$inlined$filter$1.AnonymousClass2.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
                 }
             }
 
-            @Override // kotlinx.coroutines.flow.Flow
+            @Override
             public Object collect(FlowCollector flowCollector, Continuation continuation) {
                 Object collect = Flow.this.collect(new AnonymousClass2(flowCollector), continuation);
                 return collect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collect : Unit.INSTANCE;
@@ -186,13 +186,13 @@ public class CarouselSwipeableState<T> {
         }, 1);
         this.minBound = Float.NEGATIVE_INFINITY;
         this.maxBound = Float.POSITIVE_INFINITY;
-        mutableStateOf$default5 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(new Function2<Float, Float, Float>() { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$thresholds$2
+        mutableStateOf$default5 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(new Function2<Float, Float, Float>() {
             public final Float invoke(float f, float f2) {
                 return Float.valueOf(0.0f);
             }
 
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Float invoke(Float f, Float f2) {
+            @Override
+            public Float invoke(Float f, Float f2) {
                 return invoke(f.floatValue(), f2.floatValue());
             }
         }, null, 2, null);
@@ -200,18 +200,16 @@ public class CarouselSwipeableState<T> {
         this.velocityThreshold$delegate = PrimitiveSnapshotStateKt.mutableFloatStateOf(0.0f);
         mutableStateOf$default6 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
         this.resistance$delegate = mutableStateOf$default6;
-        this.draggableState = DraggableKt.DraggableState(new Function1<Float, Unit>(this) { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$draggableState$1
-            final /* synthetic */ CarouselSwipeableState<T> this$0;
+        this.draggableState = DraggableKt.DraggableState(new Function1<Float, Unit>(this) {
+            final CarouselSwipeableState<T> this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
                 this.this$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Float f) {
+            @Override
+            public Unit invoke(Float f) {
                 invoke(f.floatValue());
                 return Unit.INSTANCE;
             }
@@ -237,16 +235,15 @@ public class CarouselSwipeableState<T> {
         });
     }
 
-    public /* synthetic */ CarouselSwipeableState(Object obj, SpringSpec<Float> springSpec, AnonymousClass1 anonymousClass1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(obj, (i & 2) != 0 ? SwipeableDefaults.INSTANCE.getAnimationSpec() : springSpec, (i & 4) != 0 ? new Function1<T, Boolean>() { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function1
+    public CarouselSwipeableState(Object obj, SpringSpec<Float> springSpec, AnonymousClass1 anonymousClass1, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(obj, (i & 2) != 0 ? SwipeableDefaults.INSTANCE.getAnimationSpec() : springSpec, (i & 4) != 0 ? new Function1<T, Boolean>() {
+            @Override
             public final Boolean invoke(T t) {
                 return true;
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Boolean invoke(Object obj2) {
+            @Override
+            public Boolean invoke(Object obj2) {
                 return invoke((AnonymousClass1) obj2);
             }
         } : anonymousClass1);
@@ -260,7 +257,6 @@ public class CarouselSwipeableState<T> {
         return this.confirmStateChange;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setCurrentValue(T t) {
         this.currentValue$delegate.setValue(t);
     }
@@ -269,7 +265,6 @@ public class CarouselSwipeableState<T> {
         return this.currentValue$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setAnimationRunning(boolean z) {
         this.isAnimationRunning$delegate.setValue(Boolean.valueOf(z));
     }
@@ -322,229 +317,16 @@ public class CarouselSwipeableState<T> {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x00a9, code lost:
-        if (snapInternalToOffset(r11, r0) == r1) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x01d4, code lost:
-        if (r13 == r1) goto L32;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0219  */
-    /* JADX WARN: Type inference failed for: r10v0, types: [androidx.constraintlayout.compose.carousel.CarouselSwipeableState<T>, androidx.constraintlayout.compose.carousel.CarouselSwipeableState, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r10v21 */
-    /* JADX WARN: Type inference failed for: r10v3, types: [androidx.constraintlayout.compose.carousel.CarouselSwipeableState] */
-    /* JADX WARN: Type inference failed for: r10v30 */
-    /* JADX WARN: Type inference failed for: r10v4 */
-    /* JADX WARN: Type inference failed for: r10v5, types: [androidx.constraintlayout.compose.carousel.CarouselSwipeableState, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r10v7, types: [androidx.constraintlayout.compose.carousel.CarouselSwipeableState] */
-    /* JADX WARN: Type inference failed for: r11v65, types: [androidx.constraintlayout.compose.carousel.CarouselSwipeableState] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object processNewAnchors$constraintlayout_compose_release(Map<Float, ? extends T> map, Map<Float, ? extends T> map2, Continuation<? super Unit> continuation) {
-        CarouselSwipeableState$processNewAnchors$1 carouselSwipeableState$processNewAnchors$1;
-        int i;
-        Float offset;
-        float floatValue;
-        Float offset2;
-        Float offset3;
-        Throwable th;
-        CarouselSwipeableState carouselSwipeableState;
-        float f;
-        ?? r10;
-        if (continuation instanceof CarouselSwipeableState$processNewAnchors$1) {
-            carouselSwipeableState$processNewAnchors$1 = (CarouselSwipeableState$processNewAnchors$1) continuation;
-            if ((carouselSwipeableState$processNewAnchors$1.label & Integer.MIN_VALUE) != 0) {
-                carouselSwipeableState$processNewAnchors$1.label -= Integer.MIN_VALUE;
-                Object obj = carouselSwipeableState$processNewAnchors$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = carouselSwipeableState$processNewAnchors$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (map.isEmpty()) {
-                        Float minOrNull = CollectionsKt.minOrNull((Iterable<? extends Float>) map2.keySet());
-                        Intrinsics.checkNotNull(minOrNull);
-                        this.minBound = minOrNull.floatValue();
-                        Float maxOrNull = CollectionsKt.maxOrNull((Iterable<? extends Float>) map2.keySet());
-                        Intrinsics.checkNotNull(maxOrNull);
-                        this.maxBound = maxOrNull.floatValue();
-                        offset3 = CarouselSwipeableKt.getOffset(map2, getCurrentValue());
-                        if (offset3 == null) {
-                            throw new IllegalArgumentException("The initial value must have an associated anchor.".toString());
-                        }
-                        float floatValue2 = offset3.floatValue();
-                        carouselSwipeableState$processNewAnchors$1.label = 1;
-                    } else if (!Intrinsics.areEqual(map2, map)) {
-                        this.minBound = Float.NEGATIVE_INFINITY;
-                        this.maxBound = Float.POSITIVE_INFINITY;
-                        Float value = this.animationTarget.getValue();
-                        T t = null;
-                        if (value != null) {
-                            offset2 = CarouselSwipeableKt.getOffset(map2, map.get(value));
-                            if (offset2 != null) {
-                                floatValue = offset2.floatValue();
-                            } else {
-                                Iterator<T> it = map2.keySet().iterator();
-                                if (it.hasNext()) {
-                                    t = it.next();
-                                    if (it.hasNext()) {
-                                        float abs = Math.abs(((Number) t).floatValue() - value.floatValue());
-                                        do {
-                                            T next = it.next();
-                                            float abs2 = Math.abs(((Number) next).floatValue() - value.floatValue());
-                                            if (Float.compare(abs, abs2) > 0) {
-                                                t = next;
-                                                abs = abs2;
-                                            }
-                                        } while (it.hasNext());
-                                    }
-                                }
-                                Intrinsics.checkNotNull(t);
-                                floatValue = ((Number) t).floatValue();
-                            }
-                        } else {
-                            Object obj2 = map.get(Boxing.boxFloat(getOffset().getFloatValue()));
-                            if (Intrinsics.areEqual(obj2, getCurrentValue())) {
-                                obj2 = getCurrentValue();
-                            }
-                            offset = CarouselSwipeableKt.getOffset(map2, obj2);
-                            if (offset != null) {
-                                floatValue = offset.floatValue();
-                            } else {
-                                Iterator<T> it2 = map2.keySet().iterator();
-                                if (it2.hasNext()) {
-                                    t = it2.next();
-                                    if (it2.hasNext()) {
-                                        float abs3 = Math.abs(((Number) t).floatValue() - getOffset().getFloatValue());
-                                        do {
-                                            T next2 = it2.next();
-                                            float abs4 = Math.abs(((Number) next2).floatValue() - getOffset().getFloatValue());
-                                            if (Float.compare(abs3, abs4) > 0) {
-                                                t = next2;
-                                                abs3 = abs4;
-                                            }
-                                        } while (it2.hasNext());
-                                    }
-                                }
-                                Intrinsics.checkNotNull(t);
-                                floatValue = ((Number) t).floatValue();
-                            }
-                        }
-                        try {
-                            try {
-                                AnimationSpec<Float> animationSpec = this.animationSpec;
-                                carouselSwipeableState$processNewAnchors$1.L$0 = this;
-                                carouselSwipeableState$processNewAnchors$1.L$1 = map2;
-                                carouselSwipeableState$processNewAnchors$1.F$0 = floatValue;
-                                carouselSwipeableState$processNewAnchors$1.label = 2;
-                                Object animateInternalToOffset = animateInternalToOffset(floatValue, animationSpec, carouselSwipeableState$processNewAnchors$1);
-                                this = this;
-                            } catch (CancellationException unused) {
-                                carouselSwipeableState$processNewAnchors$1.L$0 = (Object) this;
-                                carouselSwipeableState$processNewAnchors$1.L$1 = map2;
-                                carouselSwipeableState$processNewAnchors$1.F$0 = floatValue;
-                                carouselSwipeableState$processNewAnchors$1.label = 3;
-                                if (((CarouselSwipeableState) this).snapInternalToOffset(floatValue, carouselSwipeableState$processNewAnchors$1) != coroutine_suspended) {
-                                }
-                                return coroutine_suspended;
-                            }
-                        } catch (Throwable th2) {
-                            th = th2;
-                            this.setCurrentValue(MapsKt.getValue(map2, Boxing.boxFloat(floatValue)));
-                            Float minOrNull2 = CollectionsKt.minOrNull((Iterable<? extends Float>) map2.keySet());
-                            Intrinsics.checkNotNull(minOrNull2);
-                            this.minBound = minOrNull2.floatValue();
-                            Float maxOrNull2 = CollectionsKt.maxOrNull((Iterable<? extends Float>) map2.keySet());
-                            Intrinsics.checkNotNull(maxOrNull2);
-                            this.maxBound = maxOrNull2.floatValue();
-                            throw th;
-                        }
-                    }
-                    return coroutine_suspended;
-                } else if (i != 1) {
-                    try {
-                        if (i == 2) {
-                            float f2 = carouselSwipeableState$processNewAnchors$1.F$0;
-                            map2 = (Map) carouselSwipeableState$processNewAnchors$1.L$1;
-                            CarouselSwipeableState carouselSwipeableState2 = (CarouselSwipeableState) carouselSwipeableState$processNewAnchors$1.L$0;
-                            try {
-                                ResultKt.throwOnFailure(obj);
-                                floatValue = f2;
-                                r10 = carouselSwipeableState2;
-                                r10.setCurrentValue(MapsKt.getValue(map2, Boxing.boxFloat(floatValue)));
-                                Float minOrNull3 = CollectionsKt.minOrNull((Iterable<? extends Float>) map2.keySet());
-                                Intrinsics.checkNotNull(minOrNull3);
-                                r10.minBound = minOrNull3.floatValue();
-                                Float maxOrNull3 = CollectionsKt.maxOrNull((Iterable<? extends Float>) map2.keySet());
-                                Intrinsics.checkNotNull(maxOrNull3);
-                                r10.maxBound = maxOrNull3.floatValue();
-                            } catch (CancellationException unused2) {
-                                floatValue = f2;
-                                this = carouselSwipeableState2;
-                                carouselSwipeableState$processNewAnchors$1.L$0 = (Object) this;
-                                carouselSwipeableState$processNewAnchors$1.L$1 = map2;
-                                carouselSwipeableState$processNewAnchors$1.F$0 = floatValue;
-                                carouselSwipeableState$processNewAnchors$1.label = 3;
-                                if (((CarouselSwipeableState) this).snapInternalToOffset(floatValue, carouselSwipeableState$processNewAnchors$1) != coroutine_suspended) {
-                                    float f3 = floatValue;
-                                    carouselSwipeableState = (??[OBJECT, ARRAY]) this;
-                                    f = f3;
-                                    carouselSwipeableState.setCurrentValue(MapsKt.getValue(map2, Boxing.boxFloat(f)));
-                                    Float minOrNull4 = CollectionsKt.minOrNull((Iterable<? extends Float>) map2.keySet());
-                                    Intrinsics.checkNotNull(minOrNull4);
-                                    carouselSwipeableState.minBound = minOrNull4.floatValue();
-                                    Float maxOrNull4 = CollectionsKt.maxOrNull((Iterable<? extends Float>) map2.keySet());
-                                    Intrinsics.checkNotNull(maxOrNull4);
-                                    carouselSwipeableState.maxBound = maxOrNull4.floatValue();
-                                    return Unit.INSTANCE;
-                                }
-                                return coroutine_suspended;
-                            }
-                        } else if (i != 3) {
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            f = carouselSwipeableState$processNewAnchors$1.F$0;
-                            map2 = (Map) carouselSwipeableState$processNewAnchors$1.L$1;
-                            CarouselSwipeableState carouselSwipeableState3 = (CarouselSwipeableState) carouselSwipeableState$processNewAnchors$1.L$0;
-                            ResultKt.throwOnFailure(obj);
-                            carouselSwipeableState = carouselSwipeableState3;
-                            carouselSwipeableState.setCurrentValue(MapsKt.getValue(map2, Boxing.boxFloat(f)));
-                            Float minOrNull42 = CollectionsKt.minOrNull((Iterable<? extends Float>) map2.keySet());
-                            Intrinsics.checkNotNull(minOrNull42);
-                            carouselSwipeableState.minBound = minOrNull42.floatValue();
-                            Float maxOrNull42 = CollectionsKt.maxOrNull((Iterable<? extends Float>) map2.keySet());
-                            Intrinsics.checkNotNull(maxOrNull42);
-                            carouselSwipeableState.maxBound = maxOrNull42.floatValue();
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        floatValue = this;
-                        this = map;
-                        this.setCurrentValue(MapsKt.getValue(map2, Boxing.boxFloat(floatValue)));
-                        Float minOrNull22 = CollectionsKt.minOrNull((Iterable<? extends Float>) map2.keySet());
-                        Intrinsics.checkNotNull(minOrNull22);
-                        this.minBound = minOrNull22.floatValue();
-                        Float maxOrNull22 = CollectionsKt.maxOrNull((Iterable<? extends Float>) map2.keySet());
-                        Intrinsics.checkNotNull(maxOrNull22);
-                        this.maxBound = maxOrNull22.floatValue();
-                        throw th;
-                    }
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                    return Unit.INSTANCE;
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        carouselSwipeableState$processNewAnchors$1 = new CarouselSwipeableState$processNewAnchors$1(this, continuation);
-        Object obj3 = carouselSwipeableState$processNewAnchors$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = carouselSwipeableState$processNewAnchors$1.label;
-        if (i != 0) {
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object processNewAnchors$constraintlayout_compose_release(java.util.Map<java.lang.Float, ? extends T> r11, java.util.Map<java.lang.Float, ? extends T> r12, kotlin.coroutines.Continuation<? super kotlin.Unit> r13) {
+        /*
+            Method dump skipped, instructions count: 644
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.compose.carousel.CarouselSwipeableState.processNewAnchors$constraintlayout_compose_release(java.util.Map, java.util.Map, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public final Function2<Float, Float, Float> getThresholds$constraintlayout_compose_release() {
@@ -575,13 +357,11 @@ public class CarouselSwipeableState<T> {
         return this.draggableState;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object snapInternalToOffset(float f, Continuation<? super Unit> continuation) {
         Object drag$default = DraggableState.drag$default(this.draggableState, null, new CarouselSwipeableState$snapInternalToOffset$2(f, this, null), continuation, 1, null);
         return drag$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? drag$default : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object animateInternalToOffset(float f, AnimationSpec<Float> animationSpec, Continuation<? super Unit> continuation) {
         Object drag$default = DraggableState.drag$default(this.draggableState, null, new CarouselSwipeableState$animateInternalToOffset$2(this, f, animationSpec, null), continuation, 1, null);
         return drag$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? drag$default : Unit.INSTANCE;
@@ -649,8 +429,7 @@ public class CarouselSwipeableState<T> {
         return collect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collect : Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ Object animateTo$default(CarouselSwipeableState carouselSwipeableState, Object obj, AnimationSpec animationSpec, Continuation continuation, int i, Object obj2) {
+    public static Object animateTo$default(CarouselSwipeableState carouselSwipeableState, Object obj, AnimationSpec animationSpec, Continuation continuation, int i, Object obj2) {
         if (obj2 == null) {
             if ((i & 2) != 0) {
                 animationSpec = carouselSwipeableState.animationSpec;
@@ -666,16 +445,15 @@ public class CarouselSwipeableState<T> {
     }
 
     public final Object performFling(final float f, Continuation<? super Unit> continuation) {
-        Object collect = this.latestNonEmptyAnchorsFlow.collect(new FlowCollector(this) { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$performFling$2
-            final /* synthetic */ CarouselSwipeableState<T> this$0;
+        Object collect = this.latestNonEmptyAnchorsFlow.collect(new FlowCollector(this) {
+            final CarouselSwipeableState<T> this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
             {
                 this.this$0 = this;
             }
 
-            @Override // kotlinx.coroutines.flow.FlowCollector
-            public /* bridge */ /* synthetic */ Object emit(Object obj, Continuation continuation2) {
+            @Override
+            public Object emit(Object obj, Continuation continuation2) {
                 return emit((Map) ((Map) obj), (Continuation<? super Unit>) continuation2);
             }
 
@@ -708,11 +486,9 @@ public class CarouselSwipeableState<T> {
         return coerceIn;
     }
 
-    /* compiled from: CarouselSwipeable.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002JD\u0010\u0003\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00060\u0005\u0012\u0004\u0012\u0002H\u00060\u0004\"\b\b\u0001\u0010\u0006*\u00020\u00012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u0002H\u0006\u0012\u0004\u0012\u00020\f0\u000b¨\u0006\r"}, d2 = {"Landroidx/constraintlayout/compose/carousel/CarouselSwipeableState$Companion;", "", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/constraintlayout/compose/carousel/CarouselSwipeableState;", ExifInterface.GPS_DIRECTION_TRUE, "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "", "confirmStateChange", "Lkotlin/Function1;", "", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -720,30 +496,26 @@ public class CarouselSwipeableState<T> {
         }
 
         public final <T> Saver<CarouselSwipeableState<T>, T> Saver(final AnimationSpec<Float> animationSpec, final Function1<? super T, Boolean> function1) {
-            return SaverKt.Saver(new Function2<SaverScope, CarouselSwipeableState<T>, T>() { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$Companion$Saver$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Object invoke(SaverScope saverScope, Object obj) {
+            return SaverKt.Saver(new Function2<SaverScope, CarouselSwipeableState<T>, T>() {
+                @Override
+                public Object invoke(SaverScope saverScope, Object obj) {
                     return invoke(saverScope, (CarouselSwipeableState) ((CarouselSwipeableState) obj));
                 }
 
                 public final T invoke(SaverScope saverScope, CarouselSwipeableState<T> carouselSwipeableState) {
                     return carouselSwipeableState.getCurrentValue();
                 }
-            }, new Function1<T, CarouselSwipeableState<T>>() { // from class: androidx.constraintlayout.compose.carousel.CarouselSwipeableState$Companion$Saver$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            }, new Function1<T, CarouselSwipeableState<T>>() {
                 {
                     super(1);
                 }
 
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                @Override
+                public Object invoke(Object obj) {
                     return invoke((CarouselSwipeableState$Companion$Saver$2<T>) obj);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
+                @Override
                 public final CarouselSwipeableState<T> invoke(T t) {
                     return new CarouselSwipeableState<>(t, animationSpec, function1);
                 }

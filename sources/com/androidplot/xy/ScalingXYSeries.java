@@ -1,11 +1,9 @@
 package com.androidplot.xy;
-/* loaded from: classes3.dex */
 public class ScalingXYSeries implements XYSeries {
     private Mode mode;
     private double scale;
     private XYSeries series;
 
-    /* loaded from: classes3.dex */
     public enum Mode {
         X_ONLY,
         Y_ONLY,
@@ -18,17 +16,17 @@ public class ScalingXYSeries implements XYSeries {
         this.mode = mode;
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.series.getTitle();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public int size() {
         return this.series.size();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getX(int i) {
         Number x = this.series.getX(i);
         if (this.mode == Mode.X_ONLY || this.mode == Mode.X_AND_Y) {
@@ -40,7 +38,7 @@ public class ScalingXYSeries implements XYSeries {
         return x;
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getY(int i) {
         Number y = this.series.getY(i);
         if (this.mode == Mode.Y_ONLY || this.mode == Mode.X_AND_Y) {

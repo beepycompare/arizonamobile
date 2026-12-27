@@ -26,10 +26,8 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.Arrays;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zay extends GoogleApi implements ModuleInstallClient {
-    public static final /* synthetic */ int zab = 0;
+    public static final int zab = 0;
     private static final Api.ClientKey zac;
     private static final Api.AbstractClientBuilder zad;
     private static final Api zae;
@@ -55,7 +53,7 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         return ApiFeatureRequest.zaa(Arrays.asList(optionalModuleApiArr), z);
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.ModuleInstallClient
+    @Override
     public final Task<ModuleAvailabilityResponse> areModulesAvailable(OptionalModuleApi... optionalModuleApiArr) {
         final ApiFeatureRequest zad2 = zad(false, optionalModuleApiArr);
         if (zad2.getApiFeatures().isEmpty()) {
@@ -65,16 +63,16 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         builder.setFeatures(com.google.android.gms.internal.base.zap.zaa);
         builder.setMethodKey(27301);
         builder.setAutoResolveMissingFeatures(false);
-        builder.run(new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zax
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        builder.run(new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 ((zaf) ((zaz) obj).getService()).zae(new zaj(zay.this, (TaskCompletionSource) obj2), zad2);
             }
         });
         return doRead(builder.build());
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.ModuleInstallClient
+    @Override
     public final Task<Void> deferredInstall(OptionalModuleApi... optionalModuleApiArr) {
         final ApiFeatureRequest zad2 = zad(false, optionalModuleApiArr);
         if (zad2.getApiFeatures().isEmpty()) {
@@ -84,16 +82,16 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         builder.setFeatures(com.google.android.gms.internal.base.zap.zaa);
         builder.setMethodKey(27302);
         builder.setAutoResolveMissingFeatures(false);
-        builder.run(new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zaq
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        builder.run(new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 ((zaf) ((zaz) obj).getService()).zaf(new zak(zay.this, (TaskCompletionSource) obj2), zad2, null);
             }
         });
         return doRead(builder.build());
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.ModuleInstallClient
+    @Override
     public final Task<ModuleInstallIntentResponse> getInstallModulesIntent(OptionalModuleApi... optionalModuleApiArr) {
         final ApiFeatureRequest zad2 = zad(true, optionalModuleApiArr);
         if (zad2.getApiFeatures().isEmpty()) {
@@ -102,16 +100,16 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         TaskApiCall.Builder builder = TaskApiCall.builder();
         builder.setFeatures(com.google.android.gms.internal.base.zap.zaa);
         builder.setMethodKey(27307);
-        builder.run(new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zav
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        builder.run(new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 ((zaf) ((zaz) obj).getService()).zag(new zao(zay.this, (TaskCompletionSource) obj2), zad2);
             }
         });
         return doRead(builder.build());
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.ModuleInstallClient
+    @Override
     public final Task<ModuleInstallResponse> installModules(ModuleInstallRequest moduleInstallRequest) {
         ListenerHolder createListenerHolder;
         final ApiFeatureRequest fromModuleInstallRequest = ApiFeatureRequest.fromModuleInstallRequest(moduleInstallRequest);
@@ -125,9 +123,9 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
             builder.setFeatures(com.google.android.gms.internal.base.zap.zaa);
             builder.setAutoResolveMissingFeatures(true);
             builder.setMethodKey(27304);
-            builder.run(new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zar
-                @Override // com.google.android.gms.common.api.internal.RemoteCall
-                public final /* synthetic */ void accept(Object obj, Object obj2) {
+            builder.run(new RemoteCall() {
+                @Override
+                public final void accept(Object obj, Object obj2) {
                     ((zaf) ((zaz) obj).getService()).zaf(new zal(zay.this, (TaskCompletionSource) obj2), fromModuleInstallRequest, null);
                 }
             });
@@ -141,15 +139,15 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         }
         final zaab zaabVar = new zaab(createListenerHolder);
         final AtomicReference atomicReference = new AtomicReference();
-        RemoteCall remoteCall = new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zas
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        RemoteCall remoteCall = new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 ((zaf) ((zaz) obj).getService()).zaf(new zam(zay.this, atomicReference, (TaskCompletionSource) obj2, listener), fromModuleInstallRequest, zaabVar);
             }
         };
-        RemoteCall remoteCall2 = new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zat
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        RemoteCall remoteCall2 = new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 ((zaf) ((zaz) obj).getService()).zai(new zan(zay.this, (TaskCompletionSource) obj2), zaabVar);
             }
         };
@@ -160,9 +158,9 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         builder2.register(remoteCall);
         builder2.unregister(remoteCall2);
         builder2.setMethodKey(27305);
-        return doRegisterEventListener(builder2.build()).onSuccessTask(new SuccessContinuation() { // from class: com.google.android.gms.common.moduleinstall.internal.zau
-            @Override // com.google.android.gms.tasks.SuccessContinuation
-            public final /* synthetic */ Task then(Object obj) {
+        return doRegisterEventListener(builder2.build()).onSuccessTask(new SuccessContinuation() {
+            @Override
+            public final Task then(Object obj) {
                 Void r1 = (Void) obj;
                 int i = zay.zab;
                 AtomicReference atomicReference2 = atomicReference;
@@ -174,7 +172,7 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         });
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.ModuleInstallClient
+    @Override
     public final Task<Void> releaseModules(OptionalModuleApi... optionalModuleApiArr) {
         final ApiFeatureRequest zad2 = zad(false, optionalModuleApiArr);
         if (zad2.getApiFeatures().isEmpty()) {
@@ -184,16 +182,16 @@ public final class zay extends GoogleApi implements ModuleInstallClient {
         builder.setFeatures(com.google.android.gms.internal.base.zap.zaa);
         builder.setMethodKey(27303);
         builder.setAutoResolveMissingFeatures(false);
-        builder.run(new RemoteCall() { // from class: com.google.android.gms.common.moduleinstall.internal.zaw
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        builder.run(new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 ((zaf) ((zaz) obj).getService()).zah(new zap(zay.this, (TaskCompletionSource) obj2), zad2);
             }
         });
         return doRead(builder.build());
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.ModuleInstallClient
+    @Override
     public final Task<Boolean> unregisterListener(InstallStatusListener installStatusListener) {
         return doUnregisterEventListener(ListenerHolders.createListenerKey(installStatusListener, "InstallStatusListener"), 27306);
     }

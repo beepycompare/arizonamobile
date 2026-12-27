@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="documents_health_flu_vaccine_hours_left">
+        <item quantity="one">Осталось %1$d час</item>
+        <item quantity="few">Осталось %1$d часа</item>
+        <item quantity="many">Осталось %1$d часов</item>
+        <item quantity="other">Осталось %1$d часа</item>
+    </plurals>
     <plurals name="exo_controls_fastforward_by_amount_description">
         <item quantity="one">Fast forward %d second</item>
         <item quantity="other">Fast forward %d seconds</item>

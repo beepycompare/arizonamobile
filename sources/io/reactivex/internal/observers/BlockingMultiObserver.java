@@ -9,7 +9,6 @@ import io.reactivex.internal.util.ExceptionHelper;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes5.dex */
 public final class BlockingMultiObserver<T> extends CountDownLatch implements SingleObserver<T>, CompletableObserver, MaybeObserver<T> {
     volatile boolean cancelled;
     Throwable error;
@@ -28,7 +27,7 @@ public final class BlockingMultiObserver<T> extends CountDownLatch implements Si
         }
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         this.upstream = disposable;
         if (this.cancelled) {
@@ -36,19 +35,19 @@ public final class BlockingMultiObserver<T> extends CountDownLatch implements Si
         }
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSuccess(T t) {
         this.value = t;
         countDown();
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onError(Throwable th) {
         this.error = th;
         countDown();
     }
 
-    @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         countDown();
     }

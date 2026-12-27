@@ -14,9 +14,7 @@ import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class NotificationCompatBuilder implements NotificationBuilderWithBuilderAccessor {
+class NotificationCompatBuilder implements NotificationBuilderWithBuilderAccessor {
     private RemoteViews mBigContentView;
     private final Notification.Builder mBuilder;
     private final NotificationCompat.Builder mBuilderCompat;
@@ -26,8 +24,7 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
     private int mGroupAlertBehavior;
     private RemoteViews mHeadsUpContentView;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationCompatBuilder(NotificationCompat.Builder builder) {
+    NotificationCompatBuilder(NotificationCompat.Builder builder) {
         List<String> list;
         this.mBuilderCompat = builder;
         Context context = builder.mContext;
@@ -181,13 +178,12 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         return arrayList;
     }
 
-    @Override // androidx.core.app.NotificationBuilderWithBuilderAccessor
+    @Override
     public Notification.Builder getBuilder() {
         return this.mBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Context getContext() {
+    Context getContext() {
         return this.mContext;
     }
 
@@ -278,9 +274,7 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         notification.defaults &= -3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -305,7 +299,6 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api26Impl {
         private Api26Impl() {
         }
@@ -339,9 +332,7 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -354,9 +345,7 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 
@@ -377,9 +366,7 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api31Impl {
+    static class Api31Impl {
         private Api31Impl() {
         }
 
@@ -392,7 +379,6 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         }
     }
 
-    /* loaded from: classes2.dex */
     static final class Api36Impl {
         private Api36Impl() {
         }
@@ -402,9 +388,7 @@ public class NotificationCompatBuilder implements NotificationBuilderWithBuilder
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class Api37Impl {
+    static final class Api37Impl {
         private Api37Impl() {
         }
 

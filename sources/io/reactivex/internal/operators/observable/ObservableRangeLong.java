@@ -3,7 +3,6 @@ package io.reactivex.internal.operators.observable;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.internal.observers.BasicIntQueueDisposable;
-/* loaded from: classes5.dex */
 public final class ObservableRangeLong extends Observable<Long> {
     private final long count;
     private final long start;
@@ -13,7 +12,7 @@ public final class ObservableRangeLong extends Observable<Long> {
         this.count = j2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super Long> observer) {
         long j = this.start;
         RangeDisposable rangeDisposable = new RangeDisposable(observer, j, this.count + j);
@@ -21,7 +20,6 @@ public final class ObservableRangeLong extends Observable<Long> {
         rangeDisposable.run();
     }
 
-    /* loaded from: classes5.dex */
     static final class RangeDisposable extends BasicIntQueueDisposable<Long> {
         private static final long serialVersionUID = 396518478098735504L;
         final Observer<? super Long> downstream;
@@ -50,7 +48,7 @@ public final class ObservableRangeLong extends Observable<Long> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public Long poll() throws Exception {
             long j = this.index;
             if (j != this.end) {
@@ -61,28 +59,28 @@ public final class ObservableRangeLong extends Observable<Long> {
             return null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.index == this.end;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.index = this.end;
             lazySet(1);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             set(1);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() != 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 1) != 0) {
                 this.fused = true;

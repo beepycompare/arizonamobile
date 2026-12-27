@@ -26,60 +26,58 @@ import kotlinx.coroutines.internal.Segment;
 import kotlinx.coroutines.internal.SegmentOrClosed;
 import kotlinx.coroutines.internal.Symbol;
 import kotlinx.coroutines.selects.SelectInstance;
-/* compiled from: Semaphore.kt */
 @Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0010\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0006\u0010\u0018\u001a\u00020\u0019J\u000e\u0010\u001a\u001a\u00020\u0016H\u0086@¢\u0006\u0002\u0010\u001bJ\u000e\u0010\u001c\u001a\u00020\u0016H\u0082@¢\u0006\u0002\u0010\u001bJ\u0016\u0010\u001a\u001a\u00020\u00162\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00160\u001eH\u0005Jb\u0010\u001a\u001a\u00020\u0016\"\u0004\b\u0000\u0010\u001f2\u0006\u0010\u001d\u001a\u0002H\u001f2!\u0010 \u001a\u001d\u0012\u0013\u0012\u0011H\u001f¢\u0006\f\b\"\u0012\b\b#\u0012\u0004\b\b(\u001d\u0012\u0004\u0012\u00020\u00190!2!\u0010$\u001a\u001d\u0012\u0013\u0012\u0011H\u001f¢\u0006\f\b\"\u0012\b\b#\u0012\u0004\b\b(\u001d\u0012\u0004\u0012\u00020\u00160!H\u0083\b¢\u0006\u0002\u0010%J\u001e\u0010&\u001a\u00020\u00162\n\u0010'\u001a\u0006\u0012\u0002\b\u00030(2\b\u0010)\u001a\u0004\u0018\u00010\u0001H\u0004J\b\u0010*\u001a\u00020\u0003H\u0002J\u0006\u0010+\u001a\u00020\u0016J\b\u0010,\u001a\u00020\u0016H\u0002J\u0010\u0010-\u001a\u00020\u00192\u0006\u0010\u001d\u001a\u00020.H\u0002J\b\u0010/\u001a\u00020\u0019H\u0002J\f\u00100\u001a\u00020\u0019*\u00020\u0001H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004R\t\u0010\n\u001a\u00020\u000bX\u0082\u0004R\u000f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004R\t\u0010\r\u001a\u00020\u000bX\u0082\u0004R\t\u0010\u000e\u001a\u00020\u000fX\u0082\u0004R\u0011\u0010\u0010\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R&\u0010\u0013\u001a\u001a\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00160\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lkotlinx/coroutines/sync/SemaphoreAndMutexImpl;", "", "permits", "", "acquiredPermits", "<init>", "(II)V", TtmlNode.TAG_HEAD, "Lkotlinx/atomicfu/AtomicRef;", "Lkotlinx/coroutines/sync/SemaphoreSegment;", "deqIdx", "Lkotlinx/atomicfu/AtomicLong;", "tail", "enqIdx", "_availablePermits", "Lkotlinx/atomicfu/AtomicInt;", "availablePermits", "getAvailablePermits", "()I", "onCancellationRelease", "Lkotlin/Function3;", "", "", "Lkotlin/coroutines/CoroutineContext;", "tryAcquire", "", "acquire", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "acquireSlowPath", "waiter", "Lkotlinx/coroutines/CancellableContinuation;", ExifInterface.LONGITUDE_WEST, "suspend", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "onAcquired", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "onAcquireRegFunction", "select", "Lkotlinx/coroutines/selects/SelectInstance;", "ignoredParam", "decPermits", "release", "coerceAvailablePermitsAtMaximum", "addAcquireToQueue", "Lkotlinx/coroutines/Waiter;", "tryResumeNextFromQueue", "tryResumeAcquire", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public class SemaphoreAndMutexImpl {
-    private volatile /* synthetic */ int _availablePermits$volatile;
-    private volatile /* synthetic */ long deqIdx$volatile;
-    private volatile /* synthetic */ long enqIdx$volatile;
-    private volatile /* synthetic */ Object head$volatile;
+    private volatile int _availablePermits$volatile;
+    private volatile long deqIdx$volatile;
+    private volatile long enqIdx$volatile;
+    private volatile Object head$volatile;
     private final Function3<Throwable, Unit, CoroutineContext, Unit> onCancellationRelease;
     private final int permits;
-    private volatile /* synthetic */ Object tail$volatile;
-    private static final /* synthetic */ AtomicReferenceFieldUpdater head$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, Object.class, "head$volatile");
-    private static final /* synthetic */ AtomicLongFieldUpdater deqIdx$volatile$FU = AtomicLongFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, "deqIdx$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater tail$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, Object.class, "tail$volatile");
-    private static final /* synthetic */ AtomicLongFieldUpdater enqIdx$volatile$FU = AtomicLongFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, "enqIdx$volatile");
-    private static final /* synthetic */ AtomicIntegerFieldUpdater _availablePermits$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, "_availablePermits$volatile");
+    private volatile Object tail$volatile;
+    private static final AtomicReferenceFieldUpdater head$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, Object.class, "head$volatile");
+    private static final AtomicLongFieldUpdater deqIdx$volatile$FU = AtomicLongFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, "deqIdx$volatile");
+    private static final AtomicReferenceFieldUpdater tail$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, Object.class, "tail$volatile");
+    private static final AtomicLongFieldUpdater enqIdx$volatile$FU = AtomicLongFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, "enqIdx$volatile");
+    private static final AtomicIntegerFieldUpdater _availablePermits$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(SemaphoreAndMutexImpl.class, "_availablePermits$volatile");
 
-    private final /* synthetic */ long getDeqIdx$volatile() {
+    private final long getDeqIdx$volatile() {
         return this.deqIdx$volatile;
     }
 
-    private final /* synthetic */ long getEnqIdx$volatile() {
+    private final long getEnqIdx$volatile() {
         return this.enqIdx$volatile;
     }
 
-    private final /* synthetic */ Object getHead$volatile() {
+    private final Object getHead$volatile() {
         return this.head$volatile;
     }
 
-    private final /* synthetic */ Object getTail$volatile() {
+    private final Object getTail$volatile() {
         return this.tail$volatile;
     }
 
-    private final /* synthetic */ int get_availablePermits$volatile() {
+    private final int get_availablePermits$volatile() {
         return this._availablePermits$volatile;
     }
 
-    private final /* synthetic */ void setDeqIdx$volatile(long j) {
+    private final void setDeqIdx$volatile(long j) {
         this.deqIdx$volatile = j;
     }
 
-    private final /* synthetic */ void setEnqIdx$volatile(long j) {
+    private final void setEnqIdx$volatile(long j) {
         this.enqIdx$volatile = j;
     }
 
-    private final /* synthetic */ void setHead$volatile(Object obj) {
+    private final void setHead$volatile(Object obj) {
         this.head$volatile = obj;
     }
 
-    private final /* synthetic */ void setTail$volatile(Object obj) {
+    private final void setTail$volatile(Object obj) {
         this.tail$volatile = obj;
     }
 
-    private final /* synthetic */ void set_availablePermits$volatile(int i) {
+    private final void set_availablePermits$volatile(int i) {
         this._availablePermits$volatile = i;
     }
 
@@ -95,8 +93,8 @@ public class SemaphoreAndMutexImpl {
         this.head$volatile = semaphoreSegment;
         this.tail$volatile = semaphoreSegment;
         this._availablePermits$volatile = i - i2;
-        this.onCancellationRelease = new Function3() { // from class: kotlinx.coroutines.sync.SemaphoreAndMutexImpl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function3
+        this.onCancellationRelease = new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SemaphoreAndMutexImpl.onCancellationRelease$lambda$0(SemaphoreAndMutexImpl.this, (Throwable) obj, (Unit) obj2, (CoroutineContext) obj3);
             }
@@ -107,8 +105,7 @@ public class SemaphoreAndMutexImpl {
         return Math.max(_availablePermits$volatile$FU.get(this), 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCancellationRelease$lambda$0(SemaphoreAndMutexImpl semaphoreAndMutexImpl, Throwable th, Unit unit, CoroutineContext coroutineContext) {
+    static final Unit onCancellationRelease$lambda$0(SemaphoreAndMutexImpl semaphoreAndMutexImpl, Throwable th, Unit unit, CoroutineContext coroutineContext) {
         semaphoreAndMutexImpl.release();
         return Unit.INSTANCE;
     }
@@ -175,7 +172,6 @@ public class SemaphoreAndMutexImpl {
         } while (!_availablePermits$volatile$FU.compareAndSet(this, i, this.permits));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean addAcquireToQueue(Waiter waiter) {
         int i;
         Object findSegmentInternal;
@@ -191,27 +187,27 @@ public class SemaphoreAndMutexImpl {
         SemaphoreSegment semaphoreSegment = (SemaphoreSegment) tail$volatile$FU.get(this);
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(semaphoreSegment, j, semaphoreAndMutexImpl$addAcquireToQueue$createNewSegment$1);
-            if (!SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
-                Segment m11576getSegmentimpl = SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+            if (!SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
+                Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
                 while (true) {
                     Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                    if (segment.id >= m11576getSegmentimpl.id) {
+                    if (segment.id >= m11577getSegmentimpl.id) {
                         break loop0;
-                    } else if (!m11576getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                    } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                         break;
-                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11576getSegmentimpl)) {
+                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
                         if (segment.decPointers$kotlinx_coroutines_core()) {
                             segment.remove();
                         }
-                    } else if (m11576getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                        m11576getSegmentimpl.remove();
+                    } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                        m11577getSegmentimpl.remove();
                     }
                 }
             } else {
                 break;
             }
         }
-        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
         i2 = SemaphoreKt.SEGMENT_SIZE;
         int i3 = (int) (andIncrement % i2);
         if (!zzah$$ExternalSyntheticBackportWithForwarding0.m(semaphoreSegment2.getAcquirers(), i3, null, waiter)) {
@@ -260,26 +256,26 @@ public class SemaphoreAndMutexImpl {
         SemaphoreSegment semaphoreSegment = (SemaphoreSegment) head$volatile$FU.get(this);
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(semaphoreSegment, j, semaphoreAndMutexImpl$tryResumeNextFromQueue$createNewSegment$1);
-            if (SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
+            if (SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
                 break;
             }
-            Segment m11576getSegmentimpl = SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+            Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
             while (true) {
                 Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                if (segment.id >= m11576getSegmentimpl.id) {
+                if (segment.id >= m11577getSegmentimpl.id) {
                     break loop0;
-                } else if (!m11576getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                     break;
-                } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11576getSegmentimpl)) {
+                } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
                     if (segment.decPointers$kotlinx_coroutines_core()) {
                         segment.remove();
                     }
-                } else if (m11576getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                    m11576getSegmentimpl.remove();
+                } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                    m11577getSegmentimpl.remove();
                 }
             }
         }
-        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
         semaphoreSegment2.cleanPrev();
         if (semaphoreSegment2.id > j) {
             return false;
@@ -325,7 +321,6 @@ public class SemaphoreAndMutexImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object acquireSlowPath(Continuation<? super Unit> continuation) {
         CancellableContinuationImpl orCreateCancellableContinuation = CancellableContinuationKt.getOrCreateCancellableContinuation(IntrinsicsKt.intercepted(continuation));
         try {
@@ -343,8 +338,7 @@ public class SemaphoreAndMutexImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void acquire(CancellableContinuation<? super Unit> cancellableContinuation) {
+    protected final void acquire(CancellableContinuation<? super Unit> cancellableContinuation) {
         while (decPermits() <= 0) {
             Intrinsics.checkNotNull(cancellableContinuation, "null cannot be cast to non-null type kotlinx.coroutines.Waiter");
             if (addAcquireToQueue((Waiter) cancellableContinuation)) {
@@ -354,8 +348,7 @@ public class SemaphoreAndMutexImpl {
         cancellableContinuation.resume((CancellableContinuation<? super Unit>) Unit.INSTANCE, this.onCancellationRelease);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onAcquireRegFunction(SelectInstance<?> selectInstance, Object obj) {
+    protected final void onAcquireRegFunction(SelectInstance<?> selectInstance, Object obj) {
         while (decPermits() <= 0) {
             Intrinsics.checkNotNull(selectInstance, "null cannot be cast to non-null type kotlinx.coroutines.Waiter");
             if (addAcquireToQueue((Waiter) selectInstance)) {

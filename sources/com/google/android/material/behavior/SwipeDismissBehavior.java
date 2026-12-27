@@ -9,7 +9,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityViewCommand;
 import androidx.customview.widget.ViewDragHelper;
-/* loaded from: classes4.dex */
 public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
     private static final float DEFAULT_ALPHA_END_DISTANCE = 0.5f;
     private static final float DEFAULT_ALPHA_START_DISTANCE = 0.0f;
@@ -30,18 +29,18 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
     float dragDismissThreshold = 0.5f;
     float alphaStartSwipeDistance = 0.0f;
     float alphaEndSwipeDistance = 0.5f;
-    private final ViewDragHelper.Callback dragCallback = new ViewDragHelper.Callback() { // from class: com.google.android.material.behavior.SwipeDismissBehavior.1
+    private final ViewDragHelper.Callback dragCallback = new ViewDragHelper.Callback() {
         private static final int INVALID_POINTER_ID = -1;
         private int activePointerId = -1;
         private int originalCapturedViewLeft;
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public boolean tryCaptureView(View view, int i) {
             int i2 = this.activePointerId;
             return (i2 == -1 || i2 == i) && SwipeDismissBehavior.this.canSwipeDismissView(view);
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewCaptured(View view, int i) {
             this.activePointerId = i;
             this.originalCapturedViewLeft = view.getLeft();
@@ -53,14 +52,14 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewDragStateChanged(int i) {
             if (SwipeDismissBehavior.this.listener != null) {
                 SwipeDismissBehavior.this.listener.onDragStateChanged(i);
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewReleased(View view, float f, float f2) {
             int i;
             boolean z;
@@ -111,12 +110,12 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
             return false;
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int getViewHorizontalDragRange(View view) {
             return view.getWidth();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int clampViewPositionHorizontal(View view, int i, int i2) {
             int width;
             int width2;
@@ -147,12 +146,12 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
             return SwipeDismissBehavior.clamp(width, i, width2);
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int clampViewPositionVertical(View view, int i, int i2) {
             return view.getTop();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
             float width = view.getWidth() * SwipeDismissBehavior.this.alphaStartSwipeDistance;
             float width2 = view.getWidth() * SwipeDismissBehavior.this.alphaEndSwipeDistance;
@@ -167,7 +166,6 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
         }
     };
 
-    /* loaded from: classes4.dex */
     public interface OnDismissListener {
         void onDismiss(View view);
 
@@ -211,7 +209,7 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
         this.sensitivitySet = true;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         boolean onLayoutChild = super.onLayoutChild(coordinatorLayout, v, i);
         if (v.getImportantForAccessibility() == 0) {
@@ -221,7 +219,7 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
         return onLayoutChild;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         boolean z = this.interceptingEvents;
         int actionMasked = motionEvent.getActionMasked();
@@ -240,7 +238,7 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
         return false;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         if (this.viewDragHelper != null) {
             if (this.requestingDisallowInterceptTouchEvent && motionEvent.getActionMasked() == 3) {
@@ -264,7 +262,6 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
         }
     }
 
-    /* loaded from: classes4.dex */
     private class SettleRunnable implements Runnable {
         private final boolean dismiss;
         private final View view;
@@ -274,7 +271,7 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
             this.dismiss = z;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (SwipeDismissBehavior.this.viewDragHelper != null && SwipeDismissBehavior.this.viewDragHelper.continueSettling(true)) {
                 this.view.postOnAnimation(this);
@@ -288,8 +285,8 @@ public class SwipeDismissBehavior<V extends View> extends CoordinatorLayout.Beha
     private void updateAccessibilityActions(View view) {
         ViewCompat.removeAccessibilityAction(view, 1048576);
         if (canSwipeDismissView(view)) {
-            ViewCompat.replaceAccessibilityAction(view, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_DISMISS, null, new AccessibilityViewCommand() { // from class: com.google.android.material.behavior.SwipeDismissBehavior.2
-                @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+            ViewCompat.replaceAccessibilityAction(view, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_DISMISS, null, new AccessibilityViewCommand() {
+                @Override
                 public boolean perform(View view2, AccessibilityViewCommand.CommandArguments commandArguments) {
                     if (SwipeDismissBehavior.this.canSwipeDismissView(view2)) {
                         boolean z = view2.getLayoutDirection() == 1;

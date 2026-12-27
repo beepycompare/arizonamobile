@@ -5,19 +5,15 @@ import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.List;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzmc implements Runnable {
-    final /* synthetic */ String zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ zzr zzc;
-    final /* synthetic */ boolean zzd;
-    final /* synthetic */ com.google.android.gms.internal.measurement.zzcs zze;
-    final /* synthetic */ zznl zzf;
+final class zzmc implements Runnable {
+    final String zza;
+    final String zzb;
+    final zzr zzc;
+    final boolean zzd;
+    final com.google.android.gms.internal.measurement.zzcs zze;
+    final zznl zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmc(zznl zznlVar, String str, String str2, zzr zzrVar, boolean z, com.google.android.gms.internal.measurement.zzcs zzcsVar) {
+    zzmc(zznl zznlVar, String str, String str2, zzr zzrVar, boolean z, com.google.android.gms.internal.measurement.zzcs zzcsVar) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = zzrVar;
@@ -27,8 +23,7 @@ public final class zzmc implements Runnable {
         this.zzf = zznlVar;
     }
 
-    /* JADX WARN: Not initialized variable reg: 3, insn: 0x00b3: MOVE  (r0 I:??[OBJECT, ARRAY]) = (r3 I:??[OBJECT, ARRAY]), block:B:38:0x00b2 */
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Bundle bundle;
         RemoteException e;

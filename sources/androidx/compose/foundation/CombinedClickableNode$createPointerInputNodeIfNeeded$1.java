@@ -1,12 +1,10 @@
 package androidx.compose.foundation;
 
 import androidx.compose.foundation.gestures.PressGestureScope;
-import androidx.compose.foundation.gestures.TapGestureDetectorKt;
 import androidx.compose.ui.geometry.Offset;
 import androidx.compose.ui.hapticfeedback.HapticFeedback;
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType;
 import androidx.compose.ui.input.pointer.PointerInputEventHandler;
-import androidx.compose.ui.input.pointer.PointerInputScope;
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNodeKt;
 import androidx.compose.ui.platform.CompositionLocalsKt;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
@@ -18,90 +16,74 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function0;
-import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
-/* compiled from: Clickable.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class CombinedClickableNode$createPointerInputNodeIfNeeded$1 implements PointerInputEventHandler {
-    final /* synthetic */ CombinedClickableNode this$0;
+    final CombinedClickableNode this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CombinedClickableNode$createPointerInputNodeIfNeeded$1(CombinedClickableNode combinedClickableNode) {
+    CombinedClickableNode$createPointerInputNodeIfNeeded$1(CombinedClickableNode combinedClickableNode) {
         this.this$0 = combinedClickableNode;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0023  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0052 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0053  */
-    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
-        Function1 function1;
-        Function1 function12;
-        Function0 function0;
-        Function0 function02;
-        if (this.this$0.getEnabled()) {
-            function02 = this.this$0.onDoubleClick;
-            if (function02 != null) {
-                final CombinedClickableNode combinedClickableNode = this.this$0;
-                function1 = new Function1() { // from class: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Object invoke(Object obj) {
-                        return CombinedClickableNode$createPointerInputNodeIfNeeded$1.invoke$lambda$0(CombinedClickableNode.this, (Offset) obj);
-                    }
-                };
-                if (this.this$0.getEnabled()) {
-                    function0 = this.this$0.onLongClick;
-                    if (function0 != null) {
-                        final CombinedClickableNode combinedClickableNode2 = this.this$0;
-                        function12 = new Function1() { // from class: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda1
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj) {
-                                return CombinedClickableNode$createPointerInputNodeIfNeeded$1.invoke$lambda$1(CombinedClickableNode.this, (Offset) obj);
-                            }
-                        };
-                        final CombinedClickableNode combinedClickableNode3 = this.this$0;
-                        Object detectTapGestures = TapGestureDetectorKt.detectTapGestures(pointerInputScope, function1, function12, new AnonymousClass3(this.this$0, null), new Function1() { // from class: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda2
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj) {
-                                return CombinedClickableNode$createPointerInputNodeIfNeeded$1.invoke$lambda$2(CombinedClickableNode.this, (Offset) obj);
-                            }
-                        }, continuation);
-                        return detectTapGestures == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectTapGestures : Unit.INSTANCE;
-                    }
-                }
-                function12 = null;
-                final CombinedClickableNode combinedClickableNode32 = this.this$0;
-                Object detectTapGestures2 = TapGestureDetectorKt.detectTapGestures(pointerInputScope, function1, function12, new AnonymousClass3(this.this$0, null), new Function1() { // from class: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Object invoke(Object obj) {
-                        return CombinedClickableNode$createPointerInputNodeIfNeeded$1.invoke$lambda$2(CombinedClickableNode.this, (Offset) obj);
-                    }
-                }, continuation);
-                if (detectTapGestures2 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                }
-            }
-        }
-        function1 = null;
-        if (this.this$0.getEnabled()) {
-        }
-        function12 = null;
-        final CombinedClickableNode combinedClickableNode322 = this.this$0;
-        Object detectTapGestures22 = TapGestureDetectorKt.detectTapGestures(pointerInputScope, function1, function12, new AnonymousClass3(this.this$0, null), new Function1() { // from class: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
-            public final Object invoke(Object obj) {
-                return CombinedClickableNode$createPointerInputNodeIfNeeded$1.invoke$lambda$2(CombinedClickableNode.this, (Offset) obj);
-            }
-        }, continuation);
-        if (detectTapGestures22 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-        }
+    public final java.lang.Object invoke(androidx.compose.ui.input.pointer.PointerInputScope r10, kotlin.coroutines.Continuation<? super kotlin.Unit> r11) {
+        /*
+            r9 = this;
+            androidx.compose.foundation.CombinedClickableNode r0 = r9.this$0
+            boolean r0 = r0.getEnabled()
+            r1 = 0
+            if (r0 == 0) goto L1a
+            androidx.compose.foundation.CombinedClickableNode r0 = r9.this$0
+            kotlin.jvm.functions.Function0 r0 = androidx.compose.foundation.CombinedClickableNode.access$getOnDoubleClick$p(r0)
+            if (r0 == 0) goto L1a
+            androidx.compose.foundation.CombinedClickableNode r0 = r9.this$0
+            androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda0 r2 = new androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda0
+            r2.<init>()
+            r4 = r2
+            goto L1b
+        L1a:
+            r4 = r1
+        L1b:
+            androidx.compose.foundation.CombinedClickableNode r0 = r9.this$0
+            boolean r0 = r0.getEnabled()
+            if (r0 == 0) goto L34
+            androidx.compose.foundation.CombinedClickableNode r0 = r9.this$0
+            kotlin.jvm.functions.Function0 r0 = androidx.compose.foundation.CombinedClickableNode.access$getOnLongClick$p(r0)
+            if (r0 == 0) goto L34
+            androidx.compose.foundation.CombinedClickableNode r0 = r9.this$0
+            androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda1 r2 = new androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda1
+            r2.<init>()
+            r5 = r2
+            goto L35
+        L34:
+            r5 = r1
+        L35:
+            androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$3 r0 = new androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$3
+            androidx.compose.foundation.CombinedClickableNode r2 = r9.this$0
+            r0.<init>(r2, r1)
+            r6 = r0
+            kotlin.jvm.functions.Function3 r6 = (kotlin.jvm.functions.Function3) r6
+            androidx.compose.foundation.CombinedClickableNode r9 = r9.this$0
+            androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda2 r7 = new androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$$ExternalSyntheticLambda2
+            r7.<init>()
+            r3 = r10
+            r8 = r11
+            java.lang.Object r9 = androidx.compose.foundation.gestures.TapGestureDetectorKt.detectTapGestures(r3, r4, r5, r6, r7, r8)
+            java.lang.Object r10 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            if (r9 != r10) goto L53
+            return r9
+        L53:
+            kotlin.Unit r9 = kotlin.Unit.INSTANCE
+            return r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1.invoke(androidx.compose.ui.input.pointer.PointerInputScope, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$0(CombinedClickableNode combinedClickableNode, Offset offset) {
+    static final Unit invoke$lambda$0(CombinedClickableNode combinedClickableNode, Offset offset) {
         Function0 function0;
         function0 = combinedClickableNode.onDoubleClick;
         if (function0 != null) {
@@ -110,8 +92,7 @@ final class CombinedClickableNode$createPointerInputNodeIfNeeded$1 implements Po
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1(CombinedClickableNode combinedClickableNode, Offset offset) {
+    static final Unit invoke$lambda$1(CombinedClickableNode combinedClickableNode, Offset offset) {
         Function0 function0;
         function0 = combinedClickableNode.onLongClick;
         if (function0 != null) {
@@ -123,29 +104,24 @@ final class CombinedClickableNode$createPointerInputNodeIfNeeded$1 implements Po
         return Unit.INSTANCE;
     }
 
-    /* compiled from: Clickable.kt */
     @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/PressGestureScope;", TypedValues.CycleType.S_WAVE_OFFSET, "Landroidx/compose/ui/geometry/Offset;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$3", f = "Clickable.kt", i = {}, l = {1132}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.CombinedClickableNode$createPointerInputNodeIfNeeded$1$3  reason: invalid class name */
-    /* loaded from: classes.dex */
     static final class AnonymousClass3 extends SuspendLambda implements Function3<PressGestureScope, Offset, Continuation<? super Unit>, Object> {
-        /* synthetic */ long J$0;
-        private /* synthetic */ Object L$0;
+        long J$0;
+        private Object L$0;
         int label;
-        final /* synthetic */ CombinedClickableNode this$0;
+        final CombinedClickableNode this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass3(CombinedClickableNode combinedClickableNode, Continuation<? super AnonymousClass3> continuation) {
             super(3, continuation);
             this.this$0 = combinedClickableNode;
         }
 
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Object invoke(PressGestureScope pressGestureScope, Offset offset, Continuation<? super Unit> continuation) {
+        @Override
+        public Object invoke(PressGestureScope pressGestureScope, Offset offset, Continuation<? super Unit> continuation) {
             return m341invoked4ec7I(pressGestureScope, offset.m5113unboximpl(), continuation);
         }
 
-        /* renamed from: invoke-d-4ec7I  reason: not valid java name */
         public final Object m341invoked4ec7I(PressGestureScope pressGestureScope, long j, Continuation<? super Unit> continuation) {
             AnonymousClass3 anonymousClass3 = new AnonymousClass3(this.this$0, continuation);
             anonymousClass3.L$0 = pressGestureScope;
@@ -153,7 +129,7 @@ final class CombinedClickableNode$createPointerInputNodeIfNeeded$1 implements Po
             return anonymousClass3.invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -176,8 +152,7 @@ final class CombinedClickableNode$createPointerInputNodeIfNeeded$1 implements Po
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$2(CombinedClickableNode combinedClickableNode, Offset offset) {
+    static final Unit invoke$lambda$2(CombinedClickableNode combinedClickableNode, Offset offset) {
         if (combinedClickableNode.getEnabled()) {
             combinedClickableNode.getOnClick().invoke();
         }

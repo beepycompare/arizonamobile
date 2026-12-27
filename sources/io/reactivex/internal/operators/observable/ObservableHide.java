@@ -4,18 +4,16 @@ import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class ObservableHide<T> extends AbstractObservableWithUpstream<T, T> {
     public ObservableHide(ObservableSource<T> observableSource) {
         super(observableSource);
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new HideDisposable(observer));
     }
 
-    /* loaded from: classes5.dex */
     static final class HideDisposable<T> implements Observer<T>, Disposable {
         final Observer<? super T> downstream;
         Disposable upstream;
@@ -24,17 +22,17 @@ public final class ObservableHide<T> extends AbstractObservableWithUpstream<T, T
             this.downstream = observer;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -42,17 +40,17 @@ public final class ObservableHide<T> extends AbstractObservableWithUpstream<T, T
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

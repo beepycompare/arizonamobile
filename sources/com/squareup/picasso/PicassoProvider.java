@@ -5,36 +5,35 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
-/* loaded from: classes5.dex */
 public final class PicassoProvider extends ContentProvider {
     static Context context;
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String str, String[] strArr) {
         return 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues contentValues) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
         return 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         context = getContext();
         return true;

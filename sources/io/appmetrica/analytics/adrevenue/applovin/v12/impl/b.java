@@ -22,24 +22,21 @@ import kotlin.collections.ArraysKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class b implements ModuleAdRevenueProcessor {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final a f231a;
+    public final a f230a;
     public final ClientContext b;
 
     public b(a aVar, ClientContext clientContext) {
-        this.f231a = aVar;
+        this.f230a = aVar;
         this.b = clientContext;
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final String getDescription() {
         return "AppLovin";
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final boolean process(Object... objArr) {
         ModuleAdType moduleAdType;
         String str;
@@ -50,7 +47,7 @@ public final class b implements ModuleAdRevenueProcessor {
             Object orNull2 = ArraysKt.getOrNull(objArr, 1);
             Intrinsics.checkNotNull(orNull2, "null cannot be cast to non-null type com.applovin.sdk.AppLovinSdk");
             AppLovinSdk appLovinSdk = (AppLovinSdk) orNull2;
-            this.f231a.getClass();
+            this.f230a.getClass();
             MaxAdFormat format = maxAd.getFormat();
             if (format == null) {
                 moduleAdType = null;

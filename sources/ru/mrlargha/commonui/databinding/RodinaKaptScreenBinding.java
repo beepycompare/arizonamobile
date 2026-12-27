@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class RodinaKaptScreenBinding implements ViewBinding {
     public final Guideline guideline26;
     public final Guideline guideline27;
@@ -56,7 +55,7 @@ public final class RodinaKaptScreenBinding implements ViewBinding {
         this.textView42Top = textView42Top;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

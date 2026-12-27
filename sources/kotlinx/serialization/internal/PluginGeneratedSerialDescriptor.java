@@ -22,9 +22,7 @@ import kotlinx.serialization.KSerializer;
 import kotlinx.serialization.descriptors.SerialDescriptor;
 import kotlinx.serialization.descriptors.SerialKind;
 import kotlinx.serialization.descriptors.StructureKind;
-/* compiled from: PluginGeneratedSerialDescriptor.kt */
 @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u001b\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010\u0018\n\u0000\n\u0002\u0010\"\n\u0002\b\u0003\n\u0002\u0010$\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0011\u0018\u00002\u00020\u00012\u00020\u0002B)\bF\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u001c\u00105\u001a\u0002062\u0006\u00107\u001a\u00020\u00042\b\b\u0002\u00108\u001a\u000209H\u0086\u0080\u0004J\u0012\u0010:\u001a\u0002062\u0006\u0010;\u001a\u00020\u0015H\u0086\u0080\u0004J\u0012\u0010<\u001a\u0002062\u0006\u0010=\u001a\u00020\u0015H\u0086\u0080\u0004J\u0012\u0010>\u001a\u00020\u00012\u0006\u0010?\u001a\u00020\bH\u0096\u0080\u0004J\u0012\u0010@\u001a\u0002092\u0006\u0010?\u001a\u00020\bH\u0096\u0080\u0004J\u0018\u0010A\u001a\b\u0012\u0004\u0012\u00020\u00150\u00142\u0006\u0010?\u001a\u00020\bH\u0096\u0080\u0004J\u0012\u0010B\u001a\u00020\u00042\u0006\u0010?\u001a\u00020\bH\u0096\u0080\u0004J\u0012\u0010C\u001a\u00020\b2\u0006\u00107\u001a\u00020\u0004H\u0096\u0080\u0004J\u0016\u0010D\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\b0'H\u0082\u0080\u0004J\u0014\u0010E\u001a\u0002092\b\u0010F\u001a\u0004\u0018\u00010GH\u0096\u0082\u0004J\n\u0010H\u001a\u00020\bH\u0096\u0080\u0004J\n\u0010I\u001a\u00020\u0004H\u0096\u0080\u0004R\u0015\u0010\u0003\u001a\u00020\u0004X\u0096\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\u0005\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u0006X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u0015\u0010\u0007\u001a\u00020\bX\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\u000f\u001a\u00020\u00108VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u001b\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u00148VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0017R\u000f\u0010\u0018\u001a\u00020\bX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u0017\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00040\u001aX\u0082\u0084\b¢\u0006\u0004\n\u0002\u0010\u001bR\u001f\u0010\u001c\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u001d0\u001aX\u0082\u0084\b¢\u0006\u0004\n\u0002\u0010\u001eR\u0017\u0010\u001f\u001a\n\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u001dX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010 \u001a\u00020!X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u001b\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00040#8VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b$\u0010%R\u001b\u0010&\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\b0'X\u0082\u008e\b¢\u0006\u0002\n\u0000R%\u0010(\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030)0\u001a8BX\u0082\u0084\n¢\u0006\f\n\u0004\b,\u0010-\u001a\u0004\b*\u0010+R!\u0010.\u001a\b\u0012\u0004\u0012\u00020\u00010\u001a8@X\u0080\u0084\n¢\u0006\f\n\u0004\b1\u0010-\u001a\u0004\b/\u00100R\u001b\u00102\u001a\u00020\b8BX\u0082\u0084\n¢\u0006\f\n\u0004\b4\u0010-\u001a\u0004\b3\u0010\u000e¨\u0006J"}, d2 = {"Lkotlinx/serialization/internal/PluginGeneratedSerialDescriptor;", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "Lkotlinx/serialization/internal/CachedNames;", "serialName", "", "generatedSerializer", "Lkotlinx/serialization/internal/GeneratedSerializer;", "elementsCount", "", "<init>", "(Ljava/lang/String;Lkotlinx/serialization/internal/GeneratedSerializer;I)V", "getSerialName", "()Ljava/lang/String;", "getElementsCount", "()I", "kind", "Lkotlinx/serialization/descriptors/SerialKind;", "getKind", "()Lkotlinx/serialization/descriptors/SerialKind;", "annotations", "", "", "getAnnotations", "()Ljava/util/List;", "added", "names", "", "[Ljava/lang/String;", "propertiesAnnotations", "", "[Ljava/util/List;", "classAnnotations", "elementsOptionality", "", "serialNames", "", "getSerialNames", "()Ljava/util/Set;", "indices", "", "childSerializers", "Lkotlinx/serialization/KSerializer;", "getChildSerializers", "()[Lkotlinx/serialization/KSerializer;", "childSerializers$delegate", "Lkotlin/Lazy;", "typeParameterDescriptors", "getTypeParameterDescriptors$kotlinx_serialization_core", "()[Lkotlinx/serialization/descriptors/SerialDescriptor;", "typeParameterDescriptors$delegate", "_hashCode", "get_hashCode", "_hashCode$delegate", "addElement", "", "name", "isOptional", "", "pushAnnotation", "annotation", "pushClassAnnotation", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "getElementDescriptor", FirebaseAnalytics.Param.INDEX, "isElementOptional", "getElementAnnotations", "getElementName", "getElementIndex", "buildIndices", "equals", "other", "", "hashCode", "toString", "kotlinx-serialization-core"}, k = 1, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public class PluginGeneratedSerialDescriptor implements SerialDescriptor, CachedNames {
     private final Lazy _hashCode$delegate;
     private int added;
@@ -54,20 +52,20 @@ public class PluginGeneratedSerialDescriptor implements SerialDescriptor, Cached
         this.propertiesAnnotations = new List[i3];
         this.elementsOptionality = new boolean[i3];
         this.indices = MapsKt.emptyMap();
-        this.childSerializers$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: kotlinx.serialization.internal.PluginGeneratedSerialDescriptor$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.childSerializers$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+            @Override
             public final Object invoke() {
                 return PluginGeneratedSerialDescriptor.childSerializers_delegate$lambda$0(PluginGeneratedSerialDescriptor.this);
             }
         });
-        this.typeParameterDescriptors$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: kotlinx.serialization.internal.PluginGeneratedSerialDescriptor$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        this.typeParameterDescriptors$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+            @Override
             public final Object invoke() {
                 return PluginGeneratedSerialDescriptor.typeParameterDescriptors_delegate$lambda$0(PluginGeneratedSerialDescriptor.this);
             }
         });
-        this._hashCode$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: kotlinx.serialization.internal.PluginGeneratedSerialDescriptor$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this._hashCode$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() {
+            @Override
             public final Object invoke() {
                 int hashCodeImpl;
                 hashCodeImpl = PluginGeneratedSerialDescriptorKt.hashCodeImpl(r0, PluginGeneratedSerialDescriptor.this.getTypeParameterDescriptors$kotlinx_serialization_core());
@@ -76,47 +74,47 @@ public class PluginGeneratedSerialDescriptor implements SerialDescriptor, Cached
         });
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
-    public /* bridge */ boolean isInline() {
+    @Override
+    public boolean isInline() {
         return super.isInline();
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
-    public /* bridge */ boolean isNullable() {
+    @Override
+    public boolean isNullable() {
         return super.isNullable();
     }
 
-    public /* synthetic */ PluginGeneratedSerialDescriptor(String str, GeneratedSerializer generatedSerializer, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public PluginGeneratedSerialDescriptor(String str, GeneratedSerializer generatedSerializer, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(str, (i2 & 2) != 0 ? null : generatedSerializer, i);
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public String getSerialName() {
         return this.serialName;
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public final int getElementsCount() {
         return this.elementsCount;
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public SerialKind getKind() {
         return StructureKind.CLASS.INSTANCE;
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public List<Annotation> getAnnotations() {
         List<Annotation> list = this.classAnnotations;
         return list == null ? CollectionsKt.emptyList() : list;
     }
 
-    @Override // kotlinx.serialization.internal.CachedNames
+    @Override
     public Set<String> getSerialNames() {
         return this.indices.keySet();
     }
 
-    public static final KSerializer[] childSerializers_delegate$lambda$0(PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor) {
+    static final KSerializer[] childSerializers_delegate$lambda$0(PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor) {
         KSerializer<?>[] childSerializers;
         GeneratedSerializer<?> generatedSerializer = pluginGeneratedSerialDescriptor.generatedSerializer;
         return (generatedSerializer == null || (childSerializers = generatedSerializer.childSerializers()) == null) ? PluginHelperInterfacesKt.EMPTY_SERIALIZER_ARRAY : childSerializers;
@@ -130,7 +128,7 @@ public class PluginGeneratedSerialDescriptor implements SerialDescriptor, Cached
         return (SerialDescriptor[]) this.typeParameterDescriptors$delegate.getValue();
     }
 
-    public static final SerialDescriptor[] typeParameterDescriptors_delegate$lambda$0(PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor) {
+    static final SerialDescriptor[] typeParameterDescriptors_delegate$lambda$0(PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor) {
         ArrayList arrayList;
         KSerializer<?>[] typeParametersSerializers;
         GeneratedSerializer<?> generatedSerializer = pluginGeneratedSerialDescriptor.generatedSerializer;
@@ -150,7 +148,7 @@ public class PluginGeneratedSerialDescriptor implements SerialDescriptor, Cached
         return ((Number) this._hashCode$delegate.getValue()).intValue();
     }
 
-    public static /* synthetic */ void addElement$default(PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor, String str, boolean z, int i, Object obj) {
+    public static void addElement$default(PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor, String str, boolean z, int i, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: addElement");
         }
@@ -194,28 +192,28 @@ public class PluginGeneratedSerialDescriptor implements SerialDescriptor, Cached
         list.add(a2);
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public SerialDescriptor getElementDescriptor(int i) {
         return getChildSerializers()[i].getDescriptor();
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public boolean isElementOptional(int i) {
         return this.elementsOptionality[i];
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public List<Annotation> getElementAnnotations(int i) {
         List<Annotation> list = this.propertiesAnnotations[i];
         return list == null ? CollectionsKt.emptyList() : list;
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public String getElementName(int i) {
         return this.names[i];
     }
 
-    @Override // kotlinx.serialization.descriptors.SerialDescriptor
+    @Override
     public int getElementIndex(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
         Integer num = this.indices.get(name);

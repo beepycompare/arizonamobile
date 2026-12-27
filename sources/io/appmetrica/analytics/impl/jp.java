@@ -2,14 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.backport.Consumer;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
-/* loaded from: classes5.dex */
 public final class jp implements Consumer {
+    public final String f1061a = "WebView interface setup failed because javascript is disabled for the WebView.";
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ String f1062a = "WebView interface setup failed because javascript is disabled for the WebView.";
-
-    @Override // io.appmetrica.analytics.coreapi.internal.backport.Consumer
+    @Override
     public final void consume(Object obj) {
-        ((PublicLogger) obj).warning(this.f1062a, new Object[0]);
+        ((PublicLogger) obj).warning(this.f1061a, new Object[0]);
     }
 }

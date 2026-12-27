@@ -2,22 +2,19 @@ package io.appmetrica.analytics.location.impl;
 
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProviderFactory;
-/* loaded from: classes5.dex */
 public final class o implements LocationReceiverProviderFactory {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final q f1345a;
+    public final q f1344a;
 
     public o(q qVar) {
-        this.f1345a = qVar;
+        this.f1344a = qVar;
     }
 
     public final q a() {
-        return this.f1345a;
+        return this.f1344a;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LocationReceiverProviderFactory
+    @Override
     public final LocationReceiverProvider getPassiveLocationReceiverProvider() {
-        return this.f1345a;
+        return this.f1344a;
     }
 }

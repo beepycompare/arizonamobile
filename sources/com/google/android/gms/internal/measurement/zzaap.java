@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzaap extends zzaat {
     private static final zzaap zza = new zzaap(zzaat.zze());
     private final AtomicReference zzb;
@@ -16,18 +14,18 @@ final class zzaap extends zzaat {
         return zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaat
+    @Override
     public final boolean zzb(String str, Level level, boolean z) {
         ((zzaat) this.zzb.get()).zzb(str, level, z);
         return false;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaat
+    @Override
     public final zzabe zzc() {
         return ((zzaat) this.zzb.get()).zzc();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaat
+    @Override
     public final zzzj zzd() {
         return ((zzaat) this.zzb.get()).zzd();
     }

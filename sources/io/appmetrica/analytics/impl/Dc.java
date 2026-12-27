@@ -5,37 +5,33 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.coreutils.internal.services.FrameworkDetector;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class Dc extends Lambda implements Function0 {
+    public final Ec f516a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Ec f517a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public Dc(Ec ec) {
         super(0);
-        this.f517a = ec;
+        this.f516a = ec;
     }
 
-    @Override // kotlin.jvm.functions.Function0
+    @Override
     public final Object invoke() {
-        Vc c0399lf;
-        Ec ec = this.f517a;
+        Vc c0400lf;
+        Ec ec = this.f516a;
         Wc wc = ec.f;
         L9 l9 = ec.b;
-        C0272gh c0272gh = ec.f532a;
+        C0273gh c0273gh = ec.f531a;
         F4 f4 = ec.c;
-        C0684wf c0684wf = ec.d;
+        C0685wf c0685wf = ec.d;
         wc.getClass();
         if (FrameworkDetector.isNative()) {
-            C0291ha i = Na.I.i();
-            Bundle applicationMetaData = i.d.getApplicationMetaData(i.f1016a);
+            C0292ha i = Na.I.i();
+            Bundle applicationMetaData = i.d.getApplicationMetaData(i.f1015a);
             if (StringUtils.isNullOrEmpty(applicationMetaData != null ? applicationMetaData.getString("io.appmetrica.analytics.plugin_id") : null)) {
-                c0399lf = new C0553re();
-                return c0399lf.a();
+                c0400lf = new C0554re();
+                return c0400lf.a();
             }
         }
-        c0399lf = new C0399lf(l9, c0272gh, f4, c0684wf);
-        return c0399lf.a();
+        c0400lf = new C0400lf(l9, c0273gh, f4, c0685wf);
+        return c0400lf.a();
     }
 }

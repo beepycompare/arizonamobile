@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/office_fragment_target" android:background="@drawable/office_fragment_target" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_gravity="end|top" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_14sdp" android:layout_marginTop="@dimen/_4sdp" android:src="@drawable/office_ic_touch" android:contentDescription="@string/blueprint_office_fragment_action" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/_4sdp"/>
+</FrameLayout>

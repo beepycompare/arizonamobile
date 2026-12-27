@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudTrainInstructionBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final CustomCardView trainInstructionCard;
@@ -26,7 +25,7 @@ public final class HudTrainInstructionBinding implements ViewBinding {
         this.trainInstructionTitle = trainInstructionTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

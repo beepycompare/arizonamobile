@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class AnimationMenuBinding implements ViewBinding {
     public final TextView amCategoryTittle;
     public final LinearLayout amExitButton;
@@ -46,7 +45,7 @@ public final class AnimationMenuBinding implements ViewBinding {
         this.exitButtonVc = exitButtonVc;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

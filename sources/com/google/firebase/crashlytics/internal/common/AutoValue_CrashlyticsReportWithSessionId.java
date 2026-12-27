@@ -2,14 +2,12 @@ package com.google.firebase.crashlytics.internal.common;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.io.File;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReportWithSessionId extends CrashlyticsReportWithSessionId {
     private final CrashlyticsReport report;
     private final File reportFile;
     private final String sessionId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_CrashlyticsReportWithSessionId(CrashlyticsReport crashlyticsReport, String str, File file) {
+    AutoValue_CrashlyticsReportWithSessionId(CrashlyticsReport crashlyticsReport, String str, File file) {
         if (crashlyticsReport == null) {
             throw new NullPointerException("Null report");
         }
@@ -24,17 +22,17 @@ final class AutoValue_CrashlyticsReportWithSessionId extends CrashlyticsReportWi
         this.reportFile = file;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.CrashlyticsReportWithSessionId
+    @Override
     public CrashlyticsReport getReport() {
         return this.report;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.CrashlyticsReportWithSessionId
+    @Override
     public String getSessionId() {
         return this.sessionId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.CrashlyticsReportWithSessionId
+    @Override
     public File getReportFile() {
         return this.reportFile;
     }

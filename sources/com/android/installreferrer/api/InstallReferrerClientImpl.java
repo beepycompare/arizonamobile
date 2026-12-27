@@ -14,9 +14,7 @@ import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class InstallReferrerClientImpl extends InstallReferrerClient {
+class InstallReferrerClientImpl extends InstallReferrerClient {
     private static final int PLAY_STORE_MIN_APP_VER = 80837300;
     private static final String SERVICE_ACTION_NAME = "com.google.android.finsky.BIND_GET_INSTALL_REFERRER_SERVICE";
     private static final String SERVICE_NAME = "com.google.android.finsky.externalreferrer.GetInstallReferrerService";
@@ -28,7 +26,6 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
     private ServiceConnection serviceConnection;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ClientState {
         public static final int CLOSED = 3;
         public static final int CONNECTED = 2;
@@ -36,7 +33,6 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
         public static final int DISCONNECTED = 0;
     }
 
-    /* loaded from: classes3.dex */
     private final class InstallReferrerServiceConnection implements ServiceConnection {
         private final InstallReferrerStateListener mListener;
 
@@ -48,7 +44,7 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
             throw new RuntimeException("Please specify a listener to know when setup is done.");
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
             InstallReferrerCommons.logVerbose(InstallReferrerClientImpl.TAG, "Install Referrer service connected.");
             InstallReferrerClientImpl.this.service = IGetInstallReferrerService.Stub.b(iBinder);
@@ -56,7 +52,7 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
             this.mListener.onInstallReferrerSetupFinished(0);
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public void onServiceDisconnected(ComponentName componentName) {
             InstallReferrerCommons.logWarn(InstallReferrerClientImpl.TAG, "Install Referrer service disconnected.");
             InstallReferrerClientImpl.this.service = null;
@@ -73,7 +69,7 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
         return this.mApplicationContext.getPackageManager().getPackageInfo("com.android.vending", 128).versionCode >= PLAY_STORE_MIN_APP_VER;
     }
 
-    @Override // com.android.installreferrer.api.InstallReferrerClient
+    @Override
     public void endConnection() {
         this.clientState = 3;
         if (this.serviceConnection != null) {
@@ -84,7 +80,7 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
         this.service = null;
     }
 
-    @Override // com.android.installreferrer.api.InstallReferrerClient
+    @Override
     public ReferrerDetails getInstallReferrer() throws RemoteException {
         if (!isReady()) {
             throw new IllegalStateException("Service not connected. Please start a connection before using the service.");
@@ -100,12 +96,12 @@ public class InstallReferrerClientImpl extends InstallReferrerClient {
         }
     }
 
-    @Override // com.android.installreferrer.api.InstallReferrerClient
+    @Override
     public boolean isReady() {
         return (this.clientState != 2 || this.service == null || this.serviceConnection == null) ? false : true;
     }
 
-    @Override // com.android.installreferrer.api.InstallReferrerClient
+    @Override
     public void startConnection(InstallReferrerStateListener installReferrerStateListener) {
         if (isReady()) {
             InstallReferrerCommons.logVerbose(TAG, "Service connection is valid. No need to re-initialize.");

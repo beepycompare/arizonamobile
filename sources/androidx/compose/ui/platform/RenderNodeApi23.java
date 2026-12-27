@@ -22,9 +22,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: RenderNodeApi23.android.kt */
 @Metadata(d1 = {"\u0000\u009e\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b)\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0001\u0018\u0000 \u009a\u00012\u00020\u0001:\u0002\u009a\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010p\u001a\u00020qH\u0002J\b\u0010r\u001a\u00020WH\u0002J\b\u0010s\u001a\u00020WH\u0002J\b\u0010t\u001a\u00020\u000eH\u0002J\u001b\u0010u\u001a\u00020q*\u00020\t2\u0006\u0010m\u001a\u00020\u000bH\u0002¢\u0006\u0004\bv\u0010wJ\r\u0010x\u001a\u00020\u0014H\u0000¢\u0006\u0002\byJ\r\u0010z\u001a\u00020WH\u0000¢\u0006\u0002\b{J\u0013\u0010~\u001a\u00020q2\t\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u0001H\u0016J)\u0010\u0081\u0001\u001a\u00020W2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u001c\u001a\u00020\u00142\u0006\u0010\u001f\u001a\u00020\u0014H\u0016J\u0012\u0010\u0082\u0001\u001a\u00020q2\u0007\u0010\u0083\u0001\u001a\u00020\u0014H\u0016J\u0012\u0010\u0084\u0001\u001a\u00020q2\u0007\u0010\u0083\u0001\u001a\u00020\u0014H\u0016J6\u0010\u0085\u0001\u001a\u00020q2\b\u0010\u0086\u0001\u001a\u00030\u0087\u00012\n\u0010\u0088\u0001\u001a\u0005\u0018\u00010\u0089\u00012\u0015\u0010\u008a\u0001\u001a\u0010\u0012\u0005\u0012\u00030\u008c\u0001\u0012\u0004\u0012\u00020q0\u008b\u0001H\u0016J\u0013\u0010\u008d\u0001\u001a\u00020q2\b\u0010\u008e\u0001\u001a\u00030\u008f\u0001H\u0016J\u0013\u0010\u0090\u0001\u001a\u00020q2\b\u0010\u008e\u0001\u001a\u00030\u008f\u0001H\u0016J\u0013\u0010\u0091\u0001\u001a\u00020q2\b\u0010\u0092\u0001\u001a\u00030\u0093\u0001H\u0016J\u0011\u0010\u0094\u0001\u001a\u00020W2\u0006\u0010z\u001a\u00020WH\u0016J\n\u0010\u0095\u0001\u001a\u00030\u0096\u0001H\u0016J\t\u0010\u0097\u0001\u001a\u00020qH\u0016J\t\u0010\u0098\u0001\u001a\u00020qH\u0002J\u0011\u0010\u0099\u0001\u001a\u00020q2\u0006\u0010\b\u001a\u00020\tH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\fR\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u001a\u0010\u0013\u001a\u00020\u0014X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R\u001a\u0010\u0019\u001a\u00020\u0014X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u0016\"\u0004\b\u001b\u0010\u0018R\u001a\u0010\u001c\u001a\u00020\u0014X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u0016\"\u0004\b\u001e\u0010\u0018R\u001a\u0010\u001f\u001a\u00020\u0014X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010\u0016\"\u0004\b!\u0010\u0018R\u0014\u0010\"\u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b#\u0010\u0016R\u0014\u0010$\u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b%\u0010\u0016R\u001c\u0010&\u001a\u0004\u0018\u00010'X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010)\"\u0004\b*\u0010+R$\u0010.\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b/\u00100\"\u0004\b1\u00102R$\u00103\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b4\u00100\"\u0004\b5\u00102R$\u00106\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b7\u00100\"\u0004\b8\u00102R$\u00109\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b:\u00100\"\u0004\b;\u00102R$\u0010<\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b=\u00100\"\u0004\b>\u00102R$\u0010?\u001a\u00020\u00142\u0006\u0010,\u001a\u00020\u00148V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b@\u0010\u0016\"\u0004\bA\u0010\u0018R$\u0010B\u001a\u00020\u00142\u0006\u0010,\u001a\u00020\u00148V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bC\u0010\u0016\"\u0004\bD\u0010\u0018R$\u0010E\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bF\u00100\"\u0004\bG\u00102R$\u0010H\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bI\u00100\"\u0004\bJ\u00102R$\u0010K\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bL\u00100\"\u0004\bM\u00102R$\u0010N\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bO\u00100\"\u0004\bP\u00102R$\u0010Q\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bR\u00100\"\u0004\bS\u00102R$\u0010T\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bU\u00100\"\u0004\bV\u00102R$\u0010X\u001a\u00020W2\u0006\u0010,\u001a\u00020W8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bY\u0010Z\"\u0004\b[\u0010\\R$\u0010]\u001a\u00020W2\u0006\u0010,\u001a\u00020W@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b^\u0010Z\"\u0004\b_\u0010\\R$\u0010`\u001a\u00020-2\u0006\u0010,\u001a\u00020-8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\ba\u00100\"\u0004\bb\u00102R&\u0010d\u001a\u00020c2\u0006\u0010,\u001a\u00020c@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010\f\u001a\u0004\be\u0010\u0016\"\u0004\bf\u0010\u0018R(\u0010h\u001a\u0004\u0018\u00010g2\b\u0010,\u001a\u0004\u0018\u00010g@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bi\u0010j\"\u0004\bk\u0010lR$\u0010m\u001a\u00020\u000b2\u0006\u0010,\u001a\u00020\u000b8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bn\u0010\u0016\"\u0004\bo\u0010\u0018R\u0014\u0010|\u001a\u00020W8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b}\u0010Z¨\u0006\u009b\u0001"}, d2 = {"Landroidx/compose/ui/platform/RenderNodeApi23;", "Landroidx/compose/ui/platform/DeviceRenderNode;", "ownerView", "Landroidx/compose/ui/platform/AndroidComposeView;", "<init>", "(Landroidx/compose/ui/platform/AndroidComposeView;)V", "getOwnerView", "()Landroidx/compose/ui/platform/AndroidComposeView;", "renderNode", "Landroid/view/RenderNode;", "internalCompositingStrategy", "Landroidx/compose/ui/graphics/CompositingStrategy;", "I", "layerPaint", "Landroidx/compose/ui/graphics/Paint;", "uniqueId", "", "getUniqueId", "()J", TtmlNode.LEFT, "", "getLeft", "()I", "setLeft", "(I)V", "top", "getTop", "setTop", TtmlNode.RIGHT, "getRight", "setRight", "bottom", "getBottom", "setBottom", "width", "getWidth", "height", "getHeight", "renderEffect", "Landroidx/compose/ui/graphics/RenderEffect;", "getRenderEffect", "()Landroidx/compose/ui/graphics/RenderEffect;", "setRenderEffect", "(Landroidx/compose/ui/graphics/RenderEffect;)V", "value", "", "scaleX", "getScaleX", "()F", "setScaleX", "(F)V", "scaleY", "getScaleY", "setScaleY", "translationX", "getTranslationX", "setTranslationX", "translationY", "getTranslationY", "setTranslationY", "elevation", "getElevation", "setElevation", "ambientShadowColor", "getAmbientShadowColor", "setAmbientShadowColor", "spotShadowColor", "getSpotShadowColor", "setSpotShadowColor", "rotationZ", "getRotationZ", "setRotationZ", "rotationX", "getRotationX", "setRotationX", "rotationY", "getRotationY", "setRotationY", "cameraDistance", "getCameraDistance", "setCameraDistance", "pivotX", "getPivotX", "setPivotX", "pivotY", "getPivotY", "setPivotY", "", "clipToOutline", "getClipToOutline", "()Z", "setClipToOutline", "(Z)V", "clipToBounds", "getClipToBounds", "setClipToBounds", "alpha", "getAlpha", "setAlpha", "Landroidx/compose/ui/graphics/BlendMode;", "blendMode", "getBlendMode-0nO6VwU", "setBlendMode-s9anfk8", "Landroidx/compose/ui/graphics/ColorFilter;", "colorFilter", "getColorFilter", "()Landroidx/compose/ui/graphics/ColorFilter;", "setColorFilter", "(Landroidx/compose/ui/graphics/ColorFilter;)V", "compositingStrategy", "getCompositingStrategy--NrFUSI", "setCompositingStrategy-aDBOjCE", "updateLayerProperties", "", "requiresCompositingLayer", "requiresLayerPaint", "obtainLayerPaint", "applyCompositingStrategy", "applyCompositingStrategy-Qu9p0E8", "(Landroid/view/RenderNode;I)V", "getLayerType", "getLayerType$ui", "hasOverlappingRendering", "hasOverlappingRendering$ui", "hasDisplayList", "getHasDisplayList", "setOutline", "outline", "Landroid/graphics/Outline;", "setPosition", "offsetLeftAndRight", TypedValues.CycleType.S_WAVE_OFFSET, "offsetTopAndBottom", "record", "canvasHolder", "Landroidx/compose/ui/graphics/CanvasHolder;", "clipPath", "Landroidx/compose/ui/graphics/Path;", "drawBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/Canvas;", "getMatrix", "matrix", "Landroid/graphics/Matrix;", "getInverseMatrix", "drawInto", "canvas", "Landroid/graphics/Canvas;", "setHasOverlappingRendering", "dumpRenderNodeData", "Landroidx/compose/ui/platform/DeviceRenderNodeData;", "discardDisplayList", "discardDisplayListInternal", "verifyShadowColorProperties", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class RenderNodeApi23 implements DeviceRenderNode {
     private static boolean testFailCreateRenderNode;
     private int blendMode;
@@ -43,7 +41,7 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
     public static final int $stable = 8;
     private static boolean needToValidateAccess = true;
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public long getUniqueId() {
         return 0L;
     }
@@ -88,7 +86,7 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         return this.ownerView;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getLeft() {
         return this.left;
     }
@@ -97,7 +95,7 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         this.left = i;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getTop() {
         return this.top;
     }
@@ -106,7 +104,7 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         this.top = i;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getRight() {
         return this.right;
     }
@@ -115,7 +113,7 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         this.right = i;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getBottom() {
         return this.bottom;
     }
@@ -124,77 +122,77 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         this.bottom = i;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getWidth() {
         return getRight() - getLeft();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getHeight() {
         return getBottom() - getTop();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public RenderEffect getRenderEffect() {
         return this.renderEffect;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setRenderEffect(RenderEffect renderEffect) {
         this.renderEffect = renderEffect;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getScaleX() {
         return this.renderNode.getScaleX();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setScaleX(float f) {
         this.renderNode.setScaleX(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getScaleY() {
         return this.renderNode.getScaleY();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setScaleY(float f) {
         this.renderNode.setScaleY(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getTranslationX() {
         return this.renderNode.getTranslationX();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setTranslationX(float f) {
         this.renderNode.setTranslationX(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getTranslationY() {
         return this.renderNode.getTranslationY();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setTranslationY(float f) {
         this.renderNode.setTranslationY(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getElevation() {
         return this.renderNode.getElevation();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setElevation(float f) {
         this.renderNode.setElevation(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getAmbientShadowColor() {
         if (Build.VERSION.SDK_INT >= 28) {
             return RenderNodeVerificationHelper28.INSTANCE.getAmbientShadowColor(this.renderNode);
@@ -202,14 +200,14 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         return -16777216;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setAmbientShadowColor(int i) {
         if (Build.VERSION.SDK_INT >= 28) {
             RenderNodeVerificationHelper28.INSTANCE.setAmbientShadowColor(this.renderNode, i);
         }
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public int getSpotShadowColor() {
         if (Build.VERSION.SDK_INT >= 28) {
             return RenderNodeVerificationHelper28.INSTANCE.getSpotShadowColor(this.renderNode);
@@ -217,138 +215,134 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         return -16777216;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setSpotShadowColor(int i) {
         if (Build.VERSION.SDK_INT >= 28) {
             RenderNodeVerificationHelper28.INSTANCE.setSpotShadowColor(this.renderNode, i);
         }
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getRotationZ() {
         return this.renderNode.getRotation();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setRotationZ(float f) {
         this.renderNode.setRotation(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getRotationX() {
         return this.renderNode.getRotationX();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setRotationX(float f) {
         this.renderNode.setRotationX(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getRotationY() {
         return this.renderNode.getRotationY();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setRotationY(float f) {
         this.renderNode.setRotationY(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getCameraDistance() {
         return -this.renderNode.getCameraDistance();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setCameraDistance(float f) {
         this.renderNode.setCameraDistance(-f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getPivotX() {
         return this.renderNode.getPivotX();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setPivotX(float f) {
         this.renderNode.setPivotX(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getPivotY() {
         return this.renderNode.getPivotY();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setPivotY(float f) {
         this.renderNode.setPivotY(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public boolean getClipToOutline() {
         return this.renderNode.getClipToOutline();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setClipToOutline(boolean z) {
         this.renderNode.setClipToOutline(z);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public boolean getClipToBounds() {
         return this.clipToBounds;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setClipToBounds(boolean z) {
         this.clipToBounds = z;
         this.renderNode.setClipToBounds(z);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public float getAlpha() {
         return this.renderNode.getAlpha();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setAlpha(float f) {
         this.renderNode.setAlpha(f);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
-    /* renamed from: getBlendMode-0nO6VwU */
+    @Override
     public int mo7296getBlendMode0nO6VwU() {
         return this.blendMode;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
-    /* renamed from: setBlendMode-s9anfk8 */
+    @Override
     public void mo7298setBlendModes9anfk8(int i) {
         this.blendMode = i;
         obtainLayerPaint().mo5223setBlendModes9anfk8(i);
         updateLayerProperties();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public ColorFilter getColorFilter() {
         return this.colorFilter;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.colorFilter = colorFilter;
         obtainLayerPaint().setColorFilter(colorFilter);
         updateLayerProperties();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
-    /* renamed from: getCompositingStrategy--NrFUSI */
+    @Override
     public int mo7297getCompositingStrategyNrFUSI() {
         return this.internalCompositingStrategy;
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
-    /* renamed from: setCompositingStrategy-aDBOjCE */
+    @Override
     public void mo7299setCompositingStrategyaDBOjCE(int i) {
         this.internalCompositingStrategy = i;
         updateLayerProperties();
@@ -382,7 +376,6 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         return paint;
     }
 
-    /* renamed from: applyCompositingStrategy-Qu9p0E8  reason: not valid java name */
     private final void m7352applyCompositingStrategyQu9p0E8(RenderNode renderNode, int i) {
         if (CompositingStrategy.m5433equalsimpl0(i, CompositingStrategy.Companion.m5439getOffscreenNrFUSI())) {
             renderNode.setLayerType(2);
@@ -406,17 +399,17 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         return this.renderNode.hasOverlappingRendering();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public boolean getHasDisplayList() {
         return this.renderNode.isValid();
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void setOutline(Outline outline) {
         this.renderNode.setOutline(outline);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public boolean setPosition(int i, int i2, int i3, int i4) {
         setLeft(i);
         setTop(i2);
@@ -425,21 +418,21 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         return this.renderNode.setLeftTopRightBottom(i, i2, i3, i4);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void offsetLeftAndRight(int i) {
         setLeft(getLeft() + i);
         setRight(getRight() + i);
         this.renderNode.offsetLeftAndRight(i);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void offsetTopAndBottom(int i) {
         setTop(getTop() + i);
         setBottom(getBottom() + i);
         this.renderNode.offsetTopAndBottom(i);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void record(CanvasHolder canvasHolder, Path path, Function1<? super Canvas, Unit> function1) {
         DisplayListCanvas start = this.renderNode.start(getWidth(), getHeight());
         android.graphics.Canvas internalCanvas = canvasHolder.getAndroidCanvas().getInternalCanvas();
@@ -457,33 +450,33 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         this.renderNode.end(start);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void getMatrix(Matrix matrix) {
         this.renderNode.getMatrix(matrix);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void getInverseMatrix(Matrix matrix) {
         this.renderNode.getInverseMatrix(matrix);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void drawInto(android.graphics.Canvas canvas) {
         Intrinsics.checkNotNull(canvas, "null cannot be cast to non-null type android.view.DisplayListCanvas");
         ((DisplayListCanvas) canvas).drawRenderNode(this.renderNode);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public boolean setHasOverlappingRendering(boolean z) {
         return this.renderNode.setHasOverlappingRendering(z);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public DeviceRenderNodeData dumpRenderNodeData() {
         return new DeviceRenderNodeData(0L, 0, 0, 0, 0, 0, 0, this.renderNode.getScaleX(), this.renderNode.getScaleY(), this.renderNode.getTranslationX(), this.renderNode.getTranslationY(), this.renderNode.getElevation(), getAmbientShadowColor(), getSpotShadowColor(), this.renderNode.getRotation(), this.renderNode.getRotationX(), this.renderNode.getRotationY(), this.renderNode.getCameraDistance(), this.renderNode.getPivotX(), this.renderNode.getPivotY(), this.renderNode.getClipToOutline(), getClipToBounds(), this.renderNode.getAlpha(), getRenderEffect(), mo7296getBlendMode0nO6VwU(), getColorFilter(), this.internalCompositingStrategy, null);
     }
 
-    @Override // androidx.compose.ui.platform.DeviceRenderNode
+    @Override
     public void discardDisplayList() {
         discardDisplayListInternal();
     }
@@ -499,11 +492,9 @@ public final class RenderNodeApi23 implements DeviceRenderNode {
         }
     }
 
-    /* compiled from: RenderNodeApi23.android.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0004\u001a\u00020\u0005X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Landroidx/compose/ui/platform/RenderNodeApi23$Companion;", "", "<init>", "()V", "testFailCreateRenderNode", "", "getTestFailCreateRenderNode$ui", "()Z", "setTestFailCreateRenderNode$ui", "(Z)V", "needToValidateAccess", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

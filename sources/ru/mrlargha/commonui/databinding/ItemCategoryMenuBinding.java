@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemCategoryMenuBinding implements ViewBinding {
     public final AppCompatTextView btnText;
     private final ConstraintLayout rootView;
@@ -18,7 +17,7 @@ public final class ItemCategoryMenuBinding implements ViewBinding {
         this.btnText = btnText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

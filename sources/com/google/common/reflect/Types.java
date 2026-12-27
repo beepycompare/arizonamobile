@@ -32,14 +32,11 @@ import javax.annotation.CheckForNull;
 import kotlin.text.Typography;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.url._UrlKt;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class Types {
+final class Types {
     private static final Joiner COMMA_JOINER = Joiner.on(", ").useForNull(AbstractJsonLexerKt.NULL);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Type newArrayType(Type componentType) {
+    static Type newArrayType(Type componentType) {
         if (componentType instanceof WildcardType) {
             WildcardType wildcardType = (WildcardType) componentType;
             Type[] lowerBounds = wildcardType.getLowerBounds();
@@ -54,8 +51,7 @@ public final class Types {
         return JavaVersion.CURRENT.newArrayType(componentType);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ParameterizedType newParameterizedTypeWithOwner(@CheckForNull Type ownerType, Class<?> rawType, Type... arguments) {
+    static ParameterizedType newParameterizedTypeWithOwner(@CheckForNull Type ownerType, Class<?> rawType, Type... arguments) {
         if (ownerType == null) {
             return newParameterizedType(rawType, arguments);
         }
@@ -64,23 +60,20 @@ public final class Types {
         return new ParameterizedTypeImpl(ownerType, rawType, arguments);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ParameterizedType newParameterizedType(Class<?> rawType, Type... arguments) {
+    static ParameterizedType newParameterizedType(Class<?> rawType, Type... arguments) {
         return new ParameterizedTypeImpl(ClassOwnership.JVM_BEHAVIOR.getOwnerType(rawType), rawType, arguments);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum ClassOwnership {
-        OWNED_BY_ENCLOSING_CLASS { // from class: com.google.common.reflect.Types.ClassOwnership.1
-            @Override // com.google.common.reflect.Types.ClassOwnership
+    private enum ClassOwnership {
+        OWNED_BY_ENCLOSING_CLASS {
+            @Override
             @CheckForNull
             Class<?> getOwnerType(Class<?> rawType) {
                 return rawType.getEnclosingClass();
             }
         },
-        LOCAL_CLASS_HAS_NO_OWNER { // from class: com.google.common.reflect.Types.ClassOwnership.2
-            @Override // com.google.common.reflect.Types.ClassOwnership
+        LOCAL_CLASS_HAS_NO_OWNER {
+            @Override
             @CheckForNull
             Class<?> getOwnerType(Class<?> rawType) {
                 if (rawType.isLocalClass()) {
@@ -89,7 +82,7 @@ public final class Types {
                 return rawType.getEnclosingClass();
             }
         };
-        
+
         static final ClassOwnership JVM_BEHAVIOR = detectJvmBehavior();
 
         @CheckForNull
@@ -97,7 +90,7 @@ public final class Types {
 
         private static ClassOwnership detectJvmBehavior() {
             ClassOwnership[] values;
-            ParameterizedType parameterizedType = (ParameterizedType) Objects.requireNonNull((ParameterizedType) new C1LocalClass<String>() { // from class: com.google.common.reflect.Types.ClassOwnership.3
+            ParameterizedType parameterizedType = (ParameterizedType) Objects.requireNonNull((ParameterizedType) new C1LocalClass<String>() {
             }.getClass().getGenericSuperclass());
             for (ClassOwnership classOwnership : values()) {
                 if (classOwnership.getOwnerType(C1LocalClass.class) == parameterizedType.getOwnerType()) {
@@ -108,8 +101,7 @@ public final class Types {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <D extends GenericDeclaration> TypeVariable<D> newArtificialTypeVariable(D declaration, String name, Type... bounds) {
+    static <D extends GenericDeclaration> TypeVariable<D> newArtificialTypeVariable(D declaration, String name, Type... bounds) {
         if (bounds.length == 0) {
             bounds = new Type[]{Object.class};
         }
@@ -124,33 +116,31 @@ public final class Types {
         return new WildcardTypeImpl(new Type[]{lowerBound}, new Type[]{Object.class});
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String toString(Type type) {
+    static String toString(Type type) {
         return type instanceof Class ? ((Class) type).getName() : type.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static Type getComponentType(Type type) {
+    static Type getComponentType(Type type) {
         Preconditions.checkNotNull(type);
         final AtomicReference atomicReference = new AtomicReference();
-        new TypeVisitor() { // from class: com.google.common.reflect.Types.1
-            @Override // com.google.common.reflect.TypeVisitor
+        new TypeVisitor() {
+            @Override
             void visitTypeVariable(TypeVariable<?> t) {
                 atomicReference.set(Types.subtypeOfComponentType(t.getBounds()));
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitWildcardType(WildcardType t) {
                 atomicReference.set(Types.subtypeOfComponentType(t.getUpperBounds()));
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitGenericArrayType(GenericArrayType t) {
                 atomicReference.set(t.getGenericComponentType());
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitClass(Class<?> t) {
                 atomicReference.set(t.getComponentType());
             }
@@ -158,7 +148,6 @@ public final class Types {
         return (Type) atomicReference.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @CheckForNull
     public static Type subtypeOfComponentType(Type[] bounds) {
         for (Type type : bounds) {
@@ -176,9 +165,7 @@ public final class Types {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class GenericArrayTypeImpl implements GenericArrayType, Serializable {
+    private static final class GenericArrayTypeImpl implements GenericArrayType, Serializable {
         private static final long serialVersionUID = 0;
         private final Type componentType;
 
@@ -186,7 +173,7 @@ public final class Types {
             this.componentType = JavaVersion.CURRENT.usedInGenericType(componentType);
         }
 
-        @Override // java.lang.reflect.GenericArrayType
+        @Override
         public Type getGenericComponentType() {
             return this.componentType;
         }
@@ -207,9 +194,7 @@ public final class Types {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ParameterizedTypeImpl implements ParameterizedType, Serializable {
+    private static final class ParameterizedTypeImpl implements ParameterizedType, Serializable {
         private static final long serialVersionUID = 0;
         private final ImmutableList<Type> argumentsList;
         @CheckForNull
@@ -225,17 +210,17 @@ public final class Types {
             this.argumentsList = JavaVersion.CURRENT.usedInGenericType(typeArguments);
         }
 
-        @Override // java.lang.reflect.ParameterizedType
+        @Override
         public Type[] getActualTypeArguments() {
             return Types.toArray(this.argumentsList);
         }
 
-        @Override // java.lang.reflect.ParameterizedType
+        @Override
         public Type getRawType() {
             return this.rawType;
         }
 
-        @Override // java.lang.reflect.ParameterizedType
+        @Override
         @CheckForNull
         public Type getOwnerType() {
             return this.ownerType;
@@ -251,8 +236,8 @@ public final class Types {
             ImmutableList<Type> immutableList = this.argumentsList;
             final JavaVersion javaVersion = JavaVersion.CURRENT;
             Objects.requireNonNull(javaVersion);
-            return append.append(joiner.join(Iterables.transform(immutableList, new Function() { // from class: com.google.common.reflect.Types$ParameterizedTypeImpl$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
+            return append.append(joiner.join(Iterables.transform(immutableList, new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return Types.JavaVersion.this.typeName((Type) obj);
                 }
@@ -277,9 +262,7 @@ public final class Types {
         return (TypeVariable) Reflection.newProxy(TypeVariable.class, new TypeVariableInvocationHandler(new TypeVariableImpl(genericDeclaration, name, bounds)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class TypeVariableInvocationHandler implements InvocationHandler {
+    private static final class TypeVariableInvocationHandler implements InvocationHandler {
         private static final ImmutableMap<String, Method> typeVariableMethods;
         private final TypeVariableImpl<?> typeVariableImpl;
 
@@ -302,7 +285,7 @@ public final class Types {
             this.typeVariableImpl = typeVariableImpl;
         }
 
-        @Override // java.lang.reflect.InvocationHandler
+        @Override
         @CheckForNull
         public Object invoke(Object proxy, Method method, @CheckForNull Object[] args) throws Throwable {
             String name = method.getName();
@@ -318,9 +301,7 @@ public final class Types {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class TypeVariableImpl<D extends GenericDeclaration> {
+    private static final class TypeVariableImpl<D extends GenericDeclaration> {
         private final ImmutableList<Type> bounds;
         private final D genericDeclaration;
         private final String name;
@@ -376,27 +357,24 @@ public final class Types {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class WildcardTypeImpl implements WildcardType, Serializable {
+    static final class WildcardTypeImpl implements WildcardType, Serializable {
         private static final long serialVersionUID = 0;
         private final ImmutableList<Type> lowerBounds;
         private final ImmutableList<Type> upperBounds;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public WildcardTypeImpl(Type[] lowerBounds, Type[] upperBounds) {
+        WildcardTypeImpl(Type[] lowerBounds, Type[] upperBounds) {
             Types.disallowPrimitiveType(lowerBounds, "lower bound for wildcard");
             Types.disallowPrimitiveType(upperBounds, "upper bound for wildcard");
             this.lowerBounds = JavaVersion.CURRENT.usedInGenericType(lowerBounds);
             this.upperBounds = JavaVersion.CURRENT.usedInGenericType(upperBounds);
         }
 
-        @Override // java.lang.reflect.WildcardType
+        @Override
         public Type[] getLowerBounds() {
             return Types.toArray(this.lowerBounds);
         }
 
-        @Override // java.lang.reflect.WildcardType
+        @Override
         public Type[] getUpperBounds() {
             return Types.toArray(this.upperBounds);
         }
@@ -428,17 +406,14 @@ public final class Types {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Type[] toArray(Collection<Type> types) {
         return (Type[]) types.toArray(new Type[0]);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Iterable<Type> filterUpperBounds(Iterable<Type> bounds) {
         return Iterables.filter(bounds, Predicates.not(Predicates.equalTo(Object.class)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void disallowPrimitiveType(Type[] types, String usedAs) {
         Class cls;
         for (Type type : types) {
@@ -448,22 +423,18 @@ public final class Types {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Class<?> getArrayClass(Class<?> componentType) {
+    static Class<?> getArrayClass(Class<?> componentType) {
         return Array.newInstance(componentType, 0).getClass();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum JavaVersion {
-        JAVA6 { // from class: com.google.common.reflect.Types.JavaVersion.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Types.JavaVersion
+    enum JavaVersion {
+        JAVA6 {
+            @Override
             public GenericArrayType newArrayType(Type componentType) {
                 return new GenericArrayTypeImpl(componentType);
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             Type usedInGenericType(Type type) {
                 Preconditions.checkNotNull(type);
                 if (type instanceof Class) {
@@ -473,8 +444,8 @@ public final class Types {
                 return type;
             }
         },
-        JAVA7 { // from class: com.google.common.reflect.Types.JavaVersion.2
-            @Override // com.google.common.reflect.Types.JavaVersion
+        JAVA7 {
+            @Override
             Type newArrayType(Type componentType) {
                 if (componentType instanceof Class) {
                     return Types.getArrayClass((Class) componentType);
@@ -482,23 +453,23 @@ public final class Types {
                 return new GenericArrayTypeImpl(componentType);
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             Type usedInGenericType(Type type) {
                 return (Type) Preconditions.checkNotNull(type);
             }
         },
-        JAVA8 { // from class: com.google.common.reflect.Types.JavaVersion.3
-            @Override // com.google.common.reflect.Types.JavaVersion
+        JAVA8 {
+            @Override
             Type newArrayType(Type componentType) {
                 return JAVA7.newArrayType(componentType);
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             Type usedInGenericType(Type type) {
                 return JAVA7.usedInGenericType(type);
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             String typeName(Type type) {
                 try {
                     return (String) Type.class.getMethod("getTypeName", new Class[0]).invoke(type, new Object[0]);
@@ -509,36 +480,35 @@ public final class Types {
                 }
             }
         },
-        JAVA9 { // from class: com.google.common.reflect.Types.JavaVersion.4
-            @Override // com.google.common.reflect.Types.JavaVersion
+        JAVA9 {
+            @Override
             boolean jdkTypeDuplicatesOwnerName() {
                 return false;
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             Type newArrayType(Type componentType) {
                 return JAVA8.newArrayType(componentType);
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             Type usedInGenericType(Type type) {
                 return JAVA8.usedInGenericType(type);
             }
 
-            @Override // com.google.common.reflect.Types.JavaVersion
+            @Override
             String typeName(Type type) {
                 return JAVA8.typeName(type);
             }
         };
-        
+
         static final JavaVersion CURRENT;
 
         boolean jdkTypeDuplicatesOwnerName() {
             return true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public abstract Type newArrayType(Type componentType);
+        abstract Type newArrayType(Type componentType);
 
         abstract Type usedInGenericType(Type type);
 
@@ -547,13 +517,13 @@ public final class Types {
             JavaVersion javaVersion2;
             JavaVersion javaVersion3;
             if (AnnotatedElement.class.isAssignableFrom(TypeVariable.class)) {
-                if (new TypeCapture<Map.Entry<String, int[][]>>() { // from class: com.google.common.reflect.Types.JavaVersion.5
+                if (new TypeCapture<Map.Entry<String, int[][]>>() {
                 }.capture().toString().contains("java.util.Map.java.util.Map")) {
                     CURRENT = javaVersion2;
                 } else {
                     CURRENT = javaVersion3;
                 }
-            } else if (new TypeCapture<int[]>() { // from class: com.google.common.reflect.Types.JavaVersion.6
+            } else if (new TypeCapture<int[]>() {
             }.capture() instanceof Class) {
                 CURRENT = javaVersion;
             } else {
@@ -569,15 +539,12 @@ public final class Types {
             return builder.build();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public String typeName(Type type) {
+        String typeName(Type type) {
             return Types.toString(type);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class NativeTypeVariableEquals<X> {
+    static final class NativeTypeVariableEquals<X> {
         static final boolean NATIVE_TYPE_VARIABLE_ONLY = !NativeTypeVariableEquals.class.getTypeParameters()[0].equals(Types.newArtificialTypeVariable(NativeTypeVariableEquals.class, "X", new Type[0]));
 
         NativeTypeVariableEquals() {

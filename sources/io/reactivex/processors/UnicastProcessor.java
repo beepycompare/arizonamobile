@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class UnicastProcessor<T> extends FlowableProcessor<T> {
     volatile boolean cancelled;
     final boolean delayError;
@@ -194,7 +193,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (this.done || this.cancelled) {
             subscription.cancel();
@@ -203,7 +202,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done || this.cancelled) {
@@ -213,7 +212,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         drain();
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done || this.cancelled) {
@@ -226,7 +225,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         drain();
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done || this.cancelled) {
             return;
@@ -236,7 +235,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         drain();
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         if (!this.once.get() && this.once.compareAndSet(false, true)) {
             subscriber.onSubscribe(this.wip);
@@ -252,29 +251,28 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         EmptySubscription.error(new IllegalStateException("This processor allows only a single Subscriber"), subscriber);
     }
 
-    /* loaded from: classes5.dex */
     final class UnicastQueueSubscription extends BasicIntQueueSubscription<T> {
         private static final long serialVersionUID = -4896760517184205454L;
 
         UnicastQueueSubscription() {
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() {
             return UnicastProcessor.this.queue.poll();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return UnicastProcessor.this.queue.isEmpty();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             UnicastProcessor.this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 UnicastProcessor.this.enableOperatorFusion = true;
@@ -283,7 +281,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
             return 0;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(UnicastProcessor.this.requested, j);
@@ -291,7 +289,7 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (UnicastProcessor.this.cancelled) {
                 return;
@@ -309,12 +307,12 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.downstream.get() != null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         if (this.done) {
             return this.error;
@@ -322,12 +320,12 @@ public final class UnicastProcessor<T> extends FlowableProcessor<T> {
         return null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         return this.done && this.error == null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         return this.done && this.error != null;
     }

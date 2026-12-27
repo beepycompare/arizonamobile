@@ -21,9 +21,7 @@ import ru.mrlargha.arizonaui.databinding.GhettoWarItemBinding;
 import ru.mrlargha.arizonaui.ghetto.data.BandInfo;
 import ru.mrlargha.arizonaui.ghetto.data.CaptureData;
 import ru.mrlargha.arizonaui.ghetto.data.RatingData;
-/* compiled from: WarsAdapter.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u001b\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\u0007\u0010\bJ\u0018\u0010\u0019\u001a\u00020\u00022\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0005H\u0016J\u0018\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00022\u0006\u0010\u001f\u001a\u00020\u0005H\u0016J\b\u0010 \u001a\u00020\u0005H\u0016J\u000e\u0010!\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\nJ\u0014\u0010#\u001a\u00020\u00062\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020\r0\fJ\u0014\u0010$\u001a\u00020\u00062\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u000f0\fJ\u000e\u0010%\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\u0005R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u000f0\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u000f0\fX\u0082\u000e¢\u0006\u0002\n\u0000R \u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00050\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lru/mrlargha/arizonaui/ghetto/WarsAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/arizonaui/ghetto/WarItemViewHolder;", "onClick", "Lkotlin/Function1;", "", "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "data", "Lru/mrlargha/arizonaui/ghetto/data/BandInfo;", "top", "", "Lru/mrlargha/arizonaui/ghetto/data/RatingData;", "meetings", "Lru/mrlargha/arizonaui/ghetto/data/CaptureData;", "meetingsOwns", "items", "", "getItems", "()Ljava/util/List;", "setItems", "(Ljava/util/List;)V", "estateColor", "descColor", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "getItemCount", "setInfo", "info", "setTop", "setMeetings", "setInfoCount", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class WarsAdapter extends RecyclerView.Adapter<WarItemViewHolder> {
     private BandInfo data;
     private final int descColor;
@@ -34,7 +32,6 @@ public final class WarsAdapter extends RecyclerView.Adapter<WarItemViewHolder> {
     private final Function1<Integer, Unit> onClick;
     private List<RatingData> top;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public WarsAdapter(Function1<? super Integer, Unit> onClick) {
         Intrinsics.checkNotNullParameter(onClick, "onClick");
         this.onClick = onClick;
@@ -56,7 +53,7 @@ public final class WarsAdapter extends RecyclerView.Adapter<WarItemViewHolder> {
         this.items = list;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public WarItemViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.ghetto_war_item, parent, false);
@@ -64,7 +61,7 @@ public final class WarsAdapter extends RecyclerView.Adapter<WarItemViewHolder> {
         return new WarItemViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(WarItemViewHolder holder, int i) {
         int i2;
         String str;
@@ -245,8 +242,8 @@ public final class WarsAdapter extends RecyclerView.Adapter<WarItemViewHolder> {
                 binding.itemDesc.setText(str2);
                 binding.card1.setCardBackgroundColor(parseColor);
             }
-            binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.WarsAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            binding.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     WarsAdapter.onBindViewHolder$lambda$0$6(WarsAdapter.this, intValue, view);
                 }
@@ -254,12 +251,11 @@ public final class WarsAdapter extends RecyclerView.Adapter<WarItemViewHolder> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$6(WarsAdapter warsAdapter, int i, View view) {
         warsAdapter.onClick.invoke(Integer.valueOf(i));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.items.size();
     }

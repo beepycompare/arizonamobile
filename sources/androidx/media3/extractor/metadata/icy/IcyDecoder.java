@@ -10,7 +10,6 @@ import java.nio.charset.CharsetDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public final class IcyDecoder extends SimpleMetadataDecoder {
     private static final Pattern METADATA_ELEMENT = Pattern.compile("(.+?)='(.*?)';", 32);
     private static final String STREAM_KEY_NAME = "streamtitle";
@@ -18,7 +17,7 @@ public final class IcyDecoder extends SimpleMetadataDecoder {
     private final CharsetDecoder utf8Decoder = StandardCharsets.UTF_8.newDecoder();
     private final CharsetDecoder iso88591Decoder = StandardCharsets.ISO_8859_1.newDecoder();
 
-    @Override // androidx.media3.extractor.metadata.SimpleMetadataDecoder
+    @Override
     protected Metadata decode(MetadataInputBuffer metadataInputBuffer, ByteBuffer byteBuffer) {
         String decodeToString = decodeToString(byteBuffer);
         byte[] bArr = new byte[byteBuffer.limit()];

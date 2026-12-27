@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaf implements zzao {
     private final boolean zza;
 
@@ -27,32 +25,32 @@ public final class zzaf implements zzao {
         return String.valueOf(this.zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final String zzc() {
         return Boolean.toString(this.zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Double zzd() {
         return Double.valueOf(true != this.zza ? FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE : 1.0d);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Boolean zze() {
         return Boolean.valueOf(this.zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Iterator zzf() {
         return null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzt() {
         return new zzaf(Boolean.valueOf(this.zza));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzcG(String str, zzg zzgVar, List list) {
         boolean equals = "toString".equals(str);
         boolean z = this.zza;

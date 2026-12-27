@@ -13,33 +13,28 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Job;
 import ru.mrlargha.commonui.core.SAMPUIElement;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SelectorScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.selector.presentation.SelectorScreen$startTimer$1", f = "SelectorScreen.kt", i = {}, l = {123}, m = "invokeSuspend", n = {}, nl = {124}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class SelectorScreen$startTimer$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class SelectorScreen$startTimer$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ SelectorScreen this$0;
+    final SelectorScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SelectorScreen$startTimer$1(SelectorScreen selectorScreen, Continuation<? super SelectorScreen$startTimer$1> continuation) {
+    SelectorScreen$startTimer$1(SelectorScreen selectorScreen, Continuation<? super SelectorScreen$startTimer$1> continuation) {
         super(2, continuation);
         this.this$0 = selectorScreen;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SelectorScreen$startTimer$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SelectorScreen$startTimer$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         int i;
         int i2;

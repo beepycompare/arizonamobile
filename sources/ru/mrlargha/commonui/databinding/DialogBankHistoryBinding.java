@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class DialogBankHistoryBinding implements ViewBinding {
     public final CustomCardView dialogBankHistoryClose;
     public final TextView dialogBankHistoryEmpty;
@@ -47,7 +46,7 @@ public final class DialogBankHistoryBinding implements ViewBinding {
         this.dialogBankHistoryTitle = dialogBankHistoryTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

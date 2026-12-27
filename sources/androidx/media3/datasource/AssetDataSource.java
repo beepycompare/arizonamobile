@@ -10,7 +10,6 @@ import com.google.common.base.Preconditions;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes2.dex */
 public final class AssetDataSource extends BaseDataSource {
     private final AssetManager assetManager;
     private long bytesRemaining;
@@ -18,7 +17,6 @@ public final class AssetDataSource extends BaseDataSource {
     private boolean opened;
     private Uri uri;
 
-    /* loaded from: classes2.dex */
     public static final class AssetDataSourceException extends DataSourceException {
         @Deprecated
         public AssetDataSourceException(IOException iOException) {
@@ -35,7 +33,7 @@ public final class AssetDataSource extends BaseDataSource {
         this.assetManager = context.getAssets();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws AssetDataSourceException {
         try {
             Uri uri = dataSpec.uri;
@@ -71,7 +69,7 @@ public final class AssetDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws AssetDataSourceException {
         if (i2 == 0) {
             return 0;
@@ -99,12 +97,12 @@ public final class AssetDataSource extends BaseDataSource {
         return read;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws AssetDataSourceException {
         this.uri = null;
         try {

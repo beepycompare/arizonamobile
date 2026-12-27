@@ -11,7 +11,6 @@ import androidx.media3.exoplayer.source.SampleStream;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public abstract class BaseRenderer implements Renderer, RendererCapabilities {
     private Clock clock;
     private RendererConfiguration configuration;
@@ -32,17 +31,17 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
     private long readingPositionUs = Long.MIN_VALUE;
     private Timeline timeline = Timeline.EMPTY;
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final RendererCapabilities getCapabilities() {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public MediaClock getMediaClock() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
     }
 
@@ -52,15 +51,13 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
     protected void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onInit() {
+    protected void onInit() {
     }
 
     protected void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onRelease() {
+    protected void onRelease() {
     }
 
     protected void onReset() {
@@ -72,15 +69,13 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
     protected void onStopped() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
+    protected void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onTimelineChanged(Timeline timeline) {
+    protected void onTimelineChanged(Timeline timeline) {
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsMixedMimeTypeAdaptation() throws ExoPlaybackException {
         return 0;
     }
@@ -89,12 +84,12 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         this.trackType = i;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer, androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final int getTrackType() {
         return this.trackType;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void init(int i, PlayerId playerId, Clock clock) {
         this.index = i;
         this.playerId = playerId;
@@ -102,12 +97,12 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         onInit();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final int getState() {
         return this.state;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void enable(RendererConfiguration rendererConfiguration, Format[] formatArr, SampleStream sampleStream, long j, boolean z, boolean z2, long j2, long j3, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         Preconditions.checkState(this.state == 0);
         this.configuration = rendererConfiguration;
@@ -118,14 +113,14 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         resetPosition(j2, z, true);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void start() throws ExoPlaybackException {
         Preconditions.checkState(this.state == 1);
         this.state = 2;
         onStarted();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void replaceStream(Format[] formatArr, SampleStream sampleStream, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         Preconditions.checkState(!this.streamIsFinal);
         this.stream = sampleStream;
@@ -138,37 +133,37 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         onStreamChanged(formatArr, j, j2, mediaPeriodId);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final SampleStream getStream() {
         return this.stream;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final boolean hasReadStreamToEnd() {
         return this.readingPositionUs == Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final long getReadingPositionUs() {
         return this.readingPositionUs;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void setCurrentStreamFinal() {
         this.streamIsFinal = true;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final boolean isCurrentStreamFinal() {
         return this.streamIsFinal;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void maybeThrowStreamError() throws IOException {
         ((SampleStream) Preconditions.checkNotNull(this.stream)).maybeThrowError();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void setTimeline(Timeline timeline) {
         if (Objects.equals(this.timeline, timeline)) {
             return;
@@ -177,7 +172,7 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         onTimelineChanged(timeline);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void resetPosition(long j, boolean z) throws ExoPlaybackException {
         resetPosition(j, false, z);
     }
@@ -192,14 +187,14 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         onPositionReset(j, z, z2);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void stop() {
         Preconditions.checkState(this.state == 2);
         this.state = 1;
         onStopped();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void disable() {
         Preconditions.checkState(this.state == 1);
         this.formatHolder.clear();
@@ -211,56 +206,51 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         this.mediaPeriodId = null;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void reset() {
         Preconditions.checkState(this.state == 0);
         this.formatHolder.clear();
         onReset();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final void release() {
         Preconditions.checkState(this.state == 0);
         onRelease();
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final void setListener(RendererCapabilities.Listener listener) {
         synchronized (this.lock) {
             this.rendererCapabilitiesListener = listener;
         }
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final void clearListener() {
         synchronized (this.lock) {
             this.rendererCapabilitiesListener = null;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final long getLastResetPositionUs() {
+    protected final long getLastResetPositionUs() {
         return this.lastResetPositionUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final long getStreamOffsetUs() {
+    protected final long getStreamOffsetUs() {
         return this.streamOffsetUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final FormatHolder getFormatHolder() {
+    protected final FormatHolder getFormatHolder() {
         this.formatHolder.clear();
         return this.formatHolder;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Format[] getStreamFormats() {
+    protected final Format[] getStreamFormats() {
         return (Format[]) Preconditions.checkNotNull(this.streamFormats);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final RendererConfiguration getConfiguration() {
+    protected final RendererConfiguration getConfiguration() {
         return (RendererConfiguration) Preconditions.checkNotNull(this.configuration);
     }
 
@@ -268,33 +258,27 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         return this.index;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final PlayerId getPlayerId() {
+    protected final PlayerId getPlayerId() {
         return (PlayerId) Preconditions.checkNotNull(this.playerId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Clock getClock() {
+    protected final Clock getClock() {
         return (Clock) Preconditions.checkNotNull(this.clock);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Timeline getTimeline() {
+    protected final Timeline getTimeline() {
         return this.timeline;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final MediaSource.MediaPeriodId getMediaPeriodId() {
+    protected final MediaSource.MediaPeriodId getMediaPeriodId() {
         return this.mediaPeriodId;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final ExoPlaybackException createRendererException(Throwable th, Format format, int i) {
+    protected final ExoPlaybackException createRendererException(Throwable th, Format format, int i) {
         return createRendererException(th, format, false, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final ExoPlaybackException createRendererException(Throwable th, Format format, boolean z, int i) {
+    protected final ExoPlaybackException createRendererException(Throwable th, Format format, boolean z, int i) {
         int i2;
         if (format != null && !this.throwRendererExceptionIsExecuting) {
             this.throwRendererExceptionIsExecuting = true;
@@ -310,8 +294,7 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         return ExoPlaybackException.createForRenderer(th, getName(), getIndex(), format, i2, this.mediaPeriodId, z, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int readSource(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
+    protected final int readSource(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
         int readData = ((SampleStream) Preconditions.checkNotNull(this.stream)).readData(formatHolder, decoderInputBuffer, i);
         if (readData != -4) {
             if (readData == -5) {
@@ -331,18 +314,15 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int skipSource(long j) {
+    protected int skipSource(long j) {
         return ((SampleStream) Preconditions.checkNotNull(this.stream)).skipData(j - this.streamOffsetUs);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isSourceReady() {
+    protected final boolean isSourceReady() {
         return hasReadStreamToEnd() ? this.streamIsFinal : ((SampleStream) Preconditions.checkNotNull(this.stream)).isReady();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onRendererCapabilitiesChanged() {
+    protected final void onRendererCapabilitiesChanged() {
         RendererCapabilities.Listener listener;
         synchronized (this.lock) {
             listener = this.rendererCapabilitiesListener;

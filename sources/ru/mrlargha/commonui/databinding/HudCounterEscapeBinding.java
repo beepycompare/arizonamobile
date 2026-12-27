@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView;
-/* loaded from: classes6.dex */
 public final class HudCounterEscapeBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final ArizonaGradientTextView tvFirst;
@@ -21,7 +20,7 @@ public final class HudCounterEscapeBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

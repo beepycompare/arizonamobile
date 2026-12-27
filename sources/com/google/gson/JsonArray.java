@@ -6,7 +6,6 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class JsonArray extends JsonElement implements Iterable<JsonElement> {
     private final ArrayList<JsonElement> elements;
 
@@ -18,7 +17,7 @@ public final class JsonArray extends JsonElement implements Iterable<JsonElement
         this.elements = new ArrayList<>(i);
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public JsonArray deepCopy() {
         if (!this.elements.isEmpty()) {
             JsonArray jsonArray = new JsonArray(this.elements.size());
@@ -86,7 +85,7 @@ public final class JsonArray extends JsonElement implements Iterable<JsonElement
         return this.elements.isEmpty();
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<JsonElement> iterator() {
         return this.elements.iterator();
     }
@@ -103,63 +102,63 @@ public final class JsonArray extends JsonElement implements Iterable<JsonElement
         throw new IllegalStateException("Array must have size 1, but has size " + size);
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public Number getAsNumber() {
         return getAsSingleElement().getAsNumber();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public String getAsString() {
         return getAsSingleElement().getAsString();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public double getAsDouble() {
         return getAsSingleElement().getAsDouble();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public BigDecimal getAsBigDecimal() {
         return getAsSingleElement().getAsBigDecimal();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public BigInteger getAsBigInteger() {
         return getAsSingleElement().getAsBigInteger();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public float getAsFloat() {
         return getAsSingleElement().getAsFloat();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public long getAsLong() {
         return getAsSingleElement().getAsLong();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public int getAsInt() {
         return getAsSingleElement().getAsInt();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public byte getAsByte() {
         return getAsSingleElement().getAsByte();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     @Deprecated
     public char getAsCharacter() {
         return getAsSingleElement().getAsCharacter();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public short getAsShort() {
         return getAsSingleElement().getAsShort();
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public boolean getAsBoolean() {
         return getAsSingleElement().getAsBoolean();
     }

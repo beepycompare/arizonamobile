@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.databinding.ItemInfoCostBinding;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class WorkshopCostButtonsBinding implements ViewBinding {
     public final Button btnPaintItem;
     public final ItemInfoCostBinding costFieldPainting;
@@ -21,7 +20,7 @@ public final class WorkshopCostButtonsBinding implements ViewBinding {
         this.costFieldPainting = itemInfoCostBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

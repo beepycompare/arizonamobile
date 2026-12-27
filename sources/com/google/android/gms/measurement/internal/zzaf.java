@@ -4,22 +4,19 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaf extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzaf> CREATOR = new zzag();
     public final long zza;
     public final int zzb;
     public final long zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaf(long j, int i, long j2) {
+    zzaf(long j, int i, long j2) {
         this.zza = j;
         this.zzb = i;
         this.zzc = j2;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         long j = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

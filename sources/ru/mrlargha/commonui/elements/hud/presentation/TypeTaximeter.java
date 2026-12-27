@@ -6,14 +6,10 @@ import kotlin.Metadata;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: HudConstants.kt */
-@Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b2\b\u0086\u0081\u0002\u0018\u0000 42\b\u0012\u0004\u0012\u00020\u00000\u0001:\u00014B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010j\u0002\b\u0011j\u0002\b\u0012j\u0002\b\u0013j\u0002\b\u0014j\u0002\b\u0015j\u0002\b\u0016j\u0002\b\u0017j\u0002\b\u0018j\u0002\b\u0019j\u0002\b\u001aj\u0002\b\u001bj\u0002\b\u001cj\u0002\b\u001dj\u0002\b\u001ej\u0002\b\u001fj\u0002\b j\u0002\b!j\u0002\b\"j\u0002\b#j\u0002\b$j\u0002\b%j\u0002\b&j\u0002\b'j\u0002\b(j\u0002\b)j\u0002\b*j\u0002\b+j\u0002\b,j\u0002\b-j\u0002\b.j\u0002\b/j\u0002\b0j\u0002\b1j\u0002\b2j\u0002\b3¨\u00065"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeter;", "", TtmlNode.ATTR_ID, "", "<init>", "(Ljava/lang/String;II)V", "getId", "()I", "TAXI", "BUS", "TRUCK", "DELIVERY", "DRIFT_POINT", "HALLOWEEN", "DEMORGAN", "ARMY_SECOND", "EASTER_RELAY", "FARMER_HEALTH", "SOCCER_GOALS", "EASTER_CHICKEN", "AIRPLANE", "RECORDING", "INTERCEPTION_DATA", "KILLING_ALIENS", "SPACE_RACE_1", "SPACE_RACE_2", "HEIGHT", "NOISE_LEVEL", "ACCUMULATED_ENERGY", "DISTANCE_TO_HOME", "BUS_CONDITION", "KILLED_ZOMBIES", "ZOMBIE_MODE", "HALLOWEENS_COINS", "LORD_RINGS", "GHOSTS", "FRANCLIN_STEIN", "CONDITION_SLED", "BROKING_ICE", "DELIVERY_GIFTS", "NEW_YEAR_TAXI", "SEARCH_CRYSTALS", "ROLLING_SNOWBALL", "CONDITION_PACKAGE", "BASE_JUMPING", "SUPPLY", "SHOOTING_GALLERY", "COMBINE_CONDITION", "ESCAPE", "TOFU_COOLING", "RACE_POSITION", "DRIFT", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b<\b\u0086\u0081\u0002\u0018\u0000 >2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001>B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010j\u0002\b\u0011j\u0002\b\u0012j\u0002\b\u0013j\u0002\b\u0014j\u0002\b\u0015j\u0002\b\u0016j\u0002\b\u0017j\u0002\b\u0018j\u0002\b\u0019j\u0002\b\u001aj\u0002\b\u001bj\u0002\b\u001cj\u0002\b\u001dj\u0002\b\u001ej\u0002\b\u001fj\u0002\b j\u0002\b!j\u0002\b\"j\u0002\b#j\u0002\b$j\u0002\b%j\u0002\b&j\u0002\b'j\u0002\b(j\u0002\b)j\u0002\b*j\u0002\b+j\u0002\b,j\u0002\b-j\u0002\b.j\u0002\b/j\u0002\b0j\u0002\b1j\u0002\b2j\u0002\b3j\u0002\b4j\u0002\b5j\u0002\b6j\u0002\b7j\u0002\b8j\u0002\b9j\u0002\b:j\u0002\b;j\u0002\b<j\u0002\b=¨\u0006?"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeter;", "", TtmlNode.ATTR_ID, "", "<init>", "(Ljava/lang/String;II)V", "getId", "()I", "TAXI", "BUS", "TRUCK", "DELIVERY", "DRIFT_POINT", "HALLOWEEN", "DEMORGAN", "ARMY_SECOND", "EASTER_RELAY", "FARMER_HEALTH", "SOCCER_GOALS", "EASTER_CHICKEN", "AIRPLANE", "RECORDING", "INTERCEPTION_DATA", "KILLING_ALIENS", "SPACE_RACE_1", "SPACE_RACE_2", "HEIGHT", "NOISE_LEVEL", "ACCUMULATED_ENERGY", "DISTANCE_TO_HOME", "BUS_CONDITION", "KILLED_ZOMBIES", "ZOMBIE_MODE", "HALLOWEENS_COINS", "LORD_RINGS", "GHOSTS", "FRANCLIN_STEIN", "CONDITION_SLED", "BROKING_ICE", "DELIVERY_GIFTS", "NEW_YEAR_TAXI", "SEARCH_CRYSTALS", "ROLLING_SNOWBALL", "CONDITION_PACKAGE", "BASE_JUMPING", "SUPPLY", "SHOOTING_GALLERY", "COMBINE_CONDITION", "ESCAPE", "TOFU_COOLING", "RACE_POSITION", "DRIFT", "FIRE_FIGHTER_GATHERING", "FIRE_FIGHTER_CHECK", "FIRE_FIGHTER_CHECKING", "WEREWOLF_HUMAN", "WEREWOLF", "PLAGUE_ZONE", "PLAGUE_SHIP", "GHOST_RIFT", "EPIDEMIC_ZONE", "TEAM_SCORE", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class TypeTaximeter {
-    private static final /* synthetic */ EnumEntries $ENTRIES;
-    private static final /* synthetic */ TypeTaximeter[] $VALUES;
+    private static final EnumEntries $ENTRIES;
+    private static final TypeTaximeter[] $VALUES;
     public static final Companion Companion;
     private final int id;
     public static final TypeTaximeter TAXI = new TypeTaximeter("TAXI", 0, 0);
@@ -60,9 +56,19 @@ public final class TypeTaximeter {
     public static final TypeTaximeter TOFU_COOLING = new TypeTaximeter("TOFU_COOLING", 41, 42);
     public static final TypeTaximeter RACE_POSITION = new TypeTaximeter("RACE_POSITION", 42, 43);
     public static final TypeTaximeter DRIFT = new TypeTaximeter("DRIFT", 43, 44);
+    public static final TypeTaximeter FIRE_FIGHTER_GATHERING = new TypeTaximeter("FIRE_FIGHTER_GATHERING", 44, 45);
+    public static final TypeTaximeter FIRE_FIGHTER_CHECK = new TypeTaximeter("FIRE_FIGHTER_CHECK", 45, 46);
+    public static final TypeTaximeter FIRE_FIGHTER_CHECKING = new TypeTaximeter("FIRE_FIGHTER_CHECKING", 46, 47);
+    public static final TypeTaximeter WEREWOLF_HUMAN = new TypeTaximeter("WEREWOLF_HUMAN", 47, 48);
+    public static final TypeTaximeter WEREWOLF = new TypeTaximeter("WEREWOLF", 48, 49);
+    public static final TypeTaximeter PLAGUE_ZONE = new TypeTaximeter("PLAGUE_ZONE", 49, 50);
+    public static final TypeTaximeter PLAGUE_SHIP = new TypeTaximeter("PLAGUE_SHIP", 50, 51);
+    public static final TypeTaximeter GHOST_RIFT = new TypeTaximeter("GHOST_RIFT", 51, 52);
+    public static final TypeTaximeter EPIDEMIC_ZONE = new TypeTaximeter("EPIDEMIC_ZONE", 52, 53);
+    public static final TypeTaximeter TEAM_SCORE = new TypeTaximeter("TEAM_SCORE", 53, 54);
 
-    private static final /* synthetic */ TypeTaximeter[] $values() {
-        return new TypeTaximeter[]{TAXI, BUS, TRUCK, DELIVERY, DRIFT_POINT, HALLOWEEN, DEMORGAN, ARMY_SECOND, EASTER_RELAY, FARMER_HEALTH, SOCCER_GOALS, EASTER_CHICKEN, AIRPLANE, RECORDING, INTERCEPTION_DATA, KILLING_ALIENS, SPACE_RACE_1, SPACE_RACE_2, HEIGHT, NOISE_LEVEL, ACCUMULATED_ENERGY, DISTANCE_TO_HOME, BUS_CONDITION, KILLED_ZOMBIES, ZOMBIE_MODE, HALLOWEENS_COINS, LORD_RINGS, GHOSTS, FRANCLIN_STEIN, CONDITION_SLED, BROKING_ICE, DELIVERY_GIFTS, NEW_YEAR_TAXI, SEARCH_CRYSTALS, ROLLING_SNOWBALL, CONDITION_PACKAGE, BASE_JUMPING, SUPPLY, SHOOTING_GALLERY, COMBINE_CONDITION, ESCAPE, TOFU_COOLING, RACE_POSITION, DRIFT};
+    private static final TypeTaximeter[] $values() {
+        return new TypeTaximeter[]{TAXI, BUS, TRUCK, DELIVERY, DRIFT_POINT, HALLOWEEN, DEMORGAN, ARMY_SECOND, EASTER_RELAY, FARMER_HEALTH, SOCCER_GOALS, EASTER_CHICKEN, AIRPLANE, RECORDING, INTERCEPTION_DATA, KILLING_ALIENS, SPACE_RACE_1, SPACE_RACE_2, HEIGHT, NOISE_LEVEL, ACCUMULATED_ENERGY, DISTANCE_TO_HOME, BUS_CONDITION, KILLED_ZOMBIES, ZOMBIE_MODE, HALLOWEENS_COINS, LORD_RINGS, GHOSTS, FRANCLIN_STEIN, CONDITION_SLED, BROKING_ICE, DELIVERY_GIFTS, NEW_YEAR_TAXI, SEARCH_CRYSTALS, ROLLING_SNOWBALL, CONDITION_PACKAGE, BASE_JUMPING, SUPPLY, SHOOTING_GALLERY, COMBINE_CONDITION, ESCAPE, TOFU_COOLING, RACE_POSITION, DRIFT, FIRE_FIGHTER_GATHERING, FIRE_FIGHTER_CHECK, FIRE_FIGHTER_CHECKING, WEREWOLF_HUMAN, WEREWOLF, PLAGUE_ZONE, PLAGUE_SHIP, GHOST_RIFT, EPIDEMIC_ZONE, TEAM_SCORE};
     }
 
     public static EnumEntries<TypeTaximeter> getEntries() {
@@ -92,11 +98,9 @@ public final class TypeTaximeter {
         Companion = new Companion(null);
     }
 
-    /* compiled from: HudConstants.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeter$Companion;", "", "<init>", "()V", "valueOf", "Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeter;", "value", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

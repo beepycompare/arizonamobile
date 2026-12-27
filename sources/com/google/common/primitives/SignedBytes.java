@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import java.util.Comparator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class SignedBytes {
     public static final byte MAX_POWER_OF_TWO = 64;
 
@@ -72,11 +71,10 @@ public final class SignedBytes {
         return LexicographicalComparator.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum LexicographicalComparator implements Comparator<byte[]> {
         INSTANCE;
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(byte[] left, byte[] right) {
             int min = Math.min(left.length, right.length);
             for (int i = 0; i < min; i++) {
@@ -88,7 +86,7 @@ public final class SignedBytes {
             return left.length - right.length;
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "SignedBytes.lexicographicalComparator()";
         }

@@ -32,8 +32,6 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class BaseGmsClient<T extends IInterface> {
     public static final int CONNECT_STATE_CONNECTED = 4;
     public static final int CONNECT_STATE_DISCONNECTED = 1;
@@ -73,8 +71,6 @@ public abstract class BaseGmsClient<T extends IInterface> {
     private static final Feature[] zze = new Feature[0];
     public static final String[] GOOGLE_PLUS_REQUIRED_FEATURES = {"service_esmobile", "service_googleme"};
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface BaseConnectionCallbacks {
         public static final int CAUSE_DEAD_OBJECT_EXCEPTION = 3;
         public static final int CAUSE_SERVICE_DISCONNECTED = 1;
@@ -84,29 +80,23 @@ public abstract class BaseGmsClient<T extends IInterface> {
         void onConnectionSuspended(int i);
     }
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface BaseOnConnectionFailedListener {
         void onConnectionFailed(ConnectionResult connectionResult);
     }
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface ConnectionProgressReportCallbacks {
         void onReportServiceBinding(ConnectionResult connectionResult);
     }
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     protected class LegacyClientCallbackAdapter implements ConnectionProgressReportCallbacks {
-        final /* synthetic */ BaseGmsClient zza;
+        final BaseGmsClient zza;
 
         public LegacyClientCallbackAdapter(BaseGmsClient baseGmsClient) {
             java.util.Objects.requireNonNull(baseGmsClient);
             this.zza = baseGmsClient;
         }
 
-        @Override // com.google.android.gms.common.internal.BaseGmsClient.ConnectionProgressReportCallbacks
+        @Override
         public final void onReportServiceBinding(ConnectionResult connectionResult) {
             boolean isSuccess = connectionResult.isSuccess();
             BaseGmsClient baseGmsClient = this.zza;
@@ -118,14 +108,11 @@ public abstract class BaseGmsClient<T extends IInterface> {
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface SignOutCallbacks {
         void onSignOutComplete();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BaseGmsClient(Context context, Handler handler, GmsClientSupervisor gmsClientSupervisor, GoogleApiAvailabilityLight googleApiAvailabilityLight, int i, BaseConnectionCallbacks baseConnectionCallbacks, BaseOnConnectionFailedListener baseOnConnectionFailedListener) {
+    protected BaseGmsClient(Context context, Handler handler, GmsClientSupervisor gmsClientSupervisor, GoogleApiAvailabilityLight googleApiAvailabilityLight, int i, BaseConnectionCallbacks baseConnectionCallbacks, BaseOnConnectionFailedListener baseOnConnectionFailedListener) {
         this.zzk = null;
         this.zzp = new Object();
         this.zzq = new Object();
@@ -150,7 +137,6 @@ public abstract class BaseGmsClient<T extends IInterface> {
         this.zzz = null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final void zzp(int i, IInterface iInterface) {
         zzs zzsVar;
         zzs zzsVar2;
@@ -239,8 +225,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         connect(new LegacyClientCallbackAdapter(this));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void checkConnected() {
+    protected final void checkConnected() {
         if (!isConnected()) {
             throw new IllegalStateException("Not connected. Call connect() and wait for onConnected() to be called.");
         }
@@ -252,8 +237,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         zzp(2, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract T createServiceInterface(IBinder iBinder);
+    protected abstract T createServiceInterface(IBinder iBinder);
 
     public void disconnect() {
         this.zzd.incrementAndGet();
@@ -357,8 +341,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean enableLocalFallback() {
+    protected boolean enableLocalFallback() {
         return false;
     }
 
@@ -513,8 +496,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         return t;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract String getServiceDescriptor();
+    protected abstract String getServiceDescriptor();
 
     public Intent getSignInIntent() {
         throw new UnsupportedOperationException("Not a sign in API");
@@ -566,20 +548,17 @@ public abstract class BaseGmsClient<T extends IInterface> {
         this.zzh = System.currentTimeMillis();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onConnectionFailed(ConnectionResult connectionResult) {
+    protected void onConnectionFailed(ConnectionResult connectionResult) {
         this.zzi = connectionResult.getErrorCode();
         this.zzj = System.currentTimeMillis();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onConnectionSuspended(int i) {
+    protected void onConnectionSuspended(int i) {
         this.zzf = i;
         this.zzg = System.currentTimeMillis();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onPostInitHandler(int i, IBinder iBinder, Bundle bundle, int i2) {
+    protected void onPostInitHandler(int i, IBinder iBinder, Bundle bundle, int i2) {
         zzf zzfVar = new zzf(this, i, iBinder, bundle);
         Handler handler = this.zzb;
         handler.sendMessage(handler.obtainMessage(1, i2, -1, zzfVar));
@@ -636,15 +615,13 @@ public abstract class BaseGmsClient<T extends IInterface> {
         return str == null ? this.zzl.getClass().getName() : str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzb(int i, Bundle bundle, int i2) {
+    protected final void zzb(int i, Bundle bundle, int i2) {
         zzg zzgVar = new zzg(this, i, bundle);
         Handler handler = this.zzb;
         handler.sendMessage(handler.obtainMessage(7, i2, -1, zzgVar));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzc(zzj zzjVar) {
+    final void zzc(zzj zzjVar) {
         this.zzE = zzjVar;
         if (usesClientTelemetry()) {
             ConnectionTelemetryConfiguration connectionTelemetryConfiguration = zzjVar.zzd;
@@ -652,13 +629,11 @@ public abstract class BaseGmsClient<T extends IInterface> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzd(int i, IInterface iInterface) {
+    final void zzd(int i, IInterface iInterface) {
         zzp(i, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zze(int i, int i2, IInterface iInterface) {
+    final boolean zze(int i, int i2, IInterface iInterface) {
         synchronized (this.zzp) {
             if (this.zzv != i) {
                 return false;
@@ -668,8 +643,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzf(int i) {
+    final void zzf(int i) {
         int i2;
         int i3;
         synchronized (this.zzp) {
@@ -685,8 +659,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         handler.sendMessage(handler.obtainMessage(i3, this.zzd.get(), 16));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zzg() {
+    final boolean zzg() {
         if (this.zzD || TextUtils.isEmpty(getServiceDescriptor()) || TextUtils.isEmpty(getLocalStartServiceAction())) {
             return false;
         }
@@ -698,43 +671,35 @@ public abstract class BaseGmsClient<T extends IInterface> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zzh() {
+    final Object zzh() {
         return this.zzq;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzi(IGmsServiceBroker iGmsServiceBroker) {
+    final void zzi(IGmsServiceBroker iGmsServiceBroker) {
         this.zzr = iGmsServiceBroker;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ArrayList zzj() {
+    final ArrayList zzj() {
         return this.zzt;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ BaseConnectionCallbacks zzk() {
+    final BaseConnectionCallbacks zzk() {
         return this.zzw;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ BaseOnConnectionFailedListener zzl() {
+    final BaseOnConnectionFailedListener zzl() {
         return this.zzx;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ConnectionResult zzm() {
+    final ConnectionResult zzm() {
         return this.zzC;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzn(ConnectionResult connectionResult) {
+    final void zzn(ConnectionResult connectionResult) {
         this.zzC = connectionResult;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zzo() {
+    final boolean zzo() {
         return this.zzD;
     }
 
@@ -748,17 +713,32 @@ public abstract class BaseGmsClient<T extends IInterface> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public BaseGmsClient(Context context, Looper looper, int i, BaseConnectionCallbacks baseConnectionCallbacks, BaseOnConnectionFailedListener baseOnConnectionFailedListener, String str) {
-        this(context, looper, r3, r4, i, baseConnectionCallbacks, baseOnConnectionFailedListener, str);
-        GmsClientSupervisor gmsClientSupervisor = GmsClientSupervisor.getInstance(context);
-        GoogleApiAvailabilityLight googleApiAvailabilityLight = GoogleApiAvailabilityLight.getInstance();
-        Preconditions.checkNotNull(baseConnectionCallbacks);
-        Preconditions.checkNotNull(baseOnConnectionFailedListener);
+    protected BaseGmsClient(android.content.Context r10, android.os.Looper r11, int r12, com.google.android.gms.common.internal.BaseGmsClient.BaseConnectionCallbacks r13, com.google.android.gms.common.internal.BaseGmsClient.BaseOnConnectionFailedListener r14, java.lang.String r15) {
+        /*
+            r9 = this;
+            com.google.android.gms.common.internal.GmsClientSupervisor r3 = com.google.android.gms.common.internal.GmsClientSupervisor.getInstance(r10)
+            com.google.android.gms.common.GoogleApiAvailabilityLight r4 = com.google.android.gms.common.GoogleApiAvailabilityLight.getInstance()
+            com.google.android.gms.common.internal.Preconditions.checkNotNull(r13)
+            r0 = r13
+            com.google.android.gms.common.internal.BaseGmsClient$BaseConnectionCallbacks r0 = (com.google.android.gms.common.internal.BaseGmsClient.BaseConnectionCallbacks) r0
+            com.google.android.gms.common.internal.Preconditions.checkNotNull(r14)
+            r0 = r14
+            com.google.android.gms.common.internal.BaseGmsClient$BaseOnConnectionFailedListener r0 = (com.google.android.gms.common.internal.BaseGmsClient.BaseOnConnectionFailedListener) r0
+            r0 = r9
+            r1 = r10
+            r2 = r11
+            r5 = r12
+            r6 = r13
+            r7 = r14
+            r8 = r15
+            r0.<init>(r1, r2, r3, r4, r5, r6, r7, r8)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.internal.BaseGmsClient.<init>(android.content.Context, android.os.Looper, int, com.google.android.gms.common.internal.BaseGmsClient$BaseConnectionCallbacks, com.google.android.gms.common.internal.BaseGmsClient$BaseOnConnectionFailedListener, java.lang.String):void");
     }
 
     public void disconnect(String str) {
@@ -766,8 +746,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         disconnect();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BaseGmsClient(Context context, Looper looper, GmsClientSupervisor gmsClientSupervisor, GoogleApiAvailabilityLight googleApiAvailabilityLight, int i, BaseConnectionCallbacks baseConnectionCallbacks, BaseOnConnectionFailedListener baseOnConnectionFailedListener, String str) {
+    protected BaseGmsClient(Context context, Looper looper, GmsClientSupervisor gmsClientSupervisor, GoogleApiAvailabilityLight googleApiAvailabilityLight, int i, BaseConnectionCallbacks baseConnectionCallbacks, BaseOnConnectionFailedListener baseOnConnectionFailedListener, String str) {
         this.zzk = null;
         this.zzp = new Object();
         this.zzq = new Object();

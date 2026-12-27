@@ -1,7 +1,5 @@
 package androidx.datastore.preferences.protobuf;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class GeneratedMessageInfoFactory implements MessageInfoFactory {
+class GeneratedMessageInfoFactory implements MessageInfoFactory {
     private static final GeneratedMessageInfoFactory instance = new GeneratedMessageInfoFactory();
 
     private GeneratedMessageInfoFactory() {
@@ -11,12 +9,12 @@ public class GeneratedMessageInfoFactory implements MessageInfoFactory {
         return instance;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfoFactory
+    @Override
     public boolean isSupported(Class<?> messageType) {
         return GeneratedMessageLite.class.isAssignableFrom(messageType);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfoFactory
+    @Override
     public MessageInfo messageInfoFor(Class<?> messageType) {
         if (!GeneratedMessageLite.class.isAssignableFrom(messageType)) {
             throw new IllegalArgumentException("Unsupported message type: " + messageType.getName());

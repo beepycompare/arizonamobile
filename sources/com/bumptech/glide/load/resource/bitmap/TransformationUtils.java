@@ -23,7 +23,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-/* loaded from: classes4.dex */
 public final class TransformationUtils {
     private static final Lock BITMAP_DRAWABLE_LOCK;
     private static final Paint CIRCLE_CROP_BITMAP_PAINT;
@@ -34,9 +33,7 @@ public final class TransformationUtils {
     private static final Paint DEFAULT_PAINT = new Paint(6);
     private static final Paint CIRCLE_CROP_SHAPE_PAINT = new Paint(7);
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface DrawRoundedCornerFn {
+    private interface DrawRoundedCornerFn {
         void drawRoundedCorners(Canvas canvas, Paint paint, RectF rectF);
     }
 
@@ -253,8 +250,8 @@ public final class TransformationUtils {
 
     public static Bitmap roundedCorners(BitmapPool bitmapPool, Bitmap bitmap, final int i) {
         Preconditions.checkArgument(i > 0, "roundingRadius must be greater than 0.");
-        return roundedCorners(bitmapPool, bitmap, new DrawRoundedCornerFn() { // from class: com.bumptech.glide.load.resource.bitmap.TransformationUtils.1
-            @Override // com.bumptech.glide.load.resource.bitmap.TransformationUtils.DrawRoundedCornerFn
+        return roundedCorners(bitmapPool, bitmap, new DrawRoundedCornerFn() {
+            @Override
             public void drawRoundedCorners(Canvas canvas, Paint paint, RectF rectF) {
                 int i2 = i;
                 canvas.drawRoundRect(rectF, i2, i2, paint);
@@ -263,8 +260,8 @@ public final class TransformationUtils {
     }
 
     public static Bitmap roundedCorners(BitmapPool bitmapPool, Bitmap bitmap, final float f, final float f2, final float f3, final float f4) {
-        return roundedCorners(bitmapPool, bitmap, new DrawRoundedCornerFn() { // from class: com.bumptech.glide.load.resource.bitmap.TransformationUtils.2
-            @Override // com.bumptech.glide.load.resource.bitmap.TransformationUtils.DrawRoundedCornerFn
+        return roundedCorners(bitmapPool, bitmap, new DrawRoundedCornerFn() {
+            @Override
             public void drawRoundedCorners(Canvas canvas, Paint paint, RectF rectF) {
                 Path path = new Path();
                 float f5 = f;
@@ -358,34 +355,33 @@ public final class TransformationUtils {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class NoLock implements Lock {
-        @Override // java.util.concurrent.locks.Lock
+        @Override
         public void lock() {
         }
 
-        @Override // java.util.concurrent.locks.Lock
+        @Override
         public void lockInterruptibly() throws InterruptedException {
         }
 
-        @Override // java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock() {
             return true;
         }
 
-        @Override // java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock(long j, TimeUnit timeUnit) throws InterruptedException {
             return true;
         }
 
-        @Override // java.util.concurrent.locks.Lock
+        @Override
         public void unlock() {
         }
 
         NoLock() {
         }
 
-        @Override // java.util.concurrent.locks.Lock
+        @Override
         public Condition newCondition() {
             throw new UnsupportedOperationException("Should not be called");
         }

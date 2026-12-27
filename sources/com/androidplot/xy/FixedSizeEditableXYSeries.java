@@ -3,7 +3,6 @@ package com.androidplot.xy;
 import com.androidplot.util.FastNumber;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class FixedSizeEditableXYSeries implements EditableXYSeries {
     private String title;
     private List<FastNumber> xVals = new ArrayList();
@@ -14,17 +13,17 @@ public class FixedSizeEditableXYSeries implements EditableXYSeries {
         resize(i);
     }
 
-    @Override // com.androidplot.xy.EditableXYSeries
+    @Override
     public void setX(Number number, int i) {
         this.xVals.set(i, FastNumber.orNull(number));
     }
 
-    @Override // com.androidplot.xy.EditableXYSeries
+    @Override
     public void setY(Number number, int i) {
         this.yVals.set(i, FastNumber.orNull(number));
     }
 
-    @Override // com.androidplot.xy.EditableXYSeries
+    @Override
     public void resize(int i) {
         resize(this.xVals, i);
         resize(this.yVals, i);
@@ -42,7 +41,7 @@ public class FixedSizeEditableXYSeries implements EditableXYSeries {
         }
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.title;
     }
@@ -51,17 +50,17 @@ public class FixedSizeEditableXYSeries implements EditableXYSeries {
         this.title = str;
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public int size() {
         return this.xVals.size();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getX(int i) {
         return this.xVals.get(i);
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getY(int i) {
         return this.yVals.get(i);
     }

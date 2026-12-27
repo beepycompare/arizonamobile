@@ -9,7 +9,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> {
     static final MaybeDisposable[] EMPTY = new MaybeDisposable[0];
     static final MaybeDisposable[] TERMINATED = new MaybeDisposable[0];
@@ -26,14 +25,14 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
     MaybeSubject() {
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.observers.get() == TERMINATED) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSuccess(T t) {
         ObjectHelper.requireNonNull(t, "onSuccess called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.once.compareAndSet(false, true)) {
@@ -44,7 +43,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.once.compareAndSet(false, true)) {
@@ -57,7 +56,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
         RxJavaPlugins.onError(th);
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         if (this.once.compareAndSet(false, true)) {
             for (MaybeDisposable<T> maybeDisposable : this.observers.getAndSet(TERMINATED)) {
@@ -66,7 +65,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
         }
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         MaybeDisposable<T> maybeDisposable = new MaybeDisposable<>(maybeObserver, this);
         maybeObserver.onSubscribe(maybeDisposable);
@@ -174,9 +173,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
         return this.observers.get().length;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class MaybeDisposable<T> extends AtomicReference<MaybeSubject<T>> implements Disposable {
+    static final class MaybeDisposable<T> extends AtomicReference<MaybeSubject<T>> implements Disposable {
         private static final long serialVersionUID = -7650903191002190468L;
         final MaybeObserver<? super T> downstream;
 
@@ -185,7 +182,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
             lazySet(maybeSubject);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             MaybeSubject<T> andSet = getAndSet(null);
             if (andSet != null) {
@@ -193,7 +190,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == null;
         }

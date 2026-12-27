@@ -13,7 +13,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public final class RemoteInput {
     public static final int EDIT_CHOICES_BEFORE_SENDING_AUTO = 0;
     public static final int EDIT_CHOICES_BEFORE_SENDING_DISABLED = 1;
@@ -33,17 +32,14 @@ public final class RemoteInput {
     private final String mResultKey;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface EditChoicesBeforeSending {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Source {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RemoteInput(String str, CharSequence charSequence, CharSequence[] charSequenceArr, boolean z, int i, Bundle bundle, Set<String> set) {
+    RemoteInput(String str, CharSequence charSequence, CharSequence[] charSequenceArr, boolean z, int i, Bundle bundle, Set<String> set) {
         this.mResultKey = str;
         this.mLabel = charSequence;
         this.mChoices = charSequenceArr;
@@ -91,7 +87,6 @@ public final class RemoteInput {
         return this.mExtras;
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private CharSequence[] mChoices;
         private CharSequence mLabel;
@@ -255,8 +250,7 @@ public final class RemoteInput {
         return EXTRA_DATA_TYPE_RESULTS_DATA + str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static android.app.RemoteInput[] fromCompat(RemoteInput[] remoteInputArr) {
+    static android.app.RemoteInput[] fromCompat(RemoteInput[] remoteInputArr) {
         if (remoteInputArr == null) {
             return null;
         }
@@ -271,8 +265,7 @@ public final class RemoteInput {
         return Api20Impl.fromCompat(remoteInput);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RemoteInput fromPlatform(android.app.RemoteInput remoteInput) {
+    static RemoteInput fromPlatform(android.app.RemoteInput remoteInput) {
         return Api20Impl.fromPlatform(remoteInput);
     }
 
@@ -288,9 +281,7 @@ public final class RemoteInput {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -311,9 +302,7 @@ public final class RemoteInput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api20Impl {
+    static class Api20Impl {
         private Api20Impl() {
         }
 
@@ -347,9 +336,7 @@ public final class RemoteInput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 
@@ -362,9 +349,7 @@ public final class RemoteInput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 

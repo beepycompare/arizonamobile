@@ -2,30 +2,25 @@ package androidx.constraintlayout.core.widgets.analyzer;
 
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Guideline;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class GuidelineReference extends WidgetRun {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public boolean supportsWrapComputation() {
+class GuidelineReference extends WidgetRun {
+    @Override
+    boolean supportsWrapComputation() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GuidelineReference(ConstraintWidget constraintWidget) {
+    GuidelineReference(ConstraintWidget constraintWidget) {
         super(constraintWidget);
         constraintWidget.mHorizontalRun.clear();
         constraintWidget.mVerticalRun.clear();
         this.orientation = ((Guideline) constraintWidget).getOrientation();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void clear() {
+    @Override
+    void clear() {
         this.start.clear();
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     void reset() {
         this.start.resolved = false;
         this.end.resolved = false;
@@ -36,16 +31,15 @@ public class GuidelineReference extends WidgetRun {
         dependencyNode.mTargets.add(this.start);
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun, androidx.constraintlayout.core.widgets.analyzer.Dependency
+    @Override
     public void update(Dependency dependency) {
         if (this.start.readyToSolve && !this.start.resolved) {
             this.start.resolve((int) ((this.start.mTargets.get(0).value * ((Guideline) this.mWidget).getRelativePercent()) + 0.5f));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
-    public void apply() {
+    @Override
+    void apply() {
         Guideline guideline = (Guideline) this.mWidget;
         int relativeBegin = guideline.getRelativeBegin();
         int relativeEnd = guideline.getRelativeEnd();
@@ -85,7 +79,7 @@ public class GuidelineReference extends WidgetRun {
         addDependency(this.mWidget.mVerticalRun.end);
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun
+    @Override
     public void applyToWidget() {
         if (((Guideline) this.mWidget).getOrientation() == 1) {
             this.mWidget.setX(this.start.value);

@@ -23,29 +23,23 @@ import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SplashScreen.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0007\u0018\u0000 \u00102\u00020\u0001:\u0005\u0010\u0011\u0012\u0013\u0014B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bJ\u000e\u0010\f\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\u000eJ\b\u0010\u000f\u001a\u00020\tH\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Landroidx/core/splashscreen/SplashScreen;", "", "activity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "impl", "Landroidx/core/splashscreen/SplashScreen$Impl;", "setKeepOnScreenCondition", "", "condition", "Landroidx/core/splashscreen/SplashScreen$KeepOnScreenCondition;", "setOnExitAnimationListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Landroidx/core/splashscreen/SplashScreen$OnExitAnimationListener;", "install", "Companion", "OnExitAnimationListener", "KeepOnScreenCondition", "Impl", "Impl31", "core-splashscreen_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SplashScreen {
     public static final Companion Companion = new Companion(null);
     private static final float MASK_FACTOR = 0.6666667f;
     private final Impl impl;
 
-    /* compiled from: SplashScreen.kt */
     @Metadata(d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H'ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0004À\u0006\u0001"}, d2 = {"Landroidx/core/splashscreen/SplashScreen$KeepOnScreenCondition;", "", "shouldKeepOnScreen", "", "core-splashscreen_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public interface KeepOnScreenCondition {
         boolean shouldKeepOnScreen();
     }
 
-    /* compiled from: SplashScreen.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H'ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0006À\u0006\u0001"}, d2 = {"Landroidx/core/splashscreen/SplashScreen$OnExitAnimationListener;", "", "onSplashScreenExit", "", "splashScreenViewProvider", "Landroidx/core/splashscreen/SplashScreenViewProvider;", "core-splashscreen_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public interface OnExitAnimationListener {
         void onSplashScreenExit(SplashScreenViewProvider splashScreenViewProvider);
     }
 
-    public /* synthetic */ SplashScreen(Activity activity, DefaultConstructorMarker defaultConstructorMarker) {
+    public SplashScreen(Activity activity, DefaultConstructorMarker defaultConstructorMarker) {
         this(activity);
     }
 
@@ -58,11 +52,9 @@ public final class SplashScreen {
         this.impl = Build.VERSION.SDK_INT >= 31 ? new Impl31(activity) : new Impl(activity);
     }
 
-    /* compiled from: SplashScreen.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\f\u0010\u0006\u001a\u00020\u0007*\u00020\bH\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Landroidx/core/splashscreen/SplashScreen$Companion;", "", "<init>", "()V", "MASK_FACTOR", "", "installSplashScreen", "Landroidx/core/splashscreen/SplashScreen;", "Landroid/app/Activity;", "core-splashscreen_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -88,16 +80,12 @@ public final class SplashScreen {
         this.impl.setOnExitAnimationListener(listener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void install() {
         this.impl.install();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SplashScreen.kt */
     @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0012\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010-\u001a\u00020.H\u0016J\u001c\u0010/\u001a\u00020.2\n\u00100\u001a\u000601R\u0002022\u0006\u00103\u001a\u000204H\u0004J\u0010\u00105\u001a\u00020.2\u0006\u00106\u001a\u00020$H\u0016J\u0010\u00107\u001a\u00020.2\u0006\u00108\u001a\u00020*H\u0016J\u0018\u00109\u001a\u00020.2\u0006\u0010:\u001a\u00020;2\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J\u000e\u0010<\u001a\u00020.2\u0006\u0010=\u001a\u00020,R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u001a\u0010\b\u001a\u00020\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u001e\u0010\u000e\u001a\u0004\u0018\u00010\tX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0013\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001e\u0010\u0014\u001a\u0004\u0018\u00010\tX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0013\u001a\u0004\b\u0015\u0010\u0010\"\u0004\b\u0016\u0010\u0012R\u001c\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR\u001a\u0010\u001d\u001a\u00020\u001eX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R\u001a\u0010#\u001a\u00020$X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(R\u0010\u0010)\u001a\u0004\u0018\u00010*X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010+\u001a\u0004\u0018\u00010,X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006>"}, d2 = {"Landroidx/core/splashscreen/SplashScreen$Impl;", "", "activity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "getActivity", "()Landroid/app/Activity;", "finalThemeId", "", "getFinalThemeId", "()I", "setFinalThemeId", "(I)V", "backgroundResId", "getBackgroundResId", "()Ljava/lang/Integer;", "setBackgroundResId", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", TtmlNode.ATTR_TTS_BACKGROUND_COLOR, "getBackgroundColor", "setBackgroundColor", "icon", "Landroid/graphics/drawable/Drawable;", "getIcon", "()Landroid/graphics/drawable/Drawable;", "setIcon", "(Landroid/graphics/drawable/Drawable;)V", "hasBackground", "", "getHasBackground", "()Z", "setHasBackground", "(Z)V", "splashScreenWaitPredicate", "Landroidx/core/splashscreen/SplashScreen$KeepOnScreenCondition;", "getSplashScreenWaitPredicate", "()Landroidx/core/splashscreen/SplashScreen$KeepOnScreenCondition;", "setSplashScreenWaitPredicate", "(Landroidx/core/splashscreen/SplashScreen$KeepOnScreenCondition;)V", "animationListener", "Landroidx/core/splashscreen/SplashScreen$OnExitAnimationListener;", "mSplashScreenViewProvider", "Landroidx/core/splashscreen/SplashScreenViewProvider;", "install", "", "setPostSplashScreenTheme", "currentTheme", "Landroid/content/res/Resources$Theme;", "Landroid/content/res/Resources;", "typedValue", "Landroid/util/TypedValue;", "setKeepOnScreenCondition", "keepOnScreenCondition", "setOnExitAnimationListener", "exitAnimationListener", "displaySplashScreenIcon", "splashScreenView", "Landroid/view/View;", "dispatchOnExitAnimation", "splashScreenViewProvider", "core-splashscreen_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static class Impl {
+    private static class Impl {
         private final Activity activity;
         private OnExitAnimationListener animationListener;
         private Integer backgroundColor;
@@ -108,16 +96,15 @@ public final class SplashScreen {
         private SplashScreenViewProvider mSplashScreenViewProvider;
         private KeepOnScreenCondition splashScreenWaitPredicate;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean splashScreenWaitPredicate$lambda$0() {
+        static final boolean splashScreenWaitPredicate$lambda$0() {
             return false;
         }
 
         public Impl(Activity activity) {
             Intrinsics.checkNotNullParameter(activity, "activity");
             this.activity = activity;
-            this.splashScreenWaitPredicate = new KeepOnScreenCondition() { // from class: androidx.core.splashscreen.SplashScreen$Impl$$ExternalSyntheticLambda0
-                @Override // androidx.core.splashscreen.SplashScreen.KeepOnScreenCondition
+            this.splashScreenWaitPredicate = new KeepOnScreenCondition() {
+                @Override
                 public final boolean shouldKeepOnScreen() {
                     return SplashScreen.Impl.splashScreenWaitPredicate$lambda$0();
                 }
@@ -210,8 +197,8 @@ public final class SplashScreen {
             Intrinsics.checkNotNullParameter(keepOnScreenCondition, "keepOnScreenCondition");
             this.splashScreenWaitPredicate = keepOnScreenCondition;
             final View findViewById = this.activity.findViewById(16908290);
-            findViewById.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() { // from class: androidx.core.splashscreen.SplashScreen$Impl$setKeepOnScreenCondition$1
-                @Override // android.view.ViewTreeObserver.OnPreDrawListener
+            findViewById.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                @Override
                 public boolean onPreDraw() {
                     SplashScreenViewProvider splashScreenViewProvider;
                     if (SplashScreen.Impl.this.getSplashScreenWaitPredicate().shouldKeepOnScreen()) {
@@ -246,8 +233,8 @@ public final class SplashScreen {
             if (drawable != null) {
                 displaySplashScreenIcon(view, drawable);
             }
-            view.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.core.splashscreen.SplashScreen$Impl$setOnExitAnimationListener$2
-                @Override // android.view.View.OnLayoutChangeListener
+            view.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
                 public void onLayoutChange(View view2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                     Intrinsics.checkNotNullParameter(view2, "view");
                     if (view2.isAttachedToWindow()) {
@@ -286,41 +273,36 @@ public final class SplashScreen {
                 return;
             }
             this.animationListener = null;
-            splashScreenViewProvider.getView().postOnAnimation(new Runnable() { // from class: androidx.core.splashscreen.SplashScreen$Impl$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            splashScreenViewProvider.getView().postOnAnimation(new Runnable() {
+                @Override
                 public final void run() {
                     SplashScreen.Impl.dispatchOnExitAnimation$lambda$3(SplashScreenViewProvider.this, onExitAnimationListener);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void dispatchOnExitAnimation$lambda$3(SplashScreenViewProvider splashScreenViewProvider, OnExitAnimationListener onExitAnimationListener) {
+        static final void dispatchOnExitAnimation$lambda$3(SplashScreenViewProvider splashScreenViewProvider, OnExitAnimationListener onExitAnimationListener) {
             splashScreenViewProvider.getView().bringToFront();
             onExitAnimationListener.onSplashScreenExit(splashScreenViewProvider);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SplashScreen.kt */
     @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u0018J\b\u0010\u0019\u001a\u00020\u001aH\u0016J\u0010\u0010\u001b\u001a\u00020\u001a2\u0006\u0010\u001c\u001a\u00020\u001dH\u0016J\u0010\u0010\u001e\u001a\u00020\u001a2\u0006\u0010\u001f\u001a\u00020 H\u0016J\b\u0010!\u001a\u00020\u001aH\u0002R\u001c\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000bR\u001a\u0010\f\u001a\u00020\rX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006\""}, d2 = {"Landroidx/core/splashscreen/SplashScreen$Impl31;", "Landroidx/core/splashscreen/SplashScreen$Impl;", "activity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "preDrawListener", "Landroid/view/ViewTreeObserver$OnPreDrawListener;", "getPreDrawListener", "()Landroid/view/ViewTreeObserver$OnPreDrawListener;", "setPreDrawListener", "(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V", "mDecorFitWindowInsets", "", "getMDecorFitWindowInsets", "()Z", "setMDecorFitWindowInsets", "(Z)V", "hierarchyListener", "Landroid/view/ViewGroup$OnHierarchyChangeListener;", "getHierarchyListener", "()Landroid/view/ViewGroup$OnHierarchyChangeListener;", "computeDecorFitsWindow", "child", "Landroid/window/SplashScreenView;", "install", "", "setKeepOnScreenCondition", "keepOnScreenCondition", "Landroidx/core/splashscreen/SplashScreen$KeepOnScreenCondition;", "setOnExitAnimationListener", "exitAnimationListener", "Landroidx/core/splashscreen/SplashScreen$OnExitAnimationListener;", "applyAppSystemUiTheme", "core-splashscreen_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class Impl31 extends Impl {
+    private static final class Impl31 extends Impl {
         private final ViewGroup.OnHierarchyChangeListener hierarchyListener;
         private boolean mDecorFitWindowInsets;
         private ViewTreeObserver.OnPreDrawListener preDrawListener;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Impl31(final Activity activity) {
             super(activity);
             Intrinsics.checkNotNullParameter(activity, "activity");
             this.mDecorFitWindowInsets = true;
-            this.hierarchyListener = new ViewGroup.OnHierarchyChangeListener() { // from class: androidx.core.splashscreen.SplashScreen$Impl31$hierarchyListener$1
-                @Override // android.view.ViewGroup.OnHierarchyChangeListener
+            this.hierarchyListener = new ViewGroup.OnHierarchyChangeListener() {
+                @Override
                 public void onChildViewRemoved(View view, View view2) {
                 }
 
-                @Override // android.view.ViewGroup.OnHierarchyChangeListener
+                @Override
                 public void onChildViewAdded(View view, View view2) {
                     if (view2 instanceof SplashScreenView) {
                         SplashScreen.Impl31 impl31 = SplashScreen.Impl31.this;
@@ -361,7 +343,7 @@ public final class SplashScreen {
             return (build == child.getRootView().computeSystemWindowInsets(build, rect) && rect.isEmpty()) ? false : true;
         }
 
-        @Override // androidx.core.splashscreen.SplashScreen.Impl
+        @Override
         public void install() {
             Resources.Theme theme = getActivity().getTheme();
             Intrinsics.checkNotNullExpressionValue(theme, "getTheme(...)");
@@ -373,7 +355,7 @@ public final class SplashScreen {
             }
         }
 
-        @Override // androidx.core.splashscreen.SplashScreen.Impl
+        @Override
         public void setKeepOnScreenCondition(KeepOnScreenCondition keepOnScreenCondition) {
             Intrinsics.checkNotNullParameter(keepOnScreenCondition, "keepOnScreenCondition");
             setSplashScreenWaitPredicate(keepOnScreenCondition);
@@ -382,8 +364,8 @@ public final class SplashScreen {
             if (this.preDrawListener != null && viewTreeObserver.isAlive()) {
                 viewTreeObserver.removeOnPreDrawListener(this.preDrawListener);
             }
-            ViewTreeObserver.OnPreDrawListener onPreDrawListener = new ViewTreeObserver.OnPreDrawListener() { // from class: androidx.core.splashscreen.SplashScreen$Impl31$setKeepOnScreenCondition$1
-                @Override // android.view.ViewTreeObserver.OnPreDrawListener
+            ViewTreeObserver.OnPreDrawListener onPreDrawListener = new ViewTreeObserver.OnPreDrawListener() {
+                @Override
                 public boolean onPreDraw() {
                     if (SplashScreen.Impl31.this.getSplashScreenWaitPredicate().shouldKeepOnScreen()) {
                         return false;
@@ -396,19 +378,18 @@ public final class SplashScreen {
             viewTreeObserver.addOnPreDrawListener(onPreDrawListener);
         }
 
-        @Override // androidx.core.splashscreen.SplashScreen.Impl
+        @Override
         public void setOnExitAnimationListener(final OnExitAnimationListener exitAnimationListener) {
             Intrinsics.checkNotNullParameter(exitAnimationListener, "exitAnimationListener");
-            getActivity().getSplashScreen().setOnExitAnimationListener(new SplashScreen.OnExitAnimationListener() { // from class: androidx.core.splashscreen.SplashScreen$Impl31$$ExternalSyntheticLambda0
-                @Override // android.window.SplashScreen.OnExitAnimationListener
+            getActivity().getSplashScreen().setOnExitAnimationListener(new SplashScreen.OnExitAnimationListener() {
+                @Override
                 public final void onSplashScreenExit(SplashScreenView splashScreenView) {
                     SplashScreen.Impl31.setOnExitAnimationListener$lambda$0(SplashScreen.Impl31.this, exitAnimationListener, splashScreenView);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void setOnExitAnimationListener$lambda$0(Impl31 impl31, OnExitAnimationListener onExitAnimationListener, SplashScreenView splashScreenView) {
+        static final void setOnExitAnimationListener$lambda$0(Impl31 impl31, OnExitAnimationListener onExitAnimationListener, SplashScreenView splashScreenView) {
             Intrinsics.checkNotNullParameter(splashScreenView, "splashScreenView");
             if (Build.VERSION.SDK_INT < 33) {
                 impl31.applyAppSystemUiTheme();

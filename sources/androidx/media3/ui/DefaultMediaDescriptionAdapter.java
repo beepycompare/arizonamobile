@@ -6,7 +6,6 @@ import android.graphics.BitmapFactory;
 import android.text.TextUtils;
 import androidx.media3.common.Player;
 import androidx.media3.ui.PlayerNotificationManager;
-/* loaded from: classes3.dex */
 public final class DefaultMediaDescriptionAdapter implements PlayerNotificationManager.MediaDescriptionAdapter {
     private final PendingIntent pendingIntent;
 
@@ -14,7 +13,7 @@ public final class DefaultMediaDescriptionAdapter implements PlayerNotificationM
         this.pendingIntent = pendingIntent;
     }
 
-    @Override // androidx.media3.ui.PlayerNotificationManager.MediaDescriptionAdapter
+    @Override
     public CharSequence getCurrentContentTitle(Player player) {
         if (player.isCommandAvailable(18)) {
             CharSequence charSequence = player.getMediaMetadata().displayTitle;
@@ -27,12 +26,12 @@ public final class DefaultMediaDescriptionAdapter implements PlayerNotificationM
         return "";
     }
 
-    @Override // androidx.media3.ui.PlayerNotificationManager.MediaDescriptionAdapter
+    @Override
     public PendingIntent createCurrentContentIntent(Player player) {
         return this.pendingIntent;
     }
 
-    @Override // androidx.media3.ui.PlayerNotificationManager.MediaDescriptionAdapter
+    @Override
     public CharSequence getCurrentContentText(Player player) {
         if (player.isCommandAvailable(18)) {
             CharSequence charSequence = player.getMediaMetadata().artist;
@@ -41,7 +40,7 @@ public final class DefaultMediaDescriptionAdapter implements PlayerNotificationM
         return null;
     }
 
-    @Override // androidx.media3.ui.PlayerNotificationManager.MediaDescriptionAdapter
+    @Override
     public Bitmap getCurrentLargeIcon(Player player, PlayerNotificationManager.BitmapCallback bitmapCallback) {
         byte[] bArr;
         if (player.isCommandAvailable(18) && (bArr = player.getMediaMetadata().artworkData) != null) {

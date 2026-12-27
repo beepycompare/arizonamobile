@@ -3,10 +3,8 @@ package androidx.datastore.preferences.protobuf;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class StructuralMessageInfo implements MessageInfo {
+final class StructuralMessageInfo implements MessageInfo {
     private final int[] checkInitialized;
     private final MessageLite defaultInstance;
     private final FieldInfo[] fields;
@@ -21,12 +19,12 @@ public final class StructuralMessageInfo implements MessageInfo {
         this.defaultInstance = (MessageLite) Internal.checkNotNull(defaultInstance, "defaultInstance");
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfo
+    @Override
     public ProtoSyntax getSyntax() {
         return this.syntax;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfo
+    @Override
     public boolean isMessageSetWireFormat() {
         return this.messageSetWireFormat;
     }
@@ -39,7 +37,7 @@ public final class StructuralMessageInfo implements MessageInfo {
         return this.fields;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfo
+    @Override
     public MessageLite getDefaultInstance() {
         return this.defaultInstance;
     }
@@ -52,7 +50,6 @@ public final class StructuralMessageInfo implements MessageInfo {
         return new Builder(numFields);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private int[] checkInitialized;
         private Object defaultInstance;

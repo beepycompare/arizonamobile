@@ -7,10 +7,8 @@ import com.google.common.base.Suppliers;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzlw {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final Object zzb = new Object();
     @Nullable
     private static volatile zzlt zzc = null;
@@ -41,9 +39,9 @@ public final class zzlw {
                             zzld.zza();
                             zzma.zza();
                         }
-                        zzc = new zzlc(context, Suppliers.memoize(new Supplier() { // from class: com.google.android.gms.internal.measurement.zzlv
-                            @Override // com.google.common.base.Supplier
-                            public final /* synthetic */ Object get() {
+                        zzc = new zzlc(context, Suppliers.memoize(new Supplier() {
+                            @Override
+                            public final Object get() {
                                 int i = zzlw.zza;
                                 return zzlf.zza(context);
                             }

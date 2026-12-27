@@ -3,7 +3,6 @@ package com.google.android.datatransport.runtime;
 import com.google.android.datatransport.runtime.EventInternal;
 import java.util.Arrays;
 import java.util.Map;
-/* loaded from: classes4.dex */
 final class AutoValue_EventInternal extends EventInternal {
     private final Map<String, String> autoMetadata;
     private final Integer code;
@@ -29,53 +28,52 @@ final class AutoValue_EventInternal extends EventInternal {
         this.experimentIdsEncrypted = bArr2;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public String getTransportName() {
         return this.transportName;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public Integer getCode() {
         return this.code;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public EncodedPayload getEncodedPayload() {
         return this.encodedPayload;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public long getEventMillis() {
         return this.eventMillis;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public long getUptimeMillis() {
         return this.uptimeMillis;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.datatransport.runtime.EventInternal
-    public Map<String, String> getAutoMetadata() {
+    @Override
+    protected Map<String, String> getAutoMetadata() {
         return this.autoMetadata;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public Integer getProductId() {
         return this.productId;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public String getPseudonymousId() {
         return this.pseudonymousId;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public byte[] getExperimentIdsClear() {
         return this.experimentIdsClear;
     }
 
-    @Override // com.google.android.datatransport.runtime.EventInternal
+    @Override
     public byte[] getExperimentIdsEncrypted() {
         return this.experimentIdsEncrypted;
     }
@@ -118,9 +116,7 @@ final class AutoValue_EventInternal extends EventInternal {
         return Arrays.hashCode(this.experimentIdsEncrypted) ^ ((((hashCode4 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ Arrays.hashCode(this.experimentIdsClear)) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends EventInternal.Builder {
+    static final class Builder extends EventInternal.Builder {
         private Map<String, String> autoMetadata;
         private Integer code;
         private EncodedPayload encodedPayload;
@@ -132,7 +128,10 @@ final class AutoValue_EventInternal extends EventInternal {
         private String transportName;
         private Long uptimeMillis;
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        Builder() {
+        }
+
+        @Override
         public EventInternal.Builder setTransportName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null transportName");
@@ -141,13 +140,13 @@ final class AutoValue_EventInternal extends EventInternal {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setCode(Integer num) {
             this.code = num;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setEncodedPayload(EncodedPayload encodedPayload) {
             if (encodedPayload == null) {
                 throw new NullPointerException("Null encodedPayload");
@@ -156,21 +155,20 @@ final class AutoValue_EventInternal extends EventInternal {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setEventMillis(long j) {
             this.eventMillis = Long.valueOf(j);
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setUptimeMillis(long j) {
             this.uptimeMillis = Long.valueOf(j);
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
-        public EventInternal.Builder setAutoMetadata(Map<String, String> map) {
+        @Override
+        protected EventInternal.Builder setAutoMetadata(Map<String, String> map) {
             if (map == null) {
                 throw new NullPointerException("Null autoMetadata");
             }
@@ -178,7 +176,7 @@ final class AutoValue_EventInternal extends EventInternal {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         protected Map<String, String> getAutoMetadata() {
             Map<String, String> map = this.autoMetadata;
             if (map != null) {
@@ -187,31 +185,31 @@ final class AutoValue_EventInternal extends EventInternal {
             throw new IllegalStateException("Property \"autoMetadata\" has not been set");
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setProductId(Integer num) {
             this.productId = num;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setPseudonymousId(String str) {
             this.pseudonymousId = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setExperimentIdsClear(byte[] bArr) {
             this.experimentIdsClear = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal.Builder setExperimentIdsEncrypted(byte[] bArr) {
             this.experimentIdsEncrypted = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.EventInternal.Builder
+        @Override
         public EventInternal build() {
             String str;
             if (this.transportName != null) {

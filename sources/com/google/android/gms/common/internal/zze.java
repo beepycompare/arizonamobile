@@ -5,10 +5,8 @@ import android.content.ServiceConnection;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.IInterface;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zze implements ServiceConnection {
-    final /* synthetic */ BaseGmsClient zza;
+    final BaseGmsClient zza;
     private final int zzb;
 
     public zze(BaseGmsClient baseGmsClient, int i) {
@@ -17,7 +15,7 @@ public final class zze implements ServiceConnection {
         this.zzb = i;
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         IGmsServiceBroker zzaaVar;
         BaseGmsClient baseGmsClient = this.zza;
@@ -37,7 +35,7 @@ public final class zze implements ServiceConnection {
         this.zza.zzb(0, null, this.zzb);
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
         BaseGmsClient baseGmsClient = this.zza;
         synchronized (baseGmsClient.zzh()) {

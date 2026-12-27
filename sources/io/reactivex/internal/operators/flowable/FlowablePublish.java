@@ -24,7 +24,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowablePublish<T> extends ConnectableFlowable<T> implements HasUpstreamPublisher<T>, FlowablePublishClassic<T> {
     static final long CANCELLED = Long.MIN_VALUE;
     final int bufferSize;
@@ -44,27 +43,27 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
         this.bufferSize = i;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamPublisher
+    @Override
     public Publisher<T> source() {
         return this.source;
     }
 
-    @Override // io.reactivex.internal.operators.flowable.FlowablePublishClassic
+    @Override
     public int publishBufferSize() {
         return this.bufferSize;
     }
 
-    @Override // io.reactivex.internal.operators.flowable.FlowablePublishClassic
+    @Override
     public Publisher<T> publishSource() {
         return this.source;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.onSubscribe.subscribe(subscriber);
     }
 
-    @Override // io.reactivex.flowables.ConnectableFlowable
+    @Override
     public void connect(Consumer<? super Disposable> consumer) {
         PublishSubscriber<T> publishSubscriber;
         while (true) {
@@ -93,7 +92,6 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class PublishSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Disposable {
         static final InnerSubscriber[] EMPTY = new InnerSubscriber[0];
         static final InnerSubscriber[] TERMINATED = new InnerSubscriber[0];
@@ -112,7 +110,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             InnerSubscriber<T>[] innerSubscriberArr = this.subscribers.get();
             InnerSubscriber<T>[] innerSubscriberArr2 = TERMINATED;
@@ -123,12 +121,12 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             SubscriptionHelper.cancel(this.upstream);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.subscribers.get() == TERMINATED;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this.upstream, subscription)) {
                 if (subscription instanceof QueueSubscription) {
@@ -152,7 +150,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0 && !this.queue.offer(t)) {
                 onError(new MissingBackpressureException("Prefetch queue is full?!"));
@@ -161,7 +159,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.terminalEvent == null) {
                 this.terminalEvent = NotificationLite.error(th);
@@ -171,7 +169,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.terminalEvent == null) {
                 this.terminalEvent = NotificationLite.complete();
@@ -260,167 +258,20 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             return false;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:74:0x0124, code lost:
-            if (r11 == 0) goto L59;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:76:0x0129, code lost:
-            if (r26.sourceMode == 1) goto L59;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:77:0x012b, code lost:
-            r26.upstream.get().request(r11);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:78:0x0137, code lost:
-            r4 = r0;
-            r3 = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:87:0x0156, code lost:
-            if (r8 == false) goto L73;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void dispatch() {
-            boolean z;
-            T t;
-            InnerSubscriber<T>[] innerSubscriberArr;
-            long j;
-            T t2;
-            InnerSubscriber<T>[] innerSubscriberArr2;
-            if (getAndIncrement() != 0) {
-                return;
-            }
-            AtomicReference<InnerSubscriber<T>[]> atomicReference = this.subscribers;
-            boolean z2 = true;
-            InnerSubscriber<T>[] innerSubscriberArr3 = atomicReference.get();
-            int i = 1;
-            while (true) {
-                Object obj = this.terminalEvent;
-                SimpleQueue<T> simpleQueue = this.queue;
-                boolean z3 = (simpleQueue == null || simpleQueue.isEmpty()) ? z2 : false;
-                if (checkTerminated(obj, z3)) {
-                    return;
-                }
-                if (z3) {
-                    z = z2;
-                } else {
-                    int length = innerSubscriberArr3.length;
-                    int i2 = 0;
-                    long j2 = Long.MAX_VALUE;
-                    for (InnerSubscriber<T> innerSubscriber : innerSubscriberArr3) {
-                        long j3 = innerSubscriber.get();
-                        if (j3 != Long.MIN_VALUE) {
-                            j2 = Math.min(j2, j3 - innerSubscriber.emitted);
-                        } else {
-                            i2++;
-                        }
-                    }
-                    long j4 = 1;
-                    if (length == i2) {
-                        Object obj2 = this.terminalEvent;
-                        try {
-                            t = simpleQueue.poll();
-                        } catch (Throwable th) {
-                            Exceptions.throwIfFatal(th);
-                            this.upstream.get().cancel();
-                            obj2 = NotificationLite.error(th);
-                            this.terminalEvent = obj2;
-                            t = null;
-                        }
-                        if (checkTerminated(obj2, t == null ? z2 : false)) {
-                            return;
-                        }
-                        if (this.sourceMode != z2) {
-                            this.upstream.get().request(1L);
-                        }
-                        z = z2;
-                        innerSubscriberArr = innerSubscriberArr3;
-                    } else {
-                        int i3 = 0;
-                        while (true) {
-                            j = i3;
-                            if (j >= j2) {
-                                break;
-                            }
-                            Object obj3 = this.terminalEvent;
-                            try {
-                                t2 = simpleQueue.poll();
-                            } catch (Throwable th2) {
-                                Exceptions.throwIfFatal(th2);
-                                this.upstream.get().cancel();
-                                obj3 = NotificationLite.error(th2);
-                                this.terminalEvent = obj3;
-                                t2 = null;
-                            }
-                            boolean z4 = t2 == null ? z2 : false;
-                            if (checkTerminated(obj3, z4)) {
-                                return;
-                            }
-                            if (z4) {
-                                z3 = z4;
-                                break;
-                            }
-                            Object value = NotificationLite.getValue(t2);
-                            int length2 = innerSubscriberArr3.length;
-                            int i4 = 0;
-                            boolean z5 = false;
-                            while (i4 < length2) {
-                                long j5 = j4;
-                                InnerSubscriber<T> innerSubscriber2 = innerSubscriberArr3[i4];
-                                long j6 = innerSubscriber2.get();
-                                if (j6 != Long.MIN_VALUE) {
-                                    innerSubscriberArr2 = innerSubscriberArr3;
-                                    if (j6 != Long.MAX_VALUE) {
-                                        innerSubscriber2.emitted += j5;
-                                    }
-                                    innerSubscriber2.child.onNext(value);
-                                } else {
-                                    innerSubscriberArr2 = innerSubscriberArr3;
-                                    z5 = true;
-                                }
-                                i4++;
-                                innerSubscriberArr3 = innerSubscriberArr2;
-                                j4 = j5;
-                            }
-                            InnerSubscriber<T>[] innerSubscriberArr4 = innerSubscriberArr3;
-                            long j7 = j4;
-                            i3++;
-                            InnerSubscriber<T>[] innerSubscriberArr5 = atomicReference.get();
-                            if (z5 || innerSubscriberArr5 != innerSubscriberArr4) {
-                                break;
-                            }
-                            innerSubscriberArr3 = innerSubscriberArr4;
-                            z3 = z4;
-                            j4 = j7;
-                            z2 = true;
-                        }
-                        innerSubscriberArr = innerSubscriberArr3;
-                        if (i3 != 0) {
-                            z = true;
-                            if (this.sourceMode != 1) {
-                                this.upstream.get().request(j);
-                            }
-                        } else {
-                            z = true;
-                        }
-                        if (j2 != 0) {
-                        }
-                    }
-                    innerSubscriberArr3 = innerSubscriberArr;
-                    z2 = z;
-                }
-                i = addAndGet(-i);
-                if (i == 0) {
-                    return;
-                }
-                innerSubscriberArr3 = atomicReference.get();
-                z2 = z;
-            }
+            /*
+                Method dump skipped, instructions count: 365
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowablePublish.PublishSubscriber.dispatch():void");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerSubscriber<T> extends AtomicLong implements Subscription {
+    static final class InnerSubscriber<T> extends AtomicLong implements Subscription {
         private static final long serialVersionUID = -4453897557930727610L;
         final Subscriber<? super T> child;
         long emitted;
@@ -430,7 +281,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             this.child = subscriber;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.addCancel(this, j);
@@ -441,7 +292,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             PublishSubscriber<T> publishSubscriber;
             if (get() == Long.MIN_VALUE || getAndSet(Long.MIN_VALUE) == Long.MIN_VALUE || (publishSubscriber = this.parent) == null) {
@@ -452,9 +303,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlowablePublisher<T> implements Publisher<T> {
+    static final class FlowablePublisher<T> implements Publisher<T> {
         private final int bufferSize;
         private final AtomicReference<PublishSubscriber<T>> curr;
 
@@ -463,7 +312,7 @@ public final class FlowablePublish<T> extends ConnectableFlowable<T> implements 
             this.bufferSize = i;
         }
 
-        @Override // org.reactivestreams.Publisher
+        @Override
         public void subscribe(Subscriber<? super T> subscriber) {
             PublishSubscriber<T> publishSubscriber;
             InnerSubscriber<T> innerSubscriber = new InnerSubscriber<>(subscriber);

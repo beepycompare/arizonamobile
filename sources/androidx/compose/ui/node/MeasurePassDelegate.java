@@ -13,7 +13,6 @@ import androidx.compose.ui.node.LayoutNode;
 import androidx.compose.ui.unit.Constraints;
 import androidx.compose.ui.unit.ConstraintsKt;
 import androidx.compose.ui.unit.IntOffset;
-import androidx.compose.ui.unit.IntSize;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.AdRevenueConstants;
 import java.util.List;
 import java.util.Map;
@@ -23,9 +22,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: MeasurePassDelegate.kt */
 @Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b'\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0010$\n\u0002\b\u000f\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\r\u0010b\u001a\u000200H\u0000¢\u0006\u0002\bcJ\b\u0010l\u001a\u000200H\u0016J\b\u0010m\u001a\u000200H\u0002J\b\u0010n\u001a\u000200H\u0002J\b\u0010o\u001a\u000200H\u0002J\r\u0010y\u001a\u000200H\u0000¢\u0006\u0002\bzJ\b\u0010{\u001a\u000200H\u0002J\u001d\u0010|\u001a\u0002002\u0012\u0010}\u001a\u000e\u0012\u0004\u0012\u00020\u0000\u0012\u0004\u0012\u0002000.H\u0082\bJ\u001a\u0010~\u001a\u0002002\u0006\u0010\u007f\u001a\u00020\u0017H\u0080\b¢\u0006\u0006\b\u0080\u0001\u0010\u0081\u0001J\u001a\u0010\u0082\u0001\u001a\u00020\u00022\u0006\u0010\u007f\u001a\u00020\u0017H\u0016¢\u0006\u0006\b\u0083\u0001\u0010\u0084\u0001J\u0018\u0010\u0085\u0001\u001a\u00020\n2\u0006\u0010\u007f\u001a\u00020\u0017¢\u0006\u0006\b\u0086\u0001\u0010\u0087\u0001J\u0012\u0010\u0088\u0001\u001a\u0002002\u0007\u0010\u0089\u0001\u001a\u00020\u001bH\u0002J\u0014\u0010\u008e\u0001\u001a\u00020\f2\b\u0010\u008f\u0001\u001a\u00030\u0090\u0001H\u0096\u0002J?\u0010\u0091\u0001\u001a\u0002002\u0007\u0010\u0092\u0001\u001a\u00020(2\u0006\u0010p\u001a\u0002052\u001a\u0010\u0093\u0001\u001a\u0015\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u000200\u0018\u00010.¢\u0006\u0002\b1H\u0014¢\u0006\u0006\b\u0094\u0001\u0010\u0095\u0001J,\u0010\u0091\u0001\u001a\u0002002\u0007\u0010\u0092\u0001\u001a\u00020(2\u0006\u0010p\u001a\u0002052\u0007\u0010\u0096\u0001\u001a\u000203H\u0014¢\u0006\u0006\b\u0094\u0001\u0010\u0097\u0001J\u0012\u0010\u009b\u0001\u001a\u0002002\u0007\u0010\u009c\u0001\u001a\u00020\nH\u0016JJ\u0010\u009d\u0001\u001a\u0002002\u0007\u0010\u0092\u0001\u001a\u00020(2\u0006\u0010p\u001a\u0002052\u001a\u0010\u0093\u0001\u001a\u0015\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u000200\u0018\u00010.¢\u0006\u0002\b12\t\u0010\u0096\u0001\u001a\u0004\u0018\u000103H\u0002¢\u0006\u0006\b\u009e\u0001\u0010\u009f\u0001JJ\u0010 \u0001\u001a\u0002002\u0007\u0010\u0092\u0001\u001a\u00020(2\u0006\u0010p\u001a\u0002052\u001a\u0010\u0093\u0001\u001a\u0015\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u000200\u0018\u00010.¢\u0006\u0002\b12\t\u0010\u0096\u0001\u001a\u0004\u0018\u000103H\u0002¢\u0006\u0006\b¡\u0001\u0010\u009f\u0001J\u0007\u0010¢\u0001\u001a\u000200J\u0012\u0010£\u0001\u001a\u00020\f2\u0007\u0010¤\u0001\u001a\u00020\fH\u0016J\u0012\u0010¥\u0001\u001a\u00020\f2\u0007\u0010¤\u0001\u001a\u00020\fH\u0016J\u0012\u0010¦\u0001\u001a\u00020\f2\u0007\u0010§\u0001\u001a\u00020\fH\u0016J\u0012\u0010¨\u0001\u001a\u00020\f2\u0007\u0010§\u0001\u001a\u00020\fH\u0016J\t\u0010©\u0001\u001a\u000200H\u0002J\u0007\u0010ª\u0001\u001a\u000200J\u0007\u0010«\u0001\u001a\u00020\nJ\u0017\u0010¬\u0001\u001a\u0010\u0012\u0005\u0012\u00030\u0090\u0001\u0012\u0004\u0012\u00020\f0\u00ad\u0001H\u0016J\u001d\u0010±\u0001\u001a\u0002002\u0012\u0010}\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u0002000.H\u0016J\t\u0010²\u0001\u001a\u000200H\u0016J\t\u0010³\u0001\u001a\u000200H\u0016J\u0007\u0010´\u0001\u001a\u000200J\t\u0010µ\u0001\u001a\u000200H\u0002J\u0010\u0010¶\u0001\u001a\u0002002\u0007\u0010·\u0001\u001a\u00020\nJ\u0007\u0010¸\u0001\u001a\u000200J\u0007\u0010¹\u0001\u001a\u000200J\u000f\u0010º\u0001\u001a\u000200H\u0000¢\u0006\u0003\b»\u0001R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\r\u001a\u00020\f2\u0006\u0010\u000b\u001a\u00020\f@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u001e\u0010\u0010\u001a\u00020\f2\u0006\u0010\u000b\u001a\u00020\f@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000fR\u000e\u0010\u0012\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\u0013\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\u0016\u001a\u0004\u0018\u00010\u00178F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u001a\u0010\u001e\u001a\u00020\u001fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u001a\u0010$\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010\u0015\"\u0004\b&\u0010'R \u0010)\u001a\u00020(2\u0006\u0010\u000b\u001a\u00020(@BX\u0080\u000e¢\u0006\n\n\u0002\u0010,\u001a\u0004\b*\u0010+R!\u0010-\u001a\u0015\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u000200\u0018\u00010.¢\u0006\u0002\b1X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00102\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\"\u00108\u001a\u0004\u0018\u0001072\b\u0010\u000b\u001a\u0004\u0018\u000107@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b9\u0010:R\u0016\u0010;\u001a\u0004\u0018\u00010<8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b=\u0010>R\u001a\u0010?\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b@\u0010\u0015\"\u0004\bA\u0010'R$\u0010B\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n@@X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bB\u0010\u0015\"\u0004\bC\u0010'R\u001e\u0010D\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\bE\u0010\u0015R\u001e\u0010F\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\bG\u0010\u0015R\u000e\u0010H\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010J\u001a\u00020I2\u0006\u0010\u000b\u001a\u00020I8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\bK\u0010L\"\u0004\bM\u0010NR\u0011\u0010O\u001a\u00020P8F¢\u0006\u0006\u001a\u0004\bQ\u0010RR\u0014\u0010S\u001a\u00020P8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bT\u0010RR\u0014\u0010U\u001a\u00020VX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\bW\u0010XR\u0014\u0010Y\u001a\b\u0012\u0004\u0012\u00020\u00000ZX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010[\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\\\u0010\u0015\"\u0004\b]\u0010'R\u001a\u0010^\u001a\b\u0012\u0004\u0012\u00020\u00000_8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b`\u0010aR\u001e\u0010d\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\be\u0010\u0015R\u0010\u0010f\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0004\n\u0002\u0010,R\u001a\u0010g\u001a\b\u0012\u0004\u0012\u0002000hX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bi\u0010jR\u0014\u0010k\u001a\b\u0012\u0004\u0012\u0002000hX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010p\u001a\u0002052\u0006\u0010\u000b\u001a\u000205@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\bq\u0010rR\u000e\u0010s\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R!\u0010t\u001a\u0015\u0012\u0004\u0012\u00020/\u0012\u0004\u0012\u000200\u0018\u00010.¢\u0006\u0002\b1X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010u\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010v\u001a\u00020(X\u0082\u000e¢\u0006\u0004\n\u0002\u0010,R\u000e\u0010w\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010x\u001a\b\u0012\u0004\u0012\u0002000hX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u008a\u0001\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u008b\u0001\u0010\u000fR\u0016\u0010\u008c\u0001\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u008d\u0001\u0010\u000fR\u000f\u0010\u0098\u0001\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010\u0099\u0001\u001a\u00020\nX\u0096\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0099\u0001\u0010\u0015\"\u0005\b\u009a\u0001\u0010'R\u0019\u0010®\u0001\u001a\u0004\u0018\u00010\u00038VX\u0096\u0004¢\u0006\b\u001a\u0006\b¯\u0001\u0010°\u0001¨\u0006¼\u0001"}, d2 = {"Landroidx/compose/ui/node/MeasurePassDelegate;", "Landroidx/compose/ui/layout/Measurable;", "Landroidx/compose/ui/layout/Placeable;", "Landroidx/compose/ui/node/AlignmentLinesOwner;", "Landroidx/compose/ui/node/MotionReferencePlacementDelegate;", "layoutNodeLayoutDelegate", "Landroidx/compose/ui/node/LayoutNodeLayoutDelegate;", "<init>", "(Landroidx/compose/ui/node/LayoutNodeLayoutDelegate;)V", "relayoutWithoutParentInProgress", "", "value", "", "previousPlaceOrder", "getPreviousPlaceOrder$ui", "()I", "placeOrder", "getPlaceOrder", "measuredOnce", "placedOnce", "getPlacedOnce", "()Z", "lastConstraints", "Landroidx/compose/ui/unit/Constraints;", "getLastConstraints-DWUhwKw", "()Landroidx/compose/ui/unit/Constraints;", "layoutNode", "Landroidx/compose/ui/node/LayoutNode;", "getLayoutNode", "()Landroidx/compose/ui/node/LayoutNode;", "measuredByParent", "Landroidx/compose/ui/node/LayoutNode$UsageByParent;", "getMeasuredByParent$ui", "()Landroidx/compose/ui/node/LayoutNode$UsageByParent;", "setMeasuredByParent$ui", "(Landroidx/compose/ui/node/LayoutNode$UsageByParent;)V", "duringAlignmentLinesQuery", "getDuringAlignmentLinesQuery$ui", "setDuringAlignmentLinesQuery$ui", "(Z)V", "Landroidx/compose/ui/unit/IntOffset;", "lastPosition", "getLastPosition-nOcc-ac$ui", "()J", "J", "lastLayerBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/GraphicsLayerScope;", "", "Lkotlin/ExtensionFunctionType;", "lastExplicitLayer", "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "lastZIndex", "", "parentDataDirty", "", "parentData", "getParentData", "()Ljava/lang/Object;", "lookaheadPassDelegate", "Landroidx/compose/ui/node/LookaheadPassDelegate;", "getLookaheadPassDelegate", "()Landroidx/compose/ui/node/LookaheadPassDelegate;", "isPlaced", "isPlaced$ui", "setPlaced$ui", "isPlacedByParent", "setPlacedByParent$ui", "measurePending", "getMeasurePending$ui", "layoutPending", "getLayoutPending$ui", "layoutPendingForAlignment", "Landroidx/compose/ui/node/LayoutNode$LayoutState;", "layoutState", "getLayoutState", "()Landroidx/compose/ui/node/LayoutNode$LayoutState;", "setLayoutState", "(Landroidx/compose/ui/node/LayoutNode$LayoutState;)V", "outerCoordinator", "Landroidx/compose/ui/node/NodeCoordinator;", "getOuterCoordinator", "()Landroidx/compose/ui/node/NodeCoordinator;", "innerCoordinator", "getInnerCoordinator", "alignmentLines", "Landroidx/compose/ui/node/AlignmentLines;", "getAlignmentLines", "()Landroidx/compose/ui/node/AlignmentLines;", "_childDelegates", "Landroidx/compose/runtime/collection/MutableVector;", "childDelegatesDirty", "getChildDelegatesDirty$ui", "setChildDelegatesDirty$ui", "childDelegates", "", "getChildDelegates$ui", "()Ljava/util/List;", "markDetachedFromParentLookaheadPass", "markDetachedFromParentLookaheadPass$ui", "layingOutChildren", "getLayingOutChildren", "performMeasureConstraints", "performMeasureBlock", "Lkotlin/Function0;", "getPerformMeasureBlock$ui", "()Lkotlin/jvm/functions/Function0;", "layoutChildrenBlock", "layoutChildren", "checkChildrenPlaceOrderForUpdates", "markSubtreeAsNotPlaced", "markNodeAndSubtreeAsPlaced", "zIndex", "getZIndex$ui", "()F", "onNodePlacedCalled", "placeOuterCoordinatorLayerBlock", "placeOuterCoordinatorLayer", "placeOuterCoordinatorPosition", "placeOuterCoordinatorZIndex", "placeOuterCoordinatorBlock", "onNodePlaced", "onNodePlaced$ui", "clearPlaceOrder", "forEachChildDelegate", "block", "performMeasure", "constraints", "performMeasure-BRTryo0$ui", "(J)V", "measure", "measure-BRTryo0", "(J)Landroidx/compose/ui/layout/Placeable;", "remeasure", "remeasure-BRTryo0", "(J)Z", "trackMeasurementByParent", "node", "measuredWidth", "getMeasuredWidth", "measuredHeight", "getMeasuredHeight", "get", "alignmentLine", "Landroidx/compose/ui/layout/AlignmentLine;", "placeAt", "position", "layerBlock", "placeAt-f8xVGno", "(JFLkotlin/jvm/functions/Function1;)V", AdRevenueConstants.LAYER_KEY, "(JFLandroidx/compose/ui/graphics/layer/GraphicsLayer;)V", "needsCoordinatesUpdate", "isPlacedUnderMotionFrameOfReference", "setPlacedUnderMotionFrameOfReference", "updatePlacedUnderMotionFrameOfReference", "newMFR", "placeSelf", "placeSelf-MLgxB_4", "(JFLkotlin/jvm/functions/Function1;Landroidx/compose/ui/graphics/layer/GraphicsLayer;)V", "placeOuterCoordinator", "placeOuterCoordinator-MLgxB_4", "replace", "minIntrinsicWidth", "height", "maxIntrinsicWidth", "minIntrinsicHeight", "width", "maxIntrinsicHeight", "onIntrinsicsQueried", "invalidateParentData", "updateParentData", "calculateAlignmentLines", "", "parentAlignmentLinesOwner", "getParentAlignmentLinesOwner", "()Landroidx/compose/ui/node/AlignmentLinesOwner;", "forEachChildAlignmentLinesOwner", "requestLayout", "requestMeasure", "requestLayoutIfCoordinatesAreUsedAndNotifyChildren", "onBeforeLayoutChildren", "invalidateIntrinsicsParent", "forceRequest", "onNodeDetached", "markLayoutPending", "markMeasurePending", "markMeasurePending$ui", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class MeasurePassDelegate extends Placeable implements Measurable, AlignmentLinesOwner, MotionReferencePlacementDelegate {
     public static final int $stable = 8;
     private boolean duringAlignmentLinesQuery;
@@ -59,19 +56,17 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
     private final MutableVector<MeasurePassDelegate> _childDelegates = new MutableVector<>(new MeasurePassDelegate[16], 0);
     private boolean childDelegatesDirty = true;
     private long performMeasureConstraints = ConstraintsKt.Constraints$default(0, 0, 0, 0, 15, null);
-    private final Function0<Unit> performMeasureBlock = new Function0<Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$performMeasureBlock$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function0<Unit> performMeasureBlock = new Function0<Unit>() {
         {
             super(0);
         }
 
-        @Override // kotlin.jvm.functions.Function0
-        public /* bridge */ /* synthetic */ Unit invoke() {
+        @Override
+        public Unit invoke() {
             invoke2();
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2() {
             long j;
             NodeCoordinator outerCoordinator = MeasurePassDelegate.this.getOuterCoordinator();
@@ -79,29 +74,26 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
             outerCoordinator.mo6818measureBRTryo0(j);
         }
     };
-    private final Function0<Unit> layoutChildrenBlock = new Function0<Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$layoutChildrenBlock$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function0<Unit> layoutChildrenBlock = new Function0<Unit>() {
         {
             super(0);
         }
 
-        @Override // kotlin.jvm.functions.Function0
-        public /* bridge */ /* synthetic */ Unit invoke() {
+        @Override
+        public Unit invoke() {
             invoke2();
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2() {
             MeasurePassDelegate.this.clearPlaceOrder();
-            MeasurePassDelegate.this.forEachChildAlignmentLinesOwner(new Function1<AlignmentLinesOwner, Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$layoutChildrenBlock$1.1
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(AlignmentLinesOwner alignmentLinesOwner) {
+            MeasurePassDelegate.this.forEachChildAlignmentLinesOwner(new Function1<AlignmentLinesOwner, Unit>() {
+                @Override
+                public Unit invoke(AlignmentLinesOwner alignmentLinesOwner) {
                     invoke2(alignmentLinesOwner);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(AlignmentLinesOwner alignmentLinesOwner) {
                     alignmentLinesOwner.getAlignmentLines().setUsedDuringParentLayout$ui(false);
                 }
@@ -122,14 +114,13 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
                 }
             }
             MeasurePassDelegate.this.checkChildrenPlaceOrderForUpdates();
-            MeasurePassDelegate.this.forEachChildAlignmentLinesOwner(new Function1<AlignmentLinesOwner, Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$layoutChildrenBlock$1.4
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(AlignmentLinesOwner alignmentLinesOwner) {
+            MeasurePassDelegate.this.forEachChildAlignmentLinesOwner(new Function1<AlignmentLinesOwner, Unit>() {
+                @Override
+                public Unit invoke(AlignmentLinesOwner alignmentLinesOwner) {
                     invoke2(alignmentLinesOwner);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(AlignmentLinesOwner alignmentLinesOwner) {
                     alignmentLinesOwner.getAlignmentLines().setPreviousUsedDuringParentLayout$ui(alignmentLinesOwner.getAlignmentLines().getUsedDuringParentLayout$ui());
                 }
@@ -137,19 +128,17 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         }
     };
     private long placeOuterCoordinatorPosition = IntOffset.Companion.m8299getZeronOccac();
-    private final Function0<Unit> placeOuterCoordinatorBlock = new Function0<Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$placeOuterCoordinatorBlock$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function0<Unit> placeOuterCoordinatorBlock = new Function0<Unit>() {
         {
             super(0);
         }
 
-        @Override // kotlin.jvm.functions.Function0
-        public /* bridge */ /* synthetic */ Unit invoke() {
+        @Override
+        public Unit invoke() {
             invoke2();
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2() {
             Placeable.PlacementScope placementScope;
             Function1<? super GraphicsLayerScope, Unit> function1;
@@ -184,12 +173,10 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         }
     };
 
-    /* compiled from: MeasurePassDelegate.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[LayoutNode.LayoutState.values().length];
@@ -223,7 +210,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return this.previousPlaceOrder;
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public int getPlaceOrder() {
         return this.placeOrder;
     }
@@ -232,7 +219,6 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return this.placedOnce;
     }
 
-    /* renamed from: getLastConstraints-DWUhwKw  reason: not valid java name */
     public final Constraints m7087getLastConstraintsDWUhwKw() {
         if (this.measuredOnce) {
             return Constraints.m8100boximpl(m6880getMeasurementConstraintsmsEJaDk());
@@ -260,12 +246,11 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         this.duringAlignmentLinesQuery = z;
     }
 
-    /* renamed from: getLastPosition-nOcc-ac$ui  reason: not valid java name */
     public final long m7088getLastPositionnOccac$ui() {
         return this.lastPosition;
     }
 
-    @Override // androidx.compose.ui.layout.Measured, androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public Object getParentData() {
         return this.parentData;
     }
@@ -310,12 +295,12 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return this.layoutNodeLayoutDelegate.getOuterCoordinator();
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public NodeCoordinator getInnerCoordinator() {
         return getLayoutNode().getInnerCoordinator$ui();
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public AlignmentLines getAlignmentLines() {
         return this.alignmentLines;
     }
@@ -363,7 +348,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return this.performMeasureBlock;
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public void layoutChildren() {
         this.layingOutChildren = true;
         getAlignmentLines().recalculateQueryOwner();
@@ -392,7 +377,6 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         this.layingOutChildren = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkChildrenPlaceOrderForUpdates() {
         LayoutNode layoutNode = getLayoutNode();
         MutableVector<LayoutNode> mutableVector = layoutNode.get_children$ui();
@@ -522,7 +506,6 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         layoutChildren();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void clearPlaceOrder() {
         this.layoutNodeLayoutDelegate.setNextChildPlaceOrder$ui(0);
         MutableVector<LayoutNode> mutableVector = getLayoutNode().get_children$ui();
@@ -548,7 +531,6 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         }
     }
 
-    /* renamed from: performMeasure-BRTryo0$ui  reason: not valid java name */
     public final void m7089performMeasureBRTryo0$ui(long j) {
         if (!(getLayoutState() == LayoutNode.LayoutState.Idle)) {
             InlineClassHelperKt.throwIllegalStateException("layout state is not idle before measure starts");
@@ -566,8 +548,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         }
     }
 
-    @Override // androidx.compose.ui.layout.Measurable
-    /* renamed from: measure-BRTryo0 */
+    @Override
     public Placeable mo6818measureBRTryo0(long j) {
         if (getLayoutNode().getIntrinsicsUsageByParent$ui() == LayoutNode.UsageByParent.NotUsed) {
             getLayoutNode().clearSubtreeIntrinsicsUsage$ui();
@@ -592,109 +573,16 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return this;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x008d  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0090 A[Catch: all -> 0x0121, TryCatch #0 {all -> 0x0121, blocks: (B:3:0x0004, B:5:0x000e, B:6:0x0013, B:9:0x0035, B:14:0x003f, B:16:0x004c, B:19:0x0057, B:21:0x0068, B:26:0x0090, B:27:0x0095, B:29:0x00c9, B:30:0x00d1, B:32:0x00df, B:34:0x00ed, B:38:0x00fd), top: B:43:0x0004 }] */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00c9 A[Catch: all -> 0x0121, TryCatch #0 {all -> 0x0121, blocks: (B:3:0x0004, B:5:0x000e, B:6:0x0013, B:9:0x0035, B:14:0x003f, B:16:0x004c, B:19:0x0057, B:21:0x0068, B:26:0x0090, B:27:0x0095, B:29:0x00c9, B:30:0x00d1, B:32:0x00df, B:34:0x00ed, B:38:0x00fd), top: B:43:0x0004 }] */
-    /* renamed from: remeasure-BRTryo0  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean m7090remeasureBRTryo0(long j) {
-        boolean z;
-        long mo6826getSizeYbymL2g;
-        LayoutNode layoutNode = getLayoutNode();
-        try {
-            if (getLayoutNode().isDeactivated()) {
-                InlineClassHelperKt.throwIllegalArgumentException("measure is called on a deactivated node");
-            }
-            Owner requireOwner = LayoutNodeKt.requireOwner(getLayoutNode());
-            LayoutNode parent$ui = getLayoutNode().getParent$ui();
-            LayoutNode layoutNode2 = getLayoutNode();
-            boolean z2 = true;
-            if (!getLayoutNode().getCanMultiMeasure$ui() && (parent$ui == null || !parent$ui.getCanMultiMeasure$ui())) {
-                z = false;
-                layoutNode2.setCanMultiMeasure$ui(z);
-                if (!getLayoutNode().getMeasurePending$ui() && Constraints.m8106equalsimpl0(m6880getMeasurementConstraintsmsEJaDk(), j)) {
-                    Owner.forceMeasureTheSubtree$default(requireOwner, getLayoutNode(), false, 2, null);
-                    getLayoutNode().resetSubtreeIntrinsicsUsage$ui();
-                    return false;
-                }
-                getAlignmentLines().setUsedByModifierMeasurement$ui(false);
-                forEachChildAlignmentLinesOwner(new Function1<AlignmentLinesOwner, Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$remeasure$1$2
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ Unit invoke(AlignmentLinesOwner alignmentLinesOwner) {
-                        invoke2(alignmentLinesOwner);
-                        return Unit.INSTANCE;
-                    }
-
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
-                    public final void invoke2(AlignmentLinesOwner alignmentLinesOwner) {
-                        alignmentLinesOwner.getAlignmentLines().setUsedDuringParentMeasurement$ui(false);
-                    }
-                });
-                this.measuredOnce = true;
-                mo6826getSizeYbymL2g = getOuterCoordinator().mo6826getSizeYbymL2g();
-                m6883setMeasurementConstraintsBRTryo0(j);
-                if (!(getLayoutState() != LayoutNode.LayoutState.Idle)) {
-                    InlineClassHelperKt.throwIllegalStateException("layout state is not idle before measure starts");
-                }
-                this.performMeasureConstraints = j;
-                setLayoutState(LayoutNode.LayoutState.Measuring);
-                this.measurePending = false;
-                OwnerSnapshotObserver snapshotObserver = LayoutNodeKt.requireOwner(getLayoutNode()).getSnapshotObserver();
-                snapshotObserver.observer.observeReads(getLayoutNode(), snapshotObserver.onCommitAffectingMeasure, getPerformMeasureBlock$ui());
-                if (getLayoutState() == LayoutNode.LayoutState.Measuring) {
-                    markLayoutPending();
-                    setLayoutState(LayoutNode.LayoutState.Idle);
-                }
-                if (IntSize.m8329equalsimpl0(getOuterCoordinator().mo6826getSizeYbymL2g(), mo6826getSizeYbymL2g) && getOuterCoordinator().getWidth() == getWidth() && getOuterCoordinator().getHeight() == getHeight()) {
-                    z2 = false;
-                }
-                m6882setMeasuredSizeozmzZPI(IntSize.m8326constructorimpl((getOuterCoordinator().getHeight() & 4294967295L) | (getOuterCoordinator().getWidth() << 32)));
-                return z2;
-            }
-            z = true;
-            layoutNode2.setCanMultiMeasure$ui(z);
-            if (!getLayoutNode().getMeasurePending$ui()) {
-                Owner.forceMeasureTheSubtree$default(requireOwner, getLayoutNode(), false, 2, null);
-                getLayoutNode().resetSubtreeIntrinsicsUsage$ui();
-                return false;
-            }
-            getAlignmentLines().setUsedByModifierMeasurement$ui(false);
-            forEachChildAlignmentLinesOwner(new Function1<AlignmentLinesOwner, Unit>() { // from class: androidx.compose.ui.node.MeasurePassDelegate$remeasure$1$2
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(AlignmentLinesOwner alignmentLinesOwner) {
-                    invoke2(alignmentLinesOwner);
-                    return Unit.INSTANCE;
-                }
-
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
-                public final void invoke2(AlignmentLinesOwner alignmentLinesOwner) {
-                    alignmentLinesOwner.getAlignmentLines().setUsedDuringParentMeasurement$ui(false);
-                }
-            });
-            this.measuredOnce = true;
-            mo6826getSizeYbymL2g = getOuterCoordinator().mo6826getSizeYbymL2g();
-            m6883setMeasurementConstraintsBRTryo0(j);
-            if (!(getLayoutState() != LayoutNode.LayoutState.Idle)) {
-            }
-            this.performMeasureConstraints = j;
-            setLayoutState(LayoutNode.LayoutState.Measuring);
-            this.measurePending = false;
-            OwnerSnapshotObserver snapshotObserver2 = LayoutNodeKt.requireOwner(getLayoutNode()).getSnapshotObserver();
-            snapshotObserver2.observer.observeReads(getLayoutNode(), snapshotObserver2.onCommitAffectingMeasure, getPerformMeasureBlock$ui());
-            if (getLayoutState() == LayoutNode.LayoutState.Measuring) {
-            }
-            if (IntSize.m8329equalsimpl0(getOuterCoordinator().mo6826getSizeYbymL2g(), mo6826getSizeYbymL2g)) {
-                z2 = false;
-            }
-            m6882setMeasuredSizeozmzZPI(IntSize.m8326constructorimpl((getOuterCoordinator().getHeight() & 4294967295L) | (getOuterCoordinator().getWidth() << 32)));
-            return z2;
-        } catch (Throwable th) {
-            layoutNode.rethrowWithComposeStackTrace(th);
-            throw new KotlinNothingValueException();
-        }
+    public final boolean m7090remeasureBRTryo0(long r8) {
+        /*
+            Method dump skipped, instructions count: 299
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.node.MeasurePassDelegate.m7090remeasureBRTryo0(long):boolean");
     }
 
     private final void trackMeasurementByParent(LayoutNode layoutNode) {
@@ -718,17 +606,17 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         this.measuredByParent = LayoutNode.UsageByParent.NotUsed;
     }
 
-    @Override // androidx.compose.ui.layout.Placeable, androidx.compose.ui.layout.Measured
+    @Override
     public int getMeasuredWidth() {
         return getOuterCoordinator().getMeasuredWidth();
     }
 
-    @Override // androidx.compose.ui.layout.Placeable, androidx.compose.ui.layout.Measured
+    @Override
     public int getMeasuredHeight() {
         return getOuterCoordinator().getMeasuredHeight();
     }
 
-    @Override // androidx.compose.ui.layout.Measured
+    @Override
     public int get(AlignmentLine alignmentLine) {
         LayoutNode parent$ui = getLayoutNode().getParent$ui();
         if ((parent$ui != null ? parent$ui.getLayoutState$ui() : null) == LayoutNode.LayoutState.Measuring) {
@@ -745,21 +633,17 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.compose.ui.layout.Placeable
-    /* renamed from: placeAt-f8xVGno */
-    public void mo6819placeAtf8xVGno(long j, float f, Function1<? super GraphicsLayerScope, Unit> function1) {
+    @Override
+    protected void mo6819placeAtf8xVGno(long j, float f, Function1<? super GraphicsLayerScope, Unit> function1) {
         m7086placeSelfMLgxB_4(j, f, function1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.compose.ui.layout.Placeable
-    /* renamed from: placeAt-f8xVGno */
-    public void mo6881placeAtf8xVGno(long j, float f, GraphicsLayer graphicsLayer) {
+    @Override
+    protected void mo6881placeAtf8xVGno(long j, float f, GraphicsLayer graphicsLayer) {
         m7086placeSelfMLgxB_4(j, f, null, graphicsLayer);
     }
 
-    @Override // androidx.compose.ui.node.MotionReferencePlacementDelegate
+    @Override
     public boolean isPlacedUnderMotionFrameOfReference() {
         return this.isPlacedUnderMotionFrameOfReference;
     }
@@ -768,7 +652,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         this.isPlacedUnderMotionFrameOfReference = z;
     }
 
-    @Override // androidx.compose.ui.node.MotionReferencePlacementDelegate
+    @Override
     public void updatePlacedUnderMotionFrameOfReference(boolean z) {
         if (z != getOuterCoordinator().isPlacedUnderMotionFrameOfReference()) {
             getOuterCoordinator().setPlacedUnderMotionFrameOfReference(z);
@@ -777,108 +661,110 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         setPlacedUnderMotionFrameOfReference(z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x003c A[Catch: all -> 0x00b5, TryCatch #0 {all -> 0x00b5, blocks: (B:3:0x0005, B:5:0x0011, B:7:0x0017, B:18:0x0036, B:20:0x003c, B:21:0x003f, B:23:0x0045, B:25:0x004b, B:27:0x0055, B:32:0x006b, B:34:0x007c, B:35:0x0083, B:31:0x005e, B:36:0x009a, B:38:0x00a0, B:43:0x00aa, B:44:0x00af, B:11:0x001e, B:13:0x0026, B:15:0x002e, B:17:0x0032), top: B:49:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0055 A[Catch: all -> 0x00b5, TryCatch #0 {all -> 0x00b5, blocks: (B:3:0x0005, B:5:0x0011, B:7:0x0017, B:18:0x0036, B:20:0x003c, B:21:0x003f, B:23:0x0045, B:25:0x004b, B:27:0x0055, B:32:0x006b, B:34:0x007c, B:35:0x0083, B:31:0x005e, B:36:0x009a, B:38:0x00a0, B:43:0x00aa, B:44:0x00af, B:11:0x001e, B:13:0x0026, B:15:0x002e, B:17:0x0032), top: B:49:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x007c A[Catch: all -> 0x00b5, TryCatch #0 {all -> 0x00b5, blocks: (B:3:0x0005, B:5:0x0011, B:7:0x0017, B:18:0x0036, B:20:0x003c, B:21:0x003f, B:23:0x0045, B:25:0x004b, B:27:0x0055, B:32:0x006b, B:34:0x007c, B:35:0x0083, B:31:0x005e, B:36:0x009a, B:38:0x00a0, B:43:0x00aa, B:44:0x00af, B:11:0x001e, B:13:0x0026, B:15:0x002e, B:17:0x0032), top: B:49:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00aa A[Catch: all -> 0x00b5, TryCatch #0 {all -> 0x00b5, blocks: (B:3:0x0005, B:5:0x0011, B:7:0x0017, B:18:0x0036, B:20:0x003c, B:21:0x003f, B:23:0x0045, B:25:0x004b, B:27:0x0055, B:32:0x006b, B:34:0x007c, B:35:0x0083, B:31:0x005e, B:36:0x009a, B:38:0x00a0, B:43:0x00aa, B:44:0x00af, B:11:0x001e, B:13:0x0026, B:15:0x002e, B:17:0x0032), top: B:49:0x0005 }] */
-    /* renamed from: placeSelf-MLgxB_4  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void m7086placeSelfMLgxB_4(long j, float f, Function1<? super GraphicsLayerScope, Unit> function1, GraphicsLayer graphicsLayer) {
-        LookaheadPassDelegate lookaheadPassDelegate;
-        LookaheadPassDelegate lookaheadPassDelegate2;
-        LookaheadPassDelegate lookaheadPassDelegate3;
-        NodeCoordinator wrappedBy$ui;
-        Placeable.PlacementScope placementScope;
-        LayoutNode parent$ui;
-        LayoutNode layoutNode = getLayoutNode();
-        boolean z = true;
-        try {
-            this.isPlacedByParent = true;
-            if (IntOffset.m8287equalsimpl0(j, this.lastPosition)) {
-                if (function1 == this.lastLayerBlock) {
-                    if (this.needsCoordinatesUpdate) {
-                    }
-                    lookaheadPassDelegate = getLookaheadPassDelegate();
-                    if (lookaheadPassDelegate != null) {
-                        lookaheadPassDelegate.onApproachPlacement$ui();
-                    }
-                    lookaheadPassDelegate2 = getLookaheadPassDelegate();
-                    if (lookaheadPassDelegate2 != null && lookaheadPassDelegate2.getNeedsToBePlacedInApproach()) {
-                        wrappedBy$ui = getOuterCoordinator().getWrappedBy$ui();
-                        if (wrappedBy$ui != null) {
-                            placementScope = wrappedBy$ui.getPlacementScope();
-                            if (placementScope != null) {
-                            }
-                            Placeable.PlacementScope placementScope2 = placementScope;
-                            LookaheadPassDelegate lookaheadPassDelegate4 = getLookaheadPassDelegate();
-                            Intrinsics.checkNotNull(lookaheadPassDelegate4);
-                            parent$ui = getLayoutNode().getParent$ui();
-                            if (parent$ui != null) {
-                                parent$ui.getLayoutDelegate$ui().setNextChildLookaheadPlaceOrder$ui(0);
-                            }
-                            lookaheadPassDelegate4.setPlaceOrder$ui(Integer.MAX_VALUE);
-                            Placeable.PlacementScope.place$default(placementScope2, lookaheadPassDelegate4, IntOffset.m8288getXimpl(j), IntOffset.m8289getYimpl(j), 0.0f, 4, null);
-                        }
-                        placementScope = LayoutNodeKt.requireOwner(getLayoutNode()).getPlacementScope();
-                        Placeable.PlacementScope placementScope22 = placementScope;
-                        LookaheadPassDelegate lookaheadPassDelegate42 = getLookaheadPassDelegate();
-                        Intrinsics.checkNotNull(lookaheadPassDelegate42);
-                        parent$ui = getLayoutNode().getParent$ui();
-                        if (parent$ui != null) {
-                        }
-                        lookaheadPassDelegate42.setPlaceOrder$ui(Integer.MAX_VALUE);
-                        Placeable.PlacementScope.place$default(placementScope22, lookaheadPassDelegate42, IntOffset.m8288getXimpl(j), IntOffset.m8289getYimpl(j), 0.0f, 4, null);
-                    }
-                    lookaheadPassDelegate3 = getLookaheadPassDelegate();
-                    if (lookaheadPassDelegate3 != null || lookaheadPassDelegate3.getPlacedOnce$ui()) {
-                        z = false;
-                    }
-                    if (z) {
-                        InlineClassHelperKt.throwIllegalStateException("Error: Placement happened before lookahead.");
-                    }
-                    m7085placeOuterCoordinatorMLgxB_4(j, f, function1, graphicsLayer);
-                    Unit unit = Unit.INSTANCE;
-                }
-            }
-            if (this.layoutNodeLayoutDelegate.getCoordinatesAccessedDuringModifierPlacement() || this.layoutNodeLayoutDelegate.getCoordinatesAccessedDuringPlacement() || this.needsCoordinatesUpdate) {
-                this.layoutPending = true;
-                this.needsCoordinatesUpdate = false;
-            }
-            lookaheadPassDelegate = getLookaheadPassDelegate();
-            if (lookaheadPassDelegate != null) {
-            }
-            lookaheadPassDelegate2 = getLookaheadPassDelegate();
-            if (lookaheadPassDelegate2 != null) {
-                wrappedBy$ui = getOuterCoordinator().getWrappedBy$ui();
-                if (wrappedBy$ui != null) {
-                }
-                placementScope = LayoutNodeKt.requireOwner(getLayoutNode()).getPlacementScope();
-                Placeable.PlacementScope placementScope222 = placementScope;
-                LookaheadPassDelegate lookaheadPassDelegate422 = getLookaheadPassDelegate();
-                Intrinsics.checkNotNull(lookaheadPassDelegate422);
-                parent$ui = getLayoutNode().getParent$ui();
-                if (parent$ui != null) {
-                }
-                lookaheadPassDelegate422.setPlaceOrder$ui(Integer.MAX_VALUE);
-                Placeable.PlacementScope.place$default(placementScope222, lookaheadPassDelegate422, IntOffset.m8288getXimpl(j), IntOffset.m8289getYimpl(j), 0.0f, 4, null);
-            }
-            lookaheadPassDelegate3 = getLookaheadPassDelegate();
-            if (lookaheadPassDelegate3 != null) {
-            }
-            z = false;
-            if (z) {
-            }
-            m7085placeOuterCoordinatorMLgxB_4(j, f, function1, graphicsLayer);
-            Unit unit2 = Unit.INSTANCE;
-        } catch (Throwable th) {
-            layoutNode.rethrowWithComposeStackTrace(th);
-            throw new KotlinNothingValueException();
-        }
+    private final void m7086placeSelfMLgxB_4(long r15, float r17, kotlin.jvm.functions.Function1<? super androidx.compose.ui.graphics.GraphicsLayerScope, kotlin.Unit> r18, androidx.compose.ui.graphics.layer.GraphicsLayer r19) {
+        /*
+            r14 = this;
+            androidx.compose.ui.node.LayoutNode r1 = r14.getLayoutNode()
+            r0 = 1
+            r14.isPlacedByParent = r0     // Catch: java.lang.Throwable -> Lb5
+            long r2 = r14.lastPosition     // Catch: java.lang.Throwable -> Lb5
+            r4 = r15
+            boolean r2 = androidx.compose.ui.unit.IntOffset.m8287equalsimpl0(r4, r2)     // Catch: java.lang.Throwable -> Lb5
+            r3 = 0
+            if (r2 == 0) goto L1c
+            kotlin.jvm.functions.Function1<? super androidx.compose.ui.graphics.GraphicsLayerScope, kotlin.Unit> r2 = r14.lastLayerBlock     // Catch: java.lang.Throwable -> Lb5
+            r6 = r18
+            if (r6 != r2) goto L1e
+            boolean r2 = r14.needsCoordinatesUpdate     // Catch: java.lang.Throwable -> Lb5
+            if (r2 == 0) goto L36
+            goto L1e
+        L1c:
+            r6 = r18
+        L1e:
+            androidx.compose.ui.node.LayoutNodeLayoutDelegate r2 = r14.layoutNodeLayoutDelegate     // Catch: java.lang.Throwable -> Lb5
+            boolean r2 = r2.getCoordinatesAccessedDuringModifierPlacement()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 != 0) goto L32
+            androidx.compose.ui.node.LayoutNodeLayoutDelegate r2 = r14.layoutNodeLayoutDelegate     // Catch: java.lang.Throwable -> Lb5
+            boolean r2 = r2.getCoordinatesAccessedDuringPlacement()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 != 0) goto L32
+            boolean r2 = r14.needsCoordinatesUpdate     // Catch: java.lang.Throwable -> Lb5
+            if (r2 == 0) goto L36
+        L32:
+            r14.layoutPending = r0     // Catch: java.lang.Throwable -> Lb5
+            r14.needsCoordinatesUpdate = r3     // Catch: java.lang.Throwable -> Lb5
+        L36:
+            androidx.compose.ui.node.LookaheadPassDelegate r2 = r14.getLookaheadPassDelegate()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 == 0) goto L3f
+            r2.onApproachPlacement$ui()     // Catch: java.lang.Throwable -> Lb5
+        L3f:
+            androidx.compose.ui.node.LookaheadPassDelegate r2 = r14.getLookaheadPassDelegate()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 == 0) goto L9a
+            boolean r2 = r2.getNeedsToBePlacedInApproach()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 != r0) goto L9a
+            androidx.compose.ui.node.NodeCoordinator r2 = r14.getOuterCoordinator()     // Catch: java.lang.Throwable -> Lb5
+            androidx.compose.ui.node.NodeCoordinator r2 = r2.getWrappedBy$ui()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 == 0) goto L5e
+            androidx.compose.ui.layout.Placeable$PlacementScope r2 = r2.getPlacementScope()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 != 0) goto L5c
+            goto L5e
+        L5c:
+            r7 = r2
+            goto L6b
+        L5e:
+            androidx.compose.ui.node.LayoutNode r2 = r14.getLayoutNode()     // Catch: java.lang.Throwable -> Lb5
+            androidx.compose.ui.node.Owner r2 = androidx.compose.ui.node.LayoutNodeKt.requireOwner(r2)     // Catch: java.lang.Throwable -> Lb5
+            androidx.compose.ui.layout.Placeable$PlacementScope r2 = r2.getPlacementScope()     // Catch: java.lang.Throwable -> Lb5
+            goto L5c
+        L6b:
+            androidx.compose.ui.node.LookaheadPassDelegate r2 = r14.getLookaheadPassDelegate()     // Catch: java.lang.Throwable -> Lb5
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r2)     // Catch: java.lang.Throwable -> Lb5
+            androidx.compose.ui.node.LayoutNode r8 = r14.getLayoutNode()     // Catch: java.lang.Throwable -> Lb5
+            androidx.compose.ui.node.LayoutNode r8 = r8.getParent$ui()     // Catch: java.lang.Throwable -> Lb5
+            if (r8 == 0) goto L83
+            androidx.compose.ui.node.LayoutNodeLayoutDelegate r8 = r8.getLayoutDelegate$ui()     // Catch: java.lang.Throwable -> Lb5
+            r8.setNextChildLookaheadPlaceOrder$ui(r3)     // Catch: java.lang.Throwable -> Lb5
+        L83:
+            r8 = 2147483647(0x7fffffff, float:NaN)
+            r2.setPlaceOrder$ui(r8)     // Catch: java.lang.Throwable -> Lb5
+            r8 = r2
+            androidx.compose.ui.layout.Placeable r8 = (androidx.compose.ui.layout.Placeable) r8     // Catch: java.lang.Throwable -> Lb5
+            int r9 = androidx.compose.ui.unit.IntOffset.m8288getXimpl(r4)     // Catch: java.lang.Throwable -> Lb5
+            int r10 = androidx.compose.ui.unit.IntOffset.m8289getYimpl(r4)     // Catch: java.lang.Throwable -> Lb5
+            r12 = 4
+            r13 = 0
+            r11 = 0
+            androidx.compose.ui.layout.Placeable.PlacementScope.place$default(r7, r8, r9, r10, r11, r12, r13)     // Catch: java.lang.Throwable -> Lb5
+        L9a:
+            androidx.compose.ui.node.LookaheadPassDelegate r2 = r14.getLookaheadPassDelegate()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 == 0) goto La7
+            boolean r2 = r2.getPlacedOnce$ui()     // Catch: java.lang.Throwable -> Lb5
+            if (r2 != 0) goto La7
+            goto La8
+        La7:
+            r0 = r3
+        La8:
+            if (r0 == 0) goto Laf
+            java.lang.String r0 = "Error: Placement happened before lookahead."
+            androidx.compose.ui.internal.InlineClassHelperKt.throwIllegalStateException(r0)     // Catch: java.lang.Throwable -> Lb5
+        Laf:
+            r14.m7085placeOuterCoordinatorMLgxB_4(r15, r17, r18, r19)     // Catch: java.lang.Throwable -> Lb5
+            kotlin.Unit r14 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> Lb5
+            return
+        Lb5:
+            r0 = move-exception
+            r14 = r0
+            r1.rethrowWithComposeStackTrace(r14)
+            kotlin.KotlinNothingValueException r14 = new kotlin.KotlinNothingValueException
+            r14.<init>()
+            throw r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.node.MeasurePassDelegate.m7086placeSelfMLgxB_4(long, float, kotlin.jvm.functions.Function1, androidx.compose.ui.graphics.layer.GraphicsLayer):void");
     }
 
-    /* renamed from: placeOuterCoordinator-MLgxB_4  reason: not valid java name */
     private final void m7085placeOuterCoordinatorMLgxB_4(long j, float f, Function1<? super GraphicsLayerScope, Unit> function1, GraphicsLayer graphicsLayer) {
         if (getLayoutNode().isDeactivated()) {
             InlineClassHelperKt.throwIllegalArgumentException("place is called on a deactivated node");
@@ -943,7 +829,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         }
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int minIntrinsicWidth(int i) {
         if (LayoutNodeLayoutDelegateKt.isOutMostLookaheadRoot(getLayoutNode())) {
             LookaheadPassDelegate lookaheadPassDelegate = getLookaheadPassDelegate();
@@ -954,7 +840,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return getOuterCoordinator().minIntrinsicWidth(i);
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int maxIntrinsicWidth(int i) {
         if (LayoutNodeLayoutDelegateKt.isOutMostLookaheadRoot(getLayoutNode())) {
             LookaheadPassDelegate lookaheadPassDelegate = getLookaheadPassDelegate();
@@ -965,7 +851,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return getOuterCoordinator().maxIntrinsicWidth(i);
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int minIntrinsicHeight(int i) {
         if (LayoutNodeLayoutDelegateKt.isOutMostLookaheadRoot(getLayoutNode())) {
             LookaheadPassDelegate lookaheadPassDelegate = getLookaheadPassDelegate();
@@ -976,7 +862,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return getOuterCoordinator().minIntrinsicHeight(i);
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int maxIntrinsicHeight(int i) {
         if (LayoutNodeLayoutDelegateKt.isOutMostLookaheadRoot(getLayoutNode())) {
             LookaheadPassDelegate lookaheadPassDelegate = getLookaheadPassDelegate();
@@ -1019,7 +905,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return false;
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public Map<AlignmentLine, Integer> calculateAlignmentLines() {
         if (!this.duringAlignmentLinesQuery) {
             if (getLayoutState() == LayoutNode.LayoutState.Measuring) {
@@ -1039,7 +925,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return getAlignmentLines().getLastCalculation();
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public AlignmentLinesOwner getParentAlignmentLinesOwner() {
         LayoutNodeLayoutDelegate layoutDelegate$ui;
         LayoutNode parent$ui = getLayoutNode().getParent$ui();
@@ -1049,7 +935,7 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         return layoutDelegate$ui.getAlignmentLinesOwner$ui();
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public void forEachChildAlignmentLinesOwner(Function1<? super AlignmentLinesOwner, Unit> function1) {
         MutableVector<LayoutNode> mutableVector = getLayoutNode().get_children$ui();
         LayoutNode[] layoutNodeArr = mutableVector.content;
@@ -1059,12 +945,12 @@ public final class MeasurePassDelegate extends Placeable implements Measurable, 
         }
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public void requestLayout() {
         LayoutNode.requestRelayout$ui$default(getLayoutNode(), false, 1, null);
     }
 
-    @Override // androidx.compose.ui.node.AlignmentLinesOwner
+    @Override
     public void requestMeasure() {
         LayoutNode.requestRemeasure$ui$default(getLayoutNode(), false, false, false, 7, null);
     }

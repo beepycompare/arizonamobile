@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-/* loaded from: classes4.dex */
 public final class TemperatureCache {
     private final Hct input;
     private Hct precomputedComplement;
@@ -179,13 +178,13 @@ public final class TemperatureCache {
         }
         ArrayList arrayList = new ArrayList(getHctsByHue());
         arrayList.add(this.input);
-        Collections.sort(arrayList, Comparator.comparing(new Function() { // from class: com.google.android.material.color.utilities.TemperatureCache$$ExternalSyntheticLambda0
-            @Override // java.util.function.Function
+        Collections.sort(arrayList, Comparator.comparing(new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return TemperatureCache.this.m9632xb7a75f35((Hct) obj);
+                return TemperatureCache.this.m9633xb7a75f35((Hct) obj);
             }
-        }, new Comparator() { // from class: com.google.android.material.color.utilities.TemperatureCache$$ExternalSyntheticLambda1
-            @Override // java.util.Comparator
+        }, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compareTo;
                 compareTo = ((Double) obj).compareTo((Double) obj2);
@@ -196,9 +195,7 @@ public final class TemperatureCache {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getHctsByTemp$0$com-google-android-material-color-utilities-TemperatureCache  reason: not valid java name */
-    public /* synthetic */ Double m9632xb7a75f35(Hct hct) {
+    Double m9633xb7a75f35(Hct hct) {
         return getTempsByHct().get(hct);
     }
 

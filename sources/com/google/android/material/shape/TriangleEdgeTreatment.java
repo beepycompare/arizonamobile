@@ -1,5 +1,4 @@
 package com.google.android.material.shape;
-/* loaded from: classes4.dex */
 public class TriangleEdgeTreatment extends EdgeTreatment {
     private final boolean inside;
     private final float size;
@@ -9,7 +8,7 @@ public class TriangleEdgeTreatment extends EdgeTreatment {
         this.inside = z;
     }
 
-    @Override // com.google.android.material.shape.EdgeTreatment
+    @Override
     public void getEdgePath(float f, float f2, float f3, ShapePath shapePath) {
         boolean z = this.inside;
         float f4 = this.size;

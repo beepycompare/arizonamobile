@@ -7,19 +7,16 @@ import java.util.Arrays;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: RememberSaveable.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\b\u0002\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u00022\u00020\u0003BG\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00060\u0005\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00028\u0000\u0012\u0010\u0010\f\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00060\r¢\u0006\u0004\b\u000e\u0010\u000fJK\u0010\u0016\u001a\u00020\u00172\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00060\u00052\b\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00028\u00002\u0010\u0010\f\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00060\r¢\u0006\u0002\u0010\u000fJ\b\u0010\u0018\u001a\u00020\u0017H\u0002J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u000b\u001a\u00020\u0006H\u0016J\b\u0010\u001b\u001a\u00020\u0017H\u0016J\b\u0010\u001c\u001a\u00020\u0017H\u0016J\b\u0010\u001d\u001a\u00020\u0017H\u0016J\u001f\u0010\u001e\u001a\u0004\u0018\u00018\u00002\u0010\u0010\f\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00060\r¢\u0006\u0002\u0010\u001fR\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u00028\u0000X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0010R\u001a\u0010\f\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00060\rX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0011R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0014\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0015X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Landroidx/compose/runtime/saveable/SaveableHolder;", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/runtime/saveable/SaverScope;", "Landroidx/compose/runtime/RememberObserver;", "saver", "Landroidx/compose/runtime/saveable/Saver;", "", "registry", "Landroidx/compose/runtime/saveable/SaveableStateRegistry;", "key", "", "value", "inputs", "", "<init>", "(Landroidx/compose/runtime/saveable/Saver;Landroidx/compose/runtime/saveable/SaveableStateRegistry;Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/Object;)V", "Ljava/lang/Object;", "[Ljava/lang/Object;", "entry", "Landroidx/compose/runtime/saveable/SaveableStateRegistry$Entry;", "valueProvider", "Lkotlin/Function0;", "update", "", "register", "canBeSaved", "", "onRemembered", "onForgotten", "onAbandoned", "getValueIfInputsDidntChange", "([Ljava/lang/Object;)Ljava/lang/Object;", "runtime-saveable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SaveableHolder<T> implements SaverScope, RememberObserver {
+final class SaveableHolder<T> implements SaverScope, RememberObserver {
     private SaveableStateRegistry.Entry entry;
     private Object[] inputs;
     private String key;
     private SaveableStateRegistry registry;
     private Saver<T, Object> saver;
     private T value;
-    private final Function0<Object> valueProvider = new Function0() { // from class: androidx.compose.runtime.saveable.SaveableHolder$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function0
+    private final Function0<Object> valueProvider = new Function0() {
+        @Override
         public final Object invoke() {
             return SaveableHolder.valueProvider$lambda$0(SaveableHolder.this);
         }
@@ -33,8 +30,7 @@ public final class SaveableHolder<T> implements SaverScope, RememberObserver {
         this.inputs = objArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Object valueProvider$lambda$0(SaveableHolder saveableHolder) {
+    static final Object valueProvider$lambda$0(SaveableHolder saveableHolder) {
         Saver<T, Object> saver = saveableHolder.saver;
         SaveableHolder saveableHolder2 = saveableHolder;
         T t = saveableHolder.value;
@@ -83,18 +79,18 @@ public final class SaveableHolder<T> implements SaverScope, RememberObserver {
         }
     }
 
-    @Override // androidx.compose.runtime.saveable.SaverScope
+    @Override
     public boolean canBeSaved(Object obj) {
         SaveableStateRegistry saveableStateRegistry = this.registry;
         return saveableStateRegistry == null || saveableStateRegistry.canBeSaved(obj);
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onRemembered() {
         register();
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onForgotten() {
         SaveableStateRegistry.Entry entry = this.entry;
         if (entry != null) {
@@ -102,7 +98,7 @@ public final class SaveableHolder<T> implements SaverScope, RememberObserver {
         }
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onAbandoned() {
         SaveableStateRegistry.Entry entry = this.entry;
         if (entry != null) {

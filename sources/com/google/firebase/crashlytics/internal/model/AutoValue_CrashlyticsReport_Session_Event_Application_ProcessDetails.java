@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application_ProcessDetails extends CrashlyticsReport.Session.Event.Application.ProcessDetails {
     private final boolean defaultProcess;
     private final int importance;
@@ -15,22 +14,22 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_ProcessDetails
         this.defaultProcess = z;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails
+    @Override
     public String getProcessName() {
         return this.processName;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails
+    @Override
     public int getPid() {
         return this.pid;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails
+    @Override
     public int getImportance() {
         return this.importance;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails
+    @Override
     public boolean isDefaultProcess() {
         return this.defaultProcess;
     }
@@ -56,16 +55,17 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_ProcessDetails
         return (this.defaultProcess ? 1231 : 1237) ^ ((((((this.processName.hashCode() ^ 1000003) * 1000003) ^ this.pid) * 1000003) ^ this.importance) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder {
         private boolean defaultProcess;
         private int importance;
         private int pid;
         private String processName;
         private byte set$0;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder setProcessName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null processName");
@@ -74,28 +74,28 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_ProcessDetails
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder setPid(int i) {
             this.pid = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder setImportance(int i) {
             this.importance = i;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder setDefaultProcess(boolean z) {
             this.defaultProcess = z;
             this.set$0 = (byte) (this.set$0 | 4);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.ProcessDetails.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.ProcessDetails build() {
             if (this.set$0 != 7 || this.processName == null) {
                 StringBuilder sb = new StringBuilder();

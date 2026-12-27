@@ -6,11 +6,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
-public final class V7 implements InterfaceC0320id {
-
-    /* renamed from: a  reason: collision with root package name */
-    public Location f810a;
+public final class V7 implements InterfaceC0321id {
+    public Location f809a;
     public Boolean b;
     public Boolean c;
     public Boolean e;
@@ -28,7 +25,7 @@ public final class V7 implements InterfaceC0320id {
         if (appMetricaConfig.locationTracking == null && Oo.a(bool)) {
             builder.withLocationTracking(bool.booleanValue());
         }
-        Location location = this.f810a;
+        Location location = this.f809a;
         if (appMetricaConfig.location == null && Oo.a(location)) {
             builder.withLocation(location);
         }
@@ -51,7 +48,7 @@ public final class V7 implements InterfaceC0320id {
         return a2.build();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void clearAppEnvironment() {
         this.h = true;
         this.f.clear();
@@ -64,7 +61,7 @@ public final class V7 implements InterfaceC0320id {
         AppMetricaConfig.Builder a2 = a(appMetricaConfig);
         a(a2, appMetricaConfig);
         this.k = true;
-        this.f810a = null;
+        this.f809a = null;
         this.b = null;
         this.c = null;
         this.d = Boolean.FALSE;
@@ -76,12 +73,12 @@ public final class V7 implements InterfaceC0320id {
         return a2.build();
     }
 
-    public final C0436n0 j() {
-        return new C0436n0(this.j, this.h);
+    public final C0437n0 j() {
+        return new C0437n0(this.j, this.h);
     }
 
     public final Location k() {
-        return this.f810a;
+        return this.f809a;
     }
 
     public final Boolean l() {
@@ -100,12 +97,12 @@ public final class V7 implements InterfaceC0320id {
         return this.h;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void putAppEnvironmentValue(String str, String str2) {
         this.f.put(str, str2);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void setDataSendingEnabled(boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
         this.e = valueOf;
@@ -115,12 +112,12 @@ public final class V7 implements InterfaceC0320id {
         }
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void setUserProfileID(String str) {
         this.i = str;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
         this.b = valueOf;
@@ -130,7 +127,7 @@ public final class V7 implements InterfaceC0320id {
         }
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(boolean z, boolean z2) {
         boolean z3 = this.c == null;
         boolean booleanValue = this.d.booleanValue();
@@ -145,12 +142,12 @@ public final class V7 implements InterfaceC0320id {
         }
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(Location location) {
-        this.f810a = location;
+        this.f809a = location;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(String str, String str2) {
         this.g.put(str, str2);
     }
@@ -256,7 +253,7 @@ public final class V7 implements InterfaceC0320id {
         return newConfigBuilder;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0320id
+    @Override
     public final void a(String str) {
         this.j.add(str);
     }

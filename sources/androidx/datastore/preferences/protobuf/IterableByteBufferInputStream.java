@@ -4,9 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Iterator;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class IterableByteBufferInputStream extends InputStream {
+class IterableByteBufferInputStream extends InputStream {
     private long currentAddress;
     private byte[] currentArray;
     private int currentArrayOffset;
@@ -17,8 +15,7 @@ public class IterableByteBufferInputStream extends InputStream {
     private boolean hasArray;
     private Iterator<ByteBuffer> iterator;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public IterableByteBufferInputStream(Iterable<ByteBuffer> data) {
+    IterableByteBufferInputStream(Iterable<ByteBuffer> data) {
         this.iterator = data.iterator();
         for (ByteBuffer byteBuffer : data) {
             this.dataSize++;
@@ -61,7 +58,7 @@ public class IterableByteBufferInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read() throws IOException {
         if (this.currentIndex == this.dataSize) {
             return -1;
@@ -76,7 +73,7 @@ public class IterableByteBufferInputStream extends InputStream {
         return i2;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] output, int offset, int length) throws IOException {
         if (this.currentIndex == this.dataSize) {
             return -1;

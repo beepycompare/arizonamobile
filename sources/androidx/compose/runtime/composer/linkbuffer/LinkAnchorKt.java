@@ -4,9 +4,7 @@ import androidx.compose.runtime.Anchor;
 import androidx.compose.runtime.ComposerKt;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
-/* compiled from: LinkAnchor.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u001a\f\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0000\u001a\u0018\u0010\b\u001a\u00020\t*\u00020\n2\n\u0010\u000b\u001a\u00060\fj\u0002`\rH\u0000\u001a\u0014\u0010\u000e\u001a\u00020\u000f*\u00020\n2\u0006\u0010\b\u001a\u00020\tH\u0000\"\u0014\u0010\u0003\u001a\u00020\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\u0005\"\u0014\u0010\u0006\u001a\u00020\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\u0005¨\u0006\u0010"}, d2 = {"asLinkAnchor", "Landroidx/compose/runtime/composer/linkbuffer/LinkAnchor;", "Landroidx/compose/runtime/Anchor;", "NullAnchor", "getNullAnchor", "()Landroidx/compose/runtime/composer/linkbuffer/LinkAnchor;", "LazyAnchor", "getLazyAnchor", "anchorHandle", "Landroidx/compose/runtime/composer/linkbuffer/AnchorHandle;", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "handle", "", "Landroidx/compose/runtime/composer/linkbuffer/GroupHandle;", "ownsHandle", "", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LinkAnchorKt {
     private static final LinkAnchor NullAnchor = new LinkAnchor(-1);
     private static final LinkAnchor LazyAnchor = new LinkAnchor(0);

@@ -25,16 +25,14 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-/* compiled from: SvgPathParser.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0014\u0018\u0000 &2\u00020\u0001:\u0002&'B\u0015\b\u0002\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0010H\u0002J\u0010\u0010\u0016\u001a\u00020\u00142\u0006\u0010\u0017\u001a\u00020\u0010H\u0002J\u0010\u0010\u0018\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0010H\u0002J\u0010\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0010H\u0002J\u0010\u0010\u001a\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0010H\u0002J?\u0010\u001b\u001a\u00020\t2\n\u0010\u001c\u001a\u00060\u0003j\u0002`\u00042\n\u0010\u001d\u001a\u00060\u0003j\u0002`\u00042\n\u0010\u001e\u001a\u00060\u0003j\u0002`\u00042\n\u0010\u001f\u001a\u00060\u0003j\u0002`\u0004H\u0002¢\u0006\u0004\b \u0010!J'\u0010\"\u001a\u00020\t2\n\u0010\n\u001a\u00060\u0003j\u0002`\u00042\n\u0010#\u001a\u00060\u0003j\u0002`\u0004H\u0002¢\u0006\u0004\b$\u0010%R\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00060\u0003j\u0002`\u0004X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000bR\u0018\u0010\f\u001a\u00060\u0003j\u0002`\u00048BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\u000eR\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010\u0011\u001a\u00060\u0003j\u0002`\u00048BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u000e¨\u0006("}, d2 = {"Landroidx/graphics/shapes/SvgPathParser;", "", "startPosition", "Landroidx/collection/FloatFloatPair;", "Landroidx/graphics/shapes/Point;", "<init>", "(J)V", "cubics", "", "Landroidx/graphics/shapes/Cubic;", TtmlNode.START, "J", "position", "getPosition-1ufDz9w", "()J", "previousCommand", "Landroidx/graphics/shapes/SvgPathParser$Command;", "reflectedPreviousControlPoint", "getReflectedPreviousControlPoint-1ufDz9w", "parseCommand", "", "command", "parseAtomicCommand", "atomicCommand", "parseLine", "parseCurve", "parseArc", "curveToCubic", "a0", "c0", "c1", "a1", "curveToCubic-ArktYTI", "(JJJJ)Landroidx/graphics/shapes/Cubic;", "lineToCubic", TtmlNode.END, "lineToCubic-ybeJwSQ", "(JJ)Landroidx/graphics/shapes/Cubic;", "Companion", "Command", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SvgPathParser {
     public static final Companion Companion = new Companion(null);
     private final List<Cubic> cubics;
     private Command previousCommand;
     private final long start;
 
-    public /* synthetic */ SvgPathParser(long j, DefaultConstructorMarker defaultConstructorMarker) {
+    public SvgPathParser(long j, DefaultConstructorMarker defaultConstructorMarker) {
         this(j);
     }
 
@@ -49,11 +47,9 @@ public final class SvgPathParser {
         this.previousCommand = new Command('I', false, new float[0], 0, 0L, 16, null);
     }
 
-    /* compiled from: SvgPathParser.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0007J\u001b\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0000¢\u0006\u0002\b\u000b¨\u0006\f"}, d2 = {"Landroidx/graphics/shapes/SvgPathParser$Companion;", "", "<init>", "()V", "parseFeatures", "", "Landroidx/graphics/shapes/Feature;", "svgPath", "", "parseCubics", "Landroidx/graphics/shapes/Cubic;", "parseCubics$graphics_shapes", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -64,8 +60,8 @@ public final class SvgPathParser {
         public final List<Feature> parseFeatures(String svgPath) {
             Intrinsics.checkNotNullParameter(svgPath, "svgPath");
             List<Cubic> parseCubics$graphics_shapes = parseCubics$graphics_shapes(svgPath);
-            Function2 function2 = new Function2() { // from class: androidx.graphics.shapes.SvgPathParser$Companion$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            Function2 function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return Boolean.valueOf(SvgPathParser.Companion.parseFeatures$lambda$0((Cubic) obj, (Cubic) obj2));
                 }
@@ -87,8 +83,7 @@ public final class SvgPathParser {
             return PolygonValidator.Companion.fix(RoundedPolygonKt.RoundedPolygon$default(FeatureDetectorKt.detectFeatures(CollectionsKt.take(parseCubics$graphics_shapes, size)), 0.0f, 0.0f, 6, null)).getFeatures();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean parseFeatures$lambda$0(Cubic first, Cubic second) {
+        static final boolean parseFeatures$lambda$0(Cubic first, Cubic second) {
             Intrinsics.checkNotNullParameter(first, "first");
             Intrinsics.checkNotNullParameter(second, "second");
             return Math.abs(second.getAnchor0X() - first.getAnchor1X()) < 1.0E-4f && Math.abs(second.getAnchor0Y() - first.getAnchor1Y()) < 1.0E-4f;
@@ -128,19 +123,15 @@ public final class SvgPathParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: getPosition-1ufDz9w  reason: not valid java name */
     public final long m8785getPosition1ufDz9w() {
         Cubic cubic = (Cubic) CollectionsKt.lastOrNull((List<? extends Object>) this.cubics);
         return cubic != null ? FloatFloatPair.m12constructorimpl(cubic.getAnchor1X(), cubic.getAnchor1Y()) : this.start;
     }
 
-    /* renamed from: getReflectedPreviousControlPoint-1ufDz9w  reason: not valid java name */
     private final long m8786getReflectedPreviousControlPoint1ufDz9w() {
         return PointKt.m8767plusybeJwSQ(m8785getPosition1ufDz9w(), PointKt.m8766minusybeJwSQ(m8785getPosition1ufDz9w(), FloatFloatPair.m12constructorimpl(((Cubic) CollectionsKt.last((List<? extends Object>) this.cubics)).getControl1X(), ((Cubic) CollectionsKt.last((List<? extends Object>) this.cubics)).getControl1Y())));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void parseCommand(Command command) {
         if (command.isCloseCommand()) {
             this.cubics.add(m8787lineToCubicybeJwSQ(m8785getPosition1ufDz9w(), this.start));
@@ -177,8 +168,8 @@ public final class SvgPathParser {
     }
 
     private final void parseLine(Command command) {
-        Function1 function1 = new Function1() { // from class: androidx.graphics.shapes.SvgPathParser$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Function1 function1 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 boolean add;
                 add = r0.cubics.add(r0.m8787lineToCubicybeJwSQ(SvgPathParser.this.m8785getPosition1ufDz9w(), ((FloatFloatPair) obj).m20unboximpl()));
@@ -197,8 +188,8 @@ public final class SvgPathParser {
     }
 
     private final void parseCurve(Command command) {
-        Function3 function3 = new Function3() { // from class: androidx.graphics.shapes.SvgPathParser$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function3
+        Function3 function3 = new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 boolean add;
                 add = r0.cubics.add(r0.m8784curveToCubicArktYTI(SvgPathParser.this.m8785getPosition1ufDz9w(), ((FloatFloatPair) obj).m20unboximpl(), ((FloatFloatPair) obj2).m20unboximpl(), ((FloatFloatPair) obj3).m20unboximpl()));
@@ -224,21 +215,16 @@ public final class SvgPathParser {
         this.cubics.addAll(ArcConverter.Companion.arcToCubics(PointKt.m8763getXDnnuFBc(m8785getPosition1ufDz9w()), PointKt.m8764getYDnnuFBc(m8785getPosition1ufDz9w()), PointKt.m8763getXDnnuFBc(m8794xyXgqJiTY), PointKt.m8764getYDnnuFBc(m8794xyXgqJiTY), command.get(0), command.get(1), command.get(2), !(command.get(3) == 0.0f), !(command.get(4) == 0.0f)));
     }
 
-    /* renamed from: curveToCubic-ArktYTI  reason: not valid java name */
     private final Cubic m8784curveToCubicArktYTI(long j, long j2, long j3, long j4) {
         return new Cubic(new float[]{PointKt.m8763getXDnnuFBc(j), PointKt.m8764getYDnnuFBc(j), PointKt.m8763getXDnnuFBc(j2), PointKt.m8764getYDnnuFBc(j2), PointKt.m8763getXDnnuFBc(j3), PointKt.m8764getYDnnuFBc(j3), PointKt.m8763getXDnnuFBc(j4), PointKt.m8764getYDnnuFBc(j4)});
     }
 
-    /* renamed from: lineToCubic-ybeJwSQ  reason: not valid java name */
     private final Cubic m8787lineToCubicybeJwSQ(long j, long j2) {
         return Cubic.Companion.straightLine(PointKt.m8763getXDnnuFBc(j), PointKt.m8764getYDnnuFBc(j), PointKt.m8763getXDnnuFBc(j2), PointKt.m8764getYDnnuFBc(j2));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SvgPathParser.kt */
     @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\f\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0014\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u0007\n\u0002\b\u001d\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0082\b\u0018\u0000 ?2\u00020\u0001:\u0001?B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\f\b\u0002\u0010\n\u001a\u00060\u000bj\u0002`\f¢\u0006\u0004\b\r\u0010\u000eJ\u0011\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\tH\u0086\u0002J\u000e\u0010\"\u001a\u00020 2\u0006\u0010!\u001a\u00020\tJ\u000e\u0010#\u001a\u00020 2\u0006\u0010!\u001a\u00020\tJ!\u0010$\u001a\u00060\u000bj\u0002`\f2\u0006\u0010!\u001a\u00020\t2\u0006\u0010%\u001a\u00020\t¢\u0006\u0004\b&\u0010'J!\u0010(\u001a\u00020\u00002\u0006\u0010)\u001a\u00020\t2\n\u0010*\u001a\u00060\u000bj\u0002`\f¢\u0006\u0004\b+\u0010,J\u0019\u0010-\u001a\u00020\u00002\n\u0010.\u001a\u00060\u000bj\u0002`\f¢\u0006\u0004\b/\u00100J\u0013\u00101\u001a\u00020\u00052\b\u00102\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u00103\u001a\u00020\tH\u0016J\t\u00104\u001a\u00020\u0003HÆ\u0003J\t\u00105\u001a\u00020\u0005HÆ\u0003J\t\u00106\u001a\u00020\u0007HÆ\u0003J\t\u00107\u001a\u00020\tHÆ\u0003J\u0014\u00108\u001a\u00060\u000bj\u0002`\fHÆ\u0003¢\u0006\u0004\b9\u0010\u0017JF\u0010:\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\f\b\u0002\u0010\n\u001a\u00060\u000bj\u0002`\fHÆ\u0001¢\u0006\u0004\b;\u0010<J\t\u0010=\u001a\u00020>HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0017\u0010\n\u001a\u00060\u000bj\u0002`\f¢\u0006\n\n\u0002\u0010\u0018\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0019\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0011R\u0011\u0010\u001a\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0011R\u0011\u0010\u001b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0011R\u0011\u0010\u001c\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0011R\u0011\u0010\u001d\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0011R\u0011\u0010\u001e\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0011¨\u0006@"}, d2 = {"Landroidx/graphics/shapes/SvgPathParser$Command;", "", "letter", "", "isRelative", "", "parameters", "", "paramsCount", "", TtmlNode.START, "Landroidx/collection/FloatFloatPair;", "Landroidx/graphics/shapes/Point;", "<init>", "(CZ[FIJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getLetter", "()C", "()Z", "getParameters", "()[F", "getParamsCount", "()I", "getStart-1ufDz9w", "()J", "J", "isLineCommand", "isBezierCommand", "isQuadraticCurveCommand", "isCurveCommand", "isArcCommand", "isCloseCommand", "get", "", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "x", "y", "xy", "j", "xy-XgqJiTY", "(II)J", "chunk", FirebaseAnalytics.Param.INDEX, "currentPosition", "chunk-HiPawso", "(IJ)Landroidx/graphics/shapes/SvgPathParser$Command;", "asLine", "newStart", "asLine-DnnuFBc", "(J)Landroidx/graphics/shapes/SvgPathParser$Command;", "equals", "other", "hashCode", "component1", "component2", "component3", "component4", "component5", "component5-1ufDz9w", "copy", "copy-teZZwEo", "(CZ[FIJ)Landroidx/graphics/shapes/SvgPathParser$Command;", "toString", "", "Factory", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class Command {
+    private static final class Command {
         public static final Factory Factory = new Factory(null);
         private static final Map<Character, Integer> commandToParamsCount = MapsKt.mapOf(TuplesKt.to('m', 2), TuplesKt.to('l', 2), TuplesKt.to('h', 1), TuplesKt.to('v', 1), TuplesKt.to('c', 6), TuplesKt.to('s', 4), TuplesKt.to('q', 4), TuplesKt.to('t', 2), TuplesKt.to('a', 7));
         private final boolean isArcCommand;
@@ -253,12 +239,11 @@ public final class SvgPathParser {
         private final int paramsCount;
         private final long start;
 
-        public /* synthetic */ Command(char c, boolean z, float[] fArr, int i, long j, DefaultConstructorMarker defaultConstructorMarker) {
+        public Command(char c, boolean z, float[] fArr, int i, long j, DefaultConstructorMarker defaultConstructorMarker) {
             this(c, z, fArr, i, j);
         }
 
-        /* renamed from: copy-teZZwEo$default  reason: not valid java name */
-        public static /* synthetic */ Command m8788copyteZZwEo$default(Command command, char c, boolean z, float[] fArr, int i, long j, int i2, Object obj) {
+        public static Command m8788copyteZZwEo$default(Command command, char c, boolean z, float[] fArr, int i, long j, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 c = command.letter;
             }
@@ -294,12 +279,10 @@ public final class SvgPathParser {
             return this.paramsCount;
         }
 
-        /* renamed from: component5-1ufDz9w  reason: not valid java name */
         public final long m8791component51ufDz9w() {
             return this.start;
         }
 
-        /* renamed from: copy-teZZwEo  reason: not valid java name */
         public final Command m8792copyteZZwEo(char c, boolean z, float[] parameters, int i, long j) {
             Intrinsics.checkNotNullParameter(parameters, "parameters");
             return new Command(c, z, parameters, i, j, null);
@@ -340,27 +323,23 @@ public final class SvgPathParser {
             return this.paramsCount;
         }
 
-        public /* synthetic */ Command(char c, boolean z, float[] fArr, int i, long j, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public Command(char c, boolean z, float[] fArr, int i, long j, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this(c, z, fArr, i, (i2 & 16) != 0 ? FloatFloatPair.m12constructorimpl(0.0f, 0.0f) : j, null);
         }
 
-        /* renamed from: getStart-1ufDz9w  reason: not valid java name */
         public final long m8793getStart1ufDz9w() {
             return this.start;
         }
 
-        /* compiled from: SvgPathParser.kt */
         @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\f\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J!\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\n\u0010\f\u001a\u00060\rj\u0002`\u000e¢\u0006\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Landroidx/graphics/shapes/SvgPathParser$Command$Factory;", "", "<init>", "()V", "commandToParamsCount", "", "", "", "parse", "Landroidx/graphics/shapes/SvgPathParser$Command;", "input", "", "currentPosition", "Landroidx/collection/FloatFloatPair;", "Landroidx/graphics/shapes/Point;", "parse-HiPawso", "(Ljava/lang/String;J)Landroidx/graphics/shapes/SvgPathParser$Command;", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Factory {
-            public /* synthetic */ Factory(DefaultConstructorMarker defaultConstructorMarker) {
+            public Factory(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
             private Factory() {
             }
 
-            /* renamed from: parse-HiPawso  reason: not valid java name */
             public final Command m8795parseHiPawso(String input, long j) {
                 Intrinsics.checkNotNullParameter(input, "input");
                 char first = StringsKt.first(input);
@@ -426,18 +405,15 @@ public final class SvgPathParser {
             return this.isRelative ? PointKt.m8764getYDnnuFBc(this.start) + f : f;
         }
 
-        /* renamed from: xy-XgqJiTY  reason: not valid java name */
         public final long m8794xyXgqJiTY(int i, int i2) {
             long m12constructorimpl = FloatFloatPair.m12constructorimpl(get(i), get(i2));
             return this.isRelative ? PointKt.m8767plusybeJwSQ(this.start, m12constructorimpl) : m12constructorimpl;
         }
 
-        /* renamed from: chunk-HiPawso  reason: not valid java name */
         public final Command m8790chunkHiPawso(int i, long j) {
             return new Command(this.letter, this.isRelative, ArraysKt.sliceArray(this.parameters, RangesKt.until(i, this.paramsCount + i)), this.paramsCount, j, null);
         }
 
-        /* renamed from: asLine-DnnuFBc  reason: not valid java name */
         public final Command m8789asLineDnnuFBc(long j) {
             return new Command('l', this.isRelative, CollectionsKt.toFloatArray(ArraysKt.drop(this.parameters, this.paramsCount)), 2, j, null);
         }

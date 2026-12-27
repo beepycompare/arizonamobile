@@ -5,7 +5,6 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.Looper;
-/* loaded from: classes4.dex */
 public class ShapeAppearancePathProvider {
     protected static final int BOTTOM_LEFT_CORNER_INDEX = 2;
     protected static final int BOTTOM_RIGHT_CORNER_INDEX = 1;
@@ -24,16 +23,13 @@ public class ShapeAppearancePathProvider {
     private final Path cornerPath = new Path();
     private boolean edgeIntersectionCheckEnabled = true;
 
-    /* loaded from: classes4.dex */
     public interface PathListener {
         void onCornerPathCreated(ShapePath shapePath, Matrix matrix, int i);
 
         void onEdgePathCreated(ShapePath shapePath, Matrix matrix, int i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Lazy {
+    private static class Lazy {
         static final ShapeAppearancePathProvider INSTANCE = new ShapeAppearancePathProvider();
 
         private Lazy() {
@@ -205,8 +201,7 @@ public class ShapeAppearancePathProvider {
         return shapeAppearanceModel.getBottomRightCorner();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CornerSize getCornerSizeForIndex(int i, ShapeAppearanceModel shapeAppearanceModel) {
+    CornerSize getCornerSizeForIndex(int i, ShapeAppearanceModel shapeAppearanceModel) {
         if (i != 1) {
             if (i != 2) {
                 if (i == 3) {
@@ -248,14 +243,11 @@ public class ShapeAppearancePathProvider {
         return ((i + 1) % 4) * 90;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEdgeIntersectionCheckEnable(boolean z) {
+    void setEdgeIntersectionCheckEnable(boolean z) {
         this.edgeIntersectionCheckEnabled = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ShapeAppearancePathSpec {
+    static final class ShapeAppearancePathSpec {
         public final RectF bounds;
         public final float interpolation;
         public final Path path;

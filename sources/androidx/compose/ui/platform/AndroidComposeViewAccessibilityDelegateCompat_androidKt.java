@@ -34,16 +34,12 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.ClosedFloatingPointRange;
 import kotlin.ranges.RangesKt;
-/* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
 @Metadata(d1 = {"\u0000\\\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\t\u001a\"\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u00012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00040\u0003H\u0002\u001a.\u0010\u0005\u001a\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000b2\u0006\u0010\r\u001a\u00020\u000eH\u0002\u001a\u0018\u0010\u000f\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\r\u001a\u00020\u000eH\u0002\u001a\u0012\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0006\u0010\u0010\u001a\u00020\u0011H\u0002\u001a\u001a\u0010\u0014\u001a\u0004\u0018\u00010\u00152\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\r\u001a\u00020\u000eH\u0002\u001a\u001a\u0010\u0016\u001a\u0004\u0018\u00010\u00152\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\r\u001a\u00020\u000eH\u0002\u001a\u0010\u0010\u0017\u001a\u00020\u00042\u0006\u0010\u0010\u001a\u00020\u0011H\u0002\u001a\f\u0010\u0018\u001a\u00020\u0004*\u00020\u0011H\u0002\u001a\u0014\u0010\u0019\u001a\u00020\u0004*\u00020\u00112\u0006\u0010\u001a\u001a\u00020\u001bH\u0002\u001a\f\u0010\u001e\u001a\u00020\u0004*\u00020\u0011H\u0002\u001a\u001a\u0010\u001f\u001a\u00020\u0004*\u0006\u0012\u0002\b\u00030 2\b\u0010!\u001a\u0004\u0018\u00010\"H\u0002\"\u0018\u0010\u001c\u001a\u00020\u0004*\u00020\u00118BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001d\"*\u0010$\u001a\u00020\u00042\u0006\u0010#\u001a\u00020\u00048F@FX\u0087\u000e¢\u0006\u0012\u0012\u0004\b%\u0010&\u001a\u0004\b'\u0010(\"\u0004\b)\u0010*¨\u0006+"}, d2 = {"findClosestParentNode", "Landroidx/compose/ui/node/LayoutNode;", "selector", "Lkotlin/Function1;", "", "setTraversalValues", "", "currentSemanticsNodes", "Landroidx/collection/IntObjectMap;", "Landroidx/compose/ui/semantics/SemanticsNodeWithAdjustedBounds;", "outputBeforeMap", "Landroidx/collection/MutableIntIntMap;", "outputAfterMap", "resources", "Landroid/content/res/Resources;", "isScreenReaderFocusable", "node", "Landroidx/compose/ui/semantics/SemanticsNode;", "getInfoText", "Landroidx/compose/ui/text/AnnotatedString;", "getInfoStateDescriptionOrNull", "", "createStateDescriptionForTextField", "getInfoIsCheckable", "enabled", "propertiesDeleted", "oldConfig", "Landroidx/compose/ui/semantics/SemanticsConfiguration;", "isRtl", "(Landroidx/compose/ui/semantics/SemanticsNode;)Z", "excludeLineAndPageGranularities", "accessibilityEquals", "Landroidx/compose/ui/semantics/AccessibilityAction;", "other", "", "value", "DisableContentCapture", "getDisableContentCapture$annotations", "()V", "getDisableContentCapture", "()Z", "setDisableContentCapture", "(Z)V", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
 
-    /* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ToggleableState.values().length];
@@ -64,10 +60,9 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Use ContentCapture.isEnabled instead", replaceWith = @ReplaceWith(expression = "!ContentCaptureManager.isEnabled", imports = {"androidx.compose.ui.contentcapture.ContentCaptureManager.Companion.isEnabled"}))
-    public static /* synthetic */ void getDisableContentCapture$annotations() {
+    public static void getDisableContentCapture$annotations() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LayoutNode findClosestParentNode(LayoutNode layoutNode, Function1<? super LayoutNode, Boolean> function1) {
         for (LayoutNode parent$ui = layoutNode.getParent$ui(); parent$ui != null; parent$ui = parent$ui.getParent$ui()) {
             if (function1.invoke(parent$ui).booleanValue()) {
@@ -77,32 +72,27 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setTraversalValues(final IntObjectMap<SemanticsNodeWithAdjustedBounds> intObjectMap, MutableIntIntMap mutableIntIntMap, MutableIntIntMap mutableIntIntMap2, final Resources resources) {
         mutableIntIntMap.clear();
         mutableIntIntMap2.clear();
         SemanticsNodeWithAdjustedBounds semanticsNodeWithAdjustedBounds = intObjectMap.get(-1);
         SemanticsNode semanticsNode = semanticsNodeWithAdjustedBounds != null ? semanticsNodeWithAdjustedBounds.getSemanticsNode() : null;
         Intrinsics.checkNotNull(semanticsNode);
-        List<SemanticsNode> subtreeSortedByGeometryGrouping = SemanticsSortKt.subtreeSortedByGeometryGrouping(semanticsNode, new Function1<SemanticsNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt$setTraversalValues$semanticsOrderList$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        List<SemanticsNode> subtreeSortedByGeometryGrouping = SemanticsSortKt.subtreeSortedByGeometryGrouping(semanticsNode, new Function1<SemanticsNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(SemanticsNode semanticsNode2) {
                 return Boolean.valueOf(intObjectMap.containsKey(semanticsNode2.getId()));
             }
-        }, new Function1<SemanticsNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt$setTraversalValues$semanticsOrderList$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        }, new Function1<SemanticsNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(SemanticsNode semanticsNode2) {
                 boolean isScreenReaderFocusable;
                 isScreenReaderFocusable = AndroidComposeViewAccessibilityDelegateCompat_androidKt.isScreenReaderFocusable(semanticsNode2, resources);
@@ -126,20 +116,17 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean isScreenReaderFocusable(SemanticsNode semanticsNode, Resources resources) {
         List list = (List) SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getContentDescription());
         return !SemanticsOwnerKt.isHidden(semanticsNode) && (semanticsNode.getUnmergedConfig$ui().isMergingSemanticsOfDescendants() || (semanticsNode.isUnmergedLeafNode$ui() && ((list != null ? (String) CollectionsKt.firstOrNull((List<? extends Object>) list) : null) != null || getInfoText(semanticsNode) != null || getInfoStateDescriptionOrNull(semanticsNode, resources) != null || getInfoIsCheckable(semanticsNode))));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final AnnotatedString getInfoText(SemanticsNode semanticsNode) {
         AnnotatedString annotatedString = (AnnotatedString) SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getEditableText());
         List list = (List) SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getText());
         return annotatedString == null ? list != null ? (AnnotatedString) CollectionsKt.firstOrNull((List<? extends Object>) list) : null : annotatedString;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String getInfoStateDescriptionOrNull(SemanticsNode semanticsNode, Resources resources) {
         Object orNull = SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getStateDescription());
         ToggleableState toggleableState = (ToggleableState) SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getToggleableState());
@@ -218,7 +205,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean getInfoIsCheckable(SemanticsNode semanticsNode) {
         ToggleableState toggleableState = (ToggleableState) SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getToggleableState());
         Role role = (Role) SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getRole());
@@ -233,12 +219,10 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean enabled(SemanticsNode semanticsNode) {
         return !semanticsNode.getConfig().contains(SemanticsProperties.INSTANCE.getDisabled());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean propertiesDeleted(SemanticsNode semanticsNode, SemanticsConfiguration semanticsConfiguration) {
         Iterator<Map.Entry<? extends SemanticsPropertyKey<?>, ? extends Object>> it = semanticsConfiguration.iterator();
         while (it.hasNext()) {
@@ -249,32 +233,38 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean isRtl(SemanticsNode semanticsNode) {
         return semanticsNode.getLayoutInfo().getLayoutDirection() == LayoutDirection.Rtl;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean excludeLineAndPageGranularities(SemanticsNode semanticsNode) {
         if (!semanticsNode.getUnmergedConfig$ui().contains(SemanticsProperties.INSTANCE.getEditableText()) || Intrinsics.areEqual(SemanticsConfigurationKt.getOrNull(semanticsNode.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getFocused()), (Object) true)) {
-            LayoutNode findClosestParentNode = findClosestParentNode(semanticsNode.getLayoutNode$ui(), new Function1<LayoutNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt$excludeLineAndPageGranularities$ancestor$1
-                /* JADX WARN: Code restructure failed: missing block: B:7:0x0017, code lost:
-                    if (r1.contains(androidx.compose.ui.semantics.SemanticsProperties.INSTANCE.getEditableText()) != false) goto L7;
-                 */
-                @Override // kotlin.jvm.functions.Function1
+            LayoutNode findClosestParentNode = findClosestParentNode(semanticsNode.getLayoutNode$ui(), new Function1<LayoutNode, Boolean>() {
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public final Boolean invoke(LayoutNode layoutNode) {
-                    boolean z;
-                    SemanticsConfiguration semanticsConfiguration = layoutNode.getSemanticsConfiguration();
-                    if (semanticsConfiguration != null) {
-                        z = true;
-                        if (semanticsConfiguration.isMergingSemanticsOfDescendants()) {
-                        }
-                    }
-                    z = false;
-                    return Boolean.valueOf(z);
+                public final java.lang.Boolean invoke(androidx.compose.ui.node.LayoutNode r2) {
+                    /*
+                        r1 = this;
+                        androidx.compose.ui.semantics.SemanticsConfiguration r1 = r2.getSemanticsConfiguration()
+                        if (r1 == 0) goto L1a
+                        boolean r2 = r1.isMergingSemanticsOfDescendants()
+                        r0 = 1
+                        if (r2 != r0) goto L1a
+                        androidx.compose.ui.semantics.SemanticsProperties r2 = androidx.compose.ui.semantics.SemanticsProperties.INSTANCE
+                        androidx.compose.ui.semantics.SemanticsPropertyKey r2 = r2.getEditableText()
+                        boolean r1 = r1.contains(r2)
+                        if (r1 == 0) goto L1a
+                        goto L1b
+                    L1a:
+                        r0 = 0
+                    L1b:
+                        java.lang.Boolean r1 = java.lang.Boolean.valueOf(r0)
+                        return r1
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt$excludeLineAndPageGranularities$ancestor$1.invoke(androidx.compose.ui.node.LayoutNode):java.lang.Boolean");
                 }
             });
             if (findClosestParentNode != null) {
@@ -288,7 +278,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat_androidKt {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean accessibilityEquals(AccessibilityAction<?> accessibilityAction, Object obj) {
         if (accessibilityAction == obj) {
             return true;

@@ -30,9 +30,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* compiled from: PagerState.kt */
 @Metadata(d1 = {"\u0000k\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002*\u0001\u0018\u001a/\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0003\u0010\u0004\u001a\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u0007H\u0007¢\u0006\u0002\u0010\b\u001a(\u0010\t\u001a\u00020\u00012\b\b\u0002\u0010\n\u001a\u00020\u00032\b\b\u0003\u0010\u000b\u001a\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u0007\u001a\u0012\u0010\f\u001a\u00020\r*\u00020\u0001H\u0080@¢\u0006\u0002\u0010\u000e\u001a\u0012\u0010\u000f\u001a\u00020\r*\u00020\u0001H\u0080@¢\u0006\u0002\u0010\u000e\u001a\u0017\u0010\u001e\u001a\u00020\r2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020 0\u0007H\u0082\b\u001a\u0014\u0010!\u001a\u00020\"*\u00020#2\u0006\u0010\u0006\u001a\u00020\u0003H\u0000\u001a\u0014\u0010$\u001a\u00020\"*\u00020\u001b2\u0006\u0010\u0006\u001a\u00020\u0003H\u0002\u001aO\u0010%\u001a\u00020\r*\u00020&2\u0006\u0010'\u001a\u00020\u00032\u0006\u0010(\u001a\u00020\u00052\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00050*2\u001d\u0010+\u001a\u0019\u0012\u0004\u0012\u00020-\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\r0,¢\u0006\u0002\b.H\u0082@¢\u0006\u0002\u0010/\"\u0016\u0010\u0010\u001a\u00020\u0011X\u0080\u0004¢\u0006\n\n\u0002\u0010\u0014\u001a\u0004\b\u0012\u0010\u0013\"\u000e\u0010\u0015\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0016\u001a\u00020\u0003X\u0080T¢\u0006\u0002\n\u0000\"\u0010\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0019\"\u0014\u0010\u001a\u001a\u00020\u001bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001d¨\u00060"}, d2 = {"rememberPagerState", "Landroidx/compose/foundation/pager/PagerState;", "initialPage", "", "initialPageOffsetFraction", "", "pageCount", "Lkotlin/Function0;", "(IFLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/pager/PagerState;", "PagerState", "currentPage", "currentPageOffsetFraction", "animateToNextPage", "", "(Landroidx/compose/foundation/pager/PagerState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "animateToPreviousPage", "DefaultPositionThreshold", "Landroidx/compose/ui/unit/Dp;", "getDefaultPositionThreshold", "()F", "F", "MaxPagesForAnimateScroll", "PagesToPrefetch", "UnitDensity", "androidx/compose/foundation/pager/PagerStateKt$UnitDensity$1", "Landroidx/compose/foundation/pager/PagerStateKt$UnitDensity$1;", "EmptyLayoutInfo", "Landroidx/compose/foundation/pager/PagerMeasureResult;", "getEmptyLayoutInfo", "()Landroidx/compose/foundation/pager/PagerMeasureResult;", "debugLog", "generateMsg", "", "calculateNewMaxScrollOffset", "", "Landroidx/compose/foundation/pager/PagerLayoutInfo;", "calculateNewMinScrollOffset", "animateScrollToPage", "Landroidx/compose/foundation/lazy/layout/LazyLayoutScrollScope;", "targetPage", "targetPageOffsetToSnappedPosition", "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "updateTargetPage", "Lkotlin/Function2;", "Landroidx/compose/foundation/gestures/ScrollScope;", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/foundation/lazy/layout/LazyLayoutScrollScope;IFLandroidx/compose/animation/core/AnimationSpec;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class PagerStateKt {
     private static final float DefaultPositionThreshold = Dp.m8160constructorimpl(56.0f);
     private static final PagerMeasureResult EmptyLayoutInfo;
@@ -40,7 +38,7 @@ public final class PagerStateKt {
     public static final int PagesToPrefetch = 1;
     private static final PagerStateKt$UnitDensity$1 UnitDensity;
 
-    public static final /* synthetic */ Object access$animateScrollToPage(LazyLayoutScrollScope lazyLayoutScrollScope, int i, float f, AnimationSpec animationSpec, Function2 function2, Continuation continuation) {
+    public static final Object access$animateScrollToPage(LazyLayoutScrollScope lazyLayoutScrollScope, int i, float f, AnimationSpec animationSpec, Function2 function2, Continuation continuation) {
         return animateScrollToPage(lazyLayoutScrollScope, i, f, animationSpec, function2, continuation);
     }
 
@@ -69,8 +67,8 @@ public final class PagerStateKt {
         boolean z3 = z2 | z;
         Object rememberedValue = composer.rememberedValue();
         if (z3 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.foundation.pager.PagerStateKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     DefaultPagerState rememberPagerState$lambda$0$0;
                     rememberPagerState$lambda$0$0 = PagerStateKt.rememberPagerState$lambda$0$0(i, f, function0);
@@ -93,7 +91,7 @@ public final class PagerStateKt {
         return new DefaultPagerState(i, f, function0);
     }
 
-    public static /* synthetic */ PagerState PagerState$default(int i, float f, Function0 function0, int i2, Object obj) {
+    public static PagerState PagerState$default(int i, float f, Function0 function0, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 0;
         }
@@ -157,8 +155,8 @@ public final class PagerStateKt {
         }
         float calculateDistanceTo$default = LazyLayoutScrollScope.calculateDistanceTo$default(lazyLayoutScrollScope, i, 0, 2, null) + f;
         final Ref.FloatRef floatRef = new Ref.FloatRef();
-        Object animate$default = SuspendAnimationKt.animate$default(0.0f, calculateDistanceTo$default, 0.0f, animationSpec, new Function2() { // from class: androidx.compose.foundation.pager.PagerStateKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function2
+        Object animate$default = SuspendAnimationKt.animate$default(0.0f, calculateDistanceTo$default, 0.0f, animationSpec, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return PagerStateKt.animateScrollToPage$lambda$2(Ref.FloatRef.this, lazyLayoutScrollScope, ((Float) obj).floatValue(), ((Float) obj2).floatValue());
             }
@@ -166,51 +164,50 @@ public final class PagerStateKt {
         return animate$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? animate$default : Unit.INSTANCE;
     }
 
-    public static final Unit animateScrollToPage$lambda$2(Ref.FloatRef floatRef, LazyLayoutScrollScope lazyLayoutScrollScope, float f, float f2) {
+    static final Unit animateScrollToPage$lambda$2(Ref.FloatRef floatRef, LazyLayoutScrollScope lazyLayoutScrollScope, float f, float f2) {
         floatRef.element += lazyLayoutScrollScope.scrollBy(f - floatRef.element);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference failed for: r0v2, types: [androidx.compose.foundation.pager.PagerStateKt$UnitDensity$1] */
     static {
-        ?? r0 = new Density() { // from class: androidx.compose.foundation.pager.PagerStateKt$UnitDensity$1
+        ?? r0 = new Density() {
             private final float density = 1.0f;
             private final float fontScale = 1.0f;
 
-            @Override // androidx.compose.ui.unit.Density
+            @Override
             public float getDensity() {
                 return this.density;
             }
 
-            @Override // androidx.compose.ui.unit.FontScaling
+            @Override
             public float getFontScale() {
                 return this.fontScale;
             }
         };
         UnitDensity = r0;
-        EmptyLayoutInfo = new PagerMeasureResult(CollectionsKt.emptyList(), 0, 0, 0, Orientation.Horizontal, 0, 0, false, 0, null, null, 0.0f, 0, false, SnapPosition.Start.INSTANCE, new MeasureResult() { // from class: androidx.compose.foundation.pager.PagerStateKt$EmptyLayoutInfo$1
+        EmptyLayoutInfo = new PagerMeasureResult(CollectionsKt.emptyList(), 0, 0, 0, Orientation.Horizontal, 0, 0, false, 0, null, null, 0.0f, 0, false, SnapPosition.Start.INSTANCE, new MeasureResult() {
             private final Map<AlignmentLine, Integer> alignmentLines = MapsKt.emptyMap();
             private final int height;
             private final int width;
 
-            public static /* synthetic */ void getAlignmentLines$annotations() {
+            public static void getAlignmentLines$annotations() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public void placeChildren() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getWidth() {
                 return this.width;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getHeight() {
                 return this.height;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public Map<AlignmentLine, Integer> getAlignmentLines() {
                 return this.alignmentLines;
             }

@@ -18,7 +18,6 @@ import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import io.appmetrica.analytics.impl.M2;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public final class AutoCrashlyticsReportEncoder implements Configurator {
     public static final int CODEGEN_VERSION = 2;
     public static final Configurator CONFIG = new AutoCrashlyticsReportEncoder();
@@ -26,7 +25,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
     private AutoCrashlyticsReportEncoder() {
     }
 
-    @Override // com.google.firebase.encoders.config.Configurator
+    @Override
     public void configure(EncoderConfig<?> encoderConfig) {
         encoderConfig.registerEncoder(CrashlyticsReport.class, CrashlyticsReportEncoder.INSTANCE);
         encoderConfig.registerEncoder(AutoValue_CrashlyticsReport.class, CrashlyticsReportEncoder.INSTANCE);
@@ -82,7 +81,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         encoderConfig.registerEncoder(AutoValue_CrashlyticsReport_FilesPayload_File.class, CrashlyticsReportFilesPayloadFileEncoder.INSTANCE);
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportEncoder implements ObjectEncoder<CrashlyticsReport> {
         static final CrashlyticsReportEncoder INSTANCE = new CrashlyticsReportEncoder();
         private static final FieldDescriptor SDKVERSION_DESCRIPTOR = FieldDescriptor.of(RemoteConfigConstants.RequestFieldKey.SDK_VERSION);
@@ -101,7 +99,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport crashlyticsReport, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(SDKVERSION_DESCRIPTOR, crashlyticsReport.getSdkVersion());
             objectEncoderContext.add(GMPAPPID_DESCRIPTOR, crashlyticsReport.getGmpAppId());
@@ -118,7 +116,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEncoder implements ObjectEncoder<CrashlyticsReport.Session> {
         static final CrashlyticsReportSessionEncoder INSTANCE = new CrashlyticsReportSessionEncoder();
         private static final FieldDescriptor GENERATOR_DESCRIPTOR = FieldDescriptor.of("generator");
@@ -137,7 +134,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session session, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(GENERATOR_DESCRIPTOR, session.getGenerator());
             objectEncoderContext.add(IDENTIFIER_DESCRIPTOR, session.getIdentifierUtf8Bytes());
@@ -154,7 +151,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionApplicationEncoder implements ObjectEncoder<CrashlyticsReport.Session.Application> {
         static final CrashlyticsReportSessionApplicationEncoder INSTANCE = new CrashlyticsReportSessionApplicationEncoder();
         private static final FieldDescriptor IDENTIFIER_DESCRIPTOR = FieldDescriptor.of("identifier");
@@ -168,7 +164,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionApplicationEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Application application, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(IDENTIFIER_DESCRIPTOR, application.getIdentifier());
             objectEncoderContext.add(VERSION_DESCRIPTOR, application.getVersion());
@@ -180,7 +176,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionApplicationOrganizationEncoder implements ObjectEncoder<CrashlyticsReport.Session.Application.Organization> {
         static final CrashlyticsReportSessionApplicationOrganizationEncoder INSTANCE = new CrashlyticsReportSessionApplicationOrganizationEncoder();
         private static final FieldDescriptor CLSID_DESCRIPTOR = FieldDescriptor.of("clsId");
@@ -188,13 +183,12 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionApplicationOrganizationEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Application.Organization organization, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(CLSID_DESCRIPTOR, organization.getClsId());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionUserEncoder implements ObjectEncoder<CrashlyticsReport.Session.User> {
         static final CrashlyticsReportSessionUserEncoder INSTANCE = new CrashlyticsReportSessionUserEncoder();
         private static final FieldDescriptor IDENTIFIER_DESCRIPTOR = FieldDescriptor.of("identifier");
@@ -202,13 +196,12 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionUserEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.User user, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(IDENTIFIER_DESCRIPTOR, user.getIdentifier());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionOperatingSystemEncoder implements ObjectEncoder<CrashlyticsReport.Session.OperatingSystem> {
         static final CrashlyticsReportSessionOperatingSystemEncoder INSTANCE = new CrashlyticsReportSessionOperatingSystemEncoder();
         private static final FieldDescriptor PLATFORM_DESCRIPTOR = FieldDescriptor.of(NotificationStatsPayloadFactory.KEY_PLATFORM);
@@ -219,7 +212,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionOperatingSystemEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.OperatingSystem operatingSystem, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PLATFORM_DESCRIPTOR, operatingSystem.getPlatform());
             objectEncoderContext.add(VERSION_DESCRIPTOR, operatingSystem.getVersion());
@@ -228,7 +221,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionDeviceEncoder implements ObjectEncoder<CrashlyticsReport.Session.Device> {
         static final CrashlyticsReportSessionDeviceEncoder INSTANCE = new CrashlyticsReportSessionDeviceEncoder();
         private static final FieldDescriptor ARCH_DESCRIPTOR = FieldDescriptor.of("arch");
@@ -244,7 +236,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionDeviceEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Device device, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(ARCH_DESCRIPTOR, device.getArch());
             objectEncoderContext.add(MODEL_DESCRIPTOR, device.getModel());
@@ -258,7 +250,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event> {
         static final CrashlyticsReportSessionEventEncoder INSTANCE = new CrashlyticsReportSessionEventEncoder();
         private static final FieldDescriptor TIMESTAMP_DESCRIPTOR = FieldDescriptor.of("timestamp");
@@ -271,7 +262,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event event, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(TIMESTAMP_DESCRIPTOR, event.getTimestamp());
             objectEncoderContext.add(TYPE_DESCRIPTOR, event.getType());
@@ -282,7 +273,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application> {
         static final CrashlyticsReportSessionEventApplicationEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationEncoder();
         private static final FieldDescriptor EXECUTION_DESCRIPTOR = FieldDescriptor.of("execution");
@@ -296,7 +286,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application application, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(EXECUTION_DESCRIPTOR, application.getExecution());
             objectEncoderContext.add(CUSTOMATTRIBUTES_DESCRIPTOR, application.getCustomAttributes());
@@ -308,7 +298,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationExecutionEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution> {
         static final CrashlyticsReportSessionEventApplicationExecutionEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionEncoder();
         private static final FieldDescriptor THREADS_DESCRIPTOR = FieldDescriptor.of("threads");
@@ -320,7 +309,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationExecutionEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.Execution execution, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(THREADS_DESCRIPTOR, execution.getThreads());
             objectEncoderContext.add(EXCEPTION_DESCRIPTOR, execution.getException());
@@ -330,7 +319,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationExecutionThreadEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution.Thread> {
         static final CrashlyticsReportSessionEventApplicationExecutionThreadEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionThreadEncoder();
         private static final FieldDescriptor NAME_DESCRIPTOR = FieldDescriptor.of("name");
@@ -340,7 +328,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationExecutionThreadEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.Execution.Thread thread, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(NAME_DESCRIPTOR, thread.getName());
             objectEncoderContext.add(IMPORTANCE_DESCRIPTOR, thread.getImportance());
@@ -348,7 +336,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationExecutionThreadFrameEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame> {
         static final CrashlyticsReportSessionEventApplicationExecutionThreadFrameEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionThreadFrameEncoder();
         private static final FieldDescriptor PC_DESCRIPTOR = FieldDescriptor.of("pc");
@@ -360,7 +347,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationExecutionThreadFrameEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame frame, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PC_DESCRIPTOR, frame.getPc());
             objectEncoderContext.add(SYMBOL_DESCRIPTOR, frame.getSymbol());
@@ -370,7 +357,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution.Exception> {
         static final CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder();
         private static final FieldDescriptor TYPE_DESCRIPTOR = FieldDescriptor.of(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
@@ -382,7 +368,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.Execution.Exception exception, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(TYPE_DESCRIPTOR, exception.getType());
             objectEncoderContext.add(REASON_DESCRIPTOR, exception.getReason());
@@ -392,7 +378,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportApplicationExitInfoEncoder implements ObjectEncoder<CrashlyticsReport.ApplicationExitInfo> {
         static final CrashlyticsReportApplicationExitInfoEncoder INSTANCE = new CrashlyticsReportApplicationExitInfoEncoder();
         private static final FieldDescriptor PID_DESCRIPTOR = FieldDescriptor.of("pid");
@@ -408,7 +393,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportApplicationExitInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.ApplicationExitInfo applicationExitInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PID_DESCRIPTOR, applicationExitInfo.getPid());
             objectEncoderContext.add(PROCESSNAME_DESCRIPTOR, applicationExitInfo.getProcessName());
@@ -422,7 +407,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportApplicationExitInfoBuildIdMappingForArchEncoder implements ObjectEncoder<CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch> {
         static final CrashlyticsReportApplicationExitInfoBuildIdMappingForArchEncoder INSTANCE = new CrashlyticsReportApplicationExitInfoBuildIdMappingForArchEncoder();
         private static final FieldDescriptor ARCH_DESCRIPTOR = FieldDescriptor.of("arch");
@@ -432,7 +416,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportApplicationExitInfoBuildIdMappingForArchEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.ApplicationExitInfo.BuildIdMappingForArch buildIdMappingForArch, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(ARCH_DESCRIPTOR, buildIdMappingForArch.getArch());
             objectEncoderContext.add(LIBRARYNAME_DESCRIPTOR, buildIdMappingForArch.getLibraryName());
@@ -440,7 +424,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationExecutionSignalEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution.Signal> {
         static final CrashlyticsReportSessionEventApplicationExecutionSignalEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionSignalEncoder();
         private static final FieldDescriptor NAME_DESCRIPTOR = FieldDescriptor.of("name");
@@ -450,7 +433,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationExecutionSignalEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.Execution.Signal signal, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(NAME_DESCRIPTOR, signal.getName());
             objectEncoderContext.add(CODE_DESCRIPTOR, signal.getCode());
@@ -458,7 +441,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationExecutionBinaryImageEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution.BinaryImage> {
         static final CrashlyticsReportSessionEventApplicationExecutionBinaryImageEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionBinaryImageEncoder();
         private static final FieldDescriptor BASEADDRESS_DESCRIPTOR = FieldDescriptor.of("baseAddress");
@@ -469,7 +451,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationExecutionBinaryImageEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.Execution.BinaryImage binaryImage, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(BASEADDRESS_DESCRIPTOR, binaryImage.getBaseAddress());
             objectEncoderContext.add(SIZE_DESCRIPTOR, binaryImage.getSize());
@@ -478,7 +460,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportCustomAttributeEncoder implements ObjectEncoder<CrashlyticsReport.CustomAttribute> {
         static final CrashlyticsReportCustomAttributeEncoder INSTANCE = new CrashlyticsReportCustomAttributeEncoder();
         private static final FieldDescriptor KEY_DESCRIPTOR = FieldDescriptor.of("key");
@@ -487,14 +468,13 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportCustomAttributeEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.CustomAttribute customAttribute, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(KEY_DESCRIPTOR, customAttribute.getKey());
             objectEncoderContext.add(VALUE_DESCRIPTOR, customAttribute.getValue());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventApplicationProcessDetailsEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.ProcessDetails> {
         static final CrashlyticsReportSessionEventApplicationProcessDetailsEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationProcessDetailsEncoder();
         private static final FieldDescriptor PROCESSNAME_DESCRIPTOR = FieldDescriptor.of("processName");
@@ -505,7 +485,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventApplicationProcessDetailsEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Application.ProcessDetails processDetails, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PROCESSNAME_DESCRIPTOR, processDetails.getProcessName());
             objectEncoderContext.add(PID_DESCRIPTOR, processDetails.getPid());
@@ -514,7 +494,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventDeviceEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Device> {
         static final CrashlyticsReportSessionEventDeviceEncoder INSTANCE = new CrashlyticsReportSessionEventDeviceEncoder();
         private static final FieldDescriptor BATTERYLEVEL_DESCRIPTOR = FieldDescriptor.of("batteryLevel");
@@ -527,7 +506,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventDeviceEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Device device, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(BATTERYLEVEL_DESCRIPTOR, device.getBatteryLevel());
             objectEncoderContext.add(BATTERYVELOCITY_DESCRIPTOR, device.getBatteryVelocity());
@@ -538,7 +517,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventLogEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Log> {
         static final CrashlyticsReportSessionEventLogEncoder INSTANCE = new CrashlyticsReportSessionEventLogEncoder();
         private static final FieldDescriptor CONTENT_DESCRIPTOR = FieldDescriptor.of(FirebaseAnalytics.Param.CONTENT);
@@ -546,13 +524,12 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventLogEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.Log log, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(CONTENT_DESCRIPTOR, log.getContent());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventRolloutsStateEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.RolloutsState> {
         static final CrashlyticsReportSessionEventRolloutsStateEncoder INSTANCE = new CrashlyticsReportSessionEventRolloutsStateEncoder();
         private static final FieldDescriptor ASSIGNMENTS_DESCRIPTOR = FieldDescriptor.of("assignments");
@@ -560,13 +537,12 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventRolloutsStateEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.RolloutsState rolloutsState, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(ASSIGNMENTS_DESCRIPTOR, rolloutsState.getRolloutAssignments());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventRolloutAssignmentEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.RolloutAssignment> {
         static final CrashlyticsReportSessionEventRolloutAssignmentEncoder INSTANCE = new CrashlyticsReportSessionEventRolloutAssignmentEncoder();
         private static final FieldDescriptor ROLLOUTVARIANT_DESCRIPTOR = FieldDescriptor.of("rolloutVariant");
@@ -577,7 +553,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventRolloutAssignmentEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.RolloutAssignment rolloutAssignment, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(ROLLOUTVARIANT_DESCRIPTOR, rolloutAssignment.getRolloutVariant());
             objectEncoderContext.add(PARAMETERKEY_DESCRIPTOR, rolloutAssignment.getParameterKey());
@@ -586,7 +562,6 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportSessionEventRolloutAssignmentRolloutVariantEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant> {
         static final CrashlyticsReportSessionEventRolloutAssignmentRolloutVariantEncoder INSTANCE = new CrashlyticsReportSessionEventRolloutAssignmentRolloutVariantEncoder();
         private static final FieldDescriptor ROLLOUTID_DESCRIPTOR = FieldDescriptor.of(ConfigContainer.ROLLOUT_METADATA_ID);
@@ -595,14 +570,13 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportSessionEventRolloutAssignmentRolloutVariantEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant rolloutVariant, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(ROLLOUTID_DESCRIPTOR, rolloutVariant.getRolloutId());
             objectEncoderContext.add(VARIANTID_DESCRIPTOR, rolloutVariant.getVariantId());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportFilesPayloadEncoder implements ObjectEncoder<CrashlyticsReport.FilesPayload> {
         static final CrashlyticsReportFilesPayloadEncoder INSTANCE = new CrashlyticsReportFilesPayloadEncoder();
         private static final FieldDescriptor FILES_DESCRIPTOR = FieldDescriptor.of(OriginalTzArchiveManifestParser.FILES_ROOT);
@@ -611,14 +585,13 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportFilesPayloadEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.FilesPayload filesPayload, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(FILES_DESCRIPTOR, filesPayload.getFiles());
             objectEncoderContext.add(ORGID_DESCRIPTOR, filesPayload.getOrgId());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CrashlyticsReportFilesPayloadFileEncoder implements ObjectEncoder<CrashlyticsReport.FilesPayload.File> {
         static final CrashlyticsReportFilesPayloadFileEncoder INSTANCE = new CrashlyticsReportFilesPayloadFileEncoder();
         private static final FieldDescriptor FILENAME_DESCRIPTOR = FieldDescriptor.of("filename");
@@ -627,7 +600,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
         private CrashlyticsReportFilesPayloadFileEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(CrashlyticsReport.FilesPayload.File file, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(FILENAME_DESCRIPTOR, file.getFilename());
             objectEncoderContext.add(CONTENTS_DESCRIPTOR, file.getContents());

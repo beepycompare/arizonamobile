@@ -21,7 +21,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class TrackSelectionDialogBuilder {
     private boolean allowAdaptiveSelections;
     private boolean allowMultipleOverrides;
@@ -36,7 +35,6 @@ public final class TrackSelectionDialogBuilder {
     private final List<Tracks.Group> trackGroups;
     private TrackNameProvider trackNameProvider;
 
-    /* loaded from: classes3.dex */
     public interface DialogCallback {
         void onTracksSelected(boolean z, Map<TrackGroup, TrackSelectionOverride> map);
     }
@@ -61,16 +59,15 @@ public final class TrackSelectionDialogBuilder {
             }
         }
         this.overrides = player.getTrackSelectionParameters().overrides;
-        this.callback = new DialogCallback() { // from class: androidx.media3.ui.TrackSelectionDialogBuilder$$ExternalSyntheticLambda1
-            @Override // androidx.media3.ui.TrackSelectionDialogBuilder.DialogCallback
+        this.callback = new DialogCallback() {
+            @Override
             public final void onTracksSelected(boolean z, Map map) {
                 TrackSelectionDialogBuilder.lambda$new$0(Player.this, i, z, map);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$new$0(Player player, int i, boolean z, Map map) {
+    static void lambda$new$0(Player player, int i, boolean z, Map map) {
         if (player.isCommandAvailable(29)) {
             TrackSelectionParameters.Builder buildUpon = player.getTrackSelectionParameters().buildUpon();
             buildUpon.setTrackTypeDisabled(i, z);
@@ -170,17 +167,15 @@ public final class TrackSelectionDialogBuilder {
             trackSelectionView.setTrackNameProvider(trackNameProvider);
         }
         trackSelectionView.init(this.trackGroups, this.isDisabled, this.overrides, this.trackFormatComparator, null);
-        return new DialogInterface.OnClickListener() { // from class: androidx.media3.ui.TrackSelectionDialogBuilder$$ExternalSyntheticLambda0
-            @Override // android.content.DialogInterface.OnClickListener
+        return new DialogInterface.OnClickListener() {
+            @Override
             public final void onClick(DialogInterface dialogInterface, int i) {
                 TrackSelectionDialogBuilder.this.m9042xc121951d(trackSelectionView, dialogInterface, i);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpDialogView$1$androidx-media3-ui-TrackSelectionDialogBuilder  reason: not valid java name */
-    public /* synthetic */ void m9042xc121951d(TrackSelectionView trackSelectionView, DialogInterface dialogInterface, int i) {
+    void m9042xc121951d(TrackSelectionView trackSelectionView, DialogInterface dialogInterface, int i) {
         this.callback.onTracksSelected(trackSelectionView.getIsDisabled(), trackSelectionView.getOverrides());
     }
 }

@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemMissionProgressBinding implements ViewBinding {
     public final AppCompatImageView icDone;
     public final TextView missionText;
@@ -26,7 +25,7 @@ public final class ItemMissionProgressBinding implements ViewBinding {
         this.progressText = progressText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

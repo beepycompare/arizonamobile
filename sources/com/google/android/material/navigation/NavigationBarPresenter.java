@@ -11,37 +11,36 @@ import androidx.appcompat.view.menu.MenuView;
 import androidx.appcompat.view.menu.SubMenuBuilder;
 import com.google.android.material.badge.BadgeUtils;
 import com.google.android.material.internal.ParcelableSparseArray;
-/* loaded from: classes4.dex */
 public class NavigationBarPresenter implements MenuPresenter {
     private int id;
     private NavigationBarMenuView menuView;
     private boolean updateSuspended = false;
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean flagActionItems() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void setCallback(MenuPresenter.Callback callback) {
     }
 
@@ -49,17 +48,17 @@ public class NavigationBarPresenter implements MenuPresenter {
         this.menuView = navigationBarMenuView;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void initForMenu(Context context, MenuBuilder menuBuilder) {
         this.menuView.initialize(menuBuilder);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public MenuView getMenuView(ViewGroup viewGroup) {
         return this.menuView;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void updateMenuView(boolean z) {
         if (this.updateSuspended) {
             return;
@@ -76,12 +75,12 @@ public class NavigationBarPresenter implements MenuPresenter {
         this.id = i;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public int getId() {
         return this.id;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState();
         savedState.selectedItemId = this.menuView.getSelectedItemId();
@@ -89,7 +88,7 @@ public class NavigationBarPresenter implements MenuPresenter {
         return savedState;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable instanceof SavedState) {
             SavedState savedState = (SavedState) parcelable;
@@ -102,18 +101,14 @@ public class NavigationBarPresenter implements MenuPresenter {
         this.updateSuspended = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState implements Parcelable {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: com.google.android.material.navigation.NavigationBarPresenter.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState implements Parcelable {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -121,7 +116,7 @@ public class NavigationBarPresenter implements MenuPresenter {
         ParcelableSparseArray badgeSavedStates;
         int selectedItemId;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -134,7 +129,7 @@ public class NavigationBarPresenter implements MenuPresenter {
             this.badgeSavedStates = (ParcelableSparseArray) parcel.readParcelable(getClass().getClassLoader());
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeInt(this.selectedItemId);
             parcel.writeParcelable(this.badgeSavedStates, 0);

@@ -11,7 +11,6 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private MediaPeriod.Callback callback;
     private final MediaPeriod mediaPeriod;
@@ -26,28 +25,28 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return this.mediaPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         this.callback = callback;
         this.mediaPeriod.prepare(this, j - this.timeOffsetUs);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() throws IOException {
         this.mediaPeriod.maybeThrowPrepareError();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         return this.mediaPeriod.getTrackGroups();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public List<StreamKey> getStreamKeys(List<ExoTrackSelection> list) {
         return this.mediaPeriod.getStreamKeys(list);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         SampleStream[] sampleStreamArr2 = new SampleStream[sampleStreamArr.length];
         int i = 0;
@@ -78,28 +77,28 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return selectTracks + this.timeOffsetUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
         this.mediaPeriod.discardBuffer(j - this.timeOffsetUs, z);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         long readDiscontinuity = this.mediaPeriod.readDiscontinuity();
         return readDiscontinuity == C.TIME_UNSET ? C.TIME_UNSET : readDiscontinuity + this.timeOffsetUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         return this.mediaPeriod.seekToUs(j - this.timeOffsetUs) + this.timeOffsetUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         return this.mediaPeriod.getAdjustedSeekPositionUs(j - this.timeOffsetUs, seekParameters) + this.timeOffsetUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         long bufferedPositionUs = this.mediaPeriod.getBufferedPositionUs();
         if (bufferedPositionUs == Long.MIN_VALUE) {
@@ -108,7 +107,7 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return bufferedPositionUs + this.timeOffsetUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         long nextLoadPositionUs = this.mediaPeriod.getNextLoadPositionUs();
         if (nextLoadPositionUs == Long.MIN_VALUE) {
@@ -117,32 +116,32 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return nextLoadPositionUs + this.timeOffsetUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         return this.mediaPeriod.continueLoading(loadingInfo.buildUpon().setPlaybackPositionUs(loadingInfo.playbackPositionUs - this.timeOffsetUs).build());
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return this.mediaPeriod.isLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         this.mediaPeriod.reevaluateBuffer(j - this.timeOffsetUs);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+    @Override
     public void onPrepared(MediaPeriod mediaPeriod) {
         ((MediaPeriod.Callback) Preconditions.checkNotNull(this.callback)).onPrepared(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+    @Override
     public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
         ((MediaPeriod.Callback) Preconditions.checkNotNull(this.callback)).onContinueLoadingRequested(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long setEndPositionUs(long j) {
         long endPositionUs = this.mediaPeriod.setEndPositionUs(j == Long.MIN_VALUE ? Long.MIN_VALUE : j - this.timeOffsetUs);
         if (endPositionUs == Long.MIN_VALUE) {
@@ -151,7 +150,6 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         return endPositionUs + this.timeOffsetUs;
     }
 
-    /* loaded from: classes3.dex */
     private static final class TimeOffsetSampleStream implements SampleStream {
         private final SampleStream sampleStream;
         private final long timeOffsetUs;
@@ -165,17 +163,17 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
             return this.sampleStream;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return this.sampleStream.isReady();
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() throws IOException {
             this.sampleStream.maybeThrowError();
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             int readData = this.sampleStream.readData(formatHolder, decoderInputBuffer, i);
             if (readData == -4) {
@@ -184,7 +182,7 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
             return readData;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             return this.sampleStream.skipData(j - this.timeOffsetUs);
         }

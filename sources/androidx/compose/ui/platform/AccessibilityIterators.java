@@ -13,24 +13,18 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: AccessibilityIterators.android.kt */
 @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\n\b\u0001\u0018\u00002\u00020\u0001:\u0007\u0004\u0005\u0006\u0007\b\t\nB\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u000b"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators;", "", "<init>", "()V", "TextSegmentIterator", "AbstractTextSegmentIterator", "CharacterTextSegmentIterator", "WordTextSegmentIterator", "ParagraphTextSegmentIterator", "LineTextSegmentIterator", "PageTextSegmentIterator", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AccessibilityIterators {
     public static final int $stable = 0;
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\u0012\u0010\u0002\u001a\u0004\u0018\u00010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0012\u0010\u0006\u001a\u0004\u0018\u00010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0007À\u0006\u0001"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$TextSegmentIterator;", "", "following", "", UpdateServiceContract.BundleKey.CURRENT, "", "preceding", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public interface TextSegmentIterator {
         int[] following(int i);
 
         int[] preceding(int i);
     }
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b'\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u001a\u0010\u000e\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0010H\u0004R\u001a\u0010\u0004\u001a\u00020\u0005X\u0084.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$AbstractTextSegmentIterator;", "Landroidx/compose/ui/platform/AccessibilityIterators$TextSegmentIterator;", "<init>", "()V", "text", "", "getText", "()Ljava/lang/String;", "setText", "(Ljava/lang/String;)V", "segment", "", "initialize", "", "getRange", TtmlNode.START, "", TtmlNode.END, "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static abstract class AbstractTextSegmentIterator implements TextSegmentIterator {
         public static final int $stable = 8;
         private final int[] segment = new int[2];
@@ -64,16 +58,14 @@ public final class AccessibilityIterators {
         }
     }
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0017\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0012\u0010\f\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0012\u0010\u0010\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u0011\u001a\u00020\t2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082.¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$CharacterTextSegmentIterator;", "Landroidx/compose/ui/platform/AccessibilityIterators$AbstractTextSegmentIterator;", "locale", "Ljava/util/Locale;", "<init>", "(Ljava/util/Locale;)V", "impl", "Ljava/text/BreakIterator;", "initialize", "", "text", "", "following", "", UpdateServiceContract.BundleKey.CURRENT, "", "preceding", "onLocaleChanged", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static class CharacterTextSegmentIterator extends AbstractTextSegmentIterator {
         private static CharacterTextSegmentIterator instance;
         private BreakIterator impl;
         public static final Companion Companion = new Companion(null);
         public static final int $stable = 8;
 
-        public /* synthetic */ CharacterTextSegmentIterator(Locale locale, DefaultConstructorMarker defaultConstructorMarker) {
+        public CharacterTextSegmentIterator(Locale locale, DefaultConstructorMarker defaultConstructorMarker) {
             this(locale);
         }
 
@@ -81,11 +73,9 @@ public final class AccessibilityIterators {
             onLocaleChanged(locale);
         }
 
-        /* compiled from: AccessibilityIterators.android.kt */
         @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\bR\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$CharacterTextSegmentIterator$Companion;", "", "<init>", "()V", "instance", "Landroidx/compose/ui/platform/AccessibilityIterators$CharacterTextSegmentIterator;", "getInstance", "locale", "Ljava/util/Locale;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -102,7 +92,7 @@ public final class AccessibilityIterators {
             }
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.AbstractTextSegmentIterator
+        @Override
         public void initialize(String str) {
             super.initialize(str);
             BreakIterator breakIterator = this.impl;
@@ -113,7 +103,7 @@ public final class AccessibilityIterators {
             breakIterator.setText(str);
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] following(int i) {
             int length = getText().length();
             if (length > 0 && i < length) {
@@ -150,7 +140,7 @@ public final class AccessibilityIterators {
             return null;
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] preceding(int i) {
             int length = getText().length();
             if (length > 0 && i > 0) {
@@ -192,16 +182,14 @@ public final class AccessibilityIterators {
         }
     }
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0007\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0010\u0010\f\u001a\u00020\t2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002J\u0012\u0010\r\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0012\u0010\u0011\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0010H\u0002J\u0010\u0010\u0015\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0010H\u0002J\u0010\u0010\u0016\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0010H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082.¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$WordTextSegmentIterator;", "Landroidx/compose/ui/platform/AccessibilityIterators$AbstractTextSegmentIterator;", "locale", "Ljava/util/Locale;", "<init>", "(Ljava/util/Locale;)V", "impl", "Ljava/text/BreakIterator;", "initialize", "", "text", "", "onLocaleChanged", "following", "", UpdateServiceContract.BundleKey.CURRENT, "", "preceding", "isStartBoundary", "", FirebaseAnalytics.Param.INDEX, "isEndBoundary", "isLetterOrDigit", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class WordTextSegmentIterator extends AbstractTextSegmentIterator {
         private static WordTextSegmentIterator instance;
         private BreakIterator impl;
         public static final Companion Companion = new Companion(null);
         public static final int $stable = 8;
 
-        public /* synthetic */ WordTextSegmentIterator(Locale locale, DefaultConstructorMarker defaultConstructorMarker) {
+        public WordTextSegmentIterator(Locale locale, DefaultConstructorMarker defaultConstructorMarker) {
             this(locale);
         }
 
@@ -209,11 +197,9 @@ public final class AccessibilityIterators {
             onLocaleChanged(locale);
         }
 
-        /* compiled from: AccessibilityIterators.android.kt */
         @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\bR\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$WordTextSegmentIterator$Companion;", "", "<init>", "()V", "instance", "Landroidx/compose/ui/platform/AccessibilityIterators$WordTextSegmentIterator;", "getInstance", "locale", "Ljava/util/Locale;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -230,7 +216,7 @@ public final class AccessibilityIterators {
             }
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.AbstractTextSegmentIterator
+        @Override
         public void initialize(String str) {
             super.initialize(str);
             BreakIterator breakIterator = this.impl;
@@ -245,7 +231,7 @@ public final class AccessibilityIterators {
             this.impl = BreakIterator.getWordInstance(locale);
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] following(int i) {
             if (getText().length() > 0 && i < getText().length()) {
                 if (i < 0) {
@@ -276,7 +262,7 @@ public final class AccessibilityIterators {
             return null;
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] preceding(int i) {
             int length = getText().length();
             if (length > 0 && i > 0) {
@@ -330,23 +316,19 @@ public final class AccessibilityIterators {
         }
     }
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0007\u0018\u0000 \r2\u00020\u0001:\u0001\rB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016J\u0012\u0010\b\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016J\u0010\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\u0007H\u0002J\u0010\u0010\f\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\u0007H\u0002¨\u0006\u000e"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$ParagraphTextSegmentIterator;", "Landroidx/compose/ui/platform/AccessibilityIterators$AbstractTextSegmentIterator;", "<init>", "()V", "following", "", UpdateServiceContract.BundleKey.CURRENT, "", "preceding", "isStartBoundary", "", FirebaseAnalytics.Param.INDEX, "isEndBoundary", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class ParagraphTextSegmentIterator extends AbstractTextSegmentIterator {
         private static ParagraphTextSegmentIterator instance;
         public static final Companion Companion = new Companion(null);
         public static final int $stable = 8;
 
-        public /* synthetic */ ParagraphTextSegmentIterator(DefaultConstructorMarker defaultConstructorMarker) {
+        public ParagraphTextSegmentIterator(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: AccessibilityIterators.android.kt */
         @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u0006\u001a\u00020\u0005R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$ParagraphTextSegmentIterator$Companion;", "", "<init>", "()V", "instance", "Landroidx/compose/ui/platform/AccessibilityIterators$ParagraphTextSegmentIterator;", "getInstance", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -366,54 +348,99 @@ public final class AccessibilityIterators {
         private ParagraphTextSegmentIterator() {
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:16:0x002b, code lost:
-            return null;
-         */
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public int[] following(int i) {
-            int length = getText().length();
-            if (length > 0 && i < length) {
-                if (i < 0) {
-                    i = 0;
-                }
-                while (i < length && getText().charAt(i) == '\n' && !isStartBoundary(i)) {
-                    i++;
-                }
-                int i2 = i + 1;
-                while (i2 < length && !isEndBoundary(i2)) {
-                    i2++;
-                }
-                return getRange(i, i2);
-            }
-            return null;
+        public int[] following(int r5) {
+            /*
+                r4 = this;
+                java.lang.String r0 = r4.getText()
+                int r0 = r0.length()
+                r1 = 0
+                if (r0 > 0) goto Lc
+                return r1
+            Lc:
+                if (r5 < r0) goto Lf
+                return r1
+            Lf:
+                if (r5 >= 0) goto L12
+                r5 = 0
+            L12:
+                if (r5 >= r0) goto L29
+                java.lang.String r2 = r4.getText()
+                char r2 = r2.charAt(r5)
+                r3 = 10
+                if (r2 != r3) goto L29
+                boolean r2 = r4.isStartBoundary(r5)
+                if (r2 != 0) goto L29
+                int r5 = r5 + 1
+                goto L12
+            L29:
+                if (r5 < r0) goto L2c
+                return r1
+            L2c:
+                int r1 = r5 + 1
+            L2e:
+                if (r1 >= r0) goto L39
+                boolean r2 = r4.isEndBoundary(r1)
+                if (r2 != 0) goto L39
+                int r1 = r1 + 1
+                goto L2e
+            L39:
+                int[] r4 = r4.getRange(r5, r1)
+                return r4
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AccessibilityIterators.ParagraphTextSegmentIterator.following(int):int[]");
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:16:0x002d, code lost:
-            return null;
-         */
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public int[] preceding(int i) {
-            int length = getText().length();
-            if (length > 0 && i > 0) {
-                if (i > length) {
-                    i = length;
-                }
-                while (i > 0 && getText().charAt(i - 1) == '\n' && !isEndBoundary(i)) {
-                    i--;
-                }
-                int i2 = i - 1;
-                while (i2 > 0 && !isStartBoundary(i2)) {
-                    i2--;
-                }
-                return getRange(i2, i);
-            }
-            return null;
+        public int[] preceding(int r4) {
+            /*
+                r3 = this;
+                java.lang.String r0 = r3.getText()
+                int r0 = r0.length()
+                r1 = 0
+                if (r0 > 0) goto Lc
+                return r1
+            Lc:
+                if (r4 > 0) goto Lf
+                return r1
+            Lf:
+                if (r4 <= r0) goto L12
+                r4 = r0
+            L12:
+                if (r4 <= 0) goto L2b
+                java.lang.String r0 = r3.getText()
+                int r2 = r4 + (-1)
+                char r0 = r0.charAt(r2)
+                r2 = 10
+                if (r0 != r2) goto L2b
+                boolean r0 = r3.isEndBoundary(r4)
+                if (r0 != 0) goto L2b
+                int r4 = r4 + (-1)
+                goto L12
+            L2b:
+                if (r4 > 0) goto L2e
+                return r1
+            L2e:
+                int r0 = r4 + (-1)
+            L30:
+                if (r0 <= 0) goto L3b
+                boolean r1 = r3.isStartBoundary(r0)
+                if (r1 != 0) goto L3b
+                int r0 = r0 + (-1)
+                goto L30
+            L3b:
+                int[] r3 = r3.getRange(r0, r4)
+                return r3
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AccessibilityIterators.ParagraphTextSegmentIterator.preceding(int):int[]");
         }
 
         private final boolean isStartBoundary(int i) {
@@ -431,9 +458,7 @@ public final class AccessibilityIterators {
         }
     }
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u0004\u001a\u00020\u0005J\u0012\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0012\u0010\u000e\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0018\u0010\u000f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\r2\u0006\u0010\u0011\u001a\u00020\u0012H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082.¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$LineTextSegmentIterator;", "Landroidx/compose/ui/platform/AccessibilityIterators$AbstractTextSegmentIterator;", "<init>", "()V", "layoutResult", "Landroidx/compose/ui/text/TextLayoutResult;", "initialize", "", "text", "", "following", "", UpdateServiceContract.BundleKey.CURRENT, "", "preceding", "getLineEdgeIndex", "lineNumber", "direction", "Landroidx/compose/ui/text/style/ResolvedTextDirection;", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class LineTextSegmentIterator extends AbstractTextSegmentIterator {
         private static LineTextSegmentIterator lineInstance;
         private TextLayoutResult layoutResult;
@@ -442,15 +467,13 @@ public final class AccessibilityIterators {
         private static final ResolvedTextDirection DirectionStart = ResolvedTextDirection.Rtl;
         private static final ResolvedTextDirection DirectionEnd = ResolvedTextDirection.Ltr;
 
-        public /* synthetic */ LineTextSegmentIterator(DefaultConstructorMarker defaultConstructorMarker) {
+        public LineTextSegmentIterator(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: AccessibilityIterators.android.kt */
         @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\t\u001a\u00020\u0005R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$LineTextSegmentIterator$Companion;", "", "<init>", "()V", "lineInstance", "Landroidx/compose/ui/platform/AccessibilityIterators$LineTextSegmentIterator;", "DirectionStart", "Landroidx/compose/ui/text/style/ResolvedTextDirection;", "DirectionEnd", "getInstance", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -475,7 +498,7 @@ public final class AccessibilityIterators {
             this.layoutResult = textLayoutResult;
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] following(int i) {
             int i2;
             if (getText().length() > 0 && i < getText().length()) {
@@ -507,7 +530,7 @@ public final class AccessibilityIterators {
             return null;
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] preceding(int i) {
             int i2;
             if (getText().length() > 0 && i > 0) {
@@ -566,9 +589,7 @@ public final class AccessibilityIterators {
         }
     }
 
-    /* compiled from: AccessibilityIterators.android.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007J\u0012\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0012\u0010\u0012\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0018\u0010\u0013\u001a\u00020\u00112\u0006\u0010\u0014\u001a\u00020\u00112\u0006\u0010\u0015\u001a\u00020\u0016H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$PageTextSegmentIterator;", "Landroidx/compose/ui/platform/AccessibilityIterators$AbstractTextSegmentIterator;", "<init>", "()V", "layoutResult", "Landroidx/compose/ui/text/TextLayoutResult;", "node", "Landroidx/compose/ui/semantics/SemanticsNode;", "tempRect", "Landroid/graphics/Rect;", "initialize", "", "text", "", "following", "", UpdateServiceContract.BundleKey.CURRENT, "", "preceding", "getLineEdgeIndex", "lineNumber", "direction", "Landroidx/compose/ui/text/style/ResolvedTextDirection;", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class PageTextSegmentIterator extends AbstractTextSegmentIterator {
         private static PageTextSegmentIterator pageInstance;
         private TextLayoutResult layoutResult;
@@ -579,15 +600,13 @@ public final class AccessibilityIterators {
         private static final ResolvedTextDirection DirectionStart = ResolvedTextDirection.Rtl;
         private static final ResolvedTextDirection DirectionEnd = ResolvedTextDirection.Ltr;
 
-        public /* synthetic */ PageTextSegmentIterator(DefaultConstructorMarker defaultConstructorMarker) {
+        public PageTextSegmentIterator(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: AccessibilityIterators.android.kt */
         @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\t\u001a\u00020\u0005R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Landroidx/compose/ui/platform/AccessibilityIterators$PageTextSegmentIterator$Companion;", "", "<init>", "()V", "pageInstance", "Landroidx/compose/ui/platform/AccessibilityIterators$PageTextSegmentIterator;", "DirectionStart", "Landroidx/compose/ui/text/style/ResolvedTextDirection;", "DirectionEnd", "getInstance", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -614,7 +633,7 @@ public final class AccessibilityIterators {
             this.node = semanticsNode;
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] following(int i) {
             int lineCount;
             TextLayoutResult textLayoutResult = null;
@@ -675,7 +694,7 @@ public final class AccessibilityIterators {
             return null;
         }
 
-        @Override // androidx.compose.ui.platform.AccessibilityIterators.TextSegmentIterator
+        @Override
         public int[] preceding(int i) {
             int i2;
             TextLayoutResult textLayoutResult = null;

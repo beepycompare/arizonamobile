@@ -12,7 +12,6 @@ import java.net.URLEncoder;
 import java.util.Collections;
 import java.util.Map;
 import kotlin.text.Typography;
-/* loaded from: classes3.dex */
 public abstract class Request<T> implements Comparable<Request<T>> {
     private static final String DEFAULT_PARAMS_ENCODING = "UTF-8";
     private Cache.Entry mCacheEntry;
@@ -33,7 +32,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
     private Object mTag;
     private final String mUrl;
 
-    /* loaded from: classes3.dex */
     public interface Method {
         public static final int DELETE = 3;
         public static final int DEPRECATED_GET_OR_POST = -1;
@@ -46,14 +44,12 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         public static final int TRACE = 6;
     }
 
-    /* loaded from: classes3.dex */
     interface NetworkRequestCompleteListener {
         void onNoUsableResponseReceived(Request<?> request);
 
         void onResponseReceived(Request<?> request, Response<?> response);
     }
 
-    /* loaded from: classes3.dex */
     public enum Priority {
         LOW,
         NORMAL,
@@ -61,23 +57,20 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         IMMEDIATE
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract void deliverResponse(T t);
+    protected abstract void deliverResponse(T t);
 
     protected Map<String, String> getParams() throws AuthFailureError {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public VolleyError parseNetworkError(VolleyError volleyError) {
+    protected VolleyError parseNetworkError(VolleyError volleyError) {
         return volleyError;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract Response<T> parseNetworkResponse(NetworkResponse networkResponse);
+    protected abstract Response<T> parseNetworkResponse(NetworkResponse networkResponse);
 
-    @Override // java.lang.Comparable
-    public /* bridge */ /* synthetic */ int compareTo(Object obj) {
+    @Override
+    public int compareTo(Object obj) {
         return compareTo((Request) ((Request) obj));
     }
 
@@ -106,7 +99,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         return this.mMethod;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public Request<?> setTag(Object obj) {
         this.mTag = obj;
         return this;
@@ -137,7 +129,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         return host.hashCode();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public Request<?> setRetryPolicy(RetryPolicy retryPolicy) {
         this.mRetryPolicy = retryPolicy;
         return this;
@@ -149,8 +140,7 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void finish(final String str) {
+    void finish(final String str) {
         RequestQueue requestQueue = this.mRequestQueue;
         if (requestQueue != null) {
             requestQueue.finish(this);
@@ -158,8 +148,8 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         if (VolleyLog.MarkerLog.ENABLED) {
             final long id = Thread.currentThread().getId();
             if (Looper.myLooper() != Looper.getMainLooper()) {
-                new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.android.volley.Request.1
-                    @Override // java.lang.Runnable
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override
                     public void run() {
                         Request.this.mEventLog.add(str, id);
                         Request.this.mEventLog.finish(Request.this.toString());
@@ -172,21 +162,18 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void sendEvent(int i) {
+    void sendEvent(int i) {
         RequestQueue requestQueue = this.mRequestQueue;
         if (requestQueue != null) {
             requestQueue.sendRequestEvent(this, i);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public Request<?> setRequestQueue(RequestQueue requestQueue) {
         this.mRequestQueue = requestQueue;
         return this;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final Request<?> setSequence(int i) {
         this.mSequence = Integer.valueOf(i);
         return this;
@@ -210,7 +197,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         return (method == 0 || method == -1) ? url : Integer.toString(method) + '-' + url;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public Request<?> setCacheEntry(Cache.Entry entry) {
         this.mCacheEntry = entry;
         return this;
@@ -297,7 +283,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final Request<?> setShouldCache(boolean z) {
         this.mShouldCache = z;
         return this;
@@ -307,7 +292,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         return this.mShouldCache;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final Request<?> setShouldRetryServerErrors(boolean z) {
         this.mShouldRetryServerErrors = z;
         return this;
@@ -317,7 +301,6 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         return this.mShouldRetryServerErrors;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final Request<?> setShouldRetryConnectionErrors(boolean z) {
         this.mShouldRetryConnectionErrors = z;
         return this;
@@ -363,15 +346,13 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNetworkRequestCompleteListener(NetworkRequestCompleteListener networkRequestCompleteListener) {
+    void setNetworkRequestCompleteListener(NetworkRequestCompleteListener networkRequestCompleteListener) {
         synchronized (this.mLock) {
             this.mRequestCompleteListener = networkRequestCompleteListener;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyListenerResponseReceived(Response<?> response) {
+    void notifyListenerResponseReceived(Response<?> response) {
         NetworkRequestCompleteListener networkRequestCompleteListener;
         synchronized (this.mLock) {
             networkRequestCompleteListener = this.mRequestCompleteListener;
@@ -381,8 +362,7 @@ public abstract class Request<T> implements Comparable<Request<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyListenerResponseNotUsable() {
+    void notifyListenerResponseNotUsable() {
         NetworkRequestCompleteListener networkRequestCompleteListener;
         synchronized (this.mLock) {
             networkRequestCompleteListener = this.mRequestCompleteListener;

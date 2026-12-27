@@ -4,18 +4,14 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DonateMainPage.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
-public final /* synthetic */ class DonateMainPage$mainItemsAdapter$2 extends FunctionReferenceImpl implements Function1<Integer, Unit> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DonateMainPage$mainItemsAdapter$2(Object obj) {
+final class DonateMainPage$mainItemsAdapter$2 extends FunctionReferenceImpl implements Function1<Integer, Unit> {
+    DonateMainPage$mainItemsAdapter$2(Object obj) {
         super(1, obj, DonateMainPage.class, "onClick", "onClick(I)V", 0);
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ Unit invoke(Integer num) {
+    @Override
+    public Unit invoke(Integer num) {
         invoke(num.intValue());
         return Unit.INSTANCE;
     }

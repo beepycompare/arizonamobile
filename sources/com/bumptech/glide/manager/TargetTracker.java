@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
-/* loaded from: classes4.dex */
 public final class TargetTracker implements LifecycleListener {
     private final Set<Target<?>> targets = Collections.newSetFromMap(new WeakHashMap());
 
@@ -18,21 +17,21 @@ public final class TargetTracker implements LifecycleListener {
         this.targets.remove(target);
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
         for (Target target : Util.getSnapshot(this.targets)) {
             target.onStart();
         }
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
         for (Target target : Util.getSnapshot(this.targets)) {
             target.onStop();
         }
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
         for (Target target : Util.getSnapshot(this.targets)) {
             target.onDestroy();

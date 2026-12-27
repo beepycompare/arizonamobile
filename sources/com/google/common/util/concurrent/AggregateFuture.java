@@ -10,10 +10,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<OutputT> {
+abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<OutputT> {
     private static final LazyLogger logger = new LazyLogger(AggregateFuture.class);
     private final boolean allMustSucceed;
     private final boolean collectsValues;
@@ -21,9 +19,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
     @LazyInit
     private ImmutableCollection<? extends ListenableFuture<? extends InputT>> futures;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum ReleaseResourcesReason {
+    enum ReleaseResourcesReason {
         OUTPUT_FUTURE_DONE,
         ALL_INPUT_FUTURES_PROCESSED
     }
@@ -32,17 +28,15 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
 
     abstract void handleAllCompleted();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AggregateFuture(ImmutableCollection<? extends ListenableFuture<? extends InputT>> futures, boolean allMustSucceed, boolean collectsValues) {
+    AggregateFuture(ImmutableCollection<? extends ListenableFuture<? extends InputT>> futures, boolean allMustSucceed, boolean collectsValues) {
         super(futures.size());
         this.futures = (ImmutableCollection) Preconditions.checkNotNull(futures);
         this.allMustSucceed = allMustSucceed;
         this.collectsValues = collectsValues;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
-    public final void afterDone() {
+    @Override
+    protected final void afterDone() {
         super.afterDone();
         ImmutableCollection<? extends ListenableFuture<? extends InputT>> immutableCollection = this.futures;
         releaseResources(ReleaseResourcesReason.OUTPUT_FUTURE_DONE);
@@ -55,10 +49,9 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
+    @Override
     @CheckForNull
-    public final String pendingToString() {
+    protected final String pendingToString() {
         ImmutableCollection<? extends ListenableFuture<? extends InputT>> immutableCollection = this.futures;
         if (immutableCollection != null) {
             return "futures=" + immutableCollection;
@@ -66,8 +59,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         return super.pendingToString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void init() {
+    final void init() {
         Objects.requireNonNull(this.futures);
         if (this.futures.isEmpty()) {
             handleAllCompleted();
@@ -78,12 +70,12 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
                 final ListenableFuture<? extends InputT> next = it.next();
                 int i2 = i + 1;
                 if (next.isDone()) {
-                    m9731lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
+                    m9732lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
                 } else {
-                    next.addListener(new Runnable() { // from class: com.google.common.util.concurrent.AggregateFuture$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
+                    next.addListener(new Runnable() {
+                        @Override
                         public final void run() {
-                            AggregateFuture.this.m9731lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
+                            AggregateFuture.this.m9732lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
                         }
                     }, MoreExecutors.directExecutor());
                 }
@@ -91,17 +83,17 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
             }
         } else {
             final ImmutableCollection<? extends ListenableFuture<? extends InputT>> immutableCollection = this.collectsValues ? this.futures : null;
-            Runnable runnable = new Runnable() { // from class: com.google.common.util.concurrent.AggregateFuture$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public final void run() {
-                    AggregateFuture.this.m9732lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
+                    AggregateFuture.this.m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
                 }
             };
             UnmodifiableIterator<? extends ListenableFuture<? extends InputT>> it2 = this.futures.iterator();
             while (it2.hasNext()) {
                 ListenableFuture<? extends InputT> next2 = it2.next();
                 if (next2.isDone()) {
-                    m9732lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
+                    m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
                 } else {
                     next2.addListener(runnable, MoreExecutors.directExecutor());
                 }
@@ -109,9 +101,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: processAllMustSucceedDoneFuture */
-    public void m9731lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(int index, ListenableFuture<? extends InputT> future) {
+    public void m9732lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(int index, ListenableFuture<? extends InputT> future) {
         try {
             if (future.isCancelled()) {
                 this.futures = null;
@@ -120,7 +110,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
                 collectValueFromNonCancelledFuture(index, future);
             }
         } finally {
-            m9732lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(null);
+            m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(null);
         }
     }
 
@@ -143,7 +133,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         logger.get().log(Level.SEVERE, str, throwable);
     }
 
-    @Override // com.google.common.util.concurrent.AggregateFutureState
+    @Override
     final void addInitialException(Set<Throwable> seen) {
         Preconditions.checkNotNull(seen);
         if (isCancelled()) {
@@ -152,7 +142,6 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         addCausalChain(seen, (Throwable) Objects.requireNonNull(tryInternalFastPathGetFailure()));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void collectValueFromNonCancelledFuture(int index, Future<? extends InputT> future) {
         try {
             collectOneValue(index, Uninterruptibles.getUninterruptibly(future));
@@ -163,9 +152,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: decrementCountAndMaybeComplete */
-    public void m9732lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(@CheckForNull ImmutableCollection<? extends Future<? extends InputT>> futuresIfNeedToCollectAtCompletion) {
+    public void m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(@CheckForNull ImmutableCollection<? extends Future<? extends InputT>> futuresIfNeedToCollectAtCompletion) {
         int decrementRemainingAndGet = decrementRemainingAndGet();
         Preconditions.checkState(decrementRemainingAndGet >= 0, "Less than 0 remaining futures");
         if (decrementRemainingAndGet == 0) {
@@ -190,8 +177,7 @@ public abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureSt
         releaseResources(ReleaseResourcesReason.ALL_INPUT_FUTURES_PROCESSED);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void releaseResources(ReleaseResourcesReason reason) {
+    void releaseResources(ReleaseResourcesReason reason) {
         Preconditions.checkNotNull(reason);
         this.futures = null;
     }

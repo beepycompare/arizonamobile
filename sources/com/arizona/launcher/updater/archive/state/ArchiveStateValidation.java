@@ -7,21 +7,16 @@ import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
-import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.ranges.RangesKt;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: ArchiveStateValidation.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\tJ\u000e\u0010\n\u001a\u00020\u00052\u0006\u0010\u000b\u001a\u00020\fJ\u000e\u0010\r\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u000fJ&\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\t2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013H\u0002J \u0010\u0015\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u0016\u001a\u00020\tH\u0002J:\u0010\u0017\u001a\u00020\u00052\u0012\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\t0\u00192\u0006\u0010\u0011\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\t2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013H\u0002J$\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00140\u00132\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013H\u0002R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\"\u0012\b\b#\u0012\u0004\b\u0003\u0010\u0002¨\u0006!"}, d2 = {"Lcom/arizona/launcher/updater/archive/state/ArchiveStateValidation;", "", "<init>", "()V", "requireValidIdentity", "", "identity", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", Constants.ScionAnalytics.PARAM_LABEL, "", "requireValidEntry", "entry", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "requireValidState", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "requireValidFiles", "packageId", OriginalTzArchiveManifestParser.FILES_ROOT, "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageFileRecord;", "requireValidRelativePath", "path", "registerOwnership", "owners", "", "sameFileProofs", "", "first", "second", "LOWERCASE_MD5", "Lkotlin/text/Regex;", "PACKAGE_ID", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveStateValidation {
     public static final int $stable = 0;
     public static final ArchiveStateValidation INSTANCE = new ArchiveStateValidation();
@@ -31,7 +26,7 @@ public final class ArchiveStateValidation {
     private ArchiveStateValidation() {
     }
 
-    public static /* synthetic */ void requireValidIdentity$default(ArchiveStateValidation archiveStateValidation, ArchivePackageIdentity archivePackageIdentity, String str, int i, Object obj) {
+    public static void requireValidIdentity$default(ArchiveStateValidation archiveStateValidation, ArchivePackageIdentity archivePackageIdentity, String str, int i, Object obj) {
         if ((i & 2) != 0) {
             str = "identity";
         }
@@ -216,49 +211,106 @@ public final class ArchiveStateValidation {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00ae  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean sameFileProofs(List<ArchivePackageFileRecord> list, List<ArchivePackageFileRecord> list2) {
-        if (list.size() != list2.size()) {
-            return false;
-        }
-        List<ArchivePackageFileRecord> list3 = list;
-        LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list3, 10)), 16));
-        for (Object obj : list3) {
-            String relativePath = ((ArchivePackageFileRecord) obj).getRelativePath();
-            Locale ROOT = Locale.ROOT;
-            Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
-            String lowerCase = relativePath.toLowerCase(ROOT);
-            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-            linkedHashMap.put(lowerCase, obj);
-        }
-        List<ArchivePackageFileRecord> list4 = list2;
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list4, 10)), 16));
-        for (Object obj2 : list4) {
-            String relativePath2 = ((ArchivePackageFileRecord) obj2).getRelativePath();
-            Locale ROOT2 = Locale.ROOT;
-            Intrinsics.checkNotNullExpressionValue(ROOT2, "ROOT");
-            String lowerCase2 = relativePath2.toLowerCase(ROOT2);
-            Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-            linkedHashMap2.put(lowerCase2, obj2);
-        }
-        if (Intrinsics.areEqual(linkedHashMap.keySet(), linkedHashMap2.keySet())) {
-            if (linkedHashMap.isEmpty()) {
-                return true;
-            }
-            for (Map.Entry entry : linkedHashMap.entrySet()) {
-                ArchivePackageFileRecord archivePackageFileRecord = (ArchivePackageFileRecord) entry.getValue();
-                ArchivePackageFileRecord archivePackageFileRecord2 = (ArchivePackageFileRecord) linkedHashMap2.get((String) entry.getKey());
-                if (archivePackageFileRecord2 == null || archivePackageFileRecord2.getSize() != archivePackageFileRecord.getSize() || archivePackageFileRecord2.getCrc32() != archivePackageFileRecord.getCrc32()) {
-                    return false;
-                }
-                while (r8.hasNext()) {
-                }
-            }
-            return true;
-        }
-        return false;
+    private final boolean sameFileProofs(java.util.List<com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord> r9, java.util.List<com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord> r10) {
+        /*
+            r8 = this;
+            int r8 = r9.size()
+            int r0 = r10.size()
+            r1 = 0
+            if (r8 == r0) goto Lc
+            return r1
+        Lc:
+            java.lang.Iterable r9 = (java.lang.Iterable) r9
+            r8 = 10
+            int r0 = kotlin.collections.CollectionsKt.collectionSizeOrDefault(r9, r8)
+            int r0 = kotlin.collections.MapsKt.mapCapacity(r0)
+            r2 = 16
+            int r0 = kotlin.ranges.RangesKt.coerceAtLeast(r0, r2)
+            java.util.LinkedHashMap r3 = new java.util.LinkedHashMap
+            r3.<init>(r0)
+            java.util.Map r3 = (java.util.Map) r3
+            java.util.Iterator r9 = r9.iterator()
+        L29:
+            boolean r0 = r9.hasNext()
+            java.lang.String r4 = "toLowerCase(...)"
+            java.lang.String r5 = "ROOT"
+            if (r0 == 0) goto L4f
+            java.lang.Object r0 = r9.next()
+            r6 = r0
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r6 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r6
+            java.lang.String r6 = r6.getRelativePath()
+            java.util.Locale r7 = java.util.Locale.ROOT
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r7, r5)
+            java.lang.String r5 = r6.toLowerCase(r7)
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r4)
+            r3.put(r5, r0)
+            goto L29
+        L4f:
+            java.lang.Iterable r10 = (java.lang.Iterable) r10
+            int r8 = kotlin.collections.CollectionsKt.collectionSizeOrDefault(r10, r8)
+            int r8 = kotlin.collections.MapsKt.mapCapacity(r8)
+            int r8 = kotlin.ranges.RangesKt.coerceAtLeast(r8, r2)
+            java.util.LinkedHashMap r9 = new java.util.LinkedHashMap
+            r9.<init>(r8)
+            java.util.Map r9 = (java.util.Map) r9
+            java.util.Iterator r8 = r10.iterator()
+        L68:
+            boolean r10 = r8.hasNext()
+            if (r10 == 0) goto L89
+            java.lang.Object r10 = r8.next()
+            r0 = r10
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r0 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r0
+            java.lang.String r0 = r0.getRelativePath()
+            java.util.Locale r2 = java.util.Locale.ROOT
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r5)
+            java.lang.String r0 = r0.toLowerCase(r2)
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r4)
+            r9.put(r0, r10)
+            goto L68
+        L89:
+            java.util.Set r8 = r3.keySet()
+            java.util.Set r10 = r9.keySet()
+            boolean r8 = kotlin.jvm.internal.Intrinsics.areEqual(r8, r10)
+            if (r8 != 0) goto L98
+            return r1
+        L98:
+            boolean r8 = r3.isEmpty()
+            r10 = 1
+            if (r8 == 0) goto La0
+            return r10
+        La0:
+            java.util.Set r8 = r3.entrySet()
+            java.util.Iterator r8 = r8.iterator()
+        La8:
+            boolean r0 = r8.hasNext()
+            if (r0 == 0) goto Le2
+            java.lang.Object r0 = r8.next()
+            java.util.Map$Entry r0 = (java.util.Map.Entry) r0
+            java.lang.Object r2 = r0.getKey()
+            java.lang.String r2 = (java.lang.String) r2
+            java.lang.Object r0 = r0.getValue()
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r0 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r0
+            java.lang.Object r2 = r9.get(r2)
+            com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord r2 = (com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord) r2
+            if (r2 == 0) goto Le1
+            long r3 = r2.getSize()
+            long r5 = r0.getSize()
+            int r3 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r3 != 0) goto Le1
+            long r2 = r2.getCrc32()
+            long r4 = r0.getCrc32()
+            int r0 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r0 != 0) goto Le1
+            goto La8
+        Le1:
+            return r1
+        Le2:
+            return r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.state.ArchiveStateValidation.sameFileProofs(java.util.List, java.util.List):boolean");
     }
 }

@@ -18,7 +18,6 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class Excluder implements TypeAdapterFactory, Cloneable {
     public static final Excluder DEFAULT = new Excluder();
     private static final double IGNORE_VERSIONS = -1.0d;
@@ -29,9 +28,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
     private List<ExclusionStrategy> serializationStrategies = Collections.emptyList();
     private List<ExclusionStrategy> deserializationStrategies = Collections.emptyList();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: clone */
-    public Excluder m9826clone() {
+    public Excluder m9827clone() {
         try {
             return (Excluder) super.clone();
         } catch (CloneNotSupportedException e) {
@@ -40,57 +37,57 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
     }
 
     public Excluder withVersion(double d) {
-        Excluder m9826clone = m9826clone();
-        m9826clone.version = d;
-        return m9826clone;
+        Excluder m9827clone = m9827clone();
+        m9827clone.version = d;
+        return m9827clone;
     }
 
     public Excluder withModifiers(int... iArr) {
-        Excluder m9826clone = m9826clone();
-        m9826clone.modifiers = 0;
+        Excluder m9827clone = m9827clone();
+        m9827clone.modifiers = 0;
         for (int i : iArr) {
-            m9826clone.modifiers = i | m9826clone.modifiers;
+            m9827clone.modifiers = i | m9827clone.modifiers;
         }
-        return m9826clone;
+        return m9827clone;
     }
 
     public Excluder disableInnerClassSerialization() {
-        Excluder m9826clone = m9826clone();
-        m9826clone.serializeInnerClasses = false;
-        return m9826clone;
+        Excluder m9827clone = m9827clone();
+        m9827clone.serializeInnerClasses = false;
+        return m9827clone;
     }
 
     public Excluder excludeFieldsWithoutExposeAnnotation() {
-        Excluder m9826clone = m9826clone();
-        m9826clone.requireExpose = true;
-        return m9826clone;
+        Excluder m9827clone = m9827clone();
+        m9827clone.requireExpose = true;
+        return m9827clone;
     }
 
     public Excluder withExclusionStrategy(ExclusionStrategy exclusionStrategy, boolean z, boolean z2) {
-        Excluder m9826clone = m9826clone();
+        Excluder m9827clone = m9827clone();
         if (z) {
             ArrayList arrayList = new ArrayList(this.serializationStrategies);
-            m9826clone.serializationStrategies = arrayList;
+            m9827clone.serializationStrategies = arrayList;
             arrayList.add(exclusionStrategy);
         }
         if (z2) {
             ArrayList arrayList2 = new ArrayList(this.deserializationStrategies);
-            m9826clone.deserializationStrategies = arrayList2;
+            m9827clone.deserializationStrategies = arrayList2;
             arrayList2.add(exclusionStrategy);
         }
-        return m9826clone;
+        return m9827clone;
     }
 
-    @Override // com.google.gson.TypeAdapterFactory
+    @Override
     public <T> TypeAdapter<T> create(final Gson gson, final TypeToken<T> typeToken) {
         Class<? super T> rawType = typeToken.getRawType();
         final boolean excludeClass = excludeClass(rawType, true);
         final boolean excludeClass2 = excludeClass(rawType, false);
         if (excludeClass || excludeClass2) {
-            return new TypeAdapter<T>() { // from class: com.google.gson.internal.Excluder.1
+            return new TypeAdapter<T>() {
                 private volatile TypeAdapter<T> delegate;
 
-                @Override // com.google.gson.TypeAdapter
+                @Override
                 public T read(JsonReader jsonReader) throws IOException {
                     if (excludeClass2) {
                         jsonReader.skipValue();
@@ -99,7 +96,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
                     return delegate().read(jsonReader);
                 }
 
-                @Override // com.google.gson.TypeAdapter
+                @Override
                 public void write(JsonWriter jsonWriter, T t) throws IOException {
                     if (excludeClass) {
                         jsonWriter.nullValue();

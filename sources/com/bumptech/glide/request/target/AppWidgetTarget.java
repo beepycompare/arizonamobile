@@ -8,7 +8,6 @@ import android.graphics.drawable.Drawable;
 import android.widget.RemoteViews;
 import com.bumptech.glide.request.transition.Transition;
 import com.bumptech.glide.util.Preconditions;
-/* loaded from: classes4.dex */
 public class AppWidgetTarget extends CustomTarget<Bitmap> {
     private final ComponentName componentName;
     private final Context context;
@@ -16,8 +15,8 @@ public class AppWidgetTarget extends CustomTarget<Bitmap> {
     private final int viewId;
     private final int[] widgetIds;
 
-    @Override // com.bumptech.glide.request.target.Target
-    public /* bridge */ /* synthetic */ void onResourceReady(Object obj, Transition transition) {
+    @Override
+    public void onResourceReady(Object obj, Transition transition) {
         onResourceReady((Bitmap) obj, (Transition<? super Bitmap>) transition);
     }
 
@@ -64,7 +63,7 @@ public class AppWidgetTarget extends CustomTarget<Bitmap> {
         setBitmap(bitmap);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadCleared(Drawable drawable) {
         setBitmap(null);
     }

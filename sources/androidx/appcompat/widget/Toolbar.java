@@ -49,7 +49,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes.dex */
 public class Toolbar extends ViewGroup implements MenuHost {
     private static final String TAG = "Toolbar";
     private MenuPresenter.Callback mActionMenuPresenterCallback;
@@ -99,12 +98,10 @@ public class Toolbar extends ViewGroup implements MenuHost {
     private TextView mTitleTextView;
     private ToolbarWidgetWrapper mWrapper;
 
-    /* loaded from: classes.dex */
     public interface OnMenuItemClickListener {
         boolean onMenuItemClick(MenuItem menuItem);
     }
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<Toolbar> {
         private int mCollapseContentDescriptionId;
         private int mCollapseIconId;
@@ -128,7 +125,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
         private int mTitleMarginStartId;
         private int mTitleMarginTopId;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mCollapseContentDescriptionId = propertyMapper.mapObject("collapseContentDescription", R.attr.collapseContentDescription);
             this.mCollapseIconId = propertyMapper.mapObject("collapseIcon", R.attr.collapseIcon);
@@ -153,7 +150,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(Toolbar toolbar, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -195,15 +192,15 @@ public class Toolbar extends ViewGroup implements MenuHost {
         this.mTempViews = new ArrayList<>();
         this.mHiddenViews = new ArrayList<>();
         this.mTempMargins = new int[2];
-        this.mMenuHostHelper = new MenuHostHelper(new Runnable() { // from class: androidx.appcompat.widget.Toolbar$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.mMenuHostHelper = new MenuHostHelper(new Runnable() {
+            @Override
             public final void run() {
                 Toolbar.this.invalidateMenu();
             }
         });
         this.mProvidedMenuItems = new ArrayList<>();
-        this.mMenuViewItemClickListener = new ActionMenuView.OnMenuItemClickListener() { // from class: androidx.appcompat.widget.Toolbar.1
-            @Override // androidx.appcompat.widget.ActionMenuView.OnMenuItemClickListener
+        this.mMenuViewItemClickListener = new ActionMenuView.OnMenuItemClickListener() {
+            @Override
             public boolean onMenuItemClick(MenuItem menuItem) {
                 if (Toolbar.this.mMenuHostHelper.onMenuItemSelected(menuItem)) {
                     return true;
@@ -214,8 +211,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
                 return false;
             }
         };
-        this.mShowOverflowMenuRunnable = new Runnable() { // from class: androidx.appcompat.widget.Toolbar.2
-            @Override // java.lang.Runnable
+        this.mShowOverflowMenuRunnable = new Runnable() {
+            @Override
             public void run() {
                 Toolbar.this.showOverflowMenu();
             }
@@ -370,7 +367,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
         requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         super.onRtlPropertiesChanged(i);
         ensureContentInsets();
@@ -790,13 +787,13 @@ public class Toolbar extends ViewGroup implements MenuHost {
             this.mMenuView = actionMenuView;
             actionMenuView.setPopupTheme(this.mPopupTheme);
             this.mMenuView.setOnMenuItemClickListener(this.mMenuViewItemClickListener);
-            this.mMenuView.setMenuCallbacks(this.mActionMenuPresenterCallback, new MenuBuilder.Callback() { // from class: androidx.appcompat.widget.Toolbar.3
-                @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+            this.mMenuView.setMenuCallbacks(this.mActionMenuPresenterCallback, new MenuBuilder.Callback() {
+                @Override
                 public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
                     return Toolbar.this.mMenuBuilderCallback != null && Toolbar.this.mMenuBuilderCallback.onMenuItemSelected(menuBuilder, menuItem);
                 }
 
-                @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+                @Override
                 public void onMenuModeChange(MenuBuilder menuBuilder) {
                     if (!Toolbar.this.mMenuView.isOverflowMenuShowing()) {
                         Toolbar.this.mMenuHostHelper.onPrepareMenu(menuBuilder);
@@ -954,8 +951,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
             generateDefaultLayoutParams.gravity = (this.mButtonGravity & 112) | GravityCompat.START;
             generateDefaultLayoutParams.mViewType = 2;
             this.mCollapseButtonView.setLayoutParams(generateDefaultLayoutParams);
-            this.mCollapseButtonView.setOnClickListener(new View.OnClickListener() { // from class: androidx.appcompat.widget.Toolbar.4
-                @Override // android.view.View.OnClickListener
+            this.mCollapseButtonView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public void onClick(View view) {
                     Toolbar.this.collapseActionView();
                 }
@@ -982,9 +979,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
         addView(view, layoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         ExpandedActionViewMenuPresenter expandedActionViewMenuPresenter = this.mExpandedMenuPresenter;
         if (expandedActionViewMenuPresenter != null && expandedActionViewMenuPresenter.mCurrentExpandedItem != null) {
@@ -994,9 +990,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         MenuItem findItem;
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -1019,22 +1014,20 @@ public class Toolbar extends ViewGroup implements MenuHost {
         post(this.mShowOverflowMenuRunnable);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
+    @Override
+    protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         removeCallbacks(this.mShowOverflowMenuRunnable);
         updateBackInvokedCallbackState();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         updateBackInvokedCallbackState();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (actionMasked == 0) {
@@ -1052,7 +1045,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
         return true;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onHoverEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (actionMasked == 9) {
@@ -1109,9 +1102,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         int i3;
         int i4;
         int i5;
@@ -1201,330 +1193,17 @@ public class Toolbar extends ViewGroup implements MenuHost {
         setMeasuredDimension(View.resolveSizeAndState(Math.max(i12 + i7 + getPaddingLeft() + getPaddingRight(), getSuggestedMinimumWidth()), i, (-16777216) & i8), shouldCollapse() ? 0 : View.resolveSizeAndState(Math.max(Math.max(i4, i9) + getPaddingTop() + getPaddingBottom(), getSuggestedMinimumHeight()), i2, i8 << 16));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x0294 A[LOOP:0: B:108:0x0290->B:110:0x0294, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x02b0 A[LOOP:1: B:112:0x02ac->B:114:0x02b0, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x02d4  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x02e5 A[LOOP:2: B:122:0x02e1->B:124:0x02e5, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x02a1 A[EDGE_INSN: B:127:0x02a1->B:111:0x02a1 ?: BREAK  , SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:128:0x02bd A[EDGE_INSN: B:128:0x02bd->B:115:0x02bd ?: BREAK  , SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x02f2 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00ad  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00f4  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00f9  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x011e  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0121  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0125  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0128  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x015b  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x019a  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x01a7  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0218  */
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int max;
-        boolean shouldLayout;
-        boolean shouldLayout2;
-        boolean z2;
-        int i7;
-        int i8;
-        int paddingTop;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int size;
-        int i14;
-        int i15;
-        ArrayList<View> arrayList;
-        int size2;
-        int i16;
-        ArrayList<View> arrayList2;
-        int i17;
-        int size3;
-        ArrayList<View> arrayList3;
-        boolean z3 = getLayoutDirection() == 1;
-        int width = getWidth();
-        int height = getHeight();
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int paddingTop2 = getPaddingTop();
-        int paddingBottom = getPaddingBottom();
-        int i18 = width - paddingRight;
-        int[] iArr = this.mTempMargins;
-        iArr[1] = 0;
-        iArr[0] = 0;
-        int minimumHeight = ViewCompat.getMinimumHeight(this);
-        int min = minimumHeight >= 0 ? Math.min(minimumHeight, i4 - i2) : 0;
-        if (shouldLayout(this.mNavButtonView)) {
-            View view = this.mNavButtonView;
-            if (z3) {
-                i6 = layoutChildRight(view, i18, iArr, min);
-                i5 = paddingLeft;
-                if (shouldLayout(this.mCollapseButtonView)) {
-                    View view2 = this.mCollapseButtonView;
-                    if (z3) {
-                        i6 = layoutChildRight(view2, i6, iArr, min);
-                    } else {
-                        i5 = layoutChildLeft(view2, i5, iArr, min);
-                    }
-                }
-                if (shouldLayout(this.mMenuView)) {
-                    View view3 = this.mMenuView;
-                    if (z3) {
-                        i5 = layoutChildLeft(view3, i5, iArr, min);
-                    } else {
-                        i6 = layoutChildRight(view3, i6, iArr, min);
-                    }
-                }
-                int currentContentInsetLeft = getCurrentContentInsetLeft();
-                int currentContentInsetRight = getCurrentContentInsetRight();
-                iArr[0] = Math.max(0, currentContentInsetLeft - i5);
-                iArr[1] = Math.max(0, currentContentInsetRight - (i18 - i6));
-                max = Math.max(i5, currentContentInsetLeft);
-                int min2 = Math.min(i6, i18 - currentContentInsetRight);
-                if (shouldLayout(this.mExpandedActionView)) {
-                    View view4 = this.mExpandedActionView;
-                    if (z3) {
-                        min2 = layoutChildRight(view4, min2, iArr, min);
-                    } else {
-                        max = layoutChildLeft(view4, max, iArr, min);
-                    }
-                }
-                if (shouldLayout(this.mLogoView)) {
-                    View view5 = this.mLogoView;
-                    if (z3) {
-                        min2 = layoutChildRight(view5, min2, iArr, min);
-                    } else {
-                        max = layoutChildLeft(view5, max, iArr, min);
-                    }
-                }
-                shouldLayout = shouldLayout(this.mTitleTextView);
-                shouldLayout2 = shouldLayout(this.mSubtitleTextView);
-                if (shouldLayout) {
-                    z2 = z3;
-                    i7 = 0;
-                } else {
-                    LayoutParams layoutParams = (LayoutParams) this.mTitleTextView.getLayoutParams();
-                    z2 = z3;
-                    i7 = layoutParams.bottomMargin + layoutParams.topMargin + this.mTitleTextView.getMeasuredHeight();
-                }
-                if (!shouldLayout2) {
-                    LayoutParams layoutParams2 = (LayoutParams) this.mSubtitleTextView.getLayoutParams();
-                    i7 += layoutParams2.topMargin + this.mSubtitleTextView.getMeasuredHeight() + layoutParams2.bottomMargin;
-                }
-                if (!shouldLayout || shouldLayout2) {
-                    TextView textView = !shouldLayout ? this.mTitleTextView : this.mSubtitleTextView;
-                    TextView textView2 = !shouldLayout2 ? this.mSubtitleTextView : this.mTitleTextView;
-                    LayoutParams layoutParams3 = (LayoutParams) textView.getLayoutParams();
-                    LayoutParams layoutParams4 = (LayoutParams) textView2.getLayoutParams();
-                    int i19 = i7;
-                    boolean z4 = (!shouldLayout && this.mTitleTextView.getMeasuredWidth() > 0) || (shouldLayout2 && this.mSubtitleTextView.getMeasuredWidth() > 0);
-                    i8 = this.mGravity & 112;
-                    int i20 = max;
-                    if (i8 != 48) {
-                        paddingTop = getPaddingTop() + layoutParams3.topMargin + this.mTitleMarginTop;
-                    } else if (i8 != 80) {
-                        int i21 = (((height - paddingTop2) - paddingBottom) - i19) / 2;
-                        if (i21 < layoutParams3.topMargin + this.mTitleMarginTop) {
-                            i21 = layoutParams3.topMargin + this.mTitleMarginTop;
-                        } else {
-                            int i22 = (((height - paddingBottom) - i19) - i21) - paddingTop2;
-                            if (i22 < layoutParams3.bottomMargin + this.mTitleMarginBottom) {
-                                i21 = Math.max(0, i21 - ((layoutParams4.bottomMargin + this.mTitleMarginBottom) - i22));
-                            }
-                        }
-                        paddingTop = paddingTop2 + i21;
-                    } else {
-                        paddingTop = (((height - paddingBottom) - layoutParams4.bottomMargin) - this.mTitleMarginBottom) - i19;
-                    }
-                    if (!z2) {
-                        int i23 = (z4 ? this.mTitleMarginStart : 0) - iArr[1];
-                        min2 -= Math.max(0, i23);
-                        iArr[1] = Math.max(0, -i23);
-                        if (shouldLayout) {
-                            int measuredWidth = min2 - this.mTitleTextView.getMeasuredWidth();
-                            int measuredHeight = this.mTitleTextView.getMeasuredHeight() + paddingTop;
-                            this.mTitleTextView.layout(measuredWidth, paddingTop, min2, measuredHeight);
-                            i12 = measuredWidth - this.mTitleMarginEnd;
-                            paddingTop = measuredHeight + ((LayoutParams) this.mTitleTextView.getLayoutParams()).bottomMargin;
-                        } else {
-                            i12 = min2;
-                        }
-                        if (shouldLayout2) {
-                            LayoutParams layoutParams5 = (LayoutParams) this.mSubtitleTextView.getLayoutParams();
-                            int i24 = paddingTop + layoutParams5.topMargin;
-                            this.mSubtitleTextView.layout(min2 - this.mSubtitleTextView.getMeasuredWidth(), i24, min2, this.mSubtitleTextView.getMeasuredHeight() + i24);
-                            i13 = min2 - this.mTitleMarginEnd;
-                            int i25 = layoutParams5.bottomMargin;
-                        } else {
-                            i13 = min2;
-                        }
-                        if (z4) {
-                            min2 = Math.min(i12, i13);
-                        }
-                        max = i20;
-                    } else {
-                        i9 = 0;
-                        int i26 = (z4 ? this.mTitleMarginStart : 0) - iArr[0];
-                        max = i20 + Math.max(0, i26);
-                        iArr[0] = Math.max(0, -i26);
-                        if (shouldLayout) {
-                            int measuredWidth2 = this.mTitleTextView.getMeasuredWidth() + max;
-                            int measuredHeight2 = this.mTitleTextView.getMeasuredHeight() + paddingTop;
-                            this.mTitleTextView.layout(max, paddingTop, measuredWidth2, measuredHeight2);
-                            i10 = measuredWidth2 + this.mTitleMarginEnd;
-                            paddingTop = measuredHeight2 + ((LayoutParams) this.mTitleTextView.getLayoutParams()).bottomMargin;
-                        } else {
-                            i10 = max;
-                        }
-                        if (shouldLayout2) {
-                            LayoutParams layoutParams6 = (LayoutParams) this.mSubtitleTextView.getLayoutParams();
-                            int i27 = paddingTop + layoutParams6.topMargin;
-                            int measuredWidth3 = this.mSubtitleTextView.getMeasuredWidth() + max;
-                            this.mSubtitleTextView.layout(max, i27, measuredWidth3, this.mSubtitleTextView.getMeasuredHeight() + i27);
-                            i11 = measuredWidth3 + this.mTitleMarginEnd;
-                            int i28 = layoutParams6.bottomMargin;
-                        } else {
-                            i11 = max;
-                        }
-                        if (z4) {
-                            max = Math.max(i10, i11);
-                        }
-                        addCustomViewsWithGravity(this.mTempViews, 3);
-                        size = this.mTempViews.size();
-                        i14 = max;
-                        i15 = i9;
-                        while (true) {
-                            arrayList = this.mTempViews;
-                            if (i15 < size) {
-                                break;
-                            }
-                            i14 = layoutChildLeft(arrayList.get(i15), i14, iArr, min);
-                            i15++;
-                        }
-                        addCustomViewsWithGravity(arrayList, 5);
-                        size2 = this.mTempViews.size();
-                        i16 = i9;
-                        while (true) {
-                            arrayList2 = this.mTempViews;
-                            if (i16 < size2) {
-                                break;
-                            }
-                            min2 = layoutChildRight(arrayList2.get(i16), min2, iArr, min);
-                            i16++;
-                        }
-                        addCustomViewsWithGravity(arrayList2, 1);
-                        int viewListMeasuredWidth = getViewListMeasuredWidth(this.mTempViews, iArr);
-                        i17 = (paddingLeft + (((width - paddingLeft) - paddingRight) / 2)) - (viewListMeasuredWidth / 2);
-                        int i29 = viewListMeasuredWidth + i17;
-                        if (i17 >= i14) {
-                            i14 = i29 > min2 ? i17 - (i29 - min2) : i17;
-                        }
-                        size3 = this.mTempViews.size();
-                        while (true) {
-                            arrayList3 = this.mTempViews;
-                            if (i9 >= size3) {
-                                i14 = layoutChildLeft(arrayList3.get(i9), i14, iArr, min);
-                                i9++;
-                            } else {
-                                arrayList3.clear();
-                                return;
-                            }
-                        }
-                    }
-                }
-                i9 = 0;
-                addCustomViewsWithGravity(this.mTempViews, 3);
-                size = this.mTempViews.size();
-                i14 = max;
-                i15 = i9;
-                while (true) {
-                    arrayList = this.mTempViews;
-                    if (i15 < size) {
-                    }
-                    i14 = layoutChildLeft(arrayList.get(i15), i14, iArr, min);
-                    i15++;
-                }
-                addCustomViewsWithGravity(arrayList, 5);
-                size2 = this.mTempViews.size();
-                i16 = i9;
-                while (true) {
-                    arrayList2 = this.mTempViews;
-                    if (i16 < size2) {
-                    }
-                    min2 = layoutChildRight(arrayList2.get(i16), min2, iArr, min);
-                    i16++;
-                }
-                addCustomViewsWithGravity(arrayList2, 1);
-                int viewListMeasuredWidth2 = getViewListMeasuredWidth(this.mTempViews, iArr);
-                i17 = (paddingLeft + (((width - paddingLeft) - paddingRight) / 2)) - (viewListMeasuredWidth2 / 2);
-                int i292 = viewListMeasuredWidth2 + i17;
-                if (i17 >= i14) {
-                }
-                size3 = this.mTempViews.size();
-                while (true) {
-                    arrayList3 = this.mTempViews;
-                    if (i9 >= size3) {
-                    }
-                    i14 = layoutChildLeft(arrayList3.get(i9), i14, iArr, min);
-                    i9++;
-                }
-            } else {
-                i5 = layoutChildLeft(view, paddingLeft, iArr, min);
-            }
-        } else {
-            i5 = paddingLeft;
-        }
-        i6 = i18;
-        if (shouldLayout(this.mCollapseButtonView)) {
-        }
-        if (shouldLayout(this.mMenuView)) {
-        }
-        int currentContentInsetLeft2 = getCurrentContentInsetLeft();
-        int currentContentInsetRight2 = getCurrentContentInsetRight();
-        iArr[0] = Math.max(0, currentContentInsetLeft2 - i5);
-        iArr[1] = Math.max(0, currentContentInsetRight2 - (i18 - i6));
-        max = Math.max(i5, currentContentInsetLeft2);
-        int min22 = Math.min(i6, i18 - currentContentInsetRight2);
-        if (shouldLayout(this.mExpandedActionView)) {
-        }
-        if (shouldLayout(this.mLogoView)) {
-        }
-        shouldLayout = shouldLayout(this.mTitleTextView);
-        shouldLayout2 = shouldLayout(this.mSubtitleTextView);
-        if (shouldLayout) {
-        }
-        if (!shouldLayout2) {
-        }
-        if (!shouldLayout) {
-        }
-        if (!shouldLayout) {
-        }
-        if (!shouldLayout2) {
-        }
-        LayoutParams layoutParams32 = (LayoutParams) textView.getLayoutParams();
-        LayoutParams layoutParams42 = (LayoutParams) textView2.getLayoutParams();
-        int i192 = i7;
-        if (shouldLayout) {
-        }
-        i8 = this.mGravity & 112;
-        int i202 = max;
-        if (i8 != 48) {
-        }
-        if (!z2) {
-        }
+    protected void onLayout(boolean r19, int r20, int r21, int r22, int r23) {
+        /*
+            Method dump skipped, instructions count: 758
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.Toolbar.onLayout(boolean, int, int, int, int):void");
     }
 
     private int getViewListMeasuredWidth(List<View> list, int[] iArr) {
@@ -1647,13 +1326,12 @@ public class Toolbar extends ViewGroup implements MenuHost {
         return marginLayoutParams.topMargin + marginLayoutParams.bottomMargin;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof LayoutParams) {
             return new LayoutParams((LayoutParams) layoutParams);
@@ -1667,13 +1345,12 @@ public class Toolbar extends ViewGroup implements MenuHost {
         return new LayoutParams(layoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-2, -2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return super.checkLayoutParams(layoutParams) && (layoutParams instanceof LayoutParams);
     }
@@ -1767,27 +1444,27 @@ public class Toolbar extends ViewGroup implements MenuHost {
         this.mProvidedMenuItems = currentMenuItems2;
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void addMenuProvider(MenuProvider menuProvider) {
         this.mMenuHostHelper.addMenuProvider(menuProvider);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void addMenuProvider(MenuProvider menuProvider, LifecycleOwner lifecycleOwner) {
         this.mMenuHostHelper.addMenuProvider(menuProvider, lifecycleOwner);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void addMenuProvider(MenuProvider menuProvider, LifecycleOwner lifecycleOwner, Lifecycle.State state) {
         this.mMenuHostHelper.addMenuProvider(menuProvider, lifecycleOwner, state);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void removeMenuProvider(MenuProvider menuProvider) {
         this.mMenuHostHelper.removeMenuProvider(menuProvider);
     }
 
-    @Override // androidx.core.view.MenuHost
+    @Override
     public void invalidateMenu() {
         Iterator<MenuItem> it = this.mProvidedMenuItems.iterator();
         while (it.hasNext()) {
@@ -1803,8 +1480,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
             boolean z = hasExpandedActionView() && findOnBackInvokedDispatcher != null && isAttachedToWindow() && this.mBackInvokedCallbackEnabled;
             if (z && this.mBackInvokedDispatcher == null) {
                 if (this.mBackInvokedCallback == null) {
-                    this.mBackInvokedCallback = Api33Impl.newOnBackInvokedCallback(new Runnable() { // from class: androidx.appcompat.widget.Toolbar$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
+                    this.mBackInvokedCallback = Api33Impl.newOnBackInvokedCallback(new Runnable() {
+                        @Override
                         public final void run() {
                             Toolbar.this.collapseActionView();
                         }
@@ -1820,7 +1497,6 @@ public class Toolbar extends ViewGroup implements MenuHost {
         }
     }
 
-    /* loaded from: classes.dex */
     public static class LayoutParams extends ActionBar.LayoutParams {
         static final int CUSTOM = 0;
         static final int EXPANDED = 2;
@@ -1878,21 +1554,19 @@ public class Toolbar extends ViewGroup implements MenuHost {
         }
     }
 
-    /* loaded from: classes.dex */
     public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.appcompat.widget.Toolbar.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1914,7 +1588,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.expandedMenuItemId);
@@ -1922,53 +1596,51 @@ public class Toolbar extends ViewGroup implements MenuHost {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ExpandedActionViewMenuPresenter implements MenuPresenter {
+    private class ExpandedActionViewMenuPresenter implements MenuPresenter {
         MenuItemImpl mCurrentExpandedItem;
         MenuBuilder mMenu;
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public boolean flagActionItems() {
             return false;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public int getId() {
             return 0;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public MenuView getMenuView(ViewGroup viewGroup) {
             return null;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public void onRestoreInstanceState(Parcelable parcelable) {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public Parcelable onSaveInstanceState() {
             return null;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
             return false;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public void setCallback(MenuPresenter.Callback callback) {
         }
 
         ExpandedActionViewMenuPresenter() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public void initForMenu(Context context, MenuBuilder menuBuilder) {
             MenuItemImpl menuItemImpl;
             MenuBuilder menuBuilder2 = this.mMenu;
@@ -1978,7 +1650,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             this.mMenu = menuBuilder;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public void updateMenuView(boolean z) {
             if (this.mCurrentExpandedItem != null) {
                 MenuBuilder menuBuilder = this.mMenu;
@@ -1994,7 +1666,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             }
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
             Toolbar.this.ensureCollapseButtonView();
             ViewParent parent = Toolbar.this.mCollapseButtonView.getParent();
@@ -2031,7 +1703,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             return true;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter
+        @Override
         public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
             if (Toolbar.this.mExpandedActionView instanceof CollapsibleActionView) {
                 ((CollapsibleActionView) Toolbar.this.mExpandedActionView).onActionViewCollapsed();
@@ -2050,9 +1722,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api33Impl {
+    static class Api33Impl {
         private Api33Impl() {
         }
 
@@ -2070,7 +1740,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
 
         static OnBackInvokedCallback newOnBackInvokedCallback(final Runnable runnable) {
             Objects.requireNonNull(runnable);
-            return new OnBackInvokedCallback() { // from class: androidx.appcompat.widget.Toolbar$Api33Impl$$ExternalSyntheticLambda0
+            return new OnBackInvokedCallback() {
                 public final void onBackInvoked() {
                     runnable.run();
                 }

@@ -13,7 +13,6 @@ import androidx.graphics.shapes.Shapes_androidKt;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class MaterialShapes {
     private static final CornerRounding CORNER_ROUND_15 = new CornerRounding(0.15f, 0.0f);
     private static final CornerRounding CORNER_ROUND_20 = new CornerRounding(0.2f, 0.0f);
@@ -444,9 +443,7 @@ public final class MaterialShapes {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class VertexAndRounding {
+    static class VertexAndRounding {
         private CornerRounding rounding;
         private PointF vertex;
 
@@ -459,7 +456,6 @@ public final class MaterialShapes {
             this.rounding = cornerRounding;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void toRadial(float f, float f2) {
             this.vertex.offset(-f, -f2);
             float hypot = (float) Math.hypot(this.vertex.x, this.vertex.y);
@@ -467,7 +463,6 @@ public final class MaterialShapes {
             this.vertex.y = hypot;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void toCartesian(float f, float f2) {
             float cos = (float) ((this.vertex.y * Math.cos(this.vertex.x)) + f);
             float sin = (float) ((this.vertex.y * Math.sin(this.vertex.x)) + f2);

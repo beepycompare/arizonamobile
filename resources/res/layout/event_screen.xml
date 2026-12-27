@@ -5,6 +5,8 @@
         <include android:id="@+id/main" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_main_screen"/>
         <include android:id="@+id/task" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_task_screen"/>
         <include android:id="@+id/events" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_events_screen"/>
+        <include android:id="@+id/activities" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_activities_screen"/>
+        <include android:id="@+id/traders" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_traders_screen"/>
         <include android:id="@+id/shop" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_shop_sceen"/>
         <include android:id="@+id/rating" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_rating_screen"/>
         <include android:id="@+id/video" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/event_video_screen"/>

@@ -8,7 +8,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
-/* loaded from: classes3.dex */
 public class DropDownPreference extends ListPreference {
     private final ArrayAdapter mAdapter;
     private final Context mContext;
@@ -29,12 +28,12 @@ public class DropDownPreference extends ListPreference {
 
     public DropDownPreference(Context context, AttributeSet attributeSet, int i, int i2) {
         super(context, attributeSet, i, i2);
-        this.mItemSelectedListener = new AdapterView.OnItemSelectedListener() { // from class: androidx.preference.DropDownPreference.1
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+        this.mItemSelectedListener = new AdapterView.OnItemSelectedListener() {
+            @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
             }
 
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+            @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i3, long j) {
                 if (i3 >= 0) {
                     String obj = DropDownPreference.this.getEntryValues()[i3].toString();
@@ -50,13 +49,12 @@ public class DropDownPreference extends ListPreference {
         updateEntries();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.DialogPreference, androidx.preference.Preference
-    public void onClick() {
+    @Override
+    protected void onClick() {
         this.mSpinner.performClick();
     }
 
-    @Override // androidx.preference.ListPreference
+    @Override
     public void setEntries(CharSequence[] charSequenceArr) {
         super.setEntries(charSequenceArr);
         updateEntries();
@@ -75,14 +73,13 @@ public class DropDownPreference extends ListPreference {
         }
     }
 
-    @Override // androidx.preference.ListPreference
+    @Override
     public void setValueIndex(int i) {
         setValue(getEntryValues()[i].toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void notifyChanged() {
+    @Override
+    protected void notifyChanged() {
         super.notifyChanged();
         ArrayAdapter arrayAdapter = this.mAdapter;
         if (arrayAdapter != null) {
@@ -90,7 +87,7 @@ public class DropDownPreference extends ListPreference {
         }
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
         Spinner spinner = (Spinner) preferenceViewHolder.itemView.findViewById(R.id.spinner);
         this.mSpinner = spinner;

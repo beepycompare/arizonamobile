@@ -28,13 +28,11 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-/* loaded from: classes4.dex */
 public class Rpc {
     private static int zza;
     private static PendingIntent zzb;
-    private static final Executor zzc = new Executor() { // from class: com.google.android.gms.cloudmessaging.zzy
-        @Override // java.util.concurrent.Executor
+    private static final Executor zzc = new Executor() {
+        @Override
         public final void execute(Runnable runnable) {
             runnable.run();
         }
@@ -57,16 +55,14 @@ public class Rpc {
         this.zzh = scheduledThreadPoolExecutor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Task zza(Bundle bundle) throws Exception {
+    static Task zza(Bundle bundle) throws Exception {
         if (zzi(bundle)) {
             return Tasks.forResult(null);
         }
         return Tasks.forResult(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ void zzc(Rpc rpc, Message message) {
+    static void zzc(Rpc rpc, Message message) {
         if (message == null || !(message.obj instanceof Intent)) {
             Log.w("Rpc", "Dropping invalid message");
             return;
@@ -177,16 +173,16 @@ public class Rpc {
                     Log.d("Rpc", "Messenger failed, fallback to startService");
                 }
             }
-            final ScheduledFuture<?> schedule = this.zzh.schedule(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzac
-                @Override // java.lang.Runnable
+            final ScheduledFuture<?> schedule = this.zzh.schedule(new Runnable() {
+                @Override
                 public final void run() {
                     if (TaskCompletionSource.this.trySetException(new IOException("TIMEOUT"))) {
                         Log.w("Rpc", "No response");
                     }
                 }
             }, 30L, TimeUnit.SECONDS);
-            taskCompletionSource.getTask().addOnCompleteListener(zzc, new OnCompleteListener() { // from class: com.google.android.gms.cloudmessaging.zzad
-                @Override // com.google.android.gms.tasks.OnCompleteListener
+            taskCompletionSource.getTask().addOnCompleteListener(zzc, new OnCompleteListener() {
+                @Override
                 public final void onComplete(Task task) {
                     Rpc.this.zzd(zzf, schedule, task);
                 }
@@ -200,16 +196,16 @@ public class Rpc {
         } else {
             context.startService(intent);
         }
-        final ScheduledFuture schedule2 = this.zzh.schedule(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzac
-            @Override // java.lang.Runnable
+        final ScheduledFuture schedule2 = this.zzh.schedule(new Runnable() {
+            @Override
             public final void run() {
                 if (TaskCompletionSource.this.trySetException(new IOException("TIMEOUT"))) {
                     Log.w("Rpc", "No response");
                 }
             }
         }, 30L, TimeUnit.SECONDS);
-        taskCompletionSource.getTask().addOnCompleteListener(zzc, new OnCompleteListener() { // from class: com.google.android.gms.cloudmessaging.zzad
-            @Override // com.google.android.gms.tasks.OnCompleteListener
+        taskCompletionSource.getTask().addOnCompleteListener(zzc, new OnCompleteListener() {
+            @Override
             public final void onComplete(Task task) {
                 Rpc.this.zzd(zzf, schedule2, task);
             }
@@ -255,8 +251,8 @@ public class Rpc {
 
     public Task<CloudMessage> getProxiedNotificationData() {
         if (this.zzg.zza() >= 241100000) {
-            return zzv.zzb(this.zzf).zzd(5, Bundle.EMPTY).continueWith(zzc, new Continuation() { // from class: com.google.android.gms.cloudmessaging.zzab
-                @Override // com.google.android.gms.tasks.Continuation
+            return zzv.zzb(this.zzf).zzd(5, Bundle.EMPTY).continueWith(zzc, new Continuation() {
+                @Override
                 public final Object then(Task task) {
                     Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
                     if (intent != null) {
@@ -287,15 +283,15 @@ public class Rpc {
             if (this.zzg.zzb() == 0) {
                 return Tasks.forException(new IOException("MISSING_INSTANCEID_SERVICE"));
             }
-            return zze(bundle).continueWithTask(zzc, new Continuation() { // from class: com.google.android.gms.cloudmessaging.zzz
-                @Override // com.google.android.gms.tasks.Continuation
+            return zze(bundle).continueWithTask(zzc, new Continuation() {
+                @Override
                 public final Object then(Task task) {
                     return Rpc.this.zzb(bundle, task);
                 }
             });
         }
-        return zzv.zzb(this.zzf).zzd(1, bundle).continueWith(zzc, new Continuation() { // from class: com.google.android.gms.cloudmessaging.zzaa
-            @Override // com.google.android.gms.tasks.Continuation
+        return zzv.zzb(this.zzf).zzd(1, bundle).continueWith(zzc, new Continuation() {
+            @Override
             public final Object then(Task task) {
                 if (task.isSuccessful()) {
                     return (Bundle) task.getResult();
@@ -317,18 +313,16 @@ public class Rpc {
         return Tasks.forException(new IOException("SERVICE_NOT_AVAILABLE"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Task zzb(Bundle bundle, Task task) throws Exception {
-        return (task.isSuccessful() && zzi((Bundle) task.getResult())) ? zze(bundle).onSuccessTask(zzc, new SuccessContinuation() { // from class: com.google.android.gms.cloudmessaging.zzx
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+    final Task zzb(Bundle bundle, Task task) throws Exception {
+        return (task.isSuccessful() && zzi((Bundle) task.getResult())) ? zze(bundle).onSuccessTask(zzc, new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
                 return Rpc.zza((Bundle) obj);
             }
         }) : task;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzd(String str, ScheduledFuture scheduledFuture, Task task) {
+    final void zzd(String str, ScheduledFuture scheduledFuture, Task task) {
         synchronized (this.zze) {
             this.zze.remove(str);
         }

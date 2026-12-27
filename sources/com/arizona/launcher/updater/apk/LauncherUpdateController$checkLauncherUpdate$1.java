@@ -17,37 +17,32 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LauncherUpdateController.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizona.launcher.updater.apk.LauncherUpdateController$checkLauncherUpdate$1", f = "LauncherUpdateController.kt", i = {}, l = {TsExtractor.TS_STREAM_TYPE_DTS_HD}, m = "invokeSuspend", n = {}, nl = {137}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class LauncherUpdateController$checkLauncherUpdate$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ String $server;
-    final /* synthetic */ long $token;
+final class LauncherUpdateController$checkLauncherUpdate$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final String $server;
+    final long $token;
     int label;
-    final /* synthetic */ LauncherUpdateController this$0;
+    final LauncherUpdateController this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public LauncherUpdateController$checkLauncherUpdate$1(String str, LauncherUpdateController launcherUpdateController, long j, Continuation<? super LauncherUpdateController$checkLauncherUpdate$1> continuation) {
+    LauncherUpdateController$checkLauncherUpdate$1(String str, LauncherUpdateController launcherUpdateController, long j, Continuation<? super LauncherUpdateController$checkLauncherUpdate$1> continuation) {
         super(2, continuation);
         this.$server = str;
         this.this$0 = launcherUpdateController;
         this.$token = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new LauncherUpdateController$checkLauncherUpdate$1(this.$server, this.this$0, this.$token, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((LauncherUpdateController$checkLauncherUpdate$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         LauncherUpdateControllerCallbacks launcherUpdateControllerCallbacks;
         LauncherUpdateControllerCallbacks launcherUpdateControllerCallbacks2;

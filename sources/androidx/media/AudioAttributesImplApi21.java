@@ -6,25 +6,21 @@ import android.os.Bundle;
 import android.util.Log;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 class AudioAttributesImplApi21 implements AudioAttributesImpl {
     private static final String TAG = "AudioAttributesCompat21";
     static Method sAudioAttributesToLegacyStreamType;
     AudioAttributes mAudioAttributes;
     int mLegacyStreamType;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioAttributesImplApi21() {
+    AudioAttributesImplApi21() {
         this.mLegacyStreamType = -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioAttributesImplApi21(AudioAttributes audioAttributes) {
+    AudioAttributesImplApi21(AudioAttributes audioAttributes) {
         this(audioAttributes, -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioAttributesImplApi21(AudioAttributes audioAttributes, int i) {
+    AudioAttributesImplApi21(AudioAttributes audioAttributes, int i) {
         this.mAudioAttributes = audioAttributes;
         this.mLegacyStreamType = i;
     }
@@ -40,12 +36,12 @@ class AudioAttributesImplApi21 implements AudioAttributesImpl {
         }
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public Object getAudioAttributes() {
         return this.mAudioAttributes;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getVolumeControlStream() {
         if (Build.VERSION.SDK_INT >= 26) {
             return this.mAudioAttributes.getVolumeControlStream();
@@ -53,7 +49,7 @@ class AudioAttributesImplApi21 implements AudioAttributesImpl {
         return AudioAttributesCompat.toVolumeStreamType(true, getFlags(), getUsage());
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getLegacyStreamType() {
         int i = this.mLegacyStreamType;
         if (i != -1) {
@@ -72,27 +68,27 @@ class AudioAttributesImplApi21 implements AudioAttributesImpl {
         }
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getRawLegacyStreamType() {
         return this.mLegacyStreamType;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getContentType() {
         return this.mAudioAttributes.getContentType();
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getUsage() {
         return this.mAudioAttributes.getUsage();
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getFlags() {
         return this.mAudioAttributes.getFlags();
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putParcelable("androidx.media.audio_attrs.FRAMEWORKS", this.mAudioAttributes);

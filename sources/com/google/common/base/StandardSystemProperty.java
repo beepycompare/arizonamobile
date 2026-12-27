@@ -2,7 +2,6 @@ package com.google.common.base;
 
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public enum StandardSystemProperty {
     JAVA_VERSION("java.version"),
     JAVA_VENDOR("java.vendor"),
@@ -32,7 +31,7 @@ public enum StandardSystemProperty {
     USER_NAME("user.name"),
     USER_HOME("user.home"),
     USER_DIR("user.dir");
-    
+
     private final String key;
 
     StandardSystemProperty(String key) {
@@ -48,7 +47,7 @@ public enum StandardSystemProperty {
         return System.getProperty(this.key);
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         return key() + "=" + value();
     }

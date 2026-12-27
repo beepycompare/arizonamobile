@@ -1,14 +1,11 @@
 package com.google.android.play.core.splitinstall.testing;
 
 import java.util.Map;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzc extends zzv {
     private final Integer zzb;
     private final Map zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzc(Integer num, Map map, zzb zzbVar) {
+    zzc(Integer num, Map map, zzb zzbVar) {
         this.zzb = num;
         this.zzc = map;
     }
@@ -35,12 +32,12 @@ final class zzc extends zzv {
         return "LocalTestingConfig{defaultSplitInstallErrorCode=" + num + ", splitInstallErrorCodeByModule=" + valueOf + "}";
     }
 
-    @Override // com.google.android.play.core.splitinstall.testing.zzv
+    @Override
     public final Integer zza() {
         return this.zzb;
     }
 
-    @Override // com.google.android.play.core.splitinstall.testing.zzv
+    @Override
     public final Map zzb() {
         return this.zzc;
     }

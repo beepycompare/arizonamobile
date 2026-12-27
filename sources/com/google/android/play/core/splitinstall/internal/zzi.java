@@ -3,7 +3,6 @@ package com.google.android.play.core.splitinstall.internal;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.util.Pair;
 import androidx.collection.SieveCacheKt;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.BufferUnderflowException;
@@ -11,28 +10,14 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.security.DigestException;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.KeyFactory;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.security.PublicKey;
-import java.security.Signature;
-import java.security.SignatureException;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
-import java.security.spec.AlgorithmParameterSpec;
-import java.security.spec.InvalidKeySpecException;
-import java.security.spec.MGF1ParameterSpec;
-import java.security.spec.PSSParameterSpec;
-import java.security.spec.X509EncodedKeySpec;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzi {
     public static X509Certificate[][] zza(String str) throws zzf, SecurityException, IOException {
         RandomAccessFile randomAccessFile = new RandomAccessFile(str, "r");
@@ -275,167 +260,16 @@ public final class zzi {
         throw new IOException("Underflow while reading length-prefixed value. Length: " + i + ", available: " + remaining);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0048, code lost:
-        r11 = zzc(r6);
-        r12 = zzc(r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0050, code lost:
-        if (r11 == 1) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0052, code lost:
-        if (r12 == 1) goto L19;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static X509Certificate[] zzj(ByteBuffer byteBuffer, Map map, CertificateFactory certificateFactory) throws SecurityException, IOException {
-        String str;
-        Pair create;
-        ByteBuffer zzf = zzf(byteBuffer);
-        ByteBuffer zzf2 = zzf(byteBuffer);
-        byte[] zzi = zzi(byteBuffer);
-        ArrayList arrayList = new ArrayList();
-        byte[] bArr = null;
-        byte[] bArr2 = null;
-        int i = -1;
-        int i2 = 0;
-        while (zzf2.hasRemaining()) {
-            i2++;
-            try {
-                ByteBuffer zzf3 = zzf(zzf2);
-                if (zzf3.remaining() >= 8) {
-                    int i3 = zzf3.getInt();
-                    arrayList.add(Integer.valueOf(i3));
-                    if (i3 != 513 && i3 != 514 && i3 != 769) {
-                        switch (i3) {
-                            case 257:
-                            case 258:
-                            case 259:
-                            case 260:
-                                break;
-                            default:
-                                continue;
-                        }
-                    }
-                    bArr2 = zzi(zzf3);
-                    i = i3;
-                } else {
-                    throw new SecurityException("Signature record too short");
-                }
-            } catch (IOException | BufferUnderflowException e) {
-                throw new SecurityException("Failed to parse signature record #" + i2, e);
-            }
-        }
-        if (i == -1) {
-            if (i2 == 0) {
-                throw new SecurityException("No signatures found");
-            }
-            throw new SecurityException("No supported signatures found");
-        }
-        if (i == 513 || i == 514) {
-            str = "EC";
-        } else if (i == 769) {
-            str = "DSA";
-        } else {
-            switch (i) {
-                case 257:
-                case 258:
-                case 259:
-                case 260:
-                    str = "RSA";
-                    break;
-                default:
-                    throw new IllegalArgumentException("Unknown signature algorithm: 0x".concat(String.valueOf(Long.toHexString(i))));
-            }
-        }
-        if (i == 513) {
-            create = Pair.create("SHA256withECDSA", null);
-        } else if (i == 514) {
-            create = Pair.create("SHA512withECDSA", null);
-        } else if (i == 769) {
-            create = Pair.create("SHA256withDSA", null);
-        } else {
-            switch (i) {
-                case 257:
-                    create = Pair.create("SHA256withRSA/PSS", new PSSParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, 32, 1));
-                    break;
-                case 258:
-                    create = Pair.create("SHA512withRSA/PSS", new PSSParameterSpec("SHA-512", "MGF1", MGF1ParameterSpec.SHA512, 64, 1));
-                    break;
-                case 259:
-                    create = Pair.create("SHA256withRSA", null);
-                    break;
-                case 260:
-                    create = Pair.create("SHA512withRSA", null);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Unknown signature algorithm: 0x".concat(String.valueOf(Long.toHexString(i))));
-            }
-        }
-        String str2 = (String) create.first;
-        AlgorithmParameterSpec algorithmParameterSpec = (AlgorithmParameterSpec) create.second;
-        try {
-            PublicKey generatePublic = KeyFactory.getInstance(str).generatePublic(new X509EncodedKeySpec(zzi));
-            Signature signature = Signature.getInstance(str2);
-            signature.initVerify(generatePublic);
-            if (algorithmParameterSpec != null) {
-                signature.setParameter(algorithmParameterSpec);
-            }
-            signature.update(zzf);
-            if (!signature.verify(bArr2)) {
-                throw new SecurityException(String.valueOf(str2).concat(" signature did not verify"));
-            }
-            zzf.clear();
-            ByteBuffer zzf4 = zzf(zzf);
-            ArrayList arrayList2 = new ArrayList();
-            int i4 = 0;
-            while (zzf4.hasRemaining()) {
-                i4++;
-                try {
-                    ByteBuffer zzf5 = zzf(zzf4);
-                    if (zzf5.remaining() >= 8) {
-                        int i5 = zzf5.getInt();
-                        arrayList2.add(Integer.valueOf(i5));
-                        if (i5 == i) {
-                            bArr = zzi(zzf5);
-                        }
-                    } else {
-                        throw new IOException("Record too short");
-                    }
-                } catch (IOException | BufferUnderflowException e2) {
-                    throw new IOException("Failed to parse digest record #" + i4, e2);
-                }
-            }
-            if (!arrayList.equals(arrayList2)) {
-                throw new SecurityException("Signature algorithms don't match between digests and signatures records");
-            }
-            int zzc = zzc(i);
-            byte[] bArr3 = (byte[]) map.put(Integer.valueOf(zzc), bArr);
-            if (bArr3 != null && !MessageDigest.isEqual(bArr3, bArr)) {
-                throw new SecurityException(zzd(zzc).concat(" contents digest does not match the digest specified by a preceding signer"));
-            }
-            ByteBuffer zzf6 = zzf(zzf);
-            ArrayList arrayList3 = new ArrayList();
-            int i6 = 0;
-            while (zzf6.hasRemaining()) {
-                i6++;
-                byte[] zzi2 = zzi(zzf6);
-                try {
-                    arrayList3.add(new zzg((X509Certificate) certificateFactory.generateCertificate(new ByteArrayInputStream(zzi2)), zzi2));
-                } catch (CertificateException e3) {
-                    throw new SecurityException("Failed to decode certificate #" + i6, e3);
-                }
-            }
-            if (arrayList3.isEmpty()) {
-                throw new SecurityException("No certificates listed");
-            }
-            if (!Arrays.equals(zzi, ((X509Certificate) arrayList3.get(0)).getPublicKey().getEncoded())) {
-                throw new SecurityException("Public key mismatch between certificate and signature record");
-            }
-            return (X509Certificate[]) arrayList3.toArray(new X509Certificate[arrayList3.size()]);
-        } catch (InvalidAlgorithmParameterException | InvalidKeyException | NoSuchAlgorithmException | SignatureException | InvalidKeySpecException e4) {
-            throw new SecurityException("Failed to verify " + str2 + " signature", e4);
-        }
+    private static java.security.cert.X509Certificate[] zzj(java.nio.ByteBuffer r22, java.util.Map r23, java.security.cert.CertificateFactory r24) throws java.lang.SecurityException, java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 672
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.play.core.splitinstall.internal.zzi.zzj(java.nio.ByteBuffer, java.util.Map, java.security.cert.CertificateFactory):java.security.cert.X509Certificate[]");
     }
 
     private static byte[][] zzk(int[] iArr, zzb[] zzbVarArr) throws DigestException {

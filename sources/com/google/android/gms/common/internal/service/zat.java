@@ -10,10 +10,8 @@ import com.google.android.gms.common.internal.TelemetryLoggingClient;
 import com.google.android.gms.common.internal.TelemetryLoggingOptions;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zat extends GoogleApi implements TelemetryLoggingClient {
-    public static final /* synthetic */ int zab = 0;
+    public static final int zab = 0;
     private static final Api.ClientKey zac;
     private static final Api.AbstractClientBuilder zad;
     private static final Api zae;
@@ -30,14 +28,14 @@ public final class zat extends GoogleApi implements TelemetryLoggingClient {
         super(context, zae, telemetryLoggingOptions, GoogleApi.Settings.DEFAULT_SETTINGS);
     }
 
-    @Override // com.google.android.gms.common.internal.TelemetryLoggingClient
+    @Override
     public final Task<Void> log(final TelemetryData telemetryData) {
         TaskApiCall.Builder builder = TaskApiCall.builder();
         builder.setFeatures(com.google.android.gms.internal.base.zad.zaa);
         builder.setAutoResolveMissingFeatures(false);
-        builder.run(new RemoteCall() { // from class: com.google.android.gms.common.internal.service.zas
-            @Override // com.google.android.gms.common.api.internal.RemoteCall
-            public final /* synthetic */ void accept(Object obj, Object obj2) {
+        builder.run(new RemoteCall() {
+            @Override
+            public final void accept(Object obj, Object obj2) {
                 int i = zat.zab;
                 ((zak) ((zau) obj).getService()).zae(TelemetryData.this);
                 ((TaskCompletionSource) obj2).setResult(null);

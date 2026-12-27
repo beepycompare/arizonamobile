@@ -18,9 +18,7 @@ import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.ReplaceWith;
-/* compiled from: Tooltip.kt */
 @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0006\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u001c\u001a\u00020\u001dJ\u0017\u0010\u001c\u001a\u00020\u00052\b\b\u0002\u0010\u0010\u001a\u00020\u0011¢\u0006\u0004\b\u001e\u0010\u001fJ\r\u0010 \u001a\u00020!H\u0007¢\u0006\u0002\u0010\"J7\u0010 \u001a\u00020!2\b\b\u0002\u0010#\u001a\u00020\t2\b\b\u0002\u0010$\u001a\u00020\t2\b\b\u0002\u0010%\u001a\u00020\t2\b\b\u0002\u0010&\u001a\u00020\tH\u0007¢\u0006\u0004\b'\u0010(J\u0019\u0010-\u001a\u00020.2\b\b\u0002\u0010/\u001a\u00020\u0016H\u0007¢\u0006\u0004\b0\u00101J\u0019\u00102\u001a\u00020.2\b\b\u0002\u0010/\u001a\u00020\u0016H\u0007¢\u0006\u0004\b3\u00101J\u0019\u00104\u001a\u00020.2\b\b\u0002\u0010/\u001a\u00020\u0016H\u0007¢\u0006\u0004\b5\u00101J!\u00104\u001a\u00020.2\u0006\u00106\u001a\u0002072\b\b\u0002\u0010/\u001a\u00020\u0016H\u0007¢\u0006\u0004\b8\u00109R\u0011\u0010\u0004\u001a\u00020\u00058G¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\t8G¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\f\u001a\u00020\t8G¢\u0006\u0006\u001a\u0004\b\r\u0010\u000bR\u0011\u0010\u000e\u001a\u00020\u00058G¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0007R\u0013\u0010\u0010\u001a\u00020\u0011¢\u0006\n\n\u0002\u0010\u0014\u001a\u0004\b\u0012\u0010\u0013R\u0013\u0010\u0015\u001a\u00020\u0016¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u001a\u001a\u00020\u0016¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u001b\u0010\u0018R\u0018\u0010)\u001a\u00020!*\u00020*8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b+\u0010,R\u0014\u0010:\u001a\u00020\u001dX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b;\u0010<¨\u0006="}, d2 = {"Landroidx/compose/material3/TooltipDefaults;", "", "<init>", "()V", "plainTooltipContainerShape", "Landroidx/compose/ui/graphics/Shape;", "getPlainTooltipContainerShape", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;", "plainTooltipContainerColor", "Landroidx/compose/ui/graphics/Color;", "getPlainTooltipContainerColor", "(Landroidx/compose/runtime/Composer;I)J", "plainTooltipContentColor", "getPlainTooltipContentColor", "richTooltipContainerShape", "getRichTooltipContainerShape", "caretSize", "Landroidx/compose/ui/unit/DpSize;", "getCaretSize-MYxV2XQ", "()J", "J", "plainTooltipMaxWidth", "Landroidx/compose/ui/unit/Dp;", "getPlainTooltipMaxWidth-D9Ej5fM", "()F", "F", "richTooltipMaxWidth", "getRichTooltipMaxWidth-D9Ej5fM", "caretShape", "Landroidx/compose/material3/DefaultTooltipCaretShape;", "caretShape-EaSLcWc", "(J)Landroidx/compose/ui/graphics/Shape;", "richTooltipColors", "Landroidx/compose/material3/RichTooltipColors;", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/RichTooltipColors;", "containerColor", "contentColor", "titleContentColor", "actionContentColor", "richTooltipColors-ro_MJ88", "(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/RichTooltipColors;", "defaultRichTooltipColors", "Landroidx/compose/material3/ColorScheme;", "getDefaultRichTooltipColors$material3", "(Landroidx/compose/material3/ColorScheme;)Landroidx/compose/material3/RichTooltipColors;", "rememberPlainTooltipPositionProvider", "Landroidx/compose/ui/window/PopupPositionProvider;", "spacingBetweenTooltipAndAnchor", "rememberPlainTooltipPositionProvider-kHDZbjc", "(FLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/window/PopupPositionProvider;", "rememberRichTooltipPositionProvider", "rememberRichTooltipPositionProvider-kHDZbjc", "rememberTooltipPositionProvider", "rememberTooltipPositionProvider-kHDZbjc", "positioning", "Landroidx/compose/material3/TooltipAnchorPosition;", "rememberTooltipPositionProvider-Hu5FAss", "(IFLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/window/PopupPositionProvider;", "DefaultCaretShape", "getDefaultCaretShape$material3", "()Landroidx/compose/material3/DefaultTooltipCaretShape;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TooltipDefaults {
     public static final int $stable = 0;
     private static final DefaultTooltipCaretShape DefaultCaretShape;
@@ -84,17 +82,14 @@ public final class TooltipDefaults {
         return value;
     }
 
-    /* renamed from: getCaretSize-MYxV2XQ  reason: not valid java name */
     public final long m3331getCaretSizeMYxV2XQ() {
         return caretSize;
     }
 
-    /* renamed from: getPlainTooltipMaxWidth-D9Ej5fM  reason: not valid java name */
     public final float m3332getPlainTooltipMaxWidthD9Ej5fM() {
         return plainTooltipMaxWidth;
     }
 
-    /* renamed from: getRichTooltipMaxWidth-D9Ej5fM  reason: not valid java name */
     public final float m3333getRichTooltipMaxWidthD9Ej5fM() {
         return richTooltipMaxWidth;
     }
@@ -103,15 +98,13 @@ public final class TooltipDefaults {
         return DefaultCaretShape;
     }
 
-    /* renamed from: caretShape-EaSLcWc$default  reason: not valid java name */
-    public static /* synthetic */ Shape m3329caretShapeEaSLcWc$default(TooltipDefaults tooltipDefaults, long j, int i, Object obj) {
+    public static Shape m3329caretShapeEaSLcWc$default(TooltipDefaults tooltipDefaults, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             j = caretSize;
         }
         return tooltipDefaults.m3330caretShapeEaSLcWc(j);
     }
 
-    /* renamed from: caretShape-EaSLcWc  reason: not valid java name */
     public final Shape m3330caretShapeEaSLcWc(long j) {
         return new DefaultTooltipCaretShape(j, null);
     }
@@ -129,7 +122,6 @@ public final class TooltipDefaults {
         return defaultRichTooltipColors$material3;
     }
 
-    /* renamed from: richTooltipColors-ro_MJ88  reason: not valid java name */
     public final RichTooltipColors m3338richTooltipColorsro_MJ88(long j, long j2, long j3, long j4, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, 1498555081, "C(richTooltipColors)N(containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,titleContentColor:c#ui.graphics.Color,actionContentColor:c#ui.graphics.Color)673@27513L11:Tooltip.kt#uh7d8r");
         if ((i2 & 1) != 0) {
@@ -161,7 +153,6 @@ public final class TooltipDefaults {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Deprecated in favor of rememberTooltipPositionProvider API.", replaceWith = @ReplaceWith(expression = "rememberTooltipPositionProvider(spacingBetweenTooltipAndAnchor)", imports = {}))
-    /* renamed from: rememberPlainTooltipPositionProvider-kHDZbjc  reason: not valid java name */
     public final PopupPositionProvider m3334rememberPlainTooltipPositionProviderkHDZbjc(float f, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, 1047866909, "C(rememberPlainTooltipPositionProvider)N(spacingBetweenTooltipAndAnchor:c#ui.unit.Dp)709@29147L7,710@29218L898:Tooltip.kt#uh7d8r");
         if ((i2 & 1) != 0) {
@@ -178,9 +169,8 @@ public final class TooltipDefaults {
         boolean changed = composer.changed(mo428roundToPx0680j_4);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new PopupPositionProvider() { // from class: androidx.compose.material3.TooltipDefaults$rememberPlainTooltipPositionProvider$1$1
-                @Override // androidx.compose.ui.window.PopupPositionProvider
-                /* renamed from: calculatePosition-llwVHH4 */
+            rememberedValue = new PopupPositionProvider() {
+                @Override
                 public long mo401calculatePositionllwVHH4(IntRect intRect, long j, LayoutDirection layoutDirection, long j2) {
                     int left = intRect.getLeft() + ((intRect.getWidth() - ((int) (j2 >> 32))) / 2);
                     int top = (intRect.getTop() - ((int) (j2 & 4294967295L))) - mo428roundToPx0680j_4;
@@ -202,7 +192,6 @@ public final class TooltipDefaults {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Deprecated in favor of rememberTooltipPositionProvider API.", replaceWith = @ReplaceWith(expression = "rememberTooltipPositionProvider(spacingBetweenTooltipAndAnchor)", imports = {}))
-    /* renamed from: rememberRichTooltipPositionProvider-kHDZbjc  reason: not valid java name */
     public final PopupPositionProvider m3335rememberRichTooltipPositionProviderkHDZbjc(float f, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, -1538806795, "C(rememberRichTooltipPositionProvider)N(spacingBetweenTooltipAndAnchor:c#ui.unit.Dp)748@30878L7,749@30949L1458:Tooltip.kt#uh7d8r");
         if ((i2 & 1) != 0) {
@@ -219,9 +208,8 @@ public final class TooltipDefaults {
         boolean changed = composer.changed(mo428roundToPx0680j_4);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new PopupPositionProvider() { // from class: androidx.compose.material3.TooltipDefaults$rememberRichTooltipPositionProvider$1$1
-                @Override // androidx.compose.ui.window.PopupPositionProvider
-                /* renamed from: calculatePosition-llwVHH4 */
+            rememberedValue = new PopupPositionProvider() {
+                @Override
                 public long mo401calculatePositionllwVHH4(IntRect intRect, long j, LayoutDirection layoutDirection, long j2) {
                     int left = intRect.getLeft();
                     int i3 = (int) (j2 >> 32);
@@ -247,7 +235,6 @@ public final class TooltipDefaults {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Deprecated in favor of rememberTooltipPositionProvider API that takes a preferred positioning. Please use rememberTooltipPositionProvider with TooltipAnchorPosition.Above if this same behavior is desired.", replaceWith = @ReplaceWith(expression = "rememberTooltipPositionProvider(TooltipAnchorPosition.ABOVE, spacingBetweenTooltipAndAnchor)", imports = {}))
-    /* renamed from: rememberTooltipPositionProvider-kHDZbjc  reason: not valid java name */
     public final PopupPositionProvider m3337rememberTooltipPositionProviderkHDZbjc(float f, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, -1613894159, "C(rememberTooltipPositionProvider)N(spacingBetweenTooltipAndAnchor:c#ui.unit.Dp)801@33428L7,802@33499L1618:Tooltip.kt#uh7d8r");
         if ((i2 & 1) != 0) {
@@ -264,9 +251,8 @@ public final class TooltipDefaults {
         boolean changed = composer.changed(mo428roundToPx0680j_4);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new PopupPositionProvider() { // from class: androidx.compose.material3.TooltipDefaults$rememberTooltipPositionProvider$1$1
-                @Override // androidx.compose.ui.window.PopupPositionProvider
-                /* renamed from: calculatePosition-llwVHH4 */
+            rememberedValue = new PopupPositionProvider() {
+                @Override
                 public long mo401calculatePositionllwVHH4(IntRect intRect, long j, LayoutDirection layoutDirection, long j2) {
                     int i3 = (int) (j2 >> 32);
                     int left = intRect.getLeft() + ((intRect.getWidth() - i3) / 2);
@@ -293,7 +279,6 @@ public final class TooltipDefaults {
         return tooltipDefaults$rememberTooltipPositionProvider$1$1;
     }
 
-    /* renamed from: rememberTooltipPositionProvider-Hu5FAss  reason: not valid java name */
     public final PopupPositionProvider m3336rememberTooltipPositionProviderHu5FAss(int i, float f, Composer composer, int i2, int i3) {
         ComposerKt.sourceInformationMarkerStart(composer, -573803578, "C(rememberTooltipPositionProvider)N(positioning:c#material3.TooltipAnchorPosition,spacingBetweenTooltipAndAnchor:c#ui.unit.Dp)851@35822L7,852@35893L130:Tooltip.kt#uh7d8r");
         if ((i3 & 2) != 0) {

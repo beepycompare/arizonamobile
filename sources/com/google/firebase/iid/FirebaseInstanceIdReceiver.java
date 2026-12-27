@@ -10,7 +10,6 @@ import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.messaging.FcmBroadcastProcessor;
 import com.google.firebase.messaging.MessagingAnalytics;
 import java.util.concurrent.ExecutionException;
-/* loaded from: classes4.dex */
 public final class FirebaseInstanceIdReceiver extends CloudMessagingReceiver {
     private static final String TAG = "FirebaseMessaging";
 
@@ -18,7 +17,7 @@ public final class FirebaseInstanceIdReceiver extends CloudMessagingReceiver {
         return new Intent(str).putExtras(bundle);
     }
 
-    @Override // com.google.android.gms.cloudmessaging.CloudMessagingReceiver
+    @Override
     protected int onMessageReceive(Context context, CloudMessage cloudMessage) {
         try {
             return ((Integer) Tasks.await(new FcmBroadcastProcessor(context).process(cloudMessage.getIntent()))).intValue();
@@ -28,7 +27,7 @@ public final class FirebaseInstanceIdReceiver extends CloudMessagingReceiver {
         }
     }
 
-    @Override // com.google.android.gms.cloudmessaging.CloudMessagingReceiver
+    @Override
     protected void onNotificationDismissed(Context context, Bundle bundle) {
         Intent createServiceIntent = createServiceIntent(context, CloudMessagingReceiver.IntentActionKeys.NOTIFICATION_DISMISS, bundle);
         if (MessagingAnalytics.shouldUploadScionMetrics(createServiceIntent)) {

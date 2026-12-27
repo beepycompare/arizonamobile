@@ -14,7 +14,6 @@ import androidx.emoji2.text.EmojiCompat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class DefaultEmojiCompatConfig {
     private DefaultEmojiCompatConfig() {
     }
@@ -23,7 +22,6 @@ public final class DefaultEmojiCompatConfig {
         return (FontRequestEmojiCompatConfig) new DefaultEmojiCompatConfigFactory(null).create(context);
     }
 
-    /* loaded from: classes2.dex */
     public static class DefaultEmojiCompatConfigFactory {
         private static final String DEFAULT_EMOJI_QUERY = "emojicompat-emoji-font";
         private static final String INTENT_LOAD_EMOJI_FONT = "androidx.content.action.LOAD_EMOJI_FONT";
@@ -96,7 +94,6 @@ public final class DefaultEmojiCompatConfig {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class DefaultEmojiCompatConfigHelper {
         public Signature[] getSigningSignatures(PackageManager packageManager, String str) throws PackageManager.NameNotFoundException {
             return packageManager.getPackageInfo(str, 64).signatures;
@@ -111,22 +108,20 @@ public final class DefaultEmojiCompatConfig {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class DefaultEmojiCompatConfigHelper_API19 extends DefaultEmojiCompatConfigHelper {
-        @Override // androidx.emoji2.text.DefaultEmojiCompatConfig.DefaultEmojiCompatConfigHelper
+        @Override
         public List<ResolveInfo> queryIntentContentProviders(PackageManager packageManager, Intent intent, int i) {
             return packageManager.queryIntentContentProviders(intent, i);
         }
 
-        @Override // androidx.emoji2.text.DefaultEmojiCompatConfig.DefaultEmojiCompatConfigHelper
+        @Override
         public ProviderInfo getProviderInfo(ResolveInfo resolveInfo) {
             return resolveInfo.providerInfo;
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class DefaultEmojiCompatConfigHelper_API28 extends DefaultEmojiCompatConfigHelper_API19 {
-        @Override // androidx.emoji2.text.DefaultEmojiCompatConfig.DefaultEmojiCompatConfigHelper
+        @Override
         public Signature[] getSigningSignatures(PackageManager packageManager, String str) throws PackageManager.NameNotFoundException {
             return packageManager.getPackageInfo(str, 64).signatures;
         }

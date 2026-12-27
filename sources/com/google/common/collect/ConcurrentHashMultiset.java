@@ -3,7 +3,6 @@ package com.google.common.collect;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Multiset;
 import com.google.common.collect.Serialization;
-import com.google.common.math.IntMath;
 import com.google.common.primitives.Ints;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -21,27 +20,25 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> implements Serializable {
     private static final long serialVersionUID = 1;
     private final transient ConcurrentMap<E, AtomicInteger> countMap;
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ boolean contains(@CheckForNull Object element) {
+    @Override
+    public boolean contains(@CheckForNull Object element) {
         return super.contains(element);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ Set elementSet() {
+    @Override
+    public Set elementSet() {
         return super.elementSet();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ Set entrySet() {
+    @Override
+    public Set entrySet() {
         return super.entrySet();
     }
 
-    /* loaded from: classes4.dex */
     private static class FieldSettersHolder {
         static final Serialization.FieldSetter<? super ConcurrentHashMultiset<?>> COUNT_MAP_FIELD_SETTER = Serialization.getFieldSetter(ConcurrentHashMultiset.class, "countMap");
 
@@ -68,7 +65,7 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         this.countMap = countMap;
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int count(@CheckForNull Object element) {
         AtomicInteger atomicInteger = (AtomicInteger) Maps.safeGet(this.countMap, element);
         if (atomicInteger == null) {
@@ -77,7 +74,7 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         return atomicInteger.get();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public int size() {
         long j = 0;
         for (AtomicInteger atomicInteger : this.countMap.values()) {
@@ -86,17 +83,16 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         return Ints.saturatedCast(j);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     public Object[] toArray() {
         return snapshot().toArray();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     public <T> T[] toArray(T[] array) {
         return (T[]) snapshot().toArray(array);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private List<E> snapshot() {
         ArrayList newArrayListWithExpectedSize = Lists.newArrayListWithExpectedSize(size());
         for (Multiset.Entry entry : entrySet()) {
@@ -108,48 +104,69 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         return newArrayListWithExpectedSize;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005a, code lost:
-        r2 = new java.util.concurrent.atomic.AtomicInteger(r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0065, code lost:
-        if (r4.countMap.putIfAbsent(r5, r2) == null) goto L31;
-     */
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public int add(E element, int occurrences) {
-        AtomicInteger atomicInteger;
-        AtomicInteger atomicInteger2;
-        Preconditions.checkNotNull(element);
-        if (occurrences == 0) {
-            return count(element);
-        }
-        CollectPreconditions.checkPositive(occurrences, "occurrences");
-        do {
-            atomicInteger = (AtomicInteger) Maps.safeGet(this.countMap, element);
-            if (atomicInteger != null || (atomicInteger = this.countMap.putIfAbsent(element, new AtomicInteger(occurrences))) != null) {
-                while (true) {
-                    int i = atomicInteger.get();
-                    if (i == 0) {
-                        break;
-                    }
-                    try {
-                        if (atomicInteger.compareAndSet(i, IntMath.checkedAdd(i, occurrences))) {
-                            return i;
-                        }
-                    } catch (ArithmeticException unused) {
-                        throw new IllegalArgumentException("Overflow adding " + occurrences + " occurrences to a count of " + i);
-                    }
-                }
-            } else {
-                return 0;
-            }
-        } while (!this.countMap.replace(element, atomicInteger, atomicInteger2));
-        return 0;
+    public int add(E r5, int r6) {
+        /*
+            r4 = this;
+            com.google.common.base.Preconditions.checkNotNull(r5)
+            if (r6 != 0) goto La
+            int r4 = r4.count(r5)
+            return r4
+        La:
+            java.lang.String r0 = "occurrences"
+            com.google.common.collect.CollectPreconditions.checkPositive(r6, r0)
+        Lf:
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r0 = r4.countMap
+            java.lang.Object r0 = com.google.common.collect.Maps.safeGet(r0, r5)
+            java.util.concurrent.atomic.AtomicInteger r0 = (java.util.concurrent.atomic.AtomicInteger) r0
+            r1 = 0
+            if (r0 != 0) goto L2a
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r0 = r4.countMap
+            java.util.concurrent.atomic.AtomicInteger r2 = new java.util.concurrent.atomic.AtomicInteger
+            r2.<init>(r6)
+            java.lang.Object r0 = r0.putIfAbsent(r5, r2)
+            java.util.concurrent.atomic.AtomicInteger r0 = (java.util.concurrent.atomic.AtomicInteger) r0
+            if (r0 != 0) goto L2a
+            return r1
+        L2a:
+            int r2 = r0.get()
+            if (r2 == 0) goto L5a
+            int r3 = com.google.common.math.IntMath.checkedAdd(r2, r6)     // Catch: java.lang.ArithmeticException -> L3b
+            boolean r3 = r0.compareAndSet(r2, r3)     // Catch: java.lang.ArithmeticException -> L3b
+            if (r3 == 0) goto L2a
+            return r2
+        L3b:
+            java.lang.IllegalArgumentException r4 = new java.lang.IllegalArgumentException
+            java.lang.StringBuilder r5 = new java.lang.StringBuilder
+            java.lang.String r0 = "Overflow adding "
+            r5.<init>(r0)
+            java.lang.StringBuilder r5 = r5.append(r6)
+            java.lang.String r6 = " occurrences to a count of "
+            java.lang.StringBuilder r5 = r5.append(r6)
+            java.lang.StringBuilder r5 = r5.append(r2)
+            java.lang.String r5 = r5.toString()
+            r4.<init>(r5)
+            throw r4
+        L5a:
+            java.util.concurrent.atomic.AtomicInteger r2 = new java.util.concurrent.atomic.AtomicInteger
+            r2.<init>(r6)
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r3 = r4.countMap
+            java.lang.Object r3 = r3.putIfAbsent(r5, r2)
+            if (r3 == 0) goto L6f
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r3 = r4.countMap
+            boolean r0 = r3.replace(r5, r0, r2)
+            if (r0 == 0) goto Lf
+        L6f:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.ConcurrentHashMultiset.add(java.lang.Object, int):int");
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public int remove(@CheckForNull Object element, int occurrences) {
         int i;
         int max;
@@ -198,48 +215,62 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002c, code lost:
-        if (r6 != 0) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002e, code lost:
-        return 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x002f, code lost:
-        r2 = new java.util.concurrent.atomic.AtomicInteger(r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x003a, code lost:
-        if (r4.countMap.putIfAbsent(r5, r2) == null) goto L29;
-     */
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public int setCount(E element, int count) {
-        AtomicInteger atomicInteger;
-        AtomicInteger atomicInteger2;
-        Preconditions.checkNotNull(element);
-        CollectPreconditions.checkNonnegative(count, "count");
-        do {
-            atomicInteger = (AtomicInteger) Maps.safeGet(this.countMap, element);
-            if (atomicInteger == null && (count == 0 || (atomicInteger = this.countMap.putIfAbsent(element, new AtomicInteger(count))) == null)) {
-                return 0;
-            }
-            while (true) {
-                int i = atomicInteger.get();
-                if (i == 0) {
-                    break;
-                } else if (atomicInteger.compareAndSet(i, count)) {
-                    if (count == 0) {
-                        this.countMap.remove(element, atomicInteger);
-                    }
-                    return i;
-                }
-            }
-        } while (!this.countMap.replace(element, atomicInteger, atomicInteger2));
-        return 0;
+    public int setCount(E r5, int r6) {
+        /*
+            r4 = this;
+            com.google.common.base.Preconditions.checkNotNull(r5)
+            java.lang.String r0 = "count"
+            com.google.common.collect.CollectPreconditions.checkNonnegative(r6, r0)
+        L8:
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r0 = r4.countMap
+            java.lang.Object r0 = com.google.common.collect.Maps.safeGet(r0, r5)
+            java.util.concurrent.atomic.AtomicInteger r0 = (java.util.concurrent.atomic.AtomicInteger) r0
+            r1 = 0
+            if (r0 != 0) goto L26
+            if (r6 != 0) goto L16
+            return r1
+        L16:
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r0 = r4.countMap
+            java.util.concurrent.atomic.AtomicInteger r2 = new java.util.concurrent.atomic.AtomicInteger
+            r2.<init>(r6)
+            java.lang.Object r0 = r0.putIfAbsent(r5, r2)
+            java.util.concurrent.atomic.AtomicInteger r0 = (java.util.concurrent.atomic.AtomicInteger) r0
+            if (r0 != 0) goto L26
+            return r1
+        L26:
+            int r2 = r0.get()
+            if (r2 != 0) goto L45
+            if (r6 != 0) goto L2f
+            return r1
+        L2f:
+            java.util.concurrent.atomic.AtomicInteger r2 = new java.util.concurrent.atomic.AtomicInteger
+            r2.<init>(r6)
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r3 = r4.countMap
+            java.lang.Object r3 = r3.putIfAbsent(r5, r2)
+            if (r3 == 0) goto L44
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r3 = r4.countMap
+            boolean r0 = r3.replace(r5, r0, r2)
+            if (r0 == 0) goto L8
+        L44:
+            return r1
+        L45:
+            boolean r3 = r0.compareAndSet(r2, r6)
+            if (r3 == 0) goto L26
+            if (r6 != 0) goto L52
+            java.util.concurrent.ConcurrentMap<E, java.util.concurrent.atomic.AtomicInteger> r4 = r4.countMap
+            r4.remove(r5, r0)
+        L52:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.ConcurrentHashMultiset.setCount(java.lang.Object, int):int");
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public boolean setCount(E element, int expectedOldCount, int newCount) {
         Preconditions.checkNotNull(element);
         CollectPreconditions.checkNonnegative(expectedOldCount, "oldCount");
@@ -270,77 +301,74 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         return false;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     Set<E> createElementSet() {
         final Set<E> keySet = this.countMap.keySet();
-        return new ForwardingSet<E>(this) { // from class: com.google.common.collect.ConcurrentHashMultiset.1
-            final /* synthetic */ ConcurrentHashMultiset this$0;
+        return new ForwardingSet<E>(this) {
+            final ConcurrentHashMultiset this$0;
 
             {
                 this.this$0 = this;
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+            @Override
             public Set<E> delegate() {
                 return keySet;
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object object) {
                 return object != null && Collections2.safeContains(keySet, object);
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean containsAll(Collection<?> collection) {
                 return standardContainsAll(collection);
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean remove(@CheckForNull Object object) {
                 return object != null && Collections2.safeRemove(keySet, object);
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean removeAll(Collection<?> c) {
                 return standardRemoveAll(c);
             }
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     Iterator<E> elementIterator() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     @Deprecated
     public Set<Multiset.Entry<E>> createEntrySet() {
         return new EntrySet();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     int distinctElements() {
         return this.countMap.size();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+    @Override
     public boolean isEmpty() {
         return this.countMap.isEmpty();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultiset
-    public Iterator<Multiset.Entry<E>> entryIterator() {
-        final AbstractIterator<Multiset.Entry<E>> abstractIterator = new AbstractIterator<Multiset.Entry<E>>() { // from class: com.google.common.collect.ConcurrentHashMultiset.2
+    @Override
+    Iterator<Multiset.Entry<E>> entryIterator() {
+        final AbstractIterator<Multiset.Entry<E>> abstractIterator = new AbstractIterator<Multiset.Entry<E>>() {
             private final Iterator<Map.Entry<E, AtomicInteger>> mapEntries;
 
             {
                 this.mapEntries = ConcurrentHashMultiset.this.countMap.entrySet().iterator();
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.AbstractIterator
+            @Override
             @CheckForNull
             public Multiset.Entry<E> computeNext() {
                 while (this.mapEntries.hasNext()) {
@@ -353,29 +381,28 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
                 return endOfData();
             }
         };
-        return new ForwardingIterator<Multiset.Entry<E>>(this) { // from class: com.google.common.collect.ConcurrentHashMultiset.3
+        return new ForwardingIterator<Multiset.Entry<E>>(this) {
             @CheckForNull
             private Multiset.Entry<E> last;
-            final /* synthetic */ ConcurrentHashMultiset this$0;
+            final ConcurrentHashMultiset this$0;
 
             {
                 this.this$0 = this;
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.ForwardingIterator, com.google.common.collect.ForwardingObject
+            @Override
             public Iterator<Multiset.Entry<E>> delegate() {
                 return abstractIterator;
             }
 
-            @Override // com.google.common.collect.ForwardingIterator, java.util.Iterator
+            @Override
             public Multiset.Entry<E> next() {
                 Multiset.Entry<E> entry = (Multiset.Entry) super.next();
                 this.last = entry;
                 return entry;
             }
 
-            @Override // com.google.common.collect.ForwardingIterator, java.util.Iterator
+            @Override
             public void remove() {
                 Preconditions.checkState(this.last != null, "no calls to next() since the last call to remove()");
                 this.this$0.setCount(this.last.getElement(), 0);
@@ -384,34 +411,32 @@ public final class ConcurrentHashMultiset<E> extends AbstractMultiset<E> impleme
         };
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+    @Override
     public Iterator<E> iterator() {
         return Multisets.iteratorImpl(this);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+    @Override
     public void clear() {
         this.countMap.clear();
     }
 
-    /* loaded from: classes4.dex */
     private class EntrySet extends AbstractMultiset<E>.EntrySet {
         private EntrySet() {
             super();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.AbstractMultiset.EntrySet, com.google.common.collect.Multisets.EntrySet
+        @Override
         public ConcurrentHashMultiset<E> multiset() {
             return ConcurrentHashMultiset.this;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public Object[] toArray() {
             return snapshot().toArray();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) snapshot().toArray(array);
         }

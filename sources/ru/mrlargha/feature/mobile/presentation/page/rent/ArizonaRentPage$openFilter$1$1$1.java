@@ -17,51 +17,41 @@ import kotlinx.coroutines.flow.MutableStateFlow;
 import ru.mrlargha.commonui.elements.donate.presentation.UiState;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentFilterContainerModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentFilterModel;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ArizonaRentPage.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$openFilter$1$1$1", f = "ArizonaRentPage.kt", i = {}, l = {273}, m = "invokeSuspend", n = {}, nl = {279}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class ArizonaRentPage$openFilter$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ ArizonaRentFilterModel $filter;
-    final /* synthetic */ UiState<ArizonaRentFilterContainerModel> $state;
+final class ArizonaRentPage$openFilter$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final ArizonaRentFilterModel $filter;
+    final UiState<ArizonaRentFilterContainerModel> $state;
     int label;
-    final /* synthetic */ ArizonaRentPage this$0;
+    final ArizonaRentPage this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArizonaRentPage$openFilter$1$1$1(UiState<ArizonaRentFilterContainerModel> uiState, ArizonaRentFilterModel arizonaRentFilterModel, ArizonaRentPage arizonaRentPage, Continuation<? super ArizonaRentPage$openFilter$1$1$1> continuation) {
+    ArizonaRentPage$openFilter$1$1$1(UiState<ArizonaRentFilterContainerModel> uiState, ArizonaRentFilterModel arizonaRentFilterModel, ArizonaRentPage arizonaRentPage, Continuation<? super ArizonaRentPage$openFilter$1$1$1> continuation) {
         super(2, continuation);
         this.$state = uiState;
         this.$filter = arizonaRentFilterModel;
         this.this$0 = arizonaRentPage;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ArizonaRentPage$openFilter$1$1$1(this.$state, this.$filter, this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ArizonaRentPage$openFilter$1$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArizonaRentPage.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$openFilter$1$1$1$1", f = "ArizonaRentPage.kt", i = {0, 0}, l = {276}, m = "invokeSuspend", n = {"it", CommonUrlParts.MODEL}, nl = {277}, s = {"L$0", "L$1"}, v = 2)
-    /* renamed from: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage$openFilter$1$1$1$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ ArizonaRentFilterModel $filter;
-        final /* synthetic */ UiState<ArizonaRentFilterContainerModel> $state;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final ArizonaRentFilterModel $filter;
+        final UiState<ArizonaRentFilterContainerModel> $state;
         Object L$0;
         Object L$1;
         int label;
-        final /* synthetic */ ArizonaRentPage this$0;
+        final ArizonaRentPage this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(UiState<ArizonaRentFilterContainerModel> uiState, ArizonaRentFilterModel arizonaRentFilterModel, ArizonaRentPage arizonaRentPage, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$state = uiState;
@@ -69,17 +59,17 @@ public final class ArizonaRentPage$openFilter$1$1$1 extends SuspendLambda implem
             this.this$0 = arizonaRentPage;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$state, this.$filter, this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             MutableStateFlow mutableStateFlow;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -111,7 +101,7 @@ public final class ArizonaRentPage$openFilter$1$1$1 extends SuspendLambda implem
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

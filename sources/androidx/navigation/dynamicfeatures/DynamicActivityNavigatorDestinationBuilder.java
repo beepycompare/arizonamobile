@@ -16,10 +16,8 @@ import kotlin.ReplaceWith;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KClass;
 import kotlin.reflect.KType;
-/* compiled from: DynamicActivityNavigatorDestinationBuilder.kt */
 @NavDestinationDsl
 @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u001b\b\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\b\u0001\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bB\u0019\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u0007\u0010\u000bB:\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\n\u0010\t\u001a\u0006\u0012\u0002\b\u00030\f\u0012\u001b\u0010\r\u001a\u0017\u0012\u0004\u0012\u00020\u000f\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u0010¢\u0006\u0002\b\u00110\u000e¢\u0006\u0004\b\u0007\u0010\u0012J\b\u0010*\u001a\u00020+H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0013\u001a\u0004\u0018\u00010\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001c\u0010\u0018\u001a\u0004\u0018\u00010\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0019\u0010\u0015\"\u0004\b\u001a\u0010\u0017R\u001c\u0010\u001b\u001a\u0004\u0018\u00010\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u0015\"\u0004\b\u001d\u0010\u0017R\u001c\u0010\u001e\u001a\u0004\u0018\u00010\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010\u0015\"\u0004\b \u0010\u0017R\u001c\u0010!\u001a\u0004\u0018\u00010\"X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u001c\u0010'\u001a\u0004\u0018\u00010\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010\u0015\"\u0004\b)\u0010\u0017¨\u0006,"}, d2 = {"Landroidx/navigation/dynamicfeatures/DynamicActivityNavigatorDestinationBuilder;", "Landroidx/navigation/NavDestinationBuilder;", "Landroidx/navigation/ActivityNavigator$Destination;", "activityNavigator", "Landroidx/navigation/dynamicfeatures/DynamicActivityNavigator;", TtmlNode.ATTR_ID, "", "<init>", "(Landroidx/navigation/dynamicfeatures/DynamicActivityNavigator;I)V", "route", "", "(Landroidx/navigation/dynamicfeatures/DynamicActivityNavigator;Ljava/lang/String;)V", "Lkotlin/reflect/KClass;", "typeMap", "", "Lkotlin/reflect/KType;", "Landroidx/navigation/NavType;", "Lkotlin/jvm/JvmSuppressWildcards;", "(Landroidx/navigation/dynamicfeatures/DynamicActivityNavigator;Lkotlin/reflect/KClass;Ljava/util/Map;)V", "moduleName", "getModuleName", "()Ljava/lang/String;", "setModuleName", "(Ljava/lang/String;)V", "targetPackage", "getTargetPackage", "setTargetPackage", "activityClassName", "getActivityClassName", "setActivityClassName", "action", "getAction", "setAction", "data", "Landroid/net/Uri;", "getData", "()Landroid/net/Uri;", "setData", "(Landroid/net/Uri;)V", "dataPattern", "getDataPattern", "setDataPattern", "build", "Landroidx/navigation/dynamicfeatures/DynamicActivityNavigator$Destination;", "navigation-dynamic-features-runtime_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class DynamicActivityNavigatorDestinationBuilder extends NavDestinationBuilder<ActivityNavigator.Destination> {
     private String action;
     private String activityClassName;
@@ -29,7 +27,6 @@ public final class DynamicActivityNavigatorDestinationBuilder extends NavDestina
     private String moduleName;
     private String targetPackage;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     @Deprecated(message = "Use routes to build your DynamicActivityDestination instead", replaceWith = @ReplaceWith(expression = "DynamicActivityNavigatorDestinationBuilder(activityNavigator, route = id.toString())", imports = {}))
     public DynamicActivityNavigatorDestinationBuilder(DynamicActivityNavigator activityNavigator, int i) {
         super(activityNavigator, i);
@@ -37,7 +34,6 @@ public final class DynamicActivityNavigatorDestinationBuilder extends NavDestina
         this.activityNavigator = activityNavigator;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DynamicActivityNavigatorDestinationBuilder(DynamicActivityNavigator activityNavigator, String route) {
         super(activityNavigator, route);
         Intrinsics.checkNotNullParameter(activityNavigator, "activityNavigator");
@@ -45,7 +41,6 @@ public final class DynamicActivityNavigatorDestinationBuilder extends NavDestina
         this.activityNavigator = activityNavigator;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DynamicActivityNavigatorDestinationBuilder(DynamicActivityNavigator activityNavigator, KClass<?> route, Map<KType, NavType<?>> typeMap) {
         super(activityNavigator, route, typeMap);
         Intrinsics.checkNotNullParameter(activityNavigator, "activityNavigator");
@@ -102,7 +97,7 @@ public final class DynamicActivityNavigatorDestinationBuilder extends NavDestina
         this.dataPattern = str;
     }
 
-    @Override // androidx.navigation.NavDestinationBuilder
+    @Override
     public ActivityNavigator.Destination build() {
         NavDestination build = super.build();
         Intrinsics.checkNotNull(build, "null cannot be cast to non-null type androidx.navigation.dynamicfeatures.DynamicActivityNavigator.Destination");

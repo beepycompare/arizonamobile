@@ -9,7 +9,6 @@ import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.view.View;
 import androidx.constraintlayout.widget.R;
-/* loaded from: classes2.dex */
 public class MockView extends View {
     private int mDiagonalsColor;
     private boolean mDrawDiagonals;
@@ -107,7 +106,7 @@ public class MockView extends View {
         this.mMargin = Math.round(this.mMargin * (getResources().getDisplayMetrics().xdpi / 160.0f));
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         Canvas canvas2;
         super.onDraw(canvas);

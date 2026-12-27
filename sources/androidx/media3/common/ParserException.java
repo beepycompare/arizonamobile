@@ -1,7 +1,6 @@
 package androidx.media3.common;
 
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class ParserException extends IOException {
     public final boolean contentIsMalformed;
     public final int dataType;
@@ -30,14 +29,13 @@ public class ParserException extends IOException {
         return new ParserException(str, null, false, 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public ParserException(String str, Throwable th, boolean z, int i) {
+    protected ParserException(String str, Throwable th, boolean z, int i) {
         super(str, th);
         this.contentIsMalformed = z;
         this.dataType = i;
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String getMessage() {
         String message = super.getMessage();
         return (message != null ? message + " " : "") + "{contentIsMalformed=" + this.contentIsMalformed + ", dataType=" + this.dataType + "}";

@@ -9,7 +9,6 @@ import androidx.media3.exoplayer.DecoderReuseEvaluation;
 import androidx.media3.exoplayer.audio.AudioRendererEventListener;
 import androidx.media3.exoplayer.audio.AudioSink;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public interface AudioRendererEventListener {
     default void onAudioCodecError(Exception exc) {
     }
@@ -53,7 +52,6 @@ public interface AudioRendererEventListener {
     default void onSkipSilenceEnabledChanged(boolean z) {
     }
 
-    /* loaded from: classes3.dex */
     public static final class EventDispatcher {
         private final Handler handler;
         private final AudioRendererEventListener listener;
@@ -66,8 +64,8 @@ public interface AudioRendererEventListener {
         public void enabled(final DecoderCounters decoderCounters) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8900x55ee20a7(decoderCounters);
                     }
@@ -75,17 +73,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$enabled$0$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8900x55ee20a7(DecoderCounters decoderCounters) {
+        void m8900x55ee20a7(DecoderCounters decoderCounters) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioEnabled(decoderCounters);
         }
 
         public void decoderInitialized(final String str, final long j, final long j2) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda12
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8897x4e7a341d(str, j, j2);
                     }
@@ -93,17 +89,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$decoderInitialized$1$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8897x4e7a341d(String str, long j, long j2) {
+        void m8897x4e7a341d(String str, long j, long j2) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioDecoderInitialized(str, j, j2);
         }
 
         public void inputFormatChanged(final Format format, final DecoderReuseEvaluation decoderReuseEvaluation) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda10
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8901x1ee33b39(format, decoderReuseEvaluation);
                     }
@@ -111,17 +105,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$inputFormatChanged$2$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8901x1ee33b39(Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
+        void m8901x1ee33b39(Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioInputFormatChanged(format, decoderReuseEvaluation);
         }
 
         public void positionAdvancing(final long j) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda4
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8902xa4e1944f(j);
                     }
@@ -129,17 +121,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$positionAdvancing$3$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8902xa4e1944f(long j) {
+        void m8902xa4e1944f(long j) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioPositionAdvancing(j);
         }
 
         public void underrun(final int i, final long j, final long j2) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda5
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8904x8e019017(i, j, j2);
                     }
@@ -147,17 +137,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$underrun$4$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8904x8e019017(int i, long j, long j2) {
+        void m8904x8e019017(int i, long j, long j2) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioUnderrun(i, j, j2);
         }
 
         public void decoderReleased(final String str) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda13
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8898x102cf822(str);
                     }
@@ -165,9 +153,7 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$decoderReleased$5$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8898x102cf822(String str) {
+        void m8898x102cf822(String str) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioDecoderReleased(str);
         }
 
@@ -175,8 +161,8 @@ public interface AudioRendererEventListener {
             decoderCounters.ensureUpdated();
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda3
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8899xe116cfac(decoderCounters);
                     }
@@ -184,9 +170,7 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$disabled$6$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8899xe116cfac(DecoderCounters decoderCounters) {
+        void m8899xe116cfac(DecoderCounters decoderCounters) {
             decoderCounters.ensureUpdated();
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioDisabled(decoderCounters);
         }
@@ -194,8 +178,8 @@ public interface AudioRendererEventListener {
         public void skipSilenceEnabledChanged(final boolean z) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda11
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8903x60b531cc(z);
                     }
@@ -203,17 +187,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$skipSilenceEnabledChanged$7$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8903x60b531cc(boolean z) {
+        void m8903x60b531cc(boolean z) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onSkipSilenceEnabledChanged(z);
         }
 
         public void audioSinkError(final Exception exc) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda9
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8894xc89a3787(exc);
                     }
@@ -221,17 +203,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$audioSinkError$8$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8894xc89a3787(Exception exc) {
+        void m8894xc89a3787(Exception exc) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioSinkError(exc);
         }
 
         public void audioCodecError(final Exception exc) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda8
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8891xdf751697(exc);
                     }
@@ -239,17 +219,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$audioCodecError$9$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8891xdf751697(Exception exc) {
+        void m8891xdf751697(Exception exc) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioCodecError(exc);
         }
 
         public void audioTrackInitialized(final AudioSink.AudioTrackConfig audioTrackConfig) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda6
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8895xee74b056(audioTrackConfig);
                     }
@@ -257,17 +235,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$audioTrackInitialized$10$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8895xee74b056(AudioSink.AudioTrackConfig audioTrackConfig) {
+        void m8895xee74b056(AudioSink.AudioTrackConfig audioTrackConfig) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioTrackInitialized(audioTrackConfig);
         }
 
         public void audioTrackReleased(final AudioSink.AudioTrackConfig audioTrackConfig) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda7
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8896x12b02702(audioTrackConfig);
                     }
@@ -275,17 +251,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$audioTrackReleased$11$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8896x12b02702(AudioSink.AudioTrackConfig audioTrackConfig) {
+        void m8896x12b02702(AudioSink.AudioTrackConfig audioTrackConfig) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioTrackReleased(audioTrackConfig);
         }
 
         public void audioSessionIdChanged(final int i) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8893x1e3a42e(i);
                     }
@@ -293,17 +267,15 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$audioSessionIdChanged$12$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8893x1e3a42e(int i) {
+        void m8893x1e3a42e(int i) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioSessionIdChanged(i);
         }
 
         public void audioCodecParametersChanged(final CodecParameters codecParameters) {
             Handler handler = this.handler;
             if (handler != null) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioRendererEventListener$EventDispatcher$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioRendererEventListener.EventDispatcher.this.m8892xa7a89dde(codecParameters);
                     }
@@ -311,9 +283,7 @@ public interface AudioRendererEventListener {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$audioCodecParametersChanged$13$androidx-media3-exoplayer-audio-AudioRendererEventListener$EventDispatcher  reason: not valid java name */
-        public /* synthetic */ void m8892xa7a89dde(CodecParameters codecParameters) {
+        void m8892xa7a89dde(CodecParameters codecParameters) {
             ((AudioRendererEventListener) Util.castNonNull(this.listener)).onAudioCodecParametersChanged(codecParameters);
         }
     }

@@ -1,10 +1,11 @@
 package com.arizona.game.core;
-/* loaded from: classes3.dex */
 final class TouchpadNativeStreamState {
     private int activePointers;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void forwarded(int i, int i2) {
+    TouchpadNativeStreamState() {
+    }
+
+    synchronized void forwarded(int i, int i2) {
         if (i == 3) {
             this.activePointers = 0;
         } else if (i2 < 0 || i2 >= 32) {
@@ -18,13 +19,11 @@ final class TouchpadNativeStreamState {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean isActive() {
+    synchronized boolean isActive() {
         return this.activePointers != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean takeCancel() {
+    synchronized boolean takeCancel() {
         boolean z;
         z = this.activePointers != 0;
         this.activePointers = 0;

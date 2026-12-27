@@ -1,7 +1,6 @@
 package com.androidplot.ui;
 
 import android.graphics.RectF;
-/* loaded from: classes3.dex */
 public class BoxModel implements BoxModelable {
     private float marginBottom;
     private float marginLeft;
@@ -26,17 +25,17 @@ public class BoxModel implements BoxModelable {
         this.paddingBottom = f8;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public RectF getMarginatedRect(RectF rectF) {
         return new RectF(rectF.left + getMarginLeft(), rectF.top + getMarginTop(), rectF.right - getMarginRight(), rectF.bottom - getMarginBottom());
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public RectF getPaddedRect(RectF rectF) {
         return new RectF(rectF.left + getPaddingLeft(), rectF.top + getPaddingTop(), rectF.right - getPaddingRight(), rectF.bottom - getPaddingBottom());
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMargins(float f, float f2, float f3, float f4) {
         setMarginLeft(f);
         setMarginTop(f2);
@@ -44,7 +43,7 @@ public class BoxModel implements BoxModelable {
         setMarginBottom(f4);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPadding(float f, float f2, float f3, float f4) {
         setPaddingLeft(f);
         setPaddingTop(f2);
@@ -52,82 +51,82 @@ public class BoxModel implements BoxModelable {
         setPaddingBottom(f4);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginLeft() {
         return this.marginLeft;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginLeft(float f) {
         this.marginLeft = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginTop() {
         return this.marginTop;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginTop(float f) {
         this.marginTop = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginRight() {
         return this.marginRight;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginRight(float f) {
         this.marginRight = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginBottom() {
         return this.marginBottom;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginBottom(float f) {
         this.marginBottom = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingLeft() {
         return this.paddingLeft;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingLeft(float f) {
         this.paddingLeft = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingTop() {
         return this.paddingTop;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingTop(float f) {
         this.paddingTop = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingRight() {
         return this.paddingRight;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingRight(float f) {
         this.paddingRight = f;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingBottom() {
         return this.paddingBottom;
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingBottom(float f) {
         this.paddingBottom = f;
     }

@@ -1,11 +1,8 @@
 package com.google.android.gms.dynamite;
 
-import android.content.ContentProviderClient;
 import android.content.Context;
 import android.content.pm.ProviderInfo;
 import android.database.Cursor;
-import android.database.MatrixCursor;
-import android.net.Uri;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.IInterface;
@@ -20,13 +17,10 @@ import com.google.android.gms.common.util.CrashUtils;
 import com.google.android.gms.common.util.PlatformVersion;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
-import com.google.firebase.analytics.FirebaseAnalytics;
 import dalvik.system.DelegateLastClassLoader;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class DynamiteModule {
     public static final int LOCAL = -1;
     public static final int NONE = 0;
@@ -52,38 +46,28 @@ public final class DynamiteModule {
     public static final VersionPolicy zza = new zzm();
     public static final VersionPolicy zzb = new zzc();
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class DynamiteLoaderClassLoader {
         public static ClassLoader sClassLoader;
     }
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class LoadingException extends Exception {
-        /* synthetic */ LoadingException(String str, Throwable th, byte[] bArr) {
+        LoadingException(String str, Throwable th, byte[] bArr) {
             super(str, th);
         }
 
-        /* synthetic */ LoadingException(String str, byte[] bArr) {
+        LoadingException(String str, byte[] bArr) {
             super(str);
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface VersionPolicy {
 
-        /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-        /* loaded from: classes4.dex */
         public interface IVersions {
             int zza(Context context, String str, boolean z) throws LoadingException;
 
             int zzb(Context context, String str);
         }
 
-        /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-        /* loaded from: classes4.dex */
         public static class SelectionResult {
             public int localVersion = 0;
             public int remoteVersion = 0;
@@ -326,8 +310,6 @@ public final class DynamiteModule {
         throw new LoadingException("null application Context", null);
     }
 
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:111:0x01da -> B:127:0x01df). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:112:0x01dc -> B:127:0x01df). Please submit an issue!!! */
     public static int zza(Context context, String str, boolean z) {
         Field declaredField;
         Throwable th;
@@ -507,132 +489,16 @@ public final class DynamiteModule {
         return z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:87:0x013a, code lost:
-        r8.close();
-     */
-    /* JADX WARN: Not initialized variable reg: 8, insn: 0x017d: MOVE  (r2 I:??[OBJECT, ARRAY]) = (r8 I:??[OBJECT, ARRAY]), block:B:101:0x017c */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x0180  */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x00e5 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static int zzc(Context context, String str, boolean z, boolean z2) throws LoadingException {
-        Throwable th;
-        Exception exc;
-        Cursor cursor;
-        Cursor query;
-        MatrixCursor matrixCursor;
-        Cursor cursor2 = null;
-        try {
-            try {
-                boolean z3 = true;
-                Uri build = new Uri.Builder().scheme(FirebaseAnalytics.Param.CONTENT).authority("com.google.android.gms.chimera").path(true != z ? "api" : "api_force_staging").appendPath(str).appendQueryParameter("requestStartUptime", String.valueOf(((Long) zzi.get()).longValue())).build();
-                ContentProviderClient acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(build);
-                boolean z4 = false;
-                if (acquireUnstableContentProviderClient != null) {
-                    try {
-                        query = acquireUnstableContentProviderClient.query(build, null, null, null, null);
-                    } catch (RemoteException unused) {
-                    } catch (Throwable th2) {
-                        acquireUnstableContentProviderClient.release();
-                        throw th2;
-                    }
-                    if (query != null) {
-                        int count = query.getCount();
-                        int columnCount = query.getColumnCount();
-                        matrixCursor = new MatrixCursor(query.getColumnNames(), count);
-                        for (int i = 0; i < count; i++) {
-                            if (!query.moveToPosition(i)) {
-                                throw new RemoteException("Cursor read incomplete (ContentProvider dead?)");
-                            }
-                            Object[] objArr = new Object[columnCount];
-                            for (int i2 = 0; i2 < columnCount; i2++) {
-                                int type = query.getType(i2);
-                                if (type == 0) {
-                                    objArr[i2] = null;
-                                } else if (type == 1) {
-                                    objArr[i2] = Long.valueOf(query.getLong(i2));
-                                } else if (type == 2) {
-                                    objArr[i2] = Double.valueOf(query.getDouble(i2));
-                                } else if (type == 3) {
-                                    objArr[i2] = query.getString(i2);
-                                } else if (type != 4) {
-                                    throw new RemoteException("Unknown column type");
-                                } else {
-                                    objArr[i2] = query.getBlob(i2);
-                                }
-                            }
-                            matrixCursor.addRow(objArr);
-                        }
-                        query.close();
-                        acquireUnstableContentProviderClient.release();
-                        if (matrixCursor != null) {
-                            try {
-                                if (matrixCursor.moveToFirst()) {
-                                    int i3 = matrixCursor.getInt(0);
-                                    if (i3 > 0) {
-                                        synchronized (DynamiteModule.class) {
-                                            zzd = matrixCursor.getString(2);
-                                            int columnIndex = matrixCursor.getColumnIndex("loaderVersion");
-                                            if (columnIndex >= 0) {
-                                                zzf = matrixCursor.getInt(columnIndex);
-                                            }
-                                            int columnIndex2 = matrixCursor.getColumnIndex("disableStandaloneDynamiteLoader2");
-                                            if (columnIndex2 >= 0) {
-                                                if (matrixCursor.getInt(columnIndex2) == 0) {
-                                                    z3 = false;
-                                                }
-                                                zze = z3;
-                                                z4 = z3;
-                                            }
-                                        }
-                                        if (zzd(matrixCursor)) {
-                                            matrixCursor = null;
-                                        }
-                                    }
-                                    if (z2 && z4) {
-                                        throw new LoadingException("forcing fallback to container DynamiteLoader impl", null);
-                                    }
-                                    return i3;
-                                }
-                            } catch (Exception e) {
-                                exc = e;
-                                if (exc instanceof LoadingException) {
-                                    throw exc;
-                                }
-                                String message = exc.getMessage();
-                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 25);
-                                sb.append("V2 version check failed: ");
-                                sb.append(message);
-                                throw new LoadingException(sb.toString(), exc, null);
-                            }
-                        }
-                        Log.w("DynamiteModule", "Failed to retrieve remote module version.");
-                        throw new LoadingException("Failed to connect to dynamite module ContentResolver.", null);
-                    }
-                    acquireUnstableContentProviderClient.release();
-                }
-                matrixCursor = null;
-                if (matrixCursor != null) {
-                }
-                Log.w("DynamiteModule", "Failed to retrieve remote module version.");
-                throw new LoadingException("Failed to connect to dynamite module ContentResolver.", null);
-            } catch (Throwable th3) {
-                th = th3;
-                cursor2 = cursor;
-                if (cursor2 != null) {
-                    cursor2.close();
-                }
-                throw th;
-            }
-        } catch (Exception e2) {
-            exc = e2;
-        } catch (Throwable th4) {
-            th = th4;
-            if (cursor2 != null) {
-            }
-            throw th;
-        }
+    private static int zzc(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) throws com.google.android.gms.dynamite.DynamiteModule.LoadingException {
+        /*
+            Method dump skipped, instructions count: 388
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.dynamite.DynamiteModule.zzc(android.content.Context, java.lang.String, boolean, boolean):int");
     }
 
     private static boolean zzd(Cursor cursor) {

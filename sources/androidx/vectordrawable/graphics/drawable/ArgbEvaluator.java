@@ -1,7 +1,6 @@
 package androidx.vectordrawable.graphics.drawable;
 
 import android.animation.TypeEvaluator;
-/* loaded from: classes3.dex */
 public class ArgbEvaluator implements TypeEvaluator {
     private static final ArgbEvaluator sInstance = new ArgbEvaluator();
 
@@ -9,7 +8,7 @@ public class ArgbEvaluator implements TypeEvaluator {
         return sInstance;
     }
 
-    @Override // android.animation.TypeEvaluator
+    @Override
     public Object evaluate(float f, Object obj, Object obj2) {
         int intValue = ((Integer) obj).intValue();
         float f2 = ((intValue >> 24) & 255) / 255.0f;

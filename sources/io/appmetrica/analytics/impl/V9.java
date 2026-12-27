@@ -8,7 +8,6 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class V9 extends MessageNano {
     public static final int c = 0;
     public static final int d = 1;
@@ -18,9 +17,7 @@ public final class V9 extends MessageNano {
     public static final int h = 5;
     public static final int i = 6;
     public static volatile V9[] j;
-
-    /* renamed from: a  reason: collision with root package name */
-    public int f812a;
+    public int f811a;
     public byte[] b;
 
     public V9() {
@@ -39,25 +36,25 @@ public final class V9 extends MessageNano {
     }
 
     public final V9 a() {
-        this.f812a = 0;
+        this.f811a = 0;
         this.b = WireFormatNano.EMPTY_BYTES;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i2 = this.f812a;
+        int i2 = this.f811a;
         if (i2 != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(1, i2);
         }
         return !Arrays.equals(this.b, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(2, this.b) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i2 = this.f812a;
+        int i2 = this.f811a;
         if (i2 != 0) {
             codedOutputByteBufferNano.writeInt32(1, i2);
         }
@@ -67,8 +64,7 @@ public final class V9 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final V9 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -83,7 +79,7 @@ public final class V9 extends MessageNano {
                         case 4:
                         case 5:
                         case 6:
-                            this.f812a = readInt32;
+                            this.f811a = readInt32;
                             continue;
                     }
                 } else if (readTag != 18) {

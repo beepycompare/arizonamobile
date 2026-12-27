@@ -7,7 +7,6 @@ import com.adjust.sdk.scheduler.AsyncTaskExecutor;
 import com.adjust.sdk.scheduler.SingleThreadCachedScheduler;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class AdjustInstance {
     private IActivityHandler activityHandler;
     private String basePath;
@@ -25,7 +24,6 @@ public class AdjustInstance {
     private final ArrayList<AdjustTimeoutCallback> cachedAttributionReadTimeoutCallbacks = new ArrayList<>();
     private final ArrayList<AdjustTimeoutCallback> cachedThirdPartySharingTimeoutCallbacks = new ArrayList<>();
 
-    /* loaded from: classes3.dex */
     public static class PreLaunchActions {
         public List<IRunActivityHandler> preLaunchActionsArray = new ArrayList();
     }
@@ -38,7 +36,6 @@ public class AdjustInstance {
         return checkActivityHandler(str, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public String getCachedDeeplink(Context context) {
         return SharedPreferencesManager.getDefaultInstance(context).getCachedDeeplink();
     }
@@ -69,8 +66,8 @@ public class AdjustInstance {
     }
 
     private void setSendingReferrersAsNotSent(final Context context) {
-        new SingleThreadCachedScheduler("AdjustInstance").submit(new Runnable() { // from class: com.adjust.sdk.AdjustInstance$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        new SingleThreadCachedScheduler("AdjustInstance").submit(new Runnable() {
+            @Override
             public final void run() {
                 SharedPreferencesManager.getDefaultInstance(context).setSendingReferrersAsNotSent();
             }
@@ -81,8 +78,8 @@ public class AdjustInstance {
         if (checkActivityHandler("adding global callback parameter", true)) {
             this.activityHandler.addGlobalCallbackParameter(str, str2);
         } else {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance.2
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.addGlobalCallbackParameterI(str, str2);
                 }
@@ -94,8 +91,8 @@ public class AdjustInstance {
         if (checkActivityHandler("adding global partner parameter", true)) {
             this.activityHandler.addGlobalPartnerParameter(str, str2);
         } else {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance.3
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.addGlobalPartnerParameterI(str, str2);
                 }
@@ -164,15 +161,15 @@ public class AdjustInstance {
 
     public void getAdidWithTimeout(final Context context, final long j, final OnAdidReadListener onAdidReadListener) {
         if (!checkActivityHandler("getAdidWithTimeout")) {
-            new SingleThreadCachedScheduler("getAdidWithTimeout").submit(new Runnable() { // from class: com.adjust.sdk.AdjustInstance.8
-                @Override // java.lang.Runnable
+            new SingleThreadCachedScheduler("getAdidWithTimeout").submit(new Runnable() {
+                @Override
                 public final void run() {
                     final String adidFromActivityStateFile = Util.getAdidFromActivityStateFile(context);
                     if (adidFromActivityStateFile == null) {
                         ActivityHandler.queueGetAdidWithTimeout(j, onAdidReadListener, AdjustInstance.this.cachedAdidReadTimeoutCallbacks, context);
                     } else {
-                        new Handler(context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.AdjustInstance.8.1
-                            @Override // java.lang.Runnable
+                        new Handler(context.getMainLooper()).post(new Runnable() {
+                            @Override
                             public final void run() {
                                 onAdidReadListener.onAdidRead(adidFromActivityStateFile);
                             }
@@ -199,15 +196,15 @@ public class AdjustInstance {
 
     public void getAttributionWithTimeout(final Context context, final long j, final OnAttributionReadListener onAttributionReadListener) {
         if (!checkActivityHandler("getAttributionWithTimeout")) {
-            new SingleThreadCachedScheduler("getAttributionWithTimeout").submit(new Runnable() { // from class: com.adjust.sdk.AdjustInstance.9
-                @Override // java.lang.Runnable
+            new SingleThreadCachedScheduler("getAttributionWithTimeout").submit(new Runnable() {
+                @Override
                 public final void run() {
                     final AdjustAttribution attributionFromAttributionFile = Util.getAttributionFromAttributionFile(context);
                     if (attributionFromAttributionFile == null) {
                         ActivityHandler.queueGetAttributionWithTimeout(j, onAttributionReadListener, AdjustInstance.this.cachedAttributionReadTimeoutCallbacks, context);
                     } else {
-                        new Handler(context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.AdjustInstance.9.1
-                            @Override // java.lang.Runnable
+                        new Handler(context.getMainLooper()).post(new Runnable() {
+                            @Override
                             public final void run() {
                                 onAttributionReadListener.onAttributionRead(attributionFromAttributionFile);
                             }
@@ -221,13 +218,13 @@ public class AdjustInstance {
     }
 
     public void getGooglePlayInstallReferrer(Context context, final OnGooglePlayInstallReferrerReadListener onGooglePlayInstallReferrerReadListener) {
-        new InstallReferrer(context, new InstallReferrerReadListener() { // from class: com.adjust.sdk.AdjustInstance.12
-            @Override // com.adjust.sdk.InstallReferrerReadListener
+        new InstallReferrer(context, new InstallReferrerReadListener() {
+            @Override
             public final void onFail(String str) {
                 OnGooglePlayInstallReferrerReadListener.this.onFail(str);
             }
 
-            @Override // com.adjust.sdk.InstallReferrerReadListener
+            @Override
             public final void onInstallReferrerRead(ReferrerDetails referrerDetails, String str) {
                 OnGooglePlayInstallReferrerReadListener.this.onInstallReferrerRead(new GooglePlayInstallReferrerDetails(referrerDetails));
             }
@@ -235,8 +232,8 @@ public class AdjustInstance {
     }
 
     public void getLastDeeplink(final Context context, final OnLastDeeplinkReadListener onLastDeeplinkReadListener) {
-        new AsyncTaskExecutor<Void, Uri>() { // from class: com.adjust.sdk.AdjustInstance.13
-            @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+        new AsyncTaskExecutor<Void, Uri>() {
+            @Override
             public final Uri doInBackground(Void[] voidArr) {
                 try {
                     return Uri.parse(AdjustInstance.this.getCachedDeeplink(context));
@@ -245,7 +242,7 @@ public class AdjustInstance {
                 }
             }
 
-            @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+            @Override
             public final void onPostExecute(Uri uri) {
                 onLastDeeplinkReadListener.onLastDeeplinkRead(uri);
             }
@@ -253,13 +250,13 @@ public class AdjustInstance {
     }
 
     public void getSdkVersion(final OnSdkVersionReadListener onSdkVersionReadListener) {
-        new AsyncTaskExecutor<Void, String>() { // from class: com.adjust.sdk.AdjustInstance.11
-            @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+        new AsyncTaskExecutor<Void, String>() {
+            @Override
             public final String doInBackground(Void[] voidArr) {
                 return Util.getSdkVersion();
             }
 
-            @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+            @Override
             public final void onPostExecute(String str) {
                 OnSdkVersionReadListener.this.onSdkVersionRead(str);
             }
@@ -268,15 +265,15 @@ public class AdjustInstance {
 
     public void getThirdPartySharingSettingsWithTimeout(final Context context, final long j, final OnThirdPartySharingSettingsReadListener onThirdPartySharingSettingsReadListener) {
         if (!checkActivityHandler("getThirdPartySharingSettings")) {
-            new SingleThreadCachedScheduler("getThirdPartySharingSettings").submit(new Runnable() { // from class: com.adjust.sdk.AdjustInstance.10
-                @Override // java.lang.Runnable
+            new SingleThreadCachedScheduler("getThirdPartySharingSettings").submit(new Runnable() {
+                @Override
                 public final void run() {
                     final AdjustThirdPartySharingResult thirdPartySharingResult = SharedPreferencesManager.getDefaultInstance(context).getThirdPartySharingResult();
                     if (thirdPartySharingResult == null) {
                         ActivityHandler.queueGetThirdPartySharingSettingsWithTimeout(j, onThirdPartySharingSettingsReadListener, AdjustInstance.this.cachedThirdPartySharingTimeoutCallbacks, context);
                     } else {
-                        new Handler(context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.AdjustInstance.10.1
-                            @Override // java.lang.Runnable
+                        new Handler(context.getMainLooper()).post(new Runnable() {
+                            @Override
                             public final void run() {
                                 onThirdPartySharingSettingsReadListener.onThirdPartySharingSettingsRead(thirdPartySharingResult);
                             }
@@ -320,13 +317,13 @@ public class AdjustInstance {
 
     public void isEnabled(Context context, final OnIsEnabledListener onIsEnabledListener) {
         if (!checkActivityHandler("isEnabled")) {
-            new AsyncTaskExecutor<Context, Boolean>() { // from class: com.adjust.sdk.AdjustInstance.1
-                @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+            new AsyncTaskExecutor<Context, Boolean>() {
+                @Override
                 public final Boolean doInBackground(Context[] contextArr) {
                     return Boolean.valueOf(Util.isEnabledFromActivityStateFile(contextArr[0]));
                 }
 
-                @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+                @Override
                 public final void onPostExecute(Boolean bool) {
                     OnIsEnabledListener.this.onIsEnabledRead(bool.booleanValue());
                 }
@@ -384,8 +381,8 @@ public class AdjustInstance {
         if (checkActivityHandler("removing global callback parameter", true)) {
             this.activityHandler.removeGlobalCallbackParameter(str);
         } else {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance.4
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.removeGlobalCallbackParameterI(str);
                 }
@@ -397,8 +394,8 @@ public class AdjustInstance {
         if (checkActivityHandler("resetting global callback parameters", true)) {
             this.activityHandler.removeGlobalCallbackParameters();
         } else {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance.6
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.removeGlobalCallbackParametersI();
                 }
@@ -410,8 +407,8 @@ public class AdjustInstance {
         if (checkActivityHandler("removing global partner parameter", true)) {
             this.activityHandler.removeGlobalPartnerParameter(str);
         } else {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance.5
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.removeGlobalPartnerParameterI(str);
                 }
@@ -423,8 +420,8 @@ public class AdjustInstance {
         if (checkActivityHandler("resetting global partner parameters", true)) {
             this.activityHandler.removeGlobalPartnerParameters();
         } else {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance.7
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.removeGlobalPartnerParametersI();
                 }
@@ -574,8 +571,8 @@ public class AdjustInstance {
 
     public void trackMeasurementConsent(final boolean z) {
         if (!checkActivityHandler("measurement consent", true)) {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance$$ExternalSyntheticLambda2
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.tryTrackMeasurementConsentI(z);
                 }
@@ -593,8 +590,8 @@ public class AdjustInstance {
 
     public void trackThirdPartySharing(final AdjustThirdPartySharing adjustThirdPartySharing) {
         if (!checkActivityHandler("third party sharing", true)) {
-            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.AdjustInstance$$ExternalSyntheticLambda0
-                @Override // com.adjust.sdk.IRunActivityHandler
+            this.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.tryTrackThirdPartySharingI(AdjustThirdPartySharing.this);
                 }

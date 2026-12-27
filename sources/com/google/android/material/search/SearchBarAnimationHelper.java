@@ -22,9 +22,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class SearchBarAnimationHelper {
+class SearchBarAnimationHelper {
     private static final long COLLAPSE_DURATION_MS = 250;
     private static final long COLLAPSE_FADE_IN_CHILDREN_DURATION_MS = 100;
     private static final long EXPAND_DURATION_MS = 300;
@@ -44,16 +42,16 @@ public class SearchBarAnimationHelper {
     private boolean onLoadAnimationFadeInEnabled = true;
     private Animator runningExpandOrCollapseAnimator = null;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface OnLoadAnimationInvocation {
+    private interface OnLoadAnimationInvocation {
         void invoke(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startOnLoadAnimation(SearchBar searchBar) {
-        dispatchOnLoadAnimation(new OnLoadAnimationInvocation() { // from class: com.google.android.material.search.SearchBarAnimationHelper$$ExternalSyntheticLambda1
-            @Override // com.google.android.material.search.SearchBarAnimationHelper.OnLoadAnimationInvocation
+    SearchBarAnimationHelper() {
+    }
+
+    void startOnLoadAnimation(SearchBar searchBar) {
+        dispatchOnLoadAnimation(new OnLoadAnimationInvocation() {
+            @Override
             public final void invoke(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback) {
                 onLoadAnimationCallback.onAnimationStart();
             }
@@ -62,11 +60,11 @@ public class SearchBarAnimationHelper {
         final View centerView = searchBar.getCenterView();
         View secondaryActionMenuItemView = ToolbarUtils.getSecondaryActionMenuItemView(searchBar);
         final Animator secondaryViewAnimator = getSecondaryViewAnimator(textView, secondaryActionMenuItemView);
-        secondaryViewAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchBarAnimationHelper.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        secondaryViewAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
-                SearchBarAnimationHelper.this.dispatchOnLoadAnimation(new OnLoadAnimationInvocation() { // from class: com.google.android.material.search.SearchBarAnimationHelper$1$$ExternalSyntheticLambda0
-                    @Override // com.google.android.material.search.SearchBarAnimationHelper.OnLoadAnimationInvocation
+                SearchBarAnimationHelper.this.dispatchOnLoadAnimation(new OnLoadAnimationInvocation() {
+                    @Override
                     public final void invoke(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback) {
                         onLoadAnimationCallback.onAnimationEnd();
                     }
@@ -80,8 +78,8 @@ public class SearchBarAnimationHelper {
         }
         if (centerView instanceof AnimatableView) {
             Objects.requireNonNull(secondaryViewAnimator);
-            ((AnimatableView) centerView).startAnimation(new AnimatableView.Listener() { // from class: com.google.android.material.search.SearchBarAnimationHelper$$ExternalSyntheticLambda2
-                @Override // com.google.android.material.animation.AnimatableView.Listener
+            ((AnimatableView) centerView).startAnimation(new AnimatableView.Listener() {
+                @Override
                 public final void onAnimationEnd() {
                     secondaryViewAnimator.start();
                 }
@@ -91,8 +89,8 @@ public class SearchBarAnimationHelper {
             centerView.setVisibility(0);
             Animator defaultCenterViewAnimator = getDefaultCenterViewAnimator(centerView);
             this.defaultCenterViewAnimator = defaultCenterViewAnimator;
-            defaultCenterViewAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchBarAnimationHelper.2
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            defaultCenterViewAnimator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     centerView.setVisibility(8);
                     secondaryViewAnimator.start();
@@ -104,8 +102,7 @@ public class SearchBarAnimationHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void stopOnLoadAnimation(SearchBar searchBar) {
+    void stopOnLoadAnimation(SearchBar searchBar) {
         Animator animator = this.secondaryViewAnimator;
         if (animator != null) {
             animator.end();
@@ -123,27 +120,22 @@ public class SearchBarAnimationHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isOnLoadAnimationFadeInEnabled() {
+    boolean isOnLoadAnimationFadeInEnabled() {
         return this.onLoadAnimationFadeInEnabled;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOnLoadAnimationFadeInEnabled(boolean z) {
+    void setOnLoadAnimationFadeInEnabled(boolean z) {
         this.onLoadAnimationFadeInEnabled = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addOnLoadAnimationCallback(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback) {
+    void addOnLoadAnimationCallback(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback) {
         this.onLoadAnimationCallbacks.add(onLoadAnimationCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean removeOnLoadAnimationCallback(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback) {
+    boolean removeOnLoadAnimationCallback(SearchBar.OnLoadAnimationCallback onLoadAnimationCallback) {
         return this.onLoadAnimationCallbacks.remove(onLoadAnimationCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void dispatchOnLoadAnimation(OnLoadAnimationInvocation onLoadAnimationInvocation) {
         for (SearchBar.OnLoadAnimationCallback onLoadAnimationCallback : this.onLoadAnimationCallbacks) {
             onLoadAnimationInvocation.invoke(onLoadAnimationCallback);
@@ -192,29 +184,26 @@ public class SearchBarAnimationHelper {
         return ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startExpandAnimation(final SearchBar searchBar, final View view, final AppBarLayout appBarLayout, final boolean z) {
+    void startExpandAnimation(final SearchBar searchBar, final View view, final AppBarLayout appBarLayout, final boolean z) {
         Animator animator;
         if (isCollapsing() && (animator = this.runningExpandOrCollapseAnimator) != null) {
             animator.cancel();
         }
         this.expanding = true;
         view.setVisibility(4);
-        view.post(new Runnable() { // from class: com.google.android.material.search.SearchBarAnimationHelper$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        view.post(new Runnable() {
+            @Override
             public final void run() {
-                SearchBarAnimationHelper.this.m9649x1b96b119(searchBar, view, appBarLayout, z);
+                SearchBarAnimationHelper.this.m9650x1b96b119(searchBar, view, appBarLayout, z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$startExpandAnimation$0$com-google-android-material-search-SearchBarAnimationHelper  reason: not valid java name */
-    public /* synthetic */ void m9649x1b96b119(SearchBar searchBar, View view, AppBarLayout appBarLayout, boolean z) {
+    void m9650x1b96b119(SearchBar searchBar, View view, AppBarLayout appBarLayout, boolean z) {
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playSequentially(getFadeOutChildrenAnimator(searchBar, view), getExpandAnimator(searchBar, view, appBarLayout));
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchBarAnimationHelper.3
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 SearchBarAnimationHelper.this.runningExpandOrCollapseAnimator = null;
             }
@@ -230,36 +219,32 @@ public class SearchBarAnimationHelper {
     }
 
     private Animator getExpandAnimator(final SearchBar searchBar, View view, AppBarLayout appBarLayout) {
-        return getExpandCollapseAnimationHelper(searchBar, view, appBarLayout).setDuration(300L).addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchBarAnimationHelper.4
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        return getExpandCollapseAnimationHelper(searchBar, view, appBarLayout).setDuration(300L).addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 searchBar.setVisibility(4);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 SearchBarAnimationHelper.this.expanding = false;
             }
         }).getExpandAnimator();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isExpanding() {
+    boolean isExpanding() {
         return this.expanding;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addExpandAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
+    void addExpandAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
         this.expandAnimationListeners.add(animatorListenerAdapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean removeExpandAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
+    boolean removeExpandAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
         return this.expandAnimationListeners.remove(animatorListenerAdapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startCollapseAnimation(SearchBar searchBar, View view, AppBarLayout appBarLayout, boolean z) {
+    void startCollapseAnimation(SearchBar searchBar, View view, AppBarLayout appBarLayout, boolean z) {
         Animator animator;
         if (isExpanding() && (animator = this.runningExpandOrCollapseAnimator) != null) {
             animator.cancel();
@@ -267,8 +252,8 @@ public class SearchBarAnimationHelper {
         this.collapsing = true;
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playSequentially(getCollapseAnimator(searchBar, view, appBarLayout), getFadeInChildrenAnimator(searchBar));
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchBarAnimationHelper.5
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator2) {
                 SearchBarAnimationHelper.this.runningExpandOrCollapseAnimator = null;
             }
@@ -284,13 +269,13 @@ public class SearchBarAnimationHelper {
     }
 
     private Animator getCollapseAnimator(final SearchBar searchBar, View view, AppBarLayout appBarLayout) {
-        return getExpandCollapseAnimationHelper(searchBar, view, appBarLayout).setDuration(250L).addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchBarAnimationHelper.6
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        return getExpandCollapseAnimationHelper(searchBar, view, appBarLayout).setDuration(250L).addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 searchBar.stopOnLoadAnimation();
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 searchBar.setVisibility(0);
                 SearchBarAnimationHelper.this.collapsing = false;
@@ -298,18 +283,15 @@ public class SearchBarAnimationHelper {
         }).getCollapseAnimator();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isCollapsing() {
+    boolean isCollapsing() {
         return this.collapsing;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addCollapseAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
+    void addCollapseAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
         this.collapseAnimationListeners.add(animatorListenerAdapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean removeCollapseAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
+    boolean removeCollapseAnimationListener(AnimatorListenerAdapter animatorListenerAdapter) {
         return this.collapseAnimationListeners.remove(animatorListenerAdapter);
     }
 
@@ -321,16 +303,15 @@ public class SearchBarAnimationHelper {
         final MaterialShapeDrawable createWithElevationOverlay = MaterialShapeDrawable.createWithElevationOverlay(view.getContext());
         createWithElevationOverlay.setCornerSize(searchBar.getCornerSize());
         createWithElevationOverlay.setElevation(searchBar.getElevation());
-        return new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchBarAnimationHelper$$ExternalSyntheticLambda4
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        return new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 SearchBarAnimationHelper.lambda$getExpandedViewBackgroundUpdateListener$1(MaterialShapeDrawable.this, view, valueAnimator);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$getExpandedViewBackgroundUpdateListener$1(MaterialShapeDrawable materialShapeDrawable, View view, ValueAnimator valueAnimator) {
+    static void lambda$getExpandedViewBackgroundUpdateListener$1(MaterialShapeDrawable materialShapeDrawable, View view, ValueAnimator valueAnimator) {
         materialShapeDrawable.setInterpolation(1.0f - valueAnimator.getAnimatedFraction());
         view.setBackground(materialShapeDrawable);
         view.setAlpha(1.0f);
@@ -340,8 +321,8 @@ public class SearchBarAnimationHelper {
         List<View> fadeChildren = getFadeChildren(searchBar);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
         ofFloat.addUpdateListener(MultiViewUpdateListener.alphaListener(fadeChildren));
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchBarAnimationHelper$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 view.setAlpha(0.0f);
             }

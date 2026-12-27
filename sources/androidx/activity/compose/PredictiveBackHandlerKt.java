@@ -27,19 +27,13 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
-/* compiled from: PredictiveBackHandler.kt */
 @Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\u001aZ\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032A\u0010\u0004\u001a=\b\u0001\u0012\u001e\u0012\u001c\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\u0002\b\b¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u000f\u0012\r\u0012\t\u0012\u00070\u0001¢\u0006\u0002\b\b0\f\u0012\u0006\u0012\u0004\u0018\u00010\r0\u0005H\u0007¢\u0006\u0002\u0010\u000e¨\u0006\u000f"}, d2 = {"PredictiveBackHandler", "", "enabled", "", "onBack", "Lkotlin/Function2;", "Lkotlinx/coroutines/flow/Flow;", "Landroidx/activity/BackEventCompat;", "Lkotlin/jvm/JvmSuppressWildcards;", "Lkotlin/ParameterName;", "name", "progress", "Lkotlin/coroutines/Continuation;", "", "(ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "activity-compose"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class PredictiveBackHandlerKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PredictiveBackHandler$lambda$7(boolean z, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit PredictiveBackHandler$lambda$7(boolean z, Function2 function2, int i, int i2, Composer composer, int i3) {
         PredictiveBackHandler(z, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v33 */
-    /* JADX WARN: Type inference failed for: r5v6 */
     public static final void PredictiveBackHandler(boolean z, final Function2<Flow<BackEventCompat>, ? super Continuation<Unit>, ? extends Object> function2, Composer composer, final int i, final int i2) {
         boolean z2;
         int i3;
@@ -119,8 +113,8 @@ public final class PredictiveBackHandlerKt {
                 boolean changedInstance = startRestartGroup.changedInstance(composePredictiveBackHandler) | startRestartGroup.changedInstance(function2);
                 Object rememberedValue4 = startRestartGroup.rememberedValue();
                 if (changedInstance || rememberedValue4 == Composer.Companion.getEmpty()) {
-                    rememberedValue4 = new Function0() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue4 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit PredictiveBackHandler$lambda$2$0;
                             PredictiveBackHandler$lambda$2$0 = PredictiveBackHandlerKt.PredictiveBackHandler$lambda$2$0(ComposePredictiveBackHandler.this, function2);
@@ -137,8 +131,8 @@ public final class PredictiveBackHandlerKt {
                 boolean changedInstance2 = startRestartGroup.changedInstance(composePredictiveBackHandler) | (i5 == 4);
                 Object rememberedValue5 = startRestartGroup.rememberedValue();
                 if (changedInstance2 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                    rememberedValue5 = new Function1() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue5 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             LifecycleStopOrDisposeEffectResult PredictiveBackHandler$lambda$3$0;
                             PredictiveBackHandler$lambda$3$0 = PredictiveBackHandlerKt.PredictiveBackHandler$lambda$3$0(ComposePredictiveBackHandler.this, z3, (LifecycleStartStopEffectScope) obj);
@@ -153,8 +147,8 @@ public final class PredictiveBackHandlerKt {
                 boolean changedInstance3 = startRestartGroup.changedInstance(backHandlerDispatcherCompat) | startRestartGroup.changedInstance(composePredictiveBackHandler);
                 Object rememberedValue6 = startRestartGroup.rememberedValue();
                 if (changedInstance3 || rememberedValue6 == Composer.Companion.getEmpty()) {
-                    rememberedValue6 = new Function1() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue6 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             DisposableEffectResult PredictiveBackHandler$lambda$4$0;
                             PredictiveBackHandler$lambda$4$0 = PredictiveBackHandlerKt.PredictiveBackHandler$lambda$4$0(BackHandlerDispatcherCompat.this, composePredictiveBackHandler, (DisposableEffectScope) obj);
@@ -173,8 +167,8 @@ public final class PredictiveBackHandlerKt {
                 boolean changedInstance4 = startRestartGroup.changedInstance(composePredictiveBackHandler) | ((i3 & 14) == 4) | startRestartGroup.changedInstance(function2);
                 Object rememberedValue7 = startRestartGroup.rememberedValue();
                 if (changedInstance4 || rememberedValue7 == Composer.Companion.getEmpty()) {
-                    rememberedValue7 = new Function0() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$$ExternalSyntheticLambda3
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue7 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit PredictiveBackHandler$lambda$5$0;
                             PredictiveBackHandler$lambda$5$0 = PredictiveBackHandlerKt.PredictiveBackHandler$lambda$5$0(ComposePredictiveBackHandler.this, z3, function2);
@@ -189,8 +183,8 @@ public final class PredictiveBackHandlerKt {
                 boolean changedInstance5 = startRestartGroup.changedInstance(backHandlerDispatcherCompat) | startRestartGroup.changedInstance(composePredictiveBackHandler);
                 Object rememberedValue8 = startRestartGroup.rememberedValue();
                 if (changedInstance5 || rememberedValue8 == Composer.Companion.getEmpty()) {
-                    rememberedValue8 = new Function1() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue8 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             LifecycleStopOrDisposeEffectResult PredictiveBackHandler$lambda$6$0;
                             PredictiveBackHandler$lambda$6$0 = PredictiveBackHandlerKt.PredictiveBackHandler$lambda$6$0(BackHandlerDispatcherCompat.this, composePredictiveBackHandler, (LifecycleStartStopEffectScope) obj);
@@ -209,8 +203,8 @@ public final class PredictiveBackHandlerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return PredictiveBackHandlerKt.PredictiveBackHandler$lambda$7(z3, function2, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -218,17 +212,15 @@ public final class PredictiveBackHandlerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit PredictiveBackHandler$lambda$2$0(ComposePredictiveBackHandler composePredictiveBackHandler, Function2 function2) {
         composePredictiveBackHandler.setCurrentOnBack(function2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LifecycleStopOrDisposeEffectResult PredictiveBackHandler$lambda$3$0(final ComposePredictiveBackHandler composePredictiveBackHandler, boolean z, final LifecycleStartStopEffectScope lifecycleStartStopEffectScope) {
         composePredictiveBackHandler.setBackEnabled(z);
-        return new LifecycleStopOrDisposeEffectResult() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$PredictiveBackHandler$lambda$3$0$$inlined$onStopOrDispose$1
-            @Override // androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult
+        return new LifecycleStopOrDisposeEffectResult() {
+            @Override
             public void runStopOrDisposeEffect() {
                 LifecycleStartStopEffectScope lifecycleStartStopEffectScope2 = LifecycleStartStopEffectScope.this;
                 composePredictiveBackHandler.setBackEnabled(false);
@@ -236,29 +228,26 @@ public final class PredictiveBackHandlerKt {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult PredictiveBackHandler$lambda$4$0(final BackHandlerDispatcherCompat backHandlerDispatcherCompat, final ComposePredictiveBackHandler composePredictiveBackHandler, DisposableEffectScope disposableEffectScope) {
         backHandlerDispatcherCompat.addHandler(composePredictiveBackHandler);
-        return new DisposableEffectResult() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$PredictiveBackHandler$lambda$4$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 BackHandlerDispatcherCompat.this.removeHandler(composePredictiveBackHandler);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit PredictiveBackHandler$lambda$5$0(ComposePredictiveBackHandler composePredictiveBackHandler, boolean z, Function2 function2) {
         composePredictiveBackHandler.setBackEnabled(z);
         composePredictiveBackHandler.setCurrentOnBack(function2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LifecycleStopOrDisposeEffectResult PredictiveBackHandler$lambda$6$0(final BackHandlerDispatcherCompat backHandlerDispatcherCompat, final ComposePredictiveBackHandler composePredictiveBackHandler, final LifecycleStartStopEffectScope lifecycleStartStopEffectScope) {
         backHandlerDispatcherCompat.addHandler(composePredictiveBackHandler);
-        return new LifecycleStopOrDisposeEffectResult() { // from class: androidx.activity.compose.PredictiveBackHandlerKt$PredictiveBackHandler$lambda$6$0$$inlined$onStopOrDispose$1
-            @Override // androidx.lifecycle.compose.LifecycleStopOrDisposeEffectResult
+        return new LifecycleStopOrDisposeEffectResult() {
+            @Override
             public void runStopOrDisposeEffect() {
                 LifecycleStartStopEffectScope lifecycleStartStopEffectScope2 = LifecycleStartStopEffectScope.this;
                 backHandlerDispatcherCompat.removeHandler(composePredictiveBackHandler);

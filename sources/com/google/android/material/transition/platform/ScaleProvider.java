@@ -6,7 +6,6 @@ import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
 import android.view.View;
 import android.view.ViewGroup;
-/* loaded from: classes4.dex */
 public final class ScaleProvider implements VisibilityAnimatorProvider {
     private boolean growing;
     private float incomingEndScale;
@@ -76,7 +75,7 @@ public final class ScaleProvider implements VisibilityAnimatorProvider {
         this.incomingEndScale = f;
     }
 
-    @Override // com.google.android.material.transition.platform.VisibilityAnimatorProvider
+    @Override
     public Animator createAppear(ViewGroup viewGroup, View view) {
         if (this.growing) {
             return createScaleAnimator(view, this.incomingStartScale, this.incomingEndScale);
@@ -84,7 +83,7 @@ public final class ScaleProvider implements VisibilityAnimatorProvider {
         return createScaleAnimator(view, this.outgoingEndScale, this.outgoingStartScale);
     }
 
-    @Override // com.google.android.material.transition.platform.VisibilityAnimatorProvider
+    @Override
     public Animator createDisappear(ViewGroup viewGroup, View view) {
         if (this.scaleOnDisappear) {
             if (this.growing) {
@@ -99,8 +98,8 @@ public final class ScaleProvider implements VisibilityAnimatorProvider {
         final float scaleX = view.getScaleX();
         final float scaleY = view.getScaleY();
         ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.SCALE_X, scaleX * f, scaleX * f2), PropertyValuesHolder.ofFloat(View.SCALE_Y, f * scaleY, f2 * scaleY));
-        ofPropertyValuesHolder.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transition.platform.ScaleProvider.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofPropertyValuesHolder.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 view.setScaleX(scaleX);
                 view.setScaleY(scaleY);

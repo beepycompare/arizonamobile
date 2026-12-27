@@ -3,9 +3,7 @@ package androidx.constraintlayout.core.widgets.analyzer;
 import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class RunGroup {
+class RunGroup {
     public static final int BASELINE = 2;
     public static final int END = 1;
     public static final int START = 0;
@@ -18,8 +16,7 @@ public class RunGroup {
     public boolean dual = false;
     ArrayList<WidgetRun> mRuns = new ArrayList<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RunGroup(WidgetRun widgetRun, int i) {
+    RunGroup(WidgetRun widgetRun, int i) {
         this.mFirstRun = null;
         this.mLastRun = null;
         int i2 = index;

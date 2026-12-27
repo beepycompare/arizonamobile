@@ -15,11 +15,9 @@ import kotlinx.metadata.internal.protobuf.FieldSet;
 import kotlinx.metadata.internal.protobuf.Internal;
 import kotlinx.metadata.internal.protobuf.MessageLite;
 import kotlinx.metadata.internal.protobuf.WireFormat;
-/* loaded from: classes5.dex */
 public abstract class GeneratedMessageLite extends AbstractMessageLite implements Serializable {
     private static final long serialVersionUID = 1;
 
-    /* loaded from: classes5.dex */
     public interface ExtendableMessageOrBuilder<MessageType extends ExtendableMessage> extends MessageLiteOrBuilder {
         <Type> Type getExtension(GeneratedExtension<MessageType, Type> generatedExtension);
 
@@ -30,44 +28,42 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         <Type> boolean hasExtension(GeneratedExtension<MessageType, Type> generatedExtension);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void makeExtensionsImmutable() {
+    protected void makeExtensionsImmutable() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public GeneratedMessageLite() {
+    protected GeneratedMessageLite() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public GeneratedMessageLite(Builder builder) {
+    protected GeneratedMessageLite(Builder builder) {
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.MessageLite
+    @Override
     public Parser<? extends MessageLite> getParserForType() {
         throw new UnsupportedOperationException("This is supposed to be overridden by subclasses.");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean parseUnknownField(CodedInputStream codedInputStream, CodedOutputStream codedOutputStream, ExtensionRegistryLite extensionRegistryLite, int i) throws IOException {
+    protected boolean parseUnknownField(CodedInputStream codedInputStream, CodedOutputStream codedOutputStream, ExtensionRegistryLite extensionRegistryLite, int i) throws IOException {
         return codedInputStream.skipField(i, codedOutputStream);
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class Builder<MessageType extends GeneratedMessageLite, BuilderType extends Builder> extends AbstractMessageLite.Builder<BuilderType> {
         private ByteString unknownFields = ByteString.EMPTY;
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public abstract MessageType getDefaultInstanceForType();
 
         public abstract BuilderType mergeFrom(MessageType messagetype);
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        protected Builder() {
+        }
+
+        @Override
         public BuilderType clear() {
             this.unknownFields = ByteString.EMPTY;
             return this;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType clone() {
             throw new UnsupportedOperationException("This is supposed to be overridden by subclasses.");
         }
@@ -86,17 +82,14 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         }
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class ExtendableMessage<MessageType extends ExtendableMessage<MessageType>> extends GeneratedMessageLite implements ExtendableMessageOrBuilder<MessageType> {
         private final FieldSet<ExtensionDescriptor> extensions;
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public ExtendableMessage() {
+        protected ExtendableMessage() {
             this.extensions = FieldSet.newFieldSet();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public ExtendableMessage(ExtendableBuilder<MessageType, ?> extendableBuilder) {
+        protected ExtendableMessage(ExtendableBuilder<MessageType, ?> extendableBuilder) {
             this.extensions = extendableBuilder.buildExtensions();
         }
 
@@ -106,21 +99,19 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> boolean hasExtension(GeneratedExtension<MessageType, Type> generatedExtension) {
             verifyExtensionContainingType(generatedExtension);
             return this.extensions.hasField(generatedExtension.descriptor);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> int getExtensionCount(GeneratedExtension<MessageType, List<Type>> generatedExtension) {
             verifyExtensionContainingType(generatedExtension);
             return this.extensions.getRepeatedFieldCount(generatedExtension.descriptor);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(GeneratedExtension<MessageType, Type> generatedExtension) {
             verifyExtensionContainingType(generatedExtension);
             Object field = this.extensions.getField(generatedExtension.descriptor);
@@ -130,37 +121,32 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             return (Type) generatedExtension.fromFieldSetType(field);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(GeneratedExtension<MessageType, List<Type>> generatedExtension, int i) {
             verifyExtensionContainingType(generatedExtension);
             return (Type) generatedExtension.singularFromFieldSetType(this.extensions.getRepeatedField(generatedExtension.descriptor, i));
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public boolean extensionsAreInitialized() {
+        protected boolean extensionsAreInitialized() {
             return this.extensions.isInitialized();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public boolean parseUnknownField(CodedInputStream codedInputStream, CodedOutputStream codedOutputStream, ExtensionRegistryLite extensionRegistryLite, int i) throws IOException {
+        @Override
+        protected boolean parseUnknownField(CodedInputStream codedInputStream, CodedOutputStream codedOutputStream, ExtensionRegistryLite extensionRegistryLite, int i) throws IOException {
             return GeneratedMessageLite.parseUnknownField(this.extensions, getDefaultInstanceForType(), codedInputStream, codedOutputStream, extensionRegistryLite, i);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public void makeExtensionsImmutable() {
+        @Override
+        protected void makeExtensionsImmutable() {
             this.extensions.makeImmutable();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* loaded from: classes5.dex */
-        public class ExtensionWriter {
+        protected class ExtensionWriter {
             private final Iterator<Map.Entry<ExtensionDescriptor, Object>> iter;
             private final boolean messageSetWireFormat;
             private Map.Entry<ExtensionDescriptor, Object> next;
 
-            /* synthetic */ ExtensionWriter(ExtendableMessage extendableMessage, boolean z, AnonymousClass1 anonymousClass1) {
+            ExtensionWriter(ExtendableMessage extendableMessage, boolean z, AnonymousClass1 anonymousClass1) {
                 this(z);
             }
 
@@ -194,8 +180,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public ExtendableMessage<MessageType>.ExtensionWriter newExtensionWriter() {
+        protected ExtendableMessage<MessageType>.ExtensionWriter newExtensionWriter() {
             return new ExtensionWriter(this, false, null);
         }
 
@@ -203,8 +188,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             return new ExtensionWriter(this, true, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public int extensionsSerializedSize() {
+        protected int extensionsSerializedSize() {
             return this.extensions.getSerializedSize();
         }
 
@@ -213,16 +197,18 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         }
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class ExtendableBuilder<MessageType extends ExtendableMessage<MessageType>, BuilderType extends ExtendableBuilder<MessageType, BuilderType>> extends Builder<MessageType, BuilderType> implements ExtendableMessageOrBuilder<MessageType> {
         private FieldSet<ExtensionDescriptor> extensions = FieldSet.emptySet();
         private boolean extensionsIsMutable;
+
+        protected ExtendableBuilder() {
+        }
 
         void internalSetExtensionSet(FieldSet<ExtensionDescriptor> fieldSet) {
             this.extensions = fieldSet;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType clear() {
             this.extensions.clear();
             this.extensionsIsMutable = false;
@@ -237,7 +223,6 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             this.extensionsIsMutable = true;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public FieldSet<ExtensionDescriptor> buildExtensions() {
             this.extensions.makeImmutable();
             this.extensionsIsMutable = false;
@@ -250,21 +235,19 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> boolean hasExtension(GeneratedExtension<MessageType, Type> generatedExtension) {
             verifyExtensionContainingType(generatedExtension);
             return this.extensions.hasField(generatedExtension.descriptor);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> int getExtensionCount(GeneratedExtension<MessageType, List<Type>> generatedExtension) {
             verifyExtensionContainingType(generatedExtension);
             return this.extensions.getRepeatedFieldCount(generatedExtension.descriptor);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(GeneratedExtension<MessageType, Type> generatedExtension) {
             verifyExtensionContainingType(generatedExtension);
             Object field = this.extensions.getField(generatedExtension.descriptor);
@@ -274,18 +257,17 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             return (Type) generatedExtension.fromFieldSetType(field);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtendableMessageOrBuilder
+        @Override
         public final <Type> Type getExtension(GeneratedExtension<MessageType, List<Type>> generatedExtension, int i) {
             verifyExtensionContainingType(generatedExtension);
             return (Type) generatedExtension.singularFromFieldSetType(this.extensions.getRepeatedField(generatedExtension.descriptor, i));
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType clone() {
             throw new UnsupportedOperationException("This is supposed to be overridden by subclasses.");
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public final <Type> BuilderType setExtension(GeneratedExtension<MessageType, Type> generatedExtension, Type type) {
             verifyExtensionContainingType(generatedExtension);
             ensureExtensionsIsMutable();
@@ -314,109 +296,36 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public boolean extensionsAreInitialized() {
+        protected boolean extensionsAreInitialized() {
             return this.extensions.isInitialized();
         }
 
-        /* JADX WARN: Type inference failed for: r1v0, types: [kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite] */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+        @Override
         protected boolean parseUnknownField(CodedInputStream codedInputStream, CodedOutputStream codedOutputStream, ExtensionRegistryLite extensionRegistryLite, int i) throws IOException {
             ensureExtensionsIsMutable();
             return GeneratedMessageLite.parseUnknownField(this.extensions, getDefaultInstanceForType(), codedInputStream, codedOutputStream, extensionRegistryLite, i);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public final void mergeExtensionFields(MessageType messagetype) {
+        protected final void mergeExtensionFields(MessageType messagetype) {
             ensureExtensionsIsMutable();
             this.extensions.mergeFrom(((ExtendableMessage) messagetype).extensions);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0042  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static <MessageType extends MessageLite> boolean parseUnknownField(FieldSet<ExtensionDescriptor> fieldSet, MessageType messagetype, CodedInputStream codedInputStream, CodedOutputStream codedOutputStream, ExtensionRegistryLite extensionRegistryLite, int i) throws IOException {
-        boolean z;
-        boolean z2;
-        Object build;
-        MessageLite messageLite;
-        int tagWireType = WireFormat.getTagWireType(i);
-        GeneratedExtension findLiteExtensionByNumber = extensionRegistryLite.findLiteExtensionByNumber(messagetype, WireFormat.getTagFieldNumber(i));
-        if (findLiteExtensionByNumber != null) {
-            if (tagWireType == FieldSet.getWireFormatForFieldType(findLiteExtensionByNumber.descriptor.getLiteType(), false)) {
-                z2 = false;
-                z = false;
-            } else if (findLiteExtensionByNumber.descriptor.isRepeated && findLiteExtensionByNumber.descriptor.type.isPackable() && tagWireType == FieldSet.getWireFormatForFieldType(findLiteExtensionByNumber.descriptor.getLiteType(), true)) {
-                z = true;
-                z2 = false;
-            }
-            if (z2) {
-                if (z) {
-                    int pushLimit = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
-                    if (findLiteExtensionByNumber.descriptor.getLiteType() == WireFormat.FieldType.ENUM) {
-                        while (codedInputStream.getBytesUntilLimit() > 0) {
-                            Object findValueByNumber = findLiteExtensionByNumber.descriptor.getEnumType().findValueByNumber(codedInputStream.readEnum());
-                            if (findValueByNumber == null) {
-                                return true;
-                            }
-                            fieldSet.addRepeatedField(findLiteExtensionByNumber.descriptor, findLiteExtensionByNumber.singularToFieldSetType(findValueByNumber));
-                        }
-                    } else {
-                        while (codedInputStream.getBytesUntilLimit() > 0) {
-                            fieldSet.addRepeatedField(findLiteExtensionByNumber.descriptor, FieldSet.readPrimitiveField(codedInputStream, findLiteExtensionByNumber.descriptor.getLiteType(), false));
-                        }
-                    }
-                    codedInputStream.popLimit(pushLimit);
-                } else {
-                    int i2 = AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[findLiteExtensionByNumber.descriptor.getLiteJavaType().ordinal()];
-                    if (i2 == 1) {
-                        MessageLite.Builder builder = (findLiteExtensionByNumber.descriptor.isRepeated() || (messageLite = (MessageLite) fieldSet.getField(findLiteExtensionByNumber.descriptor)) == null) ? null : messageLite.toBuilder();
-                        if (builder == null) {
-                            builder = findLiteExtensionByNumber.getMessageDefaultInstance().newBuilderForType();
-                        }
-                        if (findLiteExtensionByNumber.descriptor.getLiteType() == WireFormat.FieldType.GROUP) {
-                            codedInputStream.readGroup(findLiteExtensionByNumber.getNumber(), builder, extensionRegistryLite);
-                        } else {
-                            codedInputStream.readMessage(builder, extensionRegistryLite);
-                        }
-                        build = builder.build();
-                    } else if (i2 == 2) {
-                        int readEnum = codedInputStream.readEnum();
-                        Object findValueByNumber2 = findLiteExtensionByNumber.descriptor.getEnumType().findValueByNumber(readEnum);
-                        if (findValueByNumber2 == null) {
-                            codedOutputStream.writeRawVarint32(i);
-                            codedOutputStream.writeUInt32NoTag(readEnum);
-                            return true;
-                        }
-                        build = findValueByNumber2;
-                    } else {
-                        build = FieldSet.readPrimitiveField(codedInputStream, findLiteExtensionByNumber.descriptor.getLiteType(), false);
-                    }
-                    if (findLiteExtensionByNumber.descriptor.isRepeated()) {
-                        fieldSet.addRepeatedField(findLiteExtensionByNumber.descriptor, findLiteExtensionByNumber.singularToFieldSetType(build));
-                    } else {
-                        fieldSet.setField(findLiteExtensionByNumber.descriptor, findLiteExtensionByNumber.singularToFieldSetType(build));
-                    }
-                }
-                return true;
-            }
-            return codedInputStream.skipField(i, codedOutputStream);
-        }
-        z2 = true;
-        z = false;
-        if (z2) {
-        }
+    public static <MessageType extends kotlinx.metadata.internal.protobuf.MessageLite> boolean parseUnknownField(kotlinx.metadata.internal.protobuf.FieldSet<kotlinx.metadata.internal.protobuf.GeneratedMessageLite.ExtensionDescriptor> r4, MessageType r5, kotlinx.metadata.internal.protobuf.CodedInputStream r6, kotlinx.metadata.internal.protobuf.CodedOutputStream r7, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r8, int r9) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 293
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.protobuf.GeneratedMessageLite.parseUnknownField(kotlinx.metadata.internal.protobuf.FieldSet, kotlinx.metadata.internal.protobuf.MessageLite, kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.CodedOutputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite, int):boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: kotlinx.metadata.internal.protobuf.GeneratedMessageLite$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
         static {
             int[] iArr = new int[WireFormat.JavaType.values().length];
@@ -440,9 +349,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         return new GeneratedExtension<>(containingtype, Collections.emptyList(), messageLite, new ExtensionDescriptor(enumLiteMap, i, fieldType, true, z), cls);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ExtensionDescriptor implements FieldSet.FieldDescriptorLite<ExtensionDescriptor> {
+    static final class ExtensionDescriptor implements FieldSet.FieldDescriptorLite<ExtensionDescriptor> {
         final Internal.EnumLiteMap<?> enumTypeMap;
         final boolean isPacked;
         final boolean isRepeated;
@@ -457,42 +364,42 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             this.isPacked = z2;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public int getNumber() {
             return this.number;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public WireFormat.FieldType getLiteType() {
             return this.type;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public WireFormat.JavaType getLiteJavaType() {
             return this.type.getJavaType();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public boolean isRepeated() {
             return this.isRepeated;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public boolean isPacked() {
             return this.isPacked;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public Internal.EnumLiteMap<?> getEnumType() {
             return this.enumTypeMap;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.FieldSet.FieldDescriptorLite
+        @Override
         public MessageLite.Builder internalMergeFrom(MessageLite.Builder builder, MessageLite messageLite) {
             return ((Builder) builder).mergeFrom((Builder) ((GeneratedMessageLite) messageLite));
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(ExtensionDescriptor extensionDescriptor) {
             return this.number - extensionDescriptor.number;
         }
@@ -525,7 +432,6 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class GeneratedExtension<ContainingType extends MessageLite, Type> {
         final ContainingType containingTypeDefaultInstance;
         final Type defaultValue;
@@ -602,9 +508,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SerializedForm implements Serializable {
+    static final class SerializedForm implements Serializable {
         private static final long serialVersionUID = 0;
         private byte[] asBytes;
         private String messageClassName;
@@ -633,8 +537,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Object writeReplace() throws ObjectStreamException {
+    protected Object writeReplace() throws ObjectStreamException {
         return new SerializedForm(this);
     }
 }

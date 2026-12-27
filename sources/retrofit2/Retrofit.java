@@ -23,7 +23,6 @@ import okhttp3.ResponseBody;
 import retrofit2.BuiltInConverters;
 import retrofit2.CallAdapter;
 import retrofit2.Converter;
-/* loaded from: classes6.dex */
 public final class Retrofit {
     final HttpUrl baseUrl;
     final List<CallAdapter.Factory> callAdapterFactories;
@@ -49,10 +48,10 @@ public final class Retrofit {
 
     public <T> T create(final Class<T> cls) {
         validateServiceInterface(cls);
-        return (T) Proxy.newProxyInstance(cls.getClassLoader(), new Class[]{cls}, new InvocationHandler() { // from class: retrofit2.Retrofit.1
+        return (T) Proxy.newProxyInstance(cls.getClassLoader(), new Class[]{cls}, new InvocationHandler() {
             private final Object[] emptyArgs = new Object[0];
 
-            @Override // java.lang.reflect.InvocationHandler
+            @Override
             @Nullable
             public Object invoke(Object obj, Method method, @Nullable Object[] objArr) throws Throwable {
                 if (method.getDeclaringClass() == Object.class) {
@@ -259,7 +258,6 @@ public final class Retrofit {
         return new Builder(this);
     }
 
-    /* loaded from: classes6.dex */
     public static final class Builder {
         @Nullable
         private HttpUrl baseUrl;

@@ -17,40 +17,35 @@ import ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao;
 import ru.mrlargha.commonui.domain.db.inventory.InventoryItemEntity;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItemKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: InventoryScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$addInfoToDatabase$1", f = "InventoryScreen.kt", i = {0, 0, 0}, l = {2429}, m = "invokeSuspend", n = {"$this$forEach$iv", "element$iv", "it"}, nl = {2430}, s = {"L$0", "L$3", "L$4"}, v = 2)
-/* loaded from: classes6.dex */
-public final class InventoryScreen$addInfoToDatabase$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ List<InventoryItem> $list;
+final class InventoryScreen$addInfoToDatabase$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final List<InventoryItem> $list;
     Object L$0;
     Object L$1;
     Object L$2;
     Object L$3;
     Object L$4;
     int label;
-    final /* synthetic */ InventoryScreen this$0;
+    final InventoryScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public InventoryScreen$addInfoToDatabase$1(InventoryScreen inventoryScreen, List<InventoryItem> list, Continuation<? super InventoryScreen$addInfoToDatabase$1> continuation) {
+    InventoryScreen$addInfoToDatabase$1(InventoryScreen inventoryScreen, List<InventoryItem> list, Continuation<? super InventoryScreen$addInfoToDatabase$1> continuation) {
         super(2, continuation);
         this.this$0 = inventoryScreen;
         this.$list = list;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new InventoryScreen$addInfoToDatabase$1(this.this$0, this.$list, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((InventoryScreen$addInfoToDatabase$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         AppDatabase appDatabase;
         InventoryScreen inventoryScreen;

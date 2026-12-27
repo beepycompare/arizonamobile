@@ -11,15 +11,12 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class FieldSet<T extends FieldDescriptorLite<T>> {
+final class FieldSet<T extends FieldDescriptorLite<T>> {
     private static final FieldSet<?> DEFAULT_INSTANCE = new FieldSet<>(true);
     private final SmallSortedMap<T, Object> fields;
     private boolean hasLazyField;
     private boolean isImmutable;
 
-    /* loaded from: classes2.dex */
     public interface FieldDescriptorLite<T extends FieldDescriptorLite<T>> extends Comparable<T> {
         Internal.EnumLiteMap<?> getEnumType();
 
@@ -36,7 +33,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         boolean isRepeated();
     }
 
-    /* synthetic */ FieldSet(SmallSortedMap smallSortedMap, AnonymousClass1 anonymousClass1) {
+    FieldSet(SmallSortedMap smallSortedMap, AnonymousClass1 anonymousClass1) {
         this(smallSortedMap);
     }
 
@@ -66,8 +63,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return new Builder<>((AnonymousClass1) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEmpty() {
+    boolean isEmpty() {
         return this.fields.isEmpty();
     }
 
@@ -111,7 +107,6 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return this.fields.hashCode();
     }
 
-    /* renamed from: clone */
     public FieldSet<T> m8734clone() {
         SmallSortedMap<T, Object> smallSortedMap;
         FieldSet<T> newFieldSet = newFieldSet();
@@ -153,7 +148,6 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return isImmutable ? smallSortedMap2 : Collections.unmodifiableMap(smallSortedMap2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T extends FieldDescriptorLite<T>> SmallSortedMap<T, Object> cloneAllFieldsMap(SmallSortedMap<T, Object> fields, boolean copyList, boolean resolveLazyFields) {
         SmallSortedMap<T, Object> newFieldMap = SmallSortedMap.newFieldMap();
         int numArrayEntries = fields.getNumArrayEntries();
@@ -188,8 +182,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return this.fields.entrySet().iterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Iterator<Map.Entry<T, Object>> descendingIterator() {
+    Iterator<Map.Entry<T, Object>> descendingIterator() {
         if (isEmpty()) {
             return Collections.emptyIterator();
         }
@@ -294,7 +287,6 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isValidType(final WireFormat.FieldType type, final Object value) {
         Internal.checkNotNull(value);
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[type.getJavaType().ordinal()]) {
@@ -342,7 +334,6 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T extends FieldDescriptorLite<T>> boolean isInitialized(final Map.Entry<T, Object> entry) {
         T key = entry.getKey();
         if (key.getLiteJavaType() == WireFormat.JavaType.MESSAGE) {
@@ -371,8 +362,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getWireFormatForFieldType(final WireFormat.FieldType type, boolean isPacked) {
+    static int getWireFormatForFieldType(final WireFormat.FieldType type, boolean isPacked) {
         if (isPacked) {
             return 2;
         }
@@ -389,7 +379,6 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Object cloneIfMutable(Object value) {
         if (value instanceof byte[]) {
             byte[] bArr = (byte[]) value;
@@ -494,8 +483,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         writeField(key, entry.getValue(), output);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void writeElement(final CodedOutputStream output, final WireFormat.FieldType type, final int number, final Object value) throws IOException {
+    static void writeElement(final CodedOutputStream output, final WireFormat.FieldType type, final int number, final Object value) throws IOException {
         if (type == WireFormat.FieldType.GROUP) {
             output.writeGroup(number, (MessageLite) value);
             return;
@@ -504,12 +492,9 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         writeElementNoTag(output, type, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.FieldSet$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];
@@ -785,8 +770,7 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return computeFieldSize(key, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeElementSize(final WireFormat.FieldType type, final int number, final Object value) {
+    static int computeElementSize(final WireFormat.FieldType type, final int number, final Object value) {
         int computeTagSize = CodedOutputStream.computeTagSize(number);
         if (type == WireFormat.FieldType.GROUP) {
             computeTagSize *= 2;
@@ -877,14 +861,13 @@ public final class FieldSet<T extends FieldDescriptorLite<T>> {
         return computeElementSize(liteType, number, value);
     }
 
-    /* loaded from: classes2.dex */
     static final class Builder<T extends FieldDescriptorLite<T>> {
         private SmallSortedMap<T, Object> fields;
         private boolean hasLazyField;
         private boolean hasNestedBuilders;
         private boolean isMutable;
 
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 

@@ -8,7 +8,6 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes4.dex */
 public final class CrashlyticsTasks {
     private static final Executor DIRECT = new DefaultDownloaderFactory$$ExternalSyntheticLambda0();
 
@@ -16,8 +15,8 @@ public final class CrashlyticsTasks {
         final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
         final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        Continuation<T, Task<TContinuationResult>> continuation = new Continuation() { // from class: com.google.firebase.crashlytics.internal.concurrency.CrashlyticsTasks$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.Continuation
+        Continuation<T, Task<TContinuationResult>> continuation = new Continuation() {
+            @Override
             public final Object then(Task task3) {
                 return CrashlyticsTasks.lambda$race$0(TaskCompletionSource.this, atomicBoolean, cancellationTokenSource, task3);
             }
@@ -28,8 +27,7 @@ public final class CrashlyticsTasks {
         return taskCompletionSource.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Task lambda$race$0(TaskCompletionSource taskCompletionSource, AtomicBoolean atomicBoolean, CancellationTokenSource cancellationTokenSource, Task task) throws Exception {
+    static Task lambda$race$0(TaskCompletionSource taskCompletionSource, AtomicBoolean atomicBoolean, CancellationTokenSource cancellationTokenSource, Task task) throws Exception {
         if (task.isSuccessful()) {
             taskCompletionSource.trySetResult(task.getResult());
         } else if (task.getException() != null) {

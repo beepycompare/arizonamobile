@@ -2,7 +2,6 @@ package androidx.recyclerview.widget;
 
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SortedList;
-/* loaded from: classes3.dex */
 public abstract class SortedListAdapterCallback<T2> extends SortedList.Callback<T2> {
     final RecyclerView.Adapter<?> mAdapter;
 
@@ -10,27 +9,27 @@ public abstract class SortedListAdapterCallback<T2> extends SortedList.Callback<
         this.mAdapter = adapter;
     }
 
-    @Override // androidx.recyclerview.widget.ListUpdateCallback
+    @Override
     public void onInserted(int i, int i2) {
         this.mAdapter.notifyItemRangeInserted(i, i2);
     }
 
-    @Override // androidx.recyclerview.widget.ListUpdateCallback
+    @Override
     public void onRemoved(int i, int i2) {
         this.mAdapter.notifyItemRangeRemoved(i, i2);
     }
 
-    @Override // androidx.recyclerview.widget.ListUpdateCallback
+    @Override
     public void onMoved(int i, int i2) {
         this.mAdapter.notifyItemMoved(i, i2);
     }
 
-    @Override // androidx.recyclerview.widget.SortedList.Callback
+    @Override
     public void onChanged(int i, int i2) {
         this.mAdapter.notifyItemRangeChanged(i, i2);
     }
 
-    @Override // androidx.recyclerview.widget.SortedList.Callback, androidx.recyclerview.widget.ListUpdateCallback
+    @Override
     public void onChanged(int i, int i2, Object obj) {
         this.mAdapter.notifyItemRangeChanged(i, i2, obj);
     }

@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneReceiveCallPageBinding implements ViewBinding {
     public final AppCompatImageView mpReceiveCallAcceptButton;
     public final TextView mpReceiveCallAcceptButtonText;
@@ -43,7 +42,7 @@ public final class MobilePhoneReceiveCallPageBinding implements ViewBinding {
         this.mpReceiveCallUser = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

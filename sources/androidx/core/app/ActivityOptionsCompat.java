@@ -12,13 +12,11 @@ import android.view.View;
 import androidx.core.util.Pair;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes2.dex */
 public class ActivityOptionsCompat {
     public static final String EXTRA_USAGE_TIME_REPORT = "android.activity.usage_time";
     public static final String EXTRA_USAGE_TIME_REPORT_PACKAGES = "android.usage_time_packages";
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface BackgroundActivityStartMode {
     }
 
@@ -97,7 +95,6 @@ public class ActivityOptionsCompat {
         return new ActivityOptionsCompatImpl(ActivityOptions.makeBasic());
     }
 
-    /* loaded from: classes2.dex */
     private static class ActivityOptionsCompatImpl extends ActivityOptionsCompat {
         private final ActivityOptions mActivityOptions;
 
@@ -105,39 +102,39 @@ public class ActivityOptionsCompat {
             this.mActivityOptions = activityOptions;
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public Bundle toBundle() {
             return this.mActivityOptions.toBundle();
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public void update(ActivityOptionsCompat activityOptionsCompat) {
             if (activityOptionsCompat instanceof ActivityOptionsCompatImpl) {
                 this.mActivityOptions.update(((ActivityOptionsCompatImpl) activityOptionsCompat).mActivityOptions);
             }
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public void requestUsageTimeReport(PendingIntent pendingIntent) {
             this.mActivityOptions.requestUsageTimeReport(pendingIntent);
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public ActivityOptionsCompat setLaunchBounds(Rect rect) {
             return new ActivityOptionsCompatImpl(this.mActivityOptions.setLaunchBounds(rect));
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public Rect getLaunchBounds() {
             return this.mActivityOptions.getLaunchBounds();
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public ActivityOptionsCompat setShareIdentityEnabled(boolean z) {
             return Build.VERSION.SDK_INT < 34 ? this : new ActivityOptionsCompatImpl(this.mActivityOptions.setShareIdentityEnabled(z));
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public ActivityOptionsCompat setPendingIntentBackgroundActivityStartMode(int i) {
             if (Build.VERSION.SDK_INT >= 34) {
                 this.mActivityOptions.setPendingIntentBackgroundActivityStartMode(i);
@@ -149,7 +146,7 @@ public class ActivityOptionsCompat {
             return this;
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public int getLaunchDisplayId() {
             if (Build.VERSION.SDK_INT >= 26) {
                 return this.mActivityOptions.getLaunchDisplayId();
@@ -157,7 +154,7 @@ public class ActivityOptionsCompat {
             return -1;
         }
 
-        @Override // androidx.core.app.ActivityOptionsCompat
+        @Override
         public ActivityOptionsCompat setLaunchDisplayId(int i) {
             if (Build.VERSION.SDK_INT >= 26) {
                 this.mActivityOptions.setLaunchDisplayId(i);

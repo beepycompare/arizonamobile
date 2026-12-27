@@ -4,18 +4,14 @@ import android.content.Context;
 import android.content.ServiceConnection;
 import android.os.IInterface;
 import java.util.concurrent.atomic.AtomicInteger;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzr extends zzn {
-    final /* synthetic */ zzx zza;
+final class zzr extends zzn {
+    final zzx zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzr(zzx zzxVar) {
+    zzr(zzx zzxVar) {
         this.zza = zzxVar;
     }
 
-    @Override // com.google.android.play.core.appupdate.internal.zzn
+    @Override
     public final void zza() {
         Object obj;
         AtomicInteger atomicInteger;

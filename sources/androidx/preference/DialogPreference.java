@@ -6,7 +6,6 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.res.TypedArrayUtils;
-/* loaded from: classes3.dex */
 public abstract class DialogPreference extends Preference {
     private Drawable mDialogIcon;
     private int mDialogLayoutResId;
@@ -15,7 +14,6 @@ public abstract class DialogPreference extends Preference {
     private CharSequence mNegativeButtonText;
     private CharSequence mPositiveButtonText;
 
-    /* loaded from: classes3.dex */
     public interface TargetFragment {
         <T extends Preference> T findPreference(CharSequence charSequence);
     }
@@ -116,9 +114,8 @@ public abstract class DialogPreference extends Preference {
         return this.mDialogLayoutResId;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onClick() {
+    @Override
+    protected void onClick() {
         getPreferenceManager().showDialog(this);
     }
 }

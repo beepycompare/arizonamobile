@@ -5,21 +5,18 @@ import androidx.compose.runtime.ComposerKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function4;
-/* compiled from: LazyDsl.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class LazyDslKt$items$8 implements Function4<LazyItemScope, Integer, Composer, Integer, Unit> {
-    final /* synthetic */ Function4<LazyItemScope, T, Composer, Integer, Unit> $itemContent;
-    final /* synthetic */ T[] $items;
+    final Function4<LazyItemScope, T, Composer, Integer, Unit> $itemContent;
+    final T[] $items;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public LazyDslKt$items$8(Function4<? super LazyItemScope, ? super T, ? super Composer, ? super Integer, Unit> function4, T[] tArr) {
         this.$itemContent = function4;
         this.$items = tArr;
     }
 
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
+    @Override
+    public Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
         invoke(lazyItemScope, num.intValue(), composer, num2.intValue());
         return Unit.INSTANCE;
     }

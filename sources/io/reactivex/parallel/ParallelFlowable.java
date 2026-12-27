@@ -45,14 +45,12 @@ import java.util.concurrent.Callable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class ParallelFlowable<T> {
     public abstract int parallelism();
 
     public abstract void subscribe(Subscriber<? super T>[] subscriberArr);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean validate(Subscriber<?>[] subscriberArr) {
+    protected final boolean validate(Subscriber<?>[] subscriberArr) {
         int parallelism = parallelism();
         if (subscriberArr.length != parallelism) {
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException("parallelism = " + parallelism + ", subscribers = " + subscriberArr.length);

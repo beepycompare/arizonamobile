@@ -3,16 +3,13 @@ package com.google.android.gms.dynamic;
 import android.app.Activity;
 import android.os.Bundle;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zab implements zah {
-    final /* synthetic */ Activity zaa;
-    final /* synthetic */ Bundle zab;
-    final /* synthetic */ Bundle zac;
-    final /* synthetic */ DeferredLifecycleHelper zad;
+    final Activity zaa;
+    final Bundle zab;
+    final Bundle zac;
+    final DeferredLifecycleHelper zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zab(DeferredLifecycleHelper deferredLifecycleHelper, Activity activity, Bundle bundle, Bundle bundle2) {
+    zab(DeferredLifecycleHelper deferredLifecycleHelper, Activity activity, Bundle bundle, Bundle bundle2) {
         this.zaa = activity;
         this.zab = bundle;
         this.zac = bundle2;
@@ -20,12 +17,12 @@ final class zab implements zah {
         this.zad = deferredLifecycleHelper;
     }
 
-    @Override // com.google.android.gms.dynamic.zah
+    @Override
     public final int zaa() {
         return 0;
     }
 
-    @Override // com.google.android.gms.dynamic.zah
+    @Override
     public final void zab(LifecycleDelegate lifecycleDelegate) {
         this.zad.zaa().onInflate(this.zaa, this.zab, this.zac);
     }

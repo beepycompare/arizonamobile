@@ -8,10 +8,8 @@ import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Suppliers {
 
-    /* loaded from: classes4.dex */
     private interface SupplierFunction<T> extends Function<Supplier<T>, T> {
     }
 
@@ -22,7 +20,6 @@ public final class Suppliers {
         return new SupplierComposition(function, supplier);
     }
 
-    /* loaded from: classes4.dex */
     private static class SupplierComposition<F, T> implements Supplier<T>, Serializable {
         private static final long serialVersionUID = 0;
         final Function<? super F, T> function;
@@ -33,7 +30,7 @@ public final class Suppliers {
             this.supplier = (Supplier) Preconditions.checkNotNull(supplier);
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         @ParametricNullness
         public T get() {
             return this.function.apply((F) this.supplier.get());
@@ -68,9 +65,7 @@ public final class Suppliers {
         return new NonSerializableMemoizingSupplier(delegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class MemoizingSupplier<T> implements Supplier<T>, Serializable {
+    static class MemoizingSupplier<T> implements Supplier<T>, Serializable {
         private static final long serialVersionUID = 0;
         final Supplier<T> delegate;
         volatile transient boolean initialized;
@@ -82,7 +77,7 @@ public final class Suppliers {
             this.delegate = (Supplier) Preconditions.checkNotNull(delegate);
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         @ParametricNullness
         public T get() {
             if (!this.initialized) {
@@ -108,11 +103,9 @@ public final class Suppliers {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class NonSerializableMemoizingSupplier<T> implements Supplier<T> {
-        private static final Supplier<Void> SUCCESSFULLY_COMPUTED = new Supplier() { // from class: com.google.common.base.Suppliers$NonSerializableMemoizingSupplier$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Supplier
+    static class NonSerializableMemoizingSupplier<T> implements Supplier<T> {
+        private static final Supplier<Void> SUCCESSFULLY_COMPUTED = new Supplier() {
+            @Override
             public final Object get() {
                 return Suppliers.NonSerializableMemoizingSupplier.lambda$static$0();
             }
@@ -122,8 +115,7 @@ public final class Suppliers {
         @CheckForNull
         private T value;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ Void lambda$static$0() {
+        static Void lambda$static$0() {
             throw new IllegalStateException();
         }
 
@@ -131,7 +123,7 @@ public final class Suppliers {
             this.delegate = (Supplier) Preconditions.checkNotNull(delegate);
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         @ParametricNullness
         public T get() {
             Supplier<T> supplier = this.delegate;
@@ -171,7 +163,6 @@ public final class Suppliers {
         return new ExpiringMemoizingSupplier(delegate, Internal.toNanosSaturated(duration));
     }
 
-    /* loaded from: classes4.dex */
     static class ExpiringMemoizingSupplier<T> implements Supplier<T>, Serializable {
         private static final long serialVersionUID = 0;
         final Supplier<T> delegate;
@@ -186,7 +177,7 @@ public final class Suppliers {
             this.durationNanos = durationNanos;
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         @ParametricNullness
         public T get() {
             long j = this.expirationNanos;
@@ -222,7 +213,6 @@ public final class Suppliers {
         return new SupplierOfInstance(instance);
     }
 
-    /* loaded from: classes4.dex */
     private static class SupplierOfInstance<T> implements Supplier<T>, Serializable {
         private static final long serialVersionUID = 0;
         @ParametricNullness
@@ -232,7 +222,7 @@ public final class Suppliers {
             this.instance = instance;
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         @ParametricNullness
         public T get() {
             return this.instance;
@@ -258,7 +248,6 @@ public final class Suppliers {
         return new ThreadSafeSupplier(delegate);
     }
 
-    /* loaded from: classes4.dex */
     private static class ThreadSafeSupplier<T> implements Supplier<T>, Serializable {
         private static final long serialVersionUID = 0;
         final Supplier<T> delegate;
@@ -267,7 +256,7 @@ public final class Suppliers {
             this.delegate = (Supplier) Preconditions.checkNotNull(delegate);
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         @ParametricNullness
         public T get() {
             T t;
@@ -286,17 +275,16 @@ public final class Suppliers {
         return SupplierFunctionImpl.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum SupplierFunctionImpl implements SupplierFunction<Object> {
         INSTANCE;
 
-        @Override // com.google.common.base.Function
+        @Override
         @CheckForNull
         public Object apply(Supplier<Object> input) {
             return input.get();
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Suppliers.supplierFunction()";
         }

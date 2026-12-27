@@ -12,7 +12,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class AtomicLongMap<K> implements Serializable {
     @CheckForNull
     @LazyInit
@@ -187,8 +186,8 @@ public final class AtomicLongMap<K> implements Serializable {
     }
 
     private Map<K, Long> createAsMap() {
-        return Collections.unmodifiableMap(Maps.transformValues(this.map, new Function<AtomicLong, Long>() { // from class: com.google.common.util.concurrent.AtomicLongMap.1
-            @Override // com.google.common.base.Function
+        return Collections.unmodifiableMap(Maps.transformValues(this.map, new Function<AtomicLong, Long>() {
+            @Override
             public Long apply(AtomicLong atomic) {
                 return Long.valueOf(atomic.get());
             }

@@ -28,20 +28,16 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: RoomConnectionManager.kt */
 @Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\b'\u0018\u0000 ;2\u00020\u0001:\u0002:;B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J@\u0010\u0014\u001a\u0002H\u0015\"\u0004\b\u0000\u0010\u00152\u0006\u0010\u0016\u001a\u00020\u00122\"\u0010\u0017\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00150\u001a\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0018H¦@¢\u0006\u0002\u0010\u001bJ\u0015\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001dH\u0010¢\u0006\u0002\b\u001fJ\u0010\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010$\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010%\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010&\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010'\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010(\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0004J\u0010\u0010)\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010*\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010+\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J \u0010,\u001a\u00020!2\u0006\u0010\"\u001a\u00020#2\u0006\u0010-\u001a\u00020.2\u0006\u0010/\u001a\u00020.H\u0004J\u0010\u00100\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u00101\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0004J\u0010\u00102\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u00103\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020#H\u0002J\f\u00104\u001a\u00020.*\u000205H\u0004J\f\u00106\u001a\u00020.*\u000205H\u0004J\u0010\u00107\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u00108\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u00109\u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002R\u0012\u0010\u0004\u001a\u00020\u0005X¤\u0004¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0012\u0010\b\u001a\u00020\tX¤\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0018\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX¤\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006<"}, d2 = {"Landroidx/room/BaseRoomConnectionManager;", "", "<init>", "()V", "configuration", "Landroidx/room/DatabaseConfiguration;", "getConfiguration", "()Landroidx/room/DatabaseConfiguration;", "openDelegate", "Landroidx/room/RoomOpenDelegate;", "getOpenDelegate", "()Landroidx/room/RoomOpenDelegate;", "callbacks", "", "Landroidx/room/RoomDatabase$Callback;", "getCallbacks", "()Ljava/util/List;", "isConfigured", "", "isInitializing", "useConnection", "R", "isReadOnly", "block", "Lkotlin/Function2;", "Landroidx/room/Transactor;", "Lkotlin/coroutines/Continuation;", "(ZLkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolveFileName", "", "fileName", "resolveFileName$room_runtime", "configureDatabase", "", "connection", "Landroidx/sqlite/SQLiteConnection;", "configurationConnection", "configureJournalMode", "configureSynchronousFlag", "configureBusyTimeout", "onCreate", "hasEmptySchema", "updateIdentity", "createMasterTableIfNotExists", "onMigrate", "oldVersion", "", "newVersion", "dropAllTables", "onOpen", "checkIdentity", "hasRoomMasterTable", "getMaxNumberOfReaders", "Landroidx/room/RoomDatabase$JournalMode;", "getMaxNumberOfWriters", "invokeCreateCallback", "invokeDestructiveMigrationCallback", "invokeOpenCallback", "DriverWrapper", "Companion", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public abstract class BaseRoomConnectionManager {
     public static final int BUSY_TIMEOUT_MS = 3000;
     public static final Companion Companion = new Companion(null);
     private boolean isConfigured;
     private boolean isInitializing;
 
-    /* compiled from: RoomConnectionManager.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[RoomDatabase.JournalMode.values().length];
@@ -70,15 +66,12 @@ public abstract class BaseRoomConnectionManager {
 
     public abstract <R> Object useConnection(boolean z, Function2<? super Transactor, ? super Continuation<? super R>, ? extends Object> function2, Continuation<? super R> continuation);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* compiled from: RoomConnectionManager.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0084\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0001¢\u0006\u0004\b\u0003\u0010\u0004J\u0010\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\u00020\f8WX\u0096\u0005¢\u0006\u0006\u001a\u0004\b\u000b\u0010\r¨\u0006\u000e"}, d2 = {"Landroidx/room/BaseRoomConnectionManager$DriverWrapper;", "Landroidx/sqlite/SQLiteDriver;", "actual", "<init>", "(Landroidx/room/BaseRoomConnectionManager;Landroidx/sqlite/SQLiteDriver;)V", TtmlNode.TEXT_EMPHASIS_MARK_OPEN, "Landroidx/sqlite/SQLiteConnection;", "fileName", "", "openLocked", "filename", "hasConnectionPool", "", "()Z", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class DriverWrapper implements SQLiteDriver {
+    protected final class DriverWrapper implements SQLiteDriver {
         private final SQLiteDriver actual;
-        final /* synthetic */ BaseRoomConnectionManager this$0;
+        final BaseRoomConnectionManager this$0;
 
-        @Override // androidx.sqlite.SQLiteDriver
+        @Override
         public boolean hasConnectionPool() {
             return this.actual.hasConnectionPool();
         }
@@ -89,7 +82,7 @@ public abstract class BaseRoomConnectionManager {
             this.actual = actual;
         }
 
-        @Override // androidx.sqlite.SQLiteDriver
+        @Override
         public SQLiteConnection open(String fileName) {
             Intrinsics.checkNotNullParameter(fileName, "fileName");
             return openLocked(this.this$0.resolveFileName$room_runtime(fileName));
@@ -98,13 +91,13 @@ public abstract class BaseRoomConnectionManager {
         private final SQLiteConnection openLocked(final String str) {
             ExclusiveLock exclusiveLock = new ExclusiveLock(str, (this.this$0.isConfigured || this.this$0.isInitializing || Intrinsics.areEqual(str, ":memory:")) ? false : true);
             final BaseRoomConnectionManager baseRoomConnectionManager = this.this$0;
-            return (SQLiteConnection) exclusiveLock.withLock(new Function0() { // from class: androidx.room.BaseRoomConnectionManager$DriverWrapper$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            return (SQLiteConnection) exclusiveLock.withLock(new Function0() {
+                @Override
                 public final Object invoke() {
                     return BaseRoomConnectionManager.DriverWrapper.openLocked$lambda$1(BaseRoomConnectionManager.this, this, str);
                 }
-            }, new Function1() { // from class: androidx.room.BaseRoomConnectionManager$DriverWrapper$openLocked$2
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Void invoke(Throwable error) {
                     Intrinsics.checkNotNullParameter(error, "error");
                     throw new IllegalStateException("Unable to open database '" + str + "'. Was a proper path / name used in Room's database builder?", error);
@@ -112,8 +105,7 @@ public abstract class BaseRoomConnectionManager {
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final SQLiteConnection openLocked$lambda$1(BaseRoomConnectionManager baseRoomConnectionManager, DriverWrapper driverWrapper, String str) {
+        static final SQLiteConnection openLocked$lambda$1(BaseRoomConnectionManager baseRoomConnectionManager, DriverWrapper driverWrapper, String str) {
             if (baseRoomConnectionManager.isInitializing) {
                 throw new IllegalStateException("Recursive database initialization detected. Did you try to use the database instance during initialization? Maybe in one of the callbacks?".toString());
             }
@@ -132,9 +124,8 @@ public abstract class BaseRoomConnectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void configureDatabase(SQLiteConnection sQLiteConnection) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         configureBusyTimeout(sQLiteConnection);
         configureJournalMode(sQLiteConnection);
         configureSynchronousFlag(sQLiteConnection);
@@ -155,19 +146,19 @@ public abstract class BaseRoomConnectionManager {
                         onMigrate(sQLiteConnection, i, getOpenDelegate().getVersion());
                     }
                     SQLite.execSQL(sQLiteConnection, "PRAGMA user_version = " + getOpenDelegate().getVersion());
-                    m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+                    m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
                 }
-                if (Result.m9981isSuccessimpl(m9974constructorimpl)) {
-                    Unit unit = (Unit) m9974constructorimpl;
+                if (Result.m9982isSuccessimpl(m9975constructorimpl)) {
+                    Unit unit = (Unit) m9975constructorimpl;
                     SQLite.execSQL(sQLiteConnection, "END TRANSACTION");
                 }
-                Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-                if (m9977exceptionOrNullimpl != null) {
+                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+                if (m9978exceptionOrNullimpl != null) {
                     SQLite.execSQL(sQLiteConnection, "ROLLBACK TRANSACTION");
-                    throw m9977exceptionOrNullimpl;
+                    throw m9978exceptionOrNullimpl;
                 }
             }
             onOpen(sQLiteConnection);
@@ -175,7 +166,6 @@ public abstract class BaseRoomConnectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void configurationConnection(SQLiteConnection sQLiteConnection) {
         configureBusyTimeout(sQLiteConnection);
         configureSynchronousFlag(sQLiteConnection);
@@ -218,8 +208,7 @@ public abstract class BaseRoomConnectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onCreate(SQLiteConnection connection) {
+    protected final void onCreate(SQLiteConnection connection) {
         Intrinsics.checkNotNullParameter(connection, "connection");
         boolean hasEmptySchema = hasEmptySchema(connection);
         getOpenDelegate().createAllTables(connection);
@@ -259,8 +248,7 @@ public abstract class BaseRoomConnectionManager {
         SQLite.execSQL(sQLiteConnection, RoomMasterTable.CREATE_QUERY);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onMigrate(SQLiteConnection connection, int i, int i2) {
+    protected final void onMigrate(SQLiteConnection connection, int i, int i2) {
         Intrinsics.checkNotNullParameter(connection, "connection");
         List<Migration> findMigrationPath = MigrationUtil.findMigrationPath(getConfiguration().migrationContainer, i, i2);
         if (findMigrationPath != null) {
@@ -312,8 +300,7 @@ public abstract class BaseRoomConnectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onOpen(SQLiteConnection connection) {
+    protected final void onOpen(SQLiteConnection connection) {
         Intrinsics.checkNotNullParameter(connection, "connection");
         checkIdentity(connection);
         getOpenDelegate().onOpen(connection);
@@ -322,7 +309,7 @@ public abstract class BaseRoomConnectionManager {
     }
 
     private final void checkIdentity(SQLiteConnection sQLiteConnection) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         RoomOpenDelegate.ValidationResult onValidateSchema;
         if (hasRoomMasterTable(sQLiteConnection)) {
             SQLiteStatement prepare = sQLiteConnection.prepare(RoomMasterTable.READ_QUERY);
@@ -350,24 +337,24 @@ public abstract class BaseRoomConnectionManager {
             onValidateSchema = getOpenDelegate().onValidateSchema(sQLiteConnection);
         } catch (Throwable th3) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th3));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th3));
         }
         if (!onValidateSchema.isValid) {
             throw new IllegalStateException(("Pre-packaged database has an invalid schema: " + onValidateSchema.expectedFoundMsg).toString());
         }
         getOpenDelegate().onPostMigrate(sQLiteConnection);
         updateIdentity(sQLiteConnection);
-        m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
-        if (Result.m9981isSuccessimpl(m9974constructorimpl)) {
-            Unit unit = (Unit) m9974constructorimpl;
+        m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+        if (Result.m9982isSuccessimpl(m9975constructorimpl)) {
+            Unit unit = (Unit) m9975constructorimpl;
             SQLite.execSQL(sQLiteConnection, "END TRANSACTION");
         }
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
             SQLite.execSQL(sQLiteConnection, "ROLLBACK TRANSACTION");
-            throw m9977exceptionOrNullimpl;
+            throw m9978exceptionOrNullimpl;
         } else {
-            Result.m9973boximpl(m9974constructorimpl);
+            Result.m9974boximpl(m9975constructorimpl);
         }
     }
 
@@ -387,8 +374,7 @@ public abstract class BaseRoomConnectionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int getMaxNumberOfReaders(RoomDatabase.JournalMode journalMode) {
+    protected final int getMaxNumberOfReaders(RoomDatabase.JournalMode journalMode) {
         Intrinsics.checkNotNullParameter(journalMode, "<this>");
         int i = WhenMappings.$EnumSwitchMapping$0[journalMode.ordinal()];
         if (i != 1) {
@@ -400,8 +386,7 @@ public abstract class BaseRoomConnectionManager {
         return 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int getMaxNumberOfWriters(RoomDatabase.JournalMode journalMode) {
+    protected final int getMaxNumberOfWriters(RoomDatabase.JournalMode journalMode) {
         Intrinsics.checkNotNullParameter(journalMode, "<this>");
         int i = WhenMappings.$EnumSwitchMapping$0[journalMode.ordinal()];
         if (i == 1 || i == 2) {
@@ -428,11 +413,9 @@ public abstract class BaseRoomConnectionManager {
         }
     }
 
-    /* compiled from: RoomConnectionManager.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/room/BaseRoomConnectionManager$Companion;", "", "<init>", "()V", "BUSY_TIMEOUT_MS", "", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -1,16 +1,13 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Rj implements InterfaceC0473ob {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Throwable f755a;
+public final class Rj implements InterfaceC0474ob {
+    public final Throwable f754a;
 
     public Rj(Throwable th) {
-        this.f755a = th;
+        this.f754a = th;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0473ob
-    public final void a(InterfaceC0499pb interfaceC0499pb) {
-        interfaceC0499pb.reportUnhandledException(this.f755a);
+    @Override
+    public final void a(InterfaceC0500pb interfaceC0500pb) {
+        interfaceC0500pb.reportUnhandledException(this.f754a);
     }
 }

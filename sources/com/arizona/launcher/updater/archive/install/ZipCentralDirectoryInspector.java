@@ -15,9 +15,7 @@ import kotlin.collections.ArraysKt;
 import kotlin.io.CloseableKt;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: SafeZipExtractor.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0012\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\bÂ\u0002\u0018\u00002\u00020\u0001:\u0002()B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000f2\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\nJ\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0018\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u001a\u001a\u00020\u0015H\u0002J\u0018\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u001c\u001a\u00020\u00052\u0006\u0010\u001d\u001a\u00020\u0005H\u0002J\u0018\u0010\u001e\u001a\u00020\n2\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\nH\u0002J\u0018\u0010\"\u001a\u00020\u00052\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\nH\u0002J\u0018\u0010#\u001a\u00020\u00052\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\nH\u0002J\u0010\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020'H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000¨\u0006*"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/ZipCentralDirectoryInspector;", "", "<init>", "()V", "EOCD_SIGNATURE", "", "ZIP64_EOCD_SIGNATURE", "ZIP64_LOCATOR_SIGNATURE", "CENTRAL_ENTRY_SIGNATURE", "EOCD_MIN_SIZE", "", "MAX_ZIP_COMMENT_SIZE", "ZIP64_LOCATOR_SIZE", "CENTRAL_ENTRY_FIXED_SIZE", "inspect", "", "Lcom/arizona/launcher/updater/archive/install/RawCentralDirectoryEntry;", UtilsKt.SCHEME_FILE, "Ljava/io/File;", "maxEntryCount", "findEocd", "Lcom/arizona/launcher/updater/archive/install/ZipCentralDirectoryInspector$Eocd;", "input", "Ljava/io/RandomAccessFile;", "readDirectorySummary", "Lcom/arizona/launcher/updater/archive/install/ZipCentralDirectoryInspector$DirectorySummary;", "eocd", "safeAdd", TtmlNode.LEFT, TtmlNode.RIGHT, "u16", "bytes", "", TypedValues.CycleType.S_WAVE_OFFSET, "u32", "u64", "inspectorFailure", "Lcom/arizona/launcher/updater/archive/install/ExtractionFailure;", "code", "Lcom/arizona/launcher/updater/archive/install/SafeZipExtractionErrorCode;", "Eocd", "DirectorySummary", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 final class ZipCentralDirectoryInspector {
     private static final int CENTRAL_ENTRY_FIXED_SIZE = 46;
     private static final long CENTRAL_ENTRY_SIGNATURE = 33639248;
@@ -198,15 +196,12 @@ final class ZipCentralDirectoryInspector {
         return new ExtractionFailure(safeZipExtractionErrorCode, null, 2, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SafeZipExtractor.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0012\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/ZipCentralDirectoryInspector$Eocd;", "", TypedValues.CycleType.S_WAVE_OFFSET, "", "header", "", "<init>", "(J[B)V", "getOffset", "()J", "getHeader", "()[B", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class Eocd {
+    private static final class Eocd {
         private final byte[] header;
         private final long offset;
 
-        public static /* synthetic */ Eocd copy$default(Eocd eocd, long j, byte[] bArr, int i, Object obj) {
+        public static Eocd copy$default(Eocd eocd, long j, byte[] bArr, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = eocd.offset;
             }
@@ -264,17 +259,14 @@ final class ZipCentralDirectoryInspector {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SafeZipExtractor.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J1\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/ZipCentralDirectoryInspector$DirectorySummary;", "", "entryCount", "", "size", TypedValues.CycleType.S_WAVE_OFFSET, "boundary", "<init>", "(JJJJ)V", "getEntryCount", "()J", "getSize", "getOffset", "getBoundary", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DirectorySummary {
+    private static final class DirectorySummary {
         private final long boundary;
         private final long entryCount;
         private final long offset;
         private final long size;
 
-        public static /* synthetic */ DirectorySummary copy$default(DirectorySummary directorySummary, long j, long j2, long j3, long j4, int i, Object obj) {
+        public static DirectorySummary copy$default(DirectorySummary directorySummary, long j, long j2, long j3, long j4, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = directorySummary.entryCount;
             }

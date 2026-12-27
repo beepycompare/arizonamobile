@@ -9,9 +9,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.time.InstantParseResult;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: Instant.kt */
 @Metadata(d1 = {"\u0000`\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0001\n\u0002\b\f\n\u0002\u0010\u0015\n\u0002\b\u0006\u001a\u0012\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0082\u0080\u0004\u001a\u0012\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0002H\u0082\u0080\u0004\u001a(\u0010\u001e\u001a\u00020\u00102\u0006\u0010\u001f\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u00102\f\u0010!\u001a\b\u0012\u0004\u0012\u00020#0\"H\u0082\u0088\u0004\u001a(\u0010$\u001a\u00020\u00102\u0006\u0010\u001f\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u00102\f\u0010!\u001a\b\u0012\u0004\u0012\u00020#0\"H\u0082\u0088\u0004\u001a\u0012\u0010,\u001a\u00020\u00012\u0006\u0010-\u001a\u00020\u001cH\u0080\u0080\u0004\u001a\u0016\u0010.\u001a\u00020\u001c*\u00020\u001c2\u0006\u0010,\u001a\u00020\u0001H\u0082\u0080\u0004\u001a\u0016\u00104\u001a\u00020\u0019*\u00020\u00172\u0006\u00105\u001a\u00020\u001cH\u0082\u0080\u0004\"D\u0010\u0000\u001a\u00020\u0001*\u00020\u00028Æ\u0002X\u0087\u0084\br\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\br\u0010\b\t\u0012\f\b\n\u0012\b\b\fJ\u0004\b\t0\u000br\u0002\b\f¢\u0006\f\u0012\u0004\b\u0003\u0010\u0004\u001a\u0004\b\u0000\u0010\u0005\"D\u0010\r\u001a\u00020\u0001*\u00020\u00028Æ\u0002X\u0087\u0084\br\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\br\u0010\b\t\u0012\f\b\n\u0012\b\b\fJ\u0004\b\t0\u000br\u0002\b\f¢\u0006\f\u0012\u0004\b\u000e\u0010\u0004\u001a\u0004\b\r\u0010\u0005\"\u000f\u0010\u000f\u001a\u00020\u0010X\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010\u0011\u001a\u00020\u0010X\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010\u0012\u001a\u00020\u0010X\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010\u0013\u001a\u00020\u0010X\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010\u001b\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010\u001d\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010%\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010&\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010'\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010(\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010)\u001a\u00020\u001cX\u0080Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010*\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010+\u001a\u00020\u001cX\u0082Ô\b¢\u0006\u0002\n\u0000\"\u000f\u0010/\u001a\u000200X\u0082\u0084\b¢\u0006\u0002\n\u0000\"\u000f\u00101\u001a\u000200X\u0082\u0084\b¢\u0006\u0002\n\u0000\"\u000f\u00102\u001a\u000200X\u0082\u0084\b¢\u0006\u0002\n\u0000\"\u000f\u00103\u001a\u000200X\u0082\u0084\b¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"isDistantPast", "", "Lkotlin/time/Instant;", "isDistantPast$annotations", "(Lkotlin/time/Instant;)V", "(Lkotlin/time/Instant;)Z", "Lkotlin/SinceKotlin;", "version", "2.3", "Lkotlin/WasExperimental;", "markerClass", "Lkotlin/time/ExperimentalTime;", "Lkotlin/internal/InlineOnly;", "isDistantFuture", "isDistantFuture$annotations", "DISTANT_PAST_SECONDS", "", "DISTANT_FUTURE_SECONDS", "MIN_SECOND", "MAX_SECOND", "parseIso", "Lkotlin/time/InstantParseResult;", "isoString", "", "formatIso", "", "instant", "DAYS_PER_CYCLE", "", "DAYS_0000_TO_1970", "safeAddOrElse", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "b", "action", "Lkotlin/Function0;", "", "safeMultiplyOrElse", "SECONDS_PER_HOUR", "SECONDS_PER_MINUTE", "HOURS_PER_DAY", "SECONDS_PER_DAY", "NANOS_PER_SECOND", "NANOS_PER_MILLI", "MILLIS_PER_SECOND", "isLeapYear", "year", "monthLength", "POWERS_OF_TEN", "", "asciiDigitPositionsInIsoStringAfterYear", "colonsInIsoOffsetString", "asciiDigitsInIsoOffsetString", "truncateForErrorMessage", "maxLength", "kotlin-stdlib"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class InstantKt {
     private static final int DAYS_0000_TO_1970 = 719528;
     private static final int DAYS_PER_CYCLE = 146097;
@@ -31,45 +29,45 @@ public final class InstantKt {
     private static final int[] colonsInIsoOffsetString = {3, 6};
     private static final int[] asciiDigitsInIsoOffsetString = {1, 2, 4, 5, 7, 8};
 
-    public static final /* synthetic */ String access$formatIso(Instant instant) {
+    public static final String access$formatIso(Instant instant) {
         return formatIso(instant);
     }
 
-    public static final /* synthetic */ InstantParseResult access$parseIso(CharSequence charSequence) {
+    public static final InstantParseResult access$parseIso(CharSequence charSequence) {
         return parseIso(charSequence);
     }
 
-    public static /* synthetic */ void isDistantFuture$annotations(Instant instant) {
+    public static void isDistantFuture$annotations(Instant instant) {
     }
 
-    public static /* synthetic */ void isDistantPast$annotations(Instant instant) {
+    public static void isDistantPast$annotations(Instant instant) {
     }
 
     private static final int monthLength(int i, boolean z) {
         return i != 2 ? (i == 4 || i == 6 || i == 9 || i == 11) ? 30 : 31 : z ? 29 : 28;
     }
 
-    public static final boolean parseIso$lambda$0(char c) {
+    static final boolean parseIso$lambda$0(char c) {
         return c == '-';
     }
 
-    public static final boolean parseIso$lambda$10(char c) {
+    static final boolean parseIso$lambda$10(char c) {
         return '0' <= c && c < ':';
     }
 
-    public static final boolean parseIso$lambda$2(char c) {
+    static final boolean parseIso$lambda$2(char c) {
         return c == '-';
     }
 
-    public static final boolean parseIso$lambda$4(char c) {
+    static final boolean parseIso$lambda$4(char c) {
         return c == 'T' || c == 't';
     }
 
-    public static final boolean parseIso$lambda$6(char c) {
+    static final boolean parseIso$lambda$6(char c) {
         return c == ':';
     }
 
-    public static final boolean parseIso$lambda$8(char c) {
+    static final boolean parseIso$lambda$8(char c) {
         return c == ':';
     }
 
@@ -141,8 +139,8 @@ public final class InstantKt {
             if (charSequence.length() < i9) {
                 return parseIso$parseFailure(charSequence, "The input string is too short");
             }
-            InstantParseResult.Failure parseIso$expect = parseIso$expect(charSequence, "'-'", i6, new Function1() { // from class: kotlin.time.InstantKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            InstantParseResult.Failure parseIso$expect = parseIso$expect(charSequence, "'-'", i6, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(InstantKt.parseIso$lambda$0(((Character) obj).charValue()));
                 }
@@ -150,8 +148,8 @@ public final class InstantKt {
             if (parseIso$expect != null) {
                 return parseIso$expect;
             }
-            InstantParseResult.Failure parseIso$expect2 = parseIso$expect(charSequence, "'-'", i6 + 3, new Function1() { // from class: kotlin.time.InstantKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            InstantParseResult.Failure parseIso$expect2 = parseIso$expect(charSequence, "'-'", i6 + 3, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(InstantKt.parseIso$lambda$2(((Character) obj).charValue()));
                 }
@@ -159,8 +157,8 @@ public final class InstantKt {
             if (parseIso$expect2 != null) {
                 return parseIso$expect2;
             }
-            InstantParseResult.Failure parseIso$expect3 = parseIso$expect(charSequence, "'T' or 't'", i6 + 6, new Function1() { // from class: kotlin.time.InstantKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
+            InstantParseResult.Failure parseIso$expect3 = parseIso$expect(charSequence, "'T' or 't'", i6 + 6, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(InstantKt.parseIso$lambda$4(((Character) obj).charValue()));
                 }
@@ -168,8 +166,8 @@ public final class InstantKt {
             if (parseIso$expect3 != null) {
                 return parseIso$expect3;
             }
-            InstantParseResult.Failure parseIso$expect4 = parseIso$expect(charSequence, "':'", i6 + 9, new Function1() { // from class: kotlin.time.InstantKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            InstantParseResult.Failure parseIso$expect4 = parseIso$expect(charSequence, "':'", i6 + 9, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(InstantKt.parseIso$lambda$6(((Character) obj).charValue()));
                 }
@@ -177,8 +175,8 @@ public final class InstantKt {
             if (parseIso$expect4 != null) {
                 return parseIso$expect4;
             }
-            InstantParseResult.Failure parseIso$expect5 = parseIso$expect(charSequence, "':'", i6 + 12, new Function1() { // from class: kotlin.time.InstantKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            InstantParseResult.Failure parseIso$expect5 = parseIso$expect(charSequence, "':'", i6 + 12, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(InstantKt.parseIso$lambda$8(((Character) obj).charValue()));
                 }
@@ -187,8 +185,8 @@ public final class InstantKt {
                 return parseIso$expect5;
             }
             for (int i10 : asciiDigitPositionsInIsoStringAfterYear) {
-                InstantParseResult.Failure parseIso$expect6 = parseIso$expect(charSequence, "an ASCII digit", i10 + i6, new Function1() { // from class: kotlin.time.InstantKt$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function1
+                InstantParseResult.Failure parseIso$expect6 = parseIso$expect(charSequence, "an ASCII digit", i10 + i6, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return Boolean.valueOf(InstantKt.parseIso$lambda$10(((Character) obj).charValue()));
                     }

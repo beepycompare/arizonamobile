@@ -1,7 +1,6 @@
 package androidx.media3.extractor.metadata.id3;
 
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class UrlLinkFrame extends Id3Frame {
     public final String description;
     public final String url;
@@ -33,7 +32,7 @@ public final class UrlLinkFrame extends Id3Frame {
         return hashCode2 + (str2 != null ? str2.hashCode() : 0);
     }
 
-    @Override // androidx.media3.extractor.metadata.id3.Id3Frame
+    @Override
     public String toString() {
         return this.id + ": url=" + this.url;
     }

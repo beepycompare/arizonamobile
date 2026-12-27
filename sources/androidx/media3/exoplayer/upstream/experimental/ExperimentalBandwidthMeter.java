@@ -23,7 +23,6 @@ import androidx.media3.extractor.ts.PsExtractor;
 import androidx.media3.extractor.ts.TsExtractor;
 import com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine;
 import com.google.android.gms.dynamite.descriptors.com.google.android.gms.measurement.dynamite.ModuleDescriptor;
-import com.google.android.gms.location.LocationRequest;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -37,9 +36,9 @@ import kotlin.text.Typography;
 import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.ws.WebSocketProtocol;
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
 import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
-/* loaded from: classes3.dex */
 public final class ExperimentalBandwidthMeter implements BandwidthMeter, TransferListener {
     private static final int COUNTRY_GROUP_INDEX_2G = 1;
     private static final int COUNTRY_GROUP_INDEX_3G = 2;
@@ -67,7 +66,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
     public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_WIFI = ImmutableList.of(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
     public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_2G = ImmutableList.of(1500000L, 980000L, 750000L, 520000L, 290000L);
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public TransferListener getTransferListener() {
         return this;
     }
@@ -80,7 +79,6 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_SA = ImmutableList.of(2700000L, (long) valueOf, 1600000L, 1300000L, 1000000L);
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private final Context context;
         private final Map<Integer, Long> initialBitrateEstimates;
@@ -153,8 +151,8 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         int networkType = networkTypeObserver.getNetworkType();
         this.networkType = networkType;
         this.initialBitrateEstimate = getInitialBitrateEstimateForNetworkType(networkType);
-        networkTypeObserver.register(new NetworkTypeObserver.Listener() { // from class: androidx.media3.exoplayer.upstream.experimental.ExperimentalBandwidthMeter$$ExternalSyntheticLambda0
-            @Override // androidx.media3.common.util.NetworkTypeObserver.Listener
+        networkTypeObserver.register(new NetworkTypeObserver.Listener() {
+            @Override
             public final void onNetworkTypeChanged(int i) {
                 ExperimentalBandwidthMeter.this.onNetworkTypeChanged(i);
             }
@@ -167,7 +165,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         onNetworkTypeChanged(i);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public synchronized long getBitrateEstimate() {
         long bandwidthEstimate;
         bandwidthEstimate = this.bandwidthEstimator.getBandwidthEstimate();
@@ -177,24 +175,24 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         return bandwidthEstimate;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public synchronized long getTimeToFirstByteEstimateUs() {
         return this.timeToFirstByteEstimator.getTimeToFirstByteEstimateUs();
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public synchronized void addEventListener(Handler handler, BandwidthMeter.EventListener eventListener) {
         Preconditions.checkNotNull(handler);
         Preconditions.checkNotNull(eventListener);
         this.bandwidthEstimator.addEventListener(handler, eventListener);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+    @Override
     public synchronized void removeEventListener(BandwidthMeter.EventListener eventListener) {
         this.bandwidthEstimator.removeEventListener(eventListener);
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public synchronized void onTransferInitializing(DataSource dataSource, DataSpec dataSpec, boolean z) {
         if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
             this.timeToFirstByteEstimator.onTransferInitializing(dataSpec);
@@ -202,7 +200,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         }
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public synchronized void onTransferStart(DataSource dataSource, DataSpec dataSpec, boolean z) {
         if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
             this.timeToFirstByteEstimator.onTransferStart(dataSpec);
@@ -210,21 +208,20 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         }
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public synchronized void onBytesTransferred(DataSource dataSource, DataSpec dataSpec, boolean z, int i) {
         if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
             this.bandwidthEstimator.onBytesTransferred(dataSource, i);
         }
     }
 
-    @Override // androidx.media3.datasource.TransferListener
+    @Override
     public synchronized void onTransferEnd(DataSource dataSource, DataSpec dataSpec, boolean z) {
         if (isTransferAtFullNetworkSpeed(dataSpec, z)) {
             this.bandwidthEstimator.onTransferEnd(dataSource);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void onNetworkTypeChanged(int i) {
         int i2 = this.networkType;
         if (i2 == 0 || this.resetOnNetworkTypeChange) {
@@ -263,7 +260,6 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
         return z && !dataSpec.isFlagSet(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long getInitialBitrateEstimatesForCountry(String str, int i) {
         int[] initialBitrateCountryGroupAssignment = getInitialBitrateCountryGroupAssignment(Strings.nullToEmpty(str));
         if (i != 2) {
@@ -1737,13 +1733,13 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
             case '9':
             case 'q':
             case 't':
-            case ComposerKt.compositionLocalMapKey /* 202 */:
+            case ComposerKt.compositionLocalMapKey:
             case 225:
                 return new int[]{1, 2, 0, 0, 2, 2};
             case 1:
                 return new int[]{1, 4, 2, 3, 4, 1};
             case 2:
-            case ComposerKt.providerMapsKey /* 204 */:
+            case ComposerKt.providerMapsKey:
                 return new int[]{4, 4, 3, 4, 2, 2};
             case 3:
             case ')':
@@ -1771,22 +1767,22 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
             case 'f':
             case 127:
             case 145:
-            case TsExtractor.TS_PACKET_SIZE /* 188 */:
+            case TsExtractor.TS_PACKET_SIZE:
                 return new int[]{0, 0, 0, 0, 0, 2};
             case '\f':
                 return new int[]{0, 3, 1, 1, 3, 0};
             case '\r':
                 return new int[]{2, 2, 3, 4, 2, 2};
             case 14:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG:
             case 'y':
             case 144:
-            case TsExtractor.TS_STREAM_TYPE_AC4 /* 172 */:
+            case TsExtractor.TS_STREAM_TYPE_AC4:
             case 195:
             case 224:
                 return new int[]{0, 2, 2, 2, 2, 2};
             case 15:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
             case 128:
             case 194:
                 return new int[]{4, 2, 3, 3, 2, 2};
@@ -1800,7 +1796,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{0, 0, 1, 0, 1, 2};
             case 20:
             case 187:
-            case ComposerKt.providerValuesKey /* 203 */:
+            case ComposerKt.providerValuesKey:
             case 206:
                 return new int[]{4, 3, 4, 4, 2, 2};
             case 21:
@@ -1811,7 +1807,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{1, 3, 1, 3, 4, 2};
             case 23:
             case 'T':
-            case '\\':
+            case ExpressTestRenderer.CLICK_CLOSE:
             case 154:
             case 226:
             case 234:
@@ -1850,8 +1846,8 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
             case '&':
                 return new int[]{4, 2, 4, 2, 2, 2};
             case '\'':
-            case RectListKt.BitOffsetForGesturable /* 62 */:
-            case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO /* 134 */:
+            case RectListKt.BitOffsetForGesturable:
+            case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO:
                 return new int[]{3, 4, 3, 3, 2, 2};
             case '(':
                 return new int[]{0, 1, 0, 0, 0, 2};
@@ -1875,11 +1871,11 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{4, 2, 4, 4, 2, 2};
             case '1':
                 return new int[]{2, 3, 0, 1, 2, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                 return new int[]{1, 0, 1, 0, 0, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
                 return new int[]{0, 0, 2, 0, 1, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
                 return new int[]{0, 1, 4, 2, 2, 1};
             case '8':
                 return new int[]{0, 0, 2, 0, 0, 2};
@@ -1893,21 +1889,21 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{1, 3, 2, 1, 2, 2};
             case '@':
                 return new int[]{0, 0, 0, 0, 1, 0};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
                 return new int[]{4, 3, 4, 4, 4, 2};
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                 return new int[]{0, 0, 0, 1, 0, 2};
             case 'C':
                 return new int[]{3, 2, 2, 3, 2, 2};
             case 'D':
             case 155:
-            case PsExtractor.AUDIO_STREAM /* 192 */:
+            case 192:
                 return new int[]{3, 2, 2, 2, 2, 2};
             case 'E':
                 return new int[]{4, 2, 4, 0, 2, 2};
             case 'F':
                 return new int[]{0, 2, 2, 0, 2, 2};
-            case TsExtractor.TS_SYNC_BYTE /* 71 */:
+            case TsExtractor.TS_SYNC_BYTE:
                 return new int[]{1, 1, 1, 1, 0, 2};
             case 'H':
                 return new int[]{3, 4, 0, 0, 2, 2};
@@ -1915,20 +1911,20 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{1, 1, 3, 2, 2, 2};
             case 'J':
                 return new int[]{2, 2, 0, 0, 2, 2};
-            case MdtaMetadataEntry.TYPE_INDICATOR_8_BIT_UNSIGNED_INT /* 75 */:
+            case MdtaMetadataEntry.TYPE_INDICATOR_8_BIT_UNSIGNED_INT:
                 return new int[]{1, 1, 0, 2, 2, 2};
             case 'L':
                 return new int[]{3, 2, 3, 3, 2, 2};
             case 'M':
                 return new int[]{0, 2, 1, 1, 2, 2};
-            case MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64 /* 78 */:
+            case MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64:
                 return new int[]{3, 3, 3, 2, 2, 2};
             case 'O':
             case 'a':
             case 'h':
                 return new int[]{0, 2, 0, 1, 2, 2};
             case 'P':
-            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
+            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS:
                 return new int[]{1, 2, 2, 0, 2, 2};
             case 'Q':
             case 199:
@@ -1937,7 +1933,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{3, 4, 4, 2, 2, 2};
             case 'S':
                 return new int[]{2, 1, 1, 3, 2, 2};
-            case SettingsMenuDefaults.DEFAULT_VIDEO_RENDER_SCALE /* 85 */:
+            case SettingsMenuDefaults.DEFAULT_VIDEO_RENDER_SCALE:
                 return new int[]{1, 0, 0, 0, 1, 2};
             case 'V':
                 return new int[]{2, 1, 2, 1, 2, 2};
@@ -1945,11 +1941,11 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{2, 2, 4, 3, 3, 2};
             case 'X':
                 return new int[]{4, 4, 1, 2, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case TsExtractor.TS_STREAM_TYPE_DVBSUBS:
                 return new int[]{3, 1, 1, 3, 2, 2};
             case 'Z':
                 return new int[]{0, 1, 0, 1, 1, 0};
-            case '[':
+            case ExpressTestRenderer.CLICK_STOP:
             case 's':
                 return new int[]{1, 0, 0, 0, 0, 2};
             case '^':
@@ -1968,13 +1964,13 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{4, 2, 3, 3, 4, 3};
             case 'g':
                 return new int[]{0, 1, 1, 2, 1, 2};
-            case LocationRequest.PRIORITY_NO_POWER /* 105 */:
+            case 'i':
                 return new int[]{2, 4, 3, 1, 2, 2};
             case 'k':
                 return new int[]{0, 3, 2, 3, 4, 2};
-            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
+            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR:
                 return new int[]{3, 2, 1, 1, 1, 2};
-            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
+            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY:
                 return new int[]{2, 1, 1, 2, 2, 2};
             case 'n':
                 return new int[]{1, 0, 4, 2, 2, 2};
@@ -1992,16 +1988,16 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
             case 'x':
                 return new int[]{2, 2, 1, 1, 2, 2};
             case 'z':
-            case TsExtractor.TS_STREAM_TYPE_DTS /* 138 */:
+            case TsExtractor.TS_STREAM_TYPE_DTS:
                 return new int[]{3, 2, 3, 3, 4, 2};
             case '|':
             case 168:
                 return new int[]{4, 3, 3, 3, 2, 2};
-            case GapComposerKt.nodeKey /* 125 */:
+            case GapComposerKt.nodeKey:
                 return new int[]{0, 1, 0, 1, 0, 2};
-            case WebSocketProtocol.PAYLOAD_SHORT /* 126 */:
+            case WebSocketProtocol.PAYLOAD_SHORT:
                 return new int[]{4, 0, 3, 2, 1, 3};
-            case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
+            case TsExtractor.TS_STREAM_TYPE_AC3:
                 return new int[]{3, 3, 1, 1, 2, 2};
             case 131:
                 return new int[]{1, 0, 0, 0, 2, 2};
@@ -2009,16 +2005,16 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{2, 0, 0, 1, 3, 2};
             case 133:
                 return new int[]{1, 2, 2, 3, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
+            case TsExtractor.TS_STREAM_TYPE_E_AC3:
             case 211:
             case 216:
             case 231:
                 return new int[]{4, 2, 2, 4, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
+            case TsExtractor.TS_STREAM_TYPE_DTS_HD:
                 return new int[]{1, 0, 0, 1, 3, 2};
-            case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
+            case TsExtractor.TS_STREAM_TYPE_DTS_UHD:
                 return new int[]{2, 0, 2, 2, 2, 2};
-            case TrainSpeedGaugeView.MAX_SPEED_KMH /* 140 */:
+            case TrainSpeedGaugeView.MAX_SPEED_KMH:
                 return new int[]{0, 2, 4, 4, 3, 1};
             case 142:
                 return new int[]{2, 1, 2, 3, 2, 2};
@@ -2035,9 +2031,9 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
             case 151:
             case 232:
                 return new int[]{3, 1, 2, 2, 2, 2};
-            case BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER /* 152 */:
+            case BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER:
                 return new int[]{3, 4, 3, 2, 2, 2};
-            case BuiltInsProtoBuf.PROPERTY_SETTER_ANNOTATION_FIELD_NUMBER /* 153 */:
+            case BuiltInsProtoBuf.PROPERTY_SETTER_ANNOTATION_FIELD_NUMBER:
             case 235:
                 return new int[]{2, 3, 3, 4, 2, 2};
             case 156:
@@ -2046,7 +2042,7 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{2, 1, 4, 3, 0, 4};
             case 159:
                 return new int[]{0, 0, 3, 0, 0, 2};
-            case RodinaTrainSpeedGaugeView.MAX_SPEED_KMH /* 160 */:
+            case RodinaTrainSpeedGaugeView.MAX_SPEED_KMH:
                 return new int[]{2, 2, 4, 3, 2, 2};
             case 163:
                 return new int[]{0, 0, 1, 2, 4, 2};
@@ -2082,10 +2078,10 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{3, 3, 2, 0, 2, 2};
             case 184:
                 return new int[]{3, 1, 1, 2, 2, 0};
-            case ModuleDescriptor.MODULE_VERSION /* 185 */:
+            case ModuleDescriptor.MODULE_VERSION:
             case 238:
                 return new int[]{4, 2, 4, 3, 2, 2};
-            case PsExtractor.PRIVATE_STREAM_1 /* 189 */:
+            case PsExtractor.PRIVATE_STREAM_1:
                 return new int[]{2, 3, 3, 3, 1, 1};
             case 193:
                 return new int[]{0, 1, 1, 1, 2, 2};
@@ -2099,9 +2095,9 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 return new int[]{2, 2, 1, 2, 2, 2};
             case 201:
                 return new int[]{2, 3, 2, 1, 2, 2};
-            case ArchiveResumableHttpEngine.HTTP_RESET_CONTENT /* 205 */:
+            case ArchiveResumableHttpEngine.HTTP_RESET_CONTENT:
                 return new int[]{3, 2, 1, 2, 2, 2};
-            case ComposerKt.reuseKey /* 207 */:
+            case ComposerKt.reuseKey:
                 return new int[]{3, 4, 1, 0, 2, 2};
             case 212:
                 return new int[]{3, 1, 1, 1, 2, 2};

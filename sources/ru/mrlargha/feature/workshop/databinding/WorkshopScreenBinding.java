@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.databinding.ItemInventoryBinding;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class WorkshopScreenBinding implements ViewBinding {
     public final AppCompatImageView btnBack;
     public final WorkshopButtonsContainerBinding buttonsContainer;
@@ -67,7 +66,7 @@ public final class WorkshopScreenBinding implements ViewBinding {
         this.viewLine = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

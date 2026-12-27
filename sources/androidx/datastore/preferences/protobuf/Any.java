@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Any extends GeneratedMessageLite<Any, Builder> implements AnyOrBuilder {
     private static final Any DEFAULT_INSTANCE;
     private static volatile Parser<Any> PARSER = null;
@@ -16,45 +15,40 @@ public final class Any extends GeneratedMessageLite<Any, Builder> implements Any
     private Any() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AnyOrBuilder
+    @Override
     public String getTypeUrl() {
         return this.typeUrl_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AnyOrBuilder
+    @Override
     public ByteString getTypeUrlBytes() {
         return ByteString.copyFromUtf8(this.typeUrl_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setTypeUrl(String value) {
         value.getClass();
         this.typeUrl_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearTypeUrl() {
         this.typeUrl_ = getDefaultInstance().getTypeUrl();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setTypeUrlBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.typeUrl_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AnyOrBuilder
+    @Override
     public ByteString getValue() {
         return this.value_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(ByteString value) {
         value.getClass();
         this.value_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValue() {
         this.value_ = getDefaultInstance().getValue();
     }
@@ -115,9 +109,8 @@ public final class Any extends GeneratedMessageLite<Any, Builder> implements Any
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Any, Builder> implements AnyOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -125,12 +118,12 @@ public final class Any extends GeneratedMessageLite<Any, Builder> implements Any
             super(Any.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AnyOrBuilder
+        @Override
         public String getTypeUrl() {
             return ((Any) this.instance).getTypeUrl();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AnyOrBuilder
+        @Override
         public ByteString getTypeUrlBytes() {
             return ((Any) this.instance).getTypeUrlBytes();
         }
@@ -153,7 +146,7 @@ public final class Any extends GeneratedMessageLite<Any, Builder> implements Any
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.AnyOrBuilder
+        @Override
         public ByteString getValue() {
             return ((Any) this.instance).getValue();
         }
@@ -171,10 +164,8 @@ public final class Any extends GeneratedMessageLite<Any, Builder> implements Any
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Any$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -210,7 +201,7 @@ public final class Any extends GeneratedMessageLite<Any, Builder> implements Any
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

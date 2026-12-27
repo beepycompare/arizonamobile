@@ -17,20 +17,16 @@ import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableInternalHelper {
     private FlowableInternalHelper() {
         throw new IllegalStateException("No instances!");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SimpleGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
+    static final class SimpleGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
         final Consumer<Emitter<T>> consumer;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiFunction
-        public /* bridge */ /* synthetic */ Object apply(Object obj, Object obj2) throws Exception {
+        @Override
+        public Object apply(Object obj, Object obj2) throws Exception {
             return apply((SimpleGenerator<T, S>) obj, (Emitter) ((Emitter) obj2));
         }
 
@@ -48,14 +44,11 @@ public final class FlowableInternalHelper {
         return new SimpleGenerator(consumer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SimpleBiGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
+    static final class SimpleBiGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
         final BiConsumer<S, Emitter<T>> consumer;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiFunction
-        public /* bridge */ /* synthetic */ Object apply(Object obj, Object obj2) throws Exception {
+        @Override
+        public Object apply(Object obj, Object obj2) throws Exception {
             return apply((SimpleBiGenerator<T, S>) obj, (Emitter) ((Emitter) obj2));
         }
 
@@ -73,14 +66,11 @@ public final class FlowableInternalHelper {
         return new SimpleBiGenerator(biConsumer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ItemDelayFunction<T, U> implements Function<T, Publisher<T>> {
+    static final class ItemDelayFunction<T, U> implements Function<T, Publisher<T>> {
         final Function<? super T, ? extends Publisher<U>> itemDelay;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((ItemDelayFunction<T, U>) obj);
         }
 
@@ -88,7 +78,7 @@ public final class FlowableInternalHelper {
             this.itemDelay = function;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Publisher<T> apply(T t) throws Exception {
             return new FlowableTakePublisher((Publisher) ObjectHelper.requireNonNull(this.itemDelay.apply(t), "The itemDelay returned a null Publisher"), 1L).map(Functions.justFunction(t)).defaultIfEmpty(t);
         }
@@ -98,46 +88,40 @@ public final class FlowableInternalHelper {
         return new ItemDelayFunction(function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SubscriberOnNext<T> implements Consumer<T> {
+    static final class SubscriberOnNext<T> implements Consumer<T> {
         final Subscriber<T> subscriber;
 
         SubscriberOnNext(Subscriber<T> subscriber) {
             this.subscriber = subscriber;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(T t) throws Exception {
             this.subscriber.onNext(t);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SubscriberOnError<T> implements Consumer<Throwable> {
+    static final class SubscriberOnError<T> implements Consumer<Throwable> {
         final Subscriber<T> subscriber;
 
         SubscriberOnError(Subscriber<T> subscriber) {
             this.subscriber = subscriber;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Throwable th) throws Exception {
             this.subscriber.onError(th);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SubscriberOnComplete<T> implements Action {
+    static final class SubscriberOnComplete<T> implements Action {
         final Subscriber<T> subscriber;
 
         SubscriberOnComplete(Subscriber<T> subscriber) {
             this.subscriber = subscriber;
         }
 
-        @Override // io.reactivex.functions.Action
+        @Override
         public void run() throws Exception {
             this.subscriber.onComplete();
         }
@@ -155,9 +139,7 @@ public final class FlowableInternalHelper {
         return new SubscriberOnComplete(subscriber);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlatMapWithCombinerInner<U, R, T> implements Function<U, R> {
+    static final class FlatMapWithCombinerInner<U, R, T> implements Function<U, R> {
         private final BiFunction<? super T, ? super U, ? extends R> combiner;
         private final T t;
 
@@ -166,21 +148,18 @@ public final class FlowableInternalHelper {
             this.t = t;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(U u) throws Exception {
             return this.combiner.apply((T) this.t, u);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlatMapWithCombinerOuter<T, R, U> implements Function<T, Publisher<R>> {
+    static final class FlatMapWithCombinerOuter<T, R, U> implements Function<T, Publisher<R>> {
         private final BiFunction<? super T, ? super U, ? extends R> combiner;
         private final Function<? super T, ? extends Publisher<? extends U>> mapper;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((FlatMapWithCombinerOuter<T, R, U>) obj);
         }
 
@@ -189,7 +168,7 @@ public final class FlowableInternalHelper {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Publisher<R> apply(T t) throws Exception {
             return new FlowableMapPublisher((Publisher) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null Publisher"), new FlatMapWithCombinerInner(this.combiner, t));
         }
@@ -199,14 +178,11 @@ public final class FlowableInternalHelper {
         return new FlatMapWithCombinerOuter(biFunction, function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlatMapIntoIterable<T, U> implements Function<T, Publisher<U>> {
+    static final class FlatMapIntoIterable<T, U> implements Function<T, Publisher<U>> {
         private final Function<? super T, ? extends Iterable<? extends U>> mapper;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((FlatMapIntoIterable<T, U>) obj);
         }
 
@@ -214,7 +190,7 @@ public final class FlowableInternalHelper {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Publisher<U> apply(T t) throws Exception {
             return new FlowableFromIterable((Iterable) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null Iterable"));
         }
@@ -244,23 +220,20 @@ public final class FlowableInternalHelper {
         return new ReplayFunction(function, scheduler);
     }
 
-    /* loaded from: classes5.dex */
     public enum RequestMax implements Consumer<Subscription> {
         INSTANCE;
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Subscription subscription) throws Exception {
             subscription.request(Long.MAX_VALUE);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ZipIterableFunction<T, R> implements Function<List<Publisher<? extends T>>, Publisher<? extends R>> {
+    static final class ZipIterableFunction<T, R> implements Function<List<Publisher<? extends T>>, Publisher<? extends R>> {
         private final Function<? super Object[], ? extends R> zipper;
 
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((List) ((List) obj));
         }
 
@@ -277,24 +250,20 @@ public final class FlowableInternalHelper {
         return new ZipIterableFunction(function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayCallable<T> implements Callable<ConnectableFlowable<T>> {
+    static final class ReplayCallable<T> implements Callable<ConnectableFlowable<T>> {
         private final Flowable<T> parent;
 
         ReplayCallable(Flowable<T> flowable) {
             this.parent = flowable;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableFlowable<T> call() {
             return this.parent.replay();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferedReplayCallable<T> implements Callable<ConnectableFlowable<T>> {
+    static final class BufferedReplayCallable<T> implements Callable<ConnectableFlowable<T>> {
         private final int bufferSize;
         private final Flowable<T> parent;
 
@@ -303,15 +272,13 @@ public final class FlowableInternalHelper {
             this.bufferSize = i;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableFlowable<T> call() {
             return this.parent.replay(this.bufferSize);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferedTimedReplay<T> implements Callable<ConnectableFlowable<T>> {
+    static final class BufferedTimedReplay<T> implements Callable<ConnectableFlowable<T>> {
         private final int bufferSize;
         private final Flowable<T> parent;
         private final Scheduler scheduler;
@@ -326,15 +293,13 @@ public final class FlowableInternalHelper {
             this.scheduler = scheduler;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableFlowable<T> call() {
             return this.parent.replay(this.bufferSize, this.time, this.unit, this.scheduler);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimedReplay<T> implements Callable<ConnectableFlowable<T>> {
+    static final class TimedReplay<T> implements Callable<ConnectableFlowable<T>> {
         private final Flowable<T> parent;
         private final Scheduler scheduler;
         private final long time;
@@ -347,20 +312,18 @@ public final class FlowableInternalHelper {
             this.scheduler = scheduler;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableFlowable<T> call() {
             return this.parent.replay(this.time, this.unit, this.scheduler);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayFunction<T, R> implements Function<Flowable<T>, Publisher<R>> {
+    static final class ReplayFunction<T, R> implements Function<Flowable<T>, Publisher<R>> {
         private final Scheduler scheduler;
         private final Function<? super Flowable<T>, ? extends Publisher<R>> selector;
 
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((Flowable) ((Flowable) obj));
         }
 

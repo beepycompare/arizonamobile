@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.BitSet;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class CharMatcher implements Predicate<Character> {
     private static final int DISTINCT_CHARS = 65536;
 
@@ -131,8 +130,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         return Platform.precomputeCharMatcher(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharMatcher precomputedInternal() {
+    CharMatcher precomputedInternal() {
         BitSet bitSet = new BitSet();
         setBits(bitSet);
         int cardinality = bitSet.cardinality();
@@ -142,14 +140,14 @@ public abstract class CharMatcher implements Predicate<Character> {
         bitSet.flip(0, 65536);
         int i = 65536 - cardinality;
         final String charMatcher = toString();
-        return new NegatedFastMatcher(this, precomputedPositive(i, bitSet, charMatcher.endsWith(".negate()") ? charMatcher.substring(0, charMatcher.length() - ".negate()".length()) : charMatcher + ".negate()")) { // from class: com.google.common.base.CharMatcher.1
-            final /* synthetic */ CharMatcher this$0;
+        return new NegatedFastMatcher(this, precomputedPositive(i, bitSet, charMatcher.endsWith(".negate()") ? charMatcher.substring(0, charMatcher.length() - ".negate()".length()) : charMatcher + ".negate()")) {
+            final CharMatcher this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.base.CharMatcher.Negated, com.google.common.base.CharMatcher
+            @Override
             public String toString() {
                 return charMatcher;
             }
@@ -387,7 +385,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         return builder.toString();
     }
 
-    @Override // com.google.common.base.Predicate
+    @Override
     @Deprecated
     public boolean apply(Character character) {
         return matches(character.charValue());
@@ -397,7 +395,6 @@ public abstract class CharMatcher implements Predicate<Character> {
         return super.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String showCharacter(char c) {
         char[] cArr = new char[6];
         cArr[0] = AbstractJsonLexerKt.STRING_ESC;
@@ -413,9 +410,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         return String.copyValueOf(cArr);
     }
 
-    /* loaded from: classes4.dex */
     static abstract class FastMatcher extends CharMatcher {
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public final CharMatcher precomputed() {
             return this;
         }
@@ -423,37 +419,33 @@ public abstract class CharMatcher implements Predicate<Character> {
         FastMatcher() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher negate() {
             return new NegatedFastMatcher(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class NamedFastMatcher extends FastMatcher {
+    static abstract class NamedFastMatcher extends FastMatcher {
         private final String description;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public NamedFastMatcher(String description) {
+        NamedFastMatcher(String description) {
             this.description = (String) Preconditions.checkNotNull(description);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public final String toString() {
             return this.description;
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class NegatedFastMatcher extends Negated {
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public final CharMatcher precomputed() {
             return this;
         }
@@ -463,9 +455,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class BitSetMatcher extends NamedFastMatcher {
+    private static final class BitSetMatcher extends NamedFastMatcher {
         private final BitSet table;
 
         private BitSetMatcher(BitSet table, String description) {
@@ -473,23 +463,21 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.table = table.length() + 64 < table.size() ? (BitSet) table.clone() : table;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return this.table.get(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet bitSet) {
             bitSet.or(this.table);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Any extends NamedFastMatcher {
+    private static final class Any extends NamedFastMatcher {
         static final CharMatcher INSTANCE = new Any();
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return true;
         }
@@ -498,12 +486,12 @@ public abstract class CharMatcher implements Predicate<Character> {
             super("CharMatcher.any()");
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int indexIn(CharSequence sequence) {
             return sequence.length() == 0 ? -1 : 0;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int indexIn(CharSequence sequence, int start) {
             int length = sequence.length();
             Preconditions.checkPositionIndex(start, length);
@@ -513,36 +501,36 @@ public abstract class CharMatcher implements Predicate<Character> {
             return start;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int lastIndexIn(CharSequence sequence) {
             return sequence.length() - 1;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matchesAllOf(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return true;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matchesNoneOf(CharSequence sequence) {
             return sequence.length() == 0;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String removeFrom(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return "";
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String replaceFrom(CharSequence sequence, char replacement) {
             char[] cArr = new char[sequence.length()];
             Arrays.fill(cArr, replacement);
             return new String(cArr);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String replaceFrom(CharSequence sequence, CharSequence replacement) {
             StringBuilder sb = new StringBuilder(sequence.length() * replacement.length());
             for (int i = 0; i < sequence.length(); i++) {
@@ -551,45 +539,43 @@ public abstract class CharMatcher implements Predicate<Character> {
             return sb.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String collapseFrom(CharSequence sequence, char replacement) {
             return sequence.length() == 0 ? "" : String.valueOf(replacement);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String trimFrom(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return "";
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int countIn(CharSequence sequence) {
             return sequence.length();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher and(CharMatcher other) {
             return (CharMatcher) Preconditions.checkNotNull(other);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher or(CharMatcher other) {
             Preconditions.checkNotNull(other);
             return this;
         }
 
-        @Override // com.google.common.base.CharMatcher.FastMatcher, com.google.common.base.CharMatcher
+        @Override
         public CharMatcher negate() {
             return none();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class None extends NamedFastMatcher {
+    private static final class None extends NamedFastMatcher {
         static final CharMatcher INSTANCE = new None();
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return false;
         }
@@ -598,95 +584,94 @@ public abstract class CharMatcher implements Predicate<Character> {
             super("CharMatcher.none()");
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int indexIn(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return -1;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int indexIn(CharSequence sequence, int start) {
             Preconditions.checkPositionIndex(start, sequence.length());
             return -1;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int lastIndexIn(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return -1;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matchesAllOf(CharSequence sequence) {
             return sequence.length() == 0;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matchesNoneOf(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return true;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String removeFrom(CharSequence sequence) {
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String replaceFrom(CharSequence sequence, char replacement) {
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String replaceFrom(CharSequence sequence, CharSequence replacement) {
             Preconditions.checkNotNull(replacement);
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String collapseFrom(CharSequence sequence, char replacement) {
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String trimFrom(CharSequence sequence) {
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String trimLeadingFrom(CharSequence sequence) {
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String trimTrailingFrom(CharSequence sequence) {
             return sequence.toString();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int countIn(CharSequence sequence) {
             Preconditions.checkNotNull(sequence);
             return 0;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher and(CharMatcher other) {
             Preconditions.checkNotNull(other);
             return this;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher or(CharMatcher other) {
             return (CharMatcher) Preconditions.checkNotNull(other);
         }
 
-        @Override // com.google.common.base.CharMatcher.FastMatcher, com.google.common.base.CharMatcher
+        @Override
         public CharMatcher negate() {
             return any();
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class Whitespace extends NamedFastMatcher {
         static final int MULTIPLIER = 1682554634;
         static final String TABLE = "\u2002\u3000\r\u0085\u200a\u2005\u2000\u3000\u2029\u000b\u3000\u2008\u2003\u205f\u3000\u1680\t \u2006\u2001  \f\u2009\u3000\u2004\u3000\u3000\u2028\n \u3000";
@@ -697,12 +682,12 @@ public abstract class CharMatcher implements Predicate<Character> {
             super("CharMatcher.whitespace()");
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return TABLE.charAt((MULTIPLIER * c) >>> SHIFT) == c;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             for (int i = 0; i < TABLE.length(); i++) {
                 table.set(TABLE.charAt(i));
@@ -710,11 +695,10 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class BreakingWhitespace extends CharMatcher {
         static final CharMatcher INSTANCE = new BreakingWhitespace();
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             if (c != ' ' && c != 133 && c != 5760) {
                 if (c != 8199) {
@@ -742,23 +726,22 @@ public abstract class CharMatcher implements Predicate<Character> {
         private BreakingWhitespace() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.breakingWhitespace()";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class Ascii extends NamedFastMatcher {
         static final CharMatcher INSTANCE = new Ascii();
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return c <= 127;
         }
@@ -768,15 +751,14 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class RangesMatcher extends CharMatcher {
         private final String description;
         private final char[] rangeEnds;
         private final char[] rangeStarts;
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
@@ -796,7 +778,7 @@ public abstract class CharMatcher implements Predicate<Character> {
             }
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             int binarySearch = Arrays.binarySearch(this.rangeStarts, c);
             if (binarySearch >= 0) {
@@ -806,13 +788,12 @@ public abstract class CharMatcher implements Predicate<Character> {
             return i >= 0 && c <= this.rangeEnds[i];
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return this.description;
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class Digit extends RangesMatcher {
         static final CharMatcher INSTANCE = new Digit();
         private static final String ZEROES = "0٠۰߀०০੦૦୦௦౦೦൦෦๐໐༠၀႐០᠐᥆᧐᪀᪐᭐᮰᱀᱐꘠꣐꤀꧐꧰꩐꯰０";
@@ -834,131 +815,125 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class JavaDigit extends CharMatcher {
         static final CharMatcher INSTANCE = new JavaDigit();
 
         private JavaDigit() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return Character.isDigit(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.javaDigit()";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class JavaLetter extends CharMatcher {
         static final CharMatcher INSTANCE = new JavaLetter();
 
         private JavaLetter() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return Character.isLetter(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.javaLetter()";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class JavaLetterOrDigit extends CharMatcher {
         static final CharMatcher INSTANCE = new JavaLetterOrDigit();
 
         private JavaLetterOrDigit() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return Character.isLetterOrDigit(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.javaLetterOrDigit()";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class JavaUpperCase extends CharMatcher {
         static final CharMatcher INSTANCE = new JavaUpperCase();
 
         private JavaUpperCase() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return Character.isUpperCase(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.javaUpperCase()";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class JavaLowerCase extends CharMatcher {
         static final CharMatcher INSTANCE = new JavaLowerCase();
 
         private JavaLowerCase() {
         }
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return Character.isLowerCase(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.javaLowerCase()";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class JavaIsoControl extends NamedFastMatcher {
         static final CharMatcher INSTANCE = new JavaIsoControl();
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             if (c > 31) {
                 return c >= 127 && c <= 159;
@@ -971,7 +946,6 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class Invisible extends RangesMatcher {
         static final CharMatcher INSTANCE = new Invisible();
         private static final String RANGE_ENDS = "  \u00ad\u0605\u061c\u06dd\u070f\u0891\u08e2\u1680\u180e\u200f \u2064\u206f\u3000\uf8ff\ufeff\ufffb";
@@ -982,23 +956,20 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SingleWidth extends RangesMatcher {
         static final CharMatcher INSTANCE = new SingleWidth();
 
         private SingleWidth() {
-            super("CharMatcher.singleWidth()", "\u0000־א׳\u0600ݐ\u0e00Ḁ℀ﭐﹰ｡".toCharArray(), "ӹ־ת״ۿݿ\u0e7f₯℺\ufdff\ufeffￜ".toCharArray());
+            super("CharMatcher.singleWidth()", "\u0000־א׳\u0600ݐ\u0e00Ḁ℀ﭐﹰ｡".toCharArray(), "ӹ־ת״ۿݿ\u0e7f₯℺﷿\ufeffￜ".toCharArray());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Negated extends CharMatcher {
+    private static class Negated extends CharMatcher {
         final CharMatcher original;
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
@@ -1006,27 +977,27 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.original = (CharMatcher) Preconditions.checkNotNull(original);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return !this.original.matches(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matchesAllOf(CharSequence sequence) {
             return this.original.matchesNoneOf(sequence);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matchesNoneOf(CharSequence sequence) {
             return this.original.matchesAllOf(sequence);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public int countIn(CharSequence sequence) {
             return sequence.length() - this.original.countIn(sequence);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             BitSet bitSet = new BitSet();
             this.original.setBits(bitSet);
@@ -1034,26 +1005,24 @@ public abstract class CharMatcher implements Predicate<Character> {
             table.or(bitSet);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher negate() {
             return this.original;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return this.original + ".negate()";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class And extends CharMatcher {
+    private static final class And extends CharMatcher {
         final CharMatcher first;
         final CharMatcher second;
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
@@ -1062,12 +1031,12 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.second = (CharMatcher) Preconditions.checkNotNull(b);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return this.first.matches(c) && this.second.matches(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             BitSet bitSet = new BitSet();
             this.first.setBits(bitSet);
@@ -1077,21 +1046,19 @@ public abstract class CharMatcher implements Predicate<Character> {
             table.or(bitSet);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.and(" + this.first + ", " + this.second + ")";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Or extends CharMatcher {
+    private static final class Or extends CharMatcher {
         final CharMatcher first;
         final CharMatcher second;
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
@@ -1100,104 +1067,100 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.second = (CharMatcher) Preconditions.checkNotNull(b);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             this.first.setBits(table);
             this.second.setBits(table);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return this.first.matches(c) || this.second.matches(c);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.or(" + this.first + ", " + this.second + ")";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Is extends FastMatcher {
+    private static final class Is extends FastMatcher {
         private final char match;
 
         Is(char match) {
             this.match = match;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return c == this.match;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String replaceFrom(CharSequence sequence, char replacement) {
             return sequence.toString().replace(this.match, replacement);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher and(CharMatcher other) {
             return other.matches(this.match) ? this : none();
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher or(CharMatcher other) {
             return other.matches(this.match) ? other : super.or(other);
         }
 
-        @Override // com.google.common.base.CharMatcher.FastMatcher, com.google.common.base.CharMatcher
+        @Override
         public CharMatcher negate() {
             return isNot(this.match);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             table.set(this.match);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.is('" + CharMatcher.showCharacter(this.match) + "')";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class IsNot extends FastMatcher {
+    private static final class IsNot extends FastMatcher {
         private final char match;
 
         IsNot(char match) {
             this.match = match;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return c != this.match;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher and(CharMatcher other) {
             return other.matches(this.match) ? super.and(other) : other;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public CharMatcher or(CharMatcher other) {
             return other.matches(this.match) ? any() : this;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             table.set(0, this.match);
             table.set(this.match + 1, 65536);
         }
 
-        @Override // com.google.common.base.CharMatcher.FastMatcher, com.google.common.base.CharMatcher
+        @Override
         public CharMatcher negate() {
             return is(this.match);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.isNot('" + CharMatcher.showCharacter(this.match) + "')";
         }
@@ -1207,9 +1170,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         return new IsEither(c1, c2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class IsEither extends FastMatcher {
+    private static final class IsEither extends FastMatcher {
         private final char match1;
         private final char match2;
 
@@ -1218,31 +1179,29 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.match2 = match2;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return c == this.match1 || c == this.match2;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             table.set(this.match1);
             table.set(this.match2);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.anyOf(\"" + CharMatcher.showCharacter(this.match1) + CharMatcher.showCharacter(this.match2) + "\")";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class AnyOf extends CharMatcher {
+    private static final class AnyOf extends CharMatcher {
         private final char[] chars;
 
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         @Deprecated
-        public /* bridge */ /* synthetic */ boolean apply(Character character) {
+        public boolean apply(Character character) {
             return super.apply(character);
         }
 
@@ -1252,19 +1211,19 @@ public abstract class CharMatcher implements Predicate<Character> {
             Arrays.sort(charArray);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return Arrays.binarySearch(this.chars, c) >= 0;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             for (char c : this.chars) {
                 table.set(c);
             }
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
             for (char c : this.chars) {
@@ -1275,7 +1234,6 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class InRange extends FastMatcher {
         private final char endInclusive;
         private final char startInclusive;
@@ -1286,23 +1244,22 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.endInclusive = endInclusive;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return this.startInclusive <= c && c <= this.endInclusive;
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         void setBits(BitSet table) {
             table.set(this.startInclusive, this.endInclusive + 1);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.inRange('" + CharMatcher.showCharacter(this.startInclusive) + "', '" + CharMatcher.showCharacter(this.endInclusive) + "')";
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ForPredicate extends CharMatcher {
         private final Predicate<? super Character> predicate;
 
@@ -1310,18 +1267,17 @@ public abstract class CharMatcher implements Predicate<Character> {
             this.predicate = (Predicate) Preconditions.checkNotNull(predicate);
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public boolean matches(char c) {
             return this.predicate.apply(Character.valueOf(c));
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
+        @Override
         public boolean apply(Character character) {
             return this.predicate.apply(Preconditions.checkNotNull(character));
         }
 
-        @Override // com.google.common.base.CharMatcher
+        @Override
         public String toString() {
             return "CharMatcher.forPredicate(" + this.predicate + ")";
         }

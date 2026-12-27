@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesOpenItemBinding implements ViewBinding {
     public final FrameLayout bg;
     public final LinearLayout costContainer;
@@ -38,7 +37,7 @@ public final class ArizonaCasesOpenItemBinding implements ViewBinding {
         this.tvTitle = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }
